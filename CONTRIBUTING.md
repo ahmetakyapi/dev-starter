@@ -162,6 +162,28 @@ orada yapın ve commit'leyin.
 
 ---
 
+## Paket Yayını
+
+npm'e yayın **token'sız**, GitHub Actions'tan (`.github/workflows/release.yml`,
+npm Trusted Publishing + provenance). Elle `npm publish` ve depoda token yok.
+
+Bir kez (her paket için, npmjs.com): Package → Settings → **Trusted Publisher**
+→ GitHub Actions → kullanıcı `ahmetakyapi`, depo `dev-starter`, iş akışı
+`release.yml`, ortam boş. Ardından Publishing access'te "Require two-factor
+authentication and disallow tokens" seçilebilir: token sızsa da yayın yapılamaz.
+
+Her yayında:
+
+```bash
+npm version minor -w packages/@ahmet/theme --no-git-tag-version   # sürümü artır
+# CHANGELOG.md'ye satır, commit, main'e gönder; sonra etiket:
+git tag theme-v3.2.0 && git push origin theme-v3.2.0               # ui için: ui-vX.Y.Z
+```
+
+İş, etiketteki sürüm `package.json`la aynı değilse ya da o sürüm zaten
+yayındaysa durur; testler, derleme, `verify:exports` ve `verify:kit` geçmeden
+yayınlamaz. Elle tetikleme: Actions → Release → Run workflow.
+
 ## Hook Eklemek
 
 1. `hooks/[hook-adi].sh` dosyası oluşturun

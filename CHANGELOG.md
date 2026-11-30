@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Storybook → Tema → Degrade Paletleri: durak şeritli dikey kartlar, ruh haline göre süzgeç, canlı örnek, kod, ajan görev metni. Ufuk Degradeleri sayfası ikonlu ve yayvan şeritli.
 - `knowledge/gradient-palettes.md`: ruh hali → palet tablosu ve ajan tarifi; `/theme degrade <ad|ruh hali>`, `/new-project` (DESIGN.md `gradient`), frontend ajanı ve `motion-design` skill'i buradan okur.
 - Kurulum anlatısı görsel: yol kartları (ikon karosu, süre, Önerilen), zaman çizelgesi adımları (kod sağda, metin solda), ufuk bantlı bölüm başı, ikonlu erişim karoları; Başlangıç'taki iki kurulum bölümü aynı dile geçti. Telefonda prop tablosu sayfayı yana taşırmaz.
+- npm yayını token'sız: `.github/workflows/release.yml` (Trusted Publishing + provenance), `theme-v*` / `ui-v*` etiketiyle tetiklenir; kurulum CONTRIBUTING.md → "Paket Yayını". 3.1.0 / 3.2.0 npm'de (30 Kasım 2026).
 - Paketler: `@ahmetakyapi/theme` 3.1.0 (ufuk degradeleri, degrade paletleri), `@ahmetakyapi/ui` 3.2.0 (179 bileşenlik kit).
 
 ### Ufuk degradeleri ve bileşen belgesinde kurulum rehberi — 2026-11-30
