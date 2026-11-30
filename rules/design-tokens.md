@@ -63,6 +63,8 @@ Gate Agent bu pattern'leri arar. Eşleşme = ihlal.
 > tonu `bg-horizon-*` (Tema → Ufuk Degradeleri). Kimlik degradesi değil,
 > "üç yer" sayımına girmez; metin yalnız üst şeritte ve `text-horizon-light`
 > / `text-horizon-dark` ile. Elle atmosfer degradesi yazma, bu token'ları kullan.
+> Aynı gün: yirmi degrade paleti `bg-gradient-*` (ruh haline göre,
+> `knowledge/gradient-palettes.md`) aynı statüde: zemin, kimlik değil.
 
 **Degrade yasak değildir.** Marka ifadesinin meşru bir aracıdır — başlıkta da,
 butonda da, metinde de kullanılabilir. Yasaklanan tek şey yoktur; **disiplinsizlik**

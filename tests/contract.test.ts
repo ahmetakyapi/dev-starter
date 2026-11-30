@@ -18,7 +18,7 @@ import {
 } from '../packages/@ahmet/ui/src/variants'
 import * as variantModule from '../packages/@ahmet/ui/src/variants'
 import { cn } from '../packages/@ahmet/ui/src/utils'
-import { animation, gradients, colors, motion, roles, palettes, chart, horizons, horizonInk } from '../packages/@ahmet/theme/tokens'
+import { animation, gradients, colors, motion, roles, palettes, chart, horizons, horizonInk, gradientPalettes, gradientMoods } from '../packages/@ahmet/theme/tokens'
 
 const THEME_CSS = readFileSync(new URL('../packages/@ahmet/theme/theme.css', import.meta.url), 'utf8')
 const INDEX_CSS = readFileSync(new URL('../packages/@ahmet/theme/index.css', import.meta.url), 'utf8')
@@ -483,4 +483,34 @@ describe('ufuk degradeleri (bg-horizon-*)', () => {
       expect(css).toContain(`--color-horizon-dark: ${horizonInk.dark};`)
     }
   })
+})
+
+describe('degrade paletleri (bg-gradient-*)', () => {
+  const TEMPLATE_CSS = readFileSync(new URL('../templates/landing/app/globals.css', import.meta.url), 'utf8')
+  const KNOWLEDGE = readFileSync(new URL('../knowledge/gradient-palettes.md', import.meta.url), 'utf8')
+  const entries = Object.entries(gradientPalettes)
+  const ink = (k: 'light' | 'dark') => parseColor(horizonInk[k]).rgb
+
+  it('yirmi palet, sıra numaraları 1–20, ruh hali tanımlı', () => {
+    expect(entries.map(([, g]) => g.index)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1))
+    for (const [, g] of entries) expect(Object.keys(gradientMoods)).toContain(g.mood)
+  })
+
+  for (const [, g] of entries) {
+    const name = g.variable.replace('--gradient-', '')
+    it(`${name}: değer duraklardan; tokens.ts = theme.css = şablon = knowledge`, () => {
+      const stops = g.stops.map((c, i) => `${c.toLowerCase()} ${i * 25}%`).join(', ')
+      expect(g.value).toBe(`linear-gradient(${g.angle}deg, ${stops})`)
+      const line = `${g.variable}: ${g.value};`
+      expect(THEME_CSS).toContain(line)
+      expect(TEMPLATE_CSS).toContain(line)
+      expect(THEME_CSS).toMatch(new RegExp(`@utility ${g.css} \\{\\s*background-image: var\\(${g.variable}\\)`))
+      expect(KNOWLEDGE).toContain(g.css)
+    })
+    it(`${name}: başlık (orta) ≥ 3, üst ve alt küçük metin ≥ ${AA}`, () => {
+      expect(contrast(ink(g.ink), parseColor(g.stops[2]).rgb)).toBeGreaterThanOrEqual(3)
+      expect(contrast(ink(g.inkTop), parseColor(g.stops[0]).rgb)).toBeGreaterThanOrEqual(AA)
+      expect(contrast(ink(g.inkBottom), parseColor(g.stops[4]).rgb)).toBeGreaterThanOrEqual(AA)
+    })
+  }
 })

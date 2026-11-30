@@ -567,6 +567,101 @@
   background-image: var(--horizon-deep-sea);
 }
 
+/* --------------------------------------------------------------------------
+   Degrade paletleri: yirmi beş duraklı degrade (Aurora Night → Midnight
+   Bloom), ruh haline göre etiketli (gece, sıcak, sakin, pastel, serin…).
+   Kapak, kahraman, vitrin kartı, OG görseli, illüstrasyon zemini ve veri
+   dışı süs yüzeyi için. Palet ve temadan BAĞIMSIZ. Kimlik degradesi değildir:
+   birincil eylem `bg-cta`, marka karosu `bg-brand`. Üstündeki büyük başlığın
+   rengi tokens.ts → `gradientPalettes.<ad>.ink` (orta durakta ≥ 3:1, küçük
+   metin üstte `inkTop`, altta `inkBottom` ile ≥ 4.5:1; tests/contract.test.ts).
+   Katalog: Storybook → Tema → Degrade Paletleri; ajanlar için
+   knowledge/gradient-palettes.md.
+   -------------------------------------------------------------------------- */
+:root {
+  --gradient-aurora-night: linear-gradient(180deg, #0b1033 0%, #3b1e8a 25%, #2e8bc0 50%, #4ff0b4 75%, #d6ffe9 100%);
+  --gradient-mango-tango: linear-gradient(180deg, #fff1b8 0%, #ffc24b 25%, #ff8a3d 50%, #f2545b 75%, #8e1f4a 100%);
+  --gradient-golden-hour: linear-gradient(180deg, #fff4d6 0%, #ffd98a 25%, #f7b045 50%, #d9822b 75%, #8a4b14 100%);
+  --gradient-sea-glass: linear-gradient(180deg, #f2fff9 0%, #c7f2e3 25%, #8fd9c4 50%, #58a7a0 75%, #2f5d62 100%);
+  --gradient-forest-mist: linear-gradient(180deg, #eef5ec 0%, #bfd8b8 25%, #7faf7a 50%, #3f7a4a 75%, #173d27 100%);
+  --gradient-lavender-fields: linear-gradient(180deg, #f6f0ff 0%, #dccbff 25%, #b79cf2 50%, #8a6cd1 75%, #4b3a8c 100%);
+  --gradient-arctic-ice: linear-gradient(180deg, #f4fbff 0%, #cfeffa 25%, #93d8ee 50%, #4aa8cf 75%, #1d5f86 100%);
+  --gradient-coral-reef: linear-gradient(180deg, #ffe5d9 0%, #ffb4a2 25%, #ff6f61 50%, #e63e6d 75%, #6b1e4f 100%);
+  --gradient-deep-ocean: linear-gradient(180deg, #e0f7ff 0%, #7fd4f5 25%, #2a8fd8 50%, #1446a0 75%, #0a1a4a 100%);
+  --gradient-desert-dune: linear-gradient(180deg, #fbf1e3 0%, #ebcb9e 25%, #d3a066 50%, #a86f3a 75%, #5c3a1e 100%);
+  --gradient-cotton-candy: linear-gradient(180deg, #ffd6ec 0%, #ffb3de 25%, #d6b8ff 50%, #a9c8ff 75%, #c9f2ff 100%);
+  --gradient-neon-lime: linear-gradient(180deg, #f6ffd9 0%, #d8ff6b 25%, #8fe83a 50%, #2fb86a 75%, #0b5e4a 100%);
+  --gradient-tropical-punch: linear-gradient(180deg, #ffe14d 0%, #ff9f1c 25%, #ff4f79 50%, #b5179e 75%, #5a189a 100%);
+  --gradient-steel-sky: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 25%, #94a3b8 50%, #475569 75%, #0f172a 100%);
+  --gradient-rose-gold: linear-gradient(180deg, #fff4ec 0%, #f8d7c9 25%, #e8a598 50%, #c27c7e 75%, #7a4a57 100%);
+  --gradient-cherry-cola: linear-gradient(180deg, #ffe4e1 0%, #f28b82 25%, #c0262e 50%, #6e0f1a 75%, #2a0a0d 100%);
+  --gradient-electric-dream: linear-gradient(180deg, #00f5d4 0%, #00bbf9 25%, #4361ee 50%, #9b5de5 75%, #f15bb5 100%);
+  --gradient-peacock: linear-gradient(180deg, #0b3d2e 0%, #0f7b6c 25%, #1c9bb8 50%, #3e5fd9 75%, #2a1e7a 100%);
+  --gradient-grape-soda: linear-gradient(180deg, #f3e8ff 0%, #c084fc 25%, #9333ea 50%, #6b21a8 75%, #2e1065 100%);
+  --gradient-midnight-bloom: linear-gradient(180deg, #0a0a1f 0%, #2a1650 25%, #7b2cbf 50%, #e05297 75%, #ffc2e0 100%);
+}
+
+@utility bg-gradient-aurora-night {
+  background-image: var(--gradient-aurora-night);
+}
+@utility bg-gradient-mango-tango {
+  background-image: var(--gradient-mango-tango);
+}
+@utility bg-gradient-golden-hour {
+  background-image: var(--gradient-golden-hour);
+}
+@utility bg-gradient-sea-glass {
+  background-image: var(--gradient-sea-glass);
+}
+@utility bg-gradient-forest-mist {
+  background-image: var(--gradient-forest-mist);
+}
+@utility bg-gradient-lavender-fields {
+  background-image: var(--gradient-lavender-fields);
+}
+@utility bg-gradient-arctic-ice {
+  background-image: var(--gradient-arctic-ice);
+}
+@utility bg-gradient-coral-reef {
+  background-image: var(--gradient-coral-reef);
+}
+@utility bg-gradient-deep-ocean {
+  background-image: var(--gradient-deep-ocean);
+}
+@utility bg-gradient-desert-dune {
+  background-image: var(--gradient-desert-dune);
+}
+@utility bg-gradient-cotton-candy {
+  background-image: var(--gradient-cotton-candy);
+}
+@utility bg-gradient-neon-lime {
+  background-image: var(--gradient-neon-lime);
+}
+@utility bg-gradient-tropical-punch {
+  background-image: var(--gradient-tropical-punch);
+}
+@utility bg-gradient-steel-sky {
+  background-image: var(--gradient-steel-sky);
+}
+@utility bg-gradient-rose-gold {
+  background-image: var(--gradient-rose-gold);
+}
+@utility bg-gradient-cherry-cola {
+  background-image: var(--gradient-cherry-cola);
+}
+@utility bg-gradient-electric-dream {
+  background-image: var(--gradient-electric-dream);
+}
+@utility bg-gradient-peacock {
+  background-image: var(--gradient-peacock);
+}
+@utility bg-gradient-grape-soda {
+  background-image: var(--gradient-grape-soda);
+}
+@utility bg-gradient-midnight-bloom {
+  background-image: var(--gradient-midnight-bloom);
+}
+
 /* Degrade başlık. Yalnızca KISA display metinde (sayfa başlığı, kahraman):
    küçük puntoda degradenin açık ucu kontrastı düşürür, orada `-tight`.
    Desteklemeyen tarayıcıda düz `--text-strong` kalır. */

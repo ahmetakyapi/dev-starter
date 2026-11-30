@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Degrade paletleri, görsel kurulum anlatısı, paket sürümleri — 2026-11-30
+
+- Tema: yirmi degrade paleti (`bg-gradient-aurora-night` … `bg-gradient-midnight-bloom`), beş durak (0/25/50/75/100 %, 180°), ruh hali etiketi (Gece, Sıcak, Sakin, Pastel, Serin, Toprak, Neon, Cesur, Nötr, Zarif, Derin, Mücevher, Canlı); JS aynası `gradientPalettes` + `gradientMoods`, metin rengi `ink` / `inkTop` / `inkBottom`. Üç CSS dosyasında aynı; sözleşme testi eşitliği ve kontrastı (başlık ≥ 3, küçük metin ≥ 4.5) ölçer.
+- Storybook → Tema → Degrade Paletleri: durak şeritli dikey kartlar, ruh haline göre süzgeç, canlı örnek, kod, ajan görev metni. Ufuk Degradeleri sayfası ikonlu ve yayvan şeritli.
+- `knowledge/gradient-palettes.md`: ruh hali → palet tablosu ve ajan tarifi; `/theme degrade <ad|ruh hali>`, `/new-project` (DESIGN.md `gradient`), frontend ajanı ve `motion-design` skill'i buradan okur.
+- Kurulum anlatısı görsel: yol kartları (ikon karosu, süre, Önerilen), zaman çizelgesi adımları (kod sağda, metin solda), ufuk bantlı bölüm başı, ikonlu erişim karoları; Başlangıç'taki iki kurulum bölümü aynı dile geçti. Telefonda prop tablosu sayfayı yana taşırmaz.
+- Paketler: `@ahmetakyapi/theme` 3.1.0 (ufuk degradeleri, degrade paletleri), `@ahmetakyapi/ui` 3.2.0 (179 bileşenlik kit).
+
 ### Ufuk degradeleri ve bileşen belgesinde kurulum rehberi — 2026-11-30
 
 - Tema: sekiz ufuk degradesi (`bg-horizon-sunrise`, `-midnight`, `-faraday`, `-dusk`, `-fjord`, `-lavender`, `-dune`, `-deep-sea`), metin rengi `text-horizon-light` / `-dark`, JS aynası `horizons`; paket `theme.css` ve iki şablonun `globals.css`inde aynı, sözleşme testi eşitliği ve AA'yı ölçer. Storybook'ta Tema → Ufuk Degradeleri sayfası.

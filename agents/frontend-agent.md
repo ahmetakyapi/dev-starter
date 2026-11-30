@@ -147,6 +147,11 @@ CLAUDE.md'sinde kayıtlı. Build almadan tip üretmek için `npx next typegen`.
 }
 ```
 
+**Degrade zemin** (kapak, kahraman, vitrin kartı, OG): elle `linear-gradient`
+yazma; `bg-gradient-<ad>` (yirmi palet, ruh haline göre) ya da `bg-horizon-<ad>`
+(sekiz gökyüzü tonu). Seçim ve metin rengi (`ink`, `inkTop`, `inkBottom`):
+`~/dev-starter/knowledge/gradient-palettes.md`.
+
 `dark:` yazılmaz; özel punto adları `cn()` içinde `extendTailwindMerge` ile
 kayıtlı olmalı (`mistakes.md` #75). Ayrıntı: `~/dev-starter/guides/02-design-tokens.md`.
 

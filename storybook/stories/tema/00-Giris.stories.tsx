@@ -1,20 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowRight, ArrowUpRight, CreditCard, MousePointerClick, UserPlus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, CircleCheck, CreditCard, Download, Hand, MousePointerClick, Package, PackageOpen, Palette, Rocket, SquareTerminal, Terminal, Type, UserPlus } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { ChartCard } from "@/components/ui/chart-card";
 import { CodeBlock } from "@/components/ui/code-block";
-import { CopyButton } from "@/components/ui/copy-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { StageBars } from "@/components/ui/stage-bars";
 import { Switch } from "@/components/ui/switch";
-import { Tabs } from "@/components/ui/tabs";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import { expect, userEvent, within } from "storybook/test";
 import { DocPage, Note, Section, Token, storyHref } from "./_lib/doc";
+import { PathPicker, Timeline, type Horizon } from "../_lib/install-ui";
 
 /* Kataloğun vitrin yüzü. Kompozisyondaki her parça gerçek snippet
    bileşeni; renkler toolbar'daki tema ve paletle döner. */
@@ -247,11 +246,15 @@ const STEPS = [
 
 const REGISTRY = "https://dev-starter-storybook.vercel.app/r";
 
-type Way = { value: string; label: string; lead: string; steps: { t: string; d: string; code: string; title: string }[] };
+type Way = { value: string; label: string; lead: string; icon: ReactNode; horizon: Horizon; meta: string; short: string; steps: { t: string; d: string; code: string; title: string }[] };
 
 const WAYS: Way[] = [
   {
     value: "ai",
+    short: "Ajan yazar, kurar, yerleştirir.",
+    icon: <Bot />,
+    horizon: "dusk",
+    meta: "≈ 1 dk · Claude Code",
     label: "Yapay Zeka ile",
     lead: "Ajan dosyaları yazar, paketleri kurar, bileşeni yerine koyar. dev-starter kuruluysa komutlar hazır; değilse görev metnini yapıştır.",
     steps: [
@@ -277,6 +280,10 @@ const WAYS: Way[] = [
   },
   {
     value: "shadcn",
+    short: "Tek komut, klonlamadan.",
+    icon: <Rocket />,
+    horizon: "deep-sea",
+    meta: "≈ 30 sn · her Next projesi",
     label: "shadcn",
     lead: "Her Next projesinde, depoyu klonlamadan. Bağımlı bileşenler, yardımcı dosyalar ve npm paketleri kendiliğinden gelir.",
     steps: [
@@ -287,6 +294,10 @@ const WAYS: Way[] = [
   },
   {
     value: "add-ui",
+    short: "Üstüne yazmaz, farkı söyler.",
+    icon: <SquareTerminal />,
+    horizon: "midnight",
+    meta: "Depo klonluysa",
     label: "dev-starter Aracı",
     lead: "Depo bilgisayarındaysa en güvenli yol: var olan dosyanın üstüne yazmaz, farkı söyler, eksik token ve sağlayıcıyı uyarır.",
     steps: [
@@ -297,6 +308,10 @@ const WAYS: Way[] = [
   },
   {
     value: "npm",
+    short: "Tema ve kit paket olarak.",
+    icon: <Package />,
+    horizon: "fjord",
+    meta: "Kopyalamadan",
     label: "npm Paketi",
     lead: "Kaynak kopyalamadan: tema token'ları ve Next'e bağlı olmayan bileşen kiti paket olarak.",
     steps: [
@@ -312,6 +327,10 @@ const WAYS: Way[] = [
   },
   {
     value: "manual",
+    short: "Dosyayı al, kendin kur.",
+    icon: <Hand />,
+    horizon: "dune",
+    meta: "≈ 3 dk · araçsız",
     label: "Elle",
     lead: "Hiç araç kullanmadan: dosyayı GitHub'dan al, paketleri kur, token'ları bağla. Her bileşenin belgesindeki Elle sekmesi bütün dosyaları sırasıyla gösterir.",
     steps: [
@@ -327,22 +346,21 @@ const WAYS: Way[] = [
   },
 ];
 
+const STEP_ICONS = [<Download key="1" />, <Terminal key="2" />, <CircleCheck key="3" />];
+
 function WayPanel({ way }: { way: Way }) {
   return (
-    <div className="mt-5">
-      <p className="max-w-2xl text-read text-body">{way.lead}</p>
-      <ol className="mt-5 grid gap-3 lg:grid-cols-3">
-        {way.steps.map((s, i) => (
-          <li key={s.t} className="flex min-w-0 flex-col rounded-2xl bg-surface p-2">
-            <div className="px-3 pt-3 pb-4">
-              <p className="font-mono text-small text-muted">Adım {i + 1}</p>
-              <p className="mt-2 text-title font-semibold text-strong">{s.t}</p>
-              <p className="mt-1.5 text-base text-body">{s.d}</p>
-            </div>
-            <CodeBlock title={s.title} code={s.code} wrap className="mt-auto bg-overlay shadow-raised" />
-          </li>
-        ))}
-      </ol>
+    <div className="rounded-2xl bg-surface p-4 sm:p-6">
+      <p className="mb-6 max-w-2xl text-read text-body">{way.lead}</p>
+      <Timeline
+        split
+        steps={way.steps.map((st, i) => ({
+          icon: STEP_ICONS[i],
+          title: st.t,
+          body: <p>{st.d}</p>,
+          aside: <CodeBlock title={st.title} code={st.code} wrap className="bg-overlay shadow-raised" />,
+        }))}
+      />
     </div>
   );
 }
@@ -441,25 +459,17 @@ function GirisSayfasi() {
           </>
         }
       >
-        <ol className="grid gap-3 lg:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.t} className="flex min-w-0 flex-col rounded-2xl bg-surface p-2">
-              <div className="px-3 pt-3 pb-4">
-                <p className="font-mono text-small text-muted">Adım {i + 1}</p>
-                <p className="mt-2 text-title font-semibold text-strong">{s.t}</p>
-                <p className="mt-1.5 text-base text-body">{s.d}</p>
-              </div>
-              <div className="relative mt-auto rounded-xl bg-overlay shadow-raised">
-                <pre className="overflow-x-auto p-4 pr-12 font-mono text-small leading-relaxed text-strong" tabIndex={0} aria-label={`Adım ${i + 1} kodu`}>
-                  <code>{s.code}</code>
-                </pre>
-                <div className="absolute top-0 right-0">
-                  <CopyButton value={s.code} label={`Adım ${i + 1} kodunu kopyala`} className="size-11" />
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="rounded-2xl bg-surface p-4 sm:p-6">
+          <Timeline
+            split
+            steps={STEPS.map((st, i) => ({
+              icon: [<PackageOpen key="1" />, <Palette key="2" />, <Type key="3" />][i],
+              title: st.t,
+              body: <p>{st.d}</p>,
+              aside: <CodeBlock title={["Terminal", "app/globals.css", "app/layout.tsx"][i]} code={st.code} wrap className="bg-overlay shadow-raised" />,
+            }))}
+          />
+        </div>
       </Section>
 
       <Section
@@ -467,7 +477,20 @@ function GirisSayfasi() {
         title="Başka Projeye Ekleme"
         description="Bileşenler, tema ve şablonlar herhangi bir Next projesine beş yoldan girer. Her bileşenin belgesinde aynı yollar o bileşen için hazır yazılı: sayfanın başında Projeye Al, altında Kurulum ve Kullanım."
       >
-        <Tabs aria-label="Ekleme Yolu" items={WAYS.map((w) => ({ value: w.value, label: w.label, panel: <WayPanel way={w} /> }))} />
+        <PathPicker
+          label="Ekleme Yolu"
+          columns={5}
+          items={WAYS.map((w) => ({
+            value: w.value,
+            title: w.label,
+            description: w.short,
+            icon: w.icon,
+            horizon: w.horizon,
+            meta: w.meta,
+            badge: w.value === "ai" ? "Önerilen" : undefined,
+            panel: <WayPanel way={w} />,
+          }))}
+        />
       </Section>
     </DocPage>
   );

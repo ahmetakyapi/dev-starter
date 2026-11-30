@@ -294,6 +294,15 @@ Select ONE archetype per project. Apply consistently.
 
 ---
 
+## Gradient Backdrops
+
+When a scene, hero or card needs a gradient backdrop, do not hand-write
+`linear-gradient`: pick a token from `~/dev-starter/knowledge/gradient-palettes.md`
+(`bg-gradient-<name>`, twenty palettes by mood) or `bg-horizon-<name>` (eight
+calm sky tones). Match the palette mood to the motion personality (e.g. calm →
+Sea Glass / Forest Mist, playful → Cotton Candy / Tropical Punch, premium →
+Rosé Gold / Peacock). Text color comes from the palette's `ink` fields.
+
 ## File Reference
 
 **Philosophy** (director/):

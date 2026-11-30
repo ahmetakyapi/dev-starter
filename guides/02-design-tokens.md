@@ -401,6 +401,17 @@ Degradeleri). Birincil eylem yine `bg-cta`.
 <section className="bg-horizon-sunrise text-horizon-light">…</section>
 ```
 
+### Degrade Paletleri (2026-11-30)
+
+Yirmi beş duraklı degrade, ruh haline göre: `bg-gradient-<ad>`
+(`--gradient-<ad>`, JS `gradientPalettes`). Seçim tablosu ve ajan tarifi:
+`knowledge/gradient-palettes.md`. Metin: başlık `ink`, künye `inkTop` /
+`inkBottom` → `text-horizon-light` / `text-horizon-dark`.
+
+```tsx
+<section className="bg-gradient-sea-glass text-horizon-dark">…</section>
+```
+
 ## 8. `dark:` Yerine Token
 
 ```tsx

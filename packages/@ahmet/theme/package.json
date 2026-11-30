@@ -1,6 +1,6 @@
 {
   "name": "@ahmetakyapi/theme",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Kişisel proje tema tokenları — Tailwind v4 iki katmanlı rol token'ları (theme.css) ve JS aynası",
   "keywords": [
     "design-tokens",

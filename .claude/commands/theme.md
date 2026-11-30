@@ -1,6 +1,6 @@
 ---
 description: Projenin paletini ve görsel temasını uygula ya da güncelle (Tailwind v4 @theme, iki katmanlı token)
-argument-hint: "signature | verdant | ember | iris | acilis-zili | mimio | ahmetakyapi | keskealsaydim | ramazan-vakitleri"
+argument-hint: "signature | verdant | ember | iris | acilis-zili | mimio | … | degrade <ad|ruh hali> | ufuk <ad>"
 ---
 
 `$ARGUMENTS` paletini ya da referans temasını mevcut projeye uygula. Bu komut
@@ -60,12 +60,29 @@ katman 1'e işle.
 | `ramazan-vakitleri` | Yalnız koyu, mor + pembe + mavi, sistem fontu |
 | `digynotes` | ARŞİV — proje diskte yok, doğrulanamaz |
 
+## 2c. Degrade paleti ya da ufuk verildiyse (`degrade mango-tango`, `degrade sakin`, `ufuk sunrise`)
+
+Kaynak: `~/dev-starter/knowledge/gradient-palettes.md` (yirmi degrade paleti,
+ruh hali tablosu, metin kuralı, ajan tarifi) ve Storybook → Tema → Degrade
+Paletleri / Ufuk Degradeleri. Ad verildiyse onu, ruh hali verildiyse tablodaki
+satırdan birini seç; kullanıcıya bir cümleyle neden o palet olduğunu söyle.
+
+- Sınıf `bg-gradient-<ad>` (ufuk: `bg-horizon-<ad>`); değeri elle YAZMA.
+- Metin: başlık paletin `ink`i, küçük künye `inkTop` / `inkBottom`
+  (`text-horizon-light` / `text-horizon-dark`), `text-strong` değil.
+- Projede sınıf yoksa: `npm i @ahmetakyapi/theme` (≥ 3.1.0) ve globals.css'e
+  `@import "@ahmetakyapi/theme/theme.css";` ya da şablonun güncel `globals.css`
+  bloğunu kopyala.
+- Yer: kapak, kahraman, vitrin kartı, OG görseli, boş durum. Birincil eylem
+  `bg-cta` kalır; ekranda tek degrade paleti.
+
 ## 3. Kurallar
 
 - Hardcoded renk yok; `dark:` varyantı yok (tema token'la döner).
 - Açık tema ters çevrilmez, yeniden tasarlanır; her iki temada ekrana bak.
 - Kontrastı ölç: `--text-muted` ve `-ink`/`-wash` çiftleri ≥ 4,5:1, oran token yorumuna.
-- Degrade yalnızca üç yerde ve tek renk ailesinde (guides/00 § 1).
+- Kimlik degradesi yalnızca üç yerde ve tek renk ailesinde (guides/00 § 1); zemin
+  degradesi gerekiyorsa `bg-gradient-*` / `bg-horizon-*` token'ı (2c), elle değil.
 - Glass opt-in; varsayılan `.surface`.
 - `~/dev-starter/knowledge/mistakes.md` #26, #30, #42, #74–#76.
 

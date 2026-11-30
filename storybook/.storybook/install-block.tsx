@@ -1,10 +1,36 @@
 import { Controls, Description, Primary, Source, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
-import { ArrowDown, Bot, Check, ExternalLink, FileCode2, Hand, Link2, Package, Terminal } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Boxes,
+  Braces,
+  Bot,
+  Check,
+  CodeXml,
+  Cpu,
+  Download,
+  FileCode2,
+  FolderTree,
+  Hand,
+  Layers,
+  Link2,
+  ListChecks,
+  MousePointerClick,
+  Package,
+  PackageOpen,
+  Palette,
+  Rocket,
+  ShieldCheck,
+  SquareTerminal,
+  Terminal,
+  WandSparkles,
+  Zap,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
-import { Tabs } from "@/components/ui/tabs";
 import registry from "../../snippets/ui/registry.json";
+import { HorizonBand, IconTile, PathPicker, Timeline, type Horizon } from "../stories/_lib/install-ui";
 
 /**
  * Bileşen belgesinin kurulum ve kullanım katmanı. Veri tek kaynaktan,
@@ -75,50 +101,58 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function Heading({ id, children, icon }: { id: string; children: ReactNode; icon?: ReactNode }) {
-  return (
-    <h2 id={id} className="flex scroll-mt-6 items-center gap-2 text-title font-semibold tracking-[-0.01em] text-strong">
-      {icon ? <span className="grid size-7 place-items-center rounded-md bg-overlay text-muted shadow-raised [&_svg]:size-4">{icon}</span> : null}
-      {children}
-    </h2>
-  );
-}
-
-/** Numaralı adım: solda sayı, sağda başlık + açıklama + içerik. */
-function Step({ n, title, children }: { n: number; title: ReactNode; children: ReactNode }) {
-  return (
-    <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3">
-      <span aria-hidden className="mt-0.5 grid size-7 place-items-center rounded-full bg-overlay font-mono text-small font-medium text-strong shadow-raised">
-        {n}
-      </span>
-      <div className="min-w-0 pb-6">
-        <h4 className="text-base font-semibold text-strong">{title}</h4>
-        <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)] gap-3 text-base text-body [&_p]:max-w-[68ch]">{children}</div>
-      </div>
-    </li>
-  );
-}
-
 function Code({ children }: { children: ReactNode }) {
   return <code className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-small text-strong">{children}</code>;
 }
 
 // ─── Projeye Al: başlığın altındaki özet ─────────────────────────────────────
 
+function AccessTile({ href, icon, title, hint, horizon }: { href: string; icon: ReactNode; title: string; hint: string; horizon: Horizon }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="group flex min-w-0 items-center gap-3 rounded-xl bg-overlay p-2.5 pr-3 shadow-raised ring-1 ring-line-soft transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-floating"
+    >
+      <IconTile horizon={horizon} size="sm">
+        {icon}
+      </IconTile>
+      <span className="grid min-w-0 flex-1">
+        <span className="truncate text-small font-semibold text-strong">{title}</span>
+        <span className="truncate text-micro text-muted">{hint}</span>
+      </span>
+      <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
+  );
+}
+
 export function InstallBlock({ item }: { item: Item }) {
   const npm = Object.entries(item.npm);
   return (
     // Dış kat bg-page: belge sayfası temadan bağımsız beyaz; koyu temada yarı
     // saydam kuyu onun üstünde açık kalırdı (ölçüldü). Kuyu iç katta.
-    <section aria-labelledby="projeye-al" className="my-6 rounded-2xl bg-page text-body">
-      <div className="rounded-2xl bg-surface p-4 sm:p-5">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 px-1">
-          <h2 id="projeye-al" className="text-base font-semibold text-strong">
-            Projeye Al
-          </h2>
-          <p className="text-small text-muted">
-            {item.category} · {item.client ? "İstemci Bileşeni" : "Sunucu Bileşeni"}
-          </p>
+    <section aria-labelledby="projeye-al" className="my-6 rounded-[1.75rem] bg-page text-body">
+      <div className="rounded-[1.75rem] bg-surface p-3 sm:p-4">
+        <div className="flex flex-wrap items-center gap-3 px-1 pt-1 pb-3">
+          <IconTile horizon="sunrise">
+            <PackageOpen />
+          </IconTile>
+          <div className="min-w-0 flex-1">
+            <h2 id="projeye-al" className="text-title font-semibold tracking-[-0.01em] text-strong">
+              Projeye Al
+            </h2>
+            <p className="text-small text-muted">Bir komut, bağımlılıklar dahil. Aracını seç; tercih hatırlanır.</p>
+          </div>
+          <ul className="flex flex-wrap gap-1.5">
+            <li className="inline-flex items-center gap-1 rounded-full bg-overlay px-2.5 py-1 text-micro font-medium text-body shadow-raised">
+              <Boxes aria-hidden className="size-3" /> {item.category}
+            </li>
+            <li className="inline-flex items-center gap-1 rounded-full bg-overlay px-2.5 py-1 text-micro font-medium text-body shadow-raised">
+              {item.client ? <MousePointerClick aria-hidden className="size-3" /> : <Cpu aria-hidden className="size-3" />}
+              {item.client ? "İstemci" : "Sunucu"}
+            </li>
+          </ul>
         </div>
         <CodeBlock
           persist="install-tool"
@@ -130,25 +164,22 @@ export function InstallBlock({ item }: { item: Item }) {
           prompt
           className="bg-overlay shadow-raised"
         />
-        <dl className="mt-4 grid gap-2 px-1">
-          <Row label="Erişim">
-            <a href={`${REPO}/blob/main/${item.file}`} target="_blank" rel="noreferrer" className={linkPill}>
-              <FileCode2 aria-hidden className="size-3" /> Kaynak Kodu
-            </a>
-            <a href={`${RAW}/${item.file}`} target="_blank" rel="noreferrer" className={linkPill}>
-              <ExternalLink aria-hidden className="size-3" /> Ham Dosya
-            </a>
-            <a href={`/r/${item.name}.json`} target="_blank" rel="noreferrer" className={linkPill}>
-              <Package aria-hidden className="size-3" /> Kayıt JSON
-            </a>
-            <span className="inline-flex items-center gap-1">
-              <span className={pill}>
-                <Link2 aria-hidden className="mr-1 inline size-3" />
-                Belge Bağlantısı
-              </span>
-              <CopyButton value={publicDocsUrl(item)} label="Belge Bağlantısını Kopyala" />
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <AccessTile href={`${REPO}/blob/main/${item.file}`} icon={<FileCode2 />} title="Kaynak Kodu" hint="GitHub'da aç" horizon="midnight" />
+          <AccessTile href={`${RAW}/${item.file}`} icon={<Download />} title="Ham Dosya" hint={`${item.name}.tsx`} horizon="deep-sea" />
+          <AccessTile href={`/r/${item.name}.json`} icon={<Braces />} title="Kayıt JSON" hint="shadcn kaydı" horizon="fjord" />
+          <div className="flex min-w-0 items-center gap-3 rounded-xl bg-overlay p-2.5 pr-1.5 shadow-raised ring-1 ring-line-soft">
+            <IconTile horizon="lavender" size="sm">
+              <Link2 />
+            </IconTile>
+            <span className="grid min-w-0 flex-1">
+              <span className="truncate text-small font-semibold text-strong">Belge Bağlantısı</span>
+              <span className="truncate text-micro text-muted">Paylaşmak için kopyala</span>
             </span>
-          </Row>
+            <CopyButton value={publicDocsUrl(item)} label="Belge Bağlantısını Kopyala" />
+          </div>
+        </div>
+        <dl className="mt-4 grid gap-2.5 px-1 lg:grid-cols-2">
           <Row label="Dosya">
             <span className={pill}>components/ui/{item.name}.tsx</span>
           </Row>
@@ -178,9 +209,12 @@ export function InstallBlock({ item }: { item: Item }) {
         </dl>
         <a
           href="#kurulum"
-          className="mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-md px-1 text-small font-medium text-strong underline-offset-4 hover:underline"
+          className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-xl bg-overlay px-4 text-small font-medium text-strong shadow-raised ring-1 ring-line-soft transition-shadow hover:shadow-floating"
         >
-          <ArrowDown aria-hidden className="size-3.5" /> Adım Adım Kurulum, Elle Ekleme ve Örnek Kod
+          <span className="inline-flex items-center gap-2">
+            <Bot aria-hidden className="size-4 text-muted" /> Yapay Zeka, Komut ve Elle Kurulum · Örnek Kod
+          </span>
+          <ArrowDown aria-hidden className="size-4 text-muted" />
         </a>
       </div>
     </section>
@@ -319,57 +353,85 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
 // app/layout.tsx → <body><MotionProvider>{children}</MotionProvider></body>`;
 
+const ok = (t: ReactNode) => (
+  <li className="flex gap-2.5">
+    <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-success-wash text-success">
+      <Check className="size-3" strokeWidth={3} />
+    </span>
+    <span>{t}</span>
+  </li>
+);
+
 function AgentPanel({ item }: { item: Item }) {
   return (
-    <ol className="mt-5 grid">
-      <Step n={1} title="dev-starter Kuruluysa: Claude Code Komutu">
-        <p>
-          Projenin klasöründe Claude Code'u aç ve komutu yaz. Komut bileşeni bağımlılıklarıyla kopyalar, eksik paketleri söyler, projenin token'larına uyarlar ve
-          kullanacağın yere yerleştirir.
-        </p>
-        <CodeBlock code={`/snippet ${item.name}`} title="Claude Code" />
-        <p className="text-small text-muted">
-          Komutlar <Code>bash ~/dev-starter/machine/bootstrap.sh</Code> ile her projede açılır. İstersen ne istediğini de ekle: <Code>/snippet {item.name} ayarlar sayfasında</Code>.
-        </p>
-      </Step>
-      <Step n={2} title="Herhangi Bir Ajanla: Hazır Görev Metni">
-        <p>
-          Claude Code, Cursor, Copilot ya da başka bir kodlama ajanına aşağıdaki metni olduğu gibi yapıştır. Son satırdaki <Code>&lt;BURAYI DOLDUR&gt;</Code> kısmına
-          bileşeni nerede kullanacağını yaz.
-        </p>
-        <CodeBlock code={agentPrompt(item)} title="Ajan İçin Görev Metni" wrap className="[&_pre]:max-h-[26rem] [&_pre]:overflow-y-auto" />
-      </Step>
-      <Step n={3} title="Ajanın Yaptığını Kontrol Et">
-        <ul className="grid gap-1.5">
-          {[
-            `components/ui/${item.name}.tsx oluştu, var olan dosyaların üstüne yazılmadı`,
-            "Bileşende hex renk yok, token sınıfları duruyor",
-            usesMotion(item) ? "Kök layout'ta LazyMotion sağlayıcısı var" : null,
-            "typecheck ve lint temiz; açık ve koyu temada taşma yok",
-          ]
-            .filter(Boolean)
-            .map((t) => (
-              <li key={t} className="flex gap-2">
-                <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-                <span>{t}</span>
-              </li>
-            ))}
-        </ul>
-      </Step>
-    </ol>
+    <Timeline
+      split
+      steps={[
+        {
+          icon: <SquareTerminal />,
+          title: "dev-starter Kuruluysa: Tek Komut",
+          body: (
+            <>
+              <p>Projende Claude Code'u aç ve komutu yaz. Bileşen bağımlılıklarıyla gelir, eksik paketler söylenir, token'lara uyarlanır ve istediğin yere yerleşir.</p>
+              <p className="text-small text-muted">
+                Komutlar bir kez <Code>bash ~/dev-starter/machine/bootstrap.sh</Code> ile açılır.
+              </p>
+            </>
+          ),
+          aside: (
+            <>
+              <CodeBlock code={`/snippet ${item.name}`} title="Claude Code" prompt />
+              <CodeBlock code={`/snippet ${item.name} ayarlar sayfasında, kartın içinde`} title="Yerini de Söyle" prompt />
+            </>
+          ),
+        },
+        {
+          icon: <WandSparkles />,
+          title: "Herhangi Bir Ajanla: Hazır Görev Metni",
+          body: (
+            <>
+              <p>Claude Code, Cursor ya da Copilot: metni olduğu gibi yapıştır. Kurulum, token, hareket ve doğrulama adımları bu bileşene göre yazılı.</p>
+              <p className="text-small text-muted">
+                Son satırdaki <Code>&lt;BURAYI DOLDUR&gt;</Code> kısmına bileşeni nerede kullanacağını yaz.
+              </p>
+            </>
+          ),
+          aside: <CodeBlock code={agentPrompt(item)} title="Ajan İçin Görev Metni" wrap className="[&_pre]:max-h-[24rem] [&_pre]:overflow-y-auto" />,
+        },
+        {
+          icon: <ShieldCheck />,
+          title: "Ajanın İşini Kontrol Et",
+          body: (
+            <ul className="grid gap-2">
+              {ok(<><Code>components/ui/{item.name}.tsx</Code> oluştu, var olan dosyaya dokunulmadı</>)}
+              {ok("Bileşende hex renk yok, token sınıfları duruyor")}
+              {usesMotion(item) ? ok("Kök layout'ta LazyMotion sağlayıcısı var") : null}
+              {ok("typecheck ve lint temiz; açık ve koyu temada taşma yok")}
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }
 
 function CommandPanel({ item }: { item: Item }) {
   const npm = npmList(item);
-  return (
-    <ol className="mt-5 grid">
-      <Step n={1} title="Tek Komutla Kur">
-        <p>
-          <strong className="font-semibold text-strong">shadcn</strong> her Next projesinde çalışır (ilk kez kullanıyorsan önce <Code>npx shadcn@latest init</Code>).{" "}
-          <strong className="font-semibold text-strong">dev-starter</strong> aracı depo bilgisayarında klonluysa kullanılır: var olan dosyanın üstüne yazmaz, farkı gösterir,
-          eksik token'ları uyarır.
-        </p>
+  const steps = [
+    {
+      icon: <Rocket />,
+      title: "Tek Komutla Kur",
+      body: (
+        <>
+          <p>
+            <strong className="font-semibold text-strong">shadcn</strong> her Next projesinde çalışır; ilk kez kullanıyorsan önce <Code>npx shadcn@latest init</Code>.
+          </p>
+          <p>
+            <strong className="font-semibold text-strong">dev-starter</strong> aracı depo bilgisayarındaysa: üstüne yazmaz, farkı gösterir, eksik token'ı uyarır.
+          </p>
+        </>
+      ),
+      aside: (
         <CodeBlock
           persist="install-tool-cli"
           prompt
@@ -379,153 +441,185 @@ function CommandPanel({ item }: { item: Item }) {
             { label: "Önce Dene", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name} --dry-run` },
           ]}
         />
-      </Step>
-      <Step n={2} title="Komut Ne Yapar">
-        <ul className="grid gap-1.5">
-          <li className="flex gap-2">
-            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-            <span>
-              <Code>components/ui/{item.name}.tsx</Code> dosyasını yazar
-            </span>
-          </li>
-          {item.registryDependencies.length ? (
-            <li className="flex gap-2">
-              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-              <span>Bağımlı bileşenleri de getirir: {item.registryDependencies.join(", ")}</span>
-            </li>
-          ) : null}
-          {item.templateFiles.length ? (
-            <li className="flex gap-2">
-              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-              <span>Yardımcı dosyalar: {item.templateFiles.join(", ")} (projede varsa dokunmaz)</span>
-            </li>
-          ) : null}
-          <li className="flex gap-2">
-            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-            <span>{npm.length ? `Paketleri kurar: ${npm.join(", ")}` : "Ek npm paketi gerekmez"}</span>
-          </li>
+      ),
+    },
+    {
+      icon: <ListChecks />,
+      title: "Komut Ne Yapar",
+      body: (
+        <ul className="grid gap-2">
+          {ok(<><Code>components/ui/{item.name}.tsx</Code> dosyasını yazar</>)}
+          {item.registryDependencies.length ? ok(`Bağımlı bileşenleri getirir: ${item.registryDependencies.join(", ")}`) : null}
+          {item.templateFiles.length ? ok(`Yardımcılar: ${item.templateFiles.join(", ")} (varsa dokunmaz)`) : null}
+          {ok(npm.length ? `Paketleri kurar: ${npm.length} paket` : "Ek npm paketi gerekmez")}
         </ul>
-      </Step>
-      <Step n={3} title="Token'ları Bağla (Bir Kez)">
-        <p>Bileşen dev-starter token sınıflarını kullanır. dev-starter şablonuyla açılmış projede hazırdır; başka projede tema paketini kur ve globals.css'e ekle.</p>
-        <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" />
-        <CodeBlock code={THEME_CSS} title="app/globals.css" />
-      </Step>
-      {usesMotion(item) ? (
-        <Step n={4} title="Hareket Sağlayıcısı (Bir Kez)">
-          <p>Bileşen motion'ın hafif <Code>m.*</Code> öğelerini kullanır; kökte bir kez <Code>LazyMotion</Code> gerekir.</p>
-          <CodeBlock code={MOTION_PROVIDER} title="MotionProvider.tsx" />
-        </Step>
-      ) : null}
-    </ol>
-  );
+      ),
+    },
+    {
+      icon: <Palette />,
+      title: "Token'ları Bağla (Bir Kez)",
+      body: <p>dev-starter şablonuyla açılan projede hazır. Başka projede tema paketini kur ve globals.css'e ekle.</p>,
+      aside: (
+        <>
+          <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" prompt />
+          <CodeBlock code={THEME_CSS} title="app/globals.css" />
+        </>
+      ),
+    },
+  ];
+  if (usesMotion(item))
+    steps.push({
+      icon: <Zap />,
+      title: "Hareket Sağlayıcısı (Bir Kez)",
+      body: (
+        <p>
+          Bileşen motion'ın hafif <Code>m.*</Code> öğelerini kullanır; kökte bir kez <Code>LazyMotion</Code> gerekir.
+        </p>
+      ),
+      aside: <CodeBlock code={MOTION_PROVIDER} title="MotionProvider.tsx" />,
+    });
+  return <Timeline split steps={steps} />;
 }
 
 function ManualPanel({ item }: { item: Item }) {
   const npm = npmList(item);
-  let n = 1;
-  return (
-    <ol className="mt-5 grid">
-      <Step n={n++} title="Paketleri Kur">
-        {npm.length ? <CodeBlock tabs={installTabs(npm.join(" "))} persist="pm" prompt /> : <p>Ek paket gerekmez: yalnız React ve Next.</p>}
-      </Step>
-      <Step n={n++} title="Dosyaları Oluştur">
-        <p>
-          Aşağıdaki her dosyayı projende aynı yolda oluştur ve içeriği kopyala (sağ üstteki Kopyala butonu). Sıra önemli değil ama bağımlılıklar üstte. Projede zaten olan
-          yardımcıyı (ör. <Code>lib/utils.ts</Code>) yeniden yazma. <Code>@/</Code> projenin kök takma adıdır (tsconfig <Code>paths</Code>).
-        </p>
-        <ManualFiles item={item} />
-      </Step>
-      <Step n={n++} title="Token'ları Bağla">
-        <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" />
-        <CodeBlock code={THEME_CSS} title="app/globals.css" />
-      </Step>
-      {usesMotion(item) ? (
-        <Step n={n++} title="Hareket Sağlayıcısını Ekle">
-          <CodeBlock code={MOTION_PROVIDER} title="MotionProvider.tsx" />
-        </Step>
-      ) : null}
-      {item.palettes ? (
-        <Step n={n++} title="Paletleri İçe Aktar">
-          <CodeBlock code={'/* app/globals.css, @import "tailwindcss"; satırının altına */\n@import "./palettes.css";'} title="app/globals.css" />
-        </Step>
-      ) : null}
-      <Step n={n} title="Kullan">
-        <p>
-          Aşağıdaki <a href="#kullanim" className="font-medium text-strong underline underline-offset-2">Kullanım</a> bölümündeki içe aktarma satırını ve örnek kodu al.
-        </p>
-      </Step>
-    </ol>
-  );
+  const steps = [
+    {
+      icon: <Download />,
+      title: "Paketleri Kur",
+      body: <p>{npm.length ? "Paket yöneticini seç; tercih bütün sayfalarda hatırlanır." : "Ek paket gerekmez: yalnız React ve Next."}</p>,
+      aside: npm.length ? <CodeBlock tabs={installTabs(npm.join(" "))} persist="pm" prompt /> : undefined,
+    },
+    {
+      icon: <FolderTree />,
+      title: "Dosyaları Oluştur",
+      body: (
+        <>
+          <p>Her dosyayı projende aynı yolda oluştur, içeriği Kopyala butonuyla al. Bağımlılıklar üstte.</p>
+          <p className="text-small text-muted">
+            Projede zaten olan yardımcıyı (ör. <Code>lib/utils.ts</Code>) yeniden yazma. <Code>@/</Code> projenin kök takma adı (tsconfig <Code>paths</Code>).
+          </p>
+          <ManualFiles item={item} />
+        </>
+      ),
+    },
+    {
+      icon: <Palette />,
+      title: "Token'ları Bağla",
+      body: <p>Bir kez; şablonla açılan projede hazır.</p>,
+      aside: (
+        <>
+          <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" prompt />
+          <CodeBlock code={THEME_CSS} title="app/globals.css" />
+        </>
+      ),
+    },
+  ];
+  if (usesMotion(item))
+    steps.push({ icon: <Zap />, title: "Hareket Sağlayıcısını Ekle", body: <p>Kökte bir kez, bütün bileşenler için.</p>, aside: <CodeBlock code={MOTION_PROVIDER} title="MotionProvider.tsx" /> });
+  if (item.palettes)
+    steps.push({
+      icon: <Palette />,
+      title: "Paletleri İçe Aktar",
+      body: <p>Palet değiştirici için gereken dosya.</p>,
+      aside: <CodeBlock code={'/* @import "tailwindcss"; satırının altına */\n@import "./palettes.css";'} title="app/globals.css" />,
+    });
+  steps.push({
+    icon: <CodeXml />,
+    title: "Kullan",
+    body: (
+      <p>
+        Aşağıdaki <a href="#kullanim" className="font-medium text-strong underline underline-offset-2">Kullanım</a> bölümündeki içe aktarma satırını ve örnek sayfayı al.
+      </p>
+    ),
+  });
+  return <Timeline split steps={steps} />;
 }
 
 function GuideSection({ item }: { item: Item }) {
+  const fileCount = 1 + item.registryDependencies.length + item.templateFiles.length;
+  const npmCount = Object.keys(item.npm).length;
   return (
-    <section aria-labelledby="kurulum" className="my-10 rounded-2xl bg-page text-body">
-      <div className="rounded-2xl bg-surface p-3 sm:p-6">
-        <Heading id="kurulum" icon={<Terminal />}>
-          Kurulum ve Kullanım
-        </Heading>
-        <p className="mt-2 max-w-[68ch] text-base text-body">
-          Üç yol, aynı sonuç: <strong className="font-semibold text-strong">Yapay Zeka</strong> ile ajana yaptır,{" "}
-          <strong className="font-semibold text-strong">Komutla</strong> tek satırda kur ya da <strong className="font-semibold text-strong">Elle</strong> dosyaları kopyala.
-        </p>
-        <Tabs
-          aria-label="Kurulum Yolu"
-          className="mt-5"
-          items={[
-            {
-              value: "ai",
-              label: (
-                <span className="inline-flex items-center gap-1.5">
-                  <Bot aria-hidden className="size-4" /> Yapay Zeka
-                </span>
-              ),
-              panel: <AgentPanel item={item} />,
-            },
-            {
-              value: "cli",
-              label: (
-                <span className="inline-flex items-center gap-1.5">
-                  <Terminal aria-hidden className="size-4" /> Komutla
-                </span>
-              ),
-              panel: <CommandPanel item={item} />,
-            },
-            {
-              value: "manual",
-              label: (
-                <span className="inline-flex items-center gap-1.5">
-                  <Hand aria-hidden className="size-4" /> Elle
-                </span>
-              ),
-              panel: <ManualPanel item={item} />,
-            },
+    <section aria-labelledby="kurulum" className="my-12 rounded-[1.75rem] bg-page text-body">
+      <div className="rounded-[1.75rem] bg-surface p-2 sm:p-3">
+        <HorizonBand
+          id="kurulum"
+          horizon="midnight"
+          icon={<Rocket />}
+          eyebrow={`${item.category} · ${item.title}`}
+          title="Kurulum ve Kullanım"
+          lead="Üç yol, aynı sonuç: ajana yaptır, tek komutla kur ya da dosyaları kendin kopyala."
+          chips={[
+            { icon: <Layers />, label: `${fileCount} Dosya` },
+            { icon: <Package />, label: npmCount ? `${npmCount} npm Paketi` : "Ek Paket Yok" },
+            { icon: item.client ? <MousePointerClick /> : <Cpu />, label: item.client ? "İstemci Bileşeni" : "Sunucu Bileşeni" },
+            ...(usesMotion(item) ? [{ icon: <Zap />, label: "Hareketli" }] : []),
           ]}
         />
+        <div className="-mt-10 px-2 pb-4 sm:px-5 sm:pb-6">
+          <PathPicker
+            label="Kurulum Yolu"
+            items={[
+              {
+                value: "ai",
+                title: "Yapay Zeka",
+                description: "Ajan dosyaları yazar, yerine koyar.",
+                icon: <Bot />,
+                horizon: "dusk",
+                meta: "≈ 1 dk · Claude Code, Cursor",
+                badge: "Önerilen",
+                panel: <AgentPanel item={item} />,
+              },
+              {
+                value: "cli",
+                title: "Komutla",
+                description: "Tek satır, bağımlılıklar dahil.",
+                icon: <Terminal />,
+                horizon: "deep-sea",
+                meta: "≈ 30 sn · shadcn, add-ui",
+                panel: <CommandPanel item={item} />,
+              },
+              {
+                value: "manual",
+                title: "Elle",
+                description: "Her dosyayı gör, kendin kopyala.",
+                icon: <Hand />,
+                horizon: "dune",
+                meta: `≈ 3 dk · ${fileCount} dosya`,
+                panel: <ManualPanel item={item} />,
+              },
+            ]}
+          />
 
-        <div className="mt-4 border-t border-line-soft pt-6">
-          <Heading id="kullanim" icon={<FileCode2 />}>
-            Kullanım
-          </Heading>
-          <p className="mt-2 max-w-[68ch] text-base text-body">
-            İçe aktar, sayfanda kullan. Prop'ların tamamı yukarıdaki tabloda; her hikayenin altındaki <strong className="font-semibold text-strong">Show Code</strong> o
-            varyantın kodunu açar.
-          </p>
-          <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3">
-            <CodeBlock code={importLine(item)} title="İçe Aktar" />
-            <CodeBlock
-              title={`app/ornek/page.tsx`}
-              code={`${importLine(item)}
+          <div className="mt-8 rounded-2xl bg-overlay p-4 shadow-raised sm:p-6">
+            <div className="flex items-start gap-3">
+              <IconTile horizon="fjord">
+                <CodeXml />
+              </IconTile>
+              <div className="min-w-0">
+                <h2 id="kullanim" className="scroll-mt-6 text-title font-semibold tracking-[-0.01em] text-strong">
+                  Kullanım
+                </h2>
+                <p className="mt-1 max-w-[62ch] text-base text-body">
+                  İçe aktar, sayfanda kullan. Bütün prop'lar yukarıdaki tabloda; her hikayenin altındaki <strong className="font-semibold text-strong">Show Code</strong> o varyantın kodunu açar.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3">
+              <CodeBlock code={importLine(item)} title="İçe Aktar" />
+              <CodeBlock
+                title="app/ornek/page.tsx"
+                code={`${importLine(item)}
 
 export default function Page() {
   return (
     <main className="mx-auto max-w-3xl p-6">
-      <${mainExport(item)} /* prop'lar: aşağıdaki örnek koda bak */ />
+      <${mainExport(item)} /* prop'lar: aşağıdaki örnek kod */ />
     </main>
   );
 }`}
-            />
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -577,7 +671,7 @@ export function DocsPageWithInstall() {
       <GuideForMeta />
       {/* Ana hikaye yukarıda (Primary) zaten var; "Stories" listesinde ikinci kez basılmasın.
           Tek hikayeli sayfada liste hiç çıkmaz (26 Kasım 2026: Vitrin'de "Genel Bakış" iki kez). */}
-      <Stories includePrimary={false} />
+      <Stories title="Diğer Örnekler" includePrimary={false} />
     </>
   );
 }

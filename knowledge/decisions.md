@@ -2042,3 +2042,24 @@ içindekiler (`docs.toc`).
 "çok detaylı ve kolay" anlatılmasını, agentic ve elle ekleme yollarının
 ayrı ayrı yazılmasını istedi. Veri elle yazılmaz: hepsi `registry.json`dan.
 
+**Karar 3 — Degrade paletleri (`bg-gradient-*`, aynı gün).** Kullanıcı
+yirmilik bir degrade palet serisinin on dört kartını görsel olarak gönderdi
+("gradient color palettes olarak kullanabilelim, skill dosyalarımız da
+kullanabilsin"). On dördü gönderilen duraklarla, eksik altı numara (03 Golden
+Hour, 05 Forest Mist, 06 Lavender Fields, 07 Arctic Ice, 10 Desert Dune, 12
+Neon Lime) aynı dilde tasarlanarak eklendi. Adlar özgün kartlardaki gibi
+İngilizce, ruh hali etiketleri Türkçe. Metin rengi kartlardaki gibi göze göre
+değil ölçümle seçildi: başlık orta durakta ≥ 3:1 (büyük metin), künye uçta
+≥ 4.5:1; Mango Tango'da beyaz başlık 2,3:1 kaldığı için koyu.
+Ufuk degradeleriyle ilişki: ufuk sekiz sakin gökyüzü zemini, degrade paletleri
+ruh haline göre yirmi zemin; ikisi de kimlik degradesi değil. Ajanlar seçimi
+`knowledge/gradient-palettes.md`den yapar.
+
+**Karar 4 — Kurulum anlatısının görsel dili (aynı gün).** Kullanıcı ilk sürümü
+"çok sade, sağ sol dengeli olacak diye saçma durmuş" buldu: üç eşit kartta kod
+alta yaslanıyor, ortada boşluk kalıyordu. Yeni dil: yol kartları (ufuk degradeli
+ikon karosu, süre, rozet), zaman çizelgesi (metin solda, kod sağda; kart yok,
+yükseklik içerikten), ufuk bantlı bölüm başı. Parçalar
+`storybook/stories/_lib/install-ui.tsx`te; bileşen belgesi ve Başlangıç aynı
+parçaları kullanır.
+

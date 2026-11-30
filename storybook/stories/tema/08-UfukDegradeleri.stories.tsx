@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Flower2, MoonStar, Mountain, Sunrise, Sunset, Tent, Wind, Zap, Type, Contrast, Palette } from "lucide-react";
+import { IconTile } from "../_lib/install-ui";
+import type { ReactNode } from "react";
 import { expect, within } from "storybook/test";
 import { CodeBlock } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -18,14 +20,38 @@ const ENTRIES = Object.entries(horizons) as [Key, (typeof horizons)[Key]][];
 const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 const INK = { light: "text-horizon-light", dark: "text-horizon-dark" } as const;
 
+const ICONS: Record<Key, ReactNode> = {
+  sunrise: <Sunrise />,
+  midnight: <MoonStar />,
+  faraday: <Zap />,
+  dusk: <Sunset />,
+  fjord: <Mountain />,
+  lavender: <Flower2 />,
+  dune: <Tent />,
+  deepSea: <Wind />,
+};
+const stopsOf = (value: string) => [...value.matchAll(/#[0-9a-f]{6}/gi)].map((m) => m[0]);
+
 function Swatch({ id, h }: { id: Key; h: (typeof horizons)[Key] }) {
   const ink = INK[h.ink];
+  const stops = stopsOf(h.value);
   return (
-    <li className="flex min-w-0 flex-col gap-3">
-      <div className={`${h.css} ${ink} flex h-72 flex-col rounded-2xl p-4 shadow-raised sm:h-96 sm:p-5`}>
-        <h3 className={`${ink} text-title font-medium tracking-[-0.015em]`}>{h.title}</h3>
+    <li className="group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-surface p-2 transition-[translate] duration-300 hover:-translate-y-1">
+      <div className={`${h.css} ${ink} relative flex h-72 flex-col justify-between rounded-[1.375rem] p-4 shadow-raised sm:h-96 sm:p-5`}>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className={`${ink} text-title font-medium tracking-[-0.015em]`}>{h.title}</h3>
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-xl bg-horizon-light/15 ring-1 ring-horizon-light/25 backdrop-blur-sm [&_svg]:size-4">
+            {ICONS[id]}
+          </span>
+        </div>
+        <div className="flex gap-1" aria-hidden>
+          {stops.map((c, i) => (
+            <span key={i} className="h-1.5 flex-1 rounded-full ring-1 ring-horizon-dark/10" style={{ background: c }} />
+          ))}
+        </div>
       </div>
-      <div className="grid gap-1.5 px-1">
+      <div className="grid gap-1.5 px-2 pt-3 pb-1">
+        <Note className="text-body">{h.use}</Note>
         <div className="flex items-center justify-between gap-2">
           <Token className="truncate">{h.css}</Token>
           <CopyButton value={h.css} label={`${h.title} Sınıfını Kopyala`} />
@@ -34,7 +60,6 @@ function Swatch({ id, h }: { id: Key; h: (typeof horizons)[Key] }) {
           <Token className="truncate">{ink}</Token>
           <CopyButton value={`${h.css} ${ink}`} label={`${h.title} Sınıf ve Metin Rengini Kopyala`} />
         </div>
-        <Note>{h.use}</Note>
         <Note className="font-mono text-micro">var(--horizon-{kebab(id)})</Note>
       </div>
     </li>
@@ -59,7 +84,7 @@ const CSS = `/* Kendi sınıfınla: değişken her yerde hazır */
 }
 
 /* OG görseli ya da canvas: JS aynası */
-import { horizons } from "@ahmetakyapi/theme/tokens";
+import { horizons } from "@ahmetakyapi/theme";
 const bg = horizons.deepSea.value;`;
 
 const SETUP = `/* dev-starter şablonuyla açılan projede: hazır (app/globals.css).
@@ -81,10 +106,18 @@ function UfukSayfasi() {
         eyebrow="Tema · Ufuk Degradeleri"
         title="Gökyüzü Tonunda Sekiz Zemin"
         lead="Kahraman, kapak, vitrin kartı ve OG görseli için geniş, sakin degradeler. Palet ve temadan bağımsız: iki temada aynı görünürler. Birincil eylem ve marka karosu yine paletten gelir."
-      />
+      >
+        <div className="mt-8 flex h-40 gap-1.5 sm:h-52" aria-hidden>
+          {ENTRIES.map(([id, h]) => (
+            <span key={id} className={`${h.css} ${INK[h.ink]} flex flex-1 items-start justify-center rounded-2xl pt-3 shadow-raised transition-[flex-grow] duration-500 ease-[var(--ease-brand)] hover:flex-[2.5] [&_svg]:size-4`}>
+              {ICONS[id]}
+            </span>
+          ))}
+        </div>
+      </PageHero>
 
       <Section id="ufuklar" title="Ufuklar" description="Sınıfı ya da sınıf + metin rengini kopyala. Başlık üst şeritte; metin rengi her zeminin altında yazılı.">
-        <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {ENTRIES.map(([id, h]) => (
             <Swatch key={id} id={id} h={h} />
           ))}
@@ -122,10 +155,13 @@ function UfukSayfasi() {
             ["Metin Üst Şeritte", "Başlık ve metin degradenin ilk %12'sinde AA (tests/contract.test.ts ölçer). Açık uçta metin yok."],
             ["Metin Rengi Token", "text-horizon-light ya da text-horizon-dark; text-strong değil, çünkü zemin temayla dönmez."],
             ["Kimlik Paletten", "Birincil eylem bg-cta, marka karosu bg-brand. Ufuk zemini birincil butonun yerini almaz."],
-          ].map(([t, d]) => (
-            <li key={t} className="rounded-2xl bg-surface p-5">
-              <h3 className="text-base font-semibold text-strong">{t}</h3>
-              <p className="mt-1.5 text-base text-body">{d}</p>
+          ].map(([t, d], i) => (
+            <li key={t} className="flex gap-3 rounded-2xl bg-surface p-5">
+              <IconTile horizon={(["sunrise", "faraday", "midnight"] as const)[i]}>{[<Type key="t" />, <Contrast key="c" />, <Palette key="p" />][i]}</IconTile>
+              <div className="min-w-0">
+                <h3 className="text-base font-semibold text-strong">{t}</h3>
+                <p className="mt-1.5 text-base text-body">{d}</p>
+              </div>
             </li>
           ))}
         </ul>

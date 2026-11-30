@@ -115,6 +115,10 @@ AskUserQuestion ile seçtir (son beş projenin yönü aday olmaz). Ardından:
    - bileşenler `add-ui.mjs` ile yönün listesinden (`design-directions.md` → Kabuk/Kart/Popup).
 4. Yönün **Yasak** satırı projenin `docs/DESIGN.md` → Do's and Don'ts bölümüne kopyalanır.
 5. Başlıklarda ve hero metinlerinde virgül yok (`slop-scan.sh` denetler).
+6. Kahraman ya da kapak degrade zemin istiyorsa yönün ruh haline göre
+   `~/dev-starter/knowledge/gradient-palettes.md` tablosundan bir `bg-gradient-*`
+   (ya da sakin gökyüzü için `bg-horizon-*`) seç, `docs/DESIGN.md` frontmatter'ına
+   `gradient: <ad>` yaz. Metin rengi paletin `ink` alanından.
 
 Varsayılan yok: palet ve hero "çünkü hep böyle" diye seçilmez.
 
