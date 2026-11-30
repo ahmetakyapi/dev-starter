@@ -253,5 +253,9 @@ export const Overview: Story = {
     await userEvent.click(within(canvas.getByRole("group", { name: "Ruh Hali" })).getByRole("button", { name: /Neon/ }));
     await expect(canvas.queryByRole("heading", { name: "Mango Tango" })).not.toBeInTheDocument();
     await expect(canvas.getByRole("heading", { name: "Electric Dream" })).toBeInTheDocument();
+    // Sayfa ziyaretçiye süzülmüş açılmasın: play canlı sitede de koşar (30 Kasım 2026, canlı ölçüm).
+    const moods = within(canvas.getByRole("group", { name: "Ruh Hali" }));
+    await userEvent.click(moods.getByRole("button", { name: /Tümü/ }));
+    await expect(canvas.getByRole("heading", { name: "Mango Tango" })).toBeInTheDocument();
   },
 };
