@@ -515,6 +515,58 @@
   background-image: var(--cta-gradient);
 }
 
+/* --------------------------------------------------------------------------
+   Ufuk degradeleri: gökyüzü tonunda geniş zemin (kahraman, kapak, vitrin
+   kartı, OG görseli, boş durum). Palet ve temadan BAĞIMSIZ: sekiz sabit
+   atmosfer, iki temada aynı. Kimlik degradesi değildir; birincil eylem,
+   marka karosu ve display başlık yine paletten (`bg-cta`, `bg-brand`,
+   `.display-ink`). Kural: metin yalnız ÜST bölgede durur, rengi
+   `text-horizon-light` ya da `text-horizon-dark` (hangisi: Tema → Ufuk
+   Degradeleri; oranlar tests/contract.test.ts'te ölçülür). Değerlerin JS
+   aynası `@ahmetakyapi/theme` → `horizons`.
+   -------------------------------------------------------------------------- */
+:root {
+  --horizon-sunrise: linear-gradient(180deg, #4a52a3 0%, #6a68a8 14%, #8f86a6 26%, #b4a5a2 38%, #d0b49d 47%, #e7cba1 56%, #eed7b3 66%, #f2e4cb 78%, #f6eee2 88%, #f9f8f6 100%);
+  --horizon-midnight: linear-gradient(180deg, #121721 0%, #161b26 28%, #1c2336 40%, #2a3158 52%, #3c4385 64%, #4f56a3 72%, #6e74b9 80%, #a1a5d6 89%, #d2d4ec 95%, #eceef8 100%);
+  --horizon-faraday: linear-gradient(165deg, #b2b2b2 0%, #b8b7b2 25%, #bfb8a9 45%, #c6b99f 62%, #cdbd98 80%, #ddcdaf 100%);
+  --horizon-dusk: linear-gradient(180deg, #2b2645 0%, #4c3d63 25%, #82597a 48%, #c27d78 70%, #e7ad8c 88%, #f3d3b5 100%);
+  --horizon-fjord: linear-gradient(180deg, #0e2427 0%, #1d4446 28%, #3f6f6c 52%, #86a8a0 76%, #d3e2dc 92%, #eef4f1 100%);
+  --horizon-lavender: linear-gradient(180deg, #5d5b9e 0%, #8a83b8 30%, #b8a9cc 58%, #dccbdc 80%, #f3ebef 100%);
+  --horizon-dune: linear-gradient(180deg, #6e5440 0%, #9c7856 30%, #c9a47e 58%, #e5ccaa 80%, #f6ecdd 100%);
+  --horizon-deep-sea: linear-gradient(180deg, #0a1430 0%, #13285a 30%, #2b5c96 56%, #6f9fcc 78%, #c5ddef 94%, #eaf3fa 100%);
+}
+
+/* Ufuk zemininin üstündeki metin: iki temada aynı (zemin temayı bilmez). */
+@theme {
+  --color-horizon-light: #ffffff;
+  --color-horizon-dark: #15171f;
+}
+
+@utility bg-horizon-sunrise {
+  background-image: var(--horizon-sunrise);
+}
+@utility bg-horizon-midnight {
+  background-image: var(--horizon-midnight);
+}
+@utility bg-horizon-faraday {
+  background-image: var(--horizon-faraday);
+}
+@utility bg-horizon-dusk {
+  background-image: var(--horizon-dusk);
+}
+@utility bg-horizon-fjord {
+  background-image: var(--horizon-fjord);
+}
+@utility bg-horizon-lavender {
+  background-image: var(--horizon-lavender);
+}
+@utility bg-horizon-dune {
+  background-image: var(--horizon-dune);
+}
+@utility bg-horizon-deep-sea {
+  background-image: var(--horizon-deep-sea);
+}
+
 /* Degrade başlık. Yalnızca KISA display metinde (sayfa başlığı, kahraman):
    küçük puntoda degradenin açık ucu kontrastı düşürür, orada `-tight`.
    Desteklemeyen tarayıcıda düz `--text-strong` kalır. */

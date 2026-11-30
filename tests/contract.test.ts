@@ -18,7 +18,7 @@ import {
 } from '../packages/@ahmet/ui/src/variants'
 import * as variantModule from '../packages/@ahmet/ui/src/variants'
 import { cn } from '../packages/@ahmet/ui/src/utils'
-import { animation, gradients, colors, motion, roles, palettes, chart } from '../packages/@ahmet/theme/tokens'
+import { animation, gradients, colors, motion, roles, palettes, chart, horizons, horizonInk } from '../packages/@ahmet/theme/tokens'
 
 const THEME_CSS = readFileSync(new URL('../packages/@ahmet/theme/theme.css', import.meta.url), 'utf8')
 const INDEX_CSS = readFileSync(new URL('../packages/@ahmet/theme/index.css', import.meta.url), 'utf8')
@@ -442,4 +442,45 @@ describe('WCAG kontrastı — her palet × tema', () => {
       expect(contrast(parseColor(r.textMuted).rgb, parseColor(r.pageBg).rgb)).toBeGreaterThanOrEqual(AA)
     })
   }
+})
+
+describe('ufuk degradeleri (bg-horizon-*)', () => {
+  // Palet ve temadan bağımsız sekiz zemin. Değer üç CSS dosyasında ve
+  // tokens.ts'te aynı olmalı; başlık üst şeritte durur, orada AA.
+  const TEMPLATE_CSS = readFileSync(new URL('../templates/landing/app/globals.css', import.meta.url), 'utf8')
+  const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)
+
+  /** Degradenin `at` yüzdesindeki rengi (duraklar arası doğrusal). */
+  function colorAt(value: string, at: number): RGB {
+    const stops = [...value.matchAll(/(#[0-9a-f]{6}) (\d+(?:\.\d+)?)%/gi)].map((m) => ({ rgb: parseColor(m[1]).rgb, pos: Number(m[2]) }))
+    const next = stops.findIndex((s) => s.pos >= at)
+    if (next <= 0) return stops[Math.max(next, 0)].rgb
+    const a = stops[next - 1]
+    const b = stops[next]
+    const t = (at - a.pos) / (b.pos - a.pos)
+    return a.rgb.map((c, i) => c + (b.rgb[i] - c) * t) as RGB
+  }
+
+  for (const [key, h] of Object.entries(horizons)) {
+    const name = kebab(key)
+    it(`${name}: tokens.ts = theme.css = şablon globals.css`, () => {
+      const line = `--horizon-${name}: ${h.value};`
+      expect(THEME_CSS).toContain(line)
+      expect(TEMPLATE_CSS).toContain(line)
+      expect(THEME_CSS).toMatch(new RegExp(`@utility ${h.css} \\{\\s*background-image: var\\(--horizon-${name}\\)`))
+    })
+    it(`${name}: text-horizon-${h.ink} üst şeritte (0–12 %) ≥ ${AA}`, () => {
+      const ink = parseColor(horizonInk[h.ink]).rgb
+      for (const at of [0, 6, 12]) {
+        expect(contrast(ink, colorAt(h.value, at)), `${at}%`).toBeGreaterThanOrEqual(AA)
+      }
+    })
+  }
+
+  it('metin renkleri CSS ile aynı', () => {
+    for (const css of [THEME_CSS, TEMPLATE_CSS]) {
+      expect(css).toContain(`--color-horizon-light: ${horizonInk.light};`)
+      expect(css).toContain(`--color-horizon-dark: ${horizonInk.dark};`)
+    }
+  })
 })

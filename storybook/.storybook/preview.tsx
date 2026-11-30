@@ -41,7 +41,14 @@ const preview: Preview = {
     // Her bileşen belgesinin başında "Projeye Al" (registry.json'dan). Kendi
     // docs.page'ini veren hikaye bunu ezer; kayıtta olmayan sayfada blok yok.
     // Belge kabı temayı izler; `lang: "tr"` Türkçe tireleme ve İ/ı dönüşümü için.
-    docs: { page: DocsPageWithInstall, container: ThemedDocsContainer, lang: "tr" },
+    docs: {
+      page: DocsPageWithInstall,
+      container: ThemedDocsContainer,
+      lang: "tr",
+      // Uzun bileşen belgesinde sağda "Bu Sayfada" (geniş ekranda): Projeye Al,
+      // Kurulum ve Kullanım, hikayeler. Hikayenin içindeki başlıklar sayılmaz.
+      toc: { title: "Bu Sayfada", headingSelector: "h2, h3", ignoreSelector: ".docs-story h2, .docs-story h3, .sbdocs-preview h2, .sbdocs-preview h3" },
+    },
     options: {
       // Üç bölüm (manager-head.html'deki etiketlerle aynı):
       //   Başla      · Tanıtım, Başlangıç, Her Şey Bir Arada, Vitrin
@@ -58,7 +65,7 @@ const preview: Preview = {
           "Vitrin",
           ["Genel Bakış", "Temel Kütüphane", "Form Girişleri", "Katman ve Geri Bildirim", "Grafikler", "Bloklar"],
           "Tema",
-          ["Renkler", "Paletler", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket", "Sakin Akış Ritmi"],
+          ["Renkler", "Paletler", "Ufuk Degradeleri", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket", "Sakin Akış Ritmi"],
           "Bileşenler",
           // Temelden karmaşığa: önce yapı taşları, sonra katmanlar, en sonda tanıtım ve yapay zeka.
           ["Temel", "Buton ve İkon", "Form Girişleri", "Seçim", "Gezinme", "Katmanlar", "Geri Bildirim", "Yükleme", "Veri", "Verimlilik", "Hareket ve Doku", "Tanıtım", "Yapay Zeka"],

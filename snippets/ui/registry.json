@@ -16,6 +16,13 @@
       "file": "snippets/ui/accordion.tsx",
       "client": true,
       "storyId": "accordion",
+      "exports": {
+        "values": [
+          "Accordion",
+          "AccordionItem"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -35,6 +42,14 @@
       "file": "snippets/ui/active-filters.tsx",
       "client": false,
       "storyId": "active-filters",
+      "exports": {
+        "values": [
+          "ActiveFilters"
+        ],
+        "types": [
+          "ActiveFilter"
+        ]
+      },
       "registryDependencies": [
         "chip"
       ],
@@ -56,6 +71,14 @@
       "file": "snippets/ui/activity-rings.tsx",
       "client": true,
       "storyId": "activity-rings",
+      "exports": {
+        "values": [
+          "ActivityRings"
+        ],
+        "types": [
+          "ActivityRing"
+        ]
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -77,6 +100,14 @@
       "file": "snippets/ui/agent-plan.tsx",
       "client": false,
       "storyId": "agent-plan",
+      "exports": {
+        "values": [
+          "AgentPlan"
+        ],
+        "types": [
+          "PlanStep"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -96,6 +127,14 @@
       "file": "snippets/ui/animated-icon.tsx",
       "client": false,
       "storyId": "animated-icon",
+      "exports": {
+        "values": [
+          "AnimatedIcon"
+        ],
+        "types": [
+          "IconMotion"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -114,6 +153,13 @@
       "file": "snippets/ui/announcement.tsx",
       "client": true,
       "storyId": "announcement",
+      "exports": {
+        "values": [
+          "Announcement",
+          "DismissibleAnnouncement"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "close-button"
       ],
@@ -135,6 +181,16 @@
       "file": "snippets/ui/app-shell.tsx",
       "client": true,
       "storyId": "app-shell",
+      "exports": {
+        "values": [
+          "SHELL_SIDEBAR_COOKIE",
+          "AppShell"
+        ],
+        "types": [
+          "ShellNavItem",
+          "ShellNavGroup"
+        ]
+      },
       "registryDependencies": [
         "avatar",
         "command-palette",
@@ -160,6 +216,13 @@
       "file": "snippets/ui/app-window.tsx",
       "client": false,
       "storyId": "app-window",
+      "exports": {
+        "values": [
+          "AppWindow",
+          "WindowStrip"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -178,6 +241,17 @@
       "file": "snippets/ui/approval-card.tsx",
       "client": true,
       "storyId": "approval-card",
+      "exports": {
+        "values": [
+          "ApprovalCard",
+          "ApprovalStrip"
+        ],
+        "types": [
+          "ApprovalDecision",
+          "ApprovalState",
+          "ApprovalPerson"
+        ]
+      },
       "registryDependencies": [
         "spinner"
       ],
@@ -199,6 +273,14 @@
       "file": "snippets/ui/arc-carousel.tsx",
       "client": true,
       "storyId": "arc-carousel",
+      "exports": {
+        "values": [
+          "ArcCarousel"
+        ],
+        "types": [
+          "ArcItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -219,6 +301,17 @@
       "file": "snippets/ui/area-chart.tsx",
       "client": true,
       "storyId": "area-chart",
+      "exports": {
+        "values": [
+          "monotonePath",
+          "areaPath",
+          "niceTicks",
+          "AreaChart"
+        ],
+        "types": [
+          "ChartBand"
+        ]
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -240,6 +333,16 @@
       "file": "snippets/ui/art-mat.tsx",
       "client": true,
       "storyId": "art-mat",
+      "exports": {
+        "values": [
+          "ArtMat"
+        ],
+        "types": [
+          "ArtMatVariant",
+          "ArtMatTone",
+          "ArtMatProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -259,6 +362,14 @@
       "file": "snippets/ui/assignee-picker.tsx",
       "client": true,
       "storyId": "assignee-picker",
+      "exports": {
+        "values": [
+          "AssigneePicker"
+        ],
+        "types": [
+          "Person"
+        ]
+      },
       "registryDependencies": [
         "avatar",
         "popover"
@@ -282,6 +393,14 @@
       "file": "snippets/ui/attention-list.tsx",
       "client": false,
       "storyId": "attention-list",
+      "exports": {
+        "values": [
+          "AttentionList"
+        ],
+        "types": [
+          "AttentionItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -301,6 +420,14 @@
       "file": "snippets/ui/audit-log.tsx",
       "client": false,
       "storyId": "audit-log",
+      "exports": {
+        "values": [
+          "AuditLog"
+        ],
+        "types": [
+          "AuditEntry"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -320,6 +447,15 @@
       "file": "snippets/ui/auth-card.tsx",
       "client": true,
       "storyId": "auth-card",
+      "exports": {
+        "values": [
+          "AuthCard"
+        ],
+        "types": [
+          "AuthState",
+          "AuthProvider"
+        ]
+      },
       "registryDependencies": [
         "spinner"
       ],
@@ -341,6 +477,13 @@
       "file": "snippets/ui/avatar.tsx",
       "client": true,
       "storyId": "avatar",
+      "exports": {
+        "values": [
+          "Avatar",
+          "AvatarGroup"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -360,6 +503,12 @@
       "file": "snippets/ui/badge.tsx",
       "client": false,
       "storyId": "badge",
+      "exports": {
+        "values": [
+          "Badge"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -378,6 +527,12 @@
       "file": "snippets/ui/banner-alert.tsx",
       "client": false,
       "storyId": "banner-alert",
+      "exports": {
+        "values": [
+          "BannerAlert"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "close-button"
       ],
@@ -399,6 +554,12 @@
       "file": "snippets/ui/bar-list.tsx",
       "client": true,
       "storyId": "bar-list",
+      "exports": {
+        "values": [
+          "BarList"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -421,6 +582,12 @@
       "file": "snippets/ui/blur-in.tsx",
       "client": false,
       "storyId": "blur-in",
+      "exports": {
+        "values": [
+          "BlurIn"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -439,6 +606,12 @@
       "file": "snippets/ui/book-cover.tsx",
       "client": false,
       "storyId": "book-cover",
+      "exports": {
+        "values": [
+          "BookCover"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -457,6 +630,12 @@
       "file": "snippets/ui/border-beam.tsx",
       "client": false,
       "storyId": "border-beam",
+      "exports": {
+        "values": [
+          "BorderBeam"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -475,6 +654,14 @@
       "file": "snippets/ui/breadcrumb.tsx",
       "client": false,
       "storyId": "breadcrumb",
+      "exports": {
+        "values": [
+          "Breadcrumb"
+        ],
+        "types": [
+          "Crumb"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -494,6 +681,12 @@
       "file": "snippets/ui/button-group.tsx",
       "client": false,
       "storyId": "button-group",
+      "exports": {
+        "values": [
+          "ButtonGroup"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -512,6 +705,16 @@
       "file": "snippets/ui/card-fan.tsx",
       "client": true,
       "storyId": "card-fan",
+      "exports": {
+        "values": [
+          "CardFan"
+        ],
+        "types": [
+          "CardFanTone",
+          "CardFanItem",
+          "CardFanProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -530,6 +733,12 @@
       "file": "snippets/ui/carousel.tsx",
       "client": true,
       "storyId": "carousel",
+      "exports": {
+        "values": [
+          "Carousel"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -550,6 +759,15 @@
       "file": "snippets/ui/category-card.tsx",
       "client": false,
       "storyId": "category-card",
+      "exports": {
+        "values": [
+          "CategoryCard",
+          "CategoryGrid"
+        ],
+        "types": [
+          "CategoryTone"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -569,6 +787,16 @@
       "file": "snippets/ui/channel-matrix.tsx",
       "client": true,
       "storyId": "channel-matrix",
+      "exports": {
+        "values": [
+          "ChannelMatrix"
+        ],
+        "types": [
+          "MatrixChannel",
+          "MatrixRow",
+          "MatrixValue"
+        ]
+      },
       "registryDependencies": [
         "checkbox"
       ],
@@ -589,6 +817,16 @@
       "file": "snippets/ui/chart-card.tsx",
       "client": false,
       "storyId": "chart-card",
+      "exports": {
+        "values": [
+          "SERIES_BG",
+          "ChartCard",
+          "ChartLegend"
+        ],
+        "types": [
+          "Series"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -607,6 +845,12 @@
       "file": "snippets/ui/chat-composer.tsx",
       "client": true,
       "storyId": "chat-composer",
+      "exports": {
+        "values": [
+          "ChatComposer"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "dropdown-menu"
       ],
@@ -631,6 +875,14 @@
       "file": "snippets/ui/chat-thread.tsx",
       "client": true,
       "storyId": "chat-thread",
+      "exports": {
+        "values": [
+          "ChatThread"
+        ],
+        "types": [
+          "ChatMessage"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -651,6 +903,12 @@
       "file": "snippets/ui/checkbox.tsx",
       "client": false,
       "storyId": "checkbox",
+      "exports": {
+        "values": [
+          "Checkbox"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -669,6 +927,14 @@
       "file": "snippets/ui/chip.tsx",
       "client": false,
       "storyId": "chip",
+      "exports": {
+        "values": [
+          "FilterChip",
+          "RemovableChip",
+          "ChipGroup"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -688,6 +954,14 @@
       "file": "snippets/ui/choice-chips.tsx",
       "client": true,
       "storyId": "choice-chips",
+      "exports": {
+        "values": [
+          "ChoiceChips"
+        ],
+        "types": [
+          "Choice"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -707,6 +981,12 @@
       "file": "snippets/ui/close-button.tsx",
       "client": false,
       "storyId": "close-button",
+      "exports": {
+        "values": [
+          "CloseButton"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -726,6 +1006,15 @@
       "file": "snippets/ui/code-block.tsx",
       "client": true,
       "storyId": "code-block",
+      "exports": {
+        "values": [
+          "installTabs",
+          "CodeBlock"
+        ],
+        "types": [
+          "CodeTab"
+        ]
+      },
       "registryDependencies": [
         "copy-button"
       ],
@@ -747,6 +1036,12 @@
       "file": "snippets/ui/color-picker.tsx",
       "client": true,
       "storyId": "color-picker",
+      "exports": {
+        "values": [
+          "ColorPicker"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -765,6 +1060,13 @@
       "file": "snippets/ui/combo-chart.tsx",
       "client": true,
       "storyId": "combo-chart",
+      "exports": {
+        "values": [
+          "alignedTicks",
+          "ComboChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card",
         "area-chart"
@@ -787,6 +1089,14 @@
       "file": "snippets/ui/combobox.tsx",
       "client": true,
       "storyId": "combobox",
+      "exports": {
+        "values": [
+          "Combobox"
+        ],
+        "types": [
+          "ComboboxItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -807,6 +1117,15 @@
       "file": "snippets/ui/command-palette.tsx",
       "client": true,
       "storyId": "command-palette",
+      "exports": {
+        "values": [
+          "openCommandPalette",
+          "CommandPalette"
+        ],
+        "types": [
+          "Command"
+        ]
+      },
       "registryDependencies": [
         "kbd"
       ],
@@ -828,6 +1147,12 @@
       "file": "snippets/ui/compare-slider.tsx",
       "client": true,
       "storyId": "compare-slider",
+      "exports": {
+        "values": [
+          "CompareSlider"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -847,6 +1172,12 @@
       "file": "snippets/ui/connection-hero.tsx",
       "client": true,
       "storyId": "connection-hero",
+      "exports": {
+        "values": [
+          "ConnectionHero"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "mesh-gradient"
       ],
@@ -867,6 +1198,15 @@
       "file": "snippets/ui/contact-list.tsx",
       "client": true,
       "storyId": "contact-list",
+      "exports": {
+        "values": [
+          "ContactList"
+        ],
+        "types": [
+          "ContactKind",
+          "ContactItem"
+        ]
+      },
       "registryDependencies": [
         "copy-button"
       ],
@@ -888,6 +1228,21 @@
       "file": "snippets/ui/context-menu.tsx",
       "client": true,
       "storyId": "context-menu",
+      "exports": {
+        "values": [
+          "ContextMenu",
+          "ContextMenuTrigger",
+          "ContextMenuGroup",
+          "ContextMenuRadioGroup",
+          "ContextMenuContent",
+          "ContextMenuItem",
+          "ContextMenuCheckboxItem",
+          "ContextMenuSub",
+          "ContextMenuLabel",
+          "ContextMenuSeparator"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "kbd"
       ],
@@ -910,6 +1265,12 @@
       "file": "snippets/ui/copy-button.tsx",
       "client": true,
       "storyId": "copy-button",
+      "exports": {
+        "values": [
+          "CopyButton"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -929,6 +1290,12 @@
       "file": "snippets/ui/corner-label.tsx",
       "client": false,
       "storyId": "corner-label",
+      "exports": {
+        "values": [
+          "CornerLabel"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -947,6 +1314,12 @@
       "file": "snippets/ui/corner-mascot.tsx",
       "client": true,
       "storyId": "corner-mascot",
+      "exports": {
+        "values": [
+          "CornerMascot"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -967,6 +1340,19 @@
       "file": "snippets/ui/data-table.tsx",
       "client": false,
       "storyId": "data-table",
+      "exports": {
+        "values": [
+          "DataTable",
+          "ScaleBar",
+          "parseSort",
+          "sortRows"
+        ],
+        "types": [
+          "SortDir",
+          "SortState",
+          "Column"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -986,6 +1372,15 @@
       "file": "snippets/ui/date-calendar.tsx",
       "client": true,
       "storyId": "date-calendar",
+      "exports": {
+        "values": [
+          "DateCalendar"
+        ],
+        "types": [
+          "DateRange",
+          "DateCalendarProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1007,6 +1402,12 @@
       "file": "snippets/ui/date-picker.tsx",
       "client": true,
       "storyId": "date-picker",
+      "exports": {
+        "values": [
+          "DatePicker"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "date-calendar",
         "popover"
@@ -1032,6 +1433,16 @@
       "file": "snippets/ui/date-range-presets.tsx",
       "client": true,
       "storyId": "date-range-presets",
+      "exports": {
+        "values": [
+          "rangeOf",
+          "DateRangePresets"
+        ],
+        "types": [
+          "RangePreset",
+          "DateRangeValue"
+        ]
+      },
       "registryDependencies": [
         "date-calendar",
         "popover"
@@ -1057,6 +1468,12 @@
       "file": "snippets/ui/demo-frame.tsx",
       "client": false,
       "storyId": "demo-frame",
+      "exports": {
+        "values": [
+          "DemoFrame"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1075,6 +1492,13 @@
       "file": "snippets/ui/detail-panel.tsx",
       "client": false,
       "storyId": "detail-panel",
+      "exports": {
+        "values": [
+          "DetailPanel",
+          "DetailSection"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1093,6 +1517,16 @@
       "file": "snippets/ui/device-frame.tsx",
       "client": false,
       "storyId": "device-frame",
+      "exports": {
+        "values": [
+          "DeviceFrame",
+          "DeviceRow"
+        ],
+        "types": [
+          "DeviceFrameProps",
+          "DeviceRowProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1112,6 +1546,12 @@
       "file": "snippets/ui/dial.tsx",
       "client": true,
       "storyId": "dial",
+      "exports": {
+        "values": [
+          "Dial"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "digit-roll"
       ],
@@ -1134,6 +1574,12 @@
       "file": "snippets/ui/dialog.tsx",
       "client": true,
       "storyId": "dialog",
+      "exports": {
+        "values": [
+          "Dialog"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1153,6 +1599,12 @@
       "file": "snippets/ui/digit-roll.tsx",
       "client": true,
       "storyId": "digit-roll",
+      "exports": {
+        "values": [
+          "DigitRoll"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1173,6 +1625,13 @@
       "file": "snippets/ui/dissolve.tsx",
       "client": true,
       "storyId": "dissolve",
+      "exports": {
+        "values": [
+          "dissolveOut",
+          "useDissolve"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [],
       "npm": {},
@@ -1186,6 +1645,12 @@
       "file": "snippets/ui/divider.tsx",
       "client": false,
       "storyId": "divider",
+      "exports": {
+        "values": [
+          "Divider"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1204,6 +1669,16 @@
       "file": "snippets/ui/doc-extract.tsx",
       "client": true,
       "storyId": "doc-extract",
+      "exports": {
+        "values": [
+          "DocExtract"
+        ],
+        "types": [
+          "DocField",
+          "DocExtractStatus",
+          "DocExtractProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1223,6 +1698,14 @@
       "file": "snippets/ui/dock.tsx",
       "client": false,
       "storyId": "dock",
+      "exports": {
+        "values": [
+          "Dock"
+        ],
+        "types": [
+          "DockItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1241,6 +1724,12 @@
       "file": "snippets/ui/docking-nav.tsx",
       "client": true,
       "storyId": "docking-nav",
+      "exports": {
+        "values": [
+          "DockingNav"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1262,6 +1751,12 @@
       "file": "snippets/ui/drift-columns.tsx",
       "client": false,
       "storyId": "drift-columns",
+      "exports": {
+        "values": [
+          "DriftColumns"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1280,6 +1775,22 @@
       "file": "snippets/ui/dropdown-menu.tsx",
       "client": true,
       "storyId": "dropdown-menu",
+      "exports": {
+        "values": [
+          "DropdownMenu",
+          "DropdownMenuTrigger",
+          "DropdownMenuGroup",
+          "DropdownMenuRadioGroup",
+          "DropdownMenuContent",
+          "DropdownMenuItem",
+          "DropdownMenuLinkItem",
+          "DropdownMenuCheckboxItem",
+          "DropdownMenuRadioItem",
+          "DropdownMenuLabel",
+          "DropdownMenuSeparator"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1300,6 +1811,12 @@
       "file": "snippets/ui/edge-blur.tsx",
       "client": true,
       "storyId": "edge-blur",
+      "exports": {
+        "values": [
+          "EdgeBlur"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1318,6 +1835,12 @@
       "file": "snippets/ui/empty-state.tsx",
       "client": false,
       "storyId": "empty-state",
+      "exports": {
+        "values": [
+          "EmptyState"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1336,6 +1859,12 @@
       "file": "snippets/ui/expandable-card.tsx",
       "client": true,
       "storyId": "expandable-card",
+      "exports": {
+        "values": [
+          "ExpandableCard"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1357,6 +1886,15 @@
       "file": "snippets/ui/factor-list.tsx",
       "client": false,
       "storyId": "factor-list",
+      "exports": {
+        "values": [
+          "FactorList"
+        ],
+        "types": [
+          "Severity",
+          "Factor"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1375,6 +1913,14 @@
       "file": "snippets/ui/feature-list.tsx",
       "client": false,
       "storyId": "feature-list",
+      "exports": {
+        "values": [
+          "FeatureList"
+        ],
+        "types": [
+          "FeatureItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1393,6 +1939,16 @@
       "file": "snippets/ui/feature-tile.tsx",
       "client": false,
       "storyId": "feature-tile",
+      "exports": {
+        "values": [
+          "FeatureTile",
+          "GlassFrame",
+          "BentoGrid"
+        ],
+        "types": [
+          "FeatureTileProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1412,6 +1968,14 @@
       "file": "snippets/ui/file-dropzone.tsx",
       "client": true,
       "storyId": "file-dropzone",
+      "exports": {
+        "values": [
+          "FileDropzone"
+        ],
+        "types": [
+          "RejectedFile"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1431,6 +1995,16 @@
       "file": "snippets/ui/filter-sheet.tsx",
       "client": true,
       "storyId": "filter-sheet",
+      "exports": {
+        "values": [
+          "FilterSheet"
+        ],
+        "types": [
+          "FilterOption",
+          "FilterGroup",
+          "FilterValue"
+        ]
+      },
       "registryDependencies": [
         "sheet"
       ],
@@ -1452,6 +2026,13 @@
       "file": "snippets/ui/float-cards.tsx",
       "client": false,
       "storyId": "float-cards",
+      "exports": {
+        "values": [
+          "FloatCards",
+          "FloatCard"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1470,6 +2051,14 @@
       "file": "snippets/ui/focus-stack.tsx",
       "client": true,
       "storyId": "focus-stack",
+      "exports": {
+        "values": [
+          "FocusStack"
+        ],
+        "types": [
+          "FocusItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1489,6 +2078,15 @@
       "file": "snippets/ui/folder-card.tsx",
       "client": false,
       "storyId": "folder-card",
+      "exports": {
+        "values": [
+          "FolderCard"
+        ],
+        "types": [
+          "FolderTone",
+          "FolderCardProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1507,6 +2105,14 @@
       "file": "snippets/ui/forecast-chart.tsx",
       "client": true,
       "storyId": "forecast-chart",
+      "exports": {
+        "values": [
+          "ForecastChart"
+        ],
+        "types": [
+          "ForecastValues"
+        ]
+      },
       "registryDependencies": [
         "area-chart"
       ],
@@ -1528,6 +2134,14 @@
       "file": "snippets/ui/frame-rails.tsx",
       "client": false,
       "storyId": "frame-rails",
+      "exports": {
+        "values": [
+          "FrameRails",
+          "RuledCell",
+          "RuledRow"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1546,6 +2160,14 @@
       "file": "snippets/ui/funnel-chart.tsx",
       "client": true,
       "storyId": "funnel-chart",
+      "exports": {
+        "values": [
+          "funnelGhosts",
+          "funnelPaths",
+          "FunnelChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -1567,6 +2189,14 @@
       "file": "snippets/ui/gauge-chart.tsx",
       "client": true,
       "storyId": "gauge-chart",
+      "exports": {
+        "values": [
+          "arcPath",
+          "gaugeSegments",
+          "GaugeChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -1588,6 +2218,14 @@
       "file": "snippets/ui/glide-link.tsx",
       "client": false,
       "storyId": "glide-link",
+      "exports": {
+        "values": [
+          "glideLinkClass",
+          "GlideLinkStyle",
+          "GlideLink"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1606,6 +2244,19 @@
       "file": "snippets/ui/gloss-tile.tsx",
       "client": false,
       "storyId": "gloss-tile",
+      "exports": {
+        "values": [
+          "GlossTile",
+          "GlossArc"
+        ],
+        "types": [
+          "GlossTone",
+          "GlossSize",
+          "GlossIcon",
+          "GlossTileProps",
+          "GlossArcProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1625,6 +2276,12 @@
       "file": "snippets/ui/halftone-image.tsx",
       "client": true,
       "storyId": "halftone-image",
+      "exports": {
+        "values": [
+          "HalftoneImage"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1644,6 +2301,12 @@
       "file": "snippets/ui/hand-callout.tsx",
       "client": true,
       "storyId": "hand-callout",
+      "exports": {
+        "values": [
+          "HandCallout"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1663,6 +2326,14 @@
       "file": "snippets/ui/head-mark.tsx",
       "client": false,
       "storyId": "head-mark",
+      "exports": {
+        "values": [
+          "HeadMark"
+        ],
+        "types": [
+          "HeadMarkProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1681,6 +2352,13 @@
       "file": "snippets/ui/heatmap.tsx",
       "client": true,
       "storyId": "heatmap",
+      "exports": {
+        "values": [
+          "heatmapGrid",
+          "Heatmap"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1700,6 +2378,12 @@
       "file": "snippets/ui/hold-button.tsx",
       "client": true,
       "storyId": "hold-button",
+      "exports": {
+        "values": [
+          "HoldButton"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1719,6 +2403,12 @@
       "file": "snippets/ui/horizon-scene.tsx",
       "client": false,
       "storyId": "horizon-scene",
+      "exports": {
+        "values": [
+          "HorizonScene"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1737,6 +2427,13 @@
       "file": "snippets/ui/hover-card.tsx",
       "client": true,
       "storyId": "hover-card",
+      "exports": {
+        "values": [
+          "HoverCard",
+          "ProfilePreview"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "avatar"
       ],
@@ -1758,6 +2455,15 @@
       "file": "snippets/ui/icon.tsx",
       "client": false,
       "storyId": "icon",
+      "exports": {
+        "values": [
+          "ICON_SIZES",
+          "Icon"
+        ],
+        "types": [
+          "IconSize"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1777,6 +2483,12 @@
       "file": "snippets/ui/icon-button.tsx",
       "client": false,
       "storyId": "icon-button",
+      "exports": {
+        "values": [
+          "IconButton"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1796,6 +2508,12 @@
       "file": "snippets/ui/impact-bar.tsx",
       "client": false,
       "storyId": "impact-bar",
+      "exports": {
+        "values": [
+          "ImpactBar"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1814,6 +2532,12 @@
       "file": "snippets/ui/input.tsx",
       "client": true,
       "storyId": "input",
+      "exports": {
+        "values": [
+          "Input"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1833,6 +2557,12 @@
       "file": "snippets/ui/input-otp.tsx",
       "client": true,
       "storyId": "input-otp",
+      "exports": {
+        "values": [
+          "InputOTP"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1852,6 +2582,14 @@
       "file": "snippets/ui/insight-callout.tsx",
       "client": false,
       "storyId": "insight-callout",
+      "exports": {
+        "values": [
+          "InsightCallout"
+        ],
+        "types": [
+          "InsightKind"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1871,6 +2609,13 @@
       "file": "snippets/ui/integration-card.tsx",
       "client": true,
       "storyId": "integration-card",
+      "exports": {
+        "values": [
+          "IntegrationCard",
+          "IntegrationGrid"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "badge",
         "switch"
@@ -1893,6 +2638,16 @@
       "file": "snippets/ui/kanban-board.tsx",
       "client": true,
       "storyId": "kanban-board",
+      "exports": {
+        "values": [
+          "moveCard",
+          "KanbanBoard"
+        ],
+        "types": [
+          "KanbanCard",
+          "KanbanColumn"
+        ]
+      },
       "registryDependencies": [
         "avatar",
         "badge"
@@ -1917,6 +2672,13 @@
       "file": "snippets/ui/kbd.tsx",
       "client": false,
       "storyId": "kbd",
+      "exports": {
+        "values": [
+          "Kbd",
+          "KbdCombo"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1935,6 +2697,14 @@
       "file": "snippets/ui/key-value-list.tsx",
       "client": false,
       "storyId": "key-value-list",
+      "exports": {
+        "values": [
+          "KeyValueList"
+        ],
+        "types": [
+          "KeyValueItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1953,6 +2723,13 @@
       "file": "snippets/ui/lever-card.tsx",
       "client": true,
       "storyId": "lever-card",
+      "exports": {
+        "values": [
+          "LeverCard",
+          "LeverGrid"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "switch"
       ],
@@ -1973,6 +2750,12 @@
       "file": "snippets/ui/like-button.tsx",
       "client": true,
       "storyId": "like-button",
+      "exports": {
+        "values": [
+          "LikeButton"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "digit-roll"
       ],
@@ -1996,6 +2779,15 @@
       "file": "snippets/ui/line-chart.tsx",
       "client": true,
       "storyId": "line-chart",
+      "exports": {
+        "values": [
+          "SeriesToggles",
+          "LineChart"
+        ],
+        "types": [
+          "LineSeries"
+        ]
+      },
       "registryDependencies": [
         "chart-card",
         "area-chart"
@@ -2018,6 +2810,14 @@
       "file": "snippets/ui/liquid-glass.tsx",
       "client": false,
       "storyId": "liquid-glass",
+      "exports": {
+        "values": [
+          "LiquidGlass",
+          "LiquidGlassLink",
+          "LiquidGlassButton"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2036,6 +2836,12 @@
       "file": "snippets/ui/loading-mark.tsx",
       "client": false,
       "storyId": "loading-mark",
+      "exports": {
+        "values": [
+          "LoadingMark"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2054,6 +2860,14 @@
       "file": "snippets/ui/mark-annotate.tsx",
       "client": true,
       "storyId": "mark-annotate",
+      "exports": {
+        "values": [
+          "MarkAnnotate"
+        ],
+        "types": [
+          "AnnotateType"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2073,6 +2887,12 @@
       "file": "snippets/ui/marquee.tsx",
       "client": true,
       "storyId": "marquee",
+      "exports": {
+        "values": [
+          "Marquee"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2092,6 +2912,15 @@
       "file": "snippets/ui/media-lightbox.tsx",
       "client": true,
       "storyId": "media-lightbox",
+      "exports": {
+        "values": [
+          "useLightbox",
+          "MediaLightbox"
+        ],
+        "types": [
+          "LightboxItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2112,6 +2941,12 @@
       "file": "snippets/ui/mesh-gradient.tsx",
       "client": true,
       "storyId": "mesh-gradient",
+      "exports": {
+        "values": [
+          "MeshGradient"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2130,6 +2965,15 @@
       "file": "snippets/ui/meter.tsx",
       "client": true,
       "storyId": "meter",
+      "exports": {
+        "values": [
+          "Meter",
+          "SegmentedMeter"
+        ],
+        "types": [
+          "MeterSegment"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2149,6 +2993,12 @@
       "file": "snippets/ui/money.tsx",
       "client": false,
       "storyId": "money",
+      "exports": {
+        "values": [
+          "Money"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2167,6 +3017,14 @@
       "file": "snippets/ui/morph-icon.tsx",
       "client": true,
       "storyId": "morph-icon",
+      "exports": {
+        "values": [
+          "MorphIcon"
+        ],
+        "types": [
+          "MorphShape"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -2187,6 +3045,15 @@
       "file": "snippets/ui/morph-nav.tsx",
       "client": true,
       "storyId": "morph-nav",
+      "exports": {
+        "values": [
+          "MorphNav",
+          "MorphNavGrid"
+        ],
+        "types": [
+          "MorphNavItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2207,6 +3074,15 @@
       "file": "snippets/ui/note-card.tsx",
       "client": true,
       "storyId": "note-card",
+      "exports": {
+        "values": [
+          "relativeTime",
+          "NoteCard",
+          "NoteMedia",
+          "NoteList"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "avatar",
         "like-button"
@@ -2232,6 +3108,14 @@
       "file": "snippets/ui/notice-deck.tsx",
       "client": true,
       "storyId": "notice-deck",
+      "exports": {
+        "values": [
+          "NoticeDeck"
+        ],
+        "types": [
+          "Notice"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2252,6 +3136,14 @@
       "file": "snippets/ui/notification-center.tsx",
       "client": true,
       "storyId": "notification-center",
+      "exports": {
+        "values": [
+          "NotificationCenter"
+        ],
+        "types": [
+          "NotificationItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2272,6 +3164,12 @@
       "file": "snippets/ui/number-field.tsx",
       "client": true,
       "storyId": "number-field",
+      "exports": {
+        "values": [
+          "NumberField"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2292,6 +3190,13 @@
       "file": "snippets/ui/offer-card.tsx",
       "client": true,
       "storyId": "offer-card",
+      "exports": {
+        "values": [
+          "OfferCard",
+          "OfferRow"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2311,6 +3216,14 @@
       "file": "snippets/ui/option-cards.tsx",
       "client": true,
       "storyId": "option-cards",
+      "exports": {
+        "values": [
+          "OptionCards"
+        ],
+        "types": [
+          "OptionCard"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2330,6 +3243,17 @@
       "file": "snippets/ui/orb.tsx",
       "client": true,
       "storyId": "orb",
+      "exports": {
+        "values": [
+          "Orb",
+          "OrbCarousel"
+        ],
+        "types": [
+          "OrbProps",
+          "OrbCarouselItem",
+          "OrbCarouselProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2349,6 +3273,13 @@
       "file": "snippets/ui/pagination.tsx",
       "client": false,
       "storyId": "pagination",
+      "exports": {
+        "values": [
+          "pageWindow",
+          "Pagination"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2368,6 +3299,14 @@
       "file": "snippets/ui/palette-switcher.tsx",
       "client": true,
       "storyId": "palette-switcher",
+      "exports": {
+        "values": [
+          "PaletteSwitcher"
+        ],
+        "types": [
+          "PaletteOption"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "app/palettes.css",
@@ -2390,6 +3329,15 @@
       "file": "snippets/ui/password-field.tsx",
       "client": true,
       "storyId": "password-field",
+      "exports": {
+        "values": [
+          "DEFAULT_PASSWORD_RULES",
+          "PasswordField"
+        ],
+        "types": [
+          "PasswordRule"
+        ]
+      },
       "registryDependencies": [
         "input"
       ],
@@ -2411,6 +3359,16 @@
       "file": "snippets/ui/path-graph.tsx",
       "client": false,
       "storyId": "path-graph",
+      "exports": {
+        "values": [
+          "PathGraph"
+        ],
+        "types": [
+          "PathNode",
+          "PathColumn",
+          "PathEnd"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2429,6 +3387,21 @@
       "file": "snippets/ui/pattern-bg.tsx",
       "client": false,
       "storyId": "pattern-bg",
+      "exports": {
+        "values": [
+          "PatternBackground",
+          "PATTERN_CATEGORIES",
+          "PATTERN_PRESETS",
+          "presetSnippet"
+        ],
+        "types": [
+          "Pattern",
+          "PatternFade",
+          "PatternGlow",
+          "PatternBackgroundProps",
+          "PatternCategory"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2447,6 +3420,14 @@
       "file": "snippets/ui/permission-list.tsx",
       "client": false,
       "storyId": "permission-list",
+      "exports": {
+        "values": [
+          "PermissionList"
+        ],
+        "types": [
+          "Permission"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2466,6 +3447,17 @@
       "file": "snippets/ui/phase-checklist.tsx",
       "client": true,
       "storyId": "phase-checklist",
+      "exports": {
+        "values": [
+          "PhaseChecklist"
+        ],
+        "types": [
+          "PhaseKind",
+          "PhaseState",
+          "PhaseItem",
+          "PhaseGroup"
+        ]
+      },
       "registryDependencies": [
         "digit-roll",
         "status-icon"
@@ -2490,6 +3482,14 @@
       "file": "snippets/ui/pixel-loader.tsx",
       "client": false,
       "storyId": "pixel-loader",
+      "exports": {
+        "values": [
+          "PixelLoader"
+        ],
+        "types": [
+          "PixelPattern"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2508,6 +3508,15 @@
       "file": "snippets/ui/policy-checks.tsx",
       "client": false,
       "storyId": "policy-checks",
+      "exports": {
+        "values": [
+          "PolicyChecks"
+        ],
+        "types": [
+          "CheckState",
+          "PolicyCheck"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2527,6 +3536,15 @@
       "file": "snippets/ui/popover.tsx",
       "client": true,
       "storyId": "popover",
+      "exports": {
+        "values": [
+          "Popover",
+          "PopoverTrigger",
+          "PopoverClose",
+          "PopoverContent"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2546,6 +3564,14 @@
       "file": "snippets/ui/product-tour.tsx",
       "client": true,
       "storyId": "product-tour",
+      "exports": {
+        "values": [
+          "ProductTour"
+        ],
+        "types": [
+          "TourStep"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2565,6 +3591,14 @@
       "file": "snippets/ui/profile-intro.tsx",
       "client": true,
       "storyId": "profile-intro",
+      "exports": {
+        "values": [
+          "ProfileIntro"
+        ],
+        "types": [
+          "ProfileLink"
+        ]
+      },
       "registryDependencies": [
         "animated-icon"
       ],
@@ -2586,6 +3620,12 @@
       "file": "snippets/ui/progress.tsx",
       "client": true,
       "storyId": "progress",
+      "exports": {
+        "values": [
+          "Progress"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2607,6 +3647,16 @@
       "file": "snippets/ui/prompt-bar.tsx",
       "client": true,
       "storyId": "prompt-bar",
+      "exports": {
+        "values": [
+          "PromptBar"
+        ],
+        "types": [
+          "PromptScope",
+          "PromptSelect",
+          "PromptSubmit"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2626,6 +3676,17 @@
       "file": "snippets/ui/query-demo.tsx",
       "client": true,
       "storyId": "query-demo",
+      "exports": {
+        "values": [
+          "QueryDemo"
+        ],
+        "types": [
+          "QueryRequest",
+          "QueryPreset",
+          "QueryRequestTemplate",
+          "QueryResult"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -2647,6 +3708,14 @@
       "file": "snippets/ui/quick-poll.tsx",
       "client": true,
       "storyId": "quick-poll",
+      "exports": {
+        "values": [
+          "QuickPoll"
+        ],
+        "types": [
+          "PollOption"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2666,6 +3735,13 @@
       "file": "snippets/ui/radar-chart.tsx",
       "client": true,
       "storyId": "radar-chart",
+      "exports": {
+        "values": [
+          "radarPoints",
+          "RadarChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -2687,6 +3763,14 @@
       "file": "snippets/ui/radio-group.tsx",
       "client": false,
       "storyId": "radio-group",
+      "exports": {
+        "values": [
+          "RadioGroup"
+        ],
+        "types": [
+          "RadioOption"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2705,6 +3789,13 @@
       "file": "snippets/ui/rating.tsx",
       "client": true,
       "storyId": "rating",
+      "exports": {
+        "values": [
+          "Rating",
+          "RatingInput"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2724,6 +3815,16 @@
       "file": "snippets/ui/reactions.tsx",
       "client": true,
       "storyId": "reactions",
+      "exports": {
+        "values": [
+          "REACTION_KINDS",
+          "Reactions"
+        ],
+        "types": [
+          "ReactionKind",
+          "Reaction"
+        ]
+      },
       "registryDependencies": [
         "popover"
       ],
@@ -2746,6 +3847,12 @@
       "file": "snippets/ui/reasoning.tsx",
       "client": true,
       "storyId": "reasoning",
+      "exports": {
+        "values": [
+          "Reasoning"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "text-shimmer"
       ],
@@ -2767,6 +3874,15 @@
       "file": "snippets/ui/record-list.tsx",
       "client": false,
       "storyId": "record-list",
+      "exports": {
+        "values": [
+          "RecordList"
+        ],
+        "types": [
+          "RecordPerson",
+          "RecordItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2785,6 +3901,15 @@
       "file": "snippets/ui/region-map.tsx",
       "client": true,
       "storyId": "region-map",
+      "exports": {
+        "values": [
+          "RegionMap"
+        ],
+        "types": [
+          "MapRegion",
+          "MapMarker"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2803,6 +3928,14 @@
       "file": "snippets/ui/requirement-list.tsx",
       "client": true,
       "storyId": "requirement-list",
+      "exports": {
+        "values": [
+          "RequirementList"
+        ],
+        "types": [
+          "Requirement"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2822,6 +3955,12 @@
       "file": "snippets/ui/ring-chart.tsx",
       "client": false,
       "storyId": "ring-chart",
+      "exports": {
+        "values": [
+          "RingChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2840,6 +3979,15 @@
       "file": "snippets/ui/route-progress.tsx",
       "client": true,
       "storyId": "route-progress",
+      "exports": {
+        "values": [
+          "startRouteProgress",
+          "stopRouteProgress",
+          "useRouteNavigating",
+          "RouteProgress"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2858,6 +4006,14 @@
       "file": "snippets/ui/ruler-toc.tsx",
       "client": true,
       "storyId": "ruler-toc",
+      "exports": {
+        "values": [
+          "RulerToc"
+        ],
+        "types": [
+          "RulerSection"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2877,6 +4033,13 @@
       "file": "snippets/ui/sankey-chart.tsx",
       "client": true,
       "storyId": "sankey-chart",
+      "exports": {
+        "values": [
+          "sankeyLayout",
+          "SankeyChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -2898,6 +4061,14 @@
       "file": "snippets/ui/saved-views.tsx",
       "client": true,
       "storyId": "saved-views",
+      "exports": {
+        "values": [
+          "SavedViews"
+        ],
+        "types": [
+          "SavedView"
+        ]
+      },
       "registryDependencies": [
         "chip"
       ],
@@ -2919,6 +4090,15 @@
       "file": "snippets/ui/scatter-chart.tsx",
       "client": true,
       "storyId": "scatter-chart",
+      "exports": {
+        "values": [
+          "niceRange",
+          "ScatterChart"
+        ],
+        "types": [
+          "ScatterPoint"
+        ]
+      },
       "registryDependencies": [
         "chart-card",
         "line-chart"
@@ -2941,6 +4121,14 @@
       "file": "snippets/ui/schedule-list.tsx",
       "client": false,
       "storyId": "schedule-list",
+      "exports": {
+        "values": [
+          "ScheduleList"
+        ],
+        "types": [
+          "ScheduleItem"
+        ]
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -2961,6 +4149,12 @@
       "file": "snippets/ui/scramble-text.tsx",
       "client": true,
       "storyId": "scramble-text",
+      "exports": {
+        "values": [
+          "ScrambleText"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2980,6 +4174,12 @@
       "file": "snippets/ui/scroll-focus.tsx",
       "client": false,
       "storyId": "scroll-focus",
+      "exports": {
+        "values": [
+          "ScrollFocus"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2998,6 +4198,13 @@
       "file": "snippets/ui/scroll-hide-bar.tsx",
       "client": true,
       "storyId": "scroll-hide-bar",
+      "exports": {
+        "values": [
+          "useScrollHideBar",
+          "ScrollHideBar"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3016,6 +4223,16 @@
       "file": "snippets/ui/search-field.tsx",
       "client": true,
       "storyId": "search-field",
+      "exports": {
+        "values": [
+          "normalizeTr",
+          "matchesTr",
+          "splitMatchTr",
+          "HighlightMatch",
+          "SearchField"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "kbd",
         "spinner"
@@ -3038,6 +4255,15 @@
       "file": "snippets/ui/section-heading.tsx",
       "client": false,
       "storyId": "section-heading",
+      "exports": {
+        "values": [
+          "Eyebrow",
+          "SectionHeading"
+        ],
+        "types": [
+          "SectionHeadingProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3056,6 +4282,14 @@
       "file": "snippets/ui/segmented-control.tsx",
       "client": true,
       "storyId": "segmented-control",
+      "exports": {
+        "values": [
+          "SegmentedControl"
+        ],
+        "types": [
+          "SegmentOption"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -3076,6 +4310,14 @@
       "file": "snippets/ui/select.tsx",
       "client": true,
       "storyId": "select",
+      "exports": {
+        "values": [
+          "Select"
+        ],
+        "types": [
+          "SelectItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3096,6 +4338,13 @@
       "file": "snippets/ui/selection-bar.tsx",
       "client": true,
       "storyId": "selection-bar",
+      "exports": {
+        "values": [
+          "SelectionBar",
+          "SelectionAction"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3116,6 +4365,16 @@
       "file": "snippets/ui/settings-dialog.tsx",
       "client": true,
       "storyId": "settings-dialog",
+      "exports": {
+        "values": [
+          "SettingsDialog",
+          "SettingsSection",
+          "SettingsRow"
+        ],
+        "types": [
+          "SettingsTab"
+        ]
+      },
       "registryDependencies": [
         "dialog"
       ],
@@ -3137,6 +4396,12 @@
       "file": "snippets/ui/setup-card.tsx",
       "client": true,
       "storyId": "setup-card",
+      "exports": {
+        "values": [
+          "SetupCard"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3156,6 +4421,14 @@
       "file": "snippets/ui/share-panel.tsx",
       "client": true,
       "storyId": "share-panel",
+      "exports": {
+        "values": [
+          "SharePanel"
+        ],
+        "types": [
+          "ShareAccess"
+        ]
+      },
       "registryDependencies": [
         "copy-button",
         "switch"
@@ -3178,6 +4451,12 @@
       "file": "snippets/ui/sheet.tsx",
       "client": true,
       "storyId": "sheet",
+      "exports": {
+        "values": [
+          "Sheet"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3197,6 +4476,14 @@
       "file": "snippets/ui/shot-card.tsx",
       "client": true,
       "storyId": "shot-card",
+      "exports": {
+        "values": [
+          "ShotCard"
+        ],
+        "types": [
+          "ShotMedia"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3216,6 +4503,19 @@
       "file": "snippets/ui/shot-grid.tsx",
       "client": true,
       "storyId": "shot-grid",
+      "exports": {
+        "values": [
+          "useShotGrid",
+          "ShotGrid",
+          "ShotGridToolbar"
+        ],
+        "types": [
+          "ShotGridView",
+          "ShotGridItem",
+          "ShotFilter",
+          "ShotGridState"
+        ]
+      },
       "registryDependencies": [
         "scroll-hide-bar"
       ],
@@ -3237,6 +4537,15 @@
       "file": "snippets/ui/signal-hub.tsx",
       "client": true,
       "storyId": "signal-hub",
+      "exports": {
+        "values": [
+          "SignalHub"
+        ],
+        "types": [
+          "SignalNode",
+          "SignalHubProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3257,6 +4566,14 @@
       "file": "snippets/ui/signature-pad.tsx",
       "client": true,
       "storyId": "signature-pad",
+      "exports": {
+        "values": [
+          "SignaturePad"
+        ],
+        "types": [
+          "SignatureValue"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3276,6 +4593,15 @@
       "file": "snippets/ui/skeleton.tsx",
       "client": false,
       "storyId": "skeleton",
+      "exports": {
+        "values": [
+          "Skeleton",
+          "SkeletonText",
+          "SkeletonRow",
+          "SkeletonCard"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3294,6 +4620,12 @@
       "file": "snippets/ui/slider.tsx",
       "client": true,
       "storyId": "slider",
+      "exports": {
+        "values": [
+          "Slider"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3313,6 +4645,12 @@
       "file": "snippets/ui/slot-text.tsx",
       "client": true,
       "storyId": "slot-text",
+      "exports": {
+        "values": [
+          "SlotText"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -3333,6 +4671,12 @@
       "file": "snippets/ui/sparkline.tsx",
       "client": false,
       "storyId": "sparkline",
+      "exports": {
+        "values": [
+          "Sparkline"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3351,6 +4695,12 @@
       "file": "snippets/ui/spinner.tsx",
       "client": false,
       "storyId": "spinner",
+      "exports": {
+        "values": [
+          "Spinner"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3369,6 +4719,14 @@
       "file": "snippets/ui/split-button.tsx",
       "client": true,
       "storyId": "split-button",
+      "exports": {
+        "values": [
+          "SplitButton"
+        ],
+        "types": [
+          "SplitItem"
+        ]
+      },
       "registryDependencies": [
         "dropdown-menu"
       ],
@@ -3391,6 +4749,15 @@
       "file": "snippets/ui/stacked-bar-chart.tsx",
       "client": true,
       "storyId": "stacked-bar-chart",
+      "exports": {
+        "values": [
+          "StackedBarChart"
+        ],
+        "types": [
+          "StackedSeries",
+          "StackedPoint"
+        ]
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -3411,6 +4778,12 @@
       "file": "snippets/ui/stage-bars.tsx",
       "client": false,
       "storyId": "stage-bars",
+      "exports": {
+        "values": [
+          "StageBars"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -3431,6 +4804,14 @@
       "file": "snippets/ui/stage-flow.tsx",
       "client": false,
       "storyId": "stage-flow",
+      "exports": {
+        "values": [
+          "StageFlow"
+        ],
+        "types": [
+          "FlowStage"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3449,6 +4830,12 @@
       "file": "snippets/ui/stamp.tsx",
       "client": true,
       "storyId": "stamp",
+      "exports": {
+        "values": [
+          "Stamp"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3468,6 +4855,13 @@
       "file": "snippets/ui/stat.tsx",
       "client": false,
       "storyId": "stat",
+      "exports": {
+        "values": [
+          "Stat",
+          "StatGrid"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3487,6 +4881,14 @@
       "file": "snippets/ui/stat-strip.tsx",
       "client": false,
       "storyId": "stat-strip",
+      "exports": {
+        "values": [
+          "StatStrip"
+        ],
+        "types": [
+          "StripItem"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3505,6 +4907,19 @@
       "file": "snippets/ui/status-icon.tsx",
       "client": true,
       "storyId": "status-icon",
+      "exports": {
+        "values": [
+          "STATUSES",
+          "STATUS_LABEL",
+          "StatusText",
+          "StatusIcon",
+          "StatusPicker"
+        ],
+        "types": [
+          "Status",
+          "StatusTone"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3524,6 +4939,15 @@
       "file": "snippets/ui/status-list.tsx",
       "client": false,
       "storyId": "status-list",
+      "exports": {
+        "values": [
+          "StatusList"
+        ],
+        "types": [
+          "SystemStatus",
+          "StatusItem"
+        ]
+      },
       "registryDependencies": [
         "badge"
       ],
@@ -3544,6 +4968,14 @@
       "file": "snippets/ui/step-rail.tsx",
       "client": false,
       "storyId": "step-rail",
+      "exports": {
+        "values": [
+          "StepRail"
+        ],
+        "types": [
+          "RailStep"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3562,6 +4994,15 @@
       "file": "snippets/ui/step-tabs.tsx",
       "client": true,
       "storyId": "step-tabs",
+      "exports": {
+        "values": [
+          "StepTabs"
+        ],
+        "types": [
+          "StepTab",
+          "StepTabsProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3582,6 +5023,14 @@
       "file": "snippets/ui/stepper.tsx",
       "client": false,
       "storyId": "stepper",
+      "exports": {
+        "values": [
+          "Stepper"
+        ],
+        "types": [
+          "Step"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3601,6 +5050,15 @@
       "file": "snippets/ui/story-card.tsx",
       "client": false,
       "storyId": "story-card",
+      "exports": {
+        "values": [
+          "StoryCard",
+          "StoryGrid"
+        ],
+        "types": [
+          "StoryCardProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3620,6 +5078,12 @@
       "file": "snippets/ui/stream-text.tsx",
       "client": true,
       "storyId": "stream-text",
+      "exports": {
+        "values": [
+          "StreamText"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3638,6 +5102,12 @@
       "file": "snippets/ui/switch.tsx",
       "client": false,
       "storyId": "switch",
+      "exports": {
+        "values": [
+          "Switch"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3656,6 +5126,16 @@
       "file": "snippets/ui/tabs.tsx",
       "client": true,
       "storyId": "tabs",
+      "exports": {
+        "values": [
+          "Tabs",
+          "TabLinks"
+        ],
+        "types": [
+          "TabItem",
+          "TabLink"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -3676,6 +5156,12 @@
       "file": "snippets/ui/tag-input.tsx",
       "client": true,
       "storyId": "tag-input",
+      "exports": {
+        "values": [
+          "TagInput"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -3697,6 +5183,18 @@
       "file": "snippets/ui/task-list.tsx",
       "client": true,
       "storyId": "task-list",
+      "exports": {
+        "values": [
+          "toggleTask",
+          "toggleSub",
+          "TaskList"
+        ],
+        "types": [
+          "Priority",
+          "Subtask",
+          "Task"
+        ]
+      },
       "registryDependencies": [
         "checkbox"
       ],
@@ -3719,6 +5217,14 @@
       "file": "snippets/ui/terminal.tsx",
       "client": true,
       "storyId": "terminal",
+      "exports": {
+        "values": [
+          "Terminal"
+        ],
+        "types": [
+          "TerminalLine"
+        ]
+      },
       "registryDependencies": [
         "copy-button"
       ],
@@ -3741,6 +5247,12 @@
       "file": "snippets/ui/text-shimmer.tsx",
       "client": false,
       "storyId": "text-shimmer",
+      "exports": {
+        "values": [
+          "TextShimmer"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3759,6 +5271,12 @@
       "file": "snippets/ui/textarea.tsx",
       "client": true,
       "storyId": "textarea",
+      "exports": {
+        "values": [
+          "Textarea"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3777,6 +5295,14 @@
       "file": "snippets/ui/thinking-orb.tsx",
       "client": false,
       "storyId": "thinking-orb",
+      "exports": {
+        "values": [
+          "ThinkingOrb"
+        ],
+        "types": [
+          "OrbState"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3795,6 +5321,14 @@
       "file": "snippets/ui/tick-meter.tsx",
       "client": false,
       "storyId": "tick-meter",
+      "exports": {
+        "values": [
+          "TickMeter"
+        ],
+        "types": [
+          "TickMeterProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3813,6 +5347,12 @@
       "file": "snippets/ui/tick-ruler.tsx",
       "client": true,
       "storyId": "tick-ruler",
+      "exports": {
+        "values": [
+          "TickRuler"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "digit-roll"
       ],
@@ -3835,6 +5375,12 @@
       "file": "snippets/ui/time-field.tsx",
       "client": true,
       "storyId": "time-field",
+      "exports": {
+        "values": [
+          "TimeField"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3854,6 +5400,13 @@
       "file": "snippets/ui/time-scrubber.tsx",
       "client": true,
       "storyId": "time-scrubber",
+      "exports": {
+        "values": [
+          "formatClock",
+          "TimeScrubber"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3872,6 +5425,14 @@
       "file": "snippets/ui/timeline.tsx",
       "client": false,
       "storyId": "timeline",
+      "exports": {
+        "values": [
+          "Timeline"
+        ],
+        "types": [
+          "TimelineEvent"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3890,6 +5451,15 @@
       "file": "snippets/ui/toast.tsx",
       "client": true,
       "storyId": "toast",
+      "exports": {
+        "values": [
+          "toast",
+          "Toaster"
+        ],
+        "types": [
+          "ToastOptions"
+        ]
+      },
       "registryDependencies": [
         "spinner"
       ],
@@ -3912,6 +5482,14 @@
       "file": "snippets/ui/toc-nav.tsx",
       "client": true,
       "storyId": "toc-nav",
+      "exports": {
+        "values": [
+          "TocNav"
+        ],
+        "types": [
+          "TocSection"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3930,6 +5508,14 @@
       "file": "snippets/ui/toggle-group.tsx",
       "client": true,
       "storyId": "toggle-group",
+      "exports": {
+        "values": [
+          "ToggleGroup"
+        ],
+        "types": [
+          "ToggleGroupItem"
+        ]
+      },
       "registryDependencies": [
         "kbd",
         "tooltip"
@@ -3953,6 +5539,12 @@
       "file": "snippets/ui/tone-text.tsx",
       "client": false,
       "storyId": "tone-text",
+      "exports": {
+        "values": [
+          "ToneText"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3971,6 +5563,14 @@
       "file": "snippets/ui/tool-call.tsx",
       "client": false,
       "storyId": "tool-call",
+      "exports": {
+        "values": [
+          "ToolCall"
+        ],
+        "types": [
+          "ToolCallStatus"
+        ]
+      },
       "registryDependencies": [
         "border-beam",
         "text-shimmer"
@@ -3993,6 +5593,17 @@
       "file": "snippets/ui/tool-policy-list.tsx",
       "client": true,
       "storyId": "tool-policy-list",
+      "exports": {
+        "values": [
+          "defaultToolPolicies",
+          "ToolPolicyList"
+        ],
+        "types": [
+          "ToolPolicy",
+          "PolicyTool",
+          "PolicyGroup"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4012,6 +5623,14 @@
       "file": "snippets/ui/tooltip.tsx",
       "client": true,
       "storyId": "tooltip",
+      "exports": {
+        "values": [
+          "TooltipProvider",
+          "Tooltip",
+          "InfoTip"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4032,6 +5651,12 @@
       "file": "snippets/ui/track-bar-chart.tsx",
       "client": false,
       "storyId": "bar-chart",
+      "exports": {
+        "values": [
+          "TrackBarChart"
+        ],
+        "types": []
+      },
       "registryDependencies": [
         "chart-card"
       ],
@@ -4052,6 +5677,15 @@
       "file": "snippets/ui/tree-table.tsx",
       "client": true,
       "storyId": "tree-table",
+      "exports": {
+        "values": [
+          "TreeTable"
+        ],
+        "types": [
+          "TreeTableColumn",
+          "TreeTableRow"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4071,6 +5705,14 @@
       "file": "snippets/ui/tree-view.tsx",
       "client": true,
       "storyId": "tree-view",
+      "exports": {
+        "values": [
+          "TreeView"
+        ],
+        "types": [
+          "TreeNode"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4090,6 +5732,12 @@
       "file": "snippets/ui/trust-line.tsx",
       "client": false,
       "storyId": "trust-line",
+      "exports": {
+        "values": [
+          "TrustLine"
+        ],
+        "types": []
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4109,6 +5757,14 @@
       "file": "snippets/ui/value-diff.tsx",
       "client": false,
       "storyId": "value-diff",
+      "exports": {
+        "values": [
+          "ValueDiff"
+        ],
+        "types": [
+          "DiffRow"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4127,6 +5783,17 @@
       "file": "snippets/ui/wallpaper.tsx",
       "client": false,
       "storyId": "wallpaper",
+      "exports": {
+        "values": [
+          "WALLPAPER_SCENES",
+          "WALLPAPER_NAMES",
+          "Wallpaper",
+          "downloadWallpaper"
+        ],
+        "types": [
+          "WallpaperScene"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4145,6 +5812,16 @@
       "file": "snippets/ui/week-calendar.tsx",
       "client": true,
       "storyId": "week-calendar",
+      "exports": {
+        "values": [
+          "weekDays",
+          "layoutDay",
+          "WeekCalendar"
+        ],
+        "types": [
+          "CalendarEvent"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4164,6 +5841,17 @@
       "file": "snippets/ui/workflow-trace.tsx",
       "client": true,
       "storyId": "workflow-trace",
+      "exports": {
+        "values": [
+          "WorkflowTrace"
+        ],
+        "types": [
+          "WorkflowTone",
+          "WorkflowStep",
+          "WorkflowResult",
+          "WorkflowTraceProps"
+        ]
+      },
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4184,6 +5872,14 @@
       "file": "snippets/ui/workspace-switcher.tsx",
       "client": true,
       "storyId": "workspace-switcher",
+      "exports": {
+        "values": [
+          "WorkspaceSwitcher"
+        ],
+        "types": [
+          "Workspace"
+        ]
+      },
       "registryDependencies": [
         "dropdown-menu"
       ],

@@ -37,6 +37,7 @@ import {
   describeFile,
   listComponents,
   packageVersions,
+  parseExports,
   readCatalog,
   readStoryMap,
   toPosix,
@@ -100,6 +101,8 @@ const items = components.map((name) => {
     file: d.file,
     client: d.client,
     storyId: story?.storyId ?? null,
+    // İçe aktarma satırı için: değer dışa aktarımları (bileşen, kanca) ve tipler.
+    exports: parseExports(readFileSync(join(REPO, d.file), 'utf8')),
     registryDependencies: d.registryDependencies,
     // Bileşenler doğrudan (zincir onlardan sürer); şablon dosyaları ve npm
     // paketleri TRANSİTİF: kurulumda gereken tam liste (date-picker → popover → Base UI).

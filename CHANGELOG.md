@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Ufuk degradeleri ve bileşen belgesinde kurulum rehberi — 2026-11-30
+
+- Tema: sekiz ufuk degradesi (`bg-horizon-sunrise`, `-midnight`, `-faraday`, `-dusk`, `-fjord`, `-lavender`, `-dune`, `-deep-sea`), metin rengi `text-horizon-light` / `-dark`, JS aynası `horizons`; paket `theme.css` ve iki şablonun `globals.css`inde aynı, sözleşme testi eşitliği ve AA'yı ölçer. Storybook'ta Tema → Ufuk Degradeleri sayfası.
+- Storybook bileşen belgesi: "Projeye Al" sekmeli tek komut (shadcn / dev-starter / Claude Code) + erişim bağlantıları; prop tablosunun altında "Kurulum ve Kullanım" (Yapay Zeka · Komutla · Elle sekmeleri, ajan görev metni, bütün dosyalar bağımlılık sırasıyla, içe aktarma satırı, örnek sayfa); sağda "Bu Sayfada" içindekiler.
+- Başlangıç sayfası: "Başka Projeye Ekleme" (Yapay Zeka, shadcn, dev-starter aracı, npm paketi, elle).
+- `registry.json` öğelerine `exports` (değer ve tip dışa aktarımları); `scripts/lib/ui-graph.mjs` → `parseExports`.
+
 ### Manzara turu: sahnede ürün, altı kahraman, on bir bileşen — 2026-11-28
 
 - Kütüphane (Tanıtım): `query-demo` (ilk ekranda denenen sorgu şeridi, canlı istek satırı), `prompt-bar` (niyet çubuğu + kapsam çipleri), `edge-blur` (kenarları kademeli buğulu şerit), `offer-card` + `OfferRow` (görsel kartı), `folder-card` (kağıtları yükselen cam klasör), `card-fan` (yelpaze kartlar), `gloss-tile` + `GlossArc` (parlak ikon karosu), `device-frame` + `DeviceRow` (telefon çerçevesi), `frame-rails` + `RuledRow` (cetvel çizgili çerçeve).

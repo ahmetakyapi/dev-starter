@@ -491,7 +491,9 @@ npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/stage-bars.json
 İç bağımlılıklar (`chart-card`, `lib-utils`, `lib-motion`…) URL'le bağlı,
 shadcn onları da getirir ve npm paketlerini kurar. Kayıt
 `scripts/build-ui-registry.mjs` ile üretilir: `snippets/ui/registry.json`
-(Storybook'un her bileşen belgesindeki "Projeye Al" bloğu bunu okur) ve
+(Storybook'un her bileşen belgesindeki "Projeye Al" bloğu ve "Kurulum ve
+Kullanım" rehberi bunu okur: Yapay Zeka / Komutla / Elle sekmeleri, ajan
+görev metni, `exports`tan içe aktarma satırı) ve
 `storybook/public/r/*.json`. Bileşen değişince `npm run registry:ui`; CI
 `npm run verify:registry` ile ayrışmayı yakalar. Sınır: shadcn yorumla başlayan
 dosyanın (şablonun `lib/theme.ts`i) ilk yorumunu atar, bu yüzden var olan aynı

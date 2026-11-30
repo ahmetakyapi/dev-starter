@@ -5,10 +5,12 @@ import { AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { ChartCard } from "@/components/ui/chart-card";
+import { CodeBlock } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { StageBars } from "@/components/ui/stage-bars";
 import { Switch } from "@/components/ui/switch";
+import { Tabs } from "@/components/ui/tabs";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import { expect, userEvent, within } from "storybook/test";
@@ -191,6 +193,18 @@ const THEME_PAGES: { id: string; title: string; text: string; preview: ReactNode
     ),
   },
   {
+    id: "horizon-gradients--overview",
+    title: "Ufuk Degradeleri",
+    text: "Gündoğumu, Gece Yarısı, Faraday ve beş atmosfer daha: kahraman ve kapak zemini.",
+    preview: (
+      <span className="flex gap-1.5">
+        {["bg-horizon-sunrise", "bg-horizon-midnight", "bg-horizon-faraday", "bg-horizon-dusk"].map((c) => (
+          <span key={c} className={`h-14 w-6 rounded-md ${c}`} />
+        ))}
+      </span>
+    ),
+  },
+  {
     id: "calm-rhythm--overview",
     title: "Sakin Akış Ritmi",
     text: "Punto, yarıçap, kuyu ve karo, şekille durum, hareket tablosu: yönün ölçülen değerleri canlı.",
@@ -216,8 +230,8 @@ const OTHER = [
 const STEPS = [
   {
     t: "Bileşeni Projeye Al",
-    d: "Paket değil kaynak: dosyayı components/ui altına kopyala ya da komutu çalıştır.",
-    code: "/snippet chart-card\n# ya da\ncp ~/dev-starter/snippets/ui/chart-card.tsx components/ui/",
+    d: "Paket değil kaynak: dosya components/ui altına gelir, senin olur. Beş yol aşağıda.",
+    code: "npx shadcn@latest add \\\n  https://dev-starter-storybook.vercel.app/r/chart-card.json",
   },
   {
     t: "Paleti Seç",
@@ -230,6 +244,108 @@ const STEPS = [
     code: '// app/layout.tsx\nimport { fontClass } from "./fonts";\n<html className={fontClass("board")}>',
   },
 ];
+
+const REGISTRY = "https://dev-starter-storybook.vercel.app/r";
+
+type Way = { value: string; label: string; lead: string; steps: { t: string; d: string; code: string; title: string }[] };
+
+const WAYS: Way[] = [
+  {
+    value: "ai",
+    label: "Yapay Zeka ile",
+    lead: "Ajan dosyaları yazar, paketleri kurar, bileşeni yerine koyar. dev-starter kuruluysa komutlar hazır; değilse görev metnini yapıştır.",
+    steps: [
+      {
+        t: "dev-starter Komutları (Claude Code)",
+        d: "Depoyu bir kez klonla ve bootstrap'i çalıştır; komutlar her projede açılır.",
+        title: "Terminal",
+        code: "git clone https://github.com/ahmetakyapi/dev-starter ~/dev-starter\nbash ~/dev-starter/machine/bootstrap.sh",
+      },
+      {
+        t: "Projede Kullan",
+        d: "Bileşen, tema ya da yeni proje: ne istediğini komutun yanına yaz.",
+        title: "Claude Code",
+        code: "/snippet date-picker rezervasyon formunda\n/theme cobalt\n/new-project rezervasyon-paneli",
+      },
+      {
+        t: "dev-starter Yoksa: Görev Metni",
+        d: "Claude Code, Cursor ya da Copilot'a yapıştır. Her bileşenin belgesinde o bileşene özel, adım adım metin var.",
+        title: "Ajan İçin Görev Metni",
+        code: `Bu Next.js (Tailwind v4) projesine dev-starter kütüphanesinden "date-picker" bileşenini ekle.\n1. npx shadcn@latest add ${REGISTRY}/date-picker.json (components.json yoksa önce npx shadcn@latest init)\n2. Token'lar yoksa: npm i @ahmetakyapi/theme ve globals.css'e @import "@ahmetakyapi/theme/theme.css";\n3. Var olan dosyanın üstüne yazma, hex renk yazma, token sınıfı kullan.\n4. Bileşeni şurada kullan: <BURAYI DOLDUR>. typecheck ve lint temiz geçsin.`,
+      },
+    ],
+  },
+  {
+    value: "shadcn",
+    label: "shadcn",
+    lead: "Her Next projesinde, depoyu klonlamadan. Bağımlı bileşenler, yardımcı dosyalar ve npm paketleri kendiliğinden gelir.",
+    steps: [
+      { t: "Bir Kez Hazırla", d: "Projede components.json yoksa.", title: "Terminal", code: "npx shadcn@latest init" },
+      { t: "Bileşeni Ekle", d: "Adres her bileşenin Projeye Al bloğunda.", title: "Terminal", code: `npx shadcn@latest add ${REGISTRY}/date-picker.json` },
+      { t: "Bütün Liste", d: "Kayıt dizini: her bileşenin adı, türü ve dosyası.", title: "Kayıt", code: `${REGISTRY}/registry.json` },
+    ],
+  },
+  {
+    value: "add-ui",
+    label: "dev-starter Aracı",
+    lead: "Depo bilgisayarındaysa en güvenli yol: var olan dosyanın üstüne yazmaz, farkı söyler, eksik token ve sağlayıcıyı uyarır.",
+    steps: [
+      { t: "Listele", d: "Bütün bileşenler, kategorileriyle.", title: "Terminal", code: "node ~/dev-starter/scripts/add-ui.mjs --list" },
+      { t: "Önce Dene", d: "Hiçbir şey yazmadan ne olacağını gösterir.", title: "Terminal", code: "node ~/dev-starter/scripts/add-ui.mjs . date-picker --dry-run" },
+      { t: "Kur", d: "Dosyaları kopyalar, eksik paketleri kurar (--install).", title: "Terminal", code: "node ~/dev-starter/scripts/add-ui.mjs . date-picker chart-card --install" },
+    ],
+  },
+  {
+    value: "npm",
+    label: "npm Paketi",
+    lead: "Kaynak kopyalamadan: tema token'ları ve Next'e bağlı olmayan bileşen kiti paket olarak.",
+    steps: [
+      { t: "Kur", d: "Tema token'ları ve bileşen kiti.", title: "Terminal", code: "npm install @ahmetakyapi/theme @ahmetakyapi/ui motion" },
+      {
+        t: "CSS'e Bağla",
+        d: "Tailwind node_modules'u taramaz: kit sınıfları source.css ile gelir.",
+        title: "app/globals.css",
+        code: '@import "tailwindcss";\n@import "@ahmetakyapi/theme/theme.css";\n@import "@ahmetakyapi/ui/source.css";',
+      },
+      { t: "Kullan", d: "Kökte LazyMotion sağlayıcısı şart (bileşenler m.* kullanır).", title: "app/page.tsx", code: 'import { Surface, Button, Chip } from "@ahmetakyapi/ui";' },
+    ],
+  },
+  {
+    value: "manual",
+    label: "Elle",
+    lead: "Hiç araç kullanmadan: dosyayı GitHub'dan al, paketleri kur, token'ları bağla. Her bileşenin belgesindeki Elle sekmesi bütün dosyaları sırasıyla gösterir.",
+    steps: [
+      { t: "Paketleri Kur", d: "Bileşenin npm satırındaki paketler; çoğunda bu üçü yeter.", title: "Terminal", code: "npm install clsx tailwind-merge lucide-react" },
+      {
+        t: "Dosyayı Kopyala",
+        d: "Ham dosyayı indir ya da belgedeki Kopyala butonunu kullan; bağımlı bileşenler de aynı yolla.",
+        title: "Terminal",
+        code: "curl -o components/ui/date-picker.tsx \\\n  https://raw.githubusercontent.com/ahmetakyapi/dev-starter/main/snippets/ui/date-picker.tsx",
+      },
+      { t: "Token'ları Bağla", d: "Bir kez; şablonla açılan projede hazır.", title: "app/globals.css", code: '@import "tailwindcss";\n@import "@ahmetakyapi/theme/theme.css";' },
+    ],
+  },
+];
+
+function WayPanel({ way }: { way: Way }) {
+  return (
+    <div className="mt-5">
+      <p className="max-w-2xl text-read text-body">{way.lead}</p>
+      <ol className="mt-5 grid gap-3 lg:grid-cols-3">
+        {way.steps.map((s, i) => (
+          <li key={s.t} className="flex min-w-0 flex-col rounded-2xl bg-surface p-2">
+            <div className="px-3 pt-3 pb-4">
+              <p className="font-mono text-small text-muted">Adım {i + 1}</p>
+              <p className="mt-2 text-title font-semibold text-strong">{s.t}</p>
+              <p className="mt-1.5 text-base text-body">{s.d}</p>
+            </div>
+            <CodeBlock title={s.title} code={s.code} wrap className="mt-auto bg-overlay shadow-raised" />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 function GirisSayfasi() {
   return (
@@ -280,8 +396,8 @@ function GirisSayfasi() {
       <Section id="tema" title="Tema" description="Token'ların kendisi: değerler kaynaktan okunur, oranlar hesaplanır.">
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {THEME_PAGES.map((page, i) => (
-            // Yedinci kart (Sakin Akış Ritmi) satırı tek başına doldurur: son satırda boş hücre kalmaz.
-            <li key={page.id} className={i === 6 ? "sm:col-span-2 lg:col-span-3" : undefined}>
+            // Sekizinci kart (Sakin Akış Ritmi) geniş ekranda iki hücre: son satırda boş hücre kalmaz.
+            <li key={page.id} className={i === 7 ? "lg:col-span-2" : undefined}>
               <a
                 href={storyHref(page.id)}
                 target="_top"
@@ -344,6 +460,14 @@ function GirisSayfasi() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section
+        id="baska-projeye"
+        title="Başka Projeye Ekleme"
+        description="Bileşenler, tema ve şablonlar herhangi bir Next projesine beş yoldan girer. Her bileşenin belgesinde aynı yollar o bileşen için hazır yazılı: sayfanın başında Projeye Al, altında Kurulum ve Kullanım."
+      >
+        <Tabs aria-label="Ekleme Yolu" items={WAYS.map((w) => ({ value: w.value, label: w.label, panel: <WayPanel way={w} /> }))} />
       </Section>
     </DocPage>
   );

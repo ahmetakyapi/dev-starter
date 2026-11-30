@@ -59,6 +59,33 @@ export function stripComments(src) {
 }
 
 /**
+ * Dosyanın değer dışa aktarımları (bileşen, kanca, sabit), kaynak sırasıyla.
+ * Tip dışa aktarımları (`export type`, `export interface`) ayrı döner:
+ * Storybook'un "Kullanım" bölümü içe aktarma satırını bunlardan yazar.
+ */
+export function parseExports(src) {
+  const code = stripComments(src)
+  const values = []
+  const types = []
+  const push = (list, name) => {
+    if (name && name !== 'default' && !list.includes(name)) list.push(name)
+  }
+  for (const m of code.matchAll(/^export\s+(?:default\s+)?(?:async\s+)?(function\*?|const|let|class|type|interface|enum)\s+([A-Za-z_$][\w$]*)/gm)) {
+    push(m[1] === 'type' || m[1] === 'interface' ? types : values, m[2])
+  }
+  for (const m of code.matchAll(/^export\s+(type\s+)?\{([^}]*)\}(?!\s*from)/gm)) {
+    for (const part of m[2].split(',')) {
+      const t = part.trim()
+      if (!t) continue
+      const isType = Boolean(m[1]) || t.startsWith('type ')
+      const name = t.replace(/^type\s+/, '').split(/\s+as\s+/).pop()
+      push(isType ? types : values, name)
+    }
+  }
+  return { values, types }
+}
+
+/**
  * İçe aktarımlar: `{ spec, names }`. `names` adlandırılmış içe aktarılanlar
  * (`type` önekleri ve `as` takma adları ayıklanmış); hedefte eksik dışa
  * aktarımı yakalamak için kullanılır.

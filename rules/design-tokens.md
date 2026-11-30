@@ -59,6 +59,11 @@ Gate Agent bu pattern'leri arar. Eşleşme = ihlal.
 > geçerli; "üç yer" sınırı yeni projelerin ve `signature`/`verdant`/`ember`/`iris`
 > paletine geçen projelerin kimlik kuralıdır, eski projelerde zorlanmaz.
 
+> **2026-11-30 — Ufuk degradeleri:** geniş zemin için sekiz sabit gökyüzü
+> tonu `bg-horizon-*` (Tema → Ufuk Degradeleri). Kimlik degradesi değil,
+> "üç yer" sayımına girmez; metin yalnız üst şeritte ve `text-horizon-light`
+> / `text-horizon-dark` ile. Elle atmosfer degradesi yazma, bu token'ları kullan.
+
 **Degrade yasak değildir.** Marka ifadesinin meşru bir aracıdır — başlıkta da,
 butonda da, metinde de kullanılabilir. Yasaklanan tek şey yoktur; **disiplinsizlik**
 vardır. İki kural bağlayıcıdır, gerisi tasarım kararıdır.

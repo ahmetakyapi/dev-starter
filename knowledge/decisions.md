@@ -2006,3 +2006,39 @@ metin, logo, fotoğraf, klasik resim ve marka alınmadı.
   işaretli çizgili hücreler), tarih seçici şeridi (zaten `date-calendar` var), kanban
   sürükleme demosu (`kanban-board` var; sahne olarak gerekirse oradan).
 
+## Ufuk Degradeleri ve Bileşen Belgesinde Kurulum Rehberi (2026-11-30)
+
+**Karar 1 — Ufuk degradeleri (`bg-horizon-*`).** Sekiz gökyüzü tonu
+(Gündoğumu, Gece Yarısı, Faraday, Alacakaranlık, Fiyort, Lavanta, Kumul,
+Derin Deniz) tema katmanına eklendi: `--horizon-<ad>` değişkeni,
+`bg-horizon-<ad>` sınıfı, `horizons` JS aynası; metin rengi
+`text-horizon-light` / `text-horizon-dark`. Üç dosyada aynı (paket
+`theme.css`, iki şablonun `globals.css`i), `tests/contract.test.ts` eşitliği
+ve üst şeridin (0–12 %) AA oranını ölçer.
+
+**Gerekçe.** Kullanıcı ekran görüntüsüyle (Sunrise, Midnight, Faraday
+kartları) bu tonları istedi. Geniş kahraman ve kapak zemininde palet
+degradesi fazla doygun; atmosfer degradesi sakin ve paletten bağımsız.
+
+**Sınır.** Kimlik degradesi değildir: "degrade yalnız üç yerde ve tek renk
+ailesi" kuralı (rules/design-tokens.md) birincil eylem, marka karosu ve
+display başlık içindir, ufuk zemini onların yerini almaz. Ufuk zemini temayla
+dönmez; bu yüzden metin `text-strong` değil `text-horizon-*`. Metin yalnız
+üst şeritte, açık uçta metin yok.
+
+**Karar 2 — Bileşen belgesinde "Kurulum ve Kullanım".** Her bileşen
+belgesi (Storybook docs sayfası, `storybook/.storybook/install-block.tsx`)
+başlığın altında "Projeye Al" özeti (shadcn / dev-starter / Claude Code
+sekmeli tek komut; Kaynak Kodu, Ham Dosya, Kayıt JSON, belge bağlantısı) ve
+prop tablosunun altında üç sekmeli rehber taşır: Yapay Zeka (`/snippet` +
+herhangi bir ajana yapıştırılacak bileşene özel görev metni + kontrol
+listesi), Komutla, Elle (bütün dosyalar bağımlılık sırasıyla, içerik
+`/r/<ad>.json`dan; yayındaki kaynakla aynı). Altında içe aktarma satırı
+(kayıttaki yeni `exports` alanından) ve örnek sayfa. Başlangıç sayfasına
+"Başka Projeye Ekleme" (beş yol) eklendi; belgeye sağda "Bu Sayfada"
+içindekiler (`docs.toc`).
+
+**Gerekçe.** Kullanıcı her bileşenin altında nasıl eklenip kullanıldığının
+"çok detaylı ve kolay" anlatılmasını, agentic ve elle ekleme yollarının
+ayrı ayrı yazılmasını istedi. Veri elle yazılmaz: hepsi `registry.json`dan.
+

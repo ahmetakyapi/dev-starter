@@ -388,6 +388,19 @@ Varsayılan: metin düz renktir. İstisna yalnızca kısa display metninde ve d�
 
 ---
 
+### Ufuk Degradeleri (2026-11-30)
+
+Kahraman, kapak, vitrin kartı ve OG görseli için sekiz sabit gökyüzü
+zemini: `bg-horizon-sunrise`, `-midnight`, `-faraday`, `-dusk`, `-fjord`,
+`-lavender`, `-dune`, `-deep-sea`. Palet ve temadan bağımsız (iki temada
+aynı). Metin üst şeritte, rengi `text-horizon-light` ya da
+`text-horizon-dark` (hangisi: `horizons.<ad>.ink`, Storybook → Tema → Ufuk
+Degradeleri). Birincil eylem yine `bg-cta`.
+
+```tsx
+<section className="bg-horizon-sunrise text-horizon-light">…</section>
+```
+
 ## 8. `dark:` Yerine Token
 
 ```tsx

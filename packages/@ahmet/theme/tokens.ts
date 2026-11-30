@@ -193,6 +193,76 @@ export const gradients = {
 } as const
 
 /**
+ * Ufuk degradeleri — gökyüzü tonunda geniş zemin (kahraman, kapak, vitrin
+ * kartı, OG görseli). Palet ve temadan bağımsız, iki temada aynı. Kimlik
+ * degradesi değil: birincil eylem ve marka karosu paletten gelir.
+ * CSS karşılığı `--horizon-<ad>` / `bg-horizon-<ad>`. Metin yalnız üst
+ * bölgede; rengi `ink`: `light` → `text-horizon-light`, `dark` →
+ * `text-horizon-dark` (oran tests/contract.test.ts'te ölçülür).
+ */
+export const horizons = {
+  sunrise: {
+    title: 'Gündoğumu',
+    css: 'bg-horizon-sunrise',
+    value: 'linear-gradient(180deg, #4a52a3 0%, #6a68a8 14%, #8f86a6 26%, #b4a5a2 38%, #d0b49d 47%, #e7cba1 56%, #eed7b3 66%, #f2e4cb 78%, #f6eee2 88%, #f9f8f6 100%)',
+    ink: 'light',
+    use: 'Kahraman, kapak, karşılama',
+  },
+  midnight: {
+    title: 'Gece Yarısı',
+    css: 'bg-horizon-midnight',
+    value: 'linear-gradient(180deg, #121721 0%, #161b26 28%, #1c2336 40%, #2a3158 52%, #3c4385 64%, #4f56a3 72%, #6e74b9 80%, #a1a5d6 89%, #d2d4ec 95%, #eceef8 100%)',
+    ink: 'light',
+    use: 'Koyu kahraman, gece modu kapağı',
+  },
+  faraday: {
+    title: 'Faraday',
+    css: 'bg-horizon-faraday',
+    value: 'linear-gradient(165deg, #b2b2b2 0%, #b8b7b2 25%, #bfb8a9 45%, #c6b99f 62%, #cdbd98 80%, #ddcdaf 100%)',
+    ink: 'dark',
+    use: 'Sakin vitrin kartı, ürün sahnesi',
+  },
+  dusk: {
+    title: 'Alacakaranlık',
+    css: 'bg-horizon-dusk',
+    value: 'linear-gradient(180deg, #2b2645 0%, #4c3d63 25%, #82597a 48%, #c27d78 70%, #e7ad8c 88%, #f3d3b5 100%)',
+    ink: 'light',
+    use: 'Hikaye, blog kapağı',
+  },
+  fjord: {
+    title: 'Fiyort',
+    css: 'bg-horizon-fjord',
+    value: 'linear-gradient(180deg, #0e2427 0%, #1d4446 28%, #3f6f6c 52%, #86a8a0 76%, #d3e2dc 92%, #eef4f1 100%)',
+    ink: 'light',
+    use: 'Doğa, sağlık, sakin pano',
+  },
+  lavender: {
+    title: 'Lavanta',
+    css: 'bg-horizon-lavender',
+    value: 'linear-gradient(180deg, #5d5b9e 0%, #8a83b8 30%, #b8a9cc 58%, #dccbdc 80%, #f3ebef 100%)',
+    ink: 'light',
+    use: 'Boş durum, karşılama kartı',
+  },
+  dune: {
+    title: 'Kumul',
+    css: 'bg-horizon-dune',
+    value: 'linear-gradient(180deg, #6e5440 0%, #9c7856 30%, #c9a47e 58%, #e5ccaa 80%, #f6ecdd 100%)',
+    ink: 'light',
+    use: 'Seyahat, sıcak kapak',
+  },
+  deepSea: {
+    title: 'Derin Deniz',
+    css: 'bg-horizon-deep-sea',
+    value: 'linear-gradient(180deg, #0a1430 0%, #13285a 30%, #2b5c96 56%, #6f9fcc 78%, #c5ddef 94%, #eaf3fa 100%)',
+    ink: 'light',
+    use: 'Teknik kapak, OG görseli',
+  },
+} as const
+
+/** Ufuk zemininin üstündeki metin renkleri (`text-horizon-light` / `-dark`). */
+export const horizonInk = { light: '#ffffff', dark: '#15171f' } as const
+
+/**
  * Sistem katmanı — theme.css bölüm 1'in JS aynası (gölgeler hariç).
  * CSS'te `bg-page`, `text-strong` olarak kullanılır; buradaki değerler
  * yalnızca CSS değişkeni çözülemeyen yüzeyler (OG görseli) içindir.
@@ -573,6 +643,7 @@ export const theme = {
   animation,
   motion,
   gradients,
+  horizons,
   roles,
   palettes,
   chart,
