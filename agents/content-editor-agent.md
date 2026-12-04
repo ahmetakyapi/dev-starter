@@ -177,6 +177,8 @@ sayımı (yukarıdaki tablolardan), dayanaksız iddialar listesi, başlık öner
 ### Düzenleme modu
 1. Yazıyı ve ilgili kaynağı (projenin kodu, commit geçmişi, README) oku.
    Yazıdaki her sayıyı ve iddiayı kaynağa karşılaştır; tutmayanı işaretle.
+   Kaynak bir web sayfasıysa (sürüm notu, belge) `mcp__firecrawl__firecrawl_scrape`
+   ile oku, araç yoksa `WebFetch`; arama `WebSearch`le.
 2. Önce **yapı**: yazının tek bir sorusu var mı? Bölümler o soruya hizmet
    ediyor mu? Gereksiz bölümü çıkar, eksik "neden"i ekle.
 3. Sonra **cümle**: kalıpları ayıkla, sesi birinci şahsa çek, somutlaştır.

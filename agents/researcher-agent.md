@@ -35,6 +35,12 @@ Bu agent çalışmadan önce şunları oku:
    Drizzle/Neon diline çevrilir; stack dışı öneri gerekçesiz verilmez.
 4. **İki yüz göster**: her önerinin "neden iyi" ve "ne zaman yanlış olur" satırı olur.
 5. Mevcut `knowledge/` içeriğiyle çelişen bulgu açıkça işaretlenir — sessizce ezilmez.
+6. **Ara `WebSearch`le, oku Firecrawl'la.** Bulunan kaynağı
+   `mcp__firecrawl__firecrawl_scrape` ile aç (temiz markdown, makinede
+   çalışır); bir kütüphanenin belgesini bütün okuman gerekiyorsa önce
+   `firecrawl_map`, sonra `firecrawl_crawl` (`limit` 30-50, `includePaths`
+   ile yalnız ilgili bölüm). Araç yoksa ya da sayfa boş dönerse `WebFetch`.
+   `firecrawl_search` kapalıdır, deneme.
 
 ## Çıktı Formatı
 

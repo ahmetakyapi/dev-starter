@@ -119,6 +119,7 @@ Son gözden geçirme: 2026-10-03
 | İhtiyaç | Varsayılan | Halka | Not / ne zaman değil |
 |---|---|---|---|
 | Paralel agent oturumlarını izlemek (Mac) | cmux | Dene | Yalnız aynı anda birden fazla yerel oturum varsa; bulut oturumuna katkısı yok. Global CLAUDE.md fark edince bir kez önerir. Alternatif Herdr (SSH/telefon ağırlıklı çalışmada). `cmux hooks setup` sonrası ekosistem hook'larının çalıştığı doğrulanmadan Benimse'ye çıkmaz. `machine/README.md → Paralel Oturumlar`. |
+| Ajanların web'den okuması (sayfa, site haritası, belge taraması) | Firecrawl Local (`firecrawl` MCP, `FIRECRAWL_CLOUD=off`) | Dene | Arama için DEĞİL (arama `WebSearch`; Firecrawl'un araması bulutta). 0.1.x, Kasım 2026'da çıktı; bootstrap sabit sürüm kurar. Bulut oturumunda kurulu değil → `WebFetch`. Görsel ölçüm Playwright'ın işi. `machine/README.md → Firecrawl Local`. |
 
 ## Mobil
 

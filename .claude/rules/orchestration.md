@@ -67,7 +67,11 @@ Gerekçe `knowledge/decisions.md` → "Bağlam Dosyaları".
 - **Açık `tools` listesi MCP araçlarını ve `Skill`i dışarıda bırakır**
   (resmi belge, 10 Kasım 2026). Sonuçları: (1) rol dosyası bir MCP aracını
   "varsa kullan" diyorsa wrapper onu adıyla saymalıdır (`design-reviewer` →
-  `mcp__playwright__*`); (2) subagent slash komutu/skill ÇAĞIRAMAZ — rol
+  `mcp__playwright__*`; `researcher`, `strategist`, `content-editor` →
+  Firecrawl'un dört yerel aracı
+  `mcp__firecrawl__firecrawl_{scrape,map,crawl,check_crawl_status}`, bulut
+  araçları bilerek dışarıda — `machine/README.md → Firecrawl Local`);
+  (2) subagent slash komutu/skill ÇAĞIRAMAZ — rol
   dosyasında "Kullandığı Skills" tablosu olmaz, yerine doğrudan çalışan
   komutlar yazılır (`bash ~/dev-starter/scripts/...`); (3) `disallowedTools`a
   `Bash(git push *)` gibi belirteçli giriş yazılmaz, aracın TAMAMINI kaldırır.

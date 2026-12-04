@@ -11,8 +11,8 @@ Odak: **$ARGUMENTS** (boşsa dört eksenin hepsi)
    (Görev Tanımı: `to: ST`, odak, canlı adres, `cikti: docs/ROADMAP-ONERI.md`).
    Rol tanımı: `~/dev-starter/agents/strategist-agent.md` → "Roadmap Akışı".
 2. Projenin canlı adresi CLAUDE.md, README ya da `package.json`'da varsa
-   Görev Tanımı'na koy: agent siteyi gerçekten açar (WebFetch; ekran
-   görüntüsü ve konsol için Playwright betiği). Açamazsa raporda söyler.
+   Görev Tanımı'na koy: agent siteyi gerçekten açar (Firecrawl `map` +
+   `scrape`, yoksa WebFetch; ekran görüntüsü ve konsol için Playwright betiği). Açamazsa raporda söyler.
 3. Çıktı (agent yazar): `docs/ROADMAP-ONERI.md`:
    - "Sıradaki 5 İş" tablosu (iş, etki 1-5, çaba S/M/L, neden şimdi)
    - Fırsatlar (keşif isteyen büyük fikirler)

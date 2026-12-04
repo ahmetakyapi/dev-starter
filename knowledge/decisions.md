@@ -2063,3 +2063,38 @@ yükseklik içerikten), ufuk bantlı bölüm başı. Parçalar
 `storybook/stories/_lib/install-ui.tsx`te; bileşen belgesi ve Başlangıç aynı
 parçaları kullanır.
 
+
+## Web'den Okuma — Firecrawl Local, Arama WebSearch'te Kalır (2026-12-04)
+
+Kullanıcı Firecrawl Local'ın crawl duyurusunu gönderdi ve ajanların,
+skill'lerin internet aramalarını bununla yapmasını istedi, önce mantıklı mı
+diye bakılmasını şart koştu.
+
+**İnceleme:** Firecrawl Local (firecrawl/firecrawl `apps/local`, MIT, Rust,
+crates.io `firecrawl-local`) sayfa okuma (`scrape`), site haritası (`map`) ve
+taramayı (`crawl`) makinede yapar, MCP sunucusu ve yerel v2 API sunar. Arama
+YAPMAZ: belgesi açıkça "makinede arama dizini yok" der, `search` Firecrawl
+bulutuna gider (anahtarsız kullanım hız sınırlı, kurulum kimliği gönderilir).
+Bu konteynerde 0.1.1 derlenip denendi: tek sayfa 0,4 sn, Drizzle belgesinden
+40 sayfa 4,5 sn, JS'li sayfa doğru markdown, MCP "Connected".
+
+**Karar:**
+1. **Arama `WebSearch`te kalır.** Firecrawl'un araması bulut hizmeti; ondan
+   bir şey kazanmıyoruz, hız sınırı ve dışarı veri gönderimi ekliyoruz.
+2. **Okuma Firecrawl'a geçer.** `WebFetch` özetlenmiş içerik döndürür;
+   Firecrawl sayfanın kendisini temiz markdown olarak verir ve bütün siteyi
+   tarayabilir. researcher'ın "arama özeti kaynak değildir, aç ve oku" kuralı,
+   strategist'in rakip sitesini gezmesi ve `/harvest`in site haritası buna
+   oturur. Araç yoksa ya da sayfa boş dönerse `WebFetch` yedektir.
+3. **`FIRECRAWL_CLOUD=off` + `--public-only`.** Makineden yalnız okunan siteye
+   gidilir; okunan sayfadaki gizli talimat ajanı iç ağa yöneltemez.
+4. **Subagent'a yalnız dört yerel araç.** MCP sunucusu 31 araç açıyor (çoğu
+   bulut); wrapper'ların açık `tools` listesi yalnız
+   `scrape`/`map`/`crawl`/`check_crawl_status`ı sayar.
+5. **Sabit sürüm.** İkili `FIRECRAWL_LOCAL_VERSION`, `npx` ile koşan MCP
+   paketi `FIRECRAWL_MCP_PACKAGE` (bootstrap); anatomy/cinecode'daki tedarik
+   zinciri gerekçesiyle aynı.
+
+**Ne zaman yeniden bakılır:** Firecrawl yerel bir arama yolu çıkarırsa ya da
+`WebSearch` bir oturum türünde yoksa. Radar halkası "Dene": bir proje turunda
+uçtan uca kullanılıp ders yazılınca Benimse'ye çıkar.

@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Web'den okuma: Firecrawl Local — 2026-12-04
+
+- `machine/bootstrap.sh`: `firecrawl-local` 0.1.1 (cargo, sabit sürüm) ve user kapsamında `firecrawl` MCP sunucusu (`FIRECRAWL_CLOUD=off`, `--public-only`, `firecrawl-mcp@3.42.0`). Rust yoksa adım atlanır.
+- Global kural (`machine/CLAUDE.md` → "Web'den Okuma"): arama `WebSearch`, okuma Firecrawl (`scrape` / `map` / `crawl`), yedek `WebFetch`.
+- `researcher`, `strategist`, `content-editor` wrapper'ları dört yerel aracı sayar; rol dosyaları, `/harvest` (önce site haritası) ve `/roadmap` buna göre.
+- Kayıt: `knowledge/decisions.md` → "Web'den Okuma", tech-radar "Geliştirme Ortamı" (Dene), `machine/README.md → Firecrawl Local`.
+
 ### Degrade paletleri, görsel kurulum anlatısı, paket sürümleri — 2026-11-30
 
 - Tema: yirmi degrade paleti (`bg-gradient-aurora-night` … `bg-gradient-midnight-bloom`), beş durak (0/25/50/75/100 %, 180°), ruh hali etiketi (Gece, Sıcak, Sakin, Pastel, Serin, Toprak, Neon, Cesur, Nötr, Zarif, Derin, Mücevher, Canlı); JS aynası `gradientPalettes` + `gradientMoods`, metin rengi `ink` / `inkTop` / `inkBottom`. Üç CSS dosyasında aynı; sözleşme testi eşitliği ve kontrastı (başlık ≥ 3, küçük metin ≥ 4.5) ölçer.

@@ -1,7 +1,7 @@
 ---
 name: strategist
 description: Ürün ve teknoloji strateji ortağı — NE yapılacağının karar malzemesini üretir. Yeni fikri pazar taraması, 2-3 yön seçeneği, palet/teknoloji seçimi ve MVP planına çevirir (docs/KICKOFF.md + taslak docs/PRODUCT.md); var olan projede sıradaki en değerli 5 işi önerir (docs/ROADMAP-ONERI.md). Kod yazmaz. /kickoff, /roadmap ve "şöyle bir fikrim var", "yeni proje", "bu projeye ne eklesek", "yol haritası", "pazarda ne var" dendiğinde kullan. Tek bir teknik sorunun NASIL çözüldüğü researcher'ın işidir.
-tools: Read, Glob, Grep, Bash, WebSearch, WebFetch, Write, Edit
+tools: Read, Glob, Grep, Bash, WebSearch, WebFetch, Write, Edit, mcp__firecrawl__firecrawl_scrape, mcp__firecrawl__firecrawl_map, mcp__firecrawl__firecrawl_crawl, mcp__firecrawl__firecrawl_check_crawl_status
 disallowedTools: NotebookEdit
 model: inherit
 color: pink

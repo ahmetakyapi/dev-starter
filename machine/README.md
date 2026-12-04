@@ -56,7 +56,11 @@ Sırayla:
    anatomy ile aynı `pinned_skill` yolu. Node 22+, Python 3, ffmpeg ve Chrome
    ister. Kitin "güncelle" komutu (`git pull`) sabit commit'te çalışmaz:
    yükseltme `CINECODE_REF`'i değiştirmektir.
-10. **Eklentiler** — builtin eklentiler etkinleştirilir.
+10. **Firecrawl Local** — `cargo install firecrawl-local` (sabit sürüm,
+    `FIRECRAWL_LOCAL_VERSION`) ve user kapsamında `firecrawl` MCP sunucusu
+    (`FIRECRAWL_CLOUD=off`, `--public-only`, MCP paketi
+    `FIRECRAWL_MCP_PACKAGE`e sabit). Rust yoksa atlanır; ayrıntı aşağıda.
+11. **Eklentiler** — builtin eklentiler etkinleştirilir.
 
 Hedefte farklı bir dosya varsa üzerine yazılmaz: önce
 `~/.claude/backups/bootstrap-<tarih>/` altına taşınır. Zaten doğru bağlı olan
@@ -186,6 +190,60 @@ müzik videosu; `motion-film` ile iş bölümü o skill'in § 1b'sinde). Proje d
 **Hesaptan gelenler** (bootstrap kurmaz, `/login` getirir): claude.ai'de etkin
 olan eklenti ve skill'ler (ör. design, engineering, data eklentileri,
 `design-dna`, `scroll-craft`).
+
+---
+
+## Firecrawl Local
+
+Ajanların web'den okuma aracı (firecrawl/firecrawl `apps/local`, MIT, Rust).
+Sayfayı ve bütün siteyi bu makinede temiz markdown'a çevirir; veritabanı,
+kuyruk ya da konteyner istemez. JavaScript isteyen sayfayı makinedeki Chrome
+ile çizer (Chrome yoksa statik sayfalar yine çalışır).
+
+**Ne için:** okumak. Kaynağı açıp okuma (researcher "arama özeti kaynak
+değildir"), rakip siteyi baştan sona gezme (strategist), belge sitesini toplu
+indirip okuma, `/harvest` öncesi sitenin adres haritası.
+
+**Ne için değil:** arama. `search` Firecrawl bulutunda koşar (makinede arama
+dizini yok); biz aramayı `WebSearch`le yapıyoruz, bu yüzden
+`FIRECRAWL_CLOUD=off`: makineden yalnız okunan siteye gidilir, kurulum kimliği
+gönderilmez, bulut araçları (`firecrawl_search`, `firecrawl_agent`,
+`alexandria_*`, `firecrawl_monitor_*`) hata döner. Görsel ölçüm ve ekran
+görüntüsü Playwright'ın işi.
+
+| Araç (`mcp__firecrawl__…`) | Ne zaman |
+|---|---|
+| `firecrawl_scrape` | tek sayfa, markdown |
+| `firecrawl_map` | sitenin bütün adresleri (site haritası + giriş sayfası) |
+| `firecrawl_crawl` + `firecrawl_check_crawl_status` | belge ya da site taraması; `limit` ve `includePaths` ver |
+
+Subagent wrapper'ları (`researcher`, `strategist`, `content-editor`) bu dört
+aracı adıyla sayar: açık `tools` listesi MCP araçlarını kendiliğinden almaz,
+böylece bulut araçları da subagent'a hiç açılmaz.
+
+Komut satırından da çalışır (MCP'siz, ör. bulut oturumunda kuruluysa):
+
+```bash
+firecrawl-local scrape https://example.com --markdown --public-only
+firecrawl-local map https://nextjs.org --limit 50
+firecrawl-local crawl https://orm.drizzle.team/docs/overview --entire-domain \
+  --include '^/docs/' --limit 40 --out ./pages --public-only
+```
+
+`crawl` yalnız başlangıç yolunun altını izler; `/docs/overview`dan başlayıp
+bütün `/docs`u istiyorsan `--entire-domain --include '^/docs/'`.
+`robots.txt`e uyar ve kendini `FirecrawlLocal` diye tanıtır.
+
+**Sınırlar:** `json`/`summary` biçimleri ve tarayıcı `actions` yerelde yok;
+iki katmanı da engelleyen site boş döner (`FIRECRAWL_CLOUD=off` olduğundan
+bulut yedeği yok) → `WebFetch`. İlk kurulum Rust ve C derleyicisi ister,
+derleme ~8 dakika. Bulut oturumunda (claude.ai/code) bootstrap koşmaz; orada
+araç yoksa ajanlar `WebFetch`e döner.
+
+**Deneme (4 Aralık 2026, 0.1.1 + firecrawl-mcp@3.42.0):** tek sayfa 0,4 sn;
+Drizzle belgesinden 40 sayfa 4,5 sn; JS'li bir belge sayfası doğru markdown;
+MCP sunucusu `claude mcp get` ile "Connected", `firecrawl_scrape` çalıştı,
+`firecrawl_search` beklendiği gibi kapalı.
 
 ---
 

@@ -20,6 +20,12 @@ görüntüsü depoya girmez (`.tmp-*` ya da scratchpad).
 
 ## 1. Yakala (ölç, tahmin etme)
 
+Önce sitenin haritası: `mcp__firecrawl__firecrawl_map` (ya da
+`firecrawl-local map <url> --limit 200`) bütün sayfaları verir; hangi
+sayfaların taranacağı buradan seçilir, ana sayfayla yetinilmez. Sayfa
+metni ve bölüm başlıkları için `firecrawl_scrape` (markdown) yeter; görsel
+ölçüm aşağıdaki gibi Playwright'la.
+
 Playwright (bulut oturumunda kurulu: `require('playwright')`; yerelde
 Playwright MCP ya da `puppeteer-core` + sistem Chrome):
 

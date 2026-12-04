@@ -153,7 +153,10 @@ oturum** alır ve `/new-project`e o geçer; sen proje kurmazsın.
 ## Roadmap Akışı (var olan proje)
 
 1. **Oku:** CLAUDE.md, docs/, package.json, son 30 commit, rota listesi. Canlı
-   adres varsa aç ve gerçekten kullan: `WebFetch` içerik ve yapı için yeter;
+   adres varsa aç ve gerçekten kullan: içerik ve yapı için
+   `mcp__firecrawl__firecrawl_map` (bütün rotalar) + `firecrawl_scrape` (yoksa
+   `WebFetch`) yeter; rakip ürünü baştan sona okumak gerekiyorsa
+   `firecrawl_crawl` (`limit` 30-50). Arama `WebSearch`le;
    ekran görüntüsü ve konsol gerekiyorsa Bash'ten kısa bir Playwright betiği
    (bulut oturumunda kurulu; çalışan örnek
    `~/dev-starter/.claude/skills/clone-website/scripts/_browser.mjs`). Açamadıysan

@@ -158,6 +158,15 @@ burada değildi; 26 Ekim'de bulut oturumu dev-starter'a iki "Claude" commit'i at
   "Redesign — Preserve". Öncelik: proje teması > ekosistem kuralları > skill. Tablo, mod tespiti
   ve bilinen çakışmalar `design-skills.md`de.
 
+## Web'den Okuma — Firecrawl Local
+
+Arama `WebSearch`le. Bulunan sayfayı OKUMAK için `firecrawl` MCP sunucusu
+(bootstrap kurar, yerelde çalışır, temiz markdown): tek sayfa
+`firecrawl_scrape`, sitenin adres listesi `firecrawl_map`, belge/site taraması
+`firecrawl_crawl` (`limit` ver). Araç yoksa ya da sayfa boş/engelli dönerse
+`WebFetch`; ekran görüntüsü gerekiyorsa Playwright. `firecrawl_search` ve bulut
+araçları kapalıdır (`FIRECRAWL_CLOUD=off`). Ayrıntı `machine/README.md → Firecrawl Local`.
+
 ## Paralel Oturumlar — cmux Önerisi
 
 Kullanıcı **kendi Mac'inde aynı anda birden fazla Claude Code oturumu**

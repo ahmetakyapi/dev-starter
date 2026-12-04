@@ -52,6 +52,11 @@ CINECODE_REF="67f9807112b97ae253d4a5f0eccaccc46c3b2633"
 # Yükseltme: yeni SHA, SKILL.md ve references/ farkına bak, sonra commit.
 INSANCA_REF="00a4c45d13c86d81a282728d904b0ded5fa0030c"
 
+# Firecrawl Local (firecrawl/firecrawl apps/local, MIT): SABİT sürümler.
+# Gerekçe ve deneme kaydı aşağıda "▸ Firecrawl Local" adımında.
+FIRECRAWL_LOCAL_VERSION="0.1.1"
+FIRECRAWL_MCP_PACKAGE="firecrawl-mcp@3.42.0"
+
 # Builtin eklentiler: pazar yeri gerekmez, yalnızca etkinleştirilir.
 BUILTIN_PLUGINS=("cc-plugin-you-should-know@builtin")
 
@@ -257,6 +262,42 @@ echo "▸ insanca (Türkçe yazım skill'i, tahiryildiz/insanca, MIT) @ ${INSANC
 # content-editor blog, rehber ve README gibi uzun Türkçe metinde kullanır;
 # ölçüm: python3 ~/.claude/skills/insanca/scripts/olcum.py metin.txt
 pinned_skill insanca https://github.com/tahiryildiz/insanca "$INSANCA_REF"
+
+echo "▸ Firecrawl Local (web'den okuma: scrape, map, crawl) @ ${FIRECRAWL_LOCAL_VERSION}"
+# Sayfayı ve bütün siteyi KENDİ makinende temiz markdown'a çevirir; ajanlar
+# MCP araçlarıyla kullanır (machine/CLAUDE.md → "Web'den Okuma"). Arama
+# yapmaz: arama Firecrawl bulutunda, biz WebSearch kullanıyoruz; bu yüzden
+# FIRECRAWL_CLOUD=off (makineden dışarı yalnız okunan sitenin kendisine gidilir,
+# kurulum kimliği de gönderilmez). `--public-only`: sayfadaki gizli talimat
+# ajanı localhost'a / iç ağa yöneltemez. İkisi de SABİT sürüm: ikili crates.io
+# sürümüne, MCP katmanı (`npx` ile koşan npm paketi) FIRECRAWL_MCP_PACKAGE'a.
+# 4 Aralık 2026'da 0.1.1 + firecrawl-mcp@3.42.0 ile denendi: 40 sayfa 4,5 sn,
+# MCP "Connected". Yükseltme: iki sürümü değiştir, bootstrap'i yeniden koş.
+# Rust yoksa adım atlanır, kurulum durmaz; ajanlar WebFetch'e döner.
+FC_BIN="$HOME/.cargo/bin/firecrawl-local"
+command -v firecrawl-local >/dev/null 2>&1 && FC_BIN="$(command -v firecrawl-local)"
+if [[ "$("$FC_BIN" --version 2>/dev/null)" == "firecrawl-local ${FIRECRAWL_LOCAL_VERSION}" ]]; then
+  echo "  = firecrawl-local ${FIRECRAWL_LOCAL_VERSION}"
+elif command -v cargo >/dev/null 2>&1; then
+  echo "  · cargo install firecrawl-local ${FIRECRAWL_LOCAL_VERSION} (ilk derleme ~8 dk)"
+  run cargo install firecrawl-local --locked --version "${FIRECRAWL_LOCAL_VERSION}" \
+    || echo "  ⚠️  firecrawl-local kurulamadı (ağ? C derleyicisi?); sonra tekrar çalıştır"
+  FC_BIN="$HOME/.cargo/bin/firecrawl-local"
+else
+  echo "  ⚠️  Rust yok; Firecrawl Local atlandı (ajanlar WebFetch kullanır)."
+  echo "     curl --proto '=https' -sSf https://sh.rustup.rs | sh   # sonra bootstrap'i yeniden koş"
+fi
+if [[ -x "$FC_BIN" ]] || (( DRY )); then
+  if claude mcp get firecrawl 2>/dev/null | grep -q "$FIRECRAWL_MCP_PACKAGE"; then
+    echo "  = MCP sunucusu 'firecrawl' (user) zaten $FIRECRAWL_MCP_PACKAGE"
+  else
+    claude mcp get firecrawl >/dev/null 2>&1 && run claude mcp remove firecrawl -s user
+    run claude mcp add --scope user firecrawl \
+      -e FIRECRAWL_CLOUD=off -e "FIRECRAWL_MCP_PACKAGE=$FIRECRAWL_MCP_PACKAGE" \
+      -- "$FC_BIN" mcp --public-only \
+      || echo "  ⚠️  MCP kaydı yapılamadı; elle: claude mcp add --scope user firecrawl -e FIRECRAWL_CLOUD=off -- $FC_BIN mcp --public-only"
+  fi
+fi
 
 echo "▸ Eklentiler"
 for p in "${BUILTIN_PLUGINS[@]}"; do
