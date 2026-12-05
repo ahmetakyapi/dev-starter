@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-card",
+  "type": "registry:ui",
+  "title": "Eğilen Kart",
+  "description": "Vitrin değeri taşıyan tek ya da birkaç kart (plan, üyelik, öne çıkan çalışma): imleci izleyen 3B eğim (varsayılan 6°, en çok 8°) + imlecin altında yumuşak parlama; uzun metin ve form kartında değil",
+  "dependencies": [
+    "motion@^13.5.1"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+  ],
+  "files": [
+    {
+      "path": "snippets/ui/tilt-card.tsx",
+      "content": "\"use client\";\n\nimport { m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from \"motion/react\";\nimport { useSyncExternalStore, type PointerEvent, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Eğilen kart: imleç kartın üstünde gezerken kart o yöne birkaç derece\n * yatar ve imlecin altında yumuşak bir parlama gezer; imleç ayrılınca kart\n * yayla düzleşir, parlama söner. Kartın \"elle tutulur bir yüzey\" olduğunu\n * söyler.\n *\n * NE ZAMAN: vitrin değeri taşıyan TEK ya da birkaç kart (plan kartı, üyelik\n * kartı, öne çıkan çalışma, ürün görseli). NE ZAMAN DEĞİL: uzun metinli ya\n * da form içeren kart (eğim okumayı ve hedef almayı zorlaştırır), tablo\n * satırı, onlarca kartlık ızgara (her biri kıpırdarsa sayfa sallanır).\n * Tek bir butonu imlece çekmek için `magnetic`.\n *\n * NASIL ÇALIŞIR: imlecin karttaki konumu -0,5..0,5 aralığına oranlanır;\n * `rotateX/rotateY` yaylı motion value'dur (React yeniden çizmez). Açı\n * `maxTilt` derecedir (varsayılan 6) ve 8 ile SINIRLANIR: daha fazlası kart\n * içi metnin satırlarını gözle görülür biçimde yamultur. Parlama ayrı bir\n * katmandır (`pointer-events-none`, `aria-hidden`), içeriğin ÜSTÜNDE ama\n * düşük alfalı durur: metin kontrastını ölçülebilir biçimde düşürmez.\n * `glare={false}` yalnız eğim bırakır. Yalnız `transform` ve `opacity`\n * değişir; düzen kaymaz.\n *\n * YALNIZ `(hover: hover) and (pointer: fine)` ve hareket azaltma KAPALIYKEN.\n * Dokunmatikte ve hareketi azaltanda düz `div` çizilir (parlama katmanı da\n * yok): sunucu çıktısıyla aynı.\n *\n * ERİŞİLEBİLİRLİK: sarmalayıcı rol ve odak eklemez; içerik (`children`)\n * kendi başlığını, bağlantısını ve odak halkasını taşır. Klavyeyle gezerken\n * kart eğilmez. Yüzeyi (`bg-overlay`, köşe, dolgu) `className` ile ver;\n * parlama köşeyi karttan devralır (`rounded-[inherit]`).\n *\n * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).\n *\n *   <TiltCard className=\"rounded-xl bg-overlay p-6 shadow-raised\">\n *     <h3 className=\"text-strong\">Ekip Planı</h3>\n *     <p className=\"text-body\">Aylık ₺490, on kullanıcıya kadar.</p>\n *   </TiltCard>\n */\n\nconst QUERY = \"(hover: hover) and (pointer: fine)\";\nconst TILT_SPRING = { stiffness: 260, damping: 24, mass: 0.7 } as const;\nconst TILT_LIMIT = 8;\n\nfunction subscribe(onChange: () => void) {\n  const media = window.matchMedia(QUERY);\n  media.addEventListener(\"change\", onChange);\n  return () => media.removeEventListener(\"change\", onChange);\n}\nconst getSnapshot = () => window.matchMedia(QUERY).matches;\n// Sunucu işaretçiyi bilemez: efektsiz çizilir, hidrasyondan sonra açılır.\nconst getServerSnapshot = () => false;\n\ntype TiltCardProps = {\n  children: ReactNode;\n  /** En büyük eğim (derece). 3-6 okunur kalır; 8 ile sınırlanır. */\n  maxTilt?: number;\n  /** İmleci izleyen parlama katmanı. */\n  glare?: boolean;\n  /** Efekti kapat. */\n  disabled?: boolean;\n  className?: string;\n};\n\nexport function TiltCard({ children, maxTilt = 6, glare = true, disabled = false, className }: TiltCardProps) {\n  const fine = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n  const reduce = useReducedMotion();\n  const rotateX = useSpring(useMotionValue(0), TILT_SPRING);\n  const rotateY = useSpring(useMotionValue(0), TILT_SPRING);\n  const glareX = useMotionValue(50);\n  const glareY = useMotionValue(50);\n  const glareOpacity = useSpring(useMotionValue(0), TILT_SPRING);\n  const background = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, color-mix(in oklab, var(--color-on-brand) 16%, transparent), transparent 62%)`;\n\n  if (!fine || reduce || disabled) return <div className={cn(\"relative\", className)}>{children}</div>;\n\n  const limit = Math.min(Math.max(maxTilt, 0), TILT_LIMIT);\n\n  function onMove(event: PointerEvent<HTMLDivElement>) {\n    if (event.pointerType !== \"mouse\") return;\n    const box = event.currentTarget.getBoundingClientRect();\n    const nx = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width));\n    const ny = Math.max(0, Math.min(1, (event.clientY - box.top) / box.height));\n    rotateX.set((0.5 - ny) * 2 * limit);\n    rotateY.set((nx - 0.5) * 2 * limit);\n    glareX.set(nx * 100);\n    glareY.set(ny * 100);\n    glareOpacity.set(1);\n  }\n\n  function onLeave() {\n    rotateX.set(0);\n    rotateY.set(0);\n    glareOpacity.set(0);\n  }\n\n  return (\n    <m.div\n      data-tilt=\"\"\n      style={{ rotateX, rotateY, transformPerspective: 900 }}\n      onPointerMove={onMove}\n      onPointerLeave={onLeave}\n      className={cn(\"relative\", className)}\n    >\n      {children}\n      {glare ? (\n        <m.span\n          aria-hidden\n          data-tilt-glare=\"\"\n          style={{ background, opacity: glareOpacity }}\n          className=\"pointer-events-none absolute inset-0 rounded-[inherit]\"\n        />\n      ) : null}\n    </m.div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Hareket ve Doku"
+  ],
+  "meta": {
+    "client": true,
+    "storyId": "tilt-card",
+    "palettes": false
+  }
+}

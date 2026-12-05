@@ -27,7 +27,7 @@ const CHANNELS: MultiSelectOption[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Form/Çoklu Seçim",
+  title: "Bileşenler/Form Girişleri/Çoklu Seçim",
   id: "multi-select",
   component: MultiSelect,
   tags: ["autodocs", "yeni"],

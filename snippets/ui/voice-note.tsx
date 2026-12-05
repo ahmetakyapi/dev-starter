@@ -51,7 +51,7 @@ import { cn } from "@/lib/utils";
  */
 
 /** 75 → "1:15". */
-export function formatClock(sec: number): string {
+export function formatVoiceClock(sec: number): string {
   const total = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
@@ -165,7 +165,7 @@ export function VoiceNote({
             <span aria-hidden className="size-2 rounded-full bg-danger" />
             <span className="max-sm:sr-only">{recordingLabel}</span>
             <span role="timer" aria-label={`Süre: ${spokenClock(seconds)}`} className="tabular-nums">
-              {formatClock(seconds)}
+              {formatVoiceClock(seconds)}
             </span>
           </span>
           <span aria-hidden data-wave className="flex h-8 min-w-0 flex-1 items-center justify-end gap-0.5 overflow-hidden">
@@ -332,8 +332,8 @@ export function VoiceNotePlayer({
       )}
       <span className="shrink-0 text-small text-muted tabular-nums">
         <span className="sr-only">Süre: </span>
-        {playing || current > 0 ? `${formatClock(current)} / ` : ""}
-        {formatClock(duration)}
+        {playing || current > 0 ? `${formatVoiceClock(current)} / ` : ""}
+        {formatVoiceClock(duration)}
       </span>
     </div>
   );

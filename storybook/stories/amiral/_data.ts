@@ -504,6 +504,23 @@ export const GROUP_OF: Record<string, GroupId> = {
   "forecast-chart": "grafik",
   "permission-list": "secim",
   "integration-card": "secim",
+  "sortable-list": "veri",
+  "stateful-button": "temel",
+  "slide-confirm": "temel",
+  magnetic: "hareket",
+  "tilt-card": "hareket",
+  "wheel-picker": "form",
+  "multi-select": "secim",
+  "swipe-row": "veri",
+  "feedback-widget": "geri",
+  burst: "hareket",
+  "candlestick-chart": "grafik",
+  "treemap-chart": "grafik",
+  "uptime-bar": "veri",
+  citations: "ajan",
+  "context-meter": "ajan",
+  "file-diff": "ajan",
+  "voice-note": "ajan",
 };
 
 export const GROUPS: readonly { id: GroupId; title: string; note: string; section: string }[] = [

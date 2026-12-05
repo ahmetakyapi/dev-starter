@@ -20,7 +20,7 @@ const HOURS: WheelOption[] = range(9, 18).map((n) => ({ value: pad(n), label: pa
 const MINUTES: WheelOption[] = range(0, 55, 5).map((n) => ({ value: pad(n), label: pad(n) }));
 
 const meta = {
-  title: "Bileşenler/Form/Tekerlek Seçici",
+  title: "Bileşenler/Form Girişleri/Tekerlek Seçici",
   id: "wheel-picker",
   component: WheelPicker,
   tags: ["autodocs", "yeni"],

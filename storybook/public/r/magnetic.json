@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magnetic",
+  "type": "registry:ui",
+  "title": "Mıknatıs",
+  "description": "Sayfanın TEK asıl eylem butonunu imlece doğru birkaç piksel çeken sarmalayıcı (`strength`, varsayılan 6 px); birden çok öğeye konmaz",
+  "dependencies": [
+    "motion@^13.5.1"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+  ],
+  "files": [
+    {
+      "path": "snippets/ui/magnetic.tsx",
+      "content": "\"use client\";\n\nimport { m, useMotionValue, useReducedMotion, useSpring } from \"motion/react\";\nimport { useSyncExternalStore, type PointerEvent, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Mıknatıs sarmalayıcı: içindeki öğe imlece doğru birkaç piksel çekilir,\n * imleç ayrılınca yayla yerine döner. Butonun \"basılabilir\" olduğunu imleç\n * daha üstüne gelmeden söyler.\n *\n * NE ZAMAN: sayfanın TEK asıl eylem butonunda (kahramandaki \"Hemen Başla\",\n * fiyat kartındaki \"Planı Seç\"). NE ZAMAN DEĞİL: sayfada birden çok öğede\n * (her şey çekilirse hiçbir şey öne çıkmaz, imleç yapışkan hissedilir);\n * liste satırı, menü öğesi, form alanı, ikon butonu dizisi. Kartın kendisini\n * eğmek için `tilt-card`.\n *\n * NASIL ÇALIŞIR: imlecin öğe merkezine uzaklığı yarı boyuta oranlanır ve\n * `strength` piksele sınırlanır (varsayılan 6; 12'nin üstü tıklama hedefini\n * imlecin altından kaçırır). Konum motion value'da durur, React durumunda\n * DEĞİL: fare kıpırdadıkça ağaç yeniden çizilmez. Yalnız `transform`\n * değişir; düzen kaymaz, komşu öğeler yerinden oynamaz.\n *\n * YALNIZ `(hover: hover) and (pointer: fine)` ve hareket azaltma KAPALIYKEN.\n * Dokunmatikte \"üstüne gelme\" yoktur; dokunuş öğeyi bir kez çekip bırakır ve\n * buton parmağın altından kayar. Bu iki durumda düz bir `span` çizilir:\n * sunucu çıktısıyla aynı, hidrasyon farkı yok.\n *\n * ERİŞİLEBİLİRLİK: sarmalayıcı anlam taşımaz (rol, ad, odak yok); odak\n * halkası ve 44 px hedef içteki butonun işidir. Klavye odağında öğe\n * kıpırdamaz. Kaydırma en çok `strength` piksel olduğu için tıklanan nokta\n * her an butonun içinde kalır.\n *\n * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).\n *\n *   <Magnetic>\n *     <button type=\"button\" className=\"min-h-11 rounded-md bg-cta px-5 text-on-brand shadow-cta\">Hemen Başla</button>\n *   </Magnetic>\n */\n\nconst QUERY = \"(hover: hover) and (pointer: fine)\";\nconst PULL_SPRING = { stiffness: 220, damping: 18, mass: 0.6 } as const;\nconst MAX_STRENGTH = 16;\n\nfunction subscribe(onChange: () => void) {\n  const media = window.matchMedia(QUERY);\n  media.addEventListener(\"change\", onChange);\n  return () => media.removeEventListener(\"change\", onChange);\n}\nconst getSnapshot = () => window.matchMedia(QUERY).matches;\n// Sunucu işaretçiyi bilemez: efektsiz çizilir, hidrasyondan sonra açılır.\nconst getServerSnapshot = () => false;\n\ntype MagneticProps = {\n  children: ReactNode;\n  /** En çok kaç piksel çekilir. 4-10 arası; 16 ile sınırlanır. */\n  strength?: number;\n  /** Efekti kapat (ör. buton devre dışıyken). */\n  disabled?: boolean;\n  className?: string;\n};\n\nexport function Magnetic({ children, strength = 6, disabled = false, className }: MagneticProps) {\n  const fine = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n  const reduce = useReducedMotion();\n  const x = useSpring(useMotionValue(0), PULL_SPRING);\n  const y = useSpring(useMotionValue(0), PULL_SPRING);\n  const classes = cn(\"inline-flex\", className);\n\n  if (!fine || reduce || disabled) return <span className={classes}>{children}</span>;\n\n  const limit = Math.min(Math.max(strength, 0), MAX_STRENGTH);\n\n  function onMove(event: PointerEvent<HTMLSpanElement>) {\n    if (event.pointerType !== \"mouse\") return;\n    const box = event.currentTarget.getBoundingClientRect();\n    // Ölçüm çekilmiş kutudan gelir; kayma en çok `limit` px olduğu için oran -1..1 dışına taşsa da kırpılır.\n    const nx = (event.clientX - (box.left - x.get()) - box.width / 2) / (box.width / 2);\n    const ny = (event.clientY - (box.top - y.get()) - box.height / 2) / (box.height / 2);\n    x.set(Math.max(-1, Math.min(1, nx)) * limit);\n    y.set(Math.max(-1, Math.min(1, ny)) * limit);\n  }\n\n  function onLeave() {\n    x.set(0);\n    y.set(0);\n  }\n\n  return (\n    <m.span data-magnetic=\"\" style={{ x, y }} onPointerMove={onMove} onPointerLeave={onLeave} className={classes}>\n      {children}\n    </m.span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Hareket ve Doku"
+  ],
+  "meta": {
+    "client": true,
+    "storyId": "magnetic",
+    "palettes": false
+  }
+}

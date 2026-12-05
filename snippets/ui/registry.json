@@ -675,6 +675,33 @@
       "palettes": false
     },
     {
+      "name": "burst",
+      "title": "Kutlama Parçacıkları",
+      "category": "Hareket ve Doku",
+      "description": "Kutlama parçacıkları, yalnız gerçek başarı anında ve sayfa başına tek yerde (ödeme tamam, hedefe ulaşıldı): `burst(options?)` bir noktadan ya da öğeden konfeti atar, `<ClickBurst>` tıklanan noktadan yıldız/nokta serper; tek `canvas` yalnız parçalar düşerken DOM'da",
+      "file": "snippets/ui/burst.tsx",
+      "client": true,
+      "storyId": "burst",
+      "exports": {
+        "values": [
+          "burst",
+          "ClickBurst"
+        ],
+        "types": [
+          "BurstOptions"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "button-group",
       "title": "Buton Grubu",
       "category": "Buton ve İkon",
@@ -687,6 +714,33 @@
           "ButtonGroup"
         ],
         "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "candlestick-chart",
+      "title": "Mum Grafiği",
+      "category": "Grafik",
+      "description": "Dönemin İÇİNDEKİ hareket de önemliyse (fiyat, kur, gün içi aralık): AYDK mumları, yükselen içi boş / düşen dolu; altta hacim şeridi, son kapanışta kesik çizgi + eksen etiketi, artı imleç, üstte tarih ve A-Y-D-K okuma satırı; eksen sıfırdan başlamaz (`priceTicks`). Yalnız gidişat için `line-chart`",
+      "file": "snippets/ui/candlestick-chart.tsx",
+      "client": true,
+      "storyId": "candlestick-chart",
+      "exports": {
+        "values": [
+          "priceTicks",
+          "CandlestickChart"
+        ],
+        "types": [
+          "Candle"
+        ]
       },
       "registryDependencies": [],
       "templateFiles": [
@@ -975,6 +1029,38 @@
       "palettes": false
     },
     {
+      "name": "citations",
+      "title": "Kaynak İşaretleri",
+      "category": "Yapay Zeka",
+      "description": "Yanıt dış kaynağa dayanıyorsa: `Cite` üst simge numarası (fare/odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList` \"Kaynaklar (4)\"; işarete basınca liste açılır, kaynağa kaydırılır, bağlantısı odaklanır, satır kısa süre vurgulanır; kaynaklar akarken eklenir, gelmeyen işaret bekler",
+      "file": "snippets/ui/citations.tsx",
+      "client": true,
+      "storyId": "citations",
+      "exports": {
+        "values": [
+          "citationDomain",
+          "Citations",
+          "Cite",
+          "CitationList"
+        ],
+        "types": [
+          "CitationSource"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "close-button",
       "title": "Kapat Butonu",
       "category": "Buton ve İkon",
@@ -1253,6 +1339,35 @@
       ],
       "npm": {
         "@base-ui/react": "1.8.0",
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "context-meter",
+      "title": "Bağlam Ölçeri",
+      "category": "Yapay Zeka",
+      "description": "Uzun sohbet ve ajan oturumunda bağlam penceresinin doluluğu: halka + \"%62\" hapı, basınca aynı yüzey açılıp dökümü gösterir (sistem, mesajlar, araç sonuçları, dosyalar, kalan); %80'de `warning`, %95'te `danger` + ikon + durum cümlesi; isteğe \"Özetle\" (`onCompact`); `floating` ile yazma alanının köşesinde üste açılır. Sayıları uygulama verir. Kota için `meter`",
+      "file": "snippets/ui/context-meter.tsx",
+      "client": true,
+      "storyId": "context-meter",
+      "exports": {
+        "values": [
+          "ContextMeter"
+        ],
+        "types": [
+          "ContextPart"
+        ]
+      },
+      "registryDependencies": [
+        "chart-card"
+      ],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
@@ -1949,6 +2064,66 @@
         ],
         "types": [
           "FeatureTileProps"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "feedback-widget",
+      "title": "Geri Bildirim Kutusu",
+      "category": "Geri Bildirim",
+      "description": "Köşedeki \"Geri Bildirim\" hapı aynı köşeden büyüyerek forma dönüşür: 3-5 kademeli memnuniyet (ikon yüzler), mesaj, gönder; gönderiliyor, teşekkür (kendiliğinden kapanır), hata + yeniden dene. `onSubmit` Promise döner; `inline` ile akış içinde. Sayfa başına tek",
+      "file": "snippets/ui/feedback-widget.tsx",
+      "client": true,
+      "storyId": "feedback-widget",
+      "exports": {
+        "values": [
+          "FeedbackWidget"
+        ],
+        "types": [
+          "FeedbackData"
+        ]
+      },
+      "registryDependencies": [
+        "spinner"
+      ],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "file-diff",
+      "title": "Dosya Farkı",
+      "category": "Yapay Zeka",
+      "description": "Kod ajanının ya da sürümün bir dosyada ne değiştirdiği: başlıkta yol + `+12 −3`, katlanabilir; satır numaralı birleşik görünüm, eklenen/silinen satır zemini VE `+`/`−` işareti; uzun değişmeyen aralık \"… 24 satır\" diye katlanır ve açılır; `streaming` ile satırlar akarken eklenir, `collapseOnDone` ile bitince kapanır; `parsePatch` birleşik yamayı okur. Sözdizimi renklendirme yok. Tek değer için `value-diff`",
+      "file": "snippets/ui/file-diff.tsx",
+      "client": true,
+      "storyId": "file-diff",
+      "exports": {
+        "values": [
+          "parsePatch",
+          "diffRows",
+          "FileDiff"
+        ],
+        "types": [
+          "DiffLine"
         ]
       },
       "registryDependencies": [],
@@ -2855,6 +3030,31 @@
       "palettes": false
     },
     {
+      "name": "magnetic",
+      "title": "Mıknatıs",
+      "category": "Hareket ve Doku",
+      "description": "Sayfanın TEK asıl eylem butonunu imlece doğru birkaç piksel çeken sarmalayıcı (`strength`, varsayılan 6 px); birden çok öğeye konmaz",
+      "file": "snippets/ui/magnetic.tsx",
+      "client": true,
+      "storyId": "magnetic",
+      "exports": {
+        "values": [
+          "Magnetic"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "mark-annotate",
       "title": "Elle İşaretleme",
       "category": "Hareket ve Doku",
@@ -3064,6 +3264,33 @@
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
         "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "multi-select",
+      "title": "Çoklu Seçim",
+      "category": "Form Girişleri",
+      "description": "Kapalı listeden aranabilir çoklu seçim (bölgeler, kanallar, ekip üyeleri): tetikleyicide kaldırılabilir çipler (fazlası \"+N\"), panelde arama, gruplu ve onay işaretli satırlar, \"Tümünü Temizle\". Serbest giriş `tag-input`, tek seçim `combobox`",
+      "file": "snippets/ui/multi-select.tsx",
+      "client": true,
+      "storyId": "multi-select",
+      "exports": {
+        "values": [
+          "MultiSelect"
+        ],
+        "types": [
+          "MultiSelectOption"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -4615,6 +4842,33 @@
       "palettes": false
     },
     {
+      "name": "slide-confirm",
+      "title": "Kaydırarak Onayla",
+      "category": "Buton ve İkon",
+      "description": "Tek seferlik, kazara dokunuşla tetiklenmemesi gereken onay (ödemeyi gönder, teslimatı onayla): tutamak sona sürüklenince onaylar, erken bırakılırsa yayla döner, iz dolarak ilerler; onaydan sonra kilitli",
+      "file": "snippets/ui/slide-confirm.tsx",
+      "client": true,
+      "storyId": "slide-confirm",
+      "exports": {
+        "values": [
+          "SlideConfirm"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "slider",
       "title": "Kaydırıcı",
       "category": "Form Girişleri",
@@ -4660,6 +4914,37 @@
       ],
       "npm": {
         "clsx": "^2.1.1",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "sortable-list",
+      "title": "Sıralanabilir Liste",
+      "category": "Verimlilik",
+      "description": "Sırası kullanıcının kararı olan kısa liste (pano bölümleri, onay adımları, menü öğeleri): tutamaçtan sürükle, komşular yayla yer açar; kontrollü/kontrolsüz, `renderItem`, isteğe bağlı \"Geri Al\"",
+      "file": "snippets/ui/sortable-list.tsx",
+      "client": true,
+      "storyId": "sortable-list",
+      "exports": {
+        "values": [
+          "SortableList"
+        ],
+        "types": [
+          "SortableItem",
+          "SortableItemState",
+          "SortableMove"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
         "motion": "^13.5.1",
         "tailwind-merge": "^3.7.0"
       },
@@ -4902,6 +5187,37 @@
       "palettes": false
     },
     {
+      "name": "stateful-button",
+      "title": "Durumlu Buton",
+      "category": "Buton ve İkon",
+      "description": "Sonucu butonun yanında okunması yeten kısa istek (Kaydet, Gönder, Davet Et): bekliyor → yükleniyor → başarı (tik çizilir) / hata (sallanır, \"Yeniden Dene\") → başa döner; `onAction` Promise'i ile kendisi yürür ya da `status` ile sürülür",
+      "file": "snippets/ui/stateful-button.tsx",
+      "client": true,
+      "storyId": "stateful-button",
+      "exports": {
+        "values": [
+          "StatefulButton"
+        ],
+        "types": [
+          "StatefulButtonStatus"
+        ]
+      },
+      "registryDependencies": [
+        "spinner"
+      ],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "status-icon",
       "title": "Durum İkonu",
       "category": "Veri",
@@ -5092,6 +5408,34 @@
       ],
       "npm": {
         "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "swipe-row",
+      "title": "Kaydırmalı Satır",
+      "category": "Veri",
+      "description": "Dokunmatik liste satırı (gelen kutusu, görevler, bildirimler): sola/sağa kaydırınca altından eylem butonları çıkar, yarıyı geçince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler; `SwipeList` aynı anda tek satırı açık tutar. Masaüstü tabloda `data-table` satır menüsü",
+      "file": "snippets/ui/swipe-row.tsx",
+      "client": true,
+      "storyId": "swipe-row",
+      "exports": {
+        "values": [
+          "SwipeRow",
+          "SwipeList"
+        ],
+        "types": [
+          "SwipeAction"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -5360,6 +5704,31 @@
       ],
       "templateFiles": [
         "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "tilt-card",
+      "title": "Eğilen Kart",
+      "category": "Hareket ve Doku",
+      "description": "Vitrin değeri taşıyan tek ya da birkaç kart (plan, üyelik, öne çıkan çalışma): imleci izleyen 3B eğim (varsayılan 6°, en çok 8°) + imlecin altında yumuşak parlama; uzun metin ve form kartında değil",
+      "file": "snippets/ui/tilt-card.tsx",
+      "client": true,
+      "storyId": "tilt-card",
+      "exports": {
+        "values": [
+          "TiltCard"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
         "lib/utils.ts"
       ],
       "npm": {
@@ -5727,6 +6096,37 @@
       "palettes": false
     },
     {
+      "name": "treemap-chart",
+      "title": "Karo Haritası",
+      "category": "Grafik",
+      "description": "6-20 kalemli dağılımda \"en büyük parçalar hangileri, kuyruk ne kadar\": alanı değerle orantılı karolar (squarified düzen, `squarify`), karoda ad + değer + pay (sığdıkça), küçük dilimler \"Diğer\"de (`minShare`), veri değişince karolar `transform` ile kayar. Kesin kıyas için `bar-list`",
+      "file": "snippets/ui/treemap-chart.tsx",
+      "client": true,
+      "storyId": "treemap-chart",
+      "exports": {
+        "values": [
+          "squarify",
+          "treemapTiles",
+          "TreemapChart"
+        ],
+        "types": [
+          "TreemapItem",
+          "TreemapRect"
+        ]
+      },
+      "registryDependencies": [
+        "chart-card"
+      ],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "trust-line",
       "title": "Güven Satırı",
       "category": "Tanıtım",
@@ -5747,6 +6147,36 @@
       "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "uptime-bar",
+      "title": "Durum Geçmişi Şeridi",
+      "category": "Veri",
+      "description": "Durum sayfası şeridi: hizmetin son N günü gün başına ince yuvarlak çubuk (çalışıyor orta boy, kesinti tam boy, bakım çizgili, veri yok kısa), üstte ad + \"%99,98 Çalışma\" (aşağı yuvarlanır; `uptime` verilmezse günlerden), balonda tarih + süre + not. Günlük yoğunluk için `heatmap`",
+      "file": "snippets/ui/uptime-bar.tsx",
+      "client": true,
+      "storyId": "uptime-bar",
+      "exports": {
+        "values": [
+          "formatDowntime",
+          "uptimeRatio",
+          "formatUptime",
+          "UptimeBar"
+        ],
+        "types": [
+          "UptimeStatus",
+          "UptimeDay"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -5773,6 +6203,33 @@
       ],
       "npm": {
         "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "voice-note",
+      "title": "Sesli Not",
+      "category": "Yapay Zeka",
+      "description": "Sohbette ya da formda \"yazmak yerine söyle\": mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga, vazgeç, gönder); kaydı uygulama yönetir (`recording`, `levels` 0-1, `onStart`/`onCancel`/`onSend`), bileşen mikrofona erişmez; `VoiceNotePlayer`: kayıtlı notun dalgası + oynat/duraklat + süre (ses öğesiyle ya da yalnız görsel)",
+      "file": "snippets/ui/voice-note.tsx",
+      "client": true,
+      "storyId": "voice-note",
+      "exports": {
+        "values": [
+          "formatVoiceClock",
+          "VoiceNote",
+          "VoiceNotePlayer"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -5831,6 +6288,33 @@
       "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "wheel-picker",
+      "title": "Tekerlek Seçici",
+      "category": "Form Girişleri",
+      "description": "Telefon tarzı tekerlek: kısa, sıralı listeden tek değer (gün · ay · yıl, saat · dakika, kişi sayısı); `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçili; `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat `time-field`, hisle ayarlanan sürekli değer `dial`",
+      "file": "snippets/ui/wheel-picker.tsx",
+      "client": true,
+      "storyId": "wheel-picker",
+      "exports": {
+        "values": [
+          "WheelPicker",
+          "WheelPickerGroup"
+        ],
+        "types": [
+          "WheelOption"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false

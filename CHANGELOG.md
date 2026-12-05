@@ -11,6 +11,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 - Kütüphane (+17, hepsi kitte): `sortable-list`, `stateful-button`, `slide-confirm`, `magnetic`, `tilt-card`, `wheel-picker`, `multi-select`, `swipe-row`, `feedback-widget`, `burst`, `candlestick-chart`, `treemap-chart`, `uptime-bar`, `citations`, `context-meter`, `file-diff`, `voice-note`. Storybook → `yeni-t` hikayeleri (play + a11y), "Her Şey Bir Arada" kuyuları.
 - `scripts/build-ui-registry.mjs` artık `storybook/public/llms.txt` üretir: bütün bileşenler kategori kategori, "ne zaman" cümlesi ve kurulum adresiyle; kodlama ajanı tek dosyadan seçer.
+- **@ahmetakyapi/ui 3.3.0**: kit 179 → 196 bileşen (on yedi yeni bileşen pakette); `ui-v3.3.0` etiketiyle npm'e.
 - `guides/10` → "Canlı Karo Turu: Dokunulan Denetimler" (ne zaman hangisi); `decisions.md` ve `references.md` tur kaydı.
 
 ### Açık Karo projesi dersleri, Nötr Masa yönü, duyarlılık taraması — 2026-12-05

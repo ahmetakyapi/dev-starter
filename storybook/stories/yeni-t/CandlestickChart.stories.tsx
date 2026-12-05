@@ -34,7 +34,7 @@ const son = GUNLUK.at(-1)!;
 const degisim = ((son.close - GUNLUK[0].open) / GUNLUK[0].open) * 100;
 
 const meta = {
-  title: "Bileşenler/Grafik/Mum Grafiği",
+  title: "Grafikler/Mum Grafiği",
   id: "candlestick-chart",
   component: CandlestickChart,
   tags: ["autodocs", "yeni"],

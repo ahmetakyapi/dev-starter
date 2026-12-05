@@ -28,7 +28,7 @@ const GECEN_AY: TreemapItem[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Grafik/Karo Haritası",
+  title: "Grafikler/Karo Haritası",
   id: "treemap-chart",
   component: TreemapChart,
   tags: ["autodocs", "yeni"],

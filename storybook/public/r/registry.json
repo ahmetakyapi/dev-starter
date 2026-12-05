@@ -639,6 +639,29 @@
       ]
     },
     {
+      "name": "burst",
+      "type": "registry:ui",
+      "title": "Kutlama Parçacıkları",
+      "description": "Kutlama parçacıkları, yalnız gerçek başarı anında ve sayfa başına tek yerde (ödeme tamam, hedefe ulaşıldı): `burst(options?)` bir noktadan ya da öğeden konfeti atar, `<ClickBurst>` tıklanan noktadan yıldız/nokta serper; tek `canvas` yalnız parçalar düşerken DOM'da",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Hareket ve Doku"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "burst",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/burst.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button-group",
       "type": "registry:ui",
       "title": "Buton Grubu",
@@ -657,6 +680,29 @@
       "files": [
         {
           "path": "snippets/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "candlestick-chart",
+      "type": "registry:ui",
+      "title": "Mum Grafiği",
+      "description": "Dönemin İÇİNDEKİ hareket de önemliyse (fiyat, kur, gün içi aralık): AYDK mumları, yükselen içi boş / düşen dolu; altta hacim şeridi, son kapanışta kesik çizgi + eksen etiketi, artı imleç, üstte tarih ve A-Y-D-K okuma satırı; eksen sıfırdan başlamaz (`priceTicks`). Yalnız gidişat için `line-chart`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "candlestick-chart",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/candlestick-chart.tsx",
           "type": "registry:ui"
         }
       ]
@@ -931,6 +977,34 @@
       ]
     },
     {
+      "name": "citations",
+      "type": "registry:ui",
+      "title": "Kaynak İşaretleri",
+      "description": "Yanıt dış kaynağa dayanıyorsa: `Cite` üst simge numarası (fare/odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList` \"Kaynaklar (4)\"; işarete basınca liste açılır, kaynağa kaydırılır, bağlantısı odaklanır, satır kısa süre vurgulanır; kaynaklar akarken eklenir, gelmeyen işaret bekler",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "citations",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/citations.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "close-button",
       "type": "registry:ui",
       "title": "Kapat Butonu",
@@ -1186,6 +1260,33 @@
       "files": [
         {
           "path": "snippets/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Bağlam Ölçeri",
+      "description": "Uzun sohbet ve ajan oturumunda bağlam penceresinin doluluğu: halka + \"%62\" hapı, basınca aynı yüzey açılıp dökümü gösterir (sistem, mesajlar, araç sonuçları, dosyalar, kalan); %80'de `warning`, %95'te `danger` + ikon + durum cümlesi; isteğe \"Özetle\" (`onCompact`); `floating` ile yazma alanının köşesinde üste açılır. Sayıları uygulama verir. Kota için `meter`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json",
+        "https://dev-starter-storybook.vercel.app/r/chart-card.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "context-meter",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/context-meter.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1837,6 +1938,61 @@
       "files": [
         {
           "path": "snippets/ui/feature-tile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "feedback-widget",
+      "type": "registry:ui",
+      "title": "Geri Bildirim Kutusu",
+      "description": "Köşedeki \"Geri Bildirim\" hapı aynı köşeden büyüyerek forma dönüşür: 3-5 kademeli memnuniyet (ikon yüzler), mesaj, gönder; gönderiliyor, teşekkür (kendiliğinden kapanır), hata + yeniden dene. `onSubmit` Promise döner; `inline` ile akış içinde. Sayfa başına tek",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Geri Bildirim"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "feedback-widget",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/feedback-widget.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-diff",
+      "type": "registry:ui",
+      "title": "Dosya Farkı",
+      "description": "Kod ajanının ya da sürümün bir dosyada ne değiştirdiği: başlıkta yol + `+12 −3`, katlanabilir; satır numaralı birleşik görünüm, eklenen/silinen satır zemini VE `+`/`−` işareti; uzun değişmeyen aralık \"… 24 satır\" diye katlanır ve açılır; `streaming` ile satırlar akarken eklenir, `collapseOnDone` ile bitince kapanır; `parsePatch` birleşik yamayı okur. Sözdizimi renklendirme yok. Tek değer için `value-diff`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "file-diff",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/file-diff.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2678,6 +2834,32 @@
       ]
     },
     {
+      "name": "magnetic",
+      "type": "registry:ui",
+      "title": "Mıknatıs",
+      "description": "Sayfanın TEK asıl eylem butonunu imlece doğru birkaç piksel çeken sarmalayıcı (`strength`, varsayılan 6 px); birden çok öğeye konmaz",
+      "dependencies": [
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Hareket ve Doku"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "magnetic",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/magnetic.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mark-annotate",
       "type": "registry:ui",
       "title": "Elle İşaretleme",
@@ -2878,6 +3060,32 @@
       "files": [
         {
           "path": "snippets/ui/morph-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Çoklu Seçim",
+      "description": "Kapalı listeden aranabilir çoklu seçim (bölgeler, kanallar, ekip üyeleri): tetikleyicide kaldırılabilir çipler (fazlası \"+N\"), panelde arama, gruplu ve onay işaretli satırlar, \"Tümünü Temizle\". Serbest giriş `tag-input`, tek seçim `combobox`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Form Girişleri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "multi-select",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/multi-select.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4350,6 +4558,34 @@
       ]
     },
     {
+      "name": "slide-confirm",
+      "type": "registry:ui",
+      "title": "Kaydırarak Onayla",
+      "description": "Tek seferlik, kazara dokunuşla tetiklenmemesi gereken onay (ödemeyi gönder, teslimatı onayla): tutamak sona sürüklenince onaylar, erken bırakılırsa yayla döner, iz dolarak ilerler; onaydan sonra kilitli",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Buton ve İkon"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "slide-confirm",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/slide-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "slider",
       "type": "registry:ui",
       "title": "Kaydırıcı",
@@ -4398,6 +4634,34 @@
       "files": [
         {
           "path": "snippets/ui/slot-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "Sıralanabilir Liste",
+      "description": "Sırası kullanıcının kararı olan kısa liste (pano bölümleri, onay adımları, menü öğeleri): tutamaçtan sürükle, komşular yayla yer açar; kontrollü/kontrolsüz, `renderItem`, isteğe bağlı \"Geri Al\"",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Verimlilik"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "sortable-list",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/sortable-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4622,6 +4886,35 @@
       ]
     },
     {
+      "name": "stateful-button",
+      "type": "registry:ui",
+      "title": "Durumlu Buton",
+      "description": "Sonucu butonun yanında okunması yeten kısa istek (Kaydet, Gönder, Davet Et): bekliyor → yükleniyor → başarı (tik çizilir) / hata (sallanır, \"Yeniden Dene\") → başa döner; `onAction` Promise'i ile kendisi yürür ya da `status` ile sürülür",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Buton ve İkon"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "stateful-button",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/stateful-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "status-icon",
       "type": "registry:ui",
       "title": "Durum İkonu",
@@ -4792,6 +5085,32 @@
       "files": [
         {
           "path": "snippets/ui/stream-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swipe-row",
+      "type": "registry:ui",
+      "title": "Kaydırmalı Satır",
+      "description": "Dokunmatik liste satırı (gelen kutusu, görevler, bildirimler): sola/sağa kaydırınca altından eylem butonları çıkar, yarıyı geçince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler; `SwipeList` aynı anda tek satırı açık tutar. Masaüstü tabloda `data-table` satır menüsü",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Veri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "swipe-row",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/swipe-row.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5045,6 +5364,32 @@
       "files": [
         {
           "path": "snippets/ui/tick-ruler.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Eğilen Kart",
+      "description": "Vitrin değeri taşıyan tek ya da birkaç kart (plan, üyelik, öne çıkan çalışma): imleci izleyen 3B eğim (varsayılan 6°, en çok 8°) + imlecin altında yumuşak parlama; uzun metin ve form kartında değil",
+      "dependencies": [
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Hareket ve Doku"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "tilt-card",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/tilt-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5382,6 +5727,30 @@
       ]
     },
     {
+      "name": "treemap-chart",
+      "type": "registry:ui",
+      "title": "Karo Haritası",
+      "description": "6-20 kalemli dağılımda \"en büyük parçalar hangileri, kuyruk ne kadar\": alanı değerle orantılı karolar (squarified düzen, `squarify`), karoda ad + değer + pay (sığdıkça), küçük dilimler \"Diğer\"de (`minShare`), veri değişince karolar `transform` ile kayar. Kesin kıyas için `bar-list`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json",
+        "https://dev-starter-storybook.vercel.app/r/chart-card.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "treemap-chart",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/treemap-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "trust-line",
       "type": "registry:ui",
       "title": "Güven Satırı",
@@ -5408,6 +5777,29 @@
       ]
     },
     {
+      "name": "uptime-bar",
+      "type": "registry:ui",
+      "title": "Durum Geçmişi Şeridi",
+      "description": "Durum sayfası şeridi: hizmetin son N günü gün başına ince yuvarlak çubuk (çalışıyor orta boy, kesinti tam boy, bakım çizgili, veri yok kısa), üstte ad + \"%99,98 Çalışma\" (aşağı yuvarlanır; `uptime` verilmezse günlerden), balonda tarih + süre + not. Günlük yoğunluk için `heatmap`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Veri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "uptime-bar",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/uptime-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "value-diff",
       "type": "registry:ui",
       "title": "Değer Farkı",
@@ -5426,6 +5818,32 @@
       "files": [
         {
           "path": "snippets/ui/value-diff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:ui",
+      "title": "Sesli Not",
+      "description": "Sohbette ya da formda \"yazmak yerine söyle\": mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga, vazgeç, gönder); kaydı uygulama yönetir (`recording`, `levels` 0-1, `onStart`/`onCancel`/`onSend`), bileşen mikrofona erişmez; `VoiceNotePlayer`: kayıtlı notun dalgası + oynat/duraklat + süre (ses öğesiyle ya da yalnız görsel)",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "voice-note",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/voice-note.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5475,6 +5893,29 @@
       "files": [
         {
           "path": "snippets/ui/week-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:ui",
+      "title": "Tekerlek Seçici",
+      "description": "Telefon tarzı tekerlek: kısa, sıralı listeden tek değer (gün · ay · yıl, saat · dakika, kişi sayısı); `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçili; `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat `time-field`, hisle ayarlanan sürekli değer `dial`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Form Girişleri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "wheel-picker",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/wheel-picker.tsx",
           "type": "registry:ui"
         }
       ]

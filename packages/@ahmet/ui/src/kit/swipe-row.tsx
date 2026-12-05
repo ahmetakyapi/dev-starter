@@ -1,0 +1,396 @@
+// ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
+import { Ellipsis } from "lucide-react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import { cn } from "../utils";
+
+/**
+ * Kaydırmalı liste satırı: satır sola ya da sağa çekilince altından eylem
+ * butonları çıkar (arşivle, sabitle, sil). Dokunmatik listelerde satır başına
+ * iki üç hızlı eylem için: gelen kutusu, görev listesi, bildirimler, sepet.
+ *
+ * NE ZAMAN DEĞİL: masaüstü öncelikli tabloda satır eylemleri görünür durmalı
+ * (`data-table` satır menüsü, `dropdown-menu`). Tek ve geri alınamaz eylem
+ * için kaydırma tek başına yetmez: `fullSwipe` ile silinen kaydı `toast.undo`
+ * ile geri aldır ya da onay iste. Sıralama için sürükleme bu değil
+ * (`kanban-board`, `task-list`).
+ *
+ * NASIL ÇALIŞIR: satır içeriği opak bir karo; parmak yatayda 8 pikseli
+ * geçince hareket satıra kilitlenir, dikeyde geçerse sayfa kaydırması
+ * tarayıcıda kalır (`touch-action: pan-y`). Bırakınca: tepsinin yarısı
+ * geçildiyse satır açık kalır, geçilmediyse kapanır. `fullSwipe` açıkken
+ * satır genişliğinin %55'i geçilirse BİRİNCİL eylem (dizinin ilk öğesi, en
+ * dış kenarda durur) tetiklenir; eşik geçilince o buton tepsiyi kaplayarak
+ * haber verir. Tepsi sınırı aşılınca lastik direnci vardır. Açık satıra
+ * dokunmak, dışarı tıklamak ya da Escape kapatır. `SwipeList` içinde aynı
+ * anda yalnız bir satır açık kalır.
+ *
+ * KLAVYE VE FARE EŞDEĞERİ: her satırın sonunda "Diğer Eylemler" butonu var;
+ * tepsiyi açar (sol ve sağ eylemlerin hepsi birlikte) ve odağı ilk eyleme
+ * taşır. Dokunmatikte hep görünür (ekran okuyucu kaydırma hareketi yapamaz),
+ * farede satırın üstüne gelince ya da odak satıra girince belirir. Fareyle
+ * sürüklemek de çalışır.
+ *
+ * ERİŞİLEBİLİRLİK: eylemler gerçek butondur ve adları görünür. Kapalı tepsi
+ * `inert`: sekme sırasına ve ekran okuyucuya girmez. "Diğer" butonu
+ * `aria-expanded` + `aria-controls` taşır. Butonlar 72 × en az 56 piksel.
+ * Hareketi azaltan kullanıcıda satır kaymaz, yerine atlar; parmağı izleme
+ * (doğrudan manipülasyon) kalır.
+ *
+ *   <SwipeList label="Gelen Kutusu">
+ *     <SwipeRow label="Kira Sözleşmesi" fullSwipe
+ *       actions={[{ key: "sil", label: "Sil", icon: <Trash2 />, tone: "danger", onAction: remove },
+ *                 { key: "arsiv", label: "Arşivle", icon: <Archive />, onAction: archive }]}>
+ *       …satır içeriği…
+ *     </SwipeRow>
+ *   </SwipeList>
+ *
+ * Canlı Karo turu (yalnız davranış ve yapı).
+ */
+
+type Tone = "neutral" | "primary" | "success" | "warning" | "danger";
+
+export type SwipeAction = {
+  key: string;
+  label: string;
+  icon?: ReactNode;
+  tone?: Tone;
+  onAction: () => void;
+};
+
+type SwipeRowProps = {
+  /** Sağdan çıkan eylemler (sola kaydırınca). İlki birincil: en dış kenarda durur. */
+  actions: readonly SwipeAction[];
+  /** Soldan çıkan eylemler (sağa kaydırınca). İlki birincil. */
+  leadingActions?: readonly SwipeAction[];
+  /** Tam kaydırma birincil eylemi tetikler. */
+  fullSwipe?: boolean;
+  /** Satırın adı; "Diğer Eylemler" butonunu ve tepsiyi satıra bağlar. */
+  label?: string;
+  moreLabel?: string;
+  disabled?: boolean;
+  children: ReactNode;
+  className?: string;
+};
+
+type Mode = "none" | "leading" | "trailing" | "all";
+type Side = "leading" | "trailing";
+
+type ListValue = { openId: string | null; setOpenId: (id: string | null) => void };
+const ListContext = createContext<ListValue | null>(null);
+
+const LOCK_PX = 8;
+const FULL_RATIO = 0.55;
+const RUBBER = 0.25;
+
+const TONES: Record<Tone, { bg: string; icon: string }> = {
+  neutral: { bg: "bg-surface-raised", icon: "text-body" },
+  primary: { bg: "bg-primary-wash", icon: "text-primary-ink" },
+  success: { bg: "bg-success-wash", icon: "text-success" },
+  warning: { bg: "bg-warning-wash", icon: "text-warning" },
+  danger: { bg: "bg-danger-wash", icon: "text-danger" },
+};
+
+export function SwipeRow({
+  actions,
+  leadingActions = [],
+  fullSwipe = false,
+  label,
+  moreLabel = "Diğer Eylemler",
+  disabled = false,
+  children,
+  className,
+}: SwipeRowProps) {
+  const list = useContext(ListContext);
+  const id = useId();
+  const trayId = `${id}-tray`;
+  const root = useRef<HTMLElement | null>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
+  const trailingTray = useRef<HTMLDivElement>(null);
+
+  const [mode, setMode] = useState<Mode>("none");
+  const open: Mode = list && list.openId !== id ? "none" : mode;
+  const [side, setSide] = useState<Side>("trailing");
+  const [offset, setOffset] = useState<number | null>(null);
+  const [full, setFull] = useState(false);
+
+  const gesture = useRef<{
+    x: number;
+    y: number;
+    base: number;
+    width: number;
+    unit: number;
+    locked: boolean;
+    last: number;
+    full: boolean;
+  } | null>(null);
+  const dragged = useRef(false);
+  const focusTray = useRef(false);
+
+  function show(next: Mode) {
+    setMode(next);
+    if (next !== "none") setSide(next === "leading" ? "leading" : "trailing");
+    if (list) {
+      if (next !== "none") list.setOpenId(id);
+      else if (list.openId === id) list.setOpenId(null);
+    }
+  }
+
+  // "Diğer" ile açılınca odak ilk eyleme.
+  useEffect(() => {
+    if (open === "none" || !focusTray.current) return;
+    focusTray.current = false;
+    trailingTray.current?.querySelector<HTMLButtonElement>("button")?.focus();
+  }, [open]);
+
+  // Dışarı dokunmak açık satırı kapatır.
+  useEffect(() => {
+    if (open === "none") return;
+    const onPointerDown = (event: globalThis.PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) show("none");
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+    // `show` her çizimde yenilenir; dinleyici yalnız açık/kapalı değişince bağlanır.
+  }, [open]);
+
+  const trailingShown = open === "all" ? [...leadingActions, ...[...actions].reverse()] : [...actions].reverse();
+  const count = { leading: leadingActions.length, trailing: trailingShown.length };
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (disabled || event.button !== 0 || !root.current || !content.current) return;
+    if ((event.target as Element).closest("[data-swipe-more]")) return;
+    const box = root.current.getBoundingClientRect();
+    gesture.current = {
+      x: event.clientX,
+      y: event.clientY,
+      base: content.current.getBoundingClientRect().left - box.left,
+      width: box.width,
+      // Tepsi butonu 4.5rem; kök punto ölçeğiyle büyür.
+      unit: 4.5 * parseFloat(getComputedStyle(document.documentElement).fontSize || "16"),
+      locked: false,
+      last: 0,
+      full: false,
+    };
+    dragged.current = false;
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const g = gesture.current;
+    if (!g) return;
+    const dx = event.clientX - g.x;
+    const dy = event.clientY - g.y;
+    if (!g.locked) {
+      if (Math.abs(dy) > LOCK_PX && Math.abs(dy) > Math.abs(dx)) {
+        gesture.current = null;
+        return;
+      }
+      if (Math.abs(dx) < LOCK_PX) return;
+      g.locked = true;
+      dragged.current = true;
+      if (list && list.openId !== id) {
+        // Başka satır açıkken bu satırın eski kipi geri gelmesin.
+        setMode("none");
+        list.setOpenId(id);
+      }
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Yakalanamayan işaretçi (sentetik olay): hareket yine izlenir.
+      }
+    }
+    let next = g.base + dx;
+    const limit = next < 0 ? count.trailing * g.unit : count.leading * g.unit;
+    const distance = Math.abs(next);
+    if (limit === 0) next = 0;
+    else if (distance > limit && !fullSwipe) next = Math.sign(next) * (limit + (distance - limit) * RUBBER);
+    else next = Math.sign(next) * Math.min(distance, g.width);
+    g.last = next;
+    g.full = fullSwipe && Math.abs(next) > g.width * FULL_RATIO;
+    if (next !== 0) setSide(next < 0 ? "trailing" : "leading");
+    setOffset(next);
+    setFull(g.full);
+  }
+
+  function onPointerEnd() {
+    const g = gesture.current;
+    gesture.current = null;
+    if (!g?.locked) return;
+    // Sürüklemenin ardından gelen tıklama yutulur; dokunmatikte tıklama hiç gelmeyebilir,
+    // bayrak bir sonraki dokunuşu yutmasın diye hemen ardından iner.
+    setTimeout(() => {
+      dragged.current = false;
+    }, 0);
+    setOffset(null);
+    setFull(false);
+    const at: Side = g.last < 0 ? "trailing" : "leading";
+    if (g.full) {
+      show("none");
+      (at === "trailing" ? actions[0] : leadingActions[0])?.onAction();
+      return;
+    }
+    const limit = (at === "trailing" ? count.trailing : count.leading) * g.unit;
+    if (limit > 0 && Math.abs(g.last) > limit / 2) show(at === "leading" ? "leading" : open === "all" ? "all" : "trailing");
+    else show("none");
+  }
+
+  function onClickCapture(event: MouseEvent<HTMLDivElement>) {
+    const onMore = (event.target as Element).closest("[data-swipe-more]");
+    // Sürükleme tıklama sayılmaz; açık satıra dokunmak yalnız kapatır.
+    if (dragged.current || (open !== "none" && !onMore)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!dragged.current) show("none");
+      dragged.current = false;
+    }
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (event.key !== "Escape" || open === "none") return;
+    event.stopPropagation();
+    show("none");
+    more.current?.focus();
+  }
+
+  function run(action: SwipeAction) {
+    const inside = root.current?.contains(document.activeElement);
+    show("none");
+    if (inside) more.current?.focus();
+    action.onAction();
+  }
+
+  const rest =
+    open === "leading"
+      ? "translateX(calc(var(--lead) * 4.5rem))"
+      : open === "none"
+        ? "translateX(0)"
+        : "translateX(calc(var(--trail) * -4.5rem))";
+  const style = {
+    "--lead": count.leading,
+    "--trail": count.trailing,
+    transform: offset === null ? rest : `translateX(${offset}px)`,
+  } as CSSProperties;
+
+  const tray = (which: Side, items: readonly SwipeAction[], primary: SwipeAction | undefined) => {
+    // Kapalı tepsi: `inert` odağı ve tıklamayı keser; `aria-hidden` eski yardımcı teknolojiler için.
+    const closed = open === "none" || (which === "leading") !== (open === "leading");
+    return (
+    <div
+      ref={which === "trailing" ? trailingTray : undefined}
+      id={which === "trailing" ? trayId : undefined}
+      role="group"
+      aria-label={label ? `${label}: eylemler` : "Eylemler"}
+      inert={closed}
+      aria-hidden={closed || undefined}
+      className={cn("absolute inset-0 flex", which === "trailing" ? "justify-end" : "justify-start", side !== which && "invisible")}
+    >
+      {items.map((action) => {
+        const tone = TONES[action.tone ?? "neutral"];
+        const grow = full && side === which && action === primary;
+        if (full && side === which && !grow) return null;
+        return (
+          <button
+            key={action.key}
+            type="button"
+            onClick={() => run(action)}
+            className={cn(
+              "flex min-h-14 w-18 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-micro font-semibold text-strong outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus",
+              tone.bg,
+              grow && "w-auto flex-1",
+              grow && (which === "trailing" ? "items-end pr-6" : "items-start pl-6"),
+            )}
+          >
+            {action.icon ? (
+              <span aria-hidden className={cn("grid place-items-center [&_svg]:size-5", tone.icon)}>
+                {action.icon}
+              </span>
+            ) : null}
+            <span className="max-w-full truncate">{action.label}</span>
+          </button>
+        );
+      })}
+    </div>
+    );
+  };
+
+  const Tag = list ? "li" : "div";
+  return (
+    <Tag
+      ref={(node: HTMLElement | null) => {
+        root.current = node;
+      }}
+      onKeyDown={onKeyDown}
+      className={cn("group/row relative isolate overflow-hidden bg-surface", className)}
+    >
+      {leadingActions.length ? tray("leading", leadingActions, leadingActions[0]) : null}
+      {tray("trailing", trailingShown, actions[0])}
+      <div
+        ref={content}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onClickCapture={onClickCapture}
+        style={style}
+        className={cn(
+          "relative z-10 flex min-h-14 touch-pan-y items-stretch bg-overlay",
+          offset === null ? "transition-transform duration-200 motion-reduce:transition-none" : "select-none",
+        )}
+      >
+        <div className="min-w-0 flex-1">{children}</div>
+        {actions.length + leadingActions.length > 0 ? (
+          <button
+            ref={more}
+            type="button"
+            data-swipe-more
+            aria-label={label ? `${moreLabel}: ${label}` : moreLabel}
+            aria-expanded={open !== "none"}
+            aria-controls={trayId}
+            disabled={disabled}
+            onClick={() => {
+              if (open !== "none") return show("none");
+              focusTray.current = true;
+              show(leadingActions.length ? "all" : "trailing");
+            }}
+            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted outline-none transition-[color,opacity] hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
+          >
+            <Ellipsis aria-hidden className="size-5" />
+          </button>
+        ) : null}
+      </div>
+    </Tag>
+  );
+}
+
+type SwipeListProps = {
+  /** Listenin adı ("Gelen Kutusu"). */
+  label: string;
+  children: ReactNode;
+  className?: string;
+};
+
+/** Satırları tek listede toplar; aynı anda yalnız bir satır açık kalır. */
+export function SwipeList({ label, children, className }: SwipeListProps) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  return (
+    <ul
+      role="list"
+      aria-label={label}
+      className={cn("divide-y divide-line overflow-hidden rounded-xl border border-line bg-overlay", className)}
+    >
+      <ListContext.Provider value={{ openId, setOpenId }}>{children}</ListContext.Provider>
+    </ul>
+  );
+}

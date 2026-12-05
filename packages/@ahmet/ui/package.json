@@ -1,7 +1,7 @@
 {
   "name": "@ahmetakyapi/ui",
-  "version": "3.2.0",
-  "description": "Kişisel proje UI kütüphanesi: 179 bileşenlik kit (form, katman, grafik, yapay zeka, hareket ve doku, tanıtım) + Surface, Button, Chip, imleç ve Motion yardımcıları",
+  "version": "3.3.0",
+  "description": "Kişisel proje UI kütüphanesi: 196 bileşenlik kit (form, katman, grafik, yapay zeka, hareket ve doku, tanıtım) + Surface, Button, Chip, imleç ve Motion yardımcıları",
   "keywords": [
     "a11y",
     "ai-ui",
