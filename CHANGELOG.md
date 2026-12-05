@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Açık Karo projesi dersleri, Nötr Masa yönü, duyarlılık taraması — 2026-12-05
+
+- Yön kataloğu: on dördüncü yön `notr-masa` (kayıt merkezli iş uygulaması: gri zeminde kâğıt yüzey, tek nötr vurgu, sabit özellik panelli kayıt ayrıntısı, komut penceresi, yan panel, bölünmüş giriş). Seçim matrisine "Kendiliğinden karar": strategist cevapları fikirden çıkarır ve bir adayı Önerilen diye işaretler.
+- Storybook → Örnek/Kayıt Masası: liste, kayıt ayrıntısı, komut penceresi, yan panel, görünüm penceresi ve giriş ekranı (uydurma veri, proje adı yok).
+- `scripts/responsive-scan.mjs` (`npm run scan:responsive`): çalışan sitede genişlik × tema taraması; `design-reviewer`, `/review-ui` ve yayın kontrol listesine bağlı.
+- `mistakes.md` #128-134 (önizleme hedeflemesi, eksik veride sessiz ayar, tarama yanlış alarmı, telefon üst çubuğu, buton rengi tutarlılığı, ezilen menü butonu); `patterns.md` panel ve önizleme desenleri; `rules/live-preview.md` Gate listesine dört madde.
+- `knowledge/themes/taybot.md`; eski dört tur `knowledge/archive/patterns-2026-11.md`ye taşındı.
+
 ### Degrade paletleri, görsel kurulum anlatısı, paket sürümleri — 2026-11-30
 
 - Tema: yirmi degrade paleti (`bg-gradient-aurora-night` … `bg-gradient-midnight-bloom`), beş durak (0/25/50/75/100 %, 180°), ruh hali etiketi (Gece, Sıcak, Sakin, Pastel, Serin, Toprak, Neon, Cesur, Nötr, Zarif, Derin, Mücevher, Canlı); JS aynası `gradientPalettes` + `gradientMoods`, metin rengi `ink` / `inkTop` / `inkBottom`. Üç CSS dosyasında aynı; sözleşme testi eşitliği ve kontrastı (başlık ≥ 3, küçük metin ≥ 4.5) ölçer.

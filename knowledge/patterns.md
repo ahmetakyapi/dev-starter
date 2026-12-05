@@ -1512,89 +1512,77 @@ düğümleri ve `placeholder/title/aria-label/data-tip` öznitelikleri; tek `Mut
 tam olarak "Bugün" olan bir öğe çevrilmemeli. `lang=tr` iken hiçbir şey yapmaz.
 
 
-## ahmetakyapi.com Sanatsal Turu (2026-11-05)
+## Arşivlenen Turlar
 
-Ortak dosya `app/craft.css`; hepsi CSS, iki küçük istemci adası. Kural:
-yalnız `transform`/`opacity`/`clip-path`, kaydırmaya bağlı her şey
-`@supports` içinde, reduced-motion'da durağan.
-
-- **Film greni:** `body::after` sabit katman, feTurbulence SVG'si MASKE
-  olarak (`mask: url(data:…)`), zemin rengi temadan (`--grain-ink`),
-  opaklık ~0,04. Karışım modu YOK (bileşimci her karede harmanlamasın).
-- **İmleç ışığı (`PointerLight`):** ebeveyne `--mx/--my` yazan gizli span,
-  rAF ile bir kareye toplanır; yalnız `pointer: fine`. Katman `z-index:-1`
-  + ebeveynde `isolation` → ekran görüntüsünü değil aradaki zemini boyar.
-  Hero'da aynı noktalı ızgara imleç dairesinde maskeyle aydınlanır.
-- **Dev imza finali:** alt bilginin dibinde kenardan kenara SVG imza,
-  `clip-path` yazma animasyonu `view()`e bağlı. Aralık `entry 0% entry 85%`:
-  sayfanın SON öğesi `cover N%`e hiç ulaşmaz, negatif alt boşluk da öğeyi
-  hiç tam girdirmez (yarım yazılı kaldı, ölçüldü).
-- **Satır izi (`.row-sweep`):** `::before` soldan `scaleX`, başlık yarım rem
-  kayar; bağlantının `::after` katmanına dayanan satırda (proje listesi)
-  kayma yok, yalnız iz.
-- **Tuzak:** sayfa sarmalayıcısı opak zemin taşıyordu (rota geçişi için) ve
-  `body::before` zemin ışığını içerik boyunca örtüyordu; ışık yalnız alt
-  bilgide çıkıp içerik sonunda düz bir kenar bırakıyordu. Opaklık yalnız
-  `:root:active-view-transition` altında.
-- **Tuzak:** kartın `::after`ı başka işte (sticky-stack karartma örtüsü)
-  kullanılıyorsa `edge-lit` konmaz; `> :not(...)` kuralları yeni mutlak
-  katmanı (`.pointer-sheen`) da ızgara öğesi yapıp düzeni kaydırır.
-
-## Dungeon Mates Derinlik Turu (2026-11-05)
-
-Piksel oyun landing'i için "iniş" dili; hepsi tek canvas ya da transform, ekranda
-değilken ve gizli sekmede durur, reduced-motion'da durağan.
-
-- **Kaya katmanı (`Strata`):** bölümler arasında 4 basamaklı piksel sırt (SVG,
-  `crispEdges`, tam sayı ızgara), her biri kendi hızında `y` parallax'ı (Firewatch
-  tepeleri). Her sırtın 1 birim yukarı kaydırılmış kopyası altta açık renkle → elle
-  çizilmiş karo gibi aydınlık üst kenar. **Tuzak:** `xMidYMax slice` geniş ekranda
-  üst sırtı düz kesti; kabın yüksekliği viewBox oranında (`100vw * 56/240`, clamp)
-  ve `xMidYMin slice`. Alt kenar maske ile sayfaya erir, sonraki bölüm aynı zeminde başlar.
-- **Hücresel ateş (`PixelFire`):** Doom ateşi — alt satır tam ısı, her hücre ısısını
-  bir üst satıra soğuyarak ve yana kayarak geçirir; 37 adım palet, soğuk uç saydam.
-  Hücre 6 CSS px, `Uint32Array` görünümlü tek ImageData, ~25 fps. Beyaz çekirdek
-  sayfada parlama gibi durdu → kaynak `STEPS-5`. Alt bilgideki dev imza önünde:
-  yazı üstte açık, altta koyu degrade → alevlerin önünde silüet.
-- **Derinlik atmosferi:** sabit katmanda üç renk yıkaması `opacity` ile çapraz
-  geçiş (gradyan yeniden boyanmaz), düşük çözünürlüklü tek canvas toz/kor (kor oranı
-  kaydırma derinliğinden, `MotionValue` doğrudan rAF'ta okunur), `pointer: fine`'da
-  `transform` ile taşınan meşale ışığı. İçerik `z-index: 1`, katman 0.
-- **Zincirli fener:** liste boyu bir iz; `top` yerine liste kadar uzun bir izi
-  `y: %` ile kaydır (yüzde kendi boyuna göre → derinlik), yay ile yumuşat.
-- **`digit-roll` framer-motion'a taşındı:** yapışkan derinlik göstergesinde her kat
-  değişiminde rakamlar yuvarlanır (ara sayı yok).
-
-## Karalama Defter Turu (2026-11-05)
-
-Ortak dosyalar `apps/web/src/app/craft.css` + `components/ui/Sketch.tsx`
-(Next 14 / Tailwind v3 / framer-motion yığınında; teknikler v4'te aynı).
-
-- **Canlı bilet:** form solda, sağda kağıt "bilet" ayarlar değiştikçe güncellenir
-  (sayılar `key` ile yeniden girer, kategoriler damga gibi düşer). Yan çentikler
-  iki yarım `mask: radial-gradient(...)` ile; çentik yüksekliği `--stub` değişkeni,
-  koçan büyüyünce (QR) o da güncellenir.
-- **Boş sandalye:** lobide oda kapasitesi kadar hücre; boşlar kesik kalem çizgisi
-  (dört `repeating-linear-gradient` kenar), ilki kurucuya "Bot Oturt" butonu.
-  Boş alan kalmaz, kaç kişi eksik olduğu görünür.
-- **Kürsü sırayla:** 3. → 2. → 1.; blok `clip-path: inset(100% 0 0 0)`dan açılır
-  (yükseklik animasyonu yok), kazananın adı kürsü bitene kadar bekler.
-- **Tuval taşması:** 4:3 tuval `max-width: calc((100dvh - üst+araç) * 4/3)` ile
-  sınırlanır; yoksa 1920×1080'de alt kenar `overflow-hidden` içinde kesiliyordu.
-- **Tuzak (Tailwind v3):** `border-[var(--x)]/40` sınıf ÜRETMEZ (değişken renge
-  opaklık eklenemez); kenar görünmez kaldı. Değişkenli renkte `rgba(...)` yaz.
-- **Tuzak:** framer-motion `style={{ scale }}` Tailwind `-translate-x-1/2`yi ezer;
-  ortalamayı `style={{ x: '-50%', y: '-50%' }}` ile ver.
-
-## Mimio Sanatsal Tur (2026-11-07)
-
-- **Ürün nesnesinden bölüm kenarı:** açık zeminden koyu bölüme geçiş düz çizgi değil, ürünün nesnesinden (Mimio: Corsi blokları) 3 satırlık kademeli mozaik. Bloklar `animation-timeline: --edge` (kenarın kendi `view-timeline-name`'i) ve bloğa özel `animation-range: entry calc(var(--o) * 70%) …` ile sırayla oturur; JS yok. Kenar bölümün **içinde** durur, koyu zemin `::before` ile `inset: var(--edge-h) 0`'dan başlar — dışarı taşan kenar komşu bölümün metnini örtüyordu. Blok boyu sabit kalır, sütun sayısı kırılımla artar (12/24/32/40/48, `data-tier`). Opaklık ilk %25'te biter: yarı saydam koyu blok açık zeminde gri hayalet olur.
-- **Bento kartı işini oynar (04-motion § 14) — framer-motion 11 tuzağı:** `AnimatePresence` içinde yeniden sıralanan mutlak konumlu satırlar yeni yuvaya bir tur geç gidiyordu. Yığın hikayesinde bütün öğeler DOM'da kalır, her biri `(start - i) mod n` yuvasına `animate` edilir; görünmeyen yuvalar opaklık 0.
-- **SVG çizgi açılışı `vectorEffect="non-scaling-stroke"` + `preserveAspectRatio="none"` ile `pathLength` kullanmaz** (kesik çizgi uzunluğu bozulur, çizgi yarıda kalır); açılış `clipPath` içindeki `rect`in `scaleX`'i ile.
-- **Arena her temada koyu:** tema değişkenleri bölümün kendisinde yeniden tanımlanır (`.section-games { --color-games-*: … }`); `html[data-theme]` değerleri kalıtımla gelir, seçici bölümde ezer. Yüksek kontrastta `--color-primary: inherit` temanın kendi vurgusuna döner.
-- **Kahramanda ürün nesnesi 3B (Mimio, 2026-11-07):** CSS `preserve-3d` küplerle (üst + üç yan yüz, `--h` yükseklik) perspektifte bir aparat; `rotateX/Z` CSS değişkeni olarak motion değerinden gelir (imleç + kaydırma, React'e dokunmaz). Giriş animasyonu bireysel `translate`/`scale` özellikleriyle yazılır: `transform`la birleşir, imlecin yazdığı dönüşü ezmez. Ölçüm çipleri 3B uzayda değil ayrı bir 2B katmanda — yükselen bloklarla kesişiyorlardı.
+Kasım 2026 başındaki dört tur (ahmetakyapi.com Sanatsal, Dungeon Mates Derinlik, Karalama
+Defter, Mimio Sanatsal) satır tavanı için `knowledge/archive/patterns-2026-11.md`ye taşındı.
 
 ## Açılış Zili Görsel Tur 3 (2026-11-28)
 - **Maketle önce/sonra, sonra kod:** canlı ekranın "önce" görüntüsü + aynı gerçek veriyle kurulmuş statik HTML maket, sürgülü karşılaştırma sayfasında (Artifact). İki maket turu yönü netleştirdi (sakinlik iyi, ama marka degradesi ve logolar kimliğin parçası); koda ancak onaydan sonra geçildi. Maket brifine projenin gerçek degrade tokenları ve logo dizini yazılır.
 - **Yoğunluk azaltma kalıpları (veri yoğun ürün):** uzun liste ilk 5–10 satır + yerinde katlama, katlıyken başlık sayacı yok; dört kartta aynı künye → başlığa bir kez; dolu satır vurgu zemini yerine yön yalnız çubuk/hapta; "satır + çubuk + yüzde" bir bölümde bir kez, payı yarım ay ölçer, sırayı logo boyu, karneyi halka anlatır; en büyük punto sonuca. **Yarım ay ölçer tuzağı:** dilimlere `stroke-linecap: round` verilirse uç yarım kalınlık taşar, dilim arası boşluk kaybolur ve küçük dilim komşunun altında kalır; dilim ucu düz, yalnız kulvar yuvarlak; boşluktan kısa dilim çizilmez (sayaçta yazılı kalır).
 
+## Açık Karo Projesi — Panel ve Önizleme Desenleri (2026-12-05)
+
+Kaynak proje `knowledge/themes/taybot.md`. Hatalar: `mistakes.md` #128-134.
+
+### Alan Düzeyinde Önizleme Hedeflemesi
+
+Sol menüde bölüm, formda alan seçilince önizleme o yere kayar ve çerçeveler. Köprü iletisi
+`{ type: "focus", section, field?: { path, kind } }`. Hedef sırası: açık seçici haritası (üst
+çubuk, duyuru, yüzen düğme gibi sabit öğeler) → bölümün evinde değeri içeren en küçük görünür
+öğe → görsel alanlarda `src` eşleşmesi. Sabit konumlu hedef kaydırmaz, yalnız çerçevelenir.
+Form sarmalayıcıları `data-path` + `data-kind` taşır; odak tek bir `onFocusCapture` ile okunur.
+
+### Değişikliğe Git ve Tek Tek Geri Al
+
+Yayın penceresindeki her değişiklik satırı iki düğmedir: satırın kendisi pencereyi kapatır,
+bölümü açar, liste öğesini genişletir, alana kayar ve kısa süre parlatır (`panel:reveal` gibi
+bir pencere olayı); yanındaki "Geri Al" yalnız o alanı yayındaki değerine döndürür. Liste
+uzunluğu aynıysa öğenin tek alt alanı, değilse listenin tamamı geri alınır.
+
+### Sürüklenebilir Bölme
+
+Form ile önizleme arasındaki çizgi sürüklenir (işaretçi yakalama), oran `localStorage`da durur,
+çift tık varsayılana (0,30) döner, ok tuşlarıyla da ayarlanır; oran 0,20-0,60 arasında sıkıştırılır.
+Izgara: `grid-template-columns: <menü> clamp(320px, calc((100% - <menü>) * var(--split)), …) minmax(0, 1fr)`.
+
+### Site Geneli Yazı Boyutu Ayarı
+
+Panelde dört basamak (Küçük, Normal, Büyük, Çok Büyük) `html { font-size: % }` olarak basılır;
+bütün ölçüler `rem` olduğu için tek satır yeter. Piksel ölçülü parça varsa bu ayar onu büyütmez:
+yeni projede yazı ölçüleri baştan `rem`.
+
+### Gerçek Marka İşaretleri ve Koşullu Sosyal Düğmeler
+
+WhatsApp, Instagram, LinkedIn, X genel ikon setinden değil kendi işaretinden çizilir (tek dosyada
+`SOCIAL` listesi + `SocialIcon`). Düğme yalnız panelde adresi girilmiş ağ için çıkar; adres
+`https` ile başlamıyorsa çizilmez. Yüzen WhatsApp düğmesi telefonda yalnız işaret, geniş ekranda
+işaret + iki satır metin.
+
+### Telefon Menüsünde Ayarlar Kartı
+
+Üst çubukta logo + menü; menünün altında "Ayarlar" kartı: Dil (Türkçe / English) ve Görünüm
+(Açık / Koyu) iki parçalı seçici. Masaüstünde ikisi tek kapsülde. Ayrıntı `mistakes.md` #132.
+
+### Duyarlılık Taraması
+
+`node scripts/responsive-scan.mjs --url <adres> --widths 320,390,768,1440 --themes light,dark`:
+sayfayı kaydırır, DOM'u ölçer, bulguyu türüyle listeler. Görsel değişiklikten sonra ve yayından
+sonra canlı adreste koşulur; bulgu gözle doğrulanır (`mistakes.md` #131).
+
+## Nötr Masa Turu — Kayıt Merkezli İş Uygulaması Dili (2026-12-05)
+
+Yön `design-directions.md` → `notr-masa`; örnek sayfa Storybook → Örnek/Kayıt Masası.
+
+- **Kâğıt yüzey**: uygulama zemini hafif gri, içerik onun üstünde tek beyaz yüzey (8 px yarıçap,
+  kıl çizgi, gölge yok denecek kadar az). Kartın içinde kart açılmaz; bölümler kıl çizgiyle ayrılır.
+- **Tek nötr vurgu**: asıl eylem mürekkep renginde tek buton. Renk yalnız durum rozeti, avatar ve
+  grafikte. Bu, "asıl eylem = vurgu" kuralının (`mistakes.md` #133) nötr paletteki karşılığıdır.
+- **Kayıt ayrıntısı**: solda sabit özellik paneli (ikon + soluk etiket + değer), sağda sekmeli özet
+  kartları. Kırıntı satırında kapat ve önceki/sonraki; kullanıcı listeye dönmeden kayıtlar arasında gezer.
+- **Komut penceresi**: arama + süzgeç çipleri + numaralı sonuçlar + altta klavye ipuçları. Her
+  ekranın asıl eylemi buradan da yapılabilir.
+- **Yan panel**: süzgeç ve belge ayarı sayfadan çıkmadan sağdan açılır; modal yalnız yıkıcı onayda.
+- **Görünüm penceresi**: açık/koyu/sistem, renk, yoğunluk (rahat/sıkı); seçim anında uygulanır.
+- **Bölünmüş giriş**: solda dar ve sade form, sağda yumuşak degrade sahnede ürünün küçük hareketli
+  şeması ve tek cümle.

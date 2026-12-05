@@ -258,6 +258,12 @@ dört kez tekrarlandı).
 
 - [ ] typecheck · lint · test · build temiz
 - [ ] Smoke: 200/404, konsol, yatay taşma
+- [ ] Duyarlılık taraması yerelde ve yayından sonra canlı adreste temiz:
+      `node ~/dev-starter/scripts/responsive-scan.mjs --url <adres> --themes light,dark` (`mistakes.md` #131)
+- [ ] Telefon üst çubuğunda kimlik + menü; dil ve tema menünün içinde (#132)
+- [ ] Asıl eylem her yerde aynı buton varyantı; çıkış ve silme kırmızı (#133)
+- [ ] Tam ekran menü 320×640'ta sonuna kadar kayıyor, hiçbir öğe ezilmiyor (#134)
+- [ ] Yönetim paneli varsa `rules/live-preview.md` → Gate listesi (alan hedefleme, eksik veri notu; #128-130)
 - [ ] Mobil Lighthouse ve 4x yavaş CPU denendi
 - [ ] Klavye + VoiceOver turu
 - [ ] Veri panellerinde kaynak ve saat

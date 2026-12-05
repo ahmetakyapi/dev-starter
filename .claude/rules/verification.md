@@ -119,3 +119,16 @@ aynı sütunda olduğunu ölçer (`rules/design-tokens.md` → Hizalama Kuralı)
 Çalışan Storybook ve Playwright ister (ağ değil, tarayıcı); sayfa
 çizilmezse HATA verir, sessizce geçmez. Görsel değişiklikten sonra koşulur.
 
+
+## Duyarlılık Taraması
+
+```bash
+npm run scan:responsive -- --url http://localhost:3000 [--paths /,/en] [--widths 320,390,768,1440] [--themes light,dark] [--shots .tmp-review/scan] [--json] [--strict]
+```
+
+`scripts/responsive-scan.mjs`: çalışan siteyi verilen genişliklerde açar, sayfayı baştan sona
+kaydırır ve DOM'u ölçer (yatay kaydırma, ekran dışı öğe, kesik metin, kırılan kısa etiket, küçük
+yazı, küçük dokunma hedefi, ikiden çok dolgulu buton rengi). Playwright ister, ağ istemez.
+Görsel değişiklikten sonra yerelde, yayından sonra canlı adreste koşulur. Bulgu gözle
+doğrulanır; öge ekran görüntüsündeki sabit çubuk ve açılmamış bölüm hata değildir
+(`mistakes.md` #131).

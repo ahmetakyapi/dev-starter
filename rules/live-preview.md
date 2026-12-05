@@ -83,6 +83,12 @@ yeniden kesmeyi gerektirir.
 - [ ] Taslak gizli pencerede canlı sitede görünmüyor
 - [ ] Önizleme rotası oturumsuz kapalı, `noindex`
 - [ ] Bölüm tıklama ↔ alan odağı iki yönde çalışıyor
+- [ ] Formda ALAN seçilince önizleme o öğeye kayıyor ve çerçeveliyor (yalnız bölüme değil);
+      aynı metin sayfada iki yerde geçiyorsa doğru olanı buluyor (`mistakes.md` #129)
+- [ ] Açma kapama ayarı önizlemede hemen görünüyor; etkisi başka alana bağlıysa formda
+      eksiği söyleyen not ve o alana götüren düğme var (`mistakes.md` #130)
+- [ ] Yayın penceresinde her değişiklik satırı alana götürüyor ve tek başına geri alınabiliyor
+- [ ] Form ile önizleme arasındaki bölme sürükleniyor, oran hatırlanıyor
 
 Eksikse Gate FAIL (önizleme "sonra eklenir" diye ertelenmez).
 
@@ -93,3 +99,5 @@ Eksikse Gate FAIL (önizleme "sonra eklenir" diye ertelenmez).
 - Taslağı yayındaki tabloya yazmak ya da "taslak" bayrağıyla aynı satırda tutmak
 - Yazı tipi değişikliğini yalnız sunucu gidiş-dönüşüyle göstermek
 - `postMessage(..., "*")`
+- Haritadan gelen boş seçiciyi sınamadan DOM'a vermek (`mistakes.md` #128)
+- Ayar açıldığında veri eksik diye önizlemede hiçbir şey göstermemek

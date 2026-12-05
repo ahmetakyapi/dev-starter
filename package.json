@@ -13,6 +13,7 @@
     "verify:lock": "node scripts/verify-lockfile.mjs",
     "health": "bash scripts/health-check.sh",
     "direction": "node scripts/pick-direction.mjs",
+    "scan:responsive": "node scripts/responsive-scan.mjs",
     "verify:direction": "node scripts/test-pick-direction.mjs && node scripts/pick-direction.mjs --check",
     "lint": "eslint packages snippets",
     "test": "vitest run",

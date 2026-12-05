@@ -55,6 +55,11 @@ başlattığın sunucu kapatıldı.
 
 ## 2. Matris
 
+Önce makine taraması: `node ~/dev-starter/scripts/responsive-scan.mjs --url <adres>
+--widths 320,390,768,1280,1680 --themes light,dark --json` (yatay kaydırma, ekran dışı öğe,
+kesik metin, kırılan etiket, küçük hedef, buton rengi tutarlılığı). Bulguları ekran
+görüntüsüyle doğrula; doğrulanmayanı rapora yazma.
+
 Varsayılan: **rota × {390, 768, 1280, 1680} × {açık, koyu}**. Tema
 `data-theme` özniteliği ya da projenin çerezi ile değiştirilir; next-themes
 kullanan eski projelerde `html.dark` sınıfı.

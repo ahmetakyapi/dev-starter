@@ -2063,3 +2063,35 @@ yükseklik içerikten), ufuk bantlı bölüm başı. Parçalar
 `storybook/stories/_lib/install-ui.tsx`te; bileşen belgesi ve Başlangıç aynı
 parçaları kullanır.
 
+
+## Açık Karo Projesi Dersleri ve Nötr Masa Turu (2026-12-05)
+
+**Bağlam.** Gıda lojistiği tanıtım sitesi ve yönetim paneli (`knowledge/themes/taybot.md`) yayına
+çıktı. Kullanıcı projeden öğrenilenlerin ekosisteme işlenmesini, beğendiği bir iş uygulaması
+dilinin (panel, yan panel, komut penceresi, giriş ekranı) örnek sayfa olarak eklenmesini ve yeni
+projelerde ajanın "projenin tipine ve mantığına göre kendisi karar vererek" tasarıma başlamasını
+istedi.
+
+**Karar 1 — Yön kendiliğinden önerilir.** Strategist matris cevaplarını fikirden kendisi çıkarır,
+üç adaydan birini Önerilen diye işaretler; kullanıcı "sen seç" derse onunla ilerler. Seçim hâlâ
+kullanıcının elinde; değişen, ajanın boş soru sormaması ve bir öneriyle gelmesi
+(`design-directions.md` → "Kendiliğinden karar", `agents/strategist-agent.md` § 3b).
+
+**Karar 2 — On dördüncü yön `notr-masa`.** `veri-yogun` tabloyu ve hızı, `notr-masa` kayıt
+ayrıntısını ve sakinliği öne alır; ikisi ayrı tutuldu çünkü kabuk ve popup dilleri farklı. Site ve
+paneli birlikte olan projede panel düzeni `overrides` ile bu yönden alınabilir.
+
+**Karar 3 — Örnek sayfa proje adı taşımaz.** Storybook → Örnek/Kayıt Masası uydurma verili genel
+bir sözleşme ve müşteri çalışma alanıdır; yalnız öneri olarak durur. Kullanıcı kendi projesinin
+adının örnek sayfada geçmesini istemedi.
+
+**Karar 4 — Buton rolleri ve telefon üst çubuğu yazılı karar.** `docs/DESIGN.md` on alanın yanına
+bu ikisini de yazar (`mistakes.md` #132, #133). Gerekçe: ikisini de site sahibi fark etti, denetim
+yakalamadı.
+
+**Karar 5 — Duyarlılık taraması betik oldu.** Oturumda elle yazılan tarayıcı
+`scripts/responsive-scan.mjs` olarak depoya girdi; `design-reviewer`, `/review-ui` ve yayın
+kontrol listesi onu çağırır. health-check'e bağlanmadı: çalışan site ve tarayıcı ister.
+
+**Alınmayan.** Referans ürünün kodu, metni, logosu, ekran görüntüsü; ürünün adı ve adresi. Canlı
+projenin yönetim paneli bu dile çevrilmedi (kullanıcı kararı bekliyor).

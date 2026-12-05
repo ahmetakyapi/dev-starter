@@ -25,7 +25,9 @@ cümlelik tarifini iste.
    `node ~/dev-starter/scripts/pick-direction.mjs`) ile `knowledge/design-directions.md`
    kataloğundan ürünün işine göre **üç yön adayı** çıkarır; son beş projede
    kullanılan yön (`knowledge/direction-log.md`) aday olmaz. Varsayılan "hep
-   aynı mavi palet ve aynı hero" yasaktır.
+   aynı mavi palet ve aynı hero" yasaktır. Agent matris cevaplarını fikirden kendisi
+   çıkarır ve adaylardan birini **Önerilen** diye işaretler; kullanıcı "sen seç" dediyse
+   önerilenle ilerlenir (`design-directions.md` → "Kendiliğinden karar").
 3. **Agent `SORULAR` bloğu döndürürse** (dosya yazmadan durur): soruları
    kullanıcıya **tek seferde** sor (AskUserQuestion; cevabı fikirden çıkan
    soruyu atla), sonra agent'ı yanıtlar Görev Tanımı'na eklenmiş olarak

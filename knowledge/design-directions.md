@@ -234,6 +234,23 @@ Biçim, Hero, Kabuk, Kart, Popup, Grafik, Boş Durum, Hareket, Yasak) eksiksiz y
 - **Koyu tema:** kaynakta yok, biz tasarlarız: kuyu bir ton açık yüzey, halkalar beyaz %6-8, gölge yerine ton farkı.
 - **Yasak:** büyük iddia başlığı, degrade zemin, logo duvarı (müşteriler düz metin bağlantı listesi), sayaç/rozet gösterişi, her karta farklı renk, özel imleç, otomatik oynayan SESLİ medya, doğrulanamayan sayı.
 
+### `notr-masa` — Nötr Masa ve Kâğıt Yüzey
+
+- **Etiket:** sektor=crm,satis,sozlesme,musteri,basvuru,ik,muhasebe,ajans,hizmet,b2b,ic-arac,saas,yonetim-paneli · kitle=kurumsal,uzman,genel · yogunluk=orta,yuksek · ton=sakin,ciddi,zarif · tema=acik,koyu · tur=uygulama
+- **Ne zaman:** İş KAYITLAR etrafında dönüyorsa: müşteri, sözleşme, teklif, başvuru, dosya, fatura. Kullanıcı listeden bir kaydı açar, özelliklerini okur, bir sonrakine geçer. Küçük ekibin iç aracı, bir sitenin yönetim paneli, CRM ve arka ofis için. `veri-yogun`dan farkı: orada tablo ve hız, burada kayıt ayrıntısı ve sakinlik önde; renk neredeyse yok.
+- **Palet:** nötr. Uygulama zemini hafif gri, içerik beyaz kâğıt; mürekkep yakın siyah. Asıl eylem TEK ve mürekkep renginde (marka rengi varsa yalnız o butonda ve seçili durumda). Renk yalnız durum rozeti, avatar ve grafikte; kullanıcı görünüm penceresinden vurgu rengi seçebilir.
+- **Yazı:** tek sade grotesk, gövde 14/21 px, başlık en çok 20-24 px ve 600; sayı sütunlarında `tabular-nums`. Etiketler soluk ve küçük (12-13 px), büyük harf dizisi yok.
+- **Biçim:** yarıçap 0.5-0.625rem (kâğıt 8 px, satır ve buton 6 px), kıl çizgi (mürekkebin ~%10'u), gölge yok denecek kadar az. Satır 28 px (menü) ve 40 px (tablo); "rahat / sıkı" yoğunluk ayarı var.
+- **Hero:** uygulama içinde hero yok; liste ekranının üstünde dört hücreli özet şeridi (etiket, büyük sayı, tek satır not). Tanıtım sitesi gerekiyorsa `showcase` ya da ürün ekranı sahnesi.
+- **Kabuk:** sol menü ~204 px, gri zeminde: üstte çalışma alanı seçici + ⌘K ipuçlu arama, katlanır gruplar (küçük soluk grup adı), satırda ikon + ad + sağda sayı rozeti, altta kullanıcı. İçerik gri zeminden birkaç piksel içeride tek kâğıt yüzey. Kâğıdın üstünde tek satır kırıntı (kayıt sayfasında kapat ve önceki/sonraki), altında solda görünüm sekmeleri, sağda eylemler ve tek dolgulu buton. Telefonda menü çekmece, kırıntı tek satır.
+- **Kart:** kartın içinde kart yok. Özet kartı: etiket, büyük değer + küçük rozet, iki satır soluk açıklama; iki sütun ızgarada eşit boy. Kayıt ayrıntısında solda sabit özellik paneli (~260 px): logo, başlık, kimlik, küçük çerçeveli eylemler, sekmeler, özellik listesi (ikon + soluk etiket + değer; değer çip ya da durum rozeti olabilir).
+- **Popup:** üç tür ve her birinin işi ayrı. Komut penceresi (ortada kart: arama, süzgeç çipleri, numaralı sonuçlar, altta klavye ipuçları) gezinme ve hızlı eylem için. Sağdan yan panel (`sheet`) süzgeç, hızlı düzenleme ve belge ayarı için; sayfa arkada görünür kalır. Küçük pencere (`modal`) yalnız görünüm ayarı ve yıkıcı onay için.
+- **Grafik:** az ve küçük: özet kartında `sparkline` ya da tek ilerleme çubuğu, durum dağılımı için yığılmış ince çubuk. Renk burada serbest ama eşit parlaklıkta.
+- **Boş Durum:** kâğıdın ortasında tek satır + tek çerçeveli buton; çizim yok.
+- **Hareket:** sönük. Panel ve pencere 160-200 ms; satır hover'ı anında. Giriş animasyonu, sayaç, süzülen öğe yok. Tek istisna giriş ekranındaki küçük şema.
+- **Giriş ekranı:** bölünmüş. Solda dar sütun: küçük işaret, başlık, iki alan, tek dolgulu buton, altında çerçeveli ikincil seçenekler ve tek satır yasal not. Sağda yumuşak degrade sahne, ürünün küçük hareketli şeması ve tek cümle. Telefonda sahne gizlenir.
+- **Yasak:** ikinci dolgulu buton rengi; kart içinde kart; renkli menü ikonları; her satırda rozet; dev başlık ve hero; kalın gölge; gökkuşağı grafik; sayfayı kapatan modalda form (form yan panelde); süs çizimi; giriş animasyonu.
+
 ### `acik-karo` — Açık Kâğıt ve Arayüz Karoları
 
 - **Etiket:** sektor=lojistik,dagitim,gida,hizmet,franchise,b2b,operasyon,seyahat,saas · kitle=kurumsal,genel,tuketici · yogunluk=dusuk,orta · ton=ciddi,sakin,zarif · tema=acik,koyu · tur=landing,icerik
@@ -276,6 +293,18 @@ ilk üç yön aday olur. `npm run direction` aynı soruları bayrakla alır.
 elenir. Elenen yön yine de en uygunsa gerekçeyle ayrıca anılır; seçim yine
 kullanıcınındır. Aday sayısı üçün altına düşerse sıradaki yönler eklenir.
 
+**Kendiliğinden karar:** ilk altı sorunun cevabı çoğu zaman fikrin tarifinden çıkar ("şubelere
+sipariş takibi" → sektor=lojistik, kitle=kurumsal, yogunluk=yuksek, tur=uygulama). Agent bu
+cevapları kendisi çıkarır, üç adayı sıralar ve birini **Önerilen** diye işaretler; kullanıcıya
+yalnız üründen çıkmayan soruyu sorar. Kullanıcı "sen seç" derse önerilenle ilerlenir ve
+gerekçe `direction-reason`a yazılır. Tür ipuçları: oturumlu ve kayıt merkezli iş → `notr-masa`;
+günde yüzlerce satır taranıyor → `veri-yogun`; hizmet satan kurumsal tanıtım → `acik-karo`;
+kişisel ya da stüdyo işi → `sakin-akis`. İpucu puanlamanın yerini tutmaz, onu açıklar.
+
+**Site ve paneli birlikte olan proje:** yön siteye göre seçilir; panel aynı paleti taşır ama
+düzenini `notr-masa`dan alabilir (kabuk, yan panel, komut penceresi). `docs/DESIGN.md`de
+`overrides: { panel: notr-masa }` diye yazılır.
+
 **Karışım:** iki yönü karıştırma. Bir yön seç; yalnız tek alanı (örn. hero) bir
 komşu yönden ödünç almak kabul edilir ve `docs/DESIGN.md`'de `overrides:` altında
 gerekçelenir.
@@ -297,4 +326,7 @@ density: yuksek              # dusuk | orta | yuksek
 motion: sonuk                # yok | sonuk | yayli | yavas
 ```
 
-Her proje bu on alanı doldurur; boş alan yoktur.
+Her proje bu on alanı doldurur; boş alan yoktur. Yanına iki satır daha yazılır
+(`mistakes.md` #132, #133): **buton rolleri** (asıl = vurgu ya da nötr yönlerde mürekkep; ikincil =
+çerçeveli; yıkıcı ya da oturum kapatan = kırmızı) ve **telefon üst çubuğu** (kimlik + menü; dil ve
+tema menünün içinde).

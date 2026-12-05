@@ -46,6 +46,9 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
 
 5. **Duyarlı tasarım**
    - 390 ve 1280'de yatay taşma yok; dokunmatikte input ≥ 16 px
+   - Çalışan adres varsa `node ~/dev-starter/scripts/responsive-scan.mjs --url <adres>`;
+     telefon üst çubuğunda en çok kimlik + menü (+ tek asıl eylem), dil ve tema menüde
+   - Asıl eylem her yerde aynı varyant; yıkıcı ya da oturum kapatan eylem kırmızı
    - Yapışkan başlık odağı örtmüyor (`scroll-padding-block`)
 
 6. **Erişilebilirlik**

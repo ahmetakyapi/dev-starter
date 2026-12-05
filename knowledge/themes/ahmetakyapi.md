@@ -23,7 +23,7 @@
 > - **5 Kasım 2026 sanatsal turu:** `app/craft.css` (gren, gölge merdiveni,
 >   ışıklı kenar, imleç ışığı, satır izi, ortak kaydırma ilerlemesi),
 >   hero'da İstanbul saati, kapanışta şafak, alt bilgide dev imza
->   (`knowledge/patterns.md` → "ahmetakyapi.com Sanatsal Turu").
+>   (`knowledge/archive/patterns-2026-11.md` → "ahmetakyapi.com Sanatsal Turu").
 > - Ayrıntılı spesifikasyon bu dosyaya henüz taşınmadı; kaynak kodun
 >   kendisi ve commit e25d425'in gövdesi.
 

@@ -87,12 +87,21 @@ seçenek sayılmaz.
 ### 3b. Tasarım Yönü — üç aday, kullanıcı seçer
 
 Ürün yönü seçildikten sonra, kod ve palet kararından ÖNCE. Kaynak:
-`knowledge/design-directions.md` (on yön, seçim matrisi) ve
+`knowledge/design-directions.md` (yön kataloğu, seçim matrisi) ve
 `knowledge/direction-log.md` (son beş projenin yönü). Önce
 `node ~/dev-starter/scripts/pick-direction.mjs --sector … --audience …
 --density … --tone … --theme … --kind … --json` çalıştır; çıktı son beş
 projede kullanılan yönü zaten dışlar.
 
+- **Cevapları önce kendin çıkar.** Sektör, kitle, yoğunluk, ton, tema ve türü fikrin
+  tarifinden, varsa mevcut koddan ve rakip taramasından oku; yalnız gerçekten çıkmayanı
+  `SORULAR`a koy. Tür ipuçları `design-directions.md` → "Kendiliğinden karar".
+- **Birini öner.** Üç adaydan en uygununu **Önerilen** diye işaretle ve nedenini ürünün
+  işine bağla ("kullanıcı kaydı açıp okuyor, tablo taramıyor"). Kullanıcı "sen seç" demişse
+  önerilenle ilerle; onay beklemeden `KICKOFF.md`ye seçilmiş olarak yaz ve bunu özet satırında söyle.
+- **On alanı ve iki rolü doldur.** Seçilen yön için `hero`, `shell`, `card`, `popup`,
+  `density`, `motion` değerlerini, buton rollerini ve telefon üst çubuğunu yaz; site ve paneli
+  birlikte olan üründe panelin düzenini ayrıca belirt.
 - **Üç aday sun**, her biri: ad, bu ürüne neden uyar (kullanıcının anı ve
   işi), hero deseni, kabuk, kart ve popup dili, **yasak satırı**. Üçü gerçekten
   farklı görünmeli (üç ton farkı değil).
