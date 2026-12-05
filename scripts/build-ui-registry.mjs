@@ -17,6 +17,9 @@
  *      Şablondan gelen yardımcılar (lib/utils, lib/motion, ThemeToggle…) ayrı
  *      öğe, bileşen onlara URL ile bağlanır.
  *   3. storybook/public/r/registry.json — öğelerin dizini (registry şeması).
+ *   4. storybook/public/llms.txt — aynı kataloğun düz metin dizini: kodlama ajanı
+ *      tek dosyadan hangi bileşenin ne zaman kullanıldığını ve kurulum adresini okur
+ *      (Canlı Karo turu: "ajanın okuyabildiği belge").
  *
  * --check: diske yazmaz; üretilecek içerik diskteki ile birebir değilse ya da
  * r/ altında artık bileşeni olmayan dosya kaldıysa exit 1. Bir bileşen
@@ -204,6 +207,35 @@ const json = (v) => JSON.stringify(v, null, 2) + '\n'
 const outputs = new Map([[join(R_DIR, 'registry.json'), json(index)]])
 if (!OUT) outputs.set(REGISTRY_JSON, json(registry))
 for (const [name, item] of shadcn) outputs.set(join(R_DIR, `${name}.json`), json(item))
+
+// ─── 4. llms.txt: ajanın okuduğu düz metin dizin ─────────────────────────────
+if (!OUT) {
+  const home = registry.homepage
+  const byCategory = new Map()
+  for (const it of items) byCategory.set(it.category, [...(byCategory.get(it.category) ?? []), it])
+  const lines = [
+    '# dev-starter UI',
+    '',
+    `> ${items.length} kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.`,
+    '',
+    '## Nasıl Kullanılır',
+    '',
+    '1. Aşağıdaki listeden bileşeni seç; her satır NE ZAMAN kullanıldığını söyler.',
+    `2. Ayrıntı (dosyalar, bağımlılıklar, kaynak kod): ${BASE_URL}/<ad>.json`,
+    `3. Kur: npx shadcn@latest add ${BASE_URL}/<ad>.json`,
+    `4. Canlı örnek ve prop belgesi: ${home}/?path=/docs/<storyId>--docs`,
+    `5. Bütün dizin (JSON): ${BASE_URL}/registry.json`,
+    '',
+    'Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; varsayılan metinler Türkçedir ve prop ile değişir; hareket azaltma tercihine uyulur.',
+    '',
+    '## Bileşenler',
+  ]
+  for (const [category, list] of byCategory) {
+    lines.push('', `### ${category}`, '')
+    for (const it of list) lines.push(`- [${it.title}](${BASE_URL}/${it.name}.json) \`${it.name}\`: ${it.description}${it.client ? '' : ' (sunucu bileşeni)'}`)
+  }
+  outputs.set(join(REPO, 'storybook/public/llms.txt'), lines.join('\n') + '\n')
+}
 
 const rel = (p) => toPosix(relative(REPO, p))
 const stale = !OUT && existsSync(R_DIR)
