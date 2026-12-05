@@ -205,6 +205,17 @@ eşitlenmeyen bir klasörde tut.
 
 ---
 
+### Dağıtım Deposu Dolmasın
+
+Ücretsiz planda dağıtım deposu 10 GB; her dal gönderimi ayrı dağıtım olduğu için hızlı dolar
+(5 Aralık 2026'da doldu, 379 dağıtım birikmişti). Yeni projede iki ayar:
+
+- **Yalnız canlı gönderim derlensin.** Project Settings → Git → Ignored Build Step:
+  `if [ "$VERCEL_ENV" = "production" ]; then exit 1; else exit 0; fi` (çıkış 1 = derle, 0 = atla).
+  Canlı dal `main` olmasa da çalışır. Önizleme dağıtımı gerekiyorsa bu satır geçici kaldırılır.
+- **Saklama süresi.** Settings → Security → Deployment Retention: önizleme 7 gün, iptal ve
+  hatalı 1 gün. Bu ayar API'den değiştirilemiyor, panelden yapılır.
+
 ## 8. Deploy Kontrol Listesi
 
 ```text
