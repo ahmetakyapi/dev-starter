@@ -79,7 +79,9 @@ jobs:
 
       # Yayın öncesi aynı kapılar: CI'ın paketle ilgili adımları.
       - run: npm test --silent
-      - run: npm run -s build --workspace=packages/@ahmet/${{ steps.pkg.outputs.name }}
+      # verify:exports İKİ paketi de denetler; yalnız yayınlanan derlenirse öteki
+      # paketin dist/ yokluğunda düşer. İkisi de derlenir, yayınlanan yine tek.
+      - run: npm run -s build --workspace=packages/@ahmet/theme --workspace=packages/@ahmet/ui
       - run: npm run -s verify:exports
       - run: npm run -s verify:kit
 
