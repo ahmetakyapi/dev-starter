@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Canlı Karo turu: on yedi bileşen, ajanın okuduğu katalog — 2026-12-05
+
+- Kütüphane (+17, hepsi kitte): `sortable-list`, `stateful-button`, `slide-confirm`, `magnetic`, `tilt-card`, `wheel-picker`, `multi-select`, `swipe-row`, `feedback-widget`, `burst`, `candlestick-chart`, `treemap-chart`, `uptime-bar`, `citations`, `context-meter`, `file-diff`, `voice-note`. Storybook → `yeni-t` hikayeleri (play + a11y), "Her Şey Bir Arada" kuyuları.
+- `scripts/build-ui-registry.mjs` artık `storybook/public/llms.txt` üretir: bütün bileşenler kategori kategori, "ne zaman" cümlesi ve kurulum adresiyle; kodlama ajanı tek dosyadan seçer.
+- `guides/10` → "Canlı Karo Turu: Dokunulan Denetimler" (ne zaman hangisi); `decisions.md` ve `references.md` tur kaydı.
+
 ### Açık Karo projesi dersleri, Nötr Masa yönü, duyarlılık taraması — 2026-12-05
 
 - Yön kataloğu: on dördüncü yön `notr-masa` (kayıt merkezli iş uygulaması: gri zeminde kâğıt yüzey, tek nötr vurgu, sabit özellik panelli kayıt ayrıntısı, komut penceresi, yan panel, bölünmüş giriş). Seçim matrisine "Kendiliğinden karar": strategist cevapları fikirden çıkarır ve bir adayı Önerilen diye işaretler.

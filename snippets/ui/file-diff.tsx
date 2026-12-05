@@ -204,21 +204,16 @@ export function FileDiff({
         >
           <ChevronRight aria-hidden className={cn("size-3.5 shrink-0 text-muted transition-[rotate] duration-200", open && "rotate-90")} />
           <FileText aria-hidden className="size-4 shrink-0 text-muted" />
-          <span className="flex min-w-0 font-mono text-small">
+          <span aria-hidden className="flex min-w-0 font-mono text-small">
             {dir ? <span className="min-w-0 shrink truncate text-muted">{dir}</span> : null}
             <span className="shrink-0 font-medium text-strong">{file}</span>
           </span>
           {statusLabel ? <span className="shrink-0 rounded-sm bg-surface-raised px-1.5 py-0.5 text-micro font-medium text-body">{statusLabel}</span> : null}
-          <span className="ml-auto flex shrink-0 items-center gap-2 pl-2 font-mono text-small font-semibold tabular-nums">
-            <span className="text-success">
-              <span aria-hidden>+{number.format(added)}</span>
-              <span className="sr-only">{number.format(added)} satır eklendi</span>
-            </span>
-            <span className="text-danger">
-              <span aria-hidden>−{number.format(removed)}</span>
-              <span className="sr-only">, {number.format(removed)} satır silindi</span>
-            </span>
+          <span aria-hidden className="ml-auto flex shrink-0 items-center gap-2 pl-2 font-mono text-small font-semibold tabular-nums">
+            <span className="text-success">+{number.format(added)}</span>
+            <span className="text-danger">−{number.format(removed)}</span>
           </span>
+          <span className="sr-only">{`${path}: ${number.format(added)} satır eklendi, ${number.format(removed)} satır silindi`}</span>
         </button>
         {streaming ? (
           <span role="status" className="shrink-0 text-small text-muted">

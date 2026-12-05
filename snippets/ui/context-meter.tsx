@@ -239,8 +239,8 @@ export function ContextMeter({
   );
 
   const surface = cn(
-    "overflow-hidden bg-overlay shadow-raised ring-1 ring-line transition-[border-radius,box-shadow] duration-200",
-    open ? "rounded-xl shadow-floating" : "rounded-3xl",
+    "overflow-hidden bg-overlay ring-1 ring-line transition-shadow duration-200",
+    open ? "rounded-xl shadow-floating" : "rounded-full shadow-raised",
   );
 
   function onKeyDown(event: KeyboardEvent) {

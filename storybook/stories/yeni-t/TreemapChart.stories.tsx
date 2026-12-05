@@ -37,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Orantılı karo haritası (squarified düzen): karoda ad, değer ve pay (sığdıkça), küçük dilimler “Diğer”de toplanır, odak ve farede ayrıntı balonu. Veri değişince karolar `clip-path` ve `transform` ile yumuşak yer değiştirir. Harita gerçek bir liste, her karo adlı bir buton. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Orantılı karo haritası (squarified düzen): karoda ad, değer ve pay (sığdıkça), küçük dilimler “Diğer”de toplanır, odak ve farede ayrıntı balonu. Veri değişince karolar `transform` ile yumuşak yer değiştirir. Harita gerçek bir liste, her karo adlı bir buton. Canlı Karo turundan (yalnız davranış ve yapı).",
       },
     },
   },

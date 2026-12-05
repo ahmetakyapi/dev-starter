@@ -74,7 +74,7 @@ export const Thresholds: Story = {
     const meters = canvas.getAllByRole("meter");
     await expect(meters).toHaveLength(3);
     await expect(meters[1]).toHaveAttribute("aria-valuetext", expect.stringMatching(/%84, Bağlam Dolmak Üzere$/));
-    await expect(meters[2]).toHaveAttribute("aria-valuetext", expect.stringMatching(/%98, Bağlam Neredeyse Dolu$/));
+    await expect(meters[2]).toHaveAttribute("aria-valuetext", expect.stringMatching(/%99, Bağlam Neredeyse Dolu$/));
     await expect(canvasElement.querySelectorAll('[data-level="warn"]')).toHaveLength(1);
     await expect(canvasElement.querySelectorAll('[data-level="danger"]')).toHaveLength(1);
     await expect(canvas.getByText("Bağlam Dolmak Üzere")).toBeVisible();

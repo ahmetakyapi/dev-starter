@@ -384,6 +384,33 @@ Canlı örnek: Storybook → Ekranlar → Pusula → Portfolyo; Kapak.
 Zemin: `wallpaper` → `valley`, `meadow`, `clouds`, `summit`. Canlı örnek: Storybook → Ekranlar → Pusula → Tanıtım
 (Pusula'yı Dene, Anlat Akışı O Kursun, Sen Uyurken Akış Yürür, Cepte Pusula); Açılış Sayfası → Üst Bölüm Varyantları.
 
+### Canlı Karo Turu: Dokunulan Denetimler (2026-12-05)
+
+Her bileşen tek bir anı karşılar; süs değil, işi kolaylaştıran davranış.
+
+| İhtiyaç | Bileşen | Ne zaman DEĞİL |
+|---|---|---|
+| Sırası kullanıcının kararı olan kısa liste | `sortable-list` | Kolonlar arası taşıma (`kanban-board`), uzun liste |
+| Sonucu butonun yanında okunan kısa istek (Kaydet, Gönder) | `stateful-button` | Nedeni okunması gereken form hatası; uzun iş (`progress`) |
+| Kazara dokunuşla tetiklenmemesi gereken tek seferlik onay | `slide-confirm` | Geri alınabilir yıkıcı eylem (`hold-button`), masaüstü formu |
+| Sayfanın tek asıl eylemine hafif çekim | `magnetic` | Birden çok buton, menü, form |
+| Vitrin kartında imleci izleyen eğim | `tilt-card` | Uzun metin, form ya da veri kartı |
+| Telefon tarzı gün · ay · yıl, saat · dakika | `wheel-picker` | Masaüstü tarih seçimi (`date-picker`), sürekli değer (`dial`) |
+| Aranabilir çoklu seçim, seçilenler çip | `multi-select` | Serbest etiket (`tag-input`), tek seçim (`combobox`) |
+| Dokunmatik listede satır eylemi | `swipe-row` | Masaüstü tablo (`data-table` satır menüsü) |
+| Köşeden açılan kısa geri bildirim | `feedback-widget` | Destek talebi formu, anket |
+| Gerçek başarı anında kutlama | `burst` | Her tıklama, yükleme, sayfa açılışı |
+| Fiyat ya da değerin açılış-kapanış-uç değeri | `candlestick-chart` | Tek seri gidişat (`line-chart`) |
+| Bütünün parçalara orantılı dağılımı (çok kalem) | `treemap-chart` | Beş kalemden az (`ring-chart`, `bar-list`) |
+| Hizmetin gün gün çalışma geçmişi | `uptime-bar` | Anlık durum (`status-list`) |
+| Yapay zeka yanıtında kaynak işareti ve listesi | `citations` | Belge dipnotu, kaynakça sayfası |
+| Sohbetin bağlam penceresi doluluğu | `context-meter` | Kota ve bütçe (`meter`, `impact-bar`) |
+| Ajanın yaptığı dosya değişikliği | `file-diff` | Tek değer farkı (`value-diff`), kod gösterimi (`code-block`) |
+| Sohbette sesli not kaydı ve oynatma | `voice-note` | Ses dosyası yükleme (`file-dropzone`) |
+
+Canlı örnek: Storybook → Bileşenler (yeni rozetli), Her Şey Bir Arada. Ajanın okuduğu dizin: yayınlanan
+Storybook'ta `/llms.txt` (`npm run registry:ui` üretir).
+
 ## 5. Klavye Haritaları
 
 ### TreeView (`role="tree"`)

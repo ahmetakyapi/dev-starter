@@ -164,7 +164,7 @@ export function Cite({ n, className }: { /** Kaynağın sırası, 1'den. */ n: n
       <sup className={cn("mx-0.5", className)}>
         <span className={cn(mark, "bg-surface-raised text-muted before:hidden")}>
           <span aria-hidden>{n}</span>
-          <span className="sr-only">Kaynak {n} Bekleniyor</span>
+          <span className="sr-only">{`Kaynak ${n} Bekleniyor`}</span>
         </span>
       </sup>
     );
@@ -187,9 +187,8 @@ export function Cite({ n, className }: { /** Kaynağın sırası, 1'den. */ n: n
         onKeyDown={onKey}
         className={cn(mark, "bg-primary-wash text-primary-ink transition-colors hover:bg-primary hover:text-on-primary")}
       >
-        <span className="sr-only">Kaynak </span>
-        {n}
-        <span className="sr-only">: {source.title}</span>
+        <span aria-hidden>{n}</span>
+        <span className="sr-only">{`Kaynak ${n}: ${source.title}`}</span>
       </button>
       {shown ? (
         <span

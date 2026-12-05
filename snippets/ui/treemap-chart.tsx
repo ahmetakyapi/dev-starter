@@ -32,9 +32,9 @@ import type { Series } from "@/components/ui/chart-card";
  * Ad, değer ve pay sığdıkça gösterilir (önce pay, sonra değer, en son ad
  * gizlenir); gizlenen bilgi balonda ve butonun adında durur.
  *
- * VERİ DEĞİŞİNCE karolar yumuşak yer değiştirir: zemin `clip-path`, yazı
- * `transform` ile kayar (düzen animasyonu değil, genişlik/yükseklik
- * canlandırılmaz). Hareketi azaltan kullanıcıda geçiş anında.
+ * VERİ DEĞİŞİNCE karolar yumuşak yer değiştirir: zemin `transform`
+ * (kaydırma + ölçek) ile kayar ve boy değiştirir, yazı `transform` ile
+ * kayar (düzen animasyonu değil, genişlik/yükseklik canlandırılmaz). Hareketi azaltan kullanıcıda geçiş anında.
  *
  * Erişilebilirlik: harita gerçek bir LİSTE (`ul` + ad); her karo bir buton,
  * adı "Görseller, 38,4 GB, pay %31". Tab ile büyükten küçüğe gezilir;
@@ -204,18 +204,21 @@ export function TreemapChart({
   return (
     <figure className={cn("w-full", className)}>
       <div ref={frame} className={cn("relative w-full", height)} onKeyDown={(e) => e.key === "Escape" && setActive(null)}>
-        {/* Zeminler: clip-path ile kayar ve boy değiştirir (düzen tetiklemez). */}
-        <div aria-hidden className="absolute inset-0">
+        {/* Zeminler: tam boy katman translate + scale ile yerine oturur (düzen tetiklemez);
+            köşe yarıçapı ölçeğin tersiyle düzeltilir, karo her boyda aynı yuvarlaklıkta kalır. */}
+        <div aria-hidden className="absolute inset-0 overflow-hidden">
           {tiles.map((tile, i) => {
             const r = rects[i];
-            const inset = [r.y / size.h, 1 - (r.x + r.w) / size.w, 1 - (r.y + r.h) / size.h, r.x / size.w]
-              .map((v) => `calc(${(Math.max(0, v) * 100).toFixed(3)}% + 1px)`)
-              .join(" ");
+            const sx = Math.max(r.w - 2, 0.5) / size.w;
+            const sy = Math.max(r.h - 2, 0.5) / size.h;
             return (
               <span
                 key={tile.key}
-                className={cn("absolute inset-0 transition-[clip-path]", SLIDE, tile.series ? WASH[tile.series - 1] : "bg-chart-track")}
-                style={{ clipPath: `inset(${inset} round 8px)` }}
+                className={cn("absolute inset-0 origin-top-left transition-[transform,border-radius]", SLIDE, tile.series ? WASH[tile.series - 1] : "bg-chart-track")}
+                style={{
+                  transform: `translate(${(((r.x + 1) / size.w) * 100).toFixed(3)}%, ${(((r.y + 1) / size.h) * 100).toFixed(3)}%) scale(${sx.toFixed(5)}, ${sy.toFixed(5)})`,
+                  borderRadius: `${(8 / sx).toFixed(2)}px / ${(8 / sy).toFixed(2)}px`,
+                }}
               />
             );
           })}
@@ -249,7 +252,7 @@ export function TreemapChart({
                   onPointerEnter={(e) => e.pointerType === "mouse" && setActive(tile.key)}
                   onPointerLeave={(e) => e.pointerType === "mouse" && setActive((a) => (a === tile.key ? null : a))}
                   className={cn(
-                    "pointer-events-auto absolute top-px left-px block overflow-hidden rounded-lg p-2 text-left outline-offset-[-2px]",
+                    "pointer-events-auto absolute top-px left-px flex flex-col items-stretch justify-start overflow-hidden rounded-lg p-2 text-left outline-offset-[-2px]",
                     active === tile.key && "ring-2 ring-line-strong ring-inset",
                   )}
                   style={{ width: `calc(${((r.w / size.w) * 100).toFixed(3)}% - 2px)`, height: `calc(${((r.h / size.h) * 100).toFixed(3)}% - 2px)` }}

@@ -135,13 +135,13 @@ export const SwipeGesture: Story = {
     // Eşiği geçen çekiş açık kalır; sağdaki iki eylem erişilir olur.
     await drag(content("Kira Sözleşmesi"), -110);
     await expect(more("Kira Sözleşmesi")).toHaveAttribute("aria-expanded", "true");
-    await expect(canvas.getByRole("button", { name: "Sil" })).toBeInTheDocument();
+    await expect(await canvas.findByRole("button", { name: "Sil" })).toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: "Sabitle" })).not.toBeInTheDocument();
 
     // Sağa çekiş öteki tepsiyi açar: soldaki eylem.
     await drag(content("Kasım Faturası"), 60);
     await expect(more("Kira Sözleşmesi")).toHaveAttribute("aria-expanded", "false");
-    await userEvent.click(canvas.getByRole("button", { name: "Sabitle" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Sabitle" }));
     await expect(onPin).toHaveBeenCalledWith("fatura");
 
     // Tam kaydırma birincil eylemi (Sil) tetikler.

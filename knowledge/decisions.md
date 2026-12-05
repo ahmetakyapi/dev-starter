@@ -2095,3 +2095,36 @@ kontrol listesi onu çağırır. health-check'e bağlanmadı: çalışan site ve
 
 **Alınmayan.** Referans ürünün kodu, metni, logosu, ekran görüntüsü; ürünün adı ve adresi. Canlı
 projenin yönetim paneli bu dile çevrilmedi (kullanıcı kararı bekliyor).
+
+## Canlı Karo Turu — On Yedi Bileşen ve Ajanın Okuduğu Katalog (2026-12-05)
+
+Kaynak: kullanıcının paylaştığı hareketli bileşen kütüphanesi sitesi (ad ve adres depoya
+yazılmaz; tur adı "Canlı Karo"). Yöntem `/harvest`; yalnız yapı ve davranış. Kod, metin,
+logo, ses ve görsel alınmadı.
+
+- **Ortak payda:** ana sayfanın gövdesi bir ızgara; her karo gerçek bileşenin kendisi ve
+  ÇALIŞIR (sürüklenir, basılır, yazılır). Üstte "Üzerine Gel · Bas · Sürükle · Yaz · Yükleniyor"
+  süzgeci. Anlatı ekran görüntüsüyle değil, denetimle yapılır. Bizim Storybook'umuzdaki
+  "Her Şey Bir Arada" aynı fikirdir; yeni yön açılmadı.
+- **Fark envanteri:** sitenin 237 bileşeninin çoğu bizde karşılıklı (sekmeler, anahtar,
+  açılır menü, komut penceresi, araç onayı, kod bloğu…). Eksik olan on yedi davranış yazıldı:
+  `sortable-list`, `stateful-button`, `slide-confirm`, `magnetic`, `tilt-card`,
+  `wheel-picker`, `multi-select`, `swipe-row`, `feedback-widget`, `burst`,
+  `candlestick-chart`, `treemap-chart`, `uptime-bar`, `citations`, `context-meter`,
+  `file-diff`, `voice-note`. Hepsi kit uygun (yalnız `react`, `motion/react`, lucide).
+- **Ajanın okuduğu katalog:** kaynak her bileşeni düz metin bir dizinde (`llms.txt`)
+  "ne zaman" cümlesiyle listeliyordu; kodlama ajanı tek dosyadan seçim yapıp kurulum adresine
+  gidiyor. Bizde aynı bilgi README tablolarında ve `registry.json`da vardı ama ajan için tek
+  dosya yoktu. `scripts/build-ui-registry.mjs` artık `storybook/public/llms.txt`yi de üretir
+  (`verify:registry` onu da denetler); yayınlanan Storybook'ta `/llms.txt` adresinde durur.
+- **Şablonla örtüşme:** `magnetic` ve `tilt-card`ın landing şablonunda kancalı karşılıkları
+  var (`templates/landing/components/motion/`). Kütüphane sürümleri bağımsız tutuldu çünkü
+  kit kopyası şablonun kancalarına dayanamaz; şablon dokunulmadı.
+- **Sınırlar:** `magnetic` sayfada tek asıl eylemde; `tilt-card` en çok 8°; `burst` yalnız
+  gerçek başarı anında ve hareket azaltmada hiç çizmez; `voice-note` mikrofona kendisi
+  erişmez (kaydı uygulama yönetir); `file-diff` sözdizimi renklendirmez.
+- **Alınmayanlar:** kumar oyunları, emir defteri ve likidite grafikleri (alanımız dışı),
+  48 parçalık ses kiti (süs; varsayılanı kapalı olmalıydı), QR (ayrı kodlayıcı ister),
+  beğen/kaydet/oy türü mikro butonlar (`like-button` deseni karşılıyor), uçak koltuk haritası
+  ve kripto takası (tek alan bloğu), sponsor şeridi ve "200 bin geliştirici" türü sayı
+  (doğrulanamaz).
