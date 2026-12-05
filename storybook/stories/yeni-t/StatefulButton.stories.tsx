@@ -1,0 +1,139 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { StatefulButton } from "@/components/ui/stateful-button";
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const meta = {
+  title: "Bileşenler/Buton ve İkon/Durumlu Buton",
+  id: "stateful-button",
+  component: StatefulButton,
+  tags: ["autodocs", "yeni"],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Canlı Karo turundan (yalnız davranış ve yapı).",
+      },
+    },
+  },
+  args: {
+    children: "Kaydet",
+    resetMs: 900,
+  },
+} satisfies Meta<typeof StatefulButton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  name: "Varsayılan",
+  args: { onAction: fn(() => wait(350)) },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole("button", { name: "Kaydet" });
+    const status = canvas.getByRole("status");
+    await expect(status).toBeEmptyDOMElement();
+
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveTextContent("Kaydediliyor");
+    // Yüklenirken ikinci tıklama yutulur.
+    await userEvent.click(button);
+    await expect(args.onAction).toHaveBeenCalledTimes(1);
+
+    await waitFor(() => expect(status).toHaveTextContent("Kaydedildi"));
+    await expect(button).not.toHaveAttribute("aria-busy");
+    await expect(button).toHaveTextContent("Kaydedildi");
+    // Başarı yüzünde de tıklama yeni istek açmaz.
+    await userEvent.click(button);
+    await expect(args.onAction).toHaveBeenCalledTimes(1);
+
+    // Bir süre sonra başa döner.
+    await waitFor(() => expect(button).toHaveTextContent("Kaydet"), { timeout: 3000 });
+    await waitFor(() => expect(button).toHaveAttribute("data-status", "idle"), { timeout: 3000 });
+    await expect(status).toBeEmptyDOMElement();
+  },
+};
+
+let attempts = 0;
+
+export const ErrorThenRetry: Story = {
+  name: "Hata ve Yeniden Dene",
+  args: {
+    children: "Daveti Gönder",
+    loadingLabel: "Gönderiliyor",
+    successLabel: "Davet Gönderildi",
+    errorMessage: "Davet gönderilemedi",
+    resetMs: 4000,
+    onAction: fn(async () => {
+      await wait(250);
+      attempts += 1;
+      if (attempts % 2 === 1) throw new Error("ağ");
+    }),
+  },
+  play: async ({ args, canvasElement }) => {
+    attempts = 0;
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole("button", { name: "Daveti Gönder" });
+    const status = canvas.getByRole("status");
+
+    await userEvent.click(button);
+    await waitFor(() => expect(status).toHaveTextContent("Davet gönderilemedi"));
+    await expect(button).toHaveAttribute("data-status", "error");
+    await expect(button).toHaveTextContent("Yeniden Dene");
+
+    // Hata yüzünde tıklama yeniden dener.
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await waitFor(() => expect(status).toHaveTextContent("Davet Gönderildi"));
+    await expect(args.onAction).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const Controlled: Story = {
+  name: "Dışarıdan Sürülen Durumlar",
+  render: () => (
+    <div className="grid justify-items-start gap-3">
+      <StatefulButton status="idle">Kaydet</StatefulButton>
+      <StatefulButton status="loading">Kaydet</StatefulButton>
+      <StatefulButton status="success">Kaydet</StatefulButton>
+      <StatefulButton status="error">Kaydet</StatefulButton>
+      <StatefulButton status="idle" tone="neutral">
+        Bağlantıyı Sına
+      </StatefulButton>
+      <StatefulButton status="idle" disabled>
+        Kaydet
+      </StatefulButton>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const buttons = canvas.getAllByRole("button");
+    await expect(buttons.map((b) => b.getAttribute("data-status"))).toEqual(["idle", "loading", "success", "error", "idle", "idle"]);
+    await expect(buttons[1]).toHaveAttribute("aria-busy", "true");
+    await expect(buttons[1]).toHaveAttribute("aria-disabled", "true");
+    await expect(canvas.getByRole("button", { name: "Yeniden Dene" })).toBeInTheDocument();
+    const texts = canvas.getAllByRole("status").map((s) => s.textContent);
+    await expect(texts).toContain("Kaydedildi");
+    await expect(texts).toContain("İşlem tamamlanamadı");
+  },
+};
+
+export const Fluid: Story = {
+  name: "Kabı Dolduran",
+  args: { fluid: true, children: "Siparişi Tamamla", loadingLabel: "Gönderiliyor", successLabel: "Sipariş Alındı", onAction: fn(() => wait(300)) },
+  render: (args) => (
+    <div className="w-[min(100vw-2rem,20rem)]">
+      <StatefulButton {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole("button", { name: "Siparişi Tamamla" });
+    const before = button.getBoundingClientRect().width;
+    await userEvent.click(button);
+    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Sipariş Alındı"));
+    await expect(button.getBoundingClientRect().width).toBe(before);
+  },
+};
