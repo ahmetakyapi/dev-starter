@@ -135,10 +135,12 @@ export const Click: Story = {
     const doc = canvasElement.ownerDocument;
     const button = canvas.getByRole("button", { name: "Listeye Kaydet" });
 
-    // Hareket azaltma açık (test ortamı): tıklama geçer, hiçbir şey çizilmez.
+    // Hareket azaltma açıksa (test ortamı böyle koşar): tıklama geçer, hiçbir şey çizilmez.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     await userEvent.click(button);
     await expect(onSaved).toHaveBeenCalledTimes(1);
-    await expect(doc.querySelector("canvas[data-burst]")).toBeNull();
+    if (reduced) await expect(doc.querySelector("canvas[data-burst]")).toBeNull();
+    else await waitFor(() => expect(doc.querySelector("canvas[data-burst]")).toBeNull(), { timeout: 4000 });
 
     // Hareket serbestken: klavyeyle tetiklenen tıklama da serper, tıklama yutulmaz.
     const restore = allowMotion();

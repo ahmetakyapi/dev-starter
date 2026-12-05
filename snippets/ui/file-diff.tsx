@@ -231,7 +231,7 @@ export function FileDiff({
         tabIndex={0}
         className="overflow-x-auto focus-visible:outline-offset-[-2px]"
       >
-        <table aria-busy={streaming || undefined} className="w-full min-w-max border-collapse font-mono text-small leading-relaxed">
+        <table aria-busy={streaming || undefined} className="w-full min-w-max border-collapse font-mono text-small leading-relaxed [font-variant-ligatures:none]">
           <caption className="sr-only">
             {path}: {number.format(added)} satır eklendi, {number.format(removed)} satır silindi
           </caption>

@@ -229,6 +229,11 @@ export function SwipeRow({
     const g = gesture.current;
     gesture.current = null;
     if (!g?.locked) return;
+    // Sürüklemenin ardından gelen tıklama yutulur; dokunmatikte tıklama hiç gelmeyebilir,
+    // bayrak bir sonraki dokunuşu yutmasın diye hemen ardından iner.
+    setTimeout(() => {
+      dragged.current = false;
+    }, 0);
     setOffset(null);
     setFull(false);
     const at: Side = g.last < 0 ? "trailing" : "leading";

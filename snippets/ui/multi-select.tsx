@@ -180,7 +180,15 @@ export function MultiSelect({
 
   // Etkin satır görünür kalsın.
   useEffect(() => {
-    if (open && active >= 0) document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
+    const list = document.getElementById(listId);
+    const row = open && active >= 0 ? document.getElementById(`${listId}-${active}`) : null;
+    if (!list || !row) return;
+    // Yalnız liste kayar (sayfa değil); ilk satırda grup başlığı da görünsün.
+    const box = list.getBoundingClientRect();
+    const at = row.getBoundingClientRect();
+    if (active === 0) list.scrollTop = 0;
+    else if (at.top < box.top) list.scrollTop -= box.top - at.top;
+    else if (at.bottom > box.bottom) list.scrollTop += at.bottom - box.bottom;
   }, [open, active, listId]);
 
   /** `from`dan `step` yönünde, sararak, ilk seçilebilir satır. */
