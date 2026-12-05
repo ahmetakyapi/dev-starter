@@ -31,6 +31,17 @@ import { cn } from "../utils";
  * künyesi: klavyeyi bilmeyen kullanıcıya yolu söyler. Künye ve haplar
  * yalnızca hassas işaretçide (dokunmatikte klavye kısayolu anlamsız).
  *
+ * KOMUT PENCERESİ (Nötr Masa turu), dördü de isteğe bağlı:
+ * `filters` arama kutusunun altında tek seçimli süzgeç çipleri basar
+ * (`aria-pressed` butonlar; komutun `scope`u çipin `value`suna eşitse
+ * listelenir, ilk çip "Tümü" gibi `value: ""` olabilir). `numbered` satırın
+ * başına ekrandaki sıra numarasını yazar (yoğun sonuç listesinde göz
+ * yerini kaybetmez). Komutun `secondary`si etkin satırda ikinci bir eylem
+ * gösterir ve ⌘↵ / Ctrl+↵ ile çalışır ("Yeni Sekmede Aç", "Bağlantıyı
+ * Kopyala"); `option` içinde etkileşimli öğe olamayacağı için görünen hap
+ * süs, klavye yolu gerçek olan. `className` pencerenin köşesini ve
+ * genişliğini çağırana bırakır.
+ *
  * Arama Türkçe küçük harfle karşılaştırır (`toLocaleLowerCase("tr-TR")`):
  * "İ" aranınca "i", "I" aranınca "ı" bulunur. `keywords` eş anlamlılar
  * içindir ("tema" → "görünüm").
@@ -47,6 +58,10 @@ export type Command = {
   /** Görsel ipucu: ["G", "H"]. Kısayolun kendisini ayrıca bağla. */
   shortcut?: readonly string[];
   keywords?: readonly string[];
+  /** Süzgeç çipiyle eşleşen kapsam: `filters` içindeki bir `value`. */
+  scope?: string;
+  /** Etkin satırda ikinci eylem; ⌘↵ / Ctrl+↵ ya da hapına tıklama. */
+  secondary?: { label: string; onSelect: () => void };
   onSelect: () => void;
 };
 
@@ -85,6 +100,8 @@ function unlockScroll() {
   }
 }
 
+export type CommandFilter = { value: string; label: string; icon?: ReactNode };
+
 type CommandPaletteProps = {
   commands: readonly Command[];
   placeholder?: string;
@@ -102,6 +119,14 @@ type CommandPaletteProps = {
    * Verilmezse boş sorguda bütün `commands` listelenir (varsayılan davranış).
    */
   emptyCommands?: readonly Command[];
+  /** Arama kutusunun altında tek seçimli süzgeç çipleri; `value: ""` hepsini gösterir. */
+  filters?: readonly CommandFilter[];
+  /** Süzgeç grubunun okunan adı. */
+  filtersLabel?: string;
+  /** Satırın başında ekrandaki sıra numarası. */
+  numbered?: boolean;
+  /** Pencerenin sınıfı: köşe, genişlik. */
+  className?: string;
 };
 
 export function CommandPalette({
@@ -111,7 +136,12 @@ export function CommandPalette({
   label = "Komut Paleti",
   maxResults,
   emptyCommands,
+  filters,
+  filtersLabel = "Kapsam",
+  numbered = false,
+  className,
 }: CommandPaletteProps) {
+  const [scope, setScope] = useState(filters?.[0]?.value ?? "");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -123,13 +153,14 @@ export function CommandPalette({
 
   const results = useMemo(() => {
     const q = fold(query.trim());
-    const found = !q
+    const matched = !q
       ? (emptyCommands ?? commands)
       : commands.filter((command) =>
           [command.label, command.hint ?? "", command.group, ...(command.keywords ?? [])].some((text) => fold(text).includes(q)),
         );
+    const found = scope ? matched.filter((command) => command.scope === scope) : matched;
     return maxResults ? found.slice(0, maxResults) : found;
-  }, [commands, emptyCommands, query, maxResults]);
+  }, [commands, emptyCommands, query, maxResults, scope]);
 
   const groups = useMemo(() => {
     const map = new Map<string, Command[]>();
@@ -144,7 +175,8 @@ export function CommandPalette({
     setOpen(false);
     setQuery("");
     setActive(0);
-  }, []);
+    setScope(filters?.[0]?.value ?? "");
+  }, [filters]);
 
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
@@ -181,10 +213,11 @@ export function CommandPalette({
     document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
   }, [active, listId]);
 
-  function run(command: Command | undefined) {
+  function run(command: Command | undefined, second = false) {
     if (!command) return;
     close();
-    command.onSelect();
+    if (second && command.secondary) command.secondary.onSelect();
+    else command.onSelect();
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
@@ -201,7 +234,7 @@ export function CommandPalette({
       setActive(last);
     } else if (event.key === "Enter") {
       event.preventDefault();
-      run(ordered[active]);
+      run(ordered[active], event.metaKey || event.ctrlKey);
     }
   }
 
@@ -227,6 +260,7 @@ export function CommandPalette({
       }}
       className={cn(
         "mx-auto mt-[12dvh] w-[calc(100%-2rem)] max-w-xl overflow-hidden rounded-2xl border border-line bg-overlay p-0 text-body shadow-modal",
+        className,
         "scale-[0.96] opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-[var(--ease-brand)] open:scale-100 open:opacity-100 starting:open:scale-[0.96] starting:open:opacity-0",
         "backdrop:bg-scrim backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-200 open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
       )}
@@ -257,6 +291,33 @@ export function CommandPalette({
         </Kbd>
       </div>
 
+      {filters?.length ? (
+        <div role="group" aria-label={filtersLabel} className="flex gap-1.5 overflow-x-auto border-b border-line-soft px-3 py-2 [scrollbar-width:none]">
+          {filters.map((filter) => {
+            const pressed = filter.value === scope;
+            return (
+              <button
+                key={filter.value}
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => {
+                  setScope(filter.value);
+                  setActive(0);
+                  input.current?.focus();
+                }}
+                className={cn(
+                  "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-small font-medium whitespace-nowrap transition-colors pointer-fine:min-h-7 [&_svg]:size-3.5 [&_svg]:shrink-0",
+                  pressed ? "border-line-strong bg-surface-raised text-strong" : "border-line text-body hover:bg-surface hover:text-strong",
+                )}
+              >
+                {filter.icon}
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       {/* Boş metin listbox'ın DIŞINDA: listbox yalnız option/group çocuk alır
           (axe aria-required-children, Storybook ölçtü). role="status" duyurur. */}
       {results.length === 0 ? (
@@ -284,6 +345,11 @@ export function CommandPalette({
                       selected ? "bg-surface-raised text-strong" : "text-body",
                     )}
                   >
+                    {numbered ? (
+                      <span aria-hidden className="w-4 shrink-0 text-end text-small text-muted tabular-nums">
+                        {index + 1}
+                      </span>
+                    ) : null}
                     {command.icon ? (
                       <span
                         aria-hidden
@@ -299,7 +365,20 @@ export function CommandPalette({
                       <span className="block truncate text-base font-medium">{command.label}</span>
                       {command.hint ? <span className="block truncate text-small text-muted">{command.hint}</span> : null}
                     </span>
-                    {command.shortcut ? (
+                    {selected && command.secondary ? (
+                      <span aria-hidden className="hidden shrink-0 items-center gap-1.5 pointer-fine:flex">
+                        <span className="inline-flex h-6 items-center rounded-sm border border-line bg-overlay px-2 text-small font-medium text-strong">Aç</span>
+                        <span
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            run(command, true);
+                          }}
+                          className="inline-flex h-6 items-center rounded-sm border border-line bg-overlay px-2 text-small font-medium text-body hover:text-strong"
+                        >
+                          {command.secondary.label}
+                        </span>
+                      </span>
+                    ) : command.shortcut ? (
                       <span aria-hidden className="hidden gap-1 pointer-fine:flex">
                         {command.shortcut.map((key) => (
                           <Kbd key={key}>{key}</Kbd>
@@ -321,8 +400,14 @@ export function CommandPalette({
           <Kbd>↓</Kbd>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          Seç <Kbd>↵</Kbd>
+          {ordered.some((command) => command.secondary) ? "Aç" : "Seç"} <Kbd>↵</Kbd>
         </span>
+        {ordered.some((command) => command.secondary) ? (
+          <span className="inline-flex items-center gap-1.5">
+            Eylem <Kbd>⌘</Kbd>
+            <Kbd>↵</Kbd>
+          </span>
+        ) : null}
         <span className="ml-auto inline-flex items-center gap-1.5">
           Kapat <Kbd>Esc</Kbd>
         </span>

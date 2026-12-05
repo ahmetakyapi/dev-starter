@@ -188,7 +188,8 @@
         ],
         "types": [
           "ShellNavItem",
-          "ShellNavGroup"
+          "ShellNavGroup",
+          "ShellDensity"
         ]
       },
       "registryDependencies": [
@@ -1123,7 +1124,8 @@
           "CommandPalette"
         ],
         "types": [
-          "Command"
+          "Command",
+          "CommandFilter"
         ]
       },
       "registryDependencies": [

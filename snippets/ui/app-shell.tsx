@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
+import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -42,6 +42,15 @@ import { cn } from "@/lib/utils";
  * bileşeni istemci bileşenine fonksiyon geçiremez, öğe geçirebilir.
  * Etkin öğe `current` ile `href`in birebir eşitliği; alt sayfalar da etkin
  * sayılsın istiyorsan `current`i çağıran tarafta üst yola indir.
+ *
+ * YOĞUN KABUK (`density="compact"`, Nötr Masa turu): yönetim paneli, CRM ve
+ * iş uygulaması için. Kenar çubuğu 13 rem (ray 3,25 rem), satırlar ince işaretçide 28 piksel
+ * (dokunmatikte 44 kalır), içerik karosu "kağıt": 8 piksel köşe, kıl çizgi,
+ * gölge yok. Seçili satır beyaz karo yerine bir ton koyu gri.
+ * `header`: marka satırının yerine geçen yuva (`workspace-switcher.tsx`);
+ * fonksiyon verilirse daralma durumunu alır. Grup `collapsible` ise başlığı
+ * bir açılır butondur (`aria-expanded`); etkin sayfanın grubu kapatılsa da
+ * etkin satır görünür kalır, kullanıcı nerede olduğunu kaybetmez.
  */
 
 /** Varsayılan çerez/anahtar adı (`storageKey`). */
@@ -59,13 +68,24 @@ function persistCollapsed(collapsed: boolean, key: string) {
 }
 
 export type ShellNavItem = { href: string; label: string; icon: ReactNode; badge?: ReactNode };
-export type ShellNavGroup = { label?: string; items: readonly ShellNavItem[] };
+export type ShellNavGroup = {
+  label?: string;
+  items: readonly ShellNavItem[];
+  /** Başlık açılır buton olur (etiket şart). Kapalıyken yalnız etkin satır görünür. */
+  collapsible?: boolean;
+  defaultOpen?: boolean;
+};
+export type ShellDensity = "comfortable" | "compact";
 
 type AppShellProps = {
   brand: { name: string; href: string; logo: ReactNode };
   groups: readonly ShellNavGroup[];
   /** Etkin yol (`usePathname()`), `aria-current="page"` buna göre. */
   current: string;
+  /** `compact`: 13 rem kenar çubuğu, 28 piksel satır, kağıt içerik karosu (yönetim paneli, CRM). */
+  density?: ShellDensity;
+  /** Kenar çubuğunun tepesinde marka satırının YERİNE: çalışma alanı değiştirici. Telefon çekmecesinde de görünür. */
+  header?: ReactNode | ((state: { collapsed: boolean }) => ReactNode);
   user: { name: string; detail?: string; avatarSrc?: string | null };
   /** Kullanıcı satırının sağı: çıkış, menü… */
   userAction?: ReactNode;
@@ -97,6 +117,8 @@ export function AppShell({
   brand,
   groups,
   current,
+  density = "comfortable",
+  header,
   user,
   userAction,
   onSearch = openCommandPalette,
@@ -159,6 +181,10 @@ export function AppShell({
   useEffect(() => () => clearTimeout(peekTimer.current), []);
 
   const open = !collapsed || peeking;
+  const compact = density === "compact";
+  const wide = compact ? "w-52" : "w-64";
+  const narrow = compact ? "w-13" : "w-[4.25rem]";
+  const slot = (state: { collapsed: boolean }) => (typeof header === "function" ? header(state) : header);
   const toggleLabel = collapsed ? "Kenar Çubuğunu Genişlet" : "Kenar Çubuğunu Daralt";
   const motion = ready ? "transition-[width] duration-200 ease-out motion-reduce:transition-none" : "";
 
@@ -215,45 +241,54 @@ export function AppShell({
       </header>
 
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title={brand.name}>
-        <ShellNav groups={groups} current={current} collapsed={false} onNavigate={() => setSheetOpen(false)} />
+        {header ? <div className="mb-3">{slot({ collapsed: false })}</div> : null}
+        <ShellNav groups={groups} current={current} collapsed={false} density={density} onNavigate={() => setSheetOpen(false)} />
         <div className="mt-4 border-t border-line-soft pt-3">
           <UserRow user={user} action={userAction} collapsed={false} />
         </div>
       </Sheet>
 
       {/* Masaüstü kenar çubuğu: dış kap yer ayırır (animasyonlu genişlik), iç kap sabit düzenli */}
-      <div className={cn("relative hidden shrink-0 lg:block", motion, collapsed ? "w-[4.25rem]" : "w-64")}>
+      <div className={cn("relative hidden shrink-0 lg:block", motion, collapsed ? narrow : wide)}>
         <aside
           id={sidebarId}
           aria-label="Kenar Çubuğu"
           onPointerEnter={startPeek}
           onPointerLeave={endPeek}
           className={cn(
-            "absolute inset-y-0 left-0 z-20 flex flex-col gap-4 overflow-hidden bg-surface p-3",
+            "absolute inset-y-0 left-0 z-20 flex flex-col overflow-hidden bg-surface",
+            compact ? "gap-2 p-2" : "gap-4 p-3",
             motion,
-            open ? "w-64" : "w-[4.25rem]",
+            open ? wide : narrow,
             peeking && "rounded-r-xl bg-overlay shadow-floating ring-1 ring-line",
           )}
         >
-          <Link
-            href={brand.href}
-            title={open ? undefined : brand.name}
-            className="flex min-h-10 shrink-0 items-center gap-2.5 rounded-md px-2 font-semibold text-strong"
-          >
-            <span aria-hidden className="inline-grid size-7 shrink-0 place-items-center [&_svg]:size-full">
-              {brand.logo}
-            </span>
-            <Fade open={open} className="truncate">
-              {brand.name}
-            </Fade>
-          </Link>
+          {header ? (
+            <div className="shrink-0">{slot({ collapsed: !open })}</div>
+          ) : (
+            <Link
+              href={brand.href}
+              title={open ? undefined : brand.name}
+              className="flex min-h-10 shrink-0 items-center gap-2.5 rounded-md px-2 font-semibold text-strong"
+            >
+              <span aria-hidden className="inline-grid size-7 shrink-0 place-items-center [&_svg]:size-full">
+                {brand.logo}
+              </span>
+              <Fade open={open} className="truncate">
+                {brand.name}
+              </Fade>
+            </Link>
+          )}
 
           <button
             type="button"
             onClick={onSearch}
             title={open ? undefined : searchLabel}
             aria-label={open ? undefined : searchLabel}
-            className="flex h-10 shrink-0 items-center gap-2.5 overflow-hidden rounded-md border border-line bg-overlay px-[0.8125rem] text-base text-muted shadow-raised transition-colors hover:border-line-strong hover:text-strong [&_svg]:size-4 [&_svg]:shrink-0"
+            className={cn(
+              "flex shrink-0 items-center gap-2.5 overflow-hidden rounded-md border border-line bg-overlay text-base text-muted transition-colors hover:border-line-strong hover:text-strong [&_svg]:size-4 [&_svg]:shrink-0",
+              compact ? "h-11 px-[0.5625rem] pointer-fine:h-8" : "h-10 px-[0.8125rem] shadow-raised",
+            )}
           >
             <Search aria-hidden strokeWidth={1.75} />
             <Fade open={open} className="flex flex-1 items-center gap-2">
@@ -263,7 +298,7 @@ export function AppShell({
           </button>
 
           <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 [scrollbar-width:thin]">
-            <ShellNav groups={groups} current={current} collapsed={!open} />
+            <ShellNav groups={groups} current={current} collapsed={!open} density={density} />
           </div>
 
           <button
@@ -273,7 +308,10 @@ export function AppShell({
             title={`${toggleLabel} (⌘B)`}
             aria-expanded={!collapsed}
             aria-controls={sidebarId}
-            className="flex min-h-10 shrink-0 items-center gap-2.5 overflow-hidden rounded-md px-[0.8125rem] text-base text-muted transition-colors hover:bg-surface-raised hover:text-strong [&_svg]:size-[1.125rem] [&_svg]:shrink-0"
+            className={cn(
+              "flex shrink-0 items-center gap-2.5 overflow-hidden rounded-md text-base text-muted transition-colors hover:bg-surface-raised hover:text-strong [&_svg]:shrink-0",
+              compact ? "min-h-11 px-2.5 pointer-fine:min-h-7 [&_svg]:size-4" : "min-h-10 px-[0.8125rem] [&_svg]:size-[1.125rem]",
+            )}
           >
             {collapsed ? <PanelLeftOpen aria-hidden strokeWidth={1.75} /> : <PanelLeftClose aria-hidden strokeWidth={1.75} />}
             <Fade open={open} className="flex-1 text-start">
@@ -281,7 +319,7 @@ export function AppShell({
             </Fade>
           </button>
 
-          <UserRow user={user} action={open ? userAction : null} collapsed={!open} />
+          <UserRow user={user} action={open ? userAction : null} collapsed={!open} compact={compact} />
         </aside>
 
         {/* Kenar tutamacı: tıkla, aç/kapa */}
@@ -299,10 +337,13 @@ export function AppShell({
       </div>
 
       {/* İçerik: kuyunun içinde beyaz karo */}
-      <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col px-2 pb-2 lg:py-2 lg:pr-2 lg:pl-0", bottomBar && "max-lg:pb-20")}>
+      <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col lg:pl-0", compact ? "px-1.5 pb-1.5 lg:py-1.5 lg:pr-1.5" : "px-2 pb-2 lg:py-2 lg:pr-2", bottomBar && "max-lg:pb-20")}>
         <Content
           id={Content === "main" ? "icerik" : undefined}
-          className="min-h-0 flex-1 rounded-xl bg-overlay shadow-raised ring-1 ring-line lg:overflow-y-auto lg:overscroll-contain"
+          className={cn(
+            "min-h-0 flex-1 bg-overlay ring-1 ring-line lg:overflow-y-auto lg:overscroll-contain",
+            compact ? "rounded-lg" : "rounded-xl shadow-raised",
+          )}
         >
           {children}
         </Content>
@@ -326,20 +367,29 @@ function ShellNav({
   groups,
   current,
   collapsed,
+  density = "comfortable",
   onNavigate,
 }: {
   groups: readonly ShellNavGroup[];
   current: string;
   collapsed: boolean;
+  density?: ShellDensity;
   onNavigate?: () => void;
 }) {
   const baseId = useId();
+  const compact = density === "compact";
+  // Kullanıcının elle değiştirdiği gruplar; dokunulmayan grup `defaultOpen`a uyar.
+  const [toggled, setToggled] = useState<Record<number, boolean>>({});
   return (
-    <nav aria-label="Ana Gezinme" className="grid gap-4">
+    <nav aria-label="Ana Gezinme" className={cn("grid", compact ? "gap-3" : "gap-4")}>
       {groups.map((group, groupIndex) => {
         const headingId = `${baseId}-${groupIndex}`;
+        const foldable = Boolean(group.collapsible && group.label);
+        const groupOpen = !foldable || (toggled[groupIndex] ?? group.defaultOpen ?? true);
+        // Daralmış rayda başlık yok: grup kapalı olsa da ikonlar görünür kalır.
+        const items = groupOpen || collapsed ? group.items : group.items.filter((item) => item.href === current);
         return (
-          <div key={group.label ?? groupIndex} className="grid gap-1">
+          <div key={group.label ?? groupIndex} className={cn("grid", compact ? "gap-0.5" : "gap-1")}>
             {group.label ? (
               collapsed ? (
                 <>
@@ -348,14 +398,33 @@ function ShellNav({
                   </span>
                   {groupIndex > 0 ? <span aria-hidden className="mx-3 mb-1 h-px bg-line" /> : null}
                 </>
+              ) : foldable ? (
+                <button
+                  type="button"
+                  id={headingId}
+                  aria-expanded={groupOpen}
+                  aria-controls={`${headingId}-list`}
+                  onClick={() => setToggled((value) => ({ ...value, [groupIndex]: !groupOpen }))}
+                  className={cn(
+                    "group/fold flex min-h-11 items-center gap-1 rounded-md text-start text-small font-medium whitespace-nowrap text-muted transition-colors hover:text-strong pointer-fine:min-h-6",
+                    compact ? "px-2" : "px-2.5",
+                  )}
+                >
+                  {group.label}
+                  <ChevronDown
+                    aria-hidden
+                    strokeWidth={2}
+                    className={cn("size-3 opacity-0 transition-[opacity,rotate] duration-150 group-hover/fold:opacity-100 group-focus-visible/fold:opacity-100 motion-reduce:transition-none", !groupOpen && "-rotate-90 opacity-100")}
+                  />
+                </button>
               ) : (
-                <span id={headingId} className="whitespace-nowrap px-2.5 pb-0.5 text-micro font-semibold text-muted">
+                <span id={headingId} className={cn("whitespace-nowrap pb-0.5 text-muted", compact ? "px-2 text-small font-medium" : "px-2.5 text-micro font-semibold")}>
                   {group.label}
                 </span>
               )
             ) : null}
-            <ul aria-labelledby={group.label ? headingId : undefined} className="grid gap-0.5">
-              {group.items.map((item) => {
+            <ul id={`${headingId}-list`} aria-labelledby={group.label ? headingId : undefined} className={cn("grid", compact ? "gap-px" : "gap-0.5")}>
+              {items.map((item) => {
                 const active = item.href === current;
                 return (
                   <li key={item.href}>
@@ -365,9 +434,14 @@ function ShellNav({
                       title={collapsed ? item.label : undefined}
                       onClick={onNavigate}
                       className={cn(
-                        "flex min-h-11 items-center gap-2.5 overflow-hidden rounded-md px-[0.8125rem] text-base transition-[background-color,color,box-shadow] duration-150 pointer-fine:min-h-9 [&_svg]:size-[1.125rem] [&_svg]:shrink-0",
+                        "flex min-h-11 items-center overflow-hidden rounded-md text-base transition-[background-color,color,box-shadow] duration-150 [&_svg]:shrink-0",
+                        compact
+                          ? "gap-2 px-2.5 pointer-fine:min-h-7 [&_svg]:size-4"
+                          : "gap-2.5 px-[0.8125rem] pointer-fine:min-h-9 [&_svg]:size-[1.125rem]",
                         active
-                          ? "bg-overlay font-medium text-strong shadow-raised ring-1 ring-line"
+                          ? compact
+                            ? "bg-surface-raised font-medium text-strong"
+                            : "bg-overlay font-medium text-strong shadow-raised ring-1 ring-line"
                           : "text-body hover:bg-surface-raised hover:text-strong",
                       )}
                     >
@@ -379,7 +453,7 @@ function ShellNav({
                       </Fade>
                       {item.badge !== undefined ? (
                         <Fade open={!collapsed}>
-                          <span className="rounded-full bg-surface-raised px-1.5 text-micro font-semibold text-body tabular-nums">
+                          <span className={cn("text-micro tabular-nums", compact ? "font-medium text-muted" : "rounded-full bg-surface-raised px-1.5 font-semibold text-body")}>
                             {item.badge}
                           </span>
                         </Fade>
@@ -400,13 +474,15 @@ function UserRow({
   user,
   action,
   collapsed,
+  compact = false,
 }: {
   user: AppShellProps["user"];
   action?: ReactNode;
   collapsed: boolean;
+  compact?: boolean;
 }) {
   return (
-    <div className="flex min-h-12 shrink-0 items-center gap-2.5 overflow-hidden rounded-md px-1.5">
+    <div className={cn("flex min-h-12 shrink-0 items-center gap-2.5 overflow-hidden rounded-md", compact ? "px-0.5" : "px-1.5")}>
       <Avatar name={user.name} src={user.avatarSrc} size="sm" />
       <div className={cn("min-w-0 flex-1 whitespace-nowrap transition-opacity duration-150 motion-reduce:transition-none", collapsed && "opacity-0")}>
         <p className="truncate text-base font-medium text-strong">{user.name}</p>

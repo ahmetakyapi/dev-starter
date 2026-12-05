@@ -20,6 +20,10 @@ import { cn } from "../utils";
  * Her `Stat` bir `dt` + `dd` çifti: `StatGrid` (bir `dl`) içinde kullan;
  * ekran okuyucu etiketle değeri eşleşmiş okur.
  *
+ * `badge` değerin yanında küçük bir rozet, `note` altında en çok iki satır
+ * sönük bağlam (Nötr Masa turu: özet şeridi ve özet kartı). İkisi de sayıyı
+ * süslemez, sayının neyi saydığını söyler.
+ *
  * Değer ve birim ayrı (`unit`): birim küçük puntoda, sayıdan kopmasın diye
  * aralarında bölünmez boşluk.
  */
@@ -38,6 +42,10 @@ type StatProps = {
   /** Ondalık basamak sayısı. */
   digits?: number;
   size?: "md" | "lg";
+  /** Değerin yanında küçük rozet: durum, hedefe göre konum ("Hedefin Üstünde"). */
+  badge?: ReactNode;
+  /** Değerin altında sönük bağlam cümlesi (en çok iki satır): sayının neyi saydığı. */
+  note?: ReactNode;
   className?: string;
 };
 
@@ -53,6 +61,8 @@ export function Stat({
   positiveIsGood = true,
   digits = 1,
   size = "md",
+  badge,
+  note,
   className,
 }: StatProps) {
   const hasChange = typeof change === "number" && Number.isFinite(change);
@@ -67,9 +77,12 @@ export function Stat({
     <div className={cn("min-w-0", className)}>
       <dt className="text-small font-medium text-muted">{label}</dt>
       <dd className="mt-1.5">
-        <span className={cn("font-medium tracking-[-0.02em] text-strong tabular-nums", size === "lg" ? "text-display" : "text-heading")}>
-          {value}
-          {unit ? <span className="text-base font-medium text-muted">{" "}{unit}</span> : null}
+        <span className={cn(badge ? "flex flex-wrap items-center gap-x-2 gap-y-1" : "contents")}>
+          <span className={cn("font-medium tracking-[-0.02em] text-strong tabular-nums", size === "lg" ? "text-display" : "text-heading")}>
+            {value}
+            {unit ? <span className="text-base font-medium text-muted">{" "}{unit}</span> : null}
+          </span>
+  {badge}
         </span>
         {hasChange ? (
           <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-small">
@@ -89,6 +102,7 @@ export function Stat({
             {changeLabel ? <span className="text-muted">{changeLabel}</span> : null}
           </span>
         ) : null}
+        {note ? <span className="mt-1 line-clamp-2 block text-small text-muted">{note}</span> : null}
       </dd>
     </div>
   );

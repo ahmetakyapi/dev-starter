@@ -41,6 +41,12 @@ import { cn } from "@/lib/utils";
  * zeminin üstüne bir ton katmanı daha serilir, yoksa satırın geri kalanı
  * grileşirken ilk sütun beyaz kalırdı.
  *
+ * KAYIT MASASI (Nötr Masa turu): `grid` sütunların arasına da kıl çizgi
+ * çeker (hesap tablosu gibi okunan yoğun liste), `footer` tablonun altında
+ * tek satır künye ("48 kayıt · 6 seçili", toplam) basar, `rowHeader` satır
+ * başlığının hangi sütun olduğunu söyler: ilk sütun sıra numarası ya da onay
+ * kutusuysa satırı adlandıran hücre "ad" sütunudur, ekran okuyucu onu okur.
+ *
  * Durumlar: `loading` iskelet satır basar, `error` mesaj ve isteğe bağlı
  * eylem, boş veri `empty` metnini gösterir. Üçü de tablonun yerini tutar,
  * sayfa zıplamaz.
@@ -90,6 +96,12 @@ type DataTableProps<Row> = {
   errorAction?: ReactNode;
   /** Yükleme iskeletinin satır sayısı. */
   loadingRows?: number;
+  /** Sütunların arasına da kıl çizgi (yoğun kayıt listesi). */
+  grid?: boolean;
+  /** Tablonun altında tek satır künye: kayıt sayısı, seçim, toplam. */
+  footer?: ReactNode;
+  /** Satır başlığı olan sütunun `key`i; verilmezse ilk sütun. */
+  rowHeader?: string;
   className?: string;
 };
 
@@ -135,8 +147,13 @@ export function DataTable<Row>({
   error = "Veriler alınamadı.",
   errorAction,
   loadingRows = 5,
+  grid = false,
+  footer,
+  rowHeader,
   className,
 }: DataTableProps<Row>) {
+  const headerKey = rowHeader ?? columns[0]?.key;
+  const divide = grid ? "border-l border-line-soft first:border-l-0" : "";
   const cellY = density === "compact" ? "py-2" : "py-3";
   // Çubuk ölçeği sütun başına BİR kez: hücre döngüsünde taramak satır² çağrı
   // demek. `reduce`, çok uzun dizide `Math.max(...dizi)`nin yığın taşmasını önler.
@@ -187,7 +204,9 @@ export function DataTable<Row>({
                     scope="col"
                     aria-sort={current === "asc" ? "ascending" : current === "desc" ? "descending" : undefined}
                     className={cn(
-                      "px-3 py-2.5 text-small font-medium whitespace-nowrap text-muted",
+                      "px-3 text-small font-medium whitespace-nowrap text-muted",
+                      density === "compact" && grid ? "py-2" : "py-2.5",
+                      divide,
                       column.numeric ? "text-end" : "text-start",
                       sticky && cn("sticky left-0 z-[1]", STICKY_BG[on]),
                     )}
@@ -221,7 +240,7 @@ export function DataTable<Row>({
               ? Array.from({ length: loadingRows }, (_, i) => (
                   <tr key={i} aria-hidden className="border-b border-line-soft last:border-0">
                     {columns.map((column, index) => (
-                      <td key={column.key} className={cn("px-3", cellY)}>
+                      <td key={column.key} className={cn("px-3", cellY, divide)}>
                         <span
                           className={cn(
                             "skeleton block h-3.5 rounded-sm",
@@ -239,16 +258,18 @@ export function DataTable<Row>({
                         ? column.render(row)
                         : String((row as Record<string, unknown>)[column.key] ?? "");
                       const sticky = stickyFirst && index === 0;
-                      const Cell = index === 0 ? "th" : "td";
+                      const isHeader = column.key === headerKey;
+                      const Cell = isHeader ? "th" : "td";
                       return (
                         <Cell
                           key={column.key}
-                          scope={index === 0 ? "row" : undefined}
+                          scope={isHeader ? "row" : undefined}
                           className={cn(
                             "px-3 text-start align-middle font-normal",
                             cellY,
                             column.numeric && "text-end whitespace-nowrap tabular-nums",
-                            index === 0 ? "font-medium text-strong" : "text-body",
+                            isHeader ? "font-medium text-strong" : "text-body",
+                            divide,
                             sticky && cn("sticky left-0 z-[1]", STICKY_BG[on], STICKY_HOVER[on]),
                           )}
                         >
@@ -269,6 +290,9 @@ export function DataTable<Row>({
           </tbody>
         </table>
       </div>
+      {footer && !message ? (
+        <div className="flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-3 py-2 text-small text-muted">{footer}</div>
+      ) : null}
       {message ? (
         <div role={state === "error" ? "alert" : undefined} className="flex flex-col items-center gap-3 px-4 py-10 text-center">
           <p className={cn("text-base", state === "error" ? "text-danger" : "text-muted")}>{message}</p>

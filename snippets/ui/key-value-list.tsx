@@ -18,6 +18,11 @@ import { cn } from "@/lib/utils";
  * `split` (etiket solda, değer sağda; varsayılan) ya da `stacked` (etiket
  * üstte küçük, değer altta; telefon ve yan panel).
  *
+ * ÖZELLİK LİSTESİ (`layout="property"`, Nötr Masa turu): kayıt sayfasının
+ * sabit sol panelinde ikon + sönük etiket solda dar bir sütunda, değer hemen
+ * yanında SOLA yaslı; çizgi yok, satır aralığı sıkı (yaklaşık 28 piksel).
+ * Değer çip ya da durum rozeti olabilir. `icon` yalnız süs (`aria-hidden`).
+ *
  * `mono`: değer sabit genişlikli (sipariş no, IBAN, kimlik). `tone`
  * yalnız DEĞERİN rengini değiştirir; renk tek işaret değil, değer metni
  * durumu zaten söyler ("Gecikmiş", "3 gün kaldı").
@@ -42,6 +47,8 @@ const TONE = { neutral: "text-strong", success: "text-success", warning: "text-w
 export type KeyValueItem = {
   label: ReactNode;
   value: ReactNode;
+  /** Etiketin başında küçük ikon (`property` düzeni); süs. */
+  icon?: ReactNode;
   /** Etiketin altında sönük kısa açıklama (split düzende). */
   hint?: ReactNode;
   tone?: keyof typeof TONE;
@@ -63,28 +70,37 @@ export function KeyValueList({
   headingLevel?: 2 | 3 | 4;
   /** Başlığın sağında: "Not Ekle" bağlantısı gibi. */
   titleAction?: ReactNode;
-  layout?: "split" | "stacked";
+  layout?: "split" | "stacked" | "property";
   className?: string;
 }) {
   if (items.length === 0) return null;
   const H = `h${headingLevel}` as ElementType;
   const list = (
-    <dl className="divide-y divide-line-soft">
+    <dl className={cn(layout === "property" ? "grid gap-0.5" : "divide-y divide-line-soft")}>
       {items.map((item, i) => (
         <div
           key={i}
           className={cn(
-            "py-2.5",
-            layout === "split" ? "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5" : "flex flex-col gap-0.5",
+            layout === "property" ? "grid min-h-7 grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] items-center gap-x-2 py-0.5" : "py-2.5",
+            layout === "split" && "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5",
+            layout === "stacked" && "flex flex-col gap-0.5",
           )}
         >
-          <dt className={cn(layout === "split" ? "text-base text-body" : "text-small font-medium text-muted")}>
-            {item.label}
+          <dt
+            className={cn(
+              layout === "split" && "text-base text-body",
+              layout === "stacked" && "text-small font-medium text-muted",
+              layout === "property" && "flex min-w-0 items-center gap-2 text-base text-muted [&_svg]:size-3.5 [&_svg]:shrink-0",
+            )}
+          >
+            {item.icon && layout === "property" ? <span aria-hidden className="inline-grid shrink-0 place-items-center">{item.icon}</span> : null}
+            {layout === "property" ? <span className="truncate">{item.label}</span> : item.label}
             {item.hint && layout === "split" ? <span className="block text-small text-muted">{item.hint}</span> : null}
           </dt>
           <dd
             className={cn(
-              "flex min-w-0 items-center gap-2 text-base font-semibold tabular-nums",
+              "flex min-w-0 items-center gap-2 text-base tabular-nums",
+              layout === "property" ? "font-medium" : "font-semibold",
               layout === "split" && "justify-end text-end",
               item.mono && "font-mono text-small font-medium",
               TONE[item.tone ?? "neutral"],
