@@ -1,3 +1,4 @@
+import { CalendarClock, CircleUser, Tag } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, within } from "storybook/test";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -55,6 +56,17 @@ export const Layouts: Story = {
       </Cell>
       <Cell label="stacked (dar yan panel)">
         <KeyValueList layout="stacked" items={[{ label: "Teslimat Adresi", value: "Atatürk Cad. 12, Çankaya, Ankara" }, ...ITEMS.slice(0, 2)]} className="w-full max-w-xs" />
+      </Cell>
+      <Cell label="property (kayıt paneli, ikonlu)">
+        <KeyValueList
+          layout="property"
+          items={[
+            { icon: <Tag strokeWidth={1.75} />, label: "Durum", value: "Aktif" },
+            { icon: <CalendarClock strokeWidth={1.75} />, label: "Yenileme", value: "14 Oca 2027" },
+            { icon: <CircleUser strokeWidth={1.75} />, label: "Sorumlu", value: "Defne Arkadaş" },
+          ]}
+          className="w-full max-w-xs"
+        />
       </Cell>
     </Gallery>
   ),

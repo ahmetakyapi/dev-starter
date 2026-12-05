@@ -131,6 +131,26 @@ export const Collapsed: Story = {
   },
 };
 
+export const Compact: Story = {
+  name: "Yoğun Kabuk",
+  args: {
+    density: "compact",
+    groups: NAV.map((group, index) => (index > 0 && group.label ? { ...group, collapsible: true } : group)),
+  },
+  parameters: {
+    docs: { description: { story: "`density=\"compact\"` (Nötr Masa turu): 13 rem kenar çubuğu, ince işaretçide 28 piksel satır, içerik 8 piksel köşeli kıl çizgili kağıt. Başlıklı gruplar `collapsible`: başlığa basınca kapanır, etkin sayfanın satırı görünür kalır." } },
+  },
+  play: async ({ canvasElement }) => {
+    const fold = canvasElement.querySelector("aside nav button[aria-expanded]");
+    if (!visible(fold)) return;
+    await expect(fold).toHaveAttribute("aria-expanded", "true");
+    await userEvent.click(fold);
+    await waitFor(() => expect(fold).toHaveAttribute("aria-expanded", "false"));
+    await userEvent.click(fold);
+    await waitFor(() => expect(fold).toHaveAttribute("aria-expanded", "true"));
+  },
+};
+
 export const MobileMenuOpen: Story = {
   name: "Telefonda Menü Açık",
   parameters: {

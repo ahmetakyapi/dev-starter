@@ -135,7 +135,7 @@ const NAV: readonly ShellNavGroup[] = [
     label: "Kayıtlar",
     collapsible: true,
     items: [
-      { href: "#sozlesmeler", label: "Sözleşmeler", icon: <FileSignature aria-hidden strokeWidth={1.75} />, badge: 48 },
+      { href: "#sozlesmeler", label: "Sözleşmeler", icon: <FileSignature aria-hidden strokeWidth={1.75} />, badge: CONTRACTS.length },
       { href: "#musteriler", label: "Müşteriler", icon: <Building2 aria-hidden strokeWidth={1.75} />, badge: 31 },
       { href: "#kisiler", label: "Kişiler", icon: <Users aria-hidden strokeWidth={1.75} />, badge: 112 },
       { href: "#faturalar", label: "Faturalar", icon: <Receipt aria-hidden strokeWidth={1.75} />, badge: 9 },
@@ -215,7 +215,7 @@ function PresetTiles<T extends string>({
       <legend className="mb-2 text-small font-medium text-muted">{legend}</legend>
       <div className="grid grid-cols-3 gap-2">
         {options.map((option) => (
-          <label key={option.value} className="group/tile grid cursor-pointer gap-1.5">
+          <label key={option.value} className="group/tile grid min-w-0 cursor-pointer gap-1.5">
             <input
               type="radio"
               name={name}
@@ -586,12 +586,14 @@ function RecordScreen({ id, onClose, onMove }: { id: string; onClose: () => void
                       />
                     </dl>
                     <div className="grid gap-3 xl:grid-cols-2">
-                      <DetailSection title="Yaklaşan İşler" count={3} className={CARD}>
+                      <DetailSection title="Yaklaşan İşler" count={5} className={CARD}>
                         <ul className="mt-2 divide-y divide-line-soft">
                           {[
                             { title: "Yenileme Teklifini Gönder", due: "12 Ara", who: record.owner },
                             { title: "Lisans Sayısını Doğrula", due: "16 Ara", who: "Kerem Yalçın" },
                             { title: "Hukuk Onayını Al", due: "20 Ara", who: "Selin Ortaç" },
+                            { title: "Yenileme Toplantısını Planla", due: "22 Ara", who: "Emre Kutlu" },
+                            { title: "İmzalı Kopyayı Arşivle", due: "28 Ara", who: record.owner },
                           ].map((task) => (
                             <li key={task.title} className="flex min-h-10 items-center gap-3 py-1.5">
                               <span className="min-w-0 flex-1 truncate text-base text-strong">{task.title}</span>
@@ -724,6 +726,16 @@ export type KayitMasasiProps = {
 
 type Appearance = "light" | "dark" | "system";
 
+/** Tema penceresindeki vurgu renkleri: telefonda tek satıra sığan altı palet. */
+const ACCENTS = [
+  { id: "signature", label: "Mavi" },
+  { id: "verdant", label: "Yeşil" },
+  { id: "ember", label: "Kehribar" },
+  { id: "iris", label: "Mor" },
+  { id: "rose", label: "Gül" },
+  { id: "ruby", label: "Yakut" },
+] as const;
+
 export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasasiProps) {
   const [workspace, setWorkspace] = useState("satis");
   const [recordId, setRecordId] = useState<string | null>(screen === "record" ? CONTRACTS[0].id : null);
@@ -796,7 +808,16 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
     <AppShell
       density="compact"
       storageKey={false}
-      brand={{ name: "Kayıt Masası", href: "#sozlesmeler", logo: <Mark /> }}
+      brand={{
+        name: "Kayıt Masası",
+        href: "#sozlesmeler",
+        // Kabuk logoyu karoya yayar; iç boşluk ikonu karonun içinde tutar.
+        logo: (
+          <span className="grid size-full place-items-center rounded-md bg-strong p-1.5 text-page">
+            <FileSignature strokeWidth={2} />
+          </span>
+        ),
+      }}
       header={({ collapsed }) => (
         <WorkspaceSwitcher
           workspaces={WORKSPACES}
@@ -914,9 +935,16 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
               { value: "system", label: "Sistem", thumb: <Monitor className="size-5" strokeWidth={1.75} /> },
             ]}
           />
-          <div className="grid gap-2">
+          <div className="grid min-w-0 gap-2">
             <span className="text-small font-medium text-muted">Vurgu Rengi</span>
-            <PaletteSwitcher initialPalette="signature" initialTheme={null} floating={false} label="Vurgu Rengi" className="w-fit border-0 p-0 shadow-none" />
+            <PaletteSwitcher
+              initialPalette="signature"
+              initialTheme={null}
+              floating={false}
+              label="Vurgu Rengi"
+              palettes={ACCENTS}
+              className="w-fit max-w-full border-0 bg-transparent p-0 shadow-none"
+            />
           </div>
           <SettingRow label="Yoğunluk">
             <SegmentedControl

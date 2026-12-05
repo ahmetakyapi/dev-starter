@@ -18,7 +18,7 @@ import { cn } from "../utils";
  * `nodes`: 2-3 kart. Her kartta ad, durum metni, ilerleme (0-1, parçalı
  * çubuk) ve alt satır. `done`: bitmiş işler (en çok dört), geniş ekranda
  * iki yanda süzülür, telefonda kartların altında liste olur.
- * Çizgiler görünüme girince bir kez çizilir (`pathLength`); hareketi
+ * Çizgiler görünüme girince bir kez göbekten aşağı uzar; hareketi
  * azaltan kullanıcıda baştan çizili, çipler durağan.
  *
  * ERİŞİLEBİLİRLİK: çizgiler ve göbek süs (`aria-hidden`); kartlar `ul`,
@@ -63,10 +63,13 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
   const reduce = useReducedMotion();
   const n = Math.min(3, nodes.length);
   const cx = (i: number) => ((i + 0.5) / n) * 100;
-  const draw = (i: number) =>
-    reduce
-      ? {}
-      : { initial: { pathLength: 0 }, whileInView: { pathLength: 1 }, viewport: { once: true, amount: 0.6 }, transition: { duration: 0.9, ease: EASE, delay: 0.15 + i * 0.12 } };
+  // Çizgiler göbekten aşağı UZAR (dikey ölçek, kalınlık `non-scaling-stroke` ile sabit).
+  // `pathLength` burada kullanılamaz: SVG yatayda esnediği (`preserveAspectRatio="none"`) için
+  // kesik deseni ekran ölçüsünde hesaplanır ve çizgi parça parça kalırdı. Kırpma da olmaz:
+  // tamamen kırpılmış öğe görünüme girmiş sayılmaz, hareket hiç başlamaz (ikisi de ölçüldü).
+  const draw = reduce
+    ? {}
+    : { initial: { opacity: 0, scaleY: 0.05 }, whileInView: { opacity: 1, scaleY: 1 }, viewport: { once: true, amount: 0.6 }, transition: { duration: 0.7, ease: EASE, delay: 0.15 } };
   const sides = [done.slice(0, Math.ceil(done.length / 2)), done.slice(Math.ceil(done.length / 2))];
   const chip = (text: string, k: string, i: number) => (
     <m.li
@@ -89,14 +92,14 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
         {mark}
       </span>
       <span aria-hidden className="h-10 w-px bg-line-strong sm:hidden" />
-      <svg aria-hidden className="hidden h-20 w-full max-w-3xl sm:block" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none">
+      <m.svg aria-hidden className="hidden h-20 w-full max-w-3xl origin-top sm:block" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" {...draw}>
         {Array.from({ length: n }, (_, i) => {
           const x = cx(i);
           const dir = x < 50 ? -1 : x > 50 ? 1 : 0;
           const d = dir === 0 ? "M50 0 V40" : `M50 0 V18 Q50 20 ${50 + dir * 2} 20 H${x - dir * 2} Q${x} 20 ${x} 22 V40`;
-          return <m.path key={i} d={d} className="stroke-line-strong" strokeWidth="1.5" vectorEffect="non-scaling-stroke" {...draw(i)} />;
+          return <path key={i} d={d} className="stroke-line-strong" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />;
         })}
-      </svg>
+      </m.svg>
       <ul role="list" className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:[grid-template-columns:var(--hub-cols)]" style={{ "--hub-cols": `repeat(${n}, minmax(0, 1fr))` } as CSSProperties}>
         {nodes.slice(0, n).map((node) => {
           const seg = node.segments ?? 4;

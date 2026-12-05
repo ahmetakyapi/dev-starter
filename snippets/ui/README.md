@@ -89,7 +89,7 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 | `product-tour.tsx` | Ekranın önemli parçalarını sırayla gösteren tanıtım turu (4-5 adım) | `react-dom` (portal), lucide | Evet | Kart diyalog: odak, Tab döngüsü, ← → adım, Escape kapatır ve odak açana döner; bulunamayan hedef atlanır |
 | `tooltip.tsx` | `Tooltip`: görsel etiket · `InfoTip`: açıklama | Base UI | Evet | Tooltip dokunmatikte açılmaz (bilinçli); InfoTip tıklamayla açılır |
 | `dropdown-menu.tsx` | Eylem menüsü | Base UI | Evet | Menü butonu kalıbı tam: oklar, Home/End, harf, Escape |
-| `command-palette.tsx` | ⌘K / Ctrl+K komut paleti (`maxResults` ile yüzlerce kayıtta liste sınırı, `emptyCommands` ile boş sorguda öneriler) | yerel `<dialog>` | Evet | Combobox + listbox, `aria-activedescendant`, Türkçe arama |
+| `command-palette.tsx` | ⌘K / Ctrl+K komut paleti (`maxResults` ile yüzlerce kayıtta liste sınırı, `emptyCommands` ile boş sorguda öneriler; `filters` süzgeç çipleri, `numbered` sıra numarası, komutta `secondary` ikinci eylem ⌘↵) | yerel `<dialog>` | Evet | Combobox + listbox, `aria-activedescendant`, Türkçe arama |
 | `context-menu.tsx` | Nesne üstünde sağ tık / uzun basma eylemleri | Base UI, `kbd` | Evet | Menü klavye haritası tam, alt menü sağ/sol okla; yıkıcı öğe ayrı grupta; kısayol `aria-hidden` |
 | `notification-center.tsx` | Üst çubukta zil + bildirim listesi | Base UI, lucide | Evet | Zil adı sayıyı söyler ("Bildirimler, 3 okunmamış"); gruplar başlıklı `ul`; `<time dateTime>` |
 | `hover-card.tsx` | Bağlantının önizlemesi (@ad, atanan kişi): `HoverCard` + `ProfilePreview` | Base UI, `avatar` | Evet | 500 ms fare beklemesi ya da klavye odağıyla açılır, Escape kapatır; dokunmatikte ilk dokunuş açar; kart yalnız ek bilgi |
@@ -100,12 +100,12 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 
 | Dosya | Ne Zaman | Bağımlılık | İstemci | Erişilebilirlik |
 |-------|----------|------------|---------|-----------------|
-| `data-table.tsx` | Sıralanabilir tablo, karşılaştırma çubuğu | `next/link` | Hayır | `aria-sort`, `<caption>`, odaklanabilir kaydırma bölgesi, satır başlığı `th` |
+| `data-table.tsx` | Sıralanabilir tablo, karşılaştırma çubuğu; `grid` sütun çizgileri, `footer` künye satırı, `rowHeader` satır başlığı sütunu (yoğun kayıt listesi) | `next/link` | Hayır | `aria-sort`, `<caption>`, odaklanabilir kaydırma bölgesi, satır başlığı `th` |
 | `selection-bar.tsx` | Satır seçilince alttan yükselen toplu işlem adası | motion, lucide | Evet | `role="toolbar"`, ← → gezinme, Escape seçimi bırakır; sayı canlı bölgede; işlemler satır menüsünde de |
 | `tree-view.tsx` | Klasör/kategori ağacı | yok | Evet | WAI-ARIA tree, tam klavye haritası, yazarak arama |
 | `tree-table.tsx` | Açılır satırlı tablo | yok | Evet | `treegrid`, satır odağı, `aria-level/expanded` |
 | `pagination.tsx` | Adreste sayfa numarası | `next/link` | Hayır | `aria-current="page"`; telefonda "3 / 12" |
-| `stat.tsx` | Etiket + değer + değişim | lucide | Hayır | Renk tek işaret değil: işaret, ok, "artış/düşüş" |
+| `stat.tsx` | Etiket + değer + değişim; `badge` değerin yanında rozet, `note` altında iki satır bağlam (özet şeridi, özet kartı) | lucide | Hayır | Renk tek işaret değil: işaret, ok, "artış/düşüş" |
 | `digit-roll.tsx` | Değer DEĞİŞİNCE yalnız değişen rakam yuvarlanır (vurgulanan bölüm, cetvel, canlı sayaç); ara sayı yok | motion | Evet | Tam değer `sr-only` tek metin, şeritler `aria-hidden`; kendiliğinden konuşmaz (gerekirse kap `aria-live`); reduced-motion'da yerinde değişir |
 | `sparkline.tsx` | Eksensiz mini eğri | yok | Hayır | `role="img"` + `title` |
 | `record-list.tsx` | Tablonun telefondaki hali: üç katlı kart (ne · ne zaman/durum · kim); `data-table` ile `max-md:hidden` / `md:hidden` çifti | yok | Hayır | `ul` + ad; ana eylem başlık, kart ona genişletilmiş tıklama alanı (satır başına tek eylem); kişiler "Atanan: Ad" okunur |
@@ -113,7 +113,7 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 | `audit-log.tsx` | Hesabın/sistemin değişiklik geçmişi: kim, ne zaman, neyi, ÖNCE → SONRA; reddedilen deneme "Reddedildi" metniyle; süzgeç yuvası | lucide | Hayır | `ol` + ad, her zaman `<time dateTime>`, fark satırında görünmez "Önce/Sonra" etiketi, eski değer üstü çizili ama okunur; zaman çağıranda (hidrasyon) |
 | `value-diff.tsx` | Aynı kimliğin iki kaynaktaki yazılışı alt alta, FARKLI grup vurgulu (fatura vergi no ↔ doğrulanmış kayıt, IBAN, seri no); grup sayısı satırlardan türer | yok | Hayır | `dl > div > dt + dd`; farklı grup kalın altı çizgi + "(farklı)"; blok başında `sr-only` özet cümlesi ("Farklı grup 3: …"); renk tek işaret değil |
 | `factor-list.tsx` | Bir kaydın NEDEN öne alındığı: başlıkta genel önem (Düşük–Kritik, dört çubuklu sinyal), altında etiket solda değer sağda satırları; ikon karosu yok | yok | Hayır | Önem metinle ("Önem: Kritik"), çubuklar `aria-hidden`; `dl > div > dt + dd`; `headingLevel` |
-| `key-value-list.tsx` | Bir kaydın nötr alan listesi (kaynak, oluşturan, bakiye): etiket solda değer sağda, satır sonu eylem yuvası (kopyala, düzenle), değer tonu, `stacked` düzen dar yan panel için | yok | Hayır | `dl > div > dt + dd`; ton yalnız değerin rengi, durum metinde; boş liste hiçbir şey çizmez |
+| `key-value-list.tsx` | Bir kaydın nötr alan listesi (kaynak, oluşturan, bakiye): etiket solda değer sağda, satır sonu eylem yuvası (kopyala, düzenle), değer tonu, `stacked` düzen dar yan panel için, `property` düzen kayıt sayfasının ikonlu özellik listesi | yok | Hayır | `dl > div > dt + dd`; ton yalnız değerin rengi, durum metinde; boş liste hiçbir şey çizmez |
 | `money.tsx` | Parasal tutar: tam kısım güçlü, ondalık ayracı + kesir sönük ("54.590**,00**"); fatura, bakiye, tahmin kartı | yok | Hayır | Tam biçimli tutar tek `sr-only` metin, görünen parçalar `aria-hidden`; sayı yoksa "—" ve "Tutar yok" |
 | `contact-list.tsx` | Telefon, e-posta, adres, web: tür etiketi ("İş", "Kişisel") + kopyala; müşteri kartı, tedarikçi profili | lucide, `copy-button` | Evet | Bağlantı türden üretilir (`tel:`, `mailto:`, `https:`), güvensiz şema düz metin kalır; "Telefon, İş: …" okunur |
 | `attention-list.tsx` | "Şimdi bakman gerekenler": kim/ne + ikonlu durum cümlesi + tek tıkla çözüm (`action` yuvası); sayaç satırlardan türer | lucide | Hayır | Renk tek işaret değil: ikon + durum metni; `emptyText` yalnız veri geldiyse; boş liste hiçbir şey çizmez |
@@ -343,7 +343,7 @@ sohbeti, giriş, ayarlar, palet seçici.
 | Dosya | Ne Zaman | Bağımlılık | İstemci | Erişilebilirlik |
 |-------|----------|------------|---------|-----------------|
 | `palette-switcher.tsx` | Alttan yüzen palet seçici + açık/koyu anahtarı; vitrin, tema denemesi | `ThemeToggle`, `app/palettes.css` | Evet | `role="radiogroup"`, gezici tabindex, oklar/Home/End; seçim halkası renkle değil kalınlıkla |
-| `app-shell.tsx` | Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile) | `sheet`, `command-palette`, `kbd`, `avatar`, `next/link` | Evet | `nav` + grup başlıkları, `aria-current="page"`, daraltmada `aria-expanded`, ⌘B (metin alanında kapalı) |
+| `app-shell.tsx` | Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density="compact"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup | `sheet`, `command-palette`, `kbd`, `avatar`, `next/link` | Evet | `nav` + grup başlıkları, `aria-current="page"`, daraltmada `aria-expanded`, ⌘B (metin alanında kapalı) |
 | `auth-card.tsx` | Giriş/kayıt kartı, sunucu eylemine bağlanır; `method="link"` şifresiz (e-postaya giriş bağlantısı) | `spinner`, `next/link` | Evet | Alan hatasında `aria-invalid` + `aria-describedby`, genel hata `role="alert"`, göster/gizle `aria-pressed`, doğru `autoComplete` |
 | `settings-dialog.tsx` | Sayfadan çıkmadan, anında etki eden ayarlar penceresi | `dialog`, `switch`, `select` | Evet | Dikey sekme listesi, oklar, Home/End; paneller `hidden` ile kalır, durum silinmez |
 | `agent-plan.tsx` | Ajanın çok adımlı planının kuşbakışı | lucide | Hayır | `<ol>`, `aria-current="step"`, gizli durum metni, `aria-live="polite"`; `<details>` ile JS'siz daraltma |

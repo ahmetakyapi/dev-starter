@@ -176,7 +176,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "Uygulama Kabuğu",
-      "description": "Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile)",
+      "description": "Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density=\"compact\"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -1062,7 +1062,7 @@
       "name": "command-palette",
       "type": "registry:ui",
       "title": "Komut Paleti",
-      "description": "⌘K / Ctrl+K komut paleti (`maxResults` ile yüzlerce kayıtta liste sınırı, `emptyCommands` ile boş sorguda öneriler)",
+      "description": "⌘K / Ctrl+K komut paleti (`maxResults` ile yüzlerce kayıtta liste sınırı, `emptyCommands` ile boş sorguda öneriler; `filters` süzgeç çipleri, `numbered` sıra numarası, komutta `secondary` ikinci eylem ⌘↵)",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -1270,7 +1270,7 @@
       "name": "data-table",
       "type": "registry:ui",
       "title": "Veri Tablosu",
-      "description": "Sıralanabilir tablo, karşılaştırma çubuğu",
+      "description": "Sıralanabilir tablo, karşılaştırma çubuğu; `grid` sütun çizgileri, `footer` künye satırı, `rowHeader` satır başlığı sütunu (yoğun kayıt listesi)",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -2533,7 +2533,7 @@
       "name": "key-value-list",
       "type": "registry:ui",
       "title": "Anahtar Değer Listesi",
-      "description": "Bir kaydın nötr alan listesi (kaynak, oluşturan, bakiye): etiket solda değer sağda, satır sonu eylem yuvası (kopyala, düzenle), değer tonu, `stacked` düzen dar yan panel için",
+      "description": "Bir kaydın nötr alan listesi (kaynak, oluşturan, bakiye): etiket solda değer sağda, satır sonu eylem yuvası (kopyala, düzenle), değer tonu, `stacked` düzen dar yan panel için, `property` düzen kayıt sayfasının ikonlu özellik listesi",
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
@@ -4576,7 +4576,7 @@
       "name": "stat",
       "type": "registry:ui",
       "title": "İstatistik",
-      "description": "Etiket + değer + değişim",
+      "description": "Etiket + değer + değişim; `badge` değerin yanında rozet, `note` altında iki satır bağlam (özet şeridi, özet kartı)",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],

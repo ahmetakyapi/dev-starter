@@ -290,7 +290,7 @@ kaldığı için erişilebilirlik açığı değil.
 ### Scrolltide Turu (2026-11)
 
 - **Renk zemini mi desen mi:** ışık ve derinlik isteyen kahraman/kapanış → `mesh-gradient` (sayfada bir tane, metin kontrastı lekenin en yoğun yerinde); sakin, yapısal zemin → `pattern-bg`; fotoğraf varsa ikisi de yok.
-- **Menü seçimi:** düz 3-5 bağlantı → `SiteHeader` ya da `docking-nav`; zengin alt menülü tanıtım sitesi → `morph-nav` + `MorphNavGrid`; uygulama içi → `app-shell`.
+- **Menü seçimi:** düz 3-5 bağlantı → `SiteHeader` ya da `docking-nav`; zengin alt menülü tanıtım sitesi → `morph-nav` + `MorphNavGrid`; uygulama içi → `app-shell` (kayıt merkezli iş uygulamasında `density="compact"` + `header` yuvasına `workspace-switcher`; örnek: Örnek Sayfalar/Kayıt Masası).
 - **Galeri seçimi:** öne çıkan tek iş ve başlığı → `arc-carousel`; yan yana karşılaştırma → ızgara; ürün kartları → `carousel`; süs akışı → `drift-columns`.
 - **Şifre:** yeni şifre `password-field` (`new-password`), giriş ekranında düz `Input type="password"`. Kuralı sunucu da denetler.
 - **Desen notları:** raflı kütüphane sayfası (tür başına başlık + filtre çipleri + 6-12 kart + "Hepsini Gör (N)", N katalogdan türetilir); katalog kartında durağan kapak + yalnız üzerine gelince oynayan sessiz video; alt bilginin dibinde kenardan taşan dev marka adı (`aria-hidden`, `overflow-x: clip`).

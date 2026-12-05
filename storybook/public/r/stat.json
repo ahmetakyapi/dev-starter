@@ -3,7 +3,7 @@
   "name": "stat",
   "type": "registry:ui",
   "title": "İstatistik",
-  "description": "Etiket + değer + değişim",
+  "description": "Etiket + değer + değişim; `badge` değerin yanında rozet, `note` altında iki satır bağlam (özet şeridi, özet kartı)",
   "dependencies": [
     "lucide-react@^1.51.0"
   ],

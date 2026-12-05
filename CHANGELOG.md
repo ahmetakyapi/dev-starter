@@ -10,7 +10,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 ### Açık Karo projesi dersleri, Nötr Masa yönü, duyarlılık taraması — 2026-12-05
 
 - Yön kataloğu: on dördüncü yön `notr-masa` (kayıt merkezli iş uygulaması: gri zeminde kâğıt yüzey, tek nötr vurgu, sabit özellik panelli kayıt ayrıntısı, komut penceresi, yan panel, bölünmüş giriş). Seçim matrisine "Kendiliğinden karar": strategist cevapları fikirden çıkarır ve bir adayı Önerilen diye işaretler.
-- Storybook → Örnek/Kayıt Masası: liste, kayıt ayrıntısı, komut penceresi, yan panel, görünüm penceresi ve giriş ekranı (uydurma veri, proje adı yok).
+- Storybook → Örnek Sayfalar/Kayıt Masası (`sample-record-desk`): liste, kayıt ayrıntısı, komut penceresi, yan panel, görünüm penceresi ve giriş ekranı (uydurma veri, proje adı yok). Yeni bileşen yok; var olanlara ek özellik.
+- Kütüphane: `app-shell` (`density="compact"`, `header` yuvası, katlanır menü grubu), `data-table` (`grid`, `footer`, `rowHeader`), `command-palette` (`filters`, `numbered`, satır eylemi), `key-value-list` (`layout="property"`, ikon), `stat` (`badge`, `note`). `signal-hub` bağlantı çizgileri gerilmiş SVG'de kırık çiziliyordu, düzeltildi.
 - `scripts/responsive-scan.mjs` (`npm run scan:responsive`): çalışan sitede genişlik × tema taraması; `design-reviewer`, `/review-ui` ve yayın kontrol listesine bağlı.
 - `mistakes.md` #128-134 (önizleme hedeflemesi, eksik veride sessiz ayar, tarama yanlış alarmı, telefon üst çubuğu, buton rengi tutarlılığı, ezilen menü butonu); `patterns.md` panel ve önizleme desenleri; `rules/live-preview.md` Gate listesine dört madde.
 - `knowledge/themes/taybot.md`; eski dört tur `knowledge/archive/patterns-2026-11.md`ye taşındı.

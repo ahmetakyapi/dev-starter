@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Sparkline } from "@/components/ui/sparkline";
+import { Badge } from "@/components/ui/badge";
 import { Stat, StatGrid } from "@/components/ui/stat";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
@@ -113,6 +114,11 @@ export const AllVariants: Story = {
       <Cell label="Büyük Boy">
         <StatGrid className="grid-cols-1 rounded-xl bg-overlay p-5 shadow-raised sm:grid-cols-1">
           <Stat size="lg" label="Toplam Ciro" value="₺8,4" unit="milyon" change={4.2} />
+        </StatGrid>
+      </Cell>
+      <Cell label="Rozet ve Not">
+        <StatGrid className="grid-cols-1 rounded-xl bg-overlay p-5 shadow-raised sm:grid-cols-1">
+          <Stat label="Lisans Kullanımı" value="98 / 120" badge={<Badge shape="rounded">%82</Badge>} note="Son 30 günde en az bir kez giriş yapan kullanıcılar." />
         </StatGrid>
       </Cell>
       <Cell label="Mini Eğriyle">

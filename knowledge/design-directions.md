@@ -249,6 +249,7 @@ Biçim, Hero, Kabuk, Kart, Popup, Grafik, Boş Durum, Hareket, Yasak) eksiksiz y
 - **Boş Durum:** kâğıdın ortasında tek satır + tek çerçeveli buton; çizim yok.
 - **Hareket:** sönük. Panel ve pencere 160-200 ms; satır hover'ı anında. Giriş animasyonu, sayaç, süzülen öğe yok. Tek istisna giriş ekranındaki küçük şema.
 - **Giriş ekranı:** bölünmüş. Solda dar sütun: küçük işaret, başlık, iki alan, tek dolgulu buton, altında çerçeveli ikincil seçenekler ve tek satır yasal not. Sağda yumuşak degrade sahne, ürünün küçük hareketli şeması ve tek cümle. Telefonda sahne gizlenir.
+- **Örnek:** Storybook → Örnek Sayfalar/Kayıt Masası (`sample-record-desk`); parçalar `app-shell` (`density="compact"`), `data-table` (`grid`), `key-value-list` (`layout="property"`), `command-palette` (`filters`, `numbered`), `sheet`, `dialog`, `signal-hub`.
 - **Yasak:** ikinci dolgulu buton rengi; kart içinde kart; renkli menü ikonları; her satırda rozet; dev başlık ve hero; kalın gölge; gökkuşağı grafik; sayfayı kapatan modalda form (form yan panelde); süs çizimi; giriş animasyonu.
 
 ### `acik-karo` — Açık Kâğıt ve Arayüz Karoları

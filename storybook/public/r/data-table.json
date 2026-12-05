@@ -3,7 +3,7 @@
   "name": "data-table",
   "type": "registry:ui",
   "title": "Veri Tablosu",
-  "description": "Sıralanabilir tablo, karşılaştırma çubuğu",
+  "description": "Sıralanabilir tablo, karşılaştırma çubuğu; `grid` sütun çizgileri, `footer` künye satırı, `rowHeader` satır başlığı sütunu (yoğun kayıt listesi)",
   "dependencies": [
     "lucide-react@^1.51.0"
   ],

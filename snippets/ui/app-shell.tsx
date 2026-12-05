@@ -406,7 +406,7 @@ function ShellNav({
                   aria-controls={`${headingId}-list`}
                   onClick={() => setToggled((value) => ({ ...value, [groupIndex]: !groupOpen }))}
                   className={cn(
-                    "group/fold flex min-h-11 items-center gap-1 rounded-md text-start text-small font-medium whitespace-nowrap text-muted transition-colors hover:text-strong pointer-fine:min-h-6",
+                    "group/fold flex min-h-11 w-fit items-center gap-1 justify-self-start rounded-md text-start text-small font-medium whitespace-nowrap text-muted transition-colors hover:text-strong pointer-fine:min-h-6",
                     compact ? "px-2" : "px-2.5",
                   )}
                 >
@@ -453,7 +453,7 @@ function ShellNav({
                       </Fade>
                       {item.badge !== undefined ? (
                         <Fade open={!collapsed}>
-                          <span className={cn("text-micro tabular-nums", compact ? "font-medium text-muted" : "rounded-full bg-surface-raised px-1.5 font-semibold text-body")}>
+                          <span className={cn("text-micro tabular-nums", compact ? "font-medium text-body" : "rounded-full bg-surface-raised px-1.5 font-semibold text-body")}>
                             {item.badge}
                           </span>
                         </Fade>

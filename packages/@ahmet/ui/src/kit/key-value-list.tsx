@@ -82,7 +82,7 @@ export function KeyValueList({
         <div
           key={i}
           className={cn(
-            layout === "property" ? "grid min-h-7 grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] items-center gap-x-2 py-0.5" : "py-2.5",
+            layout === "property" ? "grid min-h-7 grid-cols-[minmax(0,6.5rem)_minmax(0,1fr)] items-center gap-x-2 py-0.5" : "py-2.5",
             layout === "split" && "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-5",
             layout === "stacked" && "flex flex-col gap-0.5",
           )}
