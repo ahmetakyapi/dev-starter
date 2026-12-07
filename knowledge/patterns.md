@@ -1586,3 +1586,12 @@ Yön `design-directions.md` → `notr-masa`; örnek sayfa Storybook → Örnek/K
 - **Görünüm penceresi**: açık/koyu/sistem, renk, yoğunluk (rahat/sıkı); seçim anında uygulanır.
 - **Bölünmüş giriş**: solda dar ve sade form, sağda yumuşak degrade sahnede ürünün küçük hareketli
   şeması ve tek cümle.
+
+## Oyun Projelerinde İçerik Ekleyen Görev Skill'i (2026-12-07)
+
+Sık eklenen içerik (bölüm, canavar, boss, eşya) projenin `.claude/skills/` altındaki görev
+skill'iyle eklenir: **katalog** (hazır yerleşim ve türler; yeni tür kataloğa girer), ölçülebilir
+**tekrar kuralı** ("aynı etapta aynı yerleşim yok"; görünüş değişse de aynı yerleşim tekrar gibi
+gelir), **bitti tanımı** oynanış testi + canlıda bir tur, adlar modern ve akıcı (`taste.md`).
+Kanıt: Parkizane `yeni-bolum` (Tur 30, 41), Dungeon Mates sahibinin isteği (6 Aralık). Üçüncü
+projede elle kurulursa `machine/skills/` altına şablon olarak çıkar.

@@ -16,13 +16,16 @@ Argüman: **$ARGUMENTS** · Yöntem: `~/dev-starter/evals/README.md`
    Kırılırsa dur: önce örnekler ya da kontroller düzelir.
 2. **Çalıştır:** `cases/` altındaki her örnek için `worker` subagent'ına (yoksa
    genel ajana) `task.md` + `input.md` verilir. Önceki konuşmadan hiçbir şey
-   taşınmaz; skill yalnız kendi dosyalarıyla çalışmalı. En çok 3-4 paralel.
+   taşınmaz; skill yalnız kendi dosyalarıyla çalışmalı. Aynı anda en çok 20 alt
+   ajan koşar: 8 örnek × 3 tekrarı 16 + 8 diye iki dalgada gönder (fazlası
+   "Concurrent subagent limit" hatasıyla düşer).
    Çıktı: `results/<tarih>/<örnek>[-k].md`. Süreyi ve token'ı not et.
 3. **Betik kontrolü:** her çıktı için
    `node ~/dev-starter/scripts/eval-check.mjs <eval> <örnek> <çıktı>`.
-4. **Hakem:** her çıktı için ayrı bir subagent, **çalışanla farklı model**le
-   (`model` parametresi), `grader.md` + `input.md` + çıktı + `great.md` + `notes.md`
-   okur, biçimdeki cevabı döndürür. Hakemin kodla ya da `target`la işi yoktur.
+4. **Hakem:** örnek başına bir subagent, **çalışanla farklı model**le
+   (`model` parametresi), `grader.md` + `input.md` + `great.md` + `notes.md` ve o
+   örneğin tekrarlarını okur, her çıktıyı birbirinden bağımsız puanlar ve
+   biçimdeki cevabı döndürür (8 hakem, 24 değil). Hakemin kodla ya da `target`la işi yoktur.
 5. **Rapor:** `results/<tarih>.md`: örnek × (betik, hakem soruları) tablosu,
    geçme oranı (geçen kontrol / toplam kontrol), örnek başına süre ve maliyet,
    üç tekrarda tutarsız örnekler, **en kötü üç örnek ve neden**, en çok hatayı

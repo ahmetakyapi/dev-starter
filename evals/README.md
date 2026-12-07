@@ -29,7 +29,9 @@ sınar: harika cevap hepsinden geçmeli, ham girdi en az birine takılmalı
    ve tek satır neden yaz. Aynı dört beş hata tekrar eder: sınav onları yakalamalı.
 2. **Gerçek örnek topla**: daha önce yapılmış işten yaklaşık 20 örnek. En az
    üçte biri zor olsun, ajanın geçmişte yanıldıkları dahil. Hepsi kolaysa hepsi
-   geçer ve hiçbir şey öğrenilmez.
+   geçer ve hiçbir şey öğrenilmez. Örnek, ajanın erişebildiği gerçek bir depoyu
+   ya da sayıyı anmasın: ajan gidip doğrular, not düşer ve ölçüm gürültülenir.
+   Ad ve sayıyı kurgu yap, bağlamda "doğrulanacak bir şey yok" de.
 3. **Betik kontrolü** kesin olanı yapar (uzunluk, yasak kalıp, sayı, test geçiyor mu).
 4. **Hakem** gerisini yapar. 1-5 puan değil GEÇTİ/KALDI: "3/5" neyi düzelteceğini
    söylemez. Her soru okumada görülen bir hatadan gelir. "Emin değilsen KALDI."

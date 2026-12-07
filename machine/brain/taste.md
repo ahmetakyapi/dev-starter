@@ -67,3 +67,5 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-12-05 — Örnek sayfada "Taybot" adı — örnek yalnız öneri olarak durur.
 - 2026-12-05 — Siyah ve mavi iki ayrı "Teklif Alın" butonu — tutarsız rol.
 - 2026-12-06 — Kalabalık oyun HUD'u — oyuncuyu boğmasın, yalnız tutarsızı topla.
+- 2026-12-06 — Kor Tegin, Kara Ebe gibi arkaik ünvanlı karakter adları — modern ve akıcı ad (Selvira, Karanmir çizgisi).
+- 2026-12-07 — Her gece çalışan öneri turu — fazla iddialı; haftalık ve son turdan bu yana.

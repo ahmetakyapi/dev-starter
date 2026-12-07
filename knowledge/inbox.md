@@ -16,9 +16,9 @@ Sınıflamak gerekmez; dağıtmak `/retro inbox`un işi.
 
 ## Notlar
 
-- 2026-12-07 · genel · Kişisel hafıza (`machine/brain/`), `/eval` ve haftalık öneri turu kuruldu; ilk turlarda önerileri okuyup ret günlüğünü besle.
+- ✓ işlendi · 2026-12-07 · genel · Kişisel hafıza (`machine/brain/`), `/eval` ve haftalık öneri turu kuruldu; ilk turlarda önerileri okuyup ret günlüğünü besle.
 
 ## Can Sıkıntıları
 
-- 2026-12-07 · genel · Projelerde yayın izni ve canlı ölçüm adımları her oturumda yeniden anlatılıyordu (artık `machine/brain/facts.md` → Kalıcı İzinler).
+- ✓ facts.md · 2026-12-07 · genel · Projelerde yayın izni ve canlı ölçüm adımları her oturumda yeniden anlatılıyordu (artık `machine/brain/facts.md` → Kalıcı İzinler).
 - 2026-12-04 · parkizane · Bölümler birbirine benziyor; etap 1-6'daki düz `streetLevel` ve `mallLot` bölümleri gözden geçirilmedi.
