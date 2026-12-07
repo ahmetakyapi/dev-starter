@@ -133,6 +133,30 @@ Subagent çıktısı dosyaya yazılır, ana oturuma yol + üç satır özet dön
   olarak `machine/skills/<ad>/SKILL.md` (< 500 satır, ayrıntı yan dosyada)
   yazılır; bootstrap onu `~/.claude/skills/`e bağlar.
 
+## Skill Yazımı
+
+Boş sayfadan başlanmaz: iş bir kez kullanıcıyla birlikte yapılır, sonuç doğru
+olana kadar düzeltilir, sonra şu istekle yazdırılır: "Az önce yaptığımızı skill'e
+çevir: ne zaman kullanılır, sırasıyla adımlar, bitti demeden kontroller, bugün
+düzelttiğim her hata; bir sayfayı geçmesin."
+
+- **`description` en çok özeni hak eder.** Model skill'i yalnız bu satıra bakıp
+  seçer; kullanıcının o işi isterken sesli söylediği ifadeler yazılır.
+- **Tek iş.** Hem bölüm ekleyip hem yayın yapan skill ikisini de kötü yapar.
+- **Gerekçe adımın içinde.** "Sayıyı tahmin etme" uyulacak bir kuraldır;
+  "sayıyı tahmin etme, çünkü bu rapor iletiliyor" öngörülmemiş durumda da doğru
+  karar verdirir.
+- **"Bitti" tanımı ve "Kaçınılacak Hatalar"** bölümü olur; her düzeltme tarihli tek
+  satır olarak girer (`- 2026-12-05: aynı etapta iki benzer yerleşim; etap içinde
+  yerleşim tekrarlanmaz`). Beş altı koşudan sonra iş kullanıcının yapacağı gibi yapılır.
+- **Örnek dosya kural paragrafından iyi öğretir**: sevilen üç çıktı, bir şablon ya
+  da kısa bir betik skill klasöründe durur.
+- **Bitti testi:** önceki konuşmayı taşımayan yeni bir oturumda iş istenir. Yalnız
+  skill'le doğru dönüyorsa hazırdır; sohbete bağlam eklemek gerekiyorsa o bağlam
+  dosyaya aittir. Ölçülebilen skill'e `evals/<ad>/` kurulur (`/eval`).
+- Tekrar tekrar kullanılan Görev Tanımları hangi skill'in yazılacağını gösterir;
+  `/retro hafta` elle iki kez yapılan işi skill adayı olarak önerir.
+
 ## Değişiklik Yaparken
 
 - Yeni komut: `.claude/commands/` altında `.md` — yollar `~/dev-starter/...`

@@ -133,8 +133,10 @@ GOREV_TANIMI
   task:  [görev adı] kalite kontrolü
   oku:   [story dosyası + değişen dosya listesi]
   sinir: [kod değiştirme — bulgu + düzeltme talimatı üret]
+  kacin: [bu story'de önceki Gate turunda bulunan ve düzeltilen bulgular]
   cikti: [rapor gövdesi; ana oturum docs/gate/<story>.md'ye yazar]
   kabul: 6+1 adım çalıştı, her pass'te komut + exit kodu raporda
+  sina:  -
 ```
 
 Gate sonuçları:

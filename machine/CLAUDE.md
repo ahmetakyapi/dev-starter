@@ -21,11 +21,18 @@ sor; değilse yol kapsamlı kurala ya da skill'e yaz. Tavan ~200 satır
 
 ---
 
-## Kimlik
+## Kişisel Hafıza — Önce Bunlar
 
-Ahmet Akyapı — Full-Stack & AI Developer (web ürünleri + yapay zeka katmanı: Claude API, agent arayüzleri).
-Kişisel projeler: ahmetakyapi.com, Açılış Zili, Mimio, Keskealsaydım, ElevenForge, simayahi
-Ekosistem referansı: `~/dev-starter/`
+Ahmet kim, nasıl yazılır, neyi beğenir, neye sormadan karar verirsin (her oturumda yüklenir):
+
+@~/dev-starter/machine/brain/me.md
+@~/dev-starter/machine/brain/voice.md
+@~/dev-starter/machine/brain/taste.md
+
+Proje, adres ya da kalıcı izin geçen işte `~/dev-starter/machine/brain/facts.md`; orada
+olmayanı tahmin etme, sor. İki dosya çelişirse söyle. Kullanıcı bir işi reddeder ya da bir
+kural söylerse tek satırı tarihiyle ilgili dosyaya aynı turda yaz (taste → Ret Günlüğü).
+Gün içi not ve can sıkıntısı: `~/dev-starter/knowledge/inbox.md`.
 
 ---
 

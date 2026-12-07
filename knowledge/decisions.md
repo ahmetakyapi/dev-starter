@@ -2128,3 +2128,58 @@ logo, ses ve görsel alınmadı.
   beğen/kaydet/oy türü mikro butonlar (`like-button` deseni karşılıyor), uçak koltuk haritası
   ve kripto takası (tek alan bloğu), sponsor şeridi ve "200 bin geliştirici" türü sayı
   (doğrulanamaz).
+
+## Kişisel Hafıza, Eval ve Gece Önerisi (2026-12-07)
+
+**Karar:** Ekosistemin "neyi nasıl yaparız" bilgisinin yanına "Ahmet kim, neyi
+beğenir, neye sormadan karar verilir" bilgisi ve ajanların işini ölçen sınav eklendi.
+
+- **`machine/brain/`**: `me.md` (kim, nasıl çalışır, karar yetkisi: sormadan / sor),
+  `voice.md` (sevilen ve reddedilen gerçek örnekler), `taste.md` (sevilen 5, nefret
+  edilen 5, her zaman, asla, çıta, ret günlüğü), `facts.md` (projeler, kalıcı yayın
+  izinleri). İlk üçü `machine/CLAUDE.md`den `@` ile her oturumda içe aktarılır; facts
+  istek üzerine okunur. Her biri en çok 80 satır (health-check).
+  **Neden:** Tercihler dağınıktı: Title Case ve çeviri kokusu global CLAUDE.md'de,
+  buton rolleri mistakes #132-133'te, marka kimliğini koruma ve tek commit gibi
+  istekler yalnız Claude Code hafızasında (o depoya bağlı oturumlarda görünür,
+  başka projede değil). Kullanıcı aynı şeyi projeden projeye yeniden söylüyordu.
+  **Neden içe aktarma, CLAUDE.md'ye yazmak değil:** global dosyanın 200 satır
+  tavanı korunur ve ret günlüğü büyüdükçe kural dosyasını şişirmez.
+- **Ret günlüğü onay istisnası**: kullanıcının kendi sözüyle verdiği ret tek satır
+  olarak aynı turda yazılır (`rules/self-improvement.md` → Onay İlkesi).
+- **Gece incelemesi** — Değişti: `self-improvement.md` "otomatik gece dersi
+  çıkarma yanlış" diyordu ve hâlâ öyle. `/retro gece` yalnız
+  `knowledge/proposed/<tarih>.md` taslağı yazar, gerçek dosyaya dokunmaz; sabah
+  onaylanan girer. Model öz-değerlendirmesinin yanlılığına karşı koruma aynı kalır.
+- **`knowledge/inbox.md`**: gün içi not ve can sıkıntısı listesi; `/retro inbox` dağıtır.
+- **`evals/` + `/eval` + `scripts/eval-check.mjs`**: cevabı bilinen örnekler, betik
+  kontrolü, farklı modelden GEÇTİ/KALDI hakemi, saklı örnekler. İlk eval
+  `content-editor` (8 + 3 örnek). `iyilestir` kipi yalnız `eval.json → target`
+  dosyasını, puan arttıysa commit ederek değiştirir; örnekler ve hakem kilitli.
+  **Neden:** ajan ve skill değişiklikleri hisle değerlendiriliyordu; bir değişikliğin
+  işi iyileştirip iyileştirmediği bilinmiyordu. health-check yalnız yapıyı ve
+  hook davranışını ölçüyor, çıktının kalitesini değil.
+  **Neden betik + hakem:** betik ucuz ve kesin olanı (yasak kalıp, sayı korunumu)
+  yakalar ve öz-sınamayla kendisi de sınanır (harika cevap geçer, kirli girdi takılır);
+  hakem gerisini. 1-5 puan seçilmedi: neyi düzelteceğini söylemiyor.
+- **Görev Tanımı** `kacin` (denenip olmayan, bilinen hata) ve `sina` (teslim
+  öncesi doğrulama) alanlarını aldı; **devir notu** ROUTEMAP → Notlar'a
+  (`rules/routemap-discipline.md`); **skill yazımı** kuralları
+  `.claude/rules/orchestration.md`ye.
+- **Alınmayanlar:** `people/` (tek kişilik çalışma), sabah e-posta özeti (ekosistemin
+  işi değil; kullanıcı isterse zamanlanmış görev), paralel ajan için ayrı yönetici
+  (dalga planı ve `gate` zaten karşılıyor), farklı firmadan hakem zorunluluğu
+  (erişim yoksa farklı model + kör karşılaştırma).
+- **Gizlilik:** depo herkese açık; `brain/`a yalnız zaten açık iş bilgisi yazılır.
+- **Terim açıklaması** (2026-12-07, ilk eval'in bulgusu, kullanıcı onayı): yerleşmemiş terimin
+  kısa açıklaması yalnız blog ve rehberde, ilk geçişte ve kesinse eklenir; düzeltme notu,
+  değişiklik kaydı ve arayüz metninde eklenmez. Rol dosyası, sınavın görev metni ve hakem
+  aynı anda güncellendi; hakem değiştiği için puan tabanı yeniden alındı.
+- **Gece → haftalık** (Değişti, 2026-12-07, kullanıcının isteği: "günlük iyileştirme çok
+  iddialı"): `/retro gece` yerine `/retro hafta`. Kapsam sabit 7 gün değil, son turun
+  tarihinden bugüne (kullanıcı: "bir hafta boyunca o repoda işlem yapmayabiliriz, son
+  yapıldığı tarihten itibaren tarasın"). Zamanlanmış görev kurulmadı: oturumlar kullanıcının
+  bilgisayarında, bulut görevi onları göremez. Yerine `session-brief` hook'u oturum başında
+  hatırlatır: onay bekleyen öneri varsa ya da son turdan 7+ gün geçip o günden beri commit
+  ya da gelen kutusu notu varsa. İş yoksa susar; tur kendiliğinden başlamaz.
+

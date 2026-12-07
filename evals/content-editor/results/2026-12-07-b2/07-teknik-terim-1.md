@@ -1,0 +1,1 @@
+Hydration, React'in sunucudan gelen HTML'i tarayıcıda devralıp olay dinleyicilerini bağlamasıdır. Sunucu ile tarayıcı farklı HTML üretirse hydration hatası çıkar. Bende sebep tarihti: sunucu tarihi UTC'ye, tarayıcı ise yerel saat dilimine göre biçimlendiriyordu. Biçimlendirmeye `timeZone: 'Europe/Istanbul'` seçeneğini ekleyince düzeldi.

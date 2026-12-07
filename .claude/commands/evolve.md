@@ -24,6 +24,13 @@ projeye bağlanmaz). Yollar depo köküne göredir.
      "Durum" sütununda tarih düş, satırı silme
    - `patterns.md` ↔ `mistakes.md` çelişkisi: yeni kayıtların düzelttiği şeyi
      hala öğreten desen var mı
+   - **Haftalık hafıza temizliği** `machine/brain/`: bütün dosyaları oku; bayat,
+     iki dosyanın çeliştiği ya da iki kez yazılmış her satırı listele. Her biri için
+     kullanıcıya sor, sormadan değiştirme. Uzayan dosya (> 80 satır) ikiye bölünür.
+     `taste.md` ret günlüğünden kullanıcının yazmadığı kuralları çıkar: "kuralların
+     şöyle görünüyor, kanıtı şu satırlar" (yazılmamış kural bulunursa öneri).
+   - `evals/`: her eval son 30 günde koşuldu mu (`results/`); skill ya da hedef
+     dosya o zamandan beri değiştiyse `/eval <ad>` öner
 3. **Dış tarama** (`researcher` subagent'ı): Claude Code ekosistemi ve benzer
    starter/orkestrasyon projelerinde (spec-kit, BMAD, agent-os, claude-flow
    vb.) son dönemde öne çıkan desenler; her bulgu kaynaklı ve "dev-starter'a

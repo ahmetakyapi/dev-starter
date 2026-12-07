@@ -1198,15 +1198,45 @@ else
   no "alt klasörde özet susmamalı" "exit 0 + 'Aktif iş yok'" "exit $CODE, çıktı: $(printf '%s' "$OUT" | head -3)"
 fi
 
-# (p) ROUTEMAP yoksa → sessiz no-op (exit 0, çıktı yok)
+# (p) ROUTEMAP yoksa → sessiz no-op (exit 0, çıktı yok; haftalık uyarı kapalı)
 mkdir -p "$SANDBOX/brief-bos" && cd "$SANDBOX/brief-bos" || exit 1
-OUT=$(printf '{"hook_event_name":"SessionStart","source":"startup"}' | bash "$HOOKS/session-brief.sh" 2>&1)
+OUT=$(printf '{"hook_event_name":"SessionStart","source":"startup"}' | DEV_STARTER_REMINDERS=0 bash "$HOOKS/session-brief.sh" 2>&1)
 CODE=$?
 if [ $CODE -eq 0 ] && [ -z "$OUT" ]; then
   ok "ROUTEMAP yok → sessiz geçer (exit 0, çıktı yok)"
 else
   no "ROUTEMAP'siz dizinde susmalı" "exit 0, çıktı boş" "exit $CODE, çıktı: $(printf '%s' "$OUT" | head -3)"
 fi
+
+# (p2-p5) Haftalık iyileştirme uyarısı: öneri bekliyorsa ya da son turdan 7+ gün
+# geçip o günden beri iş yapıldıysa tek satır basar; aksi halde susar.
+DS="$SANDBOX/ds-fake"; mkdir -p "$DS/knowledge/proposed"
+git -C "$DS" init -q && git -C "$DS" -c user.name=t -c user.email=t@t commit -q --allow-empty -m "chore: ilk" 2>/dev/null
+brief_ds() { (cd "$SANDBOX/brief-bos" && printf '{"hook_event_name":"SessionStart","source":"startup"}' | DEV_STARTER_DIR="$DS" bash "$HOOKS/session-brief.sh" 2>&1); }
+TODAY=$(date +%Y-%m-%d)
+OLD=$(date -d "-10 days" +%Y-%m-%d 2>/dev/null || date -v-10d +%Y-%m-%d)
+
+printf '# Öneriler\n' > "$DS/knowledge/proposed/$TODAY.md"
+OUT=$(brief_ds)
+if printf '%s' "$OUT" | grep -q 'onay bekliyor'; then ok "işlenmemiş öneri → 'onay bekliyor' uyarısı"; else no "bekleyen öneri uyarılmalı" "'onay bekliyor'" "$(printf '%s' "$OUT" | head -2)"; fi
+
+printf '> İşlendi: %s\n' "$TODAY" >> "$DS/knowledge/proposed/$TODAY.md"
+OUT=$(brief_ds)
+if [ -z "$OUT" ]; then ok "son tur bugün ve işlendi → sessiz"; else no "taze turda susmalı" "çıktı boş" "$(printf '%s' "$OUT" | head -2)"; fi
+
+rm "$DS/knowledge/proposed/$TODAY.md"; printf '> İşlendi: x\n' > "$DS/knowledge/proposed/$OLD.md"
+# ilk commit bugün atıldı; "son turdan önce" kalsın diye depo eski tarihle yeniden kurulur
+rm -rf "$DS/.git"; git -C "$DS" init -q
+GIT_COMMITTER_DATE="$OLD 09:00" git -C "$DS" -c user.name=t -c user.email=t@t commit -q --allow-empty --date="$OLD 09:00" -m "chore: eski" 2>/dev/null
+OUT=$(brief_ds)
+if [ -z "$OUT" ]; then ok "10 gün geçti ama o günden beri iş yok → sessiz"; else no "işsiz haftada susmalı" "çıktı boş" "$(printf '%s' "$OUT" | head -2)"; fi
+
+git -C "$DS" -c user.name=t -c user.email=t@t commit -q --allow-empty -m "feat: yeni iş" 2>/dev/null
+OUT=$(brief_ds)
+if printf '%s' "$OUT" | grep -q 'haftalık iyileştirme turu zamanı' && printf '%s' "$OUT" | grep -q "$OLD"; then ok "10 gün + o günden beri commit → '/retro hafta' önerisi (son tur tarihiyle)"; else no "biriken işte uyarmalı" "'turu zamanı' + $OLD" "$(printf '%s' "$OUT" | head -2)"; fi
+
+OUT=$( (cd "$SANDBOX/brief-bos" && DEV_STARTER_DIR="$DS" DEV_STARTER_REMINDERS=0 bash "$HOOKS/session-brief.sh" </dev/null) 2>&1 )
+if [ -z "$OUT" ]; then ok "DEV_STARTER_REMINDERS=0 → uyarı kapalı"; else no "kapatma değişkeni çalışmalı" "çıktı boş" "$(printf '%s' "$OUT" | head -2)"; fi
 
 # ─────────────────────────────────────────────────────────────
 # Şablon ayarları: ~/dev-starter yoksa SessionStart SUSMAZ
@@ -1233,7 +1263,7 @@ else
   no "ekosistem yokken SessionStart susmamalı" "exit 0 + stdout'ta KAPALI" "exit $CODE, çıktı: $(printf '%s' "$OUT" | head -2)"
 fi
 
-OUT=$(printf '{"hook_event_name":"SessionStart","source":"startup"}' | HOME="$SANDBOX/ev-kurulu" bash -c "$SS_CMD" 2>&1)
+OUT=$(printf '{"hook_event_name":"SessionStart","source":"startup"}' | HOME="$SANDBOX/ev-kurulu" DEV_STARTER_REMINDERS=0 bash -c "$SS_CMD" 2>&1)
 CODE=$?
 if [ -n "$SS_CMD" ] && [ $CODE -eq 0 ] && [ -z "$OUT" ]; then
   ok "~/dev-starter var → session-brief koşar (ROUTEMAP'siz dizinde sessiz)"

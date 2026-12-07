@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Kişisel hafıza, ajan sınavı, haftalık öneri turu — 2026-12-07
+
+- `machine/brain/`: `me.md` (kim, nasıl karar verir, sormadan yapılacaklar ve her zaman sorulacaklar), `voice.md` (sevilen ve reddedilen örnekler), `taste.md` (sevilen 5, nefret edilen 5, her zaman, asla, çıta, ret günlüğü), `facts.md` (projeler, kalıcı yayın izinleri). İlk üçü global `CLAUDE.md`den her oturumda içe aktarılır; `design-reviewer` ve `content-editor` işe bunlarla başlar.
+- `/eval <ad> [iyilestir]` (22. komut) + `evals/` + `scripts/eval-check.mjs`: cevabı bilinen örnekler, betik kontrolü (yasak kalıp, sayı korunumu, uzunluk; öz-sınamalı), farklı modelden GEÇTİ/KALDI hakemi, saklı örnekler, tek dosyayı puan artarsa commit'leyen iyileştirme döngüsü. İlk eval: `content-editor` (8 + 3 örnek, üçte biri zor: uydurma tuzağı, iyi metne dokunmama, teknik terim).
+- `/retro hafta` (kapsam son turdan bugüne; yalnız `knowledge/proposed/` taslağı, onay bekler; `session-brief` hook'u öneri bekliyorsa ya da son turdan 7+ gün geçip iş biriktiyse oturum başında hatırlatır) ve `/retro inbox`; `knowledge/inbox.md` (gün içi not + can sıkıntısı listesi); `/evolve` haftalık hafıza temizliği ve eval tazeliği.
+- Görev Tanımı'na `kacin` ve `sina` alanları; ROUTEMAP → devir notu; orkestrasyon kuralına "Skill Yazımı".
+- health-check: brain dosyaları 80 satır tavanı, içe aktarma satırları, her eval'in öz-sınaması ve hedef dosyası.
+
 ### Canlı Karo turu: on yedi bileşen, ajanın okuduğu katalog — 2026-12-05
 
 - Kütüphane (+17, hepsi kitte): `sortable-list`, `stateful-button`, `slide-confirm`, `magnetic`, `tilt-card`, `wheel-picker`, `multi-select`, `swipe-row`, `feedback-widget`, `burst`, `candlestick-chart`, `treemap-chart`, `uptime-bar`, `citations`, `context-meter`, `file-diff`, `voice-note`. Storybook → `yeni-t` hikayeleri (play + a11y), "Her Şey Bir Arada" kuyuları.

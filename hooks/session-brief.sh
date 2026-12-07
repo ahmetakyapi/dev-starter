@@ -7,12 +7,84 @@
 # kısmı ROUTEMAP'i hiç açmadan işe daldı. Bu hook ritüeli fiziksel yapar:
 # proje durumu, aktif story ve sıradaki iş önerisi oturum açılırken bağlamda.
 #
-# ROUTEMAP'i olmayan dizinlerde (ör. dev-starter'ın kendisi) sessizce çıkar.
+# ROUTEMAP'i olmayan dizinlerde (ör. dev-starter'ın kendisi) ROUTEMAP kısmı
+# sessizce atlanır.
+#
+# HAFTALIK TUR UYARISI (2026-12-07): ekosistemin kendini iyileştirme önerileri
+# (`/retro hafta` → knowledge/proposed/) onay bekliyorsa ya da son turun
+# üzerinden 7 gün geçtiyse, hangi projede olursa olsun tek satırlık uyarı basar.
+# Her şey yolundaysa susar. Kapatmak: DEV_STARTER_REMINDERS=0.
+# Testler için kök: DEV_STARTER_DIR (varsayılan: bu hook'un deposu).
 
 set -euo pipefail
 
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # shellcheck source=lib/routemap.sh
-source "$(dirname "${BASH_SOURCE[0]}")/lib/routemap.sh"
+source "$HOOK_DIR/lib/routemap.sh"
+
+WEEKLY_DAYS=7
+
+date_to_epoch() {
+  date -d "$1" +%s 2>/dev/null || date -j -f %Y-%m-%d "$1" +%s 2>/dev/null || echo ""
+}
+
+dev_starter_reminder() {
+  [ "${DEV_STARTER_REMINDERS:-1}" = "0" ] && return 0
+  local ds="${DEV_STARTER_DIR:-$(dirname "$HOOK_DIR")}"
+  local dir="$ds/knowledge/proposed"
+  [ -d "$dir" ] || return 0
+
+  local pending=0 last="" f name
+  for f in "$dir"/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].md; do
+    [ -f "$f" ] || continue
+    name=$(basename "$f" .md)
+    [[ "$name" > "$last" ]] && last="$name"
+    grep -q '^> İşlendi' "$f" || pending=$((pending + 1))
+  done
+
+  local inbox=0
+  if [ -f "$ds/knowledge/inbox.md" ]; then
+    inbox=$(grep -cE '^- [0-9]{4}-[0-9]{2}-[0-9]{2} ' "$ds/knowledge/inbox.md" || true)
+  fi
+  local extra=""
+  [ "${inbox:-0}" -gt 0 ] && extra=" (gelen kutusunda $inbox işlenmemiş not)"
+
+  if [ "$pending" -gt 0 ]; then
+    echo "🔔 dev-starter: $pending haftalık iyileştirme önerisi onay bekliyor (~/dev-starter/knowledge/proposed/)$extra."
+    echo "   Kullanıcıya ilk cevabında TEK satırla söyle; isterse önerileri tek tek göster, onaylananı '/retro onay' ile işle. Kendiliğinden uygulama."
+    return 0
+  fi
+
+  local days=""
+  if [ -n "$last" ]; then
+    local then_s now_s
+    then_s=$(date_to_epoch "$last"); now_s=$(date +%s)
+    [ -n "$then_s" ] && days=$(( (now_s - then_s) / 86400 ))
+  fi
+  if [ -n "$last" ] && { [ -z "$days" ] || [ "$days" -lt "$WEEKLY_DAYS" ]; }; then
+    return 0
+  fi
+
+  # Takvim tek başına yetmez: son turdan beri iş yapılmadıysa önerecek bir şey
+  # de yoktur. İş = dev-starter'da ya da bu projede commit, ya da gelen kutusu notu.
+  local since="${last:-30 days ago}" commits=0 n proj
+  n=$(git -C "$ds" log --since="$since" --oneline 2>/dev/null | wc -l | tr -d ' ') || n=0
+  commits=$((commits + ${n:-0}))
+  proj=$(git rev-parse --show-toplevel 2>/dev/null || true)
+  if [ -n "$proj" ] && [ "$(cd "$proj" && pwd -P)" != "$(cd "$ds" && pwd -P)" ]; then
+    n=$(git -C "$proj" log --since="$since" --oneline 2>/dev/null | wc -l | tr -d ' ') || n=0
+    commits=$((commits + ${n:-0}))
+  fi
+  [ "$commits" -eq 0 ] && [ "${inbox:-0}" -eq 0 ] && return 0
+
+  local when="henüz hiç yapılmadı; son 30 günde $commits commit"
+  [ -n "$last" ] && when="son tur $days gün önce ($last), o günden beri $commits commit"
+  echo "🔔 dev-starter: haftalık iyileştirme turu zamanı — $when$extra."
+  echo "   Kullanıcıya ilk cevabında TEK satırla '/retro hafta' öner (son turdan bu yana biriken düzeltmelerden öneri çıkarır, gerçek dosyaya dokunmaz). Kendiliğinden başlatma."
+}
+
+dev_starter_reminder || true
 
 # resume/compact'ta oturumun dizini bir alt klasör olabilir (hook Claude'un
 # o anki dizininde koşar) — ROUTEMAP proje kökünde aranır (lib →

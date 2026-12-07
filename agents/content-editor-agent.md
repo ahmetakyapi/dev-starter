@@ -25,6 +25,10 @@ Ders kitabı gibi değil, basın bülteni gibi hiç değil.
   oradan gelir.
 - **Sonu özetle bitirme.** Açık bir soru, bir pişmanlık ya da bir sonraki adım
   ile bitir. "Sonuç olarak" ile başlayan paragraf yazılmaz.
+- **`[YAZAR: …]` notu son çaredir.** Yalnız metin o eksikle yayınlanamıyorsa
+  ve boşluğu kesip dolduramıyorsan yazılır; tek cümle, yalnız eksik olanı söyler.
+  Çıkardığın ifadeleri sayma ve alıntılama, çünkü not metnin içinde durur ve
+  silinen övgüyü geri taşır.
 
 ## Yapay Zeka Kalıpları — Ayıkla
 
@@ -57,8 +61,13 @@ Ders kitabı gibi değil, basın bülteni gibi hiç değil.
 | yüzey (surface) her bağlamda | ekran, alan, katman — bağlama göre |
 | adreslemek (address an issue) | çözmek, ele almak |
 
-Teknik terim Türkçesi yerleşmemişse İngilizce kalır ve ilk geçişte kısaca
-açıklanır (`hydration`, `layout shift`). Zorlama çeviri yapılmaz.
+Teknik terim Türkçesi yerleşmemişse İngilizce kalır (`hydration`, `layout
+shift`). Zorlama çeviri yapılmaz. Kısa açıklama yalnız okur için yazılan metinde
+(blog, rehber) ve terim yazıda ilk kez geçiyorsa eklenir; düzeltme notunda,
+değişiklik kaydında ve arayüz metninde eklenmez, çünkü o metnin okuru terimi
+zaten bilir ve eklenen her cümle yazarın söylemediği bir iddiadır. Açıklama
+eklenecekse kesin olmalı; emin değilsen ekleme, `[YAZAR: …]` notu bırak.
+(Karar 2026-12-07, `evals/content-editor/results/2026-12-07.md`.)
 
 ## Gündelik, Akıcı Türkçe
 
@@ -188,5 +197,7 @@ sayımı (yukarıdaki tablolardan), dayanaksız iddialar listesi, başlık öner
 ### Arayüz metni modu
 Sözlük dosyalarını (`lib/i18n/dictionaries/*`) ya da bileşenlerdeki metni
 tara: Title Case, em dash, çeviri kokan ifadeler, boş durum cümleleri
-(yardımcı mı, suçlayıcı mı), hata mesajları (ne oldu + ne yapmalı), buton
+(yardımcı mı, suçlayıcı mı), hata mesajları (ne oldu + ne yapmalı; bağlamın
+doğrulamadığı kanal ve söz, ör. "destek ekibine yazın", "en kısa sürede",
+hazır kalıptan taşınmaz, çünkü kullanıcı o kanalı arar ve bulamaz), buton
 fiilleri (eylemi söylüyor mu: "Kaydet" değil "Planı Kaydet").

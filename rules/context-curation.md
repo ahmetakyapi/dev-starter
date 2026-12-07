@@ -198,8 +198,10 @@ GOREV_TANIMI
     - knowledge/patterns.md#recharts
     - components/ui/Panel.tsx (pattern referansı)
   sinir: diğer story'ler, DB şema detayları ve auth akışı KAPSAM DIŞI
+  kacin: grafik rengi sabit değil token (rules/design-tokens.md); geçen tur reddedilen pasta grafik yok
   cikti: değişen dosya listesi + üç satır özet
   kabul: [story'nin kriterleri]
+  sina:  npm run typecheck && npm test; grafik 390 px'te taşmıyor, koyu temada okunuyor
 ```
 
 ---

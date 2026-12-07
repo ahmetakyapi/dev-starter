@@ -1,0 +1,30 @@
+{
+  "name": "content-editor",
+  "worker": "content-editor",
+  "target": "agents/content-editor-agent.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "noEmoji": true,
+    "preserveNumbers": true,
+    "maxLengthRatio": 1.6,
+    "forbidden": [
+      { "id": "gunumuzde", "re": "günümüzde" },
+      { "id": "dunyasinda", "re": "dijital dünya|\\S+ dünyasında" },
+      { "id": "yolculuk", "re": "yolculu[kğ]" },
+      { "id": "rol-oynar", "re": "(önemli|kilit) bir rol" },
+      { "id": "onem-kalibi", "re": "kritik öneme|büyük önem taşı|vazgeçilmez" },
+      { "id": "derinlemesine", "re": "derinlemesine|kapsamlı bir şekilde" },
+      { "id": "sunuculuk", "re": "bu yazıda|ele alacağız|keşfedelim|göz atalım|gelin bakalım" },
+      { "id": "kapanis", "re": "sonuç olarak|özetle|kısacası|unutmayın" },
+      { "id": "resmi-agir", "re": "zira|nitekim|binaenaleyh|söz konusu|gerçekleştir" },
+      { "id": "mektedir", "re": "\\p{L}+m[ae]kt[ae](dır|dir|ydı|ydi)" },
+      { "id": "ceviri-kokusu", "re": "ateşlen|kutudan çıktığı|çıplak|adresle|karşı test" },
+      { "id": "abarti", "re": "muazzam|kusursuz|devrim niteliğinde|eşsiz|bir adım öteye|oyunun kurallarını" },
+      { "id": "kurumsal", "re": "en iyi uygulamalar|değer kat|esnek ve ölçeklenebilir|hızlı, güvenli ve" },
+      { "id": "hazir-hata", "re": "bir şeyler ters gitti|çekinmey" }
+    ]
+  }
+}

@@ -3,6 +3,8 @@
 **Kural**: Ekosistem her işten ders çıkarır; ama agent, bilgi ve kural
 dosyalarını **onaysız değiştiremez**. Modelin öz-değerlendirmesi yanlıdır —
 otomatik "gece dersi çıkarma" cazip ve yanlış. Agent taslak üretir, insan seçer.
+Haftalık inceleme (`/retro hafta`) bu yüzden yalnız `knowledge/proposed/<tarih>.md`
+yazar; gerçek dosyaya kullanıcının onayladığı öneri girer (Değişti, 2026-12-07).
 
 ---
 
@@ -16,12 +18,18 @@ otomatik "gece dersi çıkarma" cazip ve yanlış. Agent taslak üretir, insan s
 | Release bilgi toplama | Yayın sonrası | `phases/release-maintenance.md` → Knowledge Capture |
 | Ekosistem gelişimi | Periyodik / istek üzerine | `/evolve` (sağlık + tazelik + dış tarama) |
 | Araştırma | Bilinmeyen alan açılınca | `/research` → `docs/research/` |
+| Ret günlüğü | Kullanıcı bir işi geri çevirince | `machine/brain/taste.md` / `voice.md` → tek satır, aynı turda |
+| Gelen kutusu | Gün içi not, can sıkıntısı | `knowledge/inbox.md` → `/retro inbox` dağıtır |
+| Haftalık inceleme | Oturum başı uyarısı (son turdan 7+ gün ve o günden beri iş varsa) | `/retro hafta` → `knowledge/proposed/` (kapsam: son turdan bugüne; onay bekler) |
+| Eval | Skill/subagent değişince, yeni model çıkınca | `/eval <ad>`; gerçek işte yanılınca örnek `evals/<ad>/cases/`e |
 
 ## Onay İlkesi
 
 - Agent `knowledge/`, `rules/`, `guides/`, `CLAUDE.md` ve `machine/CLAUDE.md`
   için **taslak önerir**; kullanıcı onaylamadan yazmaz. Tek istisna:
-  kullanıcının o anda açıkça istediği güncelleme.
+  kullanıcının o anda açıkça istediği güncelleme. Kullanıcının kendi sözüyle
+  verdiği ret ya da kural (`machine/brain/` ret günlüğüne tek satır) bu
+  istisnaya girer: söz onun, kayıt yalnız onu yazar.
 - Her taslak kanıt taşır: hangi olay/commit/çıktı bu dersi doğurdu.
 - Koşu başına en fazla 1-2 damıtılmış ders — her pürüz ders değildir;
   dosyaları şişirmek öğrenme değil gürültüdür.
@@ -55,7 +63,8 @@ Bilgi dosyası büyümesi context bütçesini yer. `scripts/health-check.sh` uya
 |-------|---------------|
 | `knowledge/mistakes.md` | 2200 |
 | `knowledge/patterns.md` | 1600 |
-| `CLAUDE.md` (kök) | 520 |
+| `CLAUDE.md` (kök), `machine/CLAUDE.md` | 200 |
+| `machine/brain/*.md` (her oturumda okunur) | 80 |
 
 Tavana yaklaşınca çözüm silmek değil **katmanlamak**: eski stack kayıtları
 `knowledge/archive/`e taşınır, yerinde indeksten tek satır kalır.

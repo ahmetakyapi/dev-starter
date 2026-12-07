@@ -29,6 +29,7 @@ dev-starter/
 ├── machine/
 │   ├── CLAUDE.md              → Global kurallar (tek kaynak, her projede yüklenir — ~200 satır tavanı)
 │   ├── rules/                 → Yol kapsamlı global kurallar → ~/.claude/rules/dev-starter/ (paths: frontmatter)
+│   ├── brain/                 → Kişisel hafıza: me · voice · taste (CLAUDE.md her oturumda içe aktarır) · facts (istek üzerine)
 │   ├── README.md              → Yeni makine kurulumu, taşınmayanlar, skill listesi
 │   ├── bootstrap.sh           → Komut/agent/kural/skill symlink'leri + Read(~/dev-starter/**) izni + taste-skill
 │   └── skills/                → Depoda taşınan skill'ler
@@ -49,7 +50,11 @@ dev-starter/
 │   ├── tech-radar.md          → İhtiyaç → varsayılan seçim (strategist okur)
 │   ├── design-references.md   → Bölüm → ücretsiz referans galerisi (navbar, CTA, footer, 404, bento) — /reference okur
 │   ├── references.md          → Referans arşivi: incelenen siteler, skill/kod kaynakları, elenenler (bağlantı + ne alındı)
-│   └── live-projects-audit.md → Canlı projelerin standart uyum denetimi
+│   ├── live-projects-audit.md → Canlı projelerin standart uyum denetimi
+│   ├── inbox.md               → Gün içi notlar + can sıkıntısı listesi (/retro inbox dağıtır)
+│   └── proposed/              → Haftalık incelemenin onay bekleyen önerileri (/retro hafta yazar; oturum başı uyarısı hatırlatır)
+│
+├── evals/                     → Ajan sınavları: eval.json · task · grader · cases/ · holdout/ (/eval, scripts/eval-check.mjs)
 │
 ├── agents/                    → 12 rol tanımı + AGENT_PROTOCOL.md
 │   ├── AGENT_PROTOCOL.md      → Haberleşme, orkestrasyon (Görev Tanımı), context curation, hook'lar
@@ -100,7 +105,7 @@ dev-starter/
 ├── .claude/
 │   ├── settings.json          → Hook entegrasyonu (commit hook'ları `if` filtreli) + .env Read yasağı
 │   ├── rules/                 → Yol kapsamlı proje kuralları (hooks, verification, packages, orchestration)
-│   ├── commands/              → 21 komut — bootstrap ile ~/.claude/commands'a symlink
+│   ├── commands/              → 22 komut — bootstrap ile ~/.claude/commands'a symlink
 │   ├── agents/                → 9 subagent wrapper'ı — ~/.claude/agents'a symlink
 │   └── skills/clone-website/  → Ölçümlü site klonlama + scripts/ (capture, styles, download-assets, visual-diff)
 │

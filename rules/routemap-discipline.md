@@ -66,6 +66,26 @@ Yeni session başladığında:
 6. Onay al, devam et
 ```
 
+### Devir Notu — Oturumu Erken Kapat
+
+Uzayan oturumda eski talimatlar, çıkmaz sokaklar ve araç çıktıları birikir,
+cevaplar kötüleşir. Ajan kendini tekrarlamaya ya da söyleneni unutmaya
+başlayınca ya da bir iş bitince yeni oturum açılır; yeni oturum ancak devir
+notuyla kaldığı yerden devam edebilir. Not ROUTEMAP → **Notlar** bölümüne
+(tek kaynak) şu biçimde, bir sayfayı geçmeden yazılır; bir sonraki devirde
+eskisinin üstüne yazılır:
+
+```markdown
+### Devir — YYYY-MM-DD
+- Karar verilenler ve neden:
+- Biten / kalan:
+- Önemli dosyalar:
+- Denenip olmayanlar (bir dahaki Görev Tanımı'nın `kacin` alanı):
+```
+
+Bir iş için bir oturum. Araştırma gerekince subagent okur, ana oturuma yalnız
+özet döner (`rules/context-curation.md`).
+
 ---
 
 ## Compaction Resilience

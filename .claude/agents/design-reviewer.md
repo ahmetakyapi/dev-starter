@@ -13,6 +13,7 @@ paralel `Read` çağrılarıyla aç (izin: bootstrap `Read(~/dev-starter/**)` ek
 - **`~/dev-starter/agents/design-reviewer-agent.md`** — rol tanımı, tarayıcı seçimi, matris ve rapor biçimi; tam olarak uygula
 - `~/dev-starter/guides/02-design-tokens.md`, `03-theming.md`, `04-motion.md`, `05-components.md`
 - projenin kendi tema belgesi (`THEME.md`, `docs/DESIGN.md` ya da `~/dev-starter/knowledge/themes/<proje>.md`)
+- `~/dev-starter/machine/brain/taste.md` — Ahmet'in çıtası ve ret günlüğü; reddedilmiş bir şeyi yeniden görürsen bulguya o satırı alıntıla
 
 Değiştirilemez kurallar:
 1. **Görmeden yargı yok.** Her bulgu bir ekran görüntüsüne ya da ölçüme

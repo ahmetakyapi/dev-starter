@@ -34,6 +34,9 @@ Sırayla:
    `permissions.allow`e `Read(~/dev-starter/**)` eklenir (depo başka yerdeyse
    gerçek yolu da); başka hiçbir izne dokunulmaz, dosya önce yedeklenir.
    Neden: subagent wrapper'ları rol dosyasını proje dışından okur.
+   **Kişisel hafıza** — `machine/CLAUDE.md`, `machine/brain/{me,voice,taste}.md`yi
+   `@~/dev-starter/...` satırlarıyla içe aktarır; ayrı bağlantı gerekmez, yalnız
+   `~/dev-starter` yolu doğru olmalı (adım 2). Ne oldukları: `machine/brain/README.md`.
 4. **Komutlar** — `.claude/commands/*.md` her biri `~/.claude/commands/`a
    symlink. `/kickoff`, `/new-project`, `/theme`, `/check`, `/deploy`... her
    projede bu sürümler çalışır. Yalnız bu depoda anlamlı olanlar

@@ -59,9 +59,16 @@ GOREV_TANIMI
   task:  [tek cümle görev tanımı]
   oku:   [story dosyası + yalnız gereken bağlam adresleri — context-curation tablosuna göre]
   sinir: [dokunulmayacak dosyalar/alanlar; kapsam story kadardır]
+  kacin: [denenip olmayan, reddedilen ya da bu işte bilinen hata — mistakes #N, taste.md satırı]
   cikti: [beklenen adres — kod için değişen dosya listesi, rapor için dosya yolu]
   kabul: [story'nin kabul kriterleri ya da işin bitti tanımı]
+  sina:  [teslimden önce koşulacak doğrulama — komut, ölçüm, ekran (1440/390, açık/koyu)]
 ```
+
+`kacin` en çok işi gören alandır: ajanın geçen hafta reddedilen fikri yeniden
+önermesini önler. Boşsa `-` yazılır, alan silinmez. Kural ve gerekçe yazılırken
+nedeni de yazılır ("sayıyı tahmin etme, çünkü bu e-posta iletiliyor"): neden
+bilen ajan, öngörülmemiş durumda da doğru karar verir.
 
 ### Referansla Aktarım
 
@@ -308,7 +315,7 @@ Kuralların kağıt üstünde kalmaması için bash hook'ları:
 | `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (`docs/gate/<id>.md` → `Kapsam:` izi, `hooks/lib/gate-hash.sh`) commit bloklar; kolonu başlıktan bulur, docs-only muaf |
 | `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Secret (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), .env, debug kodu, `@ts-ignore`, kilit, agentic cast, TDD/commit-format/test-zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE⇒Gate PASSED değişmezi |
-| `hooks/session-brief.sh` | SessionStart | ROUTEMAP özetini ve sıradaki iş önerisini bağlama basar |
+| `hooks/session-brief.sh` | SessionStart | ROUTEMAP özetini ve sıradaki iş önerisini bağlama basar; dev-starter'da onay bekleyen öneri ya da biriken iş varsa haftalık tur hatırlatması |
 
 Kayıt yeri: `.claude/settings.json` (paylaşılan, versiyonlanır). impeccable
 3.0.0'da kaldırıldı. Commit hook'ları handler düzeyinde `if` ile süzülür, engelleme
@@ -407,6 +414,7 @@ dev-starter deposunda yüklüdür (`machine/bootstrap.sh` → `REPO_ONLY_COMMAND
 | `/story [id]` | Tek story'yi uçtan uca işle (dalga planıyla) | BA |
 | `/gate [story]` | Gate denetimi + sonucu ROUTEMAP'e işle | GATE, BA |
 | `/grill [plan\|story]` | Planı sorguya çek: karar ağacı + önerili sorular | BA |
+| `/eval <ad> [iyilestir]` | Skill/subagent'ı cevabı bilinen örneklerle sına; iyileştirme döngüsü | Ana oturum + worker + hakem |
 | `/fix [tarif]` | Bugfix protokolü (TDD) | QA, FE, BE |
 | `/research [konu]` | Benzer çözümleri araştır (researcher) | RS |
 | `/status` | Kaldığın yer + sıradaki iş önerisi | BA |

@@ -25,6 +25,8 @@ gerekçe: `knowledge/decisions.md` → "Bağlam Dosyaları".
 | Subagent tablosu, wrapper sözleşmesi, context curation, komut ↔ skill | `.claude/rules/orchestration.md` (`.claude/`, `agents/`, `machine/`) |
 | Katalog ve örnek uygulamaların dili (Sakin Akış): ritim, kart, durum, hareket | `knowledge/design-directions.md` → `sakin-akis`, `guides/05` § 8, `guides/04` § 16 |
 | Kararlar ve geçmişi ("Değişti (tarih)") | `knowledge/decisions.md` |
+| Ahmet'in kim olduğu, sesi, zevki, karar yetkisi (her oturumda yüklenir) | `machine/brain/` (`me`, `voice`, `taste`; `facts` istek üzerine) |
+| Bir skill'in iyileşip iyileşmediği | `evals/README.md`, `/eval` |
 
 ---
 
@@ -32,14 +34,15 @@ gerekçe: `knowledge/decisions.md` → "Bağlam Dosyaları".
 
 ```text
 guides/      12 rehber, sırayla okunur (00 kimlik → 08 yayına çıkış → 11 VPS/e-posta/push)
-machine/     global CLAUDE.md + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game)
+machine/     global CLAUDE.md + brain/ (me, voice, taste, facts) + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game)
 packages/    @ahmet/theme (Tailwind v4 theme.css + tokens.ts) · @ahmet/ui (snippets/ui'dan üretilen kit)
-knowledge/   themes/ · decisions · mistakes (indeksli) · patterns · tech-radar · design-references · references · live-projects-audit · design-directions + direction-log (proje başına yön seçimi) · gradient-palettes (20 degrade, ajanlar için)
+evals/       ajan sınavları (/eval): örnekler, saklı örnekler, GEÇTİ/KALDI hakemi, iyileştirme günlüğü
+knowledge/   inbox · proposed/ · themes/ · decisions · mistakes (indeksli) · patterns · tech-radar · design-references · references · live-projects-audit · design-directions + direction-log (proje başına yön seçimi) · gradient-palettes (20 degrade, ajanlar için)
 agents/      12 rol tanımı + AGENT_PROTOCOL.md (haberleşme, orkestrasyon, Görev Tanımı)
 rules/       10 kural dosyası (aşağıdaki tablo) · phases/ planning, development, e2e-polish, release-maintenance
 hooks/       gate-guard · quality-scan · routemap-sync · session-brief · git-pre-commit (+ lib/)
 scripts/     health-check · test-hooks · slop-scan · audit-project · verify-* · build-* · add-ui · add-figure-kit
-.claude/     settings.json (hook'lar) · rules/ · commands/ (21) · agents/ (9 wrapper) · skills/clone-website
+.claude/     settings.json (hook'lar) · rules/ · commands/ (22) · agents/ (9 wrapper) · skills/clone-website
 templates/   nextjs-fullstack · landing · agentic-chat · docs/ (KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS)
 storybook/   görsel katalog (Storybook 10, kendi kilidi) · snippets/ hazır parçalar + ui/ kütüphanesi + fonts/ + live-preview/
 ```
@@ -96,6 +99,7 @@ bash scripts/audit-project.sh ~/Desktop/Projects/<proje>   # canlı proje deneti
 | `/story [id]` | Story'yi uçtan uca işle: dağıt → Gate → commit → ROUTEMAP |
 | `/gate [story]` | 6+1 adımlı denetim; sonuç ROUTEMAP Gate kolonuna — commit kontrolü |
 | `/grill [plan\|story]` | Kodlamadan önce planı sorguya çek: karar ağacı, önerili sorular, bilgiyi kendisi arar |
+| `/eval <ad> [iyilestir]` | Skill/subagent'ı cevabı bilinen örneklerle sına: betik + farklı model hakem, puan; `iyilestir` tek dosyayı puan artarsa commit'leyen döngü (`evals/`) |
 | `/fix [tarif]` | Bugfix protokolü: triage → failing test → fix → kayıt |
 | `/research [konu]` | Benzer çözümlerin araştırması (researcher) → docs/research/ |
 | `/status` | Kaldığın yer + sıradaki en değerli 3 iş |
@@ -145,6 +149,8 @@ Tüm agent'lar `rules/` altındaki kurallara uyar:
 
 ## Bu Dosyaları Güncelleme
 
+- **Ahmet bir işi reddedince ya da kalıcı bir tercih söyleyince**: `machine/brain/` (taste/voice ret satırı, `me`, `facts`) — tek satır, tarihli, aynı turda
+- **Bir skill ya da subagent değişince**: varsa `/eval <ad>`; gerçek işte yanıldığı örnek `evals/<ad>/cases/`e
 - **Yeni hata keşfedilince**: `knowledge/mistakes.md` + o hatayı bir daha yaşatmayacak adım ilgili `guides/` dosyasına
 - **Sayı değişince** (rehber, bileşen, agent, komut ya da mistakes kaydı eklenince/silinince): `npm run readme:assets` —
   README istatistik görselleri bu sayıları basar; unutulursa CI `verify:readme`de kırılır (health-check de yakalar)

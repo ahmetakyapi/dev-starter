@@ -1,0 +1,16 @@
+# content-editor — İyileştirme Günlüğü
+
+Biçim: `YYYY-MM-DD · deneme N · değişiklik (tek cümle) · önce → sonra · tutuldu | geri alındı`
+
+- 2026-12-07 · kurulum · 8 örnek + 3 saklı, betik kontrolü öz-sınamadan geçti · — · ilk puan `/eval content-editor` ile alınacak
+- 2026-12-07 · taban · ilk koşu · — → %93 (betik 8/8, hakem 44/48) · en zayıf 07 (terim açıklaması: rol kuralı ile görev çatışıyor), 04 (olgu düştü)
+- 2026-12-07 · taban b1 · terim kararı sonrası yeni taban (hakem değişti) · — → %91 (betik 8/8, hakem 43/48) · 01 sona boş köprü cümlesi, 04 olgu birleştirildi
+- 2026-12-07 · deneme 1 · "Olgular olduğu gibi kalır" kuralı · %91 → %84 · geri alındı (04 düzeldi 4→6; 08 destek kanalı uydurdu, 02 depodan '22 komut' notu: gürültü yüksek)
+- 2026-12-07 · deneme 2 · "Sonu özetle bitirme" kısa metne köprü cümlesi eklenmez · %91 → %91 · geri alındı (01 düzeldi 3→6; 07 bulanık terim tanımı 6→4, 02 depodan not: eşitlik, artış yok)
+- 2026-12-07 · durdu · tek koşuda örnek başına ±3 puan oynuyor; iki deneme de hedefini düzeltti ama toplamı gürültü yuttu. Önce ölçüm: runsPerCase 3, örnek 02'deki gerçek depo sayıları (ajan depoya bakıp not düşüyor)
+- 2026-12-07 · saklı · taban kuralı · — · betik 2/3 (h1 '4 → dört' yanlış alarm), hakem 16/18, %86 (düzeltmeyle %90); h3 sebep bağı düştü (olgu ailesi). Özet: results/2026-12-07-dongu.md
+- 2026-12-07 · ölçüm düzeltmesi (kullanıcı onayı) · runsPerCase 3, örnek 02 kurgu araç ve sayılar, betik 2-10 arası sayıyı yazıyla da kabul ediyor · — · kilitli dosyalar onayla değişti, taban yeniden alındı
+- 2026-12-07 · taban b2 · 3 tekrar · — → %88,1 (betik 21/24, hakem 127/144) · 08 her koşuda olmayan destek kanalını taşıyor (9/18), 05 YAZAR notunda çıkarılan övgüleri alıntılıyor (betik 0/3)
+- 2026-12-07 · deneme 3 · hata mesajında bağlamın doğrulamadığı kanal ve söz taşınmaz · %88,1 → %92,3 (betik 23/24, hakem 132/144) · tutuldu (08: 9 → 14)
+- 2026-12-07 · deneme 4 · YAZAR notu son çare, tek cümle, çıkarılanı alıntılamaz · %92,3 → %97,6 (betik 24/24, hakem 140/144) · tutuldu (gereksiz not 01 ve 02'den kalktı, 05 betik 0/3 → 3/3); stopAt %95 aşıldı, döngü durdu
+- 2026-12-07 · saklı 2 · son kural · %86 → %92,1 (betik 9/9, hakem 49/54) · h1'de hakem eklenen birinci tekil özneyi bilgi ekleme saydı (2 koşu). Özet: results/2026-12-07-dongu-2.md

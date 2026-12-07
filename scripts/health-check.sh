@@ -608,7 +608,7 @@ for f in .claude/agents/*.md; do
 done
 
 # Komutlar: beklenen liste CLAUDE.md tablosu + bootstrap symlink'leriyle ayni evren
-COMMANDS=("kickoff" "roadmap" "new-project" "plan" "story" "gate" "fix" "grill" "research" "status" "retro" "evolve" "theme" "snippet" "check" "review-ui" "reference" "harvest" "deploy" "release" "agentic")
+COMMANDS=("kickoff" "roadmap" "new-project" "plan" "story" "gate" "fix" "grill" "eval" "research" "status" "retro" "evolve" "theme" "snippet" "check" "review-ui" "reference" "harvest" "deploy" "release" "agentic")
 for c in "${COMMANDS[@]}"; do
   if [ -f ".claude/commands/${c}.md" ]; then
     pass "/$c komutu mevcut"
@@ -919,6 +919,37 @@ check_cap CLAUDE.md 200
 check_cap machine/CLAUDE.md 200
 check_cap templates/nextjs-fullstack/CLAUDE.md 200
 check_cap templates/landing/CLAUDE.md 200
+
+# Kisisel hafiza (machine/brain): me/voice/taste her oturumda ice aktarilir.
+# Her oturumda okunan dosya bir sayfayi asarsa icindeki satir gozden kacar;
+# ice aktarma satiri silinirse dosyalar sessizce hic okunmaz.
+for b in me voice taste facts; do
+  if [ -f "machine/brain/$b.md" ]; then check_cap "machine/brain/$b.md" 80; else fail "machine/brain/$b.md EKSIK"; fi
+done
+for b in me voice taste; do
+  if grep -q "^@~/dev-starter/machine/brain/$b.md" machine/CLAUDE.md; then
+    pass "machine/CLAUDE.md brain/$b.md'yi ice aktariyor"
+  else
+    fail "machine/CLAUDE.md brain/$b.md'yi ice aktarmiyor (satir basinda @~/dev-starter/machine/brain/$b.md)"
+  fi
+done
+
+# Evaller: kontrolun kendisi sinanir (harika cevap gecer, kirli girdi takilir),
+# iyilestirme dongusunun duzenleyecegi hedef dosya yerinde olmali.
+for d in evals/*/; do
+  [ -f "${d}eval.json" ] || continue
+  name=$(basename "$d")
+  if OUT=$(node scripts/eval-check.mjs "${d%/}" --self-test 2>&1); then
+    pass "eval $name: $(echo "$OUT" | sed 's/^PASS [^:]*: //')"
+  else
+    fail "eval $name oz-sinamasi kirik: $(echo "$OUT" | tail -n +2 | head -3 | tr '\n' ' ')"
+  fi
+  TARGET=$(node -e "const c=require('./${d}eval.json');process.stdout.write(c.target||'')")
+  if [ -n "$TARGET" ] && [ ! -f "$TARGET" ]; then fail "eval $name: hedef dosya yok → $TARGET"; fi
+  [ -f "${d}grader.md" ] || fail "eval $name: grader.md yok"
+  HOLD=$(find "${d}holdout" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
+  [ "$HOLD" -ge 1 ] || warn "eval $name: saklı ornek yok (holdout/) — ezber olculemez"
+done
 
 # README istatistik gorselleri rehber ve kayit SAYISINI basar: yeni bir
 # rehber ya da mistakes kaydi ekleyip `readme:assets`i unutan commit CI'da
