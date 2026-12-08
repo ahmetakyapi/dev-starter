@@ -114,11 +114,13 @@ Bir şablon kopyasında (scratchpad'e `templates/nextjs-fullstack` kopyala,
 ## 6. Kapı
 
 ```bash
-npm run lint && npm run typecheck && npm test
-npm run verify:kit && npm run verify:registry && npm run verify:readme
-bash scripts/slop-scan.sh snippets/ui storybook/stories && bash scripts/health-check.sh
-(cd storybook && npx tsc --noEmit && npm run check:ids && npm run build)
+npm run ci:local -- --build   # lint, tip, kit, kayıt, kapsam (verify:coverage), slop, health,
+                              # Storybook derlemesi; bileşen değiştiği için hikaye testleri de koşar
 ```
+
+Alt küme SEÇİLMEZ (yalnız yeni hikayelerin klasörü gibi): iki kapsam testi başka
+klasörlerde yaşar, CI'da kırılır (`mistakes.md #120`, `#135`). Görsel ya da kullanıcının
+gönderdiği referanslarla yapılan tur da bu komutun akışıyla yürür; elle kısaltılmaz.
 
 Rapor: neler eklendi (tablo), neler zaten vardı, alınmayanlar ve nedeni,
 doğrulama çıktıları, bilinen sınırlar (ör. tarayıcı desteği). Sürüm artışı

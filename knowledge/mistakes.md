@@ -33,6 +33,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Nimbstia'dan Öğrenilenler (2026-11-03) | 115–119 | tasarım, okunabilirlik, renk-dengesi, font, readme-görseli, i18n, webview |
 | Görsel Katalog Turları (2026-11-17) | 120–127 | storybook, kapsam, play, hero, kontrast, koyu-tema, ızgara, a11y |
 | Açık Karo Projesinden (2026-12-05) | 128–134 | canlı-önizleme, hedefleme, panel, duyarlılık, üst-çubuk, buton, tarama |
+| Sayfa Sonu ve Afiş Turu (2026-12-08) | 135 | storybook, kapsam, ci, ci-local |
 
 ---
 
@@ -2018,5 +2019,28 @@ en kısa telefonda (320×568-640) açılıp sonuna kadar kaydırılarak denenir.
 
 ---
 
-*Son güncelleme: 2026-12-05*
+## Sayfa Sonu ve Afiş Turu (2026-12-08)
+
+### 135. Yeni Bileşenler Pusula'ya Konmadan Main'e Gidildi; CI'da Kapsam Testi Kırıldı
+
+**Hata**: Beş yeni bileşen Her Şey Bir Arada'ya kondu, Pusula örnek uygulamasına konmadı. `ci:local`
+temizdi, main'e gönderildi; CI'ın "Storybook Tests" işinde `Kapsam Tablosu` %98 ile kırıldı.
+
+**Sebep**: Storybook'ta İKİ kapsam testi var (Pusula ve Her Şey Bir Arada, ikisi de %100 bekler).
+İkisi de yalnız tarayıcılı hikaye testlerinde koşar; `ci:local` onları varsayılanda çalıştırmıyordu
+(`--tests` bayrağı vardı, kullanılmadı). Elle yalnız yeni hikayelerin klasörü ve `amiral/` test
+edildi, `showcase/` atlandı: #123'teki "seçilmiş kontroller" hatasının tekrarı.
+
+**Çözüm**: Pusula'nın Tanıtım sayfasına gerçek yerleşim (alt bilgi + asistana sor, Sürüm 3 bandı,
+basın kiti afişleri). `scripts/verify-story-coverage.mjs` (`npm run verify:coverage`) iki kapsam
+kuralını tarayıcısız saniyede denetler ve `ci:local`in her koşusunda çalışır; bileşen ya da
+hikaye değiştiyse `ci:local` hikaye testlerini kendiliğinden açar.
+
+**Kural**: Yeni bileşen iki yere yerleşir: Her Şey Bir Arada kuyusu VE Pusula'da gerçek bir yer.
+Main'e gitmeden önce `npm run ci:local` olduğu gibi koşar, test alt kümesi seçilmez; kırmızı
+adım varken "bu benimle ilgili değil" denmez.
+
+---
+
+*Son güncelleme: 2026-12-08*
 *Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*

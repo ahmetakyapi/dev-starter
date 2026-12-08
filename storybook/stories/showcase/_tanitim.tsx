@@ -1,7 +1,7 @@
 "use client";
 
 import "./pusula.css";
-import { ArrowRight, BookOpen, CalendarDays, Compass, Inbox, ListChecks, Repeat, ShoppingBag, Sparkles, Truck, UserPlus, Users } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Compass, Inbox, ListChecks, Repeat, ShoppingBag, Sparkles, Truck, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { AppWindow, WindowStrip } from "@/components/ui/app-window";
@@ -25,6 +25,11 @@ import { GorunumSection } from "./_tanitim-gorunum";
 import { InboxScene } from "./_tanitim-sahne";
 import { SergiSection } from "./_ek-q";
 import { ManzaraSections } from "./_ek-s";
+import { ReleaseSections } from "./_ek-u";
+import { AskAiRow } from "@/components/ui/ask-ai-row";
+import { DuotoneImage } from "@/components/ui/duotone-image";
+import { SiteFooter } from "@/components/ui/site-footer";
+import { BRIDGE } from "../yeni-u/_scenes";
 
 /**
  * Pusula'nın tanıtım sayfası (oturum açmamış ziyaretçi), Sakin Akış dilinde
@@ -289,21 +294,32 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
           </Reveal>
         </section>
 
+        <ReleaseSections />
         <FaqSection />
         <ClosingSection onSignIn={onSignIn} />
       </main>
 
-      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 pt-6 pb-28 text-small text-muted sm:px-6">
-        <p className="flex items-center gap-2 font-medium text-strong">
-          <span aria-hidden className="grid size-6 place-items-center rounded-md bg-strong text-page">
-            <Compass className="size-3.5" />
+      <SiteFooter
+        brand={
+          <span className="flex items-center gap-2 text-read font-semibold text-strong">
+            <span aria-hidden className="grid size-7 place-items-center rounded-lg bg-strong text-page">
+              <Compass className="size-4" />
+            </span>
+            {PRODUCT.name}
           </span>
-          {PRODUCT.name}
-        </p>
-        <p className="flex items-center gap-1.5">
-          <Users aria-hidden className="size-3.5" /> Örnek ürün: tanıtım bileşenleriyle kurulmuş bir açılış sayfası.
-        </p>
-      </footer>
+        }
+        tagline="Destek, satış, görev ve takvim tek şeritte. Örnek ürün: tanıtım bileşenleriyle kurulmuş bir açılış sayfası."
+        columns={[
+          { title: "Ürün", links: [{ label: "Demo", href: "#tanitim-demo" }, { label: "Özellikler", href: "#tanitim-ozellik" }, { label: "Kişiselleştir", href: "#tanitim-gorunum" }] },
+          { title: "Kaynaklar", links: [{ label: "Rehberler", href: "#tanitim-rehber-baslik" }, { label: "Basın Kiti", href: "#tanitim-basin-baslik" }, { label: "SSS", href: "#tanitim-sss" }] },
+          { title: "Şirket", links: [{ label: "Sürüm 3", href: "#tanitim-surum-baslik" }, { label: "Kapanış", href: "#tanitim-kapanis-baslik" }] },
+        ]}
+        extra={<AskAiRow subject={PRODUCT.name} url={`https://${PRODUCT.domain}`} />}
+        legal={`© 2026 ${PRODUCT.name}`}
+        credit="Denizli'deki örnek ekip için kuruldu"
+        scene={<DuotoneImage src={BRIDGE} alt="" tone="cream" engrave contrast={1.3} imgClassName="object-bottom" />}
+        sceneHeight="sm"
+      />
     </div>
   );
 }

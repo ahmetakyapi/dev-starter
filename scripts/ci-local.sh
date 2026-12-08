@@ -7,6 +7,9 @@
 #   npm run ci:local            # Quality Checks + Ecosystem Health + Storybook tip/adres
 #   npm run ci:local -- --build # + Storybook derlemesi (yavas)
 #   npm run ci:local -- --tests # + hikaye testleri: play + a11y, gercek Chromium (yavas, ~3 dk)
+#   Bilesen ya da hikaye degistiyse (snippets/ui, packages/@ahmet/ui, storybook/) --tests
+#   KENDILIGINDEN acilir: CI'in "Storybook Tests" isi yalniz orada kirilir (mistakes.md #135).
+#   Kapatmak icin --no-tests (yalniz belge degisikliginde anlamli).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -30,6 +33,7 @@ step "verify:exports"     npm run -s verify:exports
 step "verify:readme"      npm run -s verify:readme
 step "verify:registry"    npm run -s verify:registry
 step "verify:kit"         npm run -s verify:kit
+step "verify:coverage"    npm run -s verify:coverage
 step "hook tests"         bash scripts/test-hooks.sh
 step "slop-scan tests"    bash scripts/test-slop-scan.sh
 step "slop-scan (CI dizinleri)" bash scripts/slop-scan.sh --quiet templates snippets packages/@ahmet/ui/src storybook/stories
@@ -42,7 +46,20 @@ if [[ " $* " == *" --build "* ]]; then
   step "storybook build"   bash -c 'cd storybook && npm run -s build >/dev/null'
 fi
 
-if [[ " $* " == *" --tests "* ]]; then
+# main'den bu yana (commit'lenmemis dahil) bilesen ya da hikaye degistiyse testler zorunlu.
+RUN_TESTS=0
+[[ " $* " == *" --tests "* ]] && RUN_TESTS=1
+if [[ " $* " != *" --no-tests "* && $RUN_TESTS -eq 0 ]]; then
+  BASE=$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)
+  # Once degiskene: `grep -q` erken cikinca pipefail git'in SIGPIPE'ini hata sayar, kosul hic tutmaz.
+  CHANGED=$(git diff --name-only "$BASE"; git ls-files --others --exclude-standard)
+  if grep -qE '^(snippets/ui/|packages/@ahmet/ui/|storybook/)' <<<"$CHANGED"; then
+    echo "  · bilesen/hikaye degisti: hikaye testleri de kosuyor (--no-tests ile kapatilir)"
+    RUN_TESTS=1
+  fi
+fi
+
+if [ $RUN_TESTS -eq 1 ]; then
   # Onceden kurulu Chromium varsa (bulut oturumu) yolunu ver; yoksa Playwright kendi tarayicisini kullanir.
   [ -z "${SB_CHROMIUM:-}" ] && [ -x /opt/pw-browsers/chromium ] && export SB_CHROMIUM=/opt/pw-browsers/chromium
   # Kurulu Chromium varsa (bulut kabı, CI dışı makine) onu kullan: Storybook'un Playwright
