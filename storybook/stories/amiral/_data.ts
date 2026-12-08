@@ -521,6 +521,11 @@ export const GROUP_OF: Record<string, GroupId> = {
   "context-meter": "ajan",
   "file-diff": "ajan",
   "voice-note": "ajan",
+  "site-footer": "tanitim",
+  "ask-ai-row": "tanitim",
+  "framed-hero": "tanitim",
+  "type-poster": "tanitim",
+  "duotone-image": "tanitim",
 };
 
 export const GROUPS: readonly { id: GroupId; title: string; note: string; section: string }[] = [

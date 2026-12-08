@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "framed-hero",
+  "type": "registry:ui",
+  "title": "Çerçeveli Kahraman",
+  "description": "Çerçeveli kahraman: ilk ekran sayfa kenarından içeride yuvarlak bir pencere; atmosferik zemin (ufuk, manzara, video), ortada hap menü, ortalı başlık, altta logo/kanıt şeridi",
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+  ],
+  "files": [
+    {
+      "path": "snippets/ui/framed-hero.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Çerçeveli kahraman: ilk ekran sayfa kenarından birkaç piksel içeride,\n * büyük yuvarlak köşeli bir PENCERE gibi durur; içinde atmosferik zemin\n * (ufuk degradesi, manzara, video), ortada menü, ortalanmış başlık, en\n * altta logo ya da kanıt şeridi. Tam taşan kahramandan farkı: sayfa\n * zemini kenarda bir çerçeve olarak görünür, ilk ekran \"sergilenen bir\n * kare\" olur ve aşağıdaki bölümler aynı zeminde sakin devam eder.\n *\n * Yuvalar:\n *   - `background`: zemin; `aria-hidden` ve `inert` sarılır. `bg-horizon-*`\n *     sınıflı bir div, `wallpaper`, `duotone-image` ya da `<video muted>`.\n *   - `nav`: üst orta; marka solda / eylem sağda olan hap menü.\n *   - `children`: başlık, açıklama, eylemler (ortalanır).\n *   - `strip`: alt şerit (logo satırı, \"Güvenenler\" etiketi + logolar,\n *     üç kısa olgu). Kıl çizgiyle ayrılır.\n *\n * `tone`: zemin üstündeki metin rengi. `light` koyu zeminde beyaz\n * (`text-horizon-light`), `dark` açık zeminde koyu (`text-horizon-dark`);\n * zemin temayla dönmediği için metin de dönmez (Tema → Ufuk Degradeleri).\n * Okunurluk için `scrim` üstten ve alttan hafif karartma ekler.\n *\n * NE ZAMAN DEĞİL: uygulama ekranı, yoğun bilgi sayfası, ikinci bölüm (bir\n * sayfada bir çerçeve). Başlık ilk ekranda en az `text-hero`; açıklama\n * `text-lead`; ilk ekranda `text-small` altı metin yok (künye bile `text-base`).\n *\n * Telefonda çerçeve payı 8 px, köşe küçülür, yükseklik içeriğe göre;\n * `min-h-[100svh]` adres çubuğu açıkken taşmaz. Sunucu bileşeni.\n *\n *   <FramedHero background={<div className=\"size-full bg-horizon-midnight\" />} nav={<PillNav />} strip={<LogoStrip />}>\n *     <h1 className=\"text-hero font-semibold\">Ekibin Gelen Kutusu</h1>\n *   </FramedHero>\n */\n\nexport function FramedHero({\n  background,\n  nav,\n  strip,\n  children,\n  tone = \"light\",\n  scrim = true,\n  height = \"screen\",\n  className,\n  contentClassName,\n}: {\n  background: ReactNode;\n  nav?: ReactNode;\n  strip?: ReactNode;\n  children: ReactNode;\n  tone?: \"light\" | \"dark\";\n  scrim?: boolean;\n  /** `screen`: ilk ekranı doldurur; `content`: içerik kadar. */\n  height?: \"screen\" | \"content\";\n  className?: string;\n  contentClassName?: string;\n}) {\n  return (\n    <section className={cn(\"bg-page p-2 sm:p-3\", className)}>\n      <div\n        className={cn(\n          \"relative isolate flex flex-col overflow-hidden rounded-2xl ring-1 ring-line-soft sm:rounded-[1.75rem]\",\n          height === \"screen\" && \"min-h-[calc(100svh-1rem)] sm:min-h-[calc(100svh-1.5rem)]\",\n          tone === \"light\" ? \"text-horizon-light\" : \"text-horizon-dark\",\n          // Şablonun temel katmanı h1-h4'e `--text-strong` verir; zeminde başlık zeminin rengini alsın.\n          \"[&_:is(h1,h2,h3,h4)]:text-inherit\",\n        )}\n      >\n        <div aria-hidden inert className=\"absolute inset-0 -z-10 [&>*]:size-full\">\n          {background}\n        </div>\n        {scrim ? (\n          <div\n            aria-hidden\n            className=\"pointer-events-none absolute inset-0 -z-10\"\n            style={{\n              backgroundImage:\n                tone === \"light\"\n                  ? \"linear-gradient(to bottom, color-mix(in oklab, var(--color-horizon-dark) 35%, transparent), transparent 30%, transparent 65%, color-mix(in oklab, var(--color-horizon-dark) 45%, transparent))\"\n                  : \"linear-gradient(to bottom, color-mix(in oklab, var(--color-horizon-light) 40%, transparent), transparent 30%, transparent 70%, color-mix(in oklab, var(--color-horizon-light) 50%, transparent))\",\n            }}\n          />\n        ) : null}\n\n        {nav ? <div className=\"flex justify-center px-3 pt-3 sm:px-6 sm:pt-5\">{nav}</div> : null}\n\n        <div\n          className={cn(\n            \"mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-24\",\n            contentClassName,\n          )}\n        >\n          {children}\n        </div>\n\n        {strip ? (\n          <div\n            className=\"border-t px-4 py-5 sm:px-8\"\n            style={{ borderColor: `color-mix(in oklab, currentColor 18%, transparent)` }}\n          >\n            {strip}\n          </div>\n        ) : null}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "Tanıtım"
+  ],
+  "meta": {
+    "client": false,
+    "storyId": "framed-hero",
+    "palettes": false
+  }
+}

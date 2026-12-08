@@ -185,6 +185,7 @@ VERİSİ olan dosya (renk seçici, onun vitrini) başında
 | Lorem, "John Doe", "Acme", pazarlama dolgusu ("bir üst seviyeye", "seamless") | Ürün ne yaptığını söylemiyor | Gerçek taslak metin, `guides/05-components.md` § 7 |
 | Nesneyi `scale(0)`'dan büyütmek | Nesne yoktan var olmaz, "patlar" | Nesne `0.82–0.9`dan gelir; yalnızca çizgi ve çubuk `scaleX(0)`dan çizilir |
 | Kaydırmaya kısıtsız dinleyici | Her karede çalışır, mobilde kasar | `useScroll`, `useInView`; elle yazılırsa `{ passive: true }` + rAF |
+| Bej / krem zemin + terrakota vurgu; ya da koyu zemin + neon mor/camgöbeği parıltı | Yapay zekanın "sıcak butik" ve "teknoloji" için ilk ulaştığı iki palet; her ikinci sitede aynı | Palet ürünün işinden seçilir (`/kickoff` → `pick-direction`); sıcak ton gerekiyorsa ember/verdant ailesi, koyu temada parıltı yerine ton farkı |
 
 **Taramanın son sözü yoktur.** Brief kazanır: pinlenmiş estetik, doygun-kalıp
 uyarısını yener. Bir bulgu kasıtlı bir tasarım kararıysa gerekçesini yaz ve
@@ -202,6 +203,25 @@ bırak — ama gerekçe "böyle daha güzel" değil, "şu sorunu şöyle çözü
   ifadedir; iki fikir gerekiyorsa iki tonlu başlık ya da başlık + açıklama.
   `slop-scan.sh`: `<h1>/<h2>` içinde virgül YÜKSEK, `title/headline/heading`
   alanında virgül UYARI.
+
+### İlk Ekran ve Punto Disiplini (Aralık 2026)
+
+- **İlk ekranda küçük metin yok.** Kahraman, menü, eylem ve kanıt satırı
+  en az `text-base` (14 px); `text-small`/`text-micro` ilk ekranda yalnız
+  yasal dipnotta. Künye ve rozet de `text-base`. Ölçümü `framed-hero`
+  hikayesinin testi yapar (13 px altı öğe kalmaz).
+- **İçerik biçimleri kahramansız açılır.** Blog yazısı, rehber, belge, sürüm
+  notu, ürün ayrıntısı: başlık + künye (tarih, süre, yazar) + metin. Kahraman
+  yalnız tanıtım sayfasının girişinde.
+- **Gövdede en çok üç punto.** Bir bölümde başlık + gövde + künye; ayrım
+  ağırlık (`font-medium`/`semibold`) ve renk (`text-strong`/`body`/`muted`)
+  ile kurulur, her vurgu için yeni basamak açılmaz.
+- **Masaüstü denetimi ilk ekranla bitmez.** 1280'de sayfa kaydırılır; ikinci
+  ve üçüncü bölüm de görülür (`design-reviewer` tam sayfa çeker, `/review-ui`
+  § 5). İlk ekran güzel, altı şablon olan sayfa en sık görülen kusur.
+- **Alt bilgi bitmiş görünür.** Marka + tek cümle, gruplanmış sütunlar, telif
+  ve emek satırı (`site-footer`); isteğe kapanış eylemi ya da zemine solan
+  sahne. Dev veda kelimesi değil (yukarıdaki tablo).
 
 ## Hizalama Kuralı — Alt Alta Tekrar Eden Satırlar
 

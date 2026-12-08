@@ -1,8 +1,10 @@
 import {
+  Archivo,
   Bricolage_Grotesque,
   Caveat,
   Geist,
   Geist_Mono,
+  Hanken_Grotesk,
   IBM_Plex_Mono,
   Instrument_Sans,
   Instrument_Serif,
@@ -42,6 +44,9 @@ import {
  *   `--font-sans: var(--font-sans)` kendine başvurur ve sessizce sistem
  *   fontuna düşer (Açılış Zili'nde yaşandı). Köprü `theme-fonts.css`te.
  *
+ * Aralık 2026 eki (aynı yöntem, woff2 cmap): Archivo ğ ş İ ı ₺ hepsi VAR;
+ * Hanken Grotesk ğ ş İ ı var, ₺ YOK.
+ *
  * TÜRKÇE GLİF TESTİ (Ekim 2026, woff2 dosyalarının cmap'i okunarak ve
  * "Ğğ Şş İı Öö Çç Üü: Işık, Gölge, Ağaç" çizilerek): on üç ailenin hepsinde
  * ğ ş İ ı var, noktalar ve kancalar yerinde. Fark ₺ işaretinde (U+20BA):
@@ -77,6 +82,7 @@ const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-san
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans-face", display: "swap" });
 const geist = Geist({ subsets: ["latin", "latin-ext"], variable: "--font-sans-face", display: "swap" });
 const instrumentSans = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans-face", display: "swap" });
+const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-sans-face", display: "swap" });
 const onest = Onest({ subsets: ["latin", "latin-ext"], variable: "--font-sans-face", display: "swap" });
 // Inter: `opsz` ekseni büyük puntoda harfleri sıkılaştırır (başlık), küçükte açar.
 const inter = Inter({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-sans-face", display: "swap" });
@@ -98,6 +104,9 @@ const newsreader = Newsreader({
   variable: "--font-display-face",
   display: "swap",
 });
+// Geniş kesim: `wdth` ekseni 62-125. Başlıkta `font-stretch: 125%` (ya da
+// `[font-stretch:125%]`) ile açılır; `type-poster` `stretch="wide"` bunu yapar.
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-display-face", display: "swap" });
 const bricolage = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-display-face", display: "swap" });
 
 /* --- Mono (--font-mono-face) --------------------------------------------- */
@@ -192,6 +201,17 @@ export const FONT_PRESETS = {
     sans: inter,
     mono: jetbrains,
     note: "Pano, grafik, bileşen vitrini, yapay zeka sohbeti. cobalt, violet, rose, jade. Mono'da ₺ yok: tutarı sans ile yaz.",
+  },
+  /**
+   * Afiş: geniş kesim grotesk başlık (Archivo, `wdth` 125) + sakin,
+   * geometrik gövde (Hanken Grotesk). Başlık yalnız büyük puntoda ve kısa:
+   * tek kelime marka, kapak, yazı posteri (`type-poster`).
+   */
+  poster: {
+    sans: hanken,
+    display: archivo,
+    mono: geistMono,
+    note: "Tanıtım, marka kapağı, etkinlik, ajans. Geniş kesim için başlığa font-stretch: 125%. Gövdede ₺ yok: tutarı başlık ailesiyle ya da TL yaz.",
   },
   /** Dar ve okunaklı; küçük puntoda yoğun tablo. */
   dense: {

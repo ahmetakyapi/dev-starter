@@ -411,6 +411,24 @@ Her bileşen tek bir anı karşılar; süs değil, işi kolaylaştıran davranı
 Canlı örnek: Storybook → Bileşenler (yeni rozetli), Her Şey Bir Arada. Ajanın okuduğu dizin: yayınlanan
 Storybook'ta `/llms.txt` (`npm run registry:ui` üretir).
 
+### Sayfa Sonu ve Afiş Turu (2026-12-08)
+
+Tanıtım sayfasının iki ucu: çerçeveli ilk ekran ve "bitmiş" görünen alt bilgi; ek olarak tek kelimelik afiş ve iki tonlu görsel.
+
+| İhtiyaç | Bileşen | Ne zaman DEĞİL |
+|---|---|---|
+| Sitenin alt bilgisi: marka, 3-4 sütun, telif; isteğe kapanış eylemi, kesik çizgi, zemine solan sahne | `site-footer` | Uygulama ekranı (tek satır telif), ödeme adımı |
+| Ziyaretçinin asistana soracağı soruyu siteyi kaynak göstererek sordurmak | `ask-ai-row` | Ürün içi asistan; soruya kişisel veri girecekse |
+| İlk ekran sayfa kenarından içeride bir pencere: atmosferik zemin, hap menü, kanıt şeridi | `framed-hero` | İkinci bölüm, uygulama ekranı; sayfada ikinci çerçeve |
+| Tek kelime kabı kenardan kenara: marka kapağı, yazı tipi tanıtımı, afiş, 404 | `type-poster` | Uzun başlık (h1 cümlesi); alt bilgide dev kelime (`rules/design-tokens.md` yasağı) |
+| Farklı kaynaklı fotoğrafları iki renge indirip tek set yapmak, gravür dokusu | `duotone-image` | Ürün fotoğrafı (renk bilgi taşır), nokta dokusu (`halftone-image`) |
+
+Kurallar: sahne bir sayfada bir kez (kahraman manzaralıysa alt bilgi düz ya da aynı resmin çift tonu); alt bilgi
+sütun başlığı tek-iki kelime, sütunda en çok altı bağlantı; uyum rozeti yalnız gerçekten sahip olunan belge.
+Geniş kesim kelime için `snippets/fonts` → `poster` preseti (Archivo `wdth` 125 + Hanken Grotesk, `guides/09`).
+Canlı örnek: Storybook → Bileşenler → Tanıtım (Alt Bilgi, Çerçeveli Kahraman, Yazı Posteri, Çift Tonlu Görsel,
+Asistana Sor), Her Şey Bir Arada → Tanıtım.
+
 ## 5. Klavye Haritaları
 
 ### TreeView (`role="tree"`)

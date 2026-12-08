@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Sayfa sonu ve afiş turu, ilk ekran kuralları — 2026-12-08
+
+- Beş yeni bileşen (kit 196 → 201, `@ahmetakyapi/ui` 3.4.0): `site-footer` (marka + sütunlar + telif; isteğe kapanış eylemi, kesik çizgili ızgara, sayfa zeminine solan sahne), `ask-ai-row` (ürün hakkında hazır soruyu siteyi kaynak göstererek asistanda açar), `framed-hero` (sayfa kenarından içeride pencere gibi ilk ekran), `type-poster` (kabı kenardan kenara dolduran tek kelime; Türkçe büyük harfli künye), `duotone-image` (iki token rengine inen görsel, gravür tarama çizgisi; SVG filtresi, JavaScript yok). Hikayeler play testleriyle, Her Şey Bir Arada'da kuyular.
+- `snippets/fonts` → `poster` preseti: Archivo (`wdth` 62-125, geniş kesim başlık, ₺ var) + Hanken Grotesk gövde; Türkçe glif testi woff2 cmap ile. `guides/09` tablosu ve geniş kesim kuralı.
+- `rules/design-tokens.md` → "İlk Ekran ve Punto Disiplini": ilk ekranda `text-base` altı yok, içerik biçimleri kahramansız açılır, bölüm başına en çok üç punto, masaüstü kaydırılarak denetlenir, alt bilgi bitmiş görünür; AI-slop tablosuna iki yorgun palet. `/review-ui` kontrol listesi aynı maddelerle.
+
 ### Kişisel hafıza, ajan sınavı, haftalık öneri turu — 2026-12-07
 
 - `machine/brain/`: `me.md` (kim, nasıl karar verir, sormadan yapılacaklar ve her zaman sorulacaklar), `voice.md` (sevilen ve reddedilen örnekler), `taste.md` (sevilen 5, nefret edilen 5, her zaman, asla, çıta, ret günlüğü), `facts.md` (projeler, kalıcı yayın izinleri). İlk üçü global `CLAUDE.md`den her oturumda içe aktarılır; `design-reviewer` ve `content-editor` işe bunlarla başlar.

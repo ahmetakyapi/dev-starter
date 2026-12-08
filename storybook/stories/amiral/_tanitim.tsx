@@ -19,6 +19,7 @@ import { TanitimYeni } from "./_ekler-yeni";
 import { TanitimQ } from "./_ekler-q";
 import { TanitimR } from "./_ekler-r";
 import { TanitimS } from "./_ekler-s";
+import { TanitimU } from "./_ekler-u";
 import { Cell, CellGrid } from "./_ui";
 
 /* Tanıtım grubu (Ribbon ve offscreen.wtf turları, 2026-11-07): ziyaretçiye
@@ -205,6 +206,7 @@ export function TanitimGroup() {
       <TanitimQ />
       <TanitimR />
       <TanitimS />
+      <TanitimU />
     </CellGrid>
   );
 }

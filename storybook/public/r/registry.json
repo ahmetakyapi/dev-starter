@@ -333,6 +333,29 @@
       ]
     },
     {
+      "name": "ask-ai-row",
+      "type": "registry:ui",
+      "title": "Asistana Sor",
+      "description": "\"X hakkında sor\" + asistan bağlantıları: her biri ürün hakkında hazır soruyu (sitenin adresi kaynak) yeni sekmede açar; alt bilgi marka sütunu, SSS sonu",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "ask-ai-row",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/ask-ai-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "assignee-picker",
       "type": "registry:ui",
       "title": "Kişi Seçici",
@@ -1797,6 +1820,29 @@
       ]
     },
     {
+      "name": "duotone-image",
+      "type": "registry:ui",
+      "title": "Çift Tonlu Görsel",
+      "description": "Çift tonlu görsel: fotoğraf iki token rengine iner (gölge / ışık; `ink`, `cream`, `night`, `mono` ya da kendi çiftin), `engrave` ile gravür tarama çizgisi; SVG filtresi, JavaScript yok",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "duotone-image",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/duotone-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "edge-blur",
       "type": "registry:ui",
       "title": "Kenar Buğusu",
@@ -2168,6 +2214,29 @@
       "files": [
         {
           "path": "snippets/ui/frame-rails.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "framed-hero",
+      "type": "registry:ui",
+      "title": "Çerçeveli Kahraman",
+      "description": "Çerçeveli kahraman: ilk ekran sayfa kenarından içeride yuvarlak bir pencere; atmosferik zemin (ufuk, manzara, video), ortada hap menü, ortalı başlık, altta logo/kanıt şeridi",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "framed-hero",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/framed-hero.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4535,6 +4604,29 @@
       ]
     },
     {
+      "name": "site-footer",
+      "type": "registry:ui",
+      "title": "Alt Bilgi",
+      "description": "Sitenin alt bilgisi: marka + tek cümle + sosyal, 3-4 bağlantı sütunu, telif ve emek satırı; isteğe kapanış cümlesi + iki eylem (`lead`), kesik çizgili ızgara (`ruled`), en altta sayfa zeminine solan tam genişlik sahne (`scene`)",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "site-footer",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/site-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "İskelet Yükleyici",
@@ -5772,6 +5864,29 @@
       "files": [
         {
           "path": "snippets/ui/trust-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "type-poster",
+      "type": "registry:ui",
+      "title": "Yazı Posteri",
+      "description": "Yazı posteri: tek kelime kabı kenardan kenara doldurur (container query), üstte aralıklı künye, altta imza, arkada resim; `stretch=\"wide\"` geniş kesim (`poster` font preseti)",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "type-poster",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/type-poster.tsx",
           "type": "registry:ui"
         }
       ]

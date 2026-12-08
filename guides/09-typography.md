@@ -9,7 +9,7 @@ tuzaklar ölçüldü**.
 
 Kaynak dosyalar:
 
-- `snippets/fonts/fonts.ts`: on preset, `next/font/google` yükleyicileri.
+- `snippets/fonts/fonts.ts`: on iki preset, `next/font/google` yükleyicileri.
 - `snippets/fonts/theme-fonts.css`: `@theme inline` köprüsü ve Schibsted
   bloğu.
 - Punto ölçeği şablonda (`app/globals.css`), gerekçesi
@@ -61,6 +61,16 @@ font listesinden doğrulandı, Ekim 2026). Türkçe glif testi § 3.
 | `friendly` | Plus Jakarta Sans | Plus Jakarta Sans | Geist Mono | Yuvarlak, cana yakın tüketici uygulaması. | Var |
 | `dense` | Onest | Onest | JetBrains Mono | Dar ve okunaklı; küçük puntoda yoğun tablo. | Var |
 | `board` | Inter (optik boyutlu) | Inter | JetBrains Mono | Nötr, sakin ürün dili; hiyerarşi ağırlık ve boyutla. Pano, grafik, sohbet arayüzü. | Var |
+| `poster` | Archivo (geniş kesim, `wdth` 125) | Hanken Grotesk | Geist Mono | Afiş: kenardan kenara geniş grotesk kelime, sakin geometrik gövde. Marka kapağı, etkinlik, yazı posteri (`type-poster`). Geniş kesim yalnız büyük puntoda. | YOK |
+
+**Geniş kesim (Aralık 2026):** ücretli geniş groteskler (posterlerde sık
+görülen "Breit / Extended" kesimler) yerine `poster` presetinin Archivo'su:
+tek değişken dosyada `wdth` 62-125 ekseni var, başlıkta `font-stretch: 125%`
+geniş, gövde ailesi normal. Kural: geniş kesim kısa ve büyük (tek kelime, en
+çok ~12 harf, `text-display` ve üstü); cümlede okumayı yavaşlatır. Harf
+aralığı negatif (`-0.03em`), satır aralığı 0,8-0,9. Kelime kabı kenardan
+kenara doldurmalı (`type-poster` container query ile hesaplar); yarı
+genişlikte dev yazı hem büyük hem çekingen görünür.
 
 **İsteğe bağlı el yazısı rolü (Kasım 2026):** `handFont` (Caveat,
 `--font-hand-face` → Tailwind `font-hand`) preset'lerin parçası değil; yalnız

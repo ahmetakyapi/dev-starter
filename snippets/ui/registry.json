@@ -356,6 +356,34 @@
       "palettes": false
     },
     {
+      "name": "ask-ai-row",
+      "title": "Asistana Sor",
+      "category": "Tanıtım",
+      "description": "\"X hakkında sor\" + asistan bağlantıları: her biri ürün hakkında hazır soruyu (sitenin adresi kaynak) yeni sekmede açar; alt bilgi marka sütunu, SSS sonu",
+      "file": "snippets/ui/ask-ai-row.tsx",
+      "client": false,
+      "storyId": "ask-ai-row",
+      "exports": {
+        "values": [
+          "ASSISTANTS",
+          "askPrompt",
+          "AskAiRow"
+        ],
+        "types": [
+          "AssistantId"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "assignee-picker",
       "title": "Kişi Seçici",
       "category": "Buton ve İkon",
@@ -1921,6 +1949,32 @@
       "palettes": false
     },
     {
+      "name": "duotone-image",
+      "title": "Çift Tonlu Görsel",
+      "category": "Tanıtım",
+      "description": "Çift tonlu görsel: fotoğraf iki token rengine iner (gölge / ışık; `ink`, `cream`, `night`, `mono` ya da kendi çiftin), `engrave` ile gravür tarama çizgisi; SVG filtresi, JavaScript yok",
+      "file": "snippets/ui/duotone-image.tsx",
+      "client": false,
+      "storyId": "duotone-image",
+      "exports": {
+        "values": [
+          "DuotoneImage"
+        ],
+        "types": [
+          "DuotoneTone"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "edge-blur",
       "title": "Kenar Buğusu",
       "category": "Tanıtım",
@@ -2316,6 +2370,30 @@
           "FrameRails",
           "RuledCell",
           "RuledRow"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "framed-hero",
+      "title": "Çerçeveli Kahraman",
+      "category": "Tanıtım",
+      "description": "Çerçeveli kahraman: ilk ekran sayfa kenarından içeride yuvarlak bir pencere; atmosferik zemin (ufuk, manzara, video), ortada hap menü, ortalı başlık, altta logo/kanıt şeridi",
+      "file": "snippets/ui/framed-hero.tsx",
+      "client": false,
+      "storyId": "framed-hero",
+      "exports": {
+        "values": [
+          "FramedHero"
         ],
         "types": []
       },
@@ -4815,6 +4893,34 @@
       "palettes": false
     },
     {
+      "name": "site-footer",
+      "title": "Alt Bilgi",
+      "category": "Tanıtım",
+      "description": "Sitenin alt bilgisi: marka + tek cümle + sosyal, 3-4 bağlantı sütunu, telif ve emek satırı; isteğe kapanış cümlesi + iki eylem (`lead`), kesik çizgili ızgara (`ruled`), en altta sayfa zeminine solan tam genişlik sahne (`scene`)",
+      "file": "snippets/ui/site-footer.tsx",
+      "client": false,
+      "storyId": "site-footer",
+      "exports": {
+        "values": [
+          "SiteFooter"
+        ],
+        "types": [
+          "FooterLink",
+          "FooterColumn",
+          "FooterSocial"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "skeleton",
       "title": "İskelet Yükleyici",
       "category": "Yükleme",
@@ -6147,6 +6253,31 @@
       "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "type-poster",
+      "title": "Yazı Posteri",
+      "category": "Tanıtım",
+      "description": "Yazı posteri: tek kelime kabı kenardan kenara doldurur (container query), üstte aralıklı künye, altta imza, arkada resim; `stretch=\"wide\"` geniş kesim (`poster` font preseti)",
+      "file": "snippets/ui/type-poster.tsx",
+      "client": false,
+      "storyId": "type-poster",
+      "exports": {
+        "values": [
+          "wordUnits",
+          "TypePoster"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false

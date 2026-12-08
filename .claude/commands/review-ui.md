@@ -50,6 +50,8 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
      telefon üst çubuğunda en çok kimlik + menü (+ tek asıl eylem), dil ve tema menüde
    - Asıl eylem her yerde aynı varyant; yıkıcı ya da oturum kapatan eylem kırmızı
    - Yapışkan başlık odağı örtmüyor (`scroll-padding-block`)
+   - 1280'de sayfa KAYDIRILARAK görüldü mü: ikinci ve üçüncü bölüm de ilk ekran
+     kadar tasarlanmış mı (yalnız ilk ekran onaylanmaz)
 
 6. **Erişilebilirlik**
    - Dokunma hedefi ≥ 44 px, görünür `focus-visible` halkası (kırpan kapta `-2px` offset)
@@ -78,6 +80,12 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
      (`app-window`, `dock`); maket `role="img"` + tek cümle ya da `aria-hidden`
    - Sabit konumlu öğeler (menü, maskot, sohbet balonu, çerez bandı) 390'da
      metni ya da birincil eylemi örtmüyor mu; sayfada en çok bir oyunbaz öğe
+   - İlk ekranda `text-small`/`text-micro` yok (künye, rozet, kanıt satırı en az
+     `text-base`); bölüm başına en çok üç punto, ayrım ağırlık ve renkle
+   - Blog, rehber, belge, sürüm notu kahramansız açılıyor mu (başlık + künye + metin)
+   - Palet bej + terrakota ya da koyu + neon mor değil mi (`rules/design-tokens.md`)
+   - Alt bilgi bitmiş mi: marka + tek cümle, gruplanmış sütunlar, telif satırı
+     (`site-footer`); dev veda kelimesi yok
    - Hikaye: ürün denenebiliyorsa deneme yerine sayfada canlı demo var mı
    - Sahne dili (`machine/rules/design-skills.md` → Sahne Dili): başlık iki
      tonlu ve tek işaretli mi; künye en çok iki bölümde mi; paspartu

@@ -25,6 +25,9 @@
   /* El yazısı notu (hand-callout) ve serif vurgu (blur-in hikayesi, Pusula tanıtımı). */
   --font-hand-face: "Caveat";
   --font-serif-face: "Instrument Serif";
+  /* poster preseti (Archivo geniş kesim + Hanken Grotesk): yalnız type-poster hikayeleri kendi kabında kullanır. */
+  --font-poster-face: "Archivo";
+  --font-poster-body-face: "Hanken Grotesk";
 }
 
 /* Belge sayfası: Storybook başlıkları `:where()` ile sıfır özgüllükte,
