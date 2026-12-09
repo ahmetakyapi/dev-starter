@@ -29,6 +29,13 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Degrade yalnızca üç yerde (display başlık, birincil eylem, marka karosu) ve tek aile mi?
    - Degrade metinde `@supports` + solid fallback + descender payı var mı?
    - Palet dışında kalan renk (sızıntı) var mı?
+   - Renk ölçüsü (`guides/00` § 5): birincil renk yalnız eylem, seçim ve odakta mı;
+     süs başlığı/ikonu ona boyanmış mı (`slop-scan` "Başlık birincil renkte")?
+     Kırmızı yalnız hata, yeşil yalnız başarı mı?
+   - Her etkileşimli öğede beş durum (varsayılan, üzerine gelme, basılı,
+     `focus-visible`, devre dışı) ailenin basamaklarıyla mı; uydurma `color-mix` ton yok mu?
+   - Renkli zemindeki gölge o rengin koyusundan mı, düz siyah değil; koyu temada
+     ailenin en parlak tonu bir kademe sakinleşmiş mi?
 
 3. **İki tema**
    - Her iki temada okunuyor mu? Açık tema ters çevrilmiş değil, tasarlanmış mı?
@@ -52,6 +59,8 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Yapışkan başlık odağı örtmüyor (`scroll-padding-block`)
    - 1280'de sayfa KAYDIRILARAK görüldü mü: ikinci ve üçüncü bölüm de ilk ekran
      kadar tasarlanmış mı (yalnız ilk ekran onaylanmaz)
+   - Gri ton testi: `--shots <klasör> --grayscale` ile gri eşi; asıl eylem renksiz
+     de seçiliyor mu, `GRI-TON` bulgusu (dolgu zemininden < 2:1) var mı
 
 6. **Erişilebilirlik**
    - Dokunma hedefi ≥ 44 px, görünür `focus-visible` halkası (kırpan kapta `-2px` offset)

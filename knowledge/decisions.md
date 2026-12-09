@@ -2183,3 +2183,15 @@ beğenir, neye sormadan karar verilir" bilgisi ve ajanların işini ölçen sın
   hatırlatır: onay bekleyen öneri varsa ya da son turdan 7+ gün geçip o günden beri commit
   ya da gelen kutusu notu varsa. İş yoksa susar; tur kendiliğinden başlamaz.
 
+## Renk Ölçüsü (2026-12-09)
+
+- **Alındı:** `guides/00` § 5 (çoğu yüzey nötr, tek tıklanabilir renk, gri ton testi,
+  aile basamağı, beş durum, rengi yerinde yargılama, renkli gölge, koyu temada sakinleşen
+  parlak ton); `scan:responsive` → `GRI-TON` + `--grayscale`; `slop-scan` kural 27.
+  **Neden:** palet seçimi ve kontrast ölçülüyordu, rengin NE KADAR ve NEREDE kullanıldığı
+  ölçülmüyordu. Gri ton eşiği 2:1: nötr ikincil butonlar ve koyu birincil eylemler yanlış
+  alarm vermesin diye yalnız renkli dolgu ölçülür.
+- **Alınmadı:** numaralı 10 basamaklı (50-900) ölçek: palet bloğundaki rol adlı aile
+  (`primary`, `-hover`, `-soft`, `-wash`, `-ink`, `on-primary`) her durumu karşılıyor,
+  numara "hangisi" sorusunu her bileşende yeniden açar. Renkli sistem nötrleri: nötrler
+  saf gri kalır (board kararı); sıcaklık gerekiyorsa palet bloğunun zemin/metin eğilimiyle.

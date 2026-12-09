@@ -136,6 +136,46 @@ projeye dokunulduğunda hangi yöne gidileceğini söyler.
    ölçüm yorumda.
 ❌ `--primary: #10b981` her iki temada aynı: açık zeminde beyaz metinle 2,5:1.
 
+## 5. Renk Ölçüsü (Aralık 2026)
+
+Palet doğru seçilip yine "ucuz" görünen arayüzün sebebi çoğu zaman rengin
+FAZLA kullanılmasıdır. Kimlik değişmezlerinin (§ 1) yanında yedi alışkanlık:
+
+1. **Çoğu yüzey nötr.** Kaba ölçü: ekranın ~%60'ı zemin, ~%30'u yüzey ve
+   metin, ~%10'u marka. Birincil renk ekranın onda birini geçiyorsa fazladır;
+   kart başlığı, bölüm zemini, süs ikonu nötre döner.
+2. **Tek tıklanabilir renk.** `primary` ailesi eylem, seçim ve odak demektir.
+   Süs başlığı ya da süs ikonu ona boyanmaz (`slop-scan` → "Başlık birincil
+   renkte"); süs için `chart-1…6`, `text-muted` ya da `display-ink` degradesi.
+   Kırmızı yalnız hata/yıkıcı eylem, yeşil yalnız başarı: süs için kullanılmaz.
+3. **Gri ton testi.** Ekranı renksiz düşün: asıl eylem ve hiyerarşi yine
+   okunuyor mu? Ölçülür: `npm run scan:responsive -- --url … --shots <klasör>
+   --grayscale` gri tonlu eşini çeker ve renkli dolgusu zemininden 2:1'in
+   altında ayrılan butonu `GRI-TON` diye bildirir (sarı buton beyaz zeminde 1,5:1).
+4. **Yeni ton icat etme, aileden al.** Hover, basılı, açık zemin: `-hover`,
+   `-soft`, `-wash`, `-ink`. Ailede olmayan bir ton gerekiyorsa önce aileye
+   eklenir ve ölçülür (§ 4); bileşende elle `color-mix` ton uydurulmaz. 10
+   basamaklı (50-900) ölçek bilerek yok: rol adlı beş basamak her ihtiyacı
+   karşılıyor, numaralı ölçek "hangisi" sorusunu her bileşende yeniden açıyor.
+5. **Her durum tasarlanır.** Etkileşimli her öğe: varsayılan, üzerine gelme,
+   basılı, `focus-visible`, devre dışı. Üzerine gelme ve basılı ailenin bir
+   basamağı; devre dışı `opacity-50` + `cursor-not-allowed`, rengi değil.
+6. **Rengi yerinde yargıla.** Aynı açıklık değeri farklı tonlarda farklı
+   görünür: sarı ve turuncu olduğundan açık, mavi ve mor koyu okunur. Palet
+   türetirken sayı (OKLCH L) başlangıçtır, karar ekranda, komşu renklerin
+   yanında verilir; tek başına renk örneğine bakılmaz. Sarı/turuncu ailede metin
+   her zaman `-ink` ile.
+7. **Gölge ve koyu tema renk taşır.** Renkli zemin üstündeki gölge o rengin
+   koyusundan karışır (`color-mix(in oklab, var(--primary) 40%, black)`), düz
+   siyah %25 değil; `--shadow-button` böyle. Koyu tema saf siyah değil
+   (`#0c0c0d`), derinlik daha açık yüzeyle; ailenin en parlak tonu koyu temada
+   bir kademe sakinleşir (§ 4 → iki uç). Sistem nötrleri bilerek saf gri
+   (board kararı): sıcak palette sıcaklık zemin ve metnin palet bloğundaki
+   hafif eğilimiyle gelir (`guides/02` § 1a), bileşende değil.
+
+Kural "renk tek işaret değil" zaten erişilebilirlikte (`/review-ui` § 6):
+hata kırmızı çerçeveye ek olarak ikon ve cümle taşır, grafikte veri etiketli.
+
 ---
 
 ## Kontrol Listesi
@@ -144,3 +184,4 @@ projeye dokunulduğunda hangi yöne gidileceğini söyler.
 - [ ] Değişmezlerin onu da uygulanıyor (glass opt-in, degrade üç yerde, tek aile)
 - [ ] Yeni palet her iki temada ölçüldü, oranlar token yorumunda
 - [ ] Degradeler tek renk ailesinden
+- [ ] Renk ölçüsü (§ 5): birincil renk ekranın onda biri, süs başlığı/ikonu nötr, gri ton testi temiz

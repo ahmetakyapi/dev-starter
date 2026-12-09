@@ -128,7 +128,9 @@ npm run scan:responsive -- --url http://localhost:3000 [--paths /,/en] [--widths
 
 `scripts/responsive-scan.mjs`: çalışan siteyi verilen genişliklerde açar, sayfayı baştan sona
 kaydırır ve DOM'u ölçer (yatay kaydırma, ekran dışı öğe, kesik metin, kırılan kısa etiket, küçük
-yazı, küçük dokunma hedefi, ikiden çok dolgulu buton rengi). Playwright ister, ağ istemez.
+yazı, küçük dokunma hedefi, ikiden çok dolgulu buton rengi, `GRI-TON`: renkli dolgusu
+zemininden gri tonda 2:1'in altında ayrılan buton). `--grayscale` (`--shots` ile) her
+görüntünün gri tonlu eşini `-gri.png` olarak kaydeder (`guides/00` § 5). Playwright ister, ağ istemez.
 Görsel değişiklikten sonra yerelde, yayından sonra canlı adreste koşulur. Bulgu gözle
 doğrulanır; öge ekran görüntüsündeki sabit çubuk ve açılmamış bölüm hata değildir
 (`mistakes.md` #131).

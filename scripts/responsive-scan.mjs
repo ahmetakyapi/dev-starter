@@ -3,7 +3,8 @@
 // bastan sona kaydirir (gorunume girince acilan bolumler tetiklensin) ve DOM'u
 // olcer: yatay kaydirma, ekran disina tasan oge, kutusuna sigmayan metin, iki
 // satira kirilan kisa etiket, cok kucuk yazi, kucuk dokunma hedefi, asil eylem
-// rengi tutarsizligi. Ekran goruntusu istege bagli. Kod degistirmez.
+// rengi tutarsizligi, gri tonda kaybolan dolgulu buton (GRI-TON: renk silinince
+// zemininden ayrilmiyor). Ekran goruntusu istege bagli. Kod degistirmez.
 //
 // Kullanim:
 //   node scripts/responsive-scan.mjs --url http://localhost:3000
@@ -13,8 +14,9 @@
 //
 // Bayraklar: --url (zorunlu) · --paths (/) · --widths (320,360,390,430,768,1024,
 // 1280,1440,1920) · --themes (light; "dark" eklenirse prefers-color-scheme ve
-// html[data-mode|data-theme|class] ayarlanir) · --shots <klasor> · --json ·
-// --strict (bulgu varsa cikis kodu 1).
+// html[data-mode|data-theme|class] ayarlanir) · --shots <klasor> · --grayscale
+// (--shots ile: her goruntunun gri tonlu esi de, "-gri.png"; hiyerarsi renksiz
+// okunuyor mu gozle) · --json · --strict (bulgu varsa cikis kodu 1).
 //
 // Yanlis alarm notu: sabit ust cubuk ve henuz acilmamis bolum, OGE ekran
 // goruntusunde "hata" gibi gorunur; bu betik bu yuzden olcumu goruntuden degil
@@ -30,7 +32,7 @@ const flag = (name, fallback) => {
 
 const url = flag("url");
 if (!url || url === true) {
-  console.error("Kullanim: node scripts/responsive-scan.mjs --url <adres> [--paths /,/en] [--widths 390,1440] [--themes light,dark] [--shots klasor] [--json] [--strict]");
+  console.error("Kullanim: node scripts/responsive-scan.mjs --url <adres> [--paths /,/en] [--widths 390,1440] [--themes light,dark] [--shots klasor] [--grayscale] [--json] [--strict]");
   process.exit(2);
 }
 const paths = String(flag("paths", "/")).split(",");
@@ -38,6 +40,7 @@ const widths = String(flag("widths", "320,360,390,430,768,1024,1280,1440,1920"))
 const themes = String(flag("themes", "light")).split(",");
 const shots = flag("shots", "");
 const asJson = flag("json", false) === true;
+const grayscale = flag("grayscale", false) === true;
 const strict = flag("strict", false) === true;
 
 let chromium;
@@ -116,6 +119,43 @@ function measure() {
     list.push(el.textContent.trim().slice(0, 18));
     fills.set(bg, list);
   }
+  /* Gri ton testi: dolgulu butonun zemini (duz renk ya da degradenin duraklarinin
+     ortalamasi) ile arkasindaki ilk opak zemin arasinda parlaklik orani. 2:1 alti,
+     renk silinince buton zemininden ayrilmiyor demek. Esik bilerek WCAG'in metin disi
+     3:1'inden gevsek: koyu temada lacivert CTA siyah zeminde ~2,96 olcuyor ve gri
+     tonda yine seciliyor (beyaz metni ve isigi var); 2 alti gercekten kayboluyor. */
+  const rgbList = (str) => [...String(str).matchAll(/rgba?\(([^)]+)\)/g)].map((m) => m[1].split(/[ ,/]+/).filter(Boolean).map(Number));
+  const lum = ([r, g, b]) => {
+    const c = [r, g, b].map((v) => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const fillStops = (cs) => {
+    const solid = rgbList(cs.backgroundColor).filter((c) => (c[3] ?? 1) > 0.9);
+    return solid.length ? solid : rgbList(cs.backgroundImage).filter((c) => (c[3] ?? 1) > 0.9);
+  };
+  const fillLum = (cs) => {
+    const stops = fillStops(cs);
+    return stops.length ? stops.map(lum).reduce((a, b) => a + b, 0) / stops.length : null;
+  };
+  // Yalniz RENKLI dolgu olculur (kanal farki > 40): gri/ton farkli ikincil buton zaten renge yaslanmiyor.
+  const chromatic = (cs) => fillStops(cs).some(([r, g, b]) => Math.max(r, g, b) - Math.min(r, g, b) > 40);
+  for (const el of document.querySelectorAll("a[href], button")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || r.width > 480) continue;
+    const ecs = getComputedStyle(el);
+    if (!chromatic(ecs)) continue;
+    const own = fillLum(ecs);
+    let back = null;
+    for (let n = el.parentElement; n && back === null; n = n.parentElement) back = fillLum(getComputedStyle(n));
+    if (back === null) back = lum([255, 255, 255]);
+    const ratio = (Math.max(own, back) + 0.05) / (Math.min(own, back) + 0.05);
+    const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 24);
+    if (ratio < 2) push(`g${label}`, "GRI-TON", `"${label}" zeminine ${ratio.toFixed(2)}:1 (renk silinince ayrilmiyor; ton farki ya da cerceve)`);
+  }
+
   if (fills.size > 2) push("fills", "BUTON-RENGI", [...fills].map(([bg, l]) => `${bg}: ${[...new Set(l)].slice(0, 3).join(" / ")}`).join(" | "));
 
   return out;
@@ -152,6 +192,10 @@ for (const path of paths) {
         mkdirSync(shots, { recursive: true });
         const slug = path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "ana";
         await page.screenshot({ path: `${shots}/${slug}-${width}-${theme}.png`, fullPage: true });
+        if (grayscale) {
+          await page.addStyleTag({ content: "html { filter: grayscale(1) !important; }" });
+          await page.screenshot({ path: `${shots}/${slug}-${width}-${theme}-gri.png`, fullPage: true });
+        }
       }
       total += issues.length;
       report.push({ path, theme, width, issues });

@@ -287,6 +287,13 @@ report UYARI "Baslik alaninda virgul (title/headline/heading)" \
   "Baslik tek cumle ve virgulsuz; aciklama gerekiyorsa description/body alanina tasi" \
   "$(scan -nE '(^|[[:space:],{])(title|headline|heading):[[:space:]]*"[^"]*,[^"]*"' "$SCRIPT" | nocomment)"
 
+# 27. Tiklanabilir rengi sus basligina vermek: birincil renk (`text-primary`) eylem
+#     ve secim rengidir; basligi ona boyamak "buna tiklanir" der ve asil eylemi
+#     sulandirir. `-ink` (wash ustu metin) ve degrade baslik (`.display-ink`) sayilmaz.
+report UYARI "Baslik birincil renkte (tiklanabilir renk sus olarak)" \
+  "Baslik text-strong; vurgu agirlik/punto ya da display-ink degradesiyle. Birincil renk yalniz eylem, secim, odak" \
+  "$(scan -nE '<h[1-6][^>]*[[:space:]"'"'"'`]text-primary([[:space:]"'"'"'`]|$)' "$CODE" | nocomment)"
+
 # ─── Sonuc ───────────────────────────────────────────────────────────────────
 echo "  ── SONUC: $HIGH yuksek, $WARNS uyari"
 [ $HIGH -gt 0 ] && exit 1

@@ -41,6 +41,7 @@ export function Kart() {
       <div className="will-change-transform" />
       <p>Erken fiyat: son 3 koltuk</p>
       <h1 className="text-hero">Tek Kimlik, On Palet</h1>
+      <h3 className="text-title text-primary">Bölüm Başlığı</h3>
     </div>
   );
 }
@@ -94,6 +95,7 @@ expect "[UYARI] Kalici will-change"
 expect "[UYARI] Sahte kitlik / aciliyet"
 expect "[YUKSEK] Basliklarda virgul (h1/h2) — 1 adet"
 expect "[UYARI] Baslik alaninda virgul"
+expect "[UYARI] Baslik birincil renkte"
 
 # ─── Temiz ornek: benzer gorunen ama dogru kullanimlar ───────────────────────
 mkdir -p "$SANDBOX/temiz"
@@ -125,6 +127,8 @@ export function Temiz() {
       <video autoPlay muted loop playsInline src="/a.mp4" />
       <button className="transition-[translate] hover:-translate-y-px">Kaydır</button>
       <p>{WORKSPACE.seats.total} koltuklu plan · 6 kişilik ekip</p>
+      <h3 className="text-primary-ink">Bilgi Notu</h3>
+      <h2 className="display-ink text-hero">Degrade Başlık</h2>
     </section>
   );
 }

@@ -102,7 +102,7 @@ Her eksene 1-5 puan ve en fazla 3 kanıtlı bulgu:
 | Hiyerarşi | Göz ilk nereye gidiyor, doğru yere mi? Başlık/gövde/künye ölçüsü ayrışıyor mu? |
 | Tipografi | Punto ölçeği dışı değer, satır uzunluğu (45-80 karakter), text-wrap balance, Title Case |
 | Aralık ve Hiza | Aynı rolde farklı boşluk, kolonların hattı, yan yana ölçülerin aynı çizgide bitmesi |
-| Renk ve Tema | Token dışı renk, açık temanın ters çevrilmiş mi yeniden tasarlanmış mı olduğu, kontrast |
+| Renk ve Tema | Token dışı renk, açık temanın ters çevrilmiş mi yeniden tasarlanmış mı olduğu, kontrast; renk ölçüsü (`guides/00` § 5: birincil renk yalnız eylemde, süs başlığı nötr); gri ton testi (`scan:responsive --grayscale` eşi, `GRI-TON` bulgusu): asıl eylem renksiz de seçiliyor mu |
 | Hareket | Süre ve eğri tutarlılığı, reduced-motion, layout kayması (CLS), gereksiz animasyon |
 | Durumlar | Boş, yükleniyor, hata, uzun metin, tek öğe, çok öğe |
 | Erişilebilirlik | Odak, kontrast, hedef boyutu, `aria` cümleleri, başlık sırası |

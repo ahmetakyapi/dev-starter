@@ -176,6 +176,7 @@ VERİSİ olan dosya (renk seçici, onun vitrini) başında
 | Her başlığın üstünde yuvarlak ikon karesi | Şablon hissi | Seçici kullan |
 | Kartın tek kenarında renkli şerit (`rounded-xl border-l-4 border-primary`) | Yapay zeka çıktısının en tanınır izi | Kenarlık dört yanda ya da hiç; vurguyu ton farkı (`bg-primary-wash`) ya da künye taşır. Yuvarlaksız alıntı çizgisi tipografiktir, serbest |
 | `transition-all` | `width`/`height` da animasyona girer, neyin hareket ettiği belirsizleşir | `transition-[transform,opacity]`, `transition-colors` |
+| Başlığı ya da süs ikonunu birincil renge boyamak (`<h3 class="text-primary">`) | Tıklanabilir renk süse harcanınca asıl eylem seçilmez, ekran "ucuz" görünür | Başlık `text-strong`; vurgu gerekiyorsa `display-ink` ya da `text-primary-ink` (`guides/00` § 5) |
 | `font-black` (900) | Slop başlığının imzası; tek ailede kontrastı ağırlık değil punto kurar | Üst sınır 800 ve sıkı tracking (Açılış Zili böyle kullanır); çoğu başlıkta `font-bold` yeter |
 | Kahraman başlığının üstünde yanıp sönen noktalı rozet | Her yapay zeka açılış sayfasında aynı | En fazla bir kısa künye, noktasız (`hero.eyebrow`) |
 | Ölü bağlantı (`href="#"`) | Hiçbir yere gitmez, klavyede başa zıplar | Gerçek adres, ya da `disabled` buton; menüde etkin sayfa `aria-current="page"` |

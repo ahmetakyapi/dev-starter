@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Renk ölçüsü — 2026-12-09
+
+- `guides/00` § 5 "Renk Ölçüsü": yüzeylerin çoğu nötr (kaba 60/30/10), tek tıklanabilir renk, gri ton testi, yeni ton yerine aile basamağı, beş durum, rengi yerinde yargılama, renkli gölge ve koyu temada sakinleşen parlak ton. Numaralı 10 basamaklı ölçek ve renkli sistem nötrleri bilerek alınmadı (`decisions.md`).
+- `scan:responsive`: `GRI-TON` ölçümü (renkli dolgulu buton zemininden gri tonda < 2:1) ve `--grayscale` (gri tonlu ekran görüntüsü eşi).
+- `slop-scan` kural 27: başlık birincil renkte (tıklanabilir renk süs olarak); testli.
+- `/review-ui` § 2 ve § 5, `design-reviewer` Renk ve Tema ekseni, `verification.md` aynı maddelerle.
+
 ### Sayfa sonu ve afiş turu, ilk ekran kuralları — 2026-12-08
 
 - Beş yeni bileşen (kit 196 → 201, `@ahmetakyapi/ui` 3.4.0): `site-footer` (marka + sütunlar + telif; isteğe kapanış eylemi, kesik çizgili ızgara, sayfa zeminine solan sahne), `ask-ai-row` (ürün hakkında hazır soruyu siteyi kaynak göstererek asistanda açar), `framed-hero` (sayfa kenarından içeride pencere gibi ilk ekran), `type-poster` (kabı kenardan kenara dolduran tek kelime; Türkçe büyük harfli künye), `duotone-image` (iki token rengine inen görsel, gravür tarama çizgisi; SVG filtresi, JavaScript yok). Hikayeler play testleriyle, Her Şey Bir Arada'da kuyular.
