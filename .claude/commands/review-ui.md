@@ -81,6 +81,10 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Sayfa içi filtre bağlantıları `scroll={false}`
 
 9. **Tanıtım sayfası** (yalnızca pazarlama yüzeyi; `guides/10` → Ribbon Turu)
+   - Marka özü (`guides/00` § 6): ilk ekran `KICKOFF.md` → "Marka Cümlesi"ni taşıyor mu;
+     dört hazır kalıptan (zanaatkâr, girişim, monogram, lüks) biriyle üç özellik örtüşüyor mu;
+     `app/icon.svg` 16 px'te seçiliyor mu. Kör test: ilk ekran görüntüsünü işi bilmeyen
+     yeni bir subagent'a ver, beş soruyu sor, cevabı cümleyle karşılaştır
    - Birincil eylemin hemen altında doğrulanabilir güvence var mı (`trust-line`);
      sıfat değil olgu, en çok üç; sahte kıtlık sayacı yok
    - Kahraman başlığı JS'i beklemeden görünüyor mu (`blur-in` CSS, ya da hiç giriş yok)

@@ -231,6 +231,8 @@ eşitlenmeyen bir klasörde tut.
 - [ ] Push sonrası: canlı adreste `/api/health` 200, olmayan adres 404,
       ana akış bir kez elle denendi
 - [ ] Vercel → Logs ilk beş dakikada temiz
+- [ ] İlk yayında: kör test (`00-brand-identity.md` § 6): ilk ekranın görüntüsünü işi bilmeyen
+      yeni bir oturuma ver; cevap `KICKOFF.md` → "Marka Cümlesi"yle örtüşüyor, sekme ikonu 16 px'te seçiliyor
 - [ ] Canlı adres **gizli pencerede** açılıyor: Vercel'e giriş yapmış
       tarayıcı korumalı adresi de açar, ziyaretçi `vercel.com/sso-api`ye
       düşer (`mistakes.md` #113)

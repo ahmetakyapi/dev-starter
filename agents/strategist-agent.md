@@ -67,6 +67,8 @@ arasından seçilir:
 - **Türkiye açısı:** yerel ödeme, KVKK, Türkçe içerik boşluğu, yerel alışkanlık
   (WhatsApp ile paylaşım, taksit, e-Devlet ile kimlik gibi).
 - Her iddianın yanına kaynak bağlantısı. Kaynaksız sayı yok.
+- **Rakip renkleri:** her rakibin ana rengini tabloya yaz; palet seçimi boş
+  alanı tercih eder (`guides/00` § 6).
 
 ### 3. Yön — 2-3 seçenek, sonra öneri
 
@@ -83,6 +85,14 @@ Risk: …
 Sonra: **"Önerim: Yön B, çünkü …"**. Seçenekler gerçekten farklı olmalı
 (farklı kitle ya da farklı çekirdek özellik). Aynı ürünün üç fiyat paketi
 seçenek sayılmaz.
+
+### 3a. Marka Cümlesi — çizimden önce
+
+Seçilen yön için tek cümle: bu işin rakiplerinin söyleyemediği ne? Yalnız
+kullanıcının verdiği ve taramada kaynaklı bulduğun olgularla; uydurma özellik
+yazma, çünkü ilk ekran başlığı ve simge bu cümleden türeyecek. Yanına sesli
+söylenebilen simge fikri ve dört hazır kalıp kontrolü (zanaatkâr, girişim,
+monogram, lüks; `guides/00` § 6). `KICKOFF.md` → "Marka Cümlesi".
 
 ### 3b. Tasarım Yönü — üç aday, kullanıcı seçer
 

@@ -2195,3 +2195,16 @@ beğenir, neye sormadan karar verilir" bilgisi ve ajanların işini ölçen sın
   (`primary`, `-hover`, `-soft`, `-wash`, `-ink`, `on-primary`) her durumu karşılıyor,
   numara "hangisi" sorusunu her bileşende yeniden açar. Renkli sistem nötrleri: nötrler
   saf gri kalır (board kararı); sıcaklık gerekiyorsa palet bloğunun zemin/metin eğilimiyle.
+
+## Marka Özü (2026-12-09)
+
+- **Alındı:** marka cümlesi, söylenebilen simge, rakip renk haritası, dört hazır kalıp,
+  kör test (`guides/00` § 6; kickoff şablonu, strategist, `/review-ui`, yayın listesi).
+  **Neden:** ekosistem palet ve yön seçiyordu ama projeyi ÖTEKİLERDEN ayıran bir öz
+  istemiyordu; ilk ekran başlığı ve `icon.svg` gerekçesiz kalıyordu.
+- **Alınmadı (şimdilik):** logo, marka panosu ve 15 sayfalık kılavuz PDF'i üreten ayrı
+  bir `/brand` skill'i. Skill yazım kuralı (`.claude/rules/orchestration.md` → Skill
+  Yazımı) boş sayfadan skill yazdırmıyor: iş önce bir projede kullanıcıyla yapılır, doğru
+  olunca skill'e çevrilir. Aday olarak duruyor; ilk gerçek marka işinden sonra yazılır.
+  Ayrıca "sloganı ızgaralı sayfa" kılavuzu tek geliştiricinin ürünlerinde yükten çok
+  süs; gereken kısım (cümle, simge, renk, kör test) KICKOFF'a sığıyor.

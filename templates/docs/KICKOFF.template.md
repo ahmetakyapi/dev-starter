@@ -38,6 +38,16 @@ Konumlandırma: … · Kazanç: … · Risk: … · Kalbi: …
 
 **Önerim:** Yön [X], çünkü …
 
+## Marka Cümlesi
+
+[Bu işin rakiplerinin söyleyemediği tek şey: yalnız olgularla, tek cümle.]
+
+- **Simge:** [sesli söylenebilen tek şey, ör. "beş dakikası kesilmiş saat"]
+- **Rakip renkleri:** [rakip → ana renk] · seçilen palet bu alanı [boş buluyor / gerekçe]
+- **Hazır kalıp kontrolü:** zanaatkâr · girişim · monogram · lüks: [hiçbiriyle üç özellik örtüşmüyor / düzeltme]
+
+Ayrıntı: `~/dev-starter/guides/00-brand-identity.md` § 6.
+
 ## Tasarım Yönü
 
 Katalog: `~/dev-starter/knowledge/design-directions.md` · Son beş projenin yönü: [direction-log'dan]

@@ -178,6 +178,42 @@ hata kırmızı çerçeveye ek olarak ikon ve cümle taşır, grafikte veri etik
 
 ---
 
+## 6. Marka Özü: Cümle, Simge, Kör Test (Aralık 2026)
+
+Kimlik (§ 1) bütün projelerde ortak dili kurar; bu bölüm bir projeyi ÖTEKİLERDEN
+ayırır. Marka logo değil, yüz farklı yüzeyin (site, uygulama ikonu, paylaşım
+görseli, e-posta) tek yerden çıktığını gösteren kurallar bütünüdür. Yapay zekaya
+"güzel bir marka yap" denince hep aynı sonuç gelir: hoş bir yazı tipinde ad, beş
+renk, hepsini gösteren tek sayfa. Önlemi beş adım:
+
+1. **Önce cümle.** Çizimden önce tek cümle: bu işin rakiplerinin söyleyemediği
+   ne? Yalnız kullanıcının verdiği olgularla; uydurma özellik yok. İstek:
+   "Bu işin rakiplerinin söyleyemediği şeyi tek cümleyle söyle; yalnız verdiğim
+   olguları kullan." Cümle `KICKOFF.md` → "Marka Cümlesi"ne yazılır; ilk ekran
+   başlığı, simge ve paylaşım görseli ondan türer.
+2. **Simge sesli söylenebilen tek şey anlatır.** "Beş dakikası kesilmiş saat"
+   gibi. Açıklaması "büyümeyi ve bağlantıyı temsil ediyor" ise cümleye dönülür.
+   Simge kodla, ızgara üstünde geometriyle çizilir (`app/icon.svg`); 16 px'te
+   (sekme ikonu) hâlâ seçilir olmalı, yoksa sadeleşir.
+3. **Rakiplerin sahip olmadığı renk.** Rakip taramasında her rakibin ana rengi
+   yazılır (`strategist` § 2); palet (§ 2) seçilirken o alan boşsa tercih edilir,
+   doluysa gerekçe yazılır. Palet tablosu yine başlangıçtır, son söz değil.
+4. **Dört hazır kalıba düşme.** Üretilen markalar çoğunlukla şunlardan birine
+   kayar:
+   - **Zanaatkâr:** krem zemin, kiremit vurgu, serif ad, çizgi ikon
+   - **Girişim:** mordan maviye degrade, küçük harf yuvarlak ad, soyut damla
+   - **Monogram:** daire içinde tek harf
+   - **Lüks:** siyah, altın, ince ve aralıklı büyük harf
+   Üç özelliği bir kalıpla örtüşüyorsa cümleye dönülür. Ters uç da yanlış:
+   "özgün olsun" denince gelen tuhaflık özgünlük değildir; hedef belirgin olmak.
+5. **Kör test.** Yalnız ekran görüntüsü (ilk ekran ya da paylaşım görseli),
+   işi bilmeyen yeni bir oturuma ya da subagent'a verilir: "Bu ne tür bir iş?
+   Kimin için? Ne kadar ödemeyi beklersin? Aklında kalan tek şey ne? Hazır şablon
+   gibi duran bir şey var mı?" Cevaplar marka cümlesiyle örtüşmüyorsa marka henüz
+   sayfada değildir. `/review-ui` § 9 ve yayın öncesi (`guides/08`) koşulur.
+
+---
+
 ## Kontrol Listesi
 
 - [ ] Palet `/kickoff` çıktısında ürün türüne göre seçildi
@@ -185,3 +221,4 @@ hata kırmızı çerçeveye ek olarak ikon ve cümle taşır, grafikte veri etik
 - [ ] Yeni palet her iki temada ölçüldü, oranlar token yorumunda
 - [ ] Degradeler tek renk ailesinden
 - [ ] Renk ölçüsü (§ 5): birincil renk ekranın onda biri, süs başlığı/ikonu nötr, gri ton testi temiz
+- [ ] Marka cümlesi (§ 6) KICKOFF'ta; simge 16 px'te seçiliyor; dört kalıbın hiçbiriyle üç özellik örtüşmüyor; kör test cümleyle örtüşüyor

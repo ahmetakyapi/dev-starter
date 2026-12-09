@@ -7,6 +7,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Marka özü — 2026-12-09
+
+- `guides/00` § 6 "Marka Özü": çizimden önce tek marka cümlesi (yalnız olgularla), sesli söylenebilen simge (16 px'te seçilir), rakiplerin sahip olmadığı renk, dört hazır marka kalıbı (zanaatkâr, girişim, monogram, lüks; üç özellik örtüşürse cümleye dön), işi bilmeyen oturumla kör test.
+- `KICKOFF.template.md` → "Marka Cümlesi"; `strategist` § 3a ve rakip renkleri tablosu; `/review-ui` § 9; `guides/08` yayın listesi; `design-tokens` slop tablosu.
+
 ### Renk ölçüsü — 2026-12-09
 
 - `guides/00` § 5 "Renk Ölçüsü": yüzeylerin çoğu nötr (kaba 60/30/10), tek tıklanabilir renk, gri ton testi, yeni ton yerine aile basamağı, beş durum, rengi yerinde yargılama, renkli gölge ve koyu temada sakinleşen parlak ton. Numaralı 10 basamaklı ölçek ve renkli sistem nötrleri bilerek alınmadı (`decisions.md`).
