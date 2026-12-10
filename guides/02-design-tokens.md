@@ -412,6 +412,18 @@ Yirmi beş duraklı degrade, ruh haline göre: `bg-gradient-<ad>`
 <section className="bg-gradient-sea-glass text-horizon-dark">…</section>
 ```
 
+### Işıltı Degradeleri (2026-12-10)
+
+Beş dört renkli yumuşak ağ: `bg-sheen-ember`, `-mist`, `-lagoon`, `-mint`,
+`-dawn` (`--sheen-<ad>`, JS `sheens`). Köşeden yayılan ışık, ışığın
+kenarında ince kıvrım çizgisi, karşı köşede dip. Afiş, vitrin paneli, kapak
+kartı ve OG görseli boyunda; tam sayfa zemin değil. Başlık sol altta
+(`ink`), künye sol üstte (`inkTop`). Seçim: `knowledge/gradient-palettes.md`.
+
+```tsx
+<article className="bg-sheen-lagoon text-horizon-light">…</article>
+```
+
 ## 8. `dark:` Yerine Token
 
 ```tsx

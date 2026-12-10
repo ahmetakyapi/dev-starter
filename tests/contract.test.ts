@@ -18,7 +18,7 @@ import {
 } from '../packages/@ahmet/ui/src/variants'
 import * as variantModule from '../packages/@ahmet/ui/src/variants'
 import { cn } from '../packages/@ahmet/ui/src/utils'
-import { animation, gradients, colors, motion, roles, palettes, chart, horizons, horizonInk, gradientPalettes, gradientMoods } from '../packages/@ahmet/theme/tokens'
+import { animation, gradients, colors, motion, roles, palettes, chart, horizons, horizonInk, gradientPalettes, gradientMoods, sheens } from '../packages/@ahmet/theme/tokens'
 
 const THEME_CSS = readFileSync(new URL('../packages/@ahmet/theme/theme.css', import.meta.url), 'utf8')
 const INDEX_CSS = readFileSync(new URL('../packages/@ahmet/theme/index.css', import.meta.url), 'utf8')
@@ -511,6 +511,33 @@ describe('degrade paletleri (bg-gradient-*)', () => {
       expect(contrast(ink(g.ink), parseColor(g.stops[2]).rgb)).toBeGreaterThanOrEqual(3)
       expect(contrast(ink(g.inkTop), parseColor(g.stops[0]).rgb)).toBeGreaterThanOrEqual(AA)
       expect(contrast(ink(g.inkBottom), parseColor(g.stops[4]).rgb)).toBeGreaterThanOrEqual(AA)
+    })
+  }
+})
+
+describe('ışıltı degradeleri (bg-sheen-*)', () => {
+  // Dört renkli ağ degradesi; değer üç CSS dosyasında, tokens.ts'te ve bilgi
+  // belgesinde aynı. Başlık sol altta `stops[inkOn]`, künye sol üstte
+  // `stops[inkTopOn]` üstünde durur; tasarım o köşelere o rengi koyar.
+  const FILES = ['../templates/landing/app/globals.css', '../templates/nextjs-fullstack/app/globals.css'].map((p) => readFileSync(new URL(p, import.meta.url), 'utf8'))
+  const KNOWLEDGE = readFileSync(new URL('../knowledge/gradient-palettes.md', import.meta.url), 'utf8')
+  const ink = (k: 'light' | 'dark') => parseColor(horizonInk[k]).rgb
+
+  for (const [key, s] of Object.entries(sheens)) {
+    it(`${key}: tokens.ts = theme.css = iki şablon; knowledge'da`, () => {
+      const line = `${s.variable}: ${s.value};`
+      expect(THEME_CSS).toContain(line)
+      for (const css of FILES) expect(css).toContain(line)
+      expect(THEME_CSS).toMatch(new RegExp(`@utility ${s.css} \\{\\s*background-image: var\\(${s.variable}\\)`))
+      expect(KNOWLEDGE).toContain(s.css)
+      expect(s.stops).toHaveLength(4)
+      const hex = s.stops[s.inkOn].toLowerCase()
+      const [r, g, b] = parseColor(hex).rgb.map(Math.round)
+      expect(s.value.includes(hex) || s.value.includes(`rgb(${r} ${g} ${b} /`), 'başlık durağı degradede').toBe(true)
+    })
+    it(`${key}: başlık ≥ 3, künye ≥ ${AA}`, () => {
+      expect(contrast(ink(s.ink), parseColor(s.stops[s.inkOn]).rgb)).toBeGreaterThanOrEqual(3)
+      expect(contrast(ink(s.inkTop), parseColor(s.stops[s.inkTopOn]).rgb)).toBeGreaterThanOrEqual(AA)
     })
   }
 })

@@ -662,6 +662,40 @@
   background-image: var(--gradient-midnight-bloom);
 }
 
+/* --------------------------------------------------------------------------
+   Işıltı degradeleri (Işıltı turu, 10 Aralık 2026): dört renkli yumuşak
+   ağ degradesi. Bir köşeden yayılan ışık, ışığın kenarında ince bir kıvrım
+   çizgisi, karşı köşede koyu ya da serin dip. Afiş, palet kartı, vitrin
+   şeridi paneli, kahraman kartı ve OG görseli için. Palet ve temadan
+   BAĞIMSIZ. Başlık sol altta durur (rengi tokens.ts → `sheens.<ad>.ink`,
+   ≥ 3:1), küçük künye sol üstte (`inkTop`, ≥ 4.5:1); tests/contract.test.ts.
+   Katalog: Storybook → Tema → Işıltı Degradeleri; knowledge/gradient-palettes.md.
+   -------------------------------------------------------------------------- */
+:root {
+  --sheen-ember: radial-gradient(120% 78% at 0% 0%, rgb(255 210 191 / 0) 84%, rgb(255 210 191 / 0.42) 93%, rgb(255 210 191 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #ffe6d9 0%, rgb(255 138 107 / 0.95) 48%, rgb(255 138 107 / 0.55) 82%, rgb(255 138 107 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(200 90 73 / 0.7) 0%, rgb(200 90 73 / 0) 100%), linear-gradient(165deg, #c85a49 0%, #8e3f50 48%, #5b2e56 80%);
+  --sheen-mist: radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #e6e9f0 0%, rgb(216 197 255 / 0.95) 48%, rgb(216 197 255 / 0.55) 82%, rgb(216 197 255 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(216 248 231 / 0.7) 0%, rgb(216 248 231 / 0) 100%), linear-gradient(200deg, #b9d8ff 0%, #c9cdff 50%, #d8d2f5 100%);
+  --sheen-lagoon: radial-gradient(120% 78% at 0% 0%, rgb(184 251 233 / 0) 84%, rgb(184 251 233 / 0.42) 93%, rgb(184 251 233 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #d7f9ee 0%, rgb(54 217 198 / 0.95) 48%, rgb(54 217 198 / 0.55) 82%, rgb(54 217 198 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(13 127 123 / 0.7) 0%, rgb(13 127 123 / 0) 100%), linear-gradient(160deg, #0d7f7b 0%, #0a5562 45%, #062a4a 80%);
+  --sheen-mint: radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #e8fff1 0%, rgb(184 242 214 / 0.95) 48%, rgb(184 242 214 / 0.55) 82%, rgb(184 242 214 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(232 255 241 / 0.7) 0%, rgb(232 255 241 / 0) 100%), linear-gradient(210deg, #0e8f6e 0%, #3ed3a4 50%, #8fe6c4 100%);
+  --sheen-dawn: radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #ffe3e8 0%, rgb(243 201 236 / 0.95) 48%, rgb(243 201 236 / 0.55) 82%, rgb(243 201 236 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(231 214 255 / 0.7) 0%, rgb(231 214 255 / 0) 100%), linear-gradient(200deg, #8eb7ff 0%, #c6cfff 45%, #e7d6ff 100%);
+}
+
+@utility bg-sheen-ember {
+  background-image: var(--sheen-ember);
+}
+@utility bg-sheen-mist {
+  background-image: var(--sheen-mist);
+}
+@utility bg-sheen-lagoon {
+  background-image: var(--sheen-lagoon);
+}
+@utility bg-sheen-mint {
+  background-image: var(--sheen-mint);
+}
+@utility bg-sheen-dawn {
+  background-image: var(--sheen-dawn);
+}
+
+
 /* Degrade başlık. Yalnızca KISA display metinde (sayfa başlığı, kahraman):
    küçük puntoda degradenin açık ucu kontrastı düşürür, orada `-tight`.
    Desteklemeyen tarayıcıda düz `--text-strong` kalır. */

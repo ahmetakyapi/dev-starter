@@ -65,6 +65,11 @@ Gate Agent bu pattern'leri arar. Eşleşme = ihlal.
 > / `text-horizon-dark` ile. Elle atmosfer degradesi yazma, bu token'ları kullan.
 > Aynı gün: yirmi degrade paleti `bg-gradient-*` (ruh haline göre,
 > `knowledge/gradient-palettes.md`) aynı statüde: zemin, kimlik değil.
+>
+> **2026-12-10 — Işıltı degradeleri:** beş dört renkli yumuşak ağ
+> `bg-sheen-*` (köşeden ışık + kıvrım çizgisi). Aynı statü: zemin, kimlik
+> değil. Başlık sol altta, künye sol üstte; tam sayfa zemin olmaz (kıvrım
+> çizgisi büyüyünce bulanık halkaya döner), kart, afiş ve panel boyunda kalır.
 
 **Degrade yasak değildir.** Marka ifadesinin meşru bir aracıdır — başlıkta da,
 butonda da, metinde de kullanılabilir. Yasaklanan tek şey yoktur; **disiplinsizlik**

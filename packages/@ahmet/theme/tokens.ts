@@ -551,6 +551,83 @@ export const gradientMoods = {
 } as const
 
 /**
+ * Işıltı degradeleri — dört renkli yumuşak ağ degradesi (Işıltı turu, 10
+ * Aralık 2026): köşeden yayılan ışık + ışığın kenarında kıvrım çizgisi +
+ * karşı köşede dip. Palet ve temadan bağımsız. CSS: `--sheen-<ad>` /
+ * `bg-sheen-<ad>`. Başlık sol altta: `ink` (`stops[inkOn]` üstünde ≥ 3:1);
+ * künye sol üstte: `inkTop` (`stops[inkTopOn]` üstünde ≥ 4.5:1). `light` →
+ * `text-horizon-light`, `dark` → `text-horizon-dark`. Renk hapı dökümü
+ * (`swatch-list`) `stops`u gösterir.
+ */
+export const sheens = {
+  ember: {
+    title: 'Kor Akşamı',
+    css: 'bg-sheen-ember',
+    variable: '--sheen-ember',
+    mood: 'Sıcak, Gece',
+    use: 'Lansman kapağı, etkinlik, sıcak kampanya; koyu kahraman',
+    stops: ['#FFE6D9', '#FF8A6B', '#C85A49', '#5B2E56'],
+    value: 'radial-gradient(120% 78% at 0% 0%, rgb(255 210 191 / 0) 84%, rgb(255 210 191 / 0.42) 93%, rgb(255 210 191 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #ffe6d9 0%, rgb(255 138 107 / 0.95) 48%, rgb(255 138 107 / 0.55) 82%, rgb(255 138 107 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(200 90 73 / 0.7) 0%, rgb(200 90 73 / 0) 100%), linear-gradient(165deg, #c85a49 0%, #8e3f50 48%, #5b2e56 80%)',
+    ink: 'light',
+    inkOn: 2,
+    inkTop: 'dark',
+    inkTopOn: 0,
+  },
+  mist: {
+    title: 'Sis Sabahı',
+    css: 'bg-sheen-mist',
+    variable: '--sheen-mist',
+    mood: 'Sakin, Pastel',
+    use: 'Sağlık, üretkenlik, boş durum, yumuşak karşılama',
+    stops: ['#B9D8FF', '#D8C5FF', '#D8F8E7', '#E6E9F0'],
+    value: 'radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #e6e9f0 0%, rgb(216 197 255 / 0.95) 48%, rgb(216 197 255 / 0.55) 82%, rgb(216 197 255 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(216 248 231 / 0.7) 0%, rgb(216 248 231 / 0) 100%), linear-gradient(200deg, #b9d8ff 0%, #c9cdff 50%, #d8d2f5 100%)',
+    ink: 'dark',
+    inkOn: 2,
+    inkTop: 'dark',
+    inkTopOn: 3,
+  },
+  lagoon: {
+    title: 'Lagün Işıltısı',
+    css: 'bg-sheen-lagoon',
+    variable: '--sheen-lagoon',
+    mood: 'Serin, Derin',
+    use: 'SaaS ve teknik kapak, fintek, deniz ve seyahat',
+    stops: ['#D7F9EE', '#36D9C6', '#0D7F7B', '#062A4A'],
+    value: 'radial-gradient(120% 78% at 0% 0%, rgb(184 251 233 / 0) 84%, rgb(184 251 233 / 0.42) 93%, rgb(184 251 233 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #d7f9ee 0%, rgb(54 217 198 / 0.95) 48%, rgb(54 217 198 / 0.55) 82%, rgb(54 217 198 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(13 127 123 / 0.7) 0%, rgb(13 127 123 / 0) 100%), linear-gradient(160deg, #0d7f7b 0%, #0a5562 45%, #062a4a 80%)',
+    ink: 'light',
+    inkOn: 2,
+    inkTop: 'dark',
+    inkTopOn: 0,
+  },
+  mint: {
+    title: 'Nane Esintisi',
+    css: 'bg-sheen-mint',
+    variable: '--sheen-mint',
+    mood: 'Taze',
+    use: 'Finans ve sağlık, başarı ekranı, sürdürülebilirlik',
+    stops: ['#E8FFF1', '#B8F2D6', '#3ED3A4', '#0E8F6E'],
+    value: 'radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #e8fff1 0%, rgb(184 242 214 / 0.95) 48%, rgb(184 242 214 / 0.55) 82%, rgb(184 242 214 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(232 255 241 / 0.7) 0%, rgb(232 255 241 / 0) 100%), linear-gradient(210deg, #0e8f6e 0%, #3ed3a4 50%, #8fe6c4 100%)',
+    ink: 'dark',
+    inkOn: 0,
+    inkTop: 'dark',
+    inkTopOn: 0,
+  },
+  dawn: {
+    title: 'Pastel Şafak',
+    css: 'bg-sheen-dawn',
+    variable: '--sheen-dawn',
+    mood: 'Pastel, Zarif',
+    use: 'Sosyal, kişisel ürün, kozmetik, yaratıcı araç',
+    stops: ['#FFE3E8', '#E7D6FF', '#C6CFFF', '#8EB7FF'],
+    value: 'radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #ffe3e8 0%, rgb(243 201 236 / 0.95) 48%, rgb(243 201 236 / 0.55) 82%, rgb(243 201 236 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(231 214 255 / 0.7) 0%, rgb(231 214 255 / 0) 100%), linear-gradient(200deg, #8eb7ff 0%, #c6cfff 45%, #e7d6ff 100%)',
+    ink: 'dark',
+    inkOn: 1,
+    inkTop: 'dark',
+    inkTopOn: 0,
+  },
+} as const
+
+/**
  * Sistem katmanı — theme.css bölüm 1'in JS aynası (gölgeler hariç).
  * CSS'te `bg-page`, `text-strong` olarak kullanılır; buradaki değerler
  * yalnızca CSS değişkeni çözülemeyen yüzeyler (OG görseli) içindir.
@@ -933,6 +1010,7 @@ export const theme = {
   gradients,
   horizons,
   gradientPalettes,
+  sheens,
   roles,
   palettes,
   chart,

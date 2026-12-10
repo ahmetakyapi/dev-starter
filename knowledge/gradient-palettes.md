@@ -22,6 +22,8 @@ seç, değeri elle yazma.
   `background-position`) kullan.
 - **Gökyüzü tonu gerekiyorsa** sekiz sakin ufuk degradesi ayrı aile:
   `bg-horizon-*` (Tema → Ufuk Degradeleri).
+- **Köşeden ışıklı yumuşak ağ gerekiyorsa** beş ışıltı degradesi ayrı aile:
+  `bg-sheen-*` (aşağıda, Tema → Işıltı Degradeleri).
 
 ## Metin Kuralı
 
@@ -105,6 +107,46 @@ const { value, stops, ink } = gradientPalettes.mangoTango;
 Projeye ekleme: dev-starter şablonunda hazır. Başka projede
 `npm install @ahmetakyapi/theme` ve `app/globals.css`te
 `@import "@ahmetakyapi/theme/theme.css";`.
+
+## Işıltı Degradeleri (`bg-sheen-*`)
+
+> Eklendi: 10 Aralık 2026 (Işıltı turu). Kaynak `tokens.ts` → `sheens`;
+> CSS `--sheen-<ad>` / `bg-sheen-<ad>`; katalog Storybook → Tema → Işıltı
+> Degradeleri; aynılık ve kontrast `tests/contract.test.ts`te.
+
+Yirmi paletin doğrusal beş durağından farklı bir aile: **dört renkli yumuşak
+ağ**. Bir köşeden yayılan ışık, ışığın kenarında ince bir kıvrım çizgisi,
+karşı köşede koyu ya da serin dip. Düz degradenin "şerit" etkisi yok; yüzey
+bir ışık altında duruyormuş gibi okunur.
+
+- **Kullan:** palet ya da marka afişi (`PalettePoster`), vitrin şeridi paneli
+  (`ShowcasePanel`), kahraman kartı, OG görseli, blog kapağı, boş durum.
+- **Kullanma:** sayfanın tamamı (geniş alanda kıvrım çizgisi büyür ve bulanık
+  bir halkaya döner; tam sayfa zemin için `bg-horizon-*` ya da `mesh-gradient`),
+  birincil eylem, veri yüzeyi.
+- **Yerleşim kuralı:** büyük başlık sol altta, küçük künye sol üstte. Işık
+  sol üstten gelir; kıvrım çizgisinin üstüne metin koyma.
+- Aynı ekranda en çok bir ışıltı ailesi; vitrin şeridinde 3-4 panel farklı
+  ışıltı alabilir (şerit tek "nesne" sayılır), ama yanına ikinci bir degrade
+  zemin açılmaz.
+
+| Ad | Sınıf | Ruh Hali | Dört Renk | Başlık · Künye | Nerede |
+|---|---|---|---|---|---|
+| Kor Akşamı | `bg-sheen-ember` | Sıcak, Gece | `#FFE6D9` `#FF8A6B` `#C85A49` `#5B2E56` | light · dark | Lansman kapağı, etkinlik, sıcak kampanya |
+| Sis Sabahı | `bg-sheen-mist` | Sakin, Pastel | `#B9D8FF` `#D8C5FF` `#D8F8E7` `#E6E9F0` | dark · dark | Sağlık, üretkenlik, boş durum |
+| Lagün Işıltısı | `bg-sheen-lagoon` | Serin, Derin | `#D7F9EE` `#36D9C6` `#0D7F7B` `#062A4A` | light · dark | SaaS, fintek, teknik kapak |
+| Nane Esintisi | `bg-sheen-mint` | Taze | `#E8FFF1` `#B8F2D6` `#3ED3A4` `#0E8F6E` | dark · dark | Finans, sağlık, başarı ekranı |
+| Pastel Şafak | `bg-sheen-dawn` | Pastel, Zarif | `#FFE3E8` `#E7D6FF` `#C6CFFF` `#8EB7FF` | dark · dark | Sosyal, kişisel ürün, kozmetik |
+
+```tsx
+<PalettePoster background="bg-sheen-lagoon" ink="light" eyebrow="Marka Paleti"
+  title={<>Lagün<br />Işıltısı</>} colors={sheens.lagoon.stops.map((value) => ({ value }))} />
+```
+
+**Ajan tarifi:** ürün sakin ve açıksa Sis/Nane/Şafak, gece ya da lansman
+havasıysa Kor/Lagün. Proje paletinin vurgu rengine en yakın aileyi seç
+(mavi vurgu → Sis ya da Lagün, yeşil → Nane, sıcak → Kor). Metin rengi
+tablodan; 390 ve 1440 px'te, iki temada ekran görüntüsüyle bak.
 
 ## Ajan Tarifi
 

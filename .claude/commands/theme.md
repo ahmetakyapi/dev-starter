@@ -67,7 +67,8 @@ ruh hali tablosu, metin kuralı, ajan tarifi) ve Storybook → Tema → Degrade
 Paletleri / Ufuk Degradeleri. Ad verildiyse onu, ruh hali verildiyse tablodaki
 satırdan birini seç; kullanıcıya bir cümleyle neden o palet olduğunu söyle.
 
-- Sınıf `bg-gradient-<ad>` (ufuk: `bg-horizon-<ad>`); değeri elle YAZMA.
+- Sınıf `bg-gradient-<ad>` (ufuk: `bg-horizon-<ad>`; köşeden ışıklı yumuşak ağ:
+  `bg-sheen-<ad>`, beş ışıltı degradesi); değeri elle YAZMA.
 - Metin: başlık paletin `ink`i, küçük künye `inkTop` / `inkBottom`
   (`text-horizon-light` / `text-horizon-dark`), `text-strong` değil.
 - Projede sınıf yoksa: `npm i @ahmetakyapi/theme` (≥ 3.1.0) ve globals.css'e

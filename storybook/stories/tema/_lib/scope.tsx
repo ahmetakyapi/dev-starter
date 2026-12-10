@@ -44,9 +44,18 @@ function varsFor(rules: CSSStyleRule[], selector: string, into: Record<string, s
   for (const rule of rules) {
     const list = rule.selectorText.split(",").map(norm);
     if (!list.includes(selector)) continue;
-    for (let i = 0; i < rule.style.length; i++) {
-      const name = rule.style[i];
-      if (name.startsWith("--")) into[name] = rule.style.getPropertyValue(name).trim();
+    // İç içe bir kuraldan (@supports, @media) SONRA gelen bildirimler
+    // `rule.style`ta değil, `CSSNestedDeclarations` çocuklarında durur
+    // (`--overlay` böyle kaçıyordu: kapsam içinde açık temanın beyazı).
+    const blocks: CSSStyleDeclaration[] = [rule.style];
+    for (const child of Array.from(rule.cssRules ?? [])) {
+      if (!("selectorText" in child) && "style" in child) blocks.push((child as CSSStyleRule).style);
+    }
+    for (const style of blocks) {
+      for (let i = 0; i < style.length; i++) {
+        const name = style[i];
+        if (name.startsWith("--")) into[name] = style.getPropertyValue(name).trim();
+      }
     }
   }
 }
