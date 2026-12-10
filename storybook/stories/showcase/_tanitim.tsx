@@ -26,6 +26,7 @@ import { InboxScene } from "./_tanitim-sahne";
 import { SergiSection } from "./_ek-q";
 import { ManzaraSections } from "./_ek-s";
 import { ReleaseSections } from "./_ek-u";
+import { IsiltiSections } from "./_ek-v";
 import { AskAiRow } from "@/components/ui/ask-ai-row";
 import { DuotoneImage } from "@/components/ui/duotone-image";
 import { SiteFooter } from "@/components/ui/site-footer";
@@ -295,6 +296,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
         </section>
 
         <ReleaseSections />
+        <IsiltiSections />
         <FaqSection />
         <ClosingSection onSignIn={onSignIn} />
       </main>

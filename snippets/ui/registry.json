@@ -835,6 +835,35 @@
       "palettes": false
     },
     {
+      "name": "case-study-card",
+      "title": "Vaka Kartı",
+      "category": "Tanıtım",
+      "description": "Yayımlanmış ürünün vaka kartı: ikon, ad, kalın sonuç satırı, açıklama, mağaza puanı / yaş / değerlendirme satırı (kıl ayraçlı), eylem; sağda `FannedShots` yelpaze ekranlar; `reverse`, `sample` (\"ÖRNEK\")",
+      "file": "snippets/ui/case-study-card.tsx",
+      "client": false,
+      "storyId": "case-study-card",
+      "exports": {
+        "values": [
+          "CaseStudyCard",
+          "FannedShots"
+        ],
+        "types": [
+          "CaseMetric",
+          "CaseStudyCardProps"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "category-card",
       "title": "Kategori Kartı",
       "category": "Form ve Gezinme",
@@ -1975,6 +2004,32 @@
       "palettes": false
     },
     {
+      "name": "eclipse-horizon",
+      "title": "Tutulma Ufku",
+      "category": "Tanıtım",
+      "description": "Koyu kahraman zemini (Işıltı turu): yıldız tozu, altta dev gezegen ufku (ince parlak kıvrım + serin hale); `tone` `primary`/`neutral`, `rim` `low`/`mid`; iki temada da koyu",
+      "file": "snippets/ui/eclipse-horizon.tsx",
+      "client": false,
+      "storyId": "eclipse-horizon",
+      "exports": {
+        "values": [
+          "EclipseHorizon"
+        ],
+        "types": [
+          "EclipseHorizonProps"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "edge-blur",
       "title": "Kenar Buğusu",
       "category": "Tanıtım",
@@ -2245,6 +2300,34 @@
       "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "flank-showcase",
+      "title": "Kanatlı Vitrin",
+      "category": "Tanıtım",
+      "description": "Tek büyük ürün görselinin (elde telefon) iki yanında 3+3 hizmet kartı (`FlankShowcase` + `FlankCard`); `glow` görselin ardında hale; md altında görsel üstte",
+      "file": "snippets/ui/flank-showcase.tsx",
+      "client": false,
+      "storyId": "flank-showcase",
+      "exports": {
+        "values": [
+          "FlankShowcase",
+          "FlankCard"
+        ],
+        "types": [
+          "FlankShowcaseProps",
+          "FlankCardProps"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -2875,6 +2958,38 @@
         "badge",
         "switch"
       ],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "iso-grid",
+      "title": "İzometrik Ağ",
+      "category": "Tanıtım",
+      "description": "İzometrik karo ağı: döndürülmüş düzlemde kalın kenarlı karolar, kesik bağlantılarla merkez karoya akış (`flow`), düzlem dışında durum hapları (`IsoBadge`); \"her yere bağlanırız\" anlatımı",
+      "file": "snippets/ui/iso-grid.tsx",
+      "client": false,
+      "storyId": "iso-grid",
+      "exports": {
+        "values": [
+          "IsoTile",
+          "IsoBadge",
+          "IsoGrid"
+        ],
+        "types": [
+          "IsoTileData",
+          "IsoBadgeData",
+          "IsoGridProps",
+          "IsoTileProps"
+        ]
+      },
+      "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
       ],
@@ -4837,6 +4952,35 @@
       "palettes": false
     },
     {
+      "name": "showcase-strip",
+      "title": "Vitrin Şeridi",
+      "category": "Tanıtım",
+      "description": "Kahraman altında 3-4 degrade panel (`bg-sheen-*` ya da sahne), her birinde küçük ürün arayüzü kartı (`ShowcaseCard`); üzerine gelince kart 4 px kalkar; telefonda kaydırılan şerit",
+      "file": "snippets/ui/showcase-strip.tsx",
+      "client": false,
+      "storyId": "showcase-strip",
+      "exports": {
+        "values": [
+          "ShowcaseStrip",
+          "ShowcasePanel",
+          "ShowcaseCard"
+        ],
+        "types": [
+          "ShowcaseStripProps",
+          "ShowcasePanelProps"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "signal-hub",
       "title": "Sinyal Göbeği",
       "category": "Yapay Zeka",
@@ -5507,6 +5651,37 @@
           "StreamText"
         ],
         "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "swatch-list",
+      "title": "Renk Hapları",
+      "category": "Tanıtım",
+      "description": "Paletin renkleri cam haplar halinde (renk dairesi + hex), dokununca kopyalar (`SwatchList`, `SwatchPill`); `PalettePoster`: ışıltı degradeli afiş, sol altta başlık, sağ altta haplar",
+      "file": "snippets/ui/swatch-list.tsx",
+      "client": true,
+      "storyId": "swatch-list",
+      "exports": {
+        "values": [
+          "SwatchList",
+          "SwatchPill",
+          "PalettePoster"
+        ],
+        "types": [
+          "Swatch",
+          "SwatchListProps",
+          "SwatchPillProps",
+          "PalettePosterProps"
+        ]
       },
       "registryDependencies": [],
       "templateFiles": [

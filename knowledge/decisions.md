@@ -2208,3 +2208,40 @@ beğenir, neye sormadan karar verilir" bilgisi ve ajanların işini ölçen sın
   olunca skill'e çevrilir. Aday olarak duruyor; ilk gerçek marka işinden sonra yazılır.
   Ayrıca "sloganı ızgaralı sayfa" kılavuzu tek geliştiricinin ürünlerinde yükten çok
   süs; gereken kısım (cümle, simge, renk, kör test) KICKOFF'a sığıyor.
+
+## Işıltı Turu — Degrade Ailesi, Gece Stüdyosu Yönü, Altı Bileşen (2026-12-10)
+
+Kaynak: kullanıcının paylaştığı beş degrade afişi, iki tanıtım sayfası görüntüsü ve
+bir mobil uygulama stüdyosunun sitesi (adlar ve adresler depoya yazılmaz; site Playwright
+ile 1440/390'da ölçüldü).
+
+- **Alındı — `bg-sheen-*` (beş ışıltı degradesi):** yirmi doğrusal paletin yerine değil
+  yanına ayrı aile. Doğrusal beş durak "şerit" okunuyor; afişlerdeki etki ışığın bir
+  köşeden gelmesi ve kenarında ince bir kıvrım çizgisi. Dört katmanlı CSS (`radial-gradient`
+  ile ışık gövdesi + aynı elipsin kenarında %40 opak ince halka + karşı köşe dibi + doğrusal
+  taban), görsel dosya yok. Başlık sol altta, künye sol üstte; kontrast `contract.test.ts`
+  ilgili DURAK üzerinde ölçüyor (ağ degradesinde piksel ölçümü vitest'te yok; tasarım o
+  köşeye o durağı koyar, Storybook'ta ekran görüntüsüyle bakıldı). Renk değerleri kaynak
+  afişlerden; adlar bizim (Kor Akşamı, Sis Sabahı, Lagün Işıltısı, Nane Esintisi, Pastel Şafak).
+- **Alındı — `gece-studyo` yönü:** koyu zemin, tek vurgu rengi bütün asıl eylemlerde,
+  grotesk + serif italik iki satırlı bölüm başlığı, gerçek iş kanıtı (vaka kartı, mağaza
+  puanı). Mevcut yönlerin hiçbiri "ürün yapan ekip kendini satıyor" işini karşılamıyordu
+  (`sakin-akis` kişisel ve açık, `fintek-keskin` ürünün kendisi).
+- **Alındı — bileşenler:** `eclipse-horizon` (gezegen ufku kahraman zemini), `flank-showcase`
+  (merkez görselin iki yanında kart sütunları), `case-study-card` (+ `FannedShots`),
+  `iso-grid` (izometrik karo ağı), `showcase-strip` (degrade panelli ürün vitrini),
+  `swatch-list` (+ `PalettePoster`). Hepsi token'la sıfırdan; kaynakların kodu okunmadı.
+- **Zaten vardı (dokunulmadı):** duyuru hapı (`announcement`), ikon şeridi (`marquee`),
+  serif italik vurgu (`tone-text`, `blur-in`), sayı şeridi (`stat-strip`), bölüm künyesi
+  (`section-heading`), kalem şeridi vurgusu (`head-mark highlight`), avatar yığını
+  (`AvatarGroup`), güvence satırı (`trust-line`), yatay adım sekmeleri (`step-tabs`),
+  SSS (`accordion`), alt bilgi (`site-footer`), telefon çerçevesi (`device-frame`).
+- **Alınmadı:** son tarihli teklif bandının GERİ SAYIM biçimi (gerçek tarih yazılabilir,
+  sayaç kıtlık baskısıdır; `guides/08`); doğrulanamayan "100+ uygulama" türü sayılar
+  (örnek sayfada "ÖRNEK" künyeli); fotoğraf zeminli ekip kartı (stok fotoğraf yasağı;
+  ekip için `profile-intro`/`avatar`); kenarlardaki pembe tüylü doku (tek ekranlık süs,
+  frekans kapısından geçmedi); kahraman başlığında serif (yalnız bölüm başlığının ikinci
+  satırı ve alıntıda kalır, aksi halde her yer "dergi" olur).
+- **Araç notu:** stüdyo sitesinin ilk Playwright yüklemesi vekil sunucuda "upstream request
+  failed" ile boş döndü, ikinci denemede tam geldi. `/harvest` adım 1'e "başlık ve h1
+  listesi boşsa bir kez yeniden dene" eklendi.

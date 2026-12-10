@@ -781,6 +781,32 @@
       ]
     },
     {
+      "name": "case-study-card",
+      "type": "registry:ui",
+      "title": "Vaka Kartı",
+      "description": "Yayımlanmış ürünün vaka kartı: ikon, ad, kalın sonuç satırı, açıklama, mağaza puanı / yaş / değerlendirme satırı (kıl ayraçlı), eylem; sağda `FannedShots` yelpaze ekranlar; `reverse`, `sample` (\"ÖRNEK\")",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "case-study-card",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/case-study-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "category-card",
       "type": "registry:ui",
       "title": "Kategori Kartı",
@@ -1843,6 +1869,29 @@
       ]
     },
     {
+      "name": "eclipse-horizon",
+      "type": "registry:ui",
+      "title": "Tutulma Ufku",
+      "description": "Koyu kahraman zemini (Işıltı turu): yıldız tozu, altta dev gezegen ufku (ince parlak kıvrım + serin hale); `tone` `primary`/`neutral`, `rim` `low`/`mid`; iki temada da koyu",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "eclipse-horizon",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/eclipse-horizon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "edge-blur",
       "type": "registry:ui",
       "title": "Kenar Buğusu",
@@ -2092,6 +2141,29 @@
       "files": [
         {
           "path": "snippets/ui/filter-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flank-showcase",
+      "type": "registry:ui",
+      "title": "Kanatlı Vitrin",
+      "description": "Tek büyük ürün görselinin (elde telefon) iki yanında 3+3 hizmet kartı (`FlankShowcase` + `FlankCard`); `glow` görselin ardında hale; md altında görsel üstte",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "flank-showcase",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/flank-showcase.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2698,6 +2770,32 @@
       "files": [
         {
           "path": "snippets/ui/integration-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "iso-grid",
+      "type": "registry:ui",
+      "title": "İzometrik Ağ",
+      "description": "İzometrik karo ağı: döndürülmüş düzlemde kalın kenarlı karolar, kesik bağlantılarla merkez karoya akış (`flow`), düzlem dışında durum hapları (`IsoBadge`); \"her yere bağlanırız\" anlatımı",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "iso-grid",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/iso-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4551,6 +4649,29 @@
       ]
     },
     {
+      "name": "showcase-strip",
+      "type": "registry:ui",
+      "title": "Vitrin Şeridi",
+      "description": "Kahraman altında 3-4 degrade panel (`bg-sheen-*` ya da sahne), her birinde küçük ürün arayüzü kartı (`ShowcaseCard`); üzerine gelince kart 4 px kalkar; telefonda kaydırılan şerit",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "showcase-strip",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/showcase-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "signal-hub",
       "type": "registry:ui",
       "title": "Sinyal Göbeği",
@@ -5177,6 +5298,29 @@
       "files": [
         {
           "path": "snippets/ui/stream-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swatch-list",
+      "type": "registry:ui",
+      "title": "Renk Hapları",
+      "description": "Paletin renkleri cam haplar halinde (renk dairesi + hex), dokununca kopyalar (`SwatchList`, `SwatchPill`); `PalettePoster`: ışıltı degradeli afiş, sol altta başlık, sağ altta haplar",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Tanıtım"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "swatch-list",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/swatch-list.tsx",
           "type": "registry:ui"
         }
       ]

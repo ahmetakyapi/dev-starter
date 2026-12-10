@@ -35,6 +35,16 @@ Playwright MCP ya da `puppeteer-core` + sistem Chrome):
   görüntüsü. Klavye kısayolu varsa denenir.
 - Hareketi sayıyla oku: `document.getAnimations()`, öğenin ilk stili
   (`opacity:0; filter:blur(10px); transform:…`).
+- Başlık listesi ve `document.title` boş geldiyse (vekil sunucu ilk yüklemede
+  "upstream request failed" dönebiliyor) bir kez yeniden yükle; boş yakalamayla
+  envantere geçme (Işıltı turu, 10 Aralık 2026).
+- Framer/Webflow gibi kurucularda CSS değişkenleri anlamsız adlıdır
+  (`--token-<uuid>`): renk sistemini değerlerden kur (zemin kademeleri, tek
+  vurgu), ad için hesaplanmış stile bak.
+- **Görsel referans (afiş, ekran görüntüsü):** palet afişinde hex değerleri
+  görüntüden okunur, ad bizim verilir; degrade bir aile olarak gelir
+  (`tokens.ts` + `theme.css` + iki şablon `globals.css` + `contract.test.ts` +
+  `knowledge/gradient-palettes.md` + Storybook Tema hikayesi), tek bileşene gömülmez.
 
 ## 2. Envanter ve fark
 

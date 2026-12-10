@@ -272,6 +272,23 @@ Biçim, Hero, Kabuk, Kart, Popup, Grafik, Boş Durum, Hareket, Yasak) eksiksiz y
 - **Yönetim paneli:** site bu yöndeyse panel de aynı dili taşır: açık kâğıt zemin, cam üst çubuk, hap buton ve sekmeler, seçili menü öğesi vurgunun açık tonunda, giriş ekranı açık zeminde tek beyaz kart.
 - **Yasak:** "01, 02" gibi sıra numaralı etiketler ve "(01)" bölüm sayaçları (adım sırası gerekiyorsa hat ve durum rozetiyle anlatılır); karo yanında çip ve rozet kalabalığı; ikinci doygun renk; koyu degrade + parıltı hero; stok fotoğraf; boyu tutmayan komşu kartlar; kenara yapışık bölüm (her blok kendi iç boşluğunu taşır); resmî sicil, vergi ve Mersis numaralarını tanıtım sayfasına basmak; okunmayacak kadar küçük vinyet metni (alt sınır 12 px).
 
+### `gece-studyo` — Gece Stüdyosu ve Ürün Ajansı
+
+- **Etiket:** sektor=ajans,yazilim,mobil,uygulama,studyo,girisim,saas,yapay-zeka,hizmet · kitle=girisimci,kurumsal,genel · yogunluk=dusuk,orta · ton=cesur,ciddi,enerjik · tema=koyu · tur=landing
+- **Ne zaman:** Ürün YAPAN bir ekip kendini satıyorsa: mobil uygulama stüdyosu, yazılım ajansı, yapay zeka entegrasyon ekibi, girişimlere ürün çıkaran stüdyo. Gösterecek gerçek işler (uygulama ekranları, mağaza puanları, yayımlanmış ürünler) vardır ve sayfa "bunları biz yaptık, seninkini de yaparız" der. `sakin-akis`tan farkı: orada kişi ve sessizlik, burada ekip, sonuç ve tek güçlü eylem ("Görüşme Planla"). Işıltı turu (10 Aralık 2026).
+- **Palet:** sayfa SİYAHA yakın (`#000`–`#0d0d0d`), kartlar bir kademe açık (`#121212`–`#171717`) ve kıl halkalı (beyazın %8'i). Tek doygun vurgu (mor/indigo ya da marka rengi): duyuru bandı, BÜTÜN asıl butonlar, metin bağlantısı ve kart arkasındaki hafif hale. İkinci renk yok; yıldızlar beyaz ya da sarı, durum rengi yok. Metin beyaz, ikincil metin beyazın %70'i, künye %50'si.
+- **Yazı:** iki aile: sade geometrik grotesk (başlık 500, harf aralığı −0.04em, satır 1.1) + ince serif İTALİK. Bölüm başlığı iki satırdır: ilk satır grotesk ("Her Şey Tek Ekipte"), ikinci satır serif italik ("fikirden yayına kadar."). Kahraman başlığı yalnız grotesk; serif italik bölüm başlıklarında ve alıntıda. Gövde 16-18 px, yüzde %70 beyaz.
+- **Biçim:** büyük yarıçap (kart 24-32 px, buton 10-12 px ya da tam hap), kıl halka, gölge yok; derinlik zeminin kademesinden ve kartın ardındaki yumuşak vurgu halesinden gelir. Bölüm başı ortalı küçük hap künye ("Hizmetler"), altında iki satırlı başlık ve tek satır açıklama. İçerik 72-80rem.
+- **Hero:** ortalı ve kısa: hap künye, iki satır başlık, tek satır açıklama, TEK vurgu butonu. Arkada yıldız tozu ve alt kısımda dev bir gezegen ufku: ince parlak kıvrım çizgisi + üstünde serin hale (`eclipse-horizon`). Hemen altında yayımlanmış uygulamaların ikon şeridi (`marquee`) ve kenarlara solan telefon duvarı.
+- **Kabuk:** en üstte tam genişlik vurgu renginde tek satır duyuru bandı (gerçek teklif, gerçek tarih); altında koyu, kıl çizgiyle ayrılan menü: solda işaret, sağda bölüm bağlantıları + vurgu butonu. Telefonda işaret + menü düğmesi; buton menünün içinde.
+- **Kart:** üç tür. (1) Hizmet kartı: ortalı soluk ikon, başlık, üç satır açıklama; ortadaki büyük ürün görselinin (elde telefon) iki yanına 3+3 dizilir (`flank-showcase`). (2) Vaka kartı: solda uygulama ikonu, ad, kalın sonuç satırı, açıklama, mağaza puanı / yaş / değerlendirme sayısı satırı (kıl ayraçlı), "İncele" butonu; sağda yelpaze telefon ekranları (`case-study-card`). (3) Adım kartı: üst kenarın ortasına oturan numara rozeti, çizgi illüstrasyon, başlık, açıklama.
+- **Popup:** yok denecek kadar az; tek eylem dış takvim bağlantısına gider. SSS akordeonu sayfada.
+- **Grafik:** yok. Sayılar tek kutuda dört sütunlu şerit (`stat-strip`, kıl ayraç); teklif bölümünde üç büyük değer kartı, kartın kenarında vurgu halesi.
+- **Boş Durum:** gerekmez (tanıtım sayfası).
+- **Hareket:** yavaş ve az: bölüm girişinde 12-16 px yükselme + solma, ikon şeridi sonsuz kayar, ekip ad hapları kayar, kart üzerine gelince hale biraz güçlenir. Yıldız tozu durgun ya da çok yavaş. `prefers-reduced-motion`da kayan şeritler durur.
+- **Örnek:** Storybook → Örnek Sayfalar/Gece Stüdyosu (`sample-night-studio`); parçalar `eclipse-horizon`, `flank-showcase`, `case-study-card`, `stat-strip`, `marquee`, `tone-text`, `accordion`, `site-footer`.
+- **Yasak:** ikinci vurgu rengi ya da siyah/beyaz karışık asıl buton (bütün asıl eylemler aynı renkte); doğrulanamayan sayı ve uydurma müşteri yorumu (örnekse "ÖRNEK" künyesi); sahte geri sayım ve kıtlık ("Son 3 Yer"); her bölümde serif italik (yalnız ikinci satır ve alıntı); açık tema zorlaması (yön koyu; açık tema isteniyorsa başka yön); gradyan metin; neon parıltılı çerçeve; stok fotoğraf ekip resmi yerine.
+
 ---
 
 ## Seçim Matrisi
@@ -300,7 +317,7 @@ cevapları kendisi çıkarır, üç adayı sıralar ve birini **Önerilen** diye
 yalnız üründen çıkmayan soruyu sorar. Kullanıcı "sen seç" derse önerilenle ilerlenir ve
 gerekçe `direction-reason`a yazılır. Tür ipuçları: oturumlu ve kayıt merkezli iş → `notr-masa`;
 günde yüzlerce satır taranıyor → `veri-yogun`; hizmet satan kurumsal tanıtım → `acik-karo`;
-kişisel ya da stüdyo işi → `sakin-akis`. İpucu puanlamanın yerini tutmaz, onu açıklar.
+kişisel ya da stüdyo işi → `sakin-akis`; ürün yapan ekip kendini satıyor (uygulama stüdyosu, yazılım ajansı) → `gece-studyo`. İpucu puanlamanın yerini tutmaz, onu açıklar.
 
 **Site ve paneli birlikte olan proje:** yön siteye göre seçilir; panel aynı paleti taşır ama
 düzenini `notr-masa`dan alabilir (kabuk, yan panel, komut penceresi). `docs/DESIGN.md`de

@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Işıltı turu: degrade afişleri ve gece stüdyosu — 2026-12-10
+
+- Yeni degrade ailesi `bg-sheen-*` (`@ahmetakyapi/theme` 3.2.0): `ember`, `mist`, `lagoon`, `mint`, `dawn`. Köşeden yayılan ışık, kenarda ince kıvrım çizgisi, karşı köşe koyu; dört duraklı, yazı rengi ve kontrastı `tokens.ts` → `sheens` aynasında, `tests/contract.test.ts` üç CSS dosyasının eşliğini ve kontrastı denetler. Rehber `knowledge/gradient-palettes.md`, Storybook "Tema/Işıltı Degradeleri".
+- Altı yeni bileşen (kit 201 → 207, `@ahmetakyapi/ui` 3.5.0): `eclipse-horizon` (ufka eğilen tutulma halkası, yıldızlı koyu bant), `flank-showcase` (ortada cihaz, iki yanda üçer hizmet kartı), `case-study-card` (sonuç başlıklı vaka kartı, ölçü şeridi, yelpaze ekranlar), `iso-grid` (eşölçülü karo ağı, merkez düğüm ve akış çizgileri), `showcase-strip` (degrade panellerle yatay vitrin), `swatch-list` (kopyalanan renk hapları ve `PalettePoster`). Pusula ve Her Şey Bir Arada'da.
+- Yeni tasarım yönü `gece-studyo` (`knowledge/design-directions.md`) ve örnek sayfa "Ekranlar/Örnek Sayfalar/Gece Stüdyosu" (uydurma marka, bütün sayılar ÖRNEK rozetli).
+- `ThemeScope` düzeltmesi: iç içe kuraldan sonra bildirilen kök değişkenler (`--overlay`) koyu kapsamda kopyalanmıyordu, karolar beyaz kalıyordu.
+- `/theme`, `/new-project`, `/harvest` (boş yakalamada yeniden dene, görsel referanstan token ailesi), `frontend-agent`, `motion-design` skill'i, `guides/02`, `guides/10`, `rules/design-tokens.md` yeni aileyi ve bileşenleri anar; karar kaydı `knowledge/decisions.md`.
+
 ### Marka özü — 2026-12-09
 
 - `guides/00` § 6 "Marka Özü": çizimden önce tek marka cümlesi (yalnız olgularla), sesli söylenebilen simge (16 px'te seçilir), rakiplerin sahip olmadığı renk, dört hazır marka kalıbı (zanaatkâr, girişim, monogram, lüks; üç özellik örtüşürse cümleye dön), işi bilmeyen oturumla kör test.

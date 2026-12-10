@@ -526,6 +526,12 @@ export const GROUP_OF: Record<string, GroupId> = {
   "framed-hero": "tanitim",
   "type-poster": "tanitim",
   "duotone-image": "tanitim",
+  "eclipse-horizon": "tanitim",
+  "flank-showcase": "tanitim",
+  "case-study-card": "tanitim",
+  "iso-grid": "tanitim",
+  "showcase-strip": "tanitim",
+  "swatch-list": "tanitim",
 };
 
 export const GROUPS: readonly { id: GroupId; title: string; note: string; section: string }[] = [

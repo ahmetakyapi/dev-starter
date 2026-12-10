@@ -429,6 +429,27 @@ Geniş kesim kelime için `snippets/fonts` → `poster` preseti (Archivo `wdth` 
 Canlı örnek: Storybook → Bileşenler → Tanıtım (Alt Bilgi, Çerçeveli Kahraman, Yazı Posteri, Çift Tonlu Görsel,
 Asistana Sor), Her Şey Bir Arada → Tanıtım.
 
+### Işıltı Turu: Gece Stüdyosu ve Degrade Afişleri (2026-12-10)
+
+Ürün yapan bir ekibin tanıtım sayfası (koyu, tek vurgu) ve köşeden ışıklı degrade
+yüzeyler. Yön: `knowledge/design-directions.md` → `gece-studyo`; degrade ailesi
+`bg-sheen-*` (`knowledge/gradient-palettes.md`).
+
+| İhtiyaç | Bileşen | Ne zaman DEĞİL |
+|---|---|---|
+| Koyu kahramanın zemini: yıldız tozu, altta dev gezegen ufku, üstünde serin hale | `eclipse-horizon` | Açık tema, uygulama ekranı; sayfada ikinci kez |
+| Tek büyük ürün görselinin (elde telefon, cihaz) iki yanında hizmet/özellik kartları | `flank-showcase` | Görsel yoksa (`feature-list`, bento `feature-tile`); 8'den çok kart |
+| Yayımlanmış ürünün vaka kartı: ikon, sonuç satırı, mağaza puanı / değerlendirme, yelpaze ekranlar | `case-study-card` | Müşteri alıntısı (`story-card`); doğrulanamayan sonuç (`sample` künyesi şart) |
+| "Her yere bağlanırız" anlatımı: izometrik karo ağı, merkez karo, kesik bağlantılar, durum hapları | `iso-grid` | Gerçek akış/durum gösterimi (`signal-hub`, `workflow-trace`); veri |
+| Kahraman altında 3-4 degrade panelde ürünün küçük arayüz parçaları | `showcase-strip` | Tek büyük ürün ekranı (`horizon-scene`, `app-window`); fotoğraf galerisi |
+| Paletin renklerini kopyalanabilir haplar olarak göstermek; palet/marka afişi | `swatch-list`, `PalettePoster` | Kullanıcının renk seçmesi (`color-picker`) |
+
+Kurallar: bölüm başlığı iki satır, ikinci satır serif italik (`tone-text` `<em>`) ve
+yalnız bölüm başlığında; bütün asıl butonlar aynı vurgu renginde; teklif bandı gerçek
+tarih yazar, geri sayım koymaz; mağaza puanı ve indirme sayısı kaynaksızsa `sample`.
+Canlı örnek: Storybook → Ekranlar/Örnek Sayfalar/Gece Stüdyosu; Tema → Işıltı
+Degradeleri; Her Şey Bir Arada → Tanıtım.
+
 ## 5. Klavye Haritaları
 
 ### TreeView (`role="tree"`)
