@@ -138,6 +138,10 @@ alınır, paket olarak kurulmaz:
 - **Türkçe başlık metni** — `tr-text.ts` (Title Case, anlam öbekleriyle
   satır kırma, punto sığdırma; testli) ve çizimi `phrases.tsx`:
   [09-typography.md § 8](09-typography.md#8-satır-uzunluğu-ve-kırılım).
+- **Oyun çekirdeği** — `~/dev-starter/snippets/game/`: `fixed-step.ts` (sabit
+  adımlı döngü), `feel.ts` (kamera yaklaşımı, yay, sarsıntı, `dt`li olasılık),
+  `seeded.ts` (tohumlu RNG, oyun günü); saf TS, testli. Kullanımı `game-dev`
+  skill'i ve `/new-game`.
 - **Agentic UI** — `agent-tool.tsx`, `action-card.tsx`, `agent-approval.tsx`;
   proaktif akış (agent hazırlar, kullanıcı onaylar) için `agent-feed.tsx`;
   karar için `/agentic`.

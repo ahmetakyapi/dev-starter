@@ -24,7 +24,11 @@
 | Mimio | Bilişsel oyun ve ölçüm platformu (Corsi blokları) | Oker vurgu |
 | Nimbstia | Kısayolla açılan sakin paneller dizisi | |
 | Ramazan Vakitleri | Namaz vakti ve iftar/sahur geri sayımı, mobil tek sayfa | |
-| ElevenForge, simayahi, Derinay | Next projeleri | Ayrıntı `knowledge/` |
+| Sek-Sek | 2B platformer, 48 şehir bölümü, mobil dokunmatik | Görev skill'leri `.claude/skills/` |
+| Harfiyen | Günlük Türkçe kare bulmaca, süreli sıra tablosu | Oyun günü TRT 09:00'da döner |
+| Karalama | Çok oyunculu çizim ve tahmin oyunu | Ayrı oyun sunucusu |
+| ElevenForge | Arkadaşlar arası futbol ligi oyunu | Next projesi |
+| simayahi, Derinay | Next projeleri | Ayrıntı `knowledge/` |
 | DigyNotes | Kişisel not ve içerik takibi | Arşiv |
 
 Tema ve tasarım ayrıntısı: `knowledge/themes/<proje>.md`.

@@ -36,7 +36,8 @@ dev-starter/
 │       ├── motion-design/     → UI hareketi: zamanlama, easing, koreografi (LottieFiles, MIT)
 │       ├── motion-film/       → Kodla hareket filmi: yönetmenlik, kamera, mürekkep, ses, MP4
 │                                (MP4 filmler: cinecode, bootstrap sabit commit'le kurar)
-│       └── reference-to-game/ → Referanstan oynanabilir oyun: stil kilidi, sözleşmeler, r2g CLI (gokayfem, MIT)
+│       ├── reference-to-game/ → Referanstan oynanabilir oyun: stil kilidi, sözleşmeler, r2g CLI (gokayfem, MIT)
+│       └── game-dev/          → Oyun kurma: araştırma, kararlar, his, araç fiziği, veri, Vercel, Capacitor mağaza iskeleti
 │
 ├── packages/@ahmet/
 │   ├── theme/      → Tailwind v4 theme.css (sistem + palet + @theme inline köprüsü) + tokens.ts aynası
@@ -105,7 +106,7 @@ dev-starter/
 ├── .claude/
 │   ├── settings.json          → Hook entegrasyonu (commit hook'ları `if` filtreli) + .env Read yasağı
 │   ├── rules/                 → Yol kapsamlı proje kuralları (hooks, verification, packages, orchestration)
-│   ├── commands/              → 22 komut — bootstrap ile ~/.claude/commands'a symlink
+│   ├── commands/              → 23 komut — bootstrap ile ~/.claude/commands'a symlink
 │   ├── agents/                → 9 subagent wrapper'ı — ~/.claude/agents'a symlink
 │   └── skills/clone-website/  → Ölçümlü site klonlama + scripts/ (capture, styles, download-assets, visual-diff)
 │
@@ -117,7 +118,7 @@ dev-starter/
 │
 ├── storybook/                 → Görsel katalog (Storybook 10, kendi kilidi): 753 hikaye — Kapak, Tema, Bileşenler,
 │                                Grafikler, Bloklar, Ekranlar, Desenler, Pusula + Tanıtım (kapsam 141/141); kabuk tema ve paleti izler
-├── snippets/                  → 22 hazır parça + ui/ kütüphanesi (141 bileşen + vitrin/) + fonts/ + live-preview/
+├── snippets/                  → 22 hazır parça + ui/ kütüphanesi (141 bileşen + vitrin/) + fonts/ + live-preview/ + game/
 │   ├── reveal · theme-toggle · rolling-number · animated-number · scroll-progress
 │   ├── tr-text (testli) · phrases → Türkçe başlık: anlam öbekleriyle satır kırma, punto sığdırma
 │   ├── tab-underline · use-scroll-lock · modal · drawer · confirm · toast · form

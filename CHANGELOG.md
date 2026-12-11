@@ -7,6 +7,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Oyun geliştirme sistemi — 2026-12-11
+
+- Yeni skill `machine/skills/game-dev/`: oyuna göre altı karar (çekirdek, görüntü, fizik, ağ, veri, mobil), kurma sırası, premium his çıtası, bitti listesi. On üç başvuru dosyası: keşif ve karar, oyun döngüsü, his ve cila (platformer sabitleri, kamera, ses, titreşim), araç fiziği, girdi ve dokunmatik, menü ve HUD, veri ve skor, çok oyunculu, mobil mağaza (Capacitor 8, App Store ve Google Play kuralları), Vercel yayını, test ve ajan QA, proje CLAUDE.md'si, çalma haritası (ihtiyaç → kendi oyunumuzda depo ve dosya).
+- Yeni komut `/new-game`: araştır → karar ver (`docs/GAME.md`) → `nextjs-fullstack` + oyun iskeleti → CLAUDE.md → ilk oynanabilir sahne.
+- Web + mobil iskelet (`game-dev/assets/scaffold/`): `CAPACITOR_BUILD` dallı `next.config.ts` (`*.web.ts` mobil derlemeye girmez), `capacitor.config.ts`, `lib/platform.ts` (titreşim, kayıt, geri tuşu, duraklatma), izlemeli göç betiği, `vercel.json`. Oyun projesi CLAUDE.md şablonu `assets/CLAUDE.game.md`.
+- Yeni parçalar `snippets/game/`: `fixed-step.ts`, `feel.ts`, `seeded.ts` (testli).
+- Yeni kural `machine/rules/game.md` (`game/**`, `sim.ts`): DOM'suz belirlenimci sim, sabit adım, olay akışı, sıcak döngüde ayırma yok.
+- Karar kaydı `knowledge/decisions.md` → "Oyun Geliştirme Sistemi"; kaynaklar `knowledge/references.md`.
+
 ### Görsel revizyon: degrade kartları ve katalog sayfaları — 2026-12-11
 
 - Işıltı degradeleri yeniden çizildi: ipek kıvrımlı yüzey (tepe ve çukur), ikinci kıvrım ve üçüncü şerit, ışık ve derin köşe; yeni `sheen-grain` yardımcısı (SVG gren, `::after`, üç CSS dosyasında aynı, `contract.test.ts` denetler).

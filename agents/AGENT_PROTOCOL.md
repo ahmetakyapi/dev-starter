@@ -410,6 +410,7 @@ dev-starter deposunda yüklüdür (`machine/bootstrap.sh` → `REPO_ONLY_COMMAND
 | `/kickoff [fikir]` | Fikirden plana: pazar, yön, palet, MVP (strategist) | BA |
 | `/roadmap` | Var olan projeye sıradaki işler (strategist) | BA |
 | `/agentic [konu]` | Agentic UI karar ağacı | FE, BE |
+| `/new-game [ad]` | Yeni web oyunu: araştır, karar ver, iskelet + mobil altyapı, ilk sahne (`game-dev` skill'i) | BA, FE, BE |
 | `/plan` | Planning fazını yürüt (P1→P6) | BA |
 | `/story [id]` | Tek story'yi uçtan uca işle (dalga planıyla) | BA |
 | `/gate [story]` | Gate denetimi + sonucu ROUTEMAP'e işle | GATE, BA |
