@@ -13,7 +13,7 @@ import { cn } from "../utils";
  * DEĞİL: özellik listesi (metin taşıyan karolar için `feature-tile`),
  * galeri ya da kaydırmalı ürün turu; panel sayısı beşi geçiyorsa.
  *
- * NASIL: `ShowcasePanel` eşit boylu (4/5), `rounded-3xl`, ince iç halka.
+ * NASIL: `ShowcasePanel` eşit boylu (4/5), `rounded-2xl`, ince iç halka.
  * `background` bir sınıf (`bg-sheen-ember`, `bg-gradient-*`, `bg-horizon-*`)
  * ya da düğüm (fotoğraf, `wallpaper`); sınıf düz renk yedeği ile gelir,
  * elle degrade yazılmaz. İçteki parça için `ShowcaseCard`: `bg-overlay
@@ -60,7 +60,7 @@ export function ShowcaseStrip({ label, children, className }: ShowcaseStripProps
       role="region"
       aria-label={label}
       tabIndex={0}
-      className={cn("w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-3xl md:overflow-visible", className)}
+      className={cn("w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl md:overflow-visible", className)}
     >
       <style href="ui-showcase-strip" precedence="default">
         {CSS}
@@ -93,7 +93,7 @@ export function ShowcasePanel({ background, children, caption, showCaption = fal
   return (
     <li
       className={cn(
-        "ui-showcase-panel relative isolate grid aspect-[4/5] w-4/5 shrink-0 snap-start place-items-center overflow-hidden rounded-3xl bg-surface p-5 ring-1 ring-inset ring-line-soft sm:w-[46%] md:w-auto",
+        "ui-showcase-panel relative isolate grid aspect-[4/5] w-4/5 shrink-0 snap-start place-items-center overflow-hidden rounded-2xl bg-surface p-5 ring-1 ring-inset ring-line-soft sm:w-[46%] md:w-auto",
         className,
       )}
     >

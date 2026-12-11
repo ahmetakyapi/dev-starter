@@ -523,6 +523,12 @@ describe('ışıltı degradeleri (bg-sheen-*)', () => {
   const KNOWLEDGE = readFileSync(new URL('../knowledge/gradient-palettes.md', import.meta.url), 'utf8')
   const ink = (k: 'light' | 'dark') => parseColor(horizonInk[k]).rgb
 
+  it('sheen-grain üç CSS dosyasında aynı', () => {
+    const grain = THEME_CSS.match(/@utility sheen-grain \{[\s\S]*?\n\}\n/)?.[0]
+    expect(grain, 'theme.css → @utility sheen-grain').toBeTruthy()
+    for (const css of FILES) expect(css).toContain(grain!)
+  })
+
   for (const [key, s] of Object.entries(sheens)) {
     it(`${key}: tokens.ts = theme.css = iki şablon; knowledge'da`, () => {
       const line = `${s.variable}: ${s.value};`

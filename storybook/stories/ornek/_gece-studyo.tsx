@@ -51,7 +51,7 @@ const SERIF = { fontFamily: "var(--font-serif-face), serif" } as const;
 const WRAP = "mx-auto w-full max-w-[76rem] px-5 sm:px-8";
 const SECTION = `${WRAP} py-20 sm:py-28`;
 const CTA = "inline-flex min-h-11 items-center gap-2 rounded-xl bg-cta px-5 text-base font-medium text-on-brand shadow-cta transition-[filter] hover:brightness-110";
-const CARD = "rounded-3xl bg-surface ring-1 ring-line-soft";
+const CARD = "rounded-2xl bg-surface ring-1 ring-line-soft";
 
 function Pill({ children }: { children: ReactNode }) {
   return <p className="mx-auto w-fit rounded-full px-3.5 py-1.5 text-base text-strong ring-1 ring-line">{children}</p>;

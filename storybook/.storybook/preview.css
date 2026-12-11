@@ -13,7 +13,7 @@
 /* Ufuk sınıfları tokens.ts'ten okunur (Tema → Ufuk Degradeleri): adlar kaynakta düz yazılı değil. */
 @source inline("bg-horizon-{sunrise,midnight,faraday,dusk,fjord,lavender,dune,deep-sea}");
 @source inline("bg-gradient-{aurora-night,mango-tango,golden-hour,sea-glass,forest-mist,lavender-fields,arctic-ice,coral-reef,deep-ocean,desert-dune,cotton-candy,neon-lime,tropical-punch,steel-sky,rose-gold,cherry-cola,electric-dream,peacock,grape-soda,midnight-bloom}");
-@source inline("bg-sheen-{ember,mist,lagoon,mint,dawn}");
+@source inline("bg-sheen-{ember,mist,lagoon,mint,dawn} sheen-grain");
 
 /* next/font yerine (Storybook'ta yalnız görüntü için) Google Fonts bağlantısı
    preview-head.html'de; şablonun beklediği değişken adları buradan. */

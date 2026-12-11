@@ -771,11 +771,11 @@
    Katalog: Storybook → Tema → Işıltı Degradeleri; knowledge/gradient-palettes.md.
    -------------------------------------------------------------------------- */
 :root {
-  --sheen-ember: radial-gradient(120% 78% at 0% 0%, rgb(255 210 191 / 0) 84%, rgb(255 210 191 / 0.42) 93%, rgb(255 210 191 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #ffe6d9 0%, rgb(255 138 107 / 0.95) 48%, rgb(255 138 107 / 0.55) 82%, rgb(255 138 107 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(200 90 73 / 0.7) 0%, rgb(200 90 73 / 0) 100%), linear-gradient(165deg, #c85a49 0%, #8e3f50 48%, #5b2e56 80%);
-  --sheen-mist: radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #e6e9f0 0%, rgb(216 197 255 / 0.95) 48%, rgb(216 197 255 / 0.55) 82%, rgb(216 197 255 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(216 248 231 / 0.7) 0%, rgb(216 248 231 / 0) 100%), linear-gradient(200deg, #b9d8ff 0%, #c9cdff 50%, #d8d2f5 100%);
-  --sheen-lagoon: radial-gradient(120% 78% at 0% 0%, rgb(184 251 233 / 0) 84%, rgb(184 251 233 / 0.42) 93%, rgb(184 251 233 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #d7f9ee 0%, rgb(54 217 198 / 0.95) 48%, rgb(54 217 198 / 0.55) 82%, rgb(54 217 198 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(13 127 123 / 0.7) 0%, rgb(13 127 123 / 0) 100%), linear-gradient(160deg, #0d7f7b 0%, #0a5562 45%, #062a4a 80%);
-  --sheen-mint: radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #e8fff1 0%, rgb(184 242 214 / 0.95) 48%, rgb(184 242 214 / 0.55) 82%, rgb(184 242 214 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(232 255 241 / 0.7) 0%, rgb(232 255 241 / 0) 100%), linear-gradient(210deg, #0e8f6e 0%, #3ed3a4 50%, #8fe6c4 100%);
-  --sheen-dawn: radial-gradient(120% 78% at 0% 0%, rgb(255 255 255 / 0) 84%, rgb(255 255 255 / 0.42) 93%, rgb(255 255 255 / 0) 100%), radial-gradient(120% 78% at 0% 0%, #ffe3e8 0%, rgb(243 201 236 / 0.95) 48%, rgb(243 201 236 / 0.55) 82%, rgb(243 201 236 / 0) 100%), radial-gradient(70% 45% at 0% 100%, rgb(231 214 255 / 0.7) 0%, rgb(231 214 255 / 0) 100%), linear-gradient(200deg, #8eb7ff 0%, #c6cfff 45%, #e7d6ff 100%);
+  --sheen-ember: radial-gradient(150% 105% at 108% -12%, rgb(255 230 217 / 0) 47%, rgb(255 230 217 / 0.5) 53%, rgb(255 230 217 / 0) 58%, rgb(200 90 73 / 0.26) 64%, rgb(200 90 73 / 0) 72%), radial-gradient(115% 85% at -18% 118%, rgb(255 138 107 / 0) 42%, rgb(255 138 107 / 0.5) 50%, rgb(255 138 107 / 0) 58%), radial-gradient(120% 70% at 30% 135%, rgb(200 90 73 / 0) 50%, rgb(200 90 73 / 0.28) 57%, rgb(200 90 73 / 0) 65%), radial-gradient(70% 55% at 10% 6%, rgb(255 230 217 / 0.95) 0%, rgb(255 230 217 / 0) 70%), radial-gradient(85% 65% at 96% 100%, rgb(91 46 86 / 0.95) 0%, rgb(91 46 86 / 0) 72%), linear-gradient(148deg, #ffe6d9 0%, #ff8a6b 32%, #c85a49 66%, #5b2e56 100%);
+  --sheen-mist: radial-gradient(150% 105% at 108% -12%, rgb(230 233 240 / 0) 47%, rgb(230 233 240 / 0.72) 53%, rgb(230 233 240 / 0) 58%, rgb(185 216 255 / 0.2) 64%, rgb(185 216 255 / 0) 72%), radial-gradient(115% 85% at -18% 118%, rgb(216 197 255 / 0) 42%, rgb(216 197 255 / 0.5) 50%, rgb(216 197 255 / 0) 58%), radial-gradient(120% 70% at 30% 135%, rgb(216 248 231 / 0) 50%, rgb(216 248 231 / 0.28) 57%, rgb(216 248 231 / 0) 65%), radial-gradient(70% 55% at 10% 6%, rgb(230 233 240 / 0.95) 0%, rgb(230 233 240 / 0) 70%), radial-gradient(85% 65% at 96% 100%, rgb(216 197 255 / 0.95) 0%, rgb(216 197 255 / 0) 72%), linear-gradient(160deg, #b9d8ff 0%, #d8c5ff 32%, #d8f8e7 66%, #e6e9f0 100%);
+  --sheen-lagoon: radial-gradient(150% 105% at 108% -12%, rgb(215 249 238 / 0) 47%, rgb(215 249 238 / 0.34) 53%, rgb(215 249 238 / 0) 58%, rgb(6 42 74 / 0.4) 64%, rgb(6 42 74 / 0) 72%), radial-gradient(115% 85% at -18% 118%, rgb(54 217 198 / 0) 42%, rgb(54 217 198 / 0.5) 50%, rgb(54 217 198 / 0) 58%), radial-gradient(120% 70% at 30% 135%, rgb(13 127 123 / 0) 50%, rgb(13 127 123 / 0.28) 57%, rgb(13 127 123 / 0) 65%), radial-gradient(70% 55% at 10% 6%, rgb(215 249 238 / 0.95) 0%, rgb(215 249 238 / 0) 70%), radial-gradient(85% 65% at 96% 100%, rgb(6 42 74 / 0.95) 0%, rgb(6 42 74 / 0) 72%), linear-gradient(152deg, #d7f9ee 0%, #36d9c6 32%, #0d7f7b 66%, #062a4a 100%);
+  --sheen-mint: radial-gradient(150% 105% at 108% -12%, rgb(232 255 241 / 0) 47%, rgb(232 255 241 / 0.6) 53%, rgb(232 255 241 / 0) 58%, rgb(14 143 110 / 0.22) 64%, rgb(14 143 110 / 0) 72%), radial-gradient(115% 85% at -18% 118%, rgb(184 242 214 / 0) 42%, rgb(184 242 214 / 0.5) 50%, rgb(184 242 214 / 0) 58%), radial-gradient(120% 70% at 30% 135%, rgb(62 211 164 / 0) 50%, rgb(62 211 164 / 0.28) 57%, rgb(62 211 164 / 0) 65%), radial-gradient(70% 55% at 10% 6%, rgb(232 255 241 / 0.95) 0%, rgb(232 255 241 / 0) 70%), radial-gradient(85% 65% at 96% 100%, rgb(14 143 110 / 0.95) 0%, rgb(14 143 110 / 0) 72%), linear-gradient(150deg, #e8fff1 0%, #b8f2d6 32%, #3ed3a4 66%, #0e8f6e 100%);
+  --sheen-dawn: radial-gradient(150% 105% at 108% -12%, rgb(255 227 232 / 0) 47%, rgb(255 227 232 / 0.7) 53%, rgb(255 227 232 / 0) 58%, rgb(142 183 255 / 0.18) 64%, rgb(142 183 255 / 0) 72%), radial-gradient(115% 85% at -18% 118%, rgb(231 214 255 / 0) 42%, rgb(231 214 255 / 0.5) 50%, rgb(231 214 255 / 0) 58%), radial-gradient(120% 70% at 30% 135%, rgb(198 207 255 / 0) 50%, rgb(198 207 255 / 0.28) 57%, rgb(198 207 255 / 0) 65%), radial-gradient(70% 55% at 10% 6%, rgb(255 227 232 / 0.95) 0%, rgb(255 227 232 / 0) 70%), radial-gradient(85% 65% at 96% 100%, rgb(142 183 255 / 0.95) 0%, rgb(142 183 255 / 0) 72%), linear-gradient(155deg, #ffe3e8 0%, #e7d6ff 32%, #c6cfff 66%, #8eb7ff 100%);
 }
 
 @utility bg-sheen-ember {
@@ -792,6 +792,33 @@
 }
 @utility bg-sheen-dawn {
   background-image: var(--sheen-dawn);
+}
+
+/* İnce film greni: ışıltı yüzeylerinde degradenin bantlaşmasını kırar,
+   baskı kâğıdı dokusu verir. Kendi yığın bağlamını kurar; tane zeminle
+   içerik arasında durur (z -1), metnin üstüne düşmez. Gren renksizdir
+   (yalnız saydamlık), iki temada ve her degradede aynı. */
+@utility sheen-grain {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+  }
+
+  @media (forced-colors: active) {
+    &::after {
+      display: none;
+    }
+  }
 }
 
 

@@ -27,25 +27,67 @@ function split(title: string) {
   );
 }
 
+/** Kullanımda: aynı degrade afiş dışında da çalışır (kapak, boş durum, bilet). */
+function InUse() {
+  const lagoon = sheens.lagoon;
+  const dawn = sheens.dawn;
+  const ember = sheens.ember;
+  const ink = (k: "light" | "dark") => (k === "light" ? "text-horizon-light" : "text-horizon-dark");
+  return (
+    <ul role="list" className="grid gap-5 lg:grid-cols-3">
+      <li className="grid gap-3">
+        <div className={`sheen-grain flex aspect-[1200/630] flex-col justify-between overflow-hidden rounded-2xl p-6 ${lagoon.css}`}>
+          <p className={`text-small font-medium ${ink(lagoon.inkTop)}`}>Kıyı Notları · Bülten</p>
+          <p className={`text-heading leading-tight font-semibold tracking-tight text-balance ${ink(lagoon.ink)}`}>Sakin Suda Hızlı Teslim</p>
+        </div>
+        <Note className="px-1 text-body">Kapak ve OG görseli: başlık dip köşede, künye ışık köşesinde.</Note>
+      </li>
+      <li className="grid gap-3">
+        <div className={`sheen-grain grid aspect-[1200/630] place-items-center overflow-hidden rounded-2xl p-6 text-center ${dawn.css}`}>
+          <div className={`grid max-w-xs gap-1.5 ${ink(dawn.ink)}`}>
+            <p className={`text-title font-semibold ${ink(dawn.ink)}`}>Henüz Kayıt Yok</p>
+            <p className={`text-base ${ink(dawn.ink)}`}>İlk kaydı eklediğinde burada görünecek.</p>
+          </div>
+        </div>
+        <Note className="px-1 text-body">Boş durum: pastel aile, koyu mürekkep, tek kısa cümle.</Note>
+      </li>
+      <li className="grid gap-3">
+        <div className={`sheen-grain flex aspect-[1200/630] items-end justify-between gap-4 overflow-hidden rounded-2xl p-6 ${ember.css}`}>
+          <div className={`grid gap-1 ${ink(ember.ink)}`}>
+            <p className={`text-small font-medium opacity-85 ${ink(ember.ink)}`}>14 Mart · Kadıköy</p>
+            <p className={`text-heading leading-tight font-semibold tracking-tight ${ink(ember.ink)}`}>Gece Atölyesi</p>
+          </div>
+          <p className={`font-mono text-small tabular-nums ${ink(ember.ink)}`}>Bilet 0214</p>
+        </div>
+        <Note className="px-1 text-body">Etkinlik ve bilet: koyu dip, açık mürekkep, sayılar eşit genişlikte.</Note>
+      </li>
+    </ul>
+  );
+}
+
 function IsiltiSayfasi() {
+  const total = String(ENTRIES.length).padStart(2, "0");
   return (
     <DocPage>
       <PageHero
         eyebrow="Tema · Işıltı Degradeleri"
         title="Köşeden Işıyan Beş Zemin"
-        lead="Doğrusal paletlerin şeridi yerine yumuşak bir ağ: ışık bir köşeden yayılır, kenarında ince bir kıvrım çizgisi kalır, karşı köşe koyulaşır. Afiş, vitrin paneli, kapak kartı ve OG görseli için."
+        lead="Doğrusal şerit yerine ipek gibi bir yüzey: ışık bir köşeden yayılır, iki yumuşak kıvrım ışık ve gölge çifti bırakır, karşı köşe derinleşir; ince bir film greni bantlaşmayı kırar. Afiş, vitrin paneli, kapak kartı ve OG görseli için."
       />
-      <Section title="Beş Palet" description="Başlık sol altta, künye sol üstte. Renk haplarına dokununca kod kopyalanır.">
-        <ul role="list" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {ENTRIES.map(([key, s]) => (
-            <li key={key} className="grid gap-3">
+      <Section title="Beş Palet" description="Künye ve sıra ışık köşesinde, başlık ve haplar dipte; iki bölgenin mürekkebi ayrı. Renk haplarına dokununca kod kopyalanır.">
+        <ul role="list" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {ENTRIES.map(([key, s], i) => (
+            <li key={key} className={`grid content-start gap-3 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
               <PalettePoster
                 background={s.css}
                 ink={s.ink}
-                eyebrow={s.mood}
+                inkTop={s.inkTop}
+                eyebrow={s.mood.replace(", ", " · ")}
+                index={`${String(i + 1).padStart(2, "0")} / ${total}`}
                 title={split(s.title)}
                 colors={s.stops.map((value) => ({ value }))}
                 label={`${s.title} Renkleri`}
+                shape={i < 2 ? "landscape" : "portrait"}
               />
               <Note className="px-1 text-body">{s.use}</Note>
               <div className="flex items-center justify-between gap-2 px-1">
@@ -56,11 +98,14 @@ function IsiltiSayfasi() {
           ))}
         </ul>
       </Section>
-      <Section title="Kullanım" description="Değeri elle yazma; sınıfı ya da JS aynasını kullan. Tam sayfa zemin yapma: kıvrım çizgisi büyüyünce bulanık bir halkaya döner.">
-        <CodeBlock label="Işıltı degradesi örneği">{`<article className="bg-sheen-lagoon text-horizon-light">…</article>
+      <Section title="Kullanımda" description="Afişin dışında da aynı kural: künye ışık köşesinde, başlık dipte, tek kısa cümle.">
+        <InUse />
+      </Section>
+      <Section title="Kullanım" description="Değeri elle yazma; sınıfı ya da JS aynasını kullan. Tam sayfa zemin yapma: kıvrımlar büyüyünce bulanık halkalara döner. Gren için `sheen-grain` ekle.">
+        <CodeBlock label="Işıltı degradesi örneği">{`<article className="bg-sheen-lagoon sheen-grain text-horizon-light">…</article>
 
 import { sheens } from "@ahmetakyapi/theme";
-const { value, stops, ink } = sheens.lagoon;`}</CodeBlock>
+const { value, stops, ink, inkTop } = sheens.lagoon;`}</CodeBlock>
       </Section>
     </DocPage>
   );

@@ -31,19 +31,21 @@ import { cn } from '@/lib/utils'
  * (yan yana, sarar), `responsive` (dar kapta yan yana, en yakın
  * `@container` atası 22rem'i geçince alt alta; ata yoksa yan yana kalır).
  *
- * `PalettePoster`: 3/4 oranlı, `rounded-3xl` afiş; `background` degrade
- * sınıfı (`bg-sheen-ember`, `bg-gradient-*`), `ink` metin rengi (`light` →
- * `text-horizon-light`, `dark` → `text-horizon-dark`). Sol üstte kısa künye,
- * sol altta iki satırlık büyük başlık, sağ altta haplar; telefonda haplar
- * başlığın altına iner (afiş kap sorgusuyla ölçülür, ekranla değil: iki
- * sütunlu ızgarada dar afiş de doğru dizilir). İçerik sığmazsa afiş uzar, taşmaz.
+ * `PalettePoster`: 3/4 (`shape="landscape"`: 5/4) oranlı, `rounded-2xl`
+ * afiş; `background` degrade sınıfı (`bg-sheen-ember`, `bg-gradient-*`).
+ * İki bölge, iki mürekkep: üst satır (künye + sıra) `inkTop`, alt bölge
+ * (başlık + haplar) `ink`; ışık köşesi açık, dibi koyu degradede ikisi
+ * farklıdır (`sheens.<ad>.inkTop` / `.ink`). Sol altta iki satırlık büyük
+ * başlık, sağ altta haplar; dar afişte haplar başlığın altına iner (afiş
+ * kap sorgusuyla ölçülür, ekranla değil). `sheen-grain` ince film greni
+ * ekler (varsayılan açık). İçerik sığmazsa afiş uzar, taşmaz.
  *
  * ERİŞİLEBİLİRLİK: liste `label` adlı; her hap bir buton, adı "Kodu
  * kopyala: <ad> <kod>"; görünen kod adın içinde, geri bildirim de ada
  * eklenir. Sonuç ortak, görünmez canlı bölgede (`aria-live` polite) de
  * okunur. Daire süs; renk adı verilmişse buton adında.
  *
- *   <PalettePoster background="bg-sheen-ember" ink="light" eyebrow="Palet 04" title={<>Gün Batımı<br />Kıyısı</>} colors={[{ value: "#…", name: "Şeftali" }]} />
+ *   <PalettePoster background="bg-sheen-ember" ink="light" inkTop="dark" eyebrow="Sıcak · Gece" index="01 / 05" title={<>Kor<br />Akşamı</>} colors={[{ value: "#…", name: "Şeftali" }]} />
  */
 
 const RESET_AFTER = 1600
@@ -180,46 +182,68 @@ export function SwatchPill({ value, name, state, onCopy, className }: SwatchPill
 export type PalettePosterProps = {
   /** Degrade zemin sınıfı: `bg-sheen-ember`, `bg-gradient-coral-reef`… */
   background: string
-  /** Zemine göre metin rengi (`knowledge/gradient-palettes.md` → Metin Kuralı). */
+  /** Alt bölgenin (başlık + haplar) metin rengi (`knowledge/gradient-palettes.md` → Metin Kuralı). */
   ink: 'light' | 'dark'
-  /** Sol üstteki kısa künye ("Palet 04"). */
+  /** Üst satırın metin rengi; ışık köşesi açık olan degradede alttan farklıdır (`sheens.<ad>.inkTop`). Verilmezse `ink`. */
+  inkTop?: 'light' | 'dark'
+  /** Sol üstteki kısa künye ("Sıcak · Gece"). */
   eyebrow?: string
+  /** Sağ üstteki sıra ("01 / 05"); süs değil, dizideki yer. */
+  index?: string
   /** İki satırlık başlık (satır sonu `<br />` ile). */
   title: ReactNode
   colors: readonly Swatch[]
   /** Hap listesinin adı; verilmezse "Renk Kodları". */
   label?: string
   headingLevel?: 2 | 3
+  /** `portrait` 3:4 afiş (varsayılan), `landscape` 5:4 vitrin afişi. */
+  shape?: 'portrait' | 'landscape'
+  /** Film greni (`sheen-grain`): degradenin bantlaşmasını kırar. Varsayılan açık. */
+  grain?: boolean
   className?: string
 }
+
+const INK = { light: 'text-horizon-light', dark: 'text-horizon-dark' } as const
 
 export function PalettePoster({
   background,
   ink,
+  inkTop,
   eyebrow,
+  index,
   title,
   colors,
   label = 'Renk Kodları',
   headingLevel = 3,
+  shape = 'portrait',
+  grain = true,
   className,
 }: PalettePosterProps) {
   const H = headingLevel === 2 ? 'h2' : 'h3'
+  const top = INK[inkTop ?? ink]
   return (
     <article
       className={cn(
-        '@container flex aspect-[3/4] w-full flex-col justify-between gap-8 rounded-3xl p-6 sm:p-8',
+        '@container flex w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-8',
+        shape === 'landscape' ? 'aspect-[5/4]' : 'aspect-[3/4]',
+        grain && 'sheen-grain',
         background,
-        ink === 'light' ? 'text-horizon-light' : 'text-horizon-dark',
         className,
       )}
     >
-      {eyebrow ? (
-        <p className="text-base font-medium opacity-85">{eyebrow}</p>
+      {/* Mürekkep her metin öğesinin kendisinde: belge sayfası başlık rengini ezse de afiş doğru kalır. */}
+      {eyebrow || index ? (
+        <div className={cn('flex items-baseline justify-between gap-4 text-small font-medium', top)}>
+          <p className={top}>{eyebrow}</p>
+          {index ? <p className={cn('font-mono tabular-nums opacity-80', top)}>{index}</p> : null}
+        </div>
       ) : (
         <span aria-hidden />
       )}
-      <div className="flex flex-col gap-6 @min-[22rem]:flex-row @min-[22rem]:items-end @min-[22rem]:justify-between">
-        <H className="text-display font-semibold tracking-tight text-balance">{title}</H>
+      <div className={cn('flex flex-col gap-6 @min-[22rem]:flex-row @min-[22rem]:items-end @min-[22rem]:justify-between', INK[ink])}>
+        <H className={cn('text-display leading-[0.95] font-semibold tracking-tight text-balance @min-[26rem]:text-hero', INK[ink])}>
+          {title}
+        </H>
         <SwatchList colors={colors} label={label} orientation="responsive" className="shrink-0" />
       </div>
     </article>

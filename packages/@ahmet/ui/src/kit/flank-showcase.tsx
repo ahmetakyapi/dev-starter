@@ -20,7 +20,7 @@ import { cn } from "../utils";
  * sağ liste; kartlar dikeyde ortalanır. `md` altında görsel ÜSTE çıkar
  * (yalnız görsel sıra; DOM sırası sol kartlar, görsel, sağ kartlar), kartlar
  * telefonda tek, `sm`de iki sütun (tek kalan son kart iki sütunu kaplar).
- * Kart: `rounded-3xl bg-surface` + kıl halka, ağır gölge yok; üstte soluk
+ * Kart: `rounded-2xl bg-surface` + kıl halka, ağır gölge yok; üstte soluk
  * ikon (kare kutu YOK), başlık `text-lead`, açıklama `text-base text-muted`.
  * `glow`: görselin arkasına birincil renkten yumuşak radyal ışık. Sunucu
  * bileşeni.
@@ -108,7 +108,7 @@ export type FlankCardProps = {
 
 export function FlankCard({ icon, title, children, as: Heading = "h3", className }: FlankCardProps) {
   return (
-    <li className={cn("flex min-w-0 flex-col items-center gap-3 rounded-3xl bg-surface p-6 text-center ring-1 ring-line-soft sm:p-7", className)}>
+    <li className={cn("flex min-w-0 flex-col items-center gap-3 rounded-2xl bg-surface p-6 text-center ring-1 ring-line-soft sm:p-7", className)}>
       {icon ? (
         <span aria-hidden className="text-muted [&_svg]:size-6">
           {icon}
