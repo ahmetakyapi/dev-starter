@@ -34,7 +34,7 @@ gerekçe: `knowledge/decisions.md` → "Bağlam Dosyaları".
 
 ```text
 guides/      12 rehber, sırayla okunur (00 kimlik → 08 yayına çıkış → 11 VPS/e-posta/push)
-machine/     global CLAUDE.md + brain/ (me, voice, taste, facts) + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game, game-dev)
+machine/     global CLAUDE.md + brain/ (me, voice, taste, facts) + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game, game-dev, ci-kirmizi)
 packages/    @ahmet/theme (Tailwind v4 theme.css + tokens.ts) · @ahmet/ui (snippets/ui'dan üretilen kit)
 evals/       ajan sınavları (/eval): örnekler, saklı örnekler, GEÇTİ/KALDI hakemi, iyileştirme günlüğü
 knowledge/   inbox · proposed/ · themes/ · decisions · mistakes (indeksli) · patterns · tech-radar · design-references · references · live-projects-audit · design-directions + direction-log (proje başına yön seçimi) · gradient-palettes (20 degrade, ajanlar için)

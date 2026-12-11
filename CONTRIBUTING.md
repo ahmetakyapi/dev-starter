@@ -182,7 +182,9 @@ git tag theme-v3.2.0 && git push origin theme-v3.2.0               # ui için: u
 
 İş, etiketteki sürüm `package.json`la aynı değilse ya da o sürüm zaten
 yayındaysa durur; testler, derleme, `verify:exports` ve `verify:kit` geçmeden
-yayınlamaz. Elle tetikleme: Actions → Release → Run workflow.
+yayınlamaz. Elle tetikleme: Actions → Release → Run workflow, dal olarak
+`main`. Yayın yalnız `main`deki commit'ten: başka daldan tetikleme ya da
+`main`de olmayan commit'e konmuş etiket ilk adımda durur.
 
 ## Hook Eklemek
 
