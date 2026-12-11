@@ -2245,3 +2245,45 @@ ile 1440/390'da ölçüldü).
 - **Araç notu:** stüdyo sitesinin ilk Playwright yüklemesi vekil sunucuda "upstream request
   failed" ile boş döndü, ikinci denemede tam geldi. `/harvest` adım 1'e "başlık ve h1
   listesi boşsa bir kez yeniden dene" eklendi.
+
+## Oyun Geliştirme Sistemi (2026-12-11)
+
+**Karar:** Oyun işi için ayrı bir skill paketi (`machine/skills/game-dev/`), bir
+komut (`/new-game`), saf TS çekirdek parçalar (`snippets/game/`: sabit adım,
+his matematiği, tohumlu rastgelelik; testli), yol kapsamlı kural
+(`machine/rules/game.md`) ve web + mobil iskelet (`game-dev/assets/scaffold/`).
+Ayrı bir `templates/game` projesi açılmadı: iskelet `nextjs-fullstack`
+şablonunun üstüne uygulanır.
+
+**Neden:** Canlı oyunlarımız (sek-sek, Parkizane, Dungeon Mates, Harfiyen,
+Mimio, Karalama, ElevenForge) aynı sorunları ayrı ayrı çözdü: sabit adım,
+dokunmatik kontrol, skor doğrulama, göç, oyun günü. Yeni oyunda bunlar
+sıfırdan yazılıyordu. Skill önce bu çözümlere (`reference/calma-haritasi.md`)
+ve sektöre bakmayı, sonra altı kararı (`docs/GAME.md`) zorunlu tutar.
+
+**Mobil yolu — Capacitor 8 + Next statik dışa aktarım:** aynı kod, iki derleme.
+`CAPACITOR_BUILD=1` iken `pageExtensions` `*.web.ts(x)`'i dışlar: API uçları
+(`route.web.ts`) ve `proxy.web.ts` mobil pakete girmez. Next 16.5.1 ile
+denendi: web derlemesi `/api/score`u ƒ olarak taşır, mobil derleme uyarısız
+`out/` üretir. Sonek olmadan dışa aktarım yine geçer ama API ve proxy
+modüllerini derler; veritabanı kodu mobil derlemeyi kırabilir. Alternatifler:
+React Native/Expo (oyun kodu iki kez yazılır), saf PWA (App Store'a çıkmaz),
+Tauri mobil (eklenti ekosistemi daha ince).
+
+**Ayrı şablon yerine iskelet:** `templates/game` bir kilit dosyası, CI işi ve
+sağlık kontrolü yükü getirir; oyunların motoru (Canvas 2D, Pixi, Phaser, R3F)
+farklı olduğu için tek şablon çoğuna yanlış olurdu.
+
+**Gerçek zamanlı çok oyunculu:** Vercel Functions WebSocket (Fluid compute)
+bağlantıyı tek örneğe sabitler ve süre sınırında kapatır; oda durumu Redis'te
+tutulmazsa yeniden bağlanan oyuncu başka örneğe düşer. Bu yüzden varsayılan
+ayrı oyun sunucusu (Railway/Fly, Dungeon Mates ve Karalama'daki gibi);
+Vercel WS yalnız kısa oturumlu, durumu dışarıda tutulan odalar için.
+
+### Değişti (2026-12-11) — `/game` Komutu
+
+**Önceki karar:** reference-to-game ile "ayrı komut (`/game`) eklenmedi".
+**Yeni karar:** `/new-game` eklendi. reference-to-game bir görselin stilini
+oyuna taşır; `/new-game` araştırma, karar, altyapı ve mağaza hazırlığını
+yürütür. Görsel referans varsa önce reference-to-game, sonra `game-dev`.
+

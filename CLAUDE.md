@@ -34,7 +34,7 @@ gerekçe: `knowledge/decisions.md` → "Bağlam Dosyaları".
 
 ```text
 guides/      12 rehber, sırayla okunur (00 kimlik → 08 yayına çıkış → 11 VPS/e-posta/push)
-machine/     global CLAUDE.md + brain/ (me, voice, taste, facts) + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game)
+machine/     global CLAUDE.md + brain/ (me, voice, taste, facts) + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game, game-dev)
 packages/    @ahmet/theme (Tailwind v4 theme.css + tokens.ts) · @ahmet/ui (snippets/ui'dan üretilen kit)
 evals/       ajan sınavları (/eval): örnekler, saklı örnekler, GEÇTİ/KALDI hakemi, iyileştirme günlüğü
 knowledge/   inbox · proposed/ · themes/ · decisions · mistakes (indeksli) · patterns · tech-radar · design-references · references · live-projects-audit · design-directions + direction-log (proje başına yön seçimi) · gradient-palettes (20 degrade, ajanlar için)
@@ -42,7 +42,7 @@ agents/      12 rol tanımı + AGENT_PROTOCOL.md (haberleşme, orkestrasyon, Gö
 rules/       10 kural dosyası (aşağıdaki tablo) · phases/ planning, development, e2e-polish, release-maintenance
 hooks/       gate-guard · quality-scan · routemap-sync · session-brief · git-pre-commit (+ lib/)
 scripts/     health-check · test-hooks · slop-scan · audit-project · verify-* · build-* · add-ui · add-figure-kit
-.claude/     settings.json (hook'lar) · rules/ · commands/ (22) · agents/ (9 wrapper) · skills/clone-website
+.claude/     settings.json (hook'lar) · rules/ · commands/ (23) · agents/ (9 wrapper) · skills/clone-website
 templates/   nextjs-fullstack · landing · agentic-chat · docs/ (KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS)
 storybook/   görsel katalog (Storybook 10, kendi kilidi) · snippets/ hazır parçalar + ui/ kütüphanesi + fonts/ + live-preview/
 ```
@@ -114,6 +114,7 @@ bash scripts/audit-project.sh ~/Desktop/Projects/<proje>   # canlı proje deneti
 | `/deploy` | Vercel deployment checklist |
 | `/release [seviye]` | Versiyon artırma + changelog |
 | `/agentic [konu]` | Agentic UI karar ağacı — tool, kontrol, state, dsl, test, kurulum, denetle |
+| `/new-game [ad] [fikir]` | Yeni web oyunu (App Store / Google Play'e hazır): kendi oyunlarımızdan + sektörden araştır, motor/fizik/ağ/veri/mobil kararı, iskelet, ilk sahne (`game-dev` skill'i) |
 | `/clone-website <url>` | Ölçümlü site klonu: betikli yakalama, stil dökümü, varlık indirme, piksel/tipografi farkı geçene kadar düzeltme (Playwright; skill, yalnız bu depoda) |
 
 Dosyalar `.claude/commands/<ad>.md` (`/clone-website`: `.claude/skills/clone-website/SKILL.md`).

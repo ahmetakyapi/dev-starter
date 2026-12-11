@@ -608,7 +608,7 @@ for f in .claude/agents/*.md; do
 done
 
 # Komutlar: beklenen liste CLAUDE.md tablosu + bootstrap symlink'leriyle ayni evren
-COMMANDS=("kickoff" "roadmap" "new-project" "plan" "story" "gate" "fix" "grill" "eval" "research" "status" "retro" "evolve" "theme" "snippet" "check" "review-ui" "reference" "harvest" "deploy" "release" "agentic")
+COMMANDS=("kickoff" "roadmap" "new-project" "plan" "story" "gate" "fix" "grill" "eval" "research" "status" "retro" "evolve" "theme" "snippet" "check" "review-ui" "reference" "harvest" "deploy" "release" "agentic" "new-game")
 for c in "${COMMANDS[@]}"; do
   if [ -f ".claude/commands/${c}.md" ]; then
     pass "/$c komutu mevcut"
