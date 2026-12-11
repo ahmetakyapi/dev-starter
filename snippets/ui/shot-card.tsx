@@ -344,10 +344,12 @@ export function ShotCard({
       )}
       <div className="flex items-start justify-between gap-4 px-1">
         <div className="min-w-0">
-          <Title className="text-body font-medium text-strong">{title}</Title>
-          {description && <p className="mt-0.5 text-small text-muted text-pretty">{description}</p>}
+          {/* Ton sırası: başlık strong > açıklama body > künye muted (künye açıklamadan koyu olmaz).
+              Büyük sahnenin altında okunur boy: açıklama text-base, künye text-small'dan küçük değil. */}
+          <Title className="text-read font-medium text-strong">{title}</Title>
+          {description && <p className="mt-1 text-base text-body text-pretty">{description}</p>}
           {meta && meta.length > 0 && (
-            <p className="mt-1 text-micro text-soft">
+            <p className="mt-1.5 text-small text-muted">
               {meta.map((part, i) => (
                 <span key={part}>
                   {i > 0 && <span aria-hidden> · </span>}

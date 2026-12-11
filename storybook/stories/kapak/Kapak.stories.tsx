@@ -19,6 +19,7 @@ import { DigitRoll } from "@/components/ui/digit-roll";
 import { GlideLink } from "@/components/ui/glide-link";
 import { StatusIcon } from "@/components/ui/status-icon";
 import { LikeButton } from "@/components/ui/like-button";
+import { buttonClass } from "@/components/ui/Button";
 import { RulerToc } from "@/components/ui/ruler-toc";
 import { ScrollFocus } from "@/components/ui/scroll-focus";
 import { ShotCard } from "@/components/ui/shot-card";
@@ -683,7 +684,7 @@ function CalmShots() {
   return (
     <div className="grid gap-12">
       {SCENES.filter((s) => s.id !== "surec").map((s, i) => (
-        <ScrollFocus key={s.id}>
+        <ScrollFocus key={s.id} className="kh-sf">
           <ShotCard title={s.title} description={s.description} meta={s.meta} titleAs="h3" fit={s.fit} ratio={s.ratio} tone={s.tone} actions={<LikeButton count={likes[i] ?? 9} />}>
             {s.render()}
           </ShotCard>
@@ -805,6 +806,9 @@ const HERO_CSS = `
 .kh-float-b { animation-duration: 7.5s; animation-delay: -2s; }
 @keyframes kh-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .kh-in, .kh-float { animation: none; } }
+/* Akış kartları (ScrollFocus): tam netlik kartın üst kenarı görüş alanına %35 girince. Snippet'in
+   "entry" aralığı uzun kartta kartın dibi ekrana girene dek sürüyor, 280 px içerideki kart hâlâ buğuluydu. */
+@supports (animation-timeline: view()) { .ui-sf.kh-sf { animation-range: cover 0% cover 35vh; } }
 
 /* Canlı logo: katmanlar düşerek birleşir; üzerine gelince imleci izleyerek eğilir, katmanlar ayrılır, parlama izler. */
 .kh-mark { perspective: 640px; display: inline-grid; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -952,10 +956,11 @@ function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; t
           görsel kopyalanmaz.
         </p>
         <div className="kh-in flex flex-wrap items-center justify-center gap-3" style={step(4)}>
-          <a href={to("showcase--all-in-one")} target="_top" className={cn("group inline-flex h-12 items-center gap-2 rounded-full bg-strong px-6 text-base font-medium text-page shadow-raised hover:-translate-y-px", PRESS, FOCUS)}>
+          {/* Birincil eylem Başlangıç'takiyle aynı: marka eylemi (bg-cta), hap biçim, büyük boy; ekranda tek. */}
+          <a href={to("showcase--all-in-one")} target="_top" className={buttonClass({ variant: "brand", size: "lg", className: cn("group rounded-full", FOCUS) })}>
             Kataloğa Başla <AnimatedIcon icon={ArrowRightIcon} motion="nudge" size={18} />
           </a>
-          <a href={to("demo-app--portfolio")} target="_top" className={cn("inline-flex h-12 items-center rounded-full bg-surface px-6 text-base font-medium text-strong ring-1 ring-inset ring-line hover:-translate-y-px", PRESS, FOCUS)}>
+          <a href={to("demo-app--portfolio")} target="_top" className={buttonClass({ variant: "secondary", size: "lg", className: cn("rounded-full", FOCUS) })}>
             Örnek Sayfalar
           </a>
           <a href={REPO} target="_blank" rel="noreferrer" aria-label="Kod Deposu (yeni sekmede açılır)" className={cn("group grid size-12 place-items-center rounded-full text-muted hover:bg-surface hover:text-strong", PRESS, FOCUS)}>
@@ -1003,7 +1008,9 @@ function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; t
 function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
   return (
     <div className="min-h-dvh overflow-x-clip bg-page text-body">
+      {/* Dar ekranda yüzen bölüm butonu kahraman geçilene dek ve aşağı kaydırırken gizli: içeriği örtmez. */}
       <RulerToc
+        mobileAutoHide
         label="Kapakta"
         sections={[
           { id: "kapak-giris", label: "Hoş Geldin" },

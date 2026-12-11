@@ -16,25 +16,36 @@ export function DocPage({ children, className }: { children: ReactNode; classNam
   );
 }
 
-/** Sayfa başı: künye, büyük sıkı başlık, kısa giriş. */
+/**
+ * Sayfa başı: künye, büyük sıkı başlık, kısa giriş. Katalogdaki bütün bölüm
+ * kapakları (Başlangıç, Tema sayfaları, Vitrin) bu tek ölçeği kullanır:
+ * başlık `clamp(2.25rem, 5vw, 3.25rem)` / 500 / -0.035em, künye mono
+ * `text-base` (ilk ekranda küçük metin yok, `rules/design-tokens.md`).
+ * Display boy yalnız Tanıtım kapağında; başka sayfa kendi H1 boyunu açmaz.
+ * Başlıkta virgül yok; iki fikir gerekiyorsa ikinci yarım `text-muted` span.
+ * `children` eylem satırı ya da ek içerik için (başlık bloğunun altında).
+ */
+export const PAGE_HERO_TITLE = "text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.04] font-medium tracking-[-0.035em] text-balance text-strong";
+export const PAGE_HERO_EYEBROW = "font-mono text-base text-muted";
+
 export function PageHero({
   eyebrow,
   title,
   lead,
   children,
+  className,
 }: {
   eyebrow: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
   children?: ReactNode;
+  className?: string;
 }) {
   return (
-    <header className="max-w-3xl">
-      <p className="font-mono text-small text-muted">{eyebrow}</p>
-      <h1 className="mt-4 text-display font-medium tracking-[-0.035em] text-strong sm:text-[3.25rem] sm:leading-[1.04]">
-        {title}
-      </h1>
-      {lead ? <p className="mt-5 max-w-2xl text-lead text-body">{lead}</p> : null}
+    <header className={cn("max-w-3xl", className)}>
+      <p className={PAGE_HERO_EYEBROW}>{eyebrow}</p>
+      <h1 className={cn("mt-4", PAGE_HERO_TITLE)}>{title}</h1>
+      {lead ? <p className="mt-5 max-w-2xl text-lead text-body text-pretty">{lead}</p> : null}
       {children}
     </header>
   );

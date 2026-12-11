@@ -37,6 +37,27 @@ function serverShims(repoRoot: string): Plugin {
   };
 }
 
+/**
+ * Landing şablonunun site sabitleri (`templates/landing/lib/site.ts`) yer
+ * tutucu taşır (`PROJECT_NAME`); `/new-project` onları değiştirir, dosyaya
+ * dokunulmaz. Katalogda ham yer tutucu görünmesin diye bu modül hangi yoldan
+ * istenirse istensin (`@/lib/site`, `./site`) kurgusal markalı stub'a gider.
+ * Önce normal çözülür, sonuç şablon dosyasıysa değiştirilir: yol yazımı ne
+ * olursa olsun kaçmaz.
+ */
+function landingSiteStub(repoRoot: string, stub: string): Plugin {
+  const siteFile = path.join(repoRoot, "templates/landing/lib/site.ts");
+  return {
+    name: "dev-starter:landing-site-stub",
+    enforce: "pre",
+    async resolveId(source, importer, options) {
+      if (!/(^|\/)site(\.ts)?$/.test(source)) return null;
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      return resolved && path.normalize(resolved.id.split("?")[0]) === siteFile ? stub : null;
+    },
+  };
+}
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
 
@@ -71,7 +92,10 @@ const config: StorybookConfig = {
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },
   features: { sidebarOnboardingChecklist: false },
   async viteFinal(config) {
-    config.plugins = [serverShims(repoRoot), resolveAt(repoRoot), tailwindcss(), ...(config.plugins ?? [])];
+    config.plugins = [
+      serverShims(repoRoot),
+      landingSiteStub(repoRoot, path.join(here, "stubs/landing-site.ts")),
+      resolveAt(repoRoot), tailwindcss(), ...(config.plugins ?? [])];
     config.define = { ...config.define, "process.cwd": '(() => "")' };
     // Depo kökündeki snippet ve şablon dosyaları storybook/ dışında: Vite'ın
     // dosya sunucusu onlara izin vermeli.

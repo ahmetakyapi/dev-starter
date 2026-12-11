@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import { expect, userEvent, within } from "storybook/test";
-import { DocPage, Note, Section, Token, storyHref } from "./_lib/doc";
+import { DocPage, Note, PageHero, Section, Token, storyHref } from "./_lib/doc";
 import { PathPicker, Timeline, type Horizon } from "../_lib/install-ui";
 
 /* Kataloğun vitrin yüzü. Kompozisyondaki her parça gerçek snippet
@@ -368,26 +368,29 @@ function WayPanel({ way }: { way: Way }) {
 function GirisSayfasi() {
   return (
     <DocPage>
-      <header className="grid gap-10">
-        <div className="max-w-4xl">
-          <p className="font-mono text-small text-muted">dev-starter · Görsel Katalog</p>
-          {/* Sakin Akış: degrade başlık yok, hiyerarşi tonla; başlıkta virgül yok. */}
-          <h1 className="mt-5 text-[clamp(2.5rem,6.5vw,4.5rem)] leading-[1] font-semibold tracking-[-0.045em] text-strong">
-            Sakin Yüzey <span className="text-muted">Renkli Veri</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lead text-body">
-            Ekosistemin bütün arayüzleri tek bir dille konuşur: beyaz sayfa, gri kuyu, içinde beyaz karolar. Arayüz geri çekilir, renk
-            yalnızca veride ve tek bir birincil eylemde kalır. Bu katalogdaki her şey projeye kopyalanan gerçek kaynak.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            <a href={storyHref("colors--overview")} target="_top" className={buttonClass({ variant: "brand", size: "lg" })}>
+      <div className="grid gap-10">
+        {/* Bölüm kapaklarının ortak ölçeği (PageHero); display boy yalnız Tanıtım'da.
+            Sakin Akış: degrade başlık yok, hiyerarşi tonla; başlıkta virgül yok. */}
+        <PageHero
+          className="max-w-4xl"
+          eyebrow="dev-starter · Görsel Katalog"
+          title={
+            <>
+              Sakin Yüzey <span className="text-muted">Renkli Veri</span>
+            </>
+          }
+          lead="Ekosistemin bütün arayüzleri tek bir dille konuşur: beyaz sayfa, gri kuyu, içinde beyaz karolar. Arayüz geri çekilir, renk yalnızca veride ve tek bir birincil eylemde kalır. Bu katalogdaki her şey projeye kopyalanan gerçek kaynak."
+        >
+          {/* Birincil eylem Tanıtım'dakiyle aynı: marka eylemi (bg-cta), hap biçim, büyük boy. */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={storyHref("colors--overview")} target="_top" className={buttonClass({ variant: "brand", size: "lg", className: "rounded-full" })}>
               Temayı İncele <ArrowRight />
             </a>
-            <a href="#kurulum" className={buttonClass({ variant: "secondary", size: "lg" })}>
+            <a href="#kurulum" className={buttonClass({ variant: "secondary", size: "lg", className: "rounded-full" })}>
               Kurulum
             </a>
           </div>
-        </div>
+        </PageHero>
         <section aria-labelledby="kompozisyon">
           <h2 id="kompozisyon" className="sr-only">
             Canlı Kompozisyon
@@ -397,7 +400,7 @@ function GirisSayfasi() {
         <Note>
           Toolbar'dan temayı ve paleti değiştir: kompozisyon gerçek bileşenlerden, anında döner.
         </Note>
-      </header>
+      </div>
 
       <Section id="ilkeler" title="Dört İlke" description="Kararların gerekçesi knowledge/decisions.md → Board Görsel Dili.">
         <ol className="grid gap-2 rounded-2xl bg-surface p-2 sm:grid-cols-2 lg:grid-cols-4">

@@ -76,7 +76,11 @@ const CSS = `
   box-shadow: inset 0 1.5px 0 0 var(--eclipse-core), inset 0 0.4rem 0.8rem -0.4rem color-mix(in oklab, var(--eclipse-core) 80%, transparent);
   -webkit-mask-image: radial-gradient(ellipse 26% 40% at 50% 0%, black 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 26% 40% at 50% 0%, black 30%, transparent 100%); }
-@media (min-width: 640px) { .ui-eclipse-planet { width: 175%; aspect-ratio: 2.7 / 1; } }`;
+@media (min-width: 640px) { .ui-eclipse-planet { width: 175%; aspect-ratio: 2.7 / 1; } }
+/* Gezegenin gövdesi sayfa zeminine dikişsiz erir: bölümün altı düz bir
+   çizgiyle bitmesin. Sonraki bölüm başka renkteyse --eclipse-fade-to ver. */
+.ui-eclipse-zone::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--eclipse-fade-to, var(--color-page))); }`;
 
 /** Altın oran adımlarıyla dağılan sabit yıldız konumları (her çizimde aynı). */
 const STARS = Array.from({ length: 44 }, (_, i) => {

@@ -27,7 +27,12 @@ import { cn } from "../utils";
  * - Tıklama bölüme kaydırır (hareket azaltmada anında), odak bölüme geçer
  *   (`tabIndex=-1` eklenir), adres `#id` olur.
  * - Dar ekranda (< md) cetvel yerine köşede kompakt buton: "01 Hoş Geldin"
- *   → açılır liste; dışarı tık ve Escape kapatır, odak butona döner.
+ *   → açılır liste; dışarı tık ve Escape kapatır, odak butona döner. Buton
+ *   alt güvenli alanın üstünde durur (`env(safe-area-inset-bottom)`).
+ * - `mobileAutoHide`: dar ekran butonu ilk bölüm (kahraman) geçilene dek ve
+ *   aşağı kaydırırken gizli, yukarı kaydırınca görünür (`scroll-hide-bar`
+ *   davranışı). Uzun akışta yüzen buton içeriği örtmesin diye; liste
+ *   açıkken gizlenmez. Gizliyken `inert`: klavye görünmeyen öğeye düşmez.
  *
  * ERİŞİLEBİLİRLİK: `nav` + `aria-label`; her satır gerçek bağlantı, adı
  * bölüm adı (balon `aria-hidden` görsel kopya). Okunan bölüm
@@ -62,6 +67,8 @@ type RulerTocProps = {
   length?: number;
   /** `fixed`: sol kenarda sabit (sayfa). `inline`: bulunduğu yerde (vitrin, hikaye). */
   placement?: "fixed" | "inline";
+  /** Dar ekran butonu: kahraman geçilene dek ve aşağı kaydırırken gizli (yalnız `fixed`). */
+  mobileAutoHide?: boolean;
   className?: string;
 };
 
@@ -73,10 +80,13 @@ export function RulerToc({
   reach = 50,
   length = 16,
   placement = "fixed",
+  mobileAutoHide = false,
   className,
 }: RulerTocProps) {
   const [active, setActive] = useState(sections[0]?.id);
   const [open, setOpen] = useState(false);
+  const autoHide = mobileAutoHide && placement === "fixed";
+  const [chipShown, setChipShown] = useState(false);
   const listId = useId();
   const rows = useRef<(HTMLAnchorElement | null)[]>([]);
   const list = useRef<HTMLOListElement>(null);
@@ -134,6 +144,37 @@ export function RulerToc({
     return () => io.disconnect();
   }, [sections]);
 
+  // Dar ekran butonu (mobileAutoHide): kahraman geçilmeden ve aşağı kaydırırken gizli.
+  // Pasif dinleyici + rAF; yön ancak 8 px'lik hareketten sonra değişir (titreşmesin).
+  useEffect(() => {
+    if (!autoHide) return;
+    const first = sections[0] ? document.getElementById(sections[0].id) : null;
+    let lastY = scrollY;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = scrollY;
+      const pastHero = first ? first.getBoundingClientRect().bottom < innerHeight * 0.5 : y > innerHeight;
+      if (!pastHero) {
+        setChipShown(false);
+        lastY = y;
+        return;
+      }
+      if (Math.abs(y - lastY) < 8) return;
+      setChipShown(y < lastY);
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [autoHide, sections]);
+
   // Dar ekran listesi: dışarı tık ve Escape.
   useEffect(() => {
     if (!open) return;
@@ -169,6 +210,7 @@ export function RulerToc({
 
   const fixed = placement === "fixed";
   const current = sections[activeIdx];
+  const chipVisible = !autoHide || chipShown || open;
 
   return (
     <>
@@ -230,7 +272,16 @@ export function RulerToc({
         </ol>
       </nav>
 
-      <div ref={mobile} className={cn(fixed ? "fixed bottom-4 left-4 z-30" : "relative", "md:hidden", className)}>
+      <div
+        ref={mobile}
+        inert={!chipVisible || undefined}
+        className={cn(
+          fixed ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-30" : "relative",
+          "transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none md:hidden",
+          !chipVisible && "pointer-events-none translate-y-[calc(100%+2rem)] opacity-0",
+          className,
+        )}
+      >
         <button
           ref={toggle}
           type="button"
