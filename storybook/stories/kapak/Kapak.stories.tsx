@@ -1041,7 +1041,7 @@ function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; 
 }
 
 export const Overview: Story = {
-  name: "Tanıtım",
+  name: "Kapak",
   render: function Render() {
     const [globals, updateGlobals] = useGlobals();
     const palette = (String(globals.palette ?? "signature") in palettes ? String(globals.palette ?? "signature") : "signature") as PaletteName;
