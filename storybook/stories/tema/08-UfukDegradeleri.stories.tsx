@@ -6,18 +6,18 @@ import { expect, within } from "storybook/test";
 import { CodeBlock } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import { horizons } from "../../../packages/@ahmet/theme/tokens";
-import { DocPage, Note, PageHero, Section, Token } from "./_lib/doc";
+import { DocPage, PageHero, Section } from "./_lib/doc";
 
 /**
  * Ufuk Degradeleri: gökyüzü tonunda sekiz geniş zemin (`bg-horizon-*`). Palet
  * ve temadan bağımsız; değerler tokens.ts → `horizons`, CSS'te üç dosyada
  * aynı (tests/contract.test.ts). Kartlar dikey şerit: degradenin bütün
  * yolculuğu görünsün, başlık üst şeritte, metin rengi token'ın `ink`i.
+ * Aralık 2026: Işıltı kart diline geçti (gren, sıra, tek kopyalama satırı).
  */
 
 type Key = keyof typeof horizons;
 const ENTRIES = Object.entries(horizons) as [Key, (typeof horizons)[Key]][];
-const kebab = (k: string) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 const INK = { light: "text-horizon-light", dark: "text-horizon-dark" } as const;
 
 const ICONS: Record<Key, ReactNode> = {
@@ -32,35 +32,43 @@ const ICONS: Record<Key, ReactNode> = {
 };
 const stopsOf = (value: string) => [...value.matchAll(/#[0-9a-f]{6}/gi)].map((m) => m[0]);
 
-function Swatch({ id, h }: { id: Key; h: (typeof horizons)[Key] }) {
+/**
+ * Kart degradenin kendisi (kart içinde kart yok): ipek gren, üst şeritte
+ * başlık ve sıra (`ink`; bu zeminler üst şerit için ölçülür, açık uçta metin
+ * yok), dipte yalnız durak şeridi. Altında tek kopyalama satırı: sınıf +
+ * metin rengi birlikte kopyalanır, metin rengi küçük satırda görünür.
+ * Değişken adı "Nasıl Kullanılır"da.
+ */
+function Swatch({ h, index, total }: { h: (typeof horizons)[Key]; index: number; total: number }) {
   const ink = INK[h.ink];
   const stops = stopsOf(h.value);
+  const [prefix, rest] = [h.css.slice(0, "bg-horizon-".length), h.css.slice("bg-horizon-".length)];
   return (
-    <li className="group flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-surface p-2 transition-[translate] duration-300 hover:-translate-y-1">
-      <div className={`${h.css} ${ink} relative flex h-72 flex-col justify-between rounded-[1.375rem] p-4 shadow-raised sm:h-96 sm:p-5`}>
-        <div className="flex items-start justify-between gap-2">
-          <h3 className={`${ink} text-title font-medium tracking-[-0.015em]`}>{h.title}</h3>
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-xl bg-horizon-light/15 ring-1 ring-horizon-light/25 backdrop-blur-sm [&_svg]:size-4">
-            {ICONS[id]}
-          </span>
+    <li className="grid min-w-0 content-start gap-3">
+      <article className={`${h.css} sheen-grain flex h-72 flex-col justify-between overflow-hidden rounded-2xl p-4 sm:h-96 sm:p-5`}>
+        {/* Telefonda sıra her kartta başlığın altında (aynı hizada); başlık hiç kırpılmaz. */}
+        <div className={`flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 ${ink}`}>
+          <h3 className={`${ink} min-w-0 text-lead leading-tight font-semibold tracking-tight sm:text-title`}>{h.title}</h3>
+          <p className={`${ink} shrink-0 font-mono text-small tabular-nums opacity-80`}>
+            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </p>
         </div>
         <div className="flex gap-1" aria-hidden>
           {stops.map((c, i) => (
             <span key={i} className="h-1.5 flex-1 rounded-full ring-1 ring-horizon-dark/10" style={{ background: c }} />
           ))}
         </div>
-      </div>
-      <div className="grid gap-1.5 px-2 pt-3 pb-1">
-        <Note className="text-body">{h.use}</Note>
-        <div className="flex items-center justify-between gap-2">
-          <Token className="truncate">{h.css}</Token>
-          <CopyButton value={h.css} label={`${h.title} Sınıfını Kopyala`} />
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <Token className="truncate">{ink}</Token>
-          <CopyButton value={`${h.css} ${ink}`} label={`${h.title} Sınıf ve Metin Rengini Kopyala`} />
-        </div>
-        <Note className="font-mono text-micro">var(--horizon-{kebab(id)})</Note>
+      </article>
+      <p className="px-1 text-base text-body">{h.use}</p>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-1 rounded-2xl bg-surface py-1 pr-1 pb-2.5 pl-3 font-mono">
+        {/* Satır önekten sonra kırılır: dar sütunda ad ortadan bölünmez. */}
+        <code className="self-center py-1.5 text-base text-strong">
+          {prefix}
+          <wbr />
+          {rest}
+        </code>
+        <CopyButton value={`${h.css} ${ink}`} label={`${h.title} Sınıf ve Metin Rengini Kopyala`} className="rounded-xl" />
+        <code className="col-span-2 text-small text-muted">{ink}</code>
       </div>
     </li>
   );
@@ -106,20 +114,19 @@ function UfukSayfasi() {
         eyebrow="Tema · Ufuk Degradeleri"
         title="Gökyüzü Tonunda Sekiz Zemin"
         lead="Kahraman, kapak, vitrin kartı ve OG görseli için geniş, sakin degradeler. Palet ve temadan bağımsız: iki temada aynı görünürler. Birincil eylem ve marka karosu yine paletten gelir."
-      >
-        <div className="mt-8 flex h-40 gap-1.5 sm:h-52" aria-hidden>
-          {ENTRIES.map(([id, h]) => (
-            <span key={id} className={`${h.css} ${INK[h.ink]} flex flex-1 items-start justify-center rounded-2xl pt-3 shadow-raised transition-[flex-grow] duration-500 ease-[var(--ease-brand)] hover:flex-[2.5] [&_svg]:size-4`}>
-              {ICONS[id]}
-            </span>
-          ))}
-        </div>
-      </PageHero>
+      />
+      <div className="mt-10 flex h-40 gap-1.5 sm:h-52" aria-hidden>
+        {ENTRIES.map(([id, h]) => (
+          <span key={id} className={`${h.css} ${INK[h.ink]} flex flex-1 items-start justify-center rounded-2xl pt-3 shadow-raised transition-[flex-grow] duration-500 ease-[var(--ease-brand)] hover:flex-[2.5] [&_svg]:size-4`}>
+            {ICONS[id]}
+          </span>
+        ))}
+      </div>
 
-      <Section id="ufuklar" title="Ufuklar" description="Sınıfı ya da sınıf + metin rengini kopyala. Başlık üst şeritte; metin rengi her zeminin altında yazılı.">
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {ENTRIES.map(([id, h]) => (
-            <Swatch key={id} id={id} h={h} />
+      <Section id="ufuklar" title="Ufuklar" description="Kopyala sınıfı ve metin rengini birlikte alır. Başlık üst şeritte; açık uç boş kalır ya da görsel taşır.">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+          {ENTRIES.map(([id, h], i) => (
+            <Swatch key={id} h={h} index={i} total={ENTRIES.length} />
           ))}
         </ul>
       </Section>

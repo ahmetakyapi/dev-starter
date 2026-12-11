@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BookOpen, Bot, Braces, Paintbrush, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { CodeBlock } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
+import { SwatchList } from "@/components/ui/swatch-list";
 import { cn } from "@/lib/utils";
-import { gradientMoods, gradientPalettes, horizonInk } from "../../../packages/@ahmet/theme/tokens";
+import { gradientMoods, gradientPalettes } from "../../../packages/@ahmet/theme/tokens";
 import { IconTile } from "../_lib/install-ui";
 import { DocPage, PageHero, Section } from "./_lib/doc";
 
@@ -23,80 +24,54 @@ type Palette = (typeof gradientPalettes)[Key];
 type Mood = keyof typeof gradientMoods;
 const ENTRIES = Object.entries(gradientPalettes) as [Key, Palette][];
 const INK = { light: "text-horizon-light", dark: "text-horizon-dark" } as const;
+const TOTAL = String(ENTRIES.length).padStart(2, "0");
 
-/** Durağın kendi zemininde okunur metin: iki mürekkepten kontrastı yüksek olan. */
-function lum(hex: string) {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+/** İki kelimeli ad iki satıra: Işıltı afişinin büyük başlığı. */
+function split(title: string) {
+  const [first, ...rest] = title.split(" ");
+  return rest.length ? (
+    // Boşluk satır sonundan önce: erişilebilir ad "Mango Tango" olsun, "MangoTango" değil.
+    <>
+      {`${first} `}
+      <br />
+      {rest.join(" ")}
+    </>
+  ) : (
+    first
+  );
 }
-const ratio = (a: string, b: string) => {
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-const inkOn = (hex: string) => (ratio(horizonInk.light, hex) >= ratio(horizonInk.dark, hex) ? INK.light : INK.dark);
-/** İki mürekkep de küçük metinde 4.5'i tutmuyorsa (#9B5DE5 gibi orta tonlar) etiket koyu hapta. */
-const needsChip = (hex: string) => Math.max(ratio(horizonInk.light, hex), ratio(horizonInk.dark, hex)) < 4.5;
 
+/**
+ * Işıltı kart dili, beş duraklı doğrusal degradeye göre: ipek zemin + gren,
+ * üst satırda ruh hali ve sıra (`inkTop`), dipte başlık (`inkBottom`; başlık
+ * alt %30'da kalır, ölçülen bölge orası). Renk hapları afişin YANINDA, sayfa
+ * zemininde: doğrusal degradede mürekkep orta durakta döner, afişin içine
+ * konan beş hap iki bölgeye taşar ve yarısı okunmazdı (ölçüldü, Aralık 2026).
+ * Altında tek kopyalama satırı, sınıf hiç kırpılmaz. FROM / VIA / TO tablosu
+ * kaldırıldı: haplar aynı hex'i taşır, açı ve durak yüzdeleri yirmi palette
+ * aynı (180°, 0/25/50/75/100).
+ */
 function PaletteCard({ p }: { p: Palette }) {
   const top = INK[p.inkTop];
   const bottom = INK[p.inkBottom];
   return (
-    <li className="w-[80%] shrink-0 snap-center sm:w-auto sm:min-w-0">
-      <article
-        aria-label={`${p.title}, ${gradientMoods[p.mood]}`}
-        className="relative flex h-[34rem] overflow-hidden rounded-[1.75rem] shadow-floating ring-1 ring-line-soft sm:h-[40rem]"
-      >
-        <ul aria-label={`${p.title} durakları`} className="flex w-[30%] shrink-0 flex-col">
-          {p.stops.map((c, i) => (
-            <li key={c} className={cn("flex flex-1 flex-col items-start justify-end px-1.5 pb-1.5 font-mono text-micro leading-tight sm:px-2", inkOn(c))} style={{ background: c }}>
-              <span className={cn("grid max-w-full", needsChip(c) && "rounded-sm bg-horizon-dark/60 px-1 py-0.5 text-horizon-light")}>
-                <span>{i * 25}%</span>
-                <span className="truncate">{c}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <div className={cn("relative flex min-w-0 flex-1 flex-col", p.css)}>
-          <div className={cn("flex flex-col items-start gap-2 p-3 sm:p-4", top)}>
-            <p className="font-mono text-small tabular-nums">
-              {String(p.index).padStart(2, "0")}
-              <span className="opacity-60">/20</span>
+    <li className="grid w-[85%] shrink-0 snap-center content-start gap-3 sm:w-auto sm:min-w-0">
+      <article aria-label={`${p.title}, ${gradientMoods[p.mood]}`} className="flex gap-3">
+        <div className={cn("sheen-grain flex min-h-64 min-w-0 flex-1 flex-col justify-between overflow-hidden rounded-2xl p-4", p.css)}>
+          <div className={cn("flex items-baseline justify-between gap-2 text-small font-medium", top)}>
+            <p className={top}>{gradientMoods[p.mood]}</p>
+            <p className={cn("font-mono tabular-nums opacity-80", top)}>
+              {String(p.index).padStart(2, "0")} / {TOTAL}
             </p>
-            <span className="rounded-full px-2.5 py-0.5 text-micro font-semibold tracking-[0.12em] uppercase ring-1 ring-current">{gradientMoods[p.mood]}</span>
           </div>
-          <div className="flex flex-1 items-center justify-start pl-3 sm:pl-5">
-            <h3
-              className={cn("text-[clamp(1.75rem,4vw,2.5rem)] leading-none font-medium tracking-[-0.03em] whitespace-nowrap [writing-mode:vertical-rl] rotate-180", INK[p.ink])}
-            >
-              {p.title}
-            </h3>
-          </div>
-          <div className={cn("p-3 sm:p-4", bottom)}>
-            <div className="flex items-center justify-between gap-1">
-              <code className="min-w-0 truncate font-mono text-micro opacity-80">{p.variable}</code>
-              <CopyButton value={p.css} label={`${p.title} Sınıfını Kopyala`} className="size-8 shrink-0" />
-            </div>
-            <dl className="mt-2 grid gap-1 border-t border-current/25 pt-2 font-mono text-micro">
-              {[
-                ["FROM", p.stops[0]],
-                ["VIA", p.stops[2]],
-                ["TO", p.stops[4]],
-                ["ANGLE", `${p.angle}°`],
-              ].map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-2">
-                  <dt className="opacity-70">{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-3 grid grid-cols-5 gap-1" aria-hidden>
-              {p.stops.map((c) => (
-                <span key={c} className="aspect-square rounded-md ring-1 ring-current/30" style={{ background: c }} />
-              ))}
-            </div>
-          </div>
+          <h3 className={cn("text-heading leading-[1.02] font-semibold tracking-tight", bottom)}>{split(p.title)}</h3>
         </div>
+        <SwatchList colors={p.stops.map((value) => ({ value }))} label={`${p.title} Renkleri`} className="shrink-0 text-strong" />
       </article>
+      <div className="flex min-h-12 items-center justify-between gap-2 rounded-full bg-surface py-0.5 pr-0.5 pl-4">
+        <code className="min-w-0 font-mono text-base break-all text-strong">{p.css}</code>
+        <CopyButton value={p.css} label={`${p.title} Sınıfını Kopyala`} className="rounded-full" />
+      </div>
     </li>
   );
 }
@@ -105,28 +80,28 @@ const MOODS = Object.keys(gradientMoods) as Mood[];
 
 function DegradeSayfasi() {
   const [mood, setMood] = useState<Mood | "all">("all");
+  const list = useRef<HTMLUListElement>(null);
+  // Süzgeç değişince telefondaki kaydırma başa döner (çizimden sonra: kaydırma
+  // yakalama yoksa eski karta geri yapışır); yeni liste ilk kartla açılır.
+  useEffect(() => {
+    list.current?.scrollTo({ left: 0 });
+  }, [mood]);
   const shown = ENTRIES.filter(([, p]) => mood === "all" || p.mood === mood);
   const first = shown[0]?.[1] ?? ENTRIES[0][1];
   return (
     <DocPage>
       <PageHero
         eyebrow="Tema · Degrade Paletleri"
-        title="Yirmi Degrade, Ruh Haline Göre"
+        title="Yirmi Degrade Ruh Haline Göre"
         lead="Beş duraklı, ölçülü kontrastlı degrade paletleri: kapak, kahraman, vitrin kartı ve OG görseli için. Sınıfı kopyala; başlık ve künye rengi her paletin içinde hazır."
-      >
-        <div className="mt-8 flex h-16 overflow-hidden rounded-2xl shadow-raised ring-1 ring-line-soft" aria-hidden>
-          {ENTRIES.map(([k, p]) => (
-            <span key={k} className={cn("flex-1 transition-[flex-grow] duration-300 hover:flex-[3]", p.css)} />
-          ))}
-        </div>
-      </PageHero>
+      />
 
       <Section
         id="paletler"
         title="Paletler"
-        description="Ruh haline göre süz. Kartın altındaki Kopyala butonuyla sınıfı al; duraklar solda yüzde ve hex olarak yazılı."
+        description="Ruh haline göre süz. Afişin altındaki satırdan sınıfı kopyala; renk haplarına dokununca hex kopyalanır."
       >
-        <div role="group" aria-label="Ruh Hali" className="-mx-5 mb-6 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+        <div role="group" aria-label="Ruh Hali" className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
           {(["all", ...MOODS] as const).map((m) => {
             const count = m === "all" ? ENTRIES.length : ENTRIES.filter(([, p]) => p.mood === m).length;
             const on = mood === m;
@@ -137,7 +112,7 @@ function DegradeSayfasi() {
                 aria-pressed={on}
                 onClick={() => setMood(m)}
                 className={cn(
-                  "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-small font-medium transition-[background-color,color,box-shadow]",
+                  "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-base font-medium transition-[background-color,color,box-shadow]",
                   on ? "bg-strong text-page" : "bg-surface text-body hover:bg-surface-raised hover:text-strong",
                 )}
               >
@@ -147,8 +122,8 @@ function DegradeSayfasi() {
             );
           })}
         </div>
-        {/* Telefonda yatay kaydırma (kart tam genişlikte okunur, hex kırpılmaz); geniş ekranda ızgara. */}
-        <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Telefonda yatay kaydırma (afiş tam boy okunur); geniş ekranda üçlü ızgara. */}
+        <ul ref={list} className="relative -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {shown.map(([k, p]) => (
             <PaletteCard key={k} p={p} />
           ))}

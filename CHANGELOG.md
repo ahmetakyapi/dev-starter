@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Görsel revizyon: degrade kartları ve katalog sayfaları — 2026-12-11
+
+- Işıltı degradeleri yeniden çizildi: ipek kıvrımlı yüzey (tepe ve çukur), ikinci kıvrım ve üçüncü şerit, ışık ve derin köşe; yeni `sheen-grain` yardımcısı (SVG gren, `::after`, üç CSS dosyasında aynı, `contract.test.ts` denetler).
+- `PalettePoster`: iki bölgeli mürekkep (üst satır `inkTop`, alt `ink`), mono sıra numarası, büyük başlık, `portrait` ve `landscape` biçimi, gren varsayılan açık. "Tema/Işıltı Degradeleri" iki yatay + üç dikey afiş ve "Kullanımda" bölümüyle (kapak görseli, boş durum, etkinlik bileti).
+- Ölçülü tasarım denetiminin (64 ekran) düzeltmeleri: Degrade ve Ufuk paletleri Işıltı kart diliyle, Vitrin kartlarında canlı önizleme, giriş sayfalarında tek başlık ölçeği ve tek birincil eylem görünümü, Landing hikayelerinde yer tutucu yerine uydurma marka, Tanıtım akışında okunur altyazı ve telefonda içeriği örtmeyen bölüm çipi, Pusula gecikme panelinde gerilen satırlar yerine üstte özet bandı, Gece Stüdyosu'nda kahraman altındaki dikiş, örnek sayfalarda Title Case. Örnek sayfa açıklamalarında referans site adı geçmiyor.
+- `rounded-3xl` ölçekte yok (köşeler kare çiziliyordu): dört dosyada `rounded-2xl`.
+
 ### Işıltı turu: degrade afişleri ve gece stüdyosu — 2026-12-10
 
 - Yeni degrade ailesi `bg-sheen-*` (`@ahmetakyapi/theme` 3.2.0): `ember`, `mist`, `lagoon`, `mint`, `dawn`. Köşeden yayılan ışık, kenarda ince kıvrım çizgisi, karşı köşe koyu; dört duraklı, yazı rengi ve kontrastı `tokens.ts` → `sheens` aynasında, `tests/contract.test.ts` üç CSS dosyasının eşliğini ve kontrastı denetler. Rehber `knowledge/gradient-palettes.md`, Storybook "Tema/Işıltı Degradeleri".

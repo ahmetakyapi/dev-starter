@@ -121,7 +121,7 @@ export const Poster: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 3, name: /Gün Batımı/ })).toBeVisible();
-    await expect(canvas.getByRole("heading", { level: 3, name: /Sakin/ }).closest("article")).toHaveClass("text-horizon-dark");
+    await expect(canvas.getByRole("heading", { level: 3, name: /Sakin/ })).toHaveClass("text-horizon-dark");
     await userEvent.click(canvas.getByRole("button", { name: "Kodu kopyala: Nane #C8F5E1" }));
     const lagoon = canvas.getByRole("list", { name: "Lagün Kodları" }).parentElement!;
     await expect(within(lagoon).getByRole("status")).toHaveTextContent("#C8F5E1 Kopyalandı");

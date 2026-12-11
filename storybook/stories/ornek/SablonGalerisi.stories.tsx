@@ -39,8 +39,8 @@ export const Filtered: Story = {
     await canvas.findByRole("heading", { level: 1, name: "Şablonlar" });
     // Kategori süzgeci: Destek'te tek şablon.
     await userEvent.click(canvas.getByRole("button", { pressed: false, name: /^Destek/ }));
-    await expect(canvas.getAllByRole("heading", { level: 3, name: /Destek talebini etiketle/ }).length).toBeGreaterThan(0);
-    await expect(canvas.queryByRole("heading", { level: 3, name: /Toplantı notlarından/ })).toBeNull();
+    await expect(canvas.getAllByRole("heading", { level: 3, name: /Destek Talebini Etiketle/ }).length).toBeGreaterThan(0);
+    await expect(canvas.queryByRole("heading", { level: 3, name: /Toplantı Notlarından/ })).toBeNull();
   },
 };
 
