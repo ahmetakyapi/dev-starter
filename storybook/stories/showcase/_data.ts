@@ -102,7 +102,7 @@ export const WORKSPACE = {
 export type Member = { id: string; name: string; role: string; email: string };
 
 export const TEAM: readonly Member[] = [
-  { id: "ahmet", name: "Ahmet Akyapı", role: "Destek Lideri", email: "ahmet@lidyatekstil.com.tr" },
+  { id: "ahmet", name: "Deniz Akın", role: "Destek Lideri", email: "deniz@lidyatekstil.com.tr" },
   { id: "zeynep", name: "Zeynep Kaya", role: "Destek Uzmanı", email: "zeynep@lidyatekstil.com.tr" },
   { id: "mert", name: "Mert Aksoy", role: "Satış Sorumlusu", email: "mert@lidyatekstil.com.tr" },
   { id: "selin", name: "Selin Arslan", role: "Satış Temsilcisi", email: "selin@lidyatekstil.com.tr" },

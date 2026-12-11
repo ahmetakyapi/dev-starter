@@ -127,7 +127,7 @@ export const DetailPanel: Story = {
     side: "right",
     size: "lg",
     title: "Kargo Entegrasyonu",
-    description: "Lidya Tekstil ekibi · Ahmet Akyapı bağladı, 12 Eyl",
+    description: "Lidya Tekstil ekibi · Deniz Akın bağladı, 12 Eyl",
   },
   render: (args) => {
     const [live, update] = useLocalArgs(args);

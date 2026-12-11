@@ -5,7 +5,7 @@ import { AssigneePicker, type Person } from "@/components/ui/assignee-picker";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const TEAM: Person[] = [
-  { id: "ahmet", name: "Ahmet Akyapı", detail: "Destek Lideri" },
+  { id: "ahmet", name: "Deniz Akın", detail: "Destek Lideri" },
   { id: "zeynep", name: "Zeynep Kaya", detail: "Destek Uzmanı" },
   { id: "mert", name: "Mert Aksoy", detail: "Satış Sorumlusu" },
   { id: "selin", name: "Selin Arslan", detail: "Satış Temsilcisi" },

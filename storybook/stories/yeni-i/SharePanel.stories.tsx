@@ -4,7 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { Globe } from "lucide-react";
 import { SharePanel } from "@/components/ui/share-panel";
 
-const TEAM = ["Ahmet Akyapı", "Zeynep Kaya", "Mert Aksoy", "Selin Arslan", "Can Demir", "Burak Öztürk"];
+const TEAM = ["Deniz Akın", "Zeynep Kaya", "Mert Aksoy", "Selin Arslan", "Can Demir", "Burak Öztürk"];
 
 function Demo() {
   const [team, setTeam] = useState(true);

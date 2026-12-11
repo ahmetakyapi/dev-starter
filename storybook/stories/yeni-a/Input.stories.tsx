@@ -21,7 +21,7 @@ const meta = {
   },
   args: {
     label: "Ad Soyad",
-    placeholder: "Örn. Ahmet Akyapı",
+    placeholder: "Örn. Deniz Akın",
     hint: "Faturada bu ad yazacak.",
     size: "md",
     clearable: false,
@@ -48,8 +48,8 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByRole("textbox", { name: "Ad Soyad" });
-    await userEvent.type(field, "Ahmet Akyapı");
-    await expect(field).toHaveValue("Ahmet Akyapı");
+    await userEvent.type(field, "Deniz Akın");
+    await expect(field).toHaveValue("Deniz Akın");
     await expect(field).toHaveAccessibleDescription("Faturada bu ad yazacak.");
   },
 };

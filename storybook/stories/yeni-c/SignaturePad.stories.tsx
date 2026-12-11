@@ -49,8 +49,8 @@ export const Typed: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Yazarak" }));
-    await userEvent.type(canvas.getByLabelText("Adın ve soyadın"), "Ahmet Akyapı");
-    await expect(args.onValueChange).toHaveBeenLastCalledWith({ kind: "typed", name: "Ahmet Akyapı" });
+    await userEvent.type(canvas.getByLabelText("Adın ve soyadın"), "Deniz Akın");
+    await expect(args.onValueChange).toHaveBeenLastCalledWith({ kind: "typed", name: "Deniz Akın" });
     await expect(canvasElement.querySelector<HTMLInputElement>('input[name="imza-kind"]')?.value).toBe("typed");
   },
 };

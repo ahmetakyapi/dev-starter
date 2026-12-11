@@ -103,7 +103,7 @@ function SettingsPage() {
                         label="E-Posta"
                         name="eposta"
                         type="email"
-                        defaultValue="ahmet@lidyatekstil.com.tr"
+                        defaultValue="deniz@lidyatekstil.com.tr"
                         autoComplete="email"
                         hint="Değiştirirsen yeni adrese doğrulama bağlantısı gider."
                         className="sm:col-span-2"
