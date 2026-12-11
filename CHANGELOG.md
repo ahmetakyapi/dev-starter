@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Kırmızı CI e-postaları: tarama ve önleme — 2026-12-11
+
+- `release.yml`: yayın yalnız `main`deki commit'ten; elle tetikleme başka daldan, etiket `main`de olmayan commit'ten ilk adımda durur (mistakes.md #136).
+- Yeni skill `machine/skills/ci-kirmizi/`: kırmızı GitHub Actions / Vercel koşusunun günlüğünü `gh api` ile okur, altı sınıftan birine koyar, düzeltir ve önleyici kuralı projeye yazar.
+- Global CLAUDE.md → Commit ve Push: "Kırmızı CI e-postası gelmesin" kuralı (CI'ın yerel aynası, yarım iş push'u yok, ajan dallarında Vercel önizlemesi kapalı). mistakes.md #137.
+
 ### Oyun geliştirme sistemi — 2026-12-11
 
 - Yeni skill `machine/skills/game-dev/`: oyuna göre altı karar (çekirdek, görüntü, fizik, ağ, veri, mobil), kurma sırası, premium his çıtası, bitti listesi. On üç başvuru dosyası: keşif ve karar, oyun döngüsü, his ve cila (platformer sabitleri, kamera, ses, titreşim), araç fiziği, girdi ve dokunmatik, menü ve HUD, veri ve skor, çok oyunculu, mobil mağaza (Capacitor 8, App Store ve Google Play kuralları), Vercel yayını, test ve ajan QA, proje CLAUDE.md'si, çalma haritası (ihtiyaç → kendi oyunumuzda depo ve dosya).

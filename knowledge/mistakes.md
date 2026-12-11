@@ -34,6 +34,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Görsel Katalog Turları (2026-11-17) | 120–127 | storybook, kapsam, play, hero, kontrast, koyu-tema, ızgara, a11y |
 | Açık Karo Projesinden (2026-12-05) | 128–134 | canlı-önizleme, hedefleme, panel, duyarlılık, üst-çubuk, buton, tarama |
 | Sayfa Sonu ve Afiş Turu (2026-12-08) | 135 | storybook, kapsam, ci, ci-local |
+| Kırmızı CI Taraması (2026-12-11) | 136–137 | github-actions, npm-yayın, vercel-önizleme, ci-local, e-posta |
 
 ---
 
@@ -2042,5 +2043,48 @@ adım varken "bu benimle ilgili değil" denmez.
 
 ---
 
-*Son güncelleme: 2026-12-08*
+## Kırmızı CI Taraması (2026-12-11)
+
+### 136. Paket Yayını Birleşmemiş Daldan Tetiklendi, npm E404 Verdi
+
+**Hata**: 5 Aralık'ta Release iş akışı Actions → Run workflow ile bir `claude/*`
+dalından iki kez tetiklendi. Testler ve derleme geçti, `npm publish` adımı
+`E404 Not Found - PUT @ahmetakyapi/ui` ile düştü; iki "Run failed" e-postası
+geldi. Aynı commit 50 dakika sonra `main`den yayınlandı ve geçti.
+
+**Sebep**: İş akışı hangi daldan koştuğunu denetlemiyordu. npm'in neden reddettiği
+günlükte görünmüyor (Trusted Publishing tarafı), ama asıl yanlış birleşmemiş
+daldan yayın denemesiydi: geçseydi npm'de `main`de olmayan kod kalırdı.
+
+**Çözüm**: `release.yml`nin ilk adımı "Yayın main'den mi": elle tetikleme yalnız
+`refs/heads/main`ten, etiket yalnız `main`e birleşmiş commit'te (`git merge-base
+--is-ancestor`); değilse yayına gelmeden anlaşılır bir hatayla durur.
+
+**Kural**: Yayın ve dağıtım iş akışları ilk adımda dalı denetler. Paket önce
+`main`e birleşir, sonra yayınlanır.
+
+### 137. Ajan Oturumları Yarım İşi Push'ladı; Kırmızı E-postalar Birikti
+
+**Hata**: 24 Kasım ile 4 Aralık arasında Sek-Sek'ten 14 "Preview deployment
+failed" e-postası, 11 Aralık'ta Son Vapur ve Sek-Sek'ten dört "Run failed"
+geldi. Hepsi bir sonraki commit'le yeşile döndü.
+
+**Sebep**: İki ayrı yol. (1) Oturumlar "ara kayıt" commit'lerini çalışma dalına
+push'ladı; Vercel her dalı önizleme olarak derlediği için yarım kod ERROR oldu.
+(2) CI'da koşan bir adım (Playwright e2e, konsol hatası denetimi) yerelde hiç
+çalışmadı: bulut konteyneri tarayıcı indiremiyor, hata ancak CI'da görüldü.
+
+**Çözüm**: Sek-Sek'te `vercel.json` `claude/**` dallarının önizlemesini kapattı
+ve CLAUDE.md'ye "ara kayıt push'lama" kuralı girdi. Global CLAUDE.md'ye (Commit
+ve Push) aynı kural ve `ci-kirmizi` skill'i eklendi: günlüğü oku, sınıfla,
+düzelt, kuralı projeye yaz. `game-dev` iskeletindeki `vercel.json` zaten
+önizlemeyi kapatıyordu.
+
+**Kural**: Push'tan önce CI'ın yerelde koşabilen bütün adımları; tarayıcı
+gerektiren adım yerelde koşmuyorsa push'tan sonra CI beklenir ve kırmızı aynı
+turda kapatılır. Vercel'e bağlı her projede ajan dalları önizleme derlemez.
+
+---
+
+*Son güncelleme: 2026-12-11*
 *Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*

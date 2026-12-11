@@ -140,6 +140,15 @@ getirdiği düz push o onayın kendisidir; kapsamı yalnız o commit'tir.
 Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` ile yalnızca
 amaçlanan dosyaların girdiğini doğrula, `typecheck` ve `build` çalıştır.
 
+**Kırmızı CI e-postası gelmesin (11 Aralık 2026).** Push'tan önce CI'ın yerelde
+koşabilen bütün adımları çalışır (projede `ci:local` varsa o); test alt kümesi
+seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dalı önizleme olarak
+derler, yarım commit "Preview deployment failed" e-postası olur. Vercel'e bağlı
+projede `vercel.json` → `"git": { "deploymentEnabled": { "claude/**": false } }`
+durur. Tarayıcı isteyen test yerelde koşamıyorsa push'tan sonra CI sonucu
+beklenir, kırmızıysa aynı turda düzeltilir. Kırmızı bir koşu görüldüğünde
+`ci-kirmizi` skill'i: günlüğü oku, sınıfla, düzelt, kuralı projeye yaz.
+
 **Commit yazarı her depoda Ahmet.** Yazarı yalnızca "Claude" olan commit
 atılmaz; Claude mesajın sonundaki `Co-Authored-By:` satırıyla görünür. Bulut
 oturumunda ve taze klonda git kimliği varsayılan olarak Claude'dur; ilk
