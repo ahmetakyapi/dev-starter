@@ -58,9 +58,10 @@ export function DelayCard() {
 
   return (
     <section aria-labelledby="pano-gecikme" data-tour="gecikme" className="edge-lit overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
-        <div className="flex flex-col justify-between gap-6 border-b border-line-soft bg-surface p-5 lg:border-r lg:border-b-0">
-          <div>
+      <div className="flex flex-col">
+        {/* Özet üstte tek bant (lg'de solda başlık ve sayılar, sağda eylemler), liste altta tam genişlik: satırlar içerik boyunda, boş gerilme yok. */}
+        <div className="flex flex-col gap-6 border-b border-line-soft bg-surface p-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 lg:max-w-2xl">
             <div className="flex items-center gap-2.5">
               <span aria-hidden className="grid size-9 place-items-center rounded-lg bg-warning-wash text-warning ring-1 ring-inset ring-warning/20">
                 <PackageX className="size-[1.125rem]" strokeWidth={2.25} />
@@ -75,9 +76,9 @@ export function DelayCard() {
               <span className="text-display font-semibold tracking-tight text-strong tabular-nums">{rows.length}</span>
               <span className="text-title font-semibold text-strong">sipariş</span>
             </p>
-            <dl className="mt-3 divide-y divide-line-soft border-y border-line-soft text-base">
+            <dl className="mt-3 divide-y divide-line-soft border-y border-line-soft text-base lg:flex lg:gap-8 lg:divide-y-0 lg:border-0">
               {facts.slice(1).map((f) => (
-                <div key={f.label} className="flex items-center justify-between gap-3 py-2">
+                <div key={f.label} className="flex items-center justify-between gap-3 py-2 lg:justify-start lg:py-0">
                   <dt className="text-muted first-letter:uppercase">{f.label}</dt>
                   <dd className="font-semibold text-strong tabular-nums">{f.value}</dd>
                 </div>
@@ -85,7 +86,7 @@ export function DelayCard() {
             </dl>
             <p className="mt-4 text-base text-body">Hepsi kargo aktarma merkezinde bekliyor; satıra basınca talebi açılır.</p>
           </div>
-          <div className="grid gap-2">
+          <div className="grid gap-2 lg:w-64 lg:flex-none">
             <a href={href("inbox", { tag: "gecikme" })} className={buttonClass({ variant: "primary", className: "w-full" })}>
               Talepleri Gör
               <ArrowRight aria-hidden />
@@ -97,12 +98,12 @@ export function DelayCard() {
           </div>
         </div>
 
-        <ol aria-label="Geciken siparişler" className="grid auto-rows-fr grid-cols-1 divide-y divide-line-soft">
+        <ol aria-label="Geciken siparişler" className="grid grid-cols-1 divide-y divide-line-soft">
           {rows.map(({ o, c, late, promised, ticket }) => (
             <li key={o.id} className="@container grid">
               <a
                 href={ticket ? href("inbox", { ticket: ticket.id }) : href("inbox", { tag: "gecikme" })}
-                className="group grid h-full content-center gap-3 px-5 py-4 transition-colors duration-150 hover:bg-surface @xl:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] @xl:items-center @xl:gap-6"
+                className="group grid content-center gap-3 px-5 py-4 transition-colors duration-150 hover:bg-surface @xl:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] @xl:items-center @xl:gap-6"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <Avatar name={c.name} />

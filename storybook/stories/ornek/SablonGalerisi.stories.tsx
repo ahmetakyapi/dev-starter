@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Hazır akış şablonlarının galerisi (Axon referansı: yapı ve davranış; ad, metin ve sayılar kurgusal, ÖRNEK VERİ). Öne çıkan üç kart, kategori çipleri, arama (`/` kısayolu) ve sıralama; karta basınca ayrıntı penceresi açılır: numaralı adımlar (tetik, yapay zeka, mantık, eylem, insan), gereken bağlantılar, etki ölçüleri ve etiketler. Eksik bağlantıyı \"Bağla\" ile bağlayınca özet güncellenir ve \"Şablonu kullan\" açılır. Bileşenler: `app-shell`, `requirement-list`, `dialog`, `filter-chip`, `search-field`, `select`, `badge`.",
+          "Hazır akış şablonlarının galerisi (referans yapı: düzen ve davranış; ad, metin ve sayılar kurgusal, ÖRNEK VERİ). Öne çıkan üç kart, kategori çipleri, arama (`/` kısayolu) ve sıralama; karta basınca ayrıntı penceresi açılır: numaralı adımlar (tetik, yapay zeka, mantık, eylem, insan), gereken bağlantılar, etki ölçüleri ve etiketler. Eksik bağlantıyı \"Bağla\" ile bağlayınca özet güncellenir ve \"Şablonu Kullan\" açılır. Bileşenler: `app-shell`, `requirement-list`, `dialog`, `filter-chip`, `search-field`, `select`, `badge`.",
       },
     },
   },
@@ -50,13 +50,13 @@ export const Detail: Story = {
     const canvas = within(canvasElement);
     await canvas.findByRole("heading", { level: 1, name: "Şablonlar" });
     // Kartın başlık butonu kartın tamamını kaplar.
-    await userEvent.click(canvas.getAllByRole("button", { name: /Faturayı yakala/ })[0]);
+    await userEvent.click(canvas.getAllByRole("button", { name: /Faturayı Yakala/ })[0]);
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog");
     await expect(within(dialog).getByText("Adımlar")).toBeInTheDocument();
     await expect(within(dialog).getByText(/hepsi bağlanınca şablon kullanılabilir/)).toBeInTheDocument();
-    // Eksik bağlantı bağlanınca özet güncellenir, "Şablonu kullan" açılır.
+    // Eksik bağlantı bağlanınca özet güncellenir, "Şablonu Kullan" açılır.
     await userEvent.click(within(dialog).getByRole("button", { name: /^Sohbet uygulamasını bağla$/ }));
     await waitFor(() => expect(within(dialog).getByText("Bütün bağlantılar hazır.")).toBeInTheDocument());
-    await expect(within(dialog).getByRole("button", { name: /Şablonu kullan/ })).toBeEnabled();
+    await expect(within(dialog).getByRole("button", { name: /Şablonu Kullan/ })).toBeEnabled();
   },
 };

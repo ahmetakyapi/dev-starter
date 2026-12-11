@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir ürünün yardım merkezi (MailPulse referansı: yapı ve davranış; ürün, makale ve sayılar kurgusal, ÖRNEK VERİ). Ortada arama kutusu (`/` kısayolu): makaleleri yazdıkça süzer, eşleşen sözcük vurgulanır; \"Popüler\" çipleri aramayı doldurur. Altında altı kategori kartı, popüler makaleler, \"Bize ulaş\" yolları (canlı sohbet çevrimiçi rozetiyle) ve sistem durumu. Bileşenler: `category-card`, `status-list`, `search-field`, `filter-chip`, `badge`, `app-shell`.",
+          "Bir ürünün yardım merkezi (referans yapı: düzen ve davranış; ürün, makale ve sayılar kurgusal, ÖRNEK VERİ). Ortada arama kutusu (`/` kısayolu): makaleleri yazdıkça süzer, eşleşen sözcük vurgulanır; \"Popüler\" çipleri aramayı doldurur. Altında altı kategori kartı, popüler makaleler, \"Bize ulaş\" yolları (canlı sohbet çevrimiçi rozetiyle) ve sistem durumu. Bileşenler: `category-card`, `status-list`, `search-field`, `filter-chip`, `badge`, `app-shell`.",
       },
     },
   },

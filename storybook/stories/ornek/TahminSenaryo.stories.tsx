@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir marj tahmin ekranı (margin referansı: yapı ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Çizgisiz metrik şeridi tahmini marjı, geliri, hedefe farkı ve değişikliklerle marjı söyler; tahmin grafiği gerçekleşeni, mevcut yolu, olası aralığı ve hedefi çizer. Dört kaldıraç kartının anahtarı marjı, farkı ve grafikteki yeşil yolu canlı değiştirir. \"Senaryoyu Kaydet\" penceresi adı ve sonuç özetini alır, haftalık karşılaştırma anahtarıyla kayıtlı senaryolar listesine ekler. Bileşenler: `forecast-chart`, `lever-card`, `record-list`, `segmented-control`, `dialog`, `switch`, `toast`.",
+          "Bir marj tahmin ekranı (referans yapı: düzen ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Çizgisiz metrik şeridi tahmini marjı, geliri, hedefe farkı ve değişikliklerle marjı söyler; tahmin grafiği gerçekleşeni, mevcut yolu, olası aralığı ve hedefi çizer. Dört kaldıraç kartının anahtarı marjı, farkı ve grafikteki yeşil yolu canlı değiştirir. \"Senaryoyu Kaydet\" penceresi adı ve sonuç özetini alır, haftalık karşılaştırma anahtarıyla kayıtlı senaryolar listesine ekler. Bileşenler: `forecast-chart`, `lever-card`, `record-list`, `segmented-control`, `dialog`, `switch`, `toast`.",
       },
     },
   },

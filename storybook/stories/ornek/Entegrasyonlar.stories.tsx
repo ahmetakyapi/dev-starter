@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir ürünün entegrasyon sayfası (MailPulse referansı: yapı ve davranış; ürün ve uygulama adları kurgusal, ÖRNEK VERİ). On iki kartlık ızgara; \"Bağla\" izin dökümlü pencereyi açar (okur/yazar rozetli izinler, para birimi, içe aktarma anahtarı), bağlayınca kart bağlı olur ve bildirim çıkar. Bağlı kartın menüsünde ayrıntılar, şimdi eşitle, duraklat, webhook adresi ve yıkıcı \"Bağlantıyı kes\" var; \"Ayrıntılar\" yan panelde Ayarlar / Olaylar / Son hareket sekmelerini açar, bağlantıyı kesme karşı kenarda. Bileşenler: `integration-card`, `permission-list`, `dialog`, `sheet`, `dropdown-menu`, `tabs`, `switch`, `select`, `toast`.",
+          "Bir ürünün entegrasyon sayfası (referans yapı: düzen ve davranış; ürün ve uygulama adları kurgusal, ÖRNEK VERİ). On iki kartlık ızgara; \"Bağla\" izin dökümlü pencereyi açar (okur/yazar rozetli izinler, para birimi, içe aktarma anahtarı), bağlayınca kart bağlı olur ve bildirim çıkar. Bağlı kartın menüsünde ayrıntılar, şimdi eşitle, duraklat, webhook adresi ve yıkıcı \"Bağlantıyı kes\" var; \"Ayrıntılar\" yan panelde Ayarlar / Olaylar / Son hareket sekmelerini açar, bağlantıyı kesme karşı kenarda. Bileşenler: `integration-card`, `permission-list`, `dialog`, `sheet`, `dropdown-menu`, `tabs`, `switch`, `select`, `toast`.",
       },
     },
   },

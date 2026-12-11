@@ -40,7 +40,7 @@ import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId 
  * Şablon galerisi (Axon referansı: yapı ve davranış; ad, metin, ikon ve
  * sayılar kurgusal). Kart ızgarası + filtre/arama/sıralama + kartın ayrıntı
  * penceresi: adımlar, gereken bağlantılar, etki ölçüleri. Eksik bağlantı
- * "Bağla" ile bağlanınca özet ve "Şablonu kullan" durumu güncellenir.
+ * "Bağla" ile bağlanınca özet ve "Şablonu Kullan" durumu güncellenir.
  */
 
 type StepKind = "trigger" | "ai" | "logic" | "action" | "human";
@@ -76,7 +76,7 @@ type Template = {
 const TEMPLATES: readonly Template[] = [
   {
     id: "fatura-yakala",
-    title: "Faturayı yakala, muhasebeye işle",
+    title: "Faturayı Yakala, Muhasebeye İşle",
     description: "Gelen kutusundaki fatura PDF'lerini siparişle eşleştirir, faturayı kaydeder; emin olmadığını bir insana bırakır.",
     summary: "Gelen kutusundaki fatura PDF'lerini okur, siparişlerle eşleştirir ve faturayı kaydeder. Emin olmadığı her şey için insan kontrolü ister.",
     category: "Finans",
@@ -99,7 +99,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "sozlesme-yenileme",
-    title: "Sözleşme yenileme hatırlatıcıları",
+    title: "Sözleşme Yenileme Hatırlatıcıları",
     description: "Sahiplere yenilemeden 60/30/7 gün önce hazır bir e-posta taslağıyla hatırlatır.",
     summary: "Yenileme tarihi yaklaşan sözleşmelerin sahibine taslak e-postayla birlikte hatırlatma gönderir.",
     category: "Satış",
@@ -120,7 +120,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "destek-yonlendir",
-    title: "Destek talebini etiketle ve yönlendir",
+    title: "Destek Talebini Etiketle ve Yönlendir",
     description: "Talepleri öncelik ve konuya göre etiketler; acil olanlar nöbetçiye ses getirir.",
     summary: "Gelen destek taleplerini konu ve aciliyete göre etiketler, acil olanları nöbetçi kanalına yazar.",
     category: "Destek",
@@ -141,7 +141,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "maas-banka",
-    title: "Bordro çıktısını banka kaydıyla karşılaştır",
+    title: "Bordro Çıktısını Banka Kaydıyla Karşılaştır",
     description: "Bordro dosyasını banka hareketleriyle karşılaştırır ve uyuşmayanları işaretler.",
     summary: "Her bordro çalışmasını banka hareketleriyle kıyaslar, farkları listeler.",
     category: "Finans",
@@ -162,7 +162,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "iade-bildirim",
-    title: "İadeyi muhasebeye yansıt, büyüklere haber ver",
+    title: "İadeyi Muhasebeye Yansıt, Büyüklere Haber Ver",
     description: "Mağaza iadelerini ödeme kaydına işler; büyük tutarlarda finansa haber verir.",
     summary: "İade olunca ödeme kaydını günceller ve belirlenen tutarın üstündekileri finans kanalına yazar.",
     category: "Operasyon",
@@ -183,7 +183,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "hata-bildirim",
-    title: "Destekten gelen hatayı iş kaydına çevir",
+    title: "Destekten Gelen Hatayı İş Kaydına Çevir",
     description: "Büyüyen talepleri günlük ve müşteri etkisiyle birlikte hata kaydına dönüştürür.",
     summary: "Üst seviyeye çıkan talepleri günlük ve müşteri etkisini ekleyerek hata kaydına çevirir.",
     category: "BT",
@@ -204,7 +204,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "satis-skor",
-    title: "Yeni kişiyi puanla ve doğru satışçıya yönlendir",
+    title: "Yeni Kişiyi Puanla ve Doğru Satışçıya Yönlendir",
     description: "Yeni kayıtları uygunluk ve niyete göre puanlar; sıcak olanı doğru temsilciye atar.",
     summary: "Yeni kişileri uygunluk ve niyete göre puanlar, sıcak olanları doğru temsilciye yönlendirir.",
     category: "Satış",
@@ -225,7 +225,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "toplanti-ozet",
-    title: "Toplantı notlarından görev çıkar",
+    title: "Toplantı Notlarından Görev Çıkar",
     description: "Toplantı notlarını okur, karar ve görevleri ayıklayıp takvime ve notlara işler.",
     summary: "Toplantı notundaki karar ve görevleri ayıklar, sahiplerine yazar.",
     category: "Operasyon",
@@ -245,7 +245,7 @@ const TEMPLATES: readonly Template[] = [
   },
   {
     id: "erisim-talep",
-    title: "Erişim talebini onaya götür",
+    title: "Erişim Talebini Onaya Götür",
     description: "Uygulama erişim taleplerini sorumluya onaya gönderir, kararı kayda geçirir.",
     summary: "Erişim taleplerini ilgili sorumluya onaya götürür ve sonucu denetim kaydına yazar.",
     category: "BT",
@@ -357,7 +357,7 @@ function FeaturedCard({ t, onOpen }: { t: Template; onOpen: () => void }) {
         <p className="line-clamp-2 text-small leading-relaxed text-muted">{t.description}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <Meta t={t} />
-          <span className="text-small font-semibold text-primary-ink">Şablonu kullan</span>
+          <span className="text-small font-semibold text-primary-ink">Şablonu Kullan</span>
         </div>
       </div>
     </article>
@@ -457,7 +457,7 @@ function TemplateDialog({
           </Button>
           <Button variant="brand" disabled={missing > 0} aria-describedby="sablon-eksik">
             <ArrowRight aria-hidden />
-            Şablonu kullan
+            Şablonu Kullan
           </Button>
         </>
       }
@@ -548,11 +548,11 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
           <>
             <Button variant="secondary">
               <Upload aria-hidden />
-              Şablon gönder
+              Şablon Gönder
             </Button>
             <Button variant="brand">
               <Plus aria-hidden />
-              Akış oluştur
+              Akış Oluştur
             </Button>
           </>
         }
@@ -564,7 +564,7 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
             Bu Hafta Öne Çıkanlar
           </h2>
           <a href="#sablon-tum" className="text-small font-medium text-primary-ink underline-offset-4 hover:underline">
-            Hepsini gör ({TEMPLATES.length})
+            Hepsini Gör ({TEMPLATES.length})
           </a>
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-3">

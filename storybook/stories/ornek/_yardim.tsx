@@ -52,23 +52,23 @@ const CATEGORIES: readonly {
   count: number;
 }[] = [
   { id: "baslangic", title: "Başlarken", description: "Yayınını kur, okurlarını içe aktar ve ilk sayını gönder.", icon: Rocket, tone: "primary", count: 12 },
-  { id: "gonderim", title: "Gönderim ve ulaşma", description: "Alan adı, DKIM, spam denetimi ve gelen kutusuna ulaşma.", icon: Mail, tone: "chart-2", count: 18 },
-  { id: "aboneler", title: "Aboneler ve içe aktarma", description: "İçe aktarma, segmentler, etiketler ve abonelikten çıkış.", icon: Users, tone: "success", count: 14 },
-  { id: "odemeler", title: "Ödemeler ve hak ediş", description: "Ücretli kademeler, ödeme bağlantısı, vergiler ve ödemeler.", icon: Wallet, tone: "warning", count: 11 },
+  { id: "gonderim", title: "Gönderim ve Ulaşma", description: "Alan adı, DKIM, spam denetimi ve gelen kutusuna ulaşma.", icon: Mail, tone: "chart-2", count: 18 },
+  { id: "aboneler", title: "Aboneler ve İçe Aktarma", description: "İçe aktarma, segmentler, etiketler ve abonelikten çıkış.", icon: Users, tone: "success", count: 14 },
+  { id: "odemeler", title: "Ödemeler ve Hak Ediş", description: "Ücretli kademeler, ödeme bağlantısı, vergiler ve ödemeler.", icon: Wallet, tone: "warning", count: 11 },
   { id: "otomasyon", title: "Otomasyonlar", description: "Karşılama dizisi, tetikleyiciler ve koşullar.", icon: Zap, tone: "chart-3", count: 9 },
-  { id: "hesap", title: "Hesap ve faturalama", description: "Planlar, faturalar, ekip koltukları ve güvenlik.", icon: CreditCard, tone: "chart-4", count: 10 },
+  { id: "hesap", title: "Hesap ve Faturalama", description: "Planlar, faturalar, ekip koltukları ve güvenlik.", icon: CreditCard, tone: "chart-4", count: 10 },
 ];
 
 const ARTICLES: readonly { id: string; title: string; category: string; minutes: number }[] = [
-  { id: "dkim", title: "Alan adın için DKIM ve SPF kur", category: "Gönderim ve ulaşma", minutes: 4 },
-  { id: "ice", title: "Okurları başka bir hizmetten içe aktar", category: "Aboneler ve içe aktarma", minutes: 3 },
-  { id: "odeme", title: "Ödeme hizmetini bağla ve fiyat belirle", category: "Ödemeler ve hak ediş", minutes: 5 },
-  { id: "acilma", title: "Bazı posta uygulamalarında açılma oranı neden düşük görünür?", category: "Gönderim ve ulaşma", minutes: 6 },
-  { id: "paywall", title: "Bir sayıya ücretli duvar ekle", category: "Ödemeler ve hak ediş", minutes: 2 },
+  { id: "dkim", title: "Alan adın için DKIM ve SPF kur", category: "Gönderim ve Ulaşma", minutes: 4 },
+  { id: "ice", title: "Okurları başka bir hizmetten içe aktar", category: "Aboneler ve İçe Aktarma", minutes: 3 },
+  { id: "odeme", title: "Ödeme hizmetini bağla ve fiyat belirle", category: "Ödemeler ve Hak Ediş", minutes: 5 },
+  { id: "acilma", title: "Bazı posta uygulamalarında açılma oranı neden düşük görünür?", category: "Gönderim ve Ulaşma", minutes: 6 },
+  { id: "paywall", title: "Bir sayıya ücretli duvar ekle", category: "Ödemeler ve Hak Ediş", minutes: 2 },
   { id: "karsilama", title: "Karşılama dizisi kur", category: "Otomasyonlar", minutes: 5 },
   { id: "alan", title: "Özel alan adını yayınına bağla", category: "Başlarken", minutes: 4 },
-  { id: "segment", title: "Okurları davranışa göre segmentlere ayır", category: "Aboneler ve içe aktarma", minutes: 4 },
-  { id: "fatura", title: "Faturalarını indir ve ekip koltuğu ekle", category: "Hesap ve faturalama", minutes: 3 },
+  { id: "segment", title: "Okurları davranışa göre segmentlere ayır", category: "Aboneler ve İçe Aktarma", minutes: 4 },
+  { id: "fatura", title: "Faturalarını indir ve ekip koltuğu ekle", category: "Hesap ve Faturalama", minutes: 3 },
 ];
 
 const POPULAR = ["Okurları içe aktar", "DKIM kurulumu", "Ödeme", "Ücretli duvar", "Özel alan adı"] as const;
@@ -162,11 +162,11 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
           <>
             <Button variant="secondary">
               <Activity aria-hidden />
-              Sistem durumu
+              Sistem Durumu
             </Button>
             <Button variant="brand">
               <MessageCircle aria-hidden />
-              Destekle konuş
+              Destekle Konuş
             </Button>
           </>
         }
@@ -221,7 +221,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
         <section aria-labelledby="yardim-makaleler">
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="yardim-makaleler" className="text-read font-semibold text-strong">
-              {searching ? `${articles.length} sonuç` : "Popüler makaleler"}
+              {searching ? `${articles.length} sonuç` : "Popüler Makaleler"}
             </h2>
             {searching ? (
               <button type="button" onClick={() => setQuery("")} className="text-small font-medium text-primary-ink underline-offset-4 hover:underline">
@@ -229,7 +229,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
               </button>
             ) : (
               <a href="#makaleler" className="text-small font-medium text-primary-ink underline-offset-4 hover:underline">
-                Bütün makaleler
+                Bütün Makaleler
               </a>
             )}
           </div>
@@ -275,7 +275,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
               </div>
               <Button variant="brand">
                 <MessageCircle aria-hidden />
-                Destekle konuş
+                Destekle Konuş
               </Button>
             </div>
           ) : null}
@@ -287,9 +287,9 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
               Bize Ulaş
             </h2>
             <ul className="mt-1">
-              <ContactRow icon={MessageCircle} title="Canlı sohbet" detail="Genelde 2 sa içinde yanıt" trailing={<Badge tone="success" dot>Çevrimiçi</Badge>} />
+              <ContactRow icon={MessageCircle} title="Canlı Sohbet" detail="Genelde 2 sa içinde yanıt" trailing={<Badge tone="success" dot>Çevrimiçi</Badge>} />
               <ContactRow icon={Mail} title="E-posta desteği" detail="destek@ornek.test" />
-              <ContactRow icon={CalendarClock} title="Görüşme planla" detail="Pro plan · 30 dk" />
+              <ContactRow icon={CalendarClock} title="Görüşme Planla" detail="Pro plan · 30 dk" />
             </ul>
           </section>
           {/* Hepsi çalışıyorsa tek satır; ayrıntı isteyen açar. Sorun varsa liste doğrudan görünür. */}
@@ -301,11 +301,11 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
                 <ChevronRight aria-hidden className="size-4 text-muted transition-transform group-open:rotate-90" />
               </summary>
               <div className="mt-3">
-                <StatusList title="Sistem durumu" items={STATUS} incident="Son olay 3 Ara · 18 dakikada çözüldü" />
+                <StatusList title="Sistem Durumu" items={STATUS} incident="Son olay 3 Ara · 18 dakikada çözüldü" />
               </div>
             </details>
           ) : (
-            <StatusList title="Sistem durumu" items={STATUS} incident="Son olay 3 Ara · 18 dakikada çözüldü" />
+            <StatusList title="Sistem Durumu" items={STATUS} incident="Son olay 3 Ara · 18 dakikada çözüldü" />
           )}
           <p className="flex items-center gap-1.5 text-micro text-muted">
             <ShieldCheck aria-hidden className="size-3.5" />

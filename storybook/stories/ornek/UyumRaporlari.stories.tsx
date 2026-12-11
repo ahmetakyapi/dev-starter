@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir kira uyum raporu sayfası (Noticeline referansı: yapı ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Metrik şeridi zamanında bildirim oranını ince çentikli ölçerle, ödeme süresini, zamanında puanlamayı ve kapatılan boşlukları söyler; dönem seçici (Son 30 / 90 Gün / 12 Ay veya özel aralık) bütün bölümleri ve özet rakamları birlikte değiştirir. Bildirim türü satırları \"14/15\" biçiminde, aylık ödeme hızı hedef çizgili sütunlarla, kamu kaydındaki boşluklar özet ve neden kutusuyla gösterilir. Dışa aktarma paketinde CSV dosyaları gerçekten iner. Sol altta kapatılabilir süre uyarısı. Bileşenler: `date-range-presets`, `tick-meter`, `track-bar-chart`, `insight-callout`, `record-list`, `notice-deck`.",
+          "Bir kira uyum raporu sayfası (referans yapı: düzen ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Metrik şeridi zamanında bildirim oranını ince çentikli ölçerle, ödeme süresini, zamanında puanlamayı ve kapatılan boşlukları söyler; dönem seçici (Son 30 / 90 Gün / 12 Ay veya özel aralık) bütün bölümleri ve özet rakamları birlikte değiştirir. Bildirim türü satırları \"14/15\" biçiminde, aylık ödeme hızı hedef çizgili sütunlarla, kamu kaydındaki boşluklar özet ve neden kutusuyla gösterilir. Dışa aktarma paketinde CSV dosyaları gerçekten iner. Sol altta kapatılabilir süre uyarısı. Bileşenler: `date-range-presets`, `tick-meter`, `track-bar-chart`, `insight-callout`, `record-list`, `notice-deck`.",
       },
     },
   },

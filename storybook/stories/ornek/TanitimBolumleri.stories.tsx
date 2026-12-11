@@ -37,7 +37,7 @@ export const FeatureTilesStory: Story = {
       <FeatureTiles />
     </Page>
   ),
-  parameters: { docs: { description: { story: "2/3 + 3/2 bento: açık, koyu, marka ve gökyüzü tonlu dört karo, içlerinde cam çerçeveli sahneler (Socialscale, StatiQ, Axon). `BentoGrid`, `FeatureTile`, `GlassFrame`." } } },
+  parameters: { docs: { description: { story: "2/3 + 3/2 bento: açık, koyu, marka ve gökyüzü tonlu dört karo, içlerinde cam çerçeveli sahneler. `BentoGrid`, `FeatureTile`, `GlassFrame`." } } },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getAllByRole("heading", { level: 3 })).toHaveLength(4);
   },
@@ -50,7 +50,7 @@ export const CustomerStories: Story = {
       <Stories />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Fotoğraf, sade ve sonuç rakamlı dört alıntı karosu (Socialscale). `StoryGrid`, `StoryCard`; hepsi `sample` ile \"ÖRNEK\" künyeli." } } },
+  parameters: { docs: { description: { story: "Fotoğraf, sade ve sonuç rakamlı dört alıntı karosu. `StoryGrid`, `StoryCard`; hepsi `sample` ile \"ÖRNEK\" künyeli." } } },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getAllByRole("article")).toHaveLength(4);
   },

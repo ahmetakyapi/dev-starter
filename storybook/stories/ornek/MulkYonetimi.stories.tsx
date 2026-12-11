@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir bina yönetim ürününün mülk ve satıcı ekranları (Fixora referansı: yapı ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Kenar çubuğundan Mülkler ve Satıcılar görünümü seçilir. Mülkler: sağlık, doluluk, iş emri ve maliyet şeridi; sekme ve seçicilerle süzülen tablo; satıra basınca sağda sistem puanları, öneri kutusu, açık iş emirleri ve kilit varlıklar. \"Mülk Ekle\" penceresi seçilen bina sistemlerine göre başlangıç planını canlı yazar, eklenen mülk listeye düşer. Satıcılar: yanıt süresi, zamanında bitirme, puan ve sigorta durumu; ayrıntıda hedef çizgili haftalık yanıt grafiği. Sol altta kurulum kartı. Bileşenler: `insight-callout`, `choice-chips`, `setup-card`, `track-bar-chart`, `segmented-control`, `select`, `dialog`, `badge`, `avatar`.",
+          "Bir bina yönetim ürününün mülk ve satıcı ekranları (referans yapı: düzen ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Kenar çubuğundan Mülkler ve Satıcılar görünümü seçilir. Mülkler: sağlık, doluluk, iş emri ve maliyet şeridi; sekme ve seçicilerle süzülen tablo; satıra basınca sağda sistem puanları, öneri kutusu, açık iş emirleri ve kilit varlıklar. \"Mülk Ekle\" penceresi seçilen bina sistemlerine göre başlangıç planını canlı yazar, eklenen mülk listeye düşer. Satıcılar: yanıt süresi, zamanında bitirme, puan ve sigorta durumu; ayrıntıda hedef çizgili haftalık yanıt grafiği. Sol altta kurulum kartı. Bileşenler: `insight-callout`, `choice-chips`, `setup-card`, `track-bar-chart`, `segmented-control`, `select`, `dialog`, `badge`, `avatar`.",
       },
     },
   },

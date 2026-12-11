@@ -56,7 +56,7 @@ export const FloatingCards: Story = {
       <FloatCardsHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Başlığın çevresinde dönmüş, kenara taşan ürün parçaları (Socialscale). Kartlar gerçek bileşenlerle çizildi: `Stat`, `Sparkline`, `Badge`. `FloatCards`, `Announcement`; telefonda kartlar gizlenir." } } },
+  parameters: { docs: { description: { story: "Başlığın çevresinde dönmüş, kenara taşan ürün parçaları. Kartlar gerçek bileşenlerle çizildi: `Stat`, `Sparkline`, `Badge`. `FloatCards`, `Announcement`; telefonda kartlar gizlenir." } } },
   play: h1Once,
 };
 
@@ -92,7 +92,7 @@ export const Horizon: Story = {
       <HorizonHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Ortada logolu menü, ürün penceresi arkada kısmen görünür, önüne manzara biner ve sayfa zeminine solar (StatiQ). `HorizonScene`, `AppWindow`, `Wallpaper`." } } },
+  parameters: { docs: { description: { story: "Ortada logolu menü, ürün penceresi arkada kısmen görünür, önüne manzara biner ve sayfa zeminine solar. `HorizonScene`, `AppWindow`, `Wallpaper`." } } },
   play: h1Once,
 };
 
@@ -114,7 +114,7 @@ export const Exhibit: Story = {
       <ExhibitHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Sola yaslı dev başlık, ilk kelimede kalem şeridi ve ikon, soluk devam; solda tanım ve iki eylem, sağda mono sayılar; altta kareli kağıt paspartusunda alttan kırpılan plan penceresi, iki yanda kesik kılavuzlar (Synaps). `HeadMark`, `ArtMat grid`, `AppWindow`." } } },
+  parameters: { docs: { description: { story: "Sola yaslı dev başlık, ilk kelimede kalem şeridi ve ikon, soluk devam; solda tanım ve iki eylem, sağda mono sayılar; altta kareli kağıt paspartusunda alttan kırpılan plan penceresi, iki yanda kesik kılavuzlar. `HeadMark`, `ArtMat grid`, `AppWindow`." } } },
   play: h1Once,
 };
 
@@ -125,7 +125,7 @@ export const Strata: Story = {
       <StrataHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Ortalı serif başlık, içinde ikon karesi ve italik vurgu; boya katmanlı, yırtık kenarlı zeminde grafik penceresi; altında ödeme yöntemi satırı (Lasso). `HeadMark tile`, `ArtMat strata earth`, `StackedBarChart`, `BarList`." } } },
+  parameters: { docs: { description: { story: "Ortalı serif başlık, içinde ikon karesi ve italik vurgu; boya katmanlı, yırtık kenarlı zeminde grafik penceresi; altında ödeme yöntemi satırı. `HeadMark tile`, `ArtMat strata earth`, `StackedBarChart`, `BarList`." } } },
   play: h1Once,
 };
 
@@ -136,6 +136,6 @@ export const Band: Story = {
       <BandHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Solda iki satırlı sakin başlık, sağda e-posta + buton tek satırda; altında boya katmanlı bant, kaydırınca kenarlara taşan halinden karta daralır, üstünde üç ürün kartı (ortadaki öne çıkar) (Grain videosu). `ArtMat scrollInset`, `Stat`, `Badge`, `Eyebrow`." } } },
+  parameters: { docs: { description: { story: "Solda iki satırlı sakin başlık, sağda e-posta + buton tek satırda; altında boya katmanlı bant, kaydırınca kenarlara taşan halinden karta daralır, üstünde üç ürün kartı (ortadaki öne çıkar). `ArtMat scrollInset`, `Stat`, `Badge`, `Eyebrow`." } } },
   play: h1Once,
 };
