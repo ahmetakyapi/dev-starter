@@ -17,7 +17,9 @@ Tasarım kararları ve gerekçeleri: `docs/GAME.md`. Araştırma notları:
    olaylarından (`events`) beslenir; sim kimseyi çağırmaz.
 4. **Tek anlamlı commit.** Bir iş = bir commit, `<tip>(<kapsam>): <açıklama>`.
 5. **Push'tan önce doğrula:** `typecheck → test → {{verify:levels}} → build`.
-   Biri kırmızıysa push yok.
+   Biri kırmızıysa push yok. İş bitince tek push, PR başına tek CI koşusu;
+   düzeltme commit'leri tek tek push'lanmaz, az ve büyük PR (Actions dakikası
+   sınırlı). Yeni test mevcut tek `ci.yml` işine girer, yeni iş akışı açılmaz.
 6. **Gizli anahtar koda girmez.** `.env.local` (git dışı) ve Vercel ortamı.
    Örnekler `.env.example`'da, değersiz.
 7. **Sunucu istemciye güvenmez.** Skor sunucuda yeniden hesaplanır ya da
