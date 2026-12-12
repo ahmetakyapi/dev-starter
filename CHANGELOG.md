@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### CI dakikası tasarrufu — 2026-12-12
+
+- GitHub Actions dakikasının %90'ı gitmişti (2.000'de 1.805). Testler azaltılmadı; boşa koşu azaltıldı.
+- `ci.yml`: taslak PR'da koşmaz ("Ready for review" ile koşar), aynı dalda yeni push eski koşuyu iptal eder, her işte `timeout-minutes`. Önce Ecosystem Health koşar; `scripts/ci-changes.sh` değişen dosyalara bakıp Storybook, Agentic, Anatomy ve Quality işlerinden yalnız etkilenenleri açar (yalnız belge değişince hiçbiri; iş akışı, kilit ya da `.nvmrc` değişince hepsi).
+- Şablon CI'ları (`nextjs-fullstack`, `landing`): taslak PR atlanır, belge değişikliğinde koşmaz (`paths-ignore`), `timeout-minutes: 15`.
+- Yeni kural `machine/rules/ci.md` (`.github/workflows/**`): depo başına tek iş akışı ve tek şekil, yeni test mevcut işe girer, tutumluluk ayarları, push düzeni.
+- Global CLAUDE.md, şablon `AGENTS.md` ve oyun CLAUDE.md şablonu: kontroller push'tan önce yerelde, iş bitince tek push (PR başına tek koşu), az ve büyük PR.
+
 ### Kırmızı CI e-postaları: tarama ve önleme — 2026-12-11
 
 - `release.yml`: yayın yalnız `main`deki commit'ten; elle tetikleme başka daldan, etiket `main`de olmayan commit'ten ilk adımda durur (mistakes.md #136).

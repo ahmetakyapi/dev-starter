@@ -2287,3 +2287,28 @@ Vercel WS yalnız kısa oturumlu, durumu dışarıda tutulan odalar için.
 oyuna taşır; `/new-game` araştırma, karar, altyapı ve mağaza hazırlığını
 yürütür. Görsel referans varsa önce reference-to-game, sonra `game-dev`.
 
+## CI Dakikası Tasarrufu (2026-12-12)
+
+**Karar:** Testler azaltılmaz, boşa koşu azaltılır. Her depoda tek `ci.yml`,
+tek şekil (kur → lint/typecheck → birim test → build; varsa e2e aynı işte),
+taslak PR'da koşmaz, eşzamanlılık grubu eski koşuyu iptal eder, her işte
+`timeout-minutes`, belge değişikliğinde koşmaz. Yeni test mevcut işe eklenir;
+yeni iş akışı ya da matrix açılmaz. Push düzeni: kontroller yerelde, iş bitince
+tek push, az ve büyük PR. Kural `machine/rules/ci.md`.
+
+**Neden:** 12 Aralık 2026'da aylık 2.000 dakikanın 1.805'i bitmişti (sıfırlama
+1 Ocak). dev-starter'ın her koşusu altı işle 9–10 dakika faturalıyordu
+(Storybook testleri 3–7, Anatomy 1–2); belge düzeltmesi de aynı bedeli ödüyordu.
+Ajanların düzeltme commit'lerini tek tek push'laması koşu sayısını katlıyordu.
+
+**dev-starter istisnası:** burada `paths-ignore` ile belge atlanmaz, çünkü
+health-check `.md` dosyalarını (yol, satır tavanı, sayılar) denetler. Onun yerine
+Ecosystem Health her koşuda çalışır ve `scripts/ci-changes.sh` öbür işleri
+değişen alana göre açar. Taban okunamazsa ya da iş akışı, kilit, `.nvmrc` veya
+betiğin kendisi değişirse bütün işler koşar. `main` dalı korumalı değil;
+atlanan iş birleştirmeyi engellemez.
+
+**Alternatifler:** testleri seyreltmek (davranış koruması gider, reddedildi);
+Storybook testlerini yalnız `main`e almak (kırık PR birleşir, reddedildi);
+kendi runner'ımız (bakım yükü, şimdilik gereksiz).
+

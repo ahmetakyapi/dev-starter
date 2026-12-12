@@ -10,10 +10,20 @@ permissions:
 # zamani kullanimdan kalkti, ubuntu-latest ana surumu sessizce atlar.
 # Yukseltme bilincli bir commit olsun.
 
+# Tek iş akışı, tek iş (dev-starter machine/rules/ci.md): GitHub Actions
+# dakikası sınırlı. Yeni test bu işe adım olarak eklenir; yeni iş akışı ya da
+# matrix açılmaz. Aynı adımlar push'tan ÖNCE yerelde koşar; iş bitince tek
+# push, PR başına tek koşu.
+#  - Taslak PR'da koşmaz ("Ready for review" ile koşar).
+#  - Aynı dalda yeni push eski koşuyu iptal eder.
+#  - Yalnız belge değişince koşmaz (paths-ignore).
 on:
   push:
     branches: [main]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE"]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSE"]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -21,7 +31,9 @@ concurrency:
 
 jobs:
   verify:
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:

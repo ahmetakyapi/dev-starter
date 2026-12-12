@@ -18,6 +18,8 @@ sor; değilse yol kapsamlı kurala ya da skill'e yaz. Tavan ~200 satır
 | `visual-language.md` | `*.css`, `*.tsx`, `THEME.md`, tema belgeleri | Kimlik/palet DNA'sı, proje tema tablosu |
 | `design-skills.md` | `*.css`, `*.tsx`, `app/`, `components/` | taste-skill tablosu, mod tespiti, öncelik, çakışmalar |
 | `admin-live-preview.md` | `admin/`, `panel/`, `yonetim/` | Canlı önizleme kuralının ayrıntısı |
+| `game.md` | `game/`, `sim.ts`, `capacitor.config.ts` | Oyun kodu: sabit adım, his, tohumlu rastgele |
+| `ci.md` | `.github/workflows/` | Tek CI şekli, tutumluluk ayarları, push düzeni |
 
 ---
 
@@ -140,14 +142,16 @@ getirdiği düz push o onayın kendisidir; kapsamı yalnız o commit'tir.
 Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` ile yalnızca
 amaçlanan dosyaların girdiğini doğrula, `typecheck` ve `build` çalıştır.
 
-**Kırmızı CI e-postası gelmesin (11 Aralık 2026).** Push'tan önce CI'ın yerelde
-koşabilen bütün adımları çalışır (projede `ci:local` varsa o); test alt kümesi
-seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dalı önizleme olarak
-derler, yarım commit "Preview deployment failed" e-postası olur. Vercel'e bağlı
-projede `vercel.json` → `"git": { "deploymentEnabled": { "claude/**": false } }`
-durur. Tarayıcı isteyen test yerelde koşamıyorsa push'tan sonra CI sonucu
-beklenir, kırmızıysa aynı turda düzeltilir. Kırmızı bir koşu görüldüğünde
-`ci-kirmizi` skill'i: günlüğü oku, sınıfla, düzelt, kuralı projeye yaz.
+**CI: kırmızı yok, dakika boşa gitmez (11–12 Aralık 2026).** Push'tan önce
+CI'ın yerelde koşabilen bütün adımları çalışır (projede `ci:local` varsa o);
+test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dalı
+önizleme olarak derler, yarım commit "Preview deployment failed" e-postası olur
+(Vercel'e bağlı projede `vercel.json` → `"git": { "deploymentEnabled": {
+"claude/**": false } }`). GitHub Actions dakikası sınırlı: iş bitince tek push,
+PR başına tek CI koşusu; düzeltme commit'leri tek tek push'lanmaz; az ve büyük
+PR. Yeni test mevcut tek iş akışına girer, yeni iş akışı ya da matrix açılmaz
+(şekil: `ci.md`). Tarayıcı isteyen test yerelde koşamıyorsa push'tan sonra CI
+beklenir, kırmızıysa aynı turda düzeltilir; kırmızı koşuda `ci-kirmizi` skill'i.
 
 **Commit yazarı her depoda Ahmet.** Yazarı yalnızca "Claude" olan commit
 atılmaz; Claude mesajın sonundaki `Co-Authored-By:` satırıyla görünür. Bulut
@@ -158,9 +162,6 @@ committen ÖNCE:
 git config user.name "Ahmet Akyapı"
 git config user.email "ahmetakyapii@gmail.com"
 ```
-
-(Kural 9 Ekim 2026'dan beri Açılış Zili'nin CLAUDE.md'sinde yazılıydı ama
-burada değildi; 26 Ekim'de bulut oturumu dev-starter'a iki "Claude" commit'i attı.)
 
 ---
 
@@ -176,18 +177,10 @@ burada değildi; 26 Ekim'de bulut oturumu dev-starter'a iki "Claude" commit'i at
 
 ## Paralel Oturumlar — cmux Önerisi
 
-Kullanıcı **kendi Mac'inde aynı anda birden fazla Claude Code oturumu**
-yürütüyorsa ("öbür oturumda", "diğer projede de çalışıyor", "hangisi
-bitmişti" gibi) cmux'u **bir kez, tek cümleyle** öner: hangi oturumun onu
-beklediğini halka ve rozetle gösterir, agent'ın kullanabildiği bir tarayıcı
-paneli vardır. Kurulum ve gerekçe `~/dev-starter/machine/README.md →
-Paralel Oturumlar`.
-
-- Önerme: bulut oturumunda (cmux yalnız yerel terminali yönetir), zaten
-  cmux içindeyken (`CMUX_WORKSPACE_ID` tanımlı) ya da kullanıcı bir kez
-  reddettiyse.
-- Kurmayı kullanıcı yapar; agent kurmaz, ayar dosyasına dokunmaz.
-- Orkestrasyonun yerine geçmez: subagent'lar ve Görev Tanımı aynen sürer.
+Kullanıcı kendi Mac'inde aynı anda birden çok Claude Code oturumu yürütüyorsa
+cmux'u bir kez, tek cümleyle öner (`~/dev-starter/machine/README.md → Paralel
+Oturumlar`). Bulut oturumunda, cmux içindeyken (`CMUX_WORKSPACE_ID`) ya da bir
+kez reddedildiyse önerme; kurmayı kullanıcı yapar.
 
 ## Yeni Proje Başlarken
 

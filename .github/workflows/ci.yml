@@ -10,16 +10,35 @@ permissions:
 # zamani kullanimdan kalkti, ubuntu-latest ana surumu sessizce atlar.
 # Yukseltme bilincli bir commit olsun.
 
+# GitHub Actions dakikasi sinirli (ayda 2.000; 12 Aralik 2026'da %90'i
+# gitmisti). Tutumluluk dort katmanda (machine/rules/ci.md):
+#  1. Taslak PR'da hic kosmaz; "Ready for review" ile kosar.
+#  2. Ayni dalda yeni push eski kosuyu iptal eder (concurrency).
+#  3. Ecosystem Health once kosar ve degisen dosyalara gore (scripts/ci-changes.sh)
+#     oteki isleri secer; yalniz belge degistiyse yalniz o kosar. Belge burada
+#     paths-ignore ile atlanmaz: health-check komut/skill/kural/CLAUDE.md
+#     sozlesmesini ve README sayilarini denetler.
+#  4. Her iste timeout-minutes; asili kalan is dakika yakmaz.
+# Testler eksilmedi: degisiklik bir alana dokununca o alanin isi tam kosar.
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
     name: Quality Checks
+    needs: ecosystem
+    if: needs.ecosystem.outputs.code == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v5
@@ -168,7 +187,10 @@ jobs:
 
   agentic:
     name: Agentic Verification
+    needs: ecosystem
+    if: needs.ecosystem.outputs.agentic == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     # Neden ayri is: snippets/agent-* ve templates/agentic-chat/ dosyalari
     # @copilotkit/react-core + @ag-ui/* gerektirir. Bunlar bilincli olarak kok
@@ -193,7 +215,10 @@ jobs:
 
   anatomy:
     name: Figure Kit Verification
+    needs: ecosystem
+    if: needs.ecosystem.outputs.anatomy == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     # Neden ayri is: anatomy figur kiti bir npm paketi degil, sabit bir commit'ten
     # (machine/bootstrap.sh ANATOMY_REF) iki sablona kopyalaniyor. Burada kit
@@ -214,12 +239,27 @@ jobs:
 
   ecosystem:
     name: Ecosystem Health
+    # Taslak PR'da hic kosmaz; oteki isler buna bagli oldugu icin onlar da kosmaz.
+    if: github.event.pull_request.draft != true
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      code: ${{ steps.changes.outputs.code }}
+      storybook: ${{ steps.changes.outputs.storybook }}
+      agentic: ${{ steps.changes.outputs.agentic }}
+      anatomy: ${{ steps.changes.outputs.anatomy }}
 
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Degisen alanlar
+        id: changes
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: bash scripts/ci-changes.sh "$BASE" >> "$GITHUB_OUTPUT"
 
       # health-check kilit dogrulamasini ve hook davranis testini kosar;
       # ikisi de kurulu node_modules ister
@@ -236,7 +276,10 @@ jobs:
 
   storybook:
     name: Storybook Build
+    needs: ecosystem
+    if: needs.ecosystem.outputs.storybook == 'true'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     # Neden ayri is: storybook/ kendi package.json ve kilidiyle bagimsiz (kok
     # npm ci'a 250 paket eklemesin). Bilesen ya da token degisikligi hikayeyi
@@ -274,6 +317,8 @@ jobs:
 
   storybook-tests:
     name: Storybook Tests
+    needs: ecosystem
+    if: needs.ecosystem.outputs.storybook == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
 

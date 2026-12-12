@@ -32,4 +32,8 @@ kontrolleri commit'ten önce ELLE çalıştır.
   girmez.
 - **Commit öncesi** (sırayla): `npm run lint && npm run typecheck && npm test
   && npm run build`, sonra `bash ~/dev-starter/scripts/slop-scan.sh app components`.
+- **Push ve CI** (GitHub Actions dakikası sınırlı): yukarıdaki kontroller
+  push'tan ÖNCE yerelde. İş bitince tek push, PR başına tek CI koşusu;
+  düzeltme commit'leri tek tek push'lanmaz, az ve büyük PR. Yeni test mevcut
+  `.github/workflows/ci.yml` işine eklenir; yeni iş akışı ya da matrix yok.
 - **Durum** `docs/ROUTEMAP.md`'de; iş bitince story satırını güncelle.

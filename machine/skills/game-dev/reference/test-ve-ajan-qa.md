@@ -63,3 +63,8 @@ it('zıplama yüksekliği kare hızından bağımsız', () => {
 Harfiyen `.github/workflows/ci.yml` kalıbı: `npm ci` → tip → lint → test
 (PGlite) → derleme. Çözücü ve bölüm doğrulayıcı da CI'da; kare bütçesi ve
 göz turu yerelde (tarayıcı ister).
+
+Tek iş akışı, tek iş; taslak PR'da koşmaz, belge değişince koşmaz, eski koşu
+iptal edilir, `timeout-minutes` var. Yeni test (çözücü, bölüm, fizik) aynı işe
+adım olur; oyun başına ayrı iş akışı ya da matrix yok. Şekil ve ayarlar:
+`~/dev-starter/machine/rules/ci.md`.
