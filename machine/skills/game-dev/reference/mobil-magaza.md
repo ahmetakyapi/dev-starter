@@ -2,7 +2,7 @@
 
 Yol: oyun web'de yaşar (Vercel), aynı kod Capacitor ile yerel kabuğa girer.
 Oyun dosyaları ikili dosyanın İÇİNDE gelir; uygulama uzak bir adresi
-yüklemez (Apple 4.7 ve 4.2 için şart). Sunucu işi (skor, hesap, günlük
+yüklemez (Apple 4.2 için şart; 4.7 yalnız dışarıdan yüklenen mini oyunları kapsar). Sunucu işi (skor, hesap, günlük
 içerik) canlı Vercel adresindeki API'ye `fetch` ile gider.
 
 Araştırma tarihi 2026-12-11. Kaynaklar en altta; mağaza kuralları değişir,
@@ -77,9 +77,14 @@ olduğu için şanslıyız, yine de:
 
 ## Mağaza Kuralları Kontrol Listesi
 
+Göndermeden önce madde madde denetim, tarayıcı ve inceleme notu şablonu:
+`magaza-incelemesi` skill'i (`~/dev-starter/machine/skills/magaza-incelemesi/SKILL.md`).
+Aşağıdaki tablo oyuna özgü özettir.
+
 | Kural | Ne ister | Bizde |
 |---|---|---|
-| Apple 4.7 (HTML5 oyun) | Ücretsiz ya da uygulama içi satın alma; yalnız standart WebKit yetenekleri; gerçek parayla kumar yok; IAP dışında dijital satış yok | Oyun paket içinde, ek içerik indirilecekse bildir |
+| Apple 4.7 (mini oyun, HTML5) | 16 Ekim 2026 metni: ikili dosyada olmayan HTML5 mini oyun / mini uygulama sunulabilir, sorumluluk geliştiricide, yerel API açmak Apple izni ister. Oyunun kendisi yine paket içinde (4.2) | Oyun paket içinde; dışarıdan oyun yükleniyorsa 4.7 alt maddelerini oku |
+| Apple 2.5.19 | Gizli, kapalı, belgelenmemiş özellik yok; incelemeden sonra özellik değiştirmek yasak | Uzaktan bayrakla sonradan açılan mod / ödeme ekranı yok |
 | Apple 2.5.6 | Web içeriği WebKit ile | Capacitor zaten WKWebView |
 | Apple 3.1.1 | Dijital içerik (kostüm, bölüm, reklam kaldırma) yalnız IAP | Stripe ile dijital satış YOK; web'de satılsa bile uygulamada gösterilmez |
 | Apple 4.8 | Üçüncü taraf girişi (Google, GitHub) varsa Apple ile Giriş de | Ya yalnız misafir/e-posta, ya Apple ile Giriş ekle |

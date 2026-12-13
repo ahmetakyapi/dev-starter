@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### App Store gönderim kapısı — 2026-12-13
+
+- Yeni skill `machine/skills/magaza-incelemesi/`: iOS uygulamasını (Capacitor, Swift, React Native, Expo) göndermeden önce salt okunur denetler. Üç mod var: denetim, ret kurtarma (Düzelt / Açıkla / İtiraz / Yorum sor + Resolution Center cevabı) ve 4.3 spam analizi. Bulgular ENGEL / UYARI / ELLE seviyelerinde, dosya:satır ve çözümüyle geliyor.
+- `scripts/tara.mjs`: bağımlılıksız Node tarayıcısı. Şunları yakalar: izin metni eksik ya da belirsiz (5.1.1), hesap silme yok (5.1.1(v)), Apple ile Giriş yok (4.8), Geri Yükle / Kullanım Koşulları / Gizlilik bağlantısı olmayan ödeme ekranı (3.1.1, 3.1.2), dış ödeme (3.1.3), uzak adres yükleyen Capacitor kabuğu (4.2), uzaktan bayrak ve kapalı özellik (2.5.19), canlı güncelleme ve `eval` (2.5.2), ATT'siz izleme SDK'sı (5.1.2), `PrivacyInfo.xcprivacy` eksik, ilk açılışta puan isteği (5.6.1), açılış ekranı tanımı yok, web çıktısına sızan sır dosyası, şablon paket kimliği ve adı. ENGEL varsa çıkış kodu 1. Hatalı ve temiz iki sahte projeyle `tara.test.mjs` (vitest).
+- `reference/kurallar.md`: Apple'ın 16 Ekim 2026 metnine göre madde → ne ister → nasıl bakılır (2.5.19 yeni, 3.1.1(a) ABD istisnası). `ret-kurtarma.md`, `spam-4-3.md`, `assets/inceleme-notu.md` şablonu da eklendi.
+- `hooks/session-brief.sh`: haftalık tur hatırlatması `git log --since=<tarih>` ile sayıyordu; git yalın tarihi günün o anki saatiyle okuduğu için test sabah 09:00'dan önce kırılıyordu. Sınır artık tur gününün sonu (`<tarih> 23:59:59`).
+- `game-dev`: mağaza satırı bu skill'e bağlandı; `mobil-magaza.md`deki 4.7 açıklaması güncel metne göre düzeltildi (4.7 artık dışarıdan yüklenen mini oyunları kapsıyor, paket içi kuralı 4.2'den geliyor), 2.5.19 satırı eklendi.
+
 ### CI dakikası tasarrufu — 2026-12-12
 
 - GitHub Actions dakikasının %90'ı gitmişti (2.000'de 1.805). Testler azaltılmadı; boşa koşu azaltıldı.
