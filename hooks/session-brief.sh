@@ -68,7 +68,11 @@ dev_starter_reminder() {
 
   # Takvim tek başına yetmez: son turdan beri iş yapılmadıysa önerecek bir şey
   # de yoktur. İş = dev-starter'da ya da bu projede commit, ya da gelen kutusu notu.
-  local since="${last:-30 days ago}" commits=0 n proj
+  # Yalın tarih verilirse git onu GÜNÜN ŞU ANKİ SAATİYLE okur: sabah koşunca
+  # tur günündeki öğleden sonra commit'i "sonra" sayılırdı (test saate göre
+  # kırılıyordu). Sınır tur gününün sonu: ondan sonraki commit'ler sayılır.
+  local since="30 days ago" commits=0 n proj
+  [ -n "$last" ] && since="$last 23:59:59"
   n=$(git -C "$ds" log --since="$since" --oneline 2>/dev/null | wc -l | tr -d ' ') || n=0
   commits=$((commits + ${n:-0}))
   proj=$(git rev-parse --show-toplevel 2>/dev/null || true)

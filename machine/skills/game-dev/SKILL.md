@@ -24,6 +24,7 @@ parçalar `~/dev-starter/snippets/game/` altında (testli).
 | Var olan oyuna mekanik, mod, bölüm, ekran | Bu skill § 3 + oyunun kendi `.claude/skills/` görevleri |
 | Hareket hissi, kamera, ses, cila | `reference/his-ve-cila.md` |
 | Mobil mağaza | `reference/mobil-magaza.md` |
+| App Store'a göndermeden önce, ya da ret geldiğinde | `magaza-incelemesi` skill'i (salt okunur denetim, ret kurtarma, 4.3) |
 
 ## 1. İşe Başlamadan: Araştır
 

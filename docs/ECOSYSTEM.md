@@ -37,7 +37,9 @@ dev-starter/
 │       ├── motion-film/       → Kodla hareket filmi: yönetmenlik, kamera, mürekkep, ses, MP4
 │                                (MP4 filmler: cinecode, bootstrap sabit commit'le kurar)
 │       ├── reference-to-game/ → Referanstan oynanabilir oyun: stil kilidi, sözleşmeler, r2g CLI (gokayfem, MIT)
-│       └── game-dev/          → Oyun kurma: araştırma, kararlar, his, araç fiziği, veri, Vercel, Capacitor mağaza iskeleti
+│       ├── game-dev/          → Oyun kurma: araştırma, kararlar, his, araç fiziği, veri, Vercel, Capacitor mağaza iskeleti
+│       ├── ci-kirmizi/        → Kırmızı CI / Vercel koşusu: günlük, sınıf, kalıcı önlem
+│       └── magaza-incelemesi/ → App Store gönderim kapısı: salt okunur tarayıcı (tara.mjs), ret kurtarma, 4.3 analizi
 │
 ├── packages/@ahmet/
 │   ├── theme/      → Tailwind v4 theme.css (sistem + palet + @theme inline köprüsü) + tokens.ts aynası
