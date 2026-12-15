@@ -2246,6 +2246,39 @@ ile 1440/390'da ölçüldü).
   failed" ile boş döndü, ikinci denemede tam geldi. `/harvest` adım 1'e "başlık ve h1
   listesi boşsa bir kez yeniden dene" eklendi.
 
+## Ajan Panosu Turu — Ajan Ekranının Dört Parçası (2026-12-15)
+
+Kaynak: kullanıcının paylaştığı, panel ve ajan arayüzleri için React bileşen kütüphanesi
+sitesi (ad ve adres depoya yazılmaz). Açılış sayfası ve yedi bileşen sayfası Playwright ile
+1440/390'da ölçüldü; keyframe adları ve süreleri okundu, kod okunmadı.
+
+- **Alındı — dört bileşen:** `search-trail` (ajan araştırırken nereye baktı: sorgu, nerede,
+  sonuç sayısı, üst üste binen site işaretleri, süren satırda parıltı ve süre),
+  `usage-limits` (planın 5 saatlik / haftalık pencereleri, sıfırlanma zamanı, %80 / %100
+  eşik), `attachment-tray` (yazma kutusunun üstünde 56 px ek karoları, yüklenirken kenarında
+  çizilen halka ve köşede yüzde, bitince aynı köşede kaldır), `generation-frame` (nokta
+  ızgarasında dalga + geri sayım, görsel ortadan dışa maskeyle açılır). Dördü de bizde
+  karşılığı olmayan ajan ekranı parçaları; `tool-call` tek çağrıyı, `citations` yanıttaki
+  kaynağı, `context-meter` tek sohbetin bağlamını gösteriyordu.
+- **İyileştirme — `chat-composer`:** `busy` (ajan çalışırken çerçevede dolaşan ışık,
+  `border-beam` ile; yeni bileşen açılmadı) ve `attachments` yuvası. Kaynakta ışık
+  yanardöner çok renkliydi; bizde tek renk ailesi (degrade disiplini).
+- **Site işareti favicon değil harf:** dış görsel indirmek gizlilik ve hız maliyeti; alan
+  adının ilk harfi beyaz pulda, rengi alan adından türetilir. İlk denemede harf renkli
+  dolgunun üstünde beyazdı, açık grafik renklerinde okunmadı; pul beyaza, harf renge döndü.
+- **Strateji dersleri (kaynağın satış biçimi):** ücretsiz katman açık depoda ve kopyala-al
+  kurulum; ajan MCP ile kurar ("bu bileşenle giriş sayfası kur" örnek istemi); tek seferlik
+  ödeme, "ömür boyu" ve "1 yıl güncelleme" ayrımı, ekip planında koltuk kaydırıcısı. Bizde
+  karşılığı `shadcn` kayıt adresi ve `llms.txt`; MCP ile kurulum desen notu olarak
+  `knowledge/patterns.md`e yazıldı, şimdilik araç yazılmadı.
+- **Zaten vardı (dokunulmadı):** grafiklerin hepsi (huni, Sankey, radar, halka, ibreli,
+  aşama çubukları, alan, karma, ısı haritası, aktivite halkaları), `data-table`,
+  `date-calendar`, `app-shell`, `auth-card`, `file-dropzone`, `agent-plan`, `reasoning`,
+  `text-shimmer`, `context-meter`, `slot-text`, `palette-switcher`, `announcement`.
+- **Alınmadı:** maskotlar ve SSS yanında yüzen logolar (kaynağın kimliği), "En popüler"
+  rozetindeki metal parıltı ve simli efekt (frekans kapısı), çoklu ajan şablonu ve tasarım
+  tuvali (ürün, bileşen değil).
+
 ## Oyun Geliştirme Sistemi (2026-12-11)
 
 **Karar:** Oyun işi için ayrı bir skill paketi (`machine/skills/game-dev/`), bir

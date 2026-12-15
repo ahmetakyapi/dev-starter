@@ -32,6 +32,7 @@ import {
 } from "./_data";
 import { PageBar, href } from "./_ui";
 import { AgentHubPanel } from "./_ek-q";
+import { ImageAnswer, OrderResearch, useAttachments } from "./_ek-w";
 
 const PLAN_LABELS = PLAN_STEPS.map((s) => s.title);
 const STEP_MS = 2400;
@@ -201,6 +202,7 @@ export function AsistanPage() {
   const [fresh, setFresh] = useState(false);
   const [model, setModel] = useState<string>(ASSISTANT_MODELS[0]);
   const timer = useRef<number | null>(null);
+  const files = useAttachments();
 
   // Plan canlı bir ajan gibi kendiliğinden ilerler, sonda durur.
   useEffect(() => {
@@ -231,6 +233,7 @@ export function AsistanPage() {
                 ayırıp her müşteri için kısa bir bilgi e-postası yazacağım.
               </p>
               <Reasoning streaming={!done}>{THOUGHT}</Reasoning>
+              <OrderResearch done={planIndex >= 3} />
               <BorderBeam active={!done} className="rounded-xl">
                 <AgentPlan steps={PLAN_STEPS} activeIndex={planIndex} stepLabels={PLAN_LABELS} title="Geciken Siparişler" />
               </BorderBeam>
@@ -245,9 +248,12 @@ export function AsistanPage() {
   function send(text: string) {
     setFresh(false);
     setExtra((list) => [...list, { id: `u-${list.length}`, role: "user", content: text }]);
+    files.clear();
     setThinking(true);
     timer.current = window.setTimeout(() => {
-      setExtra((list) => [...list, { id: `a-${list.length}`, role: "assistant", content: answer(text) }]);
+      // Görsel istendiyse yanıt üretim çerçevesiyle gelir.
+      const image = /görsel|resim|kapak/i.test(text);
+      setExtra((list) => [...list, { id: `a-${list.length}`, role: "assistant", content: image ? <ImageAnswer /> : answer(text) }]);
       setThinking(false);
     }, 1200);
   }
@@ -308,10 +314,12 @@ export function AsistanPage() {
               setThinking(false);
             }}
             status={thinking ? "streaming" : "idle"}
+            busy={thinking || (!fresh && !done)}
+            attachments={files.tray}
             model={model}
             models={ASSISTANT_MODELS}
             onModelChange={setModel}
-            onAttach={() => undefined}
+            onAttach={files.add}
             placeholder="Asistana yaz: “Bu haftanın satış özetini çıkar”"
           />
         </div>

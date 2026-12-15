@@ -40,6 +40,7 @@ const PAGE_OF: Record<string, string> = {
   "_gorevler-ek": "Görevler",
   _takvim: "Takvim",
   _asistan: "Asistan",
+  "_ek-w": "Asistan",
   _raporlar: "Raporlar",
   _bildirim: "Bildirimler",
   _ayarlar: "Ayarlar",

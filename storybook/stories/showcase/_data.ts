@@ -737,6 +737,7 @@ export const SUGGESTIONS = [
   "Bu haftanın satış özetini çıkar",
   "Açık talepleri önceliğe göre sırala",
   "Atlas teklifi için fiyat tablosu hazırla",
+  "Kargo e-postası için kapak görseli üret",
 ] as const;
 
 /* --- Raporlar ------------------------------------------------------------ */

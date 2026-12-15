@@ -33,6 +33,7 @@ import { HelpWell, IntegrationsWell } from "./_ayarlar-ek";
 import { ActivityWell } from "./_ek-l";
 import { SetupWell } from "./_ek-n";
 import { WorkspaceWell } from "./_ek-p";
+import { UsageWell } from "./_ek-w";
 import { PageBar, Well, WellTitle, useApp } from "./_ui";
 
 const LANGS = [
@@ -394,6 +395,8 @@ export function AyarlarPage() {
             {handSign === null ? "Henüz imza yok." : handSign.kind === "drawn" ? "Çizilen imza tutanaklara eklenecek." : `“${handSign.name}” adıyla imzalanacak.`}
           </p>
         </Well>
+
+        <UsageWell />
 
         <Well labelledBy="ayar-alan" className="lg:col-span-2">
           <WellTitle id="ayar-alan" hint={`${WORKSPACE.plan}: ${WORKSPACE.storage.totalGb} GB. Lejanttaki bir kalemin üzerine gel, payı öne çıksın.`}>

@@ -1,6 +1,6 @@
 # dev-starter UI
 
-> 242 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
+> 246 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
 
 ## Nasıl Kullanılır
 
@@ -78,7 +78,7 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Asistan Planı](https://dev-starter-storybook.vercel.app/r/agent-plan.json) `agent-plan`: Ajanın çok adımlı planının kuşbakışı (sunucu bileşeni)
 - [Uygulama Kabuğu](https://dev-starter-storybook.vercel.app/r/app-shell.json) `app-shell`: Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density="compact"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup
 - [Giriş Kartı](https://dev-starter-storybook.vercel.app/r/auth-card.json) `auth-card`: Giriş/kayıt kartı, sunucu eylemine bağlanır; `method="link"` şifresiz (e-postaya giriş bağlantısı)
-- [Mesaj Kutusu](https://dev-starter-storybook.vercel.app/r/chat-composer.json) `chat-composer`: Sohbet giriş kutusu; `look="halo"`: boş başlangıç ekranında hale çerçeveli kutu
+- [Mesaj Kutusu](https://dev-starter-storybook.vercel.app/r/chat-composer.json) `chat-composer`: Sohbet giriş kutusu; `look="halo"`: boş başlangıç ekranında hale çerçeveli kutu; `busy`: ajan çalışırken çerçevede dolaşan ışık; `attachments` yuvası (`attachment-tray`)
 - [Mesaj Akışı](https://dev-starter-storybook.vercel.app/r/chat-thread.json) `chat-thread`: Mesaj akışı, düşünüyor göstergesi, boş durum
 - [Palet Seçici](https://dev-starter-storybook.vercel.app/r/palette-switcher.json) `palette-switcher`: Alttan yüzen palet seçici + açık/koyu anahtarı; vitrin, tema denemesi
 - [Ayarlar Penceresi](https://dev-starter-storybook.vercel.app/r/settings-dialog.json) `settings-dialog`: Sayfadan çıkmadan, anında etki eden ayarlar penceresi
@@ -166,16 +166,20 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 ### Yapay Zeka
 
 - [İnsan Onayı](https://dev-starter-storybook.vercel.app/r/approval-card.json) `approval-card`: Ajanın etkili bir eylemden (erişim verme, iade, toplu e-posta, silme) önce insan onayı istediği an: soru başlığı, sonuç cümlesi, etkilenen kişi çipleri, "denetim günlüğüne yazılır" satırı, isteğe not, Reddet / Onayla; konuşma içinde tek satır `ApprovalStrip`
+- [Ek Şeridi](https://dev-starter-storybook.vercel.app/r/attachment-tray.json) `attachment-tray`: Yazma kutusunun üstünde ek şeridi: 56 px karolar (küçük resim ya da tür ikonu + uzantı), yüklenirken çevresinde çizilen halka ve köşede yüzde, bitince aynı köşede kaldır
 - [Kaynak İşaretleri](https://dev-starter-storybook.vercel.app/r/citations.json) `citations`: Yanıt dış kaynağa dayanıyorsa: `Cite` üst simge numarası (fare/odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList` "Kaynaklar (4)"; işarete basınca liste açılır, kaynağa kaydırılır, bağlantısı odaklanır, satır kısa süre vurgulanır; kaynaklar akarken eklenir, gelmeyen işaret bekler
 - [Bağlam Ölçeri](https://dev-starter-storybook.vercel.app/r/context-meter.json) `context-meter`: Uzun sohbet ve ajan oturumunda bağlam penceresinin doluluğu: halka + "%62" hapı, basınca aynı yüzey açılıp dökümü gösterir (sistem, mesajlar, araç sonuçları, dosyalar, kalan); %80'de `warning`, %95'te `danger` + ikon + durum cümlesi; isteğe "Özetle" (`onCompact`); `floating` ile yazma alanının köşesinde üste açılır. Sayıları uygulama verir. Kota için `meter`
 - [Belge Çıkarma](https://dev-starter-storybook.vercel.app/r/doc-extract.json) `doc-extract`: Belgeden alana: solda soluk belge iskeleti, dirsekli çizgi, sağda çıkarılan alanlar kartı + "Hazır" durumu; `animate` ile tarama çizgisi geçer, alanlar sırayla yazılır
 - [Dosya Farkı](https://dev-starter-storybook.vercel.app/r/file-diff.json) `file-diff`: Kod ajanının ya da sürümün bir dosyada ne değiştirdiği: başlıkta yol + `+12 −3`, katlanabilir; satır numaralı birleşik görünüm, eklenen/silinen satır zemini VE `+`/`−` işareti; uzun değişmeyen aralık "… 24 satır" diye katlanır ve açılır; `streaming` ile satırlar akarken eklenir, `collapseOnDone` ile bitince kapanır; `parsePatch` birleşik yamayı okur. Sözdizimi renklendirme yok. Tek değer için `value-diff`
+- [Üretim Çerçevesi](https://dev-starter-storybook.vercel.app/r/generation-frame.json) `generation-frame`: Üretilen görselin yeri: nokta ızgarasında ortadan dışa dalga, "Görsel üretiliyor" + geri sayım; görsel gelince ortadan dışa yumuşak maskeyle açılır; hata + Yeniden Dene
 - [Düşünce Bloğu](https://dev-starter-storybook.vercel.app/r/reasoning.json) `reasoning`: Modelin düşüncesi: akarken açık ve sayan, bitince "6 sn düşündü" satırına iner
+- [Arama İzi](https://dev-starter-storybook.vercel.app/r/search-trail.json) `search-trail`: Araştıran ajanın arama kaydı (Ajan Panosu turu): "3 arama yapıldı" başlığı altında rayda sorgular, nerede arandığı çipi, sonuç sayısı, kaynakların üst üste binen site işaretleri; süren sorgu parıldar, altta süre sayar
 - [Sinyal Göbeği](https://dev-starter-storybook.vercel.app/r/signal-hub.json) `signal-hub`: Ortada ürün işareti, dirsekli çizgilerle 2-3 çalışma kartı (ad, durum, parçalı ilerleme), çevrede "yapıldı" çipleri: yapay zekanın arka planda ne yaptığı
 - [Akan Metin](https://dev-starter-storybook.vercel.app/r/stream-text.json) `stream-text`: Parça parça gelen yanıt: yalnız yeni sözcük belirir, önceki metin kıpırdamaz
 - [Düşünme Küresi](https://dev-starter-storybook.vercel.app/r/thinking-orb.json) `thinking-orb`: Asistanın durumu: bekliyor, düşünüyor, konuşuyor (ses düzeyiyle) (sunucu bileşeni)
 - [Araç Çağrısı](https://dev-starter-storybook.vercel.app/r/tool-call.json) `tool-call`: Asistanın araç çağrısının kaydı: durum, süre, girdi, çıktı; onay yuvası (sunucu bileşeni)
 - [Araç Politikası](https://dev-starter-storybook.vercel.app/r/tool-policy-list.json) `tool-policy-list`: Ajan/entegrasyon ayarında araç başına kalıcı politika: İzin Ver / Sor / Otomatik; okuyan ve yazan/silen araçlar ayrı grupta, grup başlığında toplu ayar; yazan araçta Otomatik'e uyarı satırı; `defaultToolPolicies`
+- [Kullanım Limitleri](https://dev-starter-storybook.vercel.app/r/usage-limits.json) `usage-limits`: Planın kayan pencereli kotaları: 5 saatlik, haftalık; her satırda yüzde, ince çubuk ve "Sıfırlanma: 2 sa 46 dk sonra"; üstte `context-meter` yuvası (sunucu bileşeni)
 - [Sesli Not](https://dev-starter-storybook.vercel.app/r/voice-note.json) `voice-note`: Sohbette ya da formda "yazmak yerine söyle": mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga, vazgeç, gönder); kaydı uygulama yönetir (`recording`, `levels` 0-1, `onStart`/`onCancel`/`onSend`), bileşen mikrofona erişmez; `VoiceNotePlayer`: kayıtlı notun dalgası + oynat/duraklat + süre (ses öğesiyle ya da yalnız görsel)
 - [İş Akışı İzi](https://dev-starter-storybook.vercel.app/r/workflow-trace.json) `workflow-trace`: Bir otomasyonun/ajanın tek iş üzerindeki izi: başlık, "İŞ AKIŞI" künyesi, renkli noktalı adımlar + zaman, en altta sonuç kutusu; `animate` ile görününce adım adım dolar (Manzara turu)
 

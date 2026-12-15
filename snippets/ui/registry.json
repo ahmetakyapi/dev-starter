@@ -415,6 +415,35 @@
       "palettes": false
     },
     {
+      "name": "attachment-tray",
+      "title": "Ek Şeridi",
+      "category": "Yapay Zeka",
+      "description": "Yazma kutusunun üstünde ek şeridi: 56 px karolar (küçük resim ya da tür ikonu + uzantı), yüklenirken çevresinde çizilen halka ve köşede yüzde, bitince aynı köşede kaldır",
+      "file": "snippets/ui/attachment-tray.tsx",
+      "client": true,
+      "storyId": "attachment-tray",
+      "exports": {
+        "values": [
+          "AttachmentTray"
+        ],
+        "types": [
+          "AttachmentItem"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "attention-list",
       "title": "Dikkat Listesi",
       "category": "Veri",
@@ -953,7 +982,7 @@
       "name": "chat-composer",
       "title": "Mesaj Kutusu",
       "category": "Bloklar",
-      "description": "Sohbet giriş kutusu; `look=\"halo\"`: boş başlangıç ekranında hale çerçeveli kutu",
+      "description": "Sohbet giriş kutusu; `look=\"halo\"`: boş başlangıç ekranında hale çerçeveli kutu; `busy`: ajan çalışırken çerçevede dolaşan ışık; `attachments` yuvası (`attachment-tray`)",
       "file": "snippets/ui/chat-composer.tsx",
       "client": true,
       "storyId": "chat-composer",
@@ -964,6 +993,7 @@
         "types": []
       },
       "registryDependencies": [
+        "border-beam",
         "dropdown-menu"
       ],
       "templateFiles": [
@@ -2544,6 +2574,33 @@
       "npm": {
         "clsx": "^2.1.1",
         "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "generation-frame",
+      "title": "Üretim Çerçevesi",
+      "category": "Yapay Zeka",
+      "description": "Üretilen görselin yeri: nokta ızgarasında ortadan dışa dalga, \"Görsel üretiliyor\" + geri sayım; görsel gelince ortadan dışa yumuşak maskeyle açılır; hata + Yeniden Dene",
+      "file": "snippets/ui/generation-frame.tsx",
+      "client": true,
+      "storyId": "generation-frame",
+      "exports": {
+        "values": [
+          "GenerationFrame"
+        ],
+        "types": []
+      },
+      "registryDependencies": [
+        "text-shimmer"
+      ],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -4670,6 +4727,36 @@
       "palettes": false
     },
     {
+      "name": "search-trail",
+      "title": "Arama İzi",
+      "category": "Yapay Zeka",
+      "description": "Araştıran ajanın arama kaydı (Ajan Panosu turu): \"3 arama yapıldı\" başlığı altında rayda sorgular, nerede arandığı çipi, sonuç sayısı, kaynakların üst üste binen site işaretleri; süren sorgu parıldar, altta süre sayar",
+      "file": "snippets/ui/search-trail.tsx",
+      "client": true,
+      "storyId": "search-trail",
+      "exports": {
+        "values": [
+          "SearchTrail"
+        ],
+        "types": [
+          "SearchSource",
+          "SearchStep"
+        ]
+      },
+      "registryDependencies": [
+        "text-shimmer"
+      ],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "section-heading",
       "title": "Bölüm Başlığı",
       "category": "Tanıtım",
@@ -6483,6 +6570,33 @@
       ],
       "npm": {
         "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "usage-limits",
+      "title": "Kullanım Limitleri",
+      "category": "Yapay Zeka",
+      "description": "Planın kayan pencereli kotaları: 5 saatlik, haftalık; her satırda yüzde, ince çubuk ve \"Sıfırlanma: 2 sa 46 dk sonra\"; üstte `context-meter` yuvası",
+      "file": "snippets/ui/usage-limits.tsx",
+      "client": false,
+      "storyId": "usage-limits",
+      "exports": {
+        "values": [
+          "UsageLimits"
+        ],
+        "types": [
+          "UsageWindow"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false

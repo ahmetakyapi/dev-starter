@@ -450,6 +450,23 @@ tarih yazar, geri sayım koymaz; mağaza puanı ve indirme sayısı kaynaksızsa
 Canlı örnek: Storybook → Ekranlar/Örnek Sayfalar/Gece Stüdyosu; Tema → Işıltı
 Degradeleri; Her Şey Bir Arada → Tanıtım.
 
+### Ajan Panosu Turu: Ajan Ekranının Parçaları (2026-12-15)
+
+Ajanın çalıştığı sohbet ve panel ekranları. Karar: `knowledge/decisions.md` → "Ajan Panosu Turu".
+
+| İhtiyaç | Bileşen | Ne zaman DEĞİL |
+|---|---|---|
+| Ajan araştırırken nerelere baktı: sorgular, sonuç sayısı, kaynaklar, süren arama ve süre | `search-trail` | Tek araç çağrısı (`tool-call`); yanıttaki cümlenin kaynağı (`citations`); plan (`agent-plan`) |
+| Planın süreyle yenilenen limitleri: yüzde, çubuk, sıfırlanma zamanı | `usage-limits` | Tek sohbetin bağlamı (`context-meter`); depolama/koltuk kotası (`meter`); işlemin kotaya etkisi (`impact-bar`) |
+| Mesajla gidecek ekler, yazma kutusunun üstünde, yükleme ilerlemesiyle | `attachment-tray` (`chat-composer` → `attachments`) | Dosyanın kendisi işin konusuysa (`file-dropzone`) |
+| Üretilen görselin yeri: bekleme, geri sayım, görselin açılışı | `generation-frame` | Genel kart beklemesi (`pixel-loader`, `skeleton`); hazır görselin sıradan yüklenmesi |
+| Ajan çalışırken yazma kutusu "aydınlansın" | `chat-composer` `busy` | Durağan kutuya süs olarak |
+
+Kurallar: sayılar (sonuç sayısı, kota oranı, kalan süre) uygulamanın bildirdiğidir, bileşen
+tahmin etmez; geri sayım sıfırın altına inmez, sıfırda "Az kaldı" der. Canlı örnek: Pusula →
+Asistan (arama izi, ek şeridi, "kapak görseli üret" önerisi) ve Ayarlar → Asistan Kullanımı;
+Her Şey Bir Arada → Yapay Zeka.
+
 ## 5. Klavye Haritaları
 
 ### TreeView (`role="tree"`)

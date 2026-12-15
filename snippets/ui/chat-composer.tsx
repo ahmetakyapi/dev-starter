@@ -2,7 +2,8 @@
 
 import { AnimatePresence, m } from "motion/react";
 import { ArrowUp, ChevronDown, Mic, Plus, Square } from "lucide-react";
-import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { BorderBeam } from "@/components/ui/border-beam";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,6 +38,15 @@ import { cn } from "@/lib/utils";
  *
  * Gönder birincil eylem: `bg-cta text-on-brand shadow-cta`; boşken soluk ve
  * devre dışı. İkon değişimi 0.85'ten gelen kısa bir ölçek + solma.
+ *
+ * `busy` (Ajan Panosu turu, 2026-12): ajan çalışırken kutunun çerçevesinde
+ * bir ışık dolaşır (`border-beam`); kutu "değişmez", yalnız aydınlanır.
+ * Varsayılan `streaming`le aynı; yanıt yazılmadan önceki araç/arama
+ * aşamasında da yanması için ayrıca verilebilir. Hareketi azaltan
+ * kullanıcıda durağan ince çerçeve.
+ *
+ * `attachments` yuvası metin alanının ÜSTÜNDE: `attachment-tray` buraya
+ * konur, ekler mesajla birlikte kutunun içinde görünür.
  */
 
 type ChatComposerProps = {
@@ -59,6 +69,10 @@ type ChatComposerProps = {
    * 2026-11; degrade kenar yerine düz ton: degrade disiplini).
    */
   look?: "card" | "halo";
+  /** Ajan çalışıyor: çerçevede ışık. Verilmezse `status === "streaming"`. */
+  busy?: boolean;
+  /** Metin alanının üstü: `<AttachmentTray />`. */
+  attachments?: ReactNode;
   className?: string;
 };
 
@@ -76,6 +90,8 @@ export function ChatComposer({
   placeholder = "Bir şey sor ya da görev ver",
   label = "Mesaj",
   look = "card",
+  busy,
+  attachments,
   disabled = false,
   className,
 }: ChatComposerProps) {
@@ -115,15 +131,23 @@ export function ChatComposer({
   }
 
   const halo = look === "halo";
+  const lit = busy ?? streaming;
   const form = (
-    <form
+    <BorderBeam
+      as="form"
+      active={lit}
+      duration={3.2}
+      arc={140}
+      width={2}
       onSubmit={submit}
+      aria-busy={lit || undefined}
       className={cn(
         "rounded-xl border border-line bg-overlay p-2 shadow-floating transition-[border-color,box-shadow] focus-within:border-line-focus focus-within:shadow-focus",
         halo && "border-primary/15 shadow-raised focus-within:border-primary/40 focus-within:shadow-raised",
         !halo && className,
       )}
     >
+      {attachments}
       <label htmlFor={`${id}-input`} className="sr-only">
         {label}
       </label>
@@ -232,7 +256,7 @@ export function ChatComposer({
           </AnimatePresence>
         </button>
       </div>
-    </form>
+    </BorderBeam>
   );
   return halo ? (
     <div className={cn("rounded-2xl bg-primary-wash p-1.5 ring-1 ring-inset ring-primary/10 transition-[box-shadow] duration-200 focus-within:ring-primary/25", className)}>{form}</div>

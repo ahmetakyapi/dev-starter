@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Ajan Panosu turu: ajan ekranının parçaları — 2026-12-15
+
+- Dört yeni bileşen (kit 207 → 211, `@ahmetakyapi/ui` 3.6.0): `search-trail` (ajanın arama kaydı: sorgu, nerede, sonuç sayısı, site işaretleri, süren arama ve süre), `usage-limits` (planın kayan pencereli limitleri, sıfırlanma zamanı, %80/%100 eşik), `attachment-tray` (yazma kutusu üstünde yüklenen ek karoları, kenarda çizilen ilerleme halkası), `generation-frame` (nokta ızgarasında dalga ve geri sayım, görsel ortadan açılır).
+- `chat-composer`: `busy` (ajan çalışırken çerçevede ışık, `border-beam`) ve `attachments` yuvası.
+- Pusula: Asistan'da arama izi, ek şeridi ve "kapak görseli üret" önerisiyle üretim çerçevesi; Ayarlar'da "Asistan Kullanımı". Her Şey Bir Arada → Yapay Zeka'da dört kuyu; hikayeler `yeni-w/` play testleriyle.
+- Kayıtlar: `knowledge/decisions.md` → "Ajan Panosu Turu", `knowledge/references.md`, `knowledge/patterns.md`, `guides/10`.
+
 ### App Store gönderim kapısı — 2026-12-13
 
 - Yeni skill `machine/skills/magaza-incelemesi/`: iOS uygulamasını (Capacitor, Swift, React Native, Expo) göndermeden önce salt okunur denetler. Üç mod var: denetim, ret kurtarma (Düzelt / Açıkla / İtiraz / Yorum sor + Resolution Center cevabı) ve 4.3 spam analizi. Bulgular ENGEL / UYARI / ELLE seviyelerinde, dosya:satır ve çözümüyle geliyor.

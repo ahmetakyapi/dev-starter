@@ -384,6 +384,49 @@
       ]
     },
     {
+      "name": "lib-motion",
+      "type": "registry:lib",
+      "title": "lib/motion.ts",
+      "description": "dev-starter landing şablonundan: lib/motion.ts",
+      "dependencies": [
+        "motion@^13.5.1"
+      ],
+      "files": [
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "attachment-tray",
+      "type": "registry:ui",
+      "title": "Ek Şeridi",
+      "description": "Yazma kutusunun üstünde ek şeridi: 56 px karolar (küçük resim ya da tür ikonu + uzantı), yüklenirken çevresinde çizilen halka ve köşede yüzde, bitince aynı köşede kaldır",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "attachment-tray",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/attachment-tray.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "attention-list",
       "type": "registry:ui",
       "title": "Dikkat Listesi",
@@ -880,30 +923,16 @@
       ]
     },
     {
-      "name": "lib-motion",
-      "type": "registry:lib",
-      "title": "lib/motion.ts",
-      "description": "dev-starter landing şablonundan: lib/motion.ts",
-      "dependencies": [
-        "motion@^13.5.1"
-      ],
-      "files": [
-        {
-          "path": "templates/landing/lib/motion.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "chat-composer",
       "type": "registry:ui",
       "title": "Mesaj Kutusu",
-      "description": "Sohbet giriş kutusu; `look=\"halo\"`: boş başlangıç ekranında hale çerçeveli kutu",
+      "description": "Sohbet giriş kutusu; `look=\"halo\"`: boş başlangıç ekranında hale çerçeveli kutu; `busy`: ajan çalışırken çerçevede dolaşan ışık; `attachments` yuvası (`attachment-tray`)",
       "dependencies": [
         "lucide-react@^1.51.0",
         "motion@^13.5.1"
       ],
       "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/border-beam.json",
         "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json",
         "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
@@ -2363,6 +2392,33 @@
       "files": [
         {
           "path": "snippets/ui/gauge-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "generation-frame",
+      "type": "registry:ui",
+      "title": "Üretim Çerçevesi",
+      "description": "Üretilen görselin yeri: nokta ızgarasında ortadan dışa dalga, \"Görsel üretiliyor\" + geri sayım; görsel gelince ortadan dışa yumuşak maskeyle açılır; hata + Yeniden Dene",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/text-shimmer.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "generation-frame",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/generation-frame.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4385,6 +4441,33 @@
       ]
     },
     {
+      "name": "search-trail",
+      "type": "registry:ui",
+      "title": "Arama İzi",
+      "description": "Araştıran ajanın arama kaydı (Ajan Panosu turu): \"3 arama yapıldı\" başlığı altında rayda sorgular, nerede arandığı çipi, sonuç sayısı, kaynakların üst üste binen site işaretleri; süren sorgu parıldar, altta süre sayar",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/text-shimmer.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "search-trail",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/search-trail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "section-heading",
       "type": "registry:ui",
       "title": "Bölüm Başlığı",
@@ -6054,6 +6137,32 @@
       "files": [
         {
           "path": "snippets/ui/uptime-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "usage-limits",
+      "type": "registry:ui",
+      "title": "Kullanım Limitleri",
+      "description": "Planın kayan pencereli kotaları: 5 saatlik, haftalık; her satırda yüzde, ince çubuk ve \"Sıfırlanma: 2 sa 46 dk sonra\"; üstte `context-meter` yuvası",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Yapay Zeka"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "usage-limits",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/usage-limits.tsx",
           "type": "registry:ui"
         }
       ]

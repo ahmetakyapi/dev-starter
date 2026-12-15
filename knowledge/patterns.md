@@ -1595,3 +1595,16 @@ skill'iyle eklenir: **katalog** (hazır yerleşim ve türler; yeni tür kataloğ
 gelir), **bitti tanımı** oynanış testi + canlıda bir tur, adlar modern ve akıcı (`taste.md`).
 Kanıt: Parkizane `yeni-bolum` (Tur 30, 41), Dungeon Mates sahibinin isteği (6 Aralık). Üçüncü
 projede elle kurulursa `machine/skills/` altına şablon olarak çıkar.
+
+## Ajan Panosu Turu — Kütüphane Satışı ve Ajanla Kurulum (2026-12-15)
+
+- **Koltuklu ekip planı:** fiyat kartında kişi sayısı kaydırıcısı (`slider`); kaydırdıkça toplam
+  ve kişi başı fiyat aynı kartta değişir, plan adı sabit kalır. Kaydırıcının değeri metinle de
+  yazılır ("5 kişi"), fiyat `digit-roll` ile döner.
+- **Ajanla kurulum satırı:** "Cursor'a Ekle", "VS Code'a Ekle" gibi derin bağlantılar ve altında
+  örnek istem ("giriş kartını ve sosyal butonları kur, sonra bir giriş sayfası yap"). Bizde
+  karşılığı `shadcn` kayıt adresi + `llms.txt`; düğme yalnız çalışan bir MCP sunucusu varsa konur.
+- **Gerçek sayı rozeti:** menüde depo yıldız sayısı yalnız canlı çekiliyorsa (derleme anı ya da
+  API); elle yazılmış sayı konmaz (`guides/08` → veri dürüstlüğü).
+- **Kahraman üstünde kurulum komutu:** `npx … add <bileşen>` satırında bileşen adı `slot-text` ile
+  değişir; komut kopyalanabilir (`code-block`), süs değil.
