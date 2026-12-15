@@ -120,6 +120,8 @@ export function CodeBlock({ code = "", tabs, title, persist, prompt = false, wra
   useEffect(() => {
     if (focusNext === null) return;
     refs.current[focusNext]?.focus();
+    // Odak DOM'a ancak çizimden sonra verilir; bayrak burada sıfırlanır.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFocusNext(null);
   }, [focusNext]);
 

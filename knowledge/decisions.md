@@ -2182,6 +2182,11 @@ beğenir, neye sormadan karar verilir" bilgisi ve ajanların işini ölçen sın
   bilgisayarında, bulut görevi onları göremez. Yerine `session-brief` hook'u oturum başında
   hatırlatır: onay bekleyen öneri varsa ya da son turdan 7+ gün geçip o günden beri commit
   ya da gelen kutusu notu varsa. İş yoksa susar; tur kendiliğinden başlamaz.
+- **Onay beklemez** (Değişti, 2026-12-15, kullanıcının isteği: "iş söylediğimde otomatik
+  iyileştirme turunu yapsın sonrasında işi devam ettirsin beni bekleme"): uyarı gelince
+  kullanıcının ilk işinden önce tur koşar, öneriler uygulanır, sonra işe dönülür. Silme,
+  başka depo ve kanıtsız öneri yine onay ister (`rules/self-improvement.md` → Haftalık Tur).
+  Hook metni ve testi buna göre değişti.
 
 ## Renk Ölçüsü (2026-12-09)
 

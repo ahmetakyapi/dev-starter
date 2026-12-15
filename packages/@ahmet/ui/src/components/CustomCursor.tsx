@@ -24,6 +24,8 @@ export function CustomCursor() {
   }, [])
 
   useEffect(() => {
+    // Portal ve matchMedia yalnız tarayıcıda: sunucu çiziminde bilinemez.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
     // Sorgu theme/index.css'te sistem imlecini gizleyen kuralla AYNI olmalı.
     // Yalnızca `(pointer: coarse)` sorulursa hover'sız ince işaretçide (kalem)

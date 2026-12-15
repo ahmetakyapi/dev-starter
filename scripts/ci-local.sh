@@ -13,6 +13,16 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+# Bagimlilik on kontrolu (2026-12-15): kurulum yoksa on adim ayri ayri "kirik"
+# gorunuyordu (lint, typecheck, build...); asil neden tek satirla soylenir.
+missing=()
+[[ -d node_modules ]] || missing+=("npm ci")
+[[ -d storybook/node_modules ]] || missing+=("cd storybook && npm ci")
+if (( ${#missing[@]} )); then
+  echo "❌ Bagimliliklar kurulu degil: $(IFS=';'; echo "${missing[*]}" | sed 's/;/ ; /g') — sonra yeniden kos."
+  exit 1
+fi
+
 FAILED=()
 LOG=$(mktemp)
 trap 'rm -f "$LOG"' EXIT

@@ -315,7 +315,7 @@ Kuralların kağıt üstünde kalmaması için bash hook'ları:
 | `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (`docs/gate/<id>.md` → `Kapsam:` izi, `hooks/lib/gate-hash.sh`) commit bloklar; kolonu başlıktan bulur, docs-only muaf |
 | `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Secret (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), .env, debug kodu, `@ts-ignore`, kilit, agentic cast, TDD/commit-format/test-zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE⇒Gate PASSED değişmezi |
-| `hooks/session-brief.sh` | SessionStart | ROUTEMAP özetini ve sıradaki iş önerisini bağlama basar; dev-starter'da onay bekleyen öneri ya da biriken iş varsa haftalık tur hatırlatması |
+| `hooks/session-brief.sh` | SessionStart | ROUTEMAP özetini ve sıradaki iş önerisini bağlama basar; dev-starter'da işlenmemiş öneri ya da biriken iş varsa haftalık tur talimatı (ilk işten önce koşar, öneriler uygulanır) |
 
 Kayıt yeri: `.claude/settings.json` (paylaşılan, versiyonlanır). impeccable
 3.0.0'da kaldırıldı. Commit hook'ları handler düzeyinde `if` ile süzülür, engelleme

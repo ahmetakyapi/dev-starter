@@ -4,7 +4,8 @@
 // olcer: yatay kaydirma, ekran disina tasan oge, kutusuna sigmayan metin, iki
 // satira kirilan kisa etiket, cok kucuk yazi, kucuk dokunma hedefi, asil eylem
 // rengi tutarsizligi, gri tonda kaybolan dolgulu buton (GRI-TON: renk silinince
-// zemininden ayrilmiyor). Ekran goruntusu istege bagli. Kod degistirmez.
+// zemininden ayrilmiyor), izgarada tek kalan kart (DELIK) ve yan yana boyu farkli
+// kartlar (BOY-FARKI). Ekran goruntusu istege bagli. Kod degistirmez.
 //
 // Kullanim:
 //   node scripts/responsive-scan.mjs --url http://localhost:3000
@@ -154,6 +155,43 @@ function measure() {
     const ratio = (Math.max(own, back) + 0.05) / (Math.min(own, back) + 0.05);
     const label = (el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 24);
     if (ratio < 2) push(`g${label}`, "GRI-TON", `"${label}" zeminine ${ratio.toFixed(2)}:1 (renk silinince ayrilmiyor; ton farki ya da cerceve)`);
+  }
+
+  // Izgara dengesi (2026-12-15, "cok cok bosluk" duzeltmesi): cok sutunlu izgarada
+  // son satirda tek kalan dar oge (DELIK) ve ayni satirda boyu cok farkli iki kart
+  // (BOY-FARKI: kisanin altinda zemin goruniyor). Ikisi de goz yerine olcumle.
+  const isCard = (c) => {
+    const st = getComputedStyle(c);
+    return (st.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor)) || parseFloat(st.borderTopWidth) > 0;
+  };
+  for (const grid of document.querySelectorAll("body *")) {
+    const gs = getComputedStyle(grid);
+    if (gs.display !== "grid" && gs.display !== "inline-grid") continue;
+    const cols = gs.gridTemplateColumns.split(" ").filter((t) => t && t !== "none").length;
+    if (cols < 2) continue;
+    const gr = grid.getBoundingClientRect();
+    if (gr.width < 320 || !gr.height) continue;
+    const kids = [...grid.children].filter((c) => getComputedStyle(c).position !== "absolute" && c.getBoundingClientRect().height > 0);
+    if (kids.length < 2) continue;
+    const rows = new Map();
+    for (const c of kids) {
+      const top = Math.round(c.getBoundingClientRect().top / 4);
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push(c);
+    }
+    const ordered = [...rows.entries()].sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+    const gname = nameOf(grid);
+    const last = ordered[ordered.length - 1];
+    if (ordered.length > 1 && last.length === 1 && isCard(last[0]) && last[0].getBoundingClientRect().width < gr.width * 0.6) {
+      push(`d${gname}${Math.round(gr.top)}`, "DELIK", `${gname}: ${cols} sutunlu izgarada son satirda tek kart (yanindaki sutun bos; sutun yay ya da sayiyi tamamla)`);
+    }
+    for (const row of ordered) {
+      const cards = row.filter(isCard);
+      if (cards.length < 2) continue;
+      const hs = cards.map((c) => c.getBoundingClientRect().height);
+      const lo = Math.min(...hs), hi = Math.max(...hs);
+      if (hi > 80 && lo / hi < 0.75) push(`b${gname}${Math.round(cards[0].getBoundingClientRect().top)}`, "BOY-FARKI", `${gname}: yan yana kartlar ${Math.round(lo)}px / ${Math.round(hi)}px (kisanin altinda bos zemin; h-full ya da icerigi dengele)`);
+    }
   }
 
   if (fills.size > 2) push("fills", "BUTON-RENGI", [...fills].map(([bg, l]) => `${bg}: ${[...new Set(l)].slice(0, 3).join(" / ")}`).join(" | "));

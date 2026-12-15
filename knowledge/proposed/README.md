@@ -1,4 +1,9 @@
-# proposed/ — Onay Bekleyen Öneriler
+# proposed/ — Haftalık Tur Önerileri
+
+> Değişti (2026-12-15): öneriler artık onay beklemez. Kullanıcı iş verince tur
+> koşar, öneriler uygulanır, dosyaya `> İşlendi: <tarih> (otomatik)` girer,
+> sonra işe dönülür (`rules/self-improvement.md` → Haftalık Tur). Aşağıdaki
+> "Karar" kutusu kayıt içindir; kullanıcı sonradan geri çevirirse geri alınır.
 
 Haftalık inceleme (`/retro hafta`) ve hafıza temizliği önerilerini buraya
 yazar: `knowledge/proposed/YYYY-MM-DD.md`. **Gerçek dosyalara dokunulmaz.**
@@ -32,7 +37,7 @@ tekrar, hangi commit.
 `hooks/session-brief.sh` her oturum başında (hangi projede olursa olsun) iki
 durumda tek satır basar, model kullanıcıya ilk cevabında söyler:
 
-- Bu klasörde `> İşlendi` satırı olmayan bir öneri dosyası varsa: onay bekliyor.
+- Bu klasörde `> İşlendi` satırı olmayan bir öneri dosyası varsa: işlenmeyi bekliyor (ilk işten önce uygulanır).
 - Son turun üzerinden 7 gün geçtiyse **ve** o günden beri dev-starter'da ya da
   o projede commit atıldıysa veya gelen kutusunda işlenmemiş not varsa:
   `/retro hafta` zamanı. İş yapılmayan haftada susar.

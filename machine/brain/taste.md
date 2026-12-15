@@ -69,3 +69,5 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-12-06 — Kalabalık oyun HUD'u — oyuncuyu boğmasın, yalnız tutarsızı topla.
 - 2026-12-06 — Kor Tegin, Kara Ebe gibi arkaik ünvanlı karakter adları — modern ve akıcı ad (Selvira, Karanmir çizgisi).
 - 2026-12-07 — Her gece çalışan öneri turu — fazla iddialı; haftalık ve son turdan bu yana.
+- 2026-12-15 — Boş kalan alan: boyuna uzayan gri kuyu, tek hapı taşıyan koca kart, ızgarada tek kalan kart, dar bırakılıp ortada asılı kalan içerik — ekran dolu ve dengeli; yan yana iki kart aynı boyda.
+- 2026-12-15 — Haftalık turda onay beklemek — iş verilince tur kendiliğinden koşsun, öneriler uygulansın, sonra işe dönülsün.

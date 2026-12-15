@@ -65,10 +65,14 @@ export function ScrambleText({ text, trigger = "inView", duration = 900, as: Tag
     frame.current = requestAnimationFrame(tick);
   }, [duration, reduce, text]);
 
+  // Tetik gelince karıştırma döngüsü başlar (rAF, dış sistem); yoksa düz metin.
+  // run() ilk karede düz metni basar: aynı durumu paylaştığı için çizimde türetilemez.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (trigger === "mount" || (trigger === "inView" && inView)) run();
     else setShown(text);
   }, [inView, run, text, trigger]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => () => cancelAnimationFrame(frame.current ?? 0), []);
 

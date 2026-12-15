@@ -132,6 +132,12 @@ export function WheelPicker({
   const found = options.findIndex((option) => option.value === current);
   const selected = found >= 0 ? found : Math.max(0, seek(options, 0, 1));
   const [centered, setCentered] = useState(selected);
+  // Seçim değişince orta satır onunla eşitlenir (çizim sırasında, efektte değil).
+  const [placedValue, setPlacedValue] = useState(selected);
+  if (placedValue !== selected) {
+    setPlacedValue(selected);
+    setCentered(selected);
+  }
   const [dragging, setDragging] = useState(false);
 
   const drag = useRef<{ y: number; top: number; moved: boolean } | null>(null);
@@ -161,7 +167,6 @@ export function WheelPicker({
   useLayoutEffect(() => {
     if (scrolledIndex() !== selected) scrollToIndex(selected, !placed.current);
     placed.current = true;
-    setCentered(selected);
     // Yalnız seçim ve liste boyu değişince.
   }, [selected, options.length]);
 

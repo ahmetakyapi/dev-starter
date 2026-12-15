@@ -10,9 +10,12 @@ Kapsam: **$ARGUMENTS** (boşsa bu oturum).
 Kuralların kaynağı: `~/dev-starter/rules/self-improvement.md` — agent taslak
 önerir, **onaysız yazamaz**; koşu başına en fazla 1-2 damıtılmış ders.
 
-**Kipler:** `hafta` ve `inbox` aşağıda; ikisi de gerçek dosyaya yazmaz.
+**Kipler:** `hafta` ve `inbox` aşağıda. `inbox` gerçek dosyaya yazmaz; `hafta` öneri
+dosyasını yazar ve önerileri **onay beklemeden uygular** (2026-12-15, kullanıcının isteği;
+sınırlar `rules/self-improvement.md` → Haftalık Tur).
 
-- **`hafta`** (haftalık; oturum başındaki uyarı hatırlatır, kendiliğinden başlamaz):
+- **`hafta`** (haftalık; oturum başındaki uyarı tur zamanını bildirir, kullanıcı ilk işi
+  verince kendiliğinden koşar, öneriler uygulanır, sonra işe dönülür):
   **kapsam son turdan bugüne**: `~/dev-starter/knowledge/proposed/` altındaki en yeni
   `YYYY-MM-DD.md` dosyasının tarihi başlangıçtır, hiç yoksa son 30 gün. Sabit "son 7 gün"
   değil: bir hafta hiç çalışılmadıysa bir önceki aralık da kapsama girer. O aralıkta

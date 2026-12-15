@@ -38,6 +38,12 @@ denetimi gerçek Chromium'da (`@storybook/addon-vitest`). CI'da **Storybook Test
 (build'den bağımsız, paralel). Dışlananlar, kapalı kurallar ve a11y TODO listesi:
 `storybook/A11Y-DURUM.md`. Hikaye `useArgs` kullanıyorsa Vitest'te `useLocalArgs`
 (`stories/_lib/`) gerekir. Yeni hikaye `play` yazarken: hareket azaltma açık koşar.
+Bileşen durumunu hem görünür yazıda hem `sr-only` `role="status"` bölgesinde taşıyorsa
+`play` `getByText` değil `getByRole("status")` ile sorar: `getByText` iki eşleşme bulup
+kırılır (2026-12-15, `generation-frame` "Hata" hikayesi).
+
+`ci:local` önce `node_modules` ve `storybook/node_modules`u arar; yoksa `npm ci` ipucuyla
+tek satırda durur (bulut kabında on adımın ayrı ayrı "kırık" görünmesi yerine).
 
 ## Ecosystem Health Check
 
@@ -129,7 +135,8 @@ npm run scan:responsive -- --url http://localhost:3000 [--paths /,/en] [--widths
 `scripts/responsive-scan.mjs`: çalışan siteyi verilen genişliklerde açar, sayfayı baştan sona
 kaydırır ve DOM'u ölçer (yatay kaydırma, ekran dışı öğe, kesik metin, kırılan kısa etiket, küçük
 yazı, küçük dokunma hedefi, ikiden çok dolgulu buton rengi, `GRI-TON`: renkli dolgusu
-zemininden gri tonda 2:1'in altında ayrılan buton). `--grayscale` (`--shots` ile) her
+zemininden gri tonda 2:1'in altında ayrılan buton; `DELIK`: çok sütunlu ızgarada son satırda
+tek kalan dar kart; `BOY-FARKI`: aynı satırda boyu %25'ten çok farklı iki kart). `--grayscale` (`--shots` ile) her
 görüntünün gri tonlu eşini `-gri.png` olarak kaydeder (`guides/00` § 5). Playwright ister, ağ istemez.
 Görsel değişiklikten sonra yerelde, yayından sonra canlı adreste koşulur. Bulgu gözle
 doğrulanır; öge ekran görüntüsündeki sabit çubuk ve açılmamış bölüm hata değildir

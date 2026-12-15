@@ -55,7 +55,7 @@ dev-starter/
 │   ├── references.md          → Referans arşivi: incelenen siteler, skill/kod kaynakları, elenenler (bağlantı + ne alındı)
 │   ├── live-projects-audit.md → Canlı projelerin standart uyum denetimi
 │   ├── inbox.md               → Gün içi notlar + can sıkıntısı listesi (/retro inbox dağıtır)
-│   └── proposed/              → Haftalık incelemenin onay bekleyen önerileri (/retro hafta yazar; oturum başı uyarısı hatırlatır)
+│   └── proposed/              → Haftalık turun önerileri (/retro hafta yazar ve hemen uygular; oturum başı uyarısı tetikler)
 │
 ├── evals/                     → Ajan sınavları: eval.json · task · grader · cases/ · holdout/ (/eval, scripts/eval-check.mjs)
 │

@@ -205,6 +205,10 @@ Bağlı kurallar:
 - **Kaydırma saklanmaz.** Sığmayan tablo `table-fixed` ile kaba zorlanmaz;
   tabana bir genişlik verilir, yatay kaydırma kalır, ilk sütun yapışkan,
   kenarda "devamı var" gölgesi.
+- **Boş alan bırakılmaz** (2026-12-15). Çok sütunlu ızgarada son satırda tek
+  kalan kart sütun yayar ya da sayı tamamlanır; yan yana iki kart aynı boyda
+  (`h-full`), kısanın altında zemin görünmez; tek hapı taşıyan koca kart
+  açılmaz. Ölçülür: `npm run scan:responsive` → `DELIK`, `BOY-FARKI`.
 - **Izgara hücresi `minmax(0, 1fr)`.** Düz `1fr` uzun bir kelimeyi sığdırmak
   için kolonu genişletir ve sayfa yatay taşar (simayahi).
 

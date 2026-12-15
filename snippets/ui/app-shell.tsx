@@ -152,6 +152,8 @@ export function AppShell({
   useEffect(() => {
     try {
       const saved = storageKey ? window.localStorage.getItem(storageKey) : null;
+      // Dış kaynaktan (localStorage) eşitleme: kuralın istisna tuttuğu durum, ilk çizimde okunamaz (SSR).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (saved === "collapsed" || saved === "open") setCollapsedState(saved === "collapsed");
     } catch {
       // depolama kapalı: varsayılan geçerli
@@ -160,10 +162,12 @@ export function AppShell({
     return () => cancelAnimationFrame(frame);
   }, [storageKey]);
 
-  // Rota değişince telefon çekmecesi kapanır.
-  useEffect(() => {
+  // Rota değişince telefon çekmecesi kapanır (çizim sırasında: efekt içinde setState ikinci çizim demek).
+  const [shownPath, setShownPath] = useState(current);
+  if (shownPath !== current) {
+    setShownPath(current);
     setSheetOpen(false);
-  }, [current]);
+  }
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

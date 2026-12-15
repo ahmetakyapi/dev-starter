@@ -11,7 +11,7 @@
 # sessizce atlanır.
 #
 # HAFTALIK TUR UYARISI (2026-12-07): ekosistemin kendini iyileştirme önerileri
-# (`/retro hafta` → knowledge/proposed/) onay bekliyorsa ya da son turun
+# (`/retro hafta` → knowledge/proposed/) işlenmeyi bekliyorsa ya da son turun
 # üzerinden 7 gün geçtiyse, hangi projede olursa olsun tek satırlık uyarı basar.
 # Her şey yolundaysa susar. Kapatmak: DEV_STARTER_REMINDERS=0.
 # Testler için kök: DEV_STARTER_DIR (varsayılan: bu hook'un deposu).
@@ -51,8 +51,8 @@ dev_starter_reminder() {
   [ "${inbox:-0}" -gt 0 ] && extra=" (gelen kutusunda $inbox işlenmemiş not)"
 
   if [ "$pending" -gt 0 ]; then
-    echo "🔔 dev-starter: $pending haftalık iyileştirme önerisi onay bekliyor (~/dev-starter/knowledge/proposed/)$extra."
-    echo "   Kullanıcıya ilk cevabında TEK satırla söyle; isterse önerileri tek tek göster, onaylananı '/retro onay' ile işle. Kendiliğinden uygulama."
+    echo "🔔 dev-starter: $pending haftalık iyileştirme önerisi işlenmeyi bekliyor (~/dev-starter/knowledge/proposed/)$extra."
+    echo "   Kullanıcı bir iş verince ÖNCE önerileri kendin uygula ('/retro onay' adımları, onay bekleme; sınırlar rules/self-improvement.md → Haftalık Tur), dosyaya '> İşlendi' ekle, sonra işe devam et. İlk cevapta TEK satırla bildir."
     return 0
   fi
 
@@ -85,7 +85,7 @@ dev_starter_reminder() {
   local when="henüz hiç yapılmadı; son 30 günde $commits commit"
   [ -n "$last" ] && when="son tur $days gün önce ($last), o günden beri $commits commit"
   echo "🔔 dev-starter: haftalık iyileştirme turu zamanı — $when$extra."
-  echo "   Kullanıcıya ilk cevabında TEK satırla '/retro hafta' öner (son turdan bu yana biriken düzeltmelerden öneri çıkarır, gerçek dosyaya dokunmaz). Kendiliğinden başlatma."
+  echo "   Kullanıcı bir iş verince ÖNCE '/retro hafta' turunu kendin yap, çıkan önerileri hemen uygula (onay bekleme; sınırlar rules/self-improvement.md → Haftalık Tur), sonra işe devam et. İlk cevapta TEK satırla bildir."
 }
 
 dev_starter_reminder || true

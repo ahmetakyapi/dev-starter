@@ -20,7 +20,7 @@ yazar; gerçek dosyaya kullanıcının onayladığı öneri girer (Değişti, 20
 | Araştırma | Bilinmeyen alan açılınca | `/research` → `docs/research/` |
 | Ret günlüğü | Kullanıcı bir işi geri çevirince | `machine/brain/taste.md` / `voice.md` → tek satır, aynı turda |
 | Gelen kutusu | Gün içi not, can sıkıntısı | `knowledge/inbox.md` → `/retro inbox` dağıtır |
-| Haftalık inceleme | Oturum başı uyarısı (son turdan 7+ gün ve o günden beri iş varsa) | `/retro hafta` → `knowledge/proposed/` (kapsam: son turdan bugüne; onay bekler) |
+| Haftalık inceleme | Oturum başı uyarısı (son turdan 7+ gün ve o günden beri iş varsa) | Kullanıcı iş verince önce `/retro hafta` → `knowledge/proposed/`, öneriler hemen uygulanır, sonra işe dönülür (aşağıda "Haftalık Tur") |
 | Eval | Skill/subagent değişince, yeni model çıkınca | `/eval <ad>`; gerçek işte yanılınca örnek `evals/<ad>/cases/`e |
 
 ## Onay İlkesi
@@ -33,6 +33,24 @@ yazar; gerçek dosyaya kullanıcının onayladığı öneri girer (Değişti, 20
 - Her taslak kanıt taşır: hangi olay/commit/çıktı bu dersi doğurdu.
 - Koşu başına en fazla 1-2 damıtılmış ders — her pürüz ders değildir;
   dosyaları şişirmek öğrenme değil gürültüdür.
+
+## Haftalık Tur (Onay İlkesi'nin istisnası, 2026-12-15)
+
+Kullanıcının isteği: "iş söylediğimde otomatik iyileştirme turunu yapsın,
+sonra işi devam ettirsin, beni bekleme". Oturum başı uyarısı tur zamanını ya
+da işlenmemiş öneriyi bildirince, kullanıcı ilk işi verdiğinde:
+
+1. `/retro hafta` öneri dosyasını yazar (en çok beş öneri, her biri kanıtlı).
+2. Öneriler onay beklemeden uygulanır (`/retro onay` adımları); dosyaya
+   `> İşlendi: <tarih> (otomatik)` girer.
+3. Tek commit; ekosistem kodu değiştiyse `npm run ci:local` temiz olmadan
+   main'e gitmez. Sonra kullanıcının işine dönülür; ilk cevapta tek satır özet.
+
+Sınırlar (bunlar yine onay ister ya da yalnız öneri olarak kalır): silme ve
+geri alınamaz değişiklik, başka bir proje deposu (onun ROUTEMAP'ine not),
+kullanıcının sözü olmadan `machine/brain/` kişilik satırı, kanıtı olmayan
+öneri, dosya tavanını aşan büyüme. Kullanıcı bir değişikliği geri çevirirse
+geri alınır, nedeni ret günlüğüne.
 
 ## Terfi Merdiveni
 

@@ -69,14 +69,16 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
   }, [step]);
 
   // Açılış: açanı hatırla, ilk adıma dön. Kapanış: odağı geri ver.
+  // Durum sıfırlaması çizim sırasında; odak (DOM) efektte.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (open) setIndex(0);
+    else setBox(null);
+  }
   useEffect(() => {
-    if (open) {
-      opener.current = document.activeElement as HTMLElement | null;
-      setIndex(0);
-    } else {
-      opener.current?.focus?.();
-      setBox(null);
-    }
+    if (open) opener.current = document.activeElement as HTMLElement | null;
+    else opener.current?.focus?.();
   }, [open]);
 
   // Adım değişince hedefi görünür alana getir, kaydırma bitince ölç.
@@ -84,7 +86,8 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
     if (!open || !step) return;
     const el = find(step.target);
     if (!el) {
-      // Hedef yok: bu adımı atla (son adımsa turu kapat).
+      // Hedef yok: bu adımı atla (son adımsa turu kapat). Hedef DOM'da aranır, çizimde bilinemez.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (index < steps.length - 1) setIndex((i) => i + 1);
       else onOpenChange(false);
       return;

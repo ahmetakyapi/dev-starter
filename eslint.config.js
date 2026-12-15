@@ -1,6 +1,7 @@
 import js from '@eslint/js'
 import tsPlugin from '@typescript-eslint/eslint-plugin'
 import tsParser from '@typescript-eslint/parser'
+import reactHooks from 'eslint-plugin-react-hooks'
 
 /** @type {import('eslint').Linter.Config[]} */
 export default [
@@ -36,6 +37,20 @@ export default [
       'prefer-const': 'error',
       'no-var': 'error',
       'eqeqeq': ['error', 'always'],
+    },
+  },
+  {
+    // React Compiler kurallari (2026-12-15): sablonlardaki eslint-config-next
+    // bunlari kosuyordu, kok lint kosmuyordu — Ajan Panosu turundaki dort yeni
+    // bilesen kokte temiz gecip sablon kopyasinda 5 hata verdi (Date.now
+    // cizimde, efekt icinde setState, cizimde bilesen uretme).
+    files: ['snippets/**/*.{ts,tsx}', 'packages/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/purity': 'error',
+      'react-hooks/set-state-in-effect': 'error',
+      'react-hooks/static-components': 'error',
     },
   },
   {

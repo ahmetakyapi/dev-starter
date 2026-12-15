@@ -1218,7 +1218,7 @@ OLD=$(date -d "-10 days" +%Y-%m-%d 2>/dev/null || date -v-10d +%Y-%m-%d)
 
 printf '# Öneriler\n' > "$DS/knowledge/proposed/$TODAY.md"
 OUT=$(brief_ds)
-if printf '%s' "$OUT" | grep -q 'onay bekliyor'; then ok "işlenmemiş öneri → 'onay bekliyor' uyarısı"; else no "bekleyen öneri uyarılmalı" "'onay bekliyor'" "$(printf '%s' "$OUT" | head -2)"; fi
+if printf '%s' "$OUT" | grep -q 'işlenmeyi bekliyor'; then ok "işlenmemiş öneri → 'işlenmeyi bekliyor' uyarısı"; else no "bekleyen öneri uyarılmalı" "'işlenmeyi bekliyor'" "$(printf '%s' "$OUT" | head -2)"; fi
 
 printf '> İşlendi: %s\n' "$TODAY" >> "$DS/knowledge/proposed/$TODAY.md"
 OUT=$(brief_ds)
