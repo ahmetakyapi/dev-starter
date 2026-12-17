@@ -428,7 +428,8 @@ export function KanbanBoard({
 
   return (
     <LazyMotion features={domMax}>
-      <div className={cn("w-full", className)}>
+      {/* flex-col + kaydırıcı flex-1: pano yanındaki karttan uzun bir satırda kolonlar satırın dibine kadar uzar. */}
+      <div className={cn("flex w-full flex-col", className)}>
         <p id={help} className="sr-only">
           {onCardOpen ? "Açmak için Enter. " : null}Taşımak için Boşluk tuşuna bas; yukarı ve aşağı ok sırayı, sol ve sağ ok kolonu değiştirir. Bırakmak için Boşluk, vazgeçmek için Escape.
         </p>
@@ -439,7 +440,7 @@ export function KanbanBoard({
           // Kart yoksa içeride odaklanacak bir şey yok: kaydırma bölgesi klavyeye kendisi açılır.
           tabIndex={columns.some((c) => c.cards.length) ? undefined : 0}
           // relative: içerideki sr-only (mutlak) metinler kabın kırpmasından kaçıp sayfayı yana taşırmasın.
-          className="relative -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-3 lg:snap-none"
+          className="relative -mx-1 flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-3 lg:snap-none"
         >
           {view.map((col, ci) => {
             const real = columns[ci];

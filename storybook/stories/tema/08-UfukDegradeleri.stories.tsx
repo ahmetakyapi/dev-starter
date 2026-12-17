@@ -44,7 +44,8 @@ function Swatch({ h, index, total }: { h: (typeof horizons)[Key]; index: number;
   const stops = stopsOf(h.value);
   const [prefix, rest] = [h.css.slice(0, "bg-horizon-".length), h.css.slice("bg-horizon-".length)];
   return (
-    <li className="grid min-w-0 content-start gap-3">
+    // Alt ızgara: kart, kullanım cümlesi ve kod çipi komşu kartlarla aynı satırda (cümle iki satıra kırılsa da).
+    <li className="row-span-3 grid min-w-0 grid-rows-subgrid gap-y-3">
       <article className={`${h.css} sheen-grain flex h-72 flex-col justify-between overflow-hidden rounded-2xl p-4 sm:h-96 sm:p-5`}>
         {/* Telefonda sıra her kartta başlığın altında (aynı hizada); başlık hiç kırpılmaz. */}
         <div className={`flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2 ${ink}`}>

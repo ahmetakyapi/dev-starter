@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Araç çubuğunda "Tema · Açık" ve "● Renk · Signature": palet butonu rengini gösterir, açılır listede her paletin rengi var.
 - "Tümünü Daralt" ve "Menüyü Gizle" kenar çubuğunun altında ikonlu iki karo.
 - Palet adları herkesin bildiği renk adları: Mavi, Saks Mavisi, Mor, Pembe, Kırmızı, Turuncu, Yeşil, Çam Yeşili, Bakır, İndigo (kod adları aynı). Araç çubuğu listesinde her adın yanında paletin renk dairesi.
+- Telefon çekmecesinde de Tümünü Daralt / Menüyü Gizle kutucukları (çekmecenin altında). Kanban sütunları satır sonuna kadar uzar; Örnek Form'da misafir sayısı ve giriş saati sol karta taşındı, iki kart aynı çizgide biter. Grafik ve Ufuk Degradesi galerilerinde alt yazılar subgrid ile hizalı; ShotCard satırı doldurur. Sütun Grafiği dar kartta (< 13rem) gün adlarını baş harfe kısaltır, etiketler çakışmaz.
 
 ### Katalog üçüncü tur: Türkçe adlar, her satırda ikon, Web / Mobil önizleme — 2026-12-17
 

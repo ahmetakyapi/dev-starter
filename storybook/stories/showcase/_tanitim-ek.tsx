@@ -127,7 +127,7 @@ export function ScreensSection() {
           </span>
         </ToneText>
       </Reveal>
-      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 [&>*]:h-full">
         <ScrollFocus>
           <ShotCard title="Yanıt Şablonları" description="Önce hazır seçenek, sonra doğal dil; asistan önerileri aynı kuyuda." meta={["Gelen Kutusu", "Yapay Zeka"]} titleAs="h3" fit={620} tone="surface" actions={<LikeButton count={31} />}>
             <RepliesScene />

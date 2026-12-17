@@ -218,11 +218,13 @@ addons.register("dev-starter/nav-tools", (api: API) => {
     });
   };
   const place = () => {
-    // Alt yuva: addon-vitest'in "Run tests" kutusunun yeri (içeriği CSS ile gizli).
-    const menu = document.getElementById("sidebar-bottom-wrapper");
+    // Alt yuva: addon-vitest'in "Run tests" kutusunun yeri (içeriği CSS ile gizli). Telefon
+    // çekmecesinde o yuva yok: araçlar çekmecenin dibine sabitlenir (`ds-navtools--drawer`).
+    const drawer = document.getElementById("storybook-mobile-menu");
+    const menu = document.getElementById("sidebar-bottom-wrapper") ?? drawer;
     if (!menu || menu.querySelector(".ds-navtools")) return;
     const bar = document.createElement("div");
-    bar.className = "ds-navtools";
+    bar.className = menu === drawer ? "ds-navtools ds-navtools--drawer" : "ds-navtools";
     bar.setAttribute("role", "toolbar");
     bar.setAttribute("aria-label", "Kenar Çubuğu");
     bar.append(

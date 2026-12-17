@@ -88,7 +88,9 @@ export function TrackBarChart({
           ))}
         </div>
 
-        <div className="group/chart flex min-w-0 flex-1 items-end gap-1.5 sm:gap-2">
+        {/* Aralık ekrana değil grafiğin kendi genişliğine bağlı: dar kartta (üç sütunlu pano) gün
+            etiketleri ("Per", "Cum") yan yana çakışmasın diye çubuklar sıklaşır (2026-12-17). */}
+        <div className="group/chart @container/tb flex min-w-0 flex-1 items-end gap-1.5 @[22rem]/tb:gap-2">
           {data.map((d) => {
             const pct = Math.max((d.value / max) * 100, d.value > 0 ? 2 : 0);
             return (
@@ -115,7 +117,11 @@ export function TrackBarChart({
                     {format(d.value)}
                   </span>
                 </div>
-                <span className="text-center text-micro whitespace-nowrap text-muted">{d.label}</span>
+                {/* Dar grafikte (< 13rem) yalnız baş harf: tam adlar çakışmasın. Ekran okuyucu tabloyu okur. */}
+                <span className="text-center text-micro whitespace-nowrap text-muted">
+                  <span className="@[13rem]/tb:hidden">{d.label.charAt(0)}</span>
+                  <span className="hidden @[13rem]/tb:inline">{d.label}</span>
+                </span>
               </div>
             );
           })}

@@ -315,13 +315,16 @@ export function ShotCard({
   );
 
   /* Kuyu: büyük yarıçap (28 px), içe kıl halka; beyaz sayfa tonunda halka biraz daha belirgin. */
+  // Ölçüye göre boylanan kuyu (`fit`, oran yok) satır uzunsa kalan boyu alır, sahne dikeyde ortada:
+  // yan yana iki vitrin aynı çizgide biter (2026-12-17).
   const stageClass = cn(
-    "relative block w-full overflow-hidden rounded-[1.75rem] ring-1 ring-inset transition-[box-shadow] duration-300",
+    "relative w-full overflow-hidden rounded-[1.75rem] ring-1 ring-inset transition-[box-shadow] duration-300",
+    auto ? "flex flex-col justify-center" : "block",
     tone === "page" ? "bg-page ring-line" : "bg-surface ring-line-soft",
   );
 
   return (
-    <article className={cn("group/shot grid gap-3", className)}>
+    <article className={cn("group/shot grid h-full grid-rows-[1fr_auto] gap-3", className)}>
       <style href="ui-shot-card" precedence="default">
         {CSS}
       </style>

@@ -66,8 +66,9 @@ function Showcase({
   children: ReactNode;
 }) {
   return (
-    <div className={wide ? "flex h-full min-w-0 flex-col lg:col-span-2" : "flex h-full min-w-0 flex-col"}>
-      {/* ChartCard hücreyi doldurur: yan yana kartlar eşit boy, lejantları dipte hizalı. */}
+    // Alt ızgara: yan yana kartlar aynı çizgide biter, açıklamalar aynı satırda başlar.
+    <div className={wide ? "row-span-2 grid min-w-0 grid-rows-subgrid gap-y-0 lg:col-span-2" : "row-span-2 grid min-w-0 grid-rows-subgrid gap-y-0"}>
+      {/* ChartCard hücreyi doldurur: lejantları dipte hizalı. */}
       <div className="flex flex-1 flex-col *:flex-1">{children}</div>
       <div className="mt-3 px-2">
         {/* Başlık değil: kartın kendi h3'ü önce gelir, h2 sırayı bozar (axe heading-order). */}
