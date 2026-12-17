@@ -454,7 +454,7 @@ function ShellNav({
                       </Fade>
                       {item.badge !== undefined ? (
                         <Fade open={!collapsed}>
-                          <span className="text-small tabular-nums text-muted">
+                          <span className={cn("text-small tabular-nums", active ? "text-body" : "text-muted")}>
                             {item.badge}
                           </span>
                         </Fade>

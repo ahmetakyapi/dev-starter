@@ -523,27 +523,26 @@ function PaletteChips({ palette, theme, onPick, onTheme }: { palette: PaletteNam
 }
 
 /* ── Bileşen grupları ───────────────────────────────────────────────────
-   Kenar çubuğundaki on üç rafın hepsi bir bakışta: adı, kaç bileşen olduğu
+   Kenar çubuğundaki on iki rafın hepsi bir bakışta: adı, kaç bileşen olduğu
    ve içindeki ilk birkaç parça. "Aradığım şey nerede" sorusu kapakta
    biter; kart grubun ilk bileşenini açar. */
 const GROUP_NOTES: Record<(typeof COMPONENT_GROUPS)[number], string> = {
   Temel: "Her ekranın harfleri",
-  "Buton ve İkon": "Basılan her şey",
-  "Form Girişleri": "Aynı etiket, yardım ve hata düzeni",
-  Seçim: "Anında etki eden kararlar",
+  Butonlar: "Basılan her şey",
+  Form: "Aynı etiket, yardım ve hata düzeni",
   Gezinme: "Nerede, nereye gidebilir",
-  Katmanlar: "Sayfanın üstüne açılanlar",
-  "Geri Bildirim": "Durum, uyarı, doluluk",
-  Yükleme: "Beklemenin biçimleri",
-  Veri: "Tablo, liste, sayı, ağaç",
-  Verimlilik: "Pano, görev, hafta",
-  "Hareket ve Doku": "Her hareket bir şey söyler",
-  Tanıtım: "Açılış sayfasının parçaları",
+  "Menü ve Pencereler": "Sayfanın üstüne açılanlar",
+  "Durum ve Geri Bildirim": "Uyarı, doluluk, bekleme",
+  "Veri ve Listeler": "Tablo, liste, sayı, pano",
   "Yapay Zeka": "Asistan ne yaptığını gösterir",
+  "Başlık ve Metin": "Bölüm başı, yazı, alıntı",
+  "Kahraman ve Zemin": "Açılışın ilk ekranı",
+  "Kart ve Vitrin": "Özellik, fiyat, yorum",
+  "Hareket ve Efekt": "Her hareket bir şey söyler",
 };
 
 function ComponentGroups() {
-  // On üç bileşen rafı + Grafikler ve Bloklar: 15 kart, üç sütunda beş tam satır (son satırda tek kart kalmıyordu).
+  // On iki bileşen rafı + Grafikler ve Bloklar: 14 kart.
   const shelves = [
     ...COMPONENT_GROUPS.map((g) => ({ name: g, path: ["Bileşenler", g], note: GROUP_NOTES[g] })),
     { name: "Grafikler", path: ["Grafikler"], note: "Seri rengi yalnız --chart-*" },
