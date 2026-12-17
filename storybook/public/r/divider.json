@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "divider",
   "type": "registry:ui",
-  "title": "Ayırıcı",
+  "title": "Ayırıcı (Divider)",
   "description": "Yatay / dikey / etiketli (\"ya da\") ayırıcı",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

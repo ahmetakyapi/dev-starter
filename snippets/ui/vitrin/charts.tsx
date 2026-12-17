@@ -148,7 +148,7 @@ export default function Page() {
         </Showcase>
 
         <Showcase
-          name="Yarım Daire Grafiği"
+          name="Gösterge Grafiği (Gauge)"
           note="Bir bütünün 2-4 parçası; parçalar arası boşluk yuvarlak uçların içinden hesaplanır."
         >
           <ChartCard titleAs="h2"
@@ -293,7 +293,7 @@ export default function Page() {
         </Showcase>
 
         <Showcase
-          name="Akış Grafiği"
+          name="Akış Grafiği (Sankey)"
           note="Kaynaktan sonuca akış; bir düğüm ya da bant üstünde tutulunca yalnızca ona bağlı akış kalır."
         >
           <ChartCard titleAs="h2"

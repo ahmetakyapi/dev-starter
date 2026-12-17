@@ -23,7 +23,7 @@ const CATEGORY = [
 ] as const;
 
 const meta = {
-  title: "Bileşenler/Temel/Rozet",
+  title: "Bileşenler/Temel/Rozet (Badge)",
   id: "badge",
   component: Badge,
   tags: ["autodocs"],

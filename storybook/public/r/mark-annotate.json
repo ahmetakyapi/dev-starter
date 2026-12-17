@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mark-annotate",
   "type": "registry:ui",
-  "title": "Elle İşaretleme",
+  "title": "Fosforlu İşaret",
   "description": "Kalemle çizilmiş vurgu: altı çizgi, fosforlu kalem, daire, kutu, üstü çizili",
   "dependencies": [
     "motion@^13.5.1"

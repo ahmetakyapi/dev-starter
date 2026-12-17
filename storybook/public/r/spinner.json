@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spinner",
   "type": "registry:ui",
-  "title": "Dönen Gösterge",
+  "title": "Yükleniyor Simgesi (Spinner)",
   "description": "Satır içi, buton içi kısa bekleme",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

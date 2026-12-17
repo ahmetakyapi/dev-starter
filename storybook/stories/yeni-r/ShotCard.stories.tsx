@@ -9,7 +9,7 @@ const Booking = WORKS[0].scene;
 const Tickets = WORKS[1].scene;
 
 const meta = {
-  title: "Bileşenler/Kart ve Vitrin/Çalışma Kartı",
+  title: "Bileşenler/Kart ve Vitrin/Portfolyo Kartı",
   id: "shot-card",
   component: ShotCard,
   tags: ["autodocs", "yeni"],

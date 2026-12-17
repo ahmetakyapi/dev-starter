@@ -39,7 +39,7 @@ function Demo({ initial = [] as number[] }) {
 }
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Seçim Çubuğu",
+  title: "Bileşenler/Veri ve Listeler/Toplu İşlem Çubuğu",
   id: "selection-bar",
   component: SelectionBar,
   tags: ["autodocs"],

@@ -18,7 +18,7 @@ function Items({ exclusive, openFirst = true }: { exclusive?: string; openFirst?
 }
 
 const meta = {
-  title: "Bileşenler/Gezinme/Açılır Bölümler",
+  title: "Bileşenler/Gezinme/Açılır Bölümler (Accordion)",
   id: "accordion",
   component: Accordion,
   tags: ["autodocs"],

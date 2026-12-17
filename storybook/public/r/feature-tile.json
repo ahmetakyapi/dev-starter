@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "feature-tile",
   "type": "registry:ui",
-  "title": "Özellik Karosu",
+  "title": "Özellik Kartı",
   "description": "Bento özellik bölümü: başlık + tek cümle + altta kırpılan sahne; `light`/`dark`/`brand`/`sky`; `GlassFrame` cam çerçeveli sahne kartı, `BentoGrid` 2/3 + 3/2",
   "dependencies": [
     "lucide-react@^1.51.0"

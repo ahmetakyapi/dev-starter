@@ -23,7 +23,7 @@ import { cn } from '@/lib/utils'
  * Kapalı ray `bg-muted` (açıkta 5,3:1, koyuda 3,4:1 beyaz tutamağa karşı);
  * kapalı tutamak `bg-on-brand` (her temada beyaz). Açıkken ray vurgu,
  * tutamak `on-primary`: koyu temada açık mavi raya beyaz tutamak 2,1:1
- * kalırdı. Boardui'nin açık gri rayı bu yüzden alınmadı.
+ * kalırdı. Board turundaki açık gri ray bu yüzden alınmadı.
  *
  * Dokunma hedefi etiketin tamamı (en az 44 piksel yükseklik); rayın kendisi
  * küçük kalabilir.

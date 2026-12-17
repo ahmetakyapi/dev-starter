@@ -7,6 +7,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Katalog üçüncü tur: Türkçe adlar, her satırda ikon, Web / Mobil önizleme — 2026-12-17
+
+- Bileşen adları yaygın Türkçe kelimelerle; terim İngilizcesiyle bilinen yerde parantez içinde ("Aramalı Liste (Combobox)", "İpucu (Tooltip)", "Anlık Bildirim (Toast)", "Konfeti"). 117 ad değişti, adresler (`id`) aynı kaldı; aynı adı taşıyan iki sayfa ayrıştı ("Sahneli Boş Durum").
+- Kenar çubuğunda her alt satır ikonlu: 344 satır, 265 lucide ikon. Üreten `storybook/scripts/sidebar-icons.mjs` (maske olarak `manager-head.html`e yazar; yeni bileşen için tek satır). Alt köşedeki İngilizce "Run tests" kutusu kaldırıldı.
+- Bileşen ve ekran belgelerinde **Görünüm: Web | Mobil**. Mobilde her örnek 390 px'lik kendi çerçevesinde açılır, sayfanın medya sorguları gerçekten telefon genişliğini görür; seçim tarayıcıda kalır. Tek hikaye görünümünde genişlik seçici Türkçe: Mobil (390), Tablet (834), Masaüstü (1440).
+- Şablonların 404 ve hata sayfaları sayfanın tamamını kullanıyor: büyük başlık, hafif marka ışığı, tek eylem, 404'te üç yardımcı ipucu; kök hata sayfası da aynı ölçekte.
+- Referans kaynak adları kod yorumlarından ve bilgi tabanından çıkarıldı (tur adıyla anılır).
+- Kayıtlar: `knowledge/decisions.md` → "Katalog Bilgi Mimarisi ve Arama" → "Değişti (2026-12-17, üçüncü tur)".
+
 ### Katalog ikinci tur: düz ağaç, ikonlu menü, sekmeli belge — 2026-12-17
 
 - Kenar çubuğu: küçük iç içe kırılımlar birleşti (`Ekranlar/Uygulama/…`, `Ekranlar/Örnek Sayfalar/…`, `Grafikler/Pano/…` tek seviye); 12 bileşen rafı ve Tema sayfaları çizgi ikonlu, seçili satır nötr dolgu, araç satırı sessiz.
@@ -738,7 +747,7 @@ Referans easyui.site (davranış öğrenildi, kod alınmadı; `knowledge/decisio
 
 - **`knowledge/references.md`**: geçmişte ve bugün referans alınan her dış
   kaynak tek listede, bağlantısıyla: incelenen siteler (Bencho, Wensity,
-  Apple HIG, shojimac, BoardUI, Açılış Zili), bölüm galerileri, elenenler ve
+  Apple HIG, shojimac, Board turu, Açılış Zili), bölüm galerileri, elenenler ve
   nedeni, skill/kod kaynakları (ai-design-skills, taste-skill, anatomy,
   motion skill'leri), teknik belgeler, kendi projelerimiz. Her satırda ne
   alındığı ve kararın nerede yazılı olduğu.
@@ -987,7 +996,7 @@ Referans ui.wensity.com (dil öğrenildi, kod alınmadı; `knowledge/decisions.m
 - **`board` font preseti**: Inter (opsz) + JetBrains Mono; Türkçe ve ₺ cmap'ten doğrulandı.
 - **`snippets/ui`**: `chart-card.tsx`, `stage-bars.tsx`, `track-bar-chart.tsx`,
   `ring-chart.tsx` (sunucu bileşeni, JS'siz seri yalıtımı).
-- `decisions.md` → "Board Görsel Dili", `design-references.md` → boardui.com.
+- `decisions.md` → "Board Görsel Dili".
 
 ### Canlı önizleme kuralı — 2026-10-27
 

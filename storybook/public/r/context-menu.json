@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-menu",
   "type": "registry:ui",
-  "title": "Bağlam Menüsü",
+  "title": "Sağ Tık Menüsü",
   "description": "Nesne üstünde sağ tık / uzun basma eylemleri",
   "dependencies": [
     "@base-ui/react@1.8.0",

@@ -29,7 +29,7 @@ function DismissDemo() {
 }
 
 const meta = {
-  title: "Bileşenler/Durum ve Geri Bildirim/Uyarı Satırı",
+  title: "Bileşenler/Durum ve Geri Bildirim/Uyarı Bandı (Banner)",
   id: "banner-alert",
   component: BannerAlert,
   tags: ["autodocs"],

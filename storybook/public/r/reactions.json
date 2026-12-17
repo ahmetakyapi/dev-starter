@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "reactions",
   "type": "registry:ui",
-  "title": "Tepkiler",
+  "title": "Emoji Tepkileri",
   "description": "Mesaja/nota tek dokunuşla tepki (Beğendim, Bakıyorum, Tamam)",
   "dependencies": [
     "lucide-react@^1.51.0"

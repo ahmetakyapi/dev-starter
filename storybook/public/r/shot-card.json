@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "shot-card",
   "type": "registry:ui",
-  "title": "Çalışma Kartı",
+  "title": "Portfolyo Kartı",
   "description": "Portfolyo / vaka akışı kartı: gri kuyuda görsel, sessiz döngü video ya da bileşen sahnesi; başlık, açıklama, künye; `actions` yuvası, `onOpen` ile büyütme",
   "dependencies": [
     "lucide-react@^1.51.0"

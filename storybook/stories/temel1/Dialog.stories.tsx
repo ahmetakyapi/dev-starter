@@ -11,7 +11,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 const LONG_ROWS = Array.from({ length: 24 }, (_, i) => `Satır ${i + 1}: Sayaç okuma kaydı, saha ekibi dönüşü bekliyor`);
 
 const meta = {
-  title: "Bileşenler/Menü ve Pencereler/İletişim Penceresi",
+  title: "Bileşenler/Menü ve Pencereler/Modal Pencere (Dialog)",
   id: "dialog",
   component: Dialog,
   tags: ["autodocs"],

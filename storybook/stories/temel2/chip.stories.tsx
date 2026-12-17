@@ -6,7 +6,7 @@ import { ChipGroup, FilterChip, RemovableChip } from "@/components/ui/chip";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Form/Filtre Etiketi",
+  title: "Bileşenler/Form/Filtre Çipi (Chip)",
   id: "chip",
   component: FilterChip,
   tags: ["autodocs"],

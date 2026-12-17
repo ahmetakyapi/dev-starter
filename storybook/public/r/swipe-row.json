@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "swipe-row",
   "type": "registry:ui",
-  "title": "Kaydırmalı Satır",
+  "title": "Kaydırmalı Satır (Swipe)",
   "description": "Dokunmatik liste satırı (gelen kutusu, görevler, bildirimler): sola/sağa kaydırınca altından eylem butonları çıkar, yarıyı geçince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler; `SwipeList` aynı anda tek satırı açık tutar. Masaüstü tabloda `data-table` satır menüsü",
   "dependencies": [
     "lucide-react@^1.51.0"

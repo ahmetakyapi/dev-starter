@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "morph-nav",
   "type": "registry:ui",
-  "title": "Biçim Değiştiren Menü",
+  "title": "Dönüşen Menü",
   "description": "Zengin alt menülü tanıtım sitesi menüsü: tek kabuk paneller arasında esner, içerik buğulanarak geçer, vurgu karosu kayar; `MorphNavGrid` hazır panel (scrolltide.co)",
   "dependencies": [
     "lucide-react@^1.51.0",

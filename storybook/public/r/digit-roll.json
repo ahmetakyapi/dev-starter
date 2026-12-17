@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "digit-roll",
   "type": "registry:ui",
-  "title": "Rakam Yuvarlama",
+  "title": "Dönen Rakamlar",
   "description": "Değer DEĞİŞİNCE yalnız değişen rakam yuvarlanır (vurgulanan bölüm, cetvel, canlı sayaç); ara sayı yok",
   "dependencies": [
     "motion@^13.5.1"

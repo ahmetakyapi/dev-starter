@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "site-footer",
   "type": "registry:ui",
-  "title": "Alt Bilgi",
+  "title": "Alt Bilgi (Footer)",
   "description": "Sitenin alt bilgisi: marka + tek cümle + sosyal, 3-4 bağlantı sütunu, telif ve emek satırı; isteğe kapanış cümlesi + iki eylem (`lead`), kesik çizgili ızgara (`ruled`), en altta sayfa zeminine solan tam genişlik sahne (`scene`)",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

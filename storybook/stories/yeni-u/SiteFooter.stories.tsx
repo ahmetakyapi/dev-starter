@@ -9,7 +9,7 @@ import { BRIDGE } from "./_scenes";
 import { COLUMNS, Logo, SOCIAL } from "./_footer-data";
 
 const meta = {
-  title: "Bileşenler/Gezinme/Alt Bilgi",
+  title: "Bileşenler/Gezinme/Alt Bilgi (Footer)",
   id: "site-footer",
   component: SiteFooter,
   tags: ["autodocs", "yeni"],

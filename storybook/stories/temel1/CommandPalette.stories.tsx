@@ -21,7 +21,7 @@ const COMMANDS: Command[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Menü ve Pencereler/Komut Paleti",
+  title: "Bileşenler/Menü ve Pencereler/Komut Paleti (⌘K)",
   id: "command-palette",
   component: CommandPalette,
   tags: ["autodocs"],

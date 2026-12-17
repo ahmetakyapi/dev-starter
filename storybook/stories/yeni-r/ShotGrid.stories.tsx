@@ -29,7 +29,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Kart ve Vitrin/Çalışma Izgarası",
+  title: "Bileşenler/Kart ve Vitrin/Portfolyo Izgarası",
   id: "shot-grid",
   tags: ["autodocs", "yeni"],
   parameters: {

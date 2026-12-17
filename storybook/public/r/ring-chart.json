@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ring-chart",
   "type": "registry:ui",
-  "title": "Halka Grafiği",
+  "title": "Halka Grafiği (Donut)",
   "description": "2-5 kategorinin iç içe halkası, ortada değer",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

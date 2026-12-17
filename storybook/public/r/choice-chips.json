@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "choice-chips",
   "type": "registry:ui",
-  "title": "Çoklu Seçim Çipleri",
+  "title": "Seçenek Çipleri (Chips)",
   "description": "Listeden birden çok etiket (bina sistemleri, ilgi alanı): seçili çip koyu + ✓, isteğe `max`; `FilterChip` süzer, bu alan formdur",
   "dependencies": [
     "lucide-react@^1.51.0"

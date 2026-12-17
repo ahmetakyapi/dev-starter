@@ -54,7 +54,7 @@ function Triggers() {
 }
 
 const meta = {
-  title: "Bileşenler/Durum ve Geri Bildirim/Bildirim",
+  title: "Bileşenler/Durum ve Geri Bildirim/Anlık Bildirim (Toast)",
   id: "toast",
   component: Toaster,
   tags: ["autodocs"],

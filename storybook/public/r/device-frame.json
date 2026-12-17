@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "device-frame",
   "type": "registry:ui",
-  "title": "Telefon Çerçevesi",
+  "title": "Telefon Çerçevesi (Mockup)",
   "description": "Telefon çerçevesi (durum çubuğu, dinamik ada, ev çubuğu), içerik canlı bileşen; `DeviceRow` 2-3 telefon, ortadaki önde, telefonda yalnız o",
   "dependencies": [
     "lucide-react@^1.51.0"

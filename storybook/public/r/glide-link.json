@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "glide-link",
   "type": "registry:ui",
-  "title": "Süpürülen Bağlantı",
+  "title": "Animasyonlu Bağlantı",
   "description": "Metin içi bağlantı; logo duvarı yerine altı çizili müşteri listesi; çizgi soldan süpürülür; `glideLinkClass` kendi Link'ine",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

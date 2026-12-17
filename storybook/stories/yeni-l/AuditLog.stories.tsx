@@ -10,7 +10,7 @@ const entries: AuditEntry[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Denetim Kaydı",
+  title: "Bileşenler/Veri ve Listeler/İşlem Geçmişi (Audit Log)",
   id: "audit-log",
   component: AuditLog,
   tags: ["autodocs", "yeni"],

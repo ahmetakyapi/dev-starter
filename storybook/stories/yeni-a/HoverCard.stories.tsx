@@ -24,7 +24,7 @@ function StaticCard({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Bileşenler/Menü ve Pencereler/Önizleme Kartı",
+  title: "Bileşenler/Menü ve Pencereler/Önizleme Kartı (Hover Card)",
   id: "hover-card",
   component: HoverCard,
   tags: ["autodocs"],

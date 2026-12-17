@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "mesh-gradient",
   "type": "registry:ui",
-  "title": "Hareketli Renk Zemini",
+  "title": "Hareketli Degrade",
   "description": "Kahraman ve kapanış eyleminin arkasında yavaş süzülen renk zemini; `primary`/`neutral` ton, `soft`/`vivid` yoğunluk, `grain` ya da `halftone` doku, `scrim` örtü (scrolltide.co)",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

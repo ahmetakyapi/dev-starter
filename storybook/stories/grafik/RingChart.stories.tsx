@@ -23,7 +23,7 @@ function Orta({ rings }: { rings: ComponentProps<typeof RingChart>["rings"] }) {
 }
 
 const meta = {
-  title: "Grafikler/Halka Grafiği",
+  title: "Grafikler/Halka Grafiği (Donut)",
   id: "ring-chart",
   component: RingChart,
   tags: ["autodocs"],

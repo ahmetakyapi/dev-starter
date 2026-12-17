@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "treemap-chart",
   "type": "registry:ui",
-  "title": "Karo Haritası",
+  "title": "Karo Haritası (Treemap)",
   "description": "6-20 kalemli dağılımda \"en büyük parçalar hangileri, kuyruk ne kadar\": alanı değerle orantılı karolar (squarified düzen, `squarify`), karoda ad + değer + pay (sığdıkça), küçük dilimler \"Diğer\"de (`minShare`), veri değişince karolar `transform` ile kayar. Kesin kıyas için `bar-list`",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json",

@@ -62,7 +62,7 @@ Son gözden geçirme: 2026-11-16
 | [Apple Human Interface Guidelines — Color](https://developer.apple.com/design/human-interface-guidelines/color) | Tek ton uyarı dolgusu, iki temada aynı turuncu | 2026-11-03 | Sistem turuncusu mantığı: canlı ton iki temada AYNI dolgu, metin rengi temaya göre ayrı; bilgi kartında zemin nötr, renk tek noktada | `decisions.md` → "Uyarı Tonu Tek Aile"; `--warning-fill`; Pusula gecikme kartı (`storybook/stories/showcase/_gecikme.tsx`) | Ücretsiz | Kullanımda |
 | [shojimac.com](https://shojimac.com/) | Kağıt-mürekkep ürün sayfası dili | 2026-11 | Mac uygulaması ürün sayfası: iki tonlu sıkı başlık, numaralı adımlar, tuş kapakları; Nimbstia'da "kağıt-mürekkep" yönü | `knowledge/themes/nimbstia.md` § 1; `design-references.md` | Ücretsiz (tek site) | Nimbstia'da denendi, sahibi reddetti ("çok siyah, etiketler okunmuyor"); ders `mistakes.md` #115–118 |
 | macOS widget'ları | Bir bakışta okunan aydınlık widget kartları | 2026-11 | Nimbstia'nın ikinci turu: aydınlık, bir bakışta okunan widget kartları, renk yalnız sinyal | `knowledge/themes/nimbstia.md` | — | Kullanımda (Nimbstia) |
-| [boardui.com](https://www.boardui.com/) | Board dili: gri kuyu, beyaz karo, pastel grafikler | 2026-11-01 | Board dili: nötr gri sistem (mavi tonsuz), gri kuyu kart + beyaz karo, kısa katmanlı gölge, yukarıdan aşağı tek aile CTA degradesi, pastel ve eşit parlaklıkta grafik serileri, iz üstünde çubuk | `decisions.md` → "Board Görsel Dili"; `--chart-*`; grafik bileşenleri; `board` font preseti | Ücretsiz bileşenler (MIT) + ücretli grafikler/şablonlar | Kullanımda (ekosistemin varsayılan dili) |
+| Board turu (bileşen ve grafik vitrini) | Board dili: gri kuyu, beyaz karo, pastel grafikler | 2026-11-01 | Board dili: nötr gri sistem (mavi tonsuz), gri kuyu kart + beyaz karo, kısa katmanlı gölge, yukarıdan aşağı tek aile CTA degradesi, pastel ve eşit parlaklıkta grafik serileri, iz üstünde çubuk | `decisions.md` → "Board Görsel Dili"; `--chart-*`; grafik bileşenleri; `board` font preseti | Ücretsiz bileşenler (MIT) + ücretli grafikler/şablonlar | Kullanımda (ekosistemin varsayılan dili) |
 | [Açılış Zili](https://aciliszili.com/) (kendi projemiz) | Ekosistemin görsel referansı ve signature paleti | 2026-10-03 | Ekosistemin görsel referansı: `signature` paleti, iki katmanlı token mimarisi, display degradesi | `knowledge/themes/acilis-zili.md`; `decisions.md` → "Palet"; `decisions.md` → "Açık Kararlar" 1 (eskiden CLAUDE.md) | — | Kullanımda |
 
 ## 2. Bölüm Galerileri (`/reference`)
@@ -77,7 +77,6 @@ Tamamı ücretsiz; ayrıntı, kullanım notları ve doğrulama tarihi
 | Alt bilgi | Üslup filtreli alt bilgiler | [footer.design](https://www.footer.design/) |
 | 404 sayfası | 404 sayfaları | [404s.design](https://www.404s.design/) |
 | Bento ızgara | 285 bento düzeni | [bentogrids.com](https://bentogrids.com/) |
-| Grafik kartı, pano | Grafik kartı ve pano vitrini | [boardui.com](https://www.boardui.com/) |
 
 ## 3. Değerlendirilip Alınmayanlar
 

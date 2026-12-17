@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "step-rail",
   "type": "registry:ui",
-  "title": "Süreç Rayı",
+  "title": "Süreç Adımları",
   "description": "Tanıtımda \"nasıl çalışır\": ikonlu yuvarlak karolar, kalın hap çizgi, tamamlanan kısım vurgu renginde dolu; kaydırdıkça çizgi dolar. Form akışı için `stepper`",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

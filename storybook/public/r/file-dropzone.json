@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "file-dropzone",
   "type": "registry:ui",
-  "title": "Dosya Bırakma Alanı",
+  "title": "Dosya Yükleme Alanı",
   "description": "Dosya yükleme",
   "dependencies": [
     "lucide-react@^1.51.0"

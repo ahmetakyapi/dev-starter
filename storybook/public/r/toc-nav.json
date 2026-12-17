@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toc-nav",
   "type": "registry:ui",
-  "title": "Bölüm Gezintisi",
+  "title": "İçindekiler (TOC)",
   "description": "Uzun sayfada yapışkan içindekiler + okuma ilerlemesi",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

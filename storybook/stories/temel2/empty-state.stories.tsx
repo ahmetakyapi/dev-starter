@@ -19,7 +19,7 @@ function SearchScene() {
 }
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Boş Durum",
+  title: "Bileşenler/Veri ve Listeler/Sahneli Boş Durum",
   id: "empty-state",
   component: EmptyState,
   tags: ["autodocs"],

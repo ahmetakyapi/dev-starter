@@ -19,7 +19,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Form/Hızlı Oylama",
+  title: "Bileşenler/Form/Hızlı Anket",
   id: "quick-poll",
   component: QuickPoll,
   tags: ["autodocs", "yeni"],

@@ -140,7 +140,7 @@ addons.register("dev-starter/page-stories", (api: API) => {
 });
 
 /* Arama (2026-12-17): Storybook'un kutusu yalnız görünen ada bakıyordu ("combo"
-   yazınca Aramalı Seçim çıkmıyordu). Yerine search-ui.ts: Türkçe/İngilizce ad, kod adı,
+   yazınca Aramalı Liste çıkmıyordu). Yerine search-ui.ts: Türkçe/İngilizce ad, kod adı,
    eş anlam, örnek adı ve açıklamada arar, harf hatası affeder; ⌘K, Ctrl+K ya da "/". */
 addons.register("dev-starter/search", (api: API) => mountSearch(api));
 

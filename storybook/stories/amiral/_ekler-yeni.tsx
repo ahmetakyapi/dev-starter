@@ -59,7 +59,7 @@ export function SecimYeni() {
   const status = (id: string) => (linked.has(id) ? "connected" : "missing");
   return (
     <>
-      <Cell file="requirement-list" name="Gerekenler Listesi" note="Akışın ihtiyaç duyduğu uygulamalar: Bağlı hapı ya da Bağla butonu; eksik sayısı özette." span={3} align="stretch">
+      <Cell file="requirement-list" name="Gereksinim Listesi" note="Akışın ihtiyaç duyduğu uygulamalar: Bağlı hapı ya da Bağla butonu; eksik sayısı özette." span={3} align="stretch">
         <RequirementList
           title="Kargo Akışı İçin Gerekenler"
           items={[
@@ -92,7 +92,7 @@ export function SecimYeni() {
           ))}
         </IntegrationGrid>
       </Cell>
-      <Cell file="active-filters" name="Etkin Süzgeçler" note="Listenin üstünde neye baktığını söyleyen kaldırılabilir çipler; süzgeç yoksa hiçbir şey çizmez." span={3} align="stretch">
+      <Cell file="active-filters" name="Etkin Filtreler" note="Listenin üstünde neye baktığını söyleyen kaldırılabilir çipler; süzgeç yoksa hiçbir şey çizmez." span={3} align="stretch">
         <ActiveFilters
           filters={[
             { id: "durum", label: "Kavrum", value: "Orta" },
@@ -142,7 +142,7 @@ export function VeriYeni() {
           <CategoryCard href="#b-category-card" tone="chart-6" icon={<Store />} title="Toptan" description="Kafeler için fiyat listesi ve sipariş akışı." meta="6 makale" />
         </CategoryGrid>
       </Cell>
-      <Cell file="audit-log" name="Denetim Kaydı" note="Kim, ne zaman, neyi, önce → sonra; reddedilen deneme metinle işaretli." span={6} align="stretch">
+      <Cell file="audit-log" name="İşlem Geçmişi (Audit Log)" note="Kim, ne zaman, neyi, önce → sonra; reddedilen deneme metinle işaretli." span={6} align="stretch">
         <AuditLog
           label="Atölye etkinliği"
           entries={[
@@ -159,7 +159,7 @@ export function VeriYeni() {
 export function GeriYeni() {
   const web = OCTOBER_GOALS[1];
   return (
-    <Cell file="tick-meter" name="Çentikli Çubuk" note="Sayılabilir işin gidişatı: dolu, aşan ve planlanan çentikler; eşik işaretçisi." span={3} align="stretch">
+    <Cell file="tick-meter" name="Çentikli İlerleme" note="Sayılabilir işin gidişatı: dolu, aşan ve planlanan çentikler; eşik işaretçisi." span={3} align="stretch">
       <div className="grid gap-5">
         <div className="grid gap-1.5">
           <p className="flex justify-between text-small text-muted">
@@ -233,7 +233,7 @@ export function TanitimYeni() {
           ]}
         />
       </Cell>
-      <Cell file="feature-tile" name="Özellik Karosu" note="Başlık, tek cümle, altta kırpılan sahne; dört ton, GlassFrame ve BentoGrid." span={6} align="stretch">
+      <Cell file="feature-tile" name="Özellik Kartı" note="Başlık, tek cümle, altta kırpılan sahne; dört ton, GlassFrame ve BentoGrid." span={6} align="stretch">
         <BentoGrid>
           <FeatureTile tone="brand" title="Taze Kavrum" description="Siparişten sonra kavrulur, aynı gün paketlenir." media={<GlassFrame><p className="text-small font-medium">Lot 44 · Cerrado</p></GlassFrame>} />
           <FeatureTile tone="light" title="Abonelik" description="Ayda iki paket, istediğin gün duraklat." media={<div className="rounded-xl bg-overlay p-3 shadow-raised text-small text-body">Sonraki teslimat: 9 Kasım</div>} />
@@ -241,7 +241,7 @@ export function TanitimYeni() {
           <FeatureTile tone="light" title="Tadım Notları" description="Her lotun tadım notu pakette." media={<div className="flex items-center gap-2 rounded-xl bg-overlay p-3 shadow-raised"><Sparkles aria-hidden className="size-4 text-primary-ink" /><p className="text-small text-body">Şeftali, yasemin</p></div>} />
         </BentoGrid>
       </Cell>
-      <Cell file="story-card" name="Hikaye Karosu" note="Logo, alıntı, kişi ya da kaynaklı rakam; örnek veri ÖRNEK künyeli." span={3} align="stretch" className="p-0">
+      <Cell file="story-card" name="Hikaye Kartı" note="Logo, alıntı, kişi ya da kaynaklı rakam; örnek veri ÖRNEK künyeli." span={3} align="stretch" className="p-0">
         <StoryCard sample tone="photo" background={<Wallpaper scene="sunset" />} logo={CAFES[0].label} quote="Her sabah aynı tazelikte geliyor; müşterilerimiz farkı ilk fincanda anlıyor." author={{ name: "Kafe sahibi" }} href="#b-story-card" className="min-h-72 rounded-2xl" />
       </Cell>
       <Cell file="stat-strip" name="Sayı Şeridi" note="Üç dört büyük sayı, etiket, ince ayraç; rakamlar veriden türer." span={3}>

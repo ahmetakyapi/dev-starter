@@ -15,7 +15,7 @@ const SECTIONS: Section[] = [
 const order = (root: HTMLElement) => within(root).getAllByRole("listitem").map((li) => li.textContent?.trim());
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Sıralanabilir Liste",
+  title: "Bileşenler/Veri ve Listeler/Sürükle-Bırak Liste",
   id: "sortable-list",
   component: SortableList,
   tags: ["autodocs", "yeni"],

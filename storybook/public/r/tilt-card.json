@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tilt-card",
   "type": "registry:ui",
-  "title": "Eğilen Kart",
+  "title": "Eğilen Kart (Tilt)",
   "description": "Vitrin değeri taşıyan tek ya da birkaç kart (plan, üyelik, öne çıkan çalışma): imleci izleyen 3B eğim (varsayılan 6°, en çok 8°) + imlecin altında yumuşak parlama; uzun metin ve form kartında değil",
   "dependencies": [
     "motion@^13.5.1"

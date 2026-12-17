@@ -494,7 +494,7 @@ iki cihaz, iki tema, anında font) aynı kalır.
 
 ## Board Görsel Dili — Nötr Sistem, Parlak Paletler, Grafik Token'ları (2026-11-01)
 
-**Karar:** boardui.com'un görsel dilinden ÖĞRENİLDİ, kodu alınmadı.
+**Karar:** Board turunda incelenen bir bileşen ve grafik vitrininin görsel dilinden ÖĞRENİLDİ, kodu alınmadı.
 Ekosistemin sistem katmanı nötr griye geçti, altı parlak palet ve altı
 grafik rengi eklendi, `board` font preseti (Inter + JetBrains Mono) geldi.
 
@@ -508,8 +508,8 @@ karo; kısa, katmanlı gölge; yukarıdan aşağı tek aile CTA degradesi ve üs
 kenar ışığı; pastel ve eşit parlaklıkta grafik serileri; iz (track) üstünde
 çubuk; fareyle seri yalıtımı.
 
-**Lisans:** boardui'nin ücretsiz katmanı MIT, grafikler ve şablonlar ücretli
-"BoardUI License". Kendi stack'i (react-aria-components, Remix Icon) bizimkiyle
+**Lisans:** kaynağın ücretsiz katmanı MIT, grafikler ve şablonlar ücretli
+lisanslı. Kendi stack'i (react-aria-components, Remix Icon) bizimkiyle
 (Base UI, lucide) aynı değil; doğrudan kurmak ikinci bir bileşen sistemi
 getirirdi. Ücretli grafiklerin kodu görülmedi; `chart-card`, `stage-bars`,
 `track-bar-chart`, `ring-chart` sıfırdan, kendi token'larımızla yazıldı.
@@ -2402,4 +2402,20 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   `preventScroll`, `scrollIntoView`dan sonra üst belge konumuna döner.
 - **Ajan haritası:** `llms.txt` kenar çubuğu raflarıyla gruplu + örnek ekranlar;
   insan ile ajan aynı haritayı görür.
+
+### Değişti (2026-12-17, üçüncü tur) — Türkçe Adlar, Her Satırda İkon, Web / Mobil
+
+- **Ad kuralı:** görünen ad gündelik Türkçe ("Sağ Tık Menüsü", "Dosya Yükleme
+  Alanı"); terim İngilizcesiyle bilinen ya da Türkçesi yerleşmemişse parantez
+  içinde İngilizcesi ("Modal Pencere (Dialog)", "Karo Haritası (Treemap)").
+  Uydurma çeviri yok ("Medya Işıklığı" → "Görsel Büyütücü (Lightbox)"). Adres
+  (`id`) İngilizce kalır; ad değişince bağlantı kırılmaz.
+- **İkonlar her satırda** (ikinci turdaki "bileşen satırları ikonsuz" kararı
+  değişti). Ahmet: "alt menülere de ikonlar koyalım". Gürültü kaygısı ölçüyle
+  çözüldü: tek aile, 15 px, %62 opaklık, seçili satırda tam mürekkep. Tek kaynak
+  `storybook/scripts/sidebar-icons.mjs`; eşlemesi olmayan satır grubun değil
+  belge ikonunu alır.
+- **Web / Mobil önizleme:** kutuyu daraltmak yetmez (Tailwind `sm:`/`lg:` görüntü
+  alanına bakar); mobilde her örnek ayrı iframe'de 390 px. Web görünümü saklı
+  da olsa çizili kalır: play testleri ve "Kodu Göster" ona bağlı.
 

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "banner-alert",
   "type": "registry:ui",
-  "title": "Uyarı Satırı",
+  "title": "Uyarı Bandı (Banner)",
   "description": "Sayfa içi durum satırı, 4 ton",
   "dependencies": [
     "lucide-react@^1.51.0"

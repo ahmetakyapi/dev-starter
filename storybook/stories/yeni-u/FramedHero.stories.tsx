@@ -40,7 +40,7 @@ function Strip() {
 }
 
 const meta = {
-  title: "Bileşenler/Kahraman ve Zemin/Çerçeveli Kahraman",
+  title: "Bileşenler/Kahraman ve Zemin/Çerçeveli Hero",
   id: "framed-hero",
   component: FramedHero,
   tags: ["autodocs", "yeni"],

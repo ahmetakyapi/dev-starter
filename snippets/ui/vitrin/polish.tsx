@@ -181,7 +181,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Açılır Liste" note="Beyaz karo tetikleyici; liste rounded-xl, seçili öğede sağda tik.">
+        <Showcase name="Açılır Liste (Select)" note="Beyaz karo tetikleyici; liste rounded-xl, seçili öğede sağda tik.">
           <Select
             label="Teslimat Şehri"
             defaultValue="izmir"
@@ -189,11 +189,11 @@ export default function Vitrin() {
           />
         </Showcase>
 
-        <Showcase name="Aramalı Seçim" note="Türkçe filtre: “istanbul” yazınca İstanbul bulunur.">
+        <Showcase name="Aramalı Liste (Combobox)" note="Türkçe filtre: “istanbul” yazınca İstanbul bulunur.">
           <Combobox label="Şube" items={CITIES} placeholder="Şehir yazın" />
         </Showcase>
 
-        <Showcase name="Onay Kutusu" note="Tik çizilerek gelir, belirsiz durum çizgiyle.">
+        <Showcase name="Onay Kutusu (Checkbox)" note="Tik çizilerek gelir, belirsiz durum çizgiyle.">
           <div className="grid">
             <Checkbox label="Haftalık Rapor" hint="Pazartesi sabahı e-postayla gelir." defaultChecked />
             <Checkbox label="Fatura Bildirimleri" />
@@ -201,7 +201,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Seçenek Grubu" note="İç nokta yayla büyür; tarayıcı ok tuşlarıyla gezilir.">
+        <Showcase name="Tekli Seçim (Radio)" note="İç nokta yayla büyür; tarayıcı ok tuşlarıyla gezilir.">
           <RadioGroup
             name="kargo"
             legend="Kargo Seçeneği"
@@ -214,7 +214,7 @@ export default function Vitrin() {
           />
         </Showcase>
 
-        <Showcase name="Aç-Kapa Butonu" note="Tutamak yayla kayar, basılıyken gideceği yöne uzar.">
+        <Showcase name="Aç-Kapa Anahtarı (Switch)" note="Tutamak yayla kayar, basılıyken gideceği yöne uzar.">
           <div className="grid divide-y divide-line-soft">
             <Switch label="Bildirimler" hint="Yeni sipariş gelince haber ver." defaultChecked />
             <Switch label="Sessiz Saatler" />
@@ -222,7 +222,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Bölmeli Seçici" note="Gri kuyu üstünde beyaz karo kayar.">
+        <Showcase name="Bölmeli Seçici (Segmented)" note="Gri kuyu üstünde beyaz karo kayar.">
           <div className="grid justify-items-center gap-4">
             <SegmentedControl
               aria-label="Zaman Aralığı"
@@ -269,7 +269,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Rozet" note="Durum tonları wash + mürekkep, kategori tonları grafik pasteli.">
+        <Showcase name="Rozet (Badge)" note="Durum tonları wash + mürekkep, kategori tonları grafik pasteli.">
           <div className="flex flex-wrap justify-center gap-2">
             <Badge tone="success" dot>
               Tamamlandı
@@ -306,7 +306,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Gezinti Yolu" note="İkonlu öğeler, soluk chevron ayraç; telefonda tek geri bağlantısı.">
+        <Showcase name="Gezinti Yolu (Breadcrumb)" note="İkonlu öğeler, soluk chevron ayraç; telefonda tek geri bağlantısı.">
           <Breadcrumb
             items={[
               { label: "Ana Sayfa", href: "/", icon: <House /> },
@@ -396,7 +396,7 @@ export default function Vitrin() {
           </Sheet>
         </Showcase>
 
-        <Showcase name="Komut Paleti" note="Üstte arama, altta Gezin ↑ ↓ · Seç ↵ künyesi; ⌘K ile açılır.">
+        <Showcase name="Komut Paleti (⌘K)" note="Üstte arama, altta Gezin ↑ ↓ · Seç ↵ künyesi; ⌘K ile açılır.">
           <div className="grid justify-items-center gap-3">
             <button
               type="button"
@@ -440,7 +440,7 @@ export default function Vitrin() {
           <Pagination page={3} pageCount={12} hrefFor={(n) => `?sayfa=${n}`} scroll={false} />
         </Showcase>
 
-        <Showcase name="Adım Göstergesi" note="Tamamlanan dolu, bulunulan halkalı beyaz karo." wide>
+        <Showcase name="Adım Göstergesi (Stepper)" note="Tamamlanan dolu, bulunulan halkalı beyaz karo." wide>
           <Stepper
             current={1}
             steps={[
@@ -471,7 +471,7 @@ export default function Vitrin() {
           />
         </Showcase>
 
-        <Showcase name="Açılır Bölümler" note="Kuyu görünüşünde her soru beyaz karo; chevron yuvarlakta döner.">
+        <Showcase name="Açılır Bölümler (Accordion)" note="Kuyu görünüşünde her soru beyaz karo; chevron yuvarlakta döner.">
           <Accordion variant="well" className="bg-transparent p-0">
             <AccordionItem title="Kargo Ne Kadar Sürer?" defaultOpen exclusive="sss">
               Standart gönderim 2-4 iş günü sürer; hızlı kargo ertesi gün kapında.
@@ -482,7 +482,7 @@ export default function Vitrin() {
           </Accordion>
         </Showcase>
 
-        <Showcase name="Dosya Bırakma Alanı" note="Kesikli kuyu, ikon beyaz karoda; reddedilen dosya nedeniyle.">
+        <Showcase name="Dosya Yükleme Alanı" note="Kesikli kuyu, ikon beyaz karoda; reddedilen dosya nedeniyle.">
           <FileDropzone label="Fatura Yükle" />
         </Showcase>
 

@@ -21,7 +21,7 @@ const items = LOGOS.map(({ name, Glyph }) => (
 ));
 
 const meta = {
-  title: "Bileşenler/Gezinme/Kayan Şerit",
+  title: "Bileşenler/Gezinme/Kayan Şerit (Marquee)",
   id: "marquee",
   component: Marquee,
   tags: ["autodocs"],

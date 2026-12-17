@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "docking-nav",
   "type": "registry:ui",
-  "title": "Yuvaya Oturan Menü",
+  "title": "Yapışan Menü",
   "description": "Görsel kahramanlı sayfada menü: boşluklu hap, kaydırınca üst kenara oturur",
   "dependencies": [
     "lucide-react@^1.51.0",

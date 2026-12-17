@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slot-text",
   "type": "registry:ui",
-  "title": "Kayan Metin",
+  "title": "Dönen Kelimeler",
   "description": "Değişen etiketin harfleri yerine yuvarlanır (\"Kaydet\" → \"Kaydedildi\"); değişmeyen harf yerinde",
   "dependencies": [
     "motion@^13.5.1"

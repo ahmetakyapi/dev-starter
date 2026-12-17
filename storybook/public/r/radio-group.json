@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radio-group",
   "type": "registry:ui",
-  "title": "Seçenek Grubu",
+  "title": "Tekli Seçim (Radio)",
   "description": "2-6 görünür seçenek",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

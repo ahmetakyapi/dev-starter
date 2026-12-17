@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "file-diff",
   "type": "registry:ui",
-  "title": "Dosya Farkı",
+  "title": "Dosya Farkı (Diff)",
   "description": "Kod ajanının ya da sürümün bir dosyada ne değiştirdiği: başlıkta yol + `+12 −3`, katlanabilir; satır numaralı birleşik görünüm, eklenen/silinen satır zemini VE `+`/`−` işareti; uzun değişmeyen aralık \"… 24 satır\" diye katlanır ve açılır; `streaming` ile satırlar akarken eklenir, `collapseOnDone` ile bitince kapanır; `parsePatch` birleşik yamayı okur. Sözdizimi renklendirme yok. Tek değer için `value-diff`",
   "dependencies": [
     "lucide-react@^1.51.0"

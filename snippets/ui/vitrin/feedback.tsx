@@ -119,7 +119,7 @@ export default function Page() {
       </header>
 
       <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
-        <Showcase name="Bağlam Menüsü" summary="Sağ tık ya da uzun basma; alt menü, kısayol, yıkıcı öğe ayrı grupta.">
+        <Showcase name="Sağ Tık Menüsü" summary="Sağ tık ya da uzun basma; alt menü, kısayol, yıkıcı öğe ayrı grupta.">
           <ContextMenu>
             <ContextMenuTrigger className="w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised outline-none select-none focus-visible:outline-2 focus-visible:outline-line-focus">
               <div className="grid aspect-[16/9] place-items-center rounded-lg bg-chart-2/15">
@@ -194,7 +194,7 @@ export default function Page() {
           </div>
         </Showcase>
 
-        <Showcase name="Uyarı Satırı" summary="Dört ton wash zeminde; ikon, başlık, açıklama ve eylem. Tek kenar şeridi yok." wide stage="stretch">
+        <Showcase name="Uyarı Bandı (Banner)" summary="Dört ton wash zeminde; ikon, başlık, açıklama ve eylem. Tek kenar şeridi yok." wide stage="stretch">
           <div className="grid gap-3">
             {banner ? (
               <BannerAlert
@@ -224,7 +224,7 @@ export default function Page() {
           </div>
         </Showcase>
 
-        <Showcase name="İlerleme" summary="Belirli ve belirsiz; bitince yeşil ✓ ve “Tamamlandı”." stage="stretch">
+        <Showcase name="İlerleme Çubuğu" summary="Belirli ve belirsiz; bitince yeşil ✓ ve “Tamamlandı”." stage="stretch">
           <div className="grid gap-6">
             <Progress label="Q3 raporu.pdf Yükleniyor" value={upload} hint="Yaklaşık 20 saniye kaldı" />
             <Progress label="Müşteri Listesi Hazırlanıyor" value={null} hint="Satır sayısı bilinmiyor" />
@@ -240,7 +240,7 @@ export default function Page() {
           </div>
         </Showcase>
 
-        <Showcase name="Ölçer" summary="Doluluk; %75 ve %90 eşiklerinde ton ve durum metni değişir." stage="stretch">
+        <Showcase name="Ölçer (Meter)" summary="Doluluk; %75 ve %90 eşiklerinde ton ve durum metni değişir." stage="stretch">
           <div className="grid gap-6">
             <Meter label="Depolama" value={38.4} max={50} valueText="38,4 GB / 50 GB" />
             <Meter label="Ekip Koltukları" value={9} max={10} valueText="9 / 10" statusText={{ warn: "Az Koltuk Kaldı", danger: "Bir Koltuk Kaldı" }} />
@@ -259,7 +259,7 @@ export default function Page() {
           </div>
         </Showcase>
 
-        <Showcase name="Kart Kaydırıcı" summary="Scroll-snap ile JS’siz kayar; oklar, uzayan hap nokta, klavye." wide stage="stretch">
+        <Showcase name="Kart Kaydırıcı (Carousel)" summary="Scroll-snap ile JS’siz kayar; oklar, uzayan hap nokta, klavye." wide stage="stretch">
           <Carousel
             label="Yeni Neler Var"
             slides={SLIDES.map((slide) => (
@@ -273,7 +273,7 @@ export default function Page() {
           />
         </Showcase>
 
-        <Showcase name="Filtre Etiketi" summary="Filtre çipi aria-pressed taşır; kaldırılabilir çipte yalnızca × bir buton.">
+        <Showcase name="Filtre Çipi (Chip)" summary="Filtre çipi aria-pressed taşır; kaldırılabilir çipte yalnızca × bir buton.">
           <div className="grid w-full gap-5">
             <ChipGroup aria-label="Durum Filtresi">
               {Object.entries(filters).map(([name, on], index) => (
@@ -319,7 +319,7 @@ export default function Page() {
           </div>
         </Showcase>
 
-        <Showcase name="Ayırıcı" summary="Yatay, dikey ve ortasında etiketli; etiket ekran okuyucuda kaybolmaz.">
+        <Showcase name="Ayırıcı (Divider)" summary="Yatay, dikey ve ortasında etiketli; etiket ekran okuyucuda kaybolmaz.">
           <div className="grid w-full max-w-xs gap-4">
             <button className={SECONDARY + " justify-center"}>Google ile Giriş Yap</button>
             <Divider label="Ya da" />

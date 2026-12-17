@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "segmented-control",
   "type": "registry:ui",
-  "title": "Bölmeli Seçici",
+  "title": "Bölmeli Seçici (Segmented)",
   "description": "2-5 seçenekten biri, anında etki",
   "dependencies": [
     "motion@^13.5.1"

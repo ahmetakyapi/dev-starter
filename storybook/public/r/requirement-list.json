@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "requirement-list",
   "type": "registry:ui",
-  "title": "Gerekenler Listesi",
+  "title": "Gereksinim Listesi",
   "description": "Şablonun gerektirdiği uygulamalar: Bağlı hapı ya da Bağla butonu, eksik sayısı özette",
   "dependencies": [
     "lucide-react@^1.51.0"

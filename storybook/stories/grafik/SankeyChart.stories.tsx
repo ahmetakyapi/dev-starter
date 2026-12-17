@@ -10,7 +10,7 @@ import { SANKEY_AKIS, SANKEY_HEDEF, SANKEY_KAYNAK, sayi, toplam } from "./_veri"
 type Args = ComponentProps<typeof SankeyChart> & { kaynakSayisi: number; hedefSayisi: number };
 
 const meta = {
-  title: "Grafikler/Akış Grafiği",
+  title: "Grafikler/Akış Grafiği (Sankey)",
   id: "sankey-chart",
   component: SankeyChart,
   tags: ["autodocs"],

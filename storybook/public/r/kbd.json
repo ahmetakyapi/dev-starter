@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kbd",
   "type": "registry:ui",
-  "title": "Klavye Tuşu",
+  "title": "Klavye Tuşu (Kbd)",
   "description": "Klavye tuşu, kısayol",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

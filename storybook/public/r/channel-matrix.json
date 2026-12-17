@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "channel-matrix",
   "type": "registry:ui",
-  "title": "Kanal Tablosu",
+  "title": "Bildirim Tercihleri",
   "description": "Olay × kanal tercih tablosu (bildirim, abonelik, izin); sütun başlığı bütün sütunu açar/kapar, kilitli satır",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/checkbox.json",

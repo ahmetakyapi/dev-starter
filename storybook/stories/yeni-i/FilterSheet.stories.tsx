@@ -55,7 +55,7 @@ function Demo({ initiallyOpen = true }: { initiallyOpen?: boolean }) {
 }
 
 const meta = {
-  title: "Bileşenler/Menü ve Pencereler/Filtre Çekmecesi",
+  title: "Bileşenler/Menü ve Pencereler/Filtre Paneli",
   id: "filter-sheet",
   component: FilterSheet,
   tags: ["autodocs", "yeni"],

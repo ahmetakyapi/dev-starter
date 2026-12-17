@@ -12,7 +12,7 @@ const PARCALAR: ContextPart[] = [
 const olcekle = (carpan: number): ContextPart[] => PARCALAR.map((p, i) => (i === 0 ? p : { ...p, tokens: Math.round(p.tokens * carpan) }));
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Bağlam Ölçeri",
+  title: "Bileşenler/Yapay Zeka/Bağlam Doluluğu",
   id: "context-meter",
   component: ContextMeter,
   tags: ["autodocs", "yeni"],

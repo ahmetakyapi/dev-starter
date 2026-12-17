@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "signal-hub",
   "type": "registry:ui",
-  "title": "Sinyal Göbeği",
+  "title": "Sinyal Merkezi",
   "description": "Ortada ürün işareti, dirsekli çizgilerle 2-3 çalışma kartı (ad, durum, parçalı ilerleme), çevrede \"yapıldı\" çipleri: yapay zekanın arka planda ne yaptığı",
   "dependencies": [
     "lucide-react@^1.51.0",

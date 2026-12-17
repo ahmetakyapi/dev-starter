@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * Grafik hikayelerinin sahnesi. `ChartCard` kendisi gri bir kuyu
  * (`bg-surface`); onu bir de `Frame` kuyusuna koymak iki aynı gri yaratır,
  * sınır kaybolur. Bu yüzden grafik sayfa zemininde, yalnızca genişliği
- * sınırlı durur: boardui vitrinindeki gibi beyaz sayfa, gri kart, beyaz karo.
+ * sınırlı durur: board vitrinindeki gibi beyaz sayfa, gri kart, beyaz karo.
  */
 export function Sahne({ children, width = "md", className }: { children: ReactNode; width?: "sm" | "md" | "lg" | "xl"; className?: string }) {
   const w = { sm: "max-w-sm", md: "max-w-lg", lg: "max-w-3xl", xl: "max-w-5xl" }[width];

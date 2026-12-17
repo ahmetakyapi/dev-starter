@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "multi-select",
   "type": "registry:ui",
-  "title": "Çoklu Seçim",
+  "title": "Çoklu Seçim (Multi Select)",
   "description": "Kapalı listeden aranabilir çoklu seçim (bölgeler, kanallar, ekip üyeleri): tetikleyicide kaldırılabilir çipler (fazlası \"+N\"), panelde arama, gruplu ve onay işaretli satırlar, \"Tümünü Temizle\". Serbest giriş `tag-input`, tek seçim `combobox`",
   "dependencies": [
     "lucide-react@^1.51.0"

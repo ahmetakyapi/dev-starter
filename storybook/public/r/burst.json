@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "burst",
   "type": "registry:ui",
-  "title": "Kutlama Parçacıkları",
+  "title": "Konfeti",
   "description": "Kutlama parçacıkları, yalnız gerçek başarı anında ve sayfa başına tek yerde (ödeme tamam, hedefe ulaşıldı): `burst(options?)` bir noktadan ya da öğeden konfeti atar, `<ClickBurst>` tıklanan noktadan yıldız/nokta serper; tek `canvas` yalnız parçalar düşerken DOM'da",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

@@ -5,7 +5,7 @@ import { StatefulButton } from "@/components/ui/stateful-button";
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const meta = {
-  title: "Bileşenler/Butonlar/Durumlu Buton",
+  title: "Bileşenler/Butonlar/Durumlu Buton (Loading)",
   id: "stateful-button",
   component: StatefulButton,
   tags: ["autodocs", "yeni"],

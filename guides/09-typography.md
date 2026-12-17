@@ -82,7 +82,7 @@ dosyasında; iki alt küme birlikte hepsini taşır. Gövde ya da başlıkta kul
 
 - **Inter varsayılan değil, ama `board` presetinde var** (Değişti, 2026-11-01).
   Tek başına ürüne kimlik vermiyor; kimliği nötr sistem + parlak palet +
-  grafik dili taşıdığında (boardui.com'dan öğrenilen dil) Inter doğru seçim:
+  grafik dili taşıdığında (Board turunda öğrenilen dil) Inter doğru seçim:
   göze batmaz, rakamları düzgün, `opsz` ekseniyle büyük puntoda sıkılaşır.
   Türkçe ve ₺ glifleri woff dosyasının cmap'inden okunarak doğrulandı
   (Kasım 2026). Kimliği yalnızca font taşıyacaksa hala `dense` ya da `product`.

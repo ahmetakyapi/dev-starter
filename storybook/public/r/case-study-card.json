@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "case-study-card",
   "type": "registry:ui",
-  "title": "Vaka Kartı",
+  "title": "Vaka Çalışması Kartı",
   "description": "Yayımlanmış ürünün vaka kartı: ikon, ad, kalın sonuç satırı, açıklama, mağaza puanı / yaş / değerlendirme satırı (kıl ayraçlı), eylem; sağda `FannedShots` yelpaze ekranlar; `reverse`, `sample` (\"ÖRNEK\")",
   "dependencies": [
     "lucide-react@^1.51.0"

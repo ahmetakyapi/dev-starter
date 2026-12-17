@@ -133,7 +133,7 @@ function Voice() {
 export function CanliKaroT() {
   return (
     <>
-      <Cell file="sortable-list" name="Sıralanabilir Liste" note="Tutamaçtan sürükle ya da Boşluk ile tut, oklarla taşı; komşular yayla yer açar." span={2} align="stretch">
+      <Cell file="sortable-list" name="Sürükle-Bırak Liste" note="Tutamaçtan sürükle ya da Boşluk ile tut, oklarla taşı; komşular yayla yer açar." span={2} align="stretch">
         <SortableList
           label="Pano Bölümleri"
           defaultItems={[
@@ -145,7 +145,7 @@ export function CanliKaroT() {
           undoable
         />
       </Cell>
-      <Cell file="stateful-button" name="Durumlu Buton" note="Bekliyor, yükleniyor, başarı ya da hata; genişlik yumuşak değişir." span={2}>
+      <Cell file="stateful-button" name="Durumlu Buton (Loading)" note="Bekliyor, yükleniyor, başarı ya da hata; genişlik yumuşak değişir." span={2}>
         <StatefulButton onAction={() => wait(900)} loadingLabel="Kaydediliyor" successLabel="Kaydedildi">
           Değişiklikleri Kaydet
         </StatefulButton>
@@ -162,7 +162,7 @@ export function CanliKaroT() {
       <Cell file="wheel-picker" name="Tekerlek Seçici" note="Telefon tarzı sütun: yerel momentumla kayar, ortadaki satır seçili." span={2}>
         <Picker />
       </Cell>
-      <Cell file="multi-select" name="Çoklu Seçim" note="Aranır, gruplu; seçilenler kaldırılabilir çip, fazlası +N." span={2} align="stretch">
+      <Cell file="multi-select" name="Çoklu Seçim (Multi Select)" note="Aranır, gruplu; seçilenler kaldırılabilir çip, fazlası +N." span={2} align="stretch">
         <MultiSelect
           label="Teslimat Bölgeleri"
           defaultValue={["alsancak", "urla"]}
@@ -175,10 +175,10 @@ export function CanliKaroT() {
           ]}
         />
       </Cell>
-      <Cell file="swipe-row" name="Kaydırmalı Satır" note="Sola ya da sağa kaydırınca eylemler çıkar; klavyede Diğer Eylemler." span={2} align="stretch">
+      <Cell file="swipe-row" name="Kaydırmalı Satır (Swipe)" note="Sola ya da sağa kaydırınca eylemler çıkar; klavyede Diğer Eylemler." span={2} align="stretch">
         <Inbox />
       </Cell>
-      <Cell file="magnetic" name="Mıknatıs" note="Sayfanın tek asıl eylemi imlece birkaç piksel çekilir; dokunmatikte düz." span={2}>
+      <Cell file="magnetic" name="Mıknatıs Efekti" note="Sayfanın tek asıl eylemi imlece birkaç piksel çekilir; dokunmatikte düz." span={2}>
         <Magnetic strength={6}>
           <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-cta px-5 text-base font-semibold text-on-brand shadow-cta">
             Ücretsiz Dene
@@ -186,14 +186,14 @@ export function CanliKaroT() {
           </button>
         </Magnetic>
       </Cell>
-      <Cell file="tilt-card" name="Eğilen Kart" note="Vitrin kartı imleci izleyerek birkaç derece eğilir; parlama imlecin altında." span={2}>
+      <Cell file="tilt-card" name="Eğilen Kart (Tilt)" note="Vitrin kartı imleci izleyerek birkaç derece eğilir; parlama imlecin altında." span={2}>
         <TiltCard maxTilt={5} className="w-full max-w-64 rounded-xl bg-overlay p-6 shadow-raised">
           <p className="text-small font-semibold text-primary-ink">Ekip Planı</p>
           <p className="mt-2 text-2xl font-bold tracking-tight text-strong">₺490 / Ay</p>
           <p className="mt-2 text-small text-body">On kişiye kadar ortak pano.</p>
         </TiltCard>
       </Cell>
-      <Cell file="burst" name="Kutlama Parçacıkları" note="Yalnız gerçek başarı anında: hedefe ulaşınca konfeti, beğenide küçük serpinti." span={2}>
+      <Cell file="burst" name="Konfeti" note="Yalnız gerçek başarı anında: hedefe ulaşınca konfeti, beğenide küçük serpinti." span={2}>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
@@ -210,16 +210,16 @@ export function CanliKaroT() {
       <Cell file="feedback-widget" name="Geri Bildirim Kutusu" note="Köşedeki hap aynı yerden büyüyerek forma döner; teşekkür ya da yeniden dene." span={2}>
         <FeedbackWidget inline title="Pusula'yı Değerlendir" onSubmit={() => wait(700)} />
       </Cell>
-      <Cell file="uptime-bar" name="Durum Geçmişi Şeridi" note="Gün başına bir çubuk; kesinti ve bakım renk ve desenle ayrılır." span={4} align="stretch">
+      <Cell file="uptime-bar" name="Çalışma Süresi (Uptime)" note="Gün başına bir çubuk; kesinti ve bakım renk ve desenle ayrılır." span={4} align="stretch">
         <div className="grid w-full content-center gap-6">
           <UptimeBar name="Sipariş API" days={uptimeDays(3)} />
           <UptimeBar name="Ödeme Servisi" days={uptimeDays(11)} legend />
         </div>
       </Cell>
-      <Cell file="candlestick-chart" name="Mum Grafiği" note="Açılış, kapanış ve uç değer; hacim çubukları, son fiyat çizgisi, artı imleç." span={3} align="stretch">
+      <Cell file="candlestick-chart" name="Mum Grafiği (Candlestick)" note="Açılış, kapanış ve uç değer; hacim çubukları, son fiyat çizgisi, artı imleç." span={3} align="stretch">
         <CandlestickChart title="Çiğ Kahve Endeksi" unit="puan" volumeUnit="lot" data={CANDLES} className="w-full" />
       </Cell>
-      <Cell file="treemap-chart" name="Karo Haritası" note="Bütünün parçaları alan olarak; küçük dilimler Diğer'de toplanır." span={3} align="stretch">
+      <Cell file="treemap-chart" name="Karo Haritası (Treemap)" note="Bütünün parçaları alan olarak; küçük dilimler Diğer'de toplanır." span={3} align="stretch">
         <TreemapChart
           title="Satış Dağılımı"
           unit="₺"
@@ -235,7 +235,7 @@ export function CanliKaroT() {
           ]}
         />
       </Cell>
-      <Cell file="citations" name="Kaynak İşaretleri" note="Yanıt içinde üst simge; üzerine gelince önizleme, altta katlanır liste." span={3} align="stretch">
+      <Cell file="citations" name="Kaynakça (Citations)" note="Yanıt içinde üst simge; üzerine gelince önizleme, altta katlanır liste." span={3} align="stretch">
         <Citations
           sources={[
             { title: "Teslimat Süreleri", url: "https://yardim.example.com/teslimat", quote: "Hafta içi 14.00'e kadar verilen siparişler aynı gün yola çıkar." },
@@ -249,7 +249,7 @@ export function CanliKaroT() {
           <CitationList />
         </Citations>
       </Cell>
-      <Cell file="context-meter" name="Bağlam Ölçeri" note="Sohbetin bağlam doluluğu; açınca döküm, sınıra yaklaşınca uyarı ve Özetle." span={3}>
+      <Cell file="context-meter" name="Bağlam Doluluğu" note="Sohbetin bağlam doluluğu; açınca döküm, sınıra yaklaşınca uyarı ve Özetle." span={3}>
         <ContextMeter
           max={200_000}
           onCompact={() => undefined}
@@ -261,7 +261,7 @@ export function CanliKaroT() {
           ]}
         />
       </Cell>
-      <Cell file="file-diff" name="Dosya Farkı" note="Ajanın değişikliği: +/− işaretli satırlar, sayaçlar, katlanan bağlam." span={3} align="stretch">
+      <Cell file="file-diff" name="Dosya Farkı (Diff)" note="Ajanın değişikliği: +/− işaretli satırlar, sayaçlar, katlanan bağlam." span={3} align="stretch">
         <FileDiff path="lib/kargo.ts" lines={parsePatch(PATCH)} className="w-full" />
       </Cell>
       <Cell file="voice-note" name="Sesli Not" note="Mikrofon kayıt çubuğuna açılır; kaydı uygulama yönetir. Altında oynatıcı." span={3} align="stretch">

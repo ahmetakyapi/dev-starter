@@ -19,7 +19,7 @@ function Controlled(props: ComponentProps<typeof Textarea>) {
 }
 
 const meta = {
-  title: "Bileşenler/Form/Metin Alanı",
+  title: "Bileşenler/Form/Metin Alanı (Textarea)",
   id: "textarea",
   component: Textarea,
   tags: ["autodocs"],

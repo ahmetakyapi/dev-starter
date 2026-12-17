@@ -47,7 +47,7 @@ impeccable 3.0.0'da (2026-10-03) ekosistemden kaldırıldı. Yerine:
 | `design-reviewer` subagent'ı | Kurulmuş arayüzü ekrandan ölçüp puanlamak |
 | `/reference` + `~/dev-starter/knowledge/design-references.md` | Yeni bölüm (menü, CTA, alt bilgi, 404, bento) şablondan değil gerçek bir siteden: ücretsiz galeri → ekran görüntüsü → yapı |
 | `~/dev-starter/knowledge/design-directions.md` → `sakin-akis` | Portfolyo, ekip sayfası, lab vitrini, kütüphane kapağı: tek sütun, tonla hiyerarşi, işlevsel hareket (ölçüler `decisions.md` → "Sakin Akış Turu") |
-| `~/dev-starter/knowledge/references.md` | Daha önce hangi siteden ne aldık (gölge merdiveni Wensity, board dili BoardUI…); yeni bir siteden ders alınınca satırı buraya eklenir |
+| `~/dev-starter/knowledge/references.md` | Daha önce hangi siteden ne aldık (gölge merdiveni Wensity, board dili Board turu…); yeni bir siteden ders alınınca satırı buraya eklenir |
 
 **Çakışma kuralı**: brief kazanır. Projenin tema dosyası ve seçili paleti
 (`signature` / `verdant` / `ember` / `iris`) **pinlenmiştir**; bir skill'in

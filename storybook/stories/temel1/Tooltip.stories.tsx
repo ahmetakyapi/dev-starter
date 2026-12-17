@@ -7,7 +7,7 @@ import { settle } from "./_settle";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Menü ve Pencereler/Araç İpucu",
+  title: "Bileşenler/Menü ve Pencereler/İpucu (Tooltip)",
   id: "tooltip",
   component: Tooltip,
   tags: ["autodocs"],

@@ -16,7 +16,7 @@ const ARC = [
 ] as const;
 
 const meta = {
-  title: "Bileşenler/Kart ve Vitrin/Parlak Karo",
+  title: "Bileşenler/Kart ve Vitrin/Parlak Kart",
   id: "gloss-tile",
   component: GlossTile,
   tags: ["autodocs", "yeni"],

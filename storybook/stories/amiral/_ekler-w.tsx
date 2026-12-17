@@ -98,7 +98,7 @@ export function AjanW() {
           ]}
         />
       </Cell>
-      <Cell file="attachment-tray" name="Ek Şeridi" note="Yazma kutusunun üstünde: yüklenirken halka çizilir, bitince kaldır belirir." span={4}>
+      <Cell file="attachment-tray" name="Dosya Ekleri" note="Yazma kutusunun üstünde: yüklenirken halka çizilir, bitince kaldır belirir." span={4}>
         <ComposerWithFiles />
       </Cell>
       <Cell file="generation-frame" name="Üretim Çerçevesi" note="Nokta ızgarasında dalga ve geri sayım; görsel ortadan açılır." span={2}>

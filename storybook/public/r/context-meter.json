@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "context-meter",
   "type": "registry:ui",
-  "title": "Bağlam Ölçeri",
+  "title": "Bağlam Doluluğu",
   "description": "Uzun sohbet ve ajan oturumunda bağlam penceresinin doluluğu: halka + \"%62\" hapı, basınca aynı yüzey açılıp dökümü gösterir (sistem, mesajlar, araç sonuçları, dosyalar, kalan); %80'de `warning`, %95'te `danger` + ikon + durum cümlesi; isteğe \"Özetle\" (`onCompact`); `floating` ile yazma alanının köşesinde üste açılır. Sayıları uygulama verir. Kota için `meter`",
   "dependencies": [
     "lucide-react@^1.51.0"

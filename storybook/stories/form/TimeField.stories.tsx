@@ -5,7 +5,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
 
 const meta = {
-  title: "Bileşenler/Form/Saat Alanı",
+  title: "Bileşenler/Form/Saat Seçici",
   id: "time-field",
   component: TimeField,
   tags: ["autodocs"],

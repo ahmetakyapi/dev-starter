@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "story-card",
   "type": "registry:ui",
-  "title": "Hikaye Karosu",
+  "title": "Hikaye Kartı",
   "description": "Müşteri hikayesi bölümü: logo + alıntı + kişi ya da büyük sonuç rakamı; `photo`/`plain`/`stat`; `StoryGrid` 3/2 + 2/3; uydurma söz ve rakam yok, `sample` ile \"ÖRNEK\" künyesi",
   "dependencies": [
     "lucide-react@^1.51.0"

@@ -24,7 +24,7 @@ const KAYNAKLAR: CitationSource[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Kaynak İşaretleri",
+  title: "Bileşenler/Yapay Zeka/Kaynakça (Citations)",
   id: "citations",
   component: Citations,
   tags: ["autodocs", "yeni"],

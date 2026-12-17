@@ -32,7 +32,7 @@ const YAMA = `--- a/lib/kargo.ts
 `;
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Dosya Farkı",
+  title: "Bileşenler/Yapay Zeka/Dosya Farkı (Diff)",
   id: "file-diff",
   component: FileDiff,
   tags: ["autodocs", "yeni"],

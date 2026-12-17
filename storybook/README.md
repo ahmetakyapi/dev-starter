@@ -105,6 +105,19 @@ koyu tema kopyası hikayeler `!autodocs` ile belgede yok, testte var. Veri `snip
 `public/r/*.json` shadcn kaydı, derlemede `/r/<ad>.json` olarak yayınlanır
 (`staticDirs`). İkisi de `npm run registry:ui` ile üretilir (depo kökü).
 
+## Web / Mobil ve Kenar Çubuğu İkonları
+
+Örnekler sekmesinin üstündeki **Görünüm: Web | Mobil** anahtarı her örneği
+390 px'lik kendi çerçevesinde açar (ayrı iframe: `sm:`/`lg:` gerçekten telefon
+genişliğini görür); seçim tarayıcıda kalır. Tek hikaye görünümünde araç
+çubuğundaki genişlik seçici: Mobil (390), Tablet (834), Masaüstü (1440).
+
+Kenar çubuğundaki her satırın ikonu `scripts/sidebar-icons.mjs`ten gelir
+(lucide → CSS maskesi, `.storybook/manager-head.html`). Yeni bileşen eklenince
+oraya `kimlik: "İkonAdı"` satırı, sonra `node scripts/sidebar-icons.mjs`.
+Görünen ad gündelik Türkçe; terim İngilizcesiyle biliniyorsa parantezde
+("İpucu (Tooltip)").
+
 ## Hikaye Yazarken
 
 `stories/_lib/Frame.tsx` → `Frame`, `Gallery`, `Cell`, `Screen` çerçeveleri:

@@ -4,7 +4,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Durum ve Geri Bildirim/Dönen Gösterge",
+  title: "Bileşenler/Durum ve Geri Bildirim/Yükleniyor Simgesi (Spinner)",
   id: "spinner",
   component: Spinner,
   tags: ["autodocs"],

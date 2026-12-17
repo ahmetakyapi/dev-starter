@@ -24,13 +24,13 @@ import { Cell } from "./_ui";
 export function VeriP() {
   return (
     <>
-      <Cell file="money" name="Para Değeri" note="Tam kısım güçlü, ondalık sönük; büyük tutarlar sütunda hızlı taranır." span={2} align="stretch">
+      <Cell file="money" name="Para Tutarı" note="Tam kısım güçlü, ondalık sönük; büyük tutarlar sütunda hızlı taranır." span={2} align="stretch">
         <div className="grid content-center gap-3">
           <Money value={ROAST_TOTAL * 412.5} currency="TRY" className="text-display" />
           <Money value={-1840.9} currency="TRY" tone="danger" className="text-heading" />
         </div>
       </Cell>
-      <Cell file="key-value-list" name="Anahtar Değer Listesi" note="Bir kaydın alanları; satır sonunda kopyala, değer tonu." span={2} align="stretch">
+      <Cell file="key-value-list" name="Bilgi Listesi (Key-Value)" note="Bir kaydın alanları; satır sonunda kopyala, değer tonu." span={2} align="stretch">
         <KeyValueList
           title="Sipariş"
           items={[
@@ -40,7 +40,7 @@ export function VeriP() {
           ]}
         />
       </Cell>
-      <Cell file="contact-list" name="İletişim Listesi" note="Tür etiketi ve kopyala; bağlantı türden üretilir, güvensiz şema düz metin." span={2} align="stretch">
+      <Cell file="contact-list" name="Kişi Listesi" note="Tür etiketi ve kopyala; bağlantı türden üretilir, güvensiz şema düz metin." span={2} align="stretch">
         <ContactList
           items={[
             { kind: "phone", label: "Atölye", value: "0 232 555 01 10" },

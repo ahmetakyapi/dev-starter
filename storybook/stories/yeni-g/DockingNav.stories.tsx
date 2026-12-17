@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { DockingNav } from "@/components/ui/docking-nav";
 
 const meta = {
-  title: "Bileşenler/Gezinme/Yuvaya Oturan Menü",
+  title: "Bileşenler/Gezinme/Yapışan Menü",
   id: "docking-nav",
   component: DockingNav,
   tags: ["autodocs", "yeni"],

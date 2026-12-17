@@ -114,7 +114,7 @@ export function TanitimGroup() {
           Kahveni <em className="font-[family-name:var(--font-serif-face),serif] font-normal">taze</em> kavrulmuş iç.
         </BlurIn>
       </Cell>
-      <Cell file="liquid-glass" name="Sıvı Cam" note="Görsel zeminin üstünde tek birincil eylem; düz zeminde değil." span={3} className="p-0">
+      <Cell file="liquid-glass" name="Sıvı Cam (Liquid Glass)" note="Görsel zeminin üstünde tek birincil eylem; düz zeminde değil." span={3} className="p-0">
         <Wallpaper scene="mesh" className="grid min-h-60 w-full place-items-center rounded-2xl">
           <div className="flex flex-wrap items-center justify-center gap-3 p-6">
             <LiquidGlassButton tone="media" className="h-12 px-7">
@@ -147,7 +147,7 @@ export function TanitimGroup() {
       <Cell file="app-window" name="Uygulama Penceresi" note="Ürünü ekran görüntüsü değil, token'la çizilmiş canlı maketle anlatır." span={4} align="stretch">
         <DesktopDemo />
       </Cell>
-      <Cell file="dock" name="Uygulama Rafı" note="İkon yükselir, komşuları da biraz; basınca pencere odağa gelir." span={2}>
+      <Cell file="dock" name="Uygulama Rafı (Dock)" note="İkon yükselir, komşuları da biraz; basınca pencere odağa gelir." span={2}>
         <div className="grid justify-items-center gap-3">
           <Dock
             items={[
@@ -159,7 +159,7 @@ export function TanitimGroup() {
           <p className="text-center text-small text-muted">Pencere maketindeki raf aynı bileşen, butonlu kipte.</p>
         </div>
       </Cell>
-      <Cell file="docking-nav" name="Yuvaya Oturan Menü" note="Baştan hap; kaydırınca üst kenara oturur, köşeleri düzleşir." span={3} align="stretch">
+      <Cell file="docking-nav" name="Yapışan Menü" note="Baştan hap; kaydırınca üst kenara oturur, köşeleri düzleşir." span={3} align="stretch">
         <NavFrame />
       </Cell>
       <Cell file="notice-deck" name="Duyuru Destesi" note="Üst üste kartlar; öndeki arkaya kayar, sayaç kaçıncıda olduğunu söyler." span={3}>

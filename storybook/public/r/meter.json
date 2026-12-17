@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "meter",
   "type": "registry:ui",
-  "title": "Ölçer",
+  "title": "Ölçer (Meter)",
   "description": "`Meter`: doluluk/kota, eşikte ton · `SegmentedMeter`: dağılım · `look=\"ticks\"`: kategori kırılımında ince tik ölçek, `series` ile kategori rengi",
   "dependencies": [
     "@base-ui/react@1.8.0"

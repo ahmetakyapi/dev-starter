@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "key-value-list",
   "type": "registry:ui",
-  "title": "Anahtar Değer Listesi",
+  "title": "Bilgi Listesi (Key-Value)",
   "description": "Bir kaydın nötr alan listesi (kaynak, oluşturan, bakiye): etiket solda değer sağda, satır sonu eylem yuvası (kopyala, düzenle), değer tonu, `stacked` düzen dar yan panel için, `property` düzen kayıt sayfasının ikonlu özellik listesi",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

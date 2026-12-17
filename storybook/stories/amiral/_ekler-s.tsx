@@ -32,7 +32,7 @@ const BLENDS = [
 export function TanitimS() {
   return (
     <>
-      <Cell file="query-demo" name="Sorgu Deneme Şeridi" note="Çip seç, istek satırı anında değişir; Çalıştır örnek sonucu getirir." span={6} size="lg" align="stretch">
+      <Cell file="query-demo" name="Sorgu Örnekleri" note="Çip seç, istek satırı anında değişir; Çalıştır örnek sonucu getirir." span={6} size="lg" align="stretch">
         <QueryDemo
           fields={{ label: "Şube", placeholder: "Ör. Bornova", defaultValue: "Bornova" }}
           presetsLabel="Ne Arıyorsun"
@@ -49,7 +49,7 @@ export function TanitimS() {
           ]}
         />
       </Cell>
-      <Cell file="prompt-bar" name="Niyet Çubuğu" note="Yaz, kapsamı aç kapa, gönder; kahramanın tek odağı." span={3}>
+      <Cell file="prompt-bar" name="İstem Çubuğu (Prompt)" note="Yaz, kapsamı aç kapa, gönder; kahramanın tek odağı." span={3}>
         <PromptBar
           placeholder="Ör. her cuma Urla'ya 12 kg gönder"
           submitLabel="Planla"
@@ -71,7 +71,7 @@ export function TanitimS() {
           </RuledRow>
         </FrameRails>
       </Cell>
-      <Cell file="edge-blur" name="Kenar Buğusu" note="Şeridin kenarları kademeli buğulanır; kaydırdıkça kenar açılır." span={4} size="lg" align="stretch">
+      <Cell file="edge-blur" name="Kenar Bulanıklığı" note="Şeridin kenarları kademeli buğulanır; kaydırdıkça kenar açılır." span={4} size="lg" align="stretch">
         <EdgeBlur scrollable label="Harmanlar" fadeColor="var(--color-surface)" itemClassName="w-56 shrink-0">
           {BLENDS.map((blend) => (
             <OfferCard
@@ -118,7 +118,7 @@ export function TanitimS() {
           ]}
         />
       </Cell>
-      <Cell file="gloss-tile" name="Parlak Karo" note="Yumuşak 3B ikon karosu; yay şeridinde yavaşça döner." span={2}>
+      <Cell file="gloss-tile" name="Parlak Kart" note="Yumuşak 3B ikon karosu; yay şeridinde yavaşça döner." span={2}>
         <div className="grid justify-items-center gap-4">
           <div className="relative h-28 w-full overflow-hidden">
             <GlossArc
@@ -138,7 +138,7 @@ export function TanitimS() {
           <GlossTile icon={Coffee} tone="primary" size="lg" label={`${BRAND.name} uygulaması`} />
         </div>
       </Cell>
-      <Cell file="device-frame" name="Telefon Çerçevesi" note="Mobil yüz canlı bileşenle; durum çubuğu, ada, ev çubuğu." span={2} size="lg">
+      <Cell file="device-frame" name="Telefon Çerçevesi (Mockup)" note="Mobil yüz canlı bileşenle; durum çubuğu, ada, ev çubuğu." span={2} size="lg">
         <DeviceFrame size={200} label={`${BRAND.name} uygulaması, sipariş ekranı`} className="mx-auto">
           <div inert className="grid gap-2 px-3 pt-2 text-left">
             <p className="text-small font-semibold text-strong">Günaydın Selin</p>
@@ -175,7 +175,7 @@ export function AjanS() {
           animate
         />
       </Cell>
-      <Cell file="doc-extract" name="Belge Çıkarma" note="Faturadan alanlar sırayla okunur; bitince Hazır." span={3}>
+      <Cell file="doc-extract" name="Belgeden Veri Çıkarma" note="Faturadan alanlar sırayla okunur; bitince Hazır." span={3}>
         <DocExtract
           title="Tedarikçi Faturası"
           fields={[

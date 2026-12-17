@@ -19,7 +19,7 @@ const ITEMS: AttachmentItem[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Ek Şeridi",
+  title: "Bileşenler/Yapay Zeka/Dosya Ekleri",
   id: "attachment-tray",
   component: AttachmentTray,
   tags: ["autodocs", "yeni"],

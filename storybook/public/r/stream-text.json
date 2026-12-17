@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stream-text",
   "type": "registry:ui",
-  "title": "Akan Metin",
+  "title": "Akan Yanıt (Streaming)",
   "description": "Parça parça gelen yanıt: yalnız yeni sözcük belirir, önceki metin kıpırdamaz",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

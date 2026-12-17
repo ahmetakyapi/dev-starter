@@ -29,7 +29,7 @@ function Interactive() {
 }
 
 const meta = {
-  title: "Bileşenler/Gezinme/Uygulama Rafı",
+  title: "Bileşenler/Gezinme/Uygulama Rafı (Dock)",
   id: "dock",
   component: Dock,
   tags: ["autodocs", "yeni"],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "input-otp",
   "type": "registry:ui",
-  "title": "Doğrulama Kodu",
+  "title": "Doğrulama Kodu (OTP)",
   "description": "Sabit uzunlukta tek kullanımlık kod",
   "dependencies": [
     "@base-ui/react@1.8.0"

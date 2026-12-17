@@ -44,7 +44,7 @@ function Page() {
 }
 
 const meta = {
-  title: "Bileşenler/Gezinme/Cetvel İçindekiler",
+  title: "Bileşenler/Gezinme/Cetvelli İçindekiler",
   id: "ruler-toc",
   component: RulerToc,
   tags: ["autodocs", "yeni"],

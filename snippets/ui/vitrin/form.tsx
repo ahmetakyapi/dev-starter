@@ -80,7 +80,7 @@ export default function Vitrin() {
       </header>
 
       <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
-        <Showcase name="Kaydırıcı" summary="Tek değer ya da iki tutamaklı aralık; sürüklerken değer balonu.">
+        <Showcase name="Kaydırıcı (Slider)" summary="Tek değer ya da iki tutamaklı aralık; sürüklerken değer balonu.">
           <div className="grid w-full max-w-sm gap-8">
             <Slider label="Bildirim Sesi" defaultValue={0.64} format={{ style: "percent" }} min={0} max={1} step={0.01} />
             <Slider
@@ -98,7 +98,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Sayı Alanı" summary="Eksi ve artı karolu sayı alanı; basılı tutunca hızlanır.">
+        <Showcase name="Sayı Kutusu" summary="Eksi ve artı karolu sayı alanı; basılı tutunca hızlanır.">
           <div className="grid w-full max-w-xs gap-6">
             <NumberField label="Misafir Sayısı" defaultValue={2} min={1} max={12} hint="2 yaş altı çocuklar sayıya dahil değildir." />
             <NumberField
@@ -111,14 +111,14 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Doğrulama Kodu" summary="Altı haneli kod; yapıştırınca dağılır, yazdıkça ilerler.">
+        <Showcase name="Doğrulama Kodu (OTP)" summary="Altı haneli kod; yapıştırınca dağılır, yazdıkça ilerler.">
           <div className="grid gap-8">
             <InputOTP label="Doğrulama Kodu" defaultValue="4829" hint="0532 *** ** 47 numarasına gönderdik." />
             <InputOTP label="Yedek Kod" defaultValue="719305" error="Kod süresi doldu, yenisini iste." />
           </div>
         </Showcase>
 
-        <Showcase name="Metin Alanı" summary="İçeriğe göre büyür; sınıra yaklaşınca sayaç renk ve sesle uyarır.">
+        <Showcase name="Metin Alanı (Textarea)" summary="İçeriğe göre büyür; sınıra yaklaşınca sayaç renk ve sesle uyarır.">
           <Textarea
             label="Teslimat Notu"
             maxLength={140}
@@ -182,7 +182,7 @@ export default function Vitrin() {
           </div>
         </Showcase>
 
-        <Showcase name="Saat Alanı" summary="SS:DD segmentleri; oklarla artır, rakamla yaz.">
+        <Showcase name="Saat Seçici" summary="SS:DD segmentleri; oklarla artır, rakamla yaz.">
           <div className="grid w-full max-w-xs gap-6">
             <TimeField label="Randevu Saati" defaultValue="14:30" minuteStep={5} />
             <TimeField label="Mesai Bitişi" hint="24 saat düzeninde." />

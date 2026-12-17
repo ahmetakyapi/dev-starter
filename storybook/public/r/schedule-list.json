@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "schedule-list",
   "type": "registry:ui",
-  "title": "Sıradakiler Listesi",
+  "title": "Ajanda Listesi",
   "description": "Sıradakiler: saat + gün, renkli çubuk, başlık ve tek satır açıklama, sağda uygulama ikonları",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json",

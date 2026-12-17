@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "pattern-bg",
   "type": "registry:ui",
-  "title": "Desen Zemin",
+  "title": "Desenli Arka Plan",
   "description": "Bölüm zemini: ızgara, nokta, çizgi, doku + solma + ışık; 35 hazır birleşim (`PATTERN_PRESETS`)",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

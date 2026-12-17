@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "app-shell",
   "type": "registry:ui",
-  "title": "Kenar Çubuğu ve Kabuk",
+  "title": "Uygulama İskeleti (App Shell)",
   "description": "Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density=\"compact\"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup",
   "dependencies": [
     "lucide-react@^1.51.0"

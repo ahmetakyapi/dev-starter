@@ -85,7 +85,7 @@ export function TanitimV() {
           }
         />
       </Cell>
-      <Cell file="case-study-card" name="Vaka Kartı" note="Ürünün sonucu, puanı ve ekranları tek kartta; sayılar örnekse künyeli." span={6} size="lg" align="stretch">
+      <Cell file="case-study-card" name="Vaka Çalışması Kartı" note="Ürünün sonucu, puanı ve ekranları tek kartta; sayılar örnekse künyeli." span={6} size="lg" align="stretch">
         <CaseStudyCard
           sample
           icon={<span className="grid size-12 place-items-center rounded-2xl bg-primary-wash text-primary-ink [&_svg]:size-6"><Coffee /></span>}

@@ -111,3 +111,14 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
   box-shadow: 0 0 0 1px var(--color-line, rgb(0 0 0 / 0.08));
   background: var(--color-page, #fff);
 }
+
+/* Web / Mobil önizlemesinde telefon genişliğinde çerçeve (install-block.tsx → PhoneFrame). */
+.ds-phone-frame {
+  display: block;
+  width: 390px;
+  max-width: 100%;
+  border: 0;
+  border-radius: 28px;
+  background: var(--color-page, #fff);
+  box-shadow: 0 0 0 1px var(--color-line, rgb(0 0 0 / 0.08)), 0 18px 40px -24px rgb(0 0 0 / 0.35);
+}

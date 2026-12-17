@@ -3,7 +3,7 @@ import { MarkAnnotate } from "@/components/ui/mark-annotate";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Başlık ve Metin/Elle İşaretleme",
+  title: "Bileşenler/Başlık ve Metin/Fosforlu İşaret",
   id: "mark-annotate",
   component: MarkAnnotate,
   tags: ["autodocs", "yeni"],

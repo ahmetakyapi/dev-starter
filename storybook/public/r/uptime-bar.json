@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "uptime-bar",
   "type": "registry:ui",
-  "title": "Durum Geçmişi Şeridi",
+  "title": "Çalışma Süresi (Uptime)",
   "description": "Durum sayfası şeridi: hizmetin son N günü gün başına ince yuvarlak çubuk (çalışıyor orta boy, kesinti tam boy, bakım çizgili, veri yok kısa), üstte ad + \"%99,98 Çalışma\" (aşağı yuvarlanır; `uptime` verilmezse günlerden), balonda tarih + süre + not. Günlük yoğunluk için `heatmap`",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

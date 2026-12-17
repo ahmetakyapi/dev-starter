@@ -317,7 +317,7 @@ function TemelGroup() {
           <CopyButton value="KIYI10" label="İndirim kodunu kopyala" />
         </div>
       </Cell>
-      <Cell file="kbd" name="Klavye Tuşu" note="Beyaz küçük karo; kombinasyon tek bir adla okunur." size="sm">
+      <Cell file="kbd" name="Klavye Tuşu (Kbd)" note="Beyaz küçük karo; kombinasyon tek bir adla okunur." size="sm">
         <dl className="mx-auto grid max-w-60 gap-2 text-base">
           {(
             [
@@ -350,7 +350,7 @@ function TemelGroup() {
           </div>
         )}
       </Cell>
-      <Cell file="badge" name="Rozet" note="Durum tonu: açık zemin + koyu yazı; kategori tonu grafik pasteli." size="sm">
+      <Cell file="badge" name="Rozet (Badge)" note="Durum tonu: açık zemin + koyu yazı; kategori tonu grafik pasteli." size="sm">
         <div className="flex flex-wrap justify-center gap-2">
           <Badge tone="success" dot>
             Teslim Edildi
@@ -378,7 +378,7 @@ function TemelGroup() {
           <AvatarGroup people={TEAM.map((t) => ({ name: t.name }))} max={4} label="Kıyı Kahve Ekibi" />
         </div>
       </Cell>
-      <Cell file="divider" name="Ayırıcı" note="Yatay, dikey ve etiketli; etiket ekran okuyucuda kaybolmaz." size="sm">
+      <Cell file="divider" name="Ayırıcı (Divider)" note="Yatay, dikey ve etiketli; etiket ekran okuyucuda kaybolmaz." size="sm">
         <div className="mx-auto grid max-w-64 gap-3">
           <Button variant="secondary" size="sm">
             Mağazadan Teslim Al
@@ -399,7 +399,7 @@ function TemelGroup() {
           <CodeBlock title="lib/siparis.ts" code={'import { siparis } from "@kiyi/siparis-sdk";\n\nawait siparis.olustur({ urun: "Etiyopya Yirgacheffe", adet: 2 });'} />
         </div>
       </Cell>
-      <Cell file="marquee" name="Kayan Şerit" note="Üzerine gelince ve butonla durur (WCAG 2.2.2); kopya ekran okuyucudan gizli." span={3}>
+      <Cell file="marquee" name="Kayan Şerit (Marquee)" note="Üzerine gelince ve butonla durur (WCAG 2.2.2); kopya ekran okuyucudan gizli." span={3}>
         <Marquee label="Kıyı Kahve'nin Tedarikçileri" duration={30}>
           {SUPPLIERS.map(({ name, Glyph }) => (
             <span key={name} className="inline-flex items-center gap-2 rounded-full bg-overlay px-3.5 py-2 text-base font-semibold text-strong shadow-raised">
@@ -415,7 +415,7 @@ function TemelGroup() {
       <Cell file="hold-button" name="Basılı Tut Onayı" note="Kazara tıklama arşivlemez; bırakınca geri sarılır, klavyede Boşluk basılı." span={3}>
         <HoldDemo />
       </Cell>
-      <Cell file="reactions" name="Tepkiler" note="İkonla, emojisiz; hap aç-kapa butonu, adı sayıyı ve senin tepkini söyler." span={2}>
+      <Cell file="reactions" name="Emoji Tepkileri" note="İkonla, emojisiz; hap aç-kapa butonu, adı sayıyı ve senin tepkini söyler." span={2}>
         <div className="mx-auto grid max-w-72 gap-2.5">
           <p className="rounded-xl bg-overlay px-4 py-3 text-base text-strong shadow-raised">Kasım harmanı kavruldu, yarın rafta.</p>
           <Reactions label="Ekip tepkileri" defaultValue={[{ kind: "tebrik", count: 4, mine: true }, { kind: "ates", count: 2 }]} />
@@ -427,7 +427,7 @@ function TemelGroup() {
       <Cell file="signature-pad" name="İmza Alanı" note="Çizerek ya da yazarak; değer SVG, tema değişince yeniden çizilir." span={2} align="stretch">
         <SignaturePad label="Teslim Alan" height={120} />
       </Cell>
-      <Cell file="split-button" name="Bölünmüş Buton" note="Ana eylem hemen çalışır, ok aynı işin diğer biçimlerini açar." span={2}>
+      <Cell file="split-button" name="Bölünmüş Buton (Split)" note="Ana eylem hemen çalışır, ok aynı işin diğer biçimlerini açar." span={2}>
         <div className="grid justify-items-center gap-3">
           <SplitButton onClick={() => undefined} items={[{ label: "Excel (.xlsx)", onSelect: () => undefined }, { label: "PDF Özeti", onSelect: () => undefined }]}>
             CSV Olarak İndir
@@ -437,10 +437,10 @@ function TemelGroup() {
           </SplitButton>
         </div>
       </Cell>
-      <Cell file="selection-bar" name="Seçim Çubuğu" note="Satır seçilince alttan yükselen beyaz ada; ← → gezinir, Escape bırakır." span={4} align="stretch">
+      <Cell file="selection-bar" name="Toplu İşlem Çubuğu" note="Satır seçilince alttan yükselen beyaz ada; ← → gezinir, Escape bırakır." span={4} align="stretch">
         <BasketDemo />
       </Cell>
-      <Cell file="toc-nav" name="Bölüm Gezintisi" note="Okunan bölüm vurgulu, altta okuma ilerlemesi; bu sayfanın bölümlerine gider." span={3}>
+      <Cell file="toc-nav" name="İçindekiler (TOC)" note="Okunan bölüm vurgulu, altta okuma ilerlemesi; bu sayfanın bölümlerine gider." span={3}>
         <TocNav
           label="Vitrin İçindekiler"
           sections={[
@@ -489,14 +489,14 @@ function SecimGroup() {
           <Switch label="Otomatik Fatura" disabled />
         </div>
       </Cell>
-      <Cell file="checkbox" name="Onay Kutusu" note="Tik çizilerek gelir; belirsiz durum çizgiyle." align="stretch">
+      <Cell file="checkbox" name="Onay Kutusu (Checkbox)" note="Tik çizilerek gelir; belirsiz durum çizgiyle." align="stretch">
         <div className="grid">
           <Checkbox label="Haftalık Kavurucu Raporu" hint="Pazartesi sabahı e-postayla." defaultChecked />
           <Checkbox label="Stok Uyarıları" />
           <Checkbox ref={partial} label="Bütün Kafeler" hint="8 kafeden 5'i seçili." />
         </div>
       </Cell>
-      <Cell file="radio-group" name="Seçenek Grubu" note="2-6 görünür seçenek; tarayıcı ok tuşlarıyla gezilir." align="stretch">
+      <Cell file="radio-group" name="Tekli Seçim (Radio)" note="2-6 görünür seçenek; tarayıcı ok tuşlarıyla gezilir." align="stretch">
         <RadioGroup
           name="ogutme"
           legend="Öğütme"
@@ -508,17 +508,17 @@ function SecimGroup() {
           ]}
         />
       </Cell>
-      <Cell file="select" name="Açılır Liste" note="5-15 seçenek, dar yer; seçili öğede sağda tik." span={3}>
+      <Cell file="select" name="Açılır Liste (Select)" note="5-15 seçenek, dar yer; seçili öğede sağda tik." span={3}>
         <div className="mx-auto max-w-sm">
           <Select label="Teslim Edilecek Kafe" defaultValue="alsancak" items={CAFES.map((c) => ({ value: c.value, label: c.label }))} />
         </div>
       </Cell>
-      <Cell file="combobox" name="Aramalı Seçim" note="Türkçe filtre: “etiyop” yazınca Etiyopya bulunur." span={3}>
+      <Cell file="combobox" name="Aramalı Liste (Combobox)" note="Türkçe filtre: “etiyop” yazınca Etiyopya bulunur." span={3}>
         <div className="mx-auto max-w-sm">
           <Combobox label="Menşe Ülke" items={ORIGINS} placeholder="Ülke yazın" />
         </div>
       </Cell>
-      <Cell file="segmented-control" name="Bölmeli Seçici" note="2-5 seçenekten biri; gri kuyu üstünde beyaz karo kayar." span={3}>
+      <Cell file="segmented-control" name="Bölmeli Seçici (Segmented)" note="2-5 seçenekten biri; gri kuyu üstünde beyaz karo kayar." span={3}>
         <div className="grid justify-items-center gap-4">
           <SegmentedControl
             aria-label="Kavrulma Derecesi"
@@ -535,7 +535,7 @@ function SecimGroup() {
           </p>
         </div>
       </Cell>
-      <Cell file="chip" name="Filtre Etiketi" note="Filtre çipi basılı durum taşır; kaldırılabilir çipte yalnız × buton." span={3}>
+      <Cell file="chip" name="Filtre Çipi (Chip)" note="Filtre çipi basılı durum taşır; kaldırılabilir çipte yalnız × buton." span={3}>
         <div className="grid gap-4">
           <ChipGroup aria-label="Sipariş Durumu">
             {Object.entries(filters).map(([name, on], i) => (
@@ -576,7 +576,7 @@ function SecimGroup() {
           </ul>
         </div>
       </Cell>
-      <Cell file="toggle-group" name="Aç-Kapa Grubu" note="Her buton basılı ya da değil; hiçbiri de geçerli. İkonun adı ipucunda." span={3}>
+      <Cell file="toggle-group" name="Aç-Kapa Grubu (Toggle)" note="Her buton basılı ya da değil; hiçbiri de geçerli. İkonun adı ipucunda." span={3}>
         <div className="mx-auto grid max-w-sm gap-4">
           <ToggleGroup<Format>
             aria-label="Metin Biçimi"
@@ -653,7 +653,7 @@ function FormGroup() {
           <DatePicker mode="range" label="Rapor Dönemi" placeholder="Başlangıç – Bitiş" defaultMonth={NOV(1)} />
         </div>
       </Cell>
-      <Cell file="slider" name="Kaydırıcı" note="Aralıkta yaklaşık değer; tek tutamak ya da iki uçlu aralık." span={3}>
+      <Cell file="slider" name="Kaydırıcı (Slider)" note="Aralıkta yaklaşık değer; tek tutamak ya da iki uçlu aralık." span={3}>
         <div className="mx-auto grid max-w-sm gap-8">
           <Slider label="Öğütme İnceliği" defaultValue={0.42} format={{ style: "percent" }} min={0} max={1} step={0.01} />
           <Slider
@@ -670,16 +670,16 @@ function FormGroup() {
           />
         </div>
       </Cell>
-      <Cell file="number-field" name="Sayı Alanı" note="Kesin küçük sayı; Shift ile on katı, sınırda buton kapanır." span={3}>
+      <Cell file="number-field" name="Sayı Kutusu" note="Kesin küçük sayı; Shift ile on katı, sınırda buton kapanır." span={3}>
         <div className="mx-auto grid max-w-xs gap-6">
           <NumberField label="Paket Adedi" defaultValue={12} min={1} max={60} hint="Toptanda en az 12 paket." />
           <NumberField label="Kilo Fiyatı" defaultValue={680} min={0} step={20} format={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }} />
         </div>
       </Cell>
-      <Cell file="input-otp" name="Doğrulama Kodu" note="Yapıştırınca hanelere dağılır, yazdıkça ilerler.">
+      <Cell file="input-otp" name="Doğrulama Kodu (OTP)" note="Yapıştırınca hanelere dağılır, yazdıkça ilerler.">
         <InputOTP label="Doğrulama Kodu" defaultValue="5810" hint="0532 *** ** 18 numarasına gönderdik." />
       </Cell>
-      <Cell file="textarea" name="Metin Alanı" note="İçeriğe göre büyür; sınıra yaklaşınca sayaç uyarır.">
+      <Cell file="textarea" name="Metin Alanı (Textarea)" note="İçeriğe göre büyür; sınıra yaklaşınca sayaç uyarır.">
         <Textarea label="Teslimat Notu" maxLength={120} minRows={3} value={note} onChange={(e) => setNote(e.target.value)} hint="Kurye yalnızca bunu görür." />
       </Cell>
       <Cell file="tag-input" name="Etiket Girişi" note="Enter ya da virgülle ekle, Backspace ile geri al.">
@@ -696,16 +696,16 @@ function FormGroup() {
           <ColorPicker label="Paket Etiketi Rengi" defaultValue="#7c4a2d" presets={LABEL_COLORS} />
         </div>
       </Cell>
-      <Cell file="time-field" name="Saat Alanı" note="SS:DD segmentleri; oklarla artır, rakamla yaz.">
+      <Cell file="time-field" name="Saat Seçici" note="SS:DD segmentleri; oklarla artır, rakamla yaz.">
         <div className="mx-auto grid max-w-xs gap-6">
           <TimeField label="Teslim Saati" defaultValue="08:30" minuteStep={15} />
           <TimeField label="Kavurucu Açılış Saati" defaultValue="06:45" hint="24 saat düzeninde." />
         </div>
       </Cell>
-      <Cell file="file-dropzone" name="Dosya Bırakma Alanı" note="Klavyeyle açılır; reddedilen dosya nedeniyle okunur.">
+      <Cell file="file-dropzone" name="Dosya Yükleme Alanı" note="Klavyeyle açılır; reddedilen dosya nedeniyle okunur.">
         <FileDropzone label="Yeşil Çekirdek Faturası" />
       </Cell>
-      <Cell file="input" name="Metin Girişi" note="Alanın içinde ikon, önek, sonek ve temizle; anlamı etiket taşır." span={3}>
+      <Cell file="input" name="Metin Kutusu (Input)" note="Alanın içinde ikon, önek, sonek ve temizle; anlamı etiket taşır." span={3}>
         <div className="mx-auto grid max-w-sm gap-5">
           <Input label="Ürün Adı" defaultValue="Etiyopya Guji" clearable hint="Kasım kahvesi, mağazada bu adla görünür." />
           <div className="grid gap-5 sm:grid-cols-2">
@@ -799,7 +799,7 @@ function KatmanGroup() {
           </DropdownMenu>
         </ContextTile>
       </Cell>
-      <Cell file="context-menu" name="Bağlam Menüsü" note="Sağ tık ya da uzun basma; kısayollar ve ayrı yıkıcı grup.">
+      <Cell file="context-menu" name="Sağ Tık Menüsü" note="Sağ tık ya da uzun basma; kısayollar ve ayrı yıkıcı grup.">
         <ContextMenu>
           <ContextMenuTrigger className="mx-auto block w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised outline-none select-none focus-visible:outline-2 focus-visible:outline-line-focus">
             <div className="grid aspect-[16/7] place-items-center rounded-xl bg-chart-1/25">
@@ -823,7 +823,7 @@ function KatmanGroup() {
           </ContextMenuContent>
         </ContextMenu>
       </Cell>
-      <Cell file="hover-card" name="Önizleme Kartı" note="Bağlantının ardındaki kişi, gitmeden; üzerine gel ya da odaklan.">
+      <Cell file="hover-card" name="Önizleme Kartı (Hover Card)" note="Bağlantının ardındaki kişi, gitmeden; üzerine gel ya da odaklan.">
         <p className="mx-auto max-w-64 text-base text-body">
           Alsancak Demleme siparişini{" "}
           <HoverCard href="#b-avatar" trigger={TEAM[2].name} side="bottom" align="start">
@@ -842,7 +842,7 @@ function KatmanGroup() {
           bu sabah onayladı.
         </p>
       </Cell>
-      <Cell file="dialog" name="İletişim Penceresi" note="Yerel dialog: odak tuzağı, Escape ve odak dönüşü tarayıcıdan.">
+      <Cell file="dialog" name="Modal Pencere (Dialog)" note="Yerel dialog: odak tuzağı, Escape ve odak dönüşü tarayıcıdan.">
         <ContextTile title="KK-3192" meta="Hazırlanıyor · Bugün Kargoda">
           <Button variant="danger" size="sm" onClick={() => setDialog(true)}>
             İptal Et
@@ -866,7 +866,7 @@ function KatmanGroup() {
           }
         />
       </Cell>
-      <Cell file="sheet" name="Yan Panel" note="Telefonda alttan çekmece, masaüstünde sağdan panel.">
+      <Cell file="sheet" name="Yan Panel (Sheet)" note="Telefonda alttan çekmece, masaüstünde sağdan panel.">
         <ContextTile title="Siparişler" meta="14 Açık · 3 Kanal">
           <Button variant="secondary" size="sm" onClick={() => setSheet(true)}>
             Filtreler
@@ -892,7 +892,7 @@ function KatmanGroup() {
           />
         </Sheet>
       </Cell>
-      <Cell file="popover" name="Açılır Kart" note="Sayfayı kilitlemez; dış tıklama ve Escape kapatır.">
+      <Cell file="popover" name="Açılır Kart (Popover)" note="Sayfayı kilitlemez; dış tıklama ve Escape kapatır.">
         <ContextTile title="Toptan Fiyat Listesi" meta="Kasım 2026 · 8 Kafe">
           <Popover>
             <PopoverTrigger render={<Button variant="secondary" size="sm" />}>Paylaş</PopoverTrigger>
@@ -905,7 +905,7 @@ function KatmanGroup() {
           </Popover>
         </ContextTile>
       </Cell>
-      <Cell file="tooltip" name="Araç İpucu" note="Görsel etiket üzerine gelince; açıklama InfoTip'le tıklanınca.">
+      <Cell file="tooltip" name="İpucu (Tooltip)" note="Görsel etiket üzerine gelince; açıklama InfoTip'le tıklanınca.">
         <div className="flex items-center justify-center gap-4">
           <Tooltip label="Kavurucu Ayarları">
             <IconButton icon={Flame} aria-label="Kavurucu Ayarları" variant="secondary" showTitle={false} />
@@ -916,7 +916,7 @@ function KatmanGroup() {
           </span>
         </div>
       </Cell>
-      <Cell file="command-palette" name="Komut Paleti" note="⌘K ile her yerden; Türkçe arama, ok tuşları, Enter.">
+      <Cell file="command-palette" name="Komut Paleti (⌘K)" note="⌘K ile her yerden; Türkçe arama, ok tuşları, Enter.">
         <button
           type="button"
           onClick={openCommandPalette}
@@ -1066,7 +1066,7 @@ function VeriGroup() {
           <Stat label="Aktif Abone" value={num.format(SUBSCRIBERS)} />
         </StatGrid>
       </Cell>
-      <Cell file="digit-roll" name="Rakam Yuvarlama" note="Yalnız değişen rakam döner; ara sayı yok, genişlik sıçramaz." span={2}>
+      <Cell file="digit-roll" name="Dönen Rakamlar" note="Yalnız değişen rakam döner; ara sayı yok, genişlik sıçramaz." span={2}>
         <RoastCounter />
       </Cell>
       <Cell file="tree-table" name="Ağaç Tablo" note="Açılır satırlar; alt kalemler girintiyle geri çekilir." span={4} align="stretch">
@@ -1116,7 +1116,7 @@ function VeriGroup() {
       <Cell file="timeline" name="Zaman Çizelgesi" note="Tarihli olaylar; nokta kendi tonunun açık zemininde." span={2} align="stretch">
         <Timeline events={ORDER_TIMELINE} />
       </Cell>
-      <Cell file="sparkline" name="Mini Grafik" note="Eksensiz eğilim; tablo satırında yer kaplamaz." span={2} align="stretch">
+      <Cell file="sparkline" name="Mini Grafik (Sparkline)" note="Eksensiz eğilim; tablo satırında yer kaplamaz." span={2} align="stretch">
         <ul className="grid gap-1.5">
           {SPARK.map((s) => (
             <li key={s.name} className="flex items-center justify-between gap-4 rounded-xl bg-overlay px-4 py-3 shadow-raised">
@@ -1132,7 +1132,7 @@ function VeriGroup() {
       <Cell file="task-list" name="Görev Listesi" note="Alt görevler sayaçla açılır; biten satır üstü çizilerek söner." span={2} align="stretch" className="p-3 sm:p-3">
         <TaskList title={`${ME.name.split(" ")[0]} · Bugün`} defaultTasks={TODAY_TASKS} today="2026-11-02" />
       </Cell>
-      <Cell file="compare-slider" name="Karşılaştırma" note="Yerel kaydırıcı: oklar, dokunma ve ekran okuyucu bedava; kırpma clip-path ile." span={4} align="stretch">
+      <Cell file="compare-slider" name="Önce-Sonra Karşılaştırma" note="Yerel kaydırıcı: oklar, dokunma ve ekran okuyucu bedava; kırpma clip-path ile." span={4} align="stretch">
         <CompareSlider
           label="Menü fiyatları, ekim ve kasım"
           beforeLabel="Ekim"
@@ -1166,7 +1166,7 @@ function GeriGroup() {
   const [deleted, setDeleted] = useState(false);
   return (
     <CellGrid>
-      <Cell file="banner-alert" name="Uyarı Satırı" note="Dört ton, açık zeminde; ikon, başlık, eylem. Tek kenar şeridi yok." span={4} align="stretch">
+      <Cell file="banner-alert" name="Uyarı Bandı (Banner)" note="Dört ton, açık zeminde; ikon, başlık, eylem. Tek kenar şeridi yok." span={4} align="stretch">
         <div className="grid gap-3">
           <BannerAlert
             tone="warning"
@@ -1182,7 +1182,7 @@ function GeriGroup() {
           <BannerAlert tone="info" title="Yeşil Çekirdek Fiyatları Her Gün 15.30'da Güncellenir" />
         </div>
       </Cell>
-      <Cell file="meter" name="Ölçer" note="Doluluk; eşikte ton ve durum metni birlikte değişir." span={2} align="stretch">
+      <Cell file="meter" name="Ölçer (Meter)" note="Doluluk; eşikte ton ve durum metni birlikte değişir." span={2} align="stretch">
         <div className="grid gap-6">
           <Meter label="Çekirdek Deposu" value={3.4} max={4} valueText="3,4 / 4 ton" />
           <Meter label="Kavurucu Kapasitesi" value={1147} max={1600} valueText="1.147 / 1.600 kg" />
@@ -1200,7 +1200,7 @@ function GeriGroup() {
           />
         </div>
       </Cell>
-      <Cell file="progress" name="İlerleme" note="Belirli ve belirsiz; bitince “Tamamlandı” der." span={3} align="stretch">
+      <Cell file="progress" name="İlerleme Çubuğu" note="Belirli ve belirsiz; bitince “Tamamlandı” der." span={3} align="stretch">
         <div className="grid gap-5">
           <Progress label="Etiket Baskısı" value={upload} hint="240 etiketten sırada olanlar" />
           <Progress label="Kafe Listesi Eşitleniyor" value={null} />
@@ -1214,7 +1214,7 @@ function GeriGroup() {
           </div>
         </div>
       </Cell>
-      <Cell file="toast" name="Bildirim" note="Eylemin sonucu sağ altta; hata kendiliğinden kapanmaz, silmede Geri Al." span={3}>
+      <Cell file="toast" name="Anlık Bildirim (Toast)" note="Eylemin sonucu sağ altta; hata kendiliğinden kapanmaz, silmede Geri Al." span={3}>
         <div className="grid justify-items-center gap-3">
           <div className="flex flex-wrap justify-center gap-2">
             <Button variant="secondary" size="sm" onClick={() => toast.success("KK-3193 Kaydedildi", { description: "Çeşme Liman Kafe · 12 kg Gece Harmanı" })}>
@@ -1322,7 +1322,7 @@ function GezinmeGroup() {
           ]}
         />
       </Cell>
-      <Cell file="stepper" name="Adım Göstergesi" note="Tamamlanan dolu, bulunulan halkalı; gizli “Tamamlandı” metni." span={3}>
+      <Cell file="stepper" name="Adım Göstergesi (Stepper)" note="Tamamlanan dolu, bulunulan halkalı; gizli “Tamamlandı” metni." span={3}>
         <Stepper
           current={2}
           steps={[
@@ -1333,7 +1333,7 @@ function GezinmeGroup() {
           ]}
         />
       </Cell>
-      <Cell file="carousel" name="Kart Kaydırıcı" note="Kaydırma yakalamalı; oklar, uzayan hap nokta, klavye. Otomatik oynamaz." span={4} align="stretch">
+      <Cell file="carousel" name="Kart Kaydırıcı (Carousel)" note="Kaydırma yakalamalı; oklar, uzayan hap nokta, klavye. Otomatik oynamaz." span={4} align="stretch">
         <Carousel
           label="Bu Ayın Kahveleri"
           slides={SLIDES.map((s) => (
@@ -1348,7 +1348,7 @@ function GezinmeGroup() {
           ))}
         />
       </Cell>
-      <Cell file="accordion" name="Açılır Bölümler" note="Yerel details; Ctrl+F kapalı içeriği de bulur." span={2} align="stretch">
+      <Cell file="accordion" name="Açılır Bölümler (Accordion)" note="Yerel details; Ctrl+F kapalı içeriği de bulur." span={2} align="stretch">
         <Accordion variant="well" className="bg-transparent p-0">
           <AccordionItem title="Kahve Ne Kadar Taze?" defaultOpen exclusive="sss">
             Sipariş gelince kavrulur; paket kavrulduktan en geç iki gün sonra yola çıkar.
@@ -1361,7 +1361,7 @@ function GezinmeGroup() {
           </AccordionItem>
         </Accordion>
       </Cell>
-      <Cell file="breadcrumb" name="Gezinti Yolu" note="Son öğe bulunulan sayfa; telefonda tek geri bağlantısı." span={3} size="sm">
+      <Cell file="breadcrumb" name="Gezinti Yolu (Breadcrumb)" note="Son öğe bulunulan sayfa; telefonda tek geri bağlantısı." span={3} size="sm">
         <Breadcrumb
           items={[
             { label: "Mağaza", href: "#bilesenler", icon: <Store /> },
@@ -1401,7 +1401,7 @@ function YuklemeGroup() {
   }
   return (
     <CellGrid className="lg:grid-cols-5">
-      <Cell file="spinner" name="Dönen Gösterge" note="Satır içi ve buton içi kısa bekleme." span={1} size="sm">
+      <Cell file="spinner" name="Yükleniyor Simgesi (Spinner)" note="Satır içi ve buton içi kısa bekleme." span={1} size="sm">
         <div className="grid justify-items-center gap-4">
           <div className="flex items-center gap-4">
             <Spinner size="sm" />

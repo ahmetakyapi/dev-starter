@@ -4,7 +4,7 @@ import { Dial } from "@/components/ui/dial";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Form/Döner Buton",
+  title: "Bileşenler/Form/Döner Ayar (Dial)",
   id: "dial",
   component: Dial,
   tags: ["autodocs", "yeni"],

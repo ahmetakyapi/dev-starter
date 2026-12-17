@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sankey-chart",
   "type": "registry:ui",
-  "title": "Akış Grafiği",
+  "title": "Akış Grafiği (Sankey)",
   "description": "İki katmanlı akış (kaynak → hedef), sağda \"Ad · %22\", düğüm/akış yalıtma",
   "dependencies": [
     "motion@^13.5.1"

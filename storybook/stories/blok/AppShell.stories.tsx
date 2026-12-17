@@ -49,7 +49,7 @@ function PanoContent({ compact = false }: { compact?: boolean }) {
 }
 
 const meta = {
-  title: "Bloklar/Kenar Çubuğu ve Kabuk",
+  title: "Bloklar/Uygulama İskeleti (App Shell)",
   id: "app-shell",
   component: AppShell,
   tags: ["autodocs"],

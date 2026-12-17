@@ -6,7 +6,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
 
 const meta = {
-  title: "Bileşenler/Temel/Ayırıcı",
+  title: "Bileşenler/Temel/Ayırıcı (Divider)",
   id: "divider",
   component: Divider,
   tags: ["autodocs"],

@@ -5,7 +5,7 @@ import { MorphIcon, type MorphShape } from "@/components/ui/morph-icon";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Butonlar/Biçim Değiştiren İkon",
+  title: "Bileşenler/Butonlar/Dönüşen İkon (Morph)",
   id: "morph-icon",
   component: MorphIcon,
   tags: ["autodocs", "yeni"],

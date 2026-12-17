@@ -3,7 +3,7 @@ import { Skeleton, SkeletonCard, SkeletonRow, SkeletonText } from "@/components/
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Durum ve Geri Bildirim/İskelet Yükleyici",
+  title: "Bileşenler/Durum ve Geri Bildirim/İskelet Yükleyici (Skeleton)",
   id: "skeleton",
   component: Skeleton,
   tags: ["autodocs"],

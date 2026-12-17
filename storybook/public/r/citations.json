@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "citations",
   "type": "registry:ui",
-  "title": "Kaynak İşaretleri",
+  "title": "Kaynakça (Citations)",
   "description": "Yanıt dış kaynağa dayanıyorsa: `Cite` üst simge numarası (fare/odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList` \"Kaynaklar (4)\"; işarete basınca liste açılır, kaynağa kaydırılır, bağlantısı odaklanır, satır kısa süre vurgulanır; kaynaklar akarken eklenir, gelmeyen işaret bekler",
   "dependencies": [
     "lucide-react@^1.51.0",

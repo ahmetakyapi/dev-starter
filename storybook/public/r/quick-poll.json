@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "quick-poll",
   "type": "registry:ui",
-  "title": "Hızlı Oylama",
+  "title": "Hızlı Anket",
   "description": "Ekip içi küçük karar tek dokunuşla; sonuçlar oy verince görünür, kendi seçimine yeniden basmak geri alır",
   "dependencies": [
     "lucide-react@^1.51.0"

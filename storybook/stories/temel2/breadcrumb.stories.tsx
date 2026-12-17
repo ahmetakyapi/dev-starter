@@ -16,7 +16,7 @@ const PLAIN: Crumb[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Gezinme/Gezinti Yolu",
+  title: "Bileşenler/Gezinme/Gezinti Yolu (Breadcrumb)",
   id: "breadcrumb",
   component: Breadcrumb,
   tags: ["autodocs"],

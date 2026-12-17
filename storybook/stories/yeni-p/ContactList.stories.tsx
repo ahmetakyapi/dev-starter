@@ -12,7 +12,7 @@ const ITEMS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/İletişim Listesi",
+  title: "Bileşenler/Veri ve Listeler/Kişi Listesi",
   id: "contact-list",
   component: ContactList,
   tags: ["autodocs", "yeni"],

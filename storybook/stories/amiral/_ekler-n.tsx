@@ -130,7 +130,7 @@ export function GeriN() {
           ]}
         />
       </Cell>
-      <Cell file="impact-bar" name="Etki Çubuğu" note="Mevcut + eklenecek miktar, sınıra karşı; aşımda uyarı rengi." span={6} size="sm">
+      <Cell file="impact-bar" name="Kota Etkisi" note="Mevcut + eklenecek miktar, sınıra karşı; aşımda uyarı rengi." span={6} size="sm">
         <ImpactBar label="Aylık Kavurma Kapasitesi" current={ROAST_TOTAL * 3} added={ROAST_TOTAL} limit={ROAST_TOTAL * 5} format={(v) => `${num.format(v)} kg`} />
       </Cell>
     </>

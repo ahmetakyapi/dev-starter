@@ -6,7 +6,7 @@ import { DISABLED_CONTRAST_EXEMPT, settle } from "./_a11y";
 import { TRY } from "./_data";
 
 const meta = {
-  title: "Bileşenler/Form/Kaydırıcı",
+  title: "Bileşenler/Form/Kaydırıcı (Slider)",
   id: "slider",
   component: Slider,
   tags: ["autodocs"],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slider",
   "type": "registry:ui",
-  "title": "Kaydırıcı",
+  "title": "Kaydırıcı (Slider)",
   "description": "Aralıkta yaklaşık değer; tek tutamak ya da aralık",
   "dependencies": [
     "@base-ui/react@1.8.0"

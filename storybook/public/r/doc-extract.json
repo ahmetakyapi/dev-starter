@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "doc-extract",
   "type": "registry:ui",
-  "title": "Belge Çıkarma",
+  "title": "Belgeden Veri Çıkarma",
   "description": "Belgeden alana: solda soluk belge iskeleti, dirsekli çizgi, sağda çıkarılan alanlar kartı + \"Hazır\" durumu; `animate` ile tarama çizgisi geçer, alanlar sırayla yazılır",
   "dependencies": [
     "motion@^13.5.1"

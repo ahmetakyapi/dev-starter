@@ -10,7 +10,7 @@ const effectOn = () =>
   window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const meta = {
-  title: "Bileşenler/Hareket ve Efekt/Mıknatıs",
+  title: "Bileşenler/Hareket ve Efekt/Mıknatıs Efekti",
   id: "magnetic",
   component: Magnetic,
   tags: ["autodocs", "yeni"],

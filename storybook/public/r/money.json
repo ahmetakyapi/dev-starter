@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "money",
   "type": "registry:ui",
-  "title": "Para Değeri",
+  "title": "Para Tutarı",
   "description": "Parasal tutar: tam kısım güçlü, ondalık ayracı + kesir sönük (\"54.590**,00**\"); fatura, bakiye, tahmin kartı",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

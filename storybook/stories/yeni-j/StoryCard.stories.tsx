@@ -8,7 +8,7 @@ import { Wallpaper } from "@/components/ui/wallpaper";
 const Mark = ({ children }: { children: string }) => <span className="font-medium tracking-tight">{children}</span>;
 
 const meta = {
-  title: "Bileşenler/Kart ve Vitrin/Hikaye Karosu",
+  title: "Bileşenler/Kart ve Vitrin/Hikaye Kartı",
   id: "story-card",
   component: StoryCard,
   tags: ["autodocs", "yeni"],

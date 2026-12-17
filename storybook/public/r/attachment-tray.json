@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "attachment-tray",
   "type": "registry:ui",
-  "title": "Ek Şeridi",
+  "title": "Dosya Ekleri",
   "description": "Yazma kutusunun üstünde ek şeridi: 56 px karolar (küçük resim ya da tür ikonu + uzantı), yüklenirken çevresinde çizilen halka ve köşede yüzde, bitince aynı köşede kaldır",
   "dependencies": [
     "lucide-react@^1.51.0",

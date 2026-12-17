@@ -1,8 +1,7 @@
 "use client";
 
-import { RotateCw } from "lucide-react";
+import { RotateCw, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Panel } from "@/components/ui/Panel";
 
 /**
  * Segment hata sınırı.
@@ -24,13 +23,18 @@ export default function ErrorBoundary({
   retry: () => void;
 }) {
   return (
-    <main id="icerik" className="mx-auto grid min-h-dvh max-w-xl place-items-center px-4 py-16">
-      <Panel className="w-full text-center">
-        <h1 className="text-heading font-bold">Bir Şeyler Ters Gitti</h1>
-        <p className="mt-3 text-read text-soft">
+    <main id="icerik" className="relative isolate grid min-h-dvh place-items-center overflow-hidden px-6 py-20">
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-2/3 bg-linear-to-b from-primary-wash to-transparent" />
+      <div className="w-full max-w-2xl text-center">
+        <span className="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-overlay text-primary-ink shadow-raised [&_svg]:size-6">
+          <TriangleAlert aria-hidden />
+        </span>
+        <p className="mt-6 font-mono text-small tracking-wide text-muted">Geçici Sorun</p>
+        <h1 className="mt-2 text-hero font-bold text-balance text-strong">Bir Şeyler Ters Gitti</h1>
+        <p className="mx-auto mt-4 max-w-md text-lead text-pretty text-soft">
           Bu ekran yüklenemedi. Çoğu zaman geçici bir sorundur; tekrar denemek genellikle yeter.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button onClick={() => retry()}>
             <RotateCw aria-hidden />
             Tekrar Dene
@@ -44,9 +48,12 @@ export default function ErrorBoundary({
           </Button>
         </div>
         {error.digest ? (
-          <p className="mt-6 font-mono text-small text-muted">Hata Kimliği {error.digest}</p>
+          <p className="mx-auto mt-14 max-w-md border-t border-line pt-6 text-small text-muted">
+            Sorun sürerse destekle paylaş
+            <span className="mt-1 block font-mono whitespace-nowrap text-soft">Hata Kimliği {error.digest}</span>
+          </p>
         ) : null}
-      </Panel>
+      </div>
     </main>
   );
 }

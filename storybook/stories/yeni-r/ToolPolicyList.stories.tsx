@@ -38,7 +38,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Araç Politikası",
+  title: "Bileşenler/Yapay Zeka/Araç İzinleri",
   id: "tool-policy-list",
   component: ToolPolicyList,
   tags: ["autodocs", "yeni"],

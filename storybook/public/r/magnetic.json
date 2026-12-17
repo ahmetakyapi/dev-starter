@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "magnetic",
   "type": "registry:ui",
-  "title": "Mıknatıs",
+  "title": "Mıknatıs Efekti",
   "description": "Sayfanın TEK asıl eylem butonunu imlece doğru birkaç piksel çeken sarmalayıcı (`strength`, varsayılan 6 px); birden çok öğeye konmaz",
   "dependencies": [
     "motion@^13.5.1"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "selection-bar",
   "type": "registry:ui",
-  "title": "Seçim Çubuğu",
+  "title": "Toplu İşlem Çubuğu",
   "description": "Satır seçilince alttan yükselen toplu işlem adası",
   "dependencies": [
     "lucide-react@^1.51.0",

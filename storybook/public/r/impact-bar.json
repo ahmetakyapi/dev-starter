@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "impact-bar",
   "type": "registry:ui",
-  "title": "Etki Çubuğu",
+  "title": "Kota Etkisi",
   "description": "Bir işlemin bütçeye/kotaya EKLEDİĞİ: harcanan + çizgili eklenen dilim + kalan iz, \"önce → sonra / limit · yüzde\"; limit aşılırsa `danger` + işaretçi (durum için `meter`, gidişat için `tick-meter`)",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

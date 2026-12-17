@@ -1,4 +1,4 @@
-import { Description, Primary, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
+import { Description, DocsContext, Primary, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
 import {
   Braces,
   Bot,
@@ -12,18 +12,20 @@ import {
   Layers,
   Link2,
   ListChecks,
+  Monitor,
   MousePointerClick,
   Package,
   PackageOpen,
   Palette,
   Rocket,
   ShieldCheck,
+  Smartphone,
   SquareTerminal,
   Terminal,
   WandSparkles,
   Zap,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import registry from "../../snippets/ui/registry.json";
@@ -624,6 +626,145 @@ function PropsTable({ empty }: { empty?: ReactNode }) {
   );
 }
 
+/* ---- Web / Mobil önizleme (2026-12-17, sahibinin isteği: "componentlerin ve örnek ekranların
+   webde ve mobilde nasıl göründüğünü anında ayarlayabilelim"). Mobilde her örnek 390 px'lik
+   kendi çerçevesinde (ayrı iframe) çizilir: sayfanın medya sorguları (sm:, lg:) gerçekten 390'ı
+   görür, yalnız kutu daralmaz. Seçim tarayıcıda kalır; sayfadan sayfaya geçince değişmez. */
+type Device = "web" | "mobile";
+const DEVICE_KEY = "ds-device";
+const readDevice = (): Device => {
+  try {
+    return localStorage.getItem(DEVICE_KEY) === "mobile" ? "mobile" : "web";
+  } catch {
+    return "web";
+  }
+};
+
+function DeviceSwitch({ value, onChange }: { value: Device; onChange: (d: Device) => void }) {
+  const opts = [
+    { id: "web", label: "Web", icon: <Monitor /> },
+    { id: "mobile", label: "Mobil", icon: <Smartphone /> },
+  ] as const;
+  return (
+    <Unstyled>
+      <div className="mb-6 flex items-center justify-end gap-3">
+        <span className="text-sm text-muted">Görünüm</span>
+        <div role="radiogroup" aria-label="Önizleme genişliği" className="inline-flex rounded-full bg-sunken p-1 shadow-[inset_0_0_0_1px_var(--color-line)]">
+          {opts.map((o) => {
+            const on = o.id === value;
+            return (
+              <button
+                key={o.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => onChange(o.id)}
+                className={
+                  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors [&_svg]:size-4 " +
+                  (on ? "bg-overlay text-strong shadow-raised" : "text-muted hover:text-strong")
+                }
+              >
+                {o.icon}
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </Unstyled>
+  );
+}
+
+/** Tek örnek, 390 px çerçevede. Yükseklik içeriğe göre (aynı kökenli iframe ölçülür). */
+function PhoneFrame({ id, name, fullscreen }: { id: string; name: string; fullscreen: boolean }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [h, setH] = useState(fullscreen ? 760 : 240);
+  const root = document.documentElement;
+  const globals = `theme:${root.dataset.theme ?? "light"};palette:${root.dataset.palette ?? "signature"}`;
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame || fullscreen) return;
+    let ro: ResizeObserver | undefined;
+    const hook = () => {
+      const el = frame.contentDocument?.getElementById("storybook-root");
+      if (!el) return;
+      ro?.disconnect();
+      ro = new ResizeObserver(() => setH(Math.min(900, Math.max(160, Math.ceil(el.getBoundingClientRect().height) + 48))));
+      ro.observe(el);
+    };
+    frame.addEventListener("load", hook);
+    return () => {
+      frame.removeEventListener("load", hook);
+      ro?.disconnect();
+    };
+  }, [fullscreen]);
+  return (
+    <iframe
+      ref={ref}
+      id={`iframe--${id}--phone`}
+      title={`${name}, mobil önizleme`}
+      src={`iframe.html?id=${id}&viewMode=story&globals=${globals}`}
+      loading="lazy"
+      className="ds-phone-frame"
+      style={{ height: h }}
+    />
+  );
+}
+
+function MobileExamples() {
+  const ctx = useContext(DocsContext);
+  // Tema ya da palet değişince çerçeveler yeni değerle yeniden açılsın.
+  const [look, setLook] = useState("");
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setLook(`${root.dataset.theme}-${root.dataset.palette}`);
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
+    return () => mo.disconnect();
+  }, []);
+  const stories = ctx
+    .componentStories()
+    .filter((s) => s.tags?.includes("autodocs") && !s.tags?.includes("!autodocs"));
+  return (
+    <Unstyled>
+      <div className="ds-mobile flex flex-col gap-10">
+        {stories.map((s, k) => (
+          <section key={s.id} className="flex flex-col items-center gap-3">
+            {k ? <h3 className="self-start text-lg font-semibold text-strong">{s.name}</h3> : null}
+            <PhoneFrame key={look} id={s.id} name={s.name} fullscreen={s.parameters?.layout === "fullscreen"} />
+          </section>
+        ))}
+      </div>
+    </Unstyled>
+  );
+}
+
+function Examples() {
+  const [device, setDevice] = useState<Device>(readDevice);
+  const change = (d: Device) => {
+    setDevice(d);
+    try {
+      localStorage.setItem(DEVICE_KEY, d);
+    } catch {
+      /* gizli pencere */
+    }
+  };
+  return (
+    <>
+      <DeviceSwitch value={device} onChange={change} />
+      {/* Web görünümü hep çizili kalır (play testleri ve "Kodu Göster" ona bağlı); mobilde saklanır. */}
+      <div hidden={device === "mobile"}>
+        <Primary />
+        {/* Ana hikaye yukarıda (Primary) zaten var; "Stories" listesinde ikinci kez basılmasın.
+            Tek hikayeli sayfada liste hiç çıkmaz (26 Kasım 2026: Vitrin'de "Genel Bakış" iki kez). */}
+        <Stories title="Diğer Örnekler" includePrimary={false} />
+      </div>
+      {device === "mobile" ? <MobileExamples /> : null}
+    </>
+  );
+}
+
 const TABS = [
   { id: "ornekler", label: "Örnekler", icon: <Layers /> },
   { id: "ozellikler", label: "Özellikler", icon: <ListChecks /> },
@@ -655,14 +796,7 @@ function DocsTabs() {
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
   }, []);
-  const examples = (
-    <>
-      <Primary />
-      {/* Ana hikaye yukarıda (Primary) zaten var; "Stories" listesinde ikinci kez basılmasın.
-          Tek hikayeli sayfada liste hiç çıkmaz (26 Kasım 2026: Vitrin'de "Genel Bakış" iki kez). */}
-      <Stories title="Diğer Örnekler" includePrimary={false} />
-    </>
-  );
+  const examples = <Examples />;
   if (!item) return examples;
   const move = (dir: 1 | -1) => {
     const i = TABS.findIndex((t) => t.id === tab);

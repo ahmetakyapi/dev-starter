@@ -26,7 +26,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Form/Kanal Tablosu",
+  title: "Bileşenler/Form/Bildirim Tercihleri",
   id: "channel-matrix",
   component: ChannelMatrix,
   tags: ["autodocs", "yeni"],

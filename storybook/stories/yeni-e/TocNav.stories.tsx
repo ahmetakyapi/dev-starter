@@ -32,7 +32,7 @@ function Page() {
 }
 
 const meta = {
-  title: "Bileşenler/Gezinme/Bölüm Gezintisi",
+  title: "Bileşenler/Gezinme/İçindekiler (TOC)",
   id: "toc-nav",
   component: TocNav,
   tags: ["autodocs"],

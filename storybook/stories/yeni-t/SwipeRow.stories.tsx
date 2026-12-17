@@ -60,7 +60,7 @@ async function drag(target: Element, dx: number, release = true) {
 }
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Kaydırmalı Satır",
+  title: "Bileşenler/Veri ve Listeler/Kaydırmalı Satır (Swipe)",
   id: "swipe-row",
   component: SwipeRow,
   tags: ["autodocs", "yeni"],

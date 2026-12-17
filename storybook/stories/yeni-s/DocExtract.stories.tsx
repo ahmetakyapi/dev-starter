@@ -4,7 +4,7 @@ import { DocExtract } from "@/components/ui/doc-extract";
 import { Wallpaper } from "@/components/ui/wallpaper";
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Belge Çıkarma",
+  title: "Bileşenler/Yapay Zeka/Belgeden Veri Çıkarma",
   id: "doc-extract",
   component: DocExtract,
   tags: ["autodocs", "yeni"],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "contact-list",
   "type": "registry:ui",
-  "title": "İletişim Listesi",
+  "title": "Kişi Listesi",
   "description": "Telefon, e-posta, adres, web: tür etiketi (\"İş\", \"Kişisel\") + kopyala; müşteri kartı, tedarikçi profili",
   "dependencies": [
     "lucide-react@^1.51.0"

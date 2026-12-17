@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "border-beam",
   "type": "registry:ui",
-  "title": "Işık Kenarı",
+  "title": "Işıklı Kenar",
   "description": "Çalışan kartın çerçevesinde dolaşan ışık: yazan asistan, süren içe aktarma",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sheet",
   "type": "registry:ui",
-  "title": "Yan Panel",
+  "title": "Yan Panel (Sheet)",
   "description": "Telefonda alttan çekmece, masaüstünde yan panel; yan panelde `icon` (kimlik karosu), `status` (durum hapı), `footerStart` (karşı kenarda yıkıcı eylem), `size=\"lg\"` (ayrıntı paneli)",
   "dependencies": [
     "lucide-react@^1.51.0"

@@ -4,7 +4,7 @@ import { Reactions } from "@/components/ui/reactions";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Temel/Tepkiler",
+  title: "Bileşenler/Temel/Emoji Tepkileri",
   id: "reactions",
   component: Reactions,
   tags: ["autodocs"],

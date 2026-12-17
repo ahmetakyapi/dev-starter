@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group",
   "type": "registry:ui",
-  "title": "Aç-Kapa Grubu",
+  "title": "Aç-Kapa Grubu (Toggle)",
   "description": "Basılı/basılı değil butonlar: biçim araç çubuğu, görünüm seçimi; tekli ya da çoklu, `well`/`ghost`",
   "dependencies": [
     "@base-ui/react@1.8.0",

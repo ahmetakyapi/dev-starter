@@ -58,7 +58,7 @@ function allowMotion() {
 }
 
 const meta = {
-  title: "Bileşenler/Hareket ve Efekt/Kutlama Parçacıkları",
+  title: "Bileşenler/Hareket ve Efekt/Konfeti",
   id: "burst",
   component: ClickBurst,
   tags: ["autodocs", "yeni"],

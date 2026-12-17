@@ -150,7 +150,7 @@ export function TanitimR() {
           <GlideLink href="#c">{CAFES[2].label}</GlideLink>.
         </p>
       </Cell>
-      <Cell file="shot-card" name="Çalışma Kartı" note="Gri kuyuda sahne ya da sessiz video; künye altta, eylem yuvası." span={2} align="stretch">
+      <Cell file="shot-card" name="Portfolyo Kartı" note="Gri kuyuda sahne ya da sessiz video; künye altta, eylem yuvası." span={2} align="stretch">
         <ShotCard title="Şube Kartı" description="Şubenin günü tek kartta." meta={["2026", "Ürün"]} titleAs="h4" actions={<LikeButton count={24} />}>
           <CafeScene />
         </ShotCard>
@@ -165,7 +165,7 @@ export function TanitimR() {
       <Cell file="like-button" name="Beğeni" note="Kalp pop, yuvarlanan sayaç, iyimser güncelleme." span={2}>
         <LikeButton count={219} />
       </Cell>
-      <Cell file="shot-grid" name="Çalışma Izgarası" note="Akış ↔ Masonry, süzgeç, karıştır; sayfa yerinde kalır." span={4} size="lg" align="stretch">
+      <Cell file="shot-grid" name="Portfolyo Izgarası" note="Akış ↔ Masonry, süzgeç, karıştır; sayfa yerinde kalır." span={4} size="lg" align="stretch">
         <GridWell />
       </Cell>
       <Cell file="media-lightbox" name="Medya Büyütme" note="Yerel dialog; önceki/sonraki, ← →, Esc; kart yükselerek açılır." span={2}>
@@ -176,7 +176,7 @@ export function TanitimR() {
           <p>Menü kartında fiyatı en sona aldık; okuma sırası kahveden başlıyor.</p>
         </NoteCard>
       </Cell>
-      <Cell file="demo-frame" name="Lab Çerçevesi" note="Noktalı sahnede canlı bileşen, altında kalın + soluk künye." span={3} align="stretch">
+      <Cell file="demo-frame" name="Demo Çerçevesi" note="Noktalı sahnede canlı bileşen, altında kalın + soluk künye." span={3} align="stretch">
         <DemoFrame title="Yumuşak Geçiş." description="Seçim kayarak yer değiştirir." size="sm">
           <LikeButton count={8} />
         </DemoFrame>
@@ -184,7 +184,7 @@ export function TanitimR() {
       <Cell file="scroll-hide-bar" name="Saklanan Çubuk" note="Aşağı kaydırınca çekilir, yukarı kaydırınca döner; odaktayken kalır." span={3} align="stretch">
         <HideBarWell />
       </Cell>
-      <Cell file="ruler-toc" name="Cetvel İçindekiler" note="Çizgiler imleç altında çan eğrisiyle uzar; okunan bölüm uzun." span={3}>
+      <Cell file="ruler-toc" name="Cetvelli İçindekiler" note="Çizgiler imleç altında çan eğrisiyle uzar; okunan bölüm uzun." span={3}>
         <RulerToc
           placement="inline"
           label="Kuyudaki Bölümler"
@@ -281,7 +281,7 @@ export function AjanR() {
           <ApprovalStrip person={{ name: "Kerem Arıkan" }} />
         </div>
       </Cell>
-      <Cell file="tool-policy-list" name="Araç Politikası" note="Araç başına İzin Ver, Sor, Otomatik; yazan araçta uyarı." span={3} align="stretch">
+      <Cell file="tool-policy-list" name="Araç İzinleri" note="Araç başına İzin Ver, Sor, Otomatik; yazan araçta uyarı." span={3} align="stretch">
         <PolicyWell />
       </Cell>
     </>

@@ -54,7 +54,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Menü ve Pencereler/Medya Işıklığı",
+  title: "Bileşenler/Menü ve Pencereler/Görsel Büyütücü (Lightbox)",
   id: "media-lightbox",
   component: MediaLightbox,
   tags: ["autodocs", "yeni"],

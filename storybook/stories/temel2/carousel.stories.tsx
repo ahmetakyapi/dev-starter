@@ -28,7 +28,7 @@ const QUOTES = [
 ] as const;
 
 const meta = {
-  title: "Bileşenler/Gezinme/Kart Kaydırıcı",
+  title: "Bileşenler/Gezinme/Kart Kaydırıcı (Carousel)",
   id: "carousel",
   component: Carousel,
   tags: ["autodocs"],

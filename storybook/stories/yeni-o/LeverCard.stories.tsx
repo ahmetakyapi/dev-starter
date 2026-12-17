@@ -36,7 +36,7 @@ function Demo({ start = ["emek"] }: { start?: string[] }) {
 }
 
 const meta = {
-  title: "Bileşenler/Form/Kaldıraç Kartı",
+  title: "Bileşenler/Form/Senaryo Kartı",
   id: "lever-card",
   component: LeverCard,
   tags: ["autodocs", "yeni"],

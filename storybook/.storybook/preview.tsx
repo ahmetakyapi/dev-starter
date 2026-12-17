@@ -58,6 +58,15 @@ const preview: Preview = {
     layout: "centered",
     controls: { expanded: true, matchers: { color: /(background|color)$/i } },
     backgrounds: { disable: true },
+    // Tek hikaye görünümünde araç çubuğundaki genişlik seçici: Türkçe, üç gerçek boy.
+    // `mobile2` anahtarı korunur (grafik ve pano hikayeleri onu globals ile seçiyor).
+    viewport: {
+      options: {
+        mobile2: { name: "Mobil (390)", styles: { width: "390px", height: "844px" }, type: "mobile" },
+        tablet: { name: "Tablet (834)", styles: { width: "834px", height: "1112px" }, type: "tablet" },
+        desktop: { name: "Masaüstü (1440)", styles: { width: "1440px", height: "900px" }, type: "desktop" },
+      },
+    },
     a11y: { test: "error" },
     nextjs: { appDirectory: true },
     // Her bileşen belgesinin başında "Projeye Ekle" (registry.json'dan). Kendi
@@ -69,7 +78,7 @@ const preview: Preview = {
       lang: "tr",
       // Uzun bileşen belgesinde sağda "Bu Sayfada" (geniş ekranda): Projeye Ekle,
       // Kurulum ve Kullanım, hikayeler. Hikayenin içindeki başlıklar sayılmaz.
-      toc: { title: "Bu Sayfada", headingSelector: "h2, h3", ignoreSelector: ".docs-story h2, .docs-story h3, .sbdocs-preview h2, .sbdocs-preview h3, .ds-tab-panel h2, .ds-tab-panel h3" },
+      toc: { title: "Bu Sayfada", headingSelector: "h2, h3", ignoreSelector: ".docs-story h2, .docs-story h3, .sbdocs-preview h2, .sbdocs-preview h3, .ds-tab-panel h2, .ds-tab-panel h3, .ds-mobile h3" },
     },
     options: {
       // Üç bölüm (manager-head.html'deki etiketlerle aynı; 2026-12-17 sadeleştirme):

@@ -20,7 +20,6 @@ export const COVERS: Record<string, string> = {
   "ui.wensity.com": "https://ui.wensity.com/og/wensity-ui-og.jpg",
   "developer.apple.com": "https://developer.apple.com/tutorials/developer-og.jpg",
   "shojimac.com": "https://shojimac.com/og.jpg",
-  "www.boardui.com": "https://www.boardui.com/og_image.png",
   "aciliszili.com": "https://aciliszili.com/opengraph-image",
   "www.navbar.gallery": "https://cdn.prod.website-files.com/65676438ff1c480b81cf0085/65d0d08ee366dcfc3c73aa94_ogimage%20(2).webp",
   "www.cta.gallery": "https://framerusercontent.com/images/yXhxFS3RMgsD2U3vLGvsjBaE4Q.jpg",

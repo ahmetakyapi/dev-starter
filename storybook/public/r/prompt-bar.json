@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "prompt-bar",
   "type": "registry:ui",
-  "title": "Niyet Çubuğu",
+  "title": "İstem Çubuğu (Prompt)",
   "description": "Niyet çubuğu: hap kutuda arama ikonu, giriş, isteğe seçim hapı, koyu gönder + çizilen vurgu yayı; altında aç/kapa kapsam çipleri (×/+). `onSubmit` yoksa yerel form",
   "dependencies": [
     "lucide-react@^1.51.0"

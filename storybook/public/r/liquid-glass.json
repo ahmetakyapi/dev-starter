@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "liquid-glass",
   "type": "registry:ui",
-  "title": "Sıvı Cam",
+  "title": "Sıvı Cam (Liquid Glass)",
   "description": "Fotoğraf/çizim üstündeki tek birincil eylem; cam künye (`LiquidGlass`, `LiquidGlassLink`, `LiquidGlassButton`)",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

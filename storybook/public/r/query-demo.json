@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "query-demo",
   "type": "registry:ui",
-  "title": "Sorgu Deneme Şeridi",
+  "title": "Sorgu Örnekleri",
   "description": "Kahraman altında ürünün kendisi denenir: etiketli giriş + hazır ifade çipleri + Çalıştır; canlı istek satırı (`GET /yol?…`) anında güncellenir, örnek sonuçlar sırayla gelir. Sunucudan `request` şablonuyla (`\"{input}\"`, `\"{preset}\"`) (Manzara turu)",
   "dependencies": [
     "lucide-react@^1.51.0",

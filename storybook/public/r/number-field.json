@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field",
   "type": "registry:ui",
-  "title": "Sayı Alanı",
+  "title": "Sayı Kutusu",
   "description": "Kesin küçük sayı (adet, kişi), tr-TR biçim",
   "dependencies": [
     "@base-ui/react@1.8.0",

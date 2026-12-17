@@ -11,7 +11,7 @@ const KAYIT = { label: "Yeni Kayıt", unit: "kayıt" };
 const TIKLAMA = { label: "Tıklama" };
 
 const meta = {
-  title: "Grafikler/Saçılım Grafiği",
+  title: "Grafikler/Dağılım Grafiği (Scatter)",
   id: "scatter-chart",
   component: ScatterChart,
   tags: ["autodocs"],

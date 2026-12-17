@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toast",
   "type": "registry:ui",
-  "title": "Bildirim",
+  "title": "Anlık Bildirim (Toast)",
   "description": "Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`",
   "dependencies": [
     "@base-ui/react@1.8.0",

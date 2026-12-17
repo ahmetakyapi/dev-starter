@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "media-lightbox",
   "type": "registry:ui",
-  "title": "Medya Işıklığı",
+  "title": "Görsel Büyütücü (Lightbox)",
   "description": "Galeri, portfolyo ya da vaka karesini sayfanın üstünde büyük gösterme; görsel, sessiz video ya da canlı sahne, önceki/sonraki; `useLightbox`",
   "dependencies": [
     "lucide-react@^1.51.0",

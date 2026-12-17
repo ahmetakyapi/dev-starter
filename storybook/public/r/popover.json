@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
   "type": "registry:ui",
-  "title": "Açılır Kart",
+  "title": "Açılır Kart (Popover)",
   "description": "Sayfayı kilitlemeyen küçük kutu",
   "dependencies": [
     "@base-ui/react@1.8.0"

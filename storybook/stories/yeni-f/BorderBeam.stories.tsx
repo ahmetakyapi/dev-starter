@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Hareket ve Efekt/Işık Kenarı",
+  title: "Bileşenler/Hareket ve Efekt/Işıklı Kenar",
   id: "border-beam",
   component: BorderBeam,
   tags: ["autodocs", "yeni"],

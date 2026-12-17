@@ -3,7 +3,7 @@ import { ScrambleText } from "@/components/ui/scramble-text";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Başlık ve Metin/Çözülen Metin",
+  title: "Bileşenler/Başlık ve Metin/Çözülen Metin (Scramble)",
   id: "scramble-text",
   component: ScrambleText,
   tags: ["autodocs", "yeni"],

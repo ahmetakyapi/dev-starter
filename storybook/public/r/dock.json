@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dock",
   "type": "registry:ui",
-  "title": "Uygulama Rafı",
+  "title": "Uygulama Rafı (Dock)",
   "description": "Maketin uygulama rafı: üzerine gelince yükselen ikonlar, komşular da biraz",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

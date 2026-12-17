@@ -4,7 +4,7 @@ import { GlideLink } from "@/components/ui/glide-link";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Başlık ve Metin/Süpürülen Bağlantı",
+  title: "Bileşenler/Başlık ve Metin/Animasyonlu Bağlantı",
   id: "glide-link",
   component: GlideLink,
   tags: ["autodocs", "yeni"],

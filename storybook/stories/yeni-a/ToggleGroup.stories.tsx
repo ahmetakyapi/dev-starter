@@ -41,7 +41,7 @@ const FILTERS: ToggleGroupItem<"unread" | "mention" | "assigned">[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Form/Aç-Kapa Grubu",
+  title: "Bileşenler/Form/Aç-Kapa Grubu (Toggle)",
   id: "toggle-group",
   component: ToggleGroup<Format>,
   tags: ["autodocs"],

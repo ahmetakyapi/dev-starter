@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "date-range-presets",
   "type": "registry:ui",
-  "title": "Tarih Aralığı Filtresi",
+  "title": "Tarih Aralığı",
   "description": "Liste/rapor filtresinde hazır aralıklar (Son 7/30 Gün, Tümü) + aynı kutuda özel aralık takvimi; `rangeOf()` ile filtreleme",
   "dependencies": [
     "lucide-react@^1.51.0"

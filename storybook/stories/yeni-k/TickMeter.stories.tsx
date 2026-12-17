@@ -4,7 +4,7 @@ import { TickMeter } from "@/components/ui/tick-meter";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Durum ve Geri Bildirim/Çentikli Çubuk",
+  title: "Bileşenler/Durum ve Geri Bildirim/Çentikli İlerleme",
   id: "tick-meter",
   component: TickMeter,
   tags: ["autodocs", "yeni"],

@@ -79,21 +79,21 @@ function MenuToggle() {
 export function HareketGroup() {
   return (
     <CellGrid>
-      <Cell file="border-beam" name="Işık Kenarı" note="Çalışan kartın çerçevesinde dolaşan ışık; iş bitince söner." span={2}>
+      <Cell file="border-beam" name="Işıklı Kenar" note="Çalışan kartın çerçevesinde dolaşan ışık; iş bitince söner." span={2}>
         <BorderBeam className="rounded-xl bg-overlay p-4 shadow-raised">
           <p className="text-micro text-muted">İçe aktarma</p>
           <TextShimmer className="mt-1 text-small">Ekim siparişleri okunuyor…</TextShimmer>
         </BorderBeam>
       </Cell>
-      <Cell file="slot-text" name="Kayan Metin" note="Değişen harf yuvarlanır, değişmeyen yerinde kalır." span={2}>
+      <Cell file="slot-text" name="Dönen Kelimeler" note="Değişen harf yuvarlanır, değişmeyen yerinde kalır." span={2}>
         <StatusSlot />
       </Cell>
-      <Cell file="scramble-text" name="Çözülen Metin" note="Kısa display metninde bir kez; eşit enli yazıyla kımıldamaz." span={2}>
+      <Cell file="scramble-text" name="Çözülen Metin (Scramble)" note="Kısa display metninde bir kez; eşit enli yazıyla kımıldamaz." span={2}>
         <p className="text-center">
           <ScrambleText text="TERAZİ BAĞLANDI" className="font-mono text-title font-semibold text-strong" />
         </p>
       </Cell>
-      <Cell file="animated-icon" name="Canlı İkon" note="Üzerine gelince ikon anlamına uygun hareket eder." span={2}>
+      <Cell file="animated-icon" name="Animasyonlu İkon" note="Üzerine gelince ikon anlamına uygun hareket eder." span={2}>
         <div className="flex flex-wrap justify-center gap-2">
           <Button size="sm" className="group">
             Siparişe Geç <AnimatedIcon icon={ArrowRight} motion="nudge" size={16} />
@@ -106,7 +106,7 @@ export function HareketGroup() {
           </Button>
         </div>
       </Cell>
-      <Cell file="morph-icon" name="Biçim Değiştiren İkon" note="Aynı butonun iki hali arasında çizgiler yeniden dizilir." span={2}>
+      <Cell file="morph-icon" name="Dönüşen İkon (Morph)" note="Aynı butonun iki hali arasında çizgiler yeniden dizilir." span={2}>
         <div className="grid justify-items-center">
           <MenuToggle />
         </div>
@@ -127,7 +127,7 @@ export function HareketGroup() {
           ]}
         />
       </Cell>
-      <Cell file="dial" name="Döner Buton" note="270° kadran; sürükle, oklar ya da odaktayken tekerlek." span={3}>
+      <Cell file="dial" name="Döner Ayar (Dial)" note="270° kadran; sürükle, oklar ya da odaktayken tekerlek." span={3}>
         <div className="flex flex-wrap justify-center gap-6">
           <Dial label="Öğütme" min={1} max={40} defaultValue={18} size={116} />
           <Dial label="Su" min={85} max={96} defaultValue={93} unit="°C" size={116} />
@@ -139,16 +139,16 @@ export function HareketGroup() {
           <BookCover tone="ink" title="Toptan Katalog" subtitle="Kasım 2026" author="Kıyı Kahve" mark="02" width={132} />
         </div>
       </Cell>
-      <Cell file="pattern-bg" name="Desen Zemin" note="Token renginde desen, solma ve ışık; paletle döner." span={2} size="lg" className="relative isolate overflow-hidden">
+      <Cell file="pattern-bg" name="Desenli Arka Plan" note="Token renginde desen, solma ve ışık; paletle döner." span={2} size="lg" className="relative isolate overflow-hidden">
         <PatternBackground pattern="grid" fade="center" glow="horizon-bottom" size={22} intensity={0.5} />
         <p className="text-center text-title font-semibold text-strong">Yeni sezon çekirdekleri</p>
       </Cell>
-      <Cell file="halftone-image" name="Yarım Ton Görsel" note="Fotoğraf markanın tek rengine iner; imleç çevresi koyulaşır." span={2} size="lg" className="p-0">
+      <Cell file="halftone-image" name="Yarım Ton Görsel (Halftone)" note="Fotoğraf markanın tek rengine iner; imleç çevresi koyulaşır." span={2} size="lg" className="p-0">
         <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
           <HalftoneImage src={BEANS} alt="Işık alan iki küre" cell={7} className="text-primary" />
         </div>
       </Cell>
-      <Cell file="mark-annotate" name="Elle İşaretleme" note="Kalemle çizilmiş vurgu; sayfada en çok iki-üç tane." span={3}>
+      <Cell file="mark-annotate" name="Fosforlu İşaret" note="Kalemle çizilmiş vurgu; sayfada en çok iki-üç tane." span={3}>
         <p className="text-center text-title leading-snug font-semibold text-strong">
           Siparişler <MarkAnnotate type="underline">saat 14:00'e</MarkAnnotate> kadar{" "}
           <MarkAnnotate type="circle" delay={400}>
@@ -201,7 +201,7 @@ export function AjanGroup() {
           <ThinkingOrb state="speaking" level={0.5} size={44} />
         </div>
       </Cell>
-      <Cell file="tool-call" name="Araç Çağrısı" note="Ne yaptı, durumu, süresi; açınca girdi ve çıktı." span={4} align="stretch">
+      <Cell file="tool-call" name="Araç Çağrısı (Tool Call)" note="Ne yaptı, durumu, süresi; açınca girdi ve çıktı." span={4} align="stretch">
         <div className="grid gap-2">
           <ToolCall name="roast.schedule" label="Kavurucu Takvimi" status="running" input={{ ay: "2026-11" }} />
           <ToolCall
@@ -214,12 +214,12 @@ export function AjanGroup() {
           />
         </div>
       </Cell>
-      <Cell file="reasoning" name="Düşünce Bloğu" note="Akarken açık, bitince “6 sn düşündü” satırına iner." span={3} align="stretch">
+      <Cell file="reasoning" name="Düşünce Bloğu (Reasoning)" note="Akarken açık, bitince “6 sn düşündü” satırına iner." span={3} align="stretch">
         <Reasoning streaming={false} durationSec={6}>
           {THOUGHT}
         </Reasoning>
       </Cell>
-      <Cell file="stream-text" name="Akan Metin" note="Yalnız yeni gelen sözcük belirir; önceki metin kıpırdamaz." span={3} align="stretch">
+      <Cell file="stream-text" name="Akan Yanıt (Streaming)" note="Yalnız yeni gelen sözcük belirir; önceki metin kıpırdamaz." span={3} align="stretch">
         <StreamText text="Kavurucu takvimini 10 Kasım'a çekmeyi öneririm: 214 yenilemenin çoğu 12'sinde, paketler iki gün dinlenmiş gider." className="text-base text-strong" />
       </Cell>
       <AjanQ />

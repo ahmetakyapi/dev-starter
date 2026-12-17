@@ -17,7 +17,7 @@ import { Cell } from "./_ui";
 export function TanitimU() {
   return (
     <>
-      <Cell file="framed-hero" name="Çerçeveli Kahraman" note="İlk ekran sayfa kenarından içeride bir pencere; ortada menü, altta kanıt şeridi." span={3} size="lg" align="stretch" className="p-0">
+      <Cell file="framed-hero" name="Çerçeveli Hero" note="İlk ekran sayfa kenarından içeride bir pencere; ortada menü, altta kanıt şeridi." span={3} size="lg" align="stretch" className="p-0">
         <FramedHero height="content" background={<div className="bg-horizon-deep-sea" />} strip={<p className="text-center text-base opacity-80">{BRAND.city}'de {CAFES.length} Kafeye Haftalık Teslimat</p>}>
           <p className="text-display font-semibold tracking-tight text-balance">Kavrulduğu Hafta Kapında</p>
           <p className="mt-3 text-lead opacity-85">Abonelik, toptan ve tek köken tek yerde.</p>
@@ -34,7 +34,7 @@ export function TanitimU() {
       <Cell file="ask-ai-row" name="Asistana Sor" note="Ürün hakkında hazır soruyu, siteyi kaynak göstererek asistanda açar." span={3}>
         <AskAiRow subject={BRAND.name} url={`https://${BRAND.domain}`} className="justify-center" />
       </Cell>
-      <Cell file="site-footer" name="Alt Bilgi" note="Marka, bağlantı sütunları, telif; en altta zemine solan sahne." span={6} align="stretch" className="overflow-hidden p-0">
+      <Cell file="site-footer" name="Alt Bilgi (Footer)" note="Marka, bağlantı sütunları, telif; en altta zemine solan sahne." span={6} align="stretch" className="overflow-hidden p-0">
         <SiteFooter
           idPrefix="aio-ft"
           brand={<span className="text-lead font-semibold">{BRAND.name}</span>}

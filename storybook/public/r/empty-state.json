@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-state",
   "type": "registry:ui",
-  "title": "Boş Durum",
+  "title": "Sahneli Boş Durum",
   "description": "Boş durum: ikon / sahne / satır",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

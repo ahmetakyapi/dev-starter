@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dial",
   "type": "registry:ui",
-  "title": "Döner Buton",
+  "title": "Döner Ayar (Dial)",
   "description": "Kontrol panelinde sürekli değer (sıcaklık, ses, oran); 270° kadran",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/digit-roll.json",

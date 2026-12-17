@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "halftone-image",
   "type": "registry:ui",
-  "title": "Yarım Ton Görsel",
+  "title": "Yarım Ton Görsel (Halftone)",
   "description": "Fotoğrafı token renginde nokta, kare ya da ASCII ızgarasına çevirir",
   "dependencies": [
     "motion@^13.5.1"

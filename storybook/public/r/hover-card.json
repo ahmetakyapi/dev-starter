@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hover-card",
   "type": "registry:ui",
-  "title": "Önizleme Kartı",
+  "title": "Önizleme Kartı (Hover Card)",
   "description": "Bağlantının önizlemesi (@ad, atanan kişi): `HoverCard` + `ProfilePreview`",
   "dependencies": [
     "@base-ui/react@1.8.0"

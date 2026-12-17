@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tick-meter",
   "type": "registry:ui",
-  "title": "Çentikli Çubuk",
+  "title": "Çentikli İlerleme",
   "description": "Birimi sayılabilen işin gidişatı (tahmin / harcanan, biten görev): dolu, aşan (`danger`) ve planlanan (çizgili) çentikler, isteğe eşik işaretçisi",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

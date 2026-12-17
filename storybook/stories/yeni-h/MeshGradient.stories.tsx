@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { MeshGradient } from "@/components/ui/mesh-gradient";
 
 const meta = {
-  title: "Bileşenler/Kahraman ve Zemin/Hareketli Renk Zemini",
+  title: "Bileşenler/Kahraman ve Zemin/Hareketli Degrade",
   id: "mesh-gradient",
   component: MeshGradient,
   tags: ["autodocs", "yeni"],

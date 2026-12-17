@@ -3,7 +3,7 @@
  *
  * Neden kendi aramamız (2026-12-17, sahibinin geri bildirimi: "combo yazınca
  * bulamıyoruz, hangi bileşen nerede anlaşılmıyor"): Storybook'un araması yalnız
- * görünen ada ve yola bakar. Adlar Türkçe ("Aramalı Seçim"), insanlar çoğu zaman
+ * görünen ada ve yola bakar. Adlar Türkçe ("Aramalı Liste"), insanlar çoğu zaman
  * İngilizce ya da kısaltma yazar ("combo", "modal", "sidebar"). Burada her
  * sayfa şu alanlardan bulunur: Türkçe ad, kod adı (combobox, date-picker),
  * eş anlamlar (search-aliases.ts), grup yolu, örnek adları ve açıklama.
@@ -202,7 +202,7 @@ export function search(docs: Doc[], query: string, limit = 60): Result[] {
     const name = fold(doc.name);
     if (name === q) total += 40;
     else if (name.startsWith(q)) total += 20;
-    // Eş anlam listesinde aynen geçen sorgu bilinçli bir eşleme: "tablo" → Veri Tablosu, "combo" → Aramalı Seçim.
+    // Eş anlam listesinde aynen geçen sorgu bilinçli bir eşleme: "tablo" → Veri Tablosu, "combo" → Aramalı Liste.
     if ((" " + doc.aliases.join(" ") + " ").includes(" " + q + " ")) total += 15;
     if (doc.code && (doc.code === q.replace(/ /g, "-") || doc.code.replace(/-/g, "") === q.replace(/ /g, ""))) total += 40;
     else if (doc.code && q.length >= 4) {

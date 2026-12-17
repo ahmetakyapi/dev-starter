@@ -21,7 +21,7 @@ export const SON_14_GUN = ["19 Eki", "20 Eki", "21 Eki", "22 Eki", "23 Eki", "24
 export const BILET_ACILAN = [184, 172, 196, 158, 141, 62, 48, 203, 189, 177, 166, 150, 57, 41] as const;
 export const BILET_COZULEN = [171, 180, 185, 166, 152, 70, 55, 188, 194, 181, 170, 158, 63, 49] as const;
 
-/* Bu yıl kazanılan (₺, aylık) — boardui ekranındaki iz üstünde sütunlar */
+/* Bu yıl kazanılan (₺, aylık) — board ekranındaki iz üstünde sütunlar */
 export const KAZANC = [1840, 5920, 8150, 5780, 2960, 1610, 2830, 4100, 5490, 3650, 9720, 6830] as const;
 
 /* SaaS kayıt hunisi — aşama çubukları */

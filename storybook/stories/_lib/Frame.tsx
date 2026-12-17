@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Hikaye çerçeveleri — boardui vitrini gibi: büyük yuvarlak gri kuyu, içinde
+ * Hikaye çerçeveleri — board vitrini gibi: büyük yuvarlak gri kuyu, içinde
  * bileşen, altında ad + tek cümle. Bütün hikayeler bunları kullanır ki katalog
  * tek bir el çıkmış gibi dursun.
  */

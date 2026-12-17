@@ -18,7 +18,7 @@ const CUP = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://ww
 </svg>`)}`;
 
 const meta = {
-  title: "Bileşenler/Kahraman ve Zemin/Yarım Ton Görsel",
+  title: "Bileşenler/Kahraman ve Zemin/Yarım Ton Görsel (Halftone)",
   id: "halftone-image",
   component: HalftoneImage,
   tags: ["autodocs", "yeni"],

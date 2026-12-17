@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "active-filters",
   "type": "registry:ui",
-  "title": "Etkin Süzgeçler",
+  "title": "Etkin Filtreler",
   "description": "Listenin üstünde etkin süzgeç çipleri + \"Temizle\" (3+ süzgeçli liste): neden kısaldığı gözün önünde; süzgeç yoksa hiçbir şey çizmez",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/chip.json",

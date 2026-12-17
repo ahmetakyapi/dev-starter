@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Cell, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Kahraman ve Zemin/Desen Zemin",
+  title: "Bileşenler/Kahraman ve Zemin/Desenli Arka Plan",
   id: "pattern-bg",
   component: PatternBackground,
   tags: ["autodocs", "yeni"],

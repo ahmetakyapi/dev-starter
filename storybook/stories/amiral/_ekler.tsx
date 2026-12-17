@@ -38,7 +38,7 @@ export function SecimEk() {
   const [vote, setVote] = useState<string | null>(null);
   return (
     <>
-      <Cell file="channel-matrix" name="Kanal Tablosu" note="Olay × kanal; satır başlığı ve sütun her hücrenin adında." span={3} align="stretch">
+      <Cell file="channel-matrix" name="Bildirim Tercihleri" note="Olay × kanal; satır başlığı ve sütun her hücrenin adında." span={3} align="stretch">
         <ChannelMatrix
           caption="Bildirim Kanalları"
           channels={[
@@ -55,7 +55,7 @@ export function SecimEk() {
           onValueChange={setMatrix}
         />
       </Cell>
-      <Cell file="quick-poll" name="Hızlı Oylama" note="Sonuç oy verince açılır; kendi oyuna yeniden basmak geri alır." span={3} align="stretch">
+      <Cell file="quick-poll" name="Hızlı Anket" note="Sonuç oy verince açılır; kendi oyuna yeniden basmak geri alır." span={3} align="stretch">
         <QuickPoll
           question="Kış harmanı hangi çekirdekle açılsın?"
           meta="Kavurucu ekibi · cumaya kadar"
@@ -85,13 +85,13 @@ export function FormEk() {
   const [range, setRange] = useState<DateRangeValue>({ kind: "preset", id: "30" });
   return (
     <>
-      <Cell file="date-range-presets" name="Tarih Aralığı Filtresi" note="Hazır aralıklar tek dokunuşta; özel aralık iki ayrı takvimde." span={3}>
+      <Cell file="date-range-presets" name="Tarih Aralığı" note="Hazır aralıklar tek dokunuşta; özel aralık iki ayrı takvimde." span={3}>
         <div className="grid justify-items-center gap-3">
           <DateRangePresets label="Sipariş Tarihi" presets={PRESETS} value={range} onValueChange={setRange} today={TODAY} />
           <p className="text-small text-muted">Tabloyu ve grafikleri birlikte filtreler.</p>
         </div>
       </Cell>
-      <Cell file="password-field" name="Kurallı Şifre" note="Kurallar yazdıkça yeşerir; göster butonu alanın içinde." span={3} align="stretch">
+      <Cell file="password-field" name="Şifre Alanı" note="Kurallar yazdıkça yeşerir; göster butonu alanın içinde." span={3} align="stretch">
         <PasswordField label="Yeni Şifre" name="yeni-sifre" autoComplete="new-password" />
       </Cell>
     </>
@@ -119,7 +119,7 @@ export function KatmanEk() {
   const result = 10 - (filters.kavrum?.length ? 5 : 0) - (filters.koken?.length ? 2 : 0);
   return (
     <>
-      <Cell file="filter-sheet" name="Filtre Çekmecesi" note="Telefonda filtreler alttan açılır; buton kaç kayıt kalacağını söyler." span={3}>
+      <Cell file="filter-sheet" name="Filtre Paneli" note="Telefonda filtreler alttan açılır; buton kaç kayıt kalacağını söyler." span={3}>
         <div className="grid justify-items-center gap-3">
           <Button variant="secondary" onClick={() => setOpen(true)}>
             <SlidersHorizontal aria-hidden />
@@ -189,7 +189,7 @@ export function TanitimEk() {
       <Cell file="connection-hero" name="Bağlantı Başlığı" note="İki uygulama arasında bağlantının durumu: noktalar akar, dolar ya da kırmızıya döner." span={3} className="p-0" align="stretch">
         <ConnectionHero from={{ label: BRAND.name, icon: <Coffee /> }} to={{ label: "Kargo", icon: <Truck /> }} status="connecting" className="h-full rounded-2xl" />
       </Cell>
-      <Cell file="mesh-gradient" name="Hareketli Renk Zemini" note="Kapanış bandının zemini; lekeler yavaş kayar, üstünde metin okunur." span={3} className="p-0" align="stretch">
+      <Cell file="mesh-gradient" name="Hareketli Degrade" note="Kapanış bandının zemini; lekeler yavaş kayar, üstünde metin okunur." span={3} className="p-0" align="stretch">
         <MeshGradient texture="grain" scrim className="grid h-full place-items-center rounded-2xl px-6 py-14 text-center">
           <p className="font-display text-heading font-bold text-strong text-balance">Kasım Harmanı Yolda</p>
         </MeshGradient>
@@ -213,7 +213,7 @@ export function TanitimEk() {
           })}
         />
       </Cell>
-      <Cell file="morph-nav" name="Biçim Değiştiren Menü" note="Üst menünün açılan paneli sekmeden sekmeye biçim değiştirerek kayar." span={3} align="start">
+      <Cell file="morph-nav" name="Dönüşen Menü" note="Üst menünün açılan paneli sekmeden sekmeye biçim değiştirerek kayar." span={3} align="start">
         <MorphNav
           brand={<span className="font-display font-bold text-strong">{BRAND.name}</span>}
           items={[

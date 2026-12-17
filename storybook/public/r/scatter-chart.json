@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scatter-chart",
   "type": "registry:ui",
-  "title": "Saçılım Grafiği",
+  "title": "Dağılım Grafiği (Scatter)",
   "description": "İki ölçünün ilişkisi; nokta boyu üçüncü ölçü (√ alan), renk kategori",
   "dependencies": [
     "motion@^13.5.1"

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "art-mat",
   "type": "registry:ui",
-  "title": "Sergi Paspartusu",
+  "title": "Paspartu Çerçeve",
   "description": "Sergi paspartusu: ürün penceresi boyalı katman (`strata`), kareli kağıt (`grid`), sulu boya gök (`wash`) ya da piksel süzülmüş renk akışı (`smear`) zeminde; yırtık kenar, `crop` alttan kırpar, `scrollInset` bant → kart daralır",
   "dependencies": [
     "motion@^13.5.1"

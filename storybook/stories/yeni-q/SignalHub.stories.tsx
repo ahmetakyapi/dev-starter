@@ -4,7 +4,7 @@ import { expect, within } from "storybook/test";
 import { SignalHub } from "@/components/ui/signal-hub";
 
 const meta = {
-  title: "Bileşenler/Yapay Zeka/Sinyal Göbeği",
+  title: "Bileşenler/Yapay Zeka/Sinyal Merkezi",
   id: "signal-hub",
   component: SignalHub,
   tags: ["autodocs", "yeni"],

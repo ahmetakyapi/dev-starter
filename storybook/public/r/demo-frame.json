@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "demo-frame",
   "type": "registry:ui",
-  "title": "Lab Çerçevesi",
+  "title": "Demo Çerçevesi",
   "description": "Lab kartı: canlı bileşen noktalı zeminli kuyuda, altında \"**Kalın başlık.** soluk açıklama\" künyesi + isteğe \"Devamı\"; sahne seçici yuvası",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

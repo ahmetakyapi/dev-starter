@@ -6,7 +6,7 @@ import { DigitRoll } from "@/components/ui/digit-roll";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Rakam Yuvarlama",
+  title: "Bileşenler/Veri ve Listeler/Dönen Rakamlar",
   id: "digit-roll",
   component: DigitRoll,
   tags: ["autodocs"],

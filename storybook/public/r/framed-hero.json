@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "framed-hero",
   "type": "registry:ui",
-  "title": "Çerçeveli Kahraman",
+  "title": "Çerçeveli Hero",
   "description": "Çerçeveli kahraman: ilk ekran sayfa kenarından içeride yuvarlak bir pencere; atmosferik zemin (ufuk, manzara, video), ortada hap menü, ortalı başlık, altta logo/kanıt şeridi",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

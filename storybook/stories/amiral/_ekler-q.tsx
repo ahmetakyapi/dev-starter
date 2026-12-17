@@ -37,7 +37,7 @@ function Mini({ title }: { title: string }) {
 export function TanitimQ() {
   return (
     <>
-      <Cell file="art-mat" name="Sergi Paspartusu" note="Ürün penceresi boyalı, kareli ya da sulu boya zeminde; yırtık kenar, palet ile döner." span={3} size="lg" align="stretch">
+      <Cell file="art-mat" name="Paspartu Çerçeve" note="Ürün penceresi boyalı, kareli ya da sulu boya zeminde; yırtık kenar, palet ile döner." span={3} size="lg" align="stretch">
         <div className="grid gap-3 sm:grid-cols-2">
           <ArtMat variant="strata" tone="earth" edge="torn" pad="sm">
             <Mini title={`${BRAND.name} · Şubeler`} />
@@ -89,7 +89,7 @@ export function TanitimQ() {
 /* ── Yapay Zeka ───────────────────────────────────────────────────────── */
 export function AjanQ() {
   return (
-    <Cell file="signal-hub" name="Sinyal Göbeği" note="Ortada işaret, altında çalışan ajan kartları, çevrede bitmiş işler. Çizgiler bir kez çizilir." span={6} size="lg" align="stretch">
+    <Cell file="signal-hub" name="Sinyal Merkezi" note="Ortada işaret, altında çalışan ajan kartları, çevrede bitmiş işler. Çizgiler bir kez çizilir." span={6} size="lg" align="stretch">
       <SignalHub
         label="Kıyı Kahve ajanları (örnek)"
         mark={<Grid3x3 />}

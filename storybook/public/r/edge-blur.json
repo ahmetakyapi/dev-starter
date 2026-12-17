@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "edge-blur",
   "type": "registry:ui",
-  "title": "Kenar Buğusu",
+  "title": "Kenar Bulanıklığı",
   "description": "Yatay şeridin kenarlarında kademeli buğu (3-4 `backdrop-filter` katmanı, maskeyle dilimli) + solma; `scrollable` ile kendisi kayan liste, kenar buğusu kaydırma konumuna göre",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

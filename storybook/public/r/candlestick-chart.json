@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "candlestick-chart",
   "type": "registry:ui",
-  "title": "Mum Grafiği",
+  "title": "Mum Grafiği (Candlestick)",
   "description": "Dönemin İÇİNDEKİ hareket de önemliyse (fiyat, kur, gün içi aralık): AYDK mumları, yükselen içi boş / düşen dolu; altta hacim şeridi, son kapanışta kesik çizgi + eksen etiketi, artı imleç, üstte tarih ve A-Y-D-K okuma satırı; eksen sıfırdan başlamaz (`priceTicks`). Yalnız gidişat için `line-chart`",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

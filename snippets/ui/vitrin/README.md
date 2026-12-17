@@ -1,6 +1,6 @@
 # snippets/ui/vitrin — Yaşayan Bileşen Vitrini
 
-`snippets/ui` bileşenlerinin gerçekçi Türkçe verilerle, boardui vitrini
+`snippets/ui` bileşenlerinin gerçekçi Türkçe verilerle, board vitrini
 düzeninde (büyük yuvarlak kart + altında ad ve tek cümle) gösterildiği beş
 sayfa. Her biri bir bileşenin **doğru kullanımının** örneğidir: prop'lar,
 etiketler, durumlar. Bileşeni projeye alırken önce buradaki kullanıma bak.

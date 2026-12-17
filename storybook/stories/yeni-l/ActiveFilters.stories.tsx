@@ -25,7 +25,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Gezinme/Etkin Süzgeçler",
+  title: "Bileşenler/Gezinme/Etkin Filtreler",
   id: "active-filters",
   component: ActiveFilters,
   tags: ["autodocs", "yeni"],

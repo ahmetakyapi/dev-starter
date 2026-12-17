@@ -13,7 +13,7 @@ const ITEMS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Anahtar Değer Listesi",
+  title: "Bileşenler/Veri ve Listeler/Bilgi Listesi (Key-Value)",
   id: "key-value-list",
   component: KeyValueList,
   tags: ["autodocs", "yeni"],

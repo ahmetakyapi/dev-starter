@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "scroll-hide-bar",
   "type": "registry:ui",
-  "title": "Kaydırınca Çekilen Çubuk",
+  "title": "Kaydırınca Gizlenen Çubuk",
   "description": "Uzun akışta yüzen hap çubuk: aşağı kaydırınca çekilir, yukarıda geri gelir (süzgeç çubuğu, okuma araçları); `useScrollHideBar().hold()`",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/lib-utils.json"

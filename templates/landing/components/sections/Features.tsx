@@ -17,7 +17,7 @@ import { SectionHeading } from "./SectionHeading";
  *
  * Kart = gri kuyu (`bg-surface rounded-2xl`), demo parçaları içinde beyaz
  * karo; kart içinde kart yok. Başlık + tek cümle demonun ALTINDA: göz önce
- * ürünü görür, sonra adını okur (boardui vitrin sırası).
+ * ürünü görür, sonra adını okur (board vitrin sırası).
  *
  * Izgara: masaüstünde üstte geniş + dar, altta üç eşit; tablette iki sütun
  * (geniş kart tam satır), telefonda tek sütun. Demo sahnesi SABİT YÜKSEKLİK:

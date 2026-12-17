@@ -4,7 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Form/Aç-Kapa Butonu",
+  title: "Bileşenler/Form/Aç-Kapa Anahtarı (Switch)",
   id: "switch",
   component: Switch,
   tags: ["autodocs"],

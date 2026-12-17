@@ -10,7 +10,7 @@ const STEPS: Step[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Gezinme/Adım Göstergesi",
+  title: "Bileşenler/Gezinme/Adım Göstergesi (Stepper)",
   id: "stepper",
   component: Stepper,
   tags: ["autodocs"],

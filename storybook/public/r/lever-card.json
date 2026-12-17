@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "lever-card",
   "type": "registry:ui",
-  "title": "Kaldıraç Kartı",
+  "title": "Senaryo Kartı",
   "description": "Senaryo kaldıracı: anahtar, büyük etki değeri (\"+1,5 puan\"), hedef açığının kapanan payı; `LeverGrid` dört karolu satır; `ForecastChart` ile birlikte",
   "registryDependencies": [
     "https://dev-starter-storybook.vercel.app/r/switch.json",

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "ruler-toc",
   "type": "registry:ui",
-  "title": "Cetvel İçindekiler",
+  "title": "Cetvelli İçindekiler",
   "description": "Uzun akışta (portfolyo, vaka çalışması) sol kenarda çizgi cetveli içindekiler: imleç altında çan eğrisiyle uzayan çizgiler, okunan bölüm uzun, balonda \"01 · Ad\" + önizleme; dar ekranda \"01 Hoş geldin\" butonu",
   "dependencies": [
     "lucide-react@^1.51.0"
