@@ -15,12 +15,12 @@ function Screen() {
   return (
     <div className="grid min-h-dvh content-start gap-6 p-6">
       <div className="flex items-center justify-between gap-3">
-        <div data-tour="arama" className="h-11 w-72 rounded-md bg-surface-sunken shadow-well" />
+        <div data-tour="arama" className="h-11 min-w-0 flex-1 rounded-md bg-surface-sunken shadow-well sm:max-w-72" />
         <Button onClick={() => setOpen(true)}>Turu Başlat</Button>
       </div>
-      <div data-tour="ozet" className="grid grid-cols-3 gap-3">
+      <div data-tour="ozet" className="grid gap-3 sm:grid-cols-3">
         {["Açık Talep 8", "Bugün Çözülen 5", "Ortalama Yanıt 6 dk"].map((t) => (
-          <div key={t} className="rounded-xl bg-overlay p-5 text-title font-semibold text-strong shadow-raised">
+          <div key={t} className="rounded-xl bg-overlay p-4 text-title font-semibold text-strong shadow-raised sm:p-5">
             {t}
           </div>
         ))}

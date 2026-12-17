@@ -704,7 +704,7 @@ export function RaporlarPage({ params, go }: PageProps) {
       </div>
 
       <Panel id="ozet-kesinti" title="En Çok Etkileyen Kesintiler" note="Son 30 günde etkilenen abone sayısına göre ilk altı plansız kesinti.">
-          <ul role="list" aria-label="En Çok Etkileyen Kesintiler" className="grid divide-y divide-line-soft md:grid-cols-2 md:divide-y-0 md:[&>li]:border-b md:[&>li]:border-line-soft">
+          <ul role="list" aria-label="En Çok Etkileyen Kesintiler" className="grid grid-cols-1 divide-y divide-line-soft md:grid-cols-2 md:divide-y-0 md:[&>li]:border-b md:[&>li]:border-line-soft">
             {brk.top.map((o) => (
               <li key={o.id} className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
                 <span className="min-w-0 truncate text-base text-body"><span className="kz-mono text-strong">{o.id}</span> · {o.cause}</span>

@@ -211,6 +211,12 @@ Bağlı kurallar:
   açılmaz. Ölçülür: `npm run scan:responsive` → `DELIK`, `BOY-FARKI`.
 - **Izgara hücresi `minmax(0, 1fr)`.** Düz `1fr` uzun bir kelimeyi sığdırmak
   için kolonu genişletir ve sayfa yatay taşar (simayahi).
+  Sütun vermeyen düz `grid` de aynı: örtük sütun içeriğe göre büyür; tek
+  sütunlu yığında `grid-cols-1` yaz (❌ `grid gap-5` → paylaşım satırı 390'da
+  445'e taştı; ✅ `grid grid-cols-1 gap-5`). Mistakes #138.
+- **Kaydırılan katman sıfır genişlikte.** İmleç, ipucu gibi `%` ile kayan
+  katman `inset-0` + `translateX` ile değil `inset-y-0 w-0` + `left: %` ile
+  konumlanır; tam genişlik kutu sağ kenarda sayfayı taşırır (#138).
 
 ---
 

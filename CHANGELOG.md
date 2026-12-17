@@ -14,6 +14,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Bileşen ve ekran belgelerinde **Görünüm: Web | Mobil**. Mobilde her örnek 390 px'lik kendi çerçevesinde açılır, sayfanın medya sorguları gerçekten telefon genişliğini görür; seçim tarayıcıda kalır. Tek hikaye görünümünde genişlik seçici Türkçe: Mobil (390), Tablet (834), Masaüstü (1440).
 - Şablonların 404 ve hata sayfaları sayfanın tamamını kullanıyor: büyük başlık, hafif marka ışığı, tek eylem, 404'te üç yardımcı ipucu; kök hata sayfası da aynı ölçekte.
 - Referans kaynak adları kod yorumlarından ve bilgi tabanından çıkarıldı (tur adıyla anılır).
+- Mobil önizleme ikinci tur: telefonlar gerçek gövdeli (durum çubuğu, ada, ev çizgisi), sahne zemininde yan yana; ekran örnekleri tam telefon boyunda ve içinde kayar, her telefonun altında "Tam Ekran Aç". Sekmeler ve Web | Mobil anahtarı kaydırırken üstte kalır (yapışık şerit). Telefondan açılan belgede anahtar yok, sayfa zaten mobil.
+- 390 ve 1440 px taraması (1.129 hikaye): 24 taşma düzeldi, yeniden taramada 0. Ortalanmış hikaye kökü ekranı aşmaz; `share-panel` dar ekranda adı kesmez (etiket alta, iki yüz + sayı); imleç katmanı taşmaz (`area`, `line`, `forecast`, `candlestick`); `card-fan`, `heatmap` ipucu, `palette-switcher` (kenar solması), `flank-showcase` ışığı, Ürün Turu ve Görsel Büyütücü örnekleri telefona uydu. Ders: `knowledge/mistakes.md` #138.
 - Kayıtlar: `knowledge/decisions.md` → "Katalog Bilgi Mimarisi ve Arama" → "Değişti (2026-12-17, üçüncü tur)".
 
 ### Katalog ikinci tur: düz ağaç, ikonlu menü, sekmeli belge — 2026-12-17

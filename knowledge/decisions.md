@@ -2418,4 +2418,9 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
 - **Web / Mobil önizleme:** kutuyu daraltmak yetmez (Tailwind `sm:`/`lg:` görüntü
   alanına bakar); mobilde her örnek ayrı iframe'de 390 px. Web görünümü saklı
   da olsa çizili kalır: play testleri ve "Kodu Göster" ona bağlı.
+- **Mobil önizleme, ikinci tur** (Ahmet: "mobil deneyim eksik, sanatsal ve
+  kusursuz olsun", "kaydırırken üstte kalsın"): telefon gövdesi (durum çubuğu,
+  ada, ev çizgisi) noktalı sahnede yan yana; bileşen telefonu en az 520 px,
+  ekran telefonu 844'ün tamamı ve içinde kayar. Sekmeler + anahtar yapışık
+  şerit. Dar ekranda (≤ 760 px) anahtar yok: telefonda sayfa zaten mobil.
 

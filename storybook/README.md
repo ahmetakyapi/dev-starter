@@ -107,9 +107,11 @@ koyu tema kopyası hikayeler `!autodocs` ile belgede yok, testte var. Veri `snip
 
 ## Web / Mobil ve Kenar Çubuğu İkonları
 
-Örnekler sekmesinin üstündeki **Görünüm: Web | Mobil** anahtarı her örneği
-390 px'lik kendi çerçevesinde açar (ayrı iframe: `sm:`/`lg:` gerçekten telefon
-genişliğini görür); seçim tarayıcıda kalır. Tek hikaye görünümünde araç
+Sekmelerin yanındaki **Web | Mobil** anahtarı (kaydırırken üstte kalır) her
+örneği telefon gövdesinde, 390 px'lik kendi iframe'inde açar (`sm:`/`lg:`
+gerçekten telefon genişliğini görür); ekran örnekleri tam boy ve içinde kayar,
+"Tam Ekran Aç" tek hikayeyi Mobil genişlikte açar. Seçim tarayıcıda kalır;
+telefondan açılan belgede anahtar yok. Tek hikaye görünümünde araç
 çubuğundaki genişlik seçici: Mobil (390), Tablet (834), Masaüstü (1440).
 
 Kenar çubuğundaki her satırın ikonu `scripts/sidebar-icons.mjs`ten gelir

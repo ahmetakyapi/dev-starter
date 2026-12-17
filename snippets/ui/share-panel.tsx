@@ -65,7 +65,7 @@ const initials = (name: string) =>
 export function SharePanel({ link, access, linkLabel = "Bağlantı", heading = "Paylaşılanlar", className }: SharePanelProps) {
   const open = access.some((a) => a.checked);
   return (
-    <div className={cn("grid gap-5", className)}>
+    <div className={cn("grid grid-cols-1 gap-5", className)}>
       <div>
         <div className="flex min-h-12 items-center gap-2.5 rounded-lg bg-surface py-1.5 pr-1.5 pl-3 ring-1 ring-inset ring-line-soft">
           <Link2 aria-hidden className="size-4 shrink-0 text-muted" />
@@ -91,10 +91,13 @@ export function SharePanel({ link, access, linkLabel = "Bağlantı", heading = "
                   <span aria-hidden className="inline-grid size-8 shrink-0 place-items-center rounded-full bg-surface text-small font-semibold text-body ring-1 ring-inset ring-line-soft [&_svg]:size-4">
                     {a.icon ?? initials(a.label)}
                   </span>
-                  <span className="min-w-0 truncate">{a.label}</span>
-                  {a.tag ? (
-                    <span className="shrink-0 rounded-md px-1.5 py-0.5 text-micro font-medium text-body ring-1 ring-inset ring-line">{a.tag}</span>
-                  ) : null}
+                  {/* Dar ekranda etiket adın altına iner: ad kesilmeden okunur. */}
+                  <span className="flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+                    <span className="max-w-full truncate">{a.label}</span>
+                    {a.tag ? (
+                      <span className="shrink-0 rounded-md px-1.5 py-0.5 text-micro font-medium text-body ring-1 ring-inset ring-line">{a.tag}</span>
+                    ) : null}
+                  </span>
                   {a.people?.length ? (
                     <span className="ml-auto flex shrink-0 items-center pl-2">
                       <span className="sr-only">, {a.people.length} kişi</span>
@@ -102,13 +105,19 @@ export function SharePanel({ link, access, linkLabel = "Bağlantı", heading = "
                         <span
                           key={name}
                           aria-hidden
-                          className={cn("grid size-7 place-items-center rounded-full bg-surface-raised text-micro font-semibold text-body ring-2 ring-overlay", i > 0 && "-ml-1.5")}
+                          className={cn("grid size-7 place-items-center rounded-full bg-surface-raised text-micro font-semibold text-body ring-2 ring-overlay", i > 0 && "-ml-1.5", i > 1 && "max-sm:hidden")}
                         >
                           {initials(name)}
                         </span>
                       ))}
+                      {/* Telefonda iki yüz + kalan sayı; genişte dört yüz + kalan. */}
+                      {a.people.length > 2 ? (
+                        <span aria-hidden className="-ml-1.5 grid size-7 place-items-center rounded-full bg-surface-raised text-micro text-body ring-2 ring-overlay sm:hidden">
+                          +{a.people.length - 2}
+                        </span>
+                      ) : null}
                       {a.people.length > 4 ? (
-                        <span aria-hidden className="-ml-1.5 grid size-7 place-items-center rounded-full bg-surface-raised text-micro text-body ring-2 ring-overlay">
+                        <span aria-hidden className="-ml-1.5 hidden size-7 place-items-center rounded-full bg-surface-raised text-micro text-body ring-2 ring-overlay sm:grid">
                           +{a.people.length - 4}
                         </span>
                       ) : null}

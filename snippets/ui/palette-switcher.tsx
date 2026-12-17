@@ -138,7 +138,7 @@ export function PaletteSwitcher({
   return (
     <div
       className={cn(
-        "flex max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full border border-line bg-overlay p-1 shadow-floating",
+        "flex max-w-[min(100%,calc(100vw-2rem))] items-center gap-1 rounded-full border border-line bg-overlay p-1 shadow-floating",
         floating && "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2",
         className,
       )}
@@ -146,7 +146,10 @@ export function PaletteSwitcher({
       <div
         role="radiogroup"
         aria-label={label}
-        className="flex min-w-0 items-center overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
+        className={
+          // Dar ekranda renkler kayar; sağ kenar solar ki devamı olduğu görülsün (sığarsa solma boş dolguya düşer).
+          "flex min-w-0 items-center overflow-x-auto overscroll-x-contain [scrollbar-width:none] max-sm:pr-5 max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-1.5rem),transparent)]"
+        }
       >
         {palettes.map((palette, index) => {
           const selected = index === selectedIndex;

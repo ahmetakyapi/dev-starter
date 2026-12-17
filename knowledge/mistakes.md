@@ -35,6 +35,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Açık Karo Projesinden (2026-12-05) | 128–134 | canlı-önizleme, hedefleme, panel, duyarlılık, üst-çubuk, buton, tarama |
 | Sayfa Sonu ve Afiş Turu (2026-12-08) | 135 | storybook, kapsam, ci, ci-local |
 | Kırmızı CI Taraması (2026-12-11) | 136–137 | github-actions, npm-yayın, vercel-önizleme, ci-local, e-posta |
+| Katalog Telefon Taraması (2026-12-17) | 138 | storybook, taşma, grid, mobil, imleç-katmanı |
 
 ---
 
@@ -2084,7 +2085,32 @@ düzelt, kuralı projeye yaz. `game-dev` iskeletindeki `vercel.json` zaten
 gerektiren adım yerelde koşmuyorsa push'tan sonra CI beklenir ve kırmızı aynı
 turda kapatılır. Vercel'e bağlı her projede ajan dalları önizleme derlemez.
 
+## Katalog Telefon Taraması (2026-12-17)
+
+### 138. Masaüstünde Sığan Parça Telefonda Taştı; Tarama Göstermeden Kimse Görmedi
+
+**Hata**: 1.129 hikaye 390 pikselde tarandı (görünür öğe ekranın dışında mı):
+24'ü taşıyordu. Paylaşım panelinin bağlantı satırı 445'e, yay şeridi 520'ye,
+yelpaze kartlar iki yana, ısı haritası ipucu sağ kenardan; üç grafikte imleç
+katmanı (görünmez kutu) sayfanın dışına uzanıyordu.
+
+**Sebep**: Üç kalıp. (1) Storybook'un ortalanmış düzeninde kök içerik kadar
+genişler, `max-w-lg` kart 390'a inmez. (2) Sütun vermeyen `grid`: örtük sütun
+en uzun içeriğe göre büyür, `truncate` hiç devreye girmez. (3) `inset-0` +
+`translateX(%)` ile kayan tam genişlik katman, sağ uçta kutunun tamamını
+dışarı iter; kutu boş olsa da yatay kaydırma açabilir.
+
+**Çözüm**: `preview.css` → `.sb-main-centered #storybook-root { max-width:
+100%; min-width: 0 }`; tek sütunlu yığınlar `grid-cols-1`; imleç katmanları
+`inset-y-0 w-0` + `left: %` (area, line, forecast, candlestick). Yelpaze
+kart genişliği `clamp()`, ipucu kenardan ≥ 80 px. Yeniden tarama: 390 ve
+1440'ta 0 bulgu.
+
+**Kural**: Yeni bileşen hikayesi 390'da da açılıp bakılır; taşma tarafı tek
+ölçüyle denetlenir (görünür öğenin `getBoundingClientRect` sağ ucu ≤ ekran).
+Rehber: `guides/05-components.md` § 3 (ızgara ve kayan katman).
+
 ---
 
-*Son güncelleme: 2026-12-11*
+*Son güncelleme: 2026-12-17*
 *Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*

@@ -332,7 +332,7 @@ export function ForecastChart({
             {empty ? <p className="absolute inset-0 grid place-items-center text-small text-muted">Bu dönem için veri yok</p> : null}
 
             {active !== null && !empty ? (
-              <div aria-hidden className="pointer-events-none absolute inset-0 transition-transform duration-150 ease-out motion-reduce:transition-none" style={{ transform: `translateX(${pct(active)}%)` }}>
+              <div aria-hidden className="pointer-events-none absolute inset-y-0 w-0 transition-[left] duration-150 ease-out motion-reduce:transition-none" style={{ left: `${pct(active)}%` }}>
                 <span className="absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-line-strong" />
                 <div className={cn("absolute top-1 left-0 min-w-40 rounded-md bg-overlay px-2.5 py-2 shadow-floating", pct(active) > 58 ? "-translate-x-[calc(100%+10px)]" : "translate-x-2.5")}>
                   <p className="text-micro text-muted">{labels[active]}</p>

@@ -346,12 +346,12 @@ export function CandlestickChart({
               </svg>
             ) : null}
 
-            {/* Dikey imleç: fiyat ve hacim şeridini birlikte keser; tam genişlik katman translateX(%) ile kayar. */}
+            {/* Dikey imleç: fiyat ve hacim şeridini birlikte keser; sıfır genişlik katman `left` ile kayar (tam genişlik katman sağ kenarda sayfayı taşırıyordu). */}
             {active !== null ? (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 transition-transform duration-100 ease-out motion-reduce:transition-none"
-                style={{ transform: `translateX(${pct(active)}%)` }}
+                className="pointer-events-none absolute inset-y-0 w-0 transition-[left] duration-100 ease-out motion-reduce:transition-none"
+                style={{ left: `${pct(active)}%` }}
               >
                 <span className="absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-line-strong" />
               </div>

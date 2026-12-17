@@ -96,7 +96,7 @@ export const Inline: Story = {
   args: { floating: false },
   render: (args) => (
     <Frame width="lg">
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <PalettePreview />
         <div className="flex justify-center">
           <PaletteSwitcher {...args} />

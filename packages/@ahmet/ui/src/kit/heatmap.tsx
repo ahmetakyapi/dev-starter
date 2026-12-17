@@ -113,7 +113,7 @@ export function Heatmap({
   const reduce = useReducedMotion();
   const shown = useInView(scroller, { once: true, amount: 0.3 }) || reduce === true;
   const [active, setActive] = useState<number | null>(null);
-  const [tip, setTip] = useState<{ x: number; y: number } | null>(null);
+  const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
   const [live, setLive] = useState("");
 
   // Açılışta en yeni haftayı göster (telefonda geçmiş solda, kaydırılarak).
@@ -128,7 +128,7 @@ export function Heatmap({
     if (!cell || !box) return;
     const r = cell.getBoundingClientRect();
     setActive(index);
-    setTip({ x: r.left + r.width / 2 - box.left, y: r.top - box.top });
+    setTip({ x: r.left + r.width / 2 - box.left, y: r.top - box.top, w: box.width });
   }
 
   function onPointer(event: PointerEvent<HTMLDivElement>) {
@@ -224,7 +224,8 @@ export function Heatmap({
         <div
           aria-hidden
           className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full rounded-md bg-overlay px-2.5 py-1.5 whitespace-nowrap shadow-floating"
-          style={{ left: tip.x, top: tip.y - 6 }}
+          // Kenardaki hücrede ipucu kutunun dışına taşmasın (telefonda sağ sütun): merkez kenardan ≥ 80 px.
+          style={{ left: `clamp(80px, ${tip.x}px, ${Math.max(80, tip.w - 80)}px)`, top: tip.y - 6 }}
         >
           <p className="text-small font-semibold text-strong tabular-nums">
             {number.format(current.value)} {unit}

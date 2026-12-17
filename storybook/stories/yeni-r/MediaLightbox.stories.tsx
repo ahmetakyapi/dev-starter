@@ -32,15 +32,15 @@ function Demo() {
   const box = useLightbox(ITEMS.length);
   return (
     <Frame width="lg">
-      <ul className="grid grid-cols-3 gap-3">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {ITEMS.map((item, i) => (
-          <li key={item.id}>
+          <li key={item.id} className="min-w-0">
             <button
               type="button"
               onClick={() => box.show(i)}
               className="grid w-full gap-2 rounded-xl border border-line bg-surface p-2 text-left text-small text-strong transition-colors hover:bg-surface-sunken"
             >
-              <span aria-hidden className="pointer-events-none origin-top-left">
+              <span aria-hidden className="pointer-events-none block min-w-0 overflow-hidden rounded-lg">
                 {item.node}
               </span>
               <span className="truncate px-1">{item.title}</span>

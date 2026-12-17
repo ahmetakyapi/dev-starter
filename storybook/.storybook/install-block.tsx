@@ -1,5 +1,7 @@
 import { Description, DocsContext, Primary, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
 import {
+  ArrowUpRight,
+  BatteryFull,
   Braces,
   Bot,
   Check,
@@ -18,11 +20,13 @@ import {
   PackageOpen,
   Palette,
   Rocket,
+  Signal,
   ShieldCheck,
   Smartphone,
   SquareTerminal,
   Terminal,
   WandSparkles,
+  Wifi,
   Zap,
 } from "lucide-react";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
@@ -627,9 +631,10 @@ function PropsTable({ empty }: { empty?: ReactNode }) {
 }
 
 /* ---- Web / Mobil önizleme (2026-12-17, sahibinin isteği: "componentlerin ve örnek ekranların
-   webde ve mobilde nasıl göründüğünü anında ayarlayabilelim"). Mobilde her örnek 390 px'lik
-   kendi çerçevesinde (ayrı iframe) çizilir: sayfanın medya sorguları (sm:, lg:) gerçekten 390'ı
-   görür, yalnız kutu daralmaz. Seçim tarayıcıda kalır; sayfadan sayfaya geçince değişmez. */
+   webde ve mobilde nasıl göründüğünü anında ayarlayabilelim"; ikinci tur: "mobil deneyim eksik,
+   sanatsal ve kusursuz olsun", "kaydırırken üstte kalsın"). Mobilde her örnek gerçek bir telefon
+   gövdesinde, kendi iframe'inde çizilir: sayfanın medya sorguları (sm:, lg:) 390'ı görür.
+   Seçim tarayıcıda kalır; sayfadan sayfaya geçince değişmez. Şerit (sekmeler + anahtar) yapışık. */
 type Device = "web" | "mobile";
 const DEVICE_KEY = "ds-device";
 const readDevice = (): Device => {
@@ -639,109 +644,28 @@ const readDevice = (): Device => {
     return "web";
   }
 };
-
-function DeviceSwitch({ value, onChange }: { value: Device; onChange: (d: Device) => void }) {
-  const opts = [
-    { id: "web", label: "Web", icon: <Monitor /> },
-    { id: "mobile", label: "Mobil", icon: <Smartphone /> },
-  ] as const;
-  return (
-    <Unstyled>
-      <div className="mb-6 flex items-center justify-end gap-3">
-        <span className="text-sm text-muted">Görünüm</span>
-        <div role="radiogroup" aria-label="Önizleme genişliği" className="inline-flex rounded-full bg-sunken p-1 shadow-[inset_0_0_0_1px_var(--color-line)]">
-          {opts.map((o) => {
-            const on = o.id === value;
-            return (
-              <button
-                key={o.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => onChange(o.id)}
-                className={
-                  "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors [&_svg]:size-4 " +
-                  (on ? "bg-overlay text-strong shadow-raised" : "text-muted hover:text-strong")
-                }
-              >
-                {o.icon}
-                {o.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </Unstyled>
-  );
-}
-
-/** Tek örnek, 390 px çerçevede. Yükseklik içeriğe göre (aynı kökenli iframe ölçülür). */
-function PhoneFrame({ id, name, fullscreen }: { id: string; name: string; fullscreen: boolean }) {
-  const ref = useRef<HTMLIFrameElement>(null);
-  const [h, setH] = useState(fullscreen ? 760 : 240);
-  const root = document.documentElement;
-  const globals = `theme:${root.dataset.theme ?? "light"};palette:${root.dataset.palette ?? "signature"}`;
+/* Dar ekranda (telefon, dar pencere) sayfa zaten gerçek mobil düzende: anahtar saklanır, Web çizilir. */
+const NARROW = "(max-width: 760px)";
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => typeof matchMedia !== "undefined" && matchMedia(NARROW).matches);
   useEffect(() => {
-    const frame = ref.current;
-    if (!frame || fullscreen) return;
-    let ro: ResizeObserver | undefined;
-    const hook = () => {
-      const el = frame.contentDocument?.getElementById("storybook-root");
-      if (!el) return;
-      ro?.disconnect();
-      ro = new ResizeObserver(() => setH(Math.min(900, Math.max(160, Math.ceil(el.getBoundingClientRect().height) + 48))));
-      ro.observe(el);
-    };
-    frame.addEventListener("load", hook);
-    return () => {
-      frame.removeEventListener("load", hook);
-      ro?.disconnect();
-    };
-  }, [fullscreen]);
-  return (
-    <iframe
-      ref={ref}
-      id={`iframe--${id}--phone`}
-      title={`${name}, mobil önizleme`}
-      src={`iframe.html?id=${id}&viewMode=story&globals=${globals}`}
-      loading="lazy"
-      className="ds-phone-frame"
-      style={{ height: h }}
-    />
-  );
-}
-
-function MobileExamples() {
-  const ctx = useContext(DocsContext);
-  // Tema ya da palet değişince çerçeveler yeni değerle yeniden açılsın.
-  const [look, setLook] = useState("");
-  useEffect(() => {
-    const root = document.documentElement;
-    const read = () => setLook(`${root.dataset.theme}-${root.dataset.palette}`);
-    read();
-    const mo = new MutationObserver(read);
-    mo.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
-    return () => mo.disconnect();
+    const mq = matchMedia(NARROW);
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
   }, []);
-  const stories = ctx
-    .componentStories()
-    .filter((s) => s.tags?.includes("autodocs") && !s.tags?.includes("!autodocs"));
-  return (
-    <Unstyled>
-      <div className="ds-mobile flex flex-col gap-10">
-        {stories.map((s, k) => (
-          <section key={s.id} className="flex flex-col items-center gap-3">
-            {k ? <h3 className="self-start text-lg font-semibold text-strong">{s.name}</h3> : null}
-            <PhoneFrame key={look} id={s.id} name={s.name} fullscreen={s.parameters?.layout === "fullscreen"} />
-          </section>
-        ))}
-      </div>
-    </Unstyled>
-  );
+  return narrow;
 }
-
-function Examples() {
-  const [device, setDevice] = useState<Device>(readDevice);
+function useDevice() {
+  const narrow = useNarrow();
+  const [chosen, setDevice] = useState<Device>(readDevice);
+  const device: Device = narrow ? "web" : chosen;
+  useEffect(() => {
+    document.documentElement.dataset.dsDevice = device;
+    return () => {
+      delete document.documentElement.dataset.dsDevice;
+    };
+  }, [device]);
   const change = (d: Device) => {
     setDevice(d);
     try {
@@ -750,9 +674,122 @@ function Examples() {
       /* gizli pencere */
     }
   };
+  return [device, change, narrow] as const;
+}
+
+function DeviceSwitch({ value, onChange }: { value: Device; onChange: (d: Device) => void }) {
+  const opts = [
+    { id: "web", label: "Web", icon: <Monitor /> },
+    { id: "mobile", label: "Mobil", icon: <Smartphone /> },
+  ] as const;
+  return (
+    <div role="radiogroup" aria-label="Önizleme Genişliği" className="ds-device-switch">
+      {opts.map((o) => (
+        <button key={o.id} type="button" role="radio" aria-checked={o.id === value} onClick={() => onChange(o.id)}>
+          {o.icon}
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Telefonun üst şeridi: saat, sinyal, kablosuz, pil. Süs değil, ölçek: içerik bunun altında başlar. */
+function StatusBar() {
+  return (
+    <div aria-hidden className="ds-phone-status">
+      <span>9:41</span>
+      <span className="ds-phone-island" />
+      <span className="ds-phone-icons">
+        <Signal />
+        <Wifi />
+        <BatteryFull />
+      </span>
+    </div>
+  );
+}
+
+const SCREEN_H = 844 - 50; // 390 × 844 ekranın durum çubuğu altı
+// Bileşen telefonunun en kısa boyu: yan yana telefonlar çoğunlukla aynı boyda dursun.
+const MIN_H = 520;
+
+/** Tek örnek, telefon gövdesinde. Bileşen örneği içeriğine göre uzar (aynı kökenli iframe ölçülür),
+ *  ekran örneği tam telefon boyunda ve içinde kayar. */
+function Phone({ id, name, screen, look }: { id: string; name: string; screen: boolean; look: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [h, setH] = useState(screen ? SCREEN_H : MIN_H);
+  const [theme, palette] = look.split("|");
+  useEffect(() => {
+    const frame = ref.current;
+    if (!frame || screen) return;
+    let ro: ResizeObserver | undefined;
+    const hook = () => {
+      const el = frame.contentDocument?.getElementById("storybook-root");
+      if (!el) return;
+      ro?.disconnect();
+      ro = new ResizeObserver(() => setH(Math.min(SCREEN_H, Math.max(MIN_H, Math.ceil(el.getBoundingClientRect().height) + 96))));
+      ro.observe(el);
+    };
+    frame.addEventListener("load", hook);
+    return () => {
+      frame.removeEventListener("load", hook);
+      ro?.disconnect();
+    };
+  }, [screen]);
+  return (
+    <figure className="ds-phone-item">
+      <div className="ds-phone">
+        <div className="ds-phone-screen">
+          <StatusBar />
+          <iframe
+            ref={ref}
+            id={`iframe--${id}--phone`}
+            title={`${name}, telefonda`}
+            src={`iframe.html?id=${id}&viewMode=story&globals=theme:${theme};palette:${palette}`}
+            loading="lazy"
+            style={{ height: h }}
+          />
+          <span aria-hidden className="ds-phone-home" />
+        </div>
+      </div>
+      <figcaption>
+        <span>{name}</span>
+        <a href={`./?path=/story/${id}&globals=viewport:mobile2`} target="_top">
+          Tam Ekran Aç
+          <ArrowUpRight />
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+function MobileExamples() {
+  const ctx = useContext(DocsContext);
+  // Tema ya da palet değişince telefonlar yeni değerle yeniden açılsın.
+  const [look, setLook] = useState("light|signature");
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setLook(`${root.dataset.theme ?? "light"}|${root.dataset.palette ?? "signature"}`);
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
+    return () => mo.disconnect();
+  }, []);
+  const all = ctx.componentStories().filter((s) => s.tags?.includes("autodocs") && !s.tags?.includes("!autodocs"));
+  // Telefonda "--mobile" kopyası ana örnekle aynı şeyi çizer: başka örnek varsa ayıkla.
+  const stories = all.length > 1 ? all.filter((s) => !s.id.endsWith("--mobile")) : all;
+  return (
+    <div className="sb-unstyled ds-mobile ds-phone-stage">
+      {stories.map((s) => (
+        <Phone key={`${s.id}-${look}`} id={s.id} name={s.name} screen={s.parameters?.layout === "fullscreen"} look={look} />
+      ))}
+    </div>
+  );
+}
+
+function Examples({ device }: { device: Device }) {
   return (
     <>
-      <DeviceSwitch value={device} onChange={change} />
       {/* Web görünümü hep çizili kalır (play testleri ve "Kodu Göster" ona bağlı); mobilde saklanır. */}
       <div hidden={device === "mobile"}>
         <Primary />
@@ -796,8 +833,8 @@ function DocsTabs() {
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
   }, []);
-  const examples = <Examples />;
-  if (!item) return examples;
+  const [device, setDevice, narrow] = useDevice();
+  const showSwitch = !narrow && (!item || tab === "ornekler");
   const move = (dir: 1 | -1) => {
     const i = TABS.findIndex((t) => t.id === tab);
     const next = TABS[(i + dir + TABS.length) % TABS.length].id;
@@ -806,52 +843,65 @@ function DocsTabs() {
   };
   return (
     <>
-      <Unstyled>
-        <div
-          role="tablist"
-          aria-label="Bileşen Sayfası"
-          className="mt-5 mb-8 flex w-full gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]"
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") move(1);
-            if (e.key === "ArrowLeft") move(-1);
-          }}
-        >
-          {TABS.map((t) => {
-            const on = t.id === tab;
-            return (
-              <button
-                key={t.id}
-                id={`sekme-${t.id}`}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                aria-controls={`panel-${t.id}`}
-                tabIndex={on ? 0 : -1}
-                onClick={() => setTab(t.id)}
-                className={
-                  "relative -mb-px inline-flex min-h-11 shrink-0 items-center gap-2 px-3 text-base font-medium whitespace-nowrap transition-colors [&_svg]:size-4 " +
-                  (on ? "text-strong after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-strong" : "text-muted hover:text-strong")
-                }
-              >
-                {t.icon}
-                {t.label}
-              </button>
-            );
-          })}
-        </div>
-      </Unstyled>
-      <div id="panel-ornekler" role="tabpanel" aria-labelledby="sekme-ornekler" hidden={tab !== "ornekler"}>
-        {examples}
+      {/* Yapışık şerit: kaydırırken sekmeler ve Web | Mobil hep elde (2026-12-17). Doğrudan
+          belge içeriğinin çocuğu olmalı; sarmalayıcı kısa olursa sticky tutmaz. */}
+      <div className="sb-unstyled ds-docs-bar" hidden={!item && narrow}>
+        {item ? (
+          <div
+            role="tablist"
+            aria-label="Bileşen Sayfası"
+            className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none]"
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight") move(1);
+              if (e.key === "ArrowLeft") move(-1);
+            }}
+          >
+            {TABS.map((t) => {
+              const on = t.id === tab;
+              return (
+                <button
+                  key={t.id}
+                  id={`sekme-${t.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  aria-controls={`panel-${t.id}`}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => setTab(t.id)}
+                  className={
+                    "relative inline-flex min-h-12 shrink-0 items-center gap-2 px-3 text-base font-medium whitespace-nowrap transition-colors [&_svg]:size-4 " +
+                    (on ? "text-strong after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded-full after:bg-strong" : "text-muted hover:text-strong")
+                  }
+                >
+                  {t.icon}
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <span className="text-sm font-medium text-muted">Örnekler</span>
+        )}
+        {showSwitch ? <DeviceSwitch value={device} onChange={setDevice} /> : null}
       </div>
-      <div id="panel-ozellikler" role="tabpanel" aria-labelledby="sekme-ozellikler" hidden={tab !== "ozellikler"} className="ds-tab-panel">
-        <PropsTable empty={<p className="sb-unstyled text-base text-muted">Bu bileşen dışarıdan prop almıyor; örneklerdeki kodu kullan.</p>} />
-      </div>
-      <div id="panel-projeye-ekle" role="tabpanel" aria-labelledby="sekme-projeye-ekle" hidden={tab !== "projeye-ekle"} className="ds-tab-panel">
-        <Unstyled>
-          <InstallBlock item={item} />
-          <GuideSection item={item} />
-        </Unstyled>
-      </div>
+      {item ? (
+        <>
+          <div id="panel-ornekler" role="tabpanel" aria-labelledby="sekme-ornekler" hidden={tab !== "ornekler"}>
+            <Examples device={device} />
+          </div>
+          <div id="panel-ozellikler" role="tabpanel" aria-labelledby="sekme-ozellikler" hidden={tab !== "ozellikler"} className="ds-tab-panel">
+            <PropsTable empty={<p className="sb-unstyled text-base text-muted">Bu bileşen dışarıdan prop almıyor; örneklerdeki kodu kullan.</p>} />
+          </div>
+          <div id="panel-projeye-ekle" role="tabpanel" aria-labelledby="sekme-projeye-ekle" hidden={tab !== "projeye-ekle"} className="ds-tab-panel">
+            <Unstyled>
+              <InstallBlock item={item} />
+              <GuideSection item={item} />
+            </Unstyled>
+          </div>
+        </>
+      ) : (
+        <Examples device={device} />
+      )}
     </>
   );
 }

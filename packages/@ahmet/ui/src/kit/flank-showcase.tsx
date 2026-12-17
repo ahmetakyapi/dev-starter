@@ -42,7 +42,8 @@ import { cn } from "../utils";
 
 const CSS = `
 .ui-flank-glow { position: absolute; inset: -18% -40%; z-index: -1; pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent), transparent); }`;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 22%, transparent), transparent); }
+@media (max-width: 640px) { .ui-flank-glow { inset: -10% 0; } }`;
 
 export type FlankShowcaseProps = {
   /** Sol sütunun kartları (`FlankCard`). */

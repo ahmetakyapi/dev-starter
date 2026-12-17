@@ -376,8 +376,8 @@ export function LineChart({
             {active !== null && n > 0 ? (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 transition-transform duration-150 ease-out motion-reduce:transition-none"
-                style={{ transform: `translateX(${pct(active)}%)` }}
+                className="pointer-events-none absolute inset-y-0 w-0 transition-[left] duration-150 ease-out motion-reduce:transition-none"
+                style={{ left: `${pct(active)}%` }}
               >
                 <span className="absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-line-strong" />
                 {shown.map(({ s, i: si }) => {

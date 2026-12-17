@@ -24,9 +24,9 @@ import { SERIES_BG, type Series } from "./chart-card";
  * ÇİZİM SVG, İŞARETLER HTML: eğri esneyen bir viewBox'ta
  * (`preserveAspectRatio="none"` + `non-scaling-stroke`), böylece kap ölçmeye
  * gerek yok ve sunucu ile istemci aynı HTML'i basar. Nokta, imleç ve
- * etiketler ise HTML: esnemede yamulmasınlar diye. İmleç katmanı tam
- * genişlikte bir öğe ve `translateX(%)` ile kayar (kendi genişliği = kabın
- * genişliği), yani konum değişimi düzen değil dönüşüm animasyonu.
+ * etiketler ise HTML: esnemede yamulmasınlar diye. İmleç katmanı sıfır
+ * genişlikte bir öğe ve `left: %` ile kayar. (Tam genişlik + `translateX(%)`
+ * sağ kenarda kutuyu sayfanın dışına itip yatay kaydırma açıyordu, 2026-12-17.)
  *
  * Hareket: ekrana girince çizgi soldan çizilir, dolgu ardından belirir
  * (bir kez). Çizim `pathLength` İLE DEĞİL bir kırpma perdesiyle
@@ -361,12 +361,12 @@ export function AreaChart({
               );
             })}
 
-            {/* İmleç katmanı: tam genişlik, translateX(%) ile kayar */}
+            {/* İmleç katmanı: sıfır genişlik, `left: %` ile kayar (taşmaz) */}
             {active !== null ? (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 z-10 transition-transform duration-150 ease-out motion-reduce:transition-none"
-                style={{ transform: `translateX(${pct(active)}%)` }}
+                className="pointer-events-none absolute inset-y-0 w-0 z-10 transition-[left] duration-150 ease-out motion-reduce:transition-none"
+                style={{ left: `${pct(active)}%` }}
               >
                 <span className="absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-line-strong" />
                 {series.map((s, si) => {
