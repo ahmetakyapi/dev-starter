@@ -6,7 +6,7 @@ import { monotonePath } from "./area-chart";
 
 /**
  * Tahmin grafiği: "şimdiye kadar ne oldu, bu gidişle nereye varırız, şunları
- * yaparsak nereye varırız" (marj, ciro, kapasite, bütçe). Bir hikâye anlatır:
+ * yaparsak nereye varırız" (marj, ciro, kapasite, bütçe). Bir hikaye anlatır:
  * GERÇEKLEŞEN çizgi (dolu nokta) bugünden itibaren ikiye ayrılır: MEVCUT YOL
  * (içi boş nokta) ve DEĞİŞİKLİKLERLE yol (yeşil, dolu nokta); arkada tek bir
  * OLASI ARALIK bandı mevcut yolun belirsizliğini söyler, hedef çizgisi ölçüttür.

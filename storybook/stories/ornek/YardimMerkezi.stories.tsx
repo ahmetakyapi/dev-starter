@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { YardimMerkeziPage } from "./_yardim";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Yardım Merkezi",
+  title: "Ekranlar/Yardım Merkezi",
   id: "sample-help-center",
   component: YardimMerkeziPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir ürünün yardım merkezi (referans yapı: düzen ve davranış; ürün, makale ve sayılar kurgusal, ÖRNEK VERİ). Ortada arama kutusu (`/` kısayolu): makaleleri yazdıkça süzer, eşleşen sözcük vurgulanır; \"Popüler\" çipleri aramayı doldurur. Altında altı kategori kartı, popüler makaleler, \"Bize ulaş\" yolları (canlı sohbet çevrimiçi rozetiyle) ve sistem durumu. Bileşenler: `category-card`, `status-list`, `search-field`, `filter-chip`, `badge`, `app-shell`.",
+          "Yardım merkezi: yazdıkça süzen arama, kategori kartları, popüler makaleler ve sistem durumu.\n\nBileşenler: `category-card`, `status-list`, `search-field`, `chip`, `badge`, `app-shell`.",
       },
     },
   },
@@ -28,11 +28,12 @@ export const Home: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Yardım Merkezi" })).toBeInTheDocument();
     await expect(canvas.getByRole("link", { name: "Başlarken" })).toHaveAttribute("href", "#kategori-baslangic");
-    await expect(canvas.getAllByText("Tüm sistemler çalışıyor").length).toBeGreaterThan(0);
+    await expect(canvas.getAllByText("Tüm Sistemler Çalışıyor").length).toBeGreaterThan(0);
   },
 };
 
 export const Search: Story = {
+  tags: ["!autodocs"],
   name: "Arama Süzer",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

@@ -54,7 +54,7 @@ export function VeriP() {
           title="Bugün Bakılacaklar"
           items={[
             { id: "a", title: "Cumartesi Kavurması", subject: CAFES[0].label, tone: "danger", detail: "Stok bitti · 2 gün" },
-            { id: "b", title: "Abonelik Yenileme", tone: "warning", icon: <CalendarX aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />, detail: "Geçersiz tarih · 5 Kas", action: <a href="#abonelik">Tarihi düzelt</a> },
+            { id: "b", title: "Abonelik Yenileme", tone: "warning", icon: <CalendarX aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />, detail: "Geçersiz tarih · 5 Kas", action: <a href="#abonelik">Tarihi Düzelt</a> },
           ]}
         />
       </Cell>

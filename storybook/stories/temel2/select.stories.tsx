@@ -63,6 +63,7 @@ export const Empty: Story = { name: "Seçimsiz", args: { defaultValue: null } };
 export const Disabled: Story = { name: "Devre Dışı", args: { disabled: true } };
 
 export const DisabledOption: Story = {
+  tags: ["!autodocs"],
   name: "Devre Dışı Seçenek",
   args: { items: ITEMS.map((c) => (c.value === "ankara" ? { ...c, disabled: true } : c)), defaultValue: null },
 };

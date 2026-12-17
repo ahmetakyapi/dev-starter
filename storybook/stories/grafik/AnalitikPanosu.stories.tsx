@@ -263,7 +263,7 @@ function AnalitikPanosu({ baslangicDonemi = "ay" }: { baslangicDonemi?: Donem })
 /* ── Hikayeler ──────────────────────────────────────────────────────────── */
 
 const meta = {
-  title: "Grafikler/Pano/Analitik Panosu",
+  title: "Grafikler/Analitik Panosu",
   id: "dashboard-analytics",
   component: AnalitikPanosu,
   tags: ["autodocs"],

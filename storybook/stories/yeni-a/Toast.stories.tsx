@@ -93,6 +93,7 @@ export const Default: Story = {
 };
 
 export const ErrorToast: Story = {
+  tags: ["!autodocs"],
   name: "Hata",
   // Base UI'ın bilinçli deseni: yüksek öncelikli bildirimin görünen karosu
   // odak dışarıdayken `aria-hidden`, ekran okuyucu onun gizli `role="alert"`
@@ -111,6 +112,7 @@ export const ErrorToast: Story = {
 };
 
 export const Undo: Story = {
+  tags: ["!autodocs"],
   name: "Geri Al",
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Geri Al" }));
@@ -126,6 +128,7 @@ export const Undo: Story = {
 };
 
 export const PromiseFlow: Story = {
+  tags: ["!autodocs"],
   name: "Yükleniyor → Sonuç",
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Promise" }));
@@ -135,6 +138,7 @@ export const PromiseFlow: Story = {
 };
 
 export const Stacked: Story = {
+  tags: ["!autodocs"],
   name: "Yığın ve Sayaç",
   play: async () => {
     fireAll();

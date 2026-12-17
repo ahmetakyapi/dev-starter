@@ -106,7 +106,7 @@ function LoginScreen({ mode }: LoginScreenProps) {
 }
 
 const meta = {
-  title: "Ekranlar/Uygulama/Giriş Sayfası",
+  title: "Ekranlar/Giriş Sayfası",
   id: "sign-in-page",
   component: LoginScreen,
   tags: ["autodocs"],
@@ -115,7 +115,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tam ekran giriş: sakin sayfa zemini, ortada giriş kartı, üstte marka ve karşı eylem, altta yasal bağlantılar. Kayıt aynı düzen; kart metinleri ve şifre `autoComplete` değeri değişir.",
+          "Tam ekran giriş ve kayıt: ortada kart, üstte marka, altta yasal bağlantılar.",
       },
       story: { inline: false, height: "52rem" },
     },

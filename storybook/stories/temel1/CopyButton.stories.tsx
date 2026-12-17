@@ -53,6 +53,7 @@ export const WithText: Story = {
 };
 
 export const CopyFailed: Story = {
+  tags: ["!autodocs"],
   name: "Kopyalanamadı",
   args: { children: "Bağlantıyı Kopyala" },
   beforeEach: () => mockClipboard(false),

@@ -3,7 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { AjanHarcamalariPage } from "./_ajan";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Ajan Harcamaları",
+  title: "Ekranlar/Ajan Harcamaları",
   id: "sample-agent-spend",
   component: AjanHarcamalariPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yapay zekâ ajanlarının harcama panosu: dört ölçü karosu, canlı karar akışı (`DataTable`; telefonda `RecordList`), karar dağılımı (üç parçalı çubuk, satırlarda sayı ve yüzde), onay kuyruğu ve olağan dışı harcama uyarısı. Karar her yerde renkle birlikte metinle de yazılır (Otomatik onaylı, Onay bekliyor, Engellendi). Açık ve koyu tema aynı sayfa; araç çubuğundaki tema anahtarıyla değişir. Veri kurgusal ve \"ÖRNEK VERİ\" künyeli.",
+          "Yapay zeka ajanlarının harcama panosu: ölçüler, canlı karar akışı, dağılım ve onay kuyruğu.\n\nBileşenler: `data-table`, `record-list`, `stat`, `badge`.",
       },
     },
   },

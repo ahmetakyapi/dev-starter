@@ -51,7 +51,7 @@ const meta = {
       },
     },
   },
-  args: { title: "Otomatik iş akışları", description: "Karmaşık akışları yapıştırıcı kod yazmadan tasarla, tetikle ve çalıştır." },
+  args: { title: "Otomatik İş Akışları", description: "Karmaşık akışları yapıştırıcı kod yazmadan tasarla, tetikle ve çalıştır." },
   argTypes: {
     tone: { control: "inline-radio", options: ["light", "dark", "brand", "sky"] },
     mediaAlign: { control: "inline-radio", options: ["bottom-bleed", "center"] },
@@ -70,7 +70,7 @@ export const Default: Story = {
   name: "Marka",
   args: { tone: "brand" },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("heading", { name: "Otomatik iş akışları" })).toBeInTheDocument();
+    await expect(within(canvasElement).getByRole("heading", { name: "Otomatik İş Akışları" })).toBeInTheDocument();
   },
 };
 
@@ -91,10 +91,10 @@ export const Bento: Story = {
   render: () => (
     <div className="w-[min(100vw-2rem,72rem)]">
       <BentoGrid>
-        <FeatureTile tone="brand" title="Otomatik iş akışları" description="Modelleri ve veri hatlarını dakikalar içinde bağla." media={<FormMock />} href="#a" />
-        <FeatureTile tone="dark" title="Platform içgörüleri" description="Kullanım, başarım ve sistem sağlığını canlı izle." media={<RunsMock />} href="#b" />
-        <FeatureTile tone="dark" title="Hareket açıklar, dağıtmaz" description="Küçük etkileşimlerden ürün animasyonuna." media={<RunsMock />} />
-        <FeatureTile tone="light" title="SaaS için kuruldu" description="Büyümeye hazır, kullanılabilir ve hızlı." media={<FormMock />} />
+        <FeatureTile tone="brand" title="Otomatik İş Akışları" description="Modelleri ve veri hatlarını dakikalar içinde bağla." media={<FormMock />} href="#a" />
+        <FeatureTile tone="dark" title="Platform İçgörüleri" description="Kullanım, başarım ve sistem sağlığını canlı izle." media={<RunsMock />} href="#b" />
+        <FeatureTile tone="dark" title="Hareket Açıklar, Dağıtmaz" description="Küçük etkileşimlerden ürün animasyonuna." media={<RunsMock />} />
+        <FeatureTile tone="light" title="SaaS için Kuruldu" description="Büyümeye hazır, kullanılabilir ve hızlı." media={<FormMock />} />
       </BentoGrid>
     </div>
   ),

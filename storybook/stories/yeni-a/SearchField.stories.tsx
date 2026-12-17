@@ -152,6 +152,7 @@ export const CommandShortcut: Story = {
 };
 
 export const NoResults: Story = {
+  tags: ["!autodocs"],
   name: "Sonuç Yok",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

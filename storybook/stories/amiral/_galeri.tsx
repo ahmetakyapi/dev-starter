@@ -1446,18 +1446,17 @@ function YuklemeGroup() {
 
 /* --- Galeri ------------------------------------------------------------- */
 
+/** Sayfadaki bölümler kenar çubuğunun 12 grubuna bağlı (2026-12-17); küçük gruplar tek bölümde. */
 export const GALLERY_GROUPS = [
-  { id: "temel", Group: TemelGroup },
-  { id: "secim", Group: SecimGroup },
-  { id: "form", Group: FormGroup },
-  { id: "katman", Group: KatmanGroup },
-  { id: "veri", Group: VeriGroup },
-  { id: "geri", Group: GeriGroup },
-  { id: "gezinme", Group: GezinmeGroup },
-  { id: "yukleme", Group: YuklemeGroup },
-  { id: "hareket", Group: HareketGroup },
-  { id: "ajan", Group: AjanGroup },
-  { id: "tanitim", Group: TanitimGroup },
+  { id: "temel", ids: ["temel", "buton"], title: "Temel ve Butonlar", Groups: [TemelGroup] },
+  { id: "form", ids: ["form"], title: "", Groups: [SecimGroup, FormGroup] },
+  { id: "gezinme", ids: ["gezinme"], title: "", Groups: [GezinmeGroup] },
+  { id: "katman", ids: ["katman"], title: "", Groups: [KatmanGroup] },
+  { id: "durum", ids: ["durum"], title: "", Groups: [GeriGroup, YuklemeGroup] },
+  { id: "veri", ids: ["veri"], title: "", Groups: [VeriGroup] },
+  { id: "ajan", ids: ["ajan"], title: "", Groups: [AjanGroup] },
+  { id: "tanitim", ids: ["metin", "kahraman", "kart"], title: "Başlık, Kahraman ve Kart", Groups: [TanitimGroup] },
+  { id: "hareket", ids: ["hareket"], title: "", Groups: [HareketGroup] },
 ] as const;
 
 export { GroupHead };

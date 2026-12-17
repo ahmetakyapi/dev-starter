@@ -268,7 +268,7 @@ const TEMPLATES: readonly Template[] = [
 const CATEGORIES = ["Hepsi", "Finans", "Destek", "Satış", "Operasyon", "BT"] as const;
 
 const SORTS = [
-  { value: "used", label: "En çok kullanılan" },
+  { value: "used", label: "En Çok Kullanılan" },
   { value: "fast", label: "En hızlı kurulum" },
   { value: "rating", label: "En yüksek puan" },
 ] as const;
@@ -350,7 +350,7 @@ function FeaturedCard({ t, onOpen }: { t: Template; onOpen: () => void }) {
           </button>
           {t.tags.includes("Yapay zeka") ? (
             <Badge tone="primary" className="shrink-0">
-              Yapay zekâ
+              Yapay Zeka
             </Badge>
           ) : null}
         </h3>
@@ -449,7 +449,7 @@ function TemplateDialog({
         <>
           <Button variant="ghost" onClick={onClose} className="max-sm:hidden">
             <Eye aria-hidden />
-            Oluşturucuda önizle
+            Oluşturucuda Önizle
           </Button>
           {/* İlk odak footer'daki Kapat'a: tarayıcı varsayılanı gövdedeki ilk butona (Gerekenler → Bağla) gidip telefonda gövdeyi aşağı kaydırıyordu. */}
           <Button variant="secondary" onClick={onClose} data-autofocus>

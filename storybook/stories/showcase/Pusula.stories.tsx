@@ -399,7 +399,7 @@ export const Landing: Story = {
       story: { inline: false, height: "900px" },
       description: {
         story:
-          "Oturum açmamış ziyaretçinin sayfası, Sakin Akış dilinde: sakin menü, buğudan netleşen iki tonlu başlık, koyu hap eylem, geniş vitrinde kendi kendine oynayan gelen kutusu (asistan taslak yazar, insan gönderir), pencere şeridi + dock ile sayfada denenen demo, nasıl çalışır sekmeleri, özellikler, akan ekranlar, müşteri hikâyeleri (örnek), süreç, kısayollar, hazır akışlar, kişiselleştirme önizlemesi (arka plan, bildirimler, yardımcı simge), rehberler, SSS ve sade kapanış.",
+          "Oturum açmamış ziyaretçinin sayfası, Sakin Akış dilinde: sakin menü, buğudan netleşen iki tonlu başlık, koyu hap eylem, geniş vitrinde kendi kendine oynayan gelen kutusu (asistan taslak yazar, insan gönderir), pencere şeridi + dock ile sayfada denenen demo, nasıl çalışır sekmeleri, özellikler, akan ekranlar, müşteri hikayeleri (örnek), süreç, kısayollar, hazır akışlar, kişiselleştirme önizlemesi (arka plan, bildirimler, yardımcı simge), rehberler, SSS ve sade kapanış.",
       },
     },
   },

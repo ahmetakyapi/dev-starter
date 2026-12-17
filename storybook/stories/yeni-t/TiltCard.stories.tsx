@@ -77,6 +77,7 @@ export const Default: Story = {
 };
 
 export const NoGlare: Story = {
+  tags: ["!autodocs"],
   name: "Parlamasız ve Düşük Açı",
   args: { glare: false, maxTilt: 3 },
   play: async ({ canvasElement }) => {
@@ -87,6 +88,7 @@ export const NoGlare: Story = {
 };
 
 export const Disabled: Story = {
+  tags: ["!autodocs"],
   name: "Efekt Kapalı",
   args: { disabled: true },
   play: async ({ canvasElement }) => {

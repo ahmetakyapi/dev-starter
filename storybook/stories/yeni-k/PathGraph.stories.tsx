@@ -9,9 +9,9 @@ const COLUMNS: readonly PathColumn[] = [
     id: "yap",
     label: "Yap",
     nodes: [
-      { id: "ios", title: "iOS ödeme", meta: "2g · 23 Kas", after: [] },
+      { id: "ios", title: "İOS Ödeme", meta: "2g · 23 Kas", after: [] },
       { id: "api", title: "Ödeme servisi", meta: "1g · 25 Kas", critical: true, blocked: true, after: [] },
-      { id: "android", title: "Android ödeme", meta: "1g · 20 Kas", after: [] },
+      { id: "android", title: "Android Ödeme", meta: "1g · 20 Kas", after: [] },
       { id: "sync", title: "Çevrimdışı eşitleme", meta: "3g · 24 Kas", after: [] },
     ],
   },
@@ -19,14 +19,14 @@ const COLUMNS: readonly PathColumn[] = [
     id: "test",
     label: "Test",
     nodes: [
-      { id: "qa", title: "Ödeme ekranı testi", meta: "5g · 3 Ara", critical: true, after: ["ios", "api"] },
+      { id: "qa", title: "Ödeme Ekranı Testi", meta: "5g · 3 Ara", critical: true, after: ["ios", "api"] },
       { id: "reg", title: "Gerileme turu", meta: "3g · 30 Kas", after: ["android", "sync"] },
     ],
   },
   {
     id: "yayin",
     label: "Yayın",
-    nodes: [{ id: "store", title: "Mağaza incelemesi", meta: "3g · 8 Ara", critical: true, after: ["qa", "reg"] }],
+    nodes: [{ id: "store", title: "Mağaza İncelemesi", meta: "3g · 8 Ara", critical: true, after: ["qa", "reg"] }],
   },
 ];
 

@@ -60,14 +60,14 @@ const rows = (items: readonly [ReactNode, string, string][]) => (
 
 export function FeatureTiles() {
   return (
-    <Section eyebrow="Çatı" title={<>Gerçekten dönüştüren <ToneText.Soft>yapıya göre</ToneText.Soft> kurulu</>} lead="Her çıktı performans verisine dayanır; eğilime ya da sezgiye değil.">
+    <Section eyebrow="Çatı" title={<>Gerçekten Dönüştüren <ToneText.Soft>Yapıya Göre</ToneText.Soft> Kurulu</>} lead="Her çıktı performans verisine dayanır; eğilime ya da sezgiye değil.">
       <BentoGrid>
-        <FeatureTile tone="light" title="Brifing gönder" description="Yaratıcı istekleri doğrudan platformdan ilet; referans ekle, öncelik belirle." media={<GlassFrame>{rows([[<PenLine key="a" />, "Brifing Taslağı", "3 teslim edilecek iş"], [<Search key="b" />, "Referanslar", "5 dosya eklendi"], [<CalendarClock key="c" />, "Teslim", "Cuma 17.00"]])}</GlassFrame>} />
-        <FeatureTile tone="dark" title="İlerlemeyi izle" description="Her isteği brifingden teslimata kadar canlı izle." media={<GlassFrame>{rows([[<Workflow key="a" />, "Kavram", "4 iş"], [<GitBranch key="b" />, "Revizyon", "2 iş"], [<ShieldCheck key="c" />, "Hazır", "6 iş"]])}</GlassFrame>} />
-        <FeatureTile tone="dark" title="Kavramları onayla" description="Gelen yönleri kendi takvimine göre onayla, değişiklik iste ya da reddet." media={<GlassFrame>{rows([[<GitBranch key="a" />, "Koşul", "Güven puanı yeterliyse onayla"], [<Mail key="b" />, "Bildirim", "Karar sonrası ekibe haber"]])}</GlassFrame>} />
+        <FeatureTile tone="light" title="Brifing Gönder" description="Yaratıcı istekleri doğrudan platformdan ilet; referans ekle, öncelik belirle." media={<GlassFrame>{rows([[<PenLine key="a" />, "Brifing Taslağı", "3 teslim edilecek iş"], [<Search key="b" />, "Referanslar", "5 dosya eklendi"], [<CalendarClock key="c" />, "Teslim", "Cuma 17.00"]])}</GlassFrame>} />
+        <FeatureTile tone="dark" title="İlerlemeyi İzle" description="Her isteği brifingden teslimata kadar canlı izle." media={<GlassFrame>{rows([[<Workflow key="a" />, "Kavram", "4 iş"], [<GitBranch key="b" />, "Revizyon", "2 iş"], [<ShieldCheck key="c" />, "Hazır", "6 iş"]])}</GlassFrame>} />
+        <FeatureTile tone="dark" title="Kavramları Onayla" description="Gelen yönleri kendi takvimine göre onayla, değişiklik iste ya da reddet." media={<GlassFrame>{rows([[<GitBranch key="a" />, "Koşul", "Güven puanı yeterliyse onayla"], [<Mail key="b" />, "Bildirim", "Karar sonrası ekibe haber"]])}</GlassFrame>} />
         <FeatureTile
           tone="light"
-          title="Çıktıları teslim al"
+          title="Çıktıları Teslim Al"
           description="Üretime hazır dosyalar bittiği anda iner, yığına ve kampanyaya göre düzenli."
           media={
             <GlassFrame>
@@ -88,7 +88,7 @@ export function FeatureTiles() {
 
 export function Stories() {
   return (
-    <Section title={<>En hızlı büyüyen markalar <ToneText.Soft>bu yapıyı kullanır</ToneText.Soft></>} lead="Örnek kartlar: yayına çıkmadan önce gerçek, onaylı alıntılarla değiştirilir.">
+    <Section title={<>En Hızlı Büyüyen Markalar <ToneText.Soft>Bu Yapıyı Kullanır</ToneText.Soft></>} lead="Örnek kartlar: yayına çıkmadan önce gerçek, onaylı alıntılarla değiştirilir.">
       <StoryGrid>
         <StoryCard
           tone="photo"
@@ -169,7 +169,7 @@ export function NumbersAndQuote() {
         <div>
           <Badge>Görüşler</Badge>
           <ToneText as="h2" className="mt-5 text-display font-medium">
-            Binlerce kişinin <ToneText.Soft>güvendiği</ToneText.Soft> hikâyeler
+            Binlerce Kişinin <ToneText.Soft>Güvendiği</ToneText.Soft> Hikayeler
           </ToneText>
         </div>
         <StoryGrid className="!grid-cols-1">
@@ -201,9 +201,9 @@ export function NumbersAndQuote() {
 
 export function SkyColumns() {
   const items = [
-    { icon: <Table2 />, title: "Doğru kişileri bul", description: "Yapay zekâ hesapları araştırır, satın alma işaretlerini izler ve en etkili fırsatları öne çıkarır.", sub: "Nitelikli Hat" },
-    { icon: <CalendarClock />, title: "Sen hazır olmadan hazır", description: "Sen uyurken ajanın bütün iş gününü hazırlar: araştırma, takip taslakları, görüşme özetleri.", sub: "Görüşme tamamlandı" },
-    { icon: <ShieldCheck />, title: "CRM'i bir daha güncelleme", description: "Her arama, e-posta ve toplantı otomatik kaydedilir; anlaşma aşamaları kendiliğinden güncellenir.", sub: "CRM güncellendi" },
+    { icon: <Table2 />, title: "Doğru Kişileri Bul", description: "Yapay zeka hesapları araştırır, satın alma işaretlerini izler ve en etkili fırsatları öne çıkarır.", sub: "Nitelikli Hat" },
+    { icon: <CalendarClock />, title: "Sen Hazır Olmadan Hazır", description: "Sen uyurken ajanın bütün iş gününü hazırlar: araştırma, takip taslakları, görüşme özetleri.", sub: "Görüşme tamamlandı" },
+    { icon: <ShieldCheck />, title: "CRM'i Bir Daha Güncelleme", description: "Her arama, e-posta ve toplantı otomatik kaydedilir; anlaşma aşamaları kendiliğinden güncellenir.", sub: "CRM güncellendi" },
   ];
   return (
     <section className="mx-auto max-w-6xl px-6 py-20">
@@ -213,7 +213,7 @@ export function SkyColumns() {
             <Mail aria-hidden className="size-3.5" /> Özellikler
           </p>
           <ToneText as="h2" className="max-w-lg text-display font-medium">
-            Satış ekiplerine <em>sabahlarını</em> geri ver
+            Satış Ekiplerine <em>Sabahlarını</em> Geri Ver
           </ToneText>
         </div>
         <div className="flex gap-2">

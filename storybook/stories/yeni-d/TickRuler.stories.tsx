@@ -108,6 +108,7 @@ export const ControlledValue: Story = {
 };
 
 export const Dark: Story = {
+  tags: ["!autodocs"],
   name: "Koyu Tema",
   globals: { theme: "dark" },
 };

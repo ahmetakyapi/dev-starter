@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { OnayKuyrugu } from "./_onay";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Onay Kuyruğu",
+  title: "Ekranlar/Onay Kuyruğu",
   id: "sample-approvals",
   component: OnayKuyrugu,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Harcama taleplerini bütçe ve politika bağlamıyla karara bağlayan kenarsız tam ekran sayfa: ince ölçü şeridi, süzgeçli kuyruk (çentikli bütçe çubuğu, SLA rozeti, satırda Reddet ve Onayla), sağda seçili talebin bütçe etkisi, politika kontrolleri ve geçmişi. Reddet, Vekil Ata ve toplu onay iletişim kutuları çalışır; onaylanan satır kuyruktan çıkar, bildirimde Geri Al vardır. Veri kurgusal ve \"ÖRNEK VERİ\" künyeli.",
+          "Harcama taleplerini bütçe ve politika bağlamıyla onaylayan kuyruk; seçili talebin etkisi sağda.\n\nBileşenler: `app-shell`, `data-table`, `dialog`, `toast`, `badge`.",
       },
     },
   },

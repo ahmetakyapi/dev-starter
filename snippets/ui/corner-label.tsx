@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  * Ayraçlar süstür (`aria-hidden`), yazı bölünmez; `tone="media"` görsel
  * üstünde açık yazı ve yarı saydam zemin.
  *
- *   <CornerLabel>Birleşik Zekâ Katmanı</CornerLabel>
+ *   <CornerLabel>Birleşik Zeka Katmanı</CornerLabel>
  */
 
 type CornerLabelProps = {

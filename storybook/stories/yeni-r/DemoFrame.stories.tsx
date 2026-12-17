@@ -83,7 +83,7 @@ export const WithControls: Story = {
         controls={<span className="inline-flex min-h-8 items-center rounded-lg bg-overlay px-2.5 text-small text-strong shadow-raised">Anahtar</span>}
       >
         <div className="w-60 rounded-xl bg-overlay px-4 py-1 text-small text-strong shadow-raised">
-          <Switch label="Haftalık özet" defaultChecked />
+          <Switch label="Haftalık Özet" defaultChecked />
         </div>
       </DemoFrame>
     </div>

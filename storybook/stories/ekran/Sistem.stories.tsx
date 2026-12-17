@@ -22,7 +22,7 @@ function failure(digest?: string): Error & { digest?: string } {
 }
 
 const meta = {
-  title: "Ekranlar/Açılış Sayfası/Sistem Sayfaları",
+  title: "Ekranlar/Sistem Sayfaları",
   id: "system-pages",
   component: ErrorBoundary,
   tags: ["autodocs"],
@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Şablonun sistem sayfaları: `app/not-found.tsx`, `app/error.tsx` (segment hata sınırı), `app/global-error.tsx` (kök layout çökünce) ve onların yapı taşı `EmptyState`. Hata sayfası mesajı GÖSTERMEZ, yalnızca iletilebilecek `digest` kimliğini; `retry` segmenti sunucudan yeniden ister.",
+          "Bulunamadı, hata ve kök hata sayfaları; hata mesajı yerine yalnız `digest` kimliği gösterilir.",
       },
     },
   },

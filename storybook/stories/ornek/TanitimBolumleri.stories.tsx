@@ -10,7 +10,7 @@ const Page = ({ children }: { children: ReactNode }) => (
 );
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Tanıtım Bölümleri",
+  title: "Ekranlar/Tanıtım Bölümleri",
   id: "sample-sections",
   component: Page,
   tags: ["autodocs"],
@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tanıtım sayfasının beş bölümü. Referans görsellerden yalnız yapı alındı. Kişi, marka ve sayı kurgusal; alıntı kartları \"ÖRNEK\" künyeli ve yayına çıkmadan gerçek, onaylı içerikle değiştirilir.",
+          "Tanıtım sayfasının beş bölümü; alıntılar yayından önce gerçek içerikle değişir.",
       },
     },
   },
@@ -44,7 +44,7 @@ export const FeatureTilesStory: Story = {
 };
 
 export const CustomerStories: Story = {
-  name: "Müşteri Hikâyeleri",
+  name: "Müşteri Hikayeleri",
   render: () => (
     <Page>
       <Stories />

@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { EntegrasyonlarPage } from "./_entegrasyon";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Entegrasyonlar",
+  title: "Ekranlar/Entegrasyonlar",
   id: "sample-integrations",
   component: EntegrasyonlarPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir ürünün entegrasyon sayfası (referans yapı: düzen ve davranış; ürün ve uygulama adları kurgusal, ÖRNEK VERİ). On iki kartlık ızgara; \"Bağla\" izin dökümlü pencereyi açar (okur/yazar rozetli izinler, para birimi, içe aktarma anahtarı), bağlayınca kart bağlı olur ve bildirim çıkar. Bağlı kartın menüsünde ayrıntılar, şimdi eşitle, duraklat, webhook adresi ve yıkıcı \"Bağlantıyı kes\" var; \"Ayrıntılar\" yan panelde Ayarlar / Olaylar / Son hareket sekmelerini açar, bağlantıyı kesme karşı kenarda. Bileşenler: `integration-card`, `permission-list`, `dialog`, `sheet`, `dropdown-menu`, `tabs`, `switch`, `select`, `toast`.",
+          "Entegrasyon sayfası: kart ızgarası, izinli bağlama penceresi, bağlı kartın ayrıntı paneli.\n\nBileşenler: `integration-card`, `permission-list`, `dialog`, `sheet`, `dropdown-menu`, `tabs`, `switch`, `select`, `toast`.",
       },
     },
   },
@@ -33,6 +33,7 @@ export const Grid: Story = {
 };
 
 export const Connect: Story = {
+  tags: ["!autodocs"],
   name: "Bağlama Akışı",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -50,10 +51,12 @@ export const Connect: Story = {
 export const Detail: Story = {
   name: "Ayrıntı Paneli",
   args: { initialDetail: "sohbet" },
+  /* Açık yan panel `fixed`: satır içinde bütün belge sayfasını örterdi. */
+  parameters: { docs: { story: { inline: false, height: "720px" } } },
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     const panel = await body.findByRole("dialog");
-    await expect(within(panel).getByRole("button", { name: /Bağlantıyı kes/ })).toBeInTheDocument();
+    await expect(within(panel).getByRole("button", { name: /Bağlantıyı Kes/ })).toBeInTheDocument();
     await userEvent.click(within(panel).getByRole("tab", { name: "Olaylar" }));
     await expect(within(panel).getByRole("switch", { name: /Yeni ücretli abone/ })).toBeChecked();
   },

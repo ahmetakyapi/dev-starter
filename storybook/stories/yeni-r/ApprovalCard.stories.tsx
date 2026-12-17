@@ -70,6 +70,7 @@ export const Refund: Story = {
 };
 
 export const Failure: Story = {
+  tags: ["!autodocs"],
   name: "Gönderim Hatası",
   args: { onDecision: () => Promise.reject(new Error("ağ")) },
   play: async ({ canvasElement }) => {

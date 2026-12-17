@@ -10,7 +10,7 @@
  *   1. snippets/ui/registry.json — her bileşen: ad, dosya, Türkçe başlık ve
  *      kategori, istemci mi, doğrudan iç bağımlılıklar, şablondan gelen dosyalar
  *      ve npm paketleri (bu ikisi transitif; sürüm landing şablonundan),
- *      palettes.css gerekir mi, Storybook kimliği. Storybook'un "Projeye Al" bloğu bunu okur.
+ *      palettes.css gerekir mi, Storybook kimliği. Storybook'un "Projeye Ekle" bloğu bunu okur.
  *   2. storybook/public/r/<ad>.json — shadcn registry-item şeması
  *      (https://ui.shadcn.com/schema/registry-item.json). Herhangi bir Next
  *      projesinde: npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/<ad>.json
@@ -211,8 +211,32 @@ for (const [name, item] of shadcn) outputs.set(join(R_DIR, `${name}.json`), json
 // ─── 4. llms.txt: ajanın okuduğu düz metin dizin ─────────────────────────────
 if (!OUT) {
   const home = registry.homepage
+  // Gruplar kenar çubuğundaki raflar (2026-12-17): ajan ile insan aynı haritayı
+  // görür. Sıra storybook/.storybook/preview.tsx → storySort ile aynı.
+  const SHELF_ORDER = ['Temel', 'Butonlar', 'Form', 'Gezinme', 'Menü ve Pencereler', 'Durum ve Geri Bildirim', 'Veri ve Listeler', 'Yapay Zeka', 'Başlık ve Metin', 'Kahraman ve Zemin', 'Kart ve Vitrin', 'Hareket ve Efekt']
+  const shelfOf = (it) => {
+    const shelf = stories.get(it.name)?.shelf ?? ''
+    return shelf.startsWith('Bileşenler/') ? shelf.slice('Bileşenler/'.length) : shelf.split('/')[0] || 'Diğer'
+  }
+  const rank = (shelf) => {
+    const i = SHELF_ORDER.indexOf(shelf)
+    return i >= 0 ? i : SHELF_ORDER.length + (shelf === 'Diğer' ? 2 : 1)
+  }
   const byCategory = new Map()
-  for (const it of items) byCategory.set(it.category, [...(byCategory.get(it.category) ?? []), it])
+  for (const it of [...items].sort((a, b) => rank(shelfOf(a)) - rank(shelfOf(b)) || a.title.localeCompare(b.title, 'tr')))
+    byCategory.set(shelfOf(it), [...(byCategory.get(shelfOf(it)) ?? []), it])
+  // Örnek ekranlar: bileşenlerin bir arada kullanıldığı tam sayfalar (referans).
+  const screens = []
+  for (const file of readdirSync(join(REPO, 'storybook/stories'), { recursive: true })) {
+    if (!String(file).endsWith('.stories.tsx')) continue
+    const src = readFileSync(join(REPO, 'storybook/stories', String(file)), 'utf8')
+    const title = src.match(/\n\s{2}title:\s*"(Ekranlar\/[^"]+)"/)?.[1]
+    const id = src.match(/\n\s{2}id:\s*"([^"]+)"/)?.[1]
+    if (!title || !id) continue
+    const desc = src.match(/component:\s*\n?\s*"((?:[^"\\]|\\.)*)"/)?.[1]?.split('\\n')[0].replace(/\\"/g, '"') ?? ''
+    screens.push({ name: title.slice('Ekranlar/'.length), id, desc })
+  }
+  screens.sort((a, b) => a.name.localeCompare(b.name, 'tr'))
   const lines = [
     '# dev-starter UI',
     '',
@@ -234,6 +258,8 @@ if (!OUT) {
     lines.push('', `### ${category}`, '')
     for (const it of list) lines.push(`- [${it.title}](${BASE_URL}/${it.name}.json) \`${it.name}\`: ${it.description}${it.client ? '' : ' (sunucu bileşeni)'}`)
   }
+  lines.push('', '## Örnek Ekranlar', '', 'Bileşenlerin bir arada kullanıldığı tam sayfalar; yeni ekran kurarken düzen ve yoğunluk için buradan başla.', '')
+  for (const sc of screens) lines.push(`- [${sc.name}](${home}/?path=/docs/${sc.id}--docs): ${sc.desc}`)
   outputs.set(join(REPO, 'storybook/public/llms.txt'), lines.join('\n') + '\n')
 }
 

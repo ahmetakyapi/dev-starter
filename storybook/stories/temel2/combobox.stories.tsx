@@ -43,6 +43,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = { name: "Varsayılan" };
 
 export const TurkishFilter: Story = {
+  tags: ["!autodocs"],
   name: "Türkçe Filtre",
   parameters: { docs: { description: { story: "\"istanbul\" yazınca yalnızca \"İstanbul\" kalır; seçince girişe yazılır." } } },
   play: async ({ canvasElement }) => {
@@ -57,9 +58,10 @@ export const TurkishFilter: Story = {
   },
 };
 
-export const Selected: Story = { name: "Seçili", args: { defaultValue: CITIES.find((c) => c.value === "iğdır") } };
+export const Selected: Story = { name: "Seçili", args: { defaultValue: CITIES.find((c) => c.value === "ığdır") } };
 
 export const NoResults: Story = {
+  tags: ["!autodocs"],
   name: "Sonuç Yok",
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);

@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { SablonGalerisiPage } from "./_sablon";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Şablon Galerisi",
+  title: "Ekranlar/Şablon Galerisi",
   id: "sample-templates",
   component: SablonGalerisiPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Hazır akış şablonlarının galerisi (referans yapı: düzen ve davranış; ad, metin ve sayılar kurgusal, ÖRNEK VERİ). Öne çıkan üç kart, kategori çipleri, arama (`/` kısayolu) ve sıralama; karta basınca ayrıntı penceresi açılır: numaralı adımlar (tetik, yapay zeka, mantık, eylem, insan), gereken bağlantılar, etki ölçüleri ve etiketler. Eksik bağlantıyı \"Bağla\" ile bağlayınca özet güncellenir ve \"Şablonu Kullan\" açılır. Bileşenler: `app-shell`, `requirement-list`, `dialog`, `filter-chip`, `search-field`, `select`, `badge`.",
+          "Hazır akış şablonları: öne çıkanlar, çip ve aramayla süzme, karta basınca adım adım ayrıntı.\n\nBileşenler: `app-shell`, `requirement-list`, `dialog`, `chip`, `search-field`, `select`, `badge`.",
       },
     },
   },
@@ -33,6 +33,7 @@ export const Gallery: Story = {
 };
 
 export const Filtered: Story = {
+  tags: ["!autodocs"],
   name: "Kategori Süzülü",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -45,6 +46,7 @@ export const Filtered: Story = {
 };
 
 export const Detail: Story = {
+  tags: ["!autodocs"],
   name: "Ayrıntı Penceresi",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

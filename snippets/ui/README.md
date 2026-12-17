@@ -25,7 +25,7 @@ Hepsinde `focus-visible` halkası (globals.css), dokunmatikte ≥ 44 piksel hede
 hareketi azaltana saygı ve Türkçe varsayılan metin (prop ile değişir).
 
 Projeye alma (bağımlılıklarıyla, üstüne yazmadan; ayrıntı
-[guides/10 § 7](../../guides/10-component-library.md#7-projeye-alma)):
+[guides/10 § 7](../../guides/10-component-library.md#7-projeye-ekleme)):
 
 ```bash
 node ~/dev-starter/scripts/add-ui.mjs . <ad...> [--dry-run] [--install]   # ya da /snippet ui/<ad>

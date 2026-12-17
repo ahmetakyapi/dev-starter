@@ -3,7 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { OtomasyonlarPage } from "./_otomasyonlar";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Otomasyonlar",
+  title: "Ekranlar/Otomasyonlar",
   id: "sample-automations",
   component: OtomasyonlarPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Otomasyon panosu: tek kartta dört ölçü, gün başına kredi (`StackedBarChart`), sıradaki çalışmalar (`ScheduleList`), aylık kredi (`SegmentedMeter`) ve bütün otomasyonların tablosu (`TickMeter` ile kredi çubuğu). Dönem seçimi şeridi, grafiği ve tabloyu birlikte değiştirir; telefonda tablo kayıt listesine döner. Bütün veri kurgusal ve sayfada \"ÖRNEK VERİ\" künyesiyle işaretli.",
+          "Otomasyon panosu: kredi kullanımı, sıradaki çalışmalar ve otomasyon tablosu; dönem seçimi hepsini değiştirir.\n\nBileşenler: `stacked-bar-chart`, `schedule-list`, `meter`, `tick-meter`, `data-table`.",
       },
     },
   },
@@ -44,8 +44,8 @@ export const Paused: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Masaüstünde tablo, telefonda kayıt listesi: hangisi görünüyorsa onda yalnız iki satır kalır.
-    const table = canvas.queryByRole("table", { name: "Bütün otomasyonlar" });
-    const list = canvas.queryByRole("list", { name: "Bütün otomasyonlar" });
+    const table = canvas.queryByRole("table", { name: "Bütün Otomasyonlar" });
+    const list = canvas.queryByRole("list", { name: "Bütün Otomasyonlar" });
     if (table) await expect(within(table).getAllByRole("row")).toHaveLength(3);
     else await expect(within(list!).getAllByRole("listitem")).toHaveLength(2);
   },

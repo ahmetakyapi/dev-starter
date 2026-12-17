@@ -25,7 +25,7 @@ function Section({ of: Of }: { of: ComponentType }) {
 }
 
 const meta = {
-  title: "Ekranlar/Açılış Sayfası/Bölümler",
+  title: "Ekranlar/Açılış Bölümleri",
   id: "landing-sections",
   component: Section,
   tags: ["autodocs"],
@@ -37,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ana sayfanın bölümleri tek tek. Hepsi metnini `lib/content.ts`ten okur; düzen değişmeden metin değişir. Hareket görünüme girince oynar, hareketi azaltan okuyucuda içerik doğrudan görünür.",
+          "Açılış sayfasının bölümleri tek tek; metin `lib/content.ts`ten gelir.",
       },
     },
   },
@@ -111,6 +111,7 @@ export const TestimonialsSection: Story = {
 export const PricingSection: Story = { name: "Fiyatlar", args: { of: Pricing } };
 
 export const PricingYearly: Story = {
+  tags: ["!autodocs"],
   name: "Fiyatlar Yıllık",
   args: { of: Pricing },
   play: async ({ canvasElement }) => {
@@ -127,6 +128,7 @@ export const PricingYearly: Story = {
 export const FaqSection: Story = { name: "SSS", args: { of: Faq } };
 
 export const FaqOpen: Story = {
+  tags: ["!autodocs"],
   name: "SSS Açık Yanıt",
   args: { of: Faq },
   play: async ({ canvasElement }) => {

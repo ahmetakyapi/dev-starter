@@ -19,7 +19,7 @@ type Item = { name: string; tags?: string[]; type?: string; depth?: number; chil
  */
 function renderLabel(item: Item) {
   if (item.type === "docs" && item.name === "Docs") return "Belge";
-  // Alt grup (Bileşenler/Temel, Ekranlar/Uygulama…): yanında kaç sayfa olduğu,
+  // Alt grup (Bileşenler/Temel, Tema/Paletler…): yanında kaç sayfa olduğu,
   // soluk ve sağa yaslı. Grubu açmadan "burada ne kadar şey var" okunur.
   const count = item.type === "group" && (item.depth ?? 0) > 0 && item.children?.length ? item.children.length : 0;
   const isNew = item.tags?.includes("yeni") && item.type !== "story" && item.type !== "docs";
@@ -271,12 +271,13 @@ addons.register("dev-starter/tab-title", (api: API) => {
    "Bu Sayfada" listesiyle. Süzgeç yalnız AĞACI etkiler; hikaye adresleri
    (`?path=/story/<id>`, testler, README bağlantıları) aynen açılır. Pusula ayrı:
    orada her hikaye ayrı bir ekran. */
-type FilterItem = { type?: string; title?: string; tags?: string[] };
+type FilterItem = { id?: string; type?: string; title?: string; tags?: string[] };
 addons.register("dev-starter/one-page-per-component", (api: API) => {
   // İlk çizimde etiketle (autodocs) süz; index.json gelince "belgesi olan her başlık"la
   // (bazı hikayeler autodocs etiketini kendi `tags`iyle eziyor, belge sayfası yine var).
+  // Kapak'ın eski uzun sürümü (Sergi) ağaçta yok: kapakla aynı içerik, iki kopya kafa karıştırıyordu; adresi ve testi duruyor.
   const keep = (docs?: Set<string>) => (item: FilterItem) =>
-    item.type !== "story" || item.title === "Pusula" || !(docs ? docs.has(item.title ?? "") : item.tags?.includes("autodocs"));
+    item.id !== "cover--exhibit" && (item.type !== "story" || item.title === "Pusula" || !(docs ? docs.has(item.title ?? "") : item.tags?.includes("autodocs")));
   api.experimental_setFilter("one-page", keep());
   fetch("./index.json")
     .then((r) => r.json())

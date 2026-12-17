@@ -88,7 +88,7 @@ const ASSET_POOL = [
 const INSIGHTS = [
   { title: "Kazan Dairesi Kazanının 21 Gün İçinde Arızalanması Olası", body: "30 Ekim'den önce servis yapmak, yaklaşık ₺6.400 tutarındaki acil onarımı önler." },
   { title: "Asansör Kumandasında Aşınma Belirtisi", body: "Son 30 günde üç kez durma kaydı var. Planlı bakım, arıza kaynaklı kat kapanışını önler." },
-  { title: "Çatı Membranında Sızıntı Riski Artıyor", body: "Kış öncesi denetim yaklaşık ₺3.900 tutarındaki iç mekân onarımını önler." },
+  { title: "Çatı Membranında Sızıntı Riski Artıyor", body: "Kış öncesi denetim yaklaşık ₺3.900 tutarındaki iç mekan onarımını önler." },
 ];
 
 const MANAGERS = ["Defne Arkadaş", "Kerem Yalçın", "Selin Ortaç", "Emre Kutlu"];

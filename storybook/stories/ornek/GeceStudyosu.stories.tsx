@@ -24,7 +24,7 @@ const Page = ({ children }: { children: ReactNode }) => (
 );
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Gece Stüdyosu",
+  title: "Ekranlar/Gece Stüdyosu",
   id: "sample-night-studio",
   component: Page,
   tags: ["autodocs"],
@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ürün yapan bir ekibin koyu tanıtım sayfası (Işıltı turu, 10 Aralık 2026; yön `gece-studyo`). Tek vurgu rengi bütün asıl eylemlerde, bölüm başlığının ikinci satırı serif italik, teklif bandında gerçek tarih ve sayaç yok. Stüdyo, uygulamalar, kişiler ve sayılar kurgusal; doğrulanamayan her şey \"ÖRNEK\" künyeli.",
+          "Ürün stüdyosunun koyu tanıtım sayfası (`gece-studyo` yönü): tek vurgu rengi, serif italik ikinci satır.",
       },
     },
   },

@@ -39,7 +39,7 @@ const meta = {
           <MorphNavGrid
             links={[
               { href: "#rehber", title: "Rehber", description: "Kurulumdan ilk yanıta", icon: BookOpen },
-              { href: "#gunluk", title: "Günlük", description: "Sürüm notları", icon: Newspaper },
+              { href: "#gunluk", title: "Günlük", description: "Sürüm Notları", icon: Newspaper },
             ]}
             feature={
               <a href="#surum" className="grid h-full content-end gap-1 rounded-xl bg-surface p-4">

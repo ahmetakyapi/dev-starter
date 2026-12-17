@@ -201,6 +201,7 @@ export const Filled: Story = {
 };
 
 export const Interaction: Story = {
+  tags: ["!autodocs"],
   name: "Etkileşim: Uçtan Uca Doldurma",
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
@@ -244,6 +245,7 @@ export const Interaction: Story = {
 };
 
 export const IncompleteSubmit: Story = {
+  tags: ["!autodocs"],
   name: "Eksik Gönderim",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

@@ -200,7 +200,7 @@ function SatisOzeti({ baslangicBolgesi = "tum" }: { baslangicBolgesi?: Bolge }) 
 }
 
 const meta = {
-  title: "Grafikler/Pano/Satış Özeti",
+  title: "Grafikler/Satış Özeti",
   id: "dashboard-sales",
   component: SatisOzeti,
   tags: ["autodocs"],
@@ -242,4 +242,4 @@ export const AegeanRegion: Story = {
 export const Mobile: Story = {
   name: "Telefon Genişliği",
   globals: { viewport: { value: "mobile2", isRotated: false } },
-};
+  parameters: { docs: { story: { inline: false, height: "760px" } } },};

@@ -91,7 +91,7 @@ export function AtmosphereHero() {
       </header>
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-16 text-center">
         <ToneText as="h1" tone="media" className="text-hero font-medium">
-          Modern işletmeler için <em className="font-display">enerji</em> zekâsı
+          Modern İşletmeler için <em className="font-display">Enerji</em> Zekası
         </ToneText>
         <p className="mt-5 max-w-xl text-lead text-on-brand/85">Tüketimi izle, maliyeti düşür, anlık veriyle daha akıllı sürdürülebilirlik kararları ver.</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -120,7 +120,7 @@ export function FloatCardsHero() {
       <PatternBackground pattern="dot-grid" fade="center" glow="spotlight" tone="primary" className="-z-10" />
       <div className="flex justify-center px-6 pt-8">
         <Announcement href="#ozellikler" tag="Yeni">
-          Dört yeni rapor şablonu yayında
+          Dört Yeni Rapor Şablonu Yayında
         </Announcement>
       </div>
       <FloatCards className="md:min-h-[38rem]">
@@ -147,7 +147,7 @@ export function FloatCardsHero() {
         </FloatCard>
         <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center justify-center px-6 pt-14 pb-8 text-center md:min-h-[38rem] md:py-16">
           <ToneText as="h1" className="text-hero font-medium">
-            Satışın işletim sistemi, <em className="font-display">tek</em> panoda
+            Satışın İşletim Sistemi, <em className="font-display">Tek</em> Panoda
           </ToneText>
           <p className="mt-5 max-w-lg text-lead text-muted">Aday, kampanya ve gelir takibini tek yerde topla; ekip aynı sayıya bakar.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -194,7 +194,7 @@ export function FocusStackHero() {
       <div className="mx-auto grid min-h-dvh max-w-6xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <ToneText as="h1" className="text-hero font-medium">
-            İnsanların yapmasına gerek olmayan işleri <em className="font-display">ajanlara</em> ver
+            İnsanların Yapmasına Gerek Olmayan İşleri <em className="font-display">Ajanlara</em> Ver
           </ToneText>
           <p className="mt-5 max-w-lg text-lead text-body">İş birikiyor, ekip sürekli bağlam değiştiriyor. Tekrarlayan akışları otomatiğe al.</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -236,9 +236,9 @@ export function CornerLabelHero() {
       <div className="px-6 pb-14 sm:px-16 sm:pb-20">
         <CornerLabel tone="media">Birleşik karar katmanı</CornerLabel>
         <ToneText as="h1" tone="media" className="mt-8 max-w-4xl text-hero font-medium">
-          Önemli olanı gör.
+          Önemli Olanı Gör.
           <br />
-          Kesinlikle karar ver.
+          Kesinlikle Karar Ver.
         </ToneText>
         <p className="mt-6 max-w-lg text-lead text-on-brand/85">Dağınık veriyi tek katmanda topla; ekip aynı sayıya bakıp aynı kararı versin.</p>
         <a href="#fiyat" className={cn(PRIMARY_BTN, "mt-8")}>
@@ -301,7 +301,7 @@ export function HorizonHero() {
         }
       >
         <ToneText as="h1" className="text-hero font-medium">
-          Harcamayla birlikte büyüyen <em className="font-display">kreatif</em> üretim
+          Harcamayla Birlikte Büyüyen <em className="font-display">Kreatif</em> Üretim
         </ToneText>
         <p className="mx-auto mt-5 max-w-xl text-lead text-muted">Veriye dayalı reklam kavramları, açılış sayfaları ve e-postalar. İstek üzerine yeni açılar.</p>
         <a href="#fiyat" className={cn(PRIMARY_BTN, "mt-8")}>
@@ -335,7 +335,7 @@ export function BeigeFinanceHero() {
         </header>
         <div className="mx-auto mt-16 max-w-3xl text-center">
           <ToneText as="h1" className="text-hero font-medium">
-            Herkes için <ToneText.Soft>sade finans</ToneText.Soft> yönetimi
+            Herkes için <ToneText.Soft>Sade Finans</ToneText.Soft> Yönetimi
           </ToneText>
           <p className="mx-auto mt-5 max-w-lg text-lead text-body">Varlıkların üzerinde tam ve güvenli denetim, kolayca.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

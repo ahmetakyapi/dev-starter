@@ -5,7 +5,7 @@ import { HERO_VARIANTS } from "@/lib/content";
 import { DEFAULT_THEME } from "@/lib/theme";
 
 const meta = {
-  title: "Ekranlar/Açılış Sayfası/Üst Bölüm Varyantları",
+  title: "Ekranlar/Açılış Üst Bölümleri",
   id: "landing-hero",
   component: Hero,
   tags: ["autodocs"],
@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "On dokuz kahraman düzeni (`components/heroes/`), seçim `lib/content.ts` → `hero.variant`. Ürün arayüzü gösterilebiliyorsa `showcase` (varsayılan: iki tonlu başlık, alta solan canlı pano ve iki kenar notu), mesaj yeterince güçlüyse `statement`, içerik sayfasında `minimal`. Görsel zeminli düzenler: `atmosphere`, `floating`, `horizon`, `corner`. Manzara turu (ürün manzaranın içinde sergilenir): `gallery` (serif başlık + yarım ton sanat + denenen sorgu şeridi), `framed` (cetvel çizgili ızgara), `prompt` (niyet çubuğu + buğulu kart şeridi), `vista` (tam ekran manzara, cam künyeler), `flow` (iş akışı izi + asistan), `devices` (üç telefon, parlak ikon yayı). Başlık LCP öğesidir: Reveal'e sarılmaz, maske + transform ile açılır; parçacık sahnesi yalnızca hassas işaretçi, 768 px ve serbest harekette iner.",
+          "Landing şablonunun on dokuz kahraman düzeni; `lib/content.ts` → `hero.variant` ile tek satırda seçilir.",
       },
     },
   },

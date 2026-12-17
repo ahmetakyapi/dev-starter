@@ -160,7 +160,7 @@ function ChatScreen({ start, livePlan = false }: ChatScreenProps) {
 }
 
 const meta = {
-  title: "Ekranlar/Uygulama/Yapay Zeka Sohbeti",
+  title: "Ekranlar/Yapay Zeka Sohbeti",
   id: "ai-chat",
   component: ChatScreen,
   tags: ["autodocs"],
@@ -171,7 +171,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Uygulama kabuğu içinde ajan sohbeti: asistan mesajında ajan planı, altta giriş kutusu. Mesaj gönderince önce düşünüyor göstergesi, sonra yanıt kelime kelime akar; akarken gönder butonu Durdur olur. Telefonda kenar çubuğu alttan açılan çekmece.",
+          "Ajan sohbeti: planlı yanıt, akan metin ve Durdur.\n\nBileşenler: `app-shell`, `chat-thread`, `chat-composer`, `agent-plan`.",
       },
       story: { inline: false, height: "48rem" },
     },

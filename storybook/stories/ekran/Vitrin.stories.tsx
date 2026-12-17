@@ -37,9 +37,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Overview: Story = { name: "Genel Bakış" };
-export const CoreLibrary: Story = { name: "Temel Kütüphane", render: () => <VitrinPolish /> };
-export const FormInputs: Story = { name: "Form Girişleri", render: () => <VitrinForm /> };
-export const OverlaysAndFeedback: Story = { name: "Katman ve Geri Bildirim", render: () => <VitrinFeedback /> };
-export const Charts: Story = { name: "Grafikler", render: () => <VitrinCharts /> };
-export const Blocks: Story = { name: "Bloklar", render: () => <VitrinBlocks /> };
+export const Overview: Story = { name: "Bütün Vitrinler" };
+export const CoreLibrary: Story = { name: "Temel Vitrini", render: () => <VitrinPolish /> };
+export const FormInputs: Story = { name: "Form Vitrini", render: () => <VitrinForm /> };
+export const OverlaysAndFeedback: Story = { name: "Pencere ve Durum Vitrini", render: () => <VitrinFeedback /> };
+export const Charts: Story = { name: "Grafik Vitrini", render: () => <VitrinCharts /> };
+export const Blocks: Story = { name: "Blok Vitrini", render: () => <VitrinBlocks /> };

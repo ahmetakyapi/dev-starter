@@ -137,7 +137,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
                 Bildirimler
                 {unread.length ? (
                   <span className="ml-2 rounded-full bg-primary-wash px-1.5 py-0.5 text-micro font-semibold text-primary-ink tabular-nums">
-                    {num.format(unread.length)} yeni
+                    {num.format(unread.length)} Yeni
                   </span>
                 ) : null}
               </Base.Title>

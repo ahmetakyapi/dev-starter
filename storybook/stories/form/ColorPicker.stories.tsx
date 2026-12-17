@@ -81,6 +81,7 @@ export const Default: Story = {
 };
 
 export const Presets: Story = {
+  tags: ["!autodocs"],
   name: "Hazır Renkler",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

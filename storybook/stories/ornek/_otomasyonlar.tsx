@@ -46,13 +46,13 @@ type Automation = {
 };
 
 const AUTOMATIONS: readonly Automation[] = [
-  { id: "triyaj", name: "Destek triyajı", desc: "Yeni konuşmaları etiketler ve yönlendirir", color: 4, schedule: "Hafta içi 08:00–20:00, saatlik", apps: ["Gelen", "Takip"], last: "Bugün 11:00", runs: 56, credits: 112, status: "active" },
-  { id: "kayip", name: "Kayıp riski özeti", desc: "Sessizleşen hesapları işaretler", color: 3, schedule: "Her gün 08:00", apps: ["Gelen", "Kanal"], last: "Bugün 08:00", runs: 7, credits: 84, status: "active" },
-  { id: "geri-bildirim", name: "Haftalık geri bildirim özeti", desc: "Geri bildirimi konulara ayırır", color: 2, schedule: "Pazartesi 09:00", apps: ["Gelen", "Form", "Kanal"], last: "Pzt 16, 09:00", runs: 1, credits: 38, status: "active" },
-  { id: "rakip", name: "Rakip izleme", desc: "6 rakibin fiyat sayfasını okur", color: 6, schedule: "Çarşamba 07:30", apps: ["Web", "Kanal"], last: "Çar 18, 07:30", runs: 1, credits: 24, status: "active" },
-  { id: "surum", name: "Sürüm notu taslağı", desc: "Birleşen değişikliklerden taslak çıkarır", color: 5, schedule: "Cuma 16:00", apps: ["Kod", "Not"], last: "Cum 20, 16:04", runs: 1, credits: 18, status: "active" },
-  { id: "fatura", name: "Fatura hatırlatıcı", desc: "Gecikmiş faturalar için taslak yazar", schedule: "Duraklatıldı", apps: ["Muhasebe"], last: "3 Kas", runs: 0, credits: 0, status: "paused" },
-  { id: "ise-alim", name: "İşe alım özeti", desc: "Başvuruları haftalık özetler", schedule: "Duraklatıldı", apps: ["Form"], last: "27 Eki", runs: 0, credits: 0, status: "paused" },
+  { id: "triyaj", name: "Destek Triyajı", desc: "Yeni konuşmaları etiketler ve yönlendirir", color: 4, schedule: "Hafta içi 08:00–20:00, saatlik", apps: ["Gelen", "Takip"], last: "Bugün 11:00", runs: 56, credits: 112, status: "active" },
+  { id: "kayip", name: "Kayıp Riski Özeti", desc: "Sessizleşen hesapları işaretler", color: 3, schedule: "Her gün 08:00", apps: ["Gelen", "Kanal"], last: "Bugün 08:00", runs: 7, credits: 84, status: "active" },
+  { id: "geri-bildirim", name: "Haftalık Geri Bildirim Özeti", desc: "Geri bildirimi konulara ayırır", color: 2, schedule: "Pazartesi 09:00", apps: ["Gelen", "Form", "Kanal"], last: "Pzt 16, 09:00", runs: 1, credits: 38, status: "active" },
+  { id: "rakip", name: "Rakip İzleme", desc: "6 rakibin fiyat sayfasını okur", color: 6, schedule: "Çarşamba 07:30", apps: ["Web", "Kanal"], last: "Çar 18, 07:30", runs: 1, credits: 24, status: "active" },
+  { id: "surum", name: "Sürüm Notu Taslağı", desc: "Birleşen değişikliklerden taslak çıkarır", color: 5, schedule: "Cuma 16:00", apps: ["Kod", "Not"], last: "Cum 20, 16:04", runs: 1, credits: 18, status: "active" },
+  { id: "fatura", name: "Fatura Hatırlatıcı", desc: "Gecikmiş faturalar için taslak yazar", schedule: "Duraklatıldı", apps: ["Muhasebe"], last: "3 Kas", runs: 0, credits: 0, status: "paused" },
+  { id: "ise-alim", name: "İşe Alım Özeti", desc: "Başvuruları haftalık özetler", schedule: "Duraklatıldı", apps: ["Form"], last: "27 Eki", runs: 0, credits: 0, status: "paused" },
 ];
 
 const SERIES = AUTOMATIONS.filter((a) => a.color).map((a) => ({ name: a.name, color: a.color! }));
@@ -83,7 +83,7 @@ function distribute(total: number, weights: readonly number[]): number[] {
  * 7 günlük kredi gün sayısıyla ölçeklenir ve sütunlara paylaştırılır).
  */
 function chartFor(period: Period): { data: StackedPoint[]; unit: string; title: string; scale: number } {
-  if (period === "7") return { data: WEEK.map((values, i) => ({ label: WEEK_LABELS[i], values })), unit: "/gün", title: "Gün başına kredi", scale: 1 };
+  if (period === "7") return { data: WEEK.map((values, i) => ({ label: WEEK_LABELS[i], values })), unit: "/gün", title: "Gün Başına Kredi", scale: 1 };
   const count = period === "30" ? 6 : 13;
   const scale = Number(period) / 7;
   const perSeries = SERIES.map((s, si) => {
@@ -104,11 +104,11 @@ const SPARK: Record<string, readonly number[]> = {
 };
 
 const SCHEDULE: readonly ScheduleItem[] = [
-  { id: "s1", at: "2026-11-23T08:00", time: "08:00", day: "Pzt 23", title: "Destek triyajı", detail: "Sonra saatlik, 20:00'ye kadar", color: 4, apps: <AppChips names={["Gelen"]} /> },
-  { id: "s2", at: "2026-11-23T08:00", time: "08:00", day: "Pzt 23", title: "Kayıp riski özeti", detail: "#basari kanalına gönderir", color: 3, apps: <AppChips names={["Kanal"]} /> },
-  { id: "s3", at: "2026-11-23T09:00", time: "09:00", day: "Pzt 23", title: "Haftalık geri bildirim özeti", detail: "#urun kanalına gönderir", color: 2, apps: <AppChips names={["Gelen", "Kanal"]} /> },
-  { id: "s4", at: "2026-11-25T07:30", time: "07:30", day: "Çar 25", title: "Rakip izleme", detail: "#urun kanalına gönderir", color: 6, apps: <AppChips names={["Kanal"]} /> },
-  { id: "s5", at: "2026-11-27T16:00", time: "16:00", day: "Cum 27", title: "Sürüm notu taslağı", detail: "Birleşen değişikliklerden Not'a taslak", color: 5, apps: <AppChips names={["Kod", "Not"]} /> },
+  { id: "s1", at: "2026-11-23T08:00", time: "08:00", day: "Pzt 23", title: "Destek Triyajı", detail: "Sonra saatlik, 20:00'ye kadar", color: 4, apps: <AppChips names={["Gelen"]} /> },
+  { id: "s2", at: "2026-11-23T08:00", time: "08:00", day: "Pzt 23", title: "Kayıp Riski Özeti", detail: "#basari kanalına gönderir", color: 3, apps: <AppChips names={["Kanal"]} /> },
+  { id: "s3", at: "2026-11-23T09:00", time: "09:00", day: "Pzt 23", title: "Haftalık Geri Bildirim Özeti", detail: "#urun kanalına gönderir", color: 2, apps: <AppChips names={["Gelen", "Kanal"]} /> },
+  { id: "s4", at: "2026-11-25T07:30", time: "07:30", day: "Çar 25", title: "Rakip İzleme", detail: "#urun kanalına gönderir", color: 6, apps: <AppChips names={["Kanal"]} /> },
+  { id: "s5", at: "2026-11-27T16:00", time: "16:00", day: "Cum 27", title: "Sürüm Notu Taslağı", detail: "Birleşen değişikliklerden Not'a taslak", color: 5, apps: <AppChips names={["Kod", "Not"]} /> },
 ];
 
 function AppChips({ names }: { names: readonly string[] }) {
@@ -141,8 +141,8 @@ function Metric({ label, value, note, spark, title }: { label: string; value: st
 const NAV = [
   {
     items: [
-      { href: "#ana", label: "Ana sayfa", icon: <Home /> },
-      { href: "#gelen", label: "Gelen kutusu", icon: <Inbox />, badge: "1" },
+      { href: "#ana", label: "Ana Sayfa", icon: <Home /> },
+      { href: "#gelen", label: "Gelen Kutusu", icon: <Inbox />, badge: "1" },
       { href: "#otomasyonlar", label: "Otomasyonlar", icon: <Zap /> },
       { href: "#icgoruler", label: "İçgörüler", icon: <BarChart3 /> },
       { href: "#musteriler", label: "Müşteriler", icon: <Users /> },
@@ -192,7 +192,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
     },
     { key: "schedule", header: "Zamanlama", render: (a) => a.schedule },
     { key: "apps", header: "Uygulamalar", render: (a) => <AppChips names={a.apps} /> },
-    { key: "last", header: "Son çalışma", render: (a) => a.last },
+    { key: "last", header: "Son Çalışma", render: (a) => a.last },
     { key: "runs", header: "Çalışma", numeric: true, render: (a) => nf.format(a.runs) },
     {
       key: "credits",
@@ -222,7 +222,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
             <>
               <SegmentedControl<Period> aria-label="Dönem" options={PERIODS} value={period} onValueChange={setPeriod} size="sm" />
               <Button variant="primary" size="sm">
-                <Plus aria-hidden /> Yeni otomasyon
+                <Plus aria-hidden /> Yeni Otomasyon
               </Button>
             </>
           }
@@ -244,16 +244,16 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
             <StackedBarChart title={chart.title} series={SERIES} data={chart.data} ticks={[0, top / 2, top]} highlight={chart.data.length - 1} unit={chart.unit} height="h-64 lg:h-96" />
           </Panel>
           <div className="flex min-w-0 flex-col gap-5">
-            <Panel id="kredi-ay" title="Aylık kredi kotası" note="Kasım, 21 Kas'a kadar: 788 / 2.000">
+            <Panel id="kredi-ay" title="Aylık Kredi Kotası" note="Kasım, 21 Kas'a kadar: 788 / 2.000">
               <SegmentedMeter
                 label="Aylık kredi"
                 max={2000}
                 format={(n) => nf.format(n)}
                 segments={[
-                  { label: "Destek triyajı", value: 320, series: 4 },
+                  { label: "Destek Triyajı", value: 320, series: 4 },
                   { label: "Kayıp riski", value: 240, series: 3 },
                   { label: "Geri bildirim", value: 108, series: 2 },
-                  { label: "Rakip izleme", value: 69, series: 6 },
+                  { label: "Rakip İzleme", value: 69, series: 6 },
                   { label: "Sürüm notu", value: 51, series: 5 },
                 ]}
               />
@@ -266,7 +266,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
 
         <Panel
           id="tum-otomasyonlar"
-          title="Bütün otomasyonlar"
+          title="Bütün Otomasyonlar"
           actions={
             <SegmentedControl<StatusFilter>
               aria-label="Duruma göre süz"
@@ -282,10 +282,10 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           }
           bodyClassName="px-0 sm:px-0 pt-2 pb-0"
         >
-          <DataTable caption="Bütün otomasyonlar" columns={columns} rows={rows} rowKey={(a) => a.id} on="page" stickyFirst={false} minWidth="60rem" className="max-md:hidden" />
+          <DataTable caption="Bütün Otomasyonlar" columns={columns} rows={rows} rowKey={(a) => a.id} on="page" stickyFirst={false} minWidth="60rem" className="max-md:hidden" />
           <RecordList
             className="md:hidden"
-            label="Bütün otomasyonlar"
+            label="Bütün Otomasyonlar"
             items={rows.map((a) => ({
               id: a.id,
               title: a.name,

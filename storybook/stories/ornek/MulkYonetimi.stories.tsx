@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MulkYonetimiPage } from "./_mulk";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Mülk ve Satıcı Yönetimi",
+  title: "Ekranlar/Mülk ve Satıcı Yönetimi",
   id: "sample-properties",
   component: MulkYonetimiPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir bina yönetim ürününün mülk ve satıcı ekranları (referans yapı: düzen ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Kenar çubuğundan Mülkler ve Satıcılar görünümü seçilir. Mülkler: sağlık, doluluk, iş emri ve maliyet şeridi; sekme ve seçicilerle süzülen tablo; satıra basınca sağda sistem puanları, öneri kutusu, açık iş emirleri ve kilit varlıklar. \"Mülk Ekle\" penceresi seçilen bina sistemlerine göre başlangıç planını canlı yazar, eklenen mülk listeye düşer. Satıcılar: yanıt süresi, zamanında bitirme, puan ve sigorta durumu; ayrıntıda hedef çizgili haftalık yanıt grafiği. Sol altta kurulum kartı. Bileşenler: `insight-callout`, `choice-chips`, `setup-card`, `track-bar-chart`, `segmented-control`, `select`, `dialog`, `badge`, `avatar`.",
+          "Bina yönetimi: mülk sağlığı ve iş emirleri, satıcıların yanıt süresi ve puanı.\n\nBileşenler: `insight-callout`, `choice-chips`, `setup-card`, `track-bar-chart`, `segmented-control`, `select`, `dialog`, `badge`, `avatar`.",
       },
     },
   },
@@ -50,6 +50,7 @@ export const AddProperty: Story = {
 };
 
 export const Vendors: Story = {
+  tags: ["!autodocs"],
   name: "Satıcılar",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

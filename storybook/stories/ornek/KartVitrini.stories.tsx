@@ -3,7 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { CardShowcase } from "./_kartlar";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Kart Vitrini",
+  title: "Ekranlar/Kart Vitrini",
   id: "sample-cards",
   component: CardShowcase,
   tags: ["autodocs", "yeni"],
@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yapay zeka ve araştırma ürünleri için yedi tanıtım kartı: kadrajda dönen dünya + smear dokusu, numaralı künye + küre şeridi, sahne + sayı sütunu, oyuk ızgara + parlak küre, \"Düşünüyor…\" kartı, cam soru kutusu, zirve kartı. Fotoğraf yerine `art-mat` ve `wallpaper`, 3D yerine `orb`. Markalar kurgusal, sayılar ÖRNEK.",
+          "Yapay zeka ve araştırma ürünleri için yedi tanıtım kartı; fotoğraf yerine doku, 3D yerine küre.\n\nBileşenler: `art-mat`, `wallpaper`, `orb`.",
       },
     },
   },

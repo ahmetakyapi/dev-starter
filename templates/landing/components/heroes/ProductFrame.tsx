@@ -1,5 +1,6 @@
 import { hero } from "@/lib/content";
 import { FrameTilt } from "./FrameTilt";
+import { HeroBoard } from "./HeroBoard";
 import { HeroActions, HeroEyebrow, HeroMedia, HeroShell, HeroTitle } from "./shared";
 
 /** Üstte başlık ve eylem, altında kaydırdıkça düzleşen ürün çerçevesi. */
@@ -17,7 +18,7 @@ export function ProductFrameHero() {
         </div>
         <FrameTilt className="mt-12 sm:mt-16">
           {/* Yüzen tek katman: gölge burada meşru (ton farkı kuralının istisnası). */}
-          <HeroMedia image={hero.image} sizes="(min-width: 1152px) 1104px, 100vw" className="aspect-[16/10] w-full shadow-floating" />
+          <HeroMedia image={hero.image} sizes="(min-width: 1152px) 1104px, 100vw" className="aspect-[16/10] w-full shadow-floating" fallback={<HeroBoard board={hero.board} />} />
         </FrameTilt>
       </div>
     </HeroShell>

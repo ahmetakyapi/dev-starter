@@ -7,6 +7,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Katalog ikinci tur: düz ağaç, ikonlu menü, sekmeli belge — 2026-12-17
+
+- Kenar çubuğu: küçük iç içe kırılımlar birleşti (`Ekranlar/Uygulama/…`, `Ekranlar/Örnek Sayfalar/…`, `Grafikler/Pano/…` tek seviye); 12 bileşen rafı ve Tema sayfaları çizgi ikonlu, seçili satır nötr dolgu, araç satırı sessiz.
+- Bileşen belgesi sekmeli: açılışta **Örnekler**, sonra **Özellikler** (Türkçe prop tablosu) ve **Projeye Ekle** (eski adı "Projeye Al"; shadcn / dev-starter / Claude Code). Storybook butonları Türkçe ("Kodu Göster", "Kodu Kopyala").
+- Kapak → Harita: renkli ikon karolu kartlar; 12 bileşen rafı ikonu, bileşen sayısı ve ilk üç parçasıyla.
+- Ekranlar: 25 sayfanın uzun giriş paragrafı tek cümle + bileşen listesi. Gömülü iframe'deki odak ve `scrollIntoView` belgeyi aşağı kaydırıyordu (sohbet, ayarlar, gelen kutusu 1.300–2.100 px); düzeldi. `feedback-widget` `defaultOpen`la ilk çizimde odak çalmaz.
+- Belgede birebir kopya örnek (51 sayfada 79): telefon hikayeleri 390 px iframe'de, yalnız testte farklılaşan ve koyu tema kopyaları belgeden çıktı (`!autodocs`, testte duruyor).
+- Title Case: örnek ekranlardaki kahraman ve bölüm başlıkları, butonlar ("Onay Merkezini Aç", "Tam Hikayeyi Oku"…), rozetler; şapkalı yazımlar sadeleşti.
+- Landing şablonu: `HeroMedia` görsel yoksa boş gri kutu yerine canlı ürün panosu (`fallback`); `HeroBoard` düzeni kap genişliğine göre (`@container`), yarım sütunda da sığar.
+- `llms.txt`: bileşenler kenar çubuğundaki raflara göre gruplu, sonda 25 örnek ekranın bağlantılı listesi.
+- Kayıtlar: `knowledge/decisions.md` → "Katalog Bilgi Mimarisi ve Arama" → "Değişti (2026-12-17, ikinci tur)".
+
 ### Katalog: bileşen başına tek sayfa, ⌘K arama, sade kenar menüsü — 2026-12-17
 
 - Storybook kenar çubuğunda her bileşen tek satır; tıklayınca bütün örnekleri tek belgede. Bileşen grupları 13'ten 12 anlamlı gruba (Tanıtım üçe bölündü; Form, Durum ve Geri Bildirim, Veri ve Listeler birleşti); Vitrin Her Şey Bir Arada'da, Desenler Bloklar'da.

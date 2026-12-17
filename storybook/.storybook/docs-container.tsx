@@ -29,10 +29,39 @@ function titleOf(context: unknown): string {
   return first?.meta?.title ?? "";
 }
 
+/* Storybook'un belge butonları İngilizce ("Show code", "Copy code"); katalog Türkçe.
+   Metin düğümü yerinde çevrilir (buton ve davranış Storybook'un); yeni çizimde gözlemci yineler. */
+const TR: Record<string, string> = { "Show code": "Kodu Göster", "Hide code": "Kodu Gizle", "Copy code": "Kodu Kopyala", Copy: "Kopyala", "Copied": "Kopyalandı" };
+function translateButtons(root: ParentNode) {
+  root.querySelectorAll("button").forEach((b) => {
+    b.childNodes.forEach((n) => {
+      const t = n.nodeType === 3 ? n.textContent?.trim() : undefined;
+      if (t && TR[t]) n.textContent = TR[t];
+    });
+  });
+}
+function useTurkishDocsButtons() {
+  useEffect(() => {
+    translateButtons(document);
+    let queued = false;
+    const mo = new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        translateButtons(document);
+      });
+    });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
+  }, []);
+}
+
 export function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>) {
   const { context } = props;
   const [mode, setMode] = useState<Mode>(() => initialMode(context));
   const wide = WIDE.test(titleOf(context));
+  useTurkishDocsButtons();
   useEffect(() => {
     document.documentElement.toggleAttribute("data-docs-wide", wide);
   }, [wide]);

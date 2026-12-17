@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  *
  * EYLEMLER: "Sonraki" birincil, "Atla" sönük ikincil; ikisi de gerçek
  * buton (`onNext`, `onSkip`). Kurulum bittiğinde (`step >= total`) kartı
- * gösterme: çağıran render etmez ya da `done` ile kısa "Hazır" hâli verir
+ * gösterme: çağıran render etmez ya da `done` ile kısa "Hazır" hali verir
  * (`doneText`). Kapatma butonu yok: atlamak kartı çağıranın ağacından
  * kaldırır.
  *

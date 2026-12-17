@@ -110,6 +110,7 @@ export const SignUp: Story = {
 };
 
 export const Error: Story = {
+  tags: ["!autodocs"],
   name: "Hata",
   parameters: { docs: { description: { story: "Sunucu genel hata döndürdü: kartın üstünde `role=\"alert\"`, e-posta yeniden dolu, şifre boş." } } },
   play: async ({ canvasElement }) => {
@@ -123,6 +124,7 @@ export const Error: Story = {
 };
 
 export const FieldError: Story = {
+  tags: ["!autodocs"],
   name: "Alan Hatası",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -135,6 +137,7 @@ export const FieldError: Story = {
 };
 
 export const Submitting: Story = {
+  tags: ["!autodocs"],
   name: "Gönderiliyor",
   args: { action: neverResolves },
   play: async ({ canvasElement }) => {

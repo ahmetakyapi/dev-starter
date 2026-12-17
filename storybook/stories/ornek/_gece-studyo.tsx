@@ -330,7 +330,7 @@ const WORKS = [
     icon: <ScanLine />,
     name: "Kartlık",
     result: "Aylık 900 Bin ₺ Yinelenen Gelir",
-    description: "Spor kartlarını tarayıp tanıyan, değerini izleyen ve koleksiyonu düzenleyen uygulamayı sıfırdan tasarlayıp kurduk; büyümede hâlâ birlikteyiz.",
+    description: "Spor kartlarını tarayıp tanıyan, değerini izleyen ve koleksiyonu düzenleyen uygulamayı sıfırdan tasarlayıp kurduk; büyümede hala birlikteyiz.",
     metrics: [
       { stars: 4.6, value: "4,6", caption: "App Store" },
       { stars: 4.0, value: "4,0", caption: "Google Play" },

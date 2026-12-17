@@ -287,7 +287,7 @@ export function ArizaPage({ params, go }: PageProps) {
                 ))}
               </dl>
               <p className="rounded-lg bg-surface p-3 text-small text-body">
-                SAIDI = Σ(etkilenen abone × süre) ÷ aktif abone = {fmtNum(reliab.minutes)} ÷ {fmtNum(reliab.total)} = <strong className="text-strong">{fmtDec(reliab.saidi)} dk</strong>. SAIFI = Σ etkilenen abone ÷ aktif abone = {fmtNum(reliab.events)} ÷ {fmtNum(reliab.total)} = <strong className="text-strong">{fmtDec(reliab.saifi, 2)}</strong>. Eşik ve istisnalar örnek parametredir; resmî bildirimde mevzuat tanımı esas alınır.
+                SAIDI = Σ(etkilenen abone × süre) ÷ aktif abone = {fmtNum(reliab.minutes)} ÷ {fmtNum(reliab.total)} = <strong className="text-strong">{fmtDec(reliab.saidi)} dk</strong>. SAIFI = Σ etkilenen abone ÷ aktif abone = {fmtNum(reliab.events)} ÷ {fmtNum(reliab.total)} = <strong className="text-strong">{fmtDec(reliab.saifi, 2)}</strong>. Eşik ve istisnalar örnek parametredir; resmi bildirimde mevzuat tanımı esas alınır.
               </p>
               <DataTable<(typeof reliab.rows)[number]>
                 caption="Hesaba giren kesintiler"

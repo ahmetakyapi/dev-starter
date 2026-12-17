@@ -21,8 +21,8 @@ import { BrandMark, CARD, Page, PageHead, Panel, SampleStamp, Shell } from "./_p
 type Period = "gun" | "hafta" | "ay";
 const PERIODS: readonly { value: Period; label: string }[] = [
   { value: "gun", label: "Bugün" },
-  { value: "hafta", label: "Bu hafta" },
-  { value: "ay", label: "Bu ay" },
+  { value: "hafta", label: "Bu Hafta" },
+  { value: "ay", label: "Bu Ay" },
 ];
 
 const TL = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
@@ -71,12 +71,12 @@ const SPLIT = (m: (typeof METRICS)[Period]) => [
 ];
 
 const NAV = [
-  { items: [{ href: "#ozet", label: "Genel bakış", icon: <LayoutGrid /> }] },
+  { items: [{ href: "#ozet", label: "Genel Bakış", icon: <LayoutGrid /> }] },
   {
     label: "Ajanlar",
     items: [
       { href: "#ajanlar", label: "Ajanlar", icon: <Bot /> },
-      { href: "#ag", label: "Ajan ağı", icon: <Network /> },
+      { href: "#ag", label: "Ajan Ağı", icon: <Network /> },
     ],
   },
   {
@@ -84,7 +84,7 @@ const NAV = [
     items: [
       { href: "#islemler", label: "İşlemler", icon: <ArrowLeftRight /> },
       { href: "#onaylar", label: "Onaylar", icon: <ListChecks />, badge: "7" },
-      { href: "#cuzdanlar", label: "Kartlar ve cüzdanlar", icon: <Wallet /> },
+      { href: "#cuzdanlar", label: "Kartlar ve Cüzdanlar", icon: <Wallet /> },
       { href: "#butceler", label: "Bütçeler", icon: <PiggyBank /> },
     ],
   },
@@ -99,7 +99,7 @@ const NAV = [
     label: "Kayıt",
     items: [
       { href: "#analitik", label: "Analitik", icon: <BarChart3 /> },
-      { href: "#denetim", label: "Denetim günlüğü", icon: <FileSearch /> },
+      { href: "#denetim", label: "Denetim Günlüğü", icon: <FileSearch /> },
     ],
   },
 ] as const;
@@ -127,7 +127,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
   const columns: Column<Activity>[] = [
     {
       key: "agent",
-      header: "Ajan ve politika",
+      header: "Ajan ve Politika",
       render: (a) => (
         <div className="min-w-0">
           <p className="font-medium text-strong">{a.agent}</p>
@@ -155,11 +155,11 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
         </Badge>
       ),
     },
-    { key: "when", header: "Ne zaman", numeric: true, render: (a) => <span className="font-mono text-muted">{a.when}</span> },
+    { key: "when", header: "Ne Zaman", numeric: true, render: (a) => <span className="font-mono text-muted">{a.when}</span> },
   ];
 
   return (
-    <Shell brand={{ name: "AjanKasa", href: "#ozet", logo: <BrandMark><Wallet /></BrandMark> }} groups={NAV} current="#ozet" user={{ name: "Nizam Kaya", detail: "Yapay zekâ operasyonları" }}>
+    <Shell brand={{ name: "AjanKasa", href: "#ozet", logo: <BrandMark><Wallet /></BrandMark> }} groups={NAV} current="#ozet" user={{ name: "Nizam Kaya", detail: "Yapay zeka operasyonları" }}>
       <Page>
         <PageHead
           title="Günaydın, Nizam"
@@ -169,10 +169,10 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
             <>
               <SegmentedControl<Period> aria-label="Dönem" size="sm" options={PERIODS} value={period} onValueChange={setPeriod} />
               <Button variant="secondary" size="sm">
-                <Download aria-hidden /> Dışa aktar
+                <Download aria-hidden /> Dışa Aktar
               </Button>
               <Button variant="primary" size="sm">
-                <Plus aria-hidden /> Yeni ajan
+                <Plus aria-hidden /> Yeni Ajan
               </Button>
             </>
           }
@@ -196,15 +196,15 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <Panel
             id="hareket"
-            title="Ajan hareketi"
+            title="Ajan Hareketi"
             note="Her cüzdandaki canlı karar akışı"
             actions={<Badge tone="success" dot>Canlı</Badge>}
             bodyClassName="px-0 sm:px-0 pt-2 pb-0"
           >
-            <DataTable caption="Ajan hareketi" columns={columns} rows={ACTIVITY} rowKey={(a) => a.id} on="page" stickyFirst={false} minWidth="44rem" className="max-md:hidden" />
+            <DataTable caption="Ajan Hareketi" columns={columns} rows={ACTIVITY} rowKey={(a) => a.id} on="page" stickyFirst={false} minWidth="44rem" className="max-md:hidden" />
             <RecordList
               className="md:hidden"
-              label="Ajan hareketi"
+              label="Ajan Hareketi"
               items={ACTIVITY.map((a) => ({
                 id: a.id,
                 title: a.agent,
@@ -222,7 +222,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
           </Panel>
 
           <div className="flex min-w-0 flex-col gap-5">
-            <Panel id="karar" title="Karar dağılımı" note="İlke motorundan geçen ödemeler">
+            <Panel id="karar" title="Karar Dağılımı" note="İlke motorundan geçen ödemeler">
               <p className="flex items-baseline gap-2">
                 <span className="text-display font-semibold tracking-tight text-strong tabular-nums">{nf.format(m.total)}</span>
                 <span className="text-small text-muted">ödeme ilke motorundan geçti</span>
@@ -248,7 +248,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
               </dl>
             </Panel>
 
-            <Panel id="bekleyen" title="Sende bekleyenler" note="7 işten ilk ikisi" actions={<Badge tone="warning" dot>{m.pending} bekliyor</Badge>}>
+            <Panel id="bekleyen" title="Sende Bekleyenler" note="7 işten ilk ikisi" actions={<Badge tone="warning" dot>{m.pending} bekliyor</Badge>}>
               <ul className="divide-y divide-line-soft">
                 {WAITING.map((w) => (
                   <li key={w.id} className="flex items-center gap-3 py-3 first:pt-0">
@@ -267,7 +267,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                 ))}
               </ul>
               <Button variant="ghost" size="sm" className="mt-2 -ml-3">
-                Onay merkezini aç <ArrowRight aria-hidden />
+                Onay Merkezini Aç <ArrowRight aria-hidden />
               </Button>
             </Panel>
 
@@ -292,7 +292,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                     </div>
                   </dl>
                   <Button variant="ghost" size="sm" className="mt-2 -ml-3">
-                    Risk merkezinde incele <ArrowRight aria-hidden />
+                    Risk Merkezinde İncele <ArrowRight aria-hidden />
                   </Button>
                 </div>
               </div>

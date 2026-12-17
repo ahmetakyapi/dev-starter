@@ -379,7 +379,7 @@ function InboxScreen({ initialSelected }: { initialSelected?: string }) {
 }
 
 const meta = {
-  title: "Ekranlar/Uygulama/Gelen Kutusu",
+  title: "Ekranlar/Gelen Kutusu",
   id: "inbox-page",
   component: InboxScreen,
   tags: ["autodocs"],
@@ -388,7 +388,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Destek gelen kutusu: solda süzülebilir talep listesi, sağda seçili talebin ayrıntısı, asistanın yanıt önerisi ve yanıt alanı; üst çubukta bildirim merkezi. Telefonda liste tam genişlik, ayrıntı alttan açılan çekmecede.",
+          "Destek gelen kutusu: süzülen liste, seçili talebin ayrıntısı ve asistan önerisi.\n\nBileşenler: `app-shell`, `notification-center`, `sheet`, `badge`.",
       },
       story: { inline: false, height: "52rem" },
     },

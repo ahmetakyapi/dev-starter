@@ -72,7 +72,7 @@ export function SecimYeni() {
       </Cell>
       <Cell file="permission-list" name="İzin Listesi" note="Bağlanmadan önce ne okunacak, ne yazılacak; Okur/Yazar rozeti metinle." span={3} align="stretch">
         <PermissionList
-          title="Kargo Takip şunları yapabilecek"
+          title="Kargo Takip Şunları Yapabilecek"
           items={[
             { id: "a", text: "Sipariş adresini okur", access: "read" },
             { id: "b", text: "Teslim durumunu siparişe yazar", access: "write" },
@@ -227,9 +227,9 @@ export function TanitimYeni() {
           fill="static"
           aria-label="Abonelik adımları"
           steps={[
-            { icon: <Coffee />, title: "Çekirdeği seç", description: "Köken ve kavrum." },
-            { icon: <Package />, title: "Paketi belirle", description: "Gramaj ve sıklık." },
-            { icon: <Truck />, title: "Kapına gelsin", description: "Ayda iki teslimat." },
+            { icon: <Coffee />, title: "Çekirdeği Seç", description: "Köken ve kavrum." },
+            { icon: <Package />, title: "Paketi Belirle", description: "Gramaj ve sıklık." },
+            { icon: <Truck />, title: "Kapına Gelsin", description: "Ayda iki teslimat." },
           ]}
         />
       </Cell>
@@ -241,7 +241,7 @@ export function TanitimYeni() {
           <FeatureTile tone="light" title="Tadım Notları" description="Her lotun tadım notu pakette." media={<div className="flex items-center gap-2 rounded-xl bg-overlay p-3 shadow-raised"><Sparkles aria-hidden className="size-4 text-primary-ink" /><p className="text-small text-body">Şeftali, yasemin</p></div>} />
         </BentoGrid>
       </Cell>
-      <Cell file="story-card" name="Hikâye Karosu" note="Logo, alıntı, kişi ya da kaynaklı rakam; örnek veri ÖRNEK künyeli." span={3} align="stretch" className="p-0">
+      <Cell file="story-card" name="Hikaye Karosu" note="Logo, alıntı, kişi ya da kaynaklı rakam; örnek veri ÖRNEK künyeli." span={3} align="stretch" className="p-0">
         <StoryCard sample tone="photo" background={<Wallpaper scene="sunset" />} logo={CAFES[0].label} quote="Her sabah aynı tazelikte geliyor; müşterilerimiz farkı ilk fincanda anlıyor." author={{ name: "Kafe sahibi" }} href="#b-story-card" className="min-h-72 rounded-2xl" />
       </Cell>
       <Cell file="stat-strip" name="Sayı Şeridi" note="Üç dört büyük sayı, etiket, ince ayraç; rakamlar veriden türer." span={3}>

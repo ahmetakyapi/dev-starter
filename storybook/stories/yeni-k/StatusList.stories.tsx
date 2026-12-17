@@ -49,7 +49,7 @@ export const Default: Story = {
   name: "Çalışıyor ve Kesinti",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Tüm sistemler çalışıyor")).toBeInTheDocument();
+    await expect(canvas.getByText("Tüm Sistemler Çalışıyor")).toBeInTheDocument();
     await expect(canvas.getByText("1 bileşende kesinti")).toBeInTheDocument();
     await expect(canvas.getAllByText("Çalışıyor").length).toBeGreaterThan(2);
   },

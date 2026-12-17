@@ -40,7 +40,7 @@ export const Triggers: Story = {
       </Cell>
       <Cell label="Üzerine gelince ve odakta">
         <button type="button" className="min-h-11 rounded-sm font-mono text-base text-primary-ink underline-offset-4 hover:underline">
-          <ScrambleText text="Değişiklik günlüğü" trigger="hover" />
+          <ScrambleText text="Değişiklik Günlüğü" trigger="hover" />
         </button>
       </Cell>
       <Cell label="Uzun süre (1,6 sn)">

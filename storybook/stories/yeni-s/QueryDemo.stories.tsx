@@ -74,6 +74,7 @@ export const Default: Story = {
 };
 
 export const WithOnRun: Story = {
+  tags: ["!autodocs"],
   name: "Kendi Çalıştırıcısıyla",
   args: { onRun: fn(), results: [] },
   play: async ({ args, canvasElement }) => {

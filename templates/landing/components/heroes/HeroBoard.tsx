@@ -26,6 +26,10 @@ import { cn } from "@/lib/utils";
  * Yalnızca hassas işaretçide ve hareket serbestken; konum motion value'da,
  * React durumunda değil (fare kıpırdadıkça ağaç yeniden çizilmez).
  * Dinleyici pasif ve yalnızca bu koşullarda bağlanır.
+ *
+ * Düzen KAP genişliğine göre (`@container`): editoryal bölmenin yarım
+ * sütununda da, tam genişlik çerçevede de pano sığar (ekran genişliği
+ * dar kabı bilmiyordu; huni çubukları kayboluyordu, 2026-12-17).
  */
 const DEPTH = { funnel: 4, closed: 10, thread: 7 } as const;
 const SPRING = { stiffness: 90, damping: 20, mass: 0.6 } as const;
@@ -92,7 +96,7 @@ export function HeroBoard({ board }: { board: HeroBoardData }) {
   return (
     <figure
       aria-label={board.label}
-      className="hero-board edge-lit rounded-2xl bg-surface p-2 sm:p-3"
+      className="hero-board edge-lit @container rounded-2xl bg-surface p-2 sm:p-3"
     >
       <div aria-hidden>
         <div className="flex items-center justify-between gap-3 px-2 pt-1 pb-3 sm:px-3">
@@ -100,8 +104,8 @@ export function HeroBoard({ board }: { board: HeroBoardData }) {
           <span className="rounded-full border border-line bg-overlay px-2.5 py-0.5 text-micro font-medium text-muted">{SAMPLE_NOTE}</span>
         </div>
 
-        <div className="grid gap-2 sm:gap-3 lg:grid-cols-12">
-          <Layer pointer={pointer} depth={DEPTH.funnel} className="min-w-0 lg:col-span-7">
+        <div className="grid gap-2 sm:gap-3 @3xl:grid-cols-12">
+          <Layer pointer={pointer} depth={DEPTH.funnel} className="min-w-0 @3xl:col-span-7">
             <div className={cn("flex h-full flex-col p-4 sm:p-6", TILE)}>
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -138,7 +142,7 @@ export function HeroBoard({ board }: { board: HeroBoardData }) {
             </div>
           </Layer>
 
-          <div className="grid min-w-0 gap-2 sm:grid-cols-2 sm:gap-3 lg:col-span-5 lg:grid-cols-1">
+          <div className="grid min-w-0 gap-2 sm:gap-3 @lg:grid-cols-2 @3xl:col-span-5 @3xl:grid-cols-1">
             <Layer pointer={pointer} depth={DEPTH.closed} className="min-w-0">
               <div className={cn("h-full p-4 sm:p-5", TILE)}>
                 <p className="text-small text-muted">{closed.title}</p>
@@ -166,7 +170,7 @@ export function HeroBoard({ board }: { board: HeroBoardData }) {
               </div>
             </Layer>
 
-            <Layer pointer={pointer} depth={DEPTH.thread} className="hidden min-w-0 sm:block">
+            <Layer pointer={pointer} depth={DEPTH.thread} className="hidden min-w-0 @lg:block">
               <div ref={threadRef} className={cn("h-full p-4 sm:p-5", TILE)}>
                 <p className="text-small text-muted">{thread.title}</p>
                 <ol className="mt-3 space-y-2.5">

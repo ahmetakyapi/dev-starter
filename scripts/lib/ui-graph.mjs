@@ -295,7 +295,8 @@ export function readStoryMap() {
     if (!name) continue
     const leaf = title.split('/').pop()
     // id = ad olan sayfa kesin eşleşmedir; başka sayfa onu ezmez.
-    if (!out.has(name) || id === name) out.set(name, { storyId: id, title: leaf })
+    // `shelf`: kenar çubuğundaki raf ("Bileşenler/Form"); llms.txt bununla gruplar.
+    if (!out.has(name) || id === name) out.set(name, { storyId: id, title: leaf, shelf: title.split('/').slice(0, -1).join('/') })
   }
   return out
 }

@@ -68,6 +68,7 @@ export const Default: Story = {
 };
 
 export const Denied: Story = {
+  tags: ["!autodocs"],
   name: "Pano İzni Yok",
   beforeEach: () => mockClipboard(false),
   render: (args) => (

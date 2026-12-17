@@ -73,6 +73,7 @@ export const Default: Story = {
 };
 
 export const Autoplay: Story = {
+  tags: ["!autodocs"],
   name: "Kendiliğinden İlerleyen",
   args: { autoplay: true },
   play: async ({ canvasElement }) => {

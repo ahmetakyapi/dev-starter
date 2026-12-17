@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { TahminSenaryoPage } from "./_tahmin";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Tahmin ve Senaryo",
+  title: "Ekranlar/Tahmin ve Senaryo",
   id: "sample-forecast",
   component: TahminSenaryoPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir marj tahmin ekranı (referans yapı: düzen ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Çizgisiz metrik şeridi tahmini marjı, geliri, hedefe farkı ve değişikliklerle marjı söyler; tahmin grafiği gerçekleşeni, mevcut yolu, olası aralığı ve hedefi çizer. Dört kaldıraç kartının anahtarı marjı, farkı ve grafikteki yeşil yolu canlı değiştirir. \"Senaryoyu Kaydet\" penceresi adı ve sonuç özetini alır, haftalık karşılaştırma anahtarıyla kayıtlı senaryolar listesine ekler. Bileşenler: `forecast-chart`, `lever-card`, `record-list`, `segmented-control`, `dialog`, `switch`, `toast`.",
+          "Marj tahmini: kaldıraçları aç kapa, grafik ve fark canlı değişsin, senaryoyu kaydet.\n\nBileşenler: `forecast-chart`, `lever-card`, `record-list`, `segmented-control`, `dialog`, `switch`, `toast`.",
       },
     },
   },
@@ -32,6 +32,7 @@ export const Overview: Story = {
 };
 
 export const Levers: Story = {
+  tags: ["!autodocs"],
   name: "Kaldıraçlar Marjı Değiştirir",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -41,6 +42,7 @@ export const Levers: Story = {
 };
 
 export const SaveScenario: Story = {
+  tags: ["!autodocs"],
   name: "Senaryoyu Kaydet",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

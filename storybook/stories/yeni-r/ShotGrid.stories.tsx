@@ -63,6 +63,7 @@ export const Default: Story = {
 };
 
 export const Empty: Story = {
+  tags: ["!autodocs"],
   name: "Boş Sonuç",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -77,6 +78,7 @@ export const Empty: Story = {
 };
 
 export const KeyboardToolbar: Story = {
+  tags: ["!autodocs"],
   name: "Klavye",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

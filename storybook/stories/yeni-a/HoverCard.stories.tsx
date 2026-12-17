@@ -81,6 +81,7 @@ export const Open: Story = {
 };
 
 export const KeyboardFocus: Story = {
+  tags: ["!autodocs"],
   name: "Klavyeyle",
   play: async ({ canvasElement }) => {
     await userEvent.tab();

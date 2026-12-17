@@ -21,7 +21,7 @@ const meta = {
   render: () => (
     <Frame width="lg">
       <ToneText as="h2" className="text-display">
-        Daha akıllı <ToneText.Soft>finans yönetimi</ToneText.Soft>
+        Daha Akıllı <ToneText.Soft>Finans Yönetimi</ToneText.Soft>
       </ToneText>
     </Frame>
   ),
@@ -34,7 +34,7 @@ export const Default: Story = {
   name: "İki Ton",
   play: async ({ canvasElement }) => {
     const heading = within(canvasElement).getByRole("heading", { level: 2 });
-    await expect(heading).toHaveTextContent("Daha akıllı finans yönetimi");
+    await expect(heading).toHaveTextContent("Daha Akıllı Finans Yönetimi");
   },
 };
 
@@ -50,7 +50,7 @@ export const Variants: Story = {
       </Cell>
       <Cell label="Soldan sağa solma (fade=in)">
         <ToneText as="p" fade="in" className="text-display">
-          Modern işletmeler için enerji zekâsı
+          Modern İşletmeler için Enerji Zekası
         </ToneText>
       </Cell>
       <Cell label="Tek italik serif vurgu (em)">

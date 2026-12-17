@@ -113,6 +113,7 @@ export const LongTitles: Story = {
 export const Mobile: Story = {
   name: "Telefon Genişliği",
   globals: { viewport: { value: "mobile2", isRotated: false } },
+  parameters: { docs: { story: { inline: false, height: "760px" } } },
 };
 
 export const AllVariants: Story = {

@@ -152,6 +152,7 @@ export const Compact: Story = {
 };
 
 export const MobileMenuOpen: Story = {
+  tags: ["!autodocs"],
   name: "Telefonda Menü Açık",
   parameters: {
     docs: { description: { story: "Telefonda menü butonu gezinmeyi alttan açılan çekmecede açar. Masaüstü genişliğinde kenar çubuğu zaten görünür." } },

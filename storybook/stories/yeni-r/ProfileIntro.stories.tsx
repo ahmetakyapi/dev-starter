@@ -57,6 +57,7 @@ export const Default: Story = {
 };
 
 export const CopyEmail: Story = {
+  tags: ["!autodocs"],
   name: "E-postayı Kopyala",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

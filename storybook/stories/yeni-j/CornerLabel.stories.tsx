@@ -16,7 +16,7 @@ const meta = {
       },
     },
   },
-  args: { children: "Birleşik zekâ katmanı" },
+  args: { children: "Birleşik zeka katmanı" },
   render: (args) => (
     <Frame>
       <CornerLabel {...args} />
@@ -39,7 +39,7 @@ export const Tones: Story = {
       </Cell>
       <Cell label="Görsel üstü (tone=media)" className="p-0">
         <Media className="w-full">
-          <CornerLabel tone="media">Birleşik zekâ katmanı</CornerLabel>
+          <CornerLabel tone="media">Birleşik zeka katmanı</CornerLabel>
         </Media>
       </Cell>
     </Gallery>

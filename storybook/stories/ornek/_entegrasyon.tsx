@@ -54,7 +54,7 @@ import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId 
  * panelde Ayarlar / Olaylar / Son hareket.
  */
 
-type Category = "Ödemeler" | "Web sitesi" | "Analitik" | "Topluluk" | "Veri" | "İçerik" | "Ticaret";
+type Category = "Ödemeler" | "Web Sitesi" | "Analitik" | "Topluluk" | "Veri" | "İçerik" | "Ticaret";
 
 type Integration = {
   id: AppId;
@@ -92,7 +92,7 @@ const INTEGRATIONS: readonly Integration[] = [
   {
     id: "site",
     name: "Site",
-    category: "Web sitesi",
+    category: "Web Sitesi",
     description: "Kayıt formlarını ve bülten yazılarını sitene göm.",
     setup: "Ücretsiz · 5 dk kurulum",
     scopes: [
@@ -116,7 +116,7 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "e", text: "Bağlantılara kampanya etiketi ekler", access: "write" },
     ],
     events: [
-      { id: "e", label: "Haftalık özet", hint: "Pazartesi 09:00", on: true },
+      { id: "e", label: "Haftalık Özet", hint: "Pazartesi 09:00", on: true },
     ],
     activity: [{ id: "1", text: "Eşitlendi: 3 kampanya etiketi", when: "1 sa önce" }],
   },
@@ -134,7 +134,7 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "yeni", label: "Yeni ücretli abone", hint: "Ad, plan ve kaynak", on: true },
       { id: "kamp", label: "Kampanya gönderildi", hint: "Bir saat sonra açılma oranı", on: true },
       { id: "cik", label: "Abonelikten çıkış artışı", hint: "Bir günde %2'nin üstü", on: false },
-      { id: "ozet", label: "Haftalık özet", hint: "Pazartesi 09:00", on: true },
+      { id: "ozet", label: "Haftalık Özet", hint: "Pazartesi 09:00", on: true },
     ],
     activity: [
       { id: "1", text: "İleti yazıldı: Melis Yaman ücretliye geçti", when: "2 dk önce" },
@@ -233,7 +233,7 @@ const INTEGRATIONS: readonly Integration[] = [
   },
 ];
 
-const TABS = ["Hepsi", "Bağlı", "Ödemeler", "Web sitesi", "Analitik", "Topluluk"] as const;
+const TABS = ["Hepsi", "Bağlı", "Ödemeler", "Web Sitesi", "Analitik", "Topluluk"] as const;
 type Tab = (typeof TABS)[number];
 
 const CURRENCIES = [
@@ -383,7 +383,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
                         toast(`${i.name} bağlantısı kesildi`);
                       }}
                     >
-                      Bağlantıyı kes
+                      Bağlantıyı Kes
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -411,8 +411,8 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
         subtitle="Bültenci'yi zaten kullandığın araçlara bağla."
         actions={
           <>
-            <Button variant="secondary">API belgeleri</Button>
-            <Button variant="brand">Entegrasyon iste</Button>
+            <Button variant="secondary">API Belgeleri</Button>
+            <Button variant="brand">Entegrasyon İste</Button>
           </>
         }
       />
@@ -526,7 +526,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
             }}
           >
             <Unplug aria-hidden />
-            Bağlantıyı kes
+            Bağlantıyı Kes
           </Button>
         }
         footer={
@@ -591,7 +591,7 @@ function DetailBody({ item }: { item: Integration }) {
         },
         {
           value: "hareket",
-          label: "Son hareket",
+          label: "Son Hareket",
           panel: (
             <div className="pt-4">
               {item.activity.length > 0 ? (

@@ -2384,3 +2384,22 @@ eklenir; test her anahtarın gerçek bir kod adı olduğunu denetler.
 **Alternatifler:** Storybook aramasını yapılandırmak (Fuse eşiği ve alanları
 dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
 (play testleri ve doğrudan bağlantılar kaybolur, reddedildi).
+
+### Değişti (2026-12-17, ikinci tur) — Düz Ağaç, İkonlu Menü, Sekmeli Belge
+
+- **Ağaç:** ekranı kaplamayan iç içe kırılımlar birleşti; `Ekranlar/` ve
+  `Grafikler/` tek seviye. Kenar çubuğunda yalnız ikinci seviye (12 raf, Tema
+  sayfaları) çizgi ikonlu; bileşen satırları ikonsuz kalır (200+ ikon gürültü).
+- **Belge sekmeli:** Örnekler (açılış) · Özellikler · Projeye Ekle. Ahmet:
+  "direkt açınca Projeye Al gelmesin, önce componentler olsun"; ad "Projeye
+  Ekle" ("daha doğru"). Eski `#kurulum`/`#projeye-al` adresleri sekmeyi açar.
+- **Kopya örnek yasak:** belgede başka örneğin birebir aynısını çizen hikaye
+  kalmaz. Telefon hikayesi belgede 390 px iframe (`parameters.docs.story.inline:
+  false`, `preview.css` `iframe[id$="--mobile"]`); yalnız `play`de farklılaşan ve
+  `globals.theme` kopyası hikaye `tags: ["!autodocs"]` (test ve adres kalır).
+  Ölçü betiği: her belgede `.docs-story` DOM imzası karşılaştırılır.
+- **Gömülü iframe üst belgeyi kaydırmaz:** `preview.tsx` gömülüyken `focus`a
+  `preventScroll`, `scrollIntoView`dan sonra üst belge konumuna döner.
+- **Ajan haritası:** `llms.txt` kenar çubuğu raflarıyla gruplu + örnek ekranlar;
+  insan ile ajan aynı haritayı görür.
+

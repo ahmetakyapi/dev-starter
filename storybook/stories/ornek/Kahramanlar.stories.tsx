@@ -12,7 +12,7 @@ import {
 import { BandHero, ExhibitHero, StrataHero } from "./_sergi";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Kahraman Sahneleri",
+  title: "Ekranlar/Kahraman Sahneleri",
   id: "sample-heroes",
   component: Scene,
   tags: ["autodocs"],
@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dokuz tam sayfa kahraman düzeni (üçü Sergi turundan: ürün dokulu zeminde, `art-mat`). Referans görsellerden yalnız yapı ve davranış alındı; metin, logo ve görsel alınmadı. Markalar kurgusal, logolar düz kelime işareti, sayılar \"ÖRNEK\". Zemin yalnız `wallpaper`, `mesh-gradient` ve token; menü bağlantıları sayfanın altındaki gerçek duraklara gider.",
+          "Dokuz tam sayfa kahraman düzeni; zemin yalnız doku, degrade ve token.",
       },
     },
   },

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "../utils";
 
 /**
- * Damga: bir kaydın KARAR anını (Onaylandı, Reddedildi, Ödendi, İptal) kâğıt
+ * Damga: bir kaydın KARAR anını (Onaylandı, Reddedildi, Ödendi, İptal) kağıt
  * damgası gibi, hafif eğik ve çift çerçeveli gösterir. Teklif onayı,
  * fatura ödemesi, başvuru sonucu: "bu iş bitti, kim ne zaman karar verdi"
  * bir bakışta okunur. Brick proje kartındaki "Teklif Onaylandı · 27 Eylül"

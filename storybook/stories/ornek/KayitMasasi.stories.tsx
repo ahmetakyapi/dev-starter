@@ -3,7 +3,7 @@ import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { KayitMasasiPage } from "./_kayitmasasi";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Kayıt Masası",
+  title: "Ekranlar/Kayıt Masası",
   id: "sample-record-desk",
   component: KayitMasasiPage,
   tags: ["autodocs"],
@@ -13,7 +13,7 @@ const meta = {
       story: { inline: false, height: "720px" },
       description: {
         component:
-          "Nötr Masa yönünün (`notr-masa`) örnek sayfası: yönetim paneli, CRM ve iş uygulaması için yoğun, nötr, kağıt yüzeyli dil (Nötr Masa turu: yapı ve ölçü; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Gövde 14 piksel, ekranda tek koyu birincil eylem, renk yalnız durum rozetinde ve avatarda. Altı ekran: sözleşme listesi (özet şeridi + yoğun tablo), kayıt ayrıntısı (sabit özellik paneli + özet kartları), komut penceresi (süzgeç çipleri, numaralı sonuçlar, satır eylemi), yan panel (görünüm ayarları), tema penceresi ve bölünmüş giriş. Bileşenler: `app-shell` (`density=\"compact\"`, `header`, katlanır grup), `workspace-switcher`, `breadcrumb`, `segmented-control`, `stat` (`note`, `badge`), `data-table` (`grid`, `footer`, `rowHeader`), `key-value-list` (`layout=\"property\"`), `tabs`, `detail-panel`, `timeline`, `command-palette` (`filters`, `numbered`, `secondary`), `sheet`, `dialog`, `palette-switcher`, `switch`, `checkbox`, `badge`, `avatar`, `input`, `mesh-gradient`, `signal-hub`.",
+          "Nötr Masa yönü: yönetim paneli ve CRM için yoğun, sakin altı ekran (liste, kayıt, komut, yan panel, tema, giriş).\n\nBileşenler: `app-shell`, `workspace-switcher`, `breadcrumb`, `segmented-control`, `stat`, `data-table`, `key-value-list`, `tabs`, `detail-panel`, `timeline`, `command-palette`, `sheet`, `dialog`, `palette-switcher`, `switch`, `checkbox`, `badge`, `avatar`, `input`.",
       },
     },
   },

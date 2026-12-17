@@ -7,7 +7,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const ITEMS = [
   { id: "1", title: "Boya", subject: "Ada Yılmaz", leading: <Avatar name="Ada Yılmaz" size="sm" />, tone: "danger" as const, detail: "Gecikti · vade 27 Eki · %75 tamam" },
-  { id: "2", title: "Kapı Montajı", subject: "Ada Yılmaz", leading: <Avatar name="Ada Yılmaz" size="sm" />, tone: "warning" as const, icon: <CalendarX aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />, detail: "Geçersiz tarih · 5 Kas – 12 Eki", action: <a href="#tarih">Tarihleri düzelt</a> },
+  { id: "2", title: "Kapı Montajı", subject: "Ada Yılmaz", leading: <Avatar name="Ada Yılmaz" size="sm" />, tone: "warning" as const, icon: <CalendarX aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />, detail: "Geçersiz tarih · 5 Kas – 12 Eki", action: <a href="#tarih">Tarihleri Düzelt</a> },
   { id: "3", title: "Dış Cephe Boyası", subject: "Mert Kaya", leading: <Avatar name="Mert Kaya" size="sm" />, tone: "danger" as const, detail: "Gecikti · vade 9 Kas · %75 tamam" },
 ];
 
@@ -42,7 +42,7 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { name: /Dikkat Gerekenler/ })).toHaveTextContent("3");
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
-    await expect(canvas.getByRole("link", { name: "Tarihleri düzelt" })).toBeInTheDocument();
+    await expect(canvas.getByRole("link", { name: "Tarihleri Düzelt" })).toBeInTheDocument();
   },
 };
 

@@ -119,7 +119,7 @@ export const WithoutLegend: Story = {
 export const Mobile: Story = {
   name: "Telefon Genişliği",
   globals: { viewport: { value: "mobile2", isRotated: false } },
-};
+  parameters: { docs: { story: { inline: false, height: "560px" } } },};
 
 export const AllVariants: Story = {
   name: "Bütün Varyantlar",

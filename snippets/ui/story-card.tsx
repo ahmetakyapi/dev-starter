@@ -25,11 +25,11 @@ import { cn } from "@/lib/utils";
  * `sample` ile "ÖRNEK" künyeli gösterilir ve yayına çıkmadan kalkar.
  *
  * BAĞLANTI: `href` varsa karonun tamamı TEK bağlantıdır (`photo`/`stat`
- * tonunda "Tam hikâyeyi oku" hapı, `plain`de ok butonu; ikisi de karoyu
+ * tonunda "Tam Hikayeyi Oku" hapı, `plain`de ok butonu; ikisi de karoyu
  * kaplar). Karo içinde ikinci bir bağlantı üretilmez. `href` yoksa
  * eylem hiç çizilmez. Gerilme için bağlantıda `backdrop-filter`/`transform`
  * gibi kapsayıcı blok yaratan özellik OLMAZ (yaratırsa `after` yalnız hapı
- * kaplar); hapın cam görünümü iç `span`dadır. Aynı "Tam hikâyeyi oku" adı
+ * kaplar); hapın cam görünümü iç `span`dadır. Aynı "Tam Hikayeyi Oku" adı
  * her kartta tekrarlandığından bağlantı `aria-describedby` ile alıntıyı
  * da söyler (bağlam).
  *
@@ -69,7 +69,7 @@ export function StoryCard({
   stat,
   background,
   href,
-  ctaLabel = "Tam hikâyeyi oku",
+  ctaLabel = "Tam Hikayeyi Oku",
   sample = false,
   className,
 }: StoryCardProps) {

@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { UyumRaporlariPage } from "./_uyumrapor";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Uyum Raporları",
+  title: "Ekranlar/Uyum Raporları",
   id: "sample-compliance",
   component: UyumRaporlariPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir kira uyum raporu sayfası (referans yapı: düzen ve davranış; ad, metin ve rakamlar kurgusal, ÖRNEK VERİ). Metrik şeridi zamanında bildirim oranını ince çentikli ölçerle, ödeme süresini, zamanında puanlamayı ve kapatılan boşlukları söyler; dönem seçici (Son 30 / 90 Gün / 12 Ay veya özel aralık) bütün bölümleri ve özet rakamları birlikte değiştirir. Bildirim türü satırları \"14/15\" biçiminde, aylık ödeme hızı hedef çizgili sütunlarla, kamu kaydındaki boşluklar özet ve neden kutusuyla gösterilir. Dışa aktarma paketinde CSV dosyaları gerçekten iner. Sol altta kapatılabilir süre uyarısı. Bileşenler: `date-range-presets`, `tick-meter`, `track-bar-chart`, `insight-callout`, `record-list`, `notice-deck`.",
+          "Kira uyum raporu: dönem seçici bütün ölçüleri, grafikleri ve dışa aktarmayı birlikte değiştirir.\n\nBileşenler: `date-range-presets`, `tick-meter`, `track-bar-chart`, `insight-callout`, `record-list`, `notice-deck`.",
       },
     },
   },
@@ -33,6 +33,7 @@ export const Overview: Story = {
 };
 
 export const Period: Story = {
+  tags: ["!autodocs"],
   name: "Dönem Değişir",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -44,6 +45,7 @@ export const Period: Story = {
 };
 
 export const Notice: Story = {
+  tags: ["!autodocs"],
   name: "Süre Uyarısı",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

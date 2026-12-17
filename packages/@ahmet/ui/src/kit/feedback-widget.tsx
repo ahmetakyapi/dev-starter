@@ -153,8 +153,16 @@ export function FeedbackWidget({
     };
   }, []);
 
-  // Açılınca odak ilk puana (seçiliyse ona); kapanınca hapa geri.
+  // Açılınca odak ilk puana (seçiliyse ona); kapanınca hapa geri. `defaultOpen`
+  // ile ilk çizimde açıksa odak çalınmaz: sayfa o kutuya kayardı (ölçüldü).
+  const mounted = useRef(false);
   useEffect(() => {
+    const first = !mounted.current;
+    mounted.current = true;
+    if (open && first) {
+      wasOpen.current = open;
+      return;
+    }
     if (open) {
       const first = panel.current?.querySelector<HTMLInputElement>("input[type=radio]:checked, input[type=radio]");
       (first ?? panel.current)?.focus();

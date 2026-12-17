@@ -50,6 +50,7 @@ export const Default: Story = {
 };
 
 export const Auto: Story = {
+  tags: ["!autodocs"],
   name: "Kendiliğinden Dönen",
   args: { interval: 2600 },
 };

@@ -169,7 +169,7 @@ export function HamVeriPage({ params, go }: PageProps) {
 
   const labels = buckets.map((b) => b.label);
   const values = buckets.map((b) => b.value);
-  const compareLabel = compare === "onceki" ? "Önceki dönem" : `${meterById(otherId)?.serial ?? "Diğer sayaç"}`;
+  const compareLabel = compare === "onceki" ? "Önceki Dönem" : `${meterById(otherId)?.serial ?? "Diğer sayaç"}`;
   const series = [
     { label: meter.serial, values, series: 1 as const },
     ...(compareBuckets && compareBuckets.length === buckets.length ? [{ label: compareLabel, values: compareBuckets.map((b) => b.value), series: 3 as const }] : []),

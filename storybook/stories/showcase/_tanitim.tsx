@@ -42,7 +42,7 @@ import { BRIDGE } from "../yeni-u/_scenes";
  * sakin menü, büyük ama iki tonlu başlık (buğudan netleşir), koyu hap eylem,
  * geniş vitrinde kendi kendine oynayan gelen kutusu (asistan taslak yazar,
  * insan gönderir), sayfada denenen pencere şeridi, nasıl çalışır sekmeleri,
- * özellikler, akan ekranlar, müşteri hikâyeleri (ÖRNEK), süreç, kısayollar,
+ * özellikler, akan ekranlar, müşteri hikayeleri (ÖRNEK), süreç, kısayollar,
  * hazır akışlar, kişiselleştirme önizlemesi (eski süslerin GERÇEK işi),
  * rehberler, SSS ve sade kapanış. Renk yalnız bilgi taşır.
  */

@@ -45,6 +45,7 @@ export const Default: Story = {
 };
 
 export const Typed: Story = {
+  tags: ["!autodocs"],
   name: "Yazarak",
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);

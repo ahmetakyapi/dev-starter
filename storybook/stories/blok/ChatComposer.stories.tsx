@@ -68,6 +68,7 @@ type Story = StoryObj<typeof meta>;
 export const Empty: Story = { name: "Boş" };
 
 export const Typed: Story = {
+  tags: ["!autodocs"],
   name: "Yazılı",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -79,6 +80,7 @@ export const Typed: Story = {
 };
 
 export const Sending: Story = {
+  tags: ["!autodocs"],
   name: "Gönderme",
   parameters: { docs: { description: { story: "Enter gönderir; alan boşalır ve odak alanda kalır." } } },
   play: async ({ args, canvasElement }) => {
@@ -136,6 +138,7 @@ export const AllVariants: Story = {
 };
 
 export const ModelSelection: Story = {
+  tags: ["!autodocs"],
   name: "Model Seçimi",
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);

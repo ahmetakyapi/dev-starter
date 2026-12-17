@@ -52,7 +52,7 @@ export const Mobile: Story = {
   args: { page: 3 },
   globals: { viewport: { value: "mobile1", isRotated: false } },
   parameters: {
-    docs: { description: { story: "Dar ekranda numaralar yerine künye: yedi numara 390 piksele 44 piksellik hedeflerle sığmıyor." } },
+    docs: { story: { inline: false, height: "200px" }, description: { story: "Dar ekranda numaralar yerine künye: yedi numara 390 piksele 44 piksellik hedeflerle sığmıyor." } },
   },
 };
 

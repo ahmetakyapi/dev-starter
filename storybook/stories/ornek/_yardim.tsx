@@ -71,7 +71,7 @@ const ARTICLES: readonly { id: string; title: string; category: string; minutes:
   { id: "fatura", title: "Faturalarını indir ve ekip koltuğu ekle", category: "Hesap ve Faturalama", minutes: 3 },
 ];
 
-const POPULAR = ["Okurları içe aktar", "DKIM kurulumu", "Ödeme", "Ücretli duvar", "Özel alan adı"] as const;
+const POPULAR = ["Okurları İçe Aktar", "DKIM Kurulumu", "Ödeme", "Ücretli Duvar", "Özel Alan Adı"] as const;
 
 const STATUS: readonly StatusItem[] = [
   { id: "gonder", label: "Gönderim", status: "operational" },
@@ -225,7 +225,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
             </h2>
             {searching ? (
               <button type="button" onClick={() => setQuery("")} className="text-small font-medium text-primary-ink underline-offset-4 hover:underline">
-                Aramayı temizle
+                Aramayı Temizle
               </button>
             ) : (
               <a href="#makaleler" className="text-small font-medium text-primary-ink underline-offset-4 hover:underline">
@@ -297,7 +297,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
             <details className="group rounded-xl bg-surface px-3 py-2.5">
               <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-medium text-strong [&::-webkit-details-marker]:hidden">
                 <span aria-hidden className="size-2 rounded-full bg-success" />
-                <span className="flex-1">Tüm sistemler çalışıyor</span>
+                <span className="flex-1">Tüm Sistemler Çalışıyor</span>
                 <ChevronRight aria-hidden className="size-4 text-muted transition-transform group-open:rotate-90" />
               </summary>
               <div className="mt-3">

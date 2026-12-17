@@ -44,7 +44,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole("link")).toHaveLength(1);
-    await expect(canvas.getByRole("link", { name: "Tam hikâyeyi oku" })).toHaveAttribute("href", "#hikaye");
+    await expect(canvas.getByRole("link", { name: "Tam Hikayeyi Oku" })).toHaveAttribute("href", "#hikaye");
     await expect(canvas.getByText("ÖRNEK")).toBeInTheDocument();
   },
 };

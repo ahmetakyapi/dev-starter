@@ -4,7 +4,7 @@ import { HERO_VARIANTS } from "@/lib/content";
 import { LandingPage } from "./_sayfa";
 
 const meta = {
-  title: "Ekranlar/Açılış Sayfası/Tam Sayfa",
+  title: "Ekranlar/Açılış Sayfası",
   id: "landing",
   component: LandingPage,
   tags: ["autodocs"],
@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Landing şablonunun ana sayfası, `app/page.tsx`teki sırayla: üst bilgi, kahraman, logolar, özellikler, nasıl çalışır, görüşler, fiyatlar, SSS, kapanış ve alt bilgi. Bütün metin `lib/content.ts`ten gelir; kahraman düzenini değiştirmek için `variant`ı seç (projede `hero.variant`, tek satır).",
+          "Landing şablonunun ana sayfası baştan sona; metin `lib/content.ts`ten, kahraman `variant` ile seçilir.",
       },
     },
   },

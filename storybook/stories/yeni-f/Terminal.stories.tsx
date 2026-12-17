@@ -3,7 +3,7 @@ import { Terminal, type TerminalLine } from "@/components/ui/terminal";
 import { Frame } from "../_lib/Frame";
 
 const INSTALL: TerminalLine[] = [
-  { kind: "comment", text: "bileşeni projeye al" },
+  { kind: "comment", text: "bileşeni projeye ekle" },
   { kind: "command", text: "node ~/dev-starter/scripts/add-ui.mjs . terminal" },
   { kind: "output", text: "+ components/ui/terminal.tsx" },
   { kind: "output", text: "+ components/ui/copy-button.tsx (bağımlılık)" },

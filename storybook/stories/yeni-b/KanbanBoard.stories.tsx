@@ -72,6 +72,7 @@ export const Default: Story = {
 };
 
 export const KeyboardCancel: Story = {
+  tags: ["!autodocs"],
   name: "Klavyeyle Taşı, Escape ile Vazgeç",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -88,6 +89,7 @@ export const KeyboardCancel: Story = {
 };
 
 export const BlockLimit: Story = {
+  tags: ["!autodocs"],
   name: "Sınır Engeller (WIP)",
   args: { limitMode: "block" },
   play: async ({ canvasElement }) => {
@@ -159,6 +161,7 @@ export const LongTitles: Story = {
 export const Mobile: Story = {
   name: "Telefon Genişliği",
   globals: { viewport: { value: "mobile2", isRotated: false } },
+  parameters: { docs: { story: { inline: false, height: "760px" } } },
 };
 
 export const AllVariants: Story = {

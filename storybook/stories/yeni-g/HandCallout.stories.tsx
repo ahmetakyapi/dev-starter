@@ -49,7 +49,7 @@ export const AsButton: Story = {
   name: "Buton Olarak",
   render: () => (
     <Frame>
-      <HandCallout onClick={() => {}}>demoyu aç</HandCallout>
+      <HandCallout onClick={() => {}}>Demoyu Aç</HandCallout>
     </Frame>
   ),
 };

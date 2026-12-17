@@ -42,4 +42,4 @@ function Live({ effect }: { effect: "fade" | "blur" }) {
 }
 
 export const Default: Story = { name: "Varsayılan", render: () => <Live effect="blur" /> };
-export const Fade: Story = { name: "Yalnız Solma", render: () => <Live effect="fade" /> };
+export const Fade: Story = { tags: ["!autodocs"], name: "Yalnız Solma", render: () => <Live effect="fade" /> };

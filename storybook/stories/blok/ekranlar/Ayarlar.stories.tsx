@@ -236,7 +236,7 @@ function SettingsPage() {
 }
 
 const meta = {
-  title: "Ekranlar/Uygulama/Ayarlar",
+  title: "Ekranlar/Ayarlar",
   id: "settings-page",
   component: SettingsPage,
   tags: ["autodocs"],
@@ -245,7 +245,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Uygulama kabuğu içinde ayarlar SAYFASI (pencere değil): solda bölüm gezinmesi (telefonda üstte yatay), sağda başlıklı bölümler; anahtar, seçim, radyo ve kaydırıcı satırları. Profil formu Kaydet ister, diğer satırlar anında uygulanır; renk paleti ekranı hemen değiştirir.",
+          "Ayarlar sayfası: solda bölümler, sağda anında uygulanan satırlar.\n\nBileşenler: `app-shell`, `switch`, `select`, `radio-group`, `slider`, `input`.",
       },
       story: { inline: false, height: "52rem" },
     },

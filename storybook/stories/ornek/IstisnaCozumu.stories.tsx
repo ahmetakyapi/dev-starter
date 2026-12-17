@@ -3,7 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { IstisnaCozumu } from "./_istisna";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/İstisna Çözümü",
+  title: "Ekranlar/İstisna Çözümü",
   id: "sample-exception",
   component: IstisnaCozumu,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Fatura hattında otomatik kontrolü geçemeyen kaydı insanın çözdüğü kenarsız tam ekran sayfa: durum bandı, token'la çizilmiş fatura kesiti ve değer farkı (`ValueDiff`), \"Neden Başarısız Oldu\" açıklaması, çözüm yolu kartları (biri kilitli, nedeni yazılı), sağda risk etkenleri ve tedarikçi kartı. Gönderince \"Düzeltme Bekleniyor\", tedarikçi yanıtı simüle edilince \"Düzeltildi ve Kabul Edildi\". Veri kurgusal ve \"ÖRNEK VERİ\" künyeli.",
+          "Otomatik kontrolden geçemeyen faturayı insanın çözdüğü ekran: fark, neden, çözüm yolu.\n\nBileşenler: `value-diff`, `badge`, `dialog`.",
       },
     },
   },

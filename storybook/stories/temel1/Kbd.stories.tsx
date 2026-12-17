@@ -5,7 +5,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 const SHORTCUTS = [
   { keys: ["⌘", "K"], label: "Command K", action: "Komut paletini aç" },
   { keys: ["⌘", "B"], label: "Command B", action: "Kenar çubuğunu daralt" },
-  { keys: ["⇧", "⌘", "E"], label: "Shift Command E", action: "Dışa aktar" },
+  { keys: ["⇧", "⌘", "E"], label: "Shift Command E", action: "Dışa Aktar" },
   { keys: ["G", "P"], label: "G sonra P", action: "Panoya git" },
   { keys: ["Esc"], label: "Escape", action: "Katmanı kapat" },
 ] as const;

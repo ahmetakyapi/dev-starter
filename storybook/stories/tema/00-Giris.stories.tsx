@@ -228,7 +228,7 @@ const OTHER = [
 
 const STEPS = [
   {
-    t: "Bileşeni Projeye Al",
+    t: "Bileşeni Projeye Ekle",
     d: "Paket değil kaynak: dosya components/ui altına gelir, senin olur. Beş yol aşağıda.",
     code: "npx shadcn@latest add \\\n  https://dev-starter-storybook.vercel.app/r/chart-card.json",
   },
@@ -288,7 +288,7 @@ const WAYS: Way[] = [
     lead: "Her Next projesinde, depoyu klonlamadan. Bağımlı bileşenler, yardımcı dosyalar ve npm paketleri kendiliğinden gelir.",
     steps: [
       { t: "Bir Kez Hazırla", d: "Projede components.json yoksa.", title: "Terminal", code: "npx shadcn@latest init" },
-      { t: "Bileşeni Ekle", d: "Adres her bileşenin Projeye Al bloğunda.", title: "Terminal", code: `npx shadcn@latest add ${REGISTRY}/date-picker.json` },
+      { t: "Bileşeni Ekle", d: "Adres her bileşenin Projeye Ekle bloğunda.", title: "Terminal", code: `npx shadcn@latest add ${REGISTRY}/date-picker.json` },
       { t: "Bütün Liste", d: "Kayıt dizini: her bileşenin adı, türü ve dosyası.", title: "Kayıt", code: `${REGISTRY}/registry.json` },
     ],
   },
@@ -478,7 +478,7 @@ function GirisSayfasi() {
       <Section
         id="baska-projeye"
         title="Başka Projeye Ekleme"
-        description="Bileşenler, tema ve şablonlar herhangi bir Next projesine beş yoldan girer. Her bileşenin belgesinde aynı yollar o bileşen için hazır yazılı: sayfanın başında Projeye Al, altında Kurulum ve Kullanım."
+        description="Bileşenler, tema ve şablonlar herhangi bir Next projesine beş yoldan girer. Her bileşenin belgesinde aynı yollar o bileşen için hazır yazılı: sayfanın başında Projeye Ekle, altında Kurulum ve Kullanım."
       >
         <PathPicker
           label="Ekleme Yolu"

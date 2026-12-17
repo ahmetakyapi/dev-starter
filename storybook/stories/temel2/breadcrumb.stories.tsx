@@ -68,7 +68,7 @@ export const DeepPath: Story = {
 export const Mobile: Story = {
   name: "Telefon",
   globals: { viewport: { value: "mobile1", isRotated: false } },
-  parameters: { docs: { description: { story: "Dar ekranda yalnızca bir üst sayfaya geri bağlantısı kalır." } } },
+  parameters: { docs: { story: { inline: false, height: "160px" }, description: { story: "Dar ekranda yalnızca bir üst sayfaya geri bağlantısı kalır." } } },
 };
 
 export const AllVariants: Story = {

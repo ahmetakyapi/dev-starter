@@ -191,7 +191,7 @@ export function UyumRaporlariPage() {
             </Cell>
             <Cell label="Ödeme Süresi" hint="Son ay ortalaması">{dayText(last)}</Cell>
             <Cell label="Zamanında Puanlama" hint={`${d.scored[0]} / ${d.scored[1]} kiracı`}>%{scoredPct}</Cell>
-            <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hâlâ açık`}>{d.gaps.closed}</Cell>
+            <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hala açık`}>{d.gaps.closed}</Cell>
           </MetricStrip>
           <div className="grid min-w-0 items-start gap-5 lg:grid-cols-2">
             <div className="grid min-w-0 gap-5">

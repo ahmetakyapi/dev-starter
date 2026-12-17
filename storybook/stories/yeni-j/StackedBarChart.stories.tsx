@@ -35,10 +35,10 @@ const meta = {
       },
     },
   },
-  args: { title: "Gün başına kredi", series: SERIES, data: DATA, ticks: [0, 20, 40, 60, 80], highlight: 6, unit: "/gün" },
+  args: { title: "Gün Başına Kredi", series: SERIES, data: DATA, ticks: [0, 20, 40, 60, 80], highlight: 6, unit: "/gün" },
   render: (args) => (
     <div className="mx-auto max-w-2xl">
-      <ChartCard label="Gün başına kredi" value="276" action={<span className="text-small text-muted">Son 7 gün</span>}>
+      <ChartCard label="Gün Başına Kredi" value="276" action={<span className="text-small text-muted">Son 7 gün</span>}>
         <StackedBarChart {...args} />
       </ChartCard>
     </div>

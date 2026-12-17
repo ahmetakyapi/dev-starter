@@ -143,7 +143,7 @@ export function ScreensSection() {
   );
 }
 
-/** Müşteri hikâyeleri: örnek veri, "ÖRNEK" künyeli; rakam Pusula verisinden. Fotoğraf zemini yok. */
+/** Müşteri hikayeleri: örnek veri, "ÖRNEK" künyeli; rakam Pusula verisinden. Fotoğraf zemini yok. */
 export function StoriesSection() {
   // Dört sakin alıntı kartı (ÖRNEK); sayı kartı yok: çözülen talep sayısı Süreç şeridinde, veriden.
   const [a, b, c, d] = CUSTOMERS;
@@ -155,7 +155,7 @@ export function StoriesSection() {
           Ekipler Pusula'yı <ToneText.Soft>Nasıl Kullanıyor</ToneText.Soft>
         </ToneText>
         <span id="tanitim-hikaye-baslik" className="sr-only">
-          Müşteri hikâyeleri (örnek)
+          Müşteri hikayeleri (örnek)
         </span>
       </Reveal>
       <Reveal delay={0.08} className="mt-8">

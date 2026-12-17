@@ -37,9 +37,9 @@ import { cn } from "../utils";
  * cümle olarak okur (soluk kısım yalnızca renk farkıdır).
  *
  *   <ToneText as="h1" className="text-display">
- *     Daha akıllı <ToneText.Soft>finans yönetimi</ToneText.Soft>
+ *     Daha Akıllı <ToneText.Soft>Finans Yönetimi</ToneText.Soft>
  *   </ToneText>
- *   <ToneText as="h1" fade="in" className="text-hero">Modern işletmeler için enerji zekâsı</ToneText>
+ *   <ToneText as="h1" fade="in" className="text-hero">Modern İşletmeler için Enerji Zekası</ToneText>
  */
 
 const CSS = `

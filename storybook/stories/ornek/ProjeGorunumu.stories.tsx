@@ -3,7 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { ProjeGorunumuPage } from "./_proje";
 
 const meta = {
-  title: "Ekranlar/Örnek Sayfalar/Proje Görünümü",
+  title: "Ekranlar/Proje Görünümü",
   id: "sample-project",
   component: ProjeGorunumuPage,
   tags: ["autodocs"],
@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Proje yönetimi sayfası: başlıkta teslim tarihinin sözle farkı, dört `TickMeter` ölçüsü, çıkışı belirleyen zincir (`PathGraph`), yoldaki açık işler (`DataTable`; telefonda `RecordList`) ve tarihi öne çeken \"Yolu kır\" önerileri. Kritik zincir ve gecikme renkle birlikte metinle de söylenir. Veri kurgusal ve \"ÖRNEK VERİ\" künyeli.",
+          "Proje görünümü: teslim tarihine fark, kritik zincir ve tarihi öne çeken öneriler.\n\nBileşenler: `tick-meter`, `path-graph`, `data-table`, `record-list`.",
       },
     },
   },
@@ -25,7 +25,7 @@ export const Default: Story = {
   name: "Varsayılan",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("heading", { level: 1, name: /Mobil uygulama 3\.0/ })).toBeInTheDocument();
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Mobil Uygulama 3\.0/ })).toBeInTheDocument();
     await expect(canvas.getAllByRole("meter").length).toBeGreaterThanOrEqual(4);
     // Yolu kır: sonraki öneriye geç.
     await userEvent.click(canvas.getByRole("button", { name: "Sonraki öneri" }));

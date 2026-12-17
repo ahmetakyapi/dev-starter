@@ -49,7 +49,7 @@ export function StatusList({
   title,
   items,
   incident,
-  allOkText = "Tüm sistemler çalışıyor",
+  allOkText = "Tüm Sistemler Çalışıyor",
   headingLevel = 3,
   className,
 }: {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import "../showcase/pusula.css";
-import { Archive, ArrowRight as ArrowRightIcon, Blocks, CodeXml, ChartColumn, Check, Compass, Grid3x3, Layers, LayoutGrid, LayoutTemplate, Monitor, Palette, PanelsTopLeft, Rocket, Search, type LucideIcon } from "lucide-react";
+import { AppWindow as AppWindowIcon, Archive, ArrowRight as ArrowRightIcon, BellRing, Blocks, GalleryVerticalEnd, Mountain, MousePointerClick, Shapes, Signpost, Sparkles, Table2, TextCursorInput, Type, WandSparkles, CodeXml, ChartColumn, Check, Compass, Grid3x3, Layers, LayoutGrid, Monitor, Palette, PanelsTopLeft, Rocket, Search, Zap, type LucideIcon } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useGlobals } from "storybook/preview-api";
@@ -229,7 +229,6 @@ function Stage({ palette, theme, onTheme }: { palette: PaletteName; theme: Theme
 /** preview.tsx → storySort ile aynı sıra: "ilk bileşen" kenar çubuğundaki ilk satır olsun. */
 const COMPONENT_GROUPS = ["Temel", "Butonlar", "Form", "Gezinme", "Menü ve Pencereler", "Durum ve Geri Bildirim", "Veri ve Listeler", "Yapay Zeka", "Başlık ve Metin", "Kahraman ve Zemin", "Kart ve Vitrin", "Hareket ve Efekt"] as const;
 const THEME_ORDER = ["Renkler", "Paletler", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket"];
-const SCREEN_ORDER = ["Uygulama", "Açılış Sayfası"];
 
 type MapRow = { name: string; note: string; icon: LucideIcon; id: string; count?: string };
 const count = (n: number, unit: string) => `${n.toLocaleString("tr-TR")} ${unit}`;
@@ -259,8 +258,8 @@ function mapSections(): { label: string; rows: MapRow[] }[] {
       label: "Uygulamada",
       rows: [
         { name: "Pusula", note: "Aynı parçalarla kurulmuş uygulama", icon: Compass, id: "demo-app--overview", count: count(pusula?.stories ?? 0, "ekran") },
-        { name: "Ekranlar", note: "Uygulama ekranları ve açılış sayfası", icon: Monitor, id: firstOf(["Ekranlar"], SCREEN_ORDER) ?? "start--overview", count: count(under("Ekranlar").length, "şablon") },
-        { name: "Örnek Sayfalar", note: "Kahraman sahneleri, panolar, entegrasyonlar, yardım merkezi", icon: LayoutTemplate, id: "sample-heroes--atmosphere", count: count(under("Ekranlar", "Örnek Sayfalar").length, "sayfa") },
+        { name: "Ekranlar", note: "Gelen kutusu, ayarlar, açılış, örnek paneller", icon: Monitor, id: "inbox-page--docs", count: count(under("Ekranlar").length, "ekran") },
+        { name: "Portal", note: "İkinci örnek uygulama: abone, sayaç, fatura", icon: Zap, id: "portal--dashboard", count: count(under("Portal")[0]?.stories ?? 0, "ekran") },
         { name: "Arşiv", note: "Bileşen kapsamı ve referanslar", icon: Archive, id: "coverage--table" },
       ],
     },
@@ -603,7 +602,7 @@ function Install() {
     <section aria-labelledby="kapak-kur" className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
       <Reveal className="grid gap-6">
         <h2 id="kapak-kur" className="font-display text-display font-bold text-strong">
-          İki Yoldan Projeye Al
+          İki Yoldan Projeye Ekle
         </h2>
         <ol className="grid gap-5">
           {ways.map(([mark, title, note]) => (
@@ -656,7 +655,7 @@ function Frame({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Tanıtım",
+  title: "Kapak",
   id: "cover",
   parameters: { layout: "fullscreen", docs: { disable: true } },
 } satisfies Meta;
@@ -693,34 +692,101 @@ function CalmShots() {
   );
 }
 
-/* Harita: kartlı dev ızgara yerine sakin satır listesi (ikon karosu, ad, soluk not, sayı). */
-function CalmMap() {
+/* Harita (2026-12-17, sahibinin geri bildirimi: "kartlar çok daha görsel, ikonlu"):
+   düz satır listesi yerine renkli ikon karolu kartlar. On iki bileşen rafı
+   kenar çubuğundaki ikonlarıyla ayrı ızgarada: raf adı, kaç bileşen, ilk üç
+   parça. Kart rafın ilk sayfasını açar; sayılar hikaye dosyalarından. */
+const GROUP_ICONS: Record<(typeof COMPONENT_GROUPS)[number], LucideIcon> = {
+  Temel: Shapes,
+  Butonlar: MousePointerClick,
+  Form: TextCursorInput,
+  Gezinme: Signpost,
+  "Menü ve Pencereler": AppWindowIcon,
+  "Durum ve Geri Bildirim": BellRing,
+  "Veri ve Listeler": Table2,
+  "Yapay Zeka": Sparkles,
+  "Başlık ve Metin": Type,
+  "Kahraman ve Zemin": Mountain,
+  "Kart ve Vitrin": GalleryVerticalEnd,
+  "Hareket ve Efekt": WandSparkles,
+};
+const TILE_TONES = ["bg-chart-1/20", "bg-chart-2/20", "bg-chart-3/20", "bg-chart-4/20", "bg-chart-5/20", "bg-chart-6/20"] as const;
+const SECTION_TILE: Record<string, string> = { Başla: "bg-primary-wash text-primary-ink", Kütüphane: "bg-chart-2/20", Uygulamada: "bg-chart-3/20" };
+
+function MapCard({ href, icon: Icon, tile, name, note, count }: { href: string; icon: LucideIcon; tile: string; name: string; note: string; count?: string }) {
   return (
-    <nav aria-label="Katalog Haritası" className="grid gap-8">
-      {mapSections().map((section) => (
-        <div key={section.label} className="grid gap-2">
-          <h2 className="px-3 text-small text-soft">{section.label}</h2>
-          <ul className="grid gap-1">
-            {section.rows.map((row) => (
-              <li key={row.id}>
-                <a
-                  href={to(row.id)}
-                  target="_top"
-                  className={cn("grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors duration-200 hover:bg-surface", FOCUS)}
-                >
-                  <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-surface text-muted ring-1 ring-line-soft">
-                    <row.icon className="size-4" strokeWidth={1.8} />
-                  </span>
-                  <span className="grid min-w-0">
-                    <span className="truncate text-base text-strong">{row.name}</span>
-                    <span className="truncate text-small text-muted">{row.note}</span>
-                  </span>
-                  {row.count && <span className="text-small whitespace-nowrap text-soft tabular-nums">{row.count}</span>}
-                </a>
-              </li>
+    <li>
+      <a
+        href={href}
+        target="_top"
+        className={cn(
+          "group grid h-full grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-2xl bg-surface p-4 ring-1 ring-line-soft transition-[background-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:bg-overlay hover:shadow-raised motion-reduce:hover:translate-y-0",
+          FOCUS,
+        )}
+      >
+        <span aria-hidden className={cn("grid size-10 place-items-center rounded-xl text-strong [&_svg]:size-[18px]", tile)}>
+          <Icon strokeWidth={1.8} />
+        </span>
+        <span className="grid min-w-0 gap-0.5">
+          <span className="flex items-baseline justify-between gap-2">
+            <span className="min-w-0 truncate text-base font-semibold text-strong">{name}</span>
+            {count && (
+              <span className="shrink-0 text-small whitespace-nowrap text-muted tabular-nums" title={count}>
+                {count.split(" ")[0]}
+                <span className="sr-only">{count.slice(count.indexOf(" "))}</span>
+              </span>
+            )}
+          </span>
+          <span className="line-clamp-2 text-small text-muted">{note}</span>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+function MapShelf({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="grid gap-3">
+      <h2 id={id} className="px-1 text-small font-medium text-muted">{label}</h2>
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{children}</ul>
+    </section>
+  );
+}
+
+function CalmMap() {
+  const sections = mapSections();
+  return (
+    <nav aria-label="Katalog Haritası" className="grid gap-10">
+      <MapShelf id="harita-basla" label="Başla">
+        {sections[0].rows.map((row) => (
+          <MapCard key={row.id} href={to(row.id)} icon={row.icon} tile={SECTION_TILE.Başla} name={row.name} note={row.note} count={row.count} />
+        ))}
+      </MapShelf>
+      <MapShelf id="harita-raflar" label={`Bileşenler · ${COMPONENT_GROUPS.length} Raf`}>
+        {COMPONENT_GROUPS.map((group, i) => {
+          const list = under("Bileşenler", group);
+          const names = [...new Set(list.map((c) => c.path[2]).filter(Boolean))];
+          return (
+            <MapCard
+              key={group}
+              href={to(firstOf(["Bileşenler", group]) ?? "start--overview")}
+              icon={GROUP_ICONS[group]}
+              tile={TILE_TONES[i % TILE_TONES.length]}
+              name={group}
+              note={names.slice(0, 3).join(" · ") || GROUP_NOTES[group]}
+              count={`${list.length} bileşen`}
+            />
+          );
+        })}
+      </MapShelf>
+      {sections.slice(1).map((section) => (
+        <MapShelf key={section.label} id={`harita-${section.label}`} label={section.label}>
+          {section.rows
+            .filter((row) => row.name !== "Bileşenler")
+            .map((row) => (
+              <MapCard key={row.id} href={to(row.id)} icon={row.icon} tile={SECTION_TILE[section.label] ?? TILE_TONES[0]} name={row.name} note={row.note} count={row.count} />
             ))}
-          </ul>
-        </div>
+        </MapShelf>
       ))}
     </nav>
   );
@@ -772,7 +838,7 @@ function CalmPalettes({ palette, theme, onPick, onTheme }: { palette: PaletteNam
 /* Kurulum: terminal Lab çerçevesinde, künye iki yolu tek cümlede söyler. */
 function CalmInstall() {
   return (
-    <DemoFrame title="İki Yoldan Projeye Al." description={`Kaynak olarak bağımlılıklarıyla ya da ${KIT_COUNT} bileşenlik paket olarak.`} size="lg">
+    <DemoFrame title="İki Yoldan Projeye Ekle." description={`Kaynak olarak bağımlılıklarıyla ya da ${KIT_COUNT} bileşenlik paket olarak.`} size="lg">
       <div className="w-full max-w-lg min-h-56">
         <Terminal
           title="~/yeni-proje"
@@ -806,7 +872,7 @@ const HERO_CSS = `
 @keyframes kh-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .kh-in, .kh-float { animation: none; } }
 /* Akış kartları (ScrollFocus): tam netlik kartın üst kenarı görüş alanına %35 girince. Snippet'in
-   "entry" aralığı uzun kartta kartın dibi ekrana girene dek sürüyor, 280 px içerideki kart hâlâ buğuluydu. */
+   "entry" aralığı uzun kartta kartın dibi ekrana girene dek sürüyor, 280 px içerideki kart hala buğuluydu. */
 @supports (animation-timeline: view()) { .ui-sf.kh-sf { animation-range: cover 0% cover 35vh; } }
 
 /* Canlı logo: katmanlar düşerek birleşir; üzerine gelince imleci izleyerek eğilir, katmanlar ayrılır, parlama izler. */
@@ -1025,7 +1091,7 @@ function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; 
             className="[&>[role=tablist]]:mx-auto"
             items={[
               { value: "akis", label: "Akış", panel: <div className="mx-auto max-w-5xl"><CalmShots /></div> },
-              { value: "harita", label: "Harita", panel: <div className="mx-auto max-w-3xl"><CalmMap /></div> },
+              { value: "harita", label: "Harita", panel: <div className="mx-auto max-w-5xl"><CalmMap /></div> },
               { value: "paletler", label: "Paletler", panel: <div className="mx-auto max-w-3xl"><CalmPalettes palette={palette} theme={theme} onPick={onPick} onTheme={onTheme} /></div> },
               { value: "kurulum", label: "Kurulum", panel: <div className="mx-auto max-w-3xl"><CalmInstall /></div> },
             ]}

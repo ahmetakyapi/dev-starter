@@ -122,18 +122,30 @@ export function HeroShell({
  * Görselin etrafında çerçeve yok: görsel kutunun kendisi (`overflow-hidden`
  * + köşe yarıçapı). Kenarlık yalnızca görsel OLMAYAN yer tutucuda.
  */
+/**
+ * Görsel yoksa (`hero.image` boş ya da dosya `public/`ta değil) `fallback`
+ * çizilir: boş gri kutu sayfada "kırık" okunuyordu (Storybook taraması,
+ * 2026-12-17). Kahramanlar buraya canlı ürün panosunu (`HeroBoard`) verir;
+ * görsel eklenince pano kendiliğinden çekilir. `fallbackClassName` panonun
+ * kabı: oran (`aspect-*`) taşımaz, pano kendi yüksekliğini alır.
+ */
 export function HeroMedia({
   image,
   className,
   sizes,
+  fallback,
+  fallbackClassName,
 }: {
   image: HeroImage | null;
   className?: string;
   sizes: string;
+  fallback?: ReactNode;
+  fallbackClassName?: string;
 }) {
   const exists = image ? existsSync(path.join(process.cwd(), "public", image.src)) : false;
 
   if (!image || !exists) {
+    if (fallback) return <div className={cn("min-w-0", fallbackClassName)}>{fallback}</div>;
     return <div aria-hidden className={cn("rounded-xl border border-line bg-surface-raised", className)} />;
   }
 

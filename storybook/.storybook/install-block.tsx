@@ -1,8 +1,5 @@
-import { Controls, Description, Primary, Source, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
+import { Description, Primary, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
 import {
-  ArrowDown,
-  ArrowUpRight,
-  Boxes,
   Braces,
   Bot,
   Check,
@@ -30,7 +27,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import registry from "../../snippets/ui/registry.json";
-import { HorizonBand, IconTile, PathPicker, Timeline, type Horizon } from "../stories/_lib/install-ui";
+import { HorizonBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
 
 /**
  * Bileşen belgesinin kurulum ve kullanım katmanı. Veri tek kaynaktan,
@@ -38,7 +35,7 @@ import { HorizonBand, IconTile, PathPicker, Timeline, type Horizon } from "../st
  * yazılmış liste yok. Eşleme meta `id`sinden: kural gereği id = dosya adı,
  * istisnası (`track-bar-chart` → `bar-chart`) kayıtta `storyId` olarak durur.
  *
- * Sayfa sırası (30 Kasım 2026): başlık → "Projeye Al" (tek komut + erişim
+ * Sayfa sırası (30 Kasım 2026): başlık → "Projeye Ekle" (tek komut + erişim
  * bağlantıları) → açıklama → canlı örnek + prop'lar → "Kurulum ve Kullanım"
  * (Yapay Zeka ile / Komutla / Elle sekmeleri, içe aktarma satırı, örnek kod)
  * → diğer hikayeler. "Elle" sekmesi dosyaların kendisini shadcn kaydından
@@ -89,70 +86,30 @@ const mainExport = (item: Item) => [...item.exports.values].sort((a, b) => rank(
 
 // ─── Ortak parçalar ──────────────────────────────────────────────────────────
 
-const pill = "max-w-full rounded-md bg-overlay px-2 py-0.5 font-mono text-micro break-all text-body shadow-raised";
-const linkPill = `${pill} inline-flex items-center gap-1 underline-offset-2 transition-colors hover:text-strong hover:underline`;
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-      <dt className="w-full shrink-0 text-small text-muted sm:w-28">{label}</dt>
-      <dd className="flex min-w-0 flex-1 flex-wrap gap-1.5">{children}</dd>
-    </div>
-  );
-}
 
 function Code({ children }: { children: ReactNode }) {
   return <code className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-small text-strong">{children}</code>;
 }
 
-// ─── Projeye Al: başlığın altındaki özet ─────────────────────────────────────
-
-function AccessTile({ href, icon, title, hint, horizon }: { href: string; icon: ReactNode; title: string; hint: string; horizon: Horizon }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="group flex min-w-0 items-center gap-3 rounded-xl bg-overlay p-2.5 pr-3 shadow-raised ring-1 ring-line-soft transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-floating"
-    >
-      <IconTile horizon={horizon} size="sm">
-        {icon}
-      </IconTile>
-      <span className="grid min-w-0 flex-1">
-        <span className="truncate text-small font-semibold text-strong">{title}</span>
-        <span className="truncate text-micro text-muted">{hint}</span>
-      </span>
-      <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-    </a>
-  );
-}
-
+/** Projeye Ekle (2026-12-17 sadeleştirme): tek komut kutusu, altında tek satır bağlantı.
+ *  Belgenin "Projeye Ekle" sekmesinin başında; altında ayrıntılı rehber. */
 export function InstallBlock({ item }: { item: Item }) {
-  const npm = Object.entries(item.npm);
+  const npmCount = Object.keys(item.npm).length;
+  const facts = [
+    `${1 + item.registryDependencies.length + item.templateFiles.length} Dosya`,
+    npmCount ? `${npmCount} npm Paketi` : "Ek Paket Yok",
+    item.client ? "İstemci Bileşeni" : "Sunucu Bileşeni",
+  ];
+  const link = "inline-flex min-h-9 items-center gap-1 rounded-md px-2 font-medium text-body transition-colors hover:bg-overlay hover:text-strong [&_svg]:size-3.5 [&_svg]:text-muted";
   return (
-    // Dış kat bg-page: belge sayfası temadan bağımsız beyaz; koyu temada yarı
-    // saydam kuyu onun üstünde açık kalırdı (ölçüldü). Kuyu iç katta.
-    <section aria-labelledby="projeye-al" className="my-6 rounded-[1.75rem] bg-page text-body">
-      <div className="rounded-[1.75rem] bg-surface p-3 sm:p-4">
-        <div className="flex flex-wrap items-center gap-3 px-1 pt-1 pb-3">
-          <IconTile horizon="sunrise">
-            <PackageOpen />
-          </IconTile>
-          <div className="min-w-0 flex-1">
-            <h2 id="projeye-al" className="text-title font-semibold tracking-[-0.01em] text-strong">
-              Projeye Al
-            </h2>
-            <p className="text-small text-muted">Bir komut, bağımlılıklar dahil. Aracını seç; tercih hatırlanır.</p>
-          </div>
-          <ul className="flex flex-wrap gap-1.5">
-            <li className="inline-flex items-center gap-1 rounded-full bg-overlay px-2.5 py-1 text-micro font-medium text-body shadow-raised">
-              <Boxes aria-hidden className="size-3" /> {item.category}
-            </li>
-            <li className="inline-flex items-center gap-1 rounded-full bg-overlay px-2.5 py-1 text-micro font-medium text-body shadow-raised">
-              {item.client ? <MousePointerClick aria-hidden className="size-3" /> : <Cpu aria-hidden className="size-3" />}
-              {item.client ? "İstemci" : "Sunucu"}
-            </li>
-          </ul>
+    // Dış kat bg-page: koyu temada yarı saydam kuyu beyaz belge zemininde açık kalmasın (ölçüldü).
+    <section aria-labelledby="projeye-ekle" className="mb-6 rounded-2xl bg-page text-body">
+      <div className="rounded-2xl bg-surface p-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-2.5 pt-1.5 pb-2.5">
+          <h2 id="projeye-ekle" className="flex items-center gap-2 text-base font-semibold text-strong">
+            <PackageOpen aria-hidden className="size-4 text-muted" /> Projeye Ekle
+          </h2>
+          <p className="text-small text-muted">{facts.join(" · ")}</p>
         </div>
         <CodeBlock
           persist="install-tool"
@@ -164,58 +121,32 @@ export function InstallBlock({ item }: { item: Item }) {
           prompt
           className="bg-overlay shadow-raised"
         />
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          <AccessTile href={`${REPO}/blob/main/${item.file}`} icon={<FileCode2 />} title="Kaynak Kodu" hint="GitHub'da aç" horizon="midnight" />
-          <AccessTile href={`${RAW}/${item.file}`} icon={<Download />} title="Ham Dosya" hint={`${item.name}.tsx`} horizon="deep-sea" />
-          <AccessTile href={`/r/${item.name}.json`} icon={<Braces />} title="Kayıt JSON" hint="shadcn kaydı" horizon="fjord" />
-          <div className="flex min-w-0 items-center gap-3 rounded-xl bg-overlay p-2.5 pr-1.5 shadow-raised ring-1 ring-line-soft">
-            <IconTile horizon="lavender" size="sm">
-              <Link2 />
-            </IconTile>
-            <span className="grid min-w-0 flex-1">
-              <span className="truncate text-small font-semibold text-strong">Belge Bağlantısı</span>
-              <span className="truncate text-micro text-muted">Paylaşmak için kopyala</span>
-            </span>
-            <CopyButton value={publicDocsUrl(item)} label="Belge Bağlantısını Kopyala" />
-          </div>
-        </div>
-        <dl className="mt-4 grid gap-2.5 px-1 lg:grid-cols-2">
-          <Row label="Dosya">
-            <span className={pill}>components/ui/{item.name}.tsx</span>
-          </Row>
-          <Row label="Bileşenler">
-            {item.registryDependencies.length ? (
-              item.registryDependencies.map((dep) => (
-                <a key={dep} href={docsHref(dep)} target="_top" className={linkPill}>
+        <nav aria-label="Kaynak Bağlantıları" className="flex flex-wrap items-center gap-x-0.5 gap-y-1 px-0.5 pt-1.5 text-small">
+          <a className={link} href={`${REPO}/blob/main/${item.file}`} target="_blank" rel="noreferrer">
+            <FileCode2 aria-hidden /> Kaynak Kod
+          </a>
+          <a className={link} href={`${RAW}/${item.file}`} target="_blank" rel="noreferrer">
+            <Download aria-hidden /> Ham Dosya
+          </a>
+          <a className={link} href={`/r/${item.name}.json`} target="_blank" rel="noreferrer">
+            <Braces aria-hidden /> Kayıt JSON
+          </a>
+          <span className="inline-flex items-center gap-0.5 rounded-md pl-2 text-body">
+            <Link2 aria-hidden className="size-3.5 text-muted" />
+            <span className="font-medium">Bağlantı</span>
+            <CopyButton value={publicDocsUrl(item)} label="Belge Bağlantısını Kopyala" className="size-9" />
+          </span>
+          {item.registryDependencies.length ? (
+            <span className="inline-flex flex-wrap items-center gap-1 pl-2 text-muted">
+              <Layers aria-hidden className="size-3.5" />
+              {item.registryDependencies.map((dep) => (
+                <a key={dep} href={docsHref(dep)} target="_top" className="rounded-sm font-mono text-micro text-body underline-offset-2 hover:text-strong hover:underline">
                   {dep}
                 </a>
-              ))
-            ) : (
-              <span className="text-small text-muted">Yok</span>
-            )}
-          </Row>
-          <Row label="npm">
-            {npm.length ? (
-              npm.map(([name, version]) => (
-                <span key={name} className={pill}>
-                  {name}
-                  {version ? <span className="text-muted">@{version}</span> : null}
-                </span>
-              ))
-            ) : (
-              <span className="text-small text-muted">Yalnız React ve Next</span>
-            )}
-          </Row>
-        </dl>
-        <a
-          href="#kurulum"
-          className="mt-4 flex min-h-11 items-center justify-between gap-3 rounded-xl bg-overlay px-4 text-small font-medium text-strong shadow-raised ring-1 ring-line-soft transition-shadow hover:shadow-floating"
-        >
-          <span className="inline-flex items-center gap-2">
-            <Bot aria-hidden className="size-4 text-muted" /> Yapay Zeka, Komut ve Elle Kurulum · Örnek Kod
-          </span>
-          <ArrowDown aria-hidden className="size-4 text-muted" />
-        </a>
+              ))}
+            </span>
+          ) : null}
+        </nav>
       </div>
     </section>
   );
@@ -540,7 +471,7 @@ function GuideSection({ item }: { item: Item }) {
   const fileCount = 1 + item.registryDependencies.length + item.templateFiles.length;
   const npmCount = Object.keys(item.npm).length;
   return (
-    <section aria-labelledby="kurulum" className="my-12 rounded-[1.75rem] bg-page text-body">
+    <section aria-labelledby="kurulum" className="mt-6 mb-12 rounded-[1.75rem] bg-page text-body">
       <div className="rounded-[1.75rem] bg-surface p-2 sm:p-3">
         <HorizonBand
           id="kurulum"
@@ -601,7 +532,7 @@ function GuideSection({ item }: { item: Item }) {
                   Kullanım
                 </h2>
                 <p className="mt-1 max-w-[62ch] text-base text-body">
-                  İçe aktar, sayfanda kullan. Bütün prop'lar yukarıdaki tabloda; her hikayenin altındaki <strong className="font-semibold text-strong">Show Code</strong> o varyantın kodunu açar.
+                  İçe aktar, sayfanda kullan. Bütün prop'lar Özellikler tablosunda; her örneğin altındaki <strong className="font-semibold text-strong">Kodu Göster</strong> o varyantın kodunu açar.
                 </p>
               </div>
             </div>
@@ -635,43 +566,169 @@ function useItem() {
   return byStory.get(resolved.preparedMeta.id) ?? null;
 }
 
-function InstallForMeta() {
-  const item = useItem();
-  return item ? (
+type ArgRow = { name: string; type: string; def: string; desc: string; required: boolean };
+
+/** Özellikler: Storybook'un İngilizce kontrol tablosu yerine sade, Türkçe, salt okunur liste. */
+function PropsTable({ empty }: { empty?: ReactNode }) {
+  const resolved = useOf("meta", ["meta"]);
+  const argTypes = (resolved.preparedMeta.argTypes ?? {}) as Record<
+    string,
+    { name?: string; description?: string; type?: { name?: string; required?: boolean }; table?: { disable?: boolean; type?: { summary?: string }; defaultValue?: { summary?: string } } }
+  >;
+  const rows: ArgRow[] = Object.entries(argTypes)
+    .filter(([, a]) => !a.table?.disable)
+    .map(([key, a]) => ({
+      name: a.name ?? key,
+      type: a.table?.type?.summary ?? a.type?.name ?? "",
+      def: a.table?.defaultValue?.summary ?? "",
+      desc: a.description ?? "",
+      required: Boolean(a.type?.required),
+    }));
+  if (!rows.length) return <>{empty ?? null}</>;
+  return (
     <Unstyled>
-      <InstallBlock item={item} />
+      <section aria-labelledby="ozellikler" className="mb-12">
+        <h2 id="ozellikler" className="mb-3 scroll-mt-6 text-title font-semibold tracking-[-0.01em] text-strong">
+          Özellikler
+        </h2>
+        <div className="overflow-x-auto rounded-2xl bg-surface p-1">
+          <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-left text-small">
+            <thead>
+              <tr className="text-muted">
+                <th scope="col" className="px-3 py-2 font-medium">Ad</th>
+                <th scope="col" className="px-3 py-2 font-medium">Tür</th>
+                <th scope="col" className="px-3 py-2 font-medium">Varsayılan</th>
+              </tr>
+            </thead>
+            <tbody className="rounded-xl bg-overlay shadow-raised">
+              {rows.map((r, k) => (
+                <tr key={r.name} className={k ? "[&>td]:border-t [&>td]:border-line-soft" : undefined}>
+                  <td className="px-3 py-2.5 align-top">
+                    <code className="font-mono text-strong">{r.name}</code>
+                    {r.required ? <span className="ml-1 text-micro text-danger">gerekli</span> : null}
+                    {r.desc ? <p className="mt-0.5 max-w-[48ch] text-micro text-muted">{r.desc}</p> : null}
+                  </td>
+                  <td className="px-3 py-2.5 align-top">
+                    <code className="font-mono text-micro break-words text-body">{r.type}</code>
+                  </td>
+                  <td className="px-3 py-2.5 align-top">
+                    {r.def ? <code className="font-mono text-micro text-body">{r.def}</code> : <span className="text-muted">—</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </Unstyled>
-  ) : null;
+  );
 }
 
-function GuideForMeta() {
+const TABS = [
+  { id: "ornekler", label: "Örnekler", icon: <Layers /> },
+  { id: "ozellikler", label: "Özellikler", icon: <ListChecks /> },
+  { id: "projeye-ekle", label: "Projeye Ekle", icon: <PackageOpen /> },
+] as const;
+type TabId = (typeof TABS)[number]["id"];
+const tabOfHash = (): TabId | null => {
+  const h = typeof location === "undefined" ? "" : location.hash.slice(1);
+  if (h === "kurulum" || h === "kullanim" || h === "projeye-ekle" || h === "projeye-al") return "projeye-ekle";
+  if (h === "ozellikler") return "ozellikler";
+  return null;
+};
+
+/**
+ * Bileşen sayfası (2026-12-17, sahibinin geri bildirimi: "direkt açınca Projeye Al gelmesin,
+ * önce componentler olsun; projeye al ayrı bir tab olabilir"). Açılışta bileşenin kendisi:
+ * başlık, tek cümle, örnekler. Özellik tablosu ve kurulum kendi sekmelerinde; sekmeler
+ * `hidden` ile saklanır (hikayeler çizili kalır, play testleri ve "Kodu Göster" bozulmaz).
+ * Kayıtta olmayan sayfada (tema, ekran) sekme yok, yalnız örnekler.
+ */
+function DocsTabs() {
   const item = useItem();
-  if (!item) return null;
+  const [tab, setTab] = useState<TabId>(() => tabOfHash() ?? "ornekler");
+  useEffect(() => {
+    const onHash = () => {
+      const t = tabOfHash();
+      if (t) setTab(t);
+    };
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
+  }, []);
+  const examples = (
+    <>
+      <Primary />
+      {/* Ana hikaye yukarıda (Primary) zaten var; "Stories" listesinde ikinci kez basılmasın.
+          Tek hikayeli sayfada liste hiç çıkmaz (26 Kasım 2026: Vitrin'de "Genel Bakış" iki kez). */}
+      <Stories title="Diğer Örnekler" includePrimary={false} />
+    </>
+  );
+  if (!item) return examples;
+  const move = (dir: 1 | -1) => {
+    const i = TABS.findIndex((t) => t.id === tab);
+    const next = TABS[(i + dir + TABS.length) % TABS.length].id;
+    setTab(next);
+    document.getElementById(`sekme-${next}`)?.focus();
+  };
   return (
     <>
       <Unstyled>
-        <GuideSection item={item} />
+        <div
+          role="tablist"
+          aria-label="Bileşen Sayfası"
+          className="mt-5 mb-8 flex w-full gap-1 overflow-x-auto border-b border-line [scrollbar-width:none]"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") move(1);
+            if (e.key === "ArrowLeft") move(-1);
+          }}
+        >
+          {TABS.map((t) => {
+            const on = t.id === tab;
+            return (
+              <button
+                key={t.id}
+                id={`sekme-${t.id}`}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls={`panel-${t.id}`}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setTab(t.id)}
+                className={
+                  "relative -mb-px inline-flex min-h-11 shrink-0 items-center gap-2 px-3 text-base font-medium whitespace-nowrap transition-colors [&_svg]:size-4 " +
+                  (on ? "text-strong after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-strong" : "text-muted hover:text-strong")
+                }
+              >
+                {t.icon}
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
       </Unstyled>
-      <h3 className="sb-unstyled mb-2 text-base font-semibold text-strong">Ana Hikayenin Kodu</h3>
-      <Source />
+      <div id="panel-ornekler" role="tabpanel" aria-labelledby="sekme-ornekler" hidden={tab !== "ornekler"}>
+        {examples}
+      </div>
+      <div id="panel-ozellikler" role="tabpanel" aria-labelledby="sekme-ozellikler" hidden={tab !== "ozellikler"} className="ds-tab-panel">
+        <PropsTable empty={<p className="sb-unstyled text-base text-muted">Bu bileşen dışarıdan prop almıyor; örneklerdeki kodu kullan.</p>} />
+      </div>
+      <div id="panel-projeye-ekle" role="tabpanel" aria-labelledby="sekme-projeye-ekle" hidden={tab !== "projeye-ekle"} className="ds-tab-panel">
+        <Unstyled>
+          <InstallBlock item={item} />
+          <GuideSection item={item} />
+        </Unstyled>
+      </div>
     </>
   );
 }
 
-/** Storybook'un varsayılan belge sayfası + "Projeye Al" özeti + "Kurulum ve Kullanım" rehberi. */
 export function DocsPageWithInstall() {
   return (
     <>
       <Title />
-      <InstallForMeta />
       <Subtitle />
       <Description />
-      <Primary />
-      <Controls />
-      <GuideForMeta />
-      {/* Ana hikaye yukarıda (Primary) zaten var; "Stories" listesinde ikinci kez basılmasın.
-          Tek hikayeli sayfada liste hiç çıkmaz (26 Kasım 2026: Vitrin'de "Genel Bakış" iki kez). */}
-      <Stories title="Diğer Örnekler" includePrimary={false} />
+      <DocsTabs />
     </>
   );
 }

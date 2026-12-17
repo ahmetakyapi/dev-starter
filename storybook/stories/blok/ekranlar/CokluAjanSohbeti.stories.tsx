@@ -266,7 +266,7 @@ function EmptyTeam({ onStart }: { onStart: (text: string) => void }) {
 }
 
 const meta = {
-  title: "Ekranlar/Uygulama/Çoklu Asistan Sohbeti",
+  title: "Ekranlar/Çoklu Asistan Sohbeti",
   id: "multi-agent-chat",
   component: MultiAgentScreen,
   tags: ["autodocs"],
@@ -277,7 +277,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Birkaç ajanlı çalışma sohbeti: boş durumda ekip tanıtılır, konuşmada her ajan kendi adı ve rolüyle yazar; Ürün ajanının mesajında plan ilerler. Kime seçimiyle tek ajana ya da hepsine yazılır. Ajanların kimliği baş harfli avatar; marka ya da emoji yok.",
+          "Birkaç ajanlı çalışma sohbeti: her ajan kendi adıyla yazar, mesaj tek ajana ya da hepsine gider.\n\nBileşenler: `app-shell`, `chat-thread`, `chat-composer`, `agent-plan`, `avatar`.",
       },
       story: { inline: false, height: "48rem" },
     },

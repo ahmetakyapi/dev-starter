@@ -57,6 +57,7 @@ export const Default: Story = {
 };
 
 export const Empty: Story = {
+  tags: ["!autodocs"],
   name: "Boş",
 };
 

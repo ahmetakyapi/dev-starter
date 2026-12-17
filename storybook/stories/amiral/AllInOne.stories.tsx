@@ -130,14 +130,14 @@ function Section({ id, children, className }: { id: string; children: ReactNode;
 function GroupJump() {
   return (
     <ul className="mt-8 flex flex-wrap gap-1.5" aria-label="Gruplar">
-      {GROUPS.filter((g) => g.section === "bilesenler").map((g) => (
+      {GALLERY_GROUPS.map((section) => ({ id: section.id, title: section.title || GROUPS.find((g) => g.id === section.ids[0])!.title, n: section.ids.reduce((n, x) => n + count(x), 0) })).map((g) => (
         <li key={g.id}>
           <a
             href={`#grup-${g.id}`}
             className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-overlay px-3.5 text-small font-medium text-strong shadow-raised transition-[border-color] hover:border-line-strong"
           >
             {g.title}
-            <span className="text-muted tabular-nums">{count(g.id)}</span>
+            <span className="text-muted tabular-nums">{g.n}</span>
           </a>
         </li>
       ))}
@@ -273,13 +273,18 @@ function AllInOnePage() {
           />
           <GroupJump />
           <div className="mt-14 grid gap-20">
-            {GALLERY_GROUPS.map(({ id, Group }) => {
-              const g = GROUPS.find((x) => x.id === id)!;
+            {GALLERY_GROUPS.map(({ id, ids, title, Groups }) => {
+              const parts = ids.map((x) => GROUPS.find((g) => g.id === x)!);
+              const note = parts.length === 1 ? parts[0].note : parts.map((g) => g.title).join(" · ");
               return (
                 <section key={id} id={`grup-${id}`} aria-labelledby={`grup-${id}-baslik`} className="grid scroll-mt-20 gap-8">
-                  <GroupHead id={`grup-${id}-baslik`} title={g.title} count={count(g.id)} note={g.note} />
+                  <GroupHead id={`grup-${id}-baslik`} title={title || parts[0].title} count={ids.reduce((n, x) => n + count(x), 0)} note={note} />
                   <Reveal>
-                    <Group />
+                    <div className="grid gap-8">
+                      {Groups.map((Group, k) => (
+                        <Group key={k} />
+                      ))}
+                    </div>
                   </Reveal>
                 </section>
               );

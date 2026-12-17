@@ -92,11 +92,15 @@ Kimlik verilmezse Storybook Türkçe başlıktan `giriş--giris`, `i̇pucu` gibi
 bozuk adresler üretir. `npm run check:ids` (CI'da derlemeden sonra) yalnızca
 `a-z0-9-` ve Türkçe kelimesiz adreslere izin verir.
 
-## Projeye Al Bloğu ve shadcn Kaydı
+## Projeye Ekle Bloğu ve shadcn Kaydı
 
-Her bileşen belgesinin (`/c/<ad>`) başında "Projeye Al": `add-ui` ve shadcn
-kurulum komutları (kopyala butonlu), iç bileşen, şablon dosyası ve npm
-bağımlılıkları. Veri `snippets/ui/registry.json`dan (`.storybook/install-block.tsx`,
+Bileşen belgesi (`/c/<ad>`) üç sekme: **Örnekler** (açılışta, önce bileşenin
+kendisi), **Özellikler** (Türkçe prop tablosu) ve **Projeye Ekle**: shadcn,
+dev-starter ve Claude Code kurulum komutları (kopyala butonlu), kaynak
+bağlantıları, iç bileşen, şablon dosyası ve npm bağımlılıkları. Eski
+`#kurulum` / `#projeye-al` adresleri Projeye Ekle sekmesini açar. Telefon
+hikayeleri belgede 390 px iframe'de çizilir; yalnız `play`de farklılaşan ve
+koyu tema kopyası hikayeler `!autodocs` ile belgede yok, testte var. Veri `snippets/ui/registry.json`dan (`.storybook/install-block.tsx`,
 `parameters.docs.page`); eşleme meta `id`sinden, istisna kayıttaki `storyId`.
 `public/r/*.json` shadcn kaydı, derlemede `/r/<ad>.json` olarak yayınlanır
 (`staticDirs`). İkisi de `npm run registry:ui` ile üretilir (depo kökü).
@@ -104,7 +108,7 @@ bağımlılıkları. Veri `snippets/ui/registry.json`dan (`.storybook/install-bl
 ## Hikaye Yazarken
 
 `stories/_lib/Frame.tsx` → `Frame`, `Gallery`, `Cell`, `Screen` çerçeveleri:
-boardui vitrini gibi büyük gri kuyu, altında ad. Başlıklar Türkçe hiyerarşi
+vitrin düzeni: büyük gri kuyu, altında ad. Başlıklar Türkçe hiyerarşi
 (`Bileşenler/Menü ve Pencereler/Diyalog`), hikaye adları Türkçe, veri gerçekçi Türkçe,
 renk yalnızca token sınıfından. Etkileşimli bileşende `play` ile bir
 etkileşimi sına (`storybook/test`).

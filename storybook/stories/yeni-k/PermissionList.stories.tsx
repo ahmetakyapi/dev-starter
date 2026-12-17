@@ -16,7 +16,7 @@ const meta = {
     },
   },
   args: {
-    title: "Kargo şunları yapabilecek",
+    title: "Kargo Şunları Yapabilecek",
     items: [
       { id: "1", text: "Siparişleri ve adresleri okur", access: "read" },
       { id: "2", text: "Takip numarasını talebe yazar", access: "write" },
