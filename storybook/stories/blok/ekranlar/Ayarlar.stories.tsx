@@ -268,7 +268,7 @@ export const Interaction: Story = {
     const assigned = canvas.getByRole("switch", { name: /Bana Talep Atandığında/ });
     await userEvent.click(assigned);
     await expect(assigned).not.toBeChecked();
-    await userEvent.click(canvas.getByRole("radio", { name: "Yeşim" }));
+    await userEvent.click(canvas.getByRole("radio", { name: "Yeşil" }));
     await waitFor(() => expect(document.documentElement.dataset.palette).toBe("jade"));
   },
 };

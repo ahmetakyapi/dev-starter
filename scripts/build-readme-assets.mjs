@@ -25,16 +25,16 @@ const THEMES = ['light', 'dark']
 // kullanım cümleleri guides/00-brand-identity.md § 2. tokens.ts'e yeni palet
 // eklenirse burada adı yoksa kod adıyla, listenin sonunda çizilir (görsel eksik kalmaz).
 const PALETTE_COPY = {
-  signature: { title: 'Signature', use: 'Araç, finans, editoryal' },
-  cobalt: { title: 'Kobalt', use: 'SaaS, pano' },
-  violet: { title: 'Menekşe', use: 'Yaratıcı araç, yapay zeka' },
-  rose: { title: 'Gül', use: 'Tüketici, sosyal' },
-  ruby: { title: 'Yakut', use: 'Medya, spor' },
-  tangerine: { title: 'Mandalina', use: 'Yemek, alışveriş' },
-  jade: { title: 'Yeşim', use: 'Finans, sağlık' },
-  verdant: { title: 'Zümrüt', use: 'Sağlık, terapi, doğa' },
-  ember: { title: 'Kehribar', use: 'Oyun, topluluk' },
-  iris: { title: 'İris', use: 'Yapay zeka, yaratıcı ürün' },
+  signature: { title: 'Mavi', use: 'Araç, finans, editoryal' },
+  cobalt: { title: 'Saks Mavisi', use: 'SaaS, pano' },
+  violet: { title: 'Mor', use: 'Yaratıcı araç, yapay zeka' },
+  rose: { title: 'Pembe', use: 'Tüketici, sosyal' },
+  ruby: { title: 'Kırmızı', use: 'Medya, spor' },
+  tangerine: { title: 'Turuncu', use: 'Yemek, alışveriş' },
+  jade: { title: 'Yeşil', use: 'Finans, sağlık' },
+  verdant: { title: 'Çam Yeşili', use: 'Sağlık, terapi, doğa' },
+  ember: { title: 'Bakır', use: 'Oyun, topluluk' },
+  iris: { title: 'İndigo', use: 'Yapay zeka, yaratıcı ürün' },
 }
 const PALETTE_ORDER = [
   ...Object.keys(PALETTE_COPY).filter((name) => name in palettes),

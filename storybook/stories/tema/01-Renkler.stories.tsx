@@ -217,7 +217,7 @@ function RenklerSayfasi() {
         title={<>Nötr Sistem <span className="text-muted">Renk Veriden Gelir</span></>}
         lead={
           <>
-            Zemin, metin ve çizgi paletten bağımsız griler; mavi tonu taşımazlar. Yeşim ya da pembe bir ürün kendi rengini
+            Zemin, metin ve çizgi paletten bağımsız griler; mavi tonu taşımazlar. Yeşil ya da pembe bir ürün kendi rengini
             temiz taşısın diye. Vurgu ailesi{" "}
             <a className="font-medium text-primary-ink underline underline-offset-4" href={storyHref("palettes--all")} target="_top">
               Paletler

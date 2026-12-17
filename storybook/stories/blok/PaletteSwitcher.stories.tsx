@@ -85,9 +85,9 @@ export const Floating: Story = {
   ),
   play: async ({ canvasElement }) => {
     const group = within(canvasElement).getByRole("radiogroup", { name: "Renk Paleti" });
-    await userEvent.click(within(group).getByRole("radio", { name: "Yakut" }));
+    await userEvent.click(within(group).getByRole("radio", { name: "Kırmızı" }));
     await waitFor(() => expect(document.documentElement.dataset.palette).toBe("ruby"));
-    await expect(within(group).getByRole("radio", { name: "Yakut" })).toHaveAttribute("aria-checked", "true");
+    await expect(within(group).getByRole("radio", { name: "Kırmızı" })).toHaveAttribute("aria-checked", "true");
   },
 };
 
@@ -145,10 +145,10 @@ export const AllVariants: Story = {
           initialTheme={null}
           label="Renk Paleti, dört seçenek"
           palettes={[
-            { id: "signature", label: "Signature" },
-            { id: "cobalt", label: "Kobalt" },
-            { id: "jade", label: "Yeşim" },
-            { id: "ember", label: "Kehribar" },
+            { id: "signature", label: "Mavi" },
+            { id: "cobalt", label: "Saks Mavisi" },
+            { id: "jade", label: "Yeşil" },
+            { id: "ember", label: "Bakır" },
           ]}
         />
       </Cell>

@@ -729,11 +729,11 @@ type Appearance = "light" | "dark" | "system";
 /** Tema penceresindeki vurgu renkleri: telefonda tek satıra sığan altı palet. */
 const ACCENTS = [
   { id: "signature", label: "Mavi" },
-  { id: "verdant", label: "Yeşil" },
-  { id: "ember", label: "Kehribar" },
-  { id: "iris", label: "Mor" },
-  { id: "rose", label: "Gül" },
-  { id: "ruby", label: "Yakut" },
+  { id: "verdant", label: "Çam Yeşili" },
+  { id: "ember", label: "Bakır" },
+  { id: "iris", label: "İndigo" },
+  { id: "rose", label: "Pembe" },
+  { id: "ruby", label: "Kırmızı" },
 ] as const;
 
 export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasasiProps) {

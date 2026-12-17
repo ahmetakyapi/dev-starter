@@ -14,16 +14,16 @@ import { REVENUE_CHANGE, REVENUE_TOTAL, fromK } from "./_data";
  */
 
 export const PALETTE_LABELS: Record<PaletteName, string> = {
-  signature: "Signature",
-  cobalt: "Kobalt",
-  violet: "Menekşe",
-  rose: "Gül",
-  ruby: "Yakut",
-  tangerine: "Mandalina",
-  jade: "Yeşim",
-  verdant: "Zümrüt",
-  ember: "Kehribar",
-  iris: "İris",
+  signature: "Mavi",
+  cobalt: "Saks Mavisi",
+  violet: "Mor",
+  rose: "Pembe",
+  ruby: "Kırmızı",
+  tangerine: "Turuncu",
+  jade: "Yeşil",
+  verdant: "Çam Yeşili",
+  ember: "Bakır",
+  iris: "İndigo",
 };
 const ORDER = Object.keys(PALETTE_LABELS) as PaletteName[];
 export const PALETTE_COUNT = Object.keys(palettes).length;

@@ -54,18 +54,22 @@ Palet ürünün **kimin için ve ne zaman** kullanıldığından seçilir. Seçi
 Kararsız kalındığında `signature` + açık tema. "Koyu havalı görünür" bir
 gerekçe değil: koyu tema gece kullanılan ürün içindir.
 
-| Palet | Açık `--primary` | Koyu `--primary` | Aile |
-|-------|------------------|------------------|------|
-| `signature` | `#0d74c4` | `#35b8ff` | Lacivert → mavi |
-| `verdant` | ~`#0f7a5a` | ~`#34d399` ailesi | Zümrüt |
-| `ember` | ~`#b45309` | ~`#fbbf24` ailesi | Kehribar → turuncu |
-| `iris` | ~`#5b4bd6` | ~`#a5b4fc` ailesi | Mor → indigo |
-| `cobalt` | `#2563eb` | `#60a5fa` | Parlak mavi; SaaS, pano |
-| `violet` | `#7c3aed` | `#a78bfa` | Menekşe; yaratıcı araç, yapay zeka |
-| `rose` | `#db2777` | `#f472b6` | Pembe; tüketici, sosyal |
-| `ruby` | `#dc2626` | `#f87171` | Kırmızı; medya, spor. Yıkıcı eylem yine `danger` |
-| `tangerine` | `#c2410c` | `#fb923c` | Turuncu; yemek, alışveriş |
-| `jade` | `#047857` | `#34d399` | Yeşim; finans, sağlık |
+Görünen adlar gündelik renk adı (2026-12-17; kod adı İngilizce kalır, adres ve
+çerez değeri değişmez). Tek liste: `storybook/.storybook/palettes.ts`, aynısı
+`snippets/ui/palette-switcher.tsx` ve README görselinde.
+
+| Palet | Görünen Ad | Açık `--primary` | Koyu `--primary` | Aile |
+|-------|-----------|------------------|------------------|------|
+| `signature` | Mavi | `#0d74c4` | `#35b8ff` | Lacivert → mavi (varsayılan) |
+| `verdant` | Çam Yeşili | ~`#0f7a5a` | ~`#34d399` ailesi | Koyu yeşil |
+| `ember` | Bakır | ~`#b45309` | ~`#fbbf24` ailesi | Bakır → turuncu |
+| `iris` | İndigo | ~`#5b4bd6` | ~`#a5b4fc` ailesi | Mor → indigo |
+| `cobalt` | Saks Mavisi | `#2563eb` | `#60a5fa` | Parlak mavi; SaaS, pano |
+| `violet` | Mor | `#7c3aed` | `#a78bfa` | Yaratıcı araç, yapay zeka |
+| `rose` | Pembe | `#db2777` | `#f472b6` | Tüketici, sosyal |
+| `ruby` | Kırmızı | `#dc2626` | `#f87171` | Medya, spor. Yıkıcı eylem yine `danger` |
+| `tangerine` | Turuncu | `#c2410c` | `#fb923c` | Yemek, alışveriş |
+| `jade` | Yeşil | `#047857` | `#34d399` | Finans, sağlık |
 
 **Parlak aile (2026-11, "board" dili):** ilk dört palet derin ve
 kurumsal; son altısı Tailwind ramplarından, daha canlı. Mavi zorunlu

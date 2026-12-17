@@ -2440,4 +2440,9 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   paletin kendi degradesi, açılır listede her paletin rengi.
 - **Kenar çubuğu araçları altta:** "Tümünü Daralt" ve "Menüyü Gizle" iki ikonlu karo,
   addon-vitest'in "Run tests" yuvasında (o kutu gizli). Üstteki sessiz şerit bırakıldı.
+- **Palet adları gündelik renk adı** (Ahmet: "isimler güncelde bilinen isimler gibi
+  değil, yanında renkleri göstermeli"): Signature → Mavi, Kobalt → Saks Mavisi,
+  Menekşe → Mor, Gül → Pembe, Yakut → Kırmızı, Mandalina → Turuncu, Yeşim → Yeşil,
+  Zümrüt → Çam Yeşili, Kehribar → Bakır, İris → İndigo. Kod adı (`signature`…)
+  değişmez; adres, çerez ve `data-palette` aynı. Liste `guides/00` § 2'de tek tablo.
 

@@ -43,16 +43,16 @@ import { cn } from "@/lib/utils";
 export type PaletteOption = { id: string; label: string };
 
 const DEFAULT_PALETTES: readonly PaletteOption[] = [
-  { id: "signature", label: "Signature" },
-  { id: "cobalt", label: "Kobalt" },
-  { id: "violet", label: "Menekşe" },
-  { id: "rose", label: "Gül" },
-  { id: "ruby", label: "Yakut" },
-  { id: "tangerine", label: "Mandalina" },
-  { id: "jade", label: "Yeşim" },
-  { id: "verdant", label: "Zümrüt" },
-  { id: "ember", label: "Kehribar" },
-  { id: "iris", label: "İris" },
+  { id: "signature", label: "Mavi" },
+  { id: "cobalt", label: "Saks Mavisi" },
+  { id: "violet", label: "Mor" },
+  { id: "rose", label: "Pembe" },
+  { id: "ruby", label: "Kırmızı" },
+  { id: "tangerine", label: "Turuncu" },
+  { id: "jade", label: "Yeşil" },
+  { id: "verdant", label: "Çam Yeşili" },
+  { id: "ember", label: "Bakır" },
+  { id: "iris", label: "İndigo" },
 ];
 
 const COOKIE = "palette";

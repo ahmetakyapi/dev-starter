@@ -449,13 +449,13 @@ export const AllInOne: Story = {
     await expect(canvas.getAllByText(`${COVERED}/${TOTAL}`).length).toBeGreaterThan(0);
     // 2. Palet kartı <html data-palette>ı değiştirir, alttaki hap aynı seçimi gösterir.
     const cards = within(canvas.getByRole("list", { name: "Paletler" }));
-    await userEvent.click(cards.getByRole("button", { name: /Yakut/ }));
+    await userEvent.click(cards.getByRole("button", { name: /^Kırmızı / }));
     await waitFor(() => expect(root.dataset.palette).toBe("ruby"));
-    await expect(cards.getByRole("button", { name: /Yakut/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(cards.getByRole("button", { name: /^Kırmızı / })).toHaveAttribute("aria-pressed", "true");
     // 3. Geri al: toolbar'daki seçim neyse o.
     root.dataset.palette = before;
     window.scrollTo({ top: 0 });
-    await waitFor(() => expect(cards.getByRole("button", { name: new RegExp(PALETTE_LABELS[before as keyof typeof PALETTE_LABELS] ?? "Signature") })).toHaveAttribute("aria-pressed", "true"));
+    await waitFor(() => expect(cards.getByRole("button", { name: new RegExp(`^${PALETTE_LABELS[before as keyof typeof PALETTE_LABELS] ?? "Mavi"} `) })).toHaveAttribute("aria-pressed", "true"));
     (document.activeElement as HTMLElement | null)?.blur();
   },
 };

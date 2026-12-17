@@ -137,7 +137,7 @@ function Masthead() {
 function Stage({ palette, theme, onTheme }: { palette: PaletteName; theme: ThemeName; onTheme: (next: ThemeName) => void }) {
   const reduce = useReducedMotion();
   const [density, setDensity] = useState(5);
-  const title = PALETTES.find((p) => p.value === palette)?.title ?? "Signature";
+  const title = PALETTES.find((p) => p.value === palette)?.title ?? "Mavi";
   const p = palettes[palette][theme];
   const ratio = contrast(p.primary, p.onPrimary);
   const swatches: { role: string; className: string; value: string }[] = [
@@ -397,9 +397,9 @@ function Showcase() {
             question="Yeni sezonda hangi palet?"
             meta="Tasarım ekibi · cumaya kadar"
             options={[
-              { id: "signature", label: "Signature · mavi" },
-              { id: "jade", label: "Yeşim · yeşil" },
-              { id: "iris", label: "İris · mor" },
+              { id: "signature", label: "Mavi" },
+              { id: "jade", label: "Yeşil" },
+              { id: "iris", label: "İndigo" },
             ]}
             counts={{ signature: 5, jade: 3, iris: 2 }}
             value={vote}
@@ -455,7 +455,7 @@ function MapSection() {
    Boya kartelası gibi dik numuneler; seçilen yerinden yükselir. Hareket
    (yükselme) tek kanal değil: halka ve onay işareti de aynı şeyi söyler. */
 function PaletteChips({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
-  const title = PALETTES.find((p) => p.value === palette)?.title ?? "Signature";
+  const title = PALETTES.find((p) => p.value === palette)?.title ?? "Mavi";
   return (
     <section aria-labelledby="kapak-palet" className="grid gap-8">
       <Reveal className="grid gap-2">
@@ -980,7 +980,7 @@ function useCountIn(target: number) {
 function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
   const order = PALETTES.map((p) => p.value as PaletteName);
   const nextPalette = () => onPick(order[(order.indexOf(palette) + 1) % order.length]);
-  const current = PALETTES.find((p) => p.value === palette)?.title ?? "Signature";
+  const current = PALETTES.find((p) => p.value === palette)?.title ?? "Mavi";
   const spectrum = `linear-gradient(90deg, ${[...order, order[0]].map((p) => palettes[p][theme].primary).join(", ")})`;
   const count = useCountIn(TOTAL);
   const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -1120,7 +1120,7 @@ export const Overview: Story = {
     await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Tek Kimlik On Palet ve İki Tema");
     await expect(canvas.getByRole("link", { name: "Kataloğa Başla" })).toHaveAttribute("target", "_top");
     await fireEvent.click(canvas.getByRole("tab", { name: "Paletler" }));
-    await expect(await canvas.findByRole("radio", { name: "Yeşim" })).toBeInTheDocument();
+    await expect(await canvas.findByRole("radio", { name: "Yeşil" })).toBeInTheDocument();
     await fireEvent.click(canvas.getByRole("tab", { name: "Harita" }));
     await expect(await canvas.findByRole("navigation", { name: "Katalog Haritası" })).toBeInTheDocument();
   }),
@@ -1156,10 +1156,10 @@ export const Exhibit: Story = {
     // Palet global'i Storybook kanalından döner; Vitest'te (taşınabilir hikaye) kanal yok, bu adım atlanır.
     if (typeof (globalThis as { __vitest_browser__?: unknown }).__vitest_browser__ !== "undefined") return;
     const initial = PALETTES.find((p) => p.value === root.dataset.palette) ?? PALETTES[0];
-    const other = initial.value === "jade" ? "Kobalt" : "Yeşim";
+    const other = initial.value === "jade" ? "Saks Mavisi" : "Yeşil";
     await fireEvent.click(canvas.getByRole("radio", { name: other }));
-    // Palet global'i kabuk üzerinden döner; yük altında bir saniyeyi aşabiliyor (kapak Yeşim'de kalıyordu).
-    await waitFor(() => expect(root.dataset.palette).toBe(other === "Yeşim" ? "jade" : "cobalt"), { timeout: 5000 });
+    // Palet global'i kabuk üzerinden döner; yük altında bir saniyeyi aşabiliyor (kapak Yeşil'de kalıyordu).
+    await waitFor(() => expect(root.dataset.palette).toBe(other === "Yeşil" ? "jade" : "cobalt"), { timeout: 5000 });
     await waitFor(() => expect(canvas.getByRole("radio", { name: other })).toBeChecked());
     await fireEvent.click(canvas.getByRole("radio", { name: initial.title }));
     await waitFor(() => expect(root.dataset.palette).toBe(initial.value), { timeout: 5000 });
