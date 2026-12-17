@@ -5,7 +5,7 @@ import { Cell, Gallery } from "../_lib/Frame";
 import { BRIDGE, SKYLINE } from "./_scenes";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Çift Tonlu Görsel",
+  title: "Bileşenler/Kahraman ve Zemin/Çift Tonlu Görsel",
   id: "duotone-image",
   component: DuotoneImage,
   tags: ["autodocs", "yeni"],

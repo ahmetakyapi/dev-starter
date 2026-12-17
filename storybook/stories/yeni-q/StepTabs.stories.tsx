@@ -19,7 +19,7 @@ const STEPS: StepTab[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Adım Sekmeleri",
+  title: "Bileşenler/Kart ve Vitrin/Adım Sekmeleri",
   id: "step-tabs",
   component: StepTabs,
   tags: ["autodocs", "yeni"],

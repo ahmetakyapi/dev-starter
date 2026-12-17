@@ -4,7 +4,7 @@ import { SignaturePad } from "@/components/ui/signature-pad";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/İmza Alanı",
+  title: "Bileşenler/Form/İmza Alanı",
   id: "signature-pad",
   component: SignaturePad,
   tags: ["autodocs"],

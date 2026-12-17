@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Katalog: bileşen başına tek sayfa, ⌘K arama, sade kenar menüsü — 2026-12-17
+
+- Storybook kenar çubuğunda her bileşen tek satır; tıklayınca bütün örnekleri tek belgede. Bileşen grupları 13'ten 12 anlamlı gruba (Tanıtım üçe bölündü; Form, Durum ve Geri Bildirim, Veri ve Listeler birleşti); Vitrin Her Şey Bir Arada'da, Desenler Bloklar'da.
+- Yeni ⌘K / Ctrl K / "/" araması (`.storybook/search-ui.ts`): Türkçe ve İngilizce ad, kod adı, eş anlam, örnek adı, açıklama; harf hatası affeder, son açılanlar ve sık arananlar, "şunu mu demek istedin". Çekirdek ve 25 test `search-core.ts` / `search-core.test.ts`.
+- Ekran belgeleri tam genişlikte (sıkışık telefon düzeni masaüstünde açılmıyor).
+- `app-shell`: aktif satır gölgesiz yumuşak dolgu, sayılar sade gri rakam, bölüm başlıkları sakin; telefonda içerik çift çerçevesiz, tam genişlik.
+- Kayıtlar: `knowledge/decisions.md` → "Katalog Bilgi Mimarisi ve Arama", `knowledge/patterns.md`.
+
 ### Ajan Panosu turu: ajan ekranının parçaları — 2026-12-15
 
 - Dört yeni bileşen (kit 207 → 211, `@ahmetakyapi/ui` 3.6.0): `search-trail` (ajanın arama kaydı: sorgu, nerede, sonuç sayısı, site işaretleri, süren arama ve süre), `usage-limits` (planın kayan pencereli limitleri, sıfırlanma zamanı, %80/%100 eşik), `attachment-tray` (yazma kutusu üstünde yüklenen ek karoları, kenarda çizilen ilerleme halkası), `generation-frame` (nokta ızgarasında dalga ve geri sayım, görsel ortadan açılır).

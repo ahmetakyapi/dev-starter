@@ -33,7 +33,7 @@ const NODES: TreeNode[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri/Ağaç Görünümü",
+  title: "Bileşenler/Veri ve Listeler/Ağaç Görünümü",
   id: "tree-view",
   component: TreeView,
   tags: ["autodocs"],

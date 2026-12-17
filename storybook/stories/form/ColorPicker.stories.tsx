@@ -35,7 +35,7 @@ function ControlledDemo() {
 }
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Renk Seçici",
+  title: "Bileşenler/Form/Renk Seçici",
   id: "color-picker",
   component: ColorPicker,
   tags: ["autodocs"],

@@ -26,7 +26,7 @@ function Tiles({ cols }: { cols: number }) {
 }
 
 const meta = {
-  title: "Bileşenler/Veri/Karşılaştırma",
+  title: "Bileşenler/Veri ve Listeler/Karşılaştırma",
   id: "compare-slider",
   component: CompareSlider,
   tags: ["autodocs"],

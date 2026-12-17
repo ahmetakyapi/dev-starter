@@ -27,7 +27,7 @@ function FormatToggles() {
 }
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Buton Grubu",
+  title: "Bileşenler/Butonlar/Buton Grubu",
   id: "button-group",
   component: ButtonGroup,
   tags: ["autodocs"],

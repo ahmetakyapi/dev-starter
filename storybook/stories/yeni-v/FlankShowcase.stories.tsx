@@ -46,7 +46,7 @@ function Section({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Kanatlı Vitrin",
+  title: "Bileşenler/Kahraman ve Zemin/Kanatlı Vitrin",
   id: "flank-showcase",
   component: FlankShowcase,
   tags: ["autodocs", "yeni"],

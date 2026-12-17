@@ -39,7 +39,7 @@ function List() {
 }
 
 const meta = {
-  title: "Bileşenler/Veri/Durum İkonu",
+  title: "Bileşenler/Veri ve Listeler/Durum İkonu",
   id: "status-icon",
   component: StatusIcon,
   tags: ["autodocs", "yeni"],

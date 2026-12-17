@@ -25,7 +25,7 @@ function PlanCard() {
 }
 
 const meta = {
-  title: "Bileşenler/Hareket ve Doku/Eğilen Kart",
+  title: "Bileşenler/Hareket ve Efekt/Eğilen Kart",
   id: "tilt-card",
   component: TiltCard,
   tags: ["autodocs", "yeni"],

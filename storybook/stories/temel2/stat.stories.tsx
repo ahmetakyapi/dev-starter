@@ -5,7 +5,7 @@ import { Stat, StatGrid } from "@/components/ui/stat";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Veri/İstatistik",
+  title: "Bileşenler/Veri ve Listeler/İstatistik",
   id: "stat",
   component: Stat,
   tags: ["autodocs"],

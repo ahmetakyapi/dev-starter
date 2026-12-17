@@ -12,7 +12,7 @@ const ITEMS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri/Dikkat Listesi",
+  title: "Bileşenler/Veri ve Listeler/Dikkat Listesi",
   id: "attention-list",
   component: AttentionList,
   tags: ["autodocs", "yeni"],

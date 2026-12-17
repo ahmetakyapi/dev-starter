@@ -4,7 +4,7 @@ import { FolderCard } from "@/components/ui/folder-card";
 import { Wallpaper } from "@/components/ui/wallpaper";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Klasör Kartı",
+  title: "Bileşenler/Kart ve Vitrin/Klasör Kartı",
   id: "folder-card",
   component: FolderCard,
   tags: ["autodocs", "yeni"],

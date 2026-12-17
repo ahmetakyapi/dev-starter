@@ -24,7 +24,7 @@ function Tile({ scene, name }: { scene: WallpaperScene; name: string }) {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Kenar Buğusu",
+  title: "Bileşenler/Kahraman ve Zemin/Kenar Buğusu",
   id: "edge-blur",
   component: EdgeBlur,
   tags: ["autodocs", "yeni"],

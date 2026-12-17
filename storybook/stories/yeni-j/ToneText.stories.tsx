@@ -5,7 +5,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { Media } from "../yeni-g/_media";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/İki Tonlu Başlık",
+  title: "Bileşenler/Başlık ve Metin/İki Tonlu Başlık",
   id: "tone-text",
   component: ToneText,
   tags: ["autodocs", "yeni"],

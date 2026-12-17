@@ -10,7 +10,7 @@ import { CITIES } from "./_data";
 const ITEMS = CITIES.slice(0, 9);
 
 const meta = {
-  title: "Bileşenler/Seçim/Açılır Liste",
+  title: "Bileşenler/Form/Açılır Liste",
   id: "select",
   component: Select,
   tags: ["autodocs"],

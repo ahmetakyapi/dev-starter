@@ -4,7 +4,7 @@ import { Stamp } from "@/components/ui/stamp";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/Damga",
+  title: "Bileşenler/Durum ve Geri Bildirim/Damga",
   id: "stamp",
   component: Stamp,
   tags: ["autodocs", "yeni"],

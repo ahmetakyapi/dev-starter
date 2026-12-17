@@ -29,7 +29,7 @@ function UploadDemo() {
 }
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/İlerleme",
+  title: "Bileşenler/Durum ve Geri Bildirim/İlerleme",
   id: "progress",
   component: Progress,
   tags: ["autodocs"],

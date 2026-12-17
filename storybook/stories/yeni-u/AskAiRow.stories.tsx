@@ -4,7 +4,7 @@ import { AskAiRow, askPrompt } from "@/components/ui/ask-ai-row";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Asistana Sor",
+  title: "Bileşenler/Yapay Zeka/Asistana Sor",
   id: "ask-ai-row",
   component: AskAiRow,
   tags: ["autodocs", "yeni"],

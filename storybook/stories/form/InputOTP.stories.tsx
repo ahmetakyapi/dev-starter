@@ -5,7 +5,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Doğrulama Kodu",
+  title: "Bileşenler/Form/Doğrulama Kodu",
   id: "input-otp",
   component: InputOTP,
   tags: ["autodocs"],

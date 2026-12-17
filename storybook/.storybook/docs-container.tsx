@@ -17,9 +17,25 @@ function initialMode(context: unknown): Mode {
   return modeOf(store?.userGlobals?.get?.().theme);
 }
 
+/* Ekran belgeleri GENİŞ (2026-12-17, sahibinin geri bildirimi: "örnek ekranlarda içerik
+   ekrana tam otursun, sıkışık görünmesin"). Bütün bir uygulama ekranı 1000 px'lik belge
+   sütununa sığdırılınca masaüstünde bile telefon düzenine düşüyordu (hamburger menü).
+   Ekranlar/ altındaki belgelerde sütun pencereyi doldurur, sağdaki "Bu Sayfada" gizlenir.
+   Başlık iç API'den (`attachedCSFFiles`, SB 10.6.3); okunamazsa düz belge (zararsız). */
+const WIDE = /^Ekranlar\//;
+function titleOf(context: unknown): string {
+  const files = (context as { attachedCSFFiles?: Set<{ meta?: { title?: string } }> }).attachedCSFFiles;
+  const first = files ? [...files][0] : undefined;
+  return first?.meta?.title ?? "";
+}
+
 export function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>) {
   const { context } = props;
   const [mode, setMode] = useState<Mode>(() => initialMode(context));
+  const wide = WIDE.test(titleOf(context));
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-docs-wide", wide);
+  }, [wide]);
   useEffect(() => {
     const onGlobals = ({ globals }: { globals: Record<string, unknown> }) => setMode(modeOf(globals.theme));
     context.channel.on(GLOBALS_UPDATED, onGlobals);

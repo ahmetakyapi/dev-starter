@@ -11,7 +11,7 @@ import VitrinPolish from "../../../snippets/ui/vitrin/polish";
  * kopyalanan sayfaların aynısı. Burada metin ya da veri uydurulmaz.
  */
 const meta = {
-  title: "Vitrin",
+  title: "Her Şey Bir Arada",
   id: "gallery",
   component: VitrinIndex,
   // autodocs YOK (26 Kasım 2026): belge sayfası giriş sayfasını iki kez ve beş grubu alt alta

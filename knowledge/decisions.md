@@ -2350,3 +2350,37 @@ atlanan iş birleştirmeyi engellemez.
 Storybook testlerini yalnız `main`e almak (kırık PR birleşir, reddedildi);
 kendi runner'ımız (bakım yükü, şimdilik gereksiz).
 
+
+## Katalog Bilgi Mimarisi ve Arama (2026-12-17)
+
+**Karar:** Storybook kenar çubuğunda **bileşen başına tek sayfa**: bileşenin
+bütün örnekleri belgesinde alt alta durur, hikayeler ağaçta açılmaz
+(`manager.ts` → `experimental_setFilter`; adresler `/story/<id>` çalışmaya
+devam eder). Bileşenler 13 dağınık gruptan 12 anlamlı gruba indi: Temel ·
+Butonlar · Form · Gezinme · Menü ve Pencereler · Durum ve Geri Bildirim ·
+Veri ve Listeler · Yapay Zeka · Başlık ve Metin · Kahraman ve Zemin · Kart ve
+Vitrin · Hareket ve Efekt (56 parçalık "Tanıtım" üçe bölündü; Form Girişleri
++ Seçim, Geri Bildirim + Yükleme, Veri + Verimlilik birleşti). Vitrin ile Her
+Şey Bir Arada tek başlıkta; Desenler Bloklar altında. Storybook'un kendi
+araması yerine ⌘K paleti (`search-ui.ts`, çekirdek `search-core.ts`, test
+`search-core.test.ts`): Türkçe ve İngilizce ad, kod adı, eş anlam
+(`search-aliases.ts`), örnek adı ve açıklamada arar, harf hatası affeder
+(Damerau), sonuç yoksa "şunu mu demek istedin" der. Ekran belgeleri
+(`Ekranlar/`) tam genişlikte açılır. Uygulama kabuğunda (`app-shell`) aktif
+satır gölgesiz yumuşak dolgu, sayılar sade gri rakam; telefonda içerik
+çerçevesiz, tam genişlik.
+
+**Neden:** Ahmet (2026-12-17): "combo yazınca bulamıyoruz", "hangi component
+nerede anlaşılmıyor, kırılımlar çok kötü", bileşene tıklayınca tek örnek
+açılması kötü deneyim; örnek ekranlar sıkışık, kenar çubuğu karmaşık. Sevilen
+bileşen kataloglarında ve yönetim uygulamalarında ortak çözüm aynı: bileşen
+başına tek belge sayfası, az ve iş adıyla adlandırılmış grup, her yerden açılan
+komut paleti, aktif satırı yalnız hafif dolguyla gösteren sade kenar menüsü.
+
+**Kural:** Yeni bileşen bu 12 gruptan birine girer, yeni grup açılmaz (açmak
+karar ister). İngilizce/yaygın adı başlıkta yoksa `search-aliases.ts`e eş anlam
+eklenir; test her anahtarın gerçek bir kod adı olduğunu denetler.
+
+**Alternatifler:** Storybook aramasını yapılandırmak (Fuse eşiği ve alanları
+dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
+(play testleri ve doğrudan bağlantılar kaybolur, reddedildi).

@@ -175,7 +175,7 @@
     },
     {
       "name": "app-shell",
-      "title": "Uygulama Kabuğu",
+      "title": "Kenar Çubuğu ve Kabuk",
       "category": "Bloklar",
       "description": "Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density=\"compact\"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup",
       "file": "snippets/ui/app-shell.tsx",

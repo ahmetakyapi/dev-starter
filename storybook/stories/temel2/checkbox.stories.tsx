@@ -9,7 +9,7 @@ const indeterminate = (element: HTMLInputElement | null) => {
 };
 
 const meta = {
-  title: "Bileşenler/Seçim/Onay Kutusu",
+  title: "Bileşenler/Form/Onay Kutusu",
   id: "checkbox",
   component: Checkbox,
   tags: ["autodocs"],

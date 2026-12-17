@@ -7,7 +7,7 @@ import { Cell, Gallery } from "../_lib/Frame";
 const GLYPHS = { Settings, Pencil, Share2, Trash2, MoreHorizontal } as const;
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/İkon Butonu",
+  title: "Bileşenler/Butonlar/İkon Butonu",
   id: "icon-button",
   component: IconButton,
   tags: ["autodocs"],

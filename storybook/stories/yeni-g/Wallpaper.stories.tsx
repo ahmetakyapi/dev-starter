@@ -51,7 +51,7 @@ function Card({ scene }: { scene: WallpaperScene }) {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Duvar Kağıdı",
+  title: "Bileşenler/Kahraman ve Zemin/Duvar Kağıdı",
   id: "wallpaper",
   component: Wallpaper,
   tags: ["autodocs", "yeni"],

@@ -12,7 +12,7 @@ const CARDS: CardFanItem[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Yelpaze Kartlar",
+  title: "Bileşenler/Kart ve Vitrin/Yelpaze Kartlar",
   id: "card-fan",
   component: CardFan,
   tags: ["autodocs", "yeni"],

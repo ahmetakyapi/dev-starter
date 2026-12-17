@@ -46,7 +46,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Hareket ve Doku/Dağılarak Çıkış",
+  title: "Bileşenler/Hareket ve Efekt/Dağılarak Çıkış",
   id: "dissolve",
   tags: ["autodocs", "yeni"],
   parameters: {

@@ -4,7 +4,7 @@ import { Eyebrow, SectionHeading } from "@/components/ui/section-heading";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Bölüm Başlığı",
+  title: "Bileşenler/Başlık ve Metin/Bölüm Başlığı",
   id: "section-heading",
   component: SectionHeading,
   tags: ["autodocs", "yeni"],

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Canlı İkon",
+  title: "Bileşenler/Butonlar/Canlı İkon",
   id: "animated-icon",
   component: AnimatedIcon,
   tags: ["autodocs", "yeni"],

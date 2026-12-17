@@ -40,7 +40,7 @@ import { KIT_COUNT, STORY_COUNT, TOTAL } from "../amiral/_kapsam";
 import { testOnly } from "../_lib/testOnly";
 import { ProcessScene, SCENES } from "../_lib/sahneler";
 import { Hero } from "./_hero";
-import { firstOf, under } from "./_harita";
+import { COMPONENTS, firstOf, under } from "./_harita";
 
 /**
  * Kapak: kataloğun ilk ekranı. Konusu kimlik: tek token mimarisi, on palet,
@@ -227,7 +227,7 @@ function Stage({ palette, theme, onTheme }: { palette: PaletteName; theme: Theme
    sütunu her satırda aynı genişlikte: alt alta sayılar hizalı okunur. */
 
 /** preview.tsx → storySort ile aynı sıra: "ilk bileşen" kenar çubuğundaki ilk satır olsun. */
-const COMPONENT_GROUPS = ["Temel", "Buton ve İkon", "Form Girişleri", "Seçim", "Gezinme", "Katmanlar", "Geri Bildirim", "Yükleme", "Veri", "Verimlilik", "Hareket ve Doku", "Tanıtım", "Yapay Zeka"] as const;
+const COMPONENT_GROUPS = ["Temel", "Butonlar", "Form", "Gezinme", "Menü ve Pencereler", "Durum ve Geri Bildirim", "Veri ve Listeler", "Yapay Zeka", "Başlık ve Metin", "Kahraman ve Zemin", "Kart ve Vitrin", "Hareket ve Efekt"] as const;
 const THEME_ORDER = ["Renkler", "Paletler", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket"];
 const SCREEN_ORDER = ["Uygulama", "Açılış Sayfası"];
 
@@ -242,7 +242,7 @@ function mapSections(): { label: string; rows: MapRow[] }[] {
       rows: [
         { name: "Başlangıç", note: "Manifesto, token'lar, kimlik kuralları", icon: Rocket, id: "start--overview" },
         { name: "Her Şey Bir Arada", note: "Bütün kütüphane tek uzun sayfada", icon: PanelsTopLeft, id: "showcase--all-in-one", count: count(TOTAL, "bileşen") },
-        { name: "Vitrin", note: "Gruplara göre seçilmiş örnekler", icon: LayoutGrid, id: "gallery--overview", count: count(under("Vitrin")[0]?.stories ?? 0, "sayfa") },
+        { name: "Grup Vitrinleri", note: "Her grup kendi sayfasında, örnekler yan yana", icon: LayoutGrid, id: "gallery--overview", count: count(COMPONENTS.find((c) => c.first.startsWith("gallery--"))?.stories ?? 0, "sayfa") },
         { name: "Desenler", note: "Önizle, kopyala: token'lı zeminler", icon: Grid3x3, id: "pattern-library--overview", count: count(PATTERN_PRESETS.length, "zemin") },
       ],
     },

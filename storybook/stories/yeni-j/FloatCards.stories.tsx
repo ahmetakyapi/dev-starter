@@ -3,7 +3,7 @@ import { FloatCard, FloatCards } from "@/components/ui/float-cards";
 import { ToneText } from "@/components/ui/tone-text";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Süzülen Kartlar",
+  title: "Bileşenler/Kart ve Vitrin/Süzülen Kartlar",
   id: "float-cards",
   component: FloatCards,
   tags: ["autodocs", "yeni"],

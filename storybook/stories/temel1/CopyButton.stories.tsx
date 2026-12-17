@@ -19,7 +19,7 @@ function mockClipboard(ok: boolean) {
 const LINK = "https://pano.ozdemir.com.tr/davet/7KQ2-M4XD";
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Kopyala Butonu",
+  title: "Bileşenler/Butonlar/Kopyala Butonu",
   id: "copy-button",
   component: CopyButton,
   tags: ["autodocs"],

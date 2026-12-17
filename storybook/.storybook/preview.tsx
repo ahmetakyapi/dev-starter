@@ -50,35 +50,42 @@ const preview: Preview = {
       toc: { title: "Bu Sayfada", headingSelector: "h2, h3", ignoreSelector: ".docs-story h2, .docs-story h3, .sbdocs-preview h2, .sbdocs-preview h3" },
     },
     options: {
-      // Üç bölüm (manager-head.html'deki etiketlerle aynı):
-      //   Başla      · Tanıtım, Başlangıç, Her Şey Bir Arada, Vitrin
-      //   Kütüphane  · Tema, Bileşenler, Grafikler, Bloklar, Desenler
-      //   Uygulamada · Pusula, Ekranlar, Arşiv
-      // Her öğe kendi adıyla üst düzeyde: eskiden "Örnek Tasarım" klasörü
-      // uygulamayı, deseni ve kapsam tablosunu aynı belirsiz adın altına saklıyordu.
-      storySort: {
-        order: [
-          "Tanıtım",
-          "Başlangıç",
-          // Amiral sayfa önce (bütün kütüphane tek sayfada), sonra gruplara bölünmüş vitrin.
-          "Her Şey Bir Arada",
-          "Vitrin",
-          ["Genel Bakış", "Temel Kütüphane", "Form Girişleri", "Katman ve Geri Bildirim", "Grafikler", "Bloklar"],
-          "Tema",
-          ["Renkler", "Paletler", "Ufuk Degradeleri", "Degrade Paletleri", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket", "Sakin Akış Ritmi"],
-          "Bileşenler",
-          // Temelden karmaşığa: önce yapı taşları, sonra katmanlar, en sonda tanıtım ve yapay zeka.
-          ["Temel", "Buton ve İkon", "Form Girişleri", "Seçim", "Gezinme", "Katmanlar", "Geri Bildirim", "Yükleme", "Veri", "Verimlilik", "Hareket ve Doku", "Tanıtım", "Yapay Zeka"],
-          "Grafikler",
-          "Bloklar",
-          "Desenler",
-          "Pusula",
-          "Portal",
-          "Ekranlar",
-          ["Uygulama", "Açılış Sayfası"],
-          "Arşiv",
-          ["Bileşen Kapsamı", "Referanslar"],
-        ],
+      // Üç bölüm (manager-head.html'deki etiketlerle aynı; 2026-12-17 sadeleştirme):
+      //   Başla      · Tanıtım, Başlangıç, Her Şey Bir Arada (Vitrin sayfaları içinde)
+      //   Kütüphane  · Tema, Bileşenler, Grafikler, Bloklar (Desenler içinde)
+      //   Uygulamada · Pusula, Portal, Ekranlar, Arşiv
+      // Fonksiyon kendi içinde kapalı olmalı (Storybook onu dizeye çevirip derler).
+      // Üst düzey ve alt grup sırası elle; bileşen ve grafik sayfaları grubun içinde
+      // ALFABETİK (Türkçe): uzun listede göz adı tarar, ekleme sırası anlamsızdı.
+      // Pusula, Portal ve ekranlarda hikaye sırası dosyadaki gibi kalır.
+      // Storybook bu fonksiyonu metin olarak alıp DÜZ JS gibi derler: tip yazılmaz, tipler varsayılan değerlerden çıkar.
+      storySort: (a = { title: "", name: "" }, b = { title: "", name: "" }) => {
+        const TOP = ["Tanıtım", "Başlangıç", "Her Şey Bir Arada", "Tema", "Bileşenler", "Grafikler", "Bloklar", "Pusula", "Portal", "Ekranlar", "Arşiv"];
+        const SUB = {
+          "Her Şey Bir Arada": ["Tüm Kütüphane", "Genel Bakış", "Temel Kütüphane", "Form Girişleri", "Katman ve Geri Bildirim", "Grafikler", "Bloklar"],
+          Tema: ["Renkler", "Paletler", "Ufuk Degradeleri", "Degrade Paletleri", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket", "Sakin Akış Ritmi"],
+          Bileşenler: ["Temel", "Butonlar", "Form", "Gezinme", "Menü ve Pencereler", "Durum ve Geri Bildirim", "Veri ve Listeler", "Yapay Zeka", "Başlık ve Metin", "Kahraman ve Zemin", "Kart ve Vitrin", "Hareket ve Efekt"],
+          Grafikler: ["Pano"],
+          Ekranlar: ["Uygulama", "Açılış Sayfası", "Örnek Sayfalar"],
+          Arşiv: ["Bileşen Kapsamı", "Referanslar"],
+        };
+        const rank = (list = [""], v = "") => {
+          const i = list.indexOf(v);
+          return i === -1 ? list.length : i;
+        };
+        const pa = a.title.split("/");
+        const pb = b.title.split("/");
+        const top = rank(TOP, pa[0]) - rank(TOP, pb[0]);
+        if (top) return top;
+        const sub = (Object.entries(SUB).find(([k]) => k === pa[0]) ?? ["", [""]])[1];
+        if (pa[0] === "Her Şey Bir Arada" && pa.length === 1 && pb.length === 1) return rank(sub, a.name) - rank(sub, b.name);
+        if (pa[0] === "Tema") return rank(sub, pa[1]) - rank(sub, pb[1]);
+        const s1 = rank(sub, pa[1]) - rank(sub, pb[1]);
+        if (s1) return s1;
+        if (a.title === b.title) return 0;
+        // Ekran ve uygulama grupları dosya sırasında; kütüphane grupları alfabetik.
+        if (pa[0] === "Pusula" || pa[0] === "Portal") return 0;
+        return a.title.localeCompare(b.title, "tr");
       },
     },
   },

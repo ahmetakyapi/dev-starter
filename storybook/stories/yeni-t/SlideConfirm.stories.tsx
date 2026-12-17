@@ -3,7 +3,7 @@ import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/tes
 import { SlideConfirm } from "@/components/ui/slide-confirm";
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Kaydırarak Onayla",
+  title: "Bileşenler/Butonlar/Kaydırarak Onayla",
   id: "slide-confirm",
   component: SlideConfirm,
   tags: ["autodocs", "yeni"],

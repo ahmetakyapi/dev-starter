@@ -31,7 +31,7 @@ const LAGOON = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Renk Hapları",
+  title: "Bileşenler/Kart ve Vitrin/Renk Hapları",
   id: "swatch-list",
   component: SwatchList,
   tags: ["autodocs", "yeni"],

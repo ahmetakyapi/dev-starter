@@ -4,7 +4,7 @@ import { TextShimmer } from "@/components/ui/text-shimmer";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Yükleme/Parıltılı Metin",
+  title: "Bileşenler/Durum ve Geri Bildirim/Parıltılı Metin",
   id: "text-shimmer",
   component: TextShimmer,
   tags: ["autodocs"],

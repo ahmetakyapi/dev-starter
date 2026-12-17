@@ -23,7 +23,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 const onAction = fn();
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Açılır Menü",
+  title: "Bileşenler/Menü ve Pencereler/Açılır Menü",
   id: "dropdown-menu",
   component: DropdownMenu,
   tags: ["autodocs"],

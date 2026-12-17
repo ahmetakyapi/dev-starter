@@ -20,7 +20,7 @@ const ROASTS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Genişleyen Kart",
+  title: "Bileşenler/Menü ve Pencereler/Genişleyen Kart",
   id: "expandable-card",
   component: ExpandableCard,
   tags: ["autodocs", "yeni"],

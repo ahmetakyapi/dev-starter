@@ -67,7 +67,7 @@ function CityFilter(props: Partial<ComponentProps<typeof SearchField>>) {
 }
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Arama Alanı",
+  title: "Bileşenler/Form/Arama Alanı",
   id: "search-field",
   component: SearchField,
   tags: ["autodocs"],

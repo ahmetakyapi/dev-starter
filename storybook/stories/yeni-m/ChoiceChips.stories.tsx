@@ -23,7 +23,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Seçim/Çoklu Seçim Çipleri",
+  title: "Bileşenler/Form/Çoklu Seçim Çipleri",
   id: "choice-chips",
   component: ChoiceChips,
   tags: ["autodocs", "yeni"],

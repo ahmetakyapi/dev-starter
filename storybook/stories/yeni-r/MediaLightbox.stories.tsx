@@ -54,7 +54,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Medya Işıklığı",
+  title: "Bileşenler/Menü ve Pencereler/Medya Işıklığı",
   id: "media-lightbox",
   component: MediaLightbox,
   tags: ["autodocs", "yeni"],

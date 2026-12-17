@@ -36,7 +36,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Veri/Entegrasyon Kartı",
+  title: "Bileşenler/Veri ve Listeler/Entegrasyon Kartı",
   id: "integration-card",
   component: IntegrationCard,
   tags: ["autodocs", "yeni"],

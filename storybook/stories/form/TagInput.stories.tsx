@@ -6,7 +6,7 @@ import { DISABLED_CONTRAST_EXEMPT, settle } from "./_a11y";
 import { SKILLS } from "./_data";
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Etiket Girişi",
+  title: "Bileşenler/Form/Etiket Girişi",
   id: "tag-input",
   component: TagInput,
   tags: ["autodocs"],

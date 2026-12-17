@@ -18,7 +18,7 @@ const TONES: TimelineEvent[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri/Zaman Çizelgesi",
+  title: "Bileşenler/Veri ve Listeler/Zaman Çizelgesi",
   id: "timeline",
   component: Timeline,
   tags: ["autodocs"],

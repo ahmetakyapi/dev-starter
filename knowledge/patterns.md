@@ -1608,3 +1608,14 @@ projede elle kurulursa `machine/skills/` altına şablon olarak çıkar.
   API); elle yazılmış sayı konmaz (`guides/08` → veri dürüstlüğü).
 - **Kahraman üstünde kurulum komutu:** `npx … add <bileşen>` satırında bileşen adı `slot-text` ile
   değişir; komut kopyalanabilir (`code-block`), süs değil.
+
+## Katalogda Bul: Bileşen Başına Tek Sayfa + Komut Paleti (2026-12-17)
+
+- **Tek sayfa:** kenar çubuğunda bileşen bir satırdır, tıklayınca bütün örnekleri bir arada görülür;
+  tekil örnek adresleri gizli ama çalışır (paylaşılabilir bağlantı bozulmaz).
+- **Grup adı iş adıdır:** "Menü ve Pencereler", "Durum ve Geri Bildirim"; 12 grubu geçmez, her grupta 8–30 parça.
+- **Arama sırası:** tam ad > ad başı > kod adı > eş anlam > grup > örnek adı > açıklama; Türkçe harfler
+  katlanır (ı→i, ş→s), her kelime bir alanda eşleşmeli, harf hatası (yer değiştirme dahil) affedilir.
+- **Boş arama boş kalmaz:** son açılanlar + sık arananlar; sonuç yoksa en yakın ad önerilir.
+- **Kenar menüsü:** aktif satır gölgesiz hafif dolgu, sayı sağda gri rakam (hap yok), bölüm başlığı küçük ve
+  soluk; telefonda içerik çerçevesiz, tam genişlik. Kod: `.storybook/search-*.ts`, `snippets/ui/app-shell.tsx`.

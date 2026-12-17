@@ -38,6 +38,10 @@
 .sbdocs-wrapper { padding: 4rem 48px; }
 @media (max-width: 600px) { .sbdocs-wrapper { padding: 2.25rem 16px; } }
 .sbdocs-content { max-width: 1040px; }
+/* Ekran belgeleri (docs-container.tsx → data-docs-wide): sütun pencereyi doldurur. */
+html[data-docs-wide] .sbdocs-wrapper { padding-inline: clamp(16px, 2.5vw, 40px); }
+html[data-docs-wide] .sbdocs-content { max-width: 1680px; width: 100%; }
+html[data-docs-wide] .sbdocs-toc--custom { display: none; }
 .sbdocs.sbdocs-title {
   font-family: var(--font-display);
   font-weight: 600;

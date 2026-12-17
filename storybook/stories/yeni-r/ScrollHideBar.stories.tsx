@@ -40,7 +40,7 @@ function Reader() {
 }
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Kaydırınca Çekilen Çubuk",
+  title: "Bileşenler/Menü ve Pencereler/Kaydırınca Çekilen Çubuk",
   id: "scroll-hide-bar",
   component: ScrollHideBar,
   tags: ["autodocs", "yeni"],

@@ -13,7 +13,7 @@ const buildRequest = (input: string, preset: string): QueryRequest => ({
 });
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Sorgu Deneme Şeridi",
+  title: "Bileşenler/Yapay Zeka/Sorgu Deneme Şeridi",
   id: "query-demo",
   component: QueryDemo,
   tags: ["autodocs", "yeni"],

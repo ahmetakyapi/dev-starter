@@ -20,7 +20,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Seçim/Seçenek Kartları",
+  title: "Bileşenler/Form/Seçenek Kartları",
   id: "option-cards",
   component: OptionCards,
   tags: ["autodocs", "yeni"],

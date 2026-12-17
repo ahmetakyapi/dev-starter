@@ -9,7 +9,7 @@ const ROWS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri/Değer Farkı",
+  title: "Bileşenler/Veri ve Listeler/Değer Farkı",
   id: "value-diff",
   component: ValueDiff,
   tags: ["autodocs", "yeni"],

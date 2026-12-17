@@ -21,7 +21,7 @@ const COMMANDS: Command[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Komut Paleti",
+  title: "Bileşenler/Menü ve Pencereler/Komut Paleti",
   id: "command-palette",
   component: CommandPalette,
   tags: ["autodocs"],

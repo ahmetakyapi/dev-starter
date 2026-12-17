@@ -5,7 +5,7 @@ import { FeedbackWidget } from "@/components/ui/feedback-widget";
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/Geri Bildirim Kutusu",
+  title: "Bileşenler/Durum ve Geri Bildirim/Geri Bildirim Kutusu",
   id: "feedback-widget",
   component: FeedbackWidget,
   tags: ["autodocs", "yeni"],

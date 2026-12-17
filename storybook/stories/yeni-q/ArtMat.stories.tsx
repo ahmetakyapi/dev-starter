@@ -5,7 +5,7 @@ import { Cell, Gallery } from "../_lib/Frame";
 import { DemoWindow } from "./_sahne";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Sergi Paspartusu",
+  title: "Bileşenler/Kart ve Vitrin/Sergi Paspartusu",
   id: "art-mat",
   component: ArtMat,
   tags: ["autodocs", "yeni"],

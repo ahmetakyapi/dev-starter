@@ -31,7 +31,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Tarih Aralığı Filtresi",
+  title: "Bileşenler/Form/Tarih Aralığı Filtresi",
   id: "date-range-presets",
   component: DateRangePresets,
   tags: ["autodocs", "yeni"],

@@ -28,7 +28,7 @@ function RangeDemo() {
 }
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Takvim",
+  title: "Bileşenler/Form/Takvim",
   id: "date-calendar",
   component: DateCalendar,
   tags: ["autodocs"],

@@ -7,7 +7,7 @@ import { TRY } from "./_data";
 
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Sayı Alanı",
+  title: "Bileşenler/Form/Sayı Alanı",
   id: "number-field",
   component: NumberField,
   tags: ["autodocs"],

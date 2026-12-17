@@ -6,7 +6,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_settle";
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Metin Girişi",
+  title: "Bileşenler/Form/Metin Girişi",
   id: "input",
   component: Input,
   tags: ["autodocs"],

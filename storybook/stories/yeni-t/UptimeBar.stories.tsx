@@ -20,7 +20,7 @@ const BILDIRIM = gunler({ 20: { status: "down", downtimeMin: 132, note: "Kuyruk 
 const RAPOR = gunler({ ...Object.fromEntries(Array.from({ length: 24 }, (_, i) => [89 - i, { status: "none" as const }])), 12: { status: "maintenance", downtimeMin: 30 } });
 
 const meta = {
-  title: "Bileşenler/Veri/Durum Geçmişi Şeridi",
+  title: "Bileşenler/Veri ve Listeler/Durum Geçmişi Şeridi",
   id: "uptime-bar",
   component: UptimeBar,
   tags: ["autodocs", "yeni"],

@@ -10,7 +10,7 @@ const CHECKS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/Politika Kontrolleri",
+  title: "Bileşenler/Durum ve Geri Bildirim/Politika Kontrolleri",
   id: "policy-checks",
   component: PolicyChecks,
   tags: ["autodocs", "yeni"],

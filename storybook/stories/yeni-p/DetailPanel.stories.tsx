@@ -8,7 +8,7 @@ import { Stamp } from "@/components/ui/stamp";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Veri/Ayrıntı Paneli",
+  title: "Bileşenler/Veri ve Listeler/Ayrıntı Paneli",
   id: "detail-panel",
   component: DetailPanel,
   tags: ["autodocs", "yeni"],

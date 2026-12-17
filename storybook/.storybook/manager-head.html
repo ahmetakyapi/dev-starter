@@ -69,9 +69,11 @@
 
   /* ---- Kenar çubuğu bilgi mimarisi (2026-11-17, ikinci tasarım turu) ----
      Üst düzey on iki öğe ÜÇ bölümde, hepsi kendi adıyla bir tıkta:
-       Başla      · Tanıtım, Başlangıç, Her Şey Bir Arada, Vitrin
-       Kütüphane  · Tema, Bileşenler, Grafikler, Bloklar, Desenler
-       Uygulamada · Pusula, Ekranlar, Arşiv
+       Başla      · Tanıtım, Başlangıç, Her Şey Bir Arada (Vitrin içinde)
+       Kütüphane  · Tema, Bileşenler, Grafikler, Bloklar (Desenler içinde)
+       Uygulamada · Pusula, Portal, Ekranlar, Arşiv
+     2026-12-17: her bileşen tek satır (bütün örnekleri kendi sayfasında),
+     Bileşenler'in on üç karışık alt grubu on iki açık gruba indi.
      Eskiden "Örnek Tasarım" klasörü uygulamayı, desenleri ve kapsam
      tablosunu tek belirsiz adın altına saklıyordu. Sıra preview.tsx →
      storySort ile aynı. Storybook'un düğüm türüne göre verdiği karışık
@@ -80,13 +82,11 @@
      döner). Üst düzey öğelerin hepsi aynı ağırlıkta. */
   #storybook-explorer-menu .sidebar-item[data-item-id="tanıtım"],
   #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="vitrin"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="showcase--all-in-one"],
+  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"],
   #storybook-explorer-menu .sidebar-item[data-item-id="tema"],
   #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"],
   #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"],
   #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="pattern-library--overview"],
   #storybook-explorer-menu .sidebar-item[data-item-id="pusula"],
   #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"],
   #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] {
@@ -94,13 +94,11 @@
   }
   #storybook-explorer-menu .sidebar-item[data-item-id="tanıtım"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="vitrin"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="showcase--all-in-one"] > :is(a, button),
+  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="pattern-library--overview"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button),
   #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) {
@@ -109,25 +107,21 @@
   /* Yerleşik tür ikonu gizlenir (açma oku iç içe div'de, o kalır). */
   #storybook-explorer-menu .sidebar-item[data-item-id="tanıtım"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="vitrin"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="showcase--all-in-one"] > :is(a, button) > div:first-child > svg,
+  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="pattern-library--overview"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button) > div:first-child > svg,
   #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) > div:first-child > svg { display: none; }
   #storybook-explorer-menu .sidebar-item[data-item-id="tanıtım"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="vitrin"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="showcase--all-in-one"] > :is(a, button) > div:first-child::after,
+  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="pattern-library--overview"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button) > div:first-child::after,
   #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) > div:first-child::after {
@@ -136,13 +130,11 @@
   }
   #storybook-explorer-menu .sidebar-item[data-item-id="tanıtım"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%2010a2%202%200%200%201%20.709-1.528l7-6a2%202%200%200%201%202.582%200l7%206A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2015v5s3.03-.55%204-2c1.08-1.62%200-5%200-5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M4.5%2016.5c-1.5%201.26-2%205-2%205s3.74-.5%205-2c.71-.84.7-2.13-.09-2.91a2.18%202.18%200%200%200-2.91-.09%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2012a22%2022%200%200%201%202-3.95A12.88%2012.88%200%200%201%2022%202c0%202.72-.78%207.5-6%2011a22.4%2022.4%200%200%201-4%202z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2012H4s.55-3.03%202-4c1.62-1.08%205%20.05%205%20.05%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="vitrin"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%227%22%20height%3D%227%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Crect%20width%3D%227%22%20height%3D%227%22%20x%3D%2214%22%20y%3D%223%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Crect%20width%3D%227%22%20height%3D%227%22%20x%3D%2214%22%20y%3D%2214%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Crect%20width%3D%227%22%20height%3D%227%22%20x%3D%223%22%20y%3D%2214%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="showcase--all-in-one"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2021V9%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2021V9%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022a1%201%200%200%201%200-20%2010%209%200%200%201%2010%209%205%205%200%200%201-5%205h-2.25a1.75%201.75%200%200%200-1.4%202.8l.3.4a1.75%201.75%200%200%201-1.4%202.8z%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%226.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2212.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%227.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2022V7a1%201%200%200%200-1-1H4a2%202%200%200%200-2%202v12a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-5a1%201%200%200%200-1-1H2%22%3E%3C%2Fpath%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v16a2%202%200%200%200%202%202h16%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18%2017V9%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%2017V5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%2017v-3%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12.83%202.18a2%202%200%200%200-1.66%200L2.6%206.08a1%201%200%200%200%200%201.83l8.58%203.91a2%202%200%200%200%201.66%200l8.58-3.9a1%201%200%200%200%200-1.83z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2012a1%201%200%200%200%20.58.91l8.6%203.91a2%202%200%200%200%201.65%200l8.58-3.9A1%201%200%200%200%2022%2012%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2017a1%201%200%200%200%20.58.91l8.6%203.91a2%202%200%200%200%201.65%200l8.58-3.9A1%201%200%200%200%2022%2017%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="pattern-library--overview"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%2015h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%203v18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M15%203v18%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22m16.24%207.76-1.804%205.411a2%202%200%200%201-1.265%201.265L7.76%2016.24l1.804-5.411a2%202%200%200%201%201.265-1.265z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2220%22%20height%3D%2214%22%20x%3D%222%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%2221%22%20y2%3D%2221%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212%22%20y1%3D%2217%22%20y2%3D%2221%22%3E%3C%2Fline%3E%3C%2Fsvg%3E"); }
   #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2220%22%20height%3D%225%22%20x%3D%222%22%20y%3D%223%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M4%208v11a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M10%2012h4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
@@ -164,7 +156,7 @@
   /* Satır kendi içinde taşmayı kırpar (metin kısaltması için); etiket satırın üstünde durduğundan bu üç satırda açılır. */
   #storybook-explorer-menu .sidebar-item:is([data-item-id="tanıtım"], [data-item-id="tema"], [data-item-id="pusula"]) { overflow: visible; }
   /* Açma oku olmayan üst düzey sayfalar ikon sütununa hizalanır: ok + boşluk kadar içeri. */
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="start--overview"], [data-item-id="showcase--all-in-one"], [data-item-id="pattern-library--overview"]) > a > div:first-child { margin-inline-start: 18px; }
+  #storybook-explorer-menu .sidebar-item:is([data-item-id="start--overview"]) > a > div:first-child { margin-inline-start: 18px; }
   #storybook-explorer-menu .sidebar-item:is([data-item-id="tanıtım"], [data-item-id="tema"], [data-item-id="pusula"])::after {
     position: absolute; inset-inline-start: 10px; top: -22px; pointer-events: none;
     font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); letter-spacing: 0;
@@ -205,17 +197,24 @@
      ince bir ray: gruplar tek bakışta okunur, liste ikon kalabalığından kurtulur. Seçili
      satırda ray parçası mürekkebe döner (sol kenardaki çubuk alt satırlarda yok). Klasör
      ikonları ve iç sayfalar üst düzeyden bir ton geri: hiyerarşi ağırlıkla değil renkle. */
-  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"]) > a { position: relative; }
-  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"]) > a > div:first-child { position: relative; align-self: stretch; width: 15px; min-width: 15px; margin-inline-end: 2px; }
-  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"]) > a > div:first-child > svg { display: none; }
-  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"]) > a > div:first-child::after {
+  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"], [data-nodetype="document"]) > a { position: relative; }
+  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"], [data-nodetype="document"]) > a > div:first-child { position: relative; align-self: stretch; width: 15px; min-width: 15px; margin-inline-end: 2px; }
+  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"], [data-nodetype="document"]) > a > div:first-child > svg { display: none; }
+  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"], [data-nodetype="document"]) > a > div:first-child::after {
     content: ""; position: absolute; inset-block: -12px; inset-inline-start: calc(50% - 0.75px); width: 1.5px; background: var(--ds-line-strong, var(--ds-line));
   }
   #storybook-explorer-menu .sidebar-item[data-parent-id][data-selected="true"] > a > div:first-child::after { background: var(--ds-ink); inset-block: -3px; inset-inline-start: calc(50% - 1px); width: 2px; border-radius: 2px; }
   #storybook-explorer-menu .sidebar-item[data-parent-id][data-selected="true"]::before { content: none; }
-  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"]) > a { color: var(--ds-body, inherit); }
+  #storybook-explorer-menu .sidebar-item[data-parent-id]:is([data-nodetype="story"], [data-nodetype="docs"], [data-nodetype="document"]) > a { color: var(--ds-body, inherit); }
   #storybook-explorer-menu .sidebar-item[data-parent-id]:not([data-selected="true"]) svg { color: var(--ds-muted); opacity: 1; }
   #storybook-explorer-menu .sidebar-item[data-parent-id][data-selected="true"] > a { font-weight: 600; }
+
+  /* İç gruplar (Bileşenler/Form, Ekranlar/Uygulama…): klasör ikonu yok, ok ve ad yeter
+     (2026-12-17, sahibinin geri bildirimi: "çok karmaşık, sade olsun"). Ad bir ton
+     soluk, açıkken koyulaşır: hangi grubun içinde olduğun tek bakışta okunur. */
+  #storybook-explorer-menu .sidebar-item[data-nodetype="group"][data-parent-id] > button > div:first-child > svg:last-child { display: none; }
+  #storybook-explorer-menu .sidebar-item[data-nodetype="group"][data-parent-id] > button { color: var(--ds-muted); font-weight: 500; }
+  #storybook-explorer-menu .sidebar-item[data-nodetype="group"][data-parent-id] > button[aria-expanded="true"] { color: inherit; font-weight: 600; }
 
   /* "Yeni" hapı (renderLabel). */
   .ds-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
@@ -248,4 +247,61 @@
   .ds-layout-reset:focus-visible { outline: 2px solid var(--ds-accent, #fafafa); outline-offset: 2px; }
   @keyframes ds-reset-in { from { opacity: 0; translate: 0 8px; } }
   @media (prefers-reduced-motion: reduce) { .ds-layout-reset { animation: none; } }
+
+  /* ---- Arama (manager.ts → search-ui.ts, 2026-12-17) ----
+     Storybook'un kutusu ve etiket süzgeci gizli; yerinde aynı ölçüde tetik.
+     Pencere ortada, üstten üçte bir; sonuçlar gruplu (Bileşenler, Sayfalar,
+     Örnekler), her satırda ad + nerede olduğu + kod adı. Renkler paletten. */
+  div[role="search"][data-sb-landmark], label[for="storybook-explorer-searchfield"] { display: none !important; }
+  .ds-search-trigger { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; margin: 2px 0 10px; padding: 0 8px 0 10px;
+    border-radius: 9px; border: 1px solid var(--ds-line-strong); background: var(--ds-field, rgb(255 255 255 / .7)); color: var(--ds-muted);
+    font: 500 13px/1 "Inter", sans-serif; cursor: text; text-align: start; transition: border-color 160ms var(--ds-ease), background-color 160ms var(--ds-ease); }
+  :root[data-theme="dark"] .ds-search-trigger { --ds-field: rgb(255 255 255 / .04); }
+  .ds-search-trigger:hover { border-color: color-mix(in oklab, var(--ds-ink) 40%, transparent); }
+  .ds-search-trigger:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 1px; }
+  .ds-search-trigger svg { flex: none; }
+  .ds-search-trigger span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ds-search-trigger kbd, .ds-search kbd { font: 500 11px/1 "Inter", sans-serif; padding: 3px 5px; border-radius: 5px; border: 1px solid var(--ds-line-strong); color: var(--ds-muted); }
+
+  .ds-search { position: fixed; inset: 0; z-index: 2147483100; }
+  .ds-search[hidden] { display: none; }
+  .ds-search__scrim { position: absolute; inset: 0; background: rgb(10 10 12 / .38); backdrop-filter: blur(2px); animation: ds-fade 160ms var(--ds-ease); }
+  .ds-search__panel { position: relative; margin: min(12vh, 110px) auto 0; width: min(680px, calc(100vw - 24px)); max-height: min(620px, calc(100dvh - 2 * min(12vh, 110px)));
+    display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--ds-panel, #fff); color: var(--ds-text, #18181b);
+    box-shadow: 0 0 0 1px var(--ds-line-strong), 0 24px 60px -12px rgb(0 0 0 / .35); animation: ds-pop 180ms var(--ds-ease); }
+  :root[data-theme="dark"] .ds-search__panel { --ds-panel: #1c1c1f; --ds-text: #f4f4f5; }
+  .ds-search__field { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; height: 54px; border-bottom: 1px solid var(--ds-line); color: var(--ds-muted); }
+  .ds-search__field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ds-text, inherit); font: 500 15.5px/1 "Inter", sans-serif; }
+  .ds-search__field input::placeholder { color: var(--ds-muted); }
+  .ds-search__esc { flex: none; height: 26px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--ds-line-strong); background: transparent; color: var(--ds-muted); font: 500 11.5px/1 "Inter", sans-serif; cursor: pointer; }
+  .ds-search__esc:focus-visible { outline: 2px solid var(--ds-ink); }
+  .ds-search__body { overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; }
+  .ds-search__head { padding: 12px 10px 6px; font: 600 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }
+  .ds-search__opt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 10px; border-radius: 9px; cursor: pointer; }
+  .ds-search__opt[aria-selected="true"] { background: var(--ds-wash); }
+  .ds-search__opt[aria-selected="true"] .ds-search__icon { color: var(--ds-ink); border-color: color-mix(in oklab, var(--ds-ink) 30%, transparent); }
+  .ds-search__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--ds-line-strong); color: var(--ds-muted); }
+  .ds-search__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .ds-search__name { font: 600 14px/1.25 "Inter", sans-serif; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ds-search__name mark { background: none; color: var(--ds-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  .ds-search__desc { font: 400 12.5px/1.3 "Inter", sans-serif; color: var(--ds-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ds-search__meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 42%; }
+  .ds-search__where { font: 500 12px/1.2 "Inter", sans-serif; color: var(--ds-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
+  .ds-search__meta code { font: 500 11.5px/1 "JetBrains Mono", monospace; color: var(--ds-muted); padding: 2px 5px; border-radius: 5px; background: var(--ds-line); }
+  .ds-search__tip { margin: 10px 10px 2px; font: 400 12.5px/1.5 "Inter", sans-serif; color: var(--ds-muted); }
+  .ds-search__tip em, .ds-search__empty em { font-style: normal; font-weight: 600; color: var(--ds-text, inherit); }
+  .ds-search__empty { display: flex; flex-direction: column; gap: 8px; padding: 22px 10px 8px; font: 400 13.5px/1.5 "Inter", sans-serif; color: var(--ds-muted); }
+  .ds-search__empty strong { color: var(--ds-text, inherit); font-weight: 600; }
+  .ds-search__foot { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--ds-line); font: 500 12px/1 "Inter", sans-serif; color: var(--ds-muted); }
+  .ds-search__foot kbd { margin-inline-end: 3px; }
+  .ds-search__count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+  .ds-search__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @keyframes ds-fade { from { opacity: 0; } }
+  @keyframes ds-pop { from { opacity: 0; transform: translateY(-6px) scale(.985); } }
+  @media (max-width: 599px) {
+    .ds-search__panel { margin-top: 10px; max-height: calc(100dvh - 20px); }
+    .ds-search__meta code, .ds-search__foot { display: none; }
+    .ds-search__desc { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ds-search__scrim, .ds-search__panel { animation: none; } }
 </style>

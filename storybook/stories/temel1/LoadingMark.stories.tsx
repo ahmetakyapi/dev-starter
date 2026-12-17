@@ -3,7 +3,7 @@ import { LoadingMark } from "@/components/ui/loading-mark";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Yükleme/Yükleme Halkası",
+  title: "Bileşenler/Durum ve Geri Bildirim/Yükleme Halkası",
   id: "loading-mark",
   component: LoadingMark,
   tags: ["autodocs"],

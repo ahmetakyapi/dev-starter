@@ -291,7 +291,7 @@ export function AppShell({
             aria-label={open ? undefined : searchLabel}
             className={cn(
               "flex shrink-0 items-center gap-2.5 overflow-hidden rounded-md border border-line bg-overlay text-base text-muted transition-colors hover:border-line-strong hover:text-strong [&_svg]:size-4 [&_svg]:shrink-0",
-              compact ? "h-11 px-[0.5625rem] pointer-fine:h-8" : "h-10 px-[0.8125rem] shadow-raised",
+              compact ? "h-11 px-[0.5625rem] pointer-fine:h-8" : "h-10 px-[0.8125rem]",
             )}
           >
             <Search aria-hidden strokeWidth={1.75} />
@@ -340,13 +340,13 @@ export function AppShell({
         />
       </div>
 
-      {/* İçerik: kuyunun içinde beyaz karo */}
-      <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col lg:pl-0", compact ? "px-1.5 pb-1.5 lg:py-1.5 lg:pr-1.5" : "px-2 pb-2 lg:py-2 lg:pr-2", bottomBar && "max-lg:pb-20")}>
+      {/* İçerik: masaüstünde kuyunun içinde beyaz karo; telefonda çerçevesiz, tam genişlik (iç içe iki çerçeve yer yer) */}
+      <div className={cn("flex min-h-0 min-w-0 flex-1 flex-col lg:pl-0", compact ? "lg:py-1.5 lg:pr-1.5" : "lg:py-2 lg:pr-2", bottomBar && "max-lg:pb-20")}>
         <Content
           id={Content === "main" ? "icerik" : undefined}
           className={cn(
-            "min-h-0 flex-1 bg-overlay ring-1 ring-line lg:overflow-y-auto lg:overscroll-contain",
-            compact ? "rounded-lg" : "rounded-xl shadow-raised",
+            "min-h-0 flex-1 bg-overlay lg:overflow-y-auto lg:overscroll-contain lg:ring-1 lg:ring-line",
+            compact ? "lg:rounded-lg" : "lg:rounded-xl lg:shadow-raised",
           )}
         >
           {children}
@@ -411,7 +411,7 @@ function ShellNav({
                   onClick={() => setToggled((value) => ({ ...value, [groupIndex]: !groupOpen }))}
                   className={cn(
                     "group/fold flex min-h-11 w-fit items-center gap-1 justify-self-start rounded-md text-start text-small font-medium whitespace-nowrap text-muted transition-colors hover:text-strong pointer-fine:min-h-6",
-                    compact ? "px-2" : "px-2.5",
+                    compact ? "px-2" : "px-[0.8125rem]",
                   )}
                 >
                   {group.label}
@@ -422,7 +422,7 @@ function ShellNav({
                   />
                 </button>
               ) : (
-                <span id={headingId} className={cn("whitespace-nowrap pb-0.5 text-muted", compact ? "px-2 text-small font-medium" : "px-2.5 text-micro font-semibold")}>
+                <span id={headingId} className={cn("whitespace-nowrap pb-0.5 text-muted", compact ? "px-2 text-small font-medium" : "px-[0.8125rem] text-small font-medium")}>
                   {group.label}
                 </span>
               )
@@ -442,11 +442,8 @@ function ShellNav({
                         compact
                           ? "gap-2 px-2.5 pointer-fine:min-h-7 [&_svg]:size-4"
                           : "gap-2.5 px-[0.8125rem] pointer-fine:min-h-9 [&_svg]:size-[1.125rem]",
-                        active
-                          ? compact
-                            ? "bg-surface-raised font-medium text-strong"
-                            : "bg-overlay font-medium text-strong shadow-raised ring-1 ring-line"
-                          : "text-body hover:bg-surface-raised hover:text-strong",
+                        // Aktif satır: gölgesiz, halkasız yumuşak dolgu; üzerine gelme bir tık daha açık.
+                        active ? "bg-surface-raised font-medium text-strong" : "text-body hover:bg-surface hover:text-strong",
                       )}
                     >
                       <span aria-hidden className={cn("inline-grid place-items-center", active ? "text-strong" : "text-muted")}>
@@ -457,7 +454,7 @@ function ShellNav({
                       </Fade>
                       {item.badge !== undefined ? (
                         <Fade open={!collapsed}>
-                          <span className={cn("text-micro tabular-nums", compact ? "font-medium text-body" : "rounded-full bg-surface-raised px-1.5 font-semibold text-body")}>
+                          <span className="text-small tabular-nums text-muted">
                             {item.badge}
                           </span>
                         </Fade>

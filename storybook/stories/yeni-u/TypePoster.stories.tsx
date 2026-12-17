@@ -14,7 +14,7 @@ const POSTER_FONTS = {
 } as CSSProperties;
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Yazı Posteri",
+  title: "Bileşenler/Başlık ve Metin/Yazı Posteri",
   id: "type-poster",
   component: TypePoster,
   tags: ["autodocs", "yeni"],

@@ -14,7 +14,7 @@ const STAGES = [
 ];
 
 const meta = {
-  title: "Bileşenler/Grafikler/Aşama Akışı",
+  title: "Grafikler/Aşama Akışı",
   id: "stage-flow",
   component: StageFlow,
   tags: ["autodocs", "yeni"],

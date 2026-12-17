@@ -11,7 +11,7 @@ const FACTORS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri/Etken Listesi",
+  title: "Bileşenler/Veri ve Listeler/Etken Listesi",
   id: "factor-list",
   component: FactorList,
   tags: ["autodocs", "yeni"],

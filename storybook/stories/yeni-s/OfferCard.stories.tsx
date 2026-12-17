@@ -13,7 +13,7 @@ const OFFERS: { scene: WallpaperScene; title: string; country: string; rating: n
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Teklif Kartı",
+  title: "Bileşenler/Kart ve Vitrin/Teklif Kartı",
   id: "offer-card",
   component: OfferCard,
   tags: ["autodocs", "yeni"],

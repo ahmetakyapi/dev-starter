@@ -52,7 +52,7 @@ function Demo({ label }: { label: string }) {
 }
 
 const meta = {
-  title: "Bileşenler/Veri/Kayıt Listesi",
+  title: "Bileşenler/Veri ve Listeler/Kayıt Listesi",
   id: "record-list",
   component: RecordList,
   tags: ["autodocs", "yeni"],

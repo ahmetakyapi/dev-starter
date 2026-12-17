@@ -3,7 +3,7 @@ import { BookCover } from "@/components/ui/book-cover";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Hareket ve Doku/Kitap Kapağı",
+  title: "Bileşenler/Kart ve Vitrin/Kitap Kapağı",
   id: "book-cover",
   component: BookCover,
   tags: ["autodocs", "yeni"],

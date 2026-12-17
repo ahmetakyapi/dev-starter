@@ -24,7 +24,7 @@ function HeroContent() {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Tutulma Ufku",
+  title: "Bileşenler/Kahraman ve Zemin/Tutulma Ufku",
   id: "eclipse-horizon",
   component: EclipseHorizon,
   tags: ["autodocs", "yeni"],

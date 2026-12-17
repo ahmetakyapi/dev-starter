@@ -18,7 +18,7 @@ function Local({ options, initial, label, size }: { options: readonly SegmentOpt
 }
 
 const meta = {
-  title: "Bileşenler/Seçim/Bölmeli Seçici",
+  title: "Bileşenler/Form/Bölmeli Seçici",
   id: "segmented-control",
   component: SegmentedControl,
   tags: ["autodocs"],

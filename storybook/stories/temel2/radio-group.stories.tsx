@@ -10,7 +10,7 @@ const SHIPPING: RadioOption[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Seçim/Seçenek Grubu",
+  title: "Bileşenler/Form/Seçenek Grubu",
   id: "radio-group",
   component: RadioGroup,
   tags: ["autodocs"],

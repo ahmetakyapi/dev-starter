@@ -164,7 +164,7 @@ function ReservationForm({ initial }: { initial?: { range: DateRange; tags: stri
 }
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Örnek Form",
+  title: "Bileşenler/Form/Örnek Form",
   id: "example-form",
   component: ReservationForm,
   tags: ["autodocs"],

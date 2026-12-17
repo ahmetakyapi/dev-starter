@@ -6,7 +6,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { HAFTA, SIMDI, TOPLANTILAR } from "./_veri";
 
 const meta = {
-  title: "Bileşenler/Verimlilik/Haftalık Takvim",
+  title: "Bileşenler/Veri ve Listeler/Haftalık Takvim",
   id: "week-calendar",
   component: WeekCalendar,
   tags: ["autodocs"],

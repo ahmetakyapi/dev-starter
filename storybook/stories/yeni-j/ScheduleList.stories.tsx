@@ -11,7 +11,7 @@ const ITEMS = [
 ] as const;
 
 const meta = {
-  title: "Bileşenler/Veri/Sıradakiler Listesi",
+  title: "Bileşenler/Veri ve Listeler/Sıradakiler Listesi",
   id: "schedule-list",
   component: ScheduleList,
   tags: ["autodocs", "yeni"],

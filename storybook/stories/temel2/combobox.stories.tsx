@@ -5,7 +5,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { CITIES } from "./_data";
 
 const meta = {
-  title: "Bileşenler/Seçim/Aramalı Seçim",
+  title: "Bileşenler/Form/Aramalı Seçim",
   id: "combobox",
   component: Combobox,
   tags: ["autodocs"],

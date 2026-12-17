@@ -76,7 +76,7 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 ### Bloklar
 
 - [Asistan Planı](https://dev-starter-storybook.vercel.app/r/agent-plan.json) `agent-plan`: Ajanın çok adımlı planının kuşbakışı (sunucu bileşeni)
-- [Uygulama Kabuğu](https://dev-starter-storybook.vercel.app/r/app-shell.json) `app-shell`: Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density="compact"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup
+- [Kenar Çubuğu ve Kabuk](https://dev-starter-storybook.vercel.app/r/app-shell.json) `app-shell`: Oturum açılmış uygulamanın iskeleti: kenar çubuğu + içerik; telefonda `mobileActions` (üst çubuk sağı) ve `bottomBar` (alt sekme çubuğu, `openMenu` ile); `density="compact"` yoğun kabuk (13 rem, 28 piksel satır, kağıt içerik), `header` yuvası (çalışma alanı değiştirici), katlanır grup
 - [Giriş Kartı](https://dev-starter-storybook.vercel.app/r/auth-card.json) `auth-card`: Giriş/kayıt kartı, sunucu eylemine bağlanır; `method="link"` şifresiz (e-postaya giriş bağlantısı)
 - [Mesaj Kutusu](https://dev-starter-storybook.vercel.app/r/chat-composer.json) `chat-composer`: Sohbet giriş kutusu; `look="halo"`: boş başlangıç ekranında hale çerçeveli kutu; `busy`: ajan çalışırken çerçevede dolaşan ışık; `attachments` yuvası (`attachment-tray`)
 - [Mesaj Akışı](https://dev-starter-storybook.vercel.app/r/chat-thread.json) `chat-thread`: Mesaj akışı, düşünüyor göstergesi, boş durum

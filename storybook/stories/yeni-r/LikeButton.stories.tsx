@@ -4,7 +4,7 @@ import { LikeButton } from "@/components/ui/like-button";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Beğeni Butonu",
+  title: "Bileşenler/Butonlar/Beğeni Butonu",
   id: "like-button",
   component: LikeButton,
   tags: ["autodocs", "yeni"],

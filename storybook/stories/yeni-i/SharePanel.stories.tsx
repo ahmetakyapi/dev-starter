@@ -25,7 +25,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Paylaşım Paneli",
+  title: "Bileşenler/Menü ve Pencereler/Paylaşım Paneli",
   id: "share-panel",
   component: SharePanel,
   tags: ["autodocs", "yeni"],

@@ -158,7 +158,7 @@ function Library() {
 }
 
 const meta = {
-  title: "Desenler",
+  title: "Bloklar/Desenler",
   id: "pattern-library",
   tags: ["yeni"],
   parameters: { layout: "fullscreen", docs: { disable: true } },

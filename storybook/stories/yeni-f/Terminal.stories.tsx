@@ -13,7 +13,7 @@ const INSTALL: TerminalLine[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Hareket ve Doku/Terminal",
+  title: "Bileşenler/Hareket ve Efekt/Terminal",
   id: "terminal",
   component: Terminal,
   tags: ["autodocs", "yeni"],

@@ -15,7 +15,7 @@ const ITEMS: FeatureItem[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Özellik Listesi",
+  title: "Bileşenler/Kart ve Vitrin/Özellik Listesi",
   id: "feature-list",
   component: FeatureList,
   tags: ["autodocs", "yeni"],

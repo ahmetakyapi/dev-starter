@@ -11,7 +11,7 @@ const Lines = () => (
 );
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Uygulama Penceresi",
+  title: "Bileşenler/Kart ve Vitrin/Uygulama Penceresi",
   id: "app-window",
   component: AppWindow,
   tags: ["autodocs", "yeni"],

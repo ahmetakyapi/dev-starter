@@ -36,7 +36,7 @@ function Screen() {
 }
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Ürün Turu",
+  title: "Bileşenler/Menü ve Pencereler/Ürün Turu",
   id: "product-tour",
   component: ProductTour,
   tags: ["autodocs"],

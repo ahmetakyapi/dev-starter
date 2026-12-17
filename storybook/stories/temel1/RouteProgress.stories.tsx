@@ -37,7 +37,7 @@ function Running() {
 }
 
 const meta = {
-  title: "Bileşenler/Yükleme/Sayfa Yükleme Çubuğu",
+  title: "Bileşenler/Durum ve Geri Bildirim/Sayfa Yükleme Çubuğu",
   id: "route-progress",
   component: RouteProgress,
   tags: ["autodocs"],

@@ -433,7 +433,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const AllInOne: Story = {
-  name: "Her Şey Bir Arada",
+  name: "Tüm Kütüphane",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = document.documentElement;

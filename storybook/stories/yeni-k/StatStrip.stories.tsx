@@ -12,7 +12,7 @@ const ITEMS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/İstatistik Şeridi",
+  title: "Bileşenler/Kart ve Vitrin/İstatistik Şeridi",
   id: "stat-strip",
   component: StatStrip,
   tags: ["autodocs", "yeni"],

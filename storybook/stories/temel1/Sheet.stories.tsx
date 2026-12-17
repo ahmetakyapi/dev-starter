@@ -31,7 +31,7 @@ function FilterBody() {
 const LONG_ROWS = Array.from({ length: 24 }, (_, i) => `Satır ${i + 1}: Sayaç okuma kaydı, saha ekibi dönüşü bekliyor`);
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Yan Panel",
+  title: "Bileşenler/Menü ve Pencereler/Yan Panel",
   id: "sheet",
   component: Sheet,
   tags: ["autodocs"],

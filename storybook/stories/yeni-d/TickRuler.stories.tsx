@@ -10,7 +10,7 @@ const spokenTime = (minutes: number) => `Saat ${hhmm(minutes)}`;
 const celsius = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Cetvel Seçici",
+  title: "Bileşenler/Form/Cetvel Seçici",
   id: "tick-ruler",
   component: TickRuler,
   tags: ["autodocs"],

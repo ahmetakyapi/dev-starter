@@ -10,7 +10,7 @@ const LINKS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Profil Açılışı",
+  title: "Bileşenler/Kahraman ve Zemin/Profil Açılışı",
   id: "profile-intro",
   component: ProfileIntro,
   tags: ["autodocs", "yeni"],

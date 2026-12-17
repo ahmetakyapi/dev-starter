@@ -5,7 +5,7 @@ import { ShotCard } from "@/components/ui/shot-card";
 import { WORKS } from "./_akis";
 
 const meta = {
-  title: "Bileşenler/Hareket ve Doku/Kaydırma Odağı",
+  title: "Bileşenler/Hareket ve Efekt/Kaydırma Odağı",
   id: "scroll-focus",
   component: ScrollFocus,
   tags: ["autodocs", "yeni"],

@@ -14,7 +14,7 @@ const ITEMS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Odak Yığını",
+  title: "Bileşenler/Kart ve Vitrin/Odak Yığını",
   id: "focus-stack",
   component: FocusStack,
   tags: ["autodocs", "yeni"],

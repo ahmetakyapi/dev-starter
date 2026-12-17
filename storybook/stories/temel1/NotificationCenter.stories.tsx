@@ -26,7 +26,7 @@ const MANY: NotificationItem[] = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Bildirim Merkezi",
+  title: "Bileşenler/Menü ve Pencereler/Bildirim Merkezi",
   id: "notification-center",
   component: NotificationCenter,
   tags: ["autodocs"],

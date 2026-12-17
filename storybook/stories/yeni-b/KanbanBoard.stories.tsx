@@ -6,7 +6,7 @@ import { GrafikHucre, Sahne } from "../grafik/_sahne";
 import { BUGUN, SPRINT } from "./_veri";
 
 const meta = {
-  title: "Bileşenler/Verimlilik/Kanban Panosu",
+  title: "Bileşenler/Veri ve Listeler/Kanban Panosu",
   id: "kanban-board",
   component: KanbanBoard,
   tags: ["autodocs"],

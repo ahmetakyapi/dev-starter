@@ -69,12 +69,12 @@ Görünen adlar (`title`, `name`) Türkçe; adres (URL) İngilizce. Her meta
 İngilizce bir `id` taşır, her hikaye İngilizce adla dışa aktarılır:
 
 ```tsx
-const meta = { title: "Bileşenler/Katmanlar/Araç İpucu", id: "tooltip", … }
+const meta = { title: "Bileşenler/Menü ve Pencereler/Araç İpucu", id: "tooltip", … }
 export const Default: Story = { name: "Varsayılan" }   // → tooltip--default
 ```
 
 Grup kimliği **kısa**: bileşenin dosya adı (`tooltip`, `area-chart`), en çok
-24 harf, grup adı (Bileşenler/Katmanlar) adrese girmez. Tek hikayeli sayfada
+24 harf, grup adı (Bileşenler/Menü ve Pencereler) adrese girmez. Tek hikayeli sayfada
 dışa aktarım `Overview` (`colors--overview`), grup adı tekrar etmez.
 
 Kısa yönlendirmeler (`vercel.json`): `/showcase`, `/references` (referans arşivi; `knowledge/references.md`ten okunur), `/demo` (örnek uygulama
@@ -105,7 +105,7 @@ bağımlılıkları. Veri `snippets/ui/registry.json`dan (`.storybook/install-bl
 
 `stories/_lib/Frame.tsx` → `Frame`, `Gallery`, `Cell`, `Screen` çerçeveleri:
 boardui vitrini gibi büyük gri kuyu, altında ad. Başlıklar Türkçe hiyerarşi
-(`Bileşenler/Katmanlar/Diyalog`), hikaye adları Türkçe, veri gerçekçi Türkçe,
+(`Bileşenler/Menü ve Pencereler/Diyalog`), hikaye adları Türkçe, veri gerçekçi Türkçe,
 renk yalnızca token sınıfından. Etkileşimli bileşende `play` ile bir
 etkileşimi sına (`storybook/test`).
 

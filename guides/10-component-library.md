@@ -426,7 +426,7 @@ Tanıtım sayfasının iki ucu: çerçeveli ilk ekran ve "bitmiş" görünen alt
 Kurallar: sahne bir sayfada bir kez (kahraman manzaralıysa alt bilgi düz ya da aynı resmin çift tonu); alt bilgi
 sütun başlığı tek-iki kelime, sütunda en çok altı bağlantı; uyum rozeti yalnız gerçekten sahip olunan belge.
 Geniş kesim kelime için `snippets/fonts` → `poster` preseti (Archivo `wdth` 125 + Hanken Grotesk, `guides/09`).
-Canlı örnek: Storybook → Bileşenler → Tanıtım (Alt Bilgi, Çerçeveli Kahraman, Yazı Posteri, Çift Tonlu Görsel,
+Canlı örnek: Storybook → Bileşenler → Kart ve Vitrin / Kahraman ve Zemin (Alt Bilgi, Çerçeveli Kahraman, Yazı Posteri, Çift Tonlu Görsel,
 Asistana Sor), Her Şey Bir Arada → Tanıtım.
 
 ### Işıltı Turu: Gece Stüdyosu ve Degrade Afişleri (2026-12-10)

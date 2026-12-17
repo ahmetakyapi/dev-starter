@@ -13,7 +13,7 @@ const TILES = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/İzometrik Ağ",
+  title: "Bileşenler/Kahraman ve Zemin/İzometrik Ağ",
   id: "iso-grid",
   component: IsoGrid,
   tags: ["autodocs", "yeni"],

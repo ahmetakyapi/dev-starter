@@ -30,7 +30,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/Öneri Kutusu",
+  title: "Bileşenler/Durum ve Geri Bildirim/Öneri Kutusu",
   id: "insight-callout",
   component: InsightCallout,
   tags: ["autodocs", "yeni"],

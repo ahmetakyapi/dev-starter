@@ -27,7 +27,7 @@ export default defineConfig({
 });`;
 
 const meta = {
-  title: "Bileşenler/Veri/Kod Bloğu",
+  title: "Bileşenler/Veri ve Listeler/Kod Bloğu",
   id: "code-block",
   component: CodeBlock,
   tags: ["autodocs"],

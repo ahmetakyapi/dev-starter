@@ -10,7 +10,7 @@ const OrderTable = DataTable<Order>;
 const sortHref = (key: string, dir: SortDir) => `?sort=${key}&dir=${dir}`;
 
 const meta = {
-  title: "Bileşenler/Veri/Veri Tablosu",
+  title: "Bileşenler/Veri ve Listeler/Veri Tablosu",
   id: "data-table",
   component: OrderTable,
   tags: ["autodocs"],

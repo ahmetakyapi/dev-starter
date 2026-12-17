@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { addons, type API } from "storybook/manager-api";
 import { GLOBALS_UPDATED, SET_GLOBALS, STORY_PREPARED } from "storybook/internal/core-events";
 import { THEMES, lightTheme, paletteCss } from "./manager-theme";
+import { mountSearch } from "./search-ui";
 
 /* Storybook'un kendi arayüzü de board dilinde ve ARAÇ ÇUBUĞUNU İZLER:
    Tema (Açık/Koyu) ve Palet seçilince yalnız tuval değil, sidebar, araç
@@ -138,33 +139,13 @@ addons.register("dev-starter/page-stories", (api: API) => {
   });
 });
 
-/* Arama kutusunun yer tutucusu Storybook'ta İngilizce ve ayarı yok: kabuk
-   Türkçe, kutu da Türkçe konuşsun. Kutu yeniden çizilince (tema değişimi)
-   gözlemci tekrar yazar. */
-addons.register("dev-starter/search-placeholder", () => {
-  // Tek harf kısayolları kapalı (enableShortcuts: false), arama kısayolu bizde: "/" ya da ⌘K / Ctrl+K.
-  const PLACEHOLDER = "Bileşen ya da Sayfa Ara  /";
-  document.addEventListener("keydown", (event) => {
-    const t = event.target as HTMLElement | null;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    const combo = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
-    if (event.key !== "/" && !combo) return;
-    const input = document.getElementById("storybook-explorer-searchfield") as HTMLInputElement | null;
-    if (!input || input.offsetParent === null) return;
-    event.preventDefault();
-    input.focus();
-    input.select();
-  });
-  const apply = () => {
-    const input = document.getElementById("storybook-explorer-searchfield") as HTMLInputElement | null;
-    if (input && input.placeholder !== PLACEHOLDER) input.placeholder = PLACEHOLDER;
-  };
-  new MutationObserver(apply).observe(document.body, { childList: true, subtree: true });
-  apply();
-});
+/* Arama (2026-12-17): Storybook'un kutusu yalnız görünen ada bakıyordu ("combo"
+   yazınca Aramalı Seçim çıkmıyordu). Yerine search-ui.ts: Türkçe/İngilizce ad, kod adı,
+   eş anlam, örnek adı ve açıklamada arar, harf hatası affeder; ⌘K, Ctrl+K ya da "/". */
+addons.register("dev-starter/search", (api: API) => mountSearch(api));
 
 /* Telefondaki alt çubuk etiketi: Storybook bütün ata yolunu "/" ile birleştiriyor
-   ("Tanıtım/Tanıtım", "Bileşenler/Tanıtım/Bölüm Başlığı/Varsayılan"). Kural:
+   ("Tanıtım/Tanıtım", "Bileşenler/Başlık ve Metin/Bölüm Başlığı/Varsayılan"). Kural:
    tek hikayeli sayfada (bileşenin tek ekranı) yalnız sayfa adı; birden çok
    hikayeli sayfada "Sayfa/Hikaye", tek eğik çizgi. Adres ve ekran okuyucu metni
    aynı kalır; yalnız görünen ad ve `aria-current` metni yazılır. */
@@ -282,4 +263,26 @@ addons.register("dev-starter/tab-title", (api: API) => {
   if (head) new MutationObserver(apply).observe(head, { childList: true, subtree: true, characterData: true });
   api.on(STORY_PREPARED, () => requestAnimationFrame(apply));
   window.setTimeout(apply, 500);
+});
+
+/* Bileşen başına TEK satır (2026-12-17, sahibinin geri bildirimi: "tıklayınca tek bir
+   detay açılıyor, hangi bileşen nerede anlaşılmıyor"). Belge sayfası olan bileşenin
+   hikayeleri kenar çubuğundan süzülür: satıra tıklayınca bütün örnekler tek sayfada,
+   "Bu Sayfada" listesiyle. Süzgeç yalnız AĞACI etkiler; hikaye adresleri
+   (`?path=/story/<id>`, testler, README bağlantıları) aynen açılır. Pusula ayrı:
+   orada her hikaye ayrı bir ekran. */
+type FilterItem = { type?: string; title?: string; tags?: string[] };
+addons.register("dev-starter/one-page-per-component", (api: API) => {
+  // İlk çizimde etiketle (autodocs) süz; index.json gelince "belgesi olan her başlık"la
+  // (bazı hikayeler autodocs etiketini kendi `tags`iyle eziyor, belge sayfası yine var).
+  const keep = (docs?: Set<string>) => (item: FilterItem) =>
+    item.type !== "story" || item.title === "Pusula" || !(docs ? docs.has(item.title ?? "") : item.tags?.includes("autodocs"));
+  api.experimental_setFilter("one-page", keep());
+  fetch("./index.json")
+    .then((r) => r.json())
+    .then((index: { entries: Record<string, FilterItem> }) => {
+      const docs = new Set(Object.values(index.entries).filter((e) => e.type === "docs").map((e) => e.title ?? ""));
+      api.experimental_setFilter("one-page", keep(docs));
+    })
+    .catch(() => undefined);
 });

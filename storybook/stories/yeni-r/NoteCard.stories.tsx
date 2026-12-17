@@ -22,7 +22,7 @@ function Tabs() {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Not Kartı",
+  title: "Bileşenler/Kart ve Vitrin/Not Kartı",
   id: "note-card",
   component: NoteCard,
   tags: ["autodocs", "yeni"],

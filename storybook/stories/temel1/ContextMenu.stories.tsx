@@ -74,7 +74,7 @@ async function rightClick(canvasElement: HTMLElement) {
 }
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Bağlam Menüsü",
+  title: "Bileşenler/Menü ve Pencereler/Bağlam Menüsü",
   id: "context-menu",
   component: ContextMenu,
   tags: ["autodocs"],

@@ -5,7 +5,7 @@ import { HeadMark } from "@/components/ui/head-mark";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Başlık İşareti",
+  title: "Bileşenler/Başlık ve Metin/Başlık İşareti",
   id: "head-mark",
   component: HeadMark,
   tags: ["autodocs", "yeni"],

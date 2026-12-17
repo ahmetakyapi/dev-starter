@@ -30,7 +30,7 @@ const ROWS: TreeTableRow[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Veri/Ağaç Tablo",
+  title: "Bileşenler/Veri ve Listeler/Ağaç Tablo",
   id: "tree-table",
   component: TreeTable,
   tags: ["autodocs"],

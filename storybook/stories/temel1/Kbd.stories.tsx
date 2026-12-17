@@ -11,7 +11,7 @@ const SHORTCUTS = [
 ] as const;
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Klavye Tuşu",
+  title: "Bileşenler/Butonlar/Klavye Tuşu",
   id: "kbd",
   component: Kbd,
   tags: ["autodocs"],

@@ -5,7 +5,7 @@ import { Orb, OrbCarousel } from "@/components/ui/orb";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Küre",
+  title: "Bileşenler/Kahraman ve Zemin/Küre",
   id: "orb",
   component: Orb,
   tags: ["autodocs", "yeni"],

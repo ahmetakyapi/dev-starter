@@ -10,7 +10,7 @@ function Stateful({ initial = 570, ...rest }: { initial?: number; step?: number;
 }
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Saat Cetveli",
+  title: "Bileşenler/Form/Saat Cetveli",
   id: "time-scrubber",
   component: TimeScrubber,
   tags: ["autodocs"],

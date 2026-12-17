@@ -9,7 +9,7 @@ const ITEMS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Duyuru Destesi",
+  title: "Bileşenler/Kart ve Vitrin/Duyuru Destesi",
   id: "notice-deck",
   component: NoticeDeck,
   tags: ["autodocs", "yeni"],

@@ -4,7 +4,7 @@ import { Money } from "@/components/ui/money";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Veri/Para Değeri",
+  title: "Bileşenler/Veri ve Listeler/Para Değeri",
   id: "money",
   component: Money,
   tags: ["autodocs", "yeni"],

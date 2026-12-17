@@ -13,7 +13,7 @@ const STEPS = [
 ];
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Süreç Rayı",
+  title: "Bileşenler/Kart ve Vitrin/Süreç Rayı",
   id: "step-rail",
   component: StepRail,
   tags: ["autodocs", "yeni"],

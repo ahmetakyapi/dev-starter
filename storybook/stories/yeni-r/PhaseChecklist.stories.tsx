@@ -34,7 +34,7 @@ const GROUPS: PhaseGroup[] = [
 ];
 
 const meta = {
-  title: "Bileşenler/Verimlilik/Aşamalı Kontrol Listesi",
+  title: "Bileşenler/Veri ve Listeler/Aşamalı Kontrol Listesi",
   id: "phase-checklist",
   component: PhaseChecklist,
   tags: ["autodocs", "yeni"],

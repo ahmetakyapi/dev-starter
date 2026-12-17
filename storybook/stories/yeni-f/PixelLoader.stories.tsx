@@ -4,7 +4,7 @@ import { TextShimmer } from "@/components/ui/text-shimmer";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Yükleme/Piksel Yükleyici",
+  title: "Bileşenler/Durum ve Geri Bildirim/Piksel Yükleyici",
   id: "pixel-loader",
   component: PixelLoader,
   tags: ["autodocs", "yeni"],

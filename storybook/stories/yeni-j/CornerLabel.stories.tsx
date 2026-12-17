@@ -4,7 +4,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { Media } from "../yeni-g/_media";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Köşe Ayraçlı Etiket",
+  title: "Bileşenler/Başlık ve Metin/Köşe Ayraçlı Etiket",
   id: "corner-label",
   component: CornerLabel,
   tags: ["autodocs", "yeni"],

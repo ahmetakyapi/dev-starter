@@ -17,7 +17,7 @@ function Tools() {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Çizgili Çerçeve",
+  title: "Bileşenler/Kart ve Vitrin/Çizgili Çerçeve",
   id: "frame-rails",
   component: FrameRails,
   tags: ["autodocs", "yeni"],

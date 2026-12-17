@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 import { PromptBar } from "@/components/ui/prompt-bar";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Niyet Çubuğu",
+  title: "Bileşenler/Yapay Zeka/Niyet Çubuğu",
   id: "prompt-bar",
   component: PromptBar,
   tags: ["autodocs", "yeni"],

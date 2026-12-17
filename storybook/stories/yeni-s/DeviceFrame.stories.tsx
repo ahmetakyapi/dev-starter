@@ -55,7 +55,7 @@ function Goals() {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Telefon Çerçevesi",
+  title: "Bileşenler/Kart ve Vitrin/Telefon Çerçevesi",
   id: "device-frame",
   component: DeviceFrame,
   tags: ["autodocs", "yeni"],

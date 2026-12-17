@@ -24,7 +24,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 const GLYPHS = { Bell, Calendar, CreditCard, Download, FileText, Filter, Heart, Mail, Search, Settings, Share2, Star, Trash2, Upload, Users } as const;
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/İkon",
+  title: "Bileşenler/Butonlar/İkon",
   id: "icon",
   component: Icon,
   tags: ["autodocs"],

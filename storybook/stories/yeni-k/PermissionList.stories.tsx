@@ -3,7 +3,7 @@ import { expect, within } from "storybook/test";
 import { PermissionList } from "@/components/ui/permission-list";
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/İzin Listesi",
+  title: "Bileşenler/Form/İzin Listesi",
   id: "permission-list",
   component: PermissionList,
   tags: ["autodocs", "yeni"],

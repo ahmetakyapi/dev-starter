@@ -6,7 +6,7 @@ import { Frame } from "../_lib/Frame";
 const tl = (n: number) => `${n.toLocaleString("tr-TR")} ₺`;
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/Etki Çubuğu",
+  title: "Bileşenler/Durum ve Geri Bildirim/Etki Çubuğu",
   id: "impact-bar",
   component: ImpactBar,
   tags: ["autodocs", "yeni"],

@@ -57,7 +57,7 @@ function CardFace() {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Vitrin Şeridi",
+  title: "Bileşenler/Kart ve Vitrin/Vitrin Şeridi",
   id: "showcase-strip",
   component: ShowcaseStrip,
   tags: ["autodocs", "yeni"],

@@ -7,7 +7,7 @@ import { NOV, dayLabel, isSunday } from "./_data";
 
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Tarih Seçici",
+  title: "Bileşenler/Form/Tarih Seçici",
   id: "date-picker",
   component: DatePicker,
   tags: ["autodocs"],

@@ -9,7 +9,7 @@ import { settle } from "./_settle";
 import { Frame } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Katmanlar/Açılır Kart",
+  title: "Bileşenler/Menü ve Pencereler/Açılır Kart",
   id: "popover",
   component: Popover,
   tags: ["autodocs"],

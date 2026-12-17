@@ -7,7 +7,7 @@ import { settle } from "./_a11y";
 const GB = (n: number) => `${n.toLocaleString("tr-TR")} GB`;
 
 const meta = {
-  title: "Bileşenler/Geri Bildirim/Ölçer",
+  title: "Bileşenler/Durum ve Geri Bildirim/Ölçer",
   id: "meter",
   component: Meter,
   tags: ["autodocs"],

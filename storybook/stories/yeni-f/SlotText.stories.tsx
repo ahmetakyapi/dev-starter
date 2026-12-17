@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Hareket ve Doku/Kayan Metin",
+  title: "Bileşenler/Başlık ve Metin/Kayan Metin",
   id: "slot-text",
   component: SlotText,
   tags: ["autodocs", "yeni"],

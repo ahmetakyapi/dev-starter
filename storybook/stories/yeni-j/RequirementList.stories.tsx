@@ -20,7 +20,7 @@ function Demo() {
 }
 
 const meta = {
-  title: "Bileşenler/Seçim/Gerekenler Listesi",
+  title: "Bileşenler/Form/Gerekenler Listesi",
   id: "requirement-list",
   component: RequirementList,
   tags: ["autodocs", "yeni"],

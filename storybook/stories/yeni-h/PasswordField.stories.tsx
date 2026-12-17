@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { PasswordField } from "@/components/ui/password-field";
 
 const meta = {
-  title: "Bileşenler/Form Girişleri/Kurallı Şifre",
+  title: "Bileşenler/Form/Kurallı Şifre",
   id: "password-field",
   component: PasswordField,
   tags: ["autodocs", "yeni"],

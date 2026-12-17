@@ -5,7 +5,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 const hrefFor = (n: number) => `?sayfa=${n}`;
 
 const meta = {
-  title: "Bileşenler/Veri/Sayfalama",
+  title: "Bileşenler/Veri ve Listeler/Sayfalama",
   id: "pagination",
   component: Pagination,
   tags: ["autodocs"],

@@ -3,7 +3,7 @@ import { expect, within } from "storybook/test";
 import { StatusList } from "@/components/ui/status-list";
 
 const meta = {
-  title: "Bileşenler/Veri/Sistem Durumu",
+  title: "Bileşenler/Veri ve Listeler/Sistem Durumu",
   id: "status-list",
   component: StatusList,
   tags: ["autodocs", "yeni"],

@@ -39,7 +39,7 @@ const RunsMock = () => (
 );
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Özellik Karosu",
+  title: "Bileşenler/Kart ve Vitrin/Özellik Karosu",
   id: "feature-tile",
   component: FeatureTile,
   tags: ["autodocs", "yeni"],

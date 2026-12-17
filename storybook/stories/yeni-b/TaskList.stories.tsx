@@ -6,7 +6,7 @@ import { GrafikHucre, Sahne } from "../grafik/_sahne";
 import { BUGUN, GOREVLER } from "./_veri";
 
 const meta = {
-  title: "Bileşenler/Verimlilik/Görev Listesi",
+  title: "Bileşenler/Veri ve Listeler/Görev Listesi",
   id: "task-list",
   component: TaskList,
   tags: ["autodocs"],

@@ -31,7 +31,7 @@ function Periods() {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Lab Çerçevesi",
+  title: "Bileşenler/Kart ve Vitrin/Lab Çerçevesi",
   id: "demo-frame",
   component: DemoFrame,
   tags: ["autodocs", "yeni"],

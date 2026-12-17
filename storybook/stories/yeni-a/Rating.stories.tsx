@@ -7,7 +7,7 @@ import { DISABLED_CONTRAST_EXEMPT, settle } from "./_settle";
 const WORDS = ["Çok Kötü", "Kötü", "Orta", "İyi", "Mükemmel"] as const;
 
 const meta = {
-  title: "Bileşenler/Seçim/Puanlama",
+  title: "Bileşenler/Form/Puanlama",
   id: "rating",
   component: RatingInput,
   tags: ["autodocs"],

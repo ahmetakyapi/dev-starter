@@ -14,7 +14,7 @@ function Cta({ href, children }: { href: string; children: string }) {
 }
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Vaka Kartı",
+  title: "Bileşenler/Kart ve Vitrin/Vaka Kartı",
   id: "case-study-card",
   component: CaseStudyCard,
   tags: ["autodocs", "yeni"],

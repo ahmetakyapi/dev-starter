@@ -5,7 +5,7 @@ import { SplitButton } from "@/components/ui/split-button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const meta = {
-  title: "Bileşenler/Buton ve İkon/Bölünmüş Buton",
+  title: "Bileşenler/Butonlar/Bölünmüş Buton",
   id: "split-button",
   component: SplitButton,
   tags: ["autodocs"],

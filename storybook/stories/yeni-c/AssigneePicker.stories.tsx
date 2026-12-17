@@ -19,7 +19,7 @@ function Stateful({ initial, multiple = true, label = "İzleyenler" }: { initial
 }
 
 const meta = {
-  title: "Bileşenler/Seçim/Kişi Seçici",
+  title: "Bileşenler/Form/Kişi Seçici",
   id: "assignee-picker",
   component: AssigneePicker,
   tags: ["autodocs"],

@@ -6,7 +6,7 @@ import { HorizonScene } from "@/components/ui/horizon-scene";
 import { Wallpaper } from "@/components/ui/wallpaper";
 
 const meta = {
-  title: "Bileşenler/Tanıtım/Ufuk Sahnesi",
+  title: "Bileşenler/Kahraman ve Zemin/Ufuk Sahnesi",
   id: "horizon-scene",
   component: HorizonScene,
   tags: ["autodocs", "yeni"],
