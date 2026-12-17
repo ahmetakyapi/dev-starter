@@ -193,7 +193,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
           </Kpi>
         </section>
 
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <Panel
             id="hareket"
             title="Ajan Hareketi"

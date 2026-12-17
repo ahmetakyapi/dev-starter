@@ -140,8 +140,8 @@ function GrafikRenkleriSayfasi() {
         title="İz ve Mürekkep"
         description="chart-track çubuğun boş kısmı; chart-ink pastel dolgunun üstündeki ikon ve hap metni, iki temada da koyu."
       >
-        <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr] lg:items-start">
-          <div className="rounded-2xl bg-surface p-5">
+        <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr]">
+          <div className="flex flex-col rounded-2xl bg-surface p-5">
             <div className="space-y-3">
               {[
                 { cls: "bg-chart-1", w: "w-[82%]" },
@@ -155,7 +155,7 @@ function GrafikRenkleriSayfasi() {
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-auto flex flex-wrap gap-2 pt-5">
               <Token>bg-chart-track</Token>
               <Token>text-chart-ink</Token>
             </div>

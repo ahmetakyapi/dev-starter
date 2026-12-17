@@ -149,8 +149,8 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
           </Field>
         </dl>
 
-        <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="grid min-w-0 gap-5">
+        <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
             <section aria-labelledby="kanit" className={cn(CARD, "grid gap-4 p-4 sm:p-5")}>
               <h2 id="kanit" className="text-read font-semibold text-strong">
                 Kanıt
@@ -211,7 +211,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
             </section>
           </div>
 
-          <aside aria-label="Bağlam" className="grid min-w-0 gap-5">
+          <aside aria-label="Bağlam" className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
             <div className={cn(CARD, "p-4 sm:p-5")}>
               <FactorList
                 title="Neden Önce"

@@ -569,8 +569,8 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
           <Stat label="Süresi Aşan" value={overCount} hint="24 saatten uzun bekleyen" />
         </dl>
 
-        <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
-          <section aria-labelledby="kuyruk" className={cn(CARD, "min-w-0")}>
+        <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
+          <section aria-labelledby="kuyruk" className={cn(CARD, "flex min-w-0 flex-col")}>
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-4 py-3 sm:px-5">
               <h2 id="kuyruk" className="text-read font-semibold text-strong">
                 Kuyruk <span className="ms-1 text-small font-normal text-muted tabular-nums">{queue.length}</span>
@@ -606,7 +606,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                 {queue.length === 0 ? "Bekleyen talep kalmadı. Kuyruk temiz." : "Bu süzgeçle eşleşen talep yok."}
               </p>
             ) : (
-              <ul role="list" className="divide-y divide-line-soft">
+              <ul role="list" className="flex-1 divide-y divide-line-soft">
                 {visible.map((r) => {
                   const isSel = selected?.id === r.id;
                   return (
@@ -649,7 +649,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
             )}
           </section>
 
-          <aside aria-labelledby="secili" className={cn(CARD, "min-w-0 xl:sticky xl:top-6")}>
+          <aside aria-labelledby="secili" className={cn(CARD, "min-w-0")}>
             {selected ? (
               <div className="grid gap-5 p-4 sm:p-5">
                 <header className="flex flex-wrap items-start justify-between gap-2">

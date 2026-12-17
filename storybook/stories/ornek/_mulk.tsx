@@ -308,7 +308,7 @@ function PropertyDetail({ p }: { p: Property }) {
       title={p.name}
       note={`${p.address}, ${p.district}`}
       actions={<Badge tone={STATUS[status].tone} dot>{STATUS[status].label}</Badge>}
-      className="xl:sticky xl:top-4 xl:self-start"
+      className="min-w-0"
       bodyClassName="grid gap-5"
     >
       <p className="text-small text-muted">
@@ -447,8 +447,8 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
         <Cell label="Açık İş Emri" value={orders} hint={`${counts.risk} riskli mülkte yoğunlaşıyor`} />
         <Cell label="Birim Başı Maliyet" value={tl(Math.round(cost / units))} hint="Son 30 gün" />
       </MetricStrip>
-      <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
-        <section aria-labelledby="mulk-liste" className={cn(CARD, "min-w-0")}>
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <section aria-labelledby="mulk-liste" className={cn(CARD, "flex min-w-0 flex-col")}>
           <h2 id="mulk-liste" className="sr-only">
             Mülk Listesi
           </h2>
@@ -479,7 +479,7 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
               />
             </div>
           </div>
-          <div role="region" aria-label="Mülk Tablosu" tabIndex={0} className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
+          <div role="region" aria-label="Mülk Tablosu" tabIndex={0} className="flex-1 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
             <table className="w-full min-w-[44rem] border-collapse text-base">
               <caption className="sr-only">Mülkler: sağlık skoru, açık iş emri ve maliyet</caption>
               <thead>
@@ -559,7 +559,7 @@ function VendorDetail({ v }: { v: Vendor }) {
       title={v.name}
       note={`${v.trade}${v.preferred ? " · Tercihli satıcı" : ""}`}
       actions={<Badge tone={v.insurance.tone} dot>{v.insurance.label}</Badge>}
-      className="xl:sticky xl:top-4 xl:self-start"
+      className="min-w-0"
       bodyClassName="grid gap-5"
     >
       <p className="flex items-center gap-1.5 text-base text-strong">
@@ -667,8 +667,8 @@ function Vendors() {
         <Cell label="Satıcı Harcaması" value={tl(spend)} hint="Son 30 gün" />
         <Cell label="Uyum" value={`%${Math.round((clean / VENDORS.length) * 100)}`} hint={`${VENDORS.length - clean} satıcıda sigorta sorunu`} />
       </MetricStrip>
-      <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
-        <section aria-labelledby="satici-liste" className={cn(CARD, "min-w-0")}>
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <section aria-labelledby="satici-liste" className={cn(CARD, "flex min-w-0 flex-col")}>
           <h2 id="satici-liste" className="sr-only">
             Satıcı Listesi
           </h2>
@@ -695,7 +695,7 @@ function Vendors() {
               ]}
             />
           </div>
-          <div role="region" aria-label="Satıcı Tablosu" tabIndex={0} className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
+          <div role="region" aria-label="Satıcı Tablosu" tabIndex={0} className="flex-1 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
             <table className="w-full min-w-[46rem] border-collapse text-base">
               <caption className="sr-only">Satıcılar: iş sayısı, yanıt süresi, puan, harcama ve sigorta durumu</caption>
               <thead>

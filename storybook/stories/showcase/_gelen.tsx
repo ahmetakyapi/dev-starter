@@ -560,7 +560,7 @@ export function GelenPage() {
           ~10 harfe kısaltıyordu. Daha darda aynı klasörler araç çubuğunda "Klasör" seçicisi. */}
       <div className="grid grid-cols-1 flex-1 gap-4 p-4 sm:p-6 xl:grid-cols-[15rem_minmax(0,1fr)]">
         <aside aria-label="Klasörler" className="hidden xl:block">
-          <div className="sticky top-4 rounded-xl bg-overlay p-2 shadow-raised ring-1 ring-line">
+          <div className="h-full rounded-xl bg-overlay p-2 shadow-raised ring-1 ring-line">
             <TreeView
               aria-label="Talep Klasörleri"
               nodes={tree}

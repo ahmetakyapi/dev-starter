@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Katalog dördüncü tur: kısa adres, eşit bitiş, görsel araçlar — 2026-12-17
+
+- Adresler tek biçimde ve kısa: `/start`, `/tooltip`, `/tooltip/default`, `/demo-app/inbox`. Eski yönlendirmeler (`/demo`, `/pusula`, `/theme`, `/c/…`, `/s/…`) kaldırıldı; kapak, Her Şey Bir Arada, tema sayfaları, telefon önizlemesi ve `llms.txt` bağlantıları kısa adres üretir (`stories/_lib/href.ts`).
+- Yan yana kartlar aynı çizgide biter: Başlangıç bileşimi, Örnek Form (takvim kartının altında seçim özeti), Onaylar, Mülkler, İstisna, Ajan Harcaması, Uyum Raporu, Arıza, Bildirimler, Gelen Kutusu, Grafik Renkleri, Yüzeyler; grafik ve görev galerilerinde hücreler satır boyuna uzar, vitrin galerilerinde kuyular ve açıklamalar alt ızgarayla hizalı. `scan:responsive` `BOY-FARKI` artık alt çizgiyi ölçer (8 px).
+- Araç çubuğunda "Tema · Açık" ve "● Renk · Signature": palet butonu rengini gösterir, açılır listede her paletin rengi var.
+- "Tümünü Daralt" ve "Menüyü Gizle" kenar çubuğunun altında ikonlu iki karo.
+
 ### Katalog üçüncü tur: Türkçe adlar, her satırda ikon, Web / Mobil önizleme — 2026-12-17
 
 - Bileşen adları yaygın Türkçe kelimelerle; terim İngilizcesiyle bilinen yerde parantez içinde ("Aramalı Liste (Combobox)", "İpucu (Tooltip)", "Anlık Bildirim (Toast)", "Konfeti"). 117 ad değişti, adresler (`id`) aynı kaldı; aynı adı taşıyan iki sayfa ayrıştı ("Sahneli Boş Durum").

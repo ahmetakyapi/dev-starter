@@ -126,7 +126,7 @@ const preview: Preview = {
       toolbar: { title: "Tema", icon: "mirror", items: [{ value: "light", title: "Açık", icon: "sun" }, { value: "dark", title: "Koyu", icon: "moon" }], dynamicTitle: true },
     },
     palette: {
-      description: "Renk paleti",
+      description: "Renk Paleti",
       toolbar: { title: "Palet", icon: "paintbrush", items: [...PALETTES], dynamicTitle: true },
     },
   },

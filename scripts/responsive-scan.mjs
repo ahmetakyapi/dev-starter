@@ -185,12 +185,24 @@ function measure() {
     if (ordered.length > 1 && last.length === 1 && isCard(last[0]) && last[0].getBoundingClientRect().width < gr.width * 0.6) {
       push(`d${gname}${Math.round(gr.top)}`, "DELIK", `${gname}: ${cols} sutunlu izgarada son satirda tek kart (yanindaki sutun bos; sutun yay ya da sayiyi tamamla)`);
     }
+    // 2026-12-17 (sahibinin kurali: "yan yana contentler esit hizada bitmeli"): oran degil
+    // ALT CIZGI olculur. Sutun kart degilse (alt alta kartlar, kart + aciklama) son kartinin
+    // alti sayilir; 8px'ten buyuk fark bulgu.
+    const cardBottom = (c) => {
+      if (isCard(c)) return c.getBoundingClientRect().bottom;
+      let best = null;
+      for (const d of c.querySelectorAll("*")) {
+        const r = d.getBoundingClientRect();
+        if (r.width < 100 || r.height < 40 || /absolute|fixed/.test(getComputedStyle(d).position)) continue;
+        if (isCard(d) && (best === null || r.bottom > best)) best = r.bottom;
+      }
+      return best;
+    };
     for (const row of ordered) {
-      const cards = row.filter(isCard);
-      if (cards.length < 2) continue;
-      const hs = cards.map((c) => c.getBoundingClientRect().height);
-      const lo = Math.min(...hs), hi = Math.max(...hs);
-      if (hi > 80 && lo / hi < 0.75) push(`b${gname}${Math.round(cards[0].getBoundingClientRect().top)}`, "BOY-FARKI", `${gname}: yan yana kartlar ${Math.round(lo)}px / ${Math.round(hi)}px (kisanin altinda bos zemin; h-full ya da icerigi dengele)`);
+      const bs = row.filter((c) => c.getBoundingClientRect().height > 80).map(cardBottom).filter((b) => b !== null);
+      if (bs.length < 2) continue;
+      const lo = Math.min(...bs), hi = Math.max(...bs);
+      if (hi - lo > 8) push(`b${gname}${Math.round(row[0].getBoundingClientRect().top)}`, "BOY-FARKI", `${gname}: yan yana kartlarin alti ${Math.round(hi - lo)}px farkli (kisanin altinda bos zemin; satiri uzat: items-start kaldir, h-full / flex-1 ya da grid-rows-subgrid)`);
     }
   }
 

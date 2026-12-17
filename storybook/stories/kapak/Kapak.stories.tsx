@@ -41,6 +41,7 @@ import { testOnly } from "../_lib/testOnly";
 import { ProcessScene, SCENES } from "../_lib/sahneler";
 import { Hero } from "./_hero";
 import { COMPONENTS, firstOf, under } from "./_harita";
+import { href as pageHref } from "../_lib/href";
 
 /**
  * Kapak: kataloğun ilk ekranı. Konusu kimlik: tek token mimarisi, on palet,
@@ -60,7 +61,7 @@ type ThemeName = "light" | "dark";
 type PaletteName = keyof typeof palettes;
 
 /** Storybook içinde gezinme: tuval iframe, bağlantı üst pencerede açılır. */
-const to = (id: string) => `./?path=/story/${id}`;
+const to = (id: string) => pageHref(id);
 
 /* WCAG 2.x göreli parlaklık: kapaktaki oran token'dan ÖLÇÜLÜR, yazılmaz. */
 const channel = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -308,7 +309,7 @@ function SearchLauncher({ compact = false }: { compact?: boolean }) {
   const inShell = typeof window !== "undefined" && window.top !== window && !!window.top?.document.getElementById("storybook-explorer-searchfield");
   const open = () => {
     if (!inShell) {
-      window.location.href = "./?path=/story/cover--overview";
+      window.location.href = pageHref("cover--overview");
       return;
     }
     const field = window.top?.document.getElementById("storybook-explorer-searchfield") as HTMLInputElement | null;

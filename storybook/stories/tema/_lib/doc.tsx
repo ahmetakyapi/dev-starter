@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { href as pageHref } from "../../_lib/href";
 
 /**
  * Vitrin sayfası iskeleti: Storybook'un varsayılan docs stili yerine
@@ -120,5 +121,5 @@ export function ThemeLabel({ theme }: { theme: "light" | "dark" }) {
 
 /** Storybook içinde başka sayfaya bağlantı (iframe'den üst pencereye). */
 export function storyHref(id: string) {
-  return `./?path=/story/${id}`;
+  return pageHref(id);
 }

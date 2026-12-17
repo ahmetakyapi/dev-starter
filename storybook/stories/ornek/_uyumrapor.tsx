@@ -193,8 +193,8 @@ export function UyumRaporlariPage() {
             <Cell label="Zamanında Puanlama" hint={`${d.scored[0]} / ${d.scored[1]} kiracı`}>%{scoredPct}</Cell>
             <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hala açık`}>{d.gaps.closed}</Cell>
           </MetricStrip>
-          <div className="grid min-w-0 items-start gap-5 lg:grid-cols-2">
-            <div className="grid min-w-0 gap-5">
+          <div className="grid min-w-0 gap-5 lg:grid-cols-2">
+            <div className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
               <Panel id="tur-zamaninda" title="Bildirim Türüne Göre Zamanında" note={periodLabel}>
                 <ul role="list" className="grid gap-3.5">
                   {d.rows.map((r) => {
@@ -223,7 +223,7 @@ export function UyumRaporlariPage() {
                 </p>
               </Panel>
             </div>
-            <div className="grid min-w-0 gap-5">
+            <div className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
               <Panel id="bosluklar" title="Kamu Kaydındaki Boşluklar" note="Kayıt ile gerçek durum arasındaki fark" bodyClassName="grid gap-4">
                 <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line-soft sm:grid-cols-4">
                   {[

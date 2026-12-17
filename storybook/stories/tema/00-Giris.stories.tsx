@@ -31,7 +31,7 @@ const WEEK = [
 function Composition() {
   const [range, setRange] = useState<"gun" | "hafta" | "ay">("hafta");
   return (
-    <div className="grid gap-3 lg:grid-cols-[1.25fr_1fr] lg:items-start">
+    <div className="grid gap-3 lg:grid-cols-[1.25fr_1fr]">
       <ChartCard
         id="giris-huni"
         label="Kayıt Hunisi"
@@ -77,7 +77,7 @@ function Composition() {
           ]}
         />
       </ChartCard>
-      <div className="grid gap-3">
+      <div className="grid gap-3 lg:grid-rows-[auto_1fr]">
         <div className="rounded-xl bg-surface p-2">
           <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-2">
             <div>

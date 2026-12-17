@@ -77,11 +77,10 @@ Grup kimliği **kısa**: bileşenin dosya adı (`tooltip`, `area-chart`), en ço
 24 harf, grup adı (Bileşenler/Menü ve Pencereler) adrese girmez. Tek hikayeli sayfada
 dışa aktarım `Overview` (`colors--overview`), grup adı tekrar etmez.
 
-Kısa yönlendirmeler (`vercel.json`): `/showcase`, `/references` (referans arşivi; `knowledge/references.md`ten okunur), `/demo` (örnek uygulama
-Pusula; ekranı `/demo/inbox`, `/demo/settings`), `/gallery`, `/start`,
-`/theme`, `/palettes`, bir bileşenin belgesi `/c/<ad>` (ör. `/c/tooltip`),
-bir hikaye `/s/<ad>/<hikaye>` (ör. `/s/tooltip/default`). Eski `/pusula`
-kalıcı olarak `/demo`ya yönlenir.
+Adresler kısa ve tek biçim (2026-12-17'den beri yönlendirme yok): `/` kapak, `/<grup>`
+bileşenin ya da bölümün sayfası (ör. `/tooltip`, `/start`, `/references`), `/<grup>/<hikaye>`
+tek hikaye (ör. `/tooltip/default`, `/demo-app/inbox`). Çeviriyi `.storybook/pretty-url.js`
+yapar; hikaye içi bağlantılar `stories/_lib/href.ts`ten üretilir, elle `?path=` yazılmaz.
 
 Araç çubuğu değerleri de adrese girer, bu yüzden ASCII: tema `light`/`dark`
 (menüde "Açık"/"Koyu"), palet `signature`, `cobalt`… Örnek uygulamanın iç

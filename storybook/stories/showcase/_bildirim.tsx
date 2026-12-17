@@ -451,7 +451,7 @@ export function BildirimPage() {
         }
       />
 
-      <div className="grid grid-cols-1 items-start gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section aria-label="Bildirim Akışı" className="rounded-xl bg-overlay p-3 shadow-raised ring-1 ring-line sm:p-4">
           <Tabs
             aria-label="Bildirim Türü"
@@ -471,7 +471,7 @@ export function BildirimPage() {
         </section>
 
         {/* Sağ sütun yapışkan: uzun akış kayarken altı boş kalmaz; Özet sayıları akıştaki bildirimlerden. */}
-        <div className="grid gap-4 lg:sticky lg:top-4">
+        <div className="flex flex-col gap-4 [&>*:last-child]:flex-1">
           <section aria-labelledby="bildirim-ozet" className="rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line">
             <h2 id="bildirim-ozet" className="text-base font-semibold text-strong">
               Özet

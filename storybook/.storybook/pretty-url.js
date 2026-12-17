@@ -13,7 +13,8 @@
    2. Her gezinmeden sonra: Storybook'un yazdığı `?path=` → okunur adres (adres çubuğu temiz).
    3. Geri/ileri tuşunda: okunur adres → `?path=`, Storybook okumadan önce (yakalama dinleyicisi).
    `window.__SB_LANDING__` = { grup: açılış kimliği }, derlemede index.json'dan üretilir.
-   Eski `?path=` bağlantıları çalışmaya devam eder (açılınca okunur adrese döner). */
+   Eski kısa yollar (/demo, /c/<ad>, /s/<ad>/<hikaye>) için yönlendirme YOK (2026-12-17): tek
+   biçim bu. Hikaye içi bağlantılar `stories/_lib/href.ts`ten üretilir; `?path=` elle yazılmaz. */
 (function () {
   var L = window.__SB_LANDING__ || {};
   var HOME = "cover--overview";

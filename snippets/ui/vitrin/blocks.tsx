@@ -93,6 +93,7 @@ function Showcase({
   children: ReactNode;
 }) {
   return (
+        // h-full + kuyu flex-1: yan yana vitrinler aynı çizgide biter.
     <figure className={cn("flex h-full min-w-0 flex-col gap-3", className)}>
       <div className={cn("flex min-h-72 flex-1 items-center justify-center overflow-hidden rounded-2xl bg-surface edge-lit p-4 sm:p-8", bodyClassName)}>
         {children}
@@ -371,7 +372,8 @@ export default function VitrinBloklar() {
             />
           </Showcase>
 
-          <div className="grid content-start gap-10">
+          {/* Sağ sütun soldaki uzun kuyuyla aynı çizgide biter: son kuyu kalan boyu alır. */}
+          <div className="flex flex-col gap-10 [&>figure]:h-auto [&>figure:last-child]:flex-1">
             <Showcase
               name="Asistan Planı"
               note="Kalan adım sayısı, dönen gösterge, tamamlananlar üstü çizili; daraltılabilir."

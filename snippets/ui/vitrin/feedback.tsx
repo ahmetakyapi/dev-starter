@@ -53,7 +53,8 @@ function Showcase({
   stage?: "center" | "stretch";
 }) {
   return (
-    <figure className={wide ? "flex h-full flex-col md:col-span-2" : "flex h-full flex-col"}>
+    // Alt ızgara: yan yana kuyular eşit biter, açıklamalar aynı satırda başlar.
+    <figure className={wide ? "grid row-span-2 grid-rows-subgrid gap-y-0 md:col-span-2" : "grid row-span-2 grid-rows-subgrid gap-y-0"}>
       <div
         className={
           stage === "center"

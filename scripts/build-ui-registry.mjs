@@ -247,7 +247,7 @@ if (!OUT) {
     '1. Aşağıdaki listeden bileşeni seç; her satır NE ZAMAN kullanıldığını söyler.',
     `2. Ayrıntı (dosyalar, bağımlılıklar, kaynak kod): ${BASE_URL}/<ad>.json`,
     `3. Kur: npx shadcn@latest add ${BASE_URL}/<ad>.json`,
-    `4. Canlı örnek ve prop belgesi: ${home}/?path=/docs/<storyId>--docs`,
+    `4. Canlı örnek ve prop belgesi: ${home}/<storyId>`,
     `5. Bütün dizin (JSON): ${BASE_URL}/registry.json`,
     '',
     'Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; varsayılan metinler Türkçedir ve prop ile değişir; hareket azaltma tercihine uyulur.',
@@ -259,7 +259,7 @@ if (!OUT) {
     for (const it of list) lines.push(`- [${it.title}](${BASE_URL}/${it.name}.json) \`${it.name}\`: ${it.description}${it.client ? '' : ' (sunucu bileşeni)'}`)
   }
   lines.push('', '## Örnek Ekranlar', '', 'Bileşenlerin bir arada kullanıldığı tam sayfalar; yeni ekran kurarken düzen ve yoğunluk için buradan başla.', '')
-  for (const sc of screens) lines.push(`- [${sc.name}](${home}/?path=/docs/${sc.id}--docs): ${sc.desc}`)
+  for (const sc of screens) lines.push(`- [${sc.name}](${home}/${sc.id}): ${sc.desc}`)
   outputs.set(join(REPO, 'storybook/public/llms.txt'), lines.join('\n') + '\n')
 }
 

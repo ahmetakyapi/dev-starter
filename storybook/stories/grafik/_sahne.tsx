@@ -16,8 +16,9 @@ export function Sahne({ children, width = "md", className }: { children: ReactNo
 /** Galeri hücresi: `Cell` gibi etiketli, ama zeminsiz (kart kendi kuyusunu getirir). */
 export function GrafikHucre({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
-    <figure className={cn("flex min-w-0 flex-col gap-3", className)}>
-      <div className="min-w-0">{children}</div>
+    // Yan yana hücreler eşit biter: figür satır boyuna uzar, içindeki kart kalan boyu doldurur.
+    <figure className={cn("flex h-full min-w-0 flex-col gap-3", className)}>
+      <div className="flex min-w-0 flex-1 flex-col *:flex-1">{children}</div>
       <figcaption className="px-1 text-small font-medium text-muted">{label}</figcaption>
     </figure>
   );

@@ -67,12 +67,13 @@ function ReservationForm({ initial }: { initial?: { range: DateRange; tags: stri
         <p className="text-base text-body">Tarihleri seçin, tercihlerinizi yazın; otel müsaitliği onaylayınca ödeme bağlantısı gelir.</p>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <section aria-labelledby="rez-tarih" className="grid gap-3">
-          <h3 id="rez-tarih" className="text-small font-semibold text-strong">
+      <div className="grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
+        {/* Takvim ve form iki eş kart: aynı çizgide başlar, aynı çizgide biter (özet satırı kartın dibinde). */}
+        <section aria-labelledby="rez-tarih" className="flex flex-col gap-3 rounded-lg bg-overlay p-4 shadow-raised">
+          <h3 id="rez-tarih" className="px-1 text-small font-semibold text-strong">
             Konaklama Tarihleri
           </h3>
-          <div className="rounded-lg bg-overlay p-3 shadow-raised">
+          <div>
             <DateCalendar
               mode="range"
               label="Konaklama"
@@ -83,7 +84,20 @@ function ReservationForm({ initial }: { initial?: { range: DateRange; tags: stri
               isDateDisabled={isBooked}
             />
           </div>
-          <p className="text-small text-muted" aria-live="polite">
+          {/* Takvimin altı boş kalmasın: seçimin özeti kartın dibinde, form kartıyla aynı çizgide. */}
+          <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-line-soft pt-3">
+            {[
+              ["Giriş", range ? stay.format(range.start) : "Seçin"],
+              ["Çıkış", range?.end ? stay.format(range.end) : "Seçin"],
+              ["Gece", range?.end ? String(count) : "0"],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-lg bg-surface px-3 py-2.5">
+                <dt className="text-small text-muted">{k}</dt>
+                <dd className="mt-0.5 truncate text-base font-semibold text-strong tabular-nums">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="px-1 text-small text-muted" aria-live="polite">
             {range?.end
               ? `${stay.formatRange(range.start, range.end)} · ${count} gece`
               : range

@@ -16,6 +16,7 @@ import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import uiPackage from "../../../packages/@ahmet/ui/package.json";
 import { PALETTES } from "../../.storybook/palettes";
 import { STORY_COUNT, TOTAL } from "../amiral/_kapsam";
+import { href as pageHref } from "../_lib/href";
 
 /**
  * Tanıtım kahramanı: SERGİ (25 Kasım 2026, Fener'in yerine).
@@ -53,7 +54,7 @@ const TOUR = PALETTES.map((p) => p.value as PaletteName);
 const TITLE = Object.fromEntries(PALETTES.map((p) => [p.value, p.title])) as Record<PaletteName, string>;
 const TOUR_MS = 3600;
 const AUTOMATED = typeof navigator !== "undefined" && navigator.webdriver === true;
-const to = (id: string) => `./?path=/story/${id}`;
+const to = (id: string) => pageHref(id);
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page";
 const PRESS = "transition-[translate,scale,box-shadow,background-color] duration-200 active:scale-[0.98]";
 const INSTALL = "node ~/dev-starter/scripts/add-ui.mjs . art-mat step-tabs";

@@ -26,7 +26,8 @@ function Showcase({
   wide?: boolean;
 }) {
   return (
-    <figure className={wide ? "flex h-full flex-col md:col-span-2" : "flex h-full flex-col"}>
+    // Alt ızgara: yan yana kuyular eşit biter, açıklamalar aynı satırda başlar.
+    <figure className={wide ? "grid row-span-2 grid-rows-subgrid gap-y-0 md:col-span-2" : "grid row-span-2 grid-rows-subgrid gap-y-0"}>
       <div className="grid min-h-64 flex-1 place-items-center rounded-2xl bg-surface edge-lit p-5 sm:p-8">{children}</div>
       <figcaption className="mt-3 px-1">
         <p className="text-base font-semibold text-strong">{name}</p>

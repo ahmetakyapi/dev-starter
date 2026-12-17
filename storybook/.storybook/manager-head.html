@@ -152,8 +152,10 @@
   }
 
   /* Alt köşedeki "Run tests" kutusu (addon-vitest) kataloğu gezen için anlamsız ve İngilizce;
-     testler `npm run test:stories` ve CI'da koşar (2026-12-17). */
-  #sidebar-bottom-wrapper { display: none !important; }
+     testler `npm run test:stories` ve CI'da koşar (2026-12-17). Yerine aynı alt yuvada
+     kenar çubuğu araçları (manager.ts → nav-tools): her zaman görünür, listenin altında. */
+  #sidebar-bottom-wrapper > :not(.ds-navtools) { display: none !important; }
+  #sidebar-bottom-wrapper { left: 0; right: 0; padding: 0 !important; }
 
   /* ikonlu-ikinci-seviye:başla */
   /* İkonlu kenar çubuğu: üreten scripts/sidebar-icons.mjs (lucide → maske); elle düzenleme.
@@ -863,12 +865,30 @@
   @media (prefers-reduced-motion: reduce) { #storybook-explorer-menu .sidebar-item { transition: none; } }
   @media (forced-colors: active) { #storybook-explorer-menu .sidebar-item[data-selected="true"]::before { background: Highlight; } }
 
-  /* Kenar çubuğu araç şeridi (manager.ts → nav-tools): listenin üstünde yapışık. */
-  /* Sessiz araç şeridi (2026-12-17): çerçevesiz, sağa yaslı; listeyle yarışmaz. */
-  .ds-navtools { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; gap: 2px; padding: 2px 0 6px; background: var(--ds-nav-bg, inherit); }
-  .ds-navtool { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; border-radius: 7px; border: 0; background: transparent; color: inherit; opacity: .62; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1; cursor: pointer; transition: opacity .15s, background-color .15s; }
-  .ds-navtool:hover { opacity: 1; background: color-mix(in oklab, currentColor 7%, transparent); }
-  .ds-navtool:focus-visible { outline: 2px solid var(--ds-accent, currentColor); outline-offset: 2px; opacity: 1; }
+  /* Kenar çubuğu araçları (2026-12-17, sahibinin isteği: "çok daha görsel olmalı ve alt tarafta
+     yer almalı"). Alt yuvada iki eşit karo: ikon kutusu + ad + kısayol; üstünde liste
+     zeminine eriyen degrade, kaydırılan satırlar altından kaybolur. */
+  .ds-navtools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 22px 12px 14px; background: linear-gradient(to bottom, transparent, var(--ds-nav-bg, transparent) 18px); }
+  .ds-navtool { display: grid; justify-items: center; align-content: center; gap: 6px; min-width: 0; height: 64px; padding: 0 8px; border: 0; border-radius: 14px; color: inherit; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.1; cursor: pointer;
+    background: color-mix(in oklab, currentColor 4%, var(--ds-nav-bg, transparent));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 9%, transparent), 0 1px 2px rgb(0 0 0 / .05);
+    transition: background-color .18s, box-shadow .18s, translate .18s cubic-bezier(.22,1,.36,1); }
+  .ds-navtool-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; color: var(--ds-accent, currentColor); background: color-mix(in oklab, var(--ds-accent, currentColor) 13%, transparent); transition: scale .18s cubic-bezier(.22,1,.36,1); }
+  .ds-navtool-icon svg { width: 15px; height: 15px; }
+  .ds-navtool-text { white-space: nowrap; }
+  .ds-navtool:hover .ds-navtool-icon { scale: 1.08; }
+  .ds-navtool:hover { translate: 0 -1px; background: color-mix(in oklab, currentColor 7%, var(--ds-nav-bg, transparent)); box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 14%, transparent), 0 6px 16px -6px rgb(0 0 0 / .18); }
+  .ds-navtool:active { translate: 0; }
+  .ds-navtool:focus-visible { outline: 2px solid var(--ds-accent, currentColor); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .ds-navtool, .ds-navtool-icon { transition: none; } .ds-navtool:hover { translate: none; } .ds-navtool:hover .ds-navtool-icon { scale: none; } }
+
+  /* Araç çubuğu anahtarları (manager.ts → toolbar-labels): "Tema · Açık", "● Renk · Signature". */
+  .ds-tb { gap: 6px !important; padding-inline: 10px !important; }
+  .ds-tb-key { font-weight: 500; opacity: .6; }
+  .ds-tb-key::after { content: "·"; margin-left: 6px; opacity: .7; }
+  button.ds-tb[aria-label^="Renk Paleti"] > svg { display: none; }
+  .ds-tb-swatch { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 0 1px rgb(0 0 0 / .12); }
+  [role="option"] .ds-tb-swatch { margin-right: 8px; vertical-align: -2px; }
 
   /* Düzen koruması (manager.ts → layout-guard): düzen değişince sol altta tek çıkış. */
   .ds-layout-reset { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 14px; border: 0; border-radius: 999px; background: #18181b; color: #fafafa; font-family: inherit; font-size: 13px; font-weight: 500; box-shadow: 0 0 0 .5px rgb(0 0 0 / .16), 0 8px 24px rgb(0 0 0 / .18); cursor: pointer; animation: ds-reset-in 320ms cubic-bezier(.22,1,.36,1) both; }

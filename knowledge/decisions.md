@@ -2424,3 +2424,20 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   ekran telefonu 844'ün tamamı ve içinde kayar. Sekmeler + anahtar yapışık
   şerit. Dar ekranda (≤ 760 px) anahtar yok: telefonda sayfa zaten mobil.
 
+### Değişti (2026-12-17, dördüncü tur) — Kısa Adres, Eşit Bitiş, Görsel Araçlar
+
+- **Adres tek biçim, yönlendirme yok.** `vercel.json`daki eski kısa yollar
+  (`/demo`, `/pusula`, `/theme`, `/c/<ad>`, `/s/<ad>/<hikaye>`) kaldırıldı. Ahmet:
+  "eski linklerin yönlendirme yapması kalksın, yeni basit URL'ler olsun". Biçim:
+  `/`, `/<grup>`, `/<grup>/<hikaye>`. Hikaye içi bağlantılar `stories/_lib/href.ts`ten
+  üretilir; yayında kısa adres, geliştirme sunucusunda Storybook'un `?path=`i (orada
+  çevirici betik yok). Elle `?path=` yazılmaz.
+- **Yan yana içerik aynı çizgide biter** (kalıcı kural, `guides/05` § 3). Ana panel +
+  yan sütunda `items-start` ve yapışık (`sticky`) yan panel bırakıldı: yapışkanlık
+  kısa panelin altında boş zemin pahasına alınmıyor. Ölçü `scan:responsive` →
+  `BOY-FARKI`: oran değil alt çizgi, kart sütunu da sayılır.
+- **Araç çubuğu kendini anlatır:** "Tema · Açık", "● Renk · Signature"; renk dairesi
+  paletin kendi degradesi, açılır listede her paletin rengi.
+- **Kenar çubuğu araçları altta:** "Tümünü Daralt" ve "Menüyü Gizle" iki ikonlu karo,
+  addon-vitest'in "Run tests" yuvasında (o kutu gizli). Üstteki sessiz şerit bırakıldı.
+

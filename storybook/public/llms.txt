@@ -7,7 +7,7 @@
 1. Aşağıdaki listeden bileşeni seç; her satır NE ZAMAN kullanıldığını söyler.
 2. Ayrıntı (dosyalar, bağımlılıklar, kaynak kod): https://dev-starter-storybook.vercel.app/r/<ad>.json
 3. Kur: npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/<ad>.json
-4. Canlı örnek ve prop belgesi: https://dev-starter-storybook.vercel.app/?path=/docs/<storyId>--docs
+4. Canlı örnek ve prop belgesi: https://dev-starter-storybook.vercel.app/<storyId>
 5. Bütün dizin (JSON): https://dev-starter-storybook.vercel.app/r/registry.json
 
 Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; varsayılan metinler Türkçedir ve prop ile değişir; hareket azaltma tercihine uyulur.
@@ -306,28 +306,28 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 
 Bileşenlerin bir arada kullanıldığı tam sayfalar; yeni ekran kurarken düzen ve yoğunluk için buradan başla.
 
-- [Açılış Bölümleri](https://dev-starter-storybook.vercel.app/?path=/docs/landing-sections--docs): Açılış sayfasının bölümleri tek tek; metin `lib/content.ts`ten gelir.
-- [Açılış Sayfası](https://dev-starter-storybook.vercel.app/?path=/docs/landing--docs): Landing şablonunun ana sayfası baştan sona; metin `lib/content.ts`ten, kahraman `variant` ile seçilir.
-- [Açılış Üst Bölümleri](https://dev-starter-storybook.vercel.app/?path=/docs/landing-hero--docs): Landing şablonunun on dokuz kahraman düzeni; `lib/content.ts` → `hero.variant` ile tek satırda seçilir.
-- [Ajan Harcamaları](https://dev-starter-storybook.vercel.app/?path=/docs/sample-agent-spend--docs): Yapay zeka ajanlarının harcama panosu: ölçüler, canlı karar akışı, dağılım ve onay kuyruğu.
-- [Ayarlar](https://dev-starter-storybook.vercel.app/?path=/docs/settings-page--docs): Ayarlar sayfası: solda bölümler, sağda anında uygulanan satırlar.
-- [Çoklu Asistan Sohbeti](https://dev-starter-storybook.vercel.app/?path=/docs/multi-agent-chat--docs): Birkaç ajanlı çalışma sohbeti: her ajan kendi adıyla yazar, mesaj tek ajana ya da hepsine gider.
-- [Entegrasyonlar](https://dev-starter-storybook.vercel.app/?path=/docs/sample-integrations--docs): Entegrasyon sayfası: kart ızgarası, izinli bağlama penceresi, bağlı kartın ayrıntı paneli.
-- [Gece Stüdyosu](https://dev-starter-storybook.vercel.app/?path=/docs/sample-night-studio--docs): Ürün stüdyosunun koyu tanıtım sayfası (`gece-studyo` yönü): tek vurgu rengi, serif italik ikinci satır.
-- [Gelen Kutusu](https://dev-starter-storybook.vercel.app/?path=/docs/inbox-page--docs): Destek gelen kutusu: süzülen liste, seçili talebin ayrıntısı ve asistan önerisi.
-- [Giriş Sayfası](https://dev-starter-storybook.vercel.app/?path=/docs/sign-in-page--docs): Tam ekran giriş ve kayıt: ortada kart, üstte marka, altta yasal bağlantılar.
-- [İstisna Çözümü](https://dev-starter-storybook.vercel.app/?path=/docs/sample-exception--docs): Otomatik kontrolden geçemeyen faturayı insanın çözdüğü ekran: fark, neden, çözüm yolu.
-- [Kahraman Sahneleri](https://dev-starter-storybook.vercel.app/?path=/docs/sample-heroes--docs): Dokuz tam sayfa kahraman düzeni; zemin yalnız doku, degrade ve token.
-- [Kart Vitrini](https://dev-starter-storybook.vercel.app/?path=/docs/sample-cards--docs): Yapay zeka ve araştırma ürünleri için yedi tanıtım kartı; fotoğraf yerine doku, 3D yerine küre.
-- [Kayıt Masası](https://dev-starter-storybook.vercel.app/?path=/docs/sample-record-desk--docs): Nötr Masa yönü: yönetim paneli ve CRM için yoğun, sakin altı ekran (liste, kayıt, komut, yan panel, tema, giriş).
-- [Mülk ve Satıcı Yönetimi](https://dev-starter-storybook.vercel.app/?path=/docs/sample-properties--docs): Bina yönetimi: mülk sağlığı ve iş emirleri, satıcıların yanıt süresi ve puanı.
-- [Onay Kuyruğu](https://dev-starter-storybook.vercel.app/?path=/docs/sample-approvals--docs): Harcama taleplerini bütçe ve politika bağlamıyla onaylayan kuyruk; seçili talebin etkisi sağda.
-- [Otomasyonlar](https://dev-starter-storybook.vercel.app/?path=/docs/sample-automations--docs): Otomasyon panosu: kredi kullanımı, sıradaki çalışmalar ve otomasyon tablosu; dönem seçimi hepsini değiştirir.
-- [Proje Görünümü](https://dev-starter-storybook.vercel.app/?path=/docs/sample-project--docs): Proje görünümü: teslim tarihine fark, kritik zincir ve tarihi öne çeken öneriler.
-- [Sistem Sayfaları](https://dev-starter-storybook.vercel.app/?path=/docs/system-pages--docs): Bulunamadı, hata ve kök hata sayfaları; hata mesajı yerine yalnız `digest` kimliği gösterilir.
-- [Şablon Galerisi](https://dev-starter-storybook.vercel.app/?path=/docs/sample-templates--docs): Hazır akış şablonları: öne çıkanlar, çip ve aramayla süzme, karta basınca adım adım ayrıntı.
-- [Tahmin ve Senaryo](https://dev-starter-storybook.vercel.app/?path=/docs/sample-forecast--docs): Marj tahmini: kaldıraçları aç kapa, grafik ve fark canlı değişsin, senaryoyu kaydet.
-- [Tanıtım Bölümleri](https://dev-starter-storybook.vercel.app/?path=/docs/sample-sections--docs): Tanıtım sayfasının beş bölümü; alıntılar yayından önce gerçek içerikle değişir.
-- [Uyum Raporları](https://dev-starter-storybook.vercel.app/?path=/docs/sample-compliance--docs): Kira uyum raporu: dönem seçici bütün ölçüleri, grafikleri ve dışa aktarmayı birlikte değiştirir.
-- [Yapay Zeka Sohbeti](https://dev-starter-storybook.vercel.app/?path=/docs/ai-chat--docs): Ajan sohbeti: planlı yanıt, akan metin ve Durdur.
-- [Yardım Merkezi](https://dev-starter-storybook.vercel.app/?path=/docs/sample-help-center--docs): Yardım merkezi: yazdıkça süzen arama, kategori kartları, popüler makaleler ve sistem durumu.
+- [Açılış Bölümleri](https://dev-starter-storybook.vercel.app/landing-sections): Açılış sayfasının bölümleri tek tek; metin `lib/content.ts`ten gelir.
+- [Açılış Sayfası](https://dev-starter-storybook.vercel.app/landing): Landing şablonunun ana sayfası baştan sona; metin `lib/content.ts`ten, kahraman `variant` ile seçilir.
+- [Açılış Üst Bölümleri](https://dev-starter-storybook.vercel.app/landing-hero): Landing şablonunun on dokuz kahraman düzeni; `lib/content.ts` → `hero.variant` ile tek satırda seçilir.
+- [Ajan Harcamaları](https://dev-starter-storybook.vercel.app/sample-agent-spend): Yapay zeka ajanlarının harcama panosu: ölçüler, canlı karar akışı, dağılım ve onay kuyruğu.
+- [Ayarlar](https://dev-starter-storybook.vercel.app/settings-page): Ayarlar sayfası: solda bölümler, sağda anında uygulanan satırlar.
+- [Çoklu Asistan Sohbeti](https://dev-starter-storybook.vercel.app/multi-agent-chat): Birkaç ajanlı çalışma sohbeti: her ajan kendi adıyla yazar, mesaj tek ajana ya da hepsine gider.
+- [Entegrasyonlar](https://dev-starter-storybook.vercel.app/sample-integrations): Entegrasyon sayfası: kart ızgarası, izinli bağlama penceresi, bağlı kartın ayrıntı paneli.
+- [Gece Stüdyosu](https://dev-starter-storybook.vercel.app/sample-night-studio): Ürün stüdyosunun koyu tanıtım sayfası (`gece-studyo` yönü): tek vurgu rengi, serif italik ikinci satır.
+- [Gelen Kutusu](https://dev-starter-storybook.vercel.app/inbox-page): Destek gelen kutusu: süzülen liste, seçili talebin ayrıntısı ve asistan önerisi.
+- [Giriş Sayfası](https://dev-starter-storybook.vercel.app/sign-in-page): Tam ekran giriş ve kayıt: ortada kart, üstte marka, altta yasal bağlantılar.
+- [İstisna Çözümü](https://dev-starter-storybook.vercel.app/sample-exception): Otomatik kontrolden geçemeyen faturayı insanın çözdüğü ekran: fark, neden, çözüm yolu.
+- [Kahraman Sahneleri](https://dev-starter-storybook.vercel.app/sample-heroes): Dokuz tam sayfa kahraman düzeni; zemin yalnız doku, degrade ve token.
+- [Kart Vitrini](https://dev-starter-storybook.vercel.app/sample-cards): Yapay zeka ve araştırma ürünleri için yedi tanıtım kartı; fotoğraf yerine doku, 3D yerine küre.
+- [Kayıt Masası](https://dev-starter-storybook.vercel.app/sample-record-desk): Nötr Masa yönü: yönetim paneli ve CRM için yoğun, sakin altı ekran (liste, kayıt, komut, yan panel, tema, giriş).
+- [Mülk ve Satıcı Yönetimi](https://dev-starter-storybook.vercel.app/sample-properties): Bina yönetimi: mülk sağlığı ve iş emirleri, satıcıların yanıt süresi ve puanı.
+- [Onay Kuyruğu](https://dev-starter-storybook.vercel.app/sample-approvals): Harcama taleplerini bütçe ve politika bağlamıyla onaylayan kuyruk; seçili talebin etkisi sağda.
+- [Otomasyonlar](https://dev-starter-storybook.vercel.app/sample-automations): Otomasyon panosu: kredi kullanımı, sıradaki çalışmalar ve otomasyon tablosu; dönem seçimi hepsini değiştirir.
+- [Proje Görünümü](https://dev-starter-storybook.vercel.app/sample-project): Proje görünümü: teslim tarihine fark, kritik zincir ve tarihi öne çeken öneriler.
+- [Sistem Sayfaları](https://dev-starter-storybook.vercel.app/system-pages): Bulunamadı, hata ve kök hata sayfaları; hata mesajı yerine yalnız `digest` kimliği gösterilir.
+- [Şablon Galerisi](https://dev-starter-storybook.vercel.app/sample-templates): Hazır akış şablonları: öne çıkanlar, çip ve aramayla süzme, karta basınca adım adım ayrıntı.
+- [Tahmin ve Senaryo](https://dev-starter-storybook.vercel.app/sample-forecast): Marj tahmini: kaldıraçları aç kapa, grafik ve fark canlı değişsin, senaryoyu kaydet.
+- [Tanıtım Bölümleri](https://dev-starter-storybook.vercel.app/sample-sections): Tanıtım sayfasının beş bölümü; alıntılar yayından önce gerçek içerikle değişir.
+- [Uyum Raporları](https://dev-starter-storybook.vercel.app/sample-compliance): Kira uyum raporu: dönem seçici bütün ölçüleri, grafikleri ve dışa aktarmayı birlikte değiştirir.
+- [Yapay Zeka Sohbeti](https://dev-starter-storybook.vercel.app/ai-chat): Ajan sohbeti: planlı yanıt, akan metin ve Durdur.
+- [Yardım Merkezi](https://dev-starter-storybook.vercel.app/sample-help-center): Yardım merkezi: yazdıkça süzen arama, kategori kartları, popüler makaleler ve sistem durumu.

@@ -209,6 +209,13 @@ Bağlı kurallar:
   kalan kart sütun yayar ya da sayı tamamlanır; yan yana iki kart aynı boyda
   (`h-full`), kısanın altında zemin görünmez; tek hapı taşıyan koca kart
   açılmaz. Ölçülür: `npm run scan:responsive` → `DELIK`, `BOY-FARKI`.
+- **Yan yana içerik aynı çizgide biter** (2026-12-17, kalıcı kural). Ölçü kart
+  boyu değil ALT ÇİZGİ: ana panel + yan sütun düzeninde `items-start` ve
+  `sticky` yazılmaz, satır uzar; alt alta kartlı sütunda son kart `flex-1`
+  alır; kart + açıklama hücresi `grid row-span-2 grid-rows-subgrid` ile
+  kuyuları ve açıklamaları aynı satıra koyar.
+  ❌ `grid items-start xl:grid-cols-[1fr_22rem]` (kısa panelin altında zemin)
+  ✅ `grid xl:grid-cols-[1fr_22rem]` + panel `flex flex-col`, liste `flex-1`
 - **Izgara hücresi `minmax(0, 1fr)`.** Düz `1fr` uzun bir kelimeyi sığdırmak
   için kolonu genişletir ve sayfa yatay taşar (simayahi).
   Sütun vermeyen düz `grid` de aynı: örtük sütun içeriğe göre büyür; tek

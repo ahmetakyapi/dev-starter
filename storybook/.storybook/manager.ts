@@ -3,6 +3,8 @@ import { addons, type API } from "storybook/manager-api";
 import { GLOBALS_UPDATED, SET_GLOBALS, STORY_PREPARED } from "storybook/internal/core-events";
 import { THEMES, lightTheme, paletteCss } from "./manager-theme";
 import { mountSearch } from "./search-ui";
+import { PALETTES } from "./palettes";
+import { palettes } from "../../packages/@ahmet/theme/tokens";
 
 /* Storybook'un kendi arayüzü de board dilinde ve ARAÇ ÇUBUĞUNU İZLER:
    Tema (Açık/Koyu) ve Palet seçilince yalnız tuval değil, sidebar, araç
@@ -184,12 +186,14 @@ addons.register("dev-starter/mobile-crumb", (api: API) => {
    gezinme butonu geri açar). Storybook kenar çubuğuna buton ekleme API'si vermiyor: şerit
    `#storybook-explorer-menu`nün başına yerleştirilir, yeniden çizimde MutationObserver geri koyar. */
 addons.register("dev-starter/nav-tools", (api: API) => {
-  const make = (label: string, icon: string, onClick: () => void) => {
+  const make = (label: string, hint: string, icon: string, onClick: () => void) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "ds-navtool";
-    b.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span></span>`;
-    (b.lastChild as HTMLElement).textContent = label;
+    b.innerHTML = `<span class="ds-navtool-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><span class="ds-navtool-text"></span>`;
+    b.querySelector(".ds-navtool-text")!.textContent = label;
+    b.title = hint;
+    b.setAttribute("aria-label", label);
     b.addEventListener("click", onClick);
     return b;
   };
@@ -214,17 +218,18 @@ addons.register("dev-starter/nav-tools", (api: API) => {
     });
   };
   const place = () => {
-    const menu = document.getElementById("storybook-explorer-menu");
+    // Alt yuva: addon-vitest'in "Run tests" kutusunun yeri (içeriği CSS ile gizli).
+    const menu = document.getElementById("sidebar-bottom-wrapper");
     if (!menu || menu.querySelector(".ds-navtools")) return;
     const bar = document.createElement("div");
     bar.className = "ds-navtools";
     bar.setAttribute("role", "toolbar");
     bar.setAttribute("aria-label", "Kenar Çubuğu");
     bar.append(
-      make("Tümünü Daralt", '<path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>', collapse),
-      make("Kapat", '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', close),
+      make("Tümünü Daralt", "Açık bütün grupları kapatır", '<path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/>', collapse),
+      make("Menüyü Gizle", "Kenar çubuğunu gizler, tuval genişler (⌥S)", '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>', close),
     );
-    menu.prepend(bar);
+    menu.append(bar);
     paint();
   };
   // Yapışık şeridin zemini: kenar çubuğunun gerçek rengi (tema/palet değişince yeniden okunur).
@@ -286,4 +291,65 @@ addons.register("dev-starter/one-page-per-component", (api: API) => {
       api.experimental_setFilter("one-page", keep(docs));
     })
     .catch(() => undefined);
+});
+
+/* Araç çubuğu etiketleri (2026-12-17, sahibinin geri bildirimi: "Signature renkleri
+   değiştirdiğini anlatmıyor"). Palet butonu fırça yerine paletin kendi degradesiyle bir örnek
+   daire ve "Renk" anahtarı gösterir; açılır listede her palet adının yanında rengi. Tema butonu
+   da aynı biçimde "Tema" anahtarıyla. Storybook düğmeyi her global değişiminde yeniden çizer:
+   gözlemci işareti (`data-ds-tb`) arar, yoksa yeniden ekler. */
+const SWATCH = Object.fromEntries(PALETTES.map((p) => [p.title, palettes[p.value].light.brandGradient])) as Record<string, string>;
+addons.register("dev-starter/toolbar-labels", () => {
+  const key = (text: string) => {
+    const s = document.createElement("span");
+    s.className = "ds-tb-key";
+    s.textContent = text;
+    return s;
+  };
+  const dot = (bg: string) => {
+    const s = document.createElement("span");
+    s.className = "ds-tb-swatch";
+    s.setAttribute("aria-hidden", "true");
+    s.style.background = bg;
+    return s;
+  };
+  const decorate = () => {
+    const pal = document.querySelector<HTMLButtonElement>('button[aria-label^="Renk Paleti"]');
+    if (pal) {
+      const name = (pal.getAttribute("aria-label") ?? "").replace("Renk Paleti", "").trim();
+      const sig = `p:${name}`;
+      if (pal.dataset.dsTb !== sig) {
+        pal.querySelectorAll(".ds-tb-key, .ds-tb-swatch").forEach((n) => n.remove());
+        pal.prepend(key("Renk"));
+        pal.prepend(dot(SWATCH[name] ?? "currentColor"));
+        pal.classList.add("ds-tb");
+        pal.dataset.dsTb = sig;
+        pal.title = "Vurgu rengini değiştirir: butonlar, bağlantılar, seçili durumlar ve grafikler bu paletle boyanır";
+      }
+    }
+    const theme = document.querySelector<HTMLButtonElement>('button[aria-label^="Tema "]');
+    if (theme && theme.dataset.dsTb !== theme.getAttribute("aria-label")) {
+      theme.querySelectorAll(".ds-tb-key").forEach((n) => n.remove());
+      theme.querySelector("svg")?.after(key("Tema"));
+      theme.classList.add("ds-tb");
+      theme.dataset.dsTb = theme.getAttribute("aria-label") ?? "";
+      theme.title = "Açık ya da koyu zemin: bütün katalog ve önizleme birlikte döner";
+    }
+    // Açık liste: palet adlarının yanına renk.
+    document.querySelectorAll<HTMLElement>('[role="option"]').forEach((opt) => {
+      if (opt.querySelector(".ds-tb-swatch")) return;
+      const label = opt.textContent?.trim() ?? "";
+      if (SWATCH[label]) opt.prepend(dot(SWATCH[label]));
+    });
+  };
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      decorate();
+    });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-label"] });
+  decorate();
 });

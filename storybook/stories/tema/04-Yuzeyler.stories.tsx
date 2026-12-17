@@ -209,8 +209,8 @@ function YuzeylerSayfasi() {
         description="Bir kuyu, içinde karolar. Üçüncü bir çerçeve hiyerarşiyi gürültüye çevirir: hangi kutunun neyi kapsadığı okunmaz."
       >
         <div className="grid gap-4 md:grid-cols-2">
-          <figure>
-            <div className="rounded-2xl bg-surface p-2">
+          <figure className="flex flex-col">
+            <div className="flex-1 rounded-2xl bg-surface p-2">
               <p className="px-3 pt-2 pb-3 text-small font-medium text-muted">Bekleyen Ödemeler</p>
               <div className="rounded-xl bg-overlay shadow-raised">
                 {[
@@ -232,8 +232,8 @@ function YuzeylerSayfasi() {
               Tek kuyu, tek karo, satırlar ayırıcıyla.
             </figcaption>
           </figure>
-          <figure>
-            <div className="rounded-2xl border border-line-strong p-3">
+          <figure className="flex flex-col">
+            <div className="flex-1 rounded-2xl border border-line-strong p-3">
               <p className="px-1 pb-3 text-small font-medium text-muted">Bekleyen Ödemeler</p>
               <div className="space-y-2 rounded-xl border border-line-strong p-2">
                 {[

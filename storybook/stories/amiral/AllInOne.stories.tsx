@@ -17,9 +17,10 @@ import { Hero } from "./_kahraman";
 import { COVERED, STORY_COUNT, SNIPPETS, TOTAL, UNGROUPED, USED, anchorOf, inGroup } from "./_kapsam";
 import { PALETTE_COUNT, PALETTE_LABELS, PaletteCards, ThemeCompare } from "./_tema";
 import { GroupHead, Reveal, SectionHead } from "./_ui";
+import { href as pageHref } from "../_lib/href";
 
 /* Storybook içi bağlantılar: İngilizce kimlikler (ana oturumun adlandırması). */
-const story = (id: string) => `./?path=/story/${id}`;
+const story = (id: string) => pageHref(id);
 const PUSULA = story("demo-app--overview");
 const GETTING_STARTED = story("start--overview");
 const GALLERY = story("gallery--overview");

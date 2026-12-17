@@ -136,7 +136,7 @@ npm run scan:responsive -- --url http://localhost:3000 [--paths /,/en] [--widths
 kaydırır ve DOM'u ölçer (yatay kaydırma, ekran dışı öğe, kesik metin, kırılan kısa etiket, küçük
 yazı, küçük dokunma hedefi, ikiden çok dolgulu buton rengi, `GRI-TON`: renkli dolgusu
 zemininden gri tonda 2:1'in altında ayrılan buton; `DELIK`: çok sütunlu ızgarada son satırda
-tek kalan dar kart; `BOY-FARKI`: aynı satırda boyu %25'ten çok farklı iki kart). `--grayscale` (`--shots` ile) her
+tek kalan dar kart; `BOY-FARKI`: aynı satırda alt çizgisi 8 px'ten çok farklı iki kart ya da kart sütunu). `--grayscale` (`--shots` ile) her
 görüntünün gri tonlu eşini `-gri.png` olarak kaydeder (`guides/00` § 5). Playwright ister, ağ istemez.
 Görsel değişiklikten sonra yerelde, yayından sonra canlı adreste koşulur. Bulgu gözle
 doğrulanır; öge ekran görüntüsündeki sabit çubuk ve açılmamış bölüm hata değildir

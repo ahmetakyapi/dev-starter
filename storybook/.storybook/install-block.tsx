@@ -34,6 +34,7 @@ import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import registry from "../../snippets/ui/registry.json";
 import { HorizonBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
+import { href as pageHref } from "../stories/_lib/href";
 
 /**
  * Bileşen belgesinin kurulum ve kullanım katmanı. Veri tek kaynaktan,
@@ -66,11 +67,11 @@ const byName = new Map(registry.items.map((item) => [item.name, item]));
 
 function docsHref(name: string) {
   const id = byName.get(name)?.storyId ?? name;
-  return `/?path=/docs/${id}--docs`;
+  return pageHref(`${id}--docs`);
 }
 
 const registryUrl = (item: Item) => `${registry.shadcnBase}/${item.name}.json`;
-const publicDocsUrl = (item: Item) => `${registry.homepage}/?path=/docs/${item.storyId ?? item.name}--docs`;
+const publicDocsUrl = (item: Item) => `${registry.homepage}/${item.storyId ?? item.name}`;
 const npmList = (item: Item) => Object.entries(item.npm).map(([name, version]) => (version ? `${name}@${version}` : name));
 const usesMotion = (item: Item) => "motion" in item.npm;
 
@@ -754,7 +755,7 @@ function Phone({ id, name, screen, look }: { id: string; name: string; screen: b
       </div>
       <figcaption>
         <span>{name}</span>
-        <a href={`./?path=/story/${id}&globals=viewport:mobile2`} target="_top">
+        <a href={pageHref(id, "globals=viewport:mobile2")} target="_top">
           Tam Ekran Aç
           <ArrowUpRight />
         </a>
