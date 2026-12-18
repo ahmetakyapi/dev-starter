@@ -106,7 +106,9 @@ export function AttentionList({
                   <span className="min-w-0">{item.detail}</span>
                 </p>
                 {item.action ? (
-                  <span className="shrink-0 text-small font-medium text-primary-ink [&_a]:underline [&_a]:underline-offset-4 [&_button]:underline [&_button]:underline-offset-4">
+                  <span className="shrink-0 text-small font-medium text-primary-ink [&_:is(a,button)]:relative [&_:is(a,button)]:underline [&_:is(a,button)]:underline-offset-4 [&_:is(a,button)]:before:absolute [&_:is(a,button)]:before:-inset-x-2 [&_:is(a,button)]:before:-inset-y-3">
+                    {/* Metin bağlantısı 18 px boyunda kalır; görünmez ::before dokunma alanını ~42 px'e
+                        büyütür (WCAG 2.5.8), satır yüksekliği değişmez. */}
                     {item.action}
                   </span>
                 ) : null}

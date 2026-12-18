@@ -153,6 +153,8 @@ export function CanliKaroCards() {
         <TreemapChart
           title="Satış Dağılımı"
           unit="₺"
+          // %4 altı (Hediye Kutusu, Kupa) Diğer'de: telefonda %1,4'lük karo 20 px kalıp dokunulamıyordu.
+          minShare={0.04}
           items={[
             { label: "Filtre Kahve", value: 184_000 },
             { label: "Espresso Çekirdek", value: 142_000 },

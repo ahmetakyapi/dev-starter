@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Telefon görünümü ve yükleyiciler — 2026-12-18
+
+- Mobil görünümde telefonlar yan yana değil: her örnek bir satır, solda telefon, sağda adı, açıklaması ve telefonda ölçülen üç şey (yatay taşma, en küçük dokunma alanı ve hangi öğeler, en küçük yazı). Sayfa künyesi (bileşen, kategori, dosya, cihaz, görünüm) başta bir kez. "Tam Ekran Aç" ve "Web'de Gör" her satırda.
+- Yükleme: belge sayfası iskeleti ("Sayfa Hazırlanıyor"), telefon ekranında telefon oranında iskelet ve yumuşak geçiş, belge içeriği kısa yükselişle girer; hareket azaltılmışsa durur.
+- Ölçümün bulduğu iki gerçek sorun düzeldi: `AttentionList` eylem bağlantısının dokunma alanı görünmez `::before` ile ~42 px (satır boyu aynı); Pusula satış dağılımında %4 altı kalemler Diğer'de (telefonda 20 px'lik karo kalmıyor).
+
 ### Katalog dördüncü tur: kısa adres, eşit bitiş, görsel araçlar — 2026-12-17
 
 - Adresler tek biçimde ve kısa: `/start`, `/tooltip`, `/tooltip/default`, `/demo-app/inbox`. Eski yönlendirmeler (`/demo`, `/pusula`, `/theme`, `/c/…`, `/s/…`) kaldırıldı; kapak, Her Şey Bir Arada, tema sayfaları, telefon önizlemesi ve `llms.txt` bağlantıları kısa adres üretir (`stories/_lib/href.ts`).

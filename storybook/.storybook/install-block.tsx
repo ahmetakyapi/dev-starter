@@ -35,6 +35,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import registry from "../../snippets/ui/registry.json";
 import { HorizonBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
 import { href as pageHref } from "../stories/_lib/href";
+import { PALETTES } from "./palettes";
 
 /**
  * Bileşen belgesinin kurulum ve kullanım katmanı. Veri tek kaynaktan,
@@ -714,60 +715,320 @@ const SCREEN_H = 844 - 50; // 390 × 844 ekranın durum çubuğu altı
 // Bileşen telefonunun en kısa boyu: yan yana telefonlar çoğunlukla aynı boyda dursun.
 const MIN_H = 520;
 
+/** Telefondaki örneğin ölçümü: yatay taşma, en küçük dokunma alanı, en küçük yazı. */
+type Audit = { overflow: number; minTarget: number | null; smallTargets: number; smallNames: string[]; minFont: number | null };
+
+const TARGETS =
+  'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"], [role="menuitem"]';
+
+/** Dokunma alanı: görünmez, mutlak konumlu ::before / ::after alanı büyütüyorsa onu da say
+ *  (ör. `before:absolute before:-inset-3` ya da kartı kaplayan `after:inset-0`). */
+function hitBox(el: Element, r: DOMRect): { width: number; height: number } {
+  const win = el.ownerDocument.defaultView!;
+  let width = r.width;
+  let height = r.height;
+  for (const pseudo of ["::before", "::after"]) {
+    const ps = win.getComputedStyle(el, pseudo);
+    if (ps.content === "none" || ps.position !== "absolute") continue;
+    const positioned = win.getComputedStyle(el).position !== "static";
+    let holder: Element | null = positioned ? el : el.parentElement;
+    while (holder && !positioned && win.getComputedStyle(holder).position === "static") holder = holder.parentElement;
+    const base = holder ? holder.getBoundingClientRect() : r;
+    const px = (v: string) => (v.endsWith("px") ? parseFloat(v) : NaN);
+    const [t, rt, b, l] = [px(ps.top), px(ps.right), px(ps.bottom), px(ps.left)];
+    if ([t, rt, b, l].some(Number.isNaN)) continue;
+    width = Math.max(width, base.width - l - rt);
+    height = Math.max(height, base.height - t - b);
+  }
+  return { width, height };
+}
+
+function audit(doc: Document): Audit {
+  const root = doc.documentElement;
+  const overflow = Math.max(0, root.scrollWidth - root.clientWidth);
+  const visible = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return null;
+    const cs = doc.defaultView!.getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.opacity === "0") return null;
+    return r;
+  };
+  let minTarget: number | null = null;
+  let smallTargets = 0;
+  const smallNames: string[] = [];
+  doc.querySelectorAll(TARGETS).forEach((el) => {
+    // Etiketin içindeki gizli girdi (ör. özel onay kutusu) etiket ölçüsüyle sayılır.
+    const target = el.matches("input") && el.closest("label") ? el.closest("label")! : el;
+    // Cümle içindeki bağlantı WCAG 2.5.8'de muaf: satır içi (inline) a sayılmaz.
+    if (el.matches("a") && doc.defaultView!.getComputedStyle(el).display === "inline") return;
+    const r = visible(target);
+    if (!r) return;
+    const hit = hitBox(target, r);
+    const size = Math.round(Math.min(hit.width, hit.height));
+    if (minTarget === null || size < minTarget) minTarget = size;
+    if (size < 24) {
+      smallTargets += 1;
+      const label = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim();
+      const nameOf = label ? (label.length > 22 ? `${label.slice(0, 21)}…` : label) : el.tagName.toLowerCase();
+      if (smallNames.length < 3 && !smallNames.includes(nameOf)) smallNames.push(nameOf);
+    }
+  });
+  let minFont: number | null = null;
+  const walker = doc.createTreeWalker(doc.getElementById("storybook-root") ?? doc.body, NodeFilter.SHOW_TEXT);
+  let n = 0;
+  for (let node = walker.nextNode(); node && n < 4000; node = walker.nextNode(), n += 1) {
+    if (!node.textContent?.trim()) continue;
+    const el = node.parentElement;
+    if (!el || !visible(el) || el.closest("[aria-hidden='true'], .sr-only")) continue;
+    const size = parseFloat(doc.defaultView!.getComputedStyle(el).fontSize);
+    if (minFont === null || size < minFont) minFont = Math.round(size * 10) / 10;
+  }
+  return { overflow, minTarget, smallTargets, smallNames, minFont };
+}
+
 /** Tek örnek, telefon gövdesinde. Bileşen örneği içeriğine göre uzar (aynı kökenli iframe ölçülür),
- *  ekran örneği tam telefon boyunda ve içinde kayar. */
-function Phone({ id, name, screen, look }: { id: string; name: string; screen: boolean; look: string }) {
+ *  ekran örneği tam telefon boyunda ve içinde kayar. Yüklenene dek telefon biçimli iskelet görünür
+ *  (Storybook'un kendi yükleyicisi masaüstü oranlı; telefonda o görünmesin). */
+function Phone({
+  id,
+  name,
+  screen,
+  look,
+  onAudit,
+}: {
+  id: string;
+  name: string;
+  screen: boolean;
+  look: string;
+  onAudit: (a: Audit) => void;
+}) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [h, setH] = useState(screen ? SCREEN_H : MIN_H);
+  const [ready, setReady] = useState(false);
   const [theme, palette] = look.split("|");
+  const report = useRef(onAudit);
+  report.current = onAudit;
   useEffect(() => {
     const frame = ref.current;
-    if (!frame || screen) return;
+    if (!frame) return;
     let ro: ResizeObserver | undefined;
+    let timer: number | undefined;
+    let settle: number | undefined;
+    const measure = () => {
+      const doc = frame.contentDocument;
+      if (doc) report.current(audit(doc));
+    };
     const hook = () => {
-      const el = frame.contentDocument?.getElementById("storybook-root");
-      if (!el) return;
-      ro?.disconnect();
-      ro = new ResizeObserver(() => setH(Math.min(SCREEN_H, Math.max(MIN_H, Math.ceil(el.getBoundingClientRect().height) + 96))));
-      ro.observe(el);
+      const doc = frame.contentDocument;
+      const el = doc?.getElementById("storybook-root");
+      if (!doc || !el) return;
+      // Hikaye çizilene dek (Storybook gövdeye sb-show-main koyar) bekle; en çok 8 sn.
+      const started = Date.now();
+      const wait = () => {
+        const shown = doc.body.classList.contains("sb-show-main") && el.childElementCount > 0;
+        if (!shown && Date.now() - started < 8000) {
+          timer = window.setTimeout(wait, 120);
+          return;
+        }
+        setReady(true);
+        if (!screen) {
+          ro?.disconnect();
+          ro = new ResizeObserver(() => {
+            setH(Math.min(SCREEN_H, Math.max(MIN_H, Math.ceil(el.getBoundingClientRect().height) + 96)));
+            window.clearTimeout(settle);
+            settle = window.setTimeout(measure, 400);
+          });
+          ro.observe(el);
+        }
+        // Yazı tipleri ve giriş hareketleri otursun, sonra ölç.
+        settle = window.setTimeout(measure, 700);
+      };
+      wait();
     };
     frame.addEventListener("load", hook);
     return () => {
       frame.removeEventListener("load", hook);
       ro?.disconnect();
+      window.clearTimeout(timer);
+      window.clearTimeout(settle);
     };
   }, [screen]);
   return (
-    <figure className="ds-phone-item">
-      <div className="ds-phone">
-        <div className="ds-phone-screen">
-          <StatusBar />
-          <iframe
-            ref={ref}
-            id={`iframe--${id}--phone`}
-            title={`${name}, telefonda`}
-            src={`iframe.html?id=${id}&viewMode=story&globals=theme:${theme};palette:${palette}`}
-            loading="lazy"
-            style={{ height: h }}
-          />
-          <span aria-hidden className="ds-phone-home" />
+    <div className="ds-phone" data-ready={ready || undefined}>
+      <div className="ds-phone-screen">
+        <StatusBar />
+        <iframe
+          ref={ref}
+          id={`iframe--${id}--phone`}
+          title={`${name}, telefonda`}
+          src={`iframe.html?id=${id}&viewMode=story&globals=theme:${theme};palette:${palette}`}
+          loading="lazy"
+          style={{ height: h }}
+        />
+        <div aria-hidden className="ds-phone-skel">
+          <span className="ds-skel-bar" />
+          <span className="ds-skel-title" />
+          <span className="ds-skel-line" />
+          <span className="ds-skel-line ds-skel-short" />
+          <span className="ds-skel-card" />
+          <span className="ds-skel-card ds-skel-low" />
         </div>
+        <span aria-hidden className="ds-phone-home" />
       </div>
-      <figcaption>
-        <span>{name}</span>
-        <a href={pageHref(id, "globals=viewport:mobile2")} target="_top">
-          Tam Ekran Aç
-          <ArrowUpRight />
-        </a>
-      </figcaption>
-    </figure>
+    </div>
   );
 }
 
-function MobileExamples() {
+/** Hikaye açıklamasındaki `kod` parçalarını <code> yapar; başka markdown yok. */
+function InlineCode({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}
+    </>
+  );
+}
+
+type Check = { ok: boolean | null; label: string; detail: string };
+function checksOf(a: Audit | undefined): Check[] {
+  if (!a) {
+    return [
+      { ok: null, label: "Yatay Taşma", detail: "Ölçülüyor" },
+      { ok: null, label: "Dokunma Alanı", detail: "Ölçülüyor" },
+      { ok: null, label: "En Küçük Yazı", detail: "Ölçülüyor" },
+    ];
+  }
+  return [
+    {
+      ok: a.overflow <= 1,
+      label: "Yatay Taşma",
+      detail: a.overflow <= 1 ? "Yok, sayfa 390 px'e sığıyor" : `${a.overflow} px taşıyor`,
+    },
+    a.minTarget === null
+      ? { ok: true, label: "Dokunma Alanı", detail: "Etkileşimli öğe yok" }
+      : {
+          ok: a.smallTargets === 0,
+          label: "Dokunma Alanı",
+          detail:
+            a.smallTargets === 0
+              ? `En küçüğü ${a.minTarget} px (sınır 24 px)`
+              : `${a.smallTargets} öğe 24 px altında, en küçüğü ${a.minTarget} px: ${a.smallNames.join(" · ")}`,
+        },
+    a.minFont === null
+      ? { ok: true, label: "En Küçük Yazı", detail: "Metin yok" }
+      : { ok: a.minFont >= 11, label: "En Küçük Yazı", detail: `${String(a.minFont).replace(".", ",")} px` },
+  ];
+}
+
+/** Telefonun yanındaki sütun: bu örnek ne, telefonda ölçülen üç şey, eylemler. */
+function PhoneNotes({
+  story,
+  index,
+  total,
+  screen,
+  result,
+  onWeb,
+}: {
+  story: { id: string; name: string; parameters?: Record<string, unknown> };
+  index: number;
+  total: number;
+  screen: boolean;
+  result: Audit | undefined;
+  onWeb: () => void;
+}) {
+  const docs = story.parameters?.docs as { description?: { story?: string } } | undefined;
+  const desc = docs?.description?.story;
+  const checks = checksOf(result);
+  return (
+    <aside className="ds-phone-notes" aria-label={`${story.name}, telefon ölçümü`}>
+      <div className="ds-phone-notes-inner">
+        <div className="ds-phone-notes-head">
+          <span className="ds-phone-kind">
+            {screen ? <Smartphone /> : <Layers />}
+            {screen ? "Tam Ekran" : "Bileşen Örneği"}
+          </span>
+          {total > 1 ? (
+            <span className="ds-phone-count">
+              {index + 1} / {total}
+            </span>
+          ) : null}
+        </div>
+        <h3>{story.name}</h3>
+        {desc ? (
+          <p>
+            <InlineCode text={desc} />
+          </p>
+        ) : null}
+        <div className="ds-phone-check" aria-live="polite">
+          <h4>Telefonda Ölçülen</h4>
+          <ul>
+            {checks.map((c) => (
+              <li key={c.label} data-state={c.ok === null ? "wait" : c.ok ? "ok" : "warn"}>
+                <span className="ds-check-dot" aria-hidden>
+                  {c.ok === null ? null : c.ok ? <Check /> : "!"}
+                </span>
+                <span>
+                  <strong>{c.label}</strong>
+                  {c.detail}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="ds-phone-actions">
+          <a href={pageHref(story.id, "globals=viewport:mobile2")} target="_top">
+            Tam Ekran Aç
+            <ArrowUpRight />
+          </a>
+          <button type="button" onClick={onWeb}>
+            <Monitor />
+            Web'de Gör
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+/** Mobil listenin başı: sayfanın künyesi bir kez (her satırda tekrarlanmaz). */
+function MobileHeader({ look }: { look: string }) {
+  const item = useItem();
+  const resolved = useOf("meta", ["meta"]);
+  const [theme, palette] = look.split("|");
+  const paletteTitle = PALETTES.find((p) => p.value === palette)?.title ?? palette;
+  const title = String(resolved.preparedMeta.title ?? "").split("/").slice(-1)[0];
+  const rows: [string, ReactNode][] = [
+    [item ? "Bileşen" : "Sayfa", item?.title ?? title],
+    ...(item
+      ? ([
+          ["Kategori", item.category],
+          ["Dosya", <code key="f">{item.file}</code>],
+        ] as [string, ReactNode][])
+      : []),
+    ["Cihaz", "390 × 844 · iPhone 14"],
+    ["Görünüm", `${theme === "dark" ? "Koyu" : "Açık"} Tema · ${paletteTitle}`],
+  ];
+  return (
+    <dl className="ds-mobile-head">
+      {rows.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/* Mobil görünüm (2026-12-17, sahibinin geri bildirimi: "telefon modunda yan yana iki ekran
+   açmayalım, deneyimi kötü etkiliyor; oraya ekranın ne olduğu, neye bakılacağı, hangi
+   bileşen olduğu gelsin"). Sayfa künyesi başta bir kez; her örnek kendi satırında: solda
+   telefon, sağda o örneğin adı, açıklaması ve telefonda ÖLÇÜLEN üç şey (taşma, dokunma alanı,
+   en küçük yazı). Ölçüm örneğin kendi iframe'inden okunur; tahmin değil. */
+function MobileExamples({ onWeb }: { onWeb: () => void }) {
   const ctx = useContext(DocsContext);
   // Tema ya da palet değişince telefonlar yeni değerle yeniden açılsın.
   const [look, setLook] = useState("light|signature");
+  const [results, setResults] = useState<Record<string, Audit>>({});
   useEffect(() => {
     const root = document.documentElement;
     const read = () => setLook(`${root.dataset.theme ?? "light"}|${root.dataset.palette ?? "signature"}`);
@@ -780,15 +1041,33 @@ function MobileExamples() {
   // Telefonda "--mobile" kopyası ana örnekle aynı şeyi çizer: başka örnek varsa ayıkla.
   const stories = all.length > 1 ? all.filter((s) => !s.id.endsWith("--mobile")) : all;
   return (
-    <div className="sb-unstyled ds-mobile ds-phone-stage">
-      {stories.map((s) => (
-        <Phone key={`${s.id}-${look}`} id={s.id} name={s.name} screen={s.parameters?.layout === "fullscreen"} look={look} />
-      ))}
+    <div className="sb-unstyled ds-mobile ds-phone-list">
+      <MobileHeader look={look} />
+      {stories.map((s, i) => {
+        const screen = s.parameters?.layout === "fullscreen";
+        const web = () => {
+          onWeb();
+          requestAnimationFrame(() => document.getElementById(`anchor--${s.id}`)?.scrollIntoView({ block: "start" }));
+        };
+        const key = `${s.id}-${look}`;
+        return (
+          <section key={key} className="ds-phone-row">
+            <Phone
+              id={s.id}
+              name={s.name}
+              screen={screen}
+              look={look}
+              onAudit={(a) => setResults((r) => ({ ...r, [key]: a }))}
+            />
+            <PhoneNotes story={s} index={i} total={stories.length} screen={screen} result={results[key]} onWeb={web} />
+          </section>
+        );
+      })}
     </div>
   );
 }
 
-function Examples({ device }: { device: Device }) {
+function Examples({ device, onWeb }: { device: Device; onWeb: () => void }) {
   return (
     <>
       {/* Web görünümü hep çizili kalır (play testleri ve "Kodu Göster" ona bağlı); mobilde saklanır. */}
@@ -798,7 +1077,7 @@ function Examples({ device }: { device: Device }) {
             Tek hikayeli sayfada liste hiç çıkmaz (26 Kasım 2026: Vitrin'de "Genel Bakış" iki kez). */}
         <Stories title="Diğer Örnekler" includePrimary={false} />
       </div>
-      {device === "mobile" ? <MobileExamples /> : null}
+      {device === "mobile" ? <MobileExamples onWeb={onWeb} /> : null}
     </>
   );
 }
@@ -888,7 +1167,7 @@ function DocsTabs() {
       {item ? (
         <>
           <div id="panel-ornekler" role="tabpanel" aria-labelledby="sekme-ornekler" hidden={tab !== "ornekler"}>
-            <Examples device={device} />
+            <Examples device={device} onWeb={() => setDevice("web")} />
           </div>
           <div id="panel-ozellikler" role="tabpanel" aria-labelledby="sekme-ozellikler" hidden={tab !== "ozellikler"} className="ds-tab-panel">
             <PropsTable empty={<p className="sb-unstyled text-base text-muted">Bu bileşen dışarıdan prop almıyor; örneklerdeki kodu kullan.</p>} />
@@ -901,7 +1180,7 @@ function DocsTabs() {
           </div>
         </>
       ) : (
-        <Examples device={device} />
+        <Examples device={device} onWeb={() => setDevice("web")} />
       )}
     </>
   );

@@ -2446,3 +2446,17 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   Zümrüt → Çam Yeşili, Kehribar → Bakır, İris → İndigo. Kod adı (`signature`…)
   değişmez; adres, çerez ve `data-palette` aynı. Liste `guides/00` § 2'de tek tablo.
 
+### Değişti (2026-12-18) — Telefon Görünümü Tek Sütun, Ölçen Künye, Yükleyiciler
+
+- **Mobil görünümde yan yana telefon yok.** Ahmet: "telefon modunda yan yana iki ekran
+  açmayalım, deneyimi kötü etkiliyor; oraya ekranın ne olduğu, neye bakılacağı, hangi
+  bileşen olduğu gelsin". Sayfa künyesi (bileşen, kategori, dosya, cihaz, görünüm) başta
+  bir kez; her örnek bir satır: solda telefon, sağda adı, açıklaması ve **telefonda ölçülen**
+  üç şey (yatay taşma, en küçük dokunma alanı, en küçük yazı). Sabit "şunlara bak" listesi
+  seçilmedi: her satırda aynı metni tekrarlar, hiçbir şey söylemez; ölçüm örneğin kendi
+  iframe'inden okunur. Dokunma sınırı WCAG 2.5.8 (24 px); cümle içi bağlantı muaf,
+  görünmez `::before/::after` büyütmesi sayılır.
+- **Yükleme:** belge sayfalarına belgenin şeklinde iskelet ("Sayfa Hazırlanıyor"), telefon
+  ekranına telefon oranında iskelet (Storybook'un masaüstü oranlı yükleyicisi telefonda
+  görünmez), belge içeriği kısa yükselişle girer. Hareket azaltılmışsa hepsi durur.
+

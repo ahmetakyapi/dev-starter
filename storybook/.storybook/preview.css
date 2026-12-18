@@ -142,23 +142,29 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
   .ds-device-switch button { padding: 0 10px; }
 }
 
-/* Sahne: telefonlar yan yana, hafif palet ışığı ve noktalı zemin üstünde. */
-.ds-phone-stage {
+/* Mobil liste (2026-12-17): yan yana telefon yok. Her örnek bir satır: solda telefon (noktalı
+   sahne), sağda künye. İki hücre aynı çizgide biter; künyenin içi yapışık, uzun ekranda göz önünde. */
+.ds-phone-list { display: grid; gap: 28px; container-type: inline-size; }
+.ds-phone-row {
   --ds-bezel: color-mix(in oklab, var(--color-strong) 94%, var(--color-page));
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 56px 48px;
-  padding: 56px 24px 48px; border-radius: 28px;
+  display: grid; grid-template-columns: minmax(0, 414px) minmax(0, 1fr); gap: 0;
+  border-radius: 28px; overflow: clip; box-shadow: inset 0 0 0 1px var(--color-line);
+  background: var(--color-surface);
+}
+:root[data-theme="dark"] .ds-phone-row { --ds-bezel: color-mix(in oklab, var(--color-strong) 16%, var(--color-page)); }
+.ds-phone-row > .ds-phone {
+  margin: 36px 32px; align-self: start;
+}
+.ds-phone-row {
   background:
-    radial-gradient(70% 55% at 50% 0%, var(--color-primary-wash), transparent 70%),
+    radial-gradient(60% 40% at 25% 0%, var(--color-primary-wash), transparent 70%),
     radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-strong) 9%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
     var(--color-surface-sunken);
-  box-shadow: inset 0 0 0 1px var(--color-line);
 }
-:root[data-theme="dark"] .ds-phone-stage { --ds-bezel: color-mix(in oklab, var(--color-strong) 16%, var(--color-page)); }
 /* Mobilde sayfa içi liste saklı web başlıklarını gösterirdi; telefonlar zaten bir bakışta görünür. */
 html[data-ds-device="mobile"] .sbdocs-toc--custom { display: none; }
-.ds-phone-item { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: min(100%, 414px); }
 .ds-phone {
-  width: 100%; padding: 12px; border-radius: 56px; background: var(--ds-bezel);
+  box-sizing: border-box; width: auto; max-width: 414px; padding: 12px; border-radius: 56px; background: var(--ds-bezel);
   box-shadow:
     inset 0 0 0 1.5px color-mix(in oklab, white 14%, transparent),
     0 0 0 1px color-mix(in oklab, var(--color-strong) 12%, transparent),
@@ -177,19 +183,106 @@ html[data-ds-device="mobile"] .sbdocs-toc--custom { display: none; }
   position: absolute; left: 50%; bottom: 8px; width: 128px; height: 5px; margin-left: -64px; border-radius: 999px;
   background: color-mix(in oklab, var(--color-strong) 80%, transparent); pointer-events: none;
 }
-.ds-phone-item figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding-inline: 8px; }
-.ds-phone-item figcaption > span { font-size: 15px; font-weight: 600; color: var(--color-strong); }
-.ds-phone-item figcaption a {
-  display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 13px; font-weight: 500;
-  color: var(--color-muted); text-decoration: none; border-radius: 6px;
+
+/* Künye: telefonun yanındaki açıklama sütunu. */
+.ds-phone-notes { background: var(--color-page); box-shadow: inset 1px 0 0 var(--color-line); min-width: 0; }
+.ds-phone-notes-inner {
+  position: sticky; top: 72px; display: flex; flex-direction: column; gap: 20px; padding: 36px 32px;
 }
-.ds-phone-item figcaption a:hover { color: var(--color-strong); }
-.ds-phone-item figcaption a svg { width: 14px; height: 14px; }
-@media (max-width: 600px) {
-  .ds-phone-stage { padding: 28px 10px; gap: 40px; border-radius: 20px; }
-  .ds-phone { padding: 8px; border-radius: 46px; }
-  .ds-phone-screen { border-radius: 38px; }
+.ds-phone-notes-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ds-phone-kind {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: var(--color-primary-ink, var(--color-strong));
+  background: var(--color-primary-wash);
 }
+.ds-phone-kind svg { width: 14px; height: 14px; }
+.ds-phone-count { font-size: 13px; font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.ds-phone-notes h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; color: var(--color-strong); }
+.ds-phone-notes p { margin: -8px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-muted); text-wrap: pretty; }
+.ds-phone-notes code {
+  font: 500 13px/1.4 var(--font-mono, ui-monospace, monospace); padding: 1px 6px; border-radius: 6px;
+  color: var(--color-strong); background: var(--color-surface-sunken); overflow-wrap: anywhere;
+}
+.ds-phone-check { display: grid; gap: 12px; }
+.ds-phone-check h4 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--color-muted); }
+.ds-phone-check ul { display: grid; margin: 0; padding: 0; list-style: none; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--color-line); }
+.ds-phone-check li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.45; color: var(--color-muted); }
+.ds-phone-check li + li { box-shadow: inset 0 1px 0 var(--color-line-soft, var(--color-line)); }
+.ds-phone-check li strong { display: block; font-weight: 600; color: var(--color-strong); }
+.ds-check-dot {
+  flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 999px;
+  font: 700 13px/1 var(--font-sans, system-ui);
+}
+.ds-check-dot svg { width: 14px; height: 14px; stroke-width: 2.75; }
+li[data-state="ok"] .ds-check-dot { color: var(--color-success); background: var(--color-success-wash); }
+li[data-state="warn"] .ds-check-dot { color: var(--color-warning, var(--color-danger)); background: var(--color-warning-wash, var(--color-surface-sunken)); }
+li[data-state="wait"] .ds-check-dot {
+  background: conic-gradient(var(--color-primary) 0 25%, var(--color-line) 0) border-box;
+  -webkit-mask: radial-gradient(circle, transparent 7px, #000 7.5px); mask: radial-gradient(circle, transparent 7px, #000 7.5px);
+  animation: ds-spin 0.9s linear infinite;
+}
+@keyframes ds-spin { to { transform: rotate(1turn); } }
+
+/* Sayfa künyesi: mobil listenin başında bir kez. */
+.ds-mobile-head {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0; overflow: clip;
+  border-radius: 20px; background: var(--color-page); box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.ds-mobile-head > div { display: grid; gap: 4px; padding: 14px 18px; box-shadow: -1px 0 0 var(--color-line-soft, var(--color-line)), 0 -1px 0 var(--color-line-soft, var(--color-line)); min-width: 0; }
+.ds-mobile-head dt { font-size: 12px; font-weight: 500; color: var(--color-muted); }
+.ds-mobile-head dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--color-strong); overflow-wrap: anywhere; }
+.ds-mobile-head code { font: 500 12.5px/1.4 var(--font-mono, ui-monospace, monospace); color: var(--color-strong); }
+
+/* Telefon yükleme iskeleti: telefon oranında, gövdenin rengiyle; hikaye çizilince yumuşakça çekilir. */
+.ds-phone-screen iframe { opacity: 0; transition: opacity .35s ease, height .25s cubic-bezier(.2,.7,.2,1); }
+.ds-phone[data-ready] .ds-phone-screen iframe { opacity: 1; }
+.ds-phone-skel {
+  position: absolute; inset: 50px 0 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px;
+  background: var(--color-page); transition: opacity .35s ease, visibility 0s .35s; pointer-events: none;
+}
+.ds-phone[data-ready] .ds-phone-skel { opacity: 0; visibility: hidden; }
+.ds-phone-skel > span {
+  display: block; border-radius: 10px;
+  background:
+    linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--color-page) 75%, transparent) 50%, transparent 70%) -150% 0 / 60% 100% no-repeat,
+    color-mix(in oklab, var(--color-strong) 7%, var(--color-page));
+  animation: ds-skel 1.5s cubic-bezier(.4,0,.2,1) infinite;
+}
+.ds-skel-bar { height: 36px; margin-bottom: 8px; }
+.ds-skel-title { height: 26px; width: 62%; }
+.ds-skel-line { height: 12px; width: 88%; }
+.ds-skel-short { width: 54%; }
+.ds-skel-card { height: 132px; margin-top: 6px; border-radius: 18px !important; }
+.ds-skel-low { height: 92px; }
+@keyframes ds-skel { to { background-position: 250% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-phone-skel > span, li[data-state="wait"] .ds-check-dot { animation: none; }
+}
+.ds-phone-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ds-phone-actions a, .ds-phone-actions button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  font: 500 14px/1 inherit; text-decoration: none; cursor: pointer; border: 0;
+  color: var(--color-strong); background: var(--color-surface-sunken); box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.ds-phone-actions a { color: var(--color-on-brand); background: var(--cta-gradient, var(--color-primary)); box-shadow: none; }
+.ds-phone-actions a:hover { filter: brightness(1.06); }
+.ds-phone-actions button:hover { background: var(--color-surface-raised, var(--color-surface)); }
+.ds-phone-actions svg { width: 16px; height: 16px; }
+/* Dar belgede (künye sığmazsa) telefon üstte, künye altta. */
+@container (max-width: 760px) {
+  .ds-phone-row { grid-template-columns: minmax(0, 1fr); }
+  .ds-phone-row > .ds-phone { justify-self: center; width: min(100% - 32px, 414px); margin: 28px 16px; }
+  .ds-phone-notes { box-shadow: inset 0 1px 0 var(--color-line); }
+  .ds-phone-notes-inner { position: static; padding: 24px; }
+  /* Beş künye hücresi dar belgede 2 + 2 + 1 kalmasın: ilk hücre tam satır. */
+  .ds-mobile-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-mobile-head > div:first-child { grid-column: 1 / -1; }
+}
+
+/* Belge sayfası girişi: içerik bir anda "patlamasın", kısa bir yükselişle gelsin. */
+.sbdocs-wrapper > * { animation: ds-docs-in .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes ds-docs-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .sbdocs-wrapper > * { animation: none; } }
 .ds-docs-bar[hidden] { display: none; }
 
 /* Ortalanmış hikayede kök içerik kadar genişler, dar ekranda daralmazdı: `max-w-lg` kart 469 px'e,

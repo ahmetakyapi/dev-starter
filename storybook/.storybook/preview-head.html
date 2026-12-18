@@ -56,3 +56,49 @@
     .sb-preparing-story::after { animation: none; background-size: 60% 2px, 100% 2px; }
   }
 </style>
+
+<!--
+  Belge sayfası yükleyicisi (17 Aralık 2026, sahibinin isteği: "yükleme animasyonlarını da
+  iyileştirelim, kusursuz bir deneyim"). Sayfaların çoğu belge; Storybook'un gri tablo
+  iskeleti yerine açılacak belgenin şekli: başlık, iki satır açıklama, sekme şeridi, büyük
+  örnek kartı. Aynı ışık süpürmesi ve dolan çizgi; saf CSS, sistem renkleri.
+-->
+<style>
+  .sb-preparing-docs { --ld-ink: color-mix(in oklab, CanvasText 7%, Canvas); --ld-ink-2: color-mix(in oklab, CanvasText 11%, Canvas); --ld-line: color-mix(in oklab, CanvasText 10%, transparent); --ld-accent: color-mix(in oklab, LinkText 70%, Canvas); color-scheme: light dark; }
+  [data-theme="dark"] .sb-preparing-docs { color-scheme: dark; }
+  .sb-preparing-docs > * { display: none !important; }
+  .sb-show-preparing-docs .sb-preparing-docs { display: block !important; position: fixed; inset: 0; background: Canvas; }
+  .sb-preparing-docs::before {
+    content: ""; position: absolute; left: 50%; top: 4rem; transform: translateX(-50%);
+    width: min(1000px, calc(100vw - 32px)); height: min(640px, calc(100vh - 8rem));
+    background:
+      linear-gradient(100deg, transparent 30%, color-mix(in oklab, Canvas 70%, transparent) 50%, transparent 70%) -150% 0 / 60% 100% no-repeat,
+      /* başlık, açıklama */
+      linear-gradient(var(--ld-ink-2) 0 0) 0 0 / 44% 40px no-repeat,
+      linear-gradient(var(--ld-ink) 0 0) 0 64px / 92% 14px no-repeat,
+      linear-gradient(var(--ld-ink) 0 0) 0 88px / 64% 14px no-repeat,
+      /* sekmeler + Web | Mobil */
+      linear-gradient(var(--ld-ink) 0 0) 0 140px / 96px 18px no-repeat,
+      linear-gradient(var(--ld-ink) 0 0) 120px 140px / 96px 18px no-repeat,
+      linear-gradient(var(--ld-ink) 0 0) 240px 140px / 112px 18px no-repeat,
+      linear-gradient(var(--ld-ink-2) 0 0) 100% 132px / 150px 34px no-repeat,
+      linear-gradient(var(--ld-line) 0 0) 0 180px / 100% 1px no-repeat,
+      /* örnek kartı */
+      linear-gradient(var(--ld-ink) 0 0) 0 212px / 100% calc(100% - 212px) no-repeat;
+    border-radius: 0 0 24px 24px;
+    animation: ld-docs 1.6s cubic-bezier(.4, 0, .2, 1) infinite;
+  }
+  .sb-preparing-docs::after {
+    content: "Sayfa Hazırlanıyor"; position: absolute; left: 50%; bottom: max(4vh, 1.25rem); transform: translateX(-50%);
+    font: 500 0.8125rem/1 Inter, system-ui, sans-serif; letter-spacing: 0.01em; color: color-mix(in oklab, CanvasText 55%, Canvas);
+    padding-top: 0.875rem; min-width: 9rem; text-align: center;
+    background: linear-gradient(var(--ld-accent) 0 0) 0 0 / 0% 2px no-repeat, linear-gradient(var(--ld-line) 0 0) 0 0 / 100% 2px no-repeat;
+    animation: ld-bar 2.4s cubic-bezier(.2, .7, .2, 1) infinite;
+  }
+  @keyframes ld-docs { to { background-position: 250% 0, 0 0, 0 64px, 0 88px, 0 140px, 120px 140px, 240px 140px, 100% 132px, 0 180px, 0 212px; } }
+  @media (max-width: 600px) { .sb-preparing-docs::before { top: 2.25rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sb-preparing-docs::before { animation: none; }
+    .sb-preparing-docs::after { animation: none; background-size: 60% 2px, 100% 2px; }
+  }
+</style>
