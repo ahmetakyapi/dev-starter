@@ -2465,7 +2465,10 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   boyutu sabittir, bir iPhone aracı gibi olsun; scroll olacaksa sayfa orada kaysın".
   Sonuç: her örnekte 390 × 844, içerik telefonun içinde kayar (çubuk gizli, sona gelince
   sayfa devam eder), altta "Kaydır" ipucu. Asıl neden uzunluk değil, telefonun pencereden
-  uzun olup altının görünmemesiydi: telefon görünen alana sığacak oranda küçülür (`zoom`).
+  uzun olup altının görünmemesiydi. Önce pencereye sığdırma (`zoom` = görünen yükseklik
+  oranı) denendi; o da reddedildi ("ekrana tam sığması önemli değil, gerçek bir telefon
+  boyutunda olsun, çok büyük telefon gibi hissettiriyor, standart olsun"). Son hali: sabit
+  `zoom: 0.66` (~7 × 14,7 cm), sol hücrede dikey ortalı, sütun 360 px.
   `DeviceFrame` de uzamaz, yuvası içinde kayar. **Kural: cihaz maketi içerikle boy
   değiştirmez.** Ölçüm kalıcı komut: `cd storybook && npm run scan:touch` (0 bulgu).
 

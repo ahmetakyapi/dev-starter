@@ -147,15 +147,15 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
 .ds-phone-list { display: grid; gap: 28px; container-type: inline-size; }
 .ds-phone-row {
   --ds-bezel: color-mix(in oklab, var(--color-strong) 94%, var(--color-page));
-  display: grid; grid-template-columns: minmax(0, 414px) minmax(0, 1fr); gap: 0;
+  display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 0;
   border-radius: 28px; overflow: clip; box-shadow: inset 0 0 0 1px var(--color-line);
   background: var(--color-surface);
 }
 :root[data-theme="dark"] .ds-phone-row { --ds-bezel: color-mix(in oklab, var(--color-strong) 16%, var(--color-page)); }
 .ds-phone-row > .ds-phone {
-  margin: 36px 32px; align-self: start; justify-self: center;
-  /* Alçak pencerede bütün telefon görünsün: orantılı küçülür (oran JS'ten, en çok 1). */
-  zoom: var(--ds-phone-zoom, 1);
+  /* Gerçek cihaz ölçüsü: 390 × 844 tuval ~0,66 oranında (~7 × 14,7 cm). Sabit; pencereye göre
+     değişmez. Hücrede üstten ve alttan eşit payla dikey ortalı. */
+  width: 414px; zoom: 0.66; margin: 56px auto; align-self: center; justify-self: center;
 }
 .ds-phone-row {
   background:
@@ -288,7 +288,7 @@ li[data-state="wait"] .ds-check-dot {
 /* Dar belgede (künye sığmazsa) telefon üstte, künye altta. */
 @container (max-width: 760px) {
   .ds-phone-row { grid-template-columns: minmax(0, 1fr); }
-  .ds-phone-row > .ds-phone { justify-self: center; width: min(100% - 32px, 414px); margin: 28px 16px; }
+  .ds-phone-row > .ds-phone { margin: 40px auto; }
   .ds-phone-notes { box-shadow: inset 0 1px 0 var(--color-line); }
   .ds-phone-notes-inner { position: static; padding: 24px; }
   /* Beş künye hücresi dar belgede 2 + 2 + 1 kalmasın: ilk hücre tam satır. */

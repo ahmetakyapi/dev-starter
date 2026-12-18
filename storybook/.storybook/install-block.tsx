@@ -714,21 +714,10 @@ function StatusBar() {
 
 /* Telefon gerçek cihaz gibi SABİT boyda: 390 × 844 (2026-12-18, sahibinin geri bildirimi:
    "telefon ekranlarının boyutu sabittir, bir iPhone aracı gibi olsun; scroll olacaksa sayfa
-   orada kaysın, böyle uzamasın"). Uzun içerik telefonun İÇİNDE kayar. Telefon görünen alana
-   sığmazsa (alçak pencere) bütünüyle orantılı küçülür: altı hiç ekran dışında kalmaz. */
+   orada kaysın, böyle uzamasın"). Uzun içerik telefonun İÇİNDE kayar. Ekranda gerçek cihaz
+   ölçüsünde çizilir (CSS'te sabit oran, ~7 × 14,7 cm); pencereye göre büyüyüp küçülmez
+   (sahibi: "çok büyük telefon gibi hissettirmiyor, standart olsun"). */
 const SCREEN_H = 844 - 50; // durum çubuğunun altı
-const PHONE_OUTER_H = 844 + 24; // gövde payı dahil
-/** Görünen alana sığdırma oranı (en çok 1). Üstteki yapışık şerit ve satır boşluğu düşülür. */
-function usePhoneZoom() {
-  const read = () => (typeof innerHeight === "number" ? Math.min(1, Math.max(0.55, (innerHeight - 120) / PHONE_OUTER_H)) : 1);
-  const [zoom, setZoom] = useState(read);
-  useEffect(() => {
-    const on = () => setZoom(read());
-    addEventListener("resize", on);
-    return () => removeEventListener("resize", on);
-  }, []);
-  return Math.round(zoom * 1000) / 1000;
-}
 
 /** Telefondaki örneğin ölçümü: yatay taşma, en küçük dokunma alanı, en küçük yazı. */
 type Audit = { overflow: number; minTarget: number | null; smallTargets: number; spaced: number; smallNames: string[]; minFont: number | null };
@@ -1080,7 +1069,6 @@ function MobileExamples({ onWeb }: { onWeb: () => void }) {
   // Tema ya da palet değişince telefonlar yeni değerle yeniden açılsın.
   const [look, setLook] = useState("light|signature");
   const [results, setResults] = useState<Record<string, Audit>>({});
-  const zoom = usePhoneZoom();
   useEffect(() => {
     const root = document.documentElement;
     const read = () => setLook(`${root.dataset.theme ?? "light"}|${root.dataset.palette ?? "signature"}`);
@@ -1093,7 +1081,7 @@ function MobileExamples({ onWeb }: { onWeb: () => void }) {
   // Telefonda "--mobile" kopyası ana örnekle aynı şeyi çizer: başka örnek varsa ayıkla.
   const stories = all.length > 1 ? all.filter((s) => !s.id.endsWith("--mobile")) : all;
   return (
-    <div className="sb-unstyled ds-mobile ds-phone-list" style={{ "--ds-phone-zoom": zoom } as React.CSSProperties}>
+    <div className="sb-unstyled ds-mobile ds-phone-list">
       <MobileHeader look={look} />
       {stories.map((s, i) => {
         const screen = s.parameters?.layout === "fullscreen";
