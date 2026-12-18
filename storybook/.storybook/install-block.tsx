@@ -1,5 +1,6 @@
 import { Description, DocsContext, Primary, Stories, Subtitle, Title, Unstyled, useOf } from "@storybook/addon-docs/blocks";
 import {
+  ArrowDown,
   ArrowUpRight,
   BatteryFull,
   Braces,
@@ -714,9 +715,11 @@ function StatusBar() {
 const SCREEN_H = 844 - 50; // 390 × 844 ekranın durum çubuğu altı
 // Bileşen telefonunun en kısa boyu: yan yana telefonlar çoğunlukla aynı boyda dursun.
 const MIN_H = 520;
+// Kontrol dışı büyümeye karşı tavan; katalogdaki en uzun bileşen örneği bunun çok altında.
+const MAX_H = 3200;
 
 /** Telefondaki örneğin ölçümü: yatay taşma, en küçük dokunma alanı, en küçük yazı. */
-type Audit = { overflow: number; minTarget: number | null; smallTargets: number; smallNames: string[]; minFont: number | null };
+type Audit = { overflow: number; minTarget: number | null; smallTargets: number; spaced: number; smallNames: string[]; minFont: number | null };
 
 const TARGETS =
   'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="option"], [role="menuitem"]';
@@ -755,8 +758,13 @@ function audit(doc: Document): Audit {
   };
   let minTarget: number | null = null;
   let smallTargets = 0;
+  let spaced = 0;
   const smallNames: string[] = [];
+  const all: { r: DOMRect; size: number; name: string }[] = [];
+  // Modal açıksa arkası etkileşimsiz: yalnız modalın içi sayılır; inert ve aria-hidden kapsamı da dışarıda.
+  const modal = doc.querySelector('[aria-modal="true"], dialog[open]:modal');
   doc.querySelectorAll(TARGETS).forEach((el) => {
+    if (el.closest("[inert], [aria-hidden='true']") || (modal && !modal.contains(el))) return;
     // Etiketin içindeki gizli girdi (ör. özel onay kutusu) etiket ölçüsüyle sayılır.
     const target = el.matches("input") && el.closest("label") ? el.closest("label")! : el;
     // Cümle içindeki bağlantı WCAG 2.5.8'de muaf: satır içi (inline) a sayılmaz.
@@ -766,13 +774,30 @@ function audit(doc: Document): Audit {
     const hit = hitBox(target, r);
     const size = Math.round(Math.min(hit.width, hit.height));
     if (minTarget === null || size < minTarget) minTarget = size;
-    if (size < 24) {
-      smallTargets += 1;
-      const label = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim();
-      const nameOf = label ? (label.length > 22 ? `${label.slice(0, 21)}…` : label) : el.tagName.toLowerCase();
-      if (smallNames.length < 3 && !smallNames.includes(nameOf)) smallNames.push(nameOf);
-    }
+    const label = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim();
+    all.push({ r, size, name: label ? (label.length > 22 ? `${label.slice(0, 21)}…` : label) : el.tagName.toLowerCase() });
   });
+  // WCAG 2.5.8 aralık istisnası: 24 px altı hedefin merkezine çizilen 24 px çaplı daire başka
+  // hedefe değmiyorsa geçer (ör. tablo satırında tek başına duran onay kutusu).
+  const crowded = (a: (typeof all)[number]) => {
+    const cx = a.r.left + a.r.width / 2;
+    const cy = a.r.top + a.r.height / 2;
+    return all.some((b) => {
+      if (b === a || (b.r.left === a.r.left && b.r.top === a.r.top)) return false;
+      const dx = Math.max(b.r.left - cx, 0, cx - b.r.right);
+      const dy = Math.max(b.r.top - cy, 0, cy - b.r.bottom);
+      return Math.hypot(dx, dy) < 12;
+    });
+  };
+  for (const a of all) {
+    if (a.size >= 24) continue;
+    if (!crowded(a)) {
+      spaced += 1;
+      continue;
+    }
+    smallTargets += 1;
+    if (smallNames.length < 3 && !smallNames.includes(a.name)) smallNames.push(a.name);
+  }
   let minFont: number | null = null;
   const walker = doc.createTreeWalker(doc.getElementById("storybook-root") ?? doc.body, NodeFilter.SHOW_TEXT);
   let n = 0;
@@ -783,7 +808,7 @@ function audit(doc: Document): Audit {
     const size = parseFloat(doc.defaultView!.getComputedStyle(el).fontSize);
     if (minFont === null || size < minFont) minFont = Math.round(size * 10) / 10;
   }
-  return { overflow, minTarget, smallTargets, smallNames, minFont };
+  return { overflow, minTarget, smallTargets, spaced, smallNames, minFont };
 }
 
 /** Tek örnek, telefon gövdesinde. Bileşen örneği içeriğine göre uzar (aynı kökenli iframe ölçülür),
@@ -805,6 +830,8 @@ function Phone({
   const ref = useRef<HTMLIFrameElement>(null);
   const [h, setH] = useState(screen ? SCREEN_H : MIN_H);
   const [ready, setReady] = useState(false);
+  // İçerik telefonun içinde kayıyorsa (tam ekran örnek) altta "Kaydır" ipucu; ilk kaydırmada çekilir.
+  const [more, setMore] = useState(false);
   const [theme, palette] = look.split("|");
   const report = useRef(onAudit);
   report.current = onAudit;
@@ -831,10 +858,25 @@ function Phone({
           return;
         }
         setReady(true);
+        const win = frame.contentWindow;
+        const checkMore = () => {
+          const root = doc.scrollingElement ?? doc.documentElement;
+          setMore(root.scrollHeight - root.clientHeight > 40 && root.scrollTop < 24);
+        };
+        win?.addEventListener("scroll", checkMore, { passive: true });
+        window.setTimeout(checkMore, 900);
         if (!screen) {
           ro?.disconnect();
           ro = new ResizeObserver(() => {
-            setH(Math.min(SCREEN_H, Math.max(MIN_H, Math.ceil(el.getBoundingClientRect().height) + 96)));
+            // Bileşen örneği telefonda kesilmez, telefon içeriği kadar uzar (2026-12-18, sahibinin
+            // geri bildirimi: "bazı ekranlar mobilde tam kayamıyor"). İç kaydırma yok; sayfa kayar.
+            // İstisna: kök görünüm yüksekliğine bağlıysa (h-screen, min-h-dvh) her büyüme kökü de
+            // büyütür; o örnek ekran gibi tam telefon boyunda kalır ve içinde kayar.
+            const rootH = Math.ceil(el.getBoundingClientRect().height);
+            const viewportBound = Math.abs(rootH - (frame.contentWindow?.innerHeight ?? 0)) <= 1;
+            const next = viewportBound ? SCREEN_H : Math.min(MAX_H, Math.max(MIN_H, rootH + 96));
+            setH(next);
+            window.setTimeout(checkMore, 300);
             window.clearTimeout(settle);
             settle = window.setTimeout(measure, 400);
           });
@@ -873,6 +915,10 @@ function Phone({
           <span className="ds-skel-card" />
           <span className="ds-skel-card ds-skel-low" />
         </div>
+        <span aria-hidden className="ds-phone-more" data-on={(ready && more) || undefined}>
+          <ArrowDown />
+          Kaydır
+        </span>
         <span aria-hidden className="ds-phone-home" />
       </div>
     </div>
@@ -910,7 +956,9 @@ function checksOf(a: Audit | undefined): Check[] {
           label: "Dokunma Alanı",
           detail:
             a.smallTargets === 0
-              ? `En küçüğü ${a.minTarget} px (sınır 24 px)`
+              ? a.spaced
+                ? `En küçüğü ${a.minTarget} px; çevresi boş, aralık istisnasıyla geçer`
+                : `En küçüğü ${a.minTarget} px (sınır 24 px)`
               : `${a.smallTargets} öğe 24 px altında, en küçüğü ${a.minTarget} px: ${a.smallNames.join(" · ")}`,
         },
     a.minFont === null

@@ -11,6 +11,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 - Mobil görünümde telefonlar yan yana değil: her örnek bir satır, solda telefon, sağda adı, açıklaması ve telefonda ölçülen üç şey (yatay taşma, en küçük dokunma alanı ve hangi öğeler, en küçük yazı). Sayfa künyesi (bileşen, kategori, dosya, cihaz, görünüm) başta bir kez. "Tam Ekran Aç" ve "Web'de Gör" her satırda.
 - Yükleme: belge sayfası iskeleti ("Sayfa Hazırlanıyor"), telefon ekranında telefon oranında iskelet ve yumuşak geçiş, belge içeriği kısa yükselişle girer; hareket azaltılmışsa durur.
+- Bileşen örneği telefonda kesilmez: telefon içerik kadar uzar, iç kaydırma yok; yalnız görünüm yüksekliğine bağlı (tam ekran) örnekler telefon boyunda kalır ve altta "Kaydır" ipucu çıkar. Yan sütun kaydırırken telefonla birlikte gelir.
+- `npm run scan:touch` (storybook): bütün hikayeleri 390 px'te tarar (taşma, hata, 24 px dokunma hedefi). İlk koşuda 63 bulgu; aralık istisnası ve modal arkası ayıklanınca kalan gerçekler düzeldi: yarım yıldızlı `Rating` her yarı 24 px, Karo Haritası "Veri Değişimi" %1 altını Diğer'de toplar. Sonuç: 1008 hikaye, 0 bulgu.
 - Ölçümün bulduğu iki gerçek sorun düzeldi: `AttentionList` eylem bağlantısının dokunma alanı görünmez `::before` ile ~42 px (satır boyu aynı); Pusula satış dağılımında %4 altı kalemler Diğer'de (telefonda 20 px'lik karo kalmıyor).
 
 ### Katalog dördüncü tur: kısa adres, eşit bitiş, görsel araçlar — 2026-12-17

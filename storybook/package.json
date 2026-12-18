@@ -12,7 +12,8 @@
     "check:align": "node scripts/check-alignment.mjs",
     "verify:kuzeyova": "node scripts/verify-kuzeyova-data.mjs",
     "og": "node scripts/build-og.mjs",
-    "verify:kuzeyova-finans": "node scripts/verify-kuzeyova-finans.mjs"
+    "verify:kuzeyova-finans": "node scripts/verify-kuzeyova-finans.mjs",
+    "scan:touch": "node scripts/touch-scan.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.8.0",

@@ -126,6 +126,15 @@ aynı sütunda olduğunu ölçer (`rules/design-tokens.md` → Hizalama Kuralı)
 çizilmezse HATA verir, sessizce geçmez. Görsel değişiklikten sonra koşulur.
 
 
+## Telefon Taraması (Storybook)
+
+`cd storybook && npm run scan:touch [-- --url <storybook>] [--width 390] [--strict]`: belge
+sayfalarındaki her hikayeyi telefon genişliğinde açar; yatay taşma (taşan öğe), hata veren
+hikaye ve WCAG 2.5.8 dokunma hedefi (24 px; görünmez `::before/::after` büyütmesi sayılır,
+cümle içi bağlantı muaf, aralık istisnası, modal açıksa yalnız içi). Aynı ölçü "Mobil"
+görünümün "Telefonda Ölçülen" kartında. Bileşen ya da örnek değişince koşulur; 0 bulgu
+beklenir (2026-12-18). Bulut kabında `SB_CHROMIUM=/opt/pw-browsers/chromium`.
+
 ## Duyarlılık Taraması
 
 ```bash

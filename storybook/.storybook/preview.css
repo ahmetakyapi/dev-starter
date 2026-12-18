@@ -184,6 +184,21 @@ html[data-ds-device="mobile"] .sbdocs-toc--custom { display: none; }
   background: color-mix(in oklab, var(--color-strong) 80%, transparent); pointer-events: none;
 }
 
+/* İçerik telefonun içinde kayıyorsa altta küçük ipucu; ilk kaydırmada söner. */
+.ds-phone-more {
+  position: absolute; left: 50%; bottom: 26px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px;
+  border-radius: 999px; font: 600 13px/1 var(--font-sans, system-ui); color: var(--color-strong);
+  background: color-mix(in oklab, var(--color-page) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px rgb(0 0 0 / 0.35);
+  opacity: 0; transform: translate(-50%, 6px); transition: opacity .3s ease, transform .3s ease; pointer-events: none;
+}
+.ds-phone-more[data-on] { opacity: 1; transform: translate(-50%, 0); }
+.ds-phone-more svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-phone-more[data-on] svg { animation: ds-nudge 1.6s ease-in-out infinite; }
+}
+@keyframes ds-nudge { 50% { transform: translateY(3px); } }
+
 /* Künye: telefonun yanındaki açıklama sütunu. */
 .ds-phone-notes { background: var(--color-page); box-shadow: inset 1px 0 0 var(--color-line); min-width: 0; }
 .ds-phone-notes-inner {

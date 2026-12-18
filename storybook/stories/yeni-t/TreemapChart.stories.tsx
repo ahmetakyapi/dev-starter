@@ -108,7 +108,8 @@ function Donemli() {
         items={donem === "bu" ? DEPOLAMA : GECEN_AY}
         unit="GB"
         valueFormat={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }}
-        minShare={0}
+        // %1 altı (Önbellek, Geçici Dosyalar) Diğer'de: %0,3'lük karo telefonda 16 px kalıp dokunulamıyordu.
+        minShare={0.01}
         height="h-80"
       />
     </div>
@@ -120,8 +121,8 @@ export const DataChange: Story = {
   render: () => <Donemli />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // minShare={0}: "Diğer" yok, dokuz kalem ayrı ayrı.
-    await expect(canvas.getAllByRole("listitem")).toHaveLength(9);
+    // minShare={0.01}: yedi kalem ayrı, %1 altı iki kalem "Diğer"de.
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(8);
     await expect(canvas.getByRole("button", { name: /^Görseller, 38,4 GB/ })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Geçen Ay" }));
     await expect(canvas.getByRole("button", { name: /^Videolar, 36,8 GB, pay %32/ })).toBeInTheDocument();
