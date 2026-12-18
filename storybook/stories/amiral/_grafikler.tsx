@@ -1,6 +1,6 @@
 "use client";
 
-import { Coffee, CreditCard, Repeat, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, Coffee, CreditCard, Repeat, ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
 import { ActivityRings } from "@/components/ui/activity-rings";
 import { AreaChart } from "@/components/ui/area-chart";
@@ -24,6 +24,8 @@ import { ForecastChart } from "@/components/ui/forecast-chart";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { cn } from "@/lib/utils";
 import { MAP_SHAPES, MAP_VIEWBOX } from "../kuzeyova/_harita";
+import { href } from "../_lib/href";
+import { PAGE_OF } from "./_kapsam";
 import {
   CATEGORIES,
   CHANNELS,
@@ -63,7 +65,20 @@ import {
 
 /** Kartın sağ üstünde dosya adı: panoda hangi bileşenin ne olduğu okunsun. Kapsam dizini buraya bağlanır. */
 function FileTag({ file }: { file: string }) {
-  return <code className="rounded-full bg-overlay px-2.5 py-1 font-mono text-micro text-muted shadow-raised">{file}</code>;
+  const page = PAGE_OF[file];
+  const cls = "rounded-full bg-overlay px-2.5 py-1 font-mono text-micro text-muted shadow-raised";
+  if (!page) return <code className={cls}>{file}</code>;
+  return (
+    <a
+      href={href(`${page}--docs`)}
+      target="_top"
+      aria-label={`${file} bileşeninin sayfasını aç`}
+      className={cn(cls, "relative inline-flex items-center gap-1 transition-colors before:absolute before:-inset-y-1 before:inset-x-0 hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none")}
+    >
+      <code>{file}</code>
+      <ArrowUpRight aria-hidden className="size-3" />
+    </a>
+  );
 }
 
 /** Pano hücresi: ChartCard hücreyi doldurur, yan yana kartlar eşit boy. */

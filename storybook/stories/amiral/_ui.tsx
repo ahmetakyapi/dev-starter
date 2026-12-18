@@ -4,6 +4,9 @@ import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
+import { href } from "../_lib/href";
+import { PAGE_OF } from "./_kapsam";
 
 /**
  * Sayfanın ortak parçaları. Izgara hücresi ALT IZGARA (subgrid) kullanır:
@@ -55,14 +58,32 @@ export function Cell({
       <div className={cn("edge-lit flex min-w-0 rounded-2xl bg-surface p-5 sm:p-7", min, place, className)}>
         <div className="w-full min-w-0">{children}</div>
       </div>
-      <figcaption className="flex items-start justify-between gap-3 px-1">
+      <figcaption className="group/cap relative flex items-start justify-between gap-3 rounded-lg px-1">
         <span className="min-w-0">
-          <span className="block text-base font-semibold text-strong">{name}</span>
+          <CellName file={file} name={name} />
           <span className="mt-0.5 block text-small text-muted">{note}</span>
         </span>
         <code className="mt-0.5 shrink-0 font-mono text-micro text-muted">{file}</code>
       </figcaption>
     </figure>
+  );
+}
+
+/** Hücre adı: bileşenin kendi sayfası varsa ona bağlantı. Bağlantı `group/cap`lı
+ *  (relative) alt yazının bütününü kaplar: ada, cümleye ya da dosya adına basınca
+ *  sayfa açılır; kuyudaki canlı örnek etkileşimli kalır. */
+export function CellName({ file, name }: { file: string; name: string }) {
+  const page = PAGE_OF[file];
+  if (!page) return <span className="block text-base font-semibold text-strong">{name}</span>;
+  return (
+    <a
+      href={href(`${page}--docs`)}
+      target="_top"
+      className="inline-flex items-center gap-1 text-base font-semibold text-strong decoration-line-strong underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-1.5 after:rounded-lg group-hover/cap:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
+    >
+      {name}
+      <ArrowUpRight aria-hidden className="size-4 text-muted transition-transform duration-200 group-hover/cap:translate-x-0.5 group-hover/cap:-translate-y-0.5 group-hover/cap:text-strong motion-reduce:transition-none" />
+    </a>
   );
 }
 

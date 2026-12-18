@@ -203,8 +203,16 @@ html[data-ds-device="mobile"] .sbdocs-toc--custom { display: none; }
 
 /* Künye: telefonun yanındaki açıklama sütunu. */
 .ds-phone-notes { background: var(--color-page); box-shadow: inset 1px 0 0 var(--color-line); min-width: 0; }
+/* Künye telefonla aynı dikey eksende ortalı ve sabit (yapışkan değil, 2026-12-18). */
+.ds-phone-notes { display: flex; align-items: center; }
+/* Künye telefona yapışık bir yarım panel değil, sahnenin içinde kendi kartı (2026-12-18, sahibinin
+   isteği: "telefonla çok dip dibe"): telefondan ~50 px açıkta, sağ alanı dolduran ama satırı
+   uzatmayan en çok 640 px'lik bir kart; ölçümler yan yana karo. */
+.ds-phone-row > .ds-phone-notes { background: none; box-shadow: none; padding: 28px 28px 28px 12px; }
 .ds-phone-notes-inner {
-  position: sticky; top: 72px; display: flex; flex-direction: column; gap: 20px; padding: 36px 32px;
+  flex: 1; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 22px; padding: 36px 40px;
+  border-radius: 22px; background: var(--color-page);
+  box-shadow: inset 0 0 0 1px var(--color-line), 0 1px 2px color-mix(in oklab, var(--color-strong) 6%, transparent), 0 12px 32px -12px color-mix(in oklab, var(--color-strong) 14%, transparent);
 }
 .ds-phone-notes-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ds-phone-kind {
@@ -222,9 +230,17 @@ html[data-ds-device="mobile"] .sbdocs-toc--custom { display: none; }
 }
 .ds-phone-check { display: grid; gap: 12px; }
 .ds-phone-check h4 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--color-muted); }
-.ds-phone-check ul { display: grid; margin: 0; padding: 0; list-style: none; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--color-line); }
-.ds-phone-check li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; font-size: 14px; line-height: 1.45; color: var(--color-muted); }
-.ds-phone-check li + li { box-shadow: inset 0 1px 0 var(--color-line-soft, var(--color-line)); }
+/* Ölçümler: kart genişse üç eşit karo, darsa alt alta satır (2+1 yetim karo olmasın). */
+.ds-phone-notes-inner { container: ds-notes / inline-size; }
+.ds-phone-check ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+@container ds-notes (min-width: 500px) {
+  .ds-phone-check ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-phone-check li { flex-direction: column; gap: 8px; }
+}
+.ds-phone-check li {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.45; color: var(--color-muted);
+  border-radius: 14px; background: var(--color-surface-sunken); box-shadow: inset 0 0 0 1px var(--color-line-soft, var(--color-line));
+}
 .ds-phone-check li strong { display: block; font-weight: 600; color: var(--color-strong); }
 .ds-check-dot {
   flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 999px;
@@ -275,22 +291,34 @@ li[data-state="wait"] .ds-check-dot {
 @media (prefers-reduced-motion: reduce) {
   .ds-phone-skel > span, li[data-state="wait"] .ds-check-dot { animation: none; }
 }
-.ds-phone-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ds-phone-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Butonlar sayfanın kendi yazı tipinde ve ölçeğinde (önce "font: … inherit" geçersizdi, tarayıcı
+   kuralı atıp sistem yazı tipine düşüyordu). 36 px boy, 13.5 px yarı kalın, ince parlak kenar. */
 .ds-phone-actions a, .ds-phone-actions button {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px;
-  font: 500 14px/1 inherit; text-decoration: none; cursor: pointer; border: 0;
-  color: var(--color-strong); background: var(--color-surface-sunken); box-shadow: inset 0 0 0 1px var(--color-line);
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 13.5px; font-weight: 600; line-height: 1; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap;
+  transition: transform .15s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease, background-color .2s ease, filter .2s ease;
 }
-.ds-phone-actions a { color: var(--color-on-brand); background: var(--cta-gradient, var(--color-primary)); box-shadow: none; }
-.ds-phone-actions a:hover { filter: brightness(1.06); }
-.ds-phone-actions button:hover { background: var(--color-surface-raised, var(--color-surface)); }
-.ds-phone-actions svg { width: 16px; height: 16px; }
+.ds-phone-actions a {
+  color: var(--color-on-brand); background: var(--cta-gradient, var(--color-primary));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, white 22%, transparent), 0 1px 2px rgb(0 0 0 / 0.12), 0 6px 14px -8px color-mix(in oklab, var(--color-primary) 70%, transparent);
+}
+.ds-phone-actions a:hover { filter: brightness(1.07); }
+.ds-phone-actions button {
+  color: var(--color-strong); background: var(--color-page);
+  box-shadow: inset 0 0 0 1px var(--color-line), 0 1px 2px rgb(0 0 0 / 0.05);
+}
+.ds-phone-actions button:hover { background: var(--color-surface-sunken); }
+.ds-phone-actions a:active, .ds-phone-actions button:active { transform: scale(0.97); }
+.ds-phone-actions a:focus-visible, .ds-phone-actions button:focus-visible { outline: 2px solid var(--color-line-focus, var(--color-primary)); outline-offset: 2px; }
+.ds-phone-actions svg { width: 15px; height: 15px; stroke-width: 2.25; }
+@media (prefers-reduced-motion: reduce) { .ds-phone-actions a, .ds-phone-actions button { transition: none; } .ds-phone-actions :active { transform: none; } }
 /* Dar belgede (künye sığmazsa) telefon üstte, künye altta. */
 @container (max-width: 760px) {
   .ds-phone-row { grid-template-columns: minmax(0, 1fr); }
   .ds-phone-row > .ds-phone { margin: 40px auto; }
-  .ds-phone-notes { box-shadow: inset 0 1px 0 var(--color-line); }
-  .ds-phone-notes-inner { position: static; padding: 24px; }
+  .ds-phone-row > .ds-phone-notes { padding: 0 16px 16px; }
+  .ds-phone-notes-inner { padding: 24px; max-width: none; }
   /* Beş künye hücresi dar belgede 2 + 2 + 1 kalmasın: ilk hücre tam satır. */
   .ds-mobile-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ds-mobile-head > div:first-child { grid-column: 1 / -1; }

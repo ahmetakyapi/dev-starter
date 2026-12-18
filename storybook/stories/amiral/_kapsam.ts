@@ -44,3 +44,22 @@ export const anchorOf = (name: string) => `#${ANCHOR_OVERRIDE[name] ?? `b-${name
 const STORY_SOURCES = import.meta.glob("../**/*.stories.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 export const STORY_COUNT = Object.values(STORY_SOURCES).reduce((n, text) => n + (text.match(/^export const \w+\s*:\s*Story\b/gm)?.length ?? 0), 0);
 export const STORY_FILES = Object.keys(STORY_SOURCES).length;
+
+/** Bileşenin kendi sayfası (`snippets/ui` dosya adı → hikaye kimliği), elle yazılmaz:
+ *  önce hikaye dosyasının `id`si dosya adıyla aynı olan; yoksa `component:` alanı o
+ *  dosyadan içe aktarılan hikaye. Bulunamayan bileşenin adı bağlantısız kalır. */
+const META_IDS: { id: string; file?: string }[] = [];
+for (const text of Object.values(STORY_SOURCES)) {
+  const head = text.match(/^const meta[\s\S]*?\n\}/m)?.[0] ?? "";
+  const id = head.match(/^\s+id:\s*"([^"]+)"/m)?.[1];
+  if (!id) continue;
+  const comp = head.match(/^\s+component:\s*(\w+)/m)?.[1];
+  const file = comp ? text.match(new RegExp(`import\\s*\\{[^}]*\\b${comp}\\b[^}]*\\}\\s*from\\s*["']@/components/ui/([\\w-]+)["']`))?.[1] : undefined;
+  META_IDS.push({ id, file });
+}
+export const PAGE_OF: Record<string, string> = Object.fromEntries(
+  SNIPPETS.flatMap((name) => {
+    const hit = META_IDS.find((m) => m.id === name) ?? META_IDS.find((m) => m.file === name);
+    return hit ? [[name, hit.id]] : [];
+  }),
+);

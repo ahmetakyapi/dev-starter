@@ -14,6 +14,7 @@ import { SettingsDialog, SettingsRow, SettingsSection, type SettingsTab } from "
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { BRAND, CAFES, ME, OCTOBER_ORDERS, ROAST_TOTAL, num } from "./_data";
+import { CellName } from "./_ui";
 
 /* --- Ortak kart --------------------------------------------------------- */
 
@@ -21,9 +22,9 @@ function BlockCell({ file, name, note, className, bodyClassName, children }: { f
   return (
     <figure id={`b-${file}`} className={cn("row-span-2 grid min-w-0 scroll-mt-24 grid-rows-subgrid gap-y-3", className)}>
       <div className={cn("flex min-w-0 items-center justify-center rounded-2xl bg-surface p-4 sm:p-8", bodyClassName)}>{children}</div>
-      <figcaption className="flex items-start justify-between gap-3 px-1">
+      <figcaption className="group/cap relative flex items-start justify-between gap-3 px-1">
         <span>
-          <span className="block text-base font-semibold text-strong">{name}</span>
+          <CellName file={file} name={name} />
           <span className="mt-0.5 block text-small text-muted">{note}</span>
         </span>
         <code className="mt-0.5 shrink-0 font-mono text-micro text-muted">{file}</code>

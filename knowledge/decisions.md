@@ -2472,3 +2472,4 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   `DeviceFrame` de uzamaz, yuvası içinde kayar. **Kural: cihaz maketi içerikle boy
   değiştirmez.** Ölçüm kalıcı komut: `cd storybook && npm run scan:touch` (0 bulgu).
 
+- **Künye kartı ve kütüphane bağlantıları (aynı gün):** künye telefonla dikey ortalı, yapışkan değil; telefondan açıkta ayrı bir kart ("dip dibe" bulundu). Tüm Kütüphane'deki her hücrenin adı bileşen sayfasına gider; eşleme hikaye dosyalarından türetilir, elle liste tutulmaz.
