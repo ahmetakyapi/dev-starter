@@ -63,9 +63,19 @@
   iskeleti yerine açılacak belgenin şekli: başlık, iki satır açıklama, sekme şeridi, büyük
   örnek kartı. Aynı ışık süpürmesi ve dolan çizgi; saf CSS, sistem renkleri.
 -->
+<script>
+  /* Tema yükleyiciden ÖNCE: adres "globals=theme:dark" taşıyorsa koyu yükleyici çizilsin
+     (yoksa sayfa betiği inene dek açık iskelet yanıp sonra koyuya geçiyordu). */
+  try {
+    var g = new URLSearchParams(location.search).get("globals") || "";
+    if (/(^|;)theme:(dark|koyu)/i.test(g)) document.documentElement.dataset.theme = "dark";
+  } catch (e) {}
+</script>
 <style>
   .sb-preparing-docs { --ld-ink: color-mix(in oklab, CanvasText 7%, Canvas); --ld-ink-2: color-mix(in oklab, CanvasText 11%, Canvas); --ld-line: color-mix(in oklab, CanvasText 10%, transparent); --ld-accent: color-mix(in oklab, LinkText 70%, Canvas); color-scheme: light dark; }
   [data-theme="dark"] .sb-preparing-docs { color-scheme: dark; }
+  /* Betik inmeden ilk kare: koyu temada beyaz parlama olmasın. */
+  html[data-theme="dark"] { color-scheme: dark; background: Canvas; }
   .sb-preparing-docs > * { display: none !important; }
   .sb-show-preparing-docs .sb-preparing-docs { display: block !important; position: fixed; inset: 0; background: Canvas; }
   .sb-preparing-docs::before {

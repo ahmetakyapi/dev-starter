@@ -153,7 +153,9 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
 }
 :root[data-theme="dark"] .ds-phone-row { --ds-bezel: color-mix(in oklab, var(--color-strong) 16%, var(--color-page)); }
 .ds-phone-row > .ds-phone {
-  margin: 36px 32px; align-self: start;
+  margin: 36px 32px; align-self: start; justify-self: center;
+  /* Alçak pencerede bütün telefon görünsün: orantılı küçülür (oran JS'ten, en çok 1). */
+  zoom: var(--ds-phone-zoom, 1);
 }
 .ds-phone-row {
   background:

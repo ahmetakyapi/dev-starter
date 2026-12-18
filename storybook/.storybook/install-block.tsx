@@ -712,11 +712,23 @@ function StatusBar() {
   );
 }
 
-const SCREEN_H = 844 - 50; // 390 × 844 ekranın durum çubuğu altı
-// Bileşen telefonunun en kısa boyu: yan yana telefonlar çoğunlukla aynı boyda dursun.
-const MIN_H = 520;
-// Kontrol dışı büyümeye karşı tavan; katalogdaki en uzun bileşen örneği bunun çok altında.
-const MAX_H = 3200;
+/* Telefon gerçek cihaz gibi SABİT boyda: 390 × 844 (2026-12-18, sahibinin geri bildirimi:
+   "telefon ekranlarının boyutu sabittir, bir iPhone aracı gibi olsun; scroll olacaksa sayfa
+   orada kaysın, böyle uzamasın"). Uzun içerik telefonun İÇİNDE kayar. Telefon görünen alana
+   sığmazsa (alçak pencere) bütünüyle orantılı küçülür: altı hiç ekran dışında kalmaz. */
+const SCREEN_H = 844 - 50; // durum çubuğunun altı
+const PHONE_OUTER_H = 844 + 24; // gövde payı dahil
+/** Görünen alana sığdırma oranı (en çok 1). Üstteki yapışık şerit ve satır boşluğu düşülür. */
+function usePhoneZoom() {
+  const read = () => (typeof innerHeight === "number" ? Math.min(1, Math.max(0.55, (innerHeight - 120) / PHONE_OUTER_H)) : 1);
+  const [zoom, setZoom] = useState(read);
+  useEffect(() => {
+    const on = () => setZoom(read());
+    addEventListener("resize", on);
+    return () => removeEventListener("resize", on);
+  }, []);
+  return Math.round(zoom * 1000) / 1000;
+}
 
 /** Telefondaki örneğin ölçümü: yatay taşma, en küçük dokunma alanı, en küçük yazı. */
 type Audit = { overflow: number; minTarget: number | null; smallTargets: number; spaced: number; smallNames: string[]; minFont: number | null };
@@ -817,20 +829,17 @@ function audit(doc: Document): Audit {
 function Phone({
   id,
   name,
-  screen,
   look,
   onAudit,
 }: {
   id: string;
   name: string;
-  screen: boolean;
   look: string;
   onAudit: (a: Audit) => void;
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
-  const [h, setH] = useState(screen ? SCREEN_H : MIN_H);
   const [ready, setReady] = useState(false);
-  // İçerik telefonun içinde kayıyorsa (tam ekran örnek) altta "Kaydır" ipucu; ilk kaydırmada çekilir.
+  // İçerik telefonun içinde kayıyorsa altta "Kaydır" ipucu; ilk kaydırmada çekilir.
   const [more, setMore] = useState(false);
   const [theme, palette] = look.split("|");
   const report = useRef(onAudit);
@@ -865,23 +874,17 @@ function Phone({
         };
         win?.addEventListener("scroll", checkMore, { passive: true });
         window.setTimeout(checkMore, 900);
-        if (!screen) {
-          ro?.disconnect();
-          ro = new ResizeObserver(() => {
-            // Bileşen örneği telefonda kesilmez, telefon içeriği kadar uzar (2026-12-18, sahibinin
-            // geri bildirimi: "bazı ekranlar mobilde tam kayamıyor"). İç kaydırma yok; sayfa kayar.
-            // İstisna: kök görünüm yüksekliğine bağlıysa (h-screen, min-h-dvh) her büyüme kökü de
-            // büyütür; o örnek ekran gibi tam telefon boyunda kalır ve içinde kayar.
-            const rootH = Math.ceil(el.getBoundingClientRect().height);
-            const viewportBound = Math.abs(rootH - (frame.contentWindow?.innerHeight ?? 0)) <= 1;
-            const next = viewportBound ? SCREEN_H : Math.min(MAX_H, Math.max(MIN_H, rootH + 96));
-            setH(next);
-            window.setTimeout(checkMore, 300);
-            window.clearTimeout(settle);
-            settle = window.setTimeout(measure, 400);
-          });
-          ro.observe(el);
-        }
+        // Telefonda kalıcı kaydırma çubuğu olmaz: iç belgede gizle (kaydırma çalışır).
+        const style = doc.createElement("style");
+        style.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}";
+        doc.head.append(style);
+        ro?.disconnect();
+        ro = new ResizeObserver(() => {
+          window.setTimeout(checkMore, 300);
+          window.clearTimeout(settle);
+          settle = window.setTimeout(measure, 400);
+        });
+        ro.observe(el);
         // Yazı tipleri ve giriş hareketleri otursun, sonra ölç.
         settle = window.setTimeout(measure, 700);
       };
@@ -894,7 +897,7 @@ function Phone({
       window.clearTimeout(timer);
       window.clearTimeout(settle);
     };
-  }, [screen]);
+  }, []);
   return (
     <div className="ds-phone" data-ready={ready || undefined}>
       <div className="ds-phone-screen">
@@ -905,7 +908,7 @@ function Phone({
           title={`${name}, telefonda`}
           src={`iframe.html?id=${id}&viewMode=story&globals=theme:${theme};palette:${palette}`}
           loading="lazy"
-          style={{ height: h }}
+          style={{ height: SCREEN_H }}
         />
         <div aria-hidden className="ds-phone-skel">
           <span className="ds-skel-bar" />
@@ -1077,6 +1080,7 @@ function MobileExamples({ onWeb }: { onWeb: () => void }) {
   // Tema ya da palet değişince telefonlar yeni değerle yeniden açılsın.
   const [look, setLook] = useState("light|signature");
   const [results, setResults] = useState<Record<string, Audit>>({});
+  const zoom = usePhoneZoom();
   useEffect(() => {
     const root = document.documentElement;
     const read = () => setLook(`${root.dataset.theme ?? "light"}|${root.dataset.palette ?? "signature"}`);
@@ -1089,7 +1093,7 @@ function MobileExamples({ onWeb }: { onWeb: () => void }) {
   // Telefonda "--mobile" kopyası ana örnekle aynı şeyi çizer: başka örnek varsa ayıkla.
   const stories = all.length > 1 ? all.filter((s) => !s.id.endsWith("--mobile")) : all;
   return (
-    <div className="sb-unstyled ds-mobile ds-phone-list">
+    <div className="sb-unstyled ds-mobile ds-phone-list" style={{ "--ds-phone-zoom": zoom } as React.CSSProperties}>
       <MobileHeader look={look} />
       {stories.map((s, i) => {
         const screen = s.parameters?.layout === "fullscreen";
@@ -1103,7 +1107,6 @@ function MobileExamples({ onWeb }: { onWeb: () => void }) {
             <Phone
               id={s.id}
               name={s.name}
-              screen={screen}
               look={look}
               onAudit={(a) => setResults((r) => ({ ...r, [key]: a }))}
             />

@@ -12,8 +12,10 @@ import { cn } from "../utils";
  * turu (28 Kasım 2026), yalnız davranış ve yapı.
  *
  * NE ZAMAN DEĞİL: gerçek mobil önizleme (`live-preview` kiti cihaz
- * genişliğinde gerçek sayfayı gösterir), uzun içerik (yuva kaydırılmaz,
- * taşan kırpılır), masaüstü ürünü (onun için `app-window`).
+ * genişliğinde gerçek sayfayı gösterir), masaüstü ürünü (onun için
+ * `app-window`). Uzun içerik telefonu UZATMAZ: gövde oranı sabit, içerik
+ * yuvanın içinde kayar, kaydırma çubuğu gizli (2026-12-18: "telefon
+ * ekranlarının boyutu sabittir; scroll olacaksa sayfa orada kaysın").
  *
  * NASIL: gövde `size` genişliğinde, oran 9 / 19.5 sabit. Kök bir
  * kap-sorgusu kabı (`container-type: inline-size`): çerçeve kalınlığı,
@@ -91,7 +93,7 @@ export function DeviceFrame({ children, time = "9:41", tone = "light", size = 28
               </span>
               <span className="ui-device-island" />
             </div>
-            <div className="relative min-h-0 flex-1 overflow-hidden">{children}</div>
+            <div className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</div>
             <span aria-hidden className="ui-device-home" />
           </div>
         </div>

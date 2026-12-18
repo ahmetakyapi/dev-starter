@@ -2459,4 +2459,13 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
 - **Yükleme:** belge sayfalarına belgenin şeklinde iskelet ("Sayfa Hazırlanıyor"), telefon
   ekranına telefon oranında iskelet (Storybook'un masaüstü oranlı yükleyicisi telefonda
   görünmez), belge içeriği kısa yükselişle girer. Hareket azaltılmışsa hepsi durur.
+- **Telefon sabit boyda, içerik içinde kayar** (aynı gün, iki tur). İlk şikâyet: "bazı
+  ekranlar mobilde tam kayamıyor, yandaki kısım kötü görünüyor". Denenen "telefon içerik
+  kadar uzar" reddedildi. Ahmet: "böyle bir telefon ekranı olamaz, telefon ekranlarının
+  boyutu sabittir, bir iPhone aracı gibi olsun; scroll olacaksa sayfa orada kaysın".
+  Sonuç: her örnekte 390 × 844, içerik telefonun içinde kayar (çubuk gizli, sona gelince
+  sayfa devam eder), altta "Kaydır" ipucu. Asıl neden uzunluk değil, telefonun pencereden
+  uzun olup altının görünmemesiydi: telefon görünen alana sığacak oranda küçülür (`zoom`).
+  `DeviceFrame` de uzamaz, yuvası içinde kayar. **Kural: cihaz maketi içerikle boy
+  değiştirmez.** Ölçüm kalıcı komut: `cd storybook && npm run scan:touch` (0 bulgu).
 
