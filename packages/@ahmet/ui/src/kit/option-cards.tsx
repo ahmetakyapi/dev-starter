@@ -81,7 +81,7 @@ export function OptionCards({ options, legend, name, value, defaultValue, onValu
             className={cn(
               "group/card relative grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-0.5 rounded-xl border bg-overlay p-4 transition-[border-color,background-color,box-shadow] duration-150",
               locked
-                ? "cursor-not-allowed border-line-soft bg-surface text-muted"
+                ? "cursor-default border-line-soft bg-surface text-muted"
                 : "cursor-pointer border-line shadow-raised hover:border-line-strong has-checked:border-strong has-checked:bg-surface",
               "has-focus-visible:ring-2 has-focus-visible:ring-line-focus has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-page",
             )}

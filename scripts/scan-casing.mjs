@@ -52,8 +52,10 @@ const SMALL = loadSmall();
 // Soru ekinin çekimli hali (musunuz, mıyım, midir) tabanı küçük sözcükse küçük kalır.
 const QUESTION_TAIL = /^(m[ıiuü])(s[ıiuü]n([ıiuü]z)?|y[ıiuü][mz]|d[ıiuü]r|yd[ıiuü]|ym[ıiuü]ş|ys[ae])$/u;
 const isSmall = (w) => SMALL.has(w) || (QUESTION_TAIL.test(w) && SMALL.has(w.slice(0, 2)));
-// Sahibinin kararını bekleyen ilgeçler: iki yazım da geçer (knowledge/decisions.md → Yazım Taraması).
-const EITHER = new Set(["kadar", "göre", "sonra", "önce", "bile", "diye", "ise", "dahi", "yahut", "hem"]);
+// İki yazımı da geçen pekiştirme ve bağlaçlar. `kadar`, `göre`, `sonra`, `önce`,
+// `gibi` anlamlı sözcüktür, başlıkta büyük yazılır (decisions.md → açık kararlar
+// kapandı, 9; TDK başlık kuralında küçük kalan yalnız bağlaç ve ektir).
+const EITHER = new Set(["bile", "diye", "ise", "dahi", "yahut", "hem"]);
 // Kendi yazımını koruyan sözcükler: sayıdan sonra birim, küçük yazılan araç adları.
 const UNITS = new Set(["px", "rem", "em", "ms", "sn", "dk", "sa", "kb", "mb", "gb", "tb", "km", "kg", "g", "x", "fps"]);
 const NAMES = new Set(["npm", "pnpm", "yarn", "bun", "git", "npx", "vs", "vb", "vd"]);
@@ -101,6 +103,8 @@ function roleOfTag(name, attrs, stack) {
 // Prop adı ve öğe adına göre özniteliğin rolü; null = taranmaz.
 function roleOfAttr(attr, tag, tagRole) {
   const n = attr.name;
+  // Kontrolü adlandıran aria-label görünen etiketle aynı düzende: Title Case (decisions.md, karar 8).
+  if (n === "aria-label") return /^(button|a|Button|IconButton|Link|\w*Toggle|\w*Trigger)$/.test(tag) ? "etiket" : null;
   if (/^(aria-|data-|placeholder|alt|className|class|id|key|href|src|role|type|name|value|description|hint|helperText|subtitle|tooltip|caption)/.test(n)) return null;
   if (/^(heading|headline)$/.test(n)) return "baslik";
   if (/^(buttonText|buttonLabel|ctaLabel|ctaText|confirmLabel|cancelLabel|confirmText|cancelText|actionLabel|submitLabel|submitText)$/.test(n)) return "buton";
@@ -311,7 +315,9 @@ const RULE = Object.fromEntries(RULES.map((r) => [r.id, r]));
 
 // Kuraldan bağımsız: taranmaması gerekenler (öz-sınamada hiç bulgu çıkmamalı).
 const MUST_PASS = [
-  `<button aria-label="Paneli kapat"><X /></button>`,
+  `<nav aria-label="Ana menü bağlantıları"><a href="/">Ana Sayfa</a></nav>`,
+  `<button aria-label="Paneli Kapat"><X /></button>`,
+  `<h2>Tarihe Göre Sırala</h2>`,
   `<input placeholder="Danışan ara" />`,
   `{/* <button>yeni kayıt</button> */}`,
   `<button>yeni kayıt {/* yazim-ok: marka dili */}</button>`,

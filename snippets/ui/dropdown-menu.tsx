@@ -46,7 +46,7 @@ const SURFACE =
 /* Dokunmatikte 44, farede 36 piksel satır. Vurgu `data-highlighted`: fare
    ve klavye aynı durumu paylaşır, iki ayrı "seçili" görünmez. */
 const ITEM =
-  "flex min-h-11 cursor-default select-none items-center gap-2.5 rounded-md px-2.5 text-base outline-none pointer-fine:min-h-9 data-highlighted:bg-surface-raised data-highlighted:text-strong data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "flex min-h-11 cursor-default select-none items-center gap-2.5 rounded-md px-2.5 text-base outline-none pointer-fine:min-h-9 data-highlighted:bg-surface-raised data-highlighted:text-strong data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 type ContentProps = Omit<ComponentProps<typeof Base.Popup>, "className"> & {
   side?: "top" | "bottom" | "left" | "right";

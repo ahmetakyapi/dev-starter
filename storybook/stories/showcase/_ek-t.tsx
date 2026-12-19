@@ -209,7 +209,7 @@ export function CanliKaroCards() {
             ]}
           />
           <Picker />
-          <SlideConfirm label="Teslim Almak İçin Kaydır" confirmedLabel="Teslim Alındı" onConfirm={() => undefined} />
+          <SlideConfirm label="Teslim Almak için Kaydır" confirmedLabel="Teslim Alındı" onConfirm={() => undefined} />
         </div>
       </Well>
       <Well labelledBy="pano-gelen" className={W}>

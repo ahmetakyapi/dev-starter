@@ -125,7 +125,7 @@ export function useLightbox(count: number) {
 }
 
 const BTN =
-  "inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-surface hover:text-strong disabled:pointer-events-none disabled:opacity-40";
+  "inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors duration-200 enabled:hover:bg-surface enabled:hover:text-strong disabled:cursor-default disabled:opacity-40";
 
 export function MediaLightbox({
   items,

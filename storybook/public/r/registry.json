@@ -5217,12 +5217,10 @@
       "title": "Durumlu Buton (Loading)",
       "description": "Sonucu butonun yanında okunması yeten kısa istek (Kaydet, Gönder, Davet Et): bekliyor → yükleniyor → başarı (tik çizilir) / hata (sallanır, \"Yeniden Dene\") → başa döner; `onAction` Promise'i ile kendisi yürür ya da `status` ile sürülür",
       "dependencies": [
-        "lucide-react@^1.51.0",
-        "motion@^13.5.1"
+        "lucide-react@^1.51.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
-        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [

@@ -196,7 +196,11 @@ export function FormSubmit({ children, className }: FormSubmitProps) {
     <button
       type="submit"
       aria-disabled={pending || undefined}
-      className={`h-11 w-full rounded-md bg-primary px-6 text-base font-semibold text-on-primary shadow-raised transition-colors hover:bg-primary-hover aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${className ?? ''}`}
+      // `aria-disabled` tıklamayı kesmez: gönderim sürerken ikinci gönderimi burada yut.
+      onClick={(event) => {
+        if (pending) event.preventDefault()
+      }}
+      className={`h-11 w-full rounded-md bg-primary px-6 text-base font-semibold text-on-primary shadow-raised transition-colors not-aria-disabled:hover:bg-primary-hover aria-disabled:cursor-default aria-disabled:opacity-50 ${className ?? ''}`}
     >
       {children}
     </button>

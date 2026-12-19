@@ -128,8 +128,9 @@ export function SelectionAction({ children, icon, onClick, tone = "default", lab
       aria-label={iconOnly ? label : undefined}
       title={iconOnly ? label : undefined}
       className={cn(
-        "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl text-base font-medium whitespace-nowrap transition-[background-color,scale] duration-150 active:scale-95 disabled:opacity-40 [&_svg]:size-4",
-        iconOnly ? "w-10 justify-center" : "px-3",
+        "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl text-base font-medium whitespace-nowrap transition-[background-color,scale] duration-150 disabled:opacity-40 [&_svg]:size-4",
+        // Basış boya bağlı: 40 px ikon .92, etiketli buton .97.
+        iconOnly ? "w-10 justify-center active:scale-[0.92]" : "px-3 active:scale-[0.97]",
         tone === "danger" ? "bg-danger-wash text-danger hover:bg-danger/15" : "text-body hover:bg-surface hover:text-strong",
       )}
     >

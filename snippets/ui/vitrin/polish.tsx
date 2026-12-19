@@ -405,7 +405,7 @@ export default function Vitrin() {
               className="flex min-h-11 w-full max-w-72 items-center gap-2.5 rounded-md border border-line bg-overlay px-3 text-base text-muted shadow-raised transition-colors hover:border-line-strong"
             >
               <Search aria-hidden className="size-4" strokeWidth={1.75} />
-              <span className="flex-1 text-start">Komut ya da sayfa ara</span>
+              <span className="flex-1 text-start">Komut ya da sayfa ara{/* yazim-ok: sahte arama alanının yer tutucusu */}</span>
               <KbdCombo keys={["⌘", "K"]} label="Command K" className="hidden pointer-fine:inline-flex" />
             </button>
             <CommandPalette commands={commands} />

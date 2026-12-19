@@ -1055,7 +1055,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
       </section>
 
       <section aria-labelledby="talep-bildirim">
-        <PanelLabel id="talep-bildirim">Bu Talep İçin Bildirimler</PanelLabel>
+        <PanelLabel id="talep-bildirim">Bu Talep için Bildirimler</PanelLabel>
         <div className="divide-y divide-line-soft">
           <Switch label="Müşteri yanıtlayınca haber ver" hint="Uygulama içi zil ve e-posta" defaultChecked />
           <Switch

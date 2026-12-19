@@ -5,9 +5,11 @@ import { DigitRoll } from "./digit-roll";
 import { cn } from "../utils";
 
 /**
- * Beğeni butonu: kalp + sayaç. Basınca kalp dolar ve küçük bir "pop" yapar
- * (0,82 → 1,18 → 1,04; 420 ms), sayaçta yalnız değişen rakam yuvarlanır
- * (`digit-roll`). Kaldırınca kalp sessizce boşalır; geri alma kutlanmaz.
+ * Beğeni butonu: kalp + sayaç. Basınca kalp dolar ve bir kez "pop" yapar
+ * (1 → 1,15 → 1; 300 ms, yaysız), sayaçta yalnız değişen rakam yuvarlanır
+ * (`digit-roll`). Kaldırınca kalp yalnız renk değiştirip boşalır; geri alma
+ * kutlanmaz. Önceden küçülme yok (basış ölçeğini tekrarlardı), 1'de biter
+ * (kalp kalıcı büyük kalmaz): decisions.md → "açık kararlar kapandı" #4.
  *
  * NE ZAMAN: tek tür, herkese açık onay sayısı (portfolyo çalışması, not,
  * gönderi, galeri karesi). NE ZAMAN DEĞİL: ekip içinde ANLAMI farklı
@@ -22,7 +24,7 @@ import { cn } from "../utils";
  * ERİŞİLEBİLİRLİK: `aria-pressed`; ad sayıyı söyler ("Beğen, 220 beğeni"),
  * görünen rakam `aria-hidden`. Renk tek işaret değil: dolu/boş kalp şekli de
  * değişir. 44 px dokunma alanı (görsel daha küçük). Hareket azaltmada pop
- * yok, rakam yerinde değişir.
+ * yok, yalnız renk ve dolgu değişir; rakam yerinde değişir.
  *
  * Kaynak: Sakin Akış turu (kişisel portfolyo dili, Kasım 2026); yalnız davranış, kod alınmadı.
  *
@@ -30,8 +32,8 @@ import { cn } from "../utils";
  */
 
 const CSS = `
-@keyframes ui-like-pop { 0% { scale: .82; } 58% { scale: 1.18; } 100% { scale: 1.04; } }
-.ui-like-heart[data-pop] { animation: ui-like-pop 420ms var(--ease-brand) both; }
+@keyframes ui-like-pop { 0%, 100% { scale: 1; } 45% { scale: 1.15; } }
+.ui-like-heart[data-pop] { animation: ui-like-pop 300ms var(--ease-move, ease-in-out); }
 @media (prefers-reduced-motion: reduce) { .ui-like-heart[data-pop] { animation: none; } }`;
 
 type LikeButtonProps = {

@@ -75,7 +75,7 @@ export function RadioGroup({
             key={option.value}
             className={cn(
               'flex min-h-11 cursor-pointer items-start gap-3 py-2.5',
-              option.disabled ? 'cursor-not-allowed opacity-50' : 'group/radio',
+              option.disabled ? 'cursor-default opacity-50' : 'group/radio',
             )}
           >
             <span className="ui-spring relative mt-[0.1875rem] grid size-[1.125rem] shrink-0 place-items-center transition-[scale] group-active/radio:scale-[0.92]">
@@ -88,7 +88,7 @@ export function RadioGroup({
                 defaultChecked={value === undefined ? option.value === defaultValue : undefined}
                 checked={value === undefined ? undefined : option.value === value}
                 onChange={onChange ? () => onChange(option.value) : undefined}
-                className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full border border-line-strong bg-overlay shadow-raised transition-colors checked:border-primary checked:bg-primary hover:border-primary-soft disabled:cursor-not-allowed"
+                className="peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full border border-line-strong bg-overlay shadow-raised transition-colors checked:border-primary checked:bg-primary enabled:hover:border-primary-soft disabled:cursor-default"
               />
               <span
                 aria-hidden

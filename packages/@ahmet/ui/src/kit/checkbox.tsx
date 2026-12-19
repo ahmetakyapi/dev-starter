@@ -64,7 +64,7 @@ export function Checkbox({ label, hint, className, disabled, ...props }: Checkbo
         className={cn(
           'peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-[0.3125rem] border border-line-strong bg-overlay shadow-raised transition-[background-color,border-color]',
           'checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary',
-          'hover:border-primary-soft disabled:cursor-not-allowed',
+          'enabled:hover:border-primary-soft disabled:cursor-default',
           !label && className,
         )}
         {...props}
@@ -112,7 +112,7 @@ export function Checkbox({ label, hint, className, disabled, ...props }: Checkbo
     <label
       className={cn(
         'flex min-h-11 cursor-pointer items-start gap-3 py-2.5',
-        disabled ? 'cursor-not-allowed opacity-50' : 'group/check',
+        disabled ? 'cursor-default opacity-50' : 'group/check',
         className,
       )}
     >

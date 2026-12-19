@@ -253,6 +253,12 @@
   --radius-2xl: 2rem;
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Eğri ailesinin öteki üçü. Çıkış hızlanarak gider (kapanan şey
+     beklenmez); döngü iki ucunda eşit yumuşar; taşıma A'dan B'ye giden
+     öğeyi ortada hızlandırıp iki uçta yumuşatır. Elle `cubic-bezier` yok. */
+  --ease-brand-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-loop: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-move: cubic-bezier(0.76, 0, 0.24, 1);
   /* Her `transition-*` sınıfı marka eğrisini kendiliğinden alır. */
   --default-transition-timing-function: var(--ease-brand);
   --default-transition-duration: 180ms;

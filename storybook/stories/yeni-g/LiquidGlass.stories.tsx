@@ -22,7 +22,7 @@ const meta = {
       <Media className="w-full">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <LiquidGlassLink href="/indir/serit.dmg" download tone="media" className="h-12 px-7">
-            <Download aria-hidden className="size-4" /> Mac İçin İndir
+            <Download aria-hidden className="size-4" /> Mac için İndir
           </LiquidGlassLink>
           <LiquidGlass tone="media">Erken fiyat · 10 kişilik</LiquidGlass>
         </div>

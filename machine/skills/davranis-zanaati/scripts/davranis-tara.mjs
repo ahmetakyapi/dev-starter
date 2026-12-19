@@ -87,15 +87,15 @@ const RULES = [
   },
   {
     id: "devre-disi-tooltipsiz", aile: "durum", sev: "?",
-    re: /aria-disabled:pointer-events-none/,
-    fix: "Nedeni olan devre dışında tıklamayı işleyicide yut; pointer-events kapanırsa nedeni anlatan tooltip açılamaz.",
+    re: /\b(aria-|data-)?disabled:pointer-events-none/,
+    fix: "Devre dışında pointer-events kapanmaz (karar 19 Ara 2026): yerli disabled tıklamayı kendisi keser, aria-disabled'da işleyici yutar; kapanırsa nedeni anlatan tooltip açılamaz.",
     bad: `<button className="aria-disabled:pointer-events-none" />`, good: `<button className="aria-disabled:opacity-45" />`,
   },
   {
     id: "devre-disi-imlec", aile: "durum", sev: "✗",
-    re: /disabled:cursor-pointer/,
-    fix: "Devre dışı kontrol tıklanır görünmez: imleç default.",
-    bad: `<button className="disabled:cursor-pointer" />`, good: `<button className="disabled:cursor-default" />`,
+    re: /disabled:cursor-pointer|\bcursor-not-allowed\b|cursor:\s*not-allowed/,
+    fix: "Devre dışı kontrol tıklanır görünmez, yasak işareti de hata gibi okunur: imleç default (karar 19 Ara 2026).",
+    bad: `<button className="disabled:cursor-not-allowed" />`, good: `<button className="disabled:cursor-default" />`,
   },
   {
     id: "etiket-takasi", aile: "durum", sev: "?",

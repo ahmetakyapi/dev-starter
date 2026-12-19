@@ -130,7 +130,7 @@ export function HoldButton({
         style={{ "--hold": `${holdMs}ms` } as CSSProperties}
         className={cn(
           "relative isolate inline-flex min-h-11 touch-none items-center justify-center overflow-hidden rounded-md px-4 text-base font-semibold select-none [-webkit-touch-callout:none]",
-          "transition-[scale] duration-150 active:scale-[0.98] disabled:opacity-50",
+          "transition-[scale] duration-150 active:scale-[0.97] disabled:opacity-50",
           t.face,
         )}
       >

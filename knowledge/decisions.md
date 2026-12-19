@@ -952,7 +952,7 @@ görsel üretim (çizgi illüstrasyon, boyutlu ikon).
 - **Fotoğrafta 700 ms bulanıktan netleşme:** `guides/04` kontrol listesi büyük
   fotoğrafta `filter` animasyonunu yasaklıyor; kural kalır.
 
-**Ahmet'in kararını bekleyen** (o güne dek mevcut kural geçerli):
+**Ahmet'in kararını bekleyen** (kapandı: aşağıda "açık kararlar kapandı"):
 
 1. Butonun açtığı diyalog butondan mı büyüsün (bizde merkezde doğar)?
 2. Devre dışı imleç `not-allowed` mı `default` mı (17 dosyada `not-allowed`)?
@@ -968,6 +968,50 @@ görsel üretim (çizgi illüstrasyon, boyutlu ikon).
 7. `site-preview` araç çubuğundaki `title` + `aria-label` çifti (kısayol ipucu) kalksın mı?
 8. `aria-label` Title Case mi cümle mi: rehber cümle diyor, `snippets/ui`deki
    çok kelimeli 45 etiketin ~36'sı Title Case.
+
+### Değişti (2026-12-19): açık kararlar kapandı
+
+Ahmet kararları "doğru ve gerçekten iyi olacak olanı düşünerek" bana bıraktı.
+Her biri gerekçesiyle:
+
+1. **Modal diyalog merkezde doğar** (ölçek .96 → 1 + saydamlık, merkezden).
+   Modal yeni bir bağlamdır, butonun parçası değil; butondan büyüme ekranı
+   boydan boya geçen uzun bir uçuş olur, buton kaydırılıp görünmez olunca da
+   kırılır. **Bağlı yüzeyler** (popover, menü, select, tooltip, hover kart)
+   tetikleyiciden açılır: `transform-origin: var(--transform-origin)`.
+2. **Devre dışı imleç `default`, `pointer-events-none` yok.** Yasak işaretli
+   imleç hata gibi okunur, düşük saydamlık zaten "kapalı" der. Yerli
+   `disabled` tıklamayı kendisi keser; `aria-disabled` öğe odaklanabilir kalır,
+   işleyici kendini korur ve nedenini anlatan tooltip açılabilir.
+3. **`stateful-button` etiketi değişir, genişliği değişmez.** "Kaydediliyor",
+   "Kaydedildi" ne olduğunu spinner'dan iyi anlatır; zıplayan genişlik
+   komşuları ve tıklama hedefini kaydırır. Bütün etiketler aynı ızgara
+   hücresinde üst üste durur (etkin olmayanlar `invisible`), en genişi boyu
+   belirler; genişlik anime edilmez, durum `sr-only` `role="status"`ta okunur.
+4. **Beğeni pop'u yalnız açarken 1 → 1.15 → 1** (~300 ms, yaysız). Önceden
+   küçülme basış ölçeğini (.92) tekrarlar; 1.18 Sakin Akış için fazla çizgi
+   film; 1.04'te bitmek ikonu kalıcı büyük bırakır. Kapatırken yalnız renk;
+   hareket azaltmada yalnız renk.
+5. **Basış ölçeği boya bağlı:** ikon ve küçük kontrol (≤ 40 px) .92, normal
+   buton .97, büyük kart/yüzey .98. Aynı ölçek kartta büyük bir sıçrama,
+   ikonda görünmez; algılanan yer değiştirmeyi eşitler. `guides/04` § 15'teki
+   açık karar bununla kapandı.
+6. **`--ease-brand-in`, `--ease-loop`, `--ease-move` ve `exitOf` koda girdi**
+   (tema, paket, iki şablon). Rehber niyeti anlatıyordu ve skill'ler onlara
+   dayanıyor (`spot-art` `--ease-move`); rehberden silmek yer değiştirme
+   eğrisini kaybettirirdi.
+7. **`site-preview` araç çubuğunda `title` kalktı**, `aria-label` kaldı;
+   Küçült `aria-keyshortcuts="Escape"` taşır. Yerli `title` geç açılır,
+   dokunmada ve klavye odağında hiç açılmaz, bazı ekran okuyucularda adı iki
+   kez okutur.
+8. **`aria-label` bir buton ya da kontrolü adlandırıyorsa Title Case**
+   (görünen etiketle aynı ad; uygulamanın ~%80'i zaten böyle). `placeholder`
+   ve açıklama metni cümle düzeni.
+9. **`kadar`, `göre`, `sonra`, `önce`, `gibi` başlıkta büyük yazılır**: anlamlı
+   sözcüklerdir (TDK başlık kuralında küçük kalanlar yalnız bağlaç ve
+   ekler). `için` Ahmet'in yazılı kuralı gereği küçük kalır.
+10. Buton içindeki sahte arama alanının metni ("Komut ya da sayfa ara") yer
+    tutucudur, cümle düzeni; tarayıcıda `yazim-ok`.
 
 **Sonraki tur adayları:** çizgi illüstrasyon, boyutlu ikon seti, Title Case
 taraması ve bileşen davranışları aynı gün ikinci turda yapıldı (aşağıda).

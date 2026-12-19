@@ -233,7 +233,7 @@ export function SearchField({
           "flex w-full min-w-0 cursor-text items-center rounded-md border border-line-strong bg-surface-sunken shadow-well transition-[color,background-color,border-color,box-shadow]",
           "hover:border-primary-soft has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:shadow-focus has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-line-focus",
           s.box,
-          disabled && "cursor-not-allowed opacity-50 hover:border-line-strong",
+          disabled && "cursor-default opacity-50 hover:border-line-strong",
         )}
       >
         <Search aria-hidden className="size-4 shrink-0 text-muted" strokeWidth={2.25} />
@@ -266,7 +266,7 @@ export function SearchField({
           }}
           className={cn(
             s.text,
-            "h-full min-w-0 flex-1 bg-transparent text-strong outline-none placeholder:text-muted disabled:cursor-not-allowed",
+            "h-full min-w-0 flex-1 bg-transparent text-strong outline-none placeholder:text-muted disabled:cursor-default",
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
           )}
         />

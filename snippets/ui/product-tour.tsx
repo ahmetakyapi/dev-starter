@@ -246,7 +246,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
             <button
               type="button"
               onClick={next}
-              className="min-h-10 rounded-md bg-primary px-4 text-base font-semibold text-on-primary shadow-cta transition-[background-color,scale] duration-150 hover:bg-primary-hover active:scale-[0.98]"
+              className="min-h-10 rounded-md bg-primary px-4 text-base font-semibold text-on-primary shadow-cta transition-[background-color,scale] duration-150 hover:bg-primary-hover active:scale-[0.97]"
             >
               {index === steps.length - 1 ? "Bitir" : "İleri"}
             </button>

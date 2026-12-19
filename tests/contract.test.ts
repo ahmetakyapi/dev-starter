@@ -10,6 +10,10 @@ import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import {
   EASE,
+  EASE_IN,
+  EASE_LOOP,
+  EASE_MOVE,
+  exitOf,
   DUR,
   SPRING,
   STAGGER,
@@ -142,6 +146,25 @@ describe('imza ease eğrisi', () => {
   it('CSS tarafı da aynı eğriyi kullanır (--ease-brand)', () => {
     expect(THEME_CSS).toContain('--ease-brand: cubic-bezier(0.22, 1, 0.36, 1)')
     expect(THEME_CSS).toContain('--default-transition-timing-function: var(--ease-brand)')
+  })
+
+  it('eğri ailesi: JS dizileri, theme tokenı ve CSS aynı değerde', () => {
+    // CSS ve JS ayrı yazılır; biri kayarsa çıkışla girişin karakteri ayrışır.
+    const family: Array<[readonly number[], readonly number[], string]> = [
+      [EASE_IN, motion.easeIn, '--ease-brand-in'],
+      [EASE_LOOP, motion.easeLoop, '--ease-loop'],
+      [EASE_MOVE, motion.easeMove, '--ease-move'],
+    ]
+    for (const [js, token, cssVar] of family) {
+      expect([...js]).toEqual([...token])
+      expect(THEME_CSS).toContain(`${cssVar}: cubic-bezier(${js.join(', ')})`)
+    }
+  })
+
+  it('exitOf: çıkış girişin %55i, milisaniyeye yuvarlı, ease-in', () => {
+    expect(exitOf(0.16)).toEqual({ duration: 0.088, ease: EASE_IN })
+    expect(exitOf(0.28).duration).toBe(0.154)
+    expect(variantModule.modalPanel.exit.transition).toEqual(exitOf(0.25))
   })
 
   it('staggerContainer bir fabrikadır ve stagger değerini geçirir', () => {

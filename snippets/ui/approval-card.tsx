@@ -104,7 +104,7 @@ function useDecision(state: ApprovalState | undefined, onDecision: ((d: Approval
   return { current, pressed, error, decide };
 }
 
-const BTN = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-small font-medium transition-[scale,background-color,box-shadow] duration-150 active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100 pointer-fine:min-h-9";
+const BTN = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-small font-medium transition-[scale,background-color,box-shadow] duration-150 active:scale-[0.97] disabled:opacity-60 disabled:active:scale-100 pointer-fine:min-h-9";
 
 type ApprovalCardProps = {
   title: ReactNode;

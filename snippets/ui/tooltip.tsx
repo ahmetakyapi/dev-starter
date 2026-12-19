@@ -27,8 +27,8 @@ import { cn } from "@/lib/utils";
  *
  * GÖRÜNÜŞ ("board" dili, 2026-11): beyaz karo + ince çizgisi + `shadow-modal`.
  * Tek satırlık etiket `rounded-lg` (24 piksellik `xl` otuz piksel yüksek bir
- * kutuda hapa dönerdi), açıklama kutusu `rounded-xl`. Giriş 0,96'dan,
- * kaynağı tetikleyici.
+ * kutuda hapa dönerdi), açıklama kutusu `rounded-xl`. Giriş 0,98.den (küçük kutu,
+ * ölçek farkı az), kaynağı tetikleyici.
  *
  * Aynı satırda çok sayıda tooltip varsa `TooltipProvider` ile sar: ilki
  * açıldıktan sonra komşulara geçerken gecikme beklenmez.
@@ -37,7 +37,7 @@ import { cn } from "@/lib/utils";
 export const TooltipProvider = Base.Provider;
 
 const SURFACE =
-  "z-50 border border-line bg-overlay text-strong shadow-modal origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-[var(--ease-brand)] data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0";
+  "z-50 border border-line bg-overlay text-strong shadow-modal origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-[var(--ease-brand)] data-starting-style:scale-[0.98] data-starting-style:opacity-0 data-ending-style:scale-[0.98] data-ending-style:opacity-0";
 
 type TooltipProps = {
   /** Görünen etiket. Tetikleyicinin `aria-label`ı ile aynı metin olmalı. */

@@ -53,7 +53,7 @@ const SURFACE =
 
 /* Dokunmatikte 44, farede 36 piksel satır; fare ve klavye aynı vurguyu paylaşır. */
 const ITEM =
-  "flex min-h-11 cursor-default select-none items-center gap-2.5 rounded-md px-2.5 text-base outline-none pointer-fine:min-h-9 data-highlighted:bg-primary-wash data-highlighted:text-strong data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "flex min-h-11 cursor-default select-none items-center gap-2.5 rounded-md px-2.5 text-base outline-none pointer-fine:min-h-9 data-highlighted:bg-primary-wash data-highlighted:text-strong data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 type ContentProps = Omit<ComponentProps<typeof Base.Popup>, "className"> & { className?: string };
 

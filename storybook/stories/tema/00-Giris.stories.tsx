@@ -273,7 +273,7 @@ const WAYS: Way[] = [
       {
         t: "dev-starter Yoksa: Görev Metni",
         d: "Claude Code, Cursor ya da Copilot'a yapıştır. Her bileşenin belgesinde o bileşene özel, adım adım metin var.",
-        title: "Ajan İçin Görev Metni",
+        title: "Ajan için Görev Metni",
         code: `Bu Next.js (Tailwind v4) projesine dev-starter kütüphanesinden "date-picker" bileşenini ekle.\n1. npx shadcn@latest add ${REGISTRY}/date-picker.json (components.json yoksa önce npx shadcn@latest init)\n2. Token'lar yoksa: npm i @ahmetakyapi/theme ve globals.css'e @import "@ahmetakyapi/theme/theme.css";\n3. Var olan dosyanın üstüne yazma, hex renk yazma, token sınıfı kullan.\n4. Bileşeni şurada kullan: <BURAYI DOLDUR>. typecheck ve lint temiz geçsin.`,
       },
     ],

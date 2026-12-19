@@ -152,7 +152,7 @@ export function CornerMascot({
           type="button"
           aria-label={label}
           onClick={greet}
-          className="grid size-16 place-items-center rounded-[1.25rem] bg-overlay/75 shadow-floating ring-2 ring-overlay backdrop-blur-sm transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 sm:size-[4.75rem] sm:rounded-[1.35rem]"
+          className="grid size-16 place-items-center rounded-[1.25rem] bg-overlay/75 shadow-floating ring-2 ring-overlay backdrop-blur-sm transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.97] sm:size-[4.75rem] sm:rounded-[1.35rem]"
         >
           {face ?? <Face look={look} />}
         </button>

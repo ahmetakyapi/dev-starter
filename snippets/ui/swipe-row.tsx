@@ -403,7 +403,7 @@ export function SwipeRow({
               focusTray.current = true;
               show(leadingActions.length ? "all" : "trailing");
             }}
-            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted outline-none transition-[color,opacity] hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
+            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted outline-none transition-[color,opacity] enabled:hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:cursor-default disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
           >
             <Ellipsis aria-hidden className="size-5" />
           </button>

@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kalp + sayaç: basınca kalp dolar ve küçük bir pop yapar (0,82 → 1,18 → 1,04), sayaçta yalnız değişen rakam yuvarlanır. İyimser: `onToggle` reddederse geri alınır, hata canlı bölgede okunur. Adı sayıyı söyler, `aria-pressed`. Sakin Akış turundan (yalnız davranış).",
+          "Kalp + sayaç: basınca kalp dolar ve bir kez pop yapar (yalnız açarken 1 → 1,15 → 1, 300 ms, yaysız; kapatırken ve hareket azaltmada yalnız renk), sayaçta yalnız değişen rakam yuvarlanır. İyimser: `onToggle` reddederse geri alınır, hata canlı bölgede okunur. Adı sayıyı söyler, `aria-pressed`. Sakin Akış turundan (yalnız davranış).",
       },
     },
   },

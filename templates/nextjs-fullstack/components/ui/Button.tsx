@@ -14,32 +14,38 @@ import { cn } from "@/lib/utils";
  * hassas işaretçide (fare) 36px'e iner.
  */
 
+/* DEVRE DIŞI: imleç `default`, `pointer-events-none` yok (decisions.md →
+   "açık kararlar kapandı" #2). Yerli `disabled` tıklamayı kendisi keser;
+   `aria-disabled` buton odaklanabilir kalır ki nedenini anlatan tooltip
+   açılabilsin, tıklamayı `Button`/`ButtonLink` işleyicisi yutar. Hover ve
+   basış yalnız etkin butonda: `not-disabled:not-aria-disabled:`.
+   BASIŞ boya bağlı: normal buton .97, ikon boyu (≤ 44 px kare) .92. */
 const BASE =
-  "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-[background-color,color,border-color,box-shadow,scale,filter] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-[background-color,color,border-color,box-shadow,scale,filter] duration-150 not-disabled:not-aria-disabled:active:scale-[0.97] disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 export const BUTTON_VARIANTS = {
   /* Ekranın TEK birincil eylemi: marka degradesi. Bir ekranda ikinci bir
      `brand` buton görüyorsan biri `primary` olmalı. */
-  brand: "bg-cta text-on-brand shadow-cta hover:brightness-95",
-  primary: "bg-primary text-on-primary shadow-cta hover:bg-primary-hover",
+  brand: "bg-cta text-on-brand shadow-cta not-disabled:not-aria-disabled:hover:brightness-95",
+  primary: "bg-primary text-on-primary shadow-cta not-disabled:not-aria-disabled:hover:bg-primary-hover",
   /* Beyaz karo: kenarı `shadow-raised`ın kıl halkası çizer (ayrı border
      yok, iki çizgi üst üste binip kalınlaşmasın). Üzerine gelince zemin
      değişmez, karo bir basamak YÜKSELİR: kuyunun üstünde de karo kalır. */
-  secondary: "bg-overlay text-strong shadow-raised hover:shadow-floating",
+  secondary: "bg-overlay text-strong shadow-raised not-disabled:not-aria-disabled:hover:shadow-floating",
   /* Vurgunun yıkanmış hali: ikinci derece ama renkli eylem ("Taslağa Kaydet"). */
-  soft: "bg-primary-wash text-primary-ink hover:bg-primary hover:text-on-primary",
-  ghost: "text-body hover:bg-surface-raised hover:text-strong",
-  danger: "bg-danger-wash text-danger hover:bg-danger hover:text-on-primary",
+  soft: "bg-primary-wash text-primary-ink not-disabled:not-aria-disabled:hover:bg-primary not-disabled:not-aria-disabled:hover:text-on-primary",
+  ghost: "text-body not-disabled:not-aria-disabled:hover:bg-surface-raised not-disabled:not-aria-disabled:hover:text-strong",
+  danger: "bg-danger-wash text-danger not-disabled:not-aria-disabled:hover:bg-danger not-disabled:not-aria-disabled:hover:text-on-primary",
   /* Sakin Akış birincil eylemi (`design-directions.md` → sakin-akis): koyu hap, degrade ve
      gölge yok; palet rengi yalnız bilgi taşıdığı yerde kalır. `brand` yerine seçilir, ikisi aynı ekranda olmaz. */
-  calm: "rounded-full bg-strong text-page hover:bg-strong/85",
+  calm: "rounded-full bg-strong text-page not-disabled:not-aria-disabled:hover:bg-strong/85",
 } as const;
 
 export const BUTTON_SIZES = {
   sm: "min-h-11 px-3 text-small pointer-fine:min-h-9",
   md: "min-h-11 px-4 text-base",
   lg: "min-h-12 px-6 text-read",
-  icon: "size-11",
+  icon: "size-11 not-disabled:not-aria-disabled:active:scale-[0.92]",
 } as const;
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS;
@@ -55,12 +61,43 @@ export function buttonClass({
 
 type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant; size?: ButtonSize };
 
-export function Button({ variant, size, className, type = "button", ...props }: ButtonProps) {
-  return <button type={type} className={buttonClass({ variant, size, className })} {...props} />;
+/** `aria-disabled` iken tıklama işleyiciye ulaşmaz (yerli `disabled` bunu kendisi yapar). */
+function isAriaDisabled(value: ComponentProps<"button">["aria-disabled"]) {
+  return value === true || value === "true";
+}
+
+export function Button({ variant, size, className, type = "button", onClick, ...props }: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={buttonClass({ variant, size, className })}
+      onClick={(event) => {
+        if (isAriaDisabled(props["aria-disabled"])) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+      {...props}
+    />
+  );
 }
 
 type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: ButtonVariant; size?: ButtonSize };
 
-export function ButtonLink({ variant = "secondary", size, className, ...props }: ButtonLinkProps) {
-  return <Link className={buttonClass({ variant, size, className })} {...props} />;
+export function ButtonLink({ variant = "secondary", size, className, onClick, ...props }: ButtonLinkProps) {
+  return (
+    <Link
+      className={buttonClass({ variant, size, className })}
+      onClick={(event) => {
+        // Devre dışı bağlantı gezinmez; odakta kalır, nedeni tooltip'le anlatılabilir.
+        if (isAriaDisabled(props["aria-disabled"])) {
+          event.preventDefault();
+          return;
+        }
+        onClick?.(event);
+      }}
+      {...props}
+    />
+  );
 }

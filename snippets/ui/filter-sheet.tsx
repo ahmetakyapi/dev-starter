@@ -98,7 +98,7 @@ export function FilterSheet({
             type="button"
             onClick={onClear}
             disabled={!clearable}
-            className="inline-flex min-h-11 items-center justify-center rounded-md px-4 text-base font-semibold text-body transition-colors hover:bg-surface-raised hover:text-strong disabled:pointer-events-none disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-md px-4 text-base font-semibold text-body transition-colors enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default disabled:opacity-50"
           >
             {clearLabel}
           </button>

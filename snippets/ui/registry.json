@@ -5572,13 +5572,11 @@
         "spinner"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
-        "motion": "^13.5.1",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false

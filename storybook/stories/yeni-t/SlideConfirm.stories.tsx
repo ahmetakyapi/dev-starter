@@ -17,7 +17,7 @@ const meta = {
     },
   },
   args: {
-    label: "Ödemek İçin Kaydır",
+    label: "Ödemek için Kaydır",
     confirmedLabel: "Ödeme Gönderildi",
     onConfirm: fn(),
   },
@@ -35,7 +35,7 @@ export const Default: Story = {
   name: "Varsayılan",
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const slider = canvas.getByRole("slider", { name: "Ödemek İçin Kaydır" });
+    const slider = canvas.getByRole("slider", { name: "Ödemek için Kaydır" });
     await expect(slider).toHaveAttribute("aria-valuenow", "0");
 
     slider.focus();
@@ -62,7 +62,7 @@ export const Default: Story = {
 
 export const Drag: Story = {
   name: "Sürükleme ve Erken Bırakma",
-  args: { label: "Teslimatı Onaylamak İçin Kaydır", confirmedLabel: "Teslimat Onaylandı" },
+  args: { label: "Teslimatı Onaylamak için Kaydır", confirmedLabel: "Teslimat Onaylandı" },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const slider = canvas.getByRole("slider");

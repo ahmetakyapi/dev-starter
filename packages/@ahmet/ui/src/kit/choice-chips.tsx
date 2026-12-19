@@ -77,7 +77,7 @@ export function ChoiceChips({ options, value, onValueChange, legend, max, showCo
               disabled={blocked}
               onClick={() => toggle(option.value)}
               className={cn(
-                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 pointer-fine:min-h-9 motion-reduce:transition-none",
+                "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none enabled:active:scale-[0.92] disabled:cursor-default disabled:opacity-50 pointer-fine:min-h-9 motion-reduce:transition-none",
                 selected ? "border-strong bg-strong text-page" : "border-line bg-overlay text-body shadow-raised hover:border-line-strong hover:text-strong",
               )}
             >

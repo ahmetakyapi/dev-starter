@@ -16,18 +16,21 @@ beklemesi `bekleme.md`.
 | Yükleniyor | Etiket opaklık 0'a iner ama kutusu kalır; spinner üstüne biner; genişlik piksel piksel aynı | spinner 100 ms sonra, en az 500 ms; etiket 120 ms, spinner 240 ms; tur 900 ms doğrusal |
 | Başarı | Yay işarete dönüşür, 1100 ms tutulur, etiket .15em aşağıdan döner | dönüşüm ~640 ms; spinner görünmediyse 360 ms çizim |
 | Hata | Mesaj alanın hemen altında, önceden ayrılmış bir satırda; alan bir kez sallanır | mesaj 200 ms; sallanma 480 ms, sönen sinüs, üç salınım, ±.3em |
-| Aç/kapa pop | Yalnız açarken 1 → 1.12 → 1 | 300 ms |
+| Aç/kapa pop | Yalnız açarken 1 → 1.15 → 1; kapatırken ve hareket azaltmada yalnız renk | ~300 ms, yaysız |
 | Kopyala | "Kopyalandı" etiketi aynı ızgara hücresinde; önce eski çıkar, sonra yeni gelir | çıkış 120 ms, giriş 220 ms; işaret 360 ms; 1100 ms tutulur |
 | İki adımlı silme | İlk basış "Silmek İçin Tekrar Bas"a geçer, tehlike tonu sağdan sola boşalır | 3000 ms doğrusal; zaman aşımı, Escape, odak kaybı sıfırlar |
 
 ## Kurallar
 
-- **Etiket değişmez.** "Kaydet" yükleniyorken "Kaydediliyor" olmaz; genişlik
-  zıplar, komşular itilir. Yüzleri (`idle / loading / success`) tek ızgara
-  hücresinde üst üste koy (`[grid-area:1/1]`); en geniş yüz genişliği belirler,
-  geçiş yalnız opaklık.
-- **Etiketi `visibility: hidden` ya da `display: none` ile gizleme:** erişilebilir
-  ad kaybolur. Opaklık 0 ve `aria-busy` kullan.
+- **Etiket değişebilir, genişlik değişmez** (karar #3). "Kaydediliyor",
+  "Kaydedildi" ne olduğunu spinner'dan iyi anlatır; zıplayan genişlik
+  komşuları ve tıklama hedefini kaydırır. Yüzleri (`idle / loading / success
+  / error`) tek ızgara hücresinde üst üste koy (`[grid-area:1/1]`); en geniş
+  yüz genişliği belirler, genişlik anime edilmez. Sabit etiketli butonda
+  (etiket yerinde, spinner üstte) etiket opaklıkla gizlenir, `aria-busy`.
+- **Etkin yüz görünür, ötekiler `invisible` + `aria-hidden`:** erişilebilir ad
+  her an görünen yüzden gelir; durum `sr-only` `role="status"`ta okunur.
+  Tek etiketi `visibility: hidden` ya da `display: none` ile gizleme, ad kaybolur.
 - **Gönderim korunur.** Async `onSubmit` iki kez çalışmaz: `useFormStatus`,
   `aria-busy`, ya da meşgulken erken dönüş.
 - **Odaklı buton `disabled` olursa odak `<body>`ye düşer.** Nedeni olan devre
@@ -66,24 +69,29 @@ yine döner, çünkü bilgi taşır.
 
 ## Bizde
 
-- `stateful-button`: etiketi değiştiriyor ve `width`i yayla anime ediyor
-  (düzen animasyonu); spinner gecikmesi ve alt sınırı yok; basış ölçeği yok;
-  `cursor-not-allowed`; sıfırlama 2400 ms.
-- `icon-button`: `aria-disabled:pointer-events-none` (tooltip açılamaz);
-  basış .95 (yuvarlak ikonda .92 olmalı).
+- `stateful-button`: etiket değişiyor, genişlik değişmiyor; dört yüz tek
+  ızgara hücresinde üst üste (etkin olmayan `invisible` + `aria-hidden`),
+  `width` animasyonu kalktı; basış .97 (19 Ara 2026). Eksik: spinner
+  gecikmesi ve alt sınırı yok; sıfırlama 2400 ms.
+- `icon-button`: `pointer-events-none` kalktı, `aria-disabled` iken tıklamayı
+  işleyici yutuyor, tooltip açılabiliyor; basış .92 (19 Ara 2026).
+- Şablon `Button`: `aria-disabled` iken `Button`/`ButtonLink` tıklamayı
+  yutuyor; hover ve basış yalnız etkin butonda; basış .97, `icon` boyu .92.
 - `copy-button`: işaret .85'ten pop'la geliyor; etiketli kullanımda paylaşılan
   hücre yok.
 - `input`: hata ipucunun yerini alıyor; ipucu yoksa satır açılıp alttaki
   içerik zıplıyor. Hata olabilen alanda `min-h-[1lh]` ayır.
 - `button-group`: bitişik düzende çocuklar basış ölçeğini taşıyor.
-- 17 dosyada `cursor-not-allowed`; 32 yerde `aria-label` yanında `title`
-  (çift, yavaş, stilsiz yerli tooltip).
+- `cursor-not-allowed` ve kontrolü kapatan `pointer-events-none` snippet ve
+  şablonlardan kalktı (19 Ara 2026); tarayıcı `devre-disi-imlec` ✗,
+  `devre-disi-tooltipsiz` ? ile yakalıyor.
 
-## Karar (Ahmet'in)
+## Karar (Ahmet'in, 19 Ara 2026'da kapandı)
 
-`cursor-not-allowed` mı `default` mu; `stateful-button` etiket değişimi mi
-sabit etiket + üstte spinner mı; beğeni pop'u (`guides/04` § 16 .82 → 1.18 →
-1.04) mı 1 → 1.12 → 1 mi.
+`knowledge/decisions.md` → "açık kararlar kapandı": devre dışı imleç
+`default`, `pointer-events-none` yok (#2); `stateful-button` etiketi değişir,
+genişliği değişmez (#3); beğeni pop'u yalnız açarken 1 → 1.15 → 1, ~300 ms,
+yaysız (#4); basış ölçeği boya bağlı .92 / .97 / .98 (#5).
 
 ## Doğrula
 

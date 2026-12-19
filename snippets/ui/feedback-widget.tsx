@@ -330,7 +330,7 @@ export function FeedbackWidget({
                   type="submit"
                   disabled={!canSend}
                   aria-busy={busy || undefined}
-                  className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-cta px-4 text-small font-semibold text-on-brand shadow-cta transition-[opacity,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus active:scale-[0.98] disabled:cursor-default disabled:opacity-50 motion-reduce:active:scale-100"
+                  className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-cta px-4 text-small font-semibold text-on-brand shadow-cta transition-[opacity,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus active:scale-[0.97] disabled:cursor-default disabled:opacity-50 motion-reduce:active:scale-100"
                 >
                   {spinning ? <Spinner size="sm" tone="current" label={null} /> : null}
                   {busy ? submittingLabel : status === "error" ? retryLabel : submitLabel}

@@ -42,10 +42,10 @@ export function FilterChip({ selected, icon, count: n, className, children, type
       type={type}
       aria-pressed={selected}
       className={cn(
-        "group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 pointer-fine:min-h-8",
+        "group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none enabled:active:scale-[0.92] disabled:cursor-default disabled:opacity-50 pointer-fine:min-h-8",
         selected
           ? "border-transparent bg-primary-wash text-primary-ink"
-          : "border-line bg-overlay text-body shadow-raised hover:border-line-strong hover:text-strong",
+          : "border-line bg-overlay text-body shadow-raised enabled:hover:border-line-strong enabled:hover:text-strong",
         className,
       )}
       {...props}
@@ -94,11 +94,11 @@ export function RemovableChip({ children, label, onRemove, leading, disabled, cl
         aria-label={`Kaldır: ${label}`}
         onClick={onRemove}
         disabled={disabled}
-        className="group -my-1.5 -mr-0.5 grid size-11 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 pointer-fine:size-8"
+        className="group -my-1.5 -mr-0.5 grid size-11 cursor-pointer place-items-center rounded-full outline-none focus-visible:outline-none disabled:cursor-default disabled:opacity-40 pointer-fine:size-8"
       >
         <span
           aria-hidden
-          className="grid size-5 place-items-center rounded-full text-muted transition-[background-color,color,transform] duration-150 group-hover:bg-surface-raised group-hover:text-strong group-active:scale-90 group-focus-visible:outline-2 group-focus-visible:outline-offset-1 group-focus-visible:outline-line-focus"
+          className="grid size-5 place-items-center rounded-full text-muted transition-[background-color,color,transform] duration-150 group-enabled:group-hover:bg-surface-raised group-enabled:group-hover:text-strong group-enabled:group-active:scale-[0.92] group-focus-visible:outline-2 group-focus-visible:outline-offset-1 group-focus-visible:outline-line-focus"
         >
           <X className="size-3" strokeWidth={2.5} />
         </span>

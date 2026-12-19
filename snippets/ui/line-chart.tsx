@@ -86,7 +86,7 @@ export function SeriesToggles({
             className={cn(
               "inline-flex h-11 items-center gap-2 rounded-full border px-3 text-small font-medium transition-[background-color,border-color,color,box-shadow] duration-150 pointer-fine:h-8",
               on ? "border-line bg-overlay text-strong shadow-raised" : "border-dashed border-line-strong bg-transparent text-muted hover:text-body",
-              last && "cursor-not-allowed",
+              last && "cursor-default",
             )}
           >
             <span

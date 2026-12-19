@@ -991,6 +991,10 @@ export type PaletteName = keyof typeof palettes
  */
 export const motion = {
   ease: [0.22, 1, 0.36, 1] as const,
+  // Eğri ailesi: çıkış, döngü, taşıma (theme.css `--ease-brand-in/-loop/-move`).
+  easeIn: [0.64, 0, 0.78, 0] as const,
+  easeLoop: [0.37, 0, 0.63, 1] as const,
+  easeMove: [0.76, 0, 0.24, 1] as const,
   dur: { fast: 0.16, base: 0.28, slow: 0.5, page: 0.6 },
   spring: {
     snappy: { type: 'spring', stiffness: 500, damping: 40 },

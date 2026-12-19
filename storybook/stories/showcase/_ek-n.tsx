@@ -57,7 +57,7 @@ export function PanoOneriCard({ s, className }: { s: PeriodStats; className?: st
       <WellTitle id="pano-oneri" hint="Dönem verisinden türeyen tek öneri; uygulamak senin kararın.">
         Günün Önerisi
       </WellTitle>
-      <InsightCallout title={`${WEEKDAY_ACC[busiest]} Günleri İçin Yanıt Kapasitesini Artır`} label="Öneri" icon={Sparkles} kind="insight" headingLevel={3}
+      <InsightCallout title={`${WEEKDAY_ACC[busiest]} Günleri için Yanıt Kapasitesini Artır`} label="Öneri" icon={Sparkles} kind="insight" headingLevel={3}
         actions={
           <Button size="sm" variant="secondary" onClick={() => navigate("inbox")}>
             Gelen Kutusunu Aç

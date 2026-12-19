@@ -77,7 +77,7 @@ function clearNative(input: HTMLInputElement) {
 }
 
 const innerButton =
-  "relative grid size-7 shrink-0 place-items-center rounded-sm text-muted transition-colors hover:bg-overlay hover:text-strong focus-visible:outline-offset-0 before:absolute before:-inset-2 before:content-[''] pointer-fine:before:hidden";
+  "relative grid size-7 shrink-0 place-items-center rounded-sm text-muted transition-colors enabled:hover:bg-overlay enabled:hover:text-strong focus-visible:outline-offset-0 before:absolute before:-inset-2 before:content-[''] pointer-fine:before:hidden";
 
 export function Input({
   label,
@@ -133,7 +133,7 @@ export function Input({
           s.box,
           readOnly && "bg-transparent hover:border-line-strong",
           error && "border-danger hover:border-danger",
-          disabled && "cursor-not-allowed opacity-50 hover:border-line-strong",
+          disabled && "cursor-default opacity-50 hover:border-line-strong",
         )}
       >
         {Leading ? <Leading aria-hidden className={cn(s.icon, "shrink-0 text-muted")} strokeWidth={2} /> : null}
@@ -154,7 +154,7 @@ export function Input({
           }}
           className={cn(
             s.text,
-            "h-full min-w-0 flex-1 bg-transparent text-strong outline-none placeholder:text-muted disabled:cursor-not-allowed",
+            "h-full min-w-0 flex-1 bg-transparent text-strong outline-none placeholder:text-muted disabled:cursor-default",
             // Tarayıcının kendi temizle/göz butonları bizimkilerle çakışmasın.
             "[&::-ms-reveal]:hidden [&::-webkit-search-cancel-button]:appearance-none",
             inputClassName,
@@ -187,7 +187,7 @@ export function Input({
             disabled={disabled}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => setRevealed((open) => !open)}
-            className={cn(innerButton, "-mr-1 disabled:pointer-events-none")}
+            className={cn(innerButton, "-mr-1 disabled:cursor-default")}
           >
             {revealed ? (
               <EyeOff aria-hidden className="size-4" strokeWidth={2} />

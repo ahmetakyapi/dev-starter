@@ -53,6 +53,8 @@ import * as m from "motion/react-m";        // ya da: import { m } from "motion/
 
 ```ts
 // lib/motion.ts — "use client" DEĞİL: sunucu bileşeni de okur
+import type { Transition } from "motion/react";
+
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const DUR = { fast: 0.16, base: 0.28, slow: 0.5, page: 0.6 } as const;
@@ -63,6 +65,16 @@ export const SPRING = {
 } as const;
 
 export const STAGGER = 0.06;
+
+// Eğri ailesinin öteki üçü (CSS karşılıkları aşağıda)
+export const EASE_IN = [0.64, 0, 0.78, 0] as const;   // çıkış
+export const EASE_LOOP = [0.37, 0, 0.63, 1] as const; // döngü
+export const EASE_MOVE = [0.76, 0, 0.24, 1] as const; // taşıma
+
+// Çıkış: süre girişin %55'i (ms'ye yuvarlı saniye), eğri EASE_IN
+export function exitOf(enter: number): Transition {
+  return { duration: Math.round(enter * 0.55 * 1000) / 1000, ease: EASE_IN };
+}
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -103,7 +115,14 @@ her zaman açık yazılır. Eğri ailesi dört token, elle `cubic-bezier` yok:
 ```
 
 JS'te çıkış tek yardımcıdan: `exitOf(girişSaniyesi)` → süre girişin %55'i,
-eğri ease-in. motion'da `exit={{ opacity: 0, transition: exitOf(0.16) }}`.
+eğri ease-in. motion'da `exit={{ opacity: 0, transition: exitOf(0.16) }}`;
+yalnız süre gerekirse `exitOf(d).duration`. Dört CSS tokenı
+`@ahmetakyapi/theme`de ve iki şablonun `app/globals.css`inde, JS dizileri
+(`EASE_IN`, `EASE_LOOP`, `EASE_MOVE`) ve `exitOf` paketin `variants`ında
+(`@ahmetakyapi/ui/core`) ve şablonların `lib/motion.ts`inde; tema tokenında
+`motion.easeIn/easeLoop/easeMove`. Değerlerin eşitliğini
+`tests/contract.test.ts` korur. Tailwind'de `ease-brand-in`, `ease-move`
+yardımcı sınıf olarak da gelir.
 
 ---
 
@@ -507,12 +526,26 @@ Kaynak ve gerekçe: `knowledge/references.md` → secki.dev.
   küre (`thinking-orb`), nokta matrisi (`pixel-loader`). Aynı kartta en çok
   biri: hepsi birden "çalışıyor"u bağırır.
 
+- **Basış ölçeği boya bağlı** (karar 19 Ara 2026, `knowledge/decisions.md` →
+  "açık kararlar kapandı" #5). Tek değer (`--press-scale`) yerine üç değer:
+  ikon ve küçük kontrol (≤ 40-44 px: ikon butonu, kapatma, onay kutusu,
+  takvim günü, çip, ok) **.92**; normal buton **.97**; geniş (> 240 px)
+  buton, kart ve yüzey **.98**. Aynı ölçek kartta büyük bir sıçrama, ikonda
+  görünmez; üç değer algılanan yer değiştirmeyi eşitler. Basış yalnız etkin
+  kontrolde (`enabled:` ya da `not-disabled:not-aria-disabled:`); bitişik
+  grup ve araç çubuğunda ölçek yok, yalnız dolgu.
+- **Vurgu pop'u yalnız açarken** (#4): beğeni kalbi 1 → 1,15 → 1, ~300 ms,
+  yaysız. Önceden küçülme yok (basış ölçeğini tekrarlar), 1'de biter.
+  Kapatırken ve hareket azaltmada yalnız renk.
+- **Devre dışı** (#2) imleç `default`, `pointer-events-none` yok; etiketi
+  değişen buton genişlik değiştirmez (#3, `stateful-button`).
+
 **Açık kararlar** (dış kaynaklar bizden farklı diyor, kullanıcı karar
 verecek; o güne dek mevcut kural geçerli): çıkışta `ease-in` yerine kısa
-`ease-out` (Emil ve Jakub), basış ölçeğinin tek değere (`--press-scale`)
-bağlanması (kodda 0,95 / 0,97 / 0,98 karışık), hareketi azaltmada CSS
-sıfırlamasının opaklık geçişini de öldürmesi, komut paletinin açılış
-animasyonu, `motion` 14'e geçiş (`x`/`y` donanım hızlandırması 14.2'de).
+`ease-out` (Emil ve Jakub), hareketi azaltmada CSS sıfırlamasının opaklık
+geçişini de öldürmesi, komut paletinin açılış animasyonu, `motion` 14'e
+geçiş (`x`/`y` donanım hızlandırması 14.2'de). Basış ölçeği 19 Ara 2026'da
+kapandı (yukarıda).
 
 ## 16. Sakin Akış Hareket Tablosu (2026-11-27)
 
@@ -522,13 +555,13 @@ Yön `sakin-akis` seçildiyse (`knowledge/design-directions.md`) süreler bu tab
 | Sınıf | Süre | Örnek |
 |---|---|---|
 | Renk / zemin | 150 ms | hover yıkama, halka |
-| Basma | 150 ms, scale .97-.98 | buton, kart |
+| Basma | 150 ms, scale .92 / .97 / .98 (§ 15) | ikon, buton, kart |
 | Küçük yüzey | 200-280 ms | tooltip, menü, panel |
 | İçerik girişi | 480 ms (+80), y 6 px, blur 2 px | sekme paneli, sayfa (`kz-enter`) |
 | Kayan gösterge | 560 ms | sekme ve seçim hapı |
 | Düzen değişimi | 600 ms | Akış ↔ Masonry, kart yeri |
 | Kaydırmaya bağlı | ekranın %98'i → %42'si | `scroll-focus`: opacity .34→1, blur 8→0, y 18→0 |
-| Vurgu pop | 240-420 ms | beğeni kalbi .82 → 1.18 → 1.04 |
+| Vurgu pop | ~300 ms, yaysız | beğeni kalbi yalnız açarken 1 → 1.15 → 1 |
 | Sahne döngüsü | 0,9-2,6 sn adım | `shot-card fit` ürün ekranı, yalnız görünümdeyken |
 
 Hareket azaltmada: göstergeler zıplar, içerik yalnız 200 ms solar, döngüler son anlamlı karede
@@ -552,10 +585,12 @@ En sık ihtiyaç duyulan beş sayı:
 | Sürükleme bırakışı | konum + hız izdüşümü; yalnız mesafe değil |
 | Liste | yer değiştirmede kademe yok; çıkış 180 ms, boşluk ⅔'te kapanır |
 
-**Açık karar (2026-12-19):** bu bölüm § 2'deki `--ease-brand-in`,
-`--ease-loop`, `--ease-move` tokenlarını ve `exitOf` yardımcısını anar; ancak
-bunlar henüz ne `@ahmetakyapi/theme`de ne şablonların `lib/motion.ts`inde
-tanımlı. Ya tokenlar pakete ve şablonlara girer ya da § 2 düzeltilir.
+**Karar (2026-12-19, kapandı):** § 2'deki `--ease-brand-in`, `--ease-loop`,
+`--ease-move` tokenları ve `exitOf` yardımcısı koda girdi (tema paketi, UI
+paketi, iki şablon); rehber ile kod aynı değerleri taşır. Bağlı katmanlar
+(popover, menü, select, tooltip, hover kart) tetikleyiciden açılır
+(`origin-(--transform-origin)`), modal diyalog ve çekmece merkezde doğar.
+Gerekçe: `knowledge/decisions.md` → "açık kararlar kapandı", madde 1 ve 6.
 
 ## Kontrol Listesi
 

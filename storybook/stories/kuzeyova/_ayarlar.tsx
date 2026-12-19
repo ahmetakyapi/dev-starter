@@ -270,7 +270,7 @@ function UsersSection({ users, setUsers, perms, setPerms, force, setForce }: { u
 
       <Panel id="ay-2fa" title="Güvenlik Kuralları">
         <div className="grid gap-3 p-4 sm:p-5">
-          <Switch label="Bütün Kullanıcılar İçin İkinci Doğrulama Zorunlu" hint="Açıkken ikinci doğrulaması kapalı kullanıcılar bir sonraki girişte kurulum yapmak zorunda kalır." checked={force} onChange={(e) => setForce(e.target.checked)} />
+          <Switch label="Bütün Kullanıcılar için İkinci Doğrulama Zorunlu" hint="Açıkken ikinci doğrulaması kapalı kullanıcılar bir sonraki girişte kurulum yapmak zorunda kalır." checked={force} onChange={(e) => setForce(e.target.checked)} />
           <p className="flex items-center gap-2 text-small text-muted">
             <ShieldCheck aria-hidden className="size-4" /> {users.filter((u) => !u.twoFactor && !force && u.active).length} etkin kullanıcıda ikinci doğrulama kapalı.
           </p>

@@ -277,7 +277,7 @@ Veri gösteren her panelin dört hali vardır; tasarımda dördü de çizilir:
 ## 6. Title Case
 
 Başlık, buton, sekme, rozet, tablo başlığı, künye: **Title Case**.
-Paragraf, açıklama, hata mesajı gövdesi, yer tutucu, `aria-label`: cümle.
+Paragraf, açıklama, hata mesajı gövdesi, yer tutucu: cümle. Kontrolü adlandıran `aria-label`: Title Case (2026-12-19).
 
 ✅ `Tümünü Gör` · `Hesabımı Sil` · `Son 30 Gün` · `15 Dakika Gecikmeli`
 ❌ `Tümünü gör` · `Hesabımı sil` · `son 30 gün`

@@ -21,7 +21,7 @@ const meta = {
   render: (args) => (
     <Frame>
       <div className="grid justify-items-center gap-3">
-        <span className="rounded-full bg-cta px-5 py-2.5 text-base font-medium text-on-brand shadow-cta">Mac İçin İndir</span>
+        <span className="rounded-full bg-cta px-5 py-2.5 text-base font-medium text-on-brand shadow-cta">Mac için İndir</span>
         <TrustLine {...args} />
       </div>
     </Frame>

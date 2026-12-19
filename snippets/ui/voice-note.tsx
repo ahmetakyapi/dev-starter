@@ -67,7 +67,7 @@ function spokenClock(sec: number): string {
 const clamp01 = (v: number) => Math.min(1, Math.max(0, Number.isFinite(v) ? v : 0));
 
 const ROUND =
-  "grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,color,scale] duration-150 active:scale-[0.94] motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-40";
+  "grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,color,scale] duration-150 enabled:active:scale-[0.92] motion-reduce:active:scale-100 disabled:cursor-default disabled:opacity-40";
 
 export function VoiceNote({
   recording,

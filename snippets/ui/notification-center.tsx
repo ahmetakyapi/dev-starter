@@ -145,7 +145,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
                 type="button"
                 disabled={!unread.length}
                 onClick={() => onMarkRead(unread.map((item) => item.id))}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-small font-medium text-primary-ink transition-[background-color,opacity] hover:bg-primary-wash disabled:pointer-events-none disabled:opacity-40 pointer-fine:min-h-8"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-small font-medium text-primary-ink transition-[background-color,opacity] enabled:hover:bg-primary-wash disabled:cursor-default disabled:opacity-40 pointer-fine:min-h-8"
               >
                 <CheckCheck aria-hidden className="size-3.5" strokeWidth={2} />
                 Tümünü Okundu İşaretle

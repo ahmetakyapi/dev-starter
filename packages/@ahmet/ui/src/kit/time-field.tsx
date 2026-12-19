@@ -159,7 +159,8 @@ export function TimeField({
       <span
         ref={refs[seg]}
         role="spinbutton"
-        tabIndex={disabled ? -1 : 0}
+        // Devre dışıyken tıklamayla da odak almaz (tabIndex -1 fareyle odaklanırdı).
+        tabIndex={disabled ? undefined : 0}
         aria-label={labelText}
         aria-valuemin={0}
         aria-valuemax={max[seg]}
@@ -194,13 +195,13 @@ export function TimeField({
         aria-labelledby={labelId}
         aria-describedby={describedBy}
         onClick={(event) => {
-          if (event.target === event.currentTarget) focusSegment(parts.h === null ? "h" : "m");
+          if (!disabled && event.target === event.currentTarget) focusSegment(parts.h === null ? "h" : "m");
         }}
         className={cn(
-          "flex min-h-11 w-full max-w-40 cursor-text items-center justify-between gap-2 rounded-md border border-line-strong bg-surface-sunken shadow-well px-2 text-base font-semibold transition-[color,background-color,border-color,box-shadow]",
-          "hover:border-primary-soft has-focus:border-line-focus has-focus:shadow-focus",
+          "flex min-h-11 w-full max-w-40 items-center justify-between gap-2 rounded-md border border-line-strong bg-surface-sunken shadow-well px-2 text-base font-semibold transition-[color,background-color,border-color,box-shadow]",
+          "has-focus:border-line-focus has-focus:shadow-focus",
           error && "border-danger",
-          disabled && "pointer-events-none opacity-50",
+          disabled ? "cursor-default opacity-50" : "cursor-text hover:border-primary-soft",
         )}
       >
         <span className="flex items-center">

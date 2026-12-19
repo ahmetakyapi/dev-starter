@@ -61,7 +61,7 @@ export function Switch({
       className={cn(
         'group/switch relative flex min-h-11 cursor-pointer items-center gap-3 py-1.5',
         placement === 'end' && 'justify-between',
-        disabled && 'cursor-not-allowed opacity-50',
+        disabled && 'cursor-default opacity-50',
         className,
       )}
     >

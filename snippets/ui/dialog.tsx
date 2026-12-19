@@ -223,7 +223,7 @@ export function Dialog({
             onClick={() => onOpenChange(false)}
             aria-label={closeLabel}
             title={closeLabel}
-            className="-mt-2 -mr-2 inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-[background-color,color,scale] hover:bg-surface-raised hover:text-strong active:scale-95 pointer-fine:size-9 pointer-fine:-mt-1 pointer-fine:-mr-1 [&_svg]:size-[1.125rem]"
+            className="-mt-2 -mr-2 inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-[background-color,color,scale] hover:bg-surface-raised hover:text-strong active:scale-[0.92] pointer-fine:size-9 pointer-fine:-mt-1 pointer-fine:-mr-1 [&_svg]:size-[1.125rem]"
           >
             <X aria-hidden strokeWidth={1.75} />
           </button>
