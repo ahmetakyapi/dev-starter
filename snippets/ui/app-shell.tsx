@@ -190,7 +190,7 @@ export function AppShell({
   const narrow = compact ? "w-13" : "w-[4.25rem]";
   const slot = (state: { collapsed: boolean }) => (typeof header === "function" ? header(state) : header);
   const toggleLabel = collapsed ? "Kenar Çubuğunu Genişlet" : "Kenar Çubuğunu Daralt";
-  const motion = ready ? "transition-[width] duration-200 ease-out motion-reduce:transition-none" : "";
+  const motion = ready ? "transition-[width] duration-200 ease-out motion-reduce:transition-none" : ""; /* davranis-ok: kenar çubuğu daralınca içerik gerçekten yer değiştirmeli; tek seferlik 200 ms, transform ile taklit edilemez */
 
   const startPeek = (event: React.PointerEvent) => {
     if (!peek || !collapsed || event.pointerType !== "mouse") return;

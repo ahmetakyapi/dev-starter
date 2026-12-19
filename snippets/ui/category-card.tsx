@@ -75,7 +75,7 @@ export function CategoryCard({
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <H className="text-read font-semibold [overflow-wrap:anywhere] text-strong">
-          <a href={href} aria-describedby={metaId} className="outline-none after:absolute after:inset-0 after:rounded-xl">
+          <a href={href} aria-describedby={metaId} className="outline-none after:absolute after:inset-0 after:rounded-xl">{/* davranis-ok: halka kartta (has-[a:focus-visible]) */}
             {title}
           </a>
         </H>

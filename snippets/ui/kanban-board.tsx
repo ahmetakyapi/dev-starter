@@ -549,7 +549,7 @@ export function KanbanBoard({
           })}
         </div>
 
-        <p aria-live="assertive" className="sr-only">
+        <p aria-live="assertive" className="sr-only">{/* davranis-ok: klavyeyle taşıma adımı anında okunmalı (sürükle-bırak duyurusu), zamanlayıcı değil */}
           {live}
         </p>
 

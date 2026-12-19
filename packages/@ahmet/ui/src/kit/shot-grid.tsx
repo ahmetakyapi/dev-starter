@@ -301,7 +301,7 @@ export function ShotGridToolbar<T extends ShotGridItem>({
                 hold();
                 grid.setValue(filter.key, e.target.value);
               }}
-              className="absolute inset-0 cursor-pointer appearance-none opacity-0 outline-none"
+              className="absolute inset-0 cursor-pointer appearance-none opacity-0 outline-none" /* davranis-ok: görünmez select; halka etikette (has-[select:focus-visible]) */
             >
               <option value={ALL}>{allLabel}</option>
               {filter.options.map((o) => (

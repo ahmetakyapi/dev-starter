@@ -33,6 +33,26 @@ import { cn } from "@/lib/utils";
 
 export type TourStep = { target: string; title: string; body: string };
 
+/* Açan öğe: Safari (macOS) tıklanan butona odak VERMEZ; `activeElement`
+   gövde kalır ve kapanışta odak sayfanın başına düşerdi. Son basılan
+   odaklanabilir öğe yakalama evresinde saklanır, odak yoksa o kullanılır. */
+let lastPressed: HTMLElement | null = null;
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("button, a[href], [role='button'], [tabindex]") : null;
+      if (target) lastPressed = target;
+    },
+    true,
+  );
+}
+function openerOf(): HTMLElement | null {
+  const active = document.activeElement; // davranis-ok: Safari yedeği aşağıda (lastPressed)
+  if (active instanceof HTMLElement && active !== document.body) return active;
+  return lastPressed?.isConnected ? lastPressed : null;
+}
+
 type ProductTourProps = {
   steps: readonly TourStep[];
   open: boolean;
@@ -78,7 +98,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
     else setBox(null);
   }
   useEffect(() => {
-    if (open) opener.current = document.activeElement as HTMLElement | null;
+    if (open) opener.current = openerOf();
     else opener.current?.focus?.();
   }, [open]);
 
@@ -184,7 +204,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
         onKeyDown={onKeyDown}
         style={cardStyle}
         className={cn(
-          "fixed w-[min(22rem,calc(100vw-2rem))] rounded-2xl bg-overlay p-5 text-body shadow-modal outline-none",
+          "fixed w-[min(22rem,calc(100vw-2rem))] rounded-2xl bg-overlay p-5 text-body shadow-modal outline-none", /* davranis-ok: kart programla odaklanır; halka içteki butonlarda */
           narrow || !box ? "inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] mx-auto w-auto max-w-md" : "",
         )}
       >
@@ -210,7 +230,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
         <div className="mt-5 flex items-center justify-between gap-3">
           <div aria-hidden className="flex gap-1">
             {steps.map((s, i) => (
-              <span key={s.title} className={cn("h-1.5 rounded-full transition-[width,background-color] duration-300", i === index ? "w-4 bg-primary" : "w-1.5 bg-line-strong")} />
+              <span key={s.title} className={cn("h-1.5 rounded-full transition-[width,background-color] duration-300", i === index ? "w-4 bg-primary" : "w-1.5 bg-line-strong")} /* davranis-ok: adım noktası etkin olunca uzar; 6 px'lik tek öğe */ />
             ))}
           </div>
           <div className="flex gap-2">

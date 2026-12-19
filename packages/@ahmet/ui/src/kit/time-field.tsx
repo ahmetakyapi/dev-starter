@@ -173,7 +173,7 @@ export function TimeField({
           typed.current = "";
         }}
         className={cn(
-          "rounded-sm px-1 py-0.5 tabular-nums caret-transparent outline-none transition-colors",
+          "rounded-sm px-1 py-0.5 tabular-nums caret-transparent outline-none transition-colors", /* davranis-ok: odakta dolgu (bg-primary) halkanın yerini tutar */
           // Dolgu: alan zemininde wash + ink 4,27:1 kalıyordu; primary/on-primary AA (testli).
           "focus:bg-primary focus:text-on-primary",
           current === null ? "text-muted" : "text-strong",
@@ -186,7 +186,7 @@ export function TimeField({
 
   return (
     <div className={cn("grid content-start gap-1.5", className)}>
-      <span id={labelId} onClick={() => focusSegment("h")} className="w-fit text-small font-semibold text-strong">
+      <span id={labelId} onClick={() => focusSegment("h")} className="w-fit text-small font-semibold text-strong">{/* davranis-ok: <label> kısayolu; klavye bölümlere doğrudan girer */}
         {label}
       </span>
       <div

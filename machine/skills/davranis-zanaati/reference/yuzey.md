@@ -68,9 +68,10 @@ ve `inert` aynen çalışır.
   çıkış `--ease-brand` (ease-out) kullanıyor; proje kuralı ease-in (`exitOf`).
 - `tooltip`: ölçek .96 → .98 olmalı; çıkış girişle aynı 150 ms.
   `TooltipProvider` uygulama kökünde değil (bkz. `niyet.md`).
-- `dialog`, `sheet`: açılış ve kapanış aynı süre (200 / 300 ms). Açanı
-  `document.activeElement`tan alıyor (Safari açığı); `command-palette` ve
-  `use-scroll-lock` da öyle.
+- `dialog`, `sheet`: açılış ve kapanış aynı süre (200 / 300 ms). Açan
+  artık `openerOf()`: odak varsa o, yoksa (Safari tıklanan butona odak
+  vermez) yakalama evresinde saklanan son basılan öğe; `command-palette`,
+  `media-lightbox`, `product-tour` ve `use-scroll-lock` da aynı (19 Ara 2026).
 - `expandable-card`: odak `setTimeout(30)` ile ve `preventScroll`suz
   giriyor; sayfaya `inert` yok; açılış ve kapanış aynı yay.
 - Kayan bütün yüzeylerde `scale(0)` yok (slop-scan #11 yakalıyor).

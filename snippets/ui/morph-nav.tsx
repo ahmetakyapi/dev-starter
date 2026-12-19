@@ -69,11 +69,11 @@ type MorphNavProps = {
 };
 
 const CSS = `
-.ui-morph-shell { transition: width 280ms var(--ease-brand), height 280ms var(--ease-brand), opacity 180ms var(--ease-brand), transform 280ms var(--ease-brand); }
+.ui-morph-shell { transition: width 280ms var(--ease-brand), height 280ms var(--ease-brand), opacity 180ms var(--ease-brand), transform 280ms var(--ease-brand); } /* davranis-ok: kabuk biçim değiştirir (morph); boyut animasyonu bileşenin kendisi */
 .ui-morph-panel { transition: opacity 220ms var(--ease-brand), transform 280ms var(--ease-brand), filter 220ms var(--ease-brand); }
 .ui-morph-panel[data-state="before"] { opacity: 0; transform: translateX(-24px); filter: blur(6px); }
 .ui-morph-panel[data-state="after"] { opacity: 0; transform: translateX(24px); filter: blur(6px); }
-.ui-morph-glide { transition: transform 280ms var(--ease-brand), width 280ms var(--ease-brand), opacity 160ms var(--ease-brand); }
+.ui-morph-glide { transition: transform 280ms var(--ease-brand), width 280ms var(--ease-brand), opacity 160ms var(--ease-brand); } /* davranis-ok: kayan vurgu hedef sekmenin genişliğini alır; tek öğe */
 .ui-morph[data-reduce] .ui-morph-shell, .ui-morph[data-reduce] .ui-morph-panel, .ui-morph[data-reduce] .ui-morph-glide { transition: none; }`;
 
 const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;

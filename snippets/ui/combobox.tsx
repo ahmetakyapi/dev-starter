@@ -100,7 +100,7 @@ export function Combobox({
         <Base.Positioner sideOffset={6} collisionPadding={8} className="z-50 outline-none">
           <Base.Popup className="w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-xl border border-line bg-overlay p-1.5 text-body shadow-modal transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-[0.96] data-starting-style:opacity-0">
             <Base.Empty className="px-3 py-5 text-center text-base text-muted empty:hidden">{emptyText}</Base.Empty>
-            <Base.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">
+            <Base.List className="max-h-[min(20rem,var(--available-height))] overflow-y-auto overscroll-contain outline-none data-empty:hidden">{/* davranis-ok: liste odağı Base UI vurgusuyla (data-highlighted) gösterilir */}
               {(item: ComboboxItem) => (
                 <Base.Item
                   key={item.value}

@@ -91,7 +91,7 @@ export function Dial({
     const onWheel = (event: WheelEvent) => {
       if (document.activeElement !== el) return;
       event.preventDefault();
-      latest.current.set(latest.current.value + (event.deltaY < 0 ? step : -step));
+      latest.current.set(latest.current.value + (event.deltaY < 0 ? step : -step)); /* davranis-ok: tekerlek adımı, sürükleme bırakışı değil */
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);

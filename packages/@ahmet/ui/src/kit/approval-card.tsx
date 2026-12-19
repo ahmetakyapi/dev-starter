@@ -2,6 +2,7 @@
 import { Check, X } from "lucide-react";
 import { useId, useState, type ElementType, type ReactNode } from "react";
 import { Spinner } from "./spinner";
+import { useDelayedFlag } from "./use-delayed-flag";
 import { cn } from "../utils";
 
 /**
@@ -161,6 +162,8 @@ export function ApprovalCard({
   const { current, pressed, error, decide } = useDecision(state, onDecision, errorText);
   const decided = current === "approved" || current === "rejected";
   const busy = current === "submitting";
+  // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
+  const spinning = useDelayedFlag(busy, 100, 500);
 
   return (
     <section aria-labelledby={`${id}-t`} className={cn("relative overflow-hidden rounded-[1.25rem] bg-overlay ring-1 ring-line shadow-raised", className)}>
@@ -243,11 +246,11 @@ export function ApprovalCard({
         {!decided && (
           <div className="flex flex-wrap justify-end gap-2">
             <button type="button" disabled={busy} onClick={() => decide("rejected", text)} className={cn(BTN, "bg-overlay text-strong ring-1 ring-line hover:bg-surface")}>
-              {busy && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
+              {spinning && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
               {rejectLabel}
             </button>
             <button type="button" disabled={busy} onClick={() => decide("approved", text)} className={cn(BTN, "bg-strong text-page shadow-raised hover:bg-strong/90")}>
-              {busy && pressed === "approved" ? (
+              {spinning && pressed === "approved" ? (
                 <Spinner size="sm" label="Gönderiliyor" tone="current" />
               ) : (
                 <span aria-hidden className="grid size-4 place-items-center rounded-full bg-success text-on-brand">
@@ -293,6 +296,8 @@ export function ApprovalStrip({
   const { current, pressed, error, decide } = useDecision(state, onDecision, errorText);
   const decided = current === "approved" || current === "rejected";
   const busy = current === "submitting";
+  // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
+  const spinning = useDelayedFlag(busy, 100, 500);
   const PILL = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-small font-medium ring-1 ring-line bg-overlay transition-[scale,background-color] duration-150 hover:bg-surface active:scale-[0.97] disabled:opacity-60 pointer-fine:min-h-7";
   return (
     <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface px-3 py-2", className)}>
@@ -311,11 +316,11 @@ export function ApprovalStrip({
       {!decided && (
         <span className="flex gap-1.5">
           <button type="button" disabled={busy} onClick={() => decide("rejected", "")} className={cn(PILL, "text-danger")}>
-            {busy && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
+            {spinning && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
             {rejectLabel}
           </button>
           <button type="button" disabled={busy} onClick={() => decide("approved", "")} className={cn(PILL, "text-success")}>
-            {busy && pressed === "approved" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
+            {spinning && pressed === "approved" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
             {approveLabel}
           </button>
         </span>

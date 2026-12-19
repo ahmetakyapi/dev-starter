@@ -1,0 +1,104 @@
+{
+  "name": "search",
+  "plan": {
+    "nesne": "Sayfanın üstünde duran büyüteç, merceğinde çarpı",
+    "ozellikler": [
+      "kıvrık köşesiz düz sayfa",
+      "kalın mercek",
+      "çapraz sap"
+    ],
+    "benzeyen": "Saat ya da tabak",
+    "ayiran": "Sapı: yuvarlak tek başına büyüteç okunmaz",
+    "baglam": "Mercekte çarpı: aranan bulunmadı"
+  },
+  "parts": [
+    {
+      "rect": [
+        0,
+        0,
+        110,
+        140
+      ],
+      "r": 8,
+      "h": 5
+    },
+    {
+      "line": [
+        [
+          18,
+          24
+        ],
+        [
+          70,
+          24
+        ]
+      ],
+      "z": 5,
+      "tone": 3
+    },
+    {
+      "line": [
+        [
+          18,
+          40
+        ],
+        [
+          86,
+          40
+        ]
+      ],
+      "z": 5,
+      "tone": 3
+    },
+    {
+      "line": [
+        [
+          86,
+          74.4
+        ],
+        [
+          110,
+          50.4
+        ],
+        [
+          101.6,
+          42
+        ],
+        [
+          77.6,
+          66
+        ]
+      ],
+      "closed": true,
+      "r": 4,
+      "h": 8,
+      "z": 5
+    },
+    {
+      "circle": [
+        62,
+        90,
+        28
+      ],
+      "h": 8,
+      "z": 5
+    },
+    {
+      "circle": [
+        62,
+        90,
+        19
+      ],
+      "z": 13,
+      "tone": 3
+    },
+    {
+      "cross": [
+        62,
+        90,
+        14
+      ],
+      "z": 13
+    }
+  ]
+}

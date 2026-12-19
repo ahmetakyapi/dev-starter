@@ -1,0 +1,15 @@
+{
+  "name": "step-launch",
+  "plan": {
+    "nesne": "Kaide üstünde dalgalanan bayrak",
+    "ozellikler": ["yuvarlak kaide", "dik direk", "üçgen flama"],
+    "benzeyen": "Konum iğnesi",
+    "ayiran": "Direkten yana açılan flama",
+    "baglam": "Flama direğin tepesinde: hedefe varıldı, yayında"
+  },
+  "parts": [
+    { "circle": [0, 0, 40], "h": 8 },
+    { "line": [[0, 8], [0, 112]], "plane": "xz", "at": 0, "tone": 1 },
+    { "line": [[2, 110], [52, 98], [2, 84]], "closed": true, "r": 2, "plane": "xz", "at": 0, "h": 3 }
+  ]
+}

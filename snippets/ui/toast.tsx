@@ -20,6 +20,8 @@ import { cn } from "@/lib/utils";
  *   toast.success("Taslak kaydedildi");
  *   toast.error("Ödeme alınamadı", { description: "Kart limiti yetersiz." });
  *   toast.undo("3 dosya silindi", () => restore(ids));
+ *   // geç işleyen geri al: silme ANCAK bildirim geri alınmadan kapanınca
+ *   toast.undo("3 dosya silindi", () => {}, { commit: () => remove(ids) });
  *   toast.promise(save(), { loading: "Kaydediliyor", success: "Kaydedildi", error: "Kaydedilemedi" });
  *
  * HEADLESS KATMAN Base UI Toast: zamanlayıcı (fare üstündeyken, odaktayken
@@ -50,6 +52,22 @@ import { cn } from "@/lib/utils";
  * `shadow-floating`, `rounded-xl`. Renkli zemin YOK: tür ikonun renginde
  * ve sözde; dört renkli kutu sayfada bağırırdı. Eylem ikincil karo buton.
  *
+ * TEKRAR: aynı tür + aynı düz metin başlık + aynı açıklama görünür yığında
+ * zaten varsa yeni karo açılmaz; var olan karo "×3" sayacı alır ve süresi
+ * baştan başlar (Base UI aynı kimlikle eklemede saati yeniler). Üç kez gelen
+ * aynı hata üç karo değil, tek karo + sayıdır; ekran okuyucu sayıyı da okur.
+ * Kimlik verilen, eylemli ve geri al bildirimleri birleşmez (her silme ayrı
+ * geri alınır).
+ *
+ * GEÇ İŞLEYEN GERİ AL: `toast.undo(..., { commit })` verilirse yıkıcı iş
+ * hemen değil, bildirim GERİ ALINMADAN kapanınca koşar (süre dolması,
+ * kaydırma, kapat butonu, sayfadan ayrılma `pagehide`). Arayüz kaydı hemen
+ * gizler, sunucu ancak karar kesinleşince yazar: geri al gerçekten geri alır.
+ * Sayfa kapanırken koşan `commit` içinde `fetch(..., { keepalive: true })`
+ * kullan. ⌘Z / Ctrl+Z en yeni geri al bildirimini geri alır (yazı alanında
+ * değilken). `commit` verilmezse eski davranış: iş çağıran tarafta zaten
+ * yapılmıştır, "Geri Al" yalnız `onUndo`yu çağırır.
+ *
  * TEK TOASTER: iki Toaster aynı yöneticiye abone olsa her bildirim iki kez
  * çıkardı. İkinci Toaster sessizce çizilmez, ilki kalkınca devralır
  * (Storybook belgeler sayfası gibi birden çok örneğin aynı anda durduğu
@@ -60,6 +78,9 @@ type ToastType = "success" | "error" | "warning" | "info" | "loading";
 
 type ToastAction = { label: string; onClick: () => void };
 
+/** Karo verisi: birleşen tekrarların sayısı. */
+type ToastData = { count?: number };
+
 export type ToastOptions = {
   description?: ReactNode;
   action?: ToastAction;
@@ -69,7 +90,7 @@ export type ToastOptions = {
   id?: string;
 };
 
-const manager = Toast.createToastManager();
+const manager = Toast.createToastManager<ToastData>();
 let seq = 0;
 
 /* Toaster abone olmadan çağrılan bildirim (sayfa açılışında, yönlendirme
@@ -108,8 +129,53 @@ export function readTime(title: ReactNode, description?: ReactNode, type: ToastT
 /** Yükleniyor durumu en az bu kadar görünür: hızlı sonuç bir an yanıp sönmesin. */
 const MIN_LOADING_MS = 600;
 
+/* Tekrar birleşmesi: anahtar (tür + başlık + açıklama) → görünen karo.
+   Karo kapanınca anahtar silinir; sonraki aynı mesaj yeni karo açar. */
+const openByKey = new Map<string, { id: string; count: number }>();
+const plain = (node: ReactNode) => (typeof node === "string" || typeof node === "number" ? String(node) : null);
+
+function dedupeKey(type: ToastType, title: ReactNode, description: ReactNode, action: ToastAction | undefined) {
+  const t = plain(title);
+  const d = description === null || description === undefined ? "" : plain(description);
+  if (t === null || d === null || action || type === "loading") return null;
+  return `${type}\u0000${t}\u0000${d}`;
+}
+
+/* Geri alınabilen bekleyen işler: sayfa kapanırken hepsi işlenir, ⌘Z en
+   yenisini geri alır. */
+type Pending = { id: string; commit: () => void; undo: () => void; settled: boolean };
+const pending: Pending[] = [];
+
+function settle(entry: Pending, how: "commit" | "undo") {
+  if (entry.settled) return;
+  entry.settled = true;
+  pending.splice(pending.indexOf(entry), 1);
+  (how === "commit" ? entry.commit : entry.undo)();
+}
+
 function show(type: ToastType, title: ReactNode, { description, action, timeout, id: given }: ToastOptions = {}) {
+  const key = given ? null : dedupeKey(type, title, description, action);
+  const hit = key ? openByKey.get(key) : undefined;
+  if (hit) {
+    // Aynı kimlikle yeniden eklemek karoyu yerinde günceller ve saati yeniler.
+    hit.count += 1;
+    const { id, count } = hit;
+    whenReady(() =>
+      manager.add({
+        id,
+        type,
+        title,
+        description,
+        timeout: timeout ?? (type === "error" ? 0 : readTime(title, description, type)),
+        priority: type === "error" ? "high" : "low",
+        data: { count },
+        onClose: () => openByKey.delete(key!),
+      }),
+    );
+    return id;
+  }
   const id = given ?? `toast-${++seq}`;
+  if (key) openByKey.set(key, { id, count: 1 });
   whenReady(() =>
     manager.add({
       id,
@@ -119,9 +185,52 @@ function show(type: ToastType, title: ReactNode, { description, action, timeout,
       timeout: timeout ?? (type === "error" || type === "loading" ? 0 : readTime(title, description, type, Boolean(action))),
       priority: type === "error" ? "high" : "low",
       actionProps: actionProps(action, id),
+      onClose: key ? () => openByKey.delete(key) : undefined,
     }),
   );
   return id;
+}
+
+type UndoOptions = ToastOptions & {
+  label?: string;
+  /** Verilirse yıkıcı iş geç işler: bildirim geri alınmadan kapanınca koşar. */
+  commit?: () => void;
+};
+
+function undoable(title: ReactNode, onUndo: () => void, options: UndoOptions = {}) {
+  const { commit, label, ...rest } = options;
+  if (!commit) {
+    return show("success", title, { timeout: 8000, ...rest, action: { label: label ?? "Geri Al", onClick: onUndo } });
+  }
+  const id = rest.id ?? `toast-${++seq}`;
+  const entry: Pending = { id, commit, undo: onUndo, settled: false };
+  pending.push(entry);
+  whenReady(() =>
+    manager.add({
+      id,
+      type: "success",
+      title,
+      description: rest.description,
+      timeout: rest.timeout ?? 8000,
+      actionProps: {
+        children: label ?? "Geri Al",
+        onClick: () => {
+          settle(entry, "undo");
+          manager.close(id);
+        },
+      },
+      // Süre doldu, kaydırıldı ya da kapatıldı: geri alınmadıysa şimdi işle.
+      onClose: () => settle(entry, "commit"),
+    }),
+  );
+  return id;
+}
+
+/* Sayfadan ayrılırken bekleyen işler kaybolmasın. */
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => {
+    pending.slice().forEach((entry) => settle(entry, "commit"));
+  });
 }
 
 type PromiseMessage<Value> = ReactNode | ((value: Value) => ReactNode);
@@ -134,13 +243,11 @@ export const toast = Object.assign((title: ReactNode, options?: ToastOptions) =>
   warning: (title: ReactNode, options?: ToastOptions) => show("warning", title, options),
   info: (title: ReactNode, options?: ToastOptions) => show("info", title, options),
   loading: (title: ReactNode, options?: ToastOptions) => show("loading", title, options),
-  /** Yıkıcı eylemin ardından: "Geri Al" butonlu başarı bildirimi, 8 sn. */
-  undo: (title: ReactNode, onUndo: () => void, options?: ToastOptions & { label?: string }) =>
-    show("success", title, {
-      timeout: 8000,
-      ...options,
-      action: { label: options?.label ?? "Geri Al", onClick: onUndo },
-    }),
+  /**
+   * Yıkıcı eylemin ardından: "Geri Al" butonlu başarı bildirimi, 8 sn.
+   * `commit` verilirse iş geç işler (bkz. dosya başı "GEÇ İŞLEYEN GERİ AL").
+   */
+  undo: undoable,
   /** Yükleniyor → başarı ya da hata; promise'in kendisini geri verir. */
   promise: <Value,>(
     promise: Promise<Value>,
@@ -245,13 +352,29 @@ function ToastList() {
       ready = false;
     };
   }, []);
+  // ⌘Z / Ctrl+Z: en yeni bekleyen geri al bildirimini geri alır; yazı
+  // alanındayken metnin kendi geri alması kalır.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "z" || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable=''], [contenteditable='true']")) return;
+      const last = pending[pending.length - 1];
+      if (!last) return;
+      event.preventDefault();
+      settle(last, "undo");
+      manager.close(last.id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const hidden = toasts.filter((item) => item.limited && item.transitionStatus !== "ending").length;
 
   return (
     <Toast.Portal>
       <Toast.Viewport
         aria-label="Bildirimler"
-        className="group/viewport fixed right-4 bottom-4 left-4 z-60 outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[22.5rem]"
+        className="group/viewport fixed right-4 bottom-4 left-4 z-60 outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[22.5rem]" /* davranis-ok: bölge F6 ile odaklanır, odak hemen karoya geçer; halka karoda */
       >
         {hidden > 0 ? (
           <p
@@ -277,6 +400,17 @@ function ToastList() {
                   <Toast.Title render={<div />} className="text-small font-semibold text-pretty text-strong">
                     {meta && type !== "info" && type !== "success" ? <span className="sr-only">{meta.prefix}: </span> : null}
                     {item.title}
+                    {(item.data?.count ?? 1) > 1 ? (
+                      <span
+                        key={item.data?.count}
+                        data-toast-count
+                        className="ml-1.5 inline-block rounded-full bg-surface px-1.5 align-[0.0625rem] text-micro font-semibold text-muted tabular-nums transition-[opacity,scale] duration-[260ms] ease-(--ease-brand) starting:opacity-0 motion-safe:starting:scale-[0.8]"
+                      >
+                        <span aria-hidden>×</span>
+                        {item.data!.count!.toLocaleString("tr-TR")}
+                        <span className="sr-only"> kez</span>
+                      </span>
+                    ) : null}
                   </Toast.Title>
                   {item.description ? (
                     <Toast.Description className="text-small text-pretty text-muted">{item.description}</Toast.Description>

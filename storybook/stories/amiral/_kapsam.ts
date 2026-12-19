@@ -37,6 +37,7 @@ const ANCHOR_OVERRIDE: Record<string, string> = {
   "chat-thread": "b-app-shell",
   "chat-composer": "b-app-shell",
   "agent-plan": "b-app-shell",
+  "use-delayed-flag": "b-route-progress",
 };
 export const anchorOf = (name: string) => `#${ANCHOR_OVERRIDE[name] ?? `b-${name}`}`;
 

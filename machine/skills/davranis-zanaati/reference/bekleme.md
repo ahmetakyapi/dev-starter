@@ -59,16 +59,20 @@ placeholder="blur">`.
 
 ## Bizde
 
-- Ekosistemde gecikme + alt sınır yardımcısı yoktu →
-  `assets/use-delayed-flag.ts`.
-- `skeleton`: parıltı her çubukta ayrı ayrı kayıyor (uzayda tek değil);
-  çubuk boyları sabit rem, `1lh` değil; içeriğe geçiş tek karede.
-  `snippets/skeleton.tsx` hâlâ `animate-pulse`.
+- Gecikme + alt sınır yardımcısı: `snippets/ui/use-delayed-flag.tsx`
+  (kaynak `assets/use-delayed-flag.ts`; 19 Ara 2026). Kullananlar:
+  `route-progress`, `search-field` (300 / 500), `auth-card`,
+  `feedback-widget`, `approval-card` (buton içi 100 / 500).
+  `stateful-button` bilerek dokunulmadı (etiket kararı açık, karar 3).
+- `skeleton`: ekran boyunca TEK parıltı (sabit ek + kökte `@property`
+  ile tek saat; 19 Ara 2026). Eksik: çubuk boyları sabit rem, `1lh` değil;
+  içeriğe geçiş tek karede. `snippets/skeleton.tsx` hâlâ `animate-pulse`.
 - `spinner`: giriş yok; 0,75 sn tur (bizim "1 sn üstü ağır" notumuzla
   çelişen bir zevk farkı, hata değil); hareket azaltmada donmuş yay.
-- `route-progress`: çubuk tıklanınca hemen çıkıyor (önden yüklenmiş hızlı
-  gezinmede yanıp söner); sonsuz kayan döngü yerine sürünen belirli dolgu
-  olmalı.
+- `route-progress`: çubuk 300 ms sonra çıkar, en az 500 ms kalır, 200 ms
+  bitişle (sona dolar, söner) kalkar; hızlı gezinmede hiç yanmaz (19 Ara
+  2026). Eksik: sonsuz kayan döngü yerine sürünen belirli dolgu; eski
+  sayfanın sönmesi ve `aria-busy`.
 - `progress`: geri gidebiliyor; yay yok; bitince kapanmıyor.
 - `like-button`: pop `fill both` ile 1.04'te kalıyor olabilir; geri alma
   görsel olarak sessiz.

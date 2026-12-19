@@ -53,8 +53,9 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 |-------|----------|------------|---------|-----------------|
 | `spinner.tsx` | Satır içi, buton içi kısa bekleme | yok | Hayır | `role="status"` + gizli etiket; reduced-motion'da sabit yay |
 | `loading-mark.tsx` | Sayfa/kart düzeyinde bekleme, marka halkası | yok | Hayır | `role="status"`; döngü yalnızca beklemede, reduced-motion'da sabit |
-| `route-progress.tsx` | Kök layout'ta gezinme göstergesi | `next/navigation` | Evet | Canlı bölge hep DOM'da; hap 420 ms sonra; `<Suspense>` şart |
-| `skeleton.tsx` | Gelecek içeriğin şeklinde iskelet | `.skeleton` | Hayır | `aria-hidden`; kap `aria-busy` taşır |
+| `route-progress.tsx` | Kök layout'ta gezinme göstergesi | `next/navigation`, `use-delayed-flag` | Evet | Canlı bölge hep DOM'da; çubuk 300 ms sonra (en az 500 ms, 200 ms bitiş), hap 420 ms sonra; `<Suspense>` şart |
+| `use-delayed-flag.tsx` | Bekleme göstergesini geciktiren kanca: `useDelayedFlag(active, 300, 500)`; hızlı iş gösterge çizmez, çıkan gösterge en az 500 ms kalır (buton içi 100 / 500) | yok | Evet | Yalnız gösterge gecikir; `aria-busy` ve tekrar basmayı yutma anında kalır |
+| `skeleton.tsx` | Gelecek içeriğin şeklinde iskelet; ekran boyunca TEK parıltı (sabit ek + kökte tek saat) | `.skeleton` | Hayır | `aria-hidden`; kap `aria-busy` taşır; hareket azaltmada durağan |
 | `text-shimmer.tsx` | Süren işin metin etiketi ("Asistan düşünüyor…") | yok | Hayır | Renk değil alfa maskesi; en sönük kare %60, AA; `live` ile `role="status"`; reduced-motion'da düz metin |
 
 ### Buton ve İkon
@@ -84,7 +85,7 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 | Dosya | Ne Zaman | Bağımlılık | İstemci | Erişilebilirlik |
 |-------|----------|------------|---------|-----------------|
 | `dialog.tsx` | Onay, kısa form, yıkıcı eylem | yerel `<dialog>` | Evet | Odak tuzağı ve Escape tarayıcıdan, odak açana döner, sayaçlı kilit |
-| `sheet.tsx` | Telefonda alttan çekmece, masaüstünde yan panel; yan panelde `icon` (kimlik karosu), `status` (durum hapı), `footerStart` (karşı kenarda yıkıcı eylem), `size="lg"` (ayrıntı paneli) | yerel `<dialog>` | Evet | Diyalogla aynı; sürükleme tek yol değil |
+| `sheet.tsx` | Telefonda alttan çekmece, masaüstünde yan panel; yan panelde `icon` (kimlik karosu), `status` (durum hapı), `footerStart` (karşı kenarda yıkıcı eylem), `size="lg"` (ayrıntı paneli) | yerel `<dialog>` | Evet | Diyalogla aynı; sürükleme tek yol değil; bırakış konum + hız izdüşümüyle, yukarı lastik |
 | `filter-sheet.tsx` | Telefonda bütün filtre ve sıralama tek çekmecede; dipte Temizle ve sonuç sayılı ana buton ("8 Talebi Göster") | `sheet`, lucide | Evet | Tekli grup radyo grubu (oklar, gezici tabindex), çoklu grup `aria-pressed`; seçili çipte ✓ + kalın kenar; sayı canlı bölgede |
 | `share-panel.tsx` | Paylaşım diyaloğunun gövdesi: bağlantı + kopyala, kitle düzeyinde erişim satırları (ekip, herkes) aç/kapa | `copy-button`, `switch`, lucide | Evet | Satırın tamamı anahtarın etiketi ("Pusula Ekibi, Ekip, 6 kişi"); erişim kapalıyken uyarı metni; kopyalama sonucu canlı bölgede |
 | `popover.tsx` | Sayfayı kilitlemeyen küçük kutu | Base UI | Evet | Dış tıklama, Escape, odak dönüşü |
@@ -108,7 +109,7 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 | `tree-table.tsx` | Açılır satırlı tablo | yok | Evet | `treegrid`, satır odağı, `aria-level/expanded` |
 | `pagination.tsx` | Adreste sayfa numarası | `next/link` | Hayır | `aria-current="page"`; telefonda "3 / 12" |
 | `stat.tsx` | Etiket + değer + değişim; `badge` değerin yanında rozet, `note` altında iki satır bağlam (özet şeridi, özet kartı) | lucide | Hayır | Renk tek işaret değil: işaret, ok, "artış/düşüş" |
-| `digit-roll.tsx` | Değer DEĞİŞİNCE yalnız değişen rakam yuvarlanır (vurgulanan bölüm, cetvel, canlı sayaç); ara sayı yok | motion | Evet | Tam değer `sr-only` tek metin, şeritler `aria-hidden`; kendiliğinden konuşmaz (gerekirse kap `aria-live`); reduced-motion'da yerinde değişir |
+| `digit-roll.tsx` | Değer DEĞİŞİNCE yalnız değişen rakam yuvarlanır (vurgulanan bölüm, cetvel, canlı sayaç); ara sayı yok | motion | Evet | Tam değer `sr-only` tek metin, şeritler `aria-hidden`; kendiliğinden konuşmaz (gerekirse kap `aria-live`); yön değişimi söyler (artış yukarı, azalış aşağı, 600 ms + 30 ms kademe); reduced-motion'da yerinde, anında değişir |
 | `sparkline.tsx` | Eksensiz mini eğri | yok | Hayır | `role="img"` + `title` |
 | `record-list.tsx` | Tablonun telefondaki hali: üç katlı kart (ne · ne zaman/durum · kim); `data-table` ile `max-md:hidden` / `md:hidden` çifti | yok | Hayır | `ul` + ad; ana eylem başlık, kart ona genişletilmiş tıklama alanı (satır başına tek eylem); kişiler "Atanan: Ad" okunur |
 | `schedule-list.tsx` | Sıradakiler: saat + gün, renkli çubuk, başlık ve tek satır açıklama, sağda uygulama ikonları | `chart-card` (seri rengi) | Hayır | `ul`, her saat `<time dateTime>`, ikonlar `aria-hidden`; `href`'li satır tam bağlantı |
@@ -145,6 +146,7 @@ alabilir (`render`, `hrefFor`) ve tarayıcıya JavaScript indirmez.
 | `timeline.tsx` | Tarihli olaylar | yok | Hayır | `<ol>` + `<time dateTime>` |
 | `compare-slider.tsx` | Önce / sonra: görsel, metin taslağı, düzen varyantı | lucide | Evet | Yerel `range`: oklar, Home/End, dokunma; değer metni iki tarafı söyler; `pan-y` ile sayfa kayar |
 | `empty-state.tsx` | Boş durum: ikon / sahne / satır | yok | Hayır | Sahne `aria-hidden`; başlık düzeyi `titleAs` ile |
+| `spot-art.tsx` | Tek kalemden izometrik çizim: sayfa düzeyi boş durumun sahnesi (gelen kutusu, sonuç yok, dosya bırak, tamamlandı) ve üç adımlı süreç kartı (planla, kur, yayına al); `draw` ile kendini çizer. Veri `kalem-cizim` skill'inin üreticisinden | motion (`useInView`, `useReducedMotion`) | Evet | Varsayılan `aria-hidden`; `title` ile `role="img"`; hareket azaltmada bitmiş çizim; tek renk `currentColor`, iki temada aynı |
 | `announcement.tsx` | Kahraman üstü duyuru hapı; kapatılabilir varyant | `next/link`, lucide, `close-button` | Evet | Hap tek bağlantı, × kardeş öğe; noktasız, yanıp sönmez |
 | `carousel.tsx` | Yan yana kaydırılan kartlar | lucide, motion | Evet | `aria-roledescription` carousel/slide; ←/→ Home/End; canlı bölge konumu söyler; otomatik oynatma yok |
 | `toc-nav.tsx` | Uzun sayfada yapışkan içindekiler + okuma ilerlemesi | yok | Evet | `nav` + `aria-current="location"`; tık başlığa kaydırır ve odak verir; ilerleme kaydırmaya bağlı CSS |
@@ -170,7 +172,7 @@ JavaScript'siz de çalışır.
 | `meter.tsx` | `Meter`: doluluk/kota, eşikte ton · `SegmentedMeter`: dağılım · `look="ticks"`: kategori kırılımında ince tik ölçek, `series` ile kategori rengi | Base UI | Evet | `role="meter"`; eşik aşılınca durum metni görünür ve `aria-valuetext`te |
 | `banner-alert.tsx` | Sayfa içi durum satırı, 4 ton | lucide, `close-button` | Hayır | Wash zemin + ikon + gizli "Hata:" öneki; yalnız `announce` ile `alert`/`status`; tek kenar şeridi yok |
 | `divider.tsx` | Yatay / dikey / etiketli ("ya da") ayırıcı | yok | Hayır | `<hr>`; dikeyde `aria-orientation`; etiketlide kap `separator` değil |
-| `toast.tsx` | Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise` | Base UI, `spinner`, lucide | Evet | Bölge polite, hata `role="alert"` ve kendiliğinden kapanmaz; fare üstünde ya da odakta süre durur; F6 ile bölgeye geçilir; hareket azaltmada yalnız solar |
+| `toast.tsx` | Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`; aynı mesaj tek karoda "×N", `undo(..., { commit })` geç işler | Base UI, `spinner`, lucide | Evet | Bölge polite, hata `role="alert"` ve kendiliğinden kapanmaz; fare üstünde ya da odakta süre durur; F6 ile bölgeye geçilir; hareket azaltmada yalnız solar |
 | `stamp.tsx` | Kararın damgası: "Onaylandı", "Ödendi", "İptal" hafif eğik çift çerçeveli; tek kaydın ayrıntı ekranında | motion | Evet | Bilgi metinde, eğim ve renk süs; Türkçe büyük harf (`tr-TR`); vurma animasyonu hareket azaltmada yok |
 | `status-list.tsx` | Sistem durumu: bileşen listesi, türetilmiş genel durum, son olay satırı | `badge` | Hayır | `ul`; durum renk + metin; canlı bölge yok (statik) |
 | `insight-callout.tsx` | Bir kaydın yanında kısa öneri/içgörü: tür etiketi, başlık, 2-3 cümle, en çok iki eylem; `insight`/`warning`/`success`. `banner-alert` bölümü, bu kutu kaydı anlatır | lucide | Hayır | `aside` + başlıkla ad (`headingLevel`); tür etiketi metin (renk tek işaret değil); tek kenar şeridi yok; model iddiası taşımaz |

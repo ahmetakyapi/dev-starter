@@ -45,6 +45,7 @@ yedisi (`machine/bootstrap.sh` → `TASTE_SKILLS`): `design-taste-frontend`,
 | Yeni bölüm (menü, CTA, alt bilgi, 404, bento) ya da kullanıcı "bu yapıyı kendi renklerimle kur" diye ekran görüntüsü verdi | `/reference` — galeri `~/dev-starter/knowledge/design-references.md`; yapı alınır, renk/metin/logo alınmaz |
 | Hareket kararı, zamanlama | `motion-design` + `~/dev-starter/guides/04-motion.md` |
 | Sayfa içi hareket filmi: bekleme/açılış filmi, kinetik yazı, mürekkep sahnesi | `motion-film` |
+| Özellik kartı, sekme şeridi, onboarding ya da boş durum için lucide yerine 3B nesne ikonu seti | `minyatur-ikon` |
 | MP4 teslim edilen film: kısa film, tanıtım/reklam, müzik videosu, çekim kurgusu | `cinecode` (sabit commit, `bootstrap.sh` → `CINECODE_REF`; iş bölümü `motion-film` § 1b) |
 | Sade editoryal arayüz | `minimalist-ui` |
 

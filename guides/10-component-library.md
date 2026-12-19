@@ -441,6 +441,7 @@ yüzeyler. Yön: `knowledge/design-directions.md` → `gece-studyo`; degrade ail
 | Tek büyük ürün görselinin (elde telefon, cihaz) iki yanında hizmet/özellik kartları | `flank-showcase` | Görsel yoksa (`feature-list`, bento `feature-tile`); 8'den çok kart |
 | Yayımlanmış ürünün vaka kartı: ikon, sonuç satırı, mağaza puanı / değerlendirme, yelpaze ekranlar | `case-study-card` | Müşteri alıntısı (`story-card`); doğrulanamayan sonuç (`sample` künyesi şart) |
 | "Her yere bağlanırız" anlatımı: izometrik karo ağı, merkez karo, kesik bağlantılar, durum hapları | `iso-grid` | Gerçek akış/durum gösterimi (`signal-hub`, `workflow-trace`); veri |
+| Adım kartının çizgi illüstrasyonu (planla, kur, yayına al); sayfa düzeyi boş durumun sahnesi | `spot-art` | Panel içi küçük boşluk (`empty-state` `icon`); `sakin-akis`, `notr-masa`, editoryal yönlerin boş durumu (tek cümle yeter). Yeni çizim: `kalem-cizim` skill'i |
 | Kahraman altında 3-4 degrade panelde ürünün küçük arayüz parçaları | `showcase-strip` | Tek büyük ürün ekranı (`horizon-scene`, `app-window`); fotoğraf galerisi |
 | Paletin renklerini kopyalanabilir haplar olarak göstermek; palet/marka afişi | `swatch-list`, `PalettePoster` | Kullanıcının renk seçmesi (`color-picker`) |
 

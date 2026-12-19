@@ -299,7 +299,7 @@ export function MultiSelect({
                 openPanel();
               }
             }}
-            className="flex h-8 min-w-20 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm pr-1 pl-1.5 text-left text-base outline-none"
+            className="flex h-8 min-w-20 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm pr-1 pl-1.5 text-left text-base outline-none" /* davranis-ok: halka kutuda (has-[button[aria-haspopup]:focus-visible]) */
           >
             <span id={summaryId} className={chosen.length ? "sr-only" : "truncate text-muted"}>
               {chosen.length ? `${chosen.length} seçili` : placeholder}

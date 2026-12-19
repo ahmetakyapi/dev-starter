@@ -83,6 +83,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SpotArt } from "@/components/ui/spot-art";
 import { FileDropzone } from "@/components/ui/file-dropzone";
 import { HoverCard, ProfilePreview } from "@/components/ui/hover-card";
 import { Icon } from "@/components/ui/icon";
@@ -101,6 +102,7 @@ import { Progress } from "@/components/ui/progress";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Rating, RatingInput } from "@/components/ui/rating";
 import { startRouteProgress, stopRouteProgress } from "@/components/ui/route-progress";
+import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { HighlightMatch, SearchField, matchesTr } from "@/components/ui/search-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
@@ -1242,6 +1244,13 @@ function GeriGroup() {
           <Toaster />
         </div>
       </Cell>
+      <Cell file="spot-art" name="Kalem Çizimi" note="Sayfa düzeyi boşluk ve adım kartı için tek kalem izometrik çizim; draw ile kendini çizer." span={3}>
+        <div className="grid grid-cols-3 gap-4 text-muted">
+          <SpotArt name="step-plan" className="mx-auto w-24" />
+          <SpotArt name="step-build" className="mx-auto w-24" />
+          <SpotArt name="step-launch" className="mx-auto w-24" />
+        </div>
+      </Cell>
       <Cell file="empty-state" name="Boş Durum" note="İkon beyaz karoda, tek cümle, tek eylem." span={3}>
         <EmptyState
           className="bg-overlay shadow-raised"
@@ -1383,6 +1392,8 @@ function GezinmeGroup() {
 
 function YuklemeGroup() {
   const [running, setRunning] = useState(false);
+  // Butondaki spinner çubukla aynı kuralla: 300 ms sonra, en az 500 ms.
+  const spinning = useDelayedFlag(running, 300, 500);
   const timer = useRef<number | null>(null);
   useEffect(
     () => () => {
@@ -1432,9 +1443,10 @@ function YuklemeGroup() {
           <TextShimmer className="text-small">Tedarikçiler taranıyor…</TextShimmer>
         </div>
       </Cell>
-      <Cell file="route-progress" name="Gezinme Çubuğu" note="Sayfanın üstünde ince çubuk; gecikirse “Yükleniyor” hapı." span={1} size="sm">
+      <Cell file="route-progress" name="Gezinme Çubuğu" note="Sayfanın üstünde ince çubuk; 300 ms'den kısa gezinmede hiç yanmaz (useDelayedFlag), gecikirse “Yükleniyor” hapı." span={1} size="sm">
         <div className="grid justify-items-center gap-2">
-          <Button variant="secondary" size="sm" onClick={navigate} disabled={running}>
+          <Button variant="secondary" size="sm" onClick={navigate} aria-busy={running || undefined} disabled={running}>
+            {spinning ? <Spinner size="sm" tone="current" label={null} /> : null}
             {running ? "Gidiliyor" : "Gezinmeyi Canlandır"}
           </Button>
           <p className="text-center text-small text-muted">Çubuk sayfanın en üstünde belirir.</p>

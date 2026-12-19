@@ -939,6 +939,12 @@ görsel üretim (çizgi illüstrasyon, boyutlu ikon).
   diyor): bizim kimlik kuralımız Title Case (`machine/CLAUDE.md` → Metin
   Yazımı). Kaynağın yazım taraması alınmadı; mekanizması (rol başına kural,
   %75'in altında "karar yok, sor") Title Case taraması için aday.
+  Değişti (2026-12-19): tarayıcı Title Case için kendi yazımımızla kuruldu,
+  `scripts/scan-casing.mjs` (`npm run scan:casing`); küçük sözcükler
+  `snippets/tr-text.ts`ten okunur, son sözcük büyütülmez, `aria-label`
+  (karar 8) ve `placeholder` taranmaz, kararsız ilgeçler (`kadar`, `göre`,
+  `sonra`…) iki yazımda da geçer. Yazılı kural kodu yendiği için "karar yok"
+  satırı tek tek `✗`'leri düşürmez.
 - **Son kelimeyi büyütme kuralı:** Türkçede "Hazır mı", "Sen de" bozulur.
 - **Hata bildiriminin ×1,5 süreyle kapanması:** bizde hata kapanmaz (WCAG 2.2.1).
 - **Dokunmada tooltip/hover kart hiç açılmasın:** bizim `InfoTip` dokun-aç
@@ -963,14 +969,24 @@ görsel üretim (çizgi illüstrasyon, boyutlu ikon).
 8. `aria-label` Title Case mi cümle mi: rehber cümle diyor, `snippets/ui`deki
    çok kelimeli 45 etiketin ~36'sı Title Case.
 
-**Sonraki tur adayları:** çizgi illüstrasyon (boş durum ve adım kartı sanatı,
-parça + kalınlık + yükseklik JSON'undan izometrik SVG, kendini çizen hat;
-`gece-studyo` adım kartı bunu istiyor ve karşılığı yok), boyutlu ikon seti
-(onaylanmış stil çapası, köşe pikselinden arka plan silme, eşit boy, ölçülmüş
-basma/süzülme hareketleri), Title Case taraması (`tr-text` küçük sözcük
-listesiyle), `sheet` ve `swipe-row`a izdüşümlü bırakış, `digit-roll` yönü,
-`skeleton` tek parıltı + satır satır geçiş, `route-progress` gecikmesi.
+**Sonraki tur adayları:** çizgi illüstrasyon, boyutlu ikon seti, Title Case
+taraması ve bileşen davranışları aynı gün ikinci turda yapıldı (aşağıda).
 
+### Değişti (2026-12-19, ikinci tur): kalan skill'ler de uyarlandı
+
+- **`kalem-cizim`** (çizgi illüstrasyon): plan JSON'undan 2:1 izometrik,
+  `currentColor` + üç tonlu SVG üreten bağımlılıksız `ciz.mjs`; bileşen
+  `snippets/ui/spot-art.tsx` (7 hazır çizim, `draw` ile kendini çizer, hareket
+  azaltmada durağan). health-check bileşen verisinin örnek planlarla güncel
+  olduğunu denetler. Nokta matrisi animasyonları alınmadı.
+- **`minyatur-ikon`** (boyutlu ikon): Ahmet'in onayladığı ilk ikon çapa olur,
+  ötekiler ona göre üretilir; `ikon-kes.mjs` (köşeden zemin, haleyi
+  izdüşümle çözer, görsel ağırlığı eşitler) ve `ikon-denetle.mjs`. Yalnız node
+  yerleşikleri; WebP için ffmpeg/ImageMagick yolu, `sharp` eklenmedi.
+- **Title Case taraması** `scripts/scan-casing.mjs` (yukarıdaki not).
+  Ahmet'e: `kadar`, `göre`, `sonra` gibi ilgeçler küçük sözcük listesine girsin
+  mi? Şimdilik iki yazım da geçer.
+- **Bileşen davranışları:** ayrıntı CHANGELOG ve skill'in "Bizde" bölümleri.
 ## Ribbon Turu — Tanıtım Bileşenleri (2026-11-07)
 
 **Karar:** meetribbon.app (Mac pencere yöneticisi) bölüm bölüm tarandı

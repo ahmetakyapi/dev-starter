@@ -69,13 +69,20 @@ kararlar değişmez.
 
 ## Bizde
 
-- `sheet`: `DRAG_CLOSE = 80` ile yalnız mesafe; yukarıda sert duvar
-  (`Math.max(0, …)`); her harekette `setDrag` (yeniden çizim); bırakış sıfır
-  hızdan CSS geçişi; tutamaç `div`; `pointercancel` bırakış sayılıyor.
-- `swipe-row`: 8 px kilit (ölü bölge); doğrusal %25 direnç; açılma yalnız
-  mesafe (`limit/2`); %55 kurulma doğru ama histerezis, .4× tık ve kurulma
-  büyümesi yok; sabit 200 ms bırakış. Klavye yolu ("Diğer Eylemler", kapalı
-  tepside `inert`) **dış kaynaktan iyi**, korunur.
+- `sheet` (19 Ara 2026): bırakış konum + hız izdüşümüyle (.995, yarı
+  yükseklik), yukarı lastik (.55), değer doğrudan stile (yeniden çizim
+  yok), kapanış süresi bırakış hızından (160-320 ms), `pointercancel` yerine
+  döner, `touch-none` + `setPointerCapture`. Eksik: tutamaç hâlâ `div`
+  (kırılım noktası yok, klavye yolu Kapat + Escape); gerçek yay yerine
+  hızdan türetilmiş süre.
+- `swipe-row` (19 Ara 2026): açılma izdüşümle (ters fiske kapatır), satır
+  ve tepsi sınırlarında doyan lastik (.55), tam kaydırmada %2 histerezis
+  (yalnız konum: fiske yıkıcı eylemi tetiklemez), bırakış süresi hızdan.
+  Eksik: 8 px kilit (ölü bölge; cihazda denenmeli), .4× tık, kurulma
+  büyümesi, titreşim; her harekette `setOffset`. Klavye yolu ("Diğer
+  Eylemler", kapalı tepside `inert`) **dış kaynaktan iyi**, korunur.
+- `arc-carousel`: sürüklerken 48 px'te bir adım; eşiğe varmayan kısa fiske
+  bırakışta izdüşümle bir adım atar (19 Ara 2026).
 - `slide-confirm`: yalnız mesafe ve bu **doğru** (fiske ödeme onaylamamalı);
   nedeni dosya başına yazılmalı.
 

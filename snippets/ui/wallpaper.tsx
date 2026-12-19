@@ -499,7 +499,7 @@ function Scene({ scene, id }: { scene: WallpaperScene; id: string }) {
           <rect width="1600" height="1000" fill={u("bg")} />
           <g filter={u("bloom")} opacity="0.55">
             {lines.filter((_, i) => i % 6 === 0).map((l, i) => (
-              <path key={i} d={l.d} fill="none" stroke={u("ink")} strokeWidth="14" />
+              <path key={i} d={l.d} fill="none" stroke={u("ink")} strokeWidth="14" /* davranis-ok: durağan süs çizgisi, sıralanmaz */ />
             ))}
           </g>
           <g fill="none" stroke={u("ink")} strokeWidth="1.3">

@@ -155,7 +155,7 @@ export function LeverCard({
       >
         <div
           className={cn(
-            "h-full rounded-full transition-[width,background-color] duration-500 ease-[var(--ease-brand)] motion-reduce:transition-none",
+            "h-full rounded-full transition-[width,background-color] duration-500 ease-[var(--ease-brand)] motion-reduce:transition-none", /* davranis-ok: yuvarlak uçlu dolgu ölçekte ezilir; tek çubuk, değer değişince bir kez */
             checked ? "bg-success" : "ui-lever-hatch",
           )}
           style={{ width: `${Math.max(pct, ratio > 0 ? 2 : 0)}%` }}

@@ -3,6 +3,7 @@ import { Angry, CircleCheck, Frown, Laugh, Meh, MessageSquareText, Smile, X, typ
 import { m, useReducedMotion } from "motion/react";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Spinner } from "./spinner";
+import { useDelayedFlag } from "./use-delayed-flag";
 import { EASE } from "../variants";
 import { cn } from "../utils";
 
@@ -138,6 +139,8 @@ export function FeedbackWidget({
   const alive = useRef(true);
   const faces = FACES[scale];
   const busy = status === "submitting";
+  // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
+  const spinning = useDelayedFlag(busy, 100, 500);
   const canSend = !busy && (rating !== null || message.trim() !== "");
   const right = placement === "bottom-right";
 
@@ -249,7 +252,7 @@ export function FeedbackWidget({
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.24, ease: EASE }}
             style={{ transformOrigin: origin }}
-            className="w-[min(22rem,calc(100vw-2rem))] max-w-full rounded-xl border border-line bg-overlay p-4 shadow-modal outline-none"
+            className="w-[min(22rem,calc(100vw-2rem))] max-w-full rounded-xl border border-line bg-overlay p-4 shadow-modal outline-none" /* davranis-ok: kap programla odaklanır; halka içteki denetimlerde */
           >
             <div className="flex items-start justify-between gap-3">
               <h2 id={titleId} className="pt-1 text-base font-semibold text-strong">
@@ -292,7 +295,7 @@ export function FeedbackWidget({
                             checked={rating === value}
                             onChange={() => setRating(value)}
                             aria-label={name}
-                            className="absolute inset-0 cursor-pointer appearance-none rounded-lg outline-none"
+                            className="absolute inset-0 cursor-pointer appearance-none rounded-lg outline-none" /* davranis-ok: halka etikette (has-focus-visible) */
                           />
                           <Icon aria-hidden className="pointer-events-none size-6" strokeWidth={rating === value ? 2.25 : 1.75} />
                         </label>
@@ -328,7 +331,7 @@ export function FeedbackWidget({
                   aria-busy={busy || undefined}
                   className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md bg-cta px-4 text-small font-semibold text-on-brand shadow-cta transition-[opacity,scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus active:scale-[0.98] disabled:cursor-default disabled:opacity-50 motion-reduce:active:scale-100"
                 >
-                  {busy ? <Spinner size="sm" tone="current" label={null} /> : null}
+                  {spinning ? <Spinner size="sm" tone="current" label={null} /> : null}
                   {busy ? submittingLabel : status === "error" ? retryLabel : submitLabel}
                 </button>
               </form>

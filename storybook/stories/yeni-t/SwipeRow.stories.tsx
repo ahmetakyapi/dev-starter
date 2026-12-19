@@ -46,16 +46,25 @@ function Inbox({ fullSwipe = false, leading = false }: { fullSwipe?: boolean; le
   );
 }
 
-/** Sentetik işaretçiyle yatay sürükleme: satırın içeriğini `dx` kadar çeker. */
-async function drag(target: Element, dx: number, release = true) {
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Sentetik işaretçiyle yatay sürükleme: satırın içeriğini `dx` kadar çeker.
+ * Varsayılan YAVAŞ çekiş: parmak bırakmadan önce durur (hız sıfır, karar
+ * yalnız konumdan). `fling`: adımlar arası 8 ms, durmadan bırakır (fiske;
+ * karar konum + hızın izdüşümünden).
+ */
+async function drag(target: Element, dx: number, release = true, fling = false) {
   const box = target.getBoundingClientRect();
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   const base = { pointerId: 7, pointerType: "touch", button: 0, isPrimary: true, bubbles: true };
   await fireEvent.pointerDown(target, { ...base, clientX: x, clientY: y });
   for (const step of [0.25, 0.5, 0.75, 1]) {
+    if (fling) await pause(8);
     await fireEvent.pointerMove(target, { ...base, clientX: x + dx * step, clientY: y });
   }
+  if (!fling) await pause(60);
   if (release) await fireEvent.pointerUp(target, { ...base, clientX: x + dx, clientY: y });
 }
 
@@ -128,8 +137,14 @@ export const SwipeGesture: Story = {
     const content = (subject: string) => canvas.getByText(subject).closest(".touch-pan-y") as HTMLElement;
     const more = (subject: string) => canvas.getByRole("button", { name: `Diğer Eylemler: ${subject}` });
 
-    // Kısa çekiş (eşiğin altı) kapanır.
+    // Kısa yavaş çekiş (eşiğin altı) kapanır.
     await drag(content("Kira Sözleşmesi"), -40);
+    await expect(more("Kira Sözleşmesi")).toHaveAttribute("aria-expanded", "false");
+
+    // Aynı kısa mesafe hızlı fiskeyle açar (izdüşüm eşiği geçer); ters fiske kapatır.
+    await drag(content("Kira Sözleşmesi"), -40, true, true);
+    await expect(more("Kira Sözleşmesi")).toHaveAttribute("aria-expanded", "true");
+    await drag(content("Kira Sözleşmesi"), 40, true, true);
     await expect(more("Kira Sözleşmesi")).toHaveAttribute("aria-expanded", "false");
 
     // Eşiği geçen çekiş açık kalır; sağdaki iki eylem erişilir olur.

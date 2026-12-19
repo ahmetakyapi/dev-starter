@@ -131,7 +131,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
 
       <Base.Portal>
         <Base.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={12} className="z-50">
-          <Base.Popup className="flex max-h-[min(32rem,var(--available-height))] w-[min(24rem,calc(100vw-1.5rem))] origin-(--transform-origin) flex-col overflow-hidden rounded-xl border border-line-strong bg-overlay text-body shadow-modal outline-none transition-[opacity,scale] duration-150 data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0">
+          <Base.Popup className="flex max-h-[min(32rem,var(--available-height))] w-[min(24rem,calc(100vw-1.5rem))] origin-(--transform-origin) flex-col overflow-hidden rounded-xl border border-line-strong bg-overlay text-body shadow-modal outline-none transition-[opacity,scale] duration-150 data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0">{/* davranis-ok: açılır kap programla odaklanır; halka içteki denetimlerde */}
             <div className="flex items-center justify-between gap-3 border-b border-line-soft py-2 pr-2 pl-4">
               <Base.Title className="text-base font-semibold text-strong">
                 Bildirimler

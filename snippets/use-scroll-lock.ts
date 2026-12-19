@@ -47,6 +47,26 @@ function unlock() {
   previous = null
 }
 
+/* Açan öğe: Safari (macOS) tıklanan butona odak VERMEZ; `activeElement`
+   gövde kalır ve kapanışta odak sayfanın başına düşerdi. Son basılan
+   odaklanabilir öğe yakalama evresinde saklanır, odak yoksa o kullanılır. */
+let lastPressed: HTMLElement | null = null
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'pointerdown',
+    (event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("button, a[href], [role='button'], [tabindex]") : null
+      if (target) lastPressed = target
+    },
+    true,
+  )
+}
+function openerOf(): HTMLElement | null {
+  const active = document.activeElement // davranis-ok: Safari yedeği aşağıda (lastPressed)
+  if (active instanceof HTMLElement && active !== document.body) return active
+  return lastPressed?.isConnected ? lastPressed : null
+}
+
 export function useScrollLock(active: boolean) {
   useEffect(() => {
     if (!active) return
@@ -103,7 +123,7 @@ export function useLayer(
     const node = panel.current
     if (!open || !node) return
     layers.push(node)
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const opener = openerOf()
     if (!node.contains(opener)) (initialFocus?.current ?? node).focus()
 
     const onKey = (e: KeyboardEvent) => {
@@ -134,7 +154,7 @@ export function useLayer(
       }
       const first = items[0]
       const last = items[items.length - 1]
-      const active = document.activeElement
+      const active = document.activeElement // davranis-ok: sekme tuzağı, açanı değil o anki odağı okur
       const inside = active !== node && node.contains(active)
       if (e.shiftKey ? !inside || active === first : !inside || active === last) {
         e.preventDefault()

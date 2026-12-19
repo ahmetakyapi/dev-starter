@@ -49,7 +49,7 @@ export const ContextMenuGroup = Base.Group;
 export const ContextMenuRadioGroup = Base.RadioGroup;
 
 const SURFACE =
-  "min-w-56 max-w-[var(--available-width)] rounded-lg border border-line-strong bg-overlay p-1 text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0";
+  "min-w-56 max-w-[var(--available-width)] rounded-lg border border-line-strong bg-overlay p-1 text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0"; /* davranis-ok: açılır kap programla odaklanır; vurgu satırda (data-highlighted) */
 
 /* Dokunmatikte 44, farede 36 piksel satır; fare ve klavye aynı vurguyu paylaşır. */
 const ITEM =

@@ -1,0 +1,17 @@
+{
+  "capa": "kamera",
+  "taban": 96,
+  "bicimler": ["png"],
+  "palet": "signature",
+  "vurgu": "#0d74c4",
+  "ikonlar": [
+    { "ad": "kamera", "nesne": "kompakt telemetreli film makinesi", "anlam": "Çapa", "eylem": "bas" },
+    { "ad": "zil", "nesne": "resepsiyon masası zili", "anlam": "Hizmetler", "eylem": "sallan" },
+    { "ad": "valiz", "nesne": "küçük deri valiz", "anlam": "Seyahatler", "eylem": "zipla" },
+    { "ad": "telefon", "nesne": "tuşlu masa telefonu", "anlam": "Mesajlar", "eylem": "sallan" },
+    { "ad": "alet-kutusu", "nesne": "küçük metal alet kutusu", "anlam": "Ayarlar", "eylem": "bas" },
+    { "ad": "lamba", "nesne": "küçük ayarlanabilir masa lambası", "anlam": "Boş Durum", "eylem": "suzul" },
+    { "ad": "hesap-makinesi", "nesne": "boş yuvarlak tuşlu cep hesap makinesi", "anlam": "Fiyatlar", "eylem": "bas" },
+    { "ad": "ev", "nesne": "düz çatılı küçük modern ev", "anlam": "Ana Sayfa", "eylem": "don" }
+  ]
+}

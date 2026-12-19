@@ -74,9 +74,12 @@ Yerinde 150 ms solma. Spinner ve geri sayım yine döner (bilgi taşır).
 
 - `snippets/ui/toast.tsx` (Base UI): en çok 3, ölçekli yığın, köprülü
   hover, "+N Bildirim Daha", hata ve yükleniyor kapanmaz, F6, promise, `id`
-  güncelleme: güçlü. Eksik: tekrar birleşmesi ×N; geç işleyen geri al
-  (`pagehide`, ⌘Z); promise'te 600 ms alt sınır; telefonda güvenli alan.
-  Okuma süresi `readTime` ile hesaplanıyor (19 Ara 2026).
+  güncelleme: güçlü. Okuma süresi `readTime`, promise'te 600 ms alt sınır,
+  tekrar birleşmesi (aynı tür + başlık + açıklama → tek karo "×N", saat
+  baştan) ve geç işleyen geri al (`toast.undo(..., { commit })`: iş bildirim
+  geri alınmadan kapanınca ya da `pagehide`de; ⌘Z en yenisini geri alır)
+  19 Ara 2026'da geldi. Eksik: birleşen karo öne gelmiyor (yerinde
+  güncellenir); `settled` sözü yok; telefonda güvenli alan.
 - `snippets/toast.tsx` (eski): saat hiç durmuyor, sınır yok, hatalar da
   `polite`. Yeni işte `snippets/ui/toast.tsx`.
 - `notice-deck`: gizli sekmede dönüş duruyor (19 Ara 2026).

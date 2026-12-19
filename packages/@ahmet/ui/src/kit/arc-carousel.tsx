@@ -75,6 +75,11 @@ const CSS = `
 .ui-arc-card[data-out] { opacity: 0; pointer-events: none; }
 .ui-arc[data-reduce] .ui-arc-card, .ui-arc[data-reduce] .ui-arc-face { transition: none; }`;
 
+/** Sürüklerken her bu kadar pikselde bir adım. */
+const STEP_PX = 48;
+/** Fiske izdüşümü için yavaşlama oranı (ms başına): .995 ≈ hızın 0,2 sn'si kadar yol. */
+const FLING_RATE = 0.995;
+
 export function ArcCarousel({
   items,
   label,
@@ -88,7 +93,7 @@ export function ArcCarousel({
   const [active, setActive] = useState(() =>
     Math.min(items.length - 1, Math.max(0, initialIndex ?? Math.floor((items.length - 1) / 2))),
   );
-  const drag = useRef<{ x: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; moved: boolean; t: number; vx: number; lastX?: number } | null>(null);
   const current = items[active];
 
   const go = (index: number) => setActive(Math.min(items.length - 1, Math.max(0, index)));
@@ -120,17 +125,33 @@ export function ArcCarousel({
         aria-label={`${label}: ←/→ ile gez`}
         onKeyDown={onKey}
         onPointerDown={(event) => {
-          drag.current = { x: event.clientX, moved: false };
+          drag.current = { x: event.clientX, moved: false, t: event.timeStamp, vx: 0 };
         }}
         onPointerMove={(event) => {
           const start = drag.current;
           if (!start) return;
           const dx = event.clientX - start.x;
-          if (Math.abs(dx) < 48) return;
+          // Hız (px/sn), bırakışta fiskeyi tanımak için; yumuşatılmış.
+          const dt = event.timeStamp - start.t;
+          if (dt > 0) start.vx = start.vx * 0.5 + ((event.clientX - (start.lastX ?? start.x)) / dt) * 1000 * 0.5;
+          start.lastX = event.clientX;
+          start.t = event.timeStamp;
+          if (Math.abs(dx) < STEP_PX) return;
           go(active + (dx < 0 ? 1 : -1));
-          drag.current = { x: event.clientX, moved: true };
+          drag.current = { x: event.clientX, moved: true, t: event.timeStamp, vx: start.vx, lastX: event.clientX };
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
+          // Kısa sert fiske: eşiğe varmadan bırakıldı ama izdüşümü (konum +
+          // sürtünmeyle daha ne kadar gideceği) eşiği geçiyor → bir adım.
+          const start = drag.current;
+          if (start && !start.moved && event.timeStamp - start.t <= 40) {
+            const dx = event.clientX - start.x;
+            const projected = dx + ((start.vx / 1000) * FLING_RATE) / (1 - FLING_RATE);
+            if (Math.abs(dx) > 8 && Math.abs(projected) >= STEP_PX) {
+              go(active + (projected < 0 ? 1 : -1));
+              start.moved = true;
+            }
+          }
           // Sürükleme bitti; tıklama olayı `moved` bayrağına bakıp yutulur.
           window.setTimeout(() => (drag.current = null), 0);
         }}

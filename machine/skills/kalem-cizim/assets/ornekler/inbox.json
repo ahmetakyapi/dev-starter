@@ -1,0 +1,16 @@
+{
+  "name": "inbox",
+  "plan": {
+    "nesne": "Gelen kutusu tepsisi ve üstünde süzülen tek zarf",
+    "ozellikler": ["alçak tepsi", "tepsinin iç kuyusu", "zarf kapağının V'si"],
+    "benzeyen": "Arşiv kutusu",
+    "ayiran": "Zarfın V kapağı: kutu değil posta",
+    "baglam": "Zarf tepsinin üstünde havada: henüz bir şey düşmedi"
+  },
+  "parts": [
+    { "rect": [0, 0, 140, 104], "r": 10, "h": 14 },
+    { "rect": [14, 14, 112, 76], "r": 6, "z": 14, "tone": 3 },
+    { "rect": [36, 22, 68, 48], "r": 3, "h": 3, "z": 46 },
+    { "line": [[40, 26], [70, 48], [100, 26]], "r": 2, "z": 49 }
+  ]
+}

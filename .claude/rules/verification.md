@@ -103,6 +103,20 @@ tutucu ve dolgu metni, gökkuşağı degrade, emoji, `scale(0)` gibi kalıpları
 bulur; YÜKSEK bulguda exit 1. Kurallar `rules/design-tokens.md` → AI-Slop
 Yasakları; neyi neden almadığımız `knowledge/decisions.md` → "AI Slop Taraması".
 
+## Yazım Taraması (Title Case)
+
+```bash
+npm run scan:casing -- app components [--only buton,baslik] [--fix-suggest] [--json] [--check]
+```
+
+`scripts/scan-casing.mjs`: buton, başlık, sekme, menü ve tablo başlığı metnini
+rolüne göre bulur, Title Case dışını `✗`, rozet ve prop varsayılanı `label`ı
+`?` verir; dosyada bir rolün metinleri %75'in altında tutarlıysa "karar yok,
+sor". Küçük sözcükler `snippets/tr-text.ts`ten okunur; `aria-label`,
+`placeholder`, gövde ve `font-mono` taranmaz. Susturma: `yazim-ok: <neden>`.
+`--fix-suggest` önerilen yazımı basar, dosyaya yazmaz. Öz-sınaması
+health-check'te; kural `machine/CLAUDE.md` → Metin Yazımı.
+
 ## Canlı Proje Denetimi
 
 ```bash

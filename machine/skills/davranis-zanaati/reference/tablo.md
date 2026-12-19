@@ -97,6 +97,8 @@ TanStack Query `placeholderData: keepPreviousData`.
   yeniden yüklemede satırları koruma tarifi yok.
   Sayısal sıralama (`numeric: true`) ve boş hücrede "—" 19 Ara 2026'da geldi.
 - `tree-table`: `border-collapse`.
+- `channel-matrix`: `border-separate border-spacing-0`, çizgi hücrede
+  (yapışkan olay sütunu kaydırınca kenarlığını taşır; 19 Ara 2026).
 - `selection-bar`: sayı 400 ms durulduktan sonra okunuyor (19 Ara 2026);
   sayfalar arası "Tümünü Seç" yuvası yok.
 - `pagination`: sayfa boyu seçimi ve hafızası yok.

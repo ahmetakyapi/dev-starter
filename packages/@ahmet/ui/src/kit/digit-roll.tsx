@@ -1,6 +1,6 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { m, useReducedMotion } from "motion/react";
-import { SPRING } from "../variants";
+import { animate, m, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useEffect, useRef } from "react";
 import { cn } from "../utils";
 
 /**
@@ -17,9 +17,15 @@ import { cn } from "../utils";
  *     Etkileşimde (cetvel, vurgulanan bölüm) değer saniyede onlarca kez
  *     değişebilir; sayan sayaç orada hiç oturmaz, rakam yuvarlanması oturur.
  *
- * İLK ÇİZİM DURAĞAN (`initial={false}`): sayfa açılırken dönmez; o iş
- * `rolling-number`ın. Yay `SPRING.snappy`: hafif aşar ve oturur, komşu
- * rakam pencerenin kenarında bir an görünür.
+ * İLK ÇİZİM DURAĞAN: sayfa açılırken dönmez; o iş `rolling-number`ın.
+ *
+ * YÖN DEĞİŞİMİ SÖYLER: değer artınca rakamlar YUKARI (yeni rakam alttan
+ * gelir), azalınca AŞAĞI döner. 8 → 0 artışta 9'dan geçerek kısa yoldan
+ * yukarı gider, geri sarmaz; şerit 0-9'u üç kez taşır, iş bitince sessizce
+ * ortadaki kopyaya döner. Süre 600 ms, ortada hızlanan taşıma eğrisi
+ * (ease-in-out), sağdan sola basamak başına 30 ms kademe (en çok 240 ms).
+ * Yay yok: aşan rakam bir an başka rakam gibi okunur. Değer metinse
+ * ("09:45") yön içindeki rakamların sırasından çıkar.
  *
  * GENİŞLİK SIÇRAMAZ: penceredeki görünmez kopya genişliği ve taban çizgisini
  * verir (`tabular-nums` ile her rakam aynı en); şerit onun üstünde mutlak.
@@ -29,7 +35,7 @@ import { cn } from "../utils";
  * Ekran okuyucu biçimlenmiş değerin tamamını tek metin olarak okur
  * (`sr-only`), şeritler `aria-hidden`. Değişimi duyurmak istenirse kap
  * `aria-live` taşır; bileşen kendiliğinden konuşmaz (sürüklerken her adımı
- * okumak gürültüdür). Hareketi azaltan kullanıcıda rakam yerinde değişir.
+ * okumak gürültüdür). Hareketi azaltan kullanıcıda rakam yerinde, anında değişir.
  *
  * Punto, ağırlık ve renk çağırandan: sakin büyük sayı için
  * `text-display font-medium tracking-tight`; birim yanında `text-muted`.
@@ -40,8 +46,23 @@ import { cn } from "../utils";
 
 /** Satır yüksekliği em cinsinden: şeridin adımı ile pencerenin boyu aynı sayı olmalı. */
 const LINE = 1.2;
-const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+/** 0-9 üç kez: yukarı ya da aşağı dönüş her zaman bir kopyada yer bulur. */
+const STRIP = Array.from({ length: 30 }, (_, i) => String(i % 10));
 const isDigit = (char: string) => char >= "0" && char <= "9";
+/** Taşıma eğrisi: A'dan B'ye giden rakam iki uçta yumuşar, ortada hızlanır. */
+const MOVE: [number, number, number, number] = [0.65, 0, 0.35, 1];
+const DURATION = 0.6;
+const STAGGER = 0.03;
+const MAX_STAGGER = 0.24;
+
+type Direction = 1 | -1 | 0;
+
+/** Sayının yönü için karşılaştırılabilir değer: sayı kendisi, metin içindeki rakamlar. */
+function magnitude(value: number | string): number | null {
+  if (typeof value === "number") return value;
+  const digits = value.replace(/[^0-9]/g, "");
+  return digits ? Number(digits) : null;
+}
 
 type DigitRollProps = {
   /** Sayı `format` ile `tr-TR` biçimlenir; metin olduğu gibi kullanılır. */
@@ -52,9 +73,19 @@ type DigitRollProps = {
 };
 
 export function DigitRoll({ value, format, locale = "tr-TR", className }: DigitRollProps) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
   const text = typeof value === "number" ? new Intl.NumberFormat(locale, format).format(value) : value;
   const chars = [...text];
+
+  // Önceki değer effect'te güncellenir; çizimde yalnız okunur (çocuk
+  // effect'leri bu çizimin yönünü görür).
+  const previous = useRef(magnitude(value));
+  const now = magnitude(value);
+  const before = previous.current;
+  const direction: Direction = now === null || before === null || now === before ? 0 : now > before ? 1 : -1;
+  useEffect(() => {
+    previous.current = now;
+  }, [now]);
 
   return (
     <span className={cn("inline-flex whitespace-nowrap tabular-nums", className)} style={{ lineHeight: LINE }}>
@@ -69,27 +100,66 @@ export function DigitRoll({ value, format, locale = "tr-TR", className }: DigitR
               </span>
             );
           }
-          const digit = Number(char);
           return (
-            <span key={`d${fromRight}`} className="relative inline-block">
-              <span className="invisible">{char}</span>
-              <span className="absolute inset-0 overflow-hidden">
-                <m.span
-                  className="absolute inset-x-0 top-0 flex flex-col items-center"
-                  initial={false}
-                  animate={{ y: `${-digit * LINE}em` }}
-                  transition={reduce ? { duration: 0 } : { ...SPRING.snappy, delay: Math.min(fromRight, 6) * 0.015 }}
-                >
-                  {DIGITS.map((d) => (
-                    <span key={d} className="block" style={{ height: `${LINE}em` }}>
-                      {d}
-                    </span>
-                  ))}
-                </m.span>
-              </span>
-            </span>
+            <Digit
+              key={`d${fromRight}`}
+              digit={Number(char)}
+              direction={direction}
+              delay={Math.min(fromRight * STAGGER, MAX_STAGGER)}
+              reduce={reduce}
+            />
           );
         })}
+      </span>
+    </span>
+  );
+}
+
+function Digit({ digit, direction, delay, reduce }: { digit: number; direction: Direction; delay: number; reduce: boolean }) {
+  // Şeritteki konum; ortadaki kopya 10-19.
+  const position = useMotionValue(10 + digit);
+  const y = useTransform(position, (p) => `${-p * LINE}em`);
+  const shown = useRef(digit);
+  const running = useRef<ReturnType<typeof animate> | null>(null);
+  // Yalnız ayrılırken durur: yönü değişen kardeş çizimi süren dönüşü kesmesin.
+  useEffect(() => () => running.current?.stop(), []);
+
+  useEffect(() => {
+    if (shown.current === digit) return;
+    shown.current = digit;
+    running.current?.stop();
+    if (reduce || direction === 0) {
+      position.jump(10 + digit);
+      return;
+    }
+    // Yarıda kesilen dönüş o anki yerden devam eder: hedef, gidilen yönde
+    // bu rakamı taşıyan ilk satır (8 → 0 artışta 9'dan geçer).
+    const at = position.get();
+    let target = direction > 0 ? Math.ceil(at) : Math.floor(at);
+    while (((target % 10) + 10) % 10 !== digit) target += direction;
+    // Hedefi ortadaki kopyaya taşı; konum da aynı kadar kayar (aynı rakamlar,
+    // görünmez sıçrama).
+    const shift = 10 + digit - target;
+    position.jump(at + shift);
+    running.current = animate(position, target + shift, {
+      duration: DURATION,
+      ease: MOVE,
+      delay,
+      onComplete: () => position.jump(10 + digit),
+    });
+  }, [digit, direction, delay, reduce, position]);
+
+  return (
+    <span className="relative inline-block">
+      <span className="invisible">{digit}</span>
+      <span className="absolute inset-0 overflow-hidden">
+        <m.span className="absolute inset-x-0 top-0 flex flex-col items-center" style={{ y }}>
+          {STRIP.map((d, i) => (
+            <span key={i} className="block" style={{ height: `${LINE}em` }}>
+              {d}
+            </span>
+          ))}
+        </m.span>
       </span>
     </span>
   );

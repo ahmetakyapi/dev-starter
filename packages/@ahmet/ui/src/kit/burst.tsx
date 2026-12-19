@@ -291,7 +291,7 @@ export function ClickBurst({ children, count = 14, options, disabled = false, cl
 
   return (
     // Yalnız dinler: rol, odak ve klavye davranışı sarmalanan öğenindir.
-    <span onClick={onClick} className={cn("inline-flex", className)}>
+    <span onClick={onClick} className={cn("inline-flex", className)}>{/* davranis-ok: tıklama içteki gerçek butondan kabarcıklanır; sarmalayıcı yalnız dinler */}
       {children}
     </span>
   );

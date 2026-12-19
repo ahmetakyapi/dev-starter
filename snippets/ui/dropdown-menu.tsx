@@ -41,7 +41,7 @@ export const DropdownMenuGroup = Base.Group;
 export const DropdownMenuRadioGroup = Base.RadioGroup;
 
 const SURFACE =
-  "min-w-52 max-w-[var(--available-width)] rounded-xl border border-line bg-overlay p-1.5 text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150";
+  "min-w-52 max-w-[var(--available-width)] rounded-xl border border-line bg-overlay p-1.5 text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150"; /* davranis-ok: açılır kap programla odaklanır; vurgu satırda (data-highlighted) */
 
 /* Dokunmatikte 44, farede 36 piksel satır. Vurgu `data-highlighted`: fare
    ve klavye aynı durumu paylaşır, iki ayrı "seçili" görünmez. */

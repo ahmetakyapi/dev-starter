@@ -60,9 +60,11 @@ Değer yerinde değişir; akış kelime kelime değil blok blok, bulanıksız;
 ## Bizde
 
 - `digit-roll`: yalnız değişeni döndürüyor, tabular, `sr-only` kopya, doğru.
-  Eksik: yön yok (9 → 0 değer artsa da aşağı döner); sağdan anahtarlı,
+  Yön 19 Ara 2026'da geldi: artış yukarı, azalış aşağı (8 → 0 artışta
+  9'dan geçer), 600 ms ease-in-out, sağdan sola 30 ms kademe (en çok
+  240 ms), yay yok, hareket azaltmada anında. Eksik: sağdan anahtarlı,
   ondalıktan değil; yeni/düşen rakam genişlik animasyonsuz beliriyor; sert
-  kırpma; yorumdaki "hafif aşar" metne aşım yok kuralıyla çelişiyor.
+  kırpma.
 - `animated-number`: her değerden geçerek sayıyor. Yalnız boyutsuz puan +
   dolan halka için kalsın, değişen veriye `digit-roll`.
 - `slot-text`: yuva genişliği zıplıyor; yuvalar dizinle anahtarlı; sert

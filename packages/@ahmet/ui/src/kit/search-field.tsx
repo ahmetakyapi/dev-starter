@@ -3,6 +3,7 @@ import { Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Kbd } from "./kbd";
 import { Spinner } from "./spinner";
+import { useDelayedFlag } from "./use-delayed-flag";
 import { cn } from "../utils";
 
 /**
@@ -161,6 +162,8 @@ export function SearchField({
   const lastSent = useRef(defaultValue.trim());
   const onSearchRef = useRef(onSearch);
   const [inner, setInner] = useState(defaultValue);
+  // Hızlı sonuçta spinner hiç çıkmaz; çıktıysa en az 500 ms kalır (yanıp sönmez).
+  const spinning = useDelayedFlag(loading, 300, 500);
   const current = value === undefined ? inner : value;
   const isMac = useIsMac();
   const s = SIZES[size];
@@ -266,7 +269,7 @@ export function SearchField({
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
           )}
         />
-        {loading ? <Spinner size="sm" tone="muted" label={null} /> : null}
+        {spinning ? <Spinner size="sm" tone="muted" label={null} /> : null}
         {current ? (
           <button
             type="button"
@@ -280,7 +283,7 @@ export function SearchField({
           >
             <X aria-hidden className="size-4" strokeWidth={2.25} />
           </button>
-        ) : keys.length && !loading ? (
+        ) : keys.length && !spinning ? (
           <span aria-hidden className="hidden shrink-0 items-center gap-1 pointer-fine:inline-flex">
             {keys.map((key) => (
               <Kbd key={key}>{key}</Kbd>
