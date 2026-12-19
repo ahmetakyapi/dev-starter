@@ -5289,6 +5289,36 @@
       ]
     },
     {
+      "name": "step-flow",
+      "type": "registry:ui",
+      "title": "Adım Akışı",
+      "description": "Kurulum ve karşılama ekranının kabuğu ve geçiş motoru: solda adım, sağda gri önizleme, altta sabit çubuk (`StepLayout`); birincil eylem işini beklerken spinner (100 / 500), bütün bölgeler 176 ms'de buğulanıp gider, yeni adım 320 ms'de 50 ms kademeyle (en çok 6) buğudan çıkar, başlık yerinde çapraz geçer (`StepFlow`, `StepFrame`, `StepItem`, `StepHeading`, `StepCard`, `StepAction`, `StepBack`, `useStepFlow`)",
+      "dependencies": [
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Hareket ve Doku"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "step-flow",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/step-flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "step-rail",
       "type": "registry:ui",
       "title": "Süreç Adımları",
@@ -5409,6 +5439,29 @@
       "files": [
         {
           "path": "snippets/ui/stream-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "success-bloom",
+      "type": "registry:ui",
+      "title": "Başarı Dalgası",
+      "description": "Gerçek başarı anının yeşil dalgası (bağlantı ilk kez kopyalandı, rezervasyon geldi): `bloom({ origin, ripple })` ya da `useSuccessBloom(ref)`; halka 650 ms ekranı aşar, verilen kap 380 ms bükülür (SVG süzgeç, ölçek 0 → 22 → 0), noktalar dağılır, kenar tonu 1,2 sn'de söner",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/burst.json"
+      ],
+      "categories": [
+        "Hareket ve Doku"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "success-bloom",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/success-bloom.tsx",
           "type": "registry:ui"
         }
       ]

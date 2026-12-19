@@ -468,6 +468,20 @@ tahmin etmez; geri sayım sıfırın altına inmez, sıfırda "Az kaldı" der. C
 Asistan (arama izi, ek şeridi, "kapak görseli üret" önerisi) ve Ayarlar → Asistan Kullanımı;
 Her Şey Bir Arada → Yapay Zeka.
 
+### Randevu Akışı Turu: Kurulum Ekranı ve Başarı Anı (2026-12-19)
+
+Sekiz adımlı bir kurulum akışının geçişleri ve başarı dalgası; canlı örnek Storybook →
+Ekranlar/Randevu Kurulumu (kurgusal "Uğrak").
+
+| İhtiyaç | Bileşen | Ne zaman DEĞİL |
+|---|---|---|
+| Ekran boyu kurulum ya da karşılama akışı: solda adım, sağda canlı önizleme, altta çubuk; adımlar arası buğulu geçiş, odak başlıkta | `step-flow` (`StepLayout`; kendi düzeninde `StepFrame`) | Sayfa içi kısa sihirbaz kartı (`setup-card`), yalnız ilerleme göstergesi (`stepper`, `step-rail`), sekmeli ayar (`tabs`) |
+| Gerçek başarı anında yeşil halka, kısa bükülme, noktalar (bağlantı kopyalandı, rezervasyon geldi) | `success-bloom` (`copy-button` `tone="primary" copiedFill onCopied`) | Her kaydetme ve gezinme, hata ve uyarı (`toast`); konfetiyle aynı ekranda (`burst`) |
+
+Kurallar: birincil eylem her adımda aynı renk (`bg-cta`) ve çubuğun sağında; bekleyen
+buton genişliğini değiştirmez; önizleme soldaki her seçimi o an gösterir (yazılan ad,
+süre, mola). Dalga eylem başına bir kez; hareket azaltmada yalnız butonun yeşile dönüşü kalır.
+
 ## 5. Klavye Haritaları
 
 ### TreeView (`role="tree"`)

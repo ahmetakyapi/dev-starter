@@ -80,3 +80,14 @@ Best for: modals, dialogs, notifications, popovers, tooltips.
 1. Current page slides left + fades (300ms, ease-in)
 2. New page from right + fades in (400ms, ease-out, 100ms delay)
 3. Shared elements morph (400ms, ease-in-out)
+
+### Wizard Step (Blur Crossfade, calm)
+Use for multi-step onboarding with a live preview panel (ecosystem: `snippets/ui/step-flow.tsx`,
+numbers in `machine/skills/davranis-zanaati/reference/akis.md`).
+1. Primary button: label → spinner (after 100ms, min 500ms); width unchanged
+2. Exit, both columns together: blur 0→8px + opacity 1→0 (180ms, ease-in)
+3. Heading crossfades in place: old blurs out while new blurs in (200ms)
+4. Enter top-down: blur 4px→0, y 6→0, opacity (320ms, ease-out), 50ms stagger, max 6 steps
+5. Preview card arrives empty first, its content ~150ms later; primary button last
+6. Reduced motion: opacity only (150ms in / 100ms out), no stagger
+Avoid blur on large photo/video layers (opacity only there).

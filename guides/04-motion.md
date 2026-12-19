@@ -592,6 +592,27 @@ paketi, iki şablon); rehber ile kod aynı değerleri taşır. Bağlı katmanlar
 (`origin-(--transform-origin)`), modal diyalog ve çekmece merkezde doğar.
 Gerekçe: `knowledge/decisions.md` → "açık kararlar kapandı", madde 1 ve 6.
 
+## 18. Adım Akışı ve Başarı Dalgası (Randevu Akışı turu, 2026-12-19)
+
+Çok adımlı kurulum ekranı (solda form, sağda canlı önizleme) bir nefes gibi
+geçer: buton söz verir, eski adım buğulanıp çekilir, yenisi yerine oturur.
+Bileşenler `snippets/ui/step-flow.tsx` ve `snippets/ui/success-bloom.tsx`;
+örnek Storybook "Örnek → Randevu Kurulumu"; davranış ayrıntısı
+`machine/skills/davranis-zanaati/reference/akis.md`.
+
+| An | Değer |
+|---|---|
+| Buton | spinner 100 ms sonra, en az 500 ms; etiket gider, genişlik kalır |
+| Çıkış | `blur(8px)` + opaklık, 180 ms `--ease-brand-in` |
+| Başlık | aynı yerde çapraz buğu; yenisi çıkış bitmeden 60 ms önce başlar |
+| Giriş | öğe 320 ms (`blur(4px)`, y 6, opaklık), kademe 50 ms, en çok 6 kademe |
+| Başarı | buton rengi 150 ms; yeşil halka 650 ms; isteğe bağlı sıvı bükülme 380 ms; ton 1,2 sn |
+
+Başarı dalgası akış başına bir-iki gerçek anda (ilk kopyalama, ilk
+rezervasyon); her kaydetmede değil. Bulanıklık metne ve karta, büyük
+fotoğrafa değil. Hareket azaltmada geçiş yalnız opaklık, başarıda yalnız
+buton durumu.
+
 ## Kontrol Listesi
 
 - [ ] `framer-motion` yok, `motion/react` + `m` + LazyMotion `strict`
