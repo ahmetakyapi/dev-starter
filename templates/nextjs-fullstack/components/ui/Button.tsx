@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -66,38 +66,26 @@ function isAriaDisabled(value: ComponentProps<"button">["aria-disabled"]) {
   return value === true || value === "true";
 }
 
+// Sunucu bileşeninde de render edilebilsin diye tıklama işleyicisi sarmalanmaz
+// (sunucudan client bileşene fonksiyon geçmez, build kırılır): `aria-disabled`
+// iken işleyici hiç bağlanmaz, gönderim butonu da form göndermesin diye tür
+// "button" olur.
 export function Button({ variant, size, className, type = "button", onClick, ...props }: ButtonProps) {
-  return (
-    <button
-      type={type}
-      className={buttonClass({ variant, size, className })}
-      onClick={(event) => {
-        if (isAriaDisabled(props["aria-disabled"])) {
-          event.preventDefault();
-          return;
-        }
-        onClick?.(event);
-      }}
-      {...props}
-    />
-  );
+  const off = isAriaDisabled(props["aria-disabled"]);
+  return <button type={off ? "button" : type} className={buttonClass({ variant, size, className })} onClick={off ? undefined : onClick} {...props} />;
 }
 
 type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: ButtonVariant; size?: ButtonSize };
 
-export function ButtonLink({ variant = "secondary", size, className, onClick, ...props }: ButtonLinkProps) {
-  return (
-    <Link
-      className={buttonClass({ variant, size, className })}
-      onClick={(event) => {
-        // Devre dışı bağlantı gezinmez; odakta kalır, nedeni tooltip'le anlatılabilir.
-        if (isAriaDisabled(props["aria-disabled"])) {
-          event.preventDefault();
-          return;
-        }
-        onClick?.(event);
-      }}
-      {...props}
-    />
-  );
+/** Devre dışı bağlantı gezinmez: `href`siz, odaklanabilir bir `role="link"` olur; nedeni tooltip'le anlatılabilir. */
+export function ButtonLink({ variant = "secondary", size, className, ...props }: ButtonLinkProps) {
+  if (isAriaDisabled(props["aria-disabled"])) {
+    const attrs = Object.fromEntries(Object.entries(props).filter(([key]) => key === "id" || key.startsWith("aria-") || key.startsWith("data-")));
+    return (
+      <span role="link" tabIndex={0} {...attrs} className={buttonClass({ variant, size, className })}>
+        {props.children as ReactNode}
+      </span>
+    );
+  }
+  return <Link className={buttonClass({ variant, size, className })} {...props} />;
 }

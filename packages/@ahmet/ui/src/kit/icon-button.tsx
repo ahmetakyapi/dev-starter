@@ -61,9 +61,10 @@ export function IconButton({
   onClick,
   ...props
 }: IconButtonProps) {
+  const off = props["aria-disabled"] === true || props["aria-disabled"] === "true";
   return (
     <button
-      type={type}
+      type={off ? "button" : type}
       title={showTitle ? props["aria-label"] : undefined}
       className={cn(
         "inline-grid shrink-0 place-items-center transition-[background-color,color,border-color,scale] duration-150 not-disabled:not-aria-disabled:active:scale-[0.92] disabled:cursor-default disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50",
@@ -71,13 +72,8 @@ export function IconButton({
         SIZES[size],
         className,
       )}
-      onClick={(event) => {
-        if (props["aria-disabled"] === true || props["aria-disabled"] === "true") {
-          event.preventDefault();
-          return;
-        }
-        onClick?.(event);
-      }}
+      // Sarmalayıcı fonksiyon yok: sunucu bileşeninde de render edilir. aria-disabled iken işleyici bağlanmaz.
+      onClick={off ? undefined : onClick}
       {...props}
     >
       <Glyph aria-hidden strokeWidth={1.75} />

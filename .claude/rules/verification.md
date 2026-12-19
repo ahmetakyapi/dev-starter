@@ -27,7 +27,10 @@ npm run ci:local -- --tests   # + hikaye testleri (play + a11y, gerçek Chromium
 
 `scripts/ci-local.sh`, `.github/workflows/ci.yml`deki yerelde koşabilen
 adımları AYNI komut ve sırayla çalıştırır; kırılan adımın kaydını basar.
-Ağ isteyen `verify:agentic` ve `verify:anatomy` dışarıda. CI'a adım eklenince
+Ağ isteyen `verify:agentic` ve `verify:anatomy` dışarıda; şablon bileşenine
+(`templates/*/components`, `lib/`) dokunan değişiklikte `npm run verify:anatomy`
+main'den önce ayrıca koşulur: şablonu Next ile gerçekten derleyen tek adım odur,
+Storybook sunucu bileşeni hatasını göremez (`mistakes.md #139`). CI'a adım eklenince
 buraya da eklenir. Gerekçe: `mistakes.md #123` (seçilmiş kontroller geçti,
 CI'da slop taraması ve health-check kırıldı).
 
