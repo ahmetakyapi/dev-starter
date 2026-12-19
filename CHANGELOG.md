@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Uzun oturum kurulumu ve iki yeni skill — 2026-12-19
+
+- `kurulum-denetimi` skill'i: bir depoyu uzun, gözetimsiz oturuma hazırlar. CLAUDE.md'yi yalnız koddan görünmeyene indirir, sert kuralları deny / hook / CI / yargı diye ayırır, geri alınmayan komutlara deny, koruyucu dosyalara `ask` koyar, `./scripts/check.sh` + Stop hook'u, önce yazılan kabul testleri, `REVIEW.md` ve koordinatör kuralları.
+- Stop hook'u (`on-stop.sh`): yalnız bulutta, boş turda ve aynı ağaçta koşmaz, 3 düşüşte vazgeçer; `test-hooks.sh`e yedi davranış testi (124/124).
+- Şablonlar: `.claude/hooks/on-stop.sh`, `scripts/check.sh`, `REVIEW.md`, `verify` skill'i, deny ve `ask` kuralları; dört dosya `SHARED_TEMPLATE_FILES`e girdi.
+- Bu depo: `scripts/check.sh`, kök `REVIEW.md`, Stop hook'u, deny kuralları; `rules/dev-cycle.md`de önce kabul testi ve taze bağlamlı inceleme; `AGENT_PROTOCOL.md` → Koordinatör Kuralları; kök CLAUDE.md klasör turu `docs/ECOSYSTEM.md`ye bırakıldı.
+- `piyasa-sinyali` skill'i: yapay zekâ ile işlem sinyali kurmanın on altı ilkesi (puanlama, başabaş isabet, kesim sonrası test, etkin görüş sayısı, kalibrasyon, frenler model dışında, dört basamaklı yükseliş).
+
 ### Telefon görünümü ve yükleyiciler — 2026-12-18
 
 - Mobil görünümde telefonlar yan yana değil: her örnek bir satır, solda telefon, sağda adı, açıklaması ve telefonda ölçülen üç şey (yatay taşma, en küçük dokunma alanı ve hangi öğeler, en küçük yazı). Sayfa künyesi (bileşen, kategori, dosya, cihaz, görünüm) başta bir kez. "Tam Ekran Aç" ve "Web'de Gör" her satırda.

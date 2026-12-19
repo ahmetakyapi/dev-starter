@@ -49,7 +49,30 @@ sonuçları birleştirir, ROUTEMAP'i günceller. Dalga planı ve faz kuralları:
 | Belirsiz / keşif | Önce `researcher` ya da `/kickoff` — uygulama sonra |
 
 Paralelde aynı anda en fazla 3-4 subagent: koordinasyon maliyeti dağıtım
-kazancını yutmasın.
+kazancını yutmasın (derleyen ajan en çok dört; bellek dolar).
+
+### Koordinatör Kuralları (19 Aralık 2026, `kurulum-denetimi` skill'i § 7)
+
+Ana oturum koordinatördür; iş parçacıklarını (subagent, bulut oturumu)
+başlatmadan önce dağıtım planını kendine yazar:
+
+- **İki iş parçacığı aynı dosyaya dokunmaz.** Ayrılamıyorsa sıraya koy ya da
+  her birine ayrı worktree aç; ortak dosya (global CSS, sözlük, kabuk) tur
+  boyunca tek sahiplidir.
+- **Kanıtsız "bitti" geri gönderilir.** Teslimde `scripts/check.sh` (yoksa
+  projenin kontrol komutu) çıktısının son satırı ve değişen yerin denendiği
+  kanıt (komut çıktısı, ölçüm, ekran görüntüsü yolu) yoksa iş tamamlanmış
+  sayılmaz; ajana aynı Görev Tanımı'yla eksik kanıt istenir.
+- **Yazar kendi işini onaylamaz.** Büyük değişiklikte birleştirmeden sonra
+  taze bağlamlı bir inceleme (`/code-review` ya da diff + `REVIEW.md` verilen
+  ayrı ajan) koşar; bulguları ikinci bir ajan ya da ana oturum doğrular,
+  geçerliler düzeltilir, kalanlar gerekçesiyle rapora girer. Tek tur.
+- **Engelde etrafından dolanma.** İzin, sır ya da ağ engeline takılan iş
+  parçacığı durur ve bildirir; aynı işi başka araçla yapmaz.
+- **Depodan çıkan her şey** (deploy, mesaj, e-posta, başka depoya push) iş
+  parçacığında yapılmaz; ana oturum sorar ya da kayıtlı izne bakar.
+- Bulut iş parçacıklarında depo deny kuralları ve kancaları geçmeyebilir:
+  koruma Görev Tanımı'ndaki `sina:` satırı + CI'dır, o satır boş geçilmez.
 
 ### Görev Tanımı (subagent'a dağıtırken ZORUNLU)
 

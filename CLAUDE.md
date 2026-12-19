@@ -30,24 +30,31 @@ gerekçe: `knowledge/decisions.md` → "Bağlam Dosyaları".
 
 ---
 
-## Ekosistem Haritası (kısa)
+## Ekosistem Haritası
 
-```text
-guides/      12 rehber, sırayla okunur (00 kimlik → 08 yayına çıkış → 11 VPS/e-posta/push)
-machine/     global CLAUDE.md + brain/ (me, voice, taste, facts) + rules/ + bootstrap.sh + depoda taşınan skill'ler (motion-design, motion-film, reference-to-game, game-dev, ci-kirmizi, magaza-incelemesi)
-packages/    @ahmet/theme (Tailwind v4 theme.css + tokens.ts) · @ahmet/ui (snippets/ui'dan üretilen kit)
-evals/       ajan sınavları (/eval): örnekler, saklı örnekler, GEÇTİ/KALDI hakemi, iyileştirme günlüğü
-knowledge/   inbox · proposed/ · themes/ · decisions · mistakes (indeksli) · patterns · tech-radar · design-references · references · live-projects-audit · design-directions + direction-log (proje başına yön seçimi) · gradient-palettes (20 degrade, ajanlar için)
-agents/      12 rol tanımı + AGENT_PROTOCOL.md (haberleşme, orkestrasyon, Görev Tanımı)
-rules/       10 kural dosyası (aşağıdaki tablo) · phases/ planning, development, e2e-polish, release-maintenance
-hooks/       gate-guard · quality-scan · routemap-sync · session-brief · git-pre-commit (+ lib/)
-scripts/     health-check · test-hooks · slop-scan · audit-project · verify-* · build-* · add-ui · add-figure-kit
-.claude/     settings.json (hook'lar) · rules/ · commands/ (23) · agents/ (9 wrapper) · skills/clone-website
-templates/   nextjs-fullstack · landing · agentic-chat · docs/ (KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS)
-storybook/   görsel katalog (Storybook 10, kendi kilidi) · snippets/ hazır parçalar + ui/ kütüphanesi + fonts/ + live-preview/
-```
+Klasör turu burada yok, çünkü klasörlere bakınca görünür; tam ağaç ve sayılar
+`docs/ECOSYSTEM.md`de. Kodda görünmeyen üç şey: `machine/` bootstrap ile
+`~/.claude/`a bağlanır (burada kırılan her projede kırılır); `templates/*`
+iki Next şablonunun ortak dosyaları bayt bayt aynıdır (health-check `cmp`);
+`storybook/` kendi kilidiyle ayrı kurulur.
 
-Tam ağaç (dosya başına açıklama, sayılar): `docs/ECOSYSTEM.md`.
+Depoda taşınan skill'ler `machine/skills/`: motion-design, motion-film,
+reference-to-game, game-dev, ci-kirmizi, magaza-incelemesi, **kurulum-denetimi**
+(bir depoyu uzun, gözetimsiz oturuma hazırlar: deny listesi, `check.sh`,
+Stop hook'u, kabul testleri, `REVIEW.md`, koordinatör kuralları) ve
+**piyasa-sinyali** (yapay zekâ ile işlem sinyali: model okur ve puanlar, kod
+boyutlar ve emir verir; başabaş isabet, kesim sonrası test, frenler model dışında).
+
+## Uzun Oturum Kurulumu (19 Aralık 2026)
+
+İnsan onay sorusunu değil, sonucu denetler. Bu depoda ve şablonlarda:
+
+- **Deny**: geri alınmayan komutlar (`.claude/settings.json`); auto modda tek fren budur.
+- **`bash scripts/check.sh`**: "bitti"nin tek komutu (health-check + test-hooks + test).
+  Bulutta Stop hook'u tur sonunda kendisi koşar, düşerse geri yollar, 3 denemede vazgeçer.
+- **`REVIEW.md`**: taze bağlamlı incelemenin talimatı; yazan ajan kendi işini onaylamaz.
+- Prosedürü başka depoya uygulamak: `machine/skills/kurulum-denetimi/SKILL.md`.
+  Gerekçe ve seçilmeyenler: `knowledge/decisions.md` → "Uzun Oturum Kurulumu".
 
 ## Yaşam Döngüsü ve ROUTEMAP
 

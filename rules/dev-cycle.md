@@ -100,6 +100,14 @@ Geliştirme sırasında uyulacak kurallar:
 - `knowledge/mistakes.md` — bilinen hatalardan kaçın
 - `knowledge/patterns.md` — onaylanmış desenleri kullan
 
+**Önce kabul testi** (19 Aralık 2026, `kurulum-denetimi` § 5): uzun ya da
+gözetimsiz işte "bitti"nin tanımı koddan önce yazılır ve ajan onu
+değiştirmez (şablonlarda `tests/acceptance/**` `ask` korumasında). Türü işe
+göre: kullanıcı akışı → E2E, kural/hesap → özellik testi (rastgele girdi,
+değişmez kural), yeniden yazım → farklılık testi (eski ve yeni aynı girdiye
+aynı çıktıyı verir). Gerekçe: testi sonradan yazan ajan, yazdığı kodu
+doğrulayan testi yazar.
+
 **Geliştirme Sırası:**
 1. Backend/API (varsa) — schema, endpoint, validation
 2. Frontend — bileşen, sayfa, state
@@ -121,6 +129,9 @@ Developer (FE/BE Agent) kendi çıktısını Gate'e göndermeden önce şunları
 ```
 
 Herhangi biri fail ediyorsa → önce düzelt, Gate'e gönderme.
+Projede `./scripts/check.sh` varsa listenin tek komutu odur; bulutta Stop
+hook'u aynı betiği tur sonunda kendisi çalıştırır (en çok 3 deneme).
+Raporda komut çıktısı yoksa "bitti" sayılmaz.
 
 ### 5. Gate
 
@@ -157,6 +168,11 @@ git commit -m "feat(scope): description"
 ```
 
 ### 7. Review
+
+Kodu yazan ajan kendi işini onaylamaz: ORTA ve BÜYÜK işte inceleme taze
+bağlamlı bir oturuma (`/code-review` ya da yeni subagent) yalnız diff ve
+`REVIEW.md` verilerek yaptırılır; yazarın gerekçesi verilmez, yoksa aynı
+körlüğü devralır. `REVIEW.md` en çok beş kalem tutar.
 
 BA Agent final inceleme yapar; sonucu tek satırla ROUTEMAP Kararlar Logu'na düşer:
 

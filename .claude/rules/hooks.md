@@ -21,6 +21,7 @@ Kurallar kağıt üstünde kalmaz — bash hook'ları ile fiziksel olarak uygula
 | `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Sır (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), `.env` (iç içe dahil), debug kodu, `@ts-ignore`, kilit, agentic cast; TDD'siz fix, format dışı mesaj, test zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE ⇒ Gate PASSED değişmezi |
 | `hooks/session-brief.sh` | SessionStart | ROUTEMAP özeti + sıradaki iş önerisi bağlama basılır; dev-starter'da işlenmemiş öneri varsa ya da son haftalık turdan 7+ gün geçip iş biriktiyse tek satır: ilk işten önce turu koş ve önerileri uygula (`DEV_STARTER_REMINDERS=0` kapatır) |
+| `machine/skills/kurulum-denetimi/scripts/on-stop.sh` | Stop (yalnız bulutta) | Tur sonunda `scripts/check.sh`; düşerse exit 2 ile Claude'u geri yollar, aynı ağaç geçtiyse koşmaz, 3 düşüşte vazgeçer. Şablonlarda kopyası `.claude/hooks/on-stop.sh` (bayt bayt aynı, test-hooks denetler) |
 | `hooks/git-pre-commit.sh` | git `pre-commit` (Claude Code DIŞI) | Aynı iki commit script'ini terminalden/başka asistandan atılan commit'te koşturur; klon başına `--install` |
 
 Entegrasyon: **`.claude/settings.json`** içindeki `hooks` bloğu (paylaşılan,
@@ -48,7 +49,7 @@ ve fix/TDD uyarıları yalnız Claude Code yolundadır; `--no-verify` köprüyü
 atlar (disiplin aracı, güvenlik sınırı değil). Var olan yabancı
 `pre-commit` ezilmez.
 
-**İzinler (`permissions`).** `deny`: sır dosyalarının Read'i. `ask`: zorla
+**İzinler (`permissions`).** `deny`: sır dosyalarının Read'i ve geri alınmayan komutlar (`git reset --hard`, `git clean`, `git restore`, `gh pr merge`, `drizzle-kit push`; 19 Aralık 2026). Şablonlarda ayrıca `ask`: hook'lar, ayarlar, `scripts/check.sh`, `tests/acceptance/**` düzenlemesi. Her yerde `ask`: zorla
 push, `vercel --prod`, `npm publish` — her modda (auto dahil) onay ister ve
 allow kuralından önce gelir. Düz `git push` listede YOK ("commitle = push").
 Yeni `allow` kuralı paylaşılan ayara eklenmez; makineye özgü izin

@@ -862,6 +862,29 @@ dosya notu; `bash scripts/health-check.sh` + `npm run readme:assets`.
 şey okuma izni (`Read(~/dev-starter/**)`, bootstrap) ve wrapper gövdesinin
 ilk turda paralel okuma talimatı. Gerekçe yukarıda.
 
+## Uzun Oturum Kurulumu — Ret Kuralı, Stop Hook'u, Taze İnceleme (2026-12-19)
+
+Kaynak: Claude Code ekibinin "en iyi uygulamaları yeniden düşünmek" yazısı
+(16 Aralık 2026). Model güçlendikçe insanın işi yönlendirmekten denetime
+kayıyor: onay → auto mod, "hayır" → deny kuralı ve ortam, kontrol → test,
+hook, CI ve taze gözden inceleme. Prosedür `machine/skills/kurulum-denetimi/`.
+
+- **Deny**: geri alınmayan komutlar (`git reset --hard`, `git clean`,
+  `git restore`, `gh pr merge`, `drizzle-kit push`) depoda ve şablonlarda deny.
+  Gerekçe: auto modda onay sorusu gelmez; tek fren kuraldır.
+- **Koruyucu dosyalar `ask`, deny değil**: hook'lar, ayarlar, `check.sh`,
+  kabul testleri. Ahmet ajanların kendi kurulumunu iyileştirmesini istiyor;
+  deny bunu kapatırdı, `ask` her değişikliği görünür kılar.
+- **Stop hook'u yalnız bulutta** (`CLAUDE_CODE_REMOTE`), boş turda koşmaz,
+  aynı ağaç geçtiyse tekrar koşmaz, 3 düşüşte vazgeçer. Gerekçe: soru-cevap
+  turunda derleme beklemek ve sonsuz döngü.
+- **Build `check.sh`te değil, CI'da**: tur sonu 10 dakikayı aşmasın.
+- **Taze inceleme + `REVIEW.md`** (en çok beş ufak not): yazan ajan kendi
+  işini onaylamaz.
+- **Seçilmedi**: CODEOWNERS ve dal koruması (sahibin kararı, tek kişilik
+  depolar); `CLAUDE.md`yi kökten silmek (her oturum haritası hâlâ işe yarıyor,
+  yalnız klasör turu kısaltıldı).
+
 ## Açık Kararlar
 
 > 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Ecosystem Health Check" bölümünün

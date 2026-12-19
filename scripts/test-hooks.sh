@@ -1362,6 +1362,43 @@ else
   no "yabancı kanca ezilmemeli" "exit != 0, dosya aynı" "exit $CODE"
 fi
 
+# ─────────────────────────────────────────────────────────────
+# on-stop.sh — Stop kancası (kurulum-denetimi skill'i, şablonlara kopya)
+# Sözleşme: yerelde dokunmaz; bulutta check.sh düşerse exit 2 (1 değil —
+# 1'i Claude Code "bozuk kanca" sayar ve Claude düzeltmeden biter);
+# geçen ağacı yeniden koşturmaz; üç düşüşten sonra vazgeçer.
+# ─────────────────────────────────────────────────────────────
+echo
+echo "on-stop.sh"
+STOP="$REPO_ROOT/machine/skills/kurulum-denetimi/scripts/on-stop.sh"
+mkdir -p "$SANDBOX/stop/scripts" && cd "$SANDBOX/stop" || exit 1
+git init -q . && git config user.email t@t && git config user.name t
+echo 'exit 1' > scripts/check.sh && echo x > a.txt
+run_stop() { CLAUDE_PROJECT_DIR="$SANDBOX/stop" TMPDIR="$SANDBOX" CLAUDE_CODE_REMOTE="${2:-true}" bash "$STOP" >/dev/null 2>&1 <<<"{\"session_id\":\"t$1\"}"; echo $?; }
+CODE=$(run_stop 1 false)
+[ "$CODE" = 0 ] && ok "yerelde (CLAUDE_CODE_REMOTE yok) → 0, denetim koşmaz" || no "yerelde dokunmamalı" 0 "$CODE"
+CODE=$(run_stop 1)
+[ "$CODE" = 2 ] && ok "bulutta check.sh düşer → 2 (Claude geri döner)" || no "düşen denetim 2 vermeli" 2 "$CODE"
+run_stop 1 >/dev/null; run_stop 1 >/dev/null
+CODE=$(run_stop 1)
+[ "$CODE" = 0 ] && ok "üç düşüşten sonra vazgeçer → 0 (oturum kilitlenmez)" || no "dördüncüde vazgeçmeli" 0 "$CODE"
+echo 'exit 0' > scripts/check.sh
+CODE=$(run_stop 2)
+[ "$CODE" = 0 ] && [ -f "$SANDBOX/claude-stop-t2.gecti" ] && ok "geçen denetim → 0, ağaç izi kaydedildi" || no "geçen denetim 0 + iz" "0 + .gecti" "$CODE"
+CODE=$(run_stop 2)
+[ "$CODE" = 0 ] && ok "aynı ağaç ikinci kez → 0, denetim yeniden koşmaz" || no "geçen ağaç atlanmalı" 0 "$CODE"
+echo 'exit 1' > scripts/check.sh
+CODE=$(run_stop 2)
+[ "$CODE" = 2 ] && ok "izlenmeyen dosya değişince iz değişir → yeniden koşar, düşer → 2" || no "değişen ağaç yeniden denetlenmeli" 2 "$CODE"
+for t in nextjs-fullstack landing; do
+  if cmp -s "$STOP" "$REPO_ROOT/templates/$t/.claude/hooks/on-stop.sh"; then
+    ok "templates/$t on-stop.sh skill'deki kaynakla bayt bayt aynı"
+  else
+    no "şablon kopyası bayatlamamalı" "cmp aynı" "farklı/eksik: templates/$t/.claude/hooks/on-stop.sh"
+  fi
+done
+cd "$REPO_ROOT" || exit 1
+
 echo
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 if [ $FAIL -gt 0 ]; then
