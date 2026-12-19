@@ -885,6 +885,12 @@ hook, CI ve taze gözden inceleme. Prosedür `machine/skills/kurulum-denetimi/`.
   depolar); `CLAUDE.md`yi kökten silmek (her oturum haritası hâlâ işe yarıyor,
   yalnız klasör turu kısaltıldı).
 
+
+### Değişti (2026-12-19): bu depoda `gh pr merge` yasağı kalktı
+
+Ahmet açıkça istedi ("yasağı kaldır ve mergele"): bu depodaki ajan, CI yeşilken
+PR'ı main'e alabilir. Şablonların `settings.json`undaki yasak ve
+`kurulum-denetimi` önerisi yeni projeler için aynen duruyor.
 ## Açık Kararlar
 
 > 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Ecosystem Health Check" bölümünün
