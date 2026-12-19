@@ -5643,6 +5643,47 @@
       "palettes": false
     },
     {
+      "name": "step-flow",
+      "title": "Adım Akışı",
+      "category": "Hareket ve Doku",
+      "description": "Kurulum ve karşılama ekranının kabuğu ve geçiş motoru: solda adım, sağda gri önizleme, altta sabit çubuk (`StepLayout`); birincil eylem işini beklerken spinner (100 / 500), bütün bölgeler 176 ms'de buğulanıp gider, yeni adım 320 ms'de 50 ms kademeyle (en çok 6) buğudan çıkar, başlık yerinde çapraz geçer (`StepFlow`, `StepFrame`, `StepItem`, `StepHeading`, `StepCard`, `StepAction`, `StepBack`, `useStepFlow`)",
+      "file": "snippets/ui/step-flow.tsx",
+      "client": true,
+      "storyId": "step-flow",
+      "exports": {
+        "values": [
+          "STEP_ENTER",
+          "STEP_STAGGER",
+          "STEP_MAX_STAGGER_STEPS",
+          "useStepFlow",
+          "StepFlow",
+          "StepFrame",
+          "StepItem",
+          "StepHeading",
+          "StepCard",
+          "StepAction",
+          "StepBack",
+          "StepLayout"
+        ],
+        "types": []
+      },
+      "registryDependencies": [
+        "spinner",
+        "use-delayed-flag"
+      ],
+      "templateFiles": [
+        "lib/motion.ts",
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "step-rail",
       "title": "Süreç Adımları",
       "category": "Tanıtım",
@@ -5767,6 +5808,35 @@
         "types": []
       },
       "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "success-bloom",
+      "title": "Başarı Dalgası",
+      "category": "Hareket ve Doku",
+      "description": "Gerçek başarı anının yeşil dalgası (bağlantı ilk kez kopyalandı, rezervasyon geldi): `bloom({ origin, ripple })` ya da `useSuccessBloom(ref)`; halka 650 ms ekranı aşar, verilen kap 380 ms bükülür (SVG süzgeç, ölçek 0 → 22 → 0), noktalar dağılır, kenar tonu 1,2 sn'de söner",
+      "file": "snippets/ui/success-bloom.tsx",
+      "client": true,
+      "storyId": "success-bloom",
+      "exports": {
+        "values": [
+          "bloom",
+          "useSuccessBloom"
+        ],
+        "types": [
+          "BloomOptions"
+        ]
+      },
+      "registryDependencies": [
+        "burst"
+      ],
       "templateFiles": [
         "lib/utils.ts"
       ],

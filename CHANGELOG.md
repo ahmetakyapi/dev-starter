@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Randevu Akışı turu: adım geçişi ve başarı dalgası — 2026-12-19
+
+- `step-flow` bileşeni: iki sütunlu kurulum kabuğu (solda form, sağda canlı önizleme, alt çubuk); buton söz verir, eski adım 180 ms buğulanıp çekilir, başlık yerinde çapraz geçer, yeni adım 320 ms'lik kademeli girişle oturur; odak yeni başlığa (kullanıcı yeni adımda bir alana geçtiyse çekilmez), adım sayısı canlı bölgede; ilk açılış girişsiz, ekran boyu kabukta `animateFirst`.
+- `success-bloom` bileşeni: kopyalandı / rezervasyon geldi gibi gerçek başarı anında yumuşak yeşil halka, isteğe bağlı sıvı bükülme ve parçacık; hareket azaltmada yalnız buton durumu. `copy-button`a geriye uyumlu `tone`, `copiedFill`, `onCopied`, `resetAfter` prop'ları (genişlik sabit).
+- Örnek sayfa "Randevu Kurulumu": dokuz ekran (giriş, bağlantı seçimi, takvim bağlama, haftayı öğrenme, açık saatler, ilk görüşme türü, sayfa yayında, ilk rezervasyon, ana sayfa), seçimlere canlı tepki veren önizlemeler, "Otomatik Oynat" hikayesi.
+- `davranis-zanaati` → `reference/akis.md` (adım geçişi ve başarı anı tablosu); `motion-design` tarifleri; `guides/04` § 18.
+
 ### Davranış zanaatı skill'i ve taraması — 2026-12-19
 
 - `davranis-zanaati` skill'i: ekran görüntüsünde değil kullanımda görünen kalite. Tek giriş, dokuz referans (yüzey, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo), ortak sayılar tablosu, föy, ölçülen doğrulama ve "Doğrulayamadıklarım". `assets/use-delayed-flag.ts` (spinner 300/500).

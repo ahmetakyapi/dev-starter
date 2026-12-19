@@ -1,6 +1,6 @@
 ---
 name: davranis-zanaati
-description: Arayüzün ekran görüntüsünde değil kullanımda görünen kusurlarını bulur ve düzeltir — açılan katmanın kökü, basış ve odak, yükleniyor/başarı/hata durumu, alt menü ve tooltip niyeti, sürükleme ve fırlatma, liste ve ızgara değişimi, değişen sayı ve akan yapay zekâ metni, iskelet ve bekleme, bildirim yığını, veri tablosu. Her an için tek süre tablosu, kütüphane ayarı önce, kendi snippet'imiz sonra, sonunda ölçülen doğrulama. "Zıplıyor", "titriyor", "yanıp sönüyor", "spinner bir an görünüp kayboluyor", "alt menü kapanıyor", "hover telefonda takılı kalıyor", "fırlatınca kapanmıyor", "liste atlıyor", "sayı titriyor", "yazı geri kayıyor", "bildirim okuyamadan gidiyor", "tablo kolonları kayıyor", "buton genişliği değişiyor", "ucuz hissettiriyor", "premium hissettirmiyor", "etkileşimi cilala" dendiğinde ve yeni bir etkileşimli bileşen, form, menü, liste, tablo ya da bildirim yazılırken kullan.
+description: Arayüzün ekran görüntüsünde değil kullanımda görünen kusurlarını bulur ve düzeltir — açılan katmanın kökü, basış ve odak, yükleniyor/başarı/hata durumu, alt menü ve tooltip niyeti, sürükleme ve fırlatma, liste ve ızgara değişimi, değişen sayı ve akan yapay zekâ metni, iskelet ve bekleme, bildirim yığını, veri tablosu, çok adımlı kurulum akışı ve başarı anı. Her an için tek süre tablosu, kütüphane ayarı önce, kendi snippet'imiz sonra, sonunda ölçülen doğrulama. "Zıplıyor", "titriyor", "yanıp sönüyor", "spinner bir an görünüp kayboluyor", "alt menü kapanıyor", "hover telefonda takılı kalıyor", "fırlatınca kapanmıyor", "liste atlıyor", "sayı titriyor", "yazı geri kayıyor", "bildirim okuyamadan gidiyor", "tablo kolonları kayıyor", "buton genişliği değişiyor", "ucuz hissettiriyor", "premium hissettirmiyor", "etkileşimi cilala", "adımlar arası geçiş sert", "kurulum akışı", "onboarding", "kopyalayınca bir şey olsun" dendiğinde ve yeni bir etkileşimli bileşen, form, menü, liste, tablo ya da bildirim yazılırken kullan.
 ---
 
 # Davranış Zanaatı — Ekran Görüntüsünde Görünmeyen Kalite
@@ -57,6 +57,7 @@ kardeşine bırakır.
 | İskelet, spinner, iyimser güncelleme, ilerleme çubuğu, rota geçişi, görsel yükleme, CLS | `reference/bekleme.md` |
 | Toast, bildirim yığını, geri al, promise toast, tekrar eden mesaj | `reference/bildirim.md` |
 | Veri tablosu: yapışkan başlık, sıralama, kolon genişliği, seçim, satır tıklama, yeniden yükleme | `reference/tablo.md` |
+| Kurulum sihirbazı, adım geçişi, sağda canlı önizleme, kendi ilerleyen "öğreniyor" adımı, kopyalandı/başarı dalgası | `reference/akis.md` |
 
 ## 2. Ortak Sayılar
 
@@ -78,6 +79,7 @@ yazılmaz.
 | Dokunma hedefi | fare 24×24, parmak 44×44 (dolgu ya da `::before`, margin değil) | WCAG 2.5.8 + kendi kuralımız |
 | Kademe | toplam en çok 240 ms; yer değiştirmede kademe yok | Uzun kademe bekletir; kademeli sıralama karıştırma gibi görünür |
 | Hareket azaltma yedeği | 150 ms giriş, 100 ms çıkış, yalnız opaklık | Durum değişimi yine görünür |
+| Adım geçişi | çıkış 180 ms `blur(8px)` + opaklık; giriş öğe 320 ms, kademe 50 ms, en çok 6 kademe | Sayfa düzeyi bağlam değişimi; liste tavanını aşar ama 300 ms'yi geçmez (`akis.md`) |
 
 Kapsayıcı gösterim boyunda (≥ 120 px rakam, kahraman kelimesi) süreler üçte
 bir uzar; gecikmeler, alt sınırlar ve tavanlar değişmez.

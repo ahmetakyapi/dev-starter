@@ -49,6 +49,14 @@ Hover enter <100ms; hover exit 150-200ms (slower = polished).
 2. Checkmark draws (200ms); container → success color (200ms)
 3. Text fades in (200ms, 100ms delay); optional confetti (300-500ms)
 
+### Success Bloom (calm, once per real success)
+Ecosystem: `snippets/ui/success-bloom.tsx`.
+1. Trigger (copy link, booking received): button dark → success colour + check (150ms)
+2. Soft radial ring expands from the button past the viewport (650ms, ease-out)
+3. Optional liquid ripple on one target container: displacement scale 0→~22→0 (380ms)
+4. A few small particles; edge tint fades (1.2s); button reverts after ~2s
+5. Repeat of the same action: button state only, no bloom. Reduced motion: button state only.
+
 ## Error State
 
 ### Error Shake

@@ -26,6 +26,7 @@ import { AjanQ } from "./_ekler-q";
 import { AjanR } from "./_ekler-r";
 import { AjanS } from "./_ekler-s";
 import { AjanW } from "./_ekler-w";
+import { HareketX } from "./_ekler-x";
 import { CanliKaroT } from "./_ekler-t";
 import { Cell, CellGrid } from "./_ui";
 
@@ -184,6 +185,7 @@ export function HareketGroup() {
         </div>
       </Cell>
       <HareketEk />
+      <HareketX />
     </CellGrid>
   );
 }

@@ -1,6 +1,6 @@
 # dev-starter UI
 
-> 248 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
+> 250 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
 
 ## Nasıl Kullanılır
 
@@ -261,6 +261,8 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 
 ### Hareket ve Efekt
 
+- [Adım Akışı](https://dev-starter-storybook.vercel.app/r/step-flow.json) `step-flow`: Kurulum ve karşılama ekranının kabuğu ve geçiş motoru: solda adım, sağda gri önizleme, altta sabit çubuk (`StepLayout`); birincil eylem işini beklerken spinner (100 / 500), bütün bölgeler 176 ms'de buğulanıp gider, yeni adım 320 ms'de 50 ms kademeyle (en çok 6) buğudan çıkar, başlık yerinde çapraz geçer (`StepFlow`, `StepFrame`, `StepItem`, `StepHeading`, `StepCard`, `StepAction`, `StepBack`, `useStepFlow`)
+- [Başarı Dalgası](https://dev-starter-storybook.vercel.app/r/success-bloom.json) `success-bloom`: Gerçek başarı anının yeşil dalgası (bağlantı ilk kez kopyalandı, rezervasyon geldi): `bloom({ origin, ripple })` ya da `useSuccessBloom(ref)`; halka 650 ms ekranı aşar, verilen kap 380 ms bükülür (SVG süzgeç, ölçek 0 → 22 → 0), noktalar dağılır, kenar tonu 1,2 sn'de söner
 - [Dağılarak Çıkış](https://dev-starter-storybook.vercel.app/r/dissolve.json) `dissolve`: Onaylanmış kaldırmada öğe tanecik tanecik dağılır (sessize alınan bildirim, arşivlenen satır); `dissolveOut(el)` / `useDissolve()`
 - [Eğilen Kart (Tilt)](https://dev-starter-storybook.vercel.app/r/tilt-card.json) `tilt-card`: Vitrin değeri taşıyan tek ya da birkaç kart (plan, üyelik, öne çıkan çalışma): imleci izleyen 3B eğim (varsayılan 6°, en çok 8°) + imlecin altında yumuşak parlama; uzun metin ve form kartında değil
 - [Işıklı Kenar](https://dev-starter-storybook.vercel.app/r/border-beam.json) `border-beam`: Çalışan kartın çerçevesinde dolaşan ışık: yazan asistan, süren içe aktarma (sunucu bileşeni)
@@ -326,6 +328,7 @@ Bileşenlerin bir arada kullanıldığı tam sayfalar; yeni ekran kurarken düze
 - [Onay Kuyruğu](https://dev-starter-storybook.vercel.app/sample-approvals): Harcama taleplerini bütçe ve politika bağlamıyla onaylayan kuyruk; seçili talebin etkisi sağda.
 - [Otomasyonlar](https://dev-starter-storybook.vercel.app/sample-automations): Otomasyon panosu: kredi kullanımı, sıradaki çalışmalar ve otomasyon tablosu; dönem seçimi hepsini değiştirir.
 - [Proje Görünümü](https://dev-starter-storybook.vercel.app/sample-project): Proje görünümü: teslim tarihine fark, kritik zincir ve tarihi öne çeken öneriler.
+- [Randevu Kurulumu](https://dev-starter-storybook.vercel.app/sample-booking-setup): Kurgusal randevu ürünü Uğrak'ın sekiz adımlı kurulumu ve ana sayfası. Solda adım, sağda soldaki her seçimi canlı gösteren önizleme; telefonda önizleme içeriğin altına iner, çubuk ekranın altına yapışır. Geçiş `step-flow`: birincil buton bekleyince spinner, bütün ekran 176 ms'de buğulanıp gider, yeni adımın parçaları 50 ms kademeyle buğudan çıkar, başlık aynı yerde çapraz geçer. Bağlantı kopyalanınca ve misafir saat seçince `success-bloom` dalgası. Randevu Akışı turu, 19 Aralık 2026; kişiler ve adres örnek.
 - [Sistem Sayfaları](https://dev-starter-storybook.vercel.app/system-pages): Bulunamadı, hata ve kök hata sayfaları; hata mesajı yerine yalnız `digest` kimliği gösterilir.
 - [Şablon Galerisi](https://dev-starter-storybook.vercel.app/sample-templates): Hazır akış şablonları: öne çıkanlar, çip ve aramayla süzme, karta basınca adım adım ayrıntı.
 - [Tahmin ve Senaryo](https://dev-starter-storybook.vercel.app/sample-forecast): Marj tahmini: kaldıraçları aç kapa, grafik ve fark canlı değişsin, senaryoyu kaydet.

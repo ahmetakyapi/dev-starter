@@ -516,6 +516,8 @@ export const GROUP_OF: Record<string, GroupId> = {
   "swipe-row": "veri",
   "feedback-widget": "durum",
   burst: "hareket",
+  "step-flow": "hareket",
+  "success-bloom": "hareket",
   "candlestick-chart": "grafik",
   "treemap-chart": "grafik",
   "uptime-bar": "veri",

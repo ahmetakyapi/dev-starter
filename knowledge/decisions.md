@@ -2636,3 +2636,31 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   değiştirmez.** Ölçüm kalıcı komut: `cd storybook && npm run scan:touch` (0 bulgu).
 
 - **Künye kartı ve kütüphane bağlantıları (aynı gün):** künye telefonla dikey ortalı, yapışkan değil; telefondan açıkta ayrı bir kart ("dip dibe" bulundu). Tüm Kütüphane'deki her hücrenin adı bileşen sayfasına gider; eşleme hikaye dosyalarından türetilir, elle liste tutulmaz.
+
+## Randevu Akışı Turu — Adım Geçişi ve Başarı Dalgası (2026-12-19)
+
+Ahmet bir randevu ürününün kurulum akışını gösteren 30 saniyelik ekran kaydı
+paylaştı ("bu animasyon türünde, geçişler ve detaylar çok güzel, uygulayalım";
+ürün ve tasarımcı adı depoya yazılmaz). Kayıt 60 fps karelere bölünüp süreler
+sayıldı (`references.md` § 1).
+
+**Seçilen:**
+
+- İki yeni bileşen: `step-flow` (kabuk + geçiş motoru) ve `success-bloom`
+  (yeşil halka, isteğe bağlı sıvı bükülme, parçacık); örnek sayfa "Randevu
+  Kurulumu" dokuz ekranla. Sayılar tek yerde: `davranis-zanaati/reference/akis.md`.
+- **Kademe tavanı:** kayıttaki giriş kademesi ~500 ms; bizde öğe 320 ms,
+  kademe 50 ms, en çok 6 kademe (≤ 300 ms). Adım geçişi sayfa düzeyi bir
+  bağlam değişimi olduğu için 240 ms liste tavanını aşar, ama uzun bekletmez.
+- **Birincil buton** kayıttaki gibi neredeyse siyah değil, projenin birincil
+  token'ı: ana eylem bütün sitede tek renk (kendi kuralımız).
+- **Başarı dalgası** akış başına bir-iki gerçek anda; konfeti (`burst`)
+  ödeme ve hedef için kalır, dalga Sakin Akış'a uygun sakin başarı dili.
+
+**Seçilmeyen:**
+
+- Kayıttaki yapay imleç: gerçek kullanıcı tıklar; "Otomatik Oynat" hikayesi
+  imleçsiz kendi ilerler.
+- Bütün sayfanın bükülmesi: yalnız tek hedef kap (telefon maketi gibi);
+  düşük güçte ve hareket azaltmada hiç yok.
+

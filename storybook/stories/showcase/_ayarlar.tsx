@@ -32,6 +32,7 @@ import { ME, TAG_COLORS, TAG_SUGGESTIONS, TICKETS, WORKSPACE } from "./_data";
 import { HelpWell, IntegrationsWell } from "./_ayarlar-ek";
 import { ActivityWell } from "./_ek-l";
 import { SetupWell } from "./_ek-n";
+import { CarrierConnectWell } from "./_ek-x";
 import { WorkspaceWell } from "./_ek-p";
 import { UsageWell } from "./_ek-w";
 import { PageBar, Well, WellTitle, useApp } from "./_ui";
@@ -445,6 +446,7 @@ export function AyarlarPage() {
 
         <ActivityWell />
         <SetupWell />
+        <CarrierConnectWell />
         <WorkspaceWell />
 
         <HelpWell />
