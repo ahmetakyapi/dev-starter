@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Davranış zanaatı skill'i ve taraması — 2026-12-19
+
+- `davranis-zanaati` skill'i: ekran görüntüsünde değil kullanımda görünen kalite. Tek giriş, dokuz referans (yüzey, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo), ortak sayılar tablosu, föy, ölçülen doğrulama ve "Doğrulayamadıklarım". `assets/use-delayed-flag.ts` (spinner 300/500).
+- `davranis-tara.mjs`: 26 kurallı ✗/? taraması (`--check`, `--json`, `--only`, `--self-test`); health-check öz-sınamayı koşar.
+- `frontend`, `design-reviewer` ve `/review-ui` taramayı ve "Doğrulayamadıklarım"ı kullanır; skill yazım kuralına davranış skill'i biçimi eklendi; `guides/04` § 17.
+- Snippet: `data-table` sayısal sıralama, boş hücre "—", `border-separate`; `stream-text` yarım sözcüğü bekletir; `selection-bar` sayıyı durulunca okur; `toast` metne göre okuma süresi ve en az 600 ms yükleniyor; `notice-deck` gizli sekmede dönmez; `pagination` çift tooltip kalktı.
+
 ### Uzun oturum kurulumu ve iki yeni skill — 2026-12-19
 
 - `kurulum-denetimi` skill'i: bir depoyu uzun, gözetimsiz oturuma hazırlar. CLAUDE.md'yi yalnız koddan görünmeyene indirir, sert kuralları deny / hook / CI / yargı diye ayırır, geri alınmayan komutlara deny, koruyucu dosyalara `ask` koyar, `./scripts/check.sh` + Stop hook'u, önce yazılan kabul testleri, `REVIEW.md` ve koordinatör kuralları.

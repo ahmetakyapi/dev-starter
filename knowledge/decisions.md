@@ -897,6 +897,80 @@ hook, CI ve taze gözden inceleme. Prosedür `machine/skills/kurulum-denetimi/`.
    2026-10-03'te yeni projeler için "üç yer + tek aile" kimlik kuralı geldi.
 3. **Palet istisnaları**: `onepiece-hub` ✅ çözüldü. `ramazan-vakitleri`
    (mor+pembe+mavi) `iris`e yakın; hala açık.
+## Zanaat Turu — Davranış Skill'i ve Taraması (2026-12-19)
+
+Ahmet'in tasarım görüşlerini beğendiği bir tasarım mühendisinin açık skill
+deposu dört paralel incelemeyle okundu (ad ve adres depoya yazılmaz; kayıt
+`references.md` § 4). On üç skill'in on biri davranış: yüzey, durum, niyet,
+sürükleme, liste, metin, bekleme, bildirim, tablo, yazım büyüklüğü, ikisi
+görsel üretim (çizgi illüstrasyon, boyutlu ikon).
+
+**Seçilen:**
+
+- On bir ayrı skill yerine **tek skill + dokuz referans dosyası**
+  (`machine/skills/davranis-zanaati/`). Neden: bizde skill listesi her oturumda
+  yükleniyor; dokuz açıklama yerine tek açıklama, yönlendirme tablosuyla yalnız
+  ilgili dosya açılır. İş yine tek: "arayüz kullanımda doğru davransın".
+- **Kod ve metin alınmadı,** yalnız karar ve sayı; her şey kendi cümlemizle ve
+  kendi stack'imizle (Base UI, `motion/react`). Neden: kaynağın adı depoya
+  yazılmıyor, MIT atfı bununla çelişirdi; kaynak kendisi de aynı ilkeyle yazılmış.
+- **Kendi taramamız** `scripts/davranis-tara.mjs`: 26 kural, `✗` (kesin) /
+  `?` (bak), `--check`, `--json`, `--only`, `--self-test` (her kuralın kötü ve
+  iyi örneği betikte). `snippets` + `templates` koşusunda
+  düzeltilen: `data-table` çökmüş kenarlık + yapışkan kolon, `pagination`
+  çift tooltip; bilinçli bırakılan: `wheel-picker` (`davranis-ok`). Açık kalan
+  7 kesin bulgu: `site-preview` araç çubuğunda 6 `title` + `aria-label`
+  (karar 7), `channel-matrix` çökmüş kenarlık + yapışkan kolon (kenarlık
+  hücreye taşınmalı). Şablon `Button.tsx`teki `pointer-events-none` `?`.
+- **Ajanlar ve komutlar:** `frontend` teslimden önce taramayı koşar ve
+  "Doğrulayamadıklarım" yazar; `design-reviewer`a Davranış ekseni ve raporuna
+  aynı bölüm; `/review-ui` § 7b. Skill yazım kuralına biçim dersi
+  (`orchestration.md` → Davranış skill'i biçimi).
+- **Snippet düzeltmeleri** (yalnız kuralı kendi kuralımızla çakışmayanlar):
+  `data-table` (sayısal sıralama `Intl.Collator numeric`, boş hücre "—" +
+  "Değer Yok", `border-separate`), `stream-text` (yarım sözcük bekletilir,
+  imleç gelirken sabit), `selection-bar` (sayı 400 ms durulunca bir kez
+  okunur), `toast` (`readTime`: 4-10 sn, uyarı ×1,5, eylemli ≥ 6 sn; promise
+  yükleniyor en az 600 ms), `notice-deck` (gizli sekmede dönmez).
+
+**Seçilmeyen:**
+
+- **Cümle düzeni varsayılanı** (kaynak "Türkçede Title Case alışılmadık"
+  diyor): bizim kimlik kuralımız Title Case (`machine/CLAUDE.md` → Metin
+  Yazımı). Kaynağın yazım taraması alınmadı; mekanizması (rol başına kural,
+  %75'in altında "karar yok, sor") Title Case taraması için aday.
+- **Son kelimeyi büyütme kuralı:** Türkçede "Hazır mı", "Sen de" bozulur.
+- **Hata bildiriminin ×1,5 süreyle kapanması:** bizde hata kapanmaz (WCAG 2.2.1).
+- **Dokunmada tooltip/hover kart hiç açılmasın:** bizim `InfoTip` dokun-aç
+  yedeği ve hover kartın ilk dokunuşta açılması bilinçli, korunur.
+- **Fotoğrafta 700 ms bulanıktan netleşme:** `guides/04` kontrol listesi büyük
+  fotoğrafta `filter` animasyonunu yasaklıyor; kural kalır.
+
+**Ahmet'in kararını bekleyen** (o güne dek mevcut kural geçerli):
+
+1. Butonun açtığı diyalog butondan mı büyüsün (bizde merkezde doğar)?
+2. Devre dışı imleç `not-allowed` mı `default` mı (17 dosyada `not-allowed`)?
+   Devre dışı butonda `pointer-events-none` kalsın mı (nedeni anlatan tooltip
+   açılamıyor)?
+3. `stateful-button` "Kaydediliyor" diye etiket değiştirsin mi, yoksa sabit
+   etiket + üstte spinner mı (genişlik zıplıyor, `width` anime ediliyor)?
+4. Beğeni pop'u .82 → 1.18 → 1.04 mü, 1 → 1.12 → 1 mi (yalnız açarken)?
+5. Basış ölçeği boyla bağlansın mı (.92 / .97 / .98); `guides/04` § 15'teki
+   açık kararı kapatır.
+6. `guides/04` § 2'nin andığı `--ease-brand-in`, `--ease-loop`, `--ease-move`
+   ve `exitOf` kodda yok: pakete ve şablonlara mı girsin, rehber mi düzelsin?
+7. `site-preview` araç çubuğundaki `title` + `aria-label` çifti (kısayol ipucu) kalksın mı?
+8. `aria-label` Title Case mi cümle mi: rehber cümle diyor, `snippets/ui`deki
+   çok kelimeli 45 etiketin ~36'sı Title Case.
+
+**Sonraki tur adayları:** çizgi illüstrasyon (boş durum ve adım kartı sanatı,
+parça + kalınlık + yükseklik JSON'undan izometrik SVG, kendini çizen hat;
+`gece-studyo` adım kartı bunu istiyor ve karşılığı yok), boyutlu ikon seti
+(onaylanmış stil çapası, köşe pikselinden arka plan silme, eşit boy, ölçülmüş
+basma/süzülme hareketleri), Title Case taraması (`tr-text` küçük sözcük
+listesiyle), `sheet` ve `swipe-row`a izdüşümlü bırakış, `digit-roll` yönü,
+`skeleton` tek parıltı + satır satır geçiş, `route-progress` gecikmesi.
+
 ## Ribbon Turu — Tanıtım Bileşenleri (2026-11-07)
 
 **Karar:** meetribbon.app (Mac pencere yöneticisi) bölüm bölüm tarandı

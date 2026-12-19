@@ -120,6 +120,10 @@ eğri ease-in. motion'da `exit={{ opacity: 0, transition: exitOf(0.16) }}`.
 - Kullanıcının tetiklediği hareket 300 ms'yi nadiren geçer; geçerse "yavaş
   site" diye okunur.
 - Bir ekranda en fazla **bir** sayfa ölçeğinde hareket.
+- **İstisna, yer değiştirme:** sıralanan satır, yuvarlanan rakam, kayan harf
+  okunabilsin diye 400-600 ms `--ease-move` alır (`davranis-zanaati` →
+  `reference/liste.md`, `metin.md`). Mesafeye göre süren yüzey
+  `clamp(240, 160 + 7·√d, 520)` ms.
 
 ---
 
@@ -531,6 +535,28 @@ Hareket azaltmada: göstergeler zıplar, içerik yalnız 200 ms solar, döngüle
 durur, kaydırmaya bağlı efekt kapalı. Logo ve başlık gibi oyuncak etkileşimler işlevli olmalı
 (Kapak: logoya tıklamak paleti değiştirir); işlevsiz süs frekans kapısını (§ 15) geçmez.
 
+## 17. Davranış Zanaatı (2026-12-19)
+
+Bu rehber hareketin dilini (eğri, süre, reveal, kaydırma) verir; kullanımda
+görünen davranışın sayıları `machine/skills/davranis-zanaati/` skill'inde:
+açılan katman, kontrol durumları, hover niyeti, sürükleme fiziği, liste,
+değişen metin, bekleme, bildirim, tablo. Taraması:
+`node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs app components`.
+En sık ihtiyaç duyulan beş sayı:
+
+| Konu | Değer |
+|---|---|
+| Spinner | 300 ms sonra çık, çıktıysa en az 500 ms (butonda 100 / 500) |
+| Basış | yuvarlak ikon .92, normal .97, geniş ve kart .98; iniş 100 ms |
+| Katman başlangıcı | popover/menü .96, tooltip .98; kök tetikleyici |
+| Sürükleme bırakışı | konum + hız izdüşümü; yalnız mesafe değil |
+| Liste | yer değiştirmede kademe yok; çıkış 180 ms, boşluk ⅔'te kapanır |
+
+**Açık karar (2026-12-19):** bu bölüm § 2'deki `--ease-brand-in`,
+`--ease-loop`, `--ease-move` tokenlarını ve `exitOf` yardımcısını anar; ancak
+bunlar henüz ne `@ahmetakyapi/theme`de ne şablonların `lib/motion.ts`inde
+tanımlı. Ya tokenlar pakete ve şablonlara girer ya da § 2 düzeltilir.
+
 ## Kontrol Listesi
 
 - [ ] `framer-motion` yok, `motion/react` + `m` + LazyMotion `strict`
@@ -550,3 +576,5 @@ durur, kaydırmaya bağlı efekt kapalı. Logo ve başlık gibi oyuncak etkileş
 - [ ] Fotoğrafta ve büyük başlıkta `filter` animasyonu yok; `view()` kabı `overflow: clip`
 - [ ] Günde yüzlerce görülen öğe (kısayol, palet) animasyonsuz; hover ≤ 150 ms
 - [ ] Hızlı tetiklenen durum `transition`, keyframe değil; hareket tek kanal değil
+- [ ] Davranış taraması (§ 17) ✗ bulgusuz; aç-kapa 50 ms arayla on kez zıplamıyor
+- [ ] Bekleme göstergesi 300 ms gecikmeli ve en az 500 ms görünür; buton genişliği durumlar arasında aynı

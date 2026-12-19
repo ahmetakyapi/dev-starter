@@ -288,7 +288,7 @@ export function WheelPicker({
       data-drum={useDrum || undefined}
       onKeyDown={off ? undefined : onKeyDown}
       onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
+      onPointerMove={onPointerMove} /* davranis-ok: dokunmada yerli kaydırma; tarayıcı kaydırınca pointercancel sürüklemeyi bitirir */
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
       style={rows(count)}

@@ -52,7 +52,10 @@ export function NoticeDeck({ items, label = "Duyurular", interval = 6000, onDism
 
   useEffect(() => {
     if (!interval || paused || reduce || items.length < 2) return;
-    const t = window.setInterval(() => setIndex((i) => (i + 1) % items.length), interval);
+    // Gizli sekmede deste dönmez: kullanıcı dönünce okumadığı kartı kaçırmasın.
+    const t = window.setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % items.length);
+    }, interval);
     return () => window.clearInterval(t);
   }, [interval, paused, reduce, items.length]);
 

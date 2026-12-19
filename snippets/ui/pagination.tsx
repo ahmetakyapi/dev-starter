@@ -51,7 +51,7 @@ export function Pagination({ page, pageCount, hrefFor, scroll = true, labels = {
 
   const arrow = (target: number, enabled: boolean, label: string, Glyph: typeof ChevronLeft) =>
     enabled ? (
-      <Link href={hrefFor(target)} scroll={scroll} aria-label={label} title={label} className={cn(CELL, "text-body hover:bg-surface-raised hover:text-strong")}>
+      <Link href={hrefFor(target)} scroll={scroll} aria-label={label} className={cn(CELL, "text-body hover:bg-surface-raised hover:text-strong")}>
         <Glyph aria-hidden className="size-4" strokeWidth={1.75} />
       </Link>
     ) : (

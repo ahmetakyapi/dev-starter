@@ -34,6 +34,7 @@ dev-starter/
 │   ├── bootstrap.sh           → Komut/agent/kural/skill symlink'leri + Read(~/dev-starter/**) izni + taste-skill
 │   └── skills/                → Depoda taşınan skill'ler
 │       ├── motion-design/     → UI hareketi: zamanlama, easing, koreografi (LottieFiles, MIT)
+│       ├── davranis-zanaati/  → Kullanımda görünen kalite: katman, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo + davranis-tara.mjs
 │       ├── motion-film/       → Kodla hareket filmi: yönetmenlik, kamera, mürekkep, ses, MP4
 │                                (MP4 filmler: cinecode, bootstrap sabit commit'le kurar)
 │       ├── reference-to-game/ → Referanstan oynanabilir oyun: stil kilidi, sözleşmeler, r2g CLI (gokayfem, MIT)

@@ -32,7 +32,8 @@ import { cn } from "@/lib/utils";
  * ERİŞİLEBİLİRLİK: bölge `aria-live="polite"` (konuşmayı kesmez); HATA
  * `priority: "high"` ile `role="alert"`, yani assertive. Hata kendiliğinden
  * KAPANMAZ (WCAG 2.2.1: okumadan kaybolan hata), yükleniyor da kapanmaz;
- * diğerleri 5 sn. Tür rengin yanında gizli önekle okunur ("Hata: …").
+ * diğerleri metnin uzunluğuna göre 4-10 sn (`readTime`); metin olmayan
+ * başlıkta Toaster'ın `timeout`u. Tür rengin yanında gizli önekle okunur ("Hata: …").
  *
  * YIĞILMA: en çok 3 görünür; yenisi önde, arkadakiler biraz küçülüp üstten
  * kenar verir. Fare gelince (ya da odak girince) yığın açılır. 3'ü aşan eski
@@ -88,6 +89,25 @@ function actionProps(action: ToastAction | undefined, id: string) {
   };
 }
 
+/** Düz metin uzunluğu; metin olmayan düğüm (ikon, bileşen) sayılmaz. */
+const textLength = (node: ReactNode): number =>
+  typeof node === "string" || typeof node === "number" ? String(node).length : 0;
+
+/**
+ * Okuma süresi: 1,8 sn + karakter başına 55 ms, 4-10 sn arası. Uyarı 1,5 kat
+ * (en çok 15 sn), eylemli bildirim en az 6 sn. Kısa "Kaydedildi" 4 sn'de
+ * gider, iki satırlık açıklama okunmadan kaybolmaz. Hata ve yükleniyor
+ * burada hesaplanmaz: kendiliğinden kapanmazlar (timeout 0).
+ */
+export function readTime(title: ReactNode, description?: ReactNode, type: ToastType = "info", hasAction = false): number {
+  const base = Math.min(10_000, Math.max(4_000, 1_800 + 55 * (textLength(title) + textLength(description))));
+  const scaled = type === "warning" ? Math.min(15_000, base * 1.5) : base;
+  return hasAction ? Math.max(6_000, scaled) : scaled;
+}
+
+/** Yükleniyor durumu en az bu kadar görünür: hızlı sonuç bir an yanıp sönmesin. */
+const MIN_LOADING_MS = 600;
+
 function show(type: ToastType, title: ReactNode, { description, action, timeout, id: given }: ToastOptions = {}) {
   const id = given ?? `toast-${++seq}`;
   whenReady(() =>
@@ -96,7 +116,7 @@ function show(type: ToastType, title: ReactNode, { description, action, timeout,
       type,
       title,
       description,
-      timeout: timeout ?? (type === "error" || type === "loading" ? 0 : undefined),
+      timeout: timeout ?? (type === "error" || type === "loading" ? 0 : readTime(title, description, type, Boolean(action))),
       priority: type === "error" ? "high" : "low",
       actionProps: actionProps(action, id),
     }),
@@ -132,16 +152,22 @@ export const toast = Object.assign((title: ReactNode, options?: ToastOptions) =>
     },
   ) =>
     new Promise<void>((done) => whenReady(done)).then(() =>
-      manager.promise(promise, {
-        loading: { title: messages.loading, description: messages.description },
-        success: (value: Value) => ({ title: resolve(messages.success, value), description: undefined }),
-        error: (reason: unknown) => ({
-          title: resolve(messages.error, reason),
-          description: undefined,
-          priority: "high",
-          timeout: 0,
-        }),
-      }),
+      manager.promise(
+        Promise.allSettled([promise, new Promise((wait) => setTimeout(wait, MIN_LOADING_MS))]).then(() => promise),
+        {
+          loading: { title: messages.loading, description: messages.description },
+          success: (value: Value) => {
+            const title = resolve(messages.success, value);
+            return { title, description: undefined, timeout: readTime(title, undefined, "success") };
+          },
+          error: (reason: unknown) => ({
+            title: resolve(messages.error, reason),
+            description: undefined,
+            priority: "high",
+            timeout: 0,
+          }),
+        },
+      ),
     ),
   update: (id: string, title: ReactNode, options: Omit<ToastOptions, "id"> & { type?: ToastType } = {}) =>
     manager.update(id, {

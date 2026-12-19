@@ -154,6 +154,18 @@ düzelttiğim her hata; bir sayfayı geçmesin."
 - **Bitti testi:** önceki konuşmayı taşımayan yeni bir oturumda iş istenir. Yalnız
   skill'le doğru dönüyorsa hazırdır; sohbete bağlam eklemek gerekiyorsa o bağlam
   dosyaya aittir. Ölçülebilen skill'e `evals/<ad>/` kurulur (`/eval`).
+- **Davranış skill'i biçimi** (Zanaat turu, 19 Aralık 2026; örneği
+  `machine/skills/davranis-zanaati/`): `description` kullanıcının şikâyet
+  cümleleriyle yazılır ("zıplıyor", "alt menü kapanıyor"), yalnız bileşen
+  adıyla değil; açılış iki cümle: neyin bozulduğu + kalın tek ilke; çekirdek
+  **an → davranış → süre/eğri** tablosu, her sayı tek yerde; sınır satırı
+  ("şunu kardeş X yapar"); kod yazmadan önce kısa bir föy (anlar, klavye yolu,
+  hareket azaltmada kalan); "kütüphane ayarı önce, kendi kodumuz sonra";
+  **Doğrula** ölçülen adımlardır (karelere böl, 50 ms aç-kapa, gecikme
+  taklidi, genişlik eşitliği) ve rapor **"Doğrulayamadıklarım"** satırıyla
+  biter. Taranabilen kural `✗` (kesin) / `?` (bak) seviyeli, `--check`li,
+  `--self-test`li betik olur: her kuralın bir kötü ve bir iyi örneği betiğin
+  içinde durur.
 - Tekrar tekrar kullanılan Görev Tanımları hangi skill'in yazılacağını gösterir;
   `/retro hafta` elle iki kez yapılan işi skill adayı olarak önerir.
 

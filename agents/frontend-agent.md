@@ -44,6 +44,7 @@ ana oturumun aracıdır); aynı işi aşağıdaki komutlar doğrudan yapar:
 | Kütüphane bileşeni kur (`snippets/ui`) | `node ~/dev-starter/scripts/add-ui.mjs --list` · `node ~/dev-starter/scripts/add-ui.mjs . <ad...> --dry-run` · `--install` |
 | Kök snippet (reveal, modal, toast…) | `~/dev-starter/snippets/<ad>.tsx` dosyasını oku, projeye uyarla (`guides/05-components.md` § 2) |
 | AI slop taraması | `bash ~/dev-starter/scripts/slop-scan.sh app components` (YÜKSEK bulgu = teslim yok) |
+| Davranış taraması (katman kökü, basış/odak, spinner gecikmesi, sürükleme, liste anahtarı, tablo) | `node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs app components` (✗ bulgu = düzelt ya da `davranis-ok: <neden>`); kuralın gerekçesi ve süreleri `~/dev-starter/machine/skills/davranis-zanaati/reference/<aile>.md` |
 | Token sızıntısı | `grep -rnE 'dark:\|bg-white\|text-(gray\|slate)-[0-9]\|#[0-9a-fA-F]{6}' app components --include='*.tsx'` |
 
 ## Agent İletişimi
@@ -266,6 +267,11 @@ npm run build      # Next 16 ise ÖNCE bu — tipleri üretir
 npx tsc --noEmit ; echo "exit=$?"
 npm run lint
 ```
+
+Etkileşimli bir parça (menü, form, buton durumu, liste, tablo, bildirim,
+sürükleme) yazdıysan davranış taramasını da koş ve teslim mesajına
+"Doğrulayamadıklarım" satırını ekle: gerçek cihaz, ekran okuyucu, yavaş ağ
+gibi bakamadığın her şey adıyla. Görmediğin şeyi geçti sayma.
 
 Bir de şunu sor: **değiştirdiğim şey üretilen çıktıda görünüyor mu?** Yeni bir
 Tailwind utility'si, CSS sınıfı veya token eklediysen build çıktısında ara.

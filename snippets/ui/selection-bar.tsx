@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,6 +48,14 @@ type SelectionBarProps = {
 export function SelectionBar({ count, noun = "öğe", onClear, children, position = "fixed", className }: SelectionBarProps) {
   const bar = useRef<HTMLDivElement>(null);
 
+  // Sayı durulduktan 400 ms sonra bir kez okunur: Shift ile aralık seçmek
+  // "1 seçildi, 2 seçildi, …" diye her adımı okutmasın.
+  const [announced, setAnnounced] = useState(count);
+  useEffect(() => {
+    const t = window.setTimeout(() => setAnnounced(count), 400);
+    return () => window.clearTimeout(t);
+  }, [count]);
+
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -65,7 +73,7 @@ export function SelectionBar({ count, noun = "öğe", onClear, children, positio
   return (
     <>
       <span role="status" className="sr-only">
-        {count > 0 ? `${count} ${noun} seçildi` : ""}
+        {announced > 0 ? `${announced} ${noun} seçildi` : ""}
       </span>
       <AnimatePresence>
         {count > 0 ? (

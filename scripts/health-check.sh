@@ -325,6 +325,12 @@ else
   warn "Tema dosyasi bulunamadi"
 fi
 
+# Davranis taramasi: her kuralin kotu ornegi yakalanmali, iyisi gecmeli.
+DAV=machine/skills/davranis-zanaati/scripts/davranis-tara.mjs
+if [ -f "$DAV" ]; then
+  DAV_OUT=$(node "$DAV" --self-test 2>&1) && pass "davranis-tara oz-sinamasi gecti" || fail "davranis-tara oz-sinamasi kirik: $(echo "$DAV_OUT" | head -2)"
+fi
+
 # Tasarim yonu sistemi: katalog <-> kayit <-> komutlar tutarli mi?
 # Her yon ayni anda 10 alan tasimali; kayittaki her yon katalogda olmali; yeni
 # projenin yon secimi /kickoff ve /new-project komutlarinda ZORUNLU adim olmali.
