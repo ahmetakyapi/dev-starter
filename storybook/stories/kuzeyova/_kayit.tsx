@@ -768,7 +768,7 @@ function CapacityInsight({ form }: { form: Form }) {
   const free2 = freeEligible(form);
   return (
     <InsightCallout
-      title={tight ? "Trafo Kapasitesi Yetersiz Olabilir" : "Bağlantı İçin Kapasite Uygun"}
+      title={tight ? "Trafo Kapasitesi Yetersiz Olabilir" : "Bağlantı için Kapasite Uygun"}
       kind={tight ? "warning" : "insight"}
       label={tight ? "Dikkat" : "Öneri"}
       headingLevel={3}

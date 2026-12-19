@@ -162,7 +162,7 @@ export function Slider({
               // Base UI'ın varsayılanı İngilizce ("start range"); değer + ad Türkçe.
               getAriaValueText={(formatted, _value, i) => (range ? `${formatted}, ${thumbLabels[i] ?? ""}` : formatted)}
               className={cn(
-                "group/thumb size-5 rounded-full border border-line-strong bg-overlay shadow-floating outline-none",
+                "group/thumb size-5 rounded-full border border-line-strong bg-overlay shadow-floating outline-none", /* davranis-ok: halka has-[:focus-visible] ile bir alt satırda */
                 "transition-[scale,box-shadow] duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-line-focus",
                 "active:scale-110 data-dragging:scale-110 motion-reduce:active:scale-100 motion-reduce:data-dragging:scale-100",
               )}

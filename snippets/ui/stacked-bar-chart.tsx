@@ -134,7 +134,7 @@ export function StackedBarChart({
                   .join(", ");
                 return (
                   <button
-                    key={i}
+                    key={i} /* davranis-ok: sütunlar veri sırasında, sıralanmaz */
                     ref={(el) => {
                       refs.current[i] = el;
                     }}

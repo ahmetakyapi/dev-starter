@@ -27,6 +27,7 @@ import { Sparkline } from "@/components/ui/sparkline";
 import { Spinner } from "@/components/ui/spinner";
 import { SplitButton } from "@/components/ui/split-button";
 import { Tabs } from "@/components/ui/tabs";
+import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { Button } from "@/components/ui/Button";
 import {
   CHANNELS,
@@ -178,6 +179,8 @@ export function RaporlarPage() {
   const [loading, setLoading] = useState(false);
   const first = useRef(true);
   const [exporting, setExporting] = useState<"idle" | "pending" | "running" | "done">("idle");
+  // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms: hızlı başlayan dışa aktarımda yanıp sönmez.
+  const exportSpinner = useDelayedFlag(exporting === "pending", 100, 500);
   const [format, setFormat] = useState<"csv" | "xlsx" | "pdf">("csv");
   const [upload, setUpload] = useState<{ name: string; value: number } | null>(null);
 
@@ -414,7 +417,7 @@ export function RaporlarPage() {
           />
           <SplitButton
             disabled={exporting === "pending" || exporting === "running"}
-            icon={exporting === "pending" ? <Spinner size="sm" tone="current" label={null} /> : null}
+            icon={exportSpinner ? <Spinner size="sm" tone="current" label={null} /> : null}
             onClick={() => {
               setFormat("csv");
               setExporting("pending");

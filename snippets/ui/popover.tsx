@@ -39,7 +39,7 @@ export const PopoverClose = Base.Close;
 /* Base UI katmanlarının ortak yüzeyi; menü ve seçim kutusu aynı dizeyi taşır
    (her dosya tek başına kopyalansın diye paylaşılmıyor). */
 const FLOATING_SURFACE =
-  "rounded-xl border border-line bg-overlay text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150";
+  "rounded-xl border border-line bg-overlay text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150"; /* davranis-ok: açılır kap programla odaklanır; halka içteki denetimlerde */
 
 type PopoverContentProps = Omit<ComponentProps<typeof Base.Popup>, "title" | "className"> & {
   title?: ReactNode;

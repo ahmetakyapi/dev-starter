@@ -36,6 +36,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Sayfa Sonu ve Afiş Turu (2026-12-08) | 135 | storybook, kapsam, ci, ci-local |
 | Kırmızı CI Taraması (2026-12-11) | 136–137 | github-actions, npm-yayın, vercel-önizleme, ci-local, e-posta |
 | Katalog Telefon Taraması (2026-12-17) | 138 | storybook, taşma, grid, mobil, imleç-katmanı |
+| Zanaat Turu Kararları (2026-12-19) | 139 | server-component, onClick, şablon, ci-local, verify-anatomy |
 
 ---
 
@@ -2111,6 +2112,29 @@ kart genişliği `clamp()`, ipucu kenardan ≥ 80 px. Yeniden tarama: 390 ve
 Rehber: `guides/05-components.md` § 3 (ızgara ve kayan katman).
 
 ---
+### 139. Şablon Butonuna Eklenen Sarmalayıcı `onClick` Sunucu Sayfasının Derlemesini Kırdı
 
-*Son güncelleme: 2026-12-17*
+**Hata**: Devre dışı kararıyla (`pointer-events-none` kalktı) şablon `Button`,
+`ButtonLink` ve `icon-button` `aria-disabled` tıklamayı yutsun diye her zaman
+bir `onClick` sarmalayıcısı bağladı. `ci:local` ve 1.137 hikaye testi geçti;
+PR'da "Figure Kit Verification" kırmızı: "Event handlers cannot be passed to
+Client Component props" (`/` önceden çizilirken).
+
+**Sebep**: Dosyalarda `"use client"` yok, sunucu bileşeni `ButtonLink`i
+kullanıyor; sunucudan `next/link`e (client) fonksiyon geçemez. Storybook her
+şeyi istemcide çizdiği için yakalamadı; şablonu gerçekten derleyen tek adım
+ağ isteyen `verify:anatomy`, `ci:local`in dışında.
+
+**Çözüm**: Sarmalayıcı kalktı: `aria-disabled` iken işleyici hiç bağlanmaz,
+tür `"button"` olur; devre dışı `ButtonLink` `href`siz, odaklanabilir
+`role="link"` span. `npm run verify:anatomy` iki şablonda temiz.
+
+**Kural**: `"use client"` taşımayan bileşene fonksiyon prop'u (sarmalayıcı
+dahil) eklenmez. Şablon bileşenine dokunan değişiklik main'den önce
+`npm run verify:anatomy` ile şablonda derlenir (`.claude/rules/verification.md`
+→ CI Paritesi).
+
+---
+
+*Son güncelleme: 2026-12-19*
 *Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*

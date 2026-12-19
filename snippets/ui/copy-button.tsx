@@ -77,8 +77,8 @@ export function CopyButton({
         aria-label={iconOnly ? label : undefined}
         title={iconOnly ? label : undefined}
         className={cn(
-          "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md text-body transition-[background-color,color,scale] duration-150 active:scale-95 [&_svg]:size-4",
-          iconOnly ? "min-w-11 hover:bg-surface-raised hover:text-strong pointer-fine:min-h-9 pointer-fine:min-w-9" : "border border-line bg-overlay px-3 text-small font-semibold shadow-raised hover:bg-surface hover:text-strong",
+          "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md text-body transition-[background-color,color,scale] duration-150 [&_svg]:size-4",
+          iconOnly ? "min-w-11 active:scale-[0.92] hover:bg-surface-raised hover:text-strong pointer-fine:min-h-9 pointer-fine:min-w-9" : "border border-line bg-overlay px-3 text-small font-semibold shadow-raised active:scale-[0.97] hover:bg-surface hover:text-strong",
           status === "copied" && "text-success hover:text-success",
           status === "failed" && "text-danger hover:text-danger",
           className,

@@ -325,6 +325,35 @@ else
   warn "Tema dosyasi bulunamadi"
 fi
 
+# Davranis taramasi: her kuralin kotu ornegi yakalanmali, iyisi gecmeli.
+DAV=machine/skills/davranis-zanaati/scripts/davranis-tara.mjs
+if [ -f "$DAV" ]; then
+  DAV_OUT=$(node "$DAV" --self-test 2>&1) && pass "davranis-tara oz-sinamasi gecti" || fail "davranis-tara oz-sinamasi kirik: $(echo "$DAV_OUT" | head -2)"
+fi
+
+# Kalem cizimi: uretici oz-sinamasi + spot-art verisi ornek planlarla ayni mi
+CIZ=machine/skills/kalem-cizim/scripts/ciz.mjs
+if [ -f "$CIZ" ]; then
+  CIZ_OUT=$(node "$CIZ" --self-test 2>&1) && pass "ciz.mjs oz-sinamasi gecti" || fail "ciz.mjs oz-sinamasi kirik: $(echo "$CIZ_OUT" | grep '✗' | head -2)"
+  if [ -f snippets/ui/spot-art.tsx ]; then
+    CIZ_SYNC=$(node "$CIZ" machine/skills/kalem-cizim/assets/ornekler/*.json --sync snippets/ui/spot-art.tsx --stale 2>&1) && pass "spot-art verisi ornek planlarla guncel" || fail "spot-art verisi bayat: $CIZ_SYNC (ciz.mjs ... --sync ile yenile)"
+  fi
+fi
+
+# Yazim taramasi (Title Case): her kuralin kotu ornegi yakalanmali, iyisi gecmeli;
+# kucuk sozcukler snippets/tr-text.ts'den okunur (tek kaynak).
+# Minyatur ikon betikleri: kesme ve denetleme oz-sinamasi.
+for IK in ikon-kes ikon-denetle; do
+  IK_F=machine/skills/minyatur-ikon/scripts/$IK.mjs
+  [ -f "$IK_F" ] || continue
+  IK_OUT=$(node "$IK_F" --self-test 2>&1) && pass "$IK oz-sinamasi gecti" || fail "$IK oz-sinamasi kirik: $(echo "$IK_OUT" | grep -E '✗|Error' | head -2)"
+done
+
+CAS=scripts/scan-casing.mjs
+if [ -f "$CAS" ]; then
+  CAS_OUT=$(node "$CAS" --self-test 2>&1) && pass "scan-casing oz-sinamasi gecti" || fail "scan-casing oz-sinamasi kirik: $(echo "$CAS_OUT" | head -2)"
+fi
+
 # Tasarim yonu sistemi: katalog <-> kayit <-> komutlar tutarli mi?
 # Her yon ayni anda 10 alan tasimali; kayittaki her yon katalogda olmali; yeni
 # projenin yon secimi /kickoff ve /new-project komutlarinda ZORUNLU adim olmali.

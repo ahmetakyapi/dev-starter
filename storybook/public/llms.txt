@@ -1,6 +1,6 @@
 # dev-starter UI
 
-> 246 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
+> 248 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
 
 ## Nasıl Kullanılır
 
@@ -118,13 +118,14 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 
 ### Durum ve Geri Bildirim
 
-- [Anlık Bildirim (Toast)](https://dev-starter-storybook.vercel.app/r/toast.json) `toast`: Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`
+- [Anlık Bildirim (Toast)](https://dev-starter-storybook.vercel.app/r/toast.json) `toast`: Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`; aynı mesaj tek karoda "×N", `undo(..., { commit })` geç işler
 - [Çentikli İlerleme](https://dev-starter-storybook.vercel.app/r/tick-meter.json) `tick-meter`: Birimi sayılabilen işin gidişatı (tahmin / harcanan, biten görev): dolu, aşan (`danger`) ve planlanan (çizgili) çentikler, isteğe eşik işaretçisi (sunucu bileşeni)
 - [Damga](https://dev-starter-storybook.vercel.app/r/stamp.json) `stamp`: Kararın damgası: "Onaylandı", "Ödendi", "İptal" hafif eğik çift çerçeveli; tek kaydın ayrıntı ekranında
 - [Duyuru](https://dev-starter-storybook.vercel.app/r/announcement.json) `announcement`: Kahraman üstü duyuru hapı; kapatılabilir varyant
+- [Gecikmeli Gösterge (useDelayedFlag)](https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json) `use-delayed-flag`: Bekleme göstergesini geciktiren kanca: `useDelayedFlag(active, 300, 500)`; hızlı iş gösterge çizmez, çıkan gösterge en az 500 ms kalır (buton içi 100 / 500)
 - [Geri Bildirim Kutusu](https://dev-starter-storybook.vercel.app/r/feedback-widget.json) `feedback-widget`: Köşedeki "Geri Bildirim" hapı aynı köşeden büyüyerek forma dönüşür: 3-5 kademeli memnuniyet (ikon yüzler), mesaj, gönder; gönderiliyor, teşekkür (kendiliğinden kapanır), hata + yeniden dene. `onSubmit` Promise döner; `inline` ile akış içinde. Sayfa başına tek
 - [İlerleme Çubuğu](https://dev-starter-storybook.vercel.app/r/progress.json) `progress`: Bir işin ilerlemesi (belirli/belirsiz)
-- [İskelet Yükleyici (Skeleton)](https://dev-starter-storybook.vercel.app/r/skeleton.json) `skeleton`: Gelecek içeriğin şeklinde iskelet (sunucu bileşeni)
+- [İskelet Yükleyici (Skeleton)](https://dev-starter-storybook.vercel.app/r/skeleton.json) `skeleton`: Gelecek içeriğin şeklinde iskelet; ekran boyunca TEK parıltı (sabit ek + kökte tek saat) (sunucu bileşeni)
 - [Kota Etkisi](https://dev-starter-storybook.vercel.app/r/impact-bar.json) `impact-bar`: Bir işlemin bütçeye/kotaya EKLEDİĞİ: harcanan + çizgili eklenen dilim + kalan iz, "önce → sonra / limit · yüzde"; limit aşılırsa `danger` + işaretçi (durum için `meter`, gidişat için `tick-meter`) (sunucu bileşeni)
 - [Ölçer (Meter)](https://dev-starter-storybook.vercel.app/r/meter.json) `meter`: `Meter`: doluluk/kota, eşikte ton · `SegmentedMeter`: dağılım · `look="ticks"`: kategori kırılımında ince tik ölçek, `series` ile kategori rengi
 - [Öneri Kutusu](https://dev-starter-storybook.vercel.app/r/insight-callout.json) `insight-callout`: Bir kaydın yanında kısa öneri/içgörü: tür etiketi, başlık, 2-3 cümle, en çok iki eylem; `insight`/`warning`/`success`. `banner-alert` bölümü, bu kutu kaydı anlatır (sunucu bileşeni)
@@ -218,6 +219,7 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Duvar Kağıdı](https://dev-starter-storybook.vercel.app/r/wallpaper.json) `wallpaper`: 12 illüstrasyon duvar kağıdı (SVG; gün batımı, altın saat, lagün, şafak dağları, kutup ışığı, ipek, gece ağı, kağıt katmanları, sulu boya vadi, çayır, bulut denizi, zirvede akşam); maket arkası ya da `downloadWallpaper()` ile PNG (2880×1800, 1290×2796). Renk seti elle seçilmiş (`token-ok-file`) (sunucu bileşeni)
 - [Hareketli Degrade](https://dev-starter-storybook.vercel.app/r/mesh-gradient.json) `mesh-gradient`: Kahraman ve kapanış eyleminin arkasında yavaş süzülen renk zemini; `primary`/`neutral` ton, `soft`/`vivid` yoğunluk, `grain` ya da `halftone` doku, `scrim` örtü (scrolltide.co)
 - [İzometrik Ağ](https://dev-starter-storybook.vercel.app/r/iso-grid.json) `iso-grid`: İzometrik karo ağı: döndürülmüş düzlemde kalın kenarlı karolar, kesik bağlantılarla merkez karoya akış (`flow`), düzlem dışında durum hapları (`IsoBadge`); "her yere bağlanırız" anlatımı (sunucu bileşeni)
+- [Kalem Çizimi](https://dev-starter-storybook.vercel.app/r/spot-art.json) `spot-art`: Tek kalemden izometrik çizim: sayfa düzeyi boş durumun sahnesi (gelen kutusu, sonuç yok, dosya bırak, tamamlandı) ve üç adımlı süreç kartı (planla, kur, yayına al); `draw` ile kendini çizer. Veri `kalem-cizim` skill'inin üreticisinden
 - [Kanatlı Vitrin](https://dev-starter-storybook.vercel.app/r/flank-showcase.json) `flank-showcase`: Tek büyük ürün görselinin (elde telefon) iki yanında 3+3 hizmet kartı (`FlankShowcase` + `FlankCard`); `glow` görselin ardında hale; md altında görsel üstte (sunucu bileşeni)
 - [Kenar Bulanıklığı](https://dev-starter-storybook.vercel.app/r/edge-blur.json) `edge-blur`: Yatay şeridin kenarlarında kademeli buğu (3-4 `backdrop-filter` katmanı, maskeyle dilimli) + solma; `scrollable` ile kendisi kayan liste, kenar buğusu kaydırma konumuna göre
 - [Küre](https://dev-starter-storybook.vercel.app/r/orb.json) `orb`: Küre: renkleri dönen parlak cam küre (`swirl`, yer gölgeli) ya da meridyenleri dönen noktalı dünya (`globe`); `OrbCarousel` ortadaki net, yandakiler bulanık ve kesik

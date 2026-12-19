@@ -28,7 +28,7 @@ import { cn } from "../utils";
  * filtresi geçersiz HTML). Dosya sunucu bileşeni; `useId` sunucuda da çalışır.
  *
  *   <LiquidGlassLink href="/indir" tone="media" className="h-12 px-7">
- *     <Download aria-hidden className="size-4" /> Mac İçin İndir
+ *     <Download aria-hidden className="size-4" /> Mac için İndir
  *   </LiquidGlassLink>
  */
 

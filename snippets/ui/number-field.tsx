@@ -95,7 +95,7 @@ export function NumberField({
   };
 
   const button =
-    "grid size-11 shrink-0 place-items-center rounded-sm bg-overlay text-strong shadow-raised transition-[background-color,color,scale] duration-150 select-none pointer-fine:size-8 hover:bg-page active:scale-95 motion-reduce:active:scale-100 data-disabled:bg-transparent data-disabled:text-muted data-disabled:shadow-none [&:focus-visible]:outline-offset-0";
+    "grid size-11 shrink-0 place-items-center rounded-sm bg-overlay text-strong shadow-raised transition-[background-color,color,scale] duration-150 select-none pointer-fine:size-8 hover:bg-page active:scale-[0.92] motion-reduce:active:scale-100 data-disabled:bg-transparent data-disabled:text-muted data-disabled:shadow-none [&:focus-visible]:outline-offset-0";
 
   // *:min-w-0: Base UI kökü min-width:auto ile girdinin doğal genişliğine
   // (~300 px) uzanıp dar kolonda taşıyordu.

@@ -189,7 +189,7 @@ export function NoteMedia({ label, onPlay, children, className }: NoteMediaProps
           aria-label={`Oynat: ${label}`}
           className="group absolute inset-0 grid place-items-center"
         >
-          <span className="grid size-11 place-items-center rounded-full bg-scrim text-on-brand shadow-floating backdrop-blur transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
+          <span className="grid size-11 place-items-center rounded-full bg-scrim text-on-brand shadow-floating backdrop-blur transition-transform duration-200 group-hover:scale-105 group-active:scale-[0.92]">
             <Play aria-hidden className="size-4 translate-x-px" fill="currentColor" />
           </span>
         </button>

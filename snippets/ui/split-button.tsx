@@ -54,7 +54,7 @@ type SplitButtonProps = {
 export function SplitButton({ children, onClick, items, menuLabel = "Diğer Biçimler", variant = "primary", disabled = false, icon, className }: SplitButtonProps) {
   const t = TONES[variant];
   const half =
-    "inline-flex min-h-11 items-center justify-center gap-2 font-semibold transition-[background-color,scale] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 pointer-fine:min-h-10 [&_svg]:size-4";
+    "inline-flex min-h-11 items-center justify-center gap-2 font-semibold transition-[background-color,scale] duration-150 enabled:active:scale-[0.97] disabled:cursor-default disabled:opacity-50 pointer-fine:min-h-10 [&_svg]:size-4";
   return (
     <div role="group" aria-label={typeof children === "string" ? children : undefined} className={cn("inline-flex items-stretch rounded-md", t.shadow, className)}>
       <button type="button" disabled={disabled} onClick={onClick} className={cn(half, "rounded-l-md px-4 text-base", t.face)}>

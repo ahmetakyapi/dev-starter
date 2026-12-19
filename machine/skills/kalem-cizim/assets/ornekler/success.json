@@ -1,0 +1,15 @@
+{
+  "name": "success",
+  "plan": {
+    "nesne": "Yuvarlak rozet, üstünde tik",
+    "ozellikler": ["kalın disk", "iç halka", "tik"],
+    "benzeyen": "Düğme",
+    "ayiran": "Tik işareti odak tonda",
+    "baglam": "Tik kısa iniş, uzun çıkış: onay"
+  },
+  "parts": [
+    { "circle": [0, 0, 64], "h": 12 },
+    { "circle": [0, 0, 50], "z": 12, "tone": 3 },
+    { "check": [-26, -22, 52], "z": 12, "tone": 1 }
+  ]
+}

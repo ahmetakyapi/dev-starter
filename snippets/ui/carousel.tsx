@@ -111,7 +111,7 @@ export function Carousel({
   }
 
   const arrow =
-    "grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-overlay text-strong shadow-raised transition-[opacity,transform,border-color] duration-150 hover:border-line-strong active:scale-95 aria-disabled:cursor-default aria-disabled:opacity-35 aria-disabled:active:scale-100 motion-reduce:transition-none pointer-fine:size-9";
+    "grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-overlay text-strong shadow-raised transition-[opacity,scale,border-color] duration-150 not-aria-disabled:hover:border-line-strong not-aria-disabled:active:scale-[0.92] aria-disabled:cursor-default aria-disabled:opacity-35 motion-reduce:transition-none pointer-fine:size-9";
 
   return (
     <section aria-roledescription="carousel" aria-label={label} className={cn("grid gap-4", className)}>

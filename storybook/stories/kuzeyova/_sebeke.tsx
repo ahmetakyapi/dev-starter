@@ -320,7 +320,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
         {canPlan ? (
           <div className="border-t border-line-soft p-4 sm:px-5">
             <Button size="sm" variant="primary" onClick={() => { notify({ title: "Planlı Çalışma Formu Açıldı", body: `${t.name} önceden seçili`, tone: "info" }); go("outages", { tab: "planli", plan: id }); }}>
-              Bu Trafo İçin Çalışma Planla
+              Bu Trafo için Çalışma Planla
             </Button>
           </div>
         ) : null}

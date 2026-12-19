@@ -51,7 +51,7 @@ export function CloseButton({
     <button
       type={type}
       className={cn(
-        "group inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted outline-none focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40",
+        "group inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted outline-none focus-visible:outline-none disabled:cursor-default disabled:opacity-40",
         bleed && s.bleed,
         className,
       )}
@@ -60,8 +60,8 @@ export function CloseButton({
       <span
         aria-hidden
         className={cn(
-          "grid place-items-center rounded-full transition-[background-color,color,transform] duration-150 group-hover:text-strong group-active:scale-[0.92] group-focus-visible:text-strong group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-line-focus",
-          tone === "onWash" ? "group-hover:bg-page/70" : "group-hover:bg-surface-raised",
+          "grid place-items-center rounded-full transition-[background-color,color,transform] duration-150 group-enabled:group-hover:text-strong group-enabled:group-active:scale-[0.92] group-focus-visible:text-strong group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-line-focus",
+          tone === "onWash" ? "group-enabled:group-hover:bg-page/70" : "group-enabled:group-hover:bg-surface-raised",
           s.dot,
         )}
       >

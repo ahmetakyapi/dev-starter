@@ -103,7 +103,7 @@ export function TrackBarChart({
                   )}
                 >
                   <div
-                    className={cn("bar absolute inset-x-0 bottom-0 rounded-md transition-[height] duration-500", exceeds(d.value) ? "bg-warning-fill" : SERIES_BG[series - 1])}
+                    className={cn("bar absolute inset-x-0 bottom-0 rounded-md transition-[height] duration-500", exceeds(d.value) ? "bg-warning-fill" : SERIES_BG[series - 1])} /* davranis-ok: yuvarlak uçlu çubuk ölçekte ezilir; değer değişince bir kez */
                     style={{ height: `${pct}%` }}
                   />
                   {threshold ? (

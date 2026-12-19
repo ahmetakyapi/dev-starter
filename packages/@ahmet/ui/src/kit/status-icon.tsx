@@ -245,7 +245,7 @@ export function StatusPicker({ value, onValueChange, statuses = STATUSES, label 
         aria-label={`${label}: ${name(value)}`}
         onClick={() => (open ? close() : show())}
         onKeyDown={onTriggerKey}
-        className="inline-flex h-7 items-center gap-1.5 rounded-[10px] bg-surface px-2 text-small text-strong transition-colors duration-150 hover:bg-surface-sunken active:scale-[0.98] disabled:opacity-50 pointer-coarse:h-11"
+        className="inline-flex h-7 items-center gap-1.5 rounded-[10px] bg-surface px-2 text-small text-strong transition-colors duration-150 hover:bg-surface-sunken active:scale-[0.97] disabled:opacity-50 pointer-coarse:h-11"
       >
         <StatusIcon status={value} size={14} />
         <span>{name(value)}</span>

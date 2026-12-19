@@ -28,11 +28,16 @@ import { cn } from "../utils";
  *
  * NASIL ÇALIŞIR: satır içeriği opak bir karo; parmak yatayda 8 pikseli
  * geçince hareket satıra kilitlenir, dikeyde geçerse sayfa kaydırması
- * tarayıcıda kalır (`touch-action: pan-y`). Bırakınca: tepsinin yarısı
- * geçildiyse satır açık kalır, geçilmediyse kapanır. `fullSwipe` açıkken
- * satır genişliğinin %55'i geçilirse BİRİNCİL eylem (dizinin ilk öğesi, en
- * dış kenarda durur) tetiklenir; eşik geçilince o buton tepsiyi kaplayarak
- * haber verir. Tepsi sınırı aşılınca lastik direnci vardır. Açık satıra
+ * tarayıcıda kalır (`touch-action: pan-y`). Bırakınca karar konum + hızın
+ * izdüşümüyle verilir (satırın sürtünmeyle daha ne kadar gideceği): izdüşüm
+ * tepsinin yarısını geçerse açık kalır, geçmezse kapanır; kısa bir fiske
+ * açar, ters yöne fiske kapatır. Bırakış süresi parmağın hızından gelir.
+ * `fullSwipe` açıkken satır genişliğinin %55'i geçilirse BİRİNCİL eylem
+ * (dizinin ilk öğesi, en dış kenarda durur) tetiklenir; eşik geçilince o
+ * buton tepsiyi kaplayarak haber verir, %2 geri gelmeden sönmez (eşikte
+ * titremesin). Tam kaydırma hızla değil yalnız konumla kurulur: fiske
+ * yıkıcı eylemi tetiklemez. Tepsi ve satır sınırları aşılınca doyan bir
+ * lastik direnci (.55) vardır, sert duvar yok. Açık satıra
  * dokunmak, dışarı tıklamak ya da Escape kapatır. `SwipeList` içinde aynı
  * anda yalnız bir satır açık kalır.
  *
@@ -92,7 +97,20 @@ const ListContext = createContext<ListValue | null>(null);
 
 const LOCK_PX = 8;
 const FULL_RATIO = 0.55;
-const RUBBER = 0.25;
+/** Kurulu tam kaydırma bu orana inmeden sönmez (histerezis). */
+const FULL_RELEASE = 0.53;
+
+/* Sürükleme fiziği (Zanaat turu; kendi uygulamamız, `sheet.tsx` ile aynı). */
+const RATE = 0.995;
+const project = (velocity: number, rate = RATE) => ((velocity / 1000) * rate) / (1 - rate);
+const rubber = (overshoot: number, size: number, c = 0.55) => (1 - 1 / ((overshoot * c) / size + 1)) * size;
+function velocityOf(samples: { t: number; x: number }[], now: number) {
+  const last = samples[samples.length - 1];
+  if (!last || now - last.t > 40) return 0;
+  const first = samples.find((sample) => last.t - sample.t <= 100) ?? last;
+  const dt = last.t - first.t;
+  return dt > 0 ? ((last.x - first.x) / dt) * 1000 : 0;
+}
 
 const TONES: Record<Tone, { bg: string; icon: string }> = {
   neutral: { bg: "bg-surface-raised", icon: "text-body" },
@@ -125,6 +143,7 @@ export function SwipeRow({
   const [side, setSide] = useState<Side>("trailing");
   const [offset, setOffset] = useState<number | null>(null);
   const [full, setFull] = useState(false);
+  const [settleMs, setSettleMs] = useState(200);
 
   const gesture = useRef<{
     x: number;
@@ -135,6 +154,7 @@ export function SwipeRow({
     locked: boolean;
     last: number;
     full: boolean;
+    samples: { t: number; x: number }[];
   } | null>(null);
   const dragged = useRef(false);
   const focusTray = useRef(false);
@@ -183,6 +203,7 @@ export function SwipeRow({
       locked: false,
       last: 0,
       full: false,
+      samples: [{ t: event.timeStamp, x: event.clientX }],
     };
     dragged.current = false;
   }
@@ -211,23 +232,30 @@ export function SwipeRow({
         // Yakalanamayan işaretçi (sentetik olay): hareket yine izlenir.
       }
     }
+    g.samples.push({ t: event.timeStamp, x: event.clientX });
+    if (g.samples.length > 12) g.samples.shift();
     let next = g.base + dx;
     const limit = next < 0 ? count.trailing * g.unit : count.leading * g.unit;
     const distance = Math.abs(next);
-    if (limit === 0) next = 0;
-    else if (distance > limit && !fullSwipe) next = Math.sign(next) * (limit + (distance - limit) * RUBBER);
-    else next = Math.sign(next) * Math.min(distance, g.width);
+    // Sınır: tam kaydırmada satırın kendisi, değilse tepsi. Ötesi lastik.
+    const bound = fullSwipe && limit > 0 ? g.width : limit;
+    if (distance > bound) next = Math.sign(next) * (bound + rubber(distance - bound, limit > 0 ? g.width : g.unit));
     g.last = next;
-    g.full = fullSwipe && Math.abs(next) > g.width * FULL_RATIO;
+    const ratio = Math.abs(next) / g.width;
+    g.full = fullSwipe && limit > 0 && (g.full ? ratio > FULL_RELEASE : ratio > FULL_RATIO);
     if (next !== 0) setSide(next < 0 ? "trailing" : "leading");
     setOffset(next);
     setFull(g.full);
   }
 
-  function onPointerEnd() {
+  function onPointerEnd(event: PointerEvent<HTMLDivElement>) {
     const g = gesture.current;
     gesture.current = null;
     if (!g?.locked) return;
+    // İptal (sistem hareketi) bırakış sayılmaz: hız yok, tam kaydırma yok.
+    const cancelled = event.type === "pointercancel";
+    if (cancelled) g.full = false;
+    const velocity = cancelled ? 0 : velocityOf(g.samples, event.timeStamp);
     // Sürüklemenin ardından gelen tıklama yutulur; dokunmatikte tıklama hiç gelmeyebilir,
     // bayrak bir sonraki dokunuşu yutmasın diye hemen ardından iner.
     setTimeout(() => {
@@ -242,7 +270,14 @@ export function SwipeRow({
       return;
     }
     const limit = (at === "trailing" ? count.trailing : count.leading) * g.unit;
-    if (limit > 0 && Math.abs(g.last) > limit / 2) show(at === "leading" ? "leading" : open === "all" ? "all" : "trailing");
+    // Varacağı yer: bırakılan konum + izdüşüm. Ters yöne fiske işareti çevirir.
+    const projected = g.last + project(velocity);
+    const stays = limit > 0 && Math.sign(projected) === Math.sign(g.last) && Math.abs(projected) > limit / 2;
+    const target = stays ? limit : 0;
+    const left = Math.abs(Math.abs(g.last) - target);
+    const speed = Math.abs(velocity);
+    setSettleMs(speed > 0 ? Math.round(Math.min(280, Math.max(140, (left / speed) * 2000))) : 200);
+    if (stays) show(at === "leading" ? "leading" : open === "all" ? "all" : "trailing");
     else show("none");
   }
 
@@ -260,6 +295,7 @@ export function SwipeRow({
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key !== "Escape" || open === "none") return;
     event.stopPropagation();
+    setSettleMs(200);
     show("none");
     more.current?.focus();
   }
@@ -281,6 +317,7 @@ export function SwipeRow({
     "--lead": count.leading,
     "--trail": count.trailing,
     transform: offset === null ? rest : `translateX(${offset}px)`,
+    transitionDuration: offset === null ? `${settleMs}ms` : undefined,
   } as CSSProperties;
 
   const tray = (which: Side, items: readonly SwipeAction[], primary: SwipeAction | undefined) => {
@@ -346,7 +383,7 @@ export function SwipeRow({
         style={style}
         className={cn(
           "relative z-10 flex min-h-14 touch-pan-y items-stretch bg-overlay",
-          offset === null ? "transition-transform duration-200 motion-reduce:transition-none" : "select-none",
+          offset === null ? "transition-transform ease-[var(--ease-brand)] motion-reduce:transition-none" : "select-none",
         )}
       >
         <div className="min-w-0 flex-1">{children}</div>
@@ -360,11 +397,12 @@ export function SwipeRow({
             aria-controls={trayId}
             disabled={disabled}
             onClick={() => {
+              setSettleMs(200);
               if (open !== "none") return show("none");
               focusTray.current = true;
               show(leadingActions.length ? "all" : "trailing");
             }}
-            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted outline-none transition-[color,opacity] hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:pointer-events-none disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
+            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted outline-none transition-[color,opacity] enabled:hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:cursor-default disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
           >
             <Ellipsis aria-hidden className="size-5" />
           </button>

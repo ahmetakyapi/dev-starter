@@ -9,37 +9,51 @@ import { cn } from "@/lib/utils";
  * `.skeleton` yardımcısını (app/globals.css) kullanır. Hareketi azaltan
  * kullanıcıda nabız durur (globals.css'teki genel kural).
  *
- * PARILTI ("board" dili, 2026-11): nabız yerine soldan sağa geçen bir ışık
- * şeridi (`::after`, yalnızca `translate`: düzen hesaplatmaz). Şerit bir
- * RENK degradesi değil, zemin tonunun saydamdan saydama açılıp kapanan bir
- * parlaklığı; degrade disiplinine (globals.css başı) girmez. Bütün
- * bloklar AYNI ANDA parlar (süre ve gecikme ortak): satır satır dalga
- * ekranda kıpırtı yapar. Hareketi azaltan kullanıcıda şerit HİÇ çizilmez
- * (`no-preference` sorgusu), blok durağan kalır; globals.css'in nabzı da
- * zaten durur.
+ * PARILTI ("board" dili, 2026-11; tek parıltı 2026-12): nabız yerine soldan
+ * sağa geçen bir ışık şeridi. Şerit bir RENK degradesi değil, zemin
+ * tonunun saydamdan saydama açılıp kapanan bir parlaklığı; degrade
+ * disiplinine (globals.css başı) girmez.
+ *
+ * UZAYDA TEK PARILTI: şerit her blokta ayrı ayrı değil, EKRAN boyunca tek
+ * bir ışık olarak geçer. Degrade `background-attachment: fixed` ile görüntü
+ * alanına sabitlenir; her blok o tek ışığın kendi altına düşen parçasını
+ * gösterir. Saat de tek: animasyon blokta değil sayfa kökünde
+ * (`:root:has(.ui-shimmer)`) kayıtlı bir CSS değişkenini (`@property`)
+ * sürer, bloklar onu miras alır; sonradan takılan blok aynı ışığa aynı anda
+ * katılır, ayrı saatle başlamaz. Kök animasyonu yalnız ekranda iskelet
+ * varken koşar. Satır satır dalga ya da her
+ * çubukta ayrı kayan şerit ekranda kıpırtı yapar; tek ışık sakin okunur.
+ * Dönüştürülmüş (`transform`) bir atanın içinde tarayıcı sabit eki yerel
+ * sayar: şerit yine geçer, yalnız bloklar arası eşzamanlılık gevşer.
+ * Hareketi azaltan kullanıcıda şerit HİÇ çizilmez (`no-preference`
+ * sorgusu), blok durağan kalır; globals.css'in nabzı da zaten durur.
  *
  * Ekran okuyucuya gizli. "Yükleniyor" bilgisini KAP verir:
  *   <section aria-busy="true"> … <SkeletonCard /> … </section>
  */
 
 const SHIMMER = `
+@property --ui-shimmer-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @media (prefers-reduced-motion: no-preference) {
-  .ui-shimmer { position: relative; overflow: hidden; animation: none; }
-  .ui-shimmer::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    translate: -100% 0;
-    background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--page-bg) 60%, transparent), transparent);
-    animation: ui-shimmer 1.6s var(--ease-brand) infinite;
+  /* Tek saat: animasyon sayfa kökünde ve yalnız ekranda iskelet varken
+     koşar; bloklar konumu miras alır. */
+  :root:has(.ui-shimmer) { animation: ui-shimmer 1.8s ease-in-out infinite; }
+  .ui-shimmer {
+    --ui-shimmer-light: color-mix(in srgb, var(--page-bg) 60%, transparent);
+    animation: none;
+    background-image: linear-gradient(90deg, transparent 45%, var(--ui-shimmer-light) 50%, transparent 55%);
+    background-size: 300vw 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: var(--ui-shimmer-x) 0;
   }
   /* Koyuda sayfa zemini bloktan KOYU: şerit sönük bir gölgeye dönerdi.
      Orada ışığı yükselmiş yüzey tonu taşır (beyazın %7'si). */
-  :root[data-theme="dark"] .ui-shimmer::after {
-    background-image: linear-gradient(90deg, transparent, var(--surface-raised), transparent);
-  }
+  :root[data-theme="dark"] .ui-shimmer { --ui-shimmer-light: var(--surface-raised); }
 }
-@keyframes ui-shimmer { to { translate: 100% 0; } }
+/* Işık görüntünün ortasında (150vw): ekranın solunun dışından (-110vw)
+   sağının dışına (110vw) geçer. */
+@keyframes ui-shimmer { from { --ui-shimmer-x: -260vw; } to { --ui-shimmer-x: -40vw; } }
 `;
 
 export function Skeleton({ className }: { className?: string }) {

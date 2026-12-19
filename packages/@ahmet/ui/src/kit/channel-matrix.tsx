@@ -65,7 +65,9 @@ export function ChannelMatrix({ caption, hideCaption = true, channels, rows, val
 
   return (
     <div className={cn("overflow-x-auto rounded-xl ring-1 ring-line", className)}>
-      <table className="w-full min-w-[30rem] border-collapse text-base">
+      {/* `border-separate` + sıfır aralık: çökmüş kenarlık yapışkan hücreye ait
+          değildir, kaydırınca arkada kalırdı; çizgi her hücrenin kendisinde. */}
+      <table className="w-full min-w-[30rem] border-separate border-spacing-0 text-base">
         <caption className={cn(hideCaption ? "sr-only" : "px-4 pt-3 text-start text-small font-medium text-muted")}>{caption}</caption>
         <thead>
           <tr className="bg-surface-solid">
@@ -93,9 +95,9 @@ export function ChannelMatrix({ caption, hideCaption = true, channels, rows, val
             })}
           </tr>
         </thead>
-        <tbody className="divide-y divide-line-soft">
+        <tbody>
           {rows.map((row) => (
-            <tr key={row.id} className="group/row transition-colors hover:bg-surface-solid">
+            <tr key={row.id} className="group/row transition-colors hover:bg-surface-solid [&:not(:first-child)>*]:border-t [&:not(:first-child)>*]:border-line-soft">
               <th scope="row" className="sticky left-0 z-10 bg-overlay px-4 py-2.5 text-start font-normal transition-colors group-hover/row:bg-surface-solid">
                 <span className="block font-medium text-strong">{row.label}</span>
                 {row.hint ? <span className="block text-small text-muted">{row.hint}</span> : null}

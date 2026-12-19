@@ -149,7 +149,7 @@ export function SwatchPill({ value, name, state, onCopy, className }: SwatchPill
         onClick={onCopy}
         title={name}
         className={cn(
-          'inline-flex min-h-11 items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-base backdrop-blur-md transition-[background-color,scale] duration-150 active:scale-95',
+          'inline-flex min-h-11 items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5 text-base backdrop-blur-md transition-[background-color,scale] duration-150 active:scale-[0.97]',
           'bg-[color-mix(in_oklab,currentColor_12%,transparent)] ring-1 ring-inset ring-[color-mix(in_oklab,currentColor_22%,transparent)] hover:bg-[color-mix(in_oklab,currentColor_18%,transparent)]',
           className,
         )}

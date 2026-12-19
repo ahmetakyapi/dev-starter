@@ -226,7 +226,7 @@ export function ContextMeter({
             <button
               type="button"
               onClick={onCompact}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-surface px-3 text-small font-semibold text-strong transition-[background-color,scale] duration-150 hover:bg-surface-raised active:scale-[0.98] motion-reduce:active:scale-100"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-surface px-3 text-small font-semibold text-strong transition-[background-color,scale] duration-150 hover:bg-surface-raised active:scale-[0.97] motion-reduce:active:scale-100"
             >
               {compactLabel}
             </button>

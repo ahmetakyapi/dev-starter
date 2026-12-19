@@ -2,20 +2,12 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { FileText, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SpotArt } from "@/components/ui/spot-art";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
-/* Sahne yuvası için sade bir çizim: token renkleriyle, dekoratif. */
+/* Sahne yuvası: tek kalemden çizim (`spot-art`, kalem-cizim skill'inin üreticisinden). */
 function SearchScene() {
-  return (
-    <svg viewBox="0 0 160 112" className="h-28 w-40" fill="none">
-      <rect x="12" y="18" width="104" height="72" rx="12" className="fill-overlay stroke-line" strokeWidth="1.5" />
-      <rect x="26" y="34" width="56" height="8" rx="4" className="fill-surface-raised" />
-      <rect x="26" y="50" width="76" height="8" rx="4" className="fill-surface-raised" />
-      <rect x="26" y="66" width="40" height="8" rx="4" className="fill-surface-raised" />
-      <circle cx="112" cy="70" r="20" className="fill-primary-wash stroke-primary" strokeWidth="2.5" />
-      <path d="M126 84l14 14" className="stroke-primary" strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  );
+  return <SpotArt name="search" className="mx-auto w-44 text-muted" />;
 }
 
 const meta = {

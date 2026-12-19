@@ -288,12 +288,12 @@ export function WheelPicker({
       data-drum={useDrum || undefined}
       onKeyDown={off ? undefined : onKeyDown}
       onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
+      onPointerMove={onPointerMove} /* davranis-ok: dokunmada yerli kaydırma; tarayıcı kaydırınca pointercancel sürüklemeyi bitirir */
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
       style={rows(count)}
       className={cn(
-        "ui-wheel relative min-w-14 flex-1 overflow-y-auto overscroll-contain py-[calc((var(--rows)-1)*1.375rem)] outline-none select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "ui-wheel relative min-w-14 flex-1 overflow-y-auto overscroll-contain py-[calc((var(--rows)-1)*1.375rem)] outline-none select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", /* davranis-ok: halka kapta (has-[[role=listbox]:focus-visible]) */
         "[mask-image:linear-gradient(to_bottom,transparent,black_38%,black_62%,transparent)]",
         HEIGHT,
         dragging ? "cursor-grabbing snap-none" : "snap-y snap-mandatory pointer-fine:cursor-grab",

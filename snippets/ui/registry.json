@@ -254,7 +254,8 @@
         ]
       },
       "registryDependencies": [
-        "spinner"
+        "spinner",
+        "use-delayed-flag"
       ],
       "templateFiles": [
         "lib/utils.ts"
@@ -515,7 +516,8 @@
         ]
       },
       "registryDependencies": [
-        "spinner"
+        "spinner",
+        "use-delayed-flag"
       ],
       "templateFiles": [
         "lib/utils.ts"
@@ -1760,7 +1762,6 @@
         "digit-roll"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
@@ -1811,7 +1812,6 @@
       },
       "registryDependencies": [],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
@@ -2233,7 +2233,8 @@
         ]
       },
       "registryDependencies": [
-        "spinner"
+        "spinner",
+        "use-delayed-flag"
       ],
       "templateFiles": [
         "lib/motion.ts",
@@ -3187,7 +3188,6 @@
         "digit-roll"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
@@ -3567,7 +3567,6 @@
         "like-button"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
@@ -3942,7 +3941,6 @@
         "status-icon"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
@@ -4467,7 +4465,9 @@
         ],
         "types": []
       },
-      "registryDependencies": [],
+      "registryDependencies": [
+        "use-delayed-flag"
+      ],
       "templateFiles": [
         "lib/utils.ts"
       ],
@@ -4714,7 +4714,8 @@
       },
       "registryDependencies": [
         "kbd",
-        "spinner"
+        "spinner",
+        "use-delayed-flag"
       ],
       "templateFiles": [
         "lib/utils.ts"
@@ -5155,7 +5156,7 @@
       "name": "skeleton",
       "title": "İskelet Yükleyici (Skeleton)",
       "category": "Yükleme",
-      "description": "Gelecek içeriğin şeklinde iskelet",
+      "description": "Gelecek içeriğin şeklinde iskelet; ekran boyunca TEK parıltı (sabit ek + kökte tek saat)",
       "file": "snippets/ui/skeleton.tsx",
       "client": false,
       "storyId": "skeleton",
@@ -5366,6 +5367,34 @@
       "palettes": false
     },
     {
+      "name": "spot-art",
+      "title": "Kalem Çizimi",
+      "category": "Form ve Gezinme",
+      "description": "Tek kalemden izometrik çizim: sayfa düzeyi boş durumun sahnesi (gelen kutusu, sonuç yok, dosya bırak, tamamlandı) ve üç adımlı süreç kartı (planla, kur, yayına al); `draw` ile kendini çizer. Veri `kalem-cizim` skill'inin üreticisinden",
+      "file": "snippets/ui/spot-art.tsx",
+      "client": true,
+      "storyId": "spot-art",
+      "exports": {
+        "values": [
+          "SPOT_ART_NAMES",
+          "SpotArt"
+        ],
+        "types": [
+          "SpotArtName"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "motion": "^13.5.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "stacked-bar-chart",
       "title": "Yığılı Sütun Grafiği",
       "category": "Grafik",
@@ -5543,13 +5572,11 @@
         "spinner"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
-        "motion": "^13.5.1",
         "tailwind-merge": "^3.7.0"
       },
       "palettes": false
@@ -6071,7 +6098,6 @@
         "digit-roll"
       ],
       "templateFiles": [
-        "lib/motion.ts",
         "lib/utils.ts"
       ],
       "npm": {
@@ -6186,12 +6212,13 @@
       "name": "toast",
       "title": "Anlık Bildirim (Toast)",
       "category": "Geri Bildirim",
-      "description": "Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`",
+      "description": "Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`; aynı mesaj tek karoda \"×N\", `undo(..., { commit })` geç işler",
       "file": "snippets/ui/toast.tsx",
       "client": true,
       "storyId": "toast",
       "exports": {
         "values": [
+          "readTime",
           "toast",
           "Toaster"
         ],
@@ -6599,6 +6626,25 @@
         "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"
       },
+      "palettes": false
+    },
+    {
+      "name": "use-delayed-flag",
+      "title": "Gecikmeli Gösterge (useDelayedFlag)",
+      "category": "Yükleme",
+      "description": "Bekleme göstergesini geciktiren kanca: `useDelayedFlag(active, 300, 500)`; hızlı iş gösterge çizmez, çıkan gösterge en az 500 ms kalır (buton içi 100 / 500)",
+      "file": "snippets/ui/use-delayed-flag.tsx",
+      "client": true,
+      "storyId": "use-delayed-flag",
+      "exports": {
+        "values": [
+          "useDelayedFlag"
+        ],
+        "types": []
+      },
+      "registryDependencies": [],
+      "templateFiles": [],
+      "npm": {},
       "palettes": false
     },
     {

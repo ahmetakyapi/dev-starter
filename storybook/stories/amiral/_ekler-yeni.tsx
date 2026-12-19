@@ -61,7 +61,7 @@ export function SecimYeni() {
     <>
       <Cell file="requirement-list" name="Gereksinim Listesi" note="Akışın ihtiyaç duyduğu uygulamalar: Bağlı hapı ya da Bağla butonu; eksik sayısı özette." span={3} align="stretch">
         <RequirementList
-          title="Kargo Akışı İçin Gerekenler"
+          title="Kargo Akışı için Gerekenler"
           items={[
             { id: "kargo", name: "Kargo Takip", icon: <Truck />, status: status("kargo") },
             { id: "muhasebe", name: "Muhasebe", icon: <Calculator />, status: status("muhasebe") },

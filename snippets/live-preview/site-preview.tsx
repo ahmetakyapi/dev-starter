@@ -324,29 +324,29 @@ export function SitePreview({ ref, views, status, cover, onSelect, hint }: Props
             {(Object.keys(DEVICES) as Device[]).map((key) => {
               const Icon = DEVICES[key].icon;
               return (
-                <button key={key} type="button" aria-pressed={prefs.device === key} aria-label={DEVICES[key].label} title={DEVICES[key].label} onClick={() => setPrefs({ device: key })}>
+                <button key={key} type="button" aria-pressed={prefs.device === key} aria-label={DEVICES[key].label} onClick={() => setPrefs({ device: key })}>
                   <Icon aria-hidden />
                 </button>
               );
             })}
           </div>
           <div className="lp-seg" role="group" aria-label="Tema">
-            <button type="button" aria-pressed={prefs.theme === "light"} aria-label="Açık Tema" title="Açık Tema" onClick={() => setPrefs({ theme: "light" })}>
+            <button type="button" aria-pressed={prefs.theme === "light"} aria-label="Açık Tema" onClick={() => setPrefs({ theme: "light" })}>
               <Sun aria-hidden />
             </button>
-            <button type="button" aria-pressed={prefs.theme === "dark"} aria-label="Koyu Tema" title="Koyu Tema" onClick={() => setPrefs({ theme: "dark" })}>
+            <button type="button" aria-pressed={prefs.theme === "dark"} aria-label="Koyu Tema" onClick={() => setPrefs({ theme: "dark" })}>
               <Moon aria-hidden />
             </button>
           </div>
-          <button type="button" onClick={reload} aria-label="Önizlemeyi Yeniden Yükle" title="Yeniden Yükle" className="lp-icon">
+          <button type="button" onClick={reload} aria-label="Önizlemeyi Yeniden Yükle" className="lp-icon">
             <RotateCw aria-hidden />
           </button>
           {expanded ? (
-            <button ref={closeRef} type="button" onClick={() => setExpanded(false)} aria-label="Küçült" title="Küçült (Esc)" className="lp-icon lp-close">
+            <button ref={closeRef} type="button" onClick={() => setExpanded(false)} aria-label="Küçült" aria-keyshortcuts="Escape" className="lp-icon lp-close">
               <X aria-hidden />
             </button>
           ) : (
-            <button ref={expandRef} type="button" onClick={() => setExpanded(true)} aria-label="Büyüt" title="Büyüt" className="lp-icon">
+            <button ref={expandRef} type="button" onClick={() => setExpanded(true)} aria-label="Büyüt" className="lp-icon">
               <Maximize2 aria-hidden />
             </button>
           )}
@@ -387,7 +387,7 @@ export function SitePreview({ ref, views, status, cover, onSelect, hint }: Props
                     <span className="text-muted">{path}</span>
                   </span>
                 </span>
-                <a href={view.href} target="_blank" rel="noreferrer" className="lp-open" title="Sitede Aç">
+                <a href={view.href} target="_blank" rel="noreferrer" className="lp-open">
                   <span className="sr-only">Sitede Aç</span>
                   <ArrowUpRight aria-hidden />
                 </a>

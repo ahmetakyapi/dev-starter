@@ -157,10 +157,10 @@ export function TagInput({
         <div
           onClick={() => inputRef.current?.focus()}
           className={cn(
-            "flex min-h-11 w-full cursor-text flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken shadow-well px-1.5 py-1.5 transition-[color,background-color,border-color,box-shadow]",
-            "hover:border-primary-soft has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:shadow-focus has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-line-focus",
+            "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken shadow-well px-1.5 py-1.5 transition-[color,background-color,border-color,box-shadow]",
+            "has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:shadow-focus has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-line-focus",
             error && "border-danger",
-            disabled && "pointer-events-none opacity-50",
+            disabled ? "cursor-default opacity-50" : "cursor-text hover:border-primary-soft",
           )}
         >
           {/* `contents` Safari'de liste rolünü siler; `role` geri verir. */}
@@ -185,11 +185,12 @@ export function TagInput({
                     <button
                       type="button"
                       aria-label={`${tag} etiketini kaldır`}
+                      disabled={disabled}
                       onClick={(event) => {
                         event.stopPropagation();
                         remove(index);
                       }}
-                      className="grid size-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface-raised hover:text-strong pointer-fine:size-6"
+                      className="grid size-7 place-items-center rounded-full text-muted transition-colors enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default pointer-fine:size-6"
                     >
                       <X aria-hidden className="size-3.5" strokeWidth={2.25} />
                     </button>

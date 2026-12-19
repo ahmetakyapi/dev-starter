@@ -48,6 +48,26 @@ export type LightboxItem = {
   node?: ReactNode;
 };
 
+/* Açan öğe: Safari (macOS) tıklanan butona odak VERMEZ; `activeElement`
+   gövde kalır ve kapanışta odak sayfanın başına düşerdi. Son basılan
+   odaklanabilir öğe yakalama evresinde saklanır, odak yoksa o kullanılır. */
+let lastPressed: HTMLElement | null = null;
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("button, a[href], [role='button'], [tabindex]") : null;
+      if (target) lastPressed = target;
+    },
+    true,
+  );
+}
+function openerOf(): HTMLElement | null {
+  const active = document.activeElement; // davranis-ok: Safari yedeği aşağıda (lastPressed)
+  if (active instanceof HTMLElement && active !== document.body) return active;
+  return lastPressed?.isConnected ? lastPressed : null;
+}
+
 type MediaLightboxProps = {
   items: readonly LightboxItem[];
   index: number;
@@ -105,7 +125,7 @@ export function useLightbox(count: number) {
 }
 
 const BTN =
-  "inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-surface hover:text-strong disabled:pointer-events-none disabled:opacity-40";
+  "inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors duration-200 enabled:hover:bg-surface enabled:hover:text-strong disabled:cursor-default disabled:opacity-40";
 
 export function MediaLightbox({
   items,
@@ -142,7 +162,7 @@ export function MediaLightbox({
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog || !open) return;
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    opener.current = openerOf();
     if (!dialog.open) dialog.showModal();
     lockScroll();
     return () => {

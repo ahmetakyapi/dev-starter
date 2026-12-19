@@ -156,7 +156,7 @@ export function CanliKaroT() {
             <p className="truncate text-base text-strong">Urla Bağ Evi · 18 Koli</p>
             <p className="text-base font-semibold text-strong tabular-nums">₺12.480</p>
           </div>
-          <SlideConfirm label="Teslim Almak İçin Kaydır" confirmedLabel="Teslim Alındı" onConfirm={() => undefined} />
+          <SlideConfirm label="Teslim Almak için Kaydır" confirmedLabel="Teslim Alındı" onConfirm={() => undefined} />
         </div>
       </Cell>
       <Cell file="wheel-picker" name="Tekerlek Seçici" note="Telefon tarzı sütun: yerel momentumla kayar, ortadaki satır seçili." span={2}>

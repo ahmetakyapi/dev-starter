@@ -15,7 +15,6 @@ import {
   Mail,
   Phone,
   Radio,
-  SearchX,
   Share2,
   SlidersHorizontal,
   Tag,
@@ -51,6 +50,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { EmptyState } from "@/components/ui/empty-state";
+import { SpotArt } from "@/components/ui/spot-art";
 import { PatternBackground } from "@/components/ui/pattern-bg";
 import { SlotText } from "@/components/ui/slot-text";
 import { HoldButton } from "@/components/ui/hold-button";
@@ -713,7 +713,8 @@ export function GelenPage() {
               <PatternBackground pattern="dots" fade="center" size={18} intensity={0.45} />
               <EmptyState
                 className="bg-transparent"
-                icon={<SearchX />}
+                variant="scene"
+                scene={<SpotArt name="search" className="mx-auto w-40 text-muted" />}
                 titleAs="h2"
                 title="Bu Filtrelere Uyan Talep Yok"
                 hint={`${folderLabel(folder)}${who ? `, ${who.label}` : ""}${priorities.length ? `, ${priorities.join(" / ")} öncelik` : ""}${query ? `, “${query}” araması` : ""} için kayıt bulunamadı.`}
@@ -1054,7 +1055,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
       </section>
 
       <section aria-labelledby="talep-bildirim">
-        <PanelLabel id="talep-bildirim">Bu Talep İçin Bildirimler</PanelLabel>
+        <PanelLabel id="talep-bildirim">Bu Talep için Bildirimler</PanelLabel>
         <div className="divide-y divide-line-soft">
           <Switch label="Müşteri yanıtlayınca haber ver" hint="Uygulama içi zil ve e-posta" defaultChecked />
           <Switch

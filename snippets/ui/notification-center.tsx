@@ -131,7 +131,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
 
       <Base.Portal>
         <Base.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={12} className="z-50">
-          <Base.Popup className="flex max-h-[min(32rem,var(--available-height))] w-[min(24rem,calc(100vw-1.5rem))] origin-(--transform-origin) flex-col overflow-hidden rounded-xl border border-line-strong bg-overlay text-body shadow-modal outline-none transition-[opacity,scale] duration-150 data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0">
+          <Base.Popup className="flex max-h-[min(32rem,var(--available-height))] w-[min(24rem,calc(100vw-1.5rem))] origin-(--transform-origin) flex-col overflow-hidden rounded-xl border border-line-strong bg-overlay text-body shadow-modal outline-none transition-[opacity,scale] duration-150 data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:scale-[0.97] data-starting-style:opacity-0">{/* davranis-ok: açılır kap programla odaklanır; halka içteki denetimlerde */}
             <div className="flex items-center justify-between gap-3 border-b border-line-soft py-2 pr-2 pl-4">
               <Base.Title className="text-base font-semibold text-strong">
                 Bildirimler
@@ -145,7 +145,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
                 type="button"
                 disabled={!unread.length}
                 onClick={() => onMarkRead(unread.map((item) => item.id))}
-                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-small font-medium text-primary-ink transition-[background-color,opacity] hover:bg-primary-wash disabled:pointer-events-none disabled:opacity-40 pointer-fine:min-h-8"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-small font-medium text-primary-ink transition-[background-color,opacity] enabled:hover:bg-primary-wash disabled:cursor-default disabled:opacity-40 pointer-fine:min-h-8"
               >
                 <CheckCheck aria-hidden className="size-3.5" strokeWidth={2} />
                 Tümünü Okundu İşaretle

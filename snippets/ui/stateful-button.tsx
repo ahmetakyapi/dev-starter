@@ -1,10 +1,8 @@
 "use client";
 
 import { Check, RotateCw } from "lucide-react";
-import { m, useReducedMotion } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Spinner } from "@/components/ui/spinner";
-import { SPRING } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,17 +25,18 @@ import { cn } from "@/lib/utils";
  * durum DIŞARIDAN sürülür (ör. `useActionState` ile); o zaman başa dönüş de
  * çağıranın işidir.
  *
- * GENİŞLİK: etiket değişince buton zıplamaz; içerik ölçülür ve genişlik
- * yayla izlenir. Bu, düzeni etkileyen tek harekettir ve yalnız durum
- * değişiminde, tek öğede çalışır. `fluid` ile buton kabı doldurur ve
- * genişlik hiç oynamaz (form altı, telefon).
+ * GENİŞLİK: etiket değişir, genişlik DEĞİŞMEZ (decisions.md → "açık
+ * kararlar kapandı" #3). Dört yüz de aynı ızgara hücresinde üst üste durur;
+ * etkin olmayanlar `invisible` + `aria-hidden`, en genişi butonun boyunu
+ * belirler. Genişlik anime edilmez: zıplayan buton komşuları ve tıklama
+ * hedefini kaydırırdı. `fluid` ile buton kabı doldurur (form altı, telefon).
  *
  * ERİŞİLEBİLİRLİK: yüklenirken `aria-busy`; sonuç ayrı bir
  * `aria-live="polite"` bölgesinde okunur ("Kaydedildi", "İşlem
  * tamamlanamadı"). Buton içindeki spinner sessizdir (aynı cümle iki kez
  * okunmaz). Hata yalnız renkle değil ikon ve metinle de söylenir. 44 px.
- * Hareketi azaltanda sallanma ve çizilme yok, genişlik anında değişir,
- * spinner durağan yay olur.
+ * Hareketi azaltanda sallanma ve çizilme yok, spinner durağan yay olur.
+ * Devre dışıyken imleç `default` (yasak işareti hata gibi okunur).
  *
  * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
  *
@@ -98,10 +97,7 @@ export function StatefulButton({
   type = "button",
   className,
 }: StatefulButtonProps) {
-  const reduce = useReducedMotion();
   const [own, setOwn] = useState<StatefulButtonStatus>("idle");
-  const [width, setWidth] = useState<number | null>(null);
-  const content = useRef<HTMLSpanElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const run = useRef(0);
   const status = controlled ?? own;
@@ -113,17 +109,6 @@ export function StatefulButton({
     },
     [],
   );
-
-  // İçerik (etiket, yazı tipi, kap) değiştikçe hedef genişlik yeniden ölçülür.
-  useLayoutEffect(() => {
-    const node = content.current;
-    if (!node || fluid) return;
-    const measure = () => setWidth(Math.ceil(node.getBoundingClientRect().width));
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [fluid]);
 
   function onClick() {
     if (disabled || status === "loading" || status === "success" || !onAction) return;
@@ -149,25 +134,29 @@ export function StatefulButton({
     );
   }
 
-  const face =
-    status === "loading" ? (
+  // Dört yüz hep çizilir, yalnız biri görünür: en geniş yüz hücreyi, hücre butonu boyar.
+  const faces: Record<StatefulButtonStatus, ReactNode> = {
+    idle: children,
+    loading: (
       <>
-        <Spinner size="sm" tone="current" label={null} />
+        {status === "loading" ? <Spinner size="sm" tone="current" label={null} /> : <span aria-hidden className="size-4" />}
         {loadingLabel}
       </>
-    ) : status === "success" ? (
+    ),
+    success: (
       <>
-        <Check aria-hidden className="ui-stateful-check size-4" strokeWidth={2.5} />
+        {/* Çizilme sınıfı yalnız başarı yüzü açıkken: sınıf eklenince animasyon o an başlar. */}
+        <Check aria-hidden className={cn("size-4", status === "success" && "ui-stateful-check")} strokeWidth={2.5} />
         {successLabel}
       </>
-    ) : status === "error" ? (
+    ),
+    error: (
       <>
         <RotateCw aria-hidden className="size-4" />
         {retryLabel}
       </>
-    ) : (
-      children
-    );
+    ),
+  };
 
   const inert = status === "loading" || status === "success";
 
@@ -176,7 +165,7 @@ export function StatefulButton({
       <style href="ui-stateful-button" precedence="default">
         {CSS}
       </style>
-      <m.button
+      <button
         type={type}
         data-status={status}
         aria-busy={status === "loading" || undefined}
@@ -186,22 +175,25 @@ export function StatefulButton({
           if (disabled || inert) event.preventDefault();
           onClick();
         }}
-        initial={false}
-        animate={fluid || width === null ? undefined : { width }}
-        transition={reduce ? { duration: 0 } : SPRING.snappy}
         className={cn(
-          "ui-stateful inline-flex min-h-11 items-center justify-center overflow-hidden rounded-md text-base font-semibold whitespace-nowrap",
-          "transition-[background-color,color,opacity] duration-200",
+          "ui-stateful inline-grid min-h-11 place-items-center rounded-md px-4 text-base font-semibold whitespace-nowrap",
+          "transition-[background-color,color,opacity,scale] duration-200",
           status === "error" ? "bg-danger-wash text-danger" : TONES[tone],
           fluid && "w-full",
-          disabled ? "cursor-not-allowed opacity-50" : status === "loading" ? "cursor-progress" : status === "success" ? "cursor-default" : "active:opacity-90",
+          disabled ? "cursor-default opacity-50" : status === "loading" ? "cursor-progress" : status === "success" ? "cursor-default" : "active:scale-[0.97]",
           className,
         )}
       >
-        <span ref={content} className="inline-flex shrink-0 items-center justify-center gap-2 px-4">
-          {face}
-        </span>
-      </m.button>
+        {(Object.keys(faces) as StatefulButtonStatus[]).map((key) => (
+          <span
+            key={key}
+            aria-hidden={key === status ? undefined : true}
+            className={cn("inline-flex items-center justify-center gap-2 [grid-area:1/1]", key !== status && "invisible")}
+          >
+            {faces[key]}
+          </span>
+        ))}
+      </button>
       <span role="status" aria-live="polite" className="sr-only">
         {status === "success" ? successLabel : status === "error" ? errorMessage : ""}
       </span>

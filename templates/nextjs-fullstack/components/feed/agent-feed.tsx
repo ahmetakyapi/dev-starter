@@ -504,7 +504,7 @@ function SponsoredRail({ items }: { items: SponsoredItem[] }) {
   return (
     <section aria-labelledby="feed-sponsored" className="mt-10">
       <h2 id="feed-sponsored" className="text-read font-semibold text-strong">
-        Senin İçin De{' '}
+        Senin için de{' '}
         <span className="ml-1 text-small font-normal text-muted">Planlarına göre iş ortaklarından öneriler</span>
       </h2>
       <ul className="mt-3 grid gap-3 sm:grid-cols-2">

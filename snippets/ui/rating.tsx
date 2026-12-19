@@ -217,7 +217,7 @@ export function RatingInput({
                   // Yarım yıldızda her yarı ayrı hedef: yıldız en az 48 px, her yarı en az 24 px (WCAG 2.5.8).
                   allowHalf && "p-2.5 pointer-fine:p-2",
                   "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-0 has-[input:focus-visible]:outline-line-focus",
-                  !locked && "motion-safe:transition-[scale] motion-safe:duration-150 motion-safe:hover:scale-110 motion-safe:active:scale-95",
+                  !locked && "motion-safe:transition-[scale] motion-safe:duration-150 motion-safe:hover:scale-110 motion-safe:active:scale-[0.92]",
                 )}
               >
                 <StarGlyph fill={display - index} size={INPUT_GLYPH[size]} tone="input" />

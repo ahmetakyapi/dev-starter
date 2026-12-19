@@ -66,7 +66,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir eylemin sonucu, kısa süre: `<Toaster />` sayfada bir kez, `toast.success/error/warning/info/undo/promise` her yerden (bileşen dışından da). Hata assertive okunur ve kendiliğinden kapanmaz; en çok 3 görünür, fazlası \"+N bildirim daha\" hapında; sağa ya da aşağı kaydırınca kapanır. Karar gerekiyorsa diyalog, kalıcı durum için banner-alert.",
+          "Bir eylemin sonucu, kısa süre: `<Toaster />` sayfada bir kez, `toast.success/error/warning/info/undo/promise` her yerden (bileşen dışından da). Hata assertive okunur ve kendiliğinden kapanmaz; en çok 3 görünür, fazlası \"+N bildirim daha\" hapında; sağa ya da aşağı kaydırınca kapanır. Aynı mesaj tekrar gelirse tek karoda \"×N\" sayacı olur; `toast.undo(..., { commit })` yıkıcı işi bildirim geri alınmadan kapanınca yapar (⌘Z geri alır). Karar gerekiyorsa diyalog, kalıcı durum için banner-alert.",
       },
     },
   },
@@ -144,6 +144,42 @@ export const Stacked: Story = {
     fireAll();
     toast.info("Yedek tamamlandı", { description: "Dün 23:00 · 1,2 GB" });
     await waitFor(() => expect(body().getByText("+2 bildirim daha")).toBeInTheDocument(), { timeout: 2000 });
+  },
+};
+
+export const Dedupe: Story = {
+  tags: ["!autodocs"],
+  name: "Tekrar Birleşir",
+  play: async () => {
+    // Aynı tür + aynı başlık üç kez: üç karo değil, tek karo + "×3".
+    toast.info("Bağlantı yeniden kuruldu");
+    toast.info("Bağlantı yeniden kuruldu");
+    toast.info("Bağlantı yeniden kuruldu");
+    await waitFor(() => expect(document.querySelector("[data-toast-count]")?.textContent).toBe("×3 kez"));
+    await expect(body().getAllByText("Bağlantı yeniden kuruldu")).toHaveLength(1);
+  },
+};
+
+export const CommitLate: Story = {
+  tags: ["!autodocs"],
+  name: "Geç İşleyen Geri Al",
+  play: async ({ canvasElement }) => {
+    const log: string[] = [];
+    // Kapatılan (geri alınmayan) bildirim işi ŞİMDİ yapar.
+    const first = toast.undo("Kayıt arşivlendi", () => log.push("geri"), { commit: () => log.push("arşiv") });
+    await body().findByText("Kayıt arşivlendi");
+    await expect(log).toEqual([]);
+    toast.dismiss(first);
+    await waitFor(() => expect(log).toEqual(["arşiv"]));
+    // Geri alınan bildirim işi hiç yapmaz.
+    toast.undo("Fatura silindi", () => log.push("geri"), { commit: () => log.push("sil") });
+    await body().findByText("Fatura silindi");
+    // Bildirimdeki "Geri Al" tuvalin dışında (portal); tuvalde aynı adlı tetikleyici var.
+    const undo = body()
+      .getAllByRole("button", { name: "Geri Al" })
+      .find((button) => !canvasElement.contains(button));
+    await userEvent.click(undo!);
+    await waitFor(() => expect(log).toEqual(["arşiv", "geri"]));
   },
 };
 

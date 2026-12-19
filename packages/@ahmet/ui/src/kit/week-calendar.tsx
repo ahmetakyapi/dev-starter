@@ -95,7 +95,7 @@ export function weekDays(anyDay: Date): Date[] {
 
 /** Bir günün etkinliklerini şeritlere yerleştirir: `lane` / `lanes` (küme genişliği). Saf. */
 export function layoutDay<T extends { start: string; end: string }>(events: readonly T[]) {
-  const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
+  const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end)); /* davranis-ok: saatler sabit genişlikli "HH:MM", sözlük sırası doğru */
   const out: { event: T; lane: number; lanes: number }[] = [];
   let cluster: { event: T; lane: number; lanes: number }[] = [];
   let laneEnds: string[] = [];
@@ -190,7 +190,7 @@ export function WeekCalendar({
     : weekdaysOnly
       ? "grid-cols-[3rem_repeat(5,minmax(0,1fr))]"
       : "grid-cols-[3rem_repeat(7,minmax(0,1fr))]";
-  for (const list of byDay.values()) list.sort((a, b) => a.start.localeCompare(b.start));
+  for (const list of byDay.values()) list.sort((a, b) => a.start.localeCompare(b.start)); /* davranis-ok: saatler sabit genişlikli "HH:MM", sözlük sırası doğru */
 
   const span = (endHour - startHour) * 60;
   const top = (m: number) => ((Math.min(Math.max(m - startHour * 60, 0), span)) / span) * 100;

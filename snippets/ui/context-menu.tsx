@@ -49,11 +49,11 @@ export const ContextMenuGroup = Base.Group;
 export const ContextMenuRadioGroup = Base.RadioGroup;
 
 const SURFACE =
-  "min-w-56 max-w-[var(--available-width)] rounded-lg border border-line-strong bg-overlay p-1 text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0";
+  "min-w-56 max-w-[var(--available-width)] rounded-lg border border-line-strong bg-overlay p-1 text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:scale-[0.97] data-starting-style:opacity-0 data-ending-style:scale-[0.97] data-ending-style:opacity-0"; /* davranis-ok: açılır kap programla odaklanır; vurgu satırda (data-highlighted) */
 
 /* Dokunmatikte 44, farede 36 piksel satır; fare ve klavye aynı vurguyu paylaşır. */
 const ITEM =
-  "flex min-h-11 cursor-default select-none items-center gap-2.5 rounded-md px-2.5 text-base outline-none pointer-fine:min-h-9 data-highlighted:bg-primary-wash data-highlighted:text-strong data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "flex min-h-11 cursor-default select-none items-center gap-2.5 rounded-md px-2.5 text-base outline-none pointer-fine:min-h-9 data-highlighted:bg-primary-wash data-highlighted:text-strong data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 type ContentProps = Omit<ComponentProps<typeof Base.Popup>, "className"> & { className?: string };
 

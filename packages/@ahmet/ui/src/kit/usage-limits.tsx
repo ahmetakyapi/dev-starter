@@ -172,7 +172,7 @@ export function UsageLimits({
                   className="h-1.5 overflow-hidden rounded-full bg-chart-track"
                 >
                   <div
-                    className={cn("h-full rounded-full transition-[width] duration-500", FILL[level])}
+                    className={cn("h-full rounded-full transition-[width] duration-500", FILL[level])} /* davranis-ok: yuvarlak uçlu dolgu ölçekte ezilir; değer değişince bir kez */
                     style={{ width: `${ratio > 0 ? Math.max(ratio * 100, 1.5) : 0}%` }}
                   />
                 </div>

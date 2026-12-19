@@ -1,6 +1,6 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
 import { X } from "lucide-react";
-import { useEffect, useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, type PointerEvent, type ReactNode } from "react";
 import { cn } from "../utils";
 
 /**
@@ -11,10 +11,17 @@ import { cn } from "../utils";
  * kopyalanabilsin diye kilit burada da var; ikisi birlikte kullanılıyorsa
  * kilidi tek bir modüle (`use-scroll-lock.ts`) taşı.
  *
- * `side="bottom"` (varsayılan): tutamaçtan aşağı sürükleyince kapanır
- * (`DRAG_CLOSE` pikselden fazla). Sürükleme tek yol değil: Kapat butonu
- * ve Escape her zaman var; hareket kısıtı olan kullanıcı sürüklemek zorunda
- * kalmaz.
+ * `side="bottom"` (varsayılan): tutamaçtan aşağı sürükleyince kapanır.
+ * Karar mesafeyle değil VARACAĞI YERLE verilir: bırakılan yer + bırakış
+ * hızının izdüşümü (sürtünmeyle yavaşlayan bir cismin daha ne kadar
+ * gideceği) yüksekliğin yarısını geçerse kapanır. Kısa sert fiske kapatır,
+ * yavaş uzun çekiş yarıda bırakılınca geri döner, aşağı çekip yukarı fiskelemek
+ * iptal eder. Yukarı sert duvar yok: lastik (.55) gibi direnir. Parmak 1:1
+ * izlenir (sürüklerken geçiş kapalı, React yeniden çizimi yok, değer doğrudan
+ * stile yazılır); bırakınca kapanış süresi parmağın hızından gelir, sıfır
+ * hızdan fren yapılmaz. `pointercancel` (sistem hareketi, kaydırma) bırakış
+ * sayılmaz, yerine döner. Sürükleme tek yol değil: Kapat butonu ve Escape
+ * her zaman var; hareket kısıtı olan kullanıcı sürüklemek zorunda kalmaz.
  *
  * Güvenli alan: alt kenardaki dolgu `env(safe-area-inset-bottom)` taşır;
  * yoksa ana ekran çubuğu son butonun üstüne biner.
@@ -38,8 +45,22 @@ import { cn } from "../utils";
  * gibi React'i atlayan kapanış da duruma yansır.
  */
 
-/** Bu kadar aşağı sürüklenirse kapanır. */
-const DRAG_CLOSE = 80;
+/* ---- Sürükleme fiziği (Zanaat turu; kendi uygulamamız) ----
+   İzdüşüm: hız v (px/sn) ile bırakılan cisim her milisaniyede `rate` kadar
+   yavaşlarsa toplam yolu v/1000 · rate/(1-rate). .998 fırlatılan nesne
+   (1000 px/sn → ~500 px), .995 sheet ve satır (~200 px): ağır yüzey kısa süzülür. */
+const RATE = 0.995;
+const project = (velocity: number, rate = RATE) => ((velocity / 1000) * rate) / (1 - rate);
+/** Sınır ötesi lastik: ilk pikseller neredeyse 1:1, uzadıkça doyar, asla `size`ı geçmez. */
+const rubber = (overshoot: number, size: number, c = 0.55) => (1 - 1 / ((overshoot * c) / size + 1)) * size;
+/** Son 100 ms'nin örneklerinden hız; parmak 40 ms durduysa hız sıfır. */
+function velocityOf(samples: { t: number; y: number }[], now: number) {
+  const last = samples[samples.length - 1];
+  if (!last || now - last.t > 40) return 0;
+  const first = samples.find((sample) => last.t - sample.t <= 100) ?? last;
+  const dt = last.t - first.t;
+  return dt > 0 ? ((last.y - first.y) / dt) * 1000 : 0;
+}
 
 /**
  * Kaydırma gövdesinin ortak stili: gövde kendi içinde kayar (başlık ve eylem
@@ -83,6 +104,26 @@ function unlockScroll() {
   }
 }
 
+/* Açan öğe: Safari (macOS) tıklanan butona odak VERMEZ; `activeElement`
+   gövde kalır ve kapanışta odak sayfanın başına düşerdi. Son basılan
+   odaklanabilir öğe yakalama evresinde saklanır, odak yoksa o kullanılır. */
+let lastPressed: HTMLElement | null = null;
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("button, a[href], [role='button'], [tabindex]") : null;
+      if (target) lastPressed = target;
+    },
+    true,
+  );
+}
+function openerOf(): HTMLElement | null {
+  const active = document.activeElement; // davranis-ok: Safari yedeği aşağıda (lastPressed)
+  if (active instanceof HTMLElement && active !== document.body) return active;
+  return lastPressed?.isConnected ? lastPressed : null;
+}
+
 type SheetProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -122,15 +163,19 @@ export function Sheet({
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const dragStart = useRef<number | null>(null);
+  const dragOffset = useRef(0);
+  const samples = useRef<{ t: number; y: number }[]>([]);
   const pressedBackdrop = useRef(false);
-  const [drag, setDrag] = useState(0);
   const titleId = useId();
   const descriptionId = useId();
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog || !open) return;
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // Önceki sürüklemenin bıraktığı satır içi stil yeni açılışa taşınmasın.
+    dialog.style.removeProperty("translate");
+    dialog.style.removeProperty("transition-duration");
+    opener.current = openerOf();
     if (!dialog.open) dialog.showModal();
     // Kapalı iç içe bir diyaloğun içeriği de DOM'da durur; ilk eşleşme onun
     // görünmez butonu olursa odak hiçbir yere gitmez. Yalnız bu diyaloğun kendi hedefi.
@@ -155,20 +200,46 @@ export function Sheet({
   }, [open]);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
     dragStart.current = event.clientY;
+    dragOffset.current = 0;
+    samples.current = [{ t: event.timeStamp, y: event.clientY }];
     event.currentTarget.setPointerCapture(event.pointerId);
+    // Parmak altında geçiş yok: değer 1:1 izlenir.
+    ref.current?.style.setProperty("transition-duration", "0s");
   }
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (dragStart.current === null) return;
-    setDrag(Math.max(0, event.clientY - dragStart.current));
+    const dialog = ref.current;
+    if (dragStart.current === null || !dialog) return;
+    const raw = event.clientY - dragStart.current;
+    const offset = raw >= 0 ? raw : -rubber(-raw, dialog.offsetHeight);
+    dragOffset.current = offset;
+    samples.current.push({ t: event.timeStamp, y: event.clientY });
+    if (samples.current.length > 12) samples.current.shift();
+    dialog.style.translate = `0 ${offset}px`;
   }
 
-  function onPointerUp() {
-    if (dragStart.current === null) return;
+  /** Bırakış: izdüşüm yarıyı geçerse kapan, yoksa yerine dön. İptal hep döner. */
+  function release(event: PointerEvent<HTMLDivElement>, cancelled: boolean) {
+    const dialog = ref.current;
+    if (dragStart.current === null || !dialog) return;
     dragStart.current = null;
-    if (drag > DRAG_CLOSE) onOpenChange(false);
-    setDrag(0);
+    const offset = dragOffset.current;
+    const velocity = cancelled ? 0 : velocityOf(samples.current, event.timeStamp);
+    const height = dialog.offsetHeight;
+    const close = !cancelled && offset + project(velocity) > height / 2;
+    // Kalan yol bırakış hızıyla gidilseydi ne sürerdi; 160-320 ms arasında.
+    const left = close ? height - offset : Math.abs(offset);
+    const speed = Math.abs(velocity);
+    const ms = speed > 0 ? Math.min(320, Math.max(160, (left / speed) * 1000 * 2)) : 300;
+    dialog.style.setProperty("transition-duration", `${Math.round(ms)}ms`);
+    // Satır içi konumu bırakınca sınıfın konumuna (kapalı ya da açık) o anki
+    // yerden geçilir.
+    dialog.style.removeProperty("translate");
+    // Geçiş bitince süre sınıfa döner (Escape ile kapanış eski 300 ms'yi kullansın).
+    window.setTimeout(() => dialog.style.removeProperty("transition-duration"), ms + 50);
+    if (close) onOpenChange(false);
   }
 
   const bottom = side === "bottom";
@@ -195,7 +266,6 @@ export function Sheet({
         pressedBackdrop.current = false;
         if (backdrop) onOpenChange(false);
       }}
-      style={drag ? { translate: `0 ${drag}px`, transition: "none" } : undefined}
       className={cn(
         "fixed m-0 max-w-none overflow-hidden border-line bg-overlay p-0 text-body shadow-modal",
         "transition-[translate,display,overlay] transition-discrete duration-300 ease-[var(--ease-brand)]",
@@ -212,8 +282,8 @@ export function Sheet({
             aria-hidden
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
+            onPointerUp={(event) => release(event, false)}
+            onPointerCancel={(event) => release(event, true)}
             className="group/handle flex h-7 shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
           >
             <span className="h-1 w-10 rounded-full bg-line-strong transition-[background-color,scale] group-active/handle:scale-x-125 group-active/handle:bg-muted" />
@@ -241,7 +311,7 @@ export function Sheet({
             onClick={() => onOpenChange(false)}
             aria-label={closeLabel}
             title={closeLabel}
-            className="-mt-2 -mr-2 inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-[background-color,color,scale] hover:bg-surface-raised hover:text-strong active:scale-95 [&_svg]:size-[1.125rem]"
+            className="-mt-2 -mr-2 inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-[background-color,color,scale] hover:bg-surface-raised hover:text-strong active:scale-[0.92] [&_svg]:size-[1.125rem]"
           >
             <X aria-hidden strokeWidth={1.75} />
           </button>

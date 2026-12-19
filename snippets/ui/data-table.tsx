@@ -182,7 +182,7 @@ export function DataTable<Row>({
         tabIndex={0}
         className="dt-scroller overflow-x-auto overscroll-x-contain rounded-md"
       >
-        <table className="w-full border-collapse text-base" style={{ minWidth }} aria-busy={state === "loading" || undefined}>
+        <table className="w-full border-separate border-spacing-0 text-base" style={{ minWidth }} aria-busy={state === "loading" || undefined}>
           <caption className="sr-only">{caption}</caption>
           {columns.some((column) => column.width) ? (
             <colgroup>
@@ -192,7 +192,7 @@ export function DataTable<Row>({
             </colgroup>
           ) : null}
           <thead>
-            <tr className="border-b border-line">
+            <tr className="[&>*]:border-b [&>*]:border-line">
               {columns.map((column, index) => {
                 const current = sort?.key === column.key ? sort.dir : undefined;
                 const next: SortDir = current === "desc" ? "asc" : "desc";
@@ -238,7 +238,7 @@ export function DataTable<Row>({
           <tbody>
             {state === "loading"
               ? Array.from({ length: loadingRows }, (_, i) => (
-                  <tr key={i} aria-hidden className="border-b border-line-soft last:border-0">
+                  <tr key={i} aria-hidden className="[&>*]:border-b [&>*]:border-line-soft last:[&>*]:border-0">
                     {columns.map((column, index) => (
                       <td key={column.key} className={cn("px-3", cellY, divide)}>
                         <span
@@ -252,11 +252,20 @@ export function DataTable<Row>({
                   </tr>
                 ))
               : rows.map((row) => (
-                  <tr key={rowKey(row)} className="group/row border-b border-line-soft transition-colors duration-100 last:border-0 hover:bg-surface">
+                  <tr key={rowKey(row)} className="group/row transition-colors duration-100 hover:bg-surface [&>*]:border-b [&>*]:border-line-soft last:[&>*]:border-0">
                     {columns.map((column, index) => {
-                      const content = column.render
-                        ? column.render(row)
-                        : String((row as Record<string, unknown>)[column.key] ?? "");
+                      const raw = (row as Record<string, unknown>)[column.key];
+                      // Boş değer "—" (rules/design-tokens.md); ekran okuyucu "Değer Yok" duyar.
+                      const content = column.render ? (
+                        column.render(row)
+                      ) : raw === null || raw === undefined || raw === "" ? (
+                        <>
+                          <span aria-hidden className="text-muted">—</span>
+                          <span className="sr-only">Değer Yok</span>
+                        </>
+                      ) : (
+                        String(raw)
+                      );
                       const sticky = stickyFirst && index === 0;
                       const isHeader = column.key === headerKey;
                       const Cell = isHeader ? "th" : "td";
@@ -355,6 +364,9 @@ export function parseSort(
  * karşılaştırıcıyı tutarsız yapar ve yalnızca kendi satırını değil bütün
  * sütunun sırasını bozar.
  */
+/** "Daire 10", "Daire 9"dan sonra gelir: metindeki sayılar sayı gibi sıralanır. */
+const COLLATOR = new Intl.Collator("tr-TR", { numeric: true });
+
 const isEmpty = (value: number | string | null | undefined) =>
   value === null || value === undefined || (typeof value === "number" && Number.isNaN(value));
 
@@ -370,6 +382,6 @@ export function sortRows<Row>(rows: readonly Row[], columns: readonly Column<Row
     if (isEmpty(x)) return isEmpty(y) ? 0 : 1;
     if (isEmpty(y)) return -1;
     if (typeof x === "number" && typeof y === "number") return (x - y) * factor;
-    return String(x).localeCompare(String(y), "tr-TR") * factor;
+    return COLLATOR.compare(String(x), String(y)) * factor;
   });
 }

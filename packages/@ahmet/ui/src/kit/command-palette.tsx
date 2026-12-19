@@ -67,6 +67,26 @@ export type Command = {
 
 const OPEN_EVENT = "command-palette:open";
 
+/* Açan öğe: Safari (macOS) tıklanan butona odak VERMEZ; `activeElement`
+   gövde kalır ve kapanışta odak sayfanın başına düşerdi. Son basılan
+   odaklanabilir öğe yakalama evresinde saklanır, odak yoksa o kullanılır. */
+let lastPressed: HTMLElement | null = null;
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("button, a[href], [role='button'], [tabindex]") : null;
+      if (target) lastPressed = target;
+    },
+    true,
+  );
+}
+function openerOf(): HTMLElement | null {
+  const active = document.activeElement; // davranis-ok: Safari yedeği aşağıda (lastPressed)
+  if (active instanceof HTMLElement && active !== document.body) return active;
+  return lastPressed?.isConnected ? lastPressed : null;
+}
+
 /** Paleti ağacın herhangi bir yerinden aç (başlıktaki arama butonu). */
 export function openCommandPalette() {
   window.dispatchEvent(new Event(OPEN_EVENT));
@@ -197,7 +217,7 @@ export function CommandPalette({
   useEffect(() => {
     const node = dialog.current;
     if (!node || !open) return;
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    opener.current = openerOf();
     if (!node.open) node.showModal();
     input.current?.focus();
     lockScroll();

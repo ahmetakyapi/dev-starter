@@ -1,0 +1,15 @@
+{
+  "name": "upload",
+  "plan": {
+    "nesne": "Bırakma tepsisinden yukarı kalkan kalın ok",
+    "ozellikler": ["alçak tepsi", "dik duran katı ok"],
+    "benzeyen": "İndirme simgesi",
+    "ayiran": "Okun ucu yukarıda ve tepsiden çıkıyor",
+    "baglam": "Ok tepsinin ortasından kalkıyor: dosya buraya bırakılır, yukarı gider"
+  },
+  "parts": [
+    { "rect": [0, 0, 130, 100], "r": 10, "h": 10 },
+    { "rect": [16, 14, 98, 72], "r": 6, "z": 10, "tone": 3 },
+    { "line": [[53, 10], [77, 10], [77, 58], [95, 58], [65, 96], [35, 58], [53, 58]], "closed": true, "r": 2, "plane": "xz", "at": 45, "h": 10 }
+  ]
+}

@@ -4,6 +4,7 @@ import { AlertCircle, Eye, EyeOff, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Spinner } from "@/components/ui/spinner";
+import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { cn } from "@/lib/utils";
 
 /**
@@ -106,6 +107,8 @@ export function AuthCard({
   className,
 }: AuthCardProps) {
   const [state, formAction, pending] = useActionState(action, {});
+  // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
+  const spinning = useDelayedFlag(pending, 100, 500);
   const [reveal, setReveal] = useState(false);
   // "Başka Adres Kullan" bu yanıtı kapatır; aynı adrese yeniden gönderilince yeni yanıt nesnesi gelir, panel yine açılır.
   const [dismissed, setDismissed] = useState<AuthState | null>(null);
@@ -271,7 +274,7 @@ export function AuthCard({
             disabled={pending}
             className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-md bg-cta px-4 text-base font-semibold text-on-brand shadow-cta transition-[opacity,scale] duration-150 hover:opacity-95 active:scale-[0.98] disabled:cursor-progress disabled:hover:opacity-100 disabled:active:scale-100"
           >
-            {pending ? <Spinner size="sm" label={null} className="text-on-brand" /> : null}
+            {spinning ? <Spinner size="sm" label={null} className="text-on-brand" /> : null}
             {pending ? pendingLabel : submitLabel}
           </button>
         </form>

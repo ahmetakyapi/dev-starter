@@ -289,7 +289,7 @@ function Stage({ label, cards }: { label: string; cards: View[] }) {
 
   const pad = (n: number) => String(n).padStart(2, "0");
   const arrow =
-    "grid size-11 place-items-center rounded-full bg-overlay text-strong shadow-raised ring-1 ring-line-soft transition-[opacity,scale,box-shadow] duration-200 hover:shadow-floating active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-35";
+    "grid size-11 place-items-center rounded-full bg-overlay text-strong shadow-raised ring-1 ring-line-soft transition-[opacity,scale,box-shadow] duration-200 not-aria-disabled:hover:shadow-floating not-aria-disabled:active:scale-[0.92] aria-disabled:cursor-default aria-disabled:opacity-35";
 
   return (
     <section aria-roledescription="carousel" aria-label={label} className="ref-shelf relative mx-auto grid w-full max-w-6xl gap-2 sm:px-8 lg:px-12">
@@ -329,10 +329,10 @@ function Stage({ label, cards }: { label: string; cards: View[] }) {
           </span>
         </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" aria-label="Önceki" aria-disabled={edges.start} onClick={() => go(active - 1)} className={arrow}>
+          <button type="button" aria-label="Önceki" aria-disabled={edges.start} onClick={() => !edges.start && go(active - 1)} className={arrow}>
             <ChevronLeft className="size-5" strokeWidth={2} />
           </button>
-          <button type="button" aria-label="Sonraki" aria-disabled={edges.end} onClick={() => go(active + 1)} className={arrow}>
+          <button type="button" aria-label="Sonraki" aria-disabled={edges.end} onClick={() => !edges.end && go(active + 1)} className={arrow}>
             <ChevronRight className="size-5" strokeWidth={2} />
           </button>
         </div>

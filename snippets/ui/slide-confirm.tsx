@@ -48,7 +48,7 @@ import { cn } from "@/lib/utils";
  *
  * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
  *
- *   <SlideConfirm key={order.id} label="Ödemek İçin Kaydır" confirmedLabel="Ödeme Gönderildi" onConfirm={() => pay(order)} />
+ *   <SlideConfirm key={order.id} label="Ödemek için Kaydır" confirmedLabel="Ödeme Gönderildi" onConfirm={() => pay(order)} />
  */
 
 const CSS = `
@@ -73,7 +73,7 @@ type SlideConfirmProps = {
 };
 
 export function SlideConfirm({
-  label = "Onaylamak İçin Kaydır",
+  label = "Onaylamak için Kaydır",
   confirmedLabel = "Onaylandı",
   hint = "Sağ ok ilerletir, End tuşu onaylar.",
   onConfirm,
@@ -209,7 +209,7 @@ export function SlideConfirm({
             "ui-slide-handle relative grid size-12 shrink-0 touch-none place-items-center rounded-full",
             // Devre dışı: iz yazısı okunur kalır (soldurulmaz), tutamak eylem rengini bırakır.
             disabled ? "bg-overlay text-muted shadow-raised" : "bg-cta text-on-brand shadow-cta",
-            disabled ? "cursor-not-allowed" : confirmed ? "cursor-default" : dragging ? "cursor-grabbing" : "cursor-grab",
+            disabled ? "cursor-default" : confirmed ? "cursor-default" : dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
           {confirmed ? <Check aria-hidden className="size-5" strokeWidth={2.5} /> : <ChevronsRight aria-hidden className="size-5" />}

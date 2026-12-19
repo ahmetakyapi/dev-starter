@@ -123,7 +123,7 @@ export const LongTitles: Story = {
     events: [
       { id: "u1", title: "Kurumsal Müşteri Danışma Kurulu Üç Aylık Değerlendirme Toplantısı", start: "2026-11-02T10:00", end: "2026-11-02T12:00", location: "Genel Müdürlük, Büyük Toplantı Salonu", series: 1 },
       { id: "u2", title: "Erişilebilirlik Denetimi Sonuçlarının Ekiplerle Paylaşılması", start: "2026-11-03T09:00", end: "2026-11-03T09:30", series: 5 },
-      { id: "u3", title: "Yeni Fiyatlandırma Sayfası İçin Kullanıcı Görüşmeleri", start: "2026-11-04T13:00", end: "2026-11-04T16:00", location: "Kullanıcı Araştırma Odası", series: 3 },
+      { id: "u3", title: "Yeni Fiyatlandırma Sayfası için Kullanıcı Görüşmeleri", start: "2026-11-04T13:00", end: "2026-11-04T16:00", location: "Kullanıcı Araştırma Odası", series: 3 },
       { id: "u4", title: "Çeyrek Sonu Finansal Raporun Yönetim Kuruluna Sunumu", start: "2026-11-04T14:00", end: "2026-11-04T15:00", series: 4 },
     ],
   },

@@ -235,6 +235,7 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [
@@ -488,6 +489,7 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [
@@ -1686,7 +1688,6 @@
         "motion@^13.5.1"
       ],
       "registryDependencies": [
-        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [
@@ -2077,6 +2078,7 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json",
         "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
@@ -4191,6 +4193,7 @@
       "title": "Sayfa Yükleme Çubuğu",
       "description": "Kök layout'ta gezinme göstergesi",
       "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [
@@ -4423,6 +4426,7 @@
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/kbd.json",
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/use-delayed-flag.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [
@@ -4834,7 +4838,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "İskelet Yükleyici (Skeleton)",
-      "description": "Gelecek içeriğin şeklinde iskelet",
+      "description": "Gelecek içeriğin şeklinde iskelet; ekran boyunca TEK parıltı (sabit ek + kökte tek saat)",
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
@@ -5036,6 +5040,32 @@
       ]
     },
     {
+      "name": "spot-art",
+      "type": "registry:ui",
+      "title": "Kalem Çizimi",
+      "description": "Tek kalemden izometrik çizim: sayfa düzeyi boş durumun sahnesi (gelen kutusu, sonuç yok, dosya bırak, tamamlandı) ve üç adımlı süreç kartı (planla, kur, yayına al); `draw` ile kendini çizer. Veri `kalem-cizim` skill'inin üreticisinden",
+      "dependencies": [
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Form ve Gezinme"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "spot-art",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/spot-art.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "stacked-bar-chart",
       "type": "registry:ui",
       "title": "Yığılı Sütun Grafiği",
@@ -5187,12 +5217,10 @@
       "title": "Durumlu Buton (Loading)",
       "description": "Sonucu butonun yanında okunması yeten kısa istek (Kaydet, Gönder, Davet Et): bekliyor → yükleniyor → başarı (tik çizilir) / hata (sallanır, \"Yeniden Dene\") → başa döner; `onAction` Promise'i ile kendisi yürür ya da `status` ile sürülür",
       "dependencies": [
-        "lucide-react@^1.51.0",
-        "motion@^13.5.1"
+        "lucide-react@^1.51.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
-        "https://dev-starter-storybook.vercel.app/r/lib-motion.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
       "categories": [
@@ -5789,7 +5817,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Anlık Bildirim (Toast)",
-      "description": "Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`",
+      "description": "Eylem sonucu bildirimi: `<Toaster />` + `toast.success/error/warning/info/undo/promise`; aynı mesaj tek karoda \"×N\", `undo(..., { commit })` geç işler",
       "dependencies": [
         "@base-ui/react@1.8.0",
         "lucide-react@^1.51.0"
@@ -6163,6 +6191,26 @@
       "files": [
         {
           "path": "snippets/ui/usage-limits.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "use-delayed-flag",
+      "type": "registry:ui",
+      "title": "Gecikmeli Gösterge (useDelayedFlag)",
+      "description": "Bekleme göstergesini geciktiren kanca: `useDelayedFlag(active, 300, 500)`; hızlı iş gösterge çizmez, çıkan gösterge en az 500 ms kalır (buton içi 100 / 500)",
+      "categories": [
+        "Yükleme"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "use-delayed-flag",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/use-delayed-flag.tsx",
           "type": "registry:ui"
         }
       ]

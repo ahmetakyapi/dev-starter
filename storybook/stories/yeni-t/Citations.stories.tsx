@@ -15,7 +15,7 @@ const KAYNAKLAR: CitationSource[] = [
     url: "https://yardim.example.com/iade-kosullari",
     quote: "Ürün, teslim tarihinden itibaren on dört gün içinde iade edilebilir.",
   },
-  { title: "Kurumsal Müşteriler İçin Toplu Sipariş", url: "https://www.example.com/kurumsal/toplu-siparis" },
+  { title: "Kurumsal Müşteriler için Toplu Sipariş", url: "https://www.example.com/kurumsal/toplu-siparis" },
   {
     title: "Sipariş Takibi Nasıl Yapılır",
     url: "https://yardim.example.com/siparis-takibi",
@@ -126,7 +126,7 @@ export const Streaming: Story = {
     await userEvent.click(next);
     await userEvent.click(next);
     await expect(canvas.getByRole("button", { name: "Kaynaklar (3)" })).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Kaynak 3: Kurumsal Müşteriler İçin Toplu Sipariş" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Kaynak 3: Kurumsal Müşteriler için Toplu Sipariş" })).toBeInTheDocument();
     await expect(canvas.queryByText(/Bekleniyor/)).toBeNull();
     await expect(next).toBeDisabled();
   },

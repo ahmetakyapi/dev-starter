@@ -98,7 +98,7 @@ export function HoverCard({
         <Base.Positioner side={side} align={align} sideOffset={8} collisionPadding={12} className="z-50">
           <Base.Popup
             className={cn(
-              "w-[min(20rem,var(--available-width))] rounded-xl border border-line bg-overlay p-4 text-body shadow-modal outline-none",
+              "w-[min(20rem,var(--available-width))] rounded-xl border border-line bg-overlay p-4 text-body shadow-modal outline-none", /* davranis-ok: açılır kap programla odaklanır; halka içteki denetimlerde */
               "origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-ending-style:duration-150",
               "data-starting-style:opacity-0 data-ending-style:opacity-0 motion-safe:data-starting-style:scale-[0.96] motion-safe:data-ending-style:scale-[0.96]",
               className,

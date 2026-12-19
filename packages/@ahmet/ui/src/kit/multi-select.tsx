@@ -247,10 +247,10 @@ export function MultiSelect({
           }}
           className={cn(
             "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken px-1.5 py-1.5 shadow-well transition-[border-color,box-shadow]",
-            "hover:border-primary-soft has-[button[aria-haspopup]:focus-visible]:border-line-focus has-[button[aria-haspopup]:focus-visible]:shadow-focus has-[button[aria-haspopup]:focus-visible]:outline-2 has-[button[aria-haspopup]:focus-visible]:outline-line-focus",
+            "has-[button[aria-haspopup]:focus-visible]:border-line-focus has-[button[aria-haspopup]:focus-visible]:shadow-focus has-[button[aria-haspopup]:focus-visible]:outline-2 has-[button[aria-haspopup]:focus-visible]:outline-line-focus",
             open && "border-line-focus shadow-focus",
             error && "border-danger",
-            disabled && "pointer-events-none opacity-50",
+            disabled ? "cursor-default opacity-50" : "hover:border-primary-soft",
           )}
         >
           {chosen.length ? (
@@ -267,7 +267,7 @@ export function MultiSelect({
                     aria-label={`${option.label} seçimini kaldır`}
                     disabled={disabled}
                     onClick={() => removeValue(option.value)}
-                    className="relative grid size-7 shrink-0 place-items-center rounded-full text-muted transition-colors before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] hover:bg-surface-raised hover:text-strong focus-visible:outline-2 focus-visible:outline-line-focus pointer-fine:size-6 pointer-fine:before:hidden"
+                    className="relative grid size-7 shrink-0 place-items-center rounded-full text-muted transition-colors before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default focus-visible:outline-2 focus-visible:outline-line-focus pointer-fine:size-6 pointer-fine:before:hidden"
                   >
                     <X aria-hidden className="size-3.5" strokeWidth={2.25} />
                   </button>
@@ -298,7 +298,7 @@ export function MultiSelect({
                 openPanel();
               }
             }}
-            className="flex h-8 min-w-20 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm pr-1 pl-1.5 text-left text-base outline-none"
+            className="flex h-8 min-w-20 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm pr-1 pl-1.5 text-left text-base outline-none" /* davranis-ok: halka kutuda (has-[button[aria-haspopup]:focus-visible]) */
           >
             <span id={summaryId} className={chosen.length ? "sr-only" : "truncate text-muted"}>
               {chosen.length ? `${chosen.length} seçili` : placeholder}
@@ -367,7 +367,7 @@ export function MultiSelect({
                     className={cn(
                       "flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md px-2 text-base text-strong pointer-fine:min-h-9",
                       index === active && "bg-surface-raised",
-                      option.disabled && "cursor-not-allowed opacity-50",
+                      option.disabled && "cursor-default opacity-50",
                     )}
                   >
                     <span
@@ -404,7 +404,7 @@ export function MultiSelect({
               type="button"
               disabled={selected.length === 0}
               onClick={clearAll}
-              className="inline-flex min-h-11 items-center rounded-md px-2.5 text-small font-semibold text-primary-ink transition-colors hover:bg-primary-wash focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus disabled:pointer-events-none disabled:text-muted pointer-fine:min-h-9"
+              className="inline-flex min-h-11 items-center rounded-md px-2.5 text-small font-semibold text-primary-ink transition-colors enabled:hover:bg-primary-wash focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus disabled:cursor-default disabled:text-muted pointer-fine:min-h-9"
             >
               {clearLabel}
             </button>

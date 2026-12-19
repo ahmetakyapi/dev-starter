@@ -44,6 +44,11 @@ reference-to-game, game-dev, ci-kirmizi, magaza-incelemesi, **kurulum-denetimi**
 Stop hook'u, kabul testleri, `REVIEW.md`, koordinatör kuralları) ve
 **piyasa-sinyali** (yapay zekâ ile işlem sinyali: model okur ve puanlar, kod
 boyutlar ve emir verir; başabaş isabet, kesim sonrası test, frenler model dışında).
+**davranis-zanaati** (ekran görüntüsünde değil kullanımda görünen kalite:
+katman kökü, basış/odak/yükleniyor, niyet, sürükleme fiziği, liste, değişen
+metin, bekleme, bildirim, tablo; `scripts/davranis-tara.mjs` ✗/? taraması).
+**minyatur-ikon** (görsel modelle 3B nesne ikonu seti: onaylı çapa, zemin silme, eşit ağırlık, ölçülmüş hareket; `ikon-kes`/`ikon-denetle`).
+**kalem-cizim** (boş durum ve adım kartı için tek kalemden izometrik çizim: plan JSON → `ciz.mjs` → SVG/`spot-art`).
 
 ## Uzun Oturum Kurulumu (19 Aralık 2026)
 

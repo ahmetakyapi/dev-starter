@@ -181,7 +181,7 @@ export function PaletteSwitcher({
                 aria-hidden
                 // palettes.css'in bastığı `--swatch-*`; yoksa nötr iz rengi.
                 style={{ backgroundColor: `var(--swatch-${palette.id}, var(--chart-track))` }}
-                className="size-5 rounded-full shadow-raised transition-[scale] duration-150 group-hover:scale-110 group-active:scale-95 pointer-fine:size-4"
+                className="size-5 rounded-full shadow-raised transition-[scale] duration-150 group-hover:scale-110 group-active:scale-[0.92] pointer-fine:size-4"
               />
             </button>
           );

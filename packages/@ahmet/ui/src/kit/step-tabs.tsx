@@ -122,7 +122,7 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
                 onClick={() => select(s.id)}
                 onKeyDown={onKey}
                 className={cn(
-                  "group relative grid w-60 shrink-0 snap-start content-start gap-3 pt-5 text-left outline-none sm:w-auto sm:flex-1",
+                  "group relative grid w-60 shrink-0 snap-start content-start gap-3 pt-5 text-left outline-none sm:w-auto sm:flex-1", /* davranis-ok: halka focus-visible:ring ile bir alt satırda */
                   "rounded-sm focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-4 focus-visible:ring-offset-page",
                 )}
               >

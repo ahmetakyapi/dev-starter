@@ -196,7 +196,9 @@ sayımı (yukarıdaki tablolardan), dayanaksız iddialar listesi, başlık öner
 
 ### Arayüz metni modu
 Sözlük dosyalarını (`lib/i18n/dictionaries/*`) ya da bileşenlerdeki metni
-tara: Title Case, em dash, çeviri kokan ifadeler, boş durum cümleleri
+tara (`node ~/dev-starter/scripts/scan-casing.mjs <yol> --fix-suggest`
+rol rol Title Case'i bulur; komşu metinler çelişiyorsa "karar yok" der, sen
+de seçmeden raporla): Title Case, em dash, çeviri kokan ifadeler, boş durum cümleleri
 (yardımcı mı, suçlayıcı mı), hata mesajları (ne oldu + ne yapmalı; bağlamın
 doğrulamadığı kanal ve söz, ör. "destek ekibine yazın", "en kısa sürede",
 hazır kalıptan taşınmaz, çünkü kullanıcı o kanalı arar ve bulamaz), buton

@@ -27,7 +27,10 @@ npm run ci:local -- --tests   # + hikaye testleri (play + a11y, gerçek Chromium
 
 `scripts/ci-local.sh`, `.github/workflows/ci.yml`deki yerelde koşabilen
 adımları AYNI komut ve sırayla çalıştırır; kırılan adımın kaydını basar.
-Ağ isteyen `verify:agentic` ve `verify:anatomy` dışarıda. CI'a adım eklenince
+Ağ isteyen `verify:agentic` ve `verify:anatomy` dışarıda; şablon bileşenine
+(`templates/*/components`, `lib/`) dokunan değişiklikte `npm run verify:anatomy`
+main'den önce ayrıca koşulur: şablonu Next ile gerçekten derleyen tek adım odur,
+Storybook sunucu bileşeni hatasını göremez (`mistakes.md #139`). CI'a adım eklenince
 buraya da eklenir. Gerekçe: `mistakes.md #123` (seçilmiş kontroller geçti,
 CI'da slop taraması ve health-check kırıldı).
 
@@ -102,6 +105,20 @@ Tek taraflı vurgu şeridi, ölü bağlantı, `transition-all`, `font-black`, ye
 tutucu ve dolgu metni, gökkuşağı degrade, emoji, `scale(0)` gibi kalıpları
 bulur; YÜKSEK bulguda exit 1. Kurallar `rules/design-tokens.md` → AI-Slop
 Yasakları; neyi neden almadığımız `knowledge/decisions.md` → "AI Slop Taraması".
+
+## Yazım Taraması (Title Case)
+
+```bash
+npm run scan:casing -- app components [--only buton,baslik] [--fix-suggest] [--json] [--check]
+```
+
+`scripts/scan-casing.mjs`: buton, başlık, sekme, menü ve tablo başlığı metnini
+rolüne göre bulur, Title Case dışını `✗`, rozet ve prop varsayılanı `label`ı
+`?` verir; dosyada bir rolün metinleri %75'in altında tutarlıysa "karar yok,
+sor". Küçük sözcükler `snippets/tr-text.ts`ten okunur; `aria-label`,
+`placeholder`, gövde ve `font-mono` taranmaz. Susturma: `yazim-ok: <neden>`.
+`--fix-suggest` önerilen yazımı basar, dosyaya yazmaz. Öz-sınaması
+health-check'te; kural `machine/CLAUDE.md` → Metin Yazımı.
 
 ## Canlı Proje Denetimi
 

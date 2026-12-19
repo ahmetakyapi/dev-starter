@@ -2,6 +2,7 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,9 +16,14 @@ import { cn } from "@/lib/utils";
  * ÇUBUK YÜZDE GÖSTERMEZ. Ne kadar kaldığını bilmiyoruz; süresiz salınım
  * "çalışıyor" der, "%70" demez.
  *
- * HAP GECİKİNCE ÇIKAR (`SLOW_AFTER`, 420 ms). Ön yüklenmiş bağlantılar
- * 100 ms'de açılıyor; her birinde ekrana bir kutu düşseydi arayüz kendi
- * kendine seğiriyor gibi görünürdü.
+ * ÇUBUK DA GECİKİNCE ÇIKAR (`BAR_AFTER`, 300 ms; `useDelayedFlag`). Ön
+ * yüklenmiş bağlantılar 100 ms'de açılıyor; her tıklamada üstte bir çizgi
+ * yanıp sönseydi arayüz kendi kendine seğiriyor gibi görünürdü. Çıkan çubuk
+ * en az 500 ms kalır, gezinme bitince kısa bir bitişle (200 ms'de sona
+ * dolar ve söner) çekilir; hiç çıkmamışsa bitiş de oynamaz.
+ *
+ * HAP DAHA GEÇ ÇIKAR (`SLOW_AFTER`, 420 ms): çubuktan sonra, yalnız gerçekten
+ * gecikince bir kutu düşer.
  *
  * KURULUM (kök layout):
  *   <Suspense fallback={null}><RouteProgress /></Suspense>
@@ -35,6 +41,11 @@ import { cn } from "@/lib/utils";
  * saymaz (yakalama evresinde koştuğu için `defaultPrevented` işe yaramaz).
  */
 
+/** Çubuğun çıkması için gereken bekleme ve çıkınca en kısa kalış. */
+const BAR_AFTER = 300;
+const BAR_MIN = 500;
+/** Bitiş: çubuk sona dolar ve söner (sınıftaki `rp-finish_200ms` ile aynı sayı). Kısa: kullanıcı yeni ekrana bakıyor. */
+const FINISH_MS = 200;
 /** Hapın çıkması için gereken bekleme; altındaki gezinmeler sessiz geçer. */
 const SLOW_AFTER = 420;
 /** Emniyet freni: hiçbir sinyal gelmezse çubuk sonsuza kadar dönmesin. */
@@ -80,6 +91,11 @@ export function useRouteNavigating(): boolean {
 }
 
 const KEYFRAMES = `
+@keyframes rp-finish {
+  from { transform: scaleX(0.6); opacity: 1 }
+  60% { transform: scaleX(1); opacity: 1 }
+  to { transform: scaleX(1); opacity: 0 }
+}
 @keyframes rp-slide {
   0% { transform: translateX(-100%) scaleX(0.35) }
   60% { transform: translateX(60%) scaleX(0.6) }
@@ -102,6 +118,25 @@ export function RouteProgress({ label = "Yükleniyor", className }: RouteProgres
   // Hap yalnızca ŞU ANKİ koşu için; sonraki gezinmede eşleşme bozulur.
   const slow = running && slowRun === run;
   const settled = useRef(`${pathname}?${search}`);
+  // Çubuk: 300 ms sonra çıkar, en az 500 ms kalır. Koşu bitip çubuk hâlâ
+  // görünürken bitiş oynar.
+  const shown = useDelayedFlag(running, BAR_AFTER, BAR_MIN);
+  // Alt sınır çoktan dolduysa çubuk koşu biter bitmez kalkar; bitiş yine de
+  // FINISH_MS boyunca oynasın diye kısa bir kuyruk.
+  const [tail, setTail] = useState(false);
+  const wasShown = useRef(false);
+  useEffect(() => {
+    if (wasShown.current && !shown) {
+      setTail(true);
+      const timer = window.setTimeout(() => setTail(false), FINISH_MS);
+      wasShown.current = false;
+      return () => window.clearTimeout(timer);
+    }
+    wasShown.current = shown;
+    return undefined;
+  }, [shown]);
+  const bar = running ? shown : shown || tail;
+  const finishing = bar && !running;
 
   /* Bağlantı tıklamaları belge düzeyinde, YAKALAMA evresinde: her `<Link>`e
      prop geçmek, göstergeyi onlarca dosyaya bağlamak olurdu. */
@@ -167,9 +202,17 @@ export function RouteProgress({ label = "Yükleniyor", className }: RouteProgres
       <style href="ui-route-progress" precedence="default">
         {KEYFRAMES}
       </style>
-      {running ? (
-        <span aria-hidden className={cn("pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden", className)}>
-          <span className="block h-full w-full origin-left animate-[rp-slide_1.1s_var(--ease-brand)_infinite] bg-primary motion-reduce:w-1/3 motion-reduce:animate-none" />
+      {bar ? (
+        <span
+          aria-hidden
+          data-state={finishing ? "finishing" : "running"}
+          className={cn("pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden", className)}
+        >
+          {finishing ? (
+            <span className="block h-full w-full origin-left animate-[rp-finish_200ms_var(--ease-brand)_both] bg-primary motion-reduce:animate-none motion-reduce:opacity-0" />
+          ) : (
+            <span className="block h-full w-full origin-left animate-[rp-slide_1.1s_var(--ease-brand)_infinite] bg-primary motion-reduce:w-1/3 motion-reduce:animate-none" />
+          )}
         </span>
       ) : null}
       {/* Canlı bölge HER ZAMAN DOM'da: sonradan eklenen bir `role="status"`

@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Etiket değişir ama genişlik değişmez: dört yüz aynı ızgara hücresinde üst üste durur, en genişi boyu belirler. Canlı Karo turundan (yalnız davranış ve yapı).",
       },
     },
   },
@@ -34,23 +34,28 @@ export const Default: Story = {
     const button = canvas.getByRole("button", { name: "Kaydet" });
     const status = canvas.getByRole("status");
     await expect(status).toBeEmptyDOMElement();
+    // Genişlik durumla değişmez: bütün yüzler aynı hücrede, en genişi boyu verir.
+    // (Hareket azaltma sıfırlaması görünürlüğe 1 ms geçiş verir: ad bir kare sonra oturur, waitFor bu yüzden.)
+    const width = button.getBoundingClientRect().width;
 
     await userEvent.click(button);
+    await expect(button.getBoundingClientRect().width).toBe(width);
     await expect(button).toHaveAttribute("aria-busy", "true");
-    await expect(button).toHaveTextContent("Kaydediliyor");
+    await waitFor(() => expect(button).toHaveAccessibleName("Kaydediliyor"));
     // Yüklenirken ikinci tıklama yutulur.
     await userEvent.click(button);
     await expect(args.onAction).toHaveBeenCalledTimes(1);
 
     await waitFor(() => expect(status).toHaveTextContent("Kaydedildi"));
     await expect(button).not.toHaveAttribute("aria-busy");
-    await expect(button).toHaveTextContent("Kaydedildi");
+    await waitFor(() => expect(button).toHaveAccessibleName("Kaydedildi"));
+    await expect(button.getBoundingClientRect().width).toBe(width);
     // Başarı yüzünde de tıklama yeni istek açmaz.
     await userEvent.click(button);
     await expect(args.onAction).toHaveBeenCalledTimes(1);
 
     // Bir süre sonra başa döner.
-    await waitFor(() => expect(button).toHaveTextContent("Kaydet"), { timeout: 3000 });
+    await waitFor(() => expect(button).toHaveAccessibleName("Kaydet"), { timeout: 3000 });
     await waitFor(() => expect(button).toHaveAttribute("data-status", "idle"), { timeout: 3000 });
     await expect(status).toBeEmptyDOMElement();
   },
@@ -81,7 +86,7 @@ export const ErrorThenRetry: Story = {
     await userEvent.click(button);
     await waitFor(() => expect(status).toHaveTextContent("Davet gönderilemedi"));
     await expect(button).toHaveAttribute("data-status", "error");
-    await expect(button).toHaveTextContent("Yeniden Dene");
+    await waitFor(() => expect(button).toHaveAccessibleName("Yeniden Dene"));
 
     // Hata yüzünde tıklama yeniden dener.
     await userEvent.click(button);

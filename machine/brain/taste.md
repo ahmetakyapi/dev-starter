@@ -17,6 +17,9 @@
    logo + menü, panelin yanında canlı önizleme.
 5. **Büyük, vurgulu kahraman** — canlı ve premium logo, etkileşimli başlık
    (Storybook Kapak).
+6. **Kullanımda görünen kalite** (19 Ara 2026, Zanaat turu) — basınca, beklerken,
+   sürüklerken, liste değişirken ölçülmüş süreyle doğru davranan arayüz;
+   ölçüt `machine/skills/davranis-zanaati/`.
 
 ## Nefret Ettiklerim
 

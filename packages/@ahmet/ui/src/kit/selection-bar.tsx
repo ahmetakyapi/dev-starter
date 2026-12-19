@@ -1,7 +1,7 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
 import { X } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import { useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils";
 
 /**
@@ -47,6 +47,14 @@ type SelectionBarProps = {
 export function SelectionBar({ count, noun = "öğe", onClear, children, position = "fixed", className }: SelectionBarProps) {
   const bar = useRef<HTMLDivElement>(null);
 
+  // Sayı durulduktan 400 ms sonra bir kez okunur: Shift ile aralık seçmek
+  // "1 seçildi, 2 seçildi, …" diye her adımı okutmasın.
+  const [announced, setAnnounced] = useState(count);
+  useEffect(() => {
+    const t = window.setTimeout(() => setAnnounced(count), 400);
+    return () => window.clearTimeout(t);
+  }, [count]);
+
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -64,7 +72,7 @@ export function SelectionBar({ count, noun = "öğe", onClear, children, positio
   return (
     <>
       <span role="status" className="sr-only">
-        {count > 0 ? `${count} ${noun} seçildi` : ""}
+        {announced > 0 ? `${announced} ${noun} seçildi` : ""}
       </span>
       <AnimatePresence>
         {count > 0 ? (
@@ -119,8 +127,9 @@ export function SelectionAction({ children, icon, onClick, tone = "default", lab
       aria-label={iconOnly ? label : undefined}
       title={iconOnly ? label : undefined}
       className={cn(
-        "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl text-base font-medium whitespace-nowrap transition-[background-color,scale] duration-150 active:scale-95 disabled:opacity-40 [&_svg]:size-4",
-        iconOnly ? "w-10 justify-center" : "px-3",
+        "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl text-base font-medium whitespace-nowrap transition-[background-color,scale] duration-150 disabled:opacity-40 [&_svg]:size-4",
+        // Basış boya bağlı: 40 px ikon .92, etiketli buton .97.
+        iconOnly ? "w-10 justify-center active:scale-[0.92]" : "px-3 active:scale-[0.97]",
         tone === "danger" ? "bg-danger-wash text-danger hover:bg-danger/15" : "text-body hover:bg-surface hover:text-strong",
       )}
     >

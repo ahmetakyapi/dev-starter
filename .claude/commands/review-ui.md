@@ -76,6 +76,15 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Bento görsel hikayesi: tasarımda başlıyor/bitiyor, ekran dışında duruyor,
      kartlar aynı anda oynamıyor, nesne `scale(0)`dan gelmiyor (`guides/04` § 14)
 
+7b. **Davranış** (`~/dev-starter/machine/skills/davranis-zanaati/SKILL.md`)
+   - `node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs app components` koş; ✗ bulguyu yaz, ? bulguya bağlamda bak
+   - Açılan katman kökünden büyüyor, çıkış girişten kısa; aç-kapa 50 ms arayla on kez: kuyruk yok
+   - Odak kapanınca tetikleyiciye dönüyor (Safari'de fareyle de)
+   - Buton durumları arasında genişlik aynı; spinner 300 ms (butonda 100 ms) sonra, en az 500 ms
+   - Sürüklenen öğe fiskeyle karar veriyor, sınırda lastik var, `touch-action` CSS'te
+   - Sıralanan/filtrelenen listede kalıcı anahtar; tablo yeniden yüklemede boşalmıyor
+   - Rapor "Doğrulayamadıklarım" satırıyla biter
+
 8. **Bileşen mimarisi**
    - `'use client'` en alt seviyede mi; `"use client"` modülden sabit export ediliyor mu?
    - Sayfa içi filtre bağlantıları `scroll={false}`

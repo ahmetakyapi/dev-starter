@@ -59,11 +59,11 @@ const SIZES = {
 const VARIANTS = {
   well: {
     group: "rounded-md bg-surface-sunken shadow-well p-1 gap-0.5",
-    item: "text-muted hover:text-strong data-pressed:bg-overlay data-pressed:text-strong data-pressed:shadow-raised",
+    item: "text-muted not-data-disabled:hover:text-strong data-pressed:bg-overlay data-pressed:text-strong data-pressed:shadow-raised",
   },
   ghost: {
     group: "gap-1",
-    item: "text-muted hover:bg-surface hover:text-strong data-pressed:bg-primary-wash data-pressed:text-primary-ink",
+    item: "text-muted not-data-disabled:hover:bg-surface not-data-disabled:hover:text-strong data-pressed:bg-primary-wash data-pressed:text-primary-ink",
   },
 } as const;
 
@@ -127,8 +127,8 @@ export function ToggleGroup<T extends string>({
               aria-keyshortcuts={item.keyshortcuts}
               className={cn(
                 "inline-flex shrink-0 items-center justify-center rounded-sm font-medium whitespace-nowrap select-none",
-                "transition-[background-color,color,box-shadow,scale] duration-150 active:scale-[0.96] motion-reduce:active:scale-100",
-                "focus-visible:outline-offset-0 data-disabled:pointer-events-none data-disabled:opacity-40",
+                "transition-[background-color,color,box-shadow,scale] duration-150 not-data-disabled:active:scale-[0.92] motion-reduce:active:scale-100",
+                "focus-visible:outline-offset-0 data-disabled:cursor-default data-disabled:opacity-40",
                 s.item,
                 item.iconOnly && "px-0 pointer-fine:px-0",
                 v.item,

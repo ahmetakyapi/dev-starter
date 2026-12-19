@@ -152,7 +152,8 @@ Kimlik, palet ve token kuralları `.claude/rules/tokens.md`de (bileşen/stil dos
 
 Başlık, buton, sekme, rozet, etiket ve künyeler **Title Case**: "Yeni Kayıt",
 "Tekrar Dene", "Ana Sayfaya Dön". Gövde metni, açıklama, yardım metni, hata
-mesajı gövdesi, `placeholder` ve `aria-label` cümle düzeninde.
+mesajı gövdesi ve `placeholder` cümle düzeninde; bir kontrolü adlandıran
+`aria-label` görünen etiket gibi Title Case.
 
 Türkçe Title Case: bağlaçlar (ve, ile, için, de/da, mi) küçük kalır, başta
 gelirse büyür. `text-transform: capitalize` ve `title()` KULLANMA, `i → I`
