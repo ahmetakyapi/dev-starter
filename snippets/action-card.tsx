@@ -66,7 +66,7 @@ function parseToolResult(raw: string | undefined): MutationResult | undefined {
  * kullanici bu rezervasyonun sahibi mi, rezervasyon hala iptal edilebilir mi.
  * Geri almayi idempotent yap (ikinci cagri ikinci iptal olmasin). Daha saglami:
  * sunucu tool'u sonucunda tek kullanimlik bir `undoToken` dondursun ve geri alma
- * onu atomik tuketsin — app/akis/actions.ts (nextjs-fullstack) bu deseni uygular.
+ * onu atomik tuketsin — app/feed/actions.ts (nextjs-fullstack) bu deseni uygular.
  */
 export function useBookFlightCard(undoBooking: (flightId: number) => Promise<void>) {
   // CopilotKit deps'i JSON.stringify ile karsilastirir: fonksiyon "null" olur,

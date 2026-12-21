@@ -155,7 +155,7 @@ düzelttiğim her hata; bir sayfayı geçmesin."
   skill'le doğru dönüyorsa hazırdır; sohbete bağlam eklemek gerekiyorsa o bağlam
   dosyaya aittir. Ölçülebilen skill'e `evals/<ad>/` kurulur (`/eval`).
 - **Davranış skill'i biçimi** (Zanaat turu, 19 Aralık 2026; örneği
-  `machine/skills/davranis-zanaati/`): `description` kullanıcının şikâyet
+  `machine/skills/interaction-craft/`): `description` kullanıcının şikâyet
   cümleleriyle yazılır ("zıplıyor", "alt menü kapanıyor"), yalnız bileşen
   adıyla değil; açılış iki cümle: neyin bozulduğu + kalın tek ilke; çekirdek
   **an → davranış → süre/eğri** tablosu, her sayı tek yerde; sınır satırı
@@ -166,6 +166,17 @@ düzelttiğim her hata; bir sayfayı geçmesin."
   biter. Taranabilen kural `✗` (kesin) / `?` (bak) seviyeli, `--check`li,
   `--self-test`li betik olur: her kuralın bir kötü ve bir iyi örneği betiğin
   içinde durur.
+- **Modele uyum** (21 Aralık 2026; skill, agent ve CLAUDE.md metni için):
+  - Hedef + sınır + gerekçe yaz; güçlü modele adım adım koreografi yazma, tek
+    doğru sıra yoksa sırayı ona bırak. Kesin sıra yalnız betik ve onayda kalır.
+  - Görünüşte "özgün ol" işe yaramaz, model varsayılanına döner. Kaçınılacak
+    kalıp ADIYLA yazılır, yanına ne yapılacağı konur.
+  - Üslup kuralı harfiyen uygulanır: "her zaman / asla" yalnız istisnasızsa.
+    İki dosyada çelişen kural, eksik kuraldan zararlıdır; biri silinir.
+  - "İki kez kontrol et", "çok dikkatli ol", "mutlaka subagent kullan" gibi
+    genel baskı cümlesi yok; yerine çalışan komut ve ölçü.
+  - Derinlik metinle değil `effort` ile ayarlanır; model adı ve pencere boyu
+    gibi bayatlayan sayılar kurala yazılmaz.
 - Tekrar tekrar kullanılan Görev Tanımları hangi skill'in yazılacağını gösterir;
   `/retro hafta` elle iki kez yapılan işi skill adayı olarak önerir.
 

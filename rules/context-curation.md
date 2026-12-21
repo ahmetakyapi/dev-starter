@@ -20,8 +20,8 @@ Görev tanımının `oku:` alanı da aynı ilkeyle doldurulur: belge değil, bel
 
 ## Neden?
 
-- Claude Code'un context window'u sınırlı (~200k token)
-- Full context verince agent odağını kaybeder
+- Sorun sığmamak değil (pencere bugün 1M token'a kadar): ilgisiz ve çelişen metin dikkati böler, her turda yeniden okunur ve compaction'ı erkene çeker
+- Bayat bir satır, eksik satırdan zararlıdır; model onu da harfiyen uygular
 - 20+ story'lik bir faz'da her agent'a her şeyi vermek bütçeyi patlatır
 - Curated context = daha iyi çıktı
 
@@ -64,7 +64,7 @@ Görev tanımının `oku:` alanı da aynı ilkeyle doldurulur: belge değil, bel
 | Story dosyası | ✅ (sadece aktif) | Görev tanımı |
 | ARCHITECTURE.md | ✅ (ilgili bölüm) | API contract, route yapısı |
 | İlgili mevcut dosyalar | ✅ | Pattern takibi |
-| patterns.md | ✅ | Onaylı desenler |
+| patterns.md | ✅ (ilgili kayıt) | Onaylı desenler |
 | mistakes.md | ✅ (ilgili bölüm) | Bilinen hatalar |
 | PRODUCT.md | ❌ | İş mantığı story'de zaten var |
 | Diğer story'ler | ❌ | Odak dağıtır |

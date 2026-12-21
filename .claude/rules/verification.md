@@ -39,7 +39,7 @@ CI'da slop taraması ve health-check kırıldı).
 `cd storybook && npm run test:stories`: bütün hikayelerin `play` fonksiyonları ve axe
 denetimi gerçek Chromium'da (`@storybook/addon-vitest`). CI'da **Storybook Tests** işi
 (build'den bağımsız, paralel). Dışlananlar, kapalı kurallar ve a11y TODO listesi:
-`storybook/A11Y-DURUM.md`. Hikaye `useArgs` kullanıyorsa Vitest'te `useLocalArgs`
+`storybook/A11Y-STATUS.md`. Hikaye `useArgs` kullanıyorsa Vitest'te `useLocalArgs`
 (`stories/_lib/`) gerekir. Yeni hikaye `play` yazarken: hareket azaltma açık koşar.
 Bileşen durumunu hem görünür yazıda hem `sr-only` `role="status"` bölgesinde taşıyorsa
 `play` `getByText` değil `getByRole("status")` ile sorar: `getByText` iki eşleşme bulup
@@ -105,6 +105,16 @@ Tek taraflı vurgu şeridi, ölü bağlantı, `transition-all`, `font-black`, ye
 tutucu ve dolgu metni, gökkuşağı degrade, emoji, `scale(0)` gibi kalıpları
 bulur; YÜKSEK bulguda exit 1. Kurallar `rules/design-tokens.md` → AI-Slop
 Yasakları; neyi neden almadığımız `knowledge/decisions.md` → "AI Slop Taraması".
+
+## Ekran ve Ad Taraması
+
+```bash
+node machine/skills/designer-eye/scripts/screen-check.mjs <yol> --check   # künye + kod: tek birincil eylem, çıkışlı hata, işin adını taşıyan buton
+npm run scan:names                                                        # dosya, klasör ve rota adı İngilizce mi (istisna: .names-allow)
+```
+
+İkisinin öz-sınaması health-check içinde koşar; canlı projede `scan-names.mjs . --changed`
+yalnız yeni dosyalara bakar. `ekran-ok` yorumu tek bulguyu gerekçesiyle susturur.
 
 ## Yazım Taraması (Title Case)
 

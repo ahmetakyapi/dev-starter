@@ -81,4 +81,4 @@ npm run build                 # web: /api uçları ƒ olarak listelenir
 CAPACITOR_BUILD=1 npx next build   # mobil: out/ oluşur, API yok, uyarı yok
 ```
 
-Ayrıntı: `../../reference/mobil-magaza.md`, `../../reference/yayin-vercel.md`.
+Ayrıntı: `../../reference/mobile-stores.md`, `../../reference/deploy-vercel.md`.

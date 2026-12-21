@@ -21,7 +21,7 @@ Kurallar kağıt üstünde kalmaz — bash hook'ları ile fiziksel olarak uygula
 | `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Sır (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), `.env` (iç içe dahil), debug kodu, `@ts-ignore`, kilit, agentic cast; TDD'siz fix, format dışı mesaj, test zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE ⇒ Gate PASSED değişmezi |
 | `hooks/session-brief.sh` | SessionStart | ROUTEMAP özeti + sıradaki iş önerisi bağlama basılır; dev-starter'da işlenmemiş öneri varsa ya da son haftalık turdan 7+ gün geçip iş biriktiyse tek satır: ilk işten önce turu koş ve önerileri uygula (`DEV_STARTER_REMINDERS=0` kapatır) |
-| `machine/skills/kurulum-denetimi/scripts/on-stop.sh` | Stop (yalnız bulutta) | Tur sonunda `scripts/check.sh`; düşerse exit 2 ile Claude'u geri yollar, aynı ağaç geçtiyse koşmaz, 3 düşüşte vazgeçer. Şablonlarda kopyası `.claude/hooks/on-stop.sh` (bayt bayt aynı, test-hooks denetler) |
+| `machine/skills/setup-audit/scripts/on-stop.sh` | Stop (yalnız bulutta) | Tur sonunda `scripts/check.sh`; düşerse exit 2 ile Claude'u geri yollar, aynı ağaç geçtiyse koşmaz, 3 düşüşte vazgeçer. Şablonlarda kopyası `.claude/hooks/on-stop.sh` (bayt bayt aynı, test-hooks denetler) |
 | `hooks/git-pre-commit.sh` | git `pre-commit` (Claude Code DIŞI) | Aynı iki commit script'ini terminalden/başka asistandan atılan commit'te koşturur; klon başına `--install` |
 
 Entegrasyon: **`.claude/settings.json`** içindeki `hooks` bloğu (paylaşılan,

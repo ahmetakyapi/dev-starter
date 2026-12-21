@@ -576,7 +576,7 @@ export const INVOICE_STATUS_LABEL: Record<InvoiceStatus, string> = { kesildi: "K
 /**
  * `tedarikci`: abone faturasını TEDARİKÇİ keser ve tahsil eder (dağıtım bedeli bu
  * faturada bir kalemdir). `dagitim`: dağıtım şirketi, tedarikçiye dağıtım bedeli
- * toplu faturası keser (bkz. `_data-operasyon.ts` → `batchInvoiced`).
+ * toplu faturası keser (bkz. `_data-operations.ts` → `batchInvoiced`).
  */
 export type InvoiceIssuer = "tedarikci" | "dagitim";
 

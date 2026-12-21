@@ -10,11 +10,11 @@ import { cn } from "../utils";
  * `step-build`, `step-launch` (üç adımlı süreç: planla, kur, yayına al).
  *
  * KAYNAK: çizimler elle yazılmadı. Her biri bir plan JSON'u (nesne, ayıran
- * özellik, parçalar + kalınlık); `kalem-cizim` skill'inin üreticisi
- * (`machine/skills/kalem-cizim/scripts/ciz.mjs --tsx`) planı 2:1 izometriye
+ * özellik, parçalar + kalınlık); `pen-illustration` skill'inin üreticisi
+ * (`machine/skills/pen-illustration/scripts/draw.mjs --tsx`) planı 2:1 izometriye
  * yansıtır, arkada kalan kenarı maskeyle gizler. Aşağıdaki `ART` bloğu o
  * çıktıdır; yeni çizim için JSON yaz, bloğu yeniden üret, elle yol düzeltme.
- * Örnek planlar: `machine/skills/kalem-cizim/assets/ornekler/`.
+ * Örnek planlar: `machine/skills/pen-illustration/assets/examples/`.
  *
  * GÖRÜNÜŞ: tek renk, `currentColor`; üç ton opaklıkla (gövde 1, iç işaret
  * .6, yapı çizgisi .3), iki temada aynı çizim. Renk `className`den gelir
@@ -42,7 +42,7 @@ type ArtData = {
   readonly occluders: readonly { readonly d: string; readonly p: number }[];
 };
 
-// ÜRETİLDİ — elle düzenleme: node ~/dev-starter/machine/skills/kalem-cizim/scripts/ciz.mjs <plan...> --tsx
+// ÜRETİLDİ — elle düzenleme: node ~/dev-starter/machine/skills/pen-illustration/scripts/draw.mjs <plan...> --tsx
 const ART = {
   "inbox": {
     viewBox: "-112.7 -44.7 261.3 178.2",
@@ -240,7 +240,7 @@ export type SpotArtName = keyof typeof ART;
 export const SPOT_ART_NAMES = Object.keys(ART) as SpotArtName[];
 
 const TONE_OPACITY = { 1: 1, 2: 0.6, 3: 0.3 } as const;
-/** Kendini çizme: üreticideki sayılarla aynı (ciz.mjs → INK). */
+/** Kendini çizme: üreticideki sayılarla aynı (draw.mjs → INK). */
 const INK = { total: 1500, overlap: 0.85, min: 60 } as const;
 /** Açığa çıkaran maske çizgisi, çizim biriminde: görünen kalemden her ölçekte kalın. */
 const REVEAL_WIDTH = 8;

@@ -177,6 +177,13 @@ FAZLA kullanılmasıdır. Kimlik değişmezlerinin (§ 1) yanında yedi alışka
    (board kararı): sıcak palette sıcaklık zemin ve metnin palet bloğundaki
    hafif eğilimiyle gelir (`guides/02` § 1a), bileşende değil.
 
+Projenin yalnız bir marka rengi varsa elle ton türetme; iki temanın bloğunu,
+eşit açıklıkta altı grafik rengini ve kontrast raporunu betik verir:
+
+```bash
+node ~/dev-starter/machine/skills/designer-eye/scripts/calm-palette.mjs --marka "#0f766e" --ad marka --notr ilik
+```
+
 Kural "renk tek işaret değil" zaten erişilebilirlikte (`/review-ui` § 6):
 hata kırmızı çerçeveye ek olarak ikon ve cümle taşır, grafikte veri etiketli.
 

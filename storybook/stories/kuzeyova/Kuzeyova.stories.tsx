@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { testOnly } from "../_lib/testOnly";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { CUSTOMERS } from "./_data";
-import { MapOptions } from "./_harita-secenek";
+import { MapOptions } from "./_map-options";
 import { KuzeyovaApp } from "./_app";
 import { KitGallery } from "./_kit-demo";
 import { settle } from "./_settle";

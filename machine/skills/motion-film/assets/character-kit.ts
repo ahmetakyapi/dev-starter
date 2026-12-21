@@ -12,7 +12,7 @@
  *
  * Her şey t'nin SAF fonksiyonu (Math.random / Date yok, kareden kareye durum
  * yok). Renk hex değil TEMA TOKEN adı: `readPalette` çizimden önce çözer.
- * Kullanım ve sahneleme kuralları: reference/karakter.md.
+ * Kullanım ve sahneleme kuralları: reference/character.md.
  *
  *   VIEWS / spinView / turn   çizilmiş anahtar görünüşler; dönüş görünüşten görünüşe ADIM atar
  *   EMO / feel                duygu = yüz + renk + kendi boşta hareketi
@@ -305,7 +305,7 @@ function bodyFrame(x: number, y: number, u: number, o: Look) {
   } };
 }
 
-/** Elin dünya konumu: tutulan şey elde, atılan şey buradan çıkar (karakter.md § temaslar). */
+/** Elin dünya konumu: tutulan şey elde, atılan şey buradan çıkar (character.md § temaslar). */
 export function handAt(x: number, y: number, u: number, o: Look, which: "L" | "R"): Point {
   const V = VIEWS[o.view ?? "front"], spec = V.arms.find((a) => a.which === which) ?? V.arms[0];
   const a = which === "L" ? (o.aL ?? 0.2) : (o.aR ?? 0.2);

@@ -30,9 +30,9 @@ export default function ErrorBoundary({
           <TriangleAlert aria-hidden />
         </span>
         <p className="mt-6 font-mono text-small tracking-wide text-muted">Geçici Sorun</p>
-        <h1 className="mt-2 text-hero font-bold text-balance text-strong">Bir Şeyler Ters Gitti</h1>
+        <h1 className="mt-2 text-hero font-bold text-balance text-strong">Bu Ekran Yüklenemedi</h1>
         <p className="mx-auto mt-4 max-w-md text-lead text-pretty text-soft">
-          Bu ekran yüklenemedi. Çoğu zaman geçici bir sorundur; tekrar denemek genellikle yeter.
+          Çoğu zaman geçici bir sorundur; tekrar denemek genellikle yeter.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button onClick={() => retry()}>

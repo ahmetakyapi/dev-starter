@@ -16,7 +16,7 @@ Gereksinim: Node ≥ 20.9 (ekosistem `.nvmrc`: 24), TypeScript ≥ 5.1.
 // proxy.ts (kökte)
 import { NextResponse, type NextRequest } from "next/server";
 
-const PROTECTED = ["/panel", "/hesap"] as const;
+const PROTECTED = ["/panel", "/account"] as const;
 const SESSION_COOKIES = ["authjs.session-token", "__Secure-authjs.session-token"] as const;
 
 export function proxy(request: NextRequest) {

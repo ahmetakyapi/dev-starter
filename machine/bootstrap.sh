@@ -194,6 +194,13 @@ for d in "$HERE"/skills/*/; do
   d="${d%/}"
   link "$d" "$CLAUDE_DIR/skills/$(basename "$d")"
 done
+# Adı değişen skill'in eski bağlantısı: yalnız bu depoya giden, hedefi kalmamış symlink.
+for l in "$CLAUDE_DIR"/skills/*; do
+  [[ -L "$l" && ! -e "$l" ]] || continue
+  case "$(readlink "$l")" in
+    "$HERE"/skills/*|"$HOME"/dev-starter/machine/skills/*) run rm "$l"; echo "  - $l (skill'in adı değişti ya da kaldırıldı)" ;;
+  esac
+done
 
 echo "▸ taste-skill"
 # `-s` virgüllü listeyi tek ad sanıyor ("No matching skills"); adlar ayrı argüman.
@@ -242,7 +249,7 @@ pinned_skill() {
 }
 
 echo "▸ anatomy (açıklayıcı figür skill'i, wheresryan22/anatomy, MIT) @ ${ANATOMY_REF:0:7}"
-# İzometrik SVG figür, WebGL ve 3D kiti; motion-film'in `reference/aciklayici-figur.md`si
+# İzometrik SVG figür, WebGL ve 3D kiti; motion-film'in `reference/explainer-figure.md`si
 # ne zaman bunu kullanacağını söylüyor.
 pinned_skill anatomy https://github.com/wheresryan22/anatomy "$ANATOMY_REF"
 

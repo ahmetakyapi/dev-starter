@@ -23,7 +23,7 @@ import { useEffect, useRef, useState } from "react";
  *
  * Dosya `.tsx`: kütüphane araçları (`registry:ui`, paket üreticisi)
  * `snippets/ui` içinde yalnız `.tsx` okur; kanca da bileşen gibi kurulur.
- * Kaynak: `machine/skills/davranis-zanaati/assets/use-delayed-flag.ts`.
+ * Kaynak: `machine/skills/interaction-craft/assets/use-delayed-flag.ts`.
  */
 export function useDelayedFlag(active: boolean, delay = 300, min = 500): boolean {
   const [shown, setShown] = useState(false);

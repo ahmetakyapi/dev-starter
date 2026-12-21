@@ -13,7 +13,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
  *
  * Tarayıcı: CI'da `npx playwright install --with-deps chromium` ile gelir. Önceden
  * kurulu bir Chromium varsa yolu `SB_CHROMIUM` ile ver (ör. /opt/pw-browsers/chromium).
- * Dışlanan hikaye: dosyada `tags: ["!test"]` + `storybook/A11Y-DURUM.md` listesi.
+ * Dışlanan hikaye: dosyada `tags: ["!test"]` + `storybook/A11Y-STATUS.md` listesi.
  */
 export default defineConfig({
   test: {

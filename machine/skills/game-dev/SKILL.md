@@ -22,16 +22,16 @@ parçalar `~/dev-starter/snippets/game/` altında (testli).
 | Yeni oyun fikri, sıfırdan proje | `/new-game` komutu (bu skill'i adım adım yürütür) |
 | Elde görsel, video, çizim ya da model var, o kimlik korunacak | Önce `reference-to-game` skill'i (stil kilidi), oynanış ve altyapı için sonra bu skill |
 | Var olan oyuna mekanik, mod, bölüm, ekran | Bu skill § 3 + oyunun kendi `.claude/skills/` görevleri |
-| Hareket hissi, kamera, ses, cila | `reference/his-ve-cila.md` |
-| Mobil mağaza | `reference/mobil-magaza.md` |
-| App Store'a göndermeden önce, ya da ret geldiğinde | `magaza-incelemesi` skill'i (salt okunur denetim, ret kurtarma, 4.3) |
+| Hareket hissi, kamera, ses, cila | `reference/feel-and-polish.md` |
+| Mobil mağaza | `reference/mobile-stores.md` |
+| App Store'a göndermeden önce, ya da ret geldiğinde | `store-review` skill'i (salt okunur denetim, ret kurtarma, 4.3) |
 
 ## 1. İşe Başlamadan: Araştır
 
 Kod yazmadan önce iki kaynağa bak. İkisi de atlanmaz; atlanırsa daha önce
 çözülmüş bir sorun yeniden ve daha kötü çözülür.
 
-**a) Kendi oyunlarımız.** `reference/calma-haritasi.md` ihtiyacı (araba
+**a) Kendi oyunlarımız.** `reference/reuse-map.md` ihtiyacı (araba
 fiziği, sabit adım döngüsü, dokunmatik joystick, delta senkronu, günlük
 tohum, hile önleme…) dosya yoluna eşler. Depo yerelde yoksa salt okunur
 klonla: `gh repo clone ahmetakyapi/<depo> /tmp/ref-<depo> -- --depth 1`.
@@ -52,7 +52,7 @@ Araştırma özeti oyunun `docs/GAME.md` dosyasına girer (§ 2).
 ## 2. Oyuna Göre Karar Ver
 
 Her oyun için şu altı karar `docs/GAME.md`de tek satırlık gerekçeyle durur.
-Varsayılanlar ve dallar `reference/kesif-ve-karar.md`de; kısa hâli:
+Varsayılanlar ve dallar `reference/discovery-and-decisions.md`de; kısa hâli:
 
 1. **Çekirdek fiil ve döngü** — oyuncu saniye saniye ne yapar, neden tekrar
    oynar, ne zaman kaybeder. Tek cümle değilse oyun henüz yok.
@@ -81,16 +81,16 @@ Varsayılanlar ve dallar `reference/kesif-ve-karar.md`de; kısa hâli:
    simülasyonu değiştirmez. Çekirdek: `~/dev-starter/snippets/game/fixed-step.ts`.
 2. **İlk oynanabilir sahne** gerçek HUD ve gerçek kontrollerle (klavye +
    dokunmatik + gamepad). Tek sahne cilalı olmadan ikinci bölüm yok.
-3. **His turu** — `reference/his-ve-cila.md` listesi: hızlanma eğrisi,
+3. **His turu** — `reference/feel-and-polish.md` listesi: hızlanma eğrisi,
    coyote ve girdi tamponu, kamera yayı, isabet duraklaması, ses, titreşim.
 4. **Menüler ve akış** — açılış, oyna, duraklat, ayarlar (ses, titreşim,
    hareket azaltma, renk körlüğü, tuş atama), sonuç ekranı.
-   `reference/menuler-ve-hud.md`.
-5. **Veri ve yayın** — skor ucu, göç, Vercel. `reference/veri-ve-skor.md`,
-   `reference/yayin-vercel.md`.
-6. **Mobil paket** — `reference/mobil-magaza.md`, iskelet `assets/scaffold/`.
+   `reference/menus-and-hud.md`.
+5. **Veri ve yayın** — skor ucu, göç, Vercel. `reference/data-and-scores.md`,
+   `reference/deploy-vercel.md`.
+6. **Mobil paket** — `reference/mobile-stores.md`, iskelet `assets/scaffold/`.
 7. **Ajanla doğrulama** — çözücü bot, tarayıcı gözü, kare bütçesi kapısı.
-   `reference/test-ve-ajan-qa.md`.
+   `reference/testing-and-agent-qa.md`.
 
 ## 4. Mimari Kurallar
 
@@ -107,7 +107,7 @@ Varsayılanlar ve dallar `reference/kesif-ve-karar.md`de; kısa hâli:
   sunucu 20 Hz durum ve delta kare basar, istemci ara değerler ve kendi
   karakterini tahmin eder. Vercel Functions WebSocket'i kalıcı oda durumu
   tutmaz (yeniden bağlanan başka örneğe düşebilir); oda için Render, Railway,
-  Fly ya da Colyseus/PartyKit. Ayrıntı `reference/cok-oyunculu.md`.
+  Fly ya da Colyseus/PartyKit. Ayrıntı `reference/multiplayer.md`.
 - Skor istemciye güvenmez: sunucu ya kendisi hesaplar ya fizik alt sınırıyla
   (en kısa süre) reddeder; ucu zod + aynı köken + karma IP hız sınırı korur.
 - Ağır sahne `dynamic(..., { ssr: false })`; gölgelendirici ısıtması oyun
@@ -135,7 +135,7 @@ Bir sahne "bitti" sayılmadan önce:
 Yeni oyunda `assets/CLAUDE.game.md` şablonu `CLAUDE.md` olarak kopyalanır ve
 yer tutucuları doldurulur. Tekrarlanan işler (yeni bölüm, yeni mekanik, yeni
 mod, yayın) oyunun kendi `.claude/skills/<görev>/SKILL.md` dosyalarına yazılır;
-kalıp ve örnek `reference/proje-claude-md.md`de (Dungeon Mates ve sek-sek'in
+kalıp ve örnek `reference/project-claude-md.md`de (Dungeon Mates ve sek-sek'in
 çalışan düzeni).
 
 ## 7. Yayın ve Mağaza
@@ -147,7 +147,7 @@ kalıp ve örnek `reference/proje-claude-md.md`de (Dungeon Mates ve sek-sek'in
   ikili dosyanın İÇİNDE gelir (uzak adres yüklenmez). API çağrıları canlı
   Vercel adresine gider. Apple 4.2 (yerel his), 4.7 (HTML5 oyun), 4.8
   (Apple ile Giriş), 5.1.1(v) (uygulama içinde hesap silme) listesi
-  `reference/mobil-magaza.md`de.
+  `reference/mobile-stores.md`de.
 - Mağaza ve canlı yayın Ahmet'in onayıyla; `facts.md` → Kalıcı İzinler.
 
 ## 8. Bitti Demeden

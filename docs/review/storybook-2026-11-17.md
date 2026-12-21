@@ -29,7 +29,7 @@ Kanıt dosyaları: `docs/review/storybook-2026-11-17/` (aşağıda yalnız dosya
 - Sayfa: `demo-app--signed-out`, `demo-app--magic-link` · 1440 ve 1024 · açık + koyu
 - Ölçüm (piksel): `Acil` / `Acil` / `Yüksek` beyaz 12 px / 500 metin, `bg-on-brand/15` hap zemininde **açıkta 3,54 / 3,67 / 3,77:1, koyuda 3,49 / 3,77 / 3,98:1** (eşik 4,5). Zemin medyanı açıkta rgb(72,140,194), koyuda rgb(85,143,174): yarı saydam beyaz, mavi paneli **açarak** metnin kontrastını düşürüyor. Ayrıca `Acil` ile `Yüksek` görsel olarak aynı: renk, ikon ya da ağırlık farkı yok.
 - Kanıt: `crop-login-pills-light.png`, `crop-login-pills-dark.png`
-- Öneri: `storybook/stories/showcase/_giris.tsx:163` hapı açık zemine çevirme, koyulaştır: `bg-black/20` (ya da `--brand-ink` gibi panelin koyu tonu) + `text-on-brand`. Alternatif: beyaz dolgu + `text-primary-ink`. Öncelik farkı için `Acil`e nokta/ikon ekle. Her iki temada piksel ölçümüyle ≥ 4,5 doğrula.
+- Öneri: `storybook/stories/showcase/_login.tsx:163` hapı açık zemine çevirme, koyulaştır: `bg-black/20` (ya da `--brand-ink` gibi panelin koyu tonu) + `text-on-brand`. Alternatif: beyaz dolgu + `text-primary-ink`. Öncelik farkı için `Acil`e nokta/ikon ekle. Her iki temada piksel ölçümüyle ≥ 4,5 doğrula.
 
 **Y-2. Yüklenen (pending) buton renkli zeminde okunmuyor**
 - Sayfa: `showcase--all-in-one` `#b-spinner` (ve aynı desen `demo-app--magic-link` "Gönderiliyor") · 1440 + 390 · açık + koyu
@@ -53,7 +53,7 @@ Kanıt dosyaları: `docs/review/storybook-2026-11-17/` (aşağıda yalnız dosya
 - Sayfa: `cover--overview` ↔ `showcase--all-in-one` · tüm genişlikler
 - Ölçüm (DOM metni): Kapak rafları → Temel **10**, Seçim **12**, Form Girişleri **19**, Katmanlar **13**, Geri Bildirim **5**, Yükleme **6**, Hareket ve Doku **9** (13 rafın toplamı **126**). Her Şey Bir Arada gezinme hapları → Temel **15**, Seçim **11**, Form **17**, Katmanlar **12**, Geri Bildirim **6**, Yükleme **5**, Hareket ve Doku **14**. Aynı ekranlarda "141 bileşen", "01 Bileşenler · 119 Parça", kurulumda "108 bileşen", kapakta "17 grafik" ↔ showcase "15 Grafik".
 - Kanıt: `sheet-cover--overview-1440-light-0.png` (raflar), `sheet-showcase--all-in-one-1440-light-3.png`
-- Öneri: tek sınıflama seç. Kapak sayıları `stories/kapak/_harita.ts` ile kenar çubuğundan (Storybook başlığı) sayılıyor; Her Şey Bir Arada kendi snippet gruplarını kullanıyor. Ya grup adları ayrışsın (ör. kapakta "Raf", showcase'te "Kategori") ya da ikisi aynı kaynaktan (`_harita.ts`) beslensin. Toplamı (141 / 126 / 119 / 108) hangi şeyin saydığını yanında yaz ya da tek sayıya indir.
+- Öneri: tek sınıflama seç. Kapak sayıları `stories/cover/_map.ts` ile kenar çubuğundan (Storybook başlığı) sayılıyor; Her Şey Bir Arada kendi snippet gruplarını kullanıyor. Ya grup adları ayrışsın (ör. kapakta "Raf", showcase'te "Kategori") ya da ikisi aynı kaynaktan (`_map.ts`) beslensin. Toplamı (141 / 126 / 119 / 108) hangi şeyin saydığını yanında yaz ya da tek sayıya indir.
 
 ### Orta
 
@@ -67,7 +67,7 @@ Kanıt dosyaları: `docs/review/storybook-2026-11-17/` (aşağıda yalnız dosya
 - Sayfa: `demo-app--tasks` · 1440 · açık
 - Ölçüm: yüklemede başlık "**8** Açık İş", rozet "Görevler **8**"; play bir görevi bitirince başlık "**7** Açık İş", rozet **8**'de kalıyor.
 - Kanıt: `hdr-demo-app--tasks-1440.png`; ölçüm betiği çıktısı (İLK/SON)
-- Öneri: rozet ile `_gorevler.tsx:76` aynı `open` sayacından okusun (ortak store / context).
+- Öneri: rozet ile `_tasks.tsx:76` aynı `open` sayacından okusun (ortak store / context).
 
 **O-3. Bildirim sayısı sayfadan sayfaya farklı ve sayfa açıklaması küçük harf**
 - Sayfa: `demo-app--*` · 1440 · açık

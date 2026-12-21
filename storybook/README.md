@@ -4,13 +4,13 @@
 
 | Bölüm | İçerik |
 |-------|--------|
-| **Tanıtım** (en üstte) | Kataloğun vitrini: ortalanmış başlık, iki eylem ve kabuğun aramasını açan kutu; altında katalogdaki gerçek bileşenlerden kurulmuş, çalışan bir kolaj (Pusula panosu, ekip oylaması, ayar kartı). Ardından katalog haritası (üç bölüm yan yana; sayılar ve bağlantılar hikaye dosyalarından, `stories/kapak/_harita.ts`), 15 raf, palet seçimi (numune föyü ile on palet eşit iki sütunda) ve kurulum. Paylaşım görseli bu kolajdan üretilir (`npm run og`) |
+| **Tanıtım** (en üstte) | Kataloğun vitrini: ortalanmış başlık, iki eylem ve kabuğun aramasını açan kutu; altında katalogdaki gerçek bileşenlerden kurulmuş, çalışan bir kolaj (Pusula panosu, ekip oylaması, ayar kartı). Ardından katalog haritası (üç bölüm yan yana; sayılar ve bağlantılar hikaye dosyalarından, `stories/cover/_map.ts`), 15 raf, palet seçimi (numune föyü ile on palet eşit iki sütunda) ve kurulum. Paylaşım görseli bu kolajdan üretilir (`npm run og`) |
 
 Kenar çubuğu üç bölüm, her öğe kendi adıyla bir tıkta:
 
 | Bölüm | Öğeler |
 |-------|--------|
-| Başla | Tanıtım · Başlangıç (manifesto, kurallar) · **Her Şey Bir Arada** (bütün kütüphane tek uzun sayfada; kapsam 141/141) · Vitrin (gruplara göre seçilmiş örnekler, `snippets/ui/vitrin/`) |
+| Başla | Tanıtım · Başlangıç (manifesto, kurallar) · **Her Şey Bir Arada** (bütün kütüphane tek uzun sayfada; kapsam 141/141) · Vitrin (gruplara göre seçilmiş örnekler, `snippets/ui/demos/`) |
 | Kütüphane | Tema (renkler, 10 palet, tipografi, yüzeyler, grafik renkleri, hareket) · Bileşenler (13 raf: Temel → Tanıtım → Yapay Zeka; her biri varsayılan, durumlar, bütün varyantlar, `play`) · Grafikler (15 grafik + iki pano) · Bloklar · **Desenler** (35 token'lı zemin, Önizle ve Kopyala) |
 | Uygulamada | **Pusula** (aynı bileşenlerle kurulmuş uygulama: 15 ekran) · Ekranlar (uygulama ekranları; açılış sayfası: tam sayfa, 8 üst bölüm varyantı, bölümler, sistem sayfaları) · Arşiv (Bileşen Kapsamı, Referanslar) |
 

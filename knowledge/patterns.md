@@ -287,7 +287,7 @@ const at = planAt(legs, t)
 if (at.events) for (const hit of crossings(prev, at.value, [day.open, day.close], 1440)) ring(hit.index)
 ```
 
-Kural ve ölçüler: `machine/skills/motion-film/reference/aciklayici-figur.md` → § 5 ve
+Kural ve ölçüler: `machine/skills/motion-film/reference/explainer-figure.md` → § 5 ve
 § 9 "Seans Zili, üçüncü sürüm".
 
 ---
@@ -661,7 +661,7 @@ Kaynak: `templates/nextjs-fullstack/components/ExampleForm.tsx` (`Field` ile
 // proxy.ts — Next 16: dosya ve fonksiyon adı `proxy`, yalnız Node runtime
 import { NextResponse, type NextRequest } from 'next/server'
 
-const PROTECTED = ['/panel', '/hesap'] as const
+const PROTECTED = ['/panel', '/account'] as const
 const SESSION_COOKIES = ['authjs.session-token', '__Secure-authjs.session-token'] as const
 
 export function proxy(req: NextRequest) {
@@ -1307,7 +1307,7 @@ type FrontendTool<T> = {
 > Kaynak: Nicolas Bustamante, "the AI feed will be the form factor of 2027"
 > (X, Ekim 2026). Snippet: `snippets/agent-feed.tsx` + `agent-feed-core.ts`
 > (30 test, kök `npm test`). **Çalışan uygulama:** `templates/nextjs-fullstack`
-> → `/akis` (şema, sunucu eylemleri, yetki kuralları + 17 test, geliştirmede
+> → `/feed` (şema, sunucu eylemleri, yetki kuralları + 17 test, geliştirmede
 > veritabanısız demo modu).
 
 **Sorun:** sohbet, kullanıcıdan emek ister: agent'ın ne yapabildiğini keşfet,

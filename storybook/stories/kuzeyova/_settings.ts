@@ -1,6 +1,6 @@
 import { createSlice } from "./_core";
 import { DEFAULT_LATE_RATES, DEFAULT_PARAMS, type BillingParams, type LateRateRow } from "./_billing";
-import { TARIFFS_START, TARIFF_HISTORY, type Tariff, type TariffChange } from "./_data-operasyon";
+import { TARIFFS_START, TARIFF_HISTORY, type Tariff, type TariffChange } from "./_data-operations";
 import { FREE_LIMIT_KWH } from "./_data";
 
 /**

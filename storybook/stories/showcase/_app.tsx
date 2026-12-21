@@ -27,15 +27,15 @@ import { RouteProgress, startRouteProgress, stopRouteProgress } from "@/componen
 import { Skeleton, SkeletonCard } from "@/components/ui/skeleton";
 import { Toaster, toast } from "@/components/ui/toast";
 import { BOARD, ME, OPEN_TICKETS, PERIODS, customer, type BoardColumn, type Period } from "./_data";
-import { AsistanPage } from "./_asistan";
-import { BildirimPage, SNOOZED_START, buildItems, toBell, type FeedItem } from "./_bildirim";
-import { AyarlarPage } from "./_ayarlar";
-import { GelenPage } from "./_gelen";
-import { GirisPage } from "./_giris";
-import { GorevlerPage } from "./_gorevler";
-import { PanoPage } from "./_pano";
-import { RaporlarPage } from "./_raporlar";
-import { TakvimPage } from "./_takvim";
+import { AsistanPage } from "./_assistant";
+import { BildirimPage, SNOOZED_START, buildItems, toBell, type FeedItem } from "./_notifications";
+import { AyarlarPage } from "./_settings";
+import { GelenPage } from "./_inbox";
+import { GirisPage } from "./_login";
+import { GorevlerPage } from "./_tasks";
+import { PanoPage } from "./_dashboard";
+import { RaporlarPage } from "./_reports";
+import { TakvimPage } from "./_calendar-view";
 import "./pusula.css";
 import { AppContext, PAGES, href, type Page, type Params, type Toast } from "./_ui";
 

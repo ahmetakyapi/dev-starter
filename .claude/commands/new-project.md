@@ -36,9 +36,9 @@ KICKOFF.md yoksa sor:
 
 İki parça şablonla HAZIR gelir ya da tek komutla eklenir:
 
-- **AI akışı** (`nextjs-fullstack` içinde, `/akis`): agent hazırlar, kullanıcı
+- **AI akışı** (`nextjs-fullstack` içinde, `/feed`): agent hazırlar, kullanıcı
   onaylar. Geliştirmede veritabanısız demo moduyla açılır. Üründe akış yoksa
-  sil: `app/akis/`, `components/feed/`, `lib/feed*.ts`, `tests/feed.test.ts`
+  sil: `app/feed/`, `components/feed/`, `lib/feed*.ts`, `tests/feed.test.ts`
   ve `lib/schema.ts` → `feedItems`. Karar: `/agentic feed`.
 - **Açıklayıcı figür** (anatomy, iki şablon): ürün "nasıl çalışır" diye
   anlatılacaksa `node ~/dev-starter/scripts/add-figure-kit.mjs "$TARGET"`

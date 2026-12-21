@@ -140,8 +140,8 @@ yardımcı sınıf olarak da gelir.
   site" diye okunur.
 - Bir ekranda en fazla **bir** sayfa ölçeğinde hareket.
 - **İstisna, yer değiştirme:** sıralanan satır, yuvarlanan rakam, kayan harf
-  okunabilsin diye 400-600 ms `--ease-move` alır (`davranis-zanaati` →
-  `reference/liste.md`, `metin.md`). Mesafeye göre süren yüzey
+  okunabilsin diye 400-600 ms `--ease-move` alır (`interaction-craft` →
+  `reference/lists.md`, `text.md`). Mesafeye göre süren yüzey
   `clamp(240, 160 + 7·√d, 520)` ms.
 
 ---
@@ -571,10 +571,10 @@ durur, kaydırmaya bağlı efekt kapalı. Logo ve başlık gibi oyuncak etkileş
 ## 17. Davranış Zanaatı (2026-12-19)
 
 Bu rehber hareketin dilini (eğri, süre, reveal, kaydırma) verir; kullanımda
-görünen davranışın sayıları `machine/skills/davranis-zanaati/` skill'inde:
+görünen davranışın sayıları `machine/skills/interaction-craft/` skill'inde:
 açılan katman, kontrol durumları, hover niyeti, sürükleme fiziği, liste,
 değişen metin, bekleme, bildirim, tablo. Taraması:
-`node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs app components`.
+`node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs app components`.
 En sık ihtiyaç duyulan beş sayı:
 
 | Konu | Değer |
@@ -598,7 +598,7 @@ Gerekçe: `knowledge/decisions.md` → "açık kararlar kapandı", madde 1 ve 6.
 geçer: buton söz verir, eski adım buğulanıp çekilir, yenisi yerine oturur.
 Bileşenler `snippets/ui/step-flow.tsx` ve `snippets/ui/success-bloom.tsx`;
 örnek Storybook "Örnek → Randevu Kurulumu"; davranış ayrıntısı
-`machine/skills/davranis-zanaati/reference/akis.md`.
+`machine/skills/interaction-craft/reference/flow.md`.
 
 | An | Değer |
 |---|---|

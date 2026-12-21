@@ -111,7 +111,7 @@ const COMPONENTS = {
   'sample-cards': 'LayoutGrid', 'sample-record-desk': 'Archive', 'sample-properties': 'House', 'sample-approvals': 'CircleCheckBig',
   'sample-automations': 'Bot', 'sample-project': 'FolderKanban', 'system-pages': 'FileWarning', 'sample-templates': 'LayoutTemplate',
   'sample-forecast': 'TrendingUp', 'sample-sections': 'Rows3', 'sample-compliance': 'ShieldCheck', 'ai-chat': 'MessageCircle',
-  'sample-help-center': 'LifeBuoy',
+  'sample-help-center': 'LifeBuoy', 'sample-moving-guide': 'Truck',
 }
 
 // Pusula ve Portal ekranları: hikaye adı (`--` sonrası)

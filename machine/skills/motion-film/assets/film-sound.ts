@@ -5,13 +5,13 @@
  * (lemo-opuscar ink-wash: "never a metal whoosh"): kağıt ve mürekkep sesleri
  * süzülmüş gürültüden, çan kısmi tonlardan.
  *
- * SAYFA İÇİ FİLM KURALLARI (reference/ses.md):
+ * SAYFA İÇİ FİLM KURALLARI (reference/sound.md):
  *   - Varsayılan KAPALI; görünür bir butonla açılır, tercih localStorage'da.
  *   - Tarayıcı sesi yalnız kullanıcı hareketiyle başlatır: tercih açıksa
  *     filmi başlatan tıklamanın içinde `primeSound()` çağır.
  *   - Olaylar çizimle AYNI zaman çizelgesinden gelir (`cuesBetween`), her
  *     karede (son, şimdi] aralığı çalınır.
- * VİDEO İÇİN: bu dosya değil, EV listesi + çevrimdışı miks (reference/video-uretimi.md).
+ * VİDEO İÇİN: bu dosya değil, EV listesi + çevrimdışı miks (reference/video-generation.md).
  */
 const PREF = "film-sound";
 let audio: AudioContext | null = null;
@@ -76,7 +76,7 @@ export function tone(at: number, freq: number, o: { peak: number; attack?: numbe
  * Zaman çizelgesine yalnız GÖRSEL olayın anı yazılır (yazının oturduğu, selin
  * kapladığı kare); atak, sesi çalan yerde tarifin kendi süresinden çıkarılır.
  * Çizelgeye önceden kaydırılmış zaman yazılmaz: tarifin atağı değişince ses
- * olaydan sessizce kayar (reference/ses.md § senkron noktası).
+ * olaydan sessizce kayar (reference/sound.md § senkron noktası).
  */
 export const RECIPES = {
   /** Mürekkep damlası / cam "tink" + ıslak vuruş. */

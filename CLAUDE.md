@@ -39,16 +39,17 @@ iki Next şablonunun ortak dosyaları bayt bayt aynıdır (health-check `cmp`);
 `storybook/` kendi kilidiyle ayrı kurulur.
 
 Depoda taşınan skill'ler `machine/skills/`: motion-design, motion-film,
-reference-to-game, game-dev, ci-kirmizi, magaza-incelemesi, **kurulum-denetimi**
+reference-to-game, game-dev, ci-failure, store-review, **setup-audit**
 (bir depoyu uzun, gözetimsiz oturuma hazırlar: deny listesi, `check.sh`,
 Stop hook'u, kabul testleri, `REVIEW.md`, koordinatör kuralları) ve
-**piyasa-sinyali** (yapay zekâ ile işlem sinyali: model okur ve puanlar, kod
+**market-signals** (yapay zekâ ile işlem sinyali: model okur ve puanlar, kod
 boyutlar ve emir verir; başabaş isabet, kesim sonrası test, frenler model dışında).
-**davranis-zanaati** (ekran görüntüsünde değil kullanımda görünen kalite:
+**interaction-craft** (ekran görüntüsünde değil kullanımda görünen kalite:
 katman kökü, basış/odak/yükleniyor, niyet, sürükleme fiziği, liste, değişen
-metin, bekleme, bildirim, tablo; `scripts/davranis-tara.mjs` ✗/? taraması).
-**minyatur-ikon** (görsel modelle 3B nesne ikonu seti: onaylı çapa, zemin silme, eşit ağırlık, ölçülmüş hareket; `ikon-kes`/`ikon-denetle`).
-**kalem-cizim** (boş durum ve adım kartı için tek kalemden izometrik çizim: plan JSON → `ciz.mjs` → SVG/`spot-art`).
+metin, bekleme, bildirim, tablo, klavye, sayfa geçişi, panel, grafik, tarih, biçim, telefon; `scripts/behavior-scan.mjs` ✗/? taraması).
+**designer-eye** (ürün tasarımcısı gibi çalış: ekranın tek işi, kalıp, adım adım yönlendirme, kendi ekranını eleştir; `calm-palette.mjs` marka renginden iki temalı palet).
+**miniature-icons** (görsel modelle 3B nesne ikonu seti: onaylı çapa, zemin silme, eşit ağırlık, ölçülmüş hareket; `cut-icons`/`check-icons`).
+**pen-illustration** (boş durum ve adım kartı için tek kalemden izometrik çizim: plan JSON → `draw.mjs` → SVG/`spot-art`).
 
 ## Uzun Oturum Kurulumu (19 Aralık 2026)
 
@@ -58,7 +59,7 @@ metin, bekleme, bildirim, tablo; `scripts/davranis-tara.mjs` ✗/? taraması).
 - **`bash scripts/check.sh`**: "bitti"nin tek komutu (health-check + test-hooks + test).
   Bulutta Stop hook'u tur sonunda kendisi koşar, düşerse geri yollar, 3 denemede vazgeçer.
 - **`REVIEW.md`**: taze bağlamlı incelemenin talimatı; yazan ajan kendi işini onaylamaz.
-- Prosedürü başka depoya uygulamak: `machine/skills/kurulum-denetimi/SKILL.md`.
+- Prosedürü başka depoya uygulamak: `machine/skills/setup-audit/SKILL.md`.
   Gerekçe ve seçilmeyenler: `knowledge/decisions.md` → "Uzun Oturum Kurulumu".
 
 ## Yaşam Döngüsü ve ROUTEMAP

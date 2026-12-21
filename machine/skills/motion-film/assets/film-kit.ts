@@ -99,7 +99,7 @@ export function kinetic(ctx: Ctx, text: string, o: {
  * ön eke katıp kendi ilerlemesini çıkarınca çift ölçünün içinde kalır. Her
  * harf tek ölçüden hesaplandığı için hata birikmez; son harfin x'i + ilerlemesi
  * bütün koşunun genişliğine eşittir. Ligatür (fi, fl) ve bağlamsal biçim
- * bölünmez: silme gerekiyorsa koşuyu parçalama, bütününü kırp (kinetik-yazi.md).
+ * bölünmez: silme gerekiyorsa koşuyu parçalama, bütününü kırp (kinetic-type.md).
  * `ctx.letterSpacing` ölçerken "0px" kalsın; izleme gerekiyorsa `i × izleme` ekle.
  */
 export function glyphX(ctx: Ctx, text: string, i: number) {
@@ -349,7 +349,7 @@ export function cuesBetween(t0: number, t1: number, fixed: Cue[], periodic: { ki
 }
 
 /* ----------------------------------------------------------------------- */
-/* Müzik: ölçülmüş ızgara, sözler, vuruş darbesi (reference/muzik-klibi.md)  */
+/* Müzik: ölçülmüş ızgara, sözler, vuruş darbesi (reference/music-video.md)  */
 /* kaynak: mexicat/pdoom-video, MIT — API fikri; kod bizim                   */
 /* ----------------------------------------------------------------------- */
 

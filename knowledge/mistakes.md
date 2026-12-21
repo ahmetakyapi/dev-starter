@@ -1312,7 +1312,7 @@ basılıyor. Degrade ebeveyne uygulanınca `inline-block` + `translate` ile ayr�
 taşınan harflere boyanmıyor; dolgu rengi ise mirasla saydam kalıyor.
 
 **Çözüm**: Kinetik başlıkta degradeyi kapat (Açılış Zili: `data-ink="plain"`),
-düz renk kullan. Ayrıntı: `machine/skills/motion-film/reference/kinetik-yazi.md`.
+düz renk kullan. Ayrıntı: `machine/skills/motion-film/reference/kinetic-type.md`.
 
 ---
 
@@ -1338,7 +1338,7 @@ hem önden kaçtı.
 
 **Çözüm**: Hızlı yolda pencereyi daralt (−0,12…+0,08 sn) ve kamerayı aç
 (z 2,6 → 1,6); kamera nesnenin yolunu nesneyle AYNI formülle (kavis dahil)
-hesaplasın. Ayrıntı: `machine/skills/motion-film/reference/kamera.md`.
+hesaplasın. Ayrıntı: `machine/skills/motion-film/reference/camera.md`.
 
 ---
 
@@ -1504,7 +1504,7 @@ tüketici derlemesinde render edilip CSS çıktısına bakılarak doğrulanır.
 ### 104. Tema Çerezini Server Action'la Yazmak Her Tıklamada Sayfayı Yeniden Çizdirdi
 
 **Hata**: ThemeToggle her tıklamada POST atıp 33–49 KB'lık bir RSC yeniden
-çizimi indirdi ve istemcinin ön yükleme önbelleği boşaldı (`/akis`ta veritabanı
+çizimi indirdi ve istemcinin ön yükleme önbelleği boşaldı (`/feed`ta veritabanı
 sorguları da yeniden koştu). landing şablonu her ziyarette sunucuda çizildi
 (`ƒ /`, `Cache-Control: no-store`), oysa içeriği herkes için aynıydı.
 
@@ -1788,7 +1788,7 @@ Arada" sayfasının kendi kapsam testi (`showcase--all-in-one`: "141 bileşenin 
 tek sayfalık vitrin); tur kontrol listesi yalnız birini söylüyordu. Sayılar kaynaktan sayıldığı
 için kırılma ancak o sayfanın play'i koşunca görünür.
 
-**Çözüm**: Eksik 12 bileşen `amiral/_ekler.tsx`te kendi gruplarına kuyu olarak girdi,
+**Çözüm**: Eksik 12 bileşen `flagship/_extras.tsx`te kendi gruplarına kuyu olarak girdi,
 `_data.ts` → `GROUP_OF`a eklendi; `/harvest` kontrol listesine ikinci kuyu ve iki kapsam testi
 yazıldı.
 
@@ -2078,7 +2078,7 @@ push'ladı; Vercel her dalı önizleme olarak derlediği için yarım kod ERROR 
 
 **Çözüm**: Sek-Sek'te `vercel.json` `claude/**` dallarının önizlemesini kapattı
 ve CLAUDE.md'ye "ara kayıt push'lama" kuralı girdi. Global CLAUDE.md'ye (Commit
-ve Push) aynı kural ve `ci-kirmizi` skill'i eklendi: günlüğü oku, sınıfla,
+ve Push) aynı kural ve `ci-failure` skill'i eklendi: günlüğü oku, sınıfla,
 düzelt, kuralı projeye yaz. `game-dev` iskeletindeki `vercel.json` zaten
 önizlemeyi kapatıyordu.
 

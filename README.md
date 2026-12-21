@@ -88,7 +88,7 @@ görsel değişiklikten sonra koşar.
 
 <table>
 <tr>
-<td width="68%" valign="top"><a href="https://dev-starter-storybook.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-tanitim-dark.webp"><img alt="Tanıtım sayfası: Tek Kimlik, On Palet başlığı, arama ve gerçek bileşenlerden kurulmuş vitrin" src=".github/readme/shots/catalog-tanitim-light.webp" width="100%"></picture></a><br><b>Tanıtım</b> · kataloğun vitrini ve haritası</td>
+<td width="68%" valign="top"><a href="https://dev-starter-storybook.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-landing-dark.webp"><img alt="Tanıtım sayfası: Tek Kimlik, On Palet başlığı, arama ve gerçek bileşenlerden kurulmuş vitrin" src=".github/readme/shots/catalog-landing-light.webp" width="100%"></picture></a><br><b>Tanıtım</b> · kataloğun vitrini ve haritası</td>
 <td width="32%" valign="top" rowspan="2"><a href="https://dev-starter-storybook.vercel.app/demo"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-mobile-dark.webp"><img alt="Pusula panosu telefonda" src=".github/readme/shots/catalog-pusula-mobile-light.webp" width="100%"></picture></a><br><b>Pusula, telefonda</b></td>
 </tr>
 <tr>
@@ -204,7 +204,7 @@ tek seferlik olayı kısa bir yükselme ve sönümle göster. **Oynatma deseni**
 "Günü Oynat"): buton değeri hedefe ışınlamaz; önce başlangıca taşır, sonra süreci
 yürütür. Zil, ibre açılışın ya da kapanışın üstünden ileri geçtiği an çalar, geri
 sarmak çaldırmaz. Hazır fonksiyonlar `carryLeg`, `walkLeg`, `planAt` ve `crossings`.
-→ [`aciklayici-figur.md`](machine/skills/motion-film/reference/aciklayici-figur.md) ·
+→ [`explainer-figure.md`](machine/skills/motion-film/reference/explainer-figure.md) ·
 [`figure-kit.ts`](machine/skills/motion-film/assets/figure-kit.ts)
 
 ---

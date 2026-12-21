@@ -3,8 +3,8 @@ import { audit, auditDenied } from "./_audit";
 import { applyTariff, getSettings } from "./_settings";
 import { cutEligibility, markNotice, scheduleSlot } from "./_cutpolicy";
 import { can, createApproval, currentUser, decideApproval, requiresFourEyes, type Approval } from "./_permissions";
-import { advanceCut, cancelInvoice, clearCutStage, recordPayment, resolveDispute as resolveInvoiceDispute } from "./_data-finans";
-import { addCustomer, addHistory, findCustomer, metersFor, patchCustomer } from "./_data-musteri";
+import { advanceCut, cancelInvoice, clearCutStage, recordPayment, resolveDispute as resolveInvoiceDispute } from "./_data-finance";
+import { addCustomer, addHistory, findCustomer, metersFor, patchCustomer } from "./_data-customer";
 import { assignOutageCrew, closeOutage, createOutage, effectiveOutages, patchMeter } from "./_ops";
 import {
   APPLICATIONS,
@@ -36,14 +36,14 @@ import {
   type Producer,
   type StockMeter,
   type StockStatus,
-} from "./_data-yeni";
+} from "./_data-new";
 import { NOTICES, SUBSTATIONS, SUPPLIERS, TODAY, TODAY_KEY, TRANSFORMERS, WORK_ORDERS, addDays, dayKey, type Customer, type Meter, type WorkOrderType } from "./_data";
 
 /**
  * Portal'ının TEK deposu: ortak bayrak, yeni varlıklar ve bütün sayfa
  * eylemleri burada. Kaynak dilimler:
- *   - `_data-finans.ts`  faturalar, ödemeler, planlar, mutabakat, kesme aşamaları
- *   - `_data-musteri.ts` abone yamaları, notlar, geçmiş, yeni abone/sayaç
+ *   - `_data-finance.ts`  faturalar, ödemeler, planlar, mutabakat, kesme aşamaları
+ *   - `_data-customer.ts` abone yamaları, notlar, geçmiş, yeni abone/sayaç
  *   - `_ops.ts`          okuma, sayaç ve arıza yamaları
  *   - `_settings.ts`     tarife ve fatura parametreleri
  *   - `_cutpolicy.ts`    kesme kuralları ve ihtar tarihleri

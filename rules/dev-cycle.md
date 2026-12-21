@@ -100,7 +100,7 @@ Geliştirme sırasında uyulacak kurallar:
 - `knowledge/mistakes.md` — bilinen hatalardan kaçın
 - `knowledge/patterns.md` — onaylanmış desenleri kullan
 
-**Önce kabul testi** (19 Aralık 2026, `kurulum-denetimi` § 5): uzun ya da
+**Önce kabul testi** (19 Aralık 2026, `setup-audit` § 5): uzun ya da
 gözetimsiz işte "bitti"nin tanımı koddan önce yazılır ve ajan onu
 değiştirmez (şablonlarda `tests/acceptance/**` `ask` korumasında). Türü işe
 göre: kullanıcı akışı → E2E, kural/hesap → özellik testi (rastgele girdi,

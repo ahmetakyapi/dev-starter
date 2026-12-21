@@ -19,6 +19,9 @@ için yürütür.
    `~/dev-starter/rules/dev-cycle.md` kısayoluyla ilerle. ORTA/BÜYÜK'te
    dağıtmadan önce `/grill <story-id>` öner (gizli bağımlılık, sıra, yan
    etki); kullanıcı geçerse devam et.
+   Ekran değişiyorsa dağıtmadan önce künyesi hazır olur (`designer-eye` skill'i § 1,
+   `docs/SCREENS.md`): `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --yalniz-kunye --ekran "<ad>" --check`.
+   FE Görev Tanımı'nda `oku:` künyenin adresini, `sina:` bu betiği taşır.
 3. **Dalga planı** (BÜYÜK; ORTA'da ana oturum ya da tek subagent — tanımın
    tek kaynağı `~/dev-starter/phases/development.md` → İş Boyu): işi alanlara böl ve kayıtlı subagent'lara
    **Görev Tanımı** ile dağıt (`AGENT_PROTOCOL.md → Orkestrasyon`):

@@ -13,7 +13,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * kendisindeki `await auth()` onu durdurur. Asıl kapı orası.
  */
 
-const PROTECTED_PREFIXES = ["/hesap"] as const;
+const PROTECTED_PREFIXES = ["/account"] as const;
 
 const SESSION_COOKIES = ["authjs.session-token", "__Secure-authjs.session-token"] as const;
 

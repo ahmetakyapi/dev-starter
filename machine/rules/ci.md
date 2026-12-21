@@ -49,4 +49,4 @@ jobs:
 - Kontroller push'tan ÖNCE yerelde (`ci:local` varsa o); CI keşif aracı değil.
 - İş bitince tek push: PR başına tek CI koşusu. Düzeltme commit'leri tek tek
   push'lanmaz; az ve büyük PR.
-- Kırmızı koşu: `ci-kirmizi` skill'i.
+- Kırmızı koşu: `ci-failure` skill'i.

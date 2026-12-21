@@ -22,6 +22,8 @@ yürütür; her adımın çıktısı bir dosyadır, karar havada kalmaz.
      birbirine bağlıysa (P3 mimari, P5 story sırası) tek tur yerine
      `/grill` akışını öner
    - ROUTEMAP'te adımı DONE yap
+   P4'te her ekran `designer-eye` skill'iyle okunur ve künyesi yazılır;
+   `screen-check.mjs --yalniz-kunye --check` geçmeden P4 DONE olmaz.
 3. **P5 Story Writing**: her story
    `~/dev-starter/templates/docs/STORY.template.md` ile yazılır
    (öncelik + gerekçe, bağımsız test, Verildiğinde/Olduğunda/O zaman

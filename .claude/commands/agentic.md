@@ -40,7 +40,7 @@ sıradaki işi kendisi bulabiliyorsa akış: agent hazırlar (taslak, özet, ç�
 alınabilir iş + Geri Al). Sıralama ve öncelik KOD; model yalnız metni yazar.
 Sponsorlu öğe ayrı bölümde, etiketli, aksiyonsuz.
 `/snippet agent-feed` · `~/dev-starter/knowledge/patterns.md → AI Feed`.
-Çalışan uygulama: `nextjs-fullstack` şablonunda `/akis` (şema, sunucu
+Çalışan uygulama: `nextjs-fullstack` şablonunda `/feed` (şema, sunucu
 eylemleri, `lib/feed-rules.ts` yetki kuralları + testleri, demo modu).
 
 ### `test` — Neyi test edebilirim?

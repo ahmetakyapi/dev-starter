@@ -74,7 +74,7 @@ export function rateLimit(
  * Kendi sunucunda ya vekilin XFF'i yeniden yazdığını doğrula ya da oturum
  * varsa sınır anahtarını IP yerine kullanıcı kimliğiyle kur
  * (`rateLimit(\`x:${userId}\`, ...)`; örnek: nextjs-fullstack şablonundaki
- * `app/akis/actions.ts`).
+ * `app/feed/actions.ts`).
  */
 export function clientIp(headers: Headers): string {
   const forwarded = headers.get("x-forwarded-for");

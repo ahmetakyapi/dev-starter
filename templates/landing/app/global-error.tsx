@@ -31,14 +31,14 @@ export default function GlobalError({
   return (
     <html lang="tr">
       <head>
-        <title>Bir Şeyler Ters Gitti</title>
+        <title>Uygulama Şu An Açılamıyor</title>
         <style>{STYLES}</style>
       </head>
       <body>
         <main>
           <small>Kök Hata</small>
           <h1>Uygulama Şu An Açılamıyor</h1>
-          <p>Beklenmedik bir hata oluştu. Tekrar dene; sorun sürerse birazdan yeniden bak.</p>
+          <p>Sorun bizim tarafımızda. Tekrar dene; sorun sürerse birazdan yeniden bak.</p>
           <button type="button" onClick={() => retry()}>
             Tekrar Dene
           </button>

@@ -83,7 +83,7 @@ Best for: modals, dialogs, notifications, popovers, tooltips.
 
 ### Wizard Step (Blur Crossfade, calm)
 Use for multi-step onboarding with a live preview panel (ecosystem: `snippets/ui/step-flow.tsx`,
-numbers in `machine/skills/davranis-zanaati/reference/akis.md`).
+numbers in `machine/skills/interaction-craft/reference/flow.md`).
 1. Primary button: label → spinner (after 100ms, min 500ms); width unchanged
 2. Exit, both columns together: blur 0→8px + opacity 1→0 (180ms, ease-in)
 3. Heading crossfades in place: old blurs out while new blurs in (200ms)

@@ -104,7 +104,8 @@ npm run lint                          # config dosyası var mı, önce onu doğr
 - Next 16 projesinde typecheck'ten önce build (ya da `npx next typegen`):
   `PageProps` tipleri yoksa hata koddan değil sıradan gelir (`mistakes.md` #77).
 - TypeScript strict hataları, unused import, circular dep
-- Naming: PascalCase bileşen, camelCase fonksiyon, kebab-case dosya
+- Naming: PascalCase bileşen, camelCase fonksiyon, kebab-case dosya; dosya, klasör ve
+  rota adı İngilizce: `node ~/dev-starter/scripts/scan-names.mjs . --changed --check` (exit 1 = HIGH)
 
 ### Pass 3: Security Scan
 
@@ -159,6 +160,7 @@ npm run build 2>&1 | tail -25    # bundle boyutlarını rapora al
 ```bash
 bash ~/dev-starter/scripts/audit-project.sh .  # standartlar
 bash ~/dev-starter/scripts/slop-scan.sh app components   # AI slop; YÜKSEK = bulgu
+node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check   # künye + kalıp; exit 1 = FAIL
 grep -rnE 'dark:|bg-white|text-(gray|slate)-[0-9]|#[0-9a-fA-F]{6}' app components --include='*.tsx'
 grep -rn "from ['\"]framer-motion" app components                  # yeni projede olmamalı
 ```
@@ -166,6 +168,9 @@ grep -rn "from ['\"]framer-motion" app components                  # yeni projed
 - **Bulguları körü körüne düzeltme.** Kalıp taraması yanlış pozitif üretir ve
   kasıtlı kararları hata sanabilir. Her bulguyu oku, kasıtlıysa gerekçesini
   rapora yaz. Ekranın kendisini ölçmek için `design-reviewer` subagent'ı.
+- **Ekran künyesine uyuyor mu?** Değişen her ekranın `docs/SCREENS.md` künyesi var; kuran
+  ekran künyedeki tek işi, birincil eylemi ve dört durumu (boş, yükleniyor, hata, bitti)
+  taşıyor. Karar değiştiyse önce künye değişir. Künyesiz yeni ekran FAIL
 - **`slop-ok` gerekçeli mi?** Susturulan her satırda neden yazmalı; gerekçesiz olan bulgudur
 - **Glass yalnızca altından içerik geçen öğede**, degrade yalnızca üç yerde
   (display başlık, birincil eylem, marka karosu) — `guides/00-brand-identity.md`

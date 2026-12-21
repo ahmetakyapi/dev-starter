@@ -19,7 +19,9 @@
    (Storybook Kapak).
 6. **Kullanımda görünen kalite** (19 Ara 2026, Zanaat turu) — basınca, beklerken,
    sürüklerken, liste değişirken ölçülmüş süreyle doğru davranan arayüz;
-   ölçüt `machine/skills/davranis-zanaati/`.
+   ölçüt `machine/skills/interaction-craft/`.
+7. **Sakin ve yol gösteren ürün ekranı** (21 Ara 2026) — sakin ton, uyumlu renk,
+   tek belirgin adım, işi anlatan hareket; gerçek tasarımcı gibi (`designer-eye`).
 
 ## Nefret Ettiklerim
 

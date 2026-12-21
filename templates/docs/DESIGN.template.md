@@ -1,13 +1,13 @@
 ---
 # ─── Makine-okunur token katmanı (resmi DESIGN.md spec) ─────────────────────
-# Bu frontmatter'ı impeccable ve DESIGN.md-uyumlu araçlar okur; aşağıdaki
+# Bu frontmatter'ı DESIGN.md-uyumlu araçlar okur; aşağıdaki
 # markdown bölümleri ise insan/agent bağlamıdır. Token'lar normatiftir.
 # Token referansı: {colors.primary} biçiminde. Bileşenler primitive'e referans
 # verebilir; primitive'ler birbirine veremez.
 name: [PROJE_ADI]
 description: [tek satırlık tanım]
 # ─── Tasarım yönü (knowledge/design-directions.md; boş alan yok) ───────────
-direction: [kimlik: editoryal | kurumsal-guven | veri-yogun | sicak-butik | teknik-gelistirici | oyuncul-canli | luks-minimal | brutalist-net | doga-organik | fintek-keskin | sergi | sakin-akis | notr-masa]
+direction: [kimlik: editoryal | kurumsal-guven | veri-yogun | sicak-butik | teknik-gelistirici | oyuncul-canli | luks-minimal | brutalist-net | doga-organik | fintek-keskin | sergi | sakin-akis | notr-masa | acik-karo | gece-studyo]
 direction-reason: '[tek cümle, ürüne bağlı]'
 palette: [signature | verdant | ember | iris | marka]
 font: [snippets/fonts FONT_PRESETS adı]
@@ -18,26 +18,26 @@ popup: [sheet | modal | komut | alt-sheet | tam-ekran]
 density: [dusuk | orta | yuksek]
 motion: [yok | sonuk | yayli | yavas]
 colors:
-  primary: '#4f46e5'
-  accent: '#22d3ee'
-  neutral-bg: '#04070d'
-  neutral-fg: '#e2e8f0'
+  primary: '[--primary]'
+  accent: '[--accent]'
+  neutral-bg: '[--bg]'
+  neutral-fg: '[--text]'
 typography:
   display:
-    fontFamily: 'Manrope, -apple-system, sans-serif'
-    fontSize: 'clamp(2.5rem, 6vw, 5rem)'
-    fontWeight: 800
-    lineHeight: 1.03
+    fontFamily: '[FONT_PRESETS başlık ailesi], sans-serif'
+    fontSize: 'clamp(2.25rem, 5vw, 4rem)'
+    fontWeight: 600
+    lineHeight: 1.08
     letterSpacing: '-0.03em'
   body:
-    fontFamily: 'Manrope, -apple-system, sans-serif'
+    fontFamily: '[FONT_PRESETS gövde ailesi], sans-serif'
     fontSize: '1rem'
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: '-0.01em'
 rounded:
   card: '1rem'
-  pill: '999px'
+  control: '[yönün kontrol yarıçapı]'
 spacing:
   section: '5rem'
   gutter: '1.5rem'
@@ -45,7 +45,7 @@ components:
   button-primary:
     backgroundColor: '{colors.primary}'
     textColor: '#ffffff'
-    rounded: '{rounded.pill}'
+    rounded: '{rounded.control}'
     padding: '0.875rem 1.75rem'
 ---
 
@@ -53,7 +53,7 @@ components:
 
 > Bu dosya iki katmanlıdır:
 > - **Frontmatter** — resmi DESIGN.md spec'inin makine-okunur token şeması.
->   `/impeccable document` ve DESIGN.md-uyumlu araçlar bu katmanı okur.
+>   DESIGN.md-uyumlu araçlar bu katmanı okur.
 > - **9 bölüm** — ekosistemin kendi görsel hafıza formatı; agent'lar buradan
 >   pixel-perfect UI üretir.
 >
@@ -71,8 +71,8 @@ components:
 > | 8. Responsive Behavior | `## Layout` (responsive kısmı) |
 > | 9. Agent Prompt Guide | *(ekosisteme özgü — resmi spec'te karşılığı yok)* |
 >
-> `/impeccable document` çalıştırırsan çıktı kanonik başlıklarla gelir; bu
-> tabloyu kullanarak buraya taşı. Frontmatter'ı ezme — token'lar tek kaynaktır.
+> Frontmatter'ı ezme: token'lar tek kaynaktır. Renkler seçilen palet bloğundan,
+> yalnız marka rengi varsa `calm-palette.mjs` çıktısından doldurulur.
 
 Kaynak proje: `~/[PROJE_DIZINI]`
 Versiyon: [FRAMEWORK], [STYLING], [ANIMATION_LIB]

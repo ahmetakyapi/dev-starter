@@ -4,8 +4,8 @@ import { testOnly } from "../_lib/testOnly";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { BOARD, DELAYED, OPEN_TICKETS, TICKETS, periodStats, tl } from "./_data";
 import { PusulaApp } from "./_app";
-import { TanitimPage } from "./_tanitim";
-import { PortfolyoPage } from "./_portfolyo";
+import { TanitimPage } from "./_landing";
+import { PortfolyoPage } from "./_portfolio";
 import { settle } from "./_settle";
 
 /** Telefonda masaüstü öğeleri gizli: yalnızca görüneni tıkla. */
@@ -48,7 +48,7 @@ const meta = {
   component: PusulaApp,
   tags: ["autodocs"],
   parameters: {
-    // a11y TODO (Bildirimler, Oturum Kapalı ve Tanıtım Sayfası: başarı metni 4,42:1, on-brand/75 metin 4,18:1, odak yığını soluk öğeleri): bkz. storybook/A11Y-DURUM.md
+    // a11y TODO (Bildirimler, Oturum Kapalı ve Tanıtım Sayfası: başarı metni 4,42:1, on-brand/75 metin 4,18:1, odak yığını soluk öğeleri): bkz. storybook/A11Y-STATUS.md
     a11y: { test: "todo" },
     layout: "fullscreen",
     docs: {

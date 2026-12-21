@@ -7,39 +7,49 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21
+
+- `designer-eye` skill'i: ekranın tek işi, dokuz ekran kalıbı, sıradaki adımı söyleyen yönlendirme, kendi ekranını eleştirme. `calm-palette.mjs` marka renginden iki temalı, kontrastı ölçülmüş sakin palet üretir.
+- Ekran künyesi (`docs/SCREENS.md`): Kim, Tek İş, Kalıp, Birincil Eylem, Sıradaki Adım, Durumlar. `screen-check.mjs` künyeyi ve kodu denetler (genel buton adı, çıkışsız hata, birden çok birincil eylem); `/plan`, `/story`, `/review-ui`, `gate` Pass 6 ve `design-reviewer` kullanır.
+- `interaction-craft`: odak, sayfa geçişi, panel, grafik, tarih, biçim ve telefon referansları.
+- Dosya, klasör, rota ve belge adları İngilizce; ekran metni Türkçe. Depoda 700'den fazla dosya taşındı, `scripts/scan-names.mjs` (`npm run scan:names`) health-check ve Gate içinde koşar. Skill'ler: `ci-kirmizi→ci-failure`, `davranis-zanaati→interaction-craft`, `kalem-cizim→pen-illustration`, `kurulum-denetimi→setup-audit`, `magaza-incelemesi→store-review`, `minyatur-ikon→miniature-icons`, `piyasa-sinyali→market-signals`. `bootstrap.sh` kopuk eski bağlantıları temizler.
+- Şablon rotaları `/akis→/feed`, `/hesap→/account`; hata sayfaları ne olduğunu ve ne yapılacağını söyler.
+- `uiux`, `frontend`, `gate`, `design-reviewer` rolleri künyeyle çalışır; skill ve agent metinleri için "Modele uyum" kuralları.
+- Örnek sayfa "Taşınma Rehberi": sıradaki adım kartı, sakin görev listesi, tek soruluk akış, kontrol ekranı.
+
 ### Randevu Akışı turu: adım geçişi ve başarı dalgası — 2026-12-19
 
 - `step-flow` bileşeni: iki sütunlu kurulum kabuğu (solda form, sağda canlı önizleme, alt çubuk); buton söz verir, eski adım 180 ms buğulanıp çekilir, başlık yerinde çapraz geçer, yeni adım 320 ms'lik kademeli girişle oturur; odak yeni başlığa (kullanıcı yeni adımda bir alana geçtiyse çekilmez), adım sayısı canlı bölgede; ilk açılış girişsiz, ekran boyu kabukta `animateFirst`.
 - `success-bloom` bileşeni: kopyalandı / rezervasyon geldi gibi gerçek başarı anında yumuşak yeşil halka, isteğe bağlı sıvı bükülme ve parçacık; hareket azaltmada yalnız buton durumu. `copy-button`a geriye uyumlu `tone`, `copiedFill`, `onCopied`, `resetAfter` prop'ları (genişlik sabit).
 - Örnek sayfa "Randevu Kurulumu": dokuz ekran (giriş, bağlantı seçimi, takvim bağlama, haftayı öğrenme, açık saatler, ilk görüşme türü, sayfa yayında, ilk rezervasyon, ana sayfa), seçimlere canlı tepki veren önizlemeler, "Otomatik Oynat" hikayesi.
-- `davranis-zanaati` → `reference/akis.md` (adım geçişi ve başarı anı tablosu); `motion-design` tarifleri; `guides/04` § 18.
+- `interaction-craft` → `reference/flow.md` (adım geçişi ve başarı anı tablosu); `motion-design` tarifleri; `guides/04` § 18.
 
 ### Davranış zanaatı skill'i ve taraması — 2026-12-19
 
-- `davranis-zanaati` skill'i: ekran görüntüsünde değil kullanımda görünen kalite. Tek giriş, dokuz referans (yüzey, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo), ortak sayılar tablosu, föy, ölçülen doğrulama ve "Doğrulayamadıklarım". `assets/use-delayed-flag.ts` (spinner 300/500).
-- `davranis-tara.mjs`: 26 kurallı ✗/? taraması (`--check`, `--json`, `--only`, `--self-test`); health-check öz-sınamayı koşar.
+- `interaction-craft` skill'i: ekran görüntüsünde değil kullanımda görünen kalite. Tek giriş, dokuz referans (yüzey, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo), ortak sayılar tablosu, föy, ölçülen doğrulama ve "Doğrulayamadıklarım". `assets/use-delayed-flag.ts` (spinner 300/500).
+- `behavior-scan.mjs`: 26 kurallı ✗/? taraması (`--check`, `--json`, `--only`, `--self-test`); health-check öz-sınamayı koşar.
 - `frontend`, `design-reviewer` ve `/review-ui` taramayı ve "Doğrulayamadıklarım"ı kullanır; skill yazım kuralına davranış skill'i biçimi eklendi; `guides/04` § 17.
 - Snippet: `data-table` sayısal sıralama, boş hücre "—", `border-separate`; `stream-text` yarım sözcüğü bekletir; `selection-bar` sayıyı durulunca okur; `toast` metne göre okuma süresi ve en az 600 ms yükleniyor; `notice-deck` gizli sekmede dönmez; `pagination` çift tooltip kalktı.
 - Davranış düzeltmeleri, ikinci tur: `toast` aynı mesajı tek karoda "×N" toplar (saat baştan) ve `undo(..., { commit })` ile geç işler (geri alınmadan kapanınca, `pagehide`, ⌘Z); `sheet` ve `swipe-row` bırakışı konum + hız izdüşümüyle verir, sınırlarda lastik (.55), süre bırakış hızından; `arc-carousel` kısa fiskeyi tanır; `digit-roll` değişimin yönünde döner (600 ms, 30 ms kademe, yay yok); `skeleton` ekran boyunca tek parıltı (sabit ek, kökte tek saat); `route-progress` çubuğu 300 ms sonra çıkar, en az 500 ms kalır, 200 ms'de biter; yeni `use-delayed-flag` kancası (`search-field`, `auth-card`, `feedback-widget`, `approval-card` spinner'ları geciktirir); `channel-matrix` `border-separate`; `dialog`, `sheet`, `command-palette`, `media-lightbox`, `product-tour`, `use-scroll-lock` açanı Safari'de de bulur. Tarama `?` bulguları ayıklandı, bilinçli olanlar `davranis-ok` ile işaretli.
-- `kalem-cizim` skill'i: plan JSON'undan 2:1 izometrik, `currentColor` + üç tonlu SVG üreten `ciz.mjs` (`--check`, `--animate`, `--sheet`, `--tsx`, `--sync`, `--self-test`); yeni `spot-art` bileşeni (7 hazır çizim, `draw` ile kendini çizer); `empty-state` sahnesi ve Pusula gelen kutusunun boş filtresi onu kullanır; health-check çizim verisinin planlarla güncel olduğunu denetler.
-- `minyatur-ikon` skill'i: onaylı çapa ikonla tutarlı boyutlu ikon seti; `ikon-kes.mjs` (köşeden zemin, halesiz kenar, eşit görsel ağırlık, @1x/@2x) ve `ikon-denetle.mjs` (manifest + dosya denetimi), yalnız node yerleşikleri.
+- `pen-illustration` skill'i: plan JSON'undan 2:1 izometrik, `currentColor` + üç tonlu SVG üreten `draw.mjs` (`--check`, `--animate`, `--sheet`, `--tsx`, `--sync`, `--self-test`); yeni `spot-art` bileşeni (7 hazır çizim, `draw` ile kendini çizer); `empty-state` sahnesi ve Pusula gelen kutusunun boş filtresi onu kullanır; health-check çizim verisinin planlarla güncel olduğunu denetler.
+- `miniature-icons` skill'i: onaylı çapa ikonla tutarlı boyutlu ikon seti; `cut-icons.mjs` (köşeden zemin, halesiz kenar, eşit görsel ağırlık, @1x/@2x) ve `check-icons.mjs` (manifest + dosya denetimi), yalnız node yerleşikleri.
 - Eğri ailesi koda girdi (açık karar 6): `--ease-brand-in`, `--ease-loop`, `--ease-move` tema paketinde ve iki şablonun `globals.css`inde; `EASE_IN`, `EASE_LOOP`, `EASE_MOVE` ve `exitOf(giriş)` (süre %55, ease-in) `@ahmetakyapi/ui` `variants`ında ve şablonların `lib/motion.ts`inde; `motion.easeIn/easeLoop/easeMove` tema tokenında. Paketin `slideDown`, `modalBackdrop`, `modalPanel` çıkışları `exitOf` kullanır; eşitliği sözleşme testi korur. Bağlı katmanların hepsi tetikleyiciden açılıyor (karar 1, doğrulandı); `tooltip` başlangıç ölçeği .96 → .98. `guides/04` § 2 ve § 17 güncellendi.
-- Açık kararlar kapandı (`decisions.md` → "açık kararlar kapandı"): devre dışı imleç `cursor-default`, kontrolü kapatan `pointer-events-none` kalktı (hover/basış yalnız etkin kontrolde, `aria-disabled` tıklamayı işleyici yutar; `FormSubmit` ikinci gönderimi artık engeller); `stateful-button` etiketi değişir, genişliği değişmez (yüzler tek hücrede üst üste); beğeni pop'u yalnız açarken 1 → 1.15 → 1; basış ölçeği boya bağlı (.92 / .97 / .98, şablon ve paket `Button` dahil); `site-preview` ve `icon-button`da yerli `title` kalktı (`showTitle` isteğe bağlı); kontrolü adlandıran `aria-label` Title Case; `kadar`/`göre`/`sonra`/`önce` başlıkta büyük, `için` küçük (`slide-confirm` ve hikayelerdeki başlık ortası "İçin" düzeldi). `davranis-tara` `cursor-not-allowed`ı da yakalar.
+- Açık kararlar kapandı (`decisions.md` → "açık kararlar kapandı"): devre dışı imleç `cursor-default`, kontrolü kapatan `pointer-events-none` kalktı (hover/basış yalnız etkin kontrolde, `aria-disabled` tıklamayı işleyici yutar; `FormSubmit` ikinci gönderimi artık engeller); `stateful-button` etiketi değişir, genişliği değişmez (yüzler tek hücrede üst üste); beğeni pop'u yalnız açarken 1 → 1.15 → 1; basış ölçeği boya bağlı (.92 / .97 / .98, şablon ve paket `Button` dahil); `site-preview` ve `icon-button`da yerli `title` kalktı (`showTitle` isteğe bağlı); kontrolü adlandıran `aria-label` Title Case; `kadar`/`göre`/`sonra`/`önce` başlıkta büyük, `için` küçük (`slide-confirm` ve hikayelerdeki başlık ortası "İçin" düzeldi). `behavior-scan` `cursor-not-allowed`ı da yakalar.
 - `scripts/scan-casing.mjs` (`npm run scan:casing`): rol bazlı Title Case taraması, küçük sözcükler `snippets/tr-text.ts`ten; `agent-feed` başlığı "Senin için de" düzeldi.
 
 ### Uzun oturum kurulumu ve iki yeni skill — 2026-12-19
 
-- `kurulum-denetimi` skill'i: bir depoyu uzun, gözetimsiz oturuma hazırlar. CLAUDE.md'yi yalnız koddan görünmeyene indirir, sert kuralları deny / hook / CI / yargı diye ayırır, geri alınmayan komutlara deny, koruyucu dosyalara `ask` koyar, `./scripts/check.sh` + Stop hook'u, önce yazılan kabul testleri, `REVIEW.md` ve koordinatör kuralları.
+- `setup-audit` skill'i: bir depoyu uzun, gözetimsiz oturuma hazırlar. CLAUDE.md'yi yalnız koddan görünmeyene indirir, sert kuralları deny / hook / CI / yargı diye ayırır, geri alınmayan komutlara deny, koruyucu dosyalara `ask` koyar, `./scripts/check.sh` + Stop hook'u, önce yazılan kabul testleri, `REVIEW.md` ve koordinatör kuralları.
 - Stop hook'u (`on-stop.sh`): yalnız bulutta, boş turda ve aynı ağaçta koşmaz, 3 düşüşte vazgeçer; `test-hooks.sh`e yedi davranış testi (124/124).
 - Şablonlar: `.claude/hooks/on-stop.sh`, `scripts/check.sh`, `REVIEW.md`, `verify` skill'i, deny ve `ask` kuralları; dört dosya `SHARED_TEMPLATE_FILES`e girdi.
 - Bu depo: `scripts/check.sh`, kök `REVIEW.md`, Stop hook'u, deny kuralları; `rules/dev-cycle.md`de önce kabul testi ve taze bağlamlı inceleme; `AGENT_PROTOCOL.md` → Koordinatör Kuralları; kök CLAUDE.md klasör turu `docs/ECOSYSTEM.md`ye bırakıldı.
-- `piyasa-sinyali` skill'i: yapay zekâ ile işlem sinyali kurmanın on altı ilkesi (puanlama, başabaş isabet, kesim sonrası test, etkin görüş sayısı, kalibrasyon, frenler model dışında, dört basamaklı yükseliş).
+- `market-signals` skill'i: yapay zekâ ile işlem sinyali kurmanın on altı ilkesi (puanlama, başabaş isabet, kesim sonrası test, etkin görüş sayısı, kalibrasyon, frenler model dışında, dört basamaklı yükseliş).
 
 ### Telefon görünümü ve yükleyiciler — 2026-12-18
 
 - Mobil görünümde telefonlar yan yana değil: her örnek bir satır, solda telefon, sağda adı, açıklaması ve telefonda ölçülen üç şey (yatay taşma, en küçük dokunma alanı ve hangi öğeler, en küçük yazı). Sayfa künyesi (bileşen, kategori, dosya, cihaz, görünüm) başta bir kez. "Tam Ekran Aç" ve "Web'de Gör" her satırda.
 - Yükleme: belge sayfası iskeleti ("Sayfa Hazırlanıyor"), telefon ekranında telefon oranında iskelet ve yumuşak geçiş, belge içeriği kısa yükselişle girer; hareket azaltılmışsa durur.
-- Telefon gerçek cihaz gibi sabit boyda (390 × 844): uzun içerik telefonun İÇİNDE kayar (kaydırma çubuğu gizli, sona gelince sayfa devam eder), altta "Kaydır" ipucu. Telefon ekranda gerçek cihaz ölçüsünde (~0,66 oran, ~7 × 14,7 cm), pencereye göre değişmez; sol hücrede üstten ve alttan eşit payla ortalı, sütun 360 px. Sağdaki künye telefonla aynı dikey eksende ortalı ve sabit (yapışkan değil); "Tam Ekran Aç" / "Web'de Gör" 36 px, sayfanın yazı tipinde (önceki geçersiz `font: … inherit` kısaltması butonları sistem yazı tipine düşürüyordu). Künye artık telefona yapışık yarım panel değil, sahnenin içinde ~55 px açıkta duran kendi kartı (en çok 640 px); üç ölçüm geniş kartta yan yana karo, darda alt alta satır. Tüm Kütüphane'de her bileşenin adı (alt yazının bütünü) ve grafik kartlarındaki dosya etiketi o bileşenin sayfasını açar; eşleme elle yazılmaz, hikaye dosyalarının `id` ve `component` alanlarından çıkar (`_kapsam.ts` → `PAGE_OF`). Aynı gün denenen "telefon içerik kadar uzar" sahibinin itirazıyla geri alındı. `DeviceFrame` yuvası da kırpmak yerine içinde kayar.
+- Telefon gerçek cihaz gibi sabit boyda (390 × 844): uzun içerik telefonun İÇİNDE kayar (kaydırma çubuğu gizli, sona gelince sayfa devam eder), altta "Kaydır" ipucu. Telefon ekranda gerçek cihaz ölçüsünde (~0,66 oran, ~7 × 14,7 cm), pencereye göre değişmez; sol hücrede üstten ve alttan eşit payla ortalı, sütun 360 px. Sağdaki künye telefonla aynı dikey eksende ortalı ve sabit (yapışkan değil); "Tam Ekran Aç" / "Web'de Gör" 36 px, sayfanın yazı tipinde (önceki geçersiz `font: … inherit` kısaltması butonları sistem yazı tipine düşürüyordu). Künye artık telefona yapışık yarım panel değil, sahnenin içinde ~55 px açıkta duran kendi kartı (en çok 640 px); üç ölçüm geniş kartta yan yana karo, darda alt alta satır. Tüm Kütüphane'de her bileşenin adı (alt yazının bütünü) ve grafik kartlarındaki dosya etiketi o bileşenin sayfasını açar; eşleme elle yazılmaz, hikaye dosyalarının `id` ve `component` alanlarından çıkar (`_coverage.ts` → `PAGE_OF`). Aynı gün denenen "telefon içerik kadar uzar" sahibinin itirazıyla geri alındı. `DeviceFrame` yuvası da kırpmak yerine içinde kayar.
 - `npm run scan:touch` (storybook): bütün hikayeleri 390 px'te tarar (taşma, hata, 24 px dokunma hedefi). İlk koşuda 63 bulgu; aralık istisnası ve modal arkası ayıklanınca kalan gerçekler düzeldi: yarım yıldızlı `Rating` her yarı 24 px, Karo Haritası "Veri Değişimi" %1 altını Diğer'de toplar. Sonuç: 1008 hikaye, 0 bulgu.
 - Ölçümün bulduğu iki gerçek sorun düzeldi: `AttentionList` eylem bağlantısının dokunma alanı görünmez `::before` ile ~42 px (satır boyu aynı); Pusula satış dağılımında %4 altı kalemler Diğer'de (telefonda 20 px'lik karo kalmıyor).
 
@@ -92,11 +102,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ### App Store gönderim kapısı — 2026-12-13
 
-- Yeni skill `machine/skills/magaza-incelemesi/`: iOS uygulamasını (Capacitor, Swift, React Native, Expo) göndermeden önce salt okunur denetler. Üç mod var: denetim, ret kurtarma (Düzelt / Açıkla / İtiraz / Yorum sor + Resolution Center cevabı) ve 4.3 spam analizi. Bulgular ENGEL / UYARI / ELLE seviyelerinde, dosya:satır ve çözümüyle geliyor.
-- `scripts/tara.mjs`: bağımlılıksız Node tarayıcısı. Şunları yakalar: izin metni eksik ya da belirsiz (5.1.1), hesap silme yok (5.1.1(v)), Apple ile Giriş yok (4.8), Geri Yükle / Kullanım Koşulları / Gizlilik bağlantısı olmayan ödeme ekranı (3.1.1, 3.1.2), dış ödeme (3.1.3), uzak adres yükleyen Capacitor kabuğu (4.2), uzaktan bayrak ve kapalı özellik (2.5.19), canlı güncelleme ve `eval` (2.5.2), ATT'siz izleme SDK'sı (5.1.2), `PrivacyInfo.xcprivacy` eksik, ilk açılışta puan isteği (5.6.1), açılış ekranı tanımı yok, web çıktısına sızan sır dosyası, şablon paket kimliği ve adı. ENGEL varsa çıkış kodu 1. Hatalı ve temiz iki sahte projeyle `tara.test.mjs` (vitest).
-- `reference/kurallar.md`: Apple'ın 16 Ekim 2026 metnine göre madde → ne ister → nasıl bakılır (2.5.19 yeni, 3.1.1(a) ABD istisnası). `ret-kurtarma.md`, `spam-4-3.md`, `assets/inceleme-notu.md` şablonu da eklendi.
+- Yeni skill `machine/skills/store-review/`: iOS uygulamasını (Capacitor, Swift, React Native, Expo) göndermeden önce salt okunur denetler. Üç mod var: denetim, ret kurtarma (Düzelt / Açıkla / İtiraz / Yorum sor + Resolution Center cevabı) ve 4.3 spam analizi. Bulgular ENGEL / UYARI / ELLE seviyelerinde, dosya:satır ve çözümüyle geliyor.
+- `scripts/scan.mjs`: bağımlılıksız Node tarayıcısı. Şunları yakalar: izin metni eksik ya da belirsiz (5.1.1), hesap silme yok (5.1.1(v)), Apple ile Giriş yok (4.8), Geri Yükle / Kullanım Koşulları / Gizlilik bağlantısı olmayan ödeme ekranı (3.1.1, 3.1.2), dış ödeme (3.1.3), uzak adres yükleyen Capacitor kabuğu (4.2), uzaktan bayrak ve kapalı özellik (2.5.19), canlı güncelleme ve `eval` (2.5.2), ATT'siz izleme SDK'sı (5.1.2), `PrivacyInfo.xcprivacy` eksik, ilk açılışta puan isteği (5.6.1), açılış ekranı tanımı yok, web çıktısına sızan sır dosyası, şablon paket kimliği ve adı. ENGEL varsa çıkış kodu 1. Hatalı ve temiz iki sahte projeyle `tara.test.mjs` (vitest).
+- `reference/rules.md`: Apple'ın 16 Ekim 2026 metnine göre madde → ne ister → nasıl bakılır (2.5.19 yeni, 3.1.1(a) ABD istisnası). `rejection-recovery.md`, `spam-4-3.md`, `assets/review-note.md` şablonu da eklendi.
 - `hooks/session-brief.sh`: haftalık tur hatırlatması `git log --since=<tarih>` ile sayıyordu; git yalın tarihi günün o anki saatiyle okuduğu için test sabah 09:00'dan önce kırılıyordu. Sınır artık tur gününün sonu (`<tarih> 23:59:59`).
-- `game-dev`: mağaza satırı bu skill'e bağlandı; `mobil-magaza.md`deki 4.7 açıklaması güncel metne göre düzeltildi (4.7 artık dışarıdan yüklenen mini oyunları kapsıyor, paket içi kuralı 4.2'den geliyor), 2.5.19 satırı eklendi.
+- `game-dev`: mağaza satırı bu skill'e bağlandı; `mobile-stores.md`deki 4.7 açıklaması güncel metne göre düzeltildi (4.7 artık dışarıdan yüklenen mini oyunları kapsıyor, paket içi kuralı 4.2'den geliyor), 2.5.19 satırı eklendi.
 
 ### CI dakikası tasarrufu — 2026-12-12
 
@@ -109,7 +119,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 ### Kırmızı CI e-postaları: tarama ve önleme — 2026-12-11
 
 - `release.yml`: yayın yalnız `main`deki commit'ten; elle tetikleme başka daldan, etiket `main`de olmayan commit'ten ilk adımda durur (mistakes.md #136).
-- Yeni skill `machine/skills/ci-kirmizi/`: kırmızı GitHub Actions / Vercel koşusunun günlüğünü `gh api` ile okur, altı sınıftan birine koyar, düzeltir ve önleyici kuralı projeye yazar.
+- Yeni skill `machine/skills/ci-failure/`: kırmızı GitHub Actions / Vercel koşusunun günlüğünü `gh api` ile okur, altı sınıftan birine koyar, düzeltir ve önleyici kuralı projeye yazar.
 - Global CLAUDE.md → Commit ve Push: "Kırmızı CI e-postası gelmesin" kuralı (CI'ın yerel aynası, yarım iş push'u yok, ajan dallarında Vercel önizlemesi kapalı). mistakes.md #137.
 
 ### Oyun geliştirme sistemi — 2026-12-11
@@ -997,7 +1007,7 @@ Referans ui.wensity.com (dil öğrenildi, kod alınmadı; `knowledge/decisions.m
     (+ ilk dalganın `chart-card`, `stage-bars`, `track-bar-chart`, `ring-chart`).
   - Bloklar: `app-shell`, `auth-card`, `settings-dialog`, `agent-plan`,
     `chat-composer`, `chat-thread`, `palette-switcher`.
-- **`snippets/ui/vitrin/`**: giriş + beş grup sayfası, her bileşenin doğru kullanımı.
+- **`snippets/ui/demos/`**: giriş + beş grup sayfası, her bileşenin doğru kullanımı.
 - **`templates/*/app/palettes.css`** (isteğe bağlı): on palet + palet seçici
   noktaları (`--swatch-*`), `scripts/build-template-palettes.mjs` ile
   tokens.ts'ten üretilir; contract testi eşliği denetler.
@@ -1144,7 +1154,7 @@ Referans ui.wensity.com (dil öğrenildi, kod alınmadı; `knowledge/decisions.m
   hedefe ışınlamaz, bacaklardan oluşan bir plan başlatır. `figure-kit.ts`e
   `carryLeg` (olaysız taşıma, periyotlu değerde kısa yoldan), `walkLeg` (olaylı
   yürüyüş), `planAt`, `planLength` ve `crossings` (ileri geçilen işaretler; geri
-  sarma olay üretmez) eklendi. Kural ve ölçüler `aciklayici-figur.md` → § 5 ve
+  sarma olay üretmez) eklendi. Kural ve ölçüler `explainer-figure.md` → § 5 ve
   § 9 "Seans Zili, üçüncü sürüm"; kısa örnek `knowledge/patterns.md`te.
 - **README → Açıklayıcı Figürler**: anatomy kitinin kurulum, projeye ekleme,
   doğrulama ve kullanım adımları tek tabloda; oynatma desenine bağlantı.
@@ -1174,7 +1184,7 @@ lemo-opuscar, pdoom-video, PDoomVideo, mg-styles-15, ClaudeAnimationBase,
 awesome-claude-5-5-videos, opus-video-prompts) skill'le karşılaştırıldı.
 MIT/CC BY kaynaklardan atıfla uyarlandı; lisanssız iki depodan yalnız fikir
 alındı; şarkı, söz, font ve Clawd karakteri gibi kapsam dışı varlıklar
-alınmadı (`reference/kaynaklar.md`).
+alınmadı (`reference/sources.md`).
 
 #### Düzeltildi
 
@@ -1201,13 +1211,13 @@ alınmadı (`reference/kaynaklar.md`).
   `--workers` (işçi başına ayrı tarayıcı), kaldığı yerden sürme;
   `film-sheet.mjs`: `--crop`, `--cuts`; `film-page.html`: `?audio=` ile ses
   saatine kilitli önizleme.
-- `reference/muzik-klibi.md`: şarkıdan film — ölçülmüş vuruş ızgarası,
+- `reference/music-video.md`: şarkıdan film — ölçülmüş vuruş ızgarası,
   sözden türeyen kesme, sözcük düzeyinde hizalama hattı, mp3 kodlayıcı
   gecikmesi tuzağı, hak durumu; `film-kit.ts` müzik yardımcıları.
-- `reference/karakter.md` + `assets/character-kit.ts`: çizilmiş görünüşler,
+- `reference/character.md` + `assets/character-kit.ts`: çizilmiş görünüşler,
   veri olarak duygular, oynanan duygu geçişi, kol ucunda prop (kendi
   karakterimiz "Mürekkep").
-- `reference/stil-tarifleri.md`: morph, çizgi, sıvı, Bauhaus, piksel
+- `reference/style-recipes.md`: morph, çizgi, sıvı, Bauhaus, piksel
   tarifleri sayılarla; film stili kartı ve değişikliğin üç kovası.
 - İnceleme: en zor 2–4 sn kapısı + sıra-bağımsızlık testi, bağımsız jüri
   (7 boyut, sabit çapalar), 17 satırlık saha tuzakları tablosu, temaslar.
@@ -1566,7 +1576,7 @@ uygulandı, her grubu bağımsız bir gözden geçirici denetledi. Kalıcı ders
   döner parçayı da derleyip render ediyor.
 - Şablonların figür ESLint ayarına `@typescript-eslint/no-unused-expressions`
   (lathe.mjs'in kısa devre ifadesi; uyarısız lint için).
-- `aciklayici-figur.md` § 9: Kural Tezgahı ve Seans Zili, ölçümle bulunan hatalar.
+- `explainer-figure.md` § 9: Kural Tezgahı ve Seans Zili, ölçümle bulunan hatalar.
 
 ### Eklendi — 2026-10-12 (ikinci geçiş: şablonlar)
 
@@ -1624,7 +1634,7 @@ uygulandı, her grubu bağımsız bir gözden geçirici denetledi. Kalıcı ders
 
 - **`motion-film` 1.3.0** — skill'in sayıları Açılış Zili'nin 125
   animasyonuna uygulandı; yöntem ve tuzaklar geri yazıldı:
-  - `reference/arayuz-denetimi.md` (yeni): envanter → sınıf → sayı → ölçüm,
+  - `reference/ui-audit.md` (yeni): envanter → sınıf → sayı → ölçüm,
     sınıf başına süre/eğri tablosu, ölçümle bulunan tuzaklar (modül CSS'i
     varsayılan eğriyi almıyor, `left` → `translate`/`cqw`, 0'dan sayan veri,
     uzun kademe), son kareyi basan figür deseni (`PlayOnView`).
@@ -1638,14 +1648,14 @@ uygulandı, her grubu bağımsız bir gözden geçirici denetledi. Kalıcı ders
 - **`motion-film` 1.2.0** — Florence'ın "Opus 5.5 Motion Lab" makalesinden:
   - § 0 "Sıfat değil sayı": sekiz satırlık yönlendirilmiş prompt (GOAL · OUTPUT ·
     TIME · LOOK · MOTION · SHOTS · BANNED · QA), tek kahraman hiyerarşisi.
-  - `reference/sayilar.md` (yeni): eğri tablosu, sönüm oranı ζ, süre ve kademe,
+  - `reference/numbers.md` (yeni): eğri tablosu, sönüm oranı ζ, süre ve kademe,
     vuruş ızgarası, bekleme, kamera, WCAG, sıfat → sayı çevirisi.
-  - `reference/prompt-kaliplari.md`: yönlendirilmiş prompt, canlı yasak listesi,
+  - `reference/prompt-patterns.md`: yönlendirilmiş prompt, canlı yasak listesi,
     kare numaralı inceleme notları, belirti → düzeltme tablosu, fiş tutmak.
-  - `reference/video-uretimi.md`: render sözleşmesi (`renderAt(t)`, 0..N−1,
-    `?t` dondurma), döngü kuralları, GIF/X biçimleri. `ses.md`: ses ölçülür
+  - `reference/video-generation.md`: render sözleşmesi (`renderAt(t)`, 0..N−1,
+    `?t` dondurma), döngü kuralları, GIF/X biçimleri. `sound.md`: ses ölçülür
     (1 kare sonra, kosinüs fazı, telefon bandı, −14 LUFS / −2,2 dBTP).
-    `inceleme-dongusu.md`: soğan kabuğu, hız grafiği, sayısal denetim.
+    `review-loop.md`: soğan kabuğu, hız grafiği, sayısal denetim.
   - `assets/motion-tokens.ts` (yeni): `EASE`, `MS`, `STAGGER`, kapalı biçim
     `spring(t, ζ, f)`, JS `bezier()`, `beatFrame`, `holdFor`, `RANK`, `loopPhase`.
   - `assets/film-page.html`: `renderAt(t)` (CSS/WAAPI animasyonlarını da dondurur),
@@ -1658,7 +1668,7 @@ uygulandı, her grubu bağımsız bir gözden geçirici denetledi. Kalıcı ders
 
 - **`motion-film` 1.1.0** — wheresryan22/anatomy'den (MIT) damıtılan açıklayıcı
   figür kuralları (Meng To'nun "visual explainer" paylaşımı):
-  - `reference/aciklayici-figur.md`: nesne açıklamanın kendisidir, boyut
+  - `reference/explainer-figure.md`: nesne açıklamanın kendisidir, boyut
     (Figür/Kahraman/Destan), doğru önce (saf model), figür kartı ve canlı
     künye, sahne çipleri, hareket (dt kırpma, takip, yay, settle, burst, boşta
     tur, ekran dışında durma ve SON kayıt tuzağı), erişilebilirlik, çizim
@@ -1666,7 +1676,7 @@ uygulandı, her grubu bağımsız bir gözden geçirici denetledi. Kalıcı ders
   - `assets/figure-kit.ts`: `watchVisibility`, `loop`, `follow`, `spring`,
     `settle`, `burst`, `idleTour`, `quietAnnouncer`, `cueWindow` (tsc --strict temiz).
   - `SKILL.md` § 7b, kod ve referans tabloları, teslim listesine üç madde;
-    `kaynaklar.md`ye anatomy satırı.
+    `sources.md`ye anatomy satırı.
 - `machine/bootstrap.sh`: anatomy skill'ini `~/.claude/skills/anatomy`ye klonlar
   (varsa `pull --ff-only`, git deposu değilse dokunmaz); `machine/README.md`.
 

@@ -16,10 +16,10 @@ import {
   type Reading,
   type Outage,
 } from "./_data";
-import { allInvoices, getFinance, isOverdue, type EffectiveInvoice } from "./_data-finans";
-import { accountOf, allCustomers, isRisky } from "./_data-musteri";
+import { allInvoices, getFinance, isOverdue, type EffectiveInvoice } from "./_data-finance";
+import { accountOf, allCustomers, isRisky } from "./_data-customer";
 import { effectiveMeters, effectiveOutages, effectiveReadings } from "./_ops";
-import { TRANSFORMER_LOADS } from "./_data-yeni";
+import { TRANSFORMER_LOADS } from "./_data-new";
 import { getApprovals } from "./_permissions";
 import { getApplications, getCalls, getCredits, getDataRequests, getDisputes, getLeaks, getStock, getWorkOrders, getNotifications } from "./_store";
 import { reconnectSla } from "./_cutpolicy";

@@ -100,11 +100,12 @@ Her eksene 1-5 puan ve en fazla 3 kanıtlı bulgu:
 | Eksen | Ne arıyorsun |
 |---|---|
 | Hiyerarşi | Göz ilk nereye gidiyor, doğru yere mi? Başlık/gövde/künye ölçüsü ayrışıyor mu? |
+| Yönlendirme | Ekrana ilk kez bakan biri 5 saniyede ne yapacağını söyleyebiliyor mu? Tek birincil eylem, sıradaki adım görünür, biten iş geri çekilmiş, çok adımlı işte nerede olduğu belli, hata çıkışı var (`~/dev-starter/machine/skills/designer-eye/reference/guidance.md`). Dene: hedefi yalnız ekrandaki yazılarla tamamla, takıldığın yeri bulgu yaz |
 | Tipografi | Punto ölçeği dışı değer, satır uzunluğu (45-80 karakter), text-wrap balance, Title Case |
 | Aralık ve Hiza | Aynı rolde farklı boşluk, kolonların hattı, yan yana ölçülerin aynı çizgide bitmesi |
 | Renk ve Tema | Token dışı renk, açık temanın ters çevrilmiş mi yeniden tasarlanmış mı olduğu, kontrast; renk ölçüsü (`guides/00` § 5: birincil renk yalnız eylemde, süs başlığı nötr); gri ton testi (`scan:responsive --grayscale` eşi, `GRI-TON` bulgusu): asıl eylem renksiz de seçiliyor mu |
 | Hareket | Süre ve eğri tutarlılığı, reduced-motion, layout kayması (CLS), gereksiz animasyon |
-| Davranış | Ekran görüntüsünde değil kullanımda görünen kusur (`~/dev-starter/machine/skills/davranis-zanaati/SKILL.md`): katman kökü ve çıkış, basış/odak/yükleniyor genişliği, spinner gecikmesi ve alt sınırı, alt menü niyeti, sürükleme bırakışı, liste ve sayı titremesi, bildirim süresi, tablo yeniden yüklemesi. Önce `node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs <kaynak>`; sonra matriste aç-kapa on kez, 400 ms gecikme taklidi, dokunma öykünmesi. Ölçemediğini "Doğrulayamadıklarım"a yaz |
+| Davranış | Ekran görüntüsünde değil kullanımda görünen kusur (`~/dev-starter/machine/skills/interaction-craft/SKILL.md`): katman kökü ve çıkış, basış/odak/yükleniyor genişliği, spinner gecikmesi ve alt sınırı, alt menü niyeti, sürükleme bırakışı, liste ve sayı titremesi, bildirim süresi, tablo yeniden yüklemesi. Önce `node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs <kaynak>`; sonra matriste aç-kapa on kez, 400 ms gecikme taklidi, dokunma öykünmesi. Ölçemediğini "Doğrulayamadıklarım"a yaz |
 | Durumlar | Boş, yükleniyor, hata, uzun metin, tek öğe, çok öğe |
 | Erişilebilirlik | Odak, kontrast, hedef boyutu, `aria` cümleleri, başlık sırası |
 | Duyarlılık | 390'da taşma, kırılan tablolar, gizlenen kaydırma |

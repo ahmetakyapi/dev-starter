@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stop kancası — Claude "bitti" demeden önce scripts/check.sh koşar.
-# Kaynak: ~/dev-starter/machine/skills/kurulum-denetimi/scripts/on-stop.sh
+# Kaynak: ~/dev-starter/machine/skills/setup-audit/scripts/on-stop.sh
 # (projeye .claude/hooks/on-stop.sh olarak kopyalanır).
 #
 # Çıkış kodları (Claude Code sözleşmesi):

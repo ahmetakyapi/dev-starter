@@ -5370,7 +5370,7 @@
       "name": "spot-art",
       "title": "Kalem Çizimi",
       "category": "Form ve Gezinme",
-      "description": "Tek kalemden izometrik çizim: sayfa düzeyi boş durumun sahnesi (gelen kutusu, sonuç yok, dosya bırak, tamamlandı) ve üç adımlı süreç kartı (planla, kur, yayına al); `draw` ile kendini çizer. Veri `kalem-cizim` skill'inin üreticisinden",
+      "description": "Tek kalemden izometrik çizim: sayfa düzeyi boş durumun sahnesi (gelen kutusu, sonuç yok, dosya bırak, tamamlandı) ve üç adımlı süreç kartı (planla, kur, yayına al); `draw` ile kendini çizer. Veri `pen-illustration` skill'inin üreticisinden",
       "file": "snippets/ui/spot-art.tsx",
       "client": true,
       "storyId": "spot-art",

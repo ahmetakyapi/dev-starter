@@ -1,8 +1,8 @@
 import { parseFeedItem, type FeedItem } from "@/components/feed/agent-feed-core";
 
 /**
- * Yalnız GELİŞTİRMEDE, veritabanı ya da oturum yokken `/akis`i dolduran
- * örnek öğeler. Üretimde hiç okunmaz (`app/akis/page.tsx`). Gerçek üretici
+ * Yalnız GELİŞTİRMEDE, veritabanı ya da oturum yokken `/feed`i dolduran
+ * örnek öğeler. Üretimde hiç okunmaz (`app/feed/page.tsx`). Gerçek üretici
  * yazılınca bu dosya silinebilir; sayfa kendiliğinden gerçek veriye geçer.
  */
 

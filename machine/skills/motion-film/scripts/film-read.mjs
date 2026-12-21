@@ -2,7 +2,7 @@
 /**
  * film-read — ekrandaki her yazı okunacak kadar duruyor mu?
  *
- * Kural (tek kaynak: reference/yonetmenlik.md §2): bir yazı ekranda en az
+ * Kural (tek kaynak: reference/directing.md §2): bir yazı ekranda en az
  *   harf ÷ 15 + 1,5 sn
  * kalır. Harf = boşluk dışındaki karakterler. Daktilo yazısı ilk karesinden
  * sayılır ama süresi TAM metnin uzunluğundan hesaplanır: yazılırken de okunuyor,
@@ -10,7 +10,7 @@
  *
  *   node film-read.mjs film.html [--size=1920x1080] [--step=0.0417] [--samples=7]
  *
- * Sözleşme (reference/video-uretimi.md): window.TEXTS iki biçimde gelir.
+ * Sözleşme (reference/video-generation.md): window.TEXTS iki biçimde gelir.
  *   Dizi:   [{ id, text, from, to, box? | sel? }]  — from/to saniye; box (t) => [x0, y0, x1, y1]
  *           ya da sabit [x0, y0, x1, y1], sel bir CSS seçicisi. Kutu varsa yazının
  *           ömrü boyunca --samples anda ölçülür: hiç tam kadrajda değilse ihlal.
@@ -25,7 +25,7 @@
  */
 import { filmUrl, launch, newPage, parseArgs, waitReady, watchPage } from "./film-browser.mjs";
 
-/** Okuma hızı ve oturma payı: yonetmenlik.md §2 ile aynı sayılar; biri değişirse öteki de. */
+/** Okuma hızı ve oturma payı: directing.md §2 ile aynı sayılar; biri değişirse öteki de. */
 const LETTERS_PER_SEC = 15, SETTLE_SEC = 1.5;
 
 const { args, target } = parseArgs();
@@ -100,7 +100,7 @@ await env.browser.close();
 
 if (res.missing || (!res.items.length && !res.never?.length)) {
   console.error(`film-read: DENETLENMEDİ — ${res.missing || "window.TEXTS bütün film boyunca hiç yazı döndürmedi"}. ` +
-    "Sözleşme: reference/video-uretimi.md § TEXTS. Bu geçti demek değil.");
+    "Sözleşme: reference/video-generation.md § TEXTS. Bu geçti demek değil.");
   process.exit(2);
 }
 

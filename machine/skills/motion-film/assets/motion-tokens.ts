@@ -1,13 +1,13 @@
 /**
  * Hareket token'ları — tek dosya, her yerde içe aktarılır, satır içi sayı yok.
  *
- * Sayılar `reference/sayilar.md`den (Florence, "Opus 5.5 Motion Lab"; Easings,
+ * Sayılar `reference/numbers.md`den (Florence, "Opus 5.5 Motion Lab"; Easings,
  * Material 3, NN/g, WCAG). Projenin kendi eğrisi varsa (Açılış Zili:
  * `--ease-brand` = ease-out-quint) ENTER onu gösterir; `--ease-spring`
  * gibi taşan eğri yalnız POP'tur ve yalnız tek küçük öğede.
  *
  * Her fonksiyon zamanın SAF fonksiyonudur: N. kare 0..N−1 hesaplanmadan
- * çizilir (render sözleşmesi, `reference/video-uretimi.md`).
+ * çizilir (render sözleşmesi, `reference/video-generation.md`).
  */
 
 /** cubic-bezier dörtlüleri (CSS'te `cubic-bezier(${EASE.enter})`). */

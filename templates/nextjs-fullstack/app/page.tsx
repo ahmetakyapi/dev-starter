@@ -86,7 +86,7 @@ const NEXT_STEPS = [
   },
   {
     title: "Akışı Dene",
-    body: "/akis geliştirmede demo verisiyle açılır. Gerçek öğeleri lib/feed.ts içindeki addFeedItem yazar.",
+    body: "/feed geliştirmede demo verisiyle açılır. Gerçek öğeleri lib/feed.ts içindeki addFeedItem yazar.",
   },
   {
     title: "Bu Sayfayı Sil",

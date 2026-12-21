@@ -1,5 +1,5 @@
 import { SUPPLIERS } from "./_data";
-import { findCustomer } from "./_data-musteri";
+import { findCustomer } from "./_data-customer";
 import { effectiveMeters } from "./_ops";
 import { getStock } from "./_store";
 import type { Page, Params } from "./_ui";

@@ -112,7 +112,7 @@ Bir şablon kopyasında (scratchpad'e `templates/nextjs-fullstack` kopyala,
   `parameters.docs.story.inline = false`. Her yeni bileşen Pusula'da
   (`storybook/stories/showcase/_*.tsx`) gerçek bir yerde kullanılır; yeni sayfa
   dosyası açtıysan `Kapsam.stories.tsx` → `PAGE_OF`. Aynı bileşen "Her Şey
-  Bir Arada"da da bir kuyu alır (`storybook/stories/amiral/_ekler.tsx` ya da
+  Bir Arada"da da bir kuyu alır (`storybook/stories/flagship/_extras.tsx` ya da
   grubun dosyası + `_data.ts` → `GROUP_OF`); iki kapsam testi de koşar:
   `coverage--table` ve `showcase--all-in-one` (`mistakes.md #120`). Gereken font
   `.storybook/preview-head.html` + `preview.css`.

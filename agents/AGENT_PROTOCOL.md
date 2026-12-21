@@ -51,7 +51,7 @@ sonuçları birleştirir, ROUTEMAP'i günceller. Dalga planı ve faz kuralları:
 Paralelde aynı anda en fazla 3-4 subagent: koordinasyon maliyeti dağıtım
 kazancını yutmasın (derleyen ajan en çok dört; bellek dolar).
 
-### Koordinatör Kuralları (19 Aralık 2026, `kurulum-denetimi` skill'i § 7)
+### Koordinatör Kuralları (19 Aralık 2026, `setup-audit` skill'i § 7)
 
 Ana oturum koordinatördür; iş parçacıklarını (subagent, bulut oturumu)
 başlatmadan önce dağıtım planını kendine yazar:

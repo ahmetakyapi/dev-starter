@@ -34,15 +34,16 @@ dev-starter/
 │   ├── bootstrap.sh           → Komut/agent/kural/skill symlink'leri + Read(~/dev-starter/**) izni + taste-skill
 │   └── skills/                → Depoda taşınan skill'ler
 │       ├── motion-design/     → UI hareketi: zamanlama, easing, koreografi (LottieFiles, MIT)
-│       ├── davranis-zanaati/  → Kullanımda görünen kalite: katman, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo + davranis-tara.mjs
-│       ├── minyatur-ikon/     → 3B nesne ikonu seti: stil çapası, istem şablonu, zemin silme + eşit ağırlık (ikon-kes.mjs), manifest denetimi (ikon-denetle.mjs), hareket
-│       ├── kalem-cizim/       → Tek kalemden izometrik çizim seti: plan şeması, ciz.mjs (plan JSON → token renkli SVG, kendini çizme, set sayfası, spot-art verisi), örnek planlar
+│       ├── interaction-craft/  → Kullanımda görünen kalite: katman, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo, odak, sayfa geçişi, panel, grafik, tarih, biçim, uyum + behavior-scan.mjs
+│       ├── designer-eye/    → Ürün tasarımcısı gibi çalış: beş satırlık okuma, kalıplar, adım adım yönlendirme, öz eleştiri + calm-palette.mjs
+│       ├── miniature-icons/     → 3B nesne ikonu seti: stil çapası, istem şablonu, zemin silme + eşit ağırlık (cut-icons.mjs), manifest denetimi (check-icons.mjs), hareket
+│       ├── pen-illustration/       → Tek kalemden izometrik çizim seti: plan şeması, draw.mjs (plan JSON → token renkli SVG, kendini çizme, set sayfası, spot-art verisi), örnek planlar
 │       ├── motion-film/       → Kodla hareket filmi: yönetmenlik, kamera, mürekkep, ses, MP4
 │                                (MP4 filmler: cinecode, bootstrap sabit commit'le kurar)
 │       ├── reference-to-game/ → Referanstan oynanabilir oyun: stil kilidi, sözleşmeler, r2g CLI (gokayfem, MIT)
 │       ├── game-dev/          → Oyun kurma: araştırma, kararlar, his, araç fiziği, veri, Vercel, Capacitor mağaza iskeleti
-│       ├── ci-kirmizi/        → Kırmızı CI / Vercel koşusu: günlük, sınıf, kalıcı önlem
-│       └── magaza-incelemesi/ → App Store gönderim kapısı: salt okunur tarayıcı (tara.mjs), ret kurtarma, 4.3 analizi
+│       ├── ci-failure/        → Kırmızı CI / Vercel koşusu: günlük, sınıf, kalıcı önlem
+│       └── store-review/ → App Store gönderim kapısı: salt okunur tarayıcı (scan.mjs), ret kurtarma, 4.3 analizi
 │
 ├── packages/@ahmet/
 │   ├── theme/      → Tailwind v4 theme.css (sistem + palet + @theme inline köprüsü) + tokens.ts aynası
@@ -116,7 +117,7 @@ dev-starter/
 │   └── skills/clone-website/  → Ölçümlü site klonlama + scripts/ (capture, styles, download-assets, visual-diff)
 │
 ├── templates/
-│   ├── nextjs-fullstack/      → Next 16 + Drizzle/Neon + next-auth v5 + proxy.ts + tema + bileşenler + /akis (AI akışı)
+│   ├── nextjs-fullstack/      → Next 16 + Drizzle/Neon + next-auth v5 + proxy.ts + tema + bileşenler + /feed (AI akışı)
 │   ├── landing/               → Board dili: showcase hero (canlı pano) + 7 düzen, demolu özellikler, kaydırma sahnesi, SEO
 │   ├── agentic-chat/          → AG-UI overlay, 7 senaryo, anahtarsız, testli
 │   └── docs/                  → KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS

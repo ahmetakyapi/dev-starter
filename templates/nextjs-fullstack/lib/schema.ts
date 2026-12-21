@@ -38,7 +38,7 @@ export const notes = pgTable(
 );
 
 /**
- * AI akışı (`/akis`, `lib/feed.ts`). Bir satır = kullanıcıya hazırlanmış bir iş.
+ * AI akışı (`/feed`, `lib/feed.ts`). Bir satır = kullanıcıya hazırlanmış bir iş.
  *
  * `item` istemciye giden görünümdür (başlık, gerekçe, taslak, butonlar);
  * `payload` aksiyonun GERÇEK girdisidir (alıcı adresi, takvim kimliği) ve

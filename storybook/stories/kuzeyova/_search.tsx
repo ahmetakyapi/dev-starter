@@ -5,9 +5,9 @@ import { ClipboardList, Gauge, Headset, Receipt, Scale, ShieldAlert, Users, Wren
 import type { Command } from "@/components/ui/command-palette";
 import { createSlice, useDerived } from "./_core";
 import { customer, PERIODS, type Period } from "./_data";
-import { allCustomers } from "./_data-musteri";
-import { CALL_KIND_LABEL } from "./_data-yeni";
-import { allInvoices, getFinance } from "./_data-finans";
+import { allCustomers } from "./_data-customer";
+import { CALL_KIND_LABEL } from "./_data-new";
+import { allInvoices, getFinance } from "./_data-finance";
 import { effectiveMeters, effectiveOutages } from "./_ops";
 import { WORK_TYPE_LABEL, getApplications, getCalls, getDisputes, getLeaks, getWorkOrders, useApplications, useCalls, useDisputes, useLeaks, useWorkOrders } from "./_store";
 import { fmtTl } from "./_kit";

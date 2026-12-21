@@ -348,7 +348,7 @@ Portfolyo, Portal. Ölçüler kaynak analizinden, bileşen seçimi `guides/10` �
 - **Yapay zeka:** sohbet balonu değil iş akışında: öneri çipleri, "Hazırlayan: asistan" künyesi,
   `approval-card` / `ApprovalStrip`, `tool-policy-list`.
 - **Ürün ekranı vitrini:** `shot-card fit` (oran verilmezse kuyu sahnenin boyunu alır; dar sahne en
-  çok %125 büyür); sahne gerçek bileşenlerle çizilir, görünümdeyken oynar (`stories/_lib/sahneler.tsx`).
+  çok %125 büyür); sahne gerçek bileşenlerle çizilir, görünümdeyken oynar (`stories/_lib/scenes.tsx`).
 - **Izgara:** bileşen kökü `grid` ise `grid-cols-1`; span'i ızgarayı bilen çağıran verir (mistakes #126).
 - **Title Case** başlık, alt başlık, etiket, buton ve sekmede; başlıkta virgül yok.
 

@@ -1,5 +1,5 @@
 import { createSlice, nextId } from "./_core";
-import { AUDIT_LOG, USERS, type RoleId } from "./_data-operasyon";
+import { AUDIT_LOG, USERS, type RoleId } from "./_data-operations";
 import { currentRole, currentUser } from "./_permissions";
 
 /**

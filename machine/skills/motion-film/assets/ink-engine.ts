@@ -10,7 +10,7 @@
  * çizilebilir (video üretimi), (2) hareketi azaltana son kare tek çağrı,
  * (3) sekme arka plandan dönünce film olması gereken yerden sürer.
  *
- * Kullanım: SKILL.md → "Teknikler", reference/murekkep-ve-kagit.md.
+ * Kullanım: SKILL.md → "Teknikler", reference/ink-and-paper.md.
  * `"use client"` DEĞİL: yalnız Canvas API'si, sabitleri sunucu da okuyabilir.
  */
 

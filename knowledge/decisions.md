@@ -568,7 +568,7 @@ olarak her iki temada aynı kalır; metin gerektiğinde temaya göre koyulaşır
 ama aynı hue ailesinde (34-36°). AA değişmedi: açık 5,79 sayfa, 4,72 kart +
 wash; dolgu üstü mürekkep 9,6:1 (`tests/palette.test.ts`, `contract.test.ts`).
 
-**Etkisi:** Pano'nun gecikme şeridi yerine `_gecikme.tsx` kartı (nötr kuyu,
+**Etkisi:** Pano'nun gecikme şeridi yerine `_delay.tsx` kartı (nötr kuyu,
 tek renk noktası, sipariş başına yolculuk çizgisi). `banner-alert` warning
 tonu yeni renkleri kendiliğinden alır.
 
@@ -761,7 +761,7 @@ dosyada 200.
 | şablon `CLAUDE.md` → Hareket kuralları | `templates/*/.claude/rules/motion.md` (ortak) | `*.tsx`, `lib/motion.ts`, `hooks/` |
 | şablon `CLAUDE.md` → Açıklayıcı figür (ayrıntı) | `templates/*/.claude/rules/figures.md` (ortak) | `components/iso/`, `components/figures/` |
 | landing `CLAUDE.md` → Parçacık sahnesi (R3F) | `templates/landing/.claude/rules/scene.md` | `components/scene/`, `components/heroes/` |
-| fullstack `CLAUDE.md` → AI akışı (`/akis`) | `templates/nextjs-fullstack/.claude/rules/feed.md` | `app/akis/`, `components/feed/`, `lib/feed*.ts` |
+| fullstack `CLAUDE.md` → AI akışı (`/feed`) | `templates/nextjs-fullstack/.claude/rules/feed.md` | `app/feed/`, `components/feed/`, `lib/feed*.ts` |
 
 Global dosyada KALAN her projeye ait kurallar: kimlik, tech stack,
 TypeScript, üç kritik kural özeti (Server Action, migration, canlı
@@ -867,7 +867,7 @@ ilk turda paralel okuma talimatı. Gerekçe yukarıda.
 Kaynak: Claude Code ekibinin "en iyi uygulamaları yeniden düşünmek" yazısı
 (16 Aralık 2026). Model güçlendikçe insanın işi yönlendirmekten denetime
 kayıyor: onay → auto mod, "hayır" → deny kuralı ve ortam, kontrol → test,
-hook, CI ve taze gözden inceleme. Prosedür `machine/skills/kurulum-denetimi/`.
+hook, CI ve taze gözden inceleme. Prosedür `machine/skills/setup-audit/`.
 
 - **Deny**: geri alınmayan komutlar (`git reset --hard`, `git clean`,
   `git restore`, `gh pr merge`, `drizzle-kit push`) depoda ve şablonlarda deny.
@@ -890,7 +890,7 @@ hook, CI ve taze gözden inceleme. Prosedür `machine/skills/kurulum-denetimi/`.
 
 Ahmet açıkça istedi ("yasağı kaldır ve mergele"): bu depodaki ajan, CI yeşilken
 PR'ı main'e alabilir. Şablonların `settings.json`undaki yasak ve
-`kurulum-denetimi` önerisi yeni projeler için aynen duruyor.
+`setup-audit` önerisi yeni projeler için aynen duruyor.
 ## Açık Kararlar
 
 > 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Ecosystem Health Check" bölümünün
@@ -914,13 +914,13 @@ görsel üretim (çizgi illüstrasyon, boyutlu ikon).
 **Seçilen:**
 
 - On bir ayrı skill yerine **tek skill + dokuz referans dosyası**
-  (`machine/skills/davranis-zanaati/`). Neden: bizde skill listesi her oturumda
+  (`machine/skills/interaction-craft/`). Neden: bizde skill listesi her oturumda
   yükleniyor; dokuz açıklama yerine tek açıklama, yönlendirme tablosuyla yalnız
   ilgili dosya açılır. İş yine tek: "arayüz kullanımda doğru davransın".
 - **Kod ve metin alınmadı,** yalnız karar ve sayı; her şey kendi cümlemizle ve
   kendi stack'imizle (Base UI, `motion/react`). Neden: kaynağın adı depoya
   yazılmıyor, MIT atfı bununla çelişirdi; kaynak kendisi de aynı ilkeyle yazılmış.
-- **Kendi taramamız** `scripts/davranis-tara.mjs`: 26 kural, `✗` (kesin) /
+- **Kendi taramamız** `scripts/behavior-scan.mjs`: 26 kural, `✗` (kesin) /
   `?` (bak), `--check`, `--json`, `--only`, `--self-test` (her kuralın kötü ve
   iyi örneği betikte). `snippets` + `templates` koşusunda
   düzeltilen: `data-table` çökmüş kenarlık + yapışkan kolon, `pagination`
@@ -1024,14 +1024,14 @@ taraması ve bileşen davranışları aynı gün ikinci turda yapıldı (aşağ�
 
 ### Değişti (2026-12-19, ikinci tur): kalan skill'ler de uyarlandı
 
-- **`kalem-cizim`** (çizgi illüstrasyon): plan JSON'undan 2:1 izometrik,
-  `currentColor` + üç tonlu SVG üreten bağımlılıksız `ciz.mjs`; bileşen
+- **`pen-illustration`** (çizgi illüstrasyon): plan JSON'undan 2:1 izometrik,
+  `currentColor` + üç tonlu SVG üreten bağımlılıksız `draw.mjs`; bileşen
   `snippets/ui/spot-art.tsx` (7 hazır çizim, `draw` ile kendini çizer, hareket
   azaltmada durağan). health-check bileşen verisinin örnek planlarla güncel
   olduğunu denetler. Nokta matrisi animasyonları alınmadı.
-- **`minyatur-ikon`** (boyutlu ikon): Ahmet'in onayladığı ilk ikon çapa olur,
-  ötekiler ona göre üretilir; `ikon-kes.mjs` (köşeden zemin, haleyi
-  izdüşümle çözer, görsel ağırlığı eşitler) ve `ikon-denetle.mjs`. Yalnız node
+- **`miniature-icons`** (boyutlu ikon): Ahmet'in onayladığı ilk ikon çapa olur,
+  ötekiler ona göre üretilir; `cut-icons.mjs` (köşeden zemin, haleyi
+  izdüşümle çözer, görsel ağırlığı eşitler) ve `check-icons.mjs`. Yalnız node
   yerleşikleri; WebP için ffmpeg/ImageMagick yolu, `sharp` eklenmedi.
 - **Title Case taraması** `scripts/scan-casing.mjs` (yukarıdaki not).
   Ahmet'e: `kadar`, `göre`, `sonra` gibi ilgeçler küçük sözcük listesine girsin
@@ -1494,7 +1494,7 @@ mavi heroda butonlar çok kötü duruyor, kullanımı kolay değil".
 - **Kapak = katalog haritası:** ilk ekranın sağ yarısı kenar çubuğunun üç
   bölümü ve on bir kapısı; her satır ne içerdiğini ve kaç parça olduğunu
   söyler. Sayılar ve bağlantılar hikaye dosyalarından sayılır
-  (`stories/kapak/_harita.ts`; 779 hikaye adresinin hepsi Storybook'un
+  (`stories/cover/_map.ts`; 779 hikaye adresinin hepsi Storybook'un
   kuralıyla doğru türetildi). Solda kabuğun aramasını açan arama kutusu.
   Altında on üç bileşen rafı (ad, sayı, içindeki ilk parçalar). Numune föyü
   palet bölümüne indi; dört sayaç kalktı (harita aynı bilgiyi veriyor).
@@ -1514,7 +1514,7 @@ mavi heroda butonlar çok kötü duruyor, kullanımı kolay değil".
   odağı bırakır.
 - **Her Şey Bir Arada:** son turlarda eklenen 12 bileşen bu sayfaya hiç
   girmemişti, kapsam testi 129/141'de kırıktı (`mistakes.md #120`);
-  `amiral/_ekler.tsx`te kendi gruplarına kuyu olarak girdi.
+  `flagship/_extras.tsx`te kendi gruplarına kuyu olarak girdi.
 
 **Denetim:** her Pusula sayfasında bütün buton ve bağlantılara tek tek
 basıldı, etkisi olmayan arandı; gerçek ölü öğe yalnız kanban kartıydı (geri
@@ -1600,7 +1600,7 @@ yanıltır; doğrusal + en az %6 + yazılı sayı kaldı).
 Sahibi: "Kavurmaya Al yemek gibi duruyor; şirket isimleri tutarlı, kurumsal
 olsun; komik ya da başka anlam getiren şeyleri düzeltelim; sol menünün düzeni
 en iyi mi?". `content-editor` 779 hikayeyi taradı (59 bulgu,
-`docs/review/metin-denetimi-2026-11-18.md`); hepsi uygulandı.
+`docs/review/copy-audit-2026-11-18.md`); hepsi uygulandı.
 - **Kahve kurgusu (Kıyı Kahve):** tek başına "kavurma" yemek gibi okunuyordu;
   "kavrum" da gündelik değil. Paketlerde gerçekten geçen terimler: kavrulma
   derecesi / tarihi, kavurucu (makine ve ekip), **lot** (bir seferde
@@ -1970,7 +1970,7 @@ meets reality / Impact" telefon kartları ve KODOR kartları). `references.md`
   şeridi kalan altı ölçüyü tek kartta taşır. Ders: süs nesnesi değil, gerçek veri görseli.
 - **Harita:** "gerçek bir harita gibi; güzel yapmayacaksan koyma". Pano üstüne harita
   KONMADI (aşağıda zaten bölge haritası var, tekrar olurdu). Kartografik harita
-  (`_harita-carto.tsx`): tohumlu kıvrımlı sınırlar (komşular aynı kenarı paylaşır), kıyı ve
+  (`_map-carto.tsx`): tohumlu kıvrımlı sınırlar (komşular aynı kenarı paylaşır), kıyı ve
   deniz, arazi kabartması, nehir, yollar, ilçeler, trafo simgeleri, ölçek ve kuzey oku; üç
   görünüm (topo, gece, kroki) Portal → Harita Seçenekleri'nde, seçim sahibinde.
   **Seçim (2026-11-26): A · Topoğrafik.** Pano bölge kayıp haritası, Arıza ve Kesintiler →
@@ -2459,7 +2459,7 @@ Ayrı bir `templates/game` projesi açılmadı: iskelet `nextjs-fullstack`
 **Neden:** Canlı oyunlarımız (sek-sek, Parkizane, Dungeon Mates, Harfiyen,
 Mimio, Karalama, ElevenForge) aynı sorunları ayrı ayrı çözdü: sabit adım,
 dokunmatik kontrol, skor doğrulama, göç, oyun günü. Yeni oyunda bunlar
-sıfırdan yazılıyordu. Skill önce bu çözümlere (`reference/calma-haritasi.md`)
+sıfırdan yazılıyordu. Skill önce bu çözümlere (`reference/reuse-map.md`)
 ve sektöre bakmayı, sonra altı kararı (`docs/GAME.md`) zorunlu tutar.
 
 **Mobil yolu — Capacitor 8 + Next statik dışa aktarım:** aynı kod, iki derleme.
@@ -2648,7 +2648,7 @@ sayıldı (`references.md` § 1).
 
 - İki yeni bileşen: `step-flow` (kabuk + geçiş motoru) ve `success-bloom`
   (yeşil halka, isteğe bağlı sıvı bükülme, parçacık); örnek sayfa "Randevu
-  Kurulumu" dokuz ekranla. Sayılar tek yerde: `davranis-zanaati/reference/akis.md`.
+  Kurulumu" dokuz ekranla. Sayılar tek yerde: `interaction-craft/reference/flow.md`.
 - **Kademe tavanı:** kayıttaki giriş kademesi ~500 ms; bizde öğe 320 ms,
   kademe 50 ms, en çok 6 kademe (≤ 300 ms). Adım geçişi sayfa düzeyi bir
   bağlam değişimi olduğu için 240 ms liste tavanını aşar, ama uzun bekletmez.
@@ -2664,3 +2664,36 @@ sayıldı (`references.md` § 1).
 - Bütün sayfanın bükülmesi: yalnız tek hedef kap (telefon maketi gibi);
   düşük güçte ve hareket azaltmada hiç yok.
 
+## Rehber Turu — Tasarımcı Gözü, Ekran Künyesi, İngilizce Adlar (2026-12-21)
+
+Ahmet üç şey istedi: ekranlar büyük ürünlerdeki gibi sakin ve anlaşılır olsun,
+kullanıcıyı adım adım doğru yönlendirsin, ajan bu kalıplara gerçekten uysun.
+Zanaat turunun kaynağı yeni sürümüyle ikinci kez okundu, kaynağın örnek
+ekranlarına kalıp gözüyle bakıldı (ad ve adres depoya yazılmaz).
+
+**Seçilen:**
+
+- **Yeni skill `designer-eye`,** `interaction-craft`tan ayrı. Biri "ekran neyi,
+  hangi sırayla sorar", öteki "dokununca nasıl davranır" sorusuna cevap verir.
+- **Uyum yazıyla değil künyeyle sağlanır.** Ekran koddan önce altı satırlık
+  künyeyle tarif edilir; `screen-check.mjs --check` ve Gate Pass 6 onu arar.
+  Neden: "kalıba uy" cümlesi denetlenemez, künyedeki alan denetlenir.
+- **Yeni görsel yön açılmadı.** Yönlendirme bir görünüş değil davranıştır;
+  Sakin Akış dahil her yönün üstünde çalışır.
+- **Sakin palet hesapla:** `calm-palette.mjs` nötrleri marka tonuna çeker,
+  metin ve buton kontrastını ölçer. Göz kararı palet iki temada tutmuyordu.
+- **Dosya, klasör, rota, belge adı İngilizce; ekrandaki metin Türkçe.** Ürün ve
+  proje özel adları (Pusula, Kuzeyova) olduğu gibi kalır. Canlı adres değişirse
+  308. Denetim `scripts/scan-names.mjs`; istisna `.names-allow`. Hikaye
+  kimlikleri değişmedi, paylaşılmış Storybook adresleri çalışır.
+
+**Seçilmeyen:**
+
+- Kaynaktaki tuval, düzenleyici ve oynatıcı skill'leri (çoklu seçim, imleç,
+  hizalama kılavuzu, medya denetimi, sıvı cam): bugün böyle bir ürünümüz yok.
+- Cümle düzeni başlık kuralı: bizde Title Case kararı duruyor.
+- Yüzdeli büyük ilerleme halkası: kalanı değil geçmişi anlatır; yerine sıradaki
+  adım kartı.
+
+**Bilinen bedel:** eski skill adını ya da `machine/skills/` yolunu yazan başka
+projeler `bootstrap.sh` sonrasında yolu güncellemelidir.

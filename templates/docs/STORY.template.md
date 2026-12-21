@@ -28,7 +28,7 @@
 - **Etkilenen dosyalar**: [liste]
 - **API**: [endpoint sözleşmesi — ARCHITECTURE.md'den ilgili satırlar]
 - **DB**: [schema değişikliği — varsa Drizzle kesiti]
-- **Ekran/tasarım**: [SCREENS.md'den ilgili bölüm + token notları]
+- **Ekran/tasarım**: [SCREENS.md'deki ekran künyesinin adresi + token notları; künyesiz ekran story'si ONAYLI olamaz]
 - **Geçerli kurallar**: [rules/ dosyalarından yalnız bu işe değenler]
 
 ## Test Planı

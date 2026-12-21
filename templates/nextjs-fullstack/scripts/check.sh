@@ -3,7 +3,7 @@
 # commit öncesi aynı şeyi koşar. Taze klonda, Ubuntu'da, bulutta çalışır;
 # bütün adımları koşar (ilk düşüşte durmaz), sonda düşenleri listeler.
 # Hızlı kalır (~2 dk); build CI'da ve yayından önce ayrıca koşar.
-# Kaynak: ~/dev-starter/machine/skills/kurulum-denetimi/reference/check-sablonu.sh
+# Kaynak: ~/dev-starter/machine/skills/setup-audit/reference/check-template.sh
 set -u
 cd "$(dirname "$0")/.." || exit 1
 

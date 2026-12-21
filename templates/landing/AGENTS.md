@@ -21,6 +21,10 @@ kontrolleri commit'ten önce ELLE çalıştır.
 - **Renk ve ölçü yalnız token'dan**: `bg-page`, `text-strong`, `border-line`,
   `bg-cta text-on-brand`. Hex, `rgb()`, Tailwind ham paleti (`bg-zinc-100`),
   `bg-white` ve `dark:` yok; tema `data-theme` ile token'dan döner.
+- **Ad**: dosya, klasör, rota ve kod adları İngilizce; ekrandaki metin Türkçe.
+- **Ekran** kurmadan önce `docs/SCREENS.md`ye künyesi yazılır (kim, tek iş, kalıp,
+  birincil eylem, sıradaki adım, durumlar); sonra `node
+  ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check`.
 - **Hareket** `motion/react` ve `m.*` (kökte `LazyMotion`); `framer-motion`
   yok. Yalnız `transform`/`opacity`; hareketi azaltan kullanıcıya saygı.
 - **Arayüz metni Türkçe**, başlık ve butonda Title Case; `capitalize` ya da

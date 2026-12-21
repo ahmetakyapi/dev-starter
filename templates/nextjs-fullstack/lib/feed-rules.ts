@@ -7,7 +7,7 @@ import { parseFeedItem, type FeedAction, type FeedItem } from "@/components/feed
  * veritabanısız sabitler.
  *
  * Neden ayrı dosya: yetki kararı burada, tek yerde verilir. Sunucu eylemi
- * (`app/akis/actions.ts`) yalnızca satırı okur, bu fonksiyona sorar ve
+ * (`app/feed/actions.ts`) yalnızca satırı okur, bu fonksiyona sorar ve
  * cevaba uyar. Model ya da istemci yetki kararı vermez (rules/agentic-ui.md 1, 2).
  */
 

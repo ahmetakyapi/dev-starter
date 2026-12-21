@@ -148,8 +148,8 @@ P6: Dev Readiness Check
 **Amaç**: Kullanıcının göreceği ekranları, navigasyonu ve bileşenleri planla.
 
 **Süreç**:
-1. Route listesi çıkar
-2. Her ekran için ASCII wireframe veya açıklama
+1. Route listesi çıkar; adres ve klasör adları İngilizce (`/settings`)
+2. Her ekran için **künye** yaz (`~/dev-starter/machine/skills/designer-eye/SKILL.md` § 1; şablon `templates/docs/SCREENS.template.md`), gerekiyorsa ASCII wireframe ekle. Denetim: `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --yalniz-kunye --check`
 3. Paylaşılan bileşenleri belirle; menü, CTA, alt bilgi gibi bölümler için gerçek bir referans seç (`/reference`, galeri `~/dev-starter/knowledge/design-references.md`)
 4. Yönetim paneli varsa: içerik düzenleyen her ekranın yanına canlı önizleme (`~/dev-starter/rules/live-preview.md`); önizleme rotası, `content_drafts` tablosu ve `data-edit` bölüm adları burada planlanır
 5. Paleti ve varsayılan temayı seç (`/kickoff` çıktısı ya da `~/dev-starter/guides/00-brand-identity.md`), token'ları tanımla (varsa `knowledge/themes/` referans al)

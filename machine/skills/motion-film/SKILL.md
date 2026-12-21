@@ -35,7 +35,7 @@ referans → kodu kopyala → inceleme döngüsü.
 
 ---
 
-## 0. Sıfat değil sayı (ayrıntı: `reference/sayilar.md`, `reference/prompt-kaliplari.md`)
+## 0. Sıfat değil sayı (ayrıntı: `reference/numbers.md`, `reference/prompt-patterns.md`)
 
 **Sıfat, varsayılan görünümün yaşadığı yerdir.** "Premium, modern, havalı"
 diyen 3 sıfatlık prompt lacivert uzay, ışıyan halka, bloom ve parçacık
@@ -97,7 +97,7 @@ animatik → taslak), ses tasarımı, −14 LUFS master, lisans kaydı, jüri.
 - Yükseltme `CINECODE_REF`'i değiştirip bootstrap'i yeniden koşmaktır; kitin
   "cinecode'u güncelle" (`git pull`) komutu sabit commit'te bilerek çalışmaz.
 
-## 2. Yönetmenlik (ayrıntı: `reference/yonetmenlik.md`)
+## 2. Yönetmenlik (ayrıntı: `reference/directing.md`)
 
 Film, kare güzelliğiyle değil **ses, ritim, kamera, yönetmenlik** sırasıyla
 yargılanır. Kodu yazmadan önce yazılı bir tretman:
@@ -111,7 +111,7 @@ yargılanır. Kodu yazmadan önce yazılı bir tretman:
 7. **Son, açılışla kafiyelenir.** Aynı motif, değişmiş hali (açılıştaki halka sonda zilin etrafına çekilir; logo damgası → mühür).
 8. **Doruktan önce durgunluk.** Sonuç geldiğinde hemen patlatma: 0,3 sn hareket durulur, kamera usulca yaklaşır, sonra sel.
 
-## 3. Hareket (ayrıntı: `reference/yonetmenlik.md` § ilkeler, `reference/kamera.md`)
+## 3. Hareket (ayrıntı: `reference/directing.md` § ilkeler, `reference/camera.md`)
 
 - **Hazırlık (anticipation):** büyük hareketten önce küçük ters hareket (kaymadan önce yaslanma, dalıştan önce geri çekilme, harf çıkmadan önce çökme — `backIn`).
 - **Kavis (arc):** canlı şey düz gitmez; atılan damla parabol çizer.
@@ -120,7 +120,7 @@ yargılanır. Kodu yazmadan önce yazılı bir tretman:
 - **Taşan eğri yalnız tek küçük öğede** (damla, ok, mühür, zil). Panel, sayfa, metin girişi hedefini AŞMAZ.
 - **Kamera bir karakterdir:** ucu −0,45…+0,25 sn ortalamasıyla izler; hızlı nesnede pencere daralır ve kamera açılır (yoksa nesne kadrajdan kaçar); sabit kadrajda nefes alır.
 
-## 4. Doku: elle yapılmış görünüm (ayrıntı: `reference/murekkep-ve-kagit.md`)
+## 4. Doku: elle yapılmış görünüm (ayrıntı: `reference/ink-and-paper.md`)
 
 - **Boil:** çizgi kenarı saniyede 12 kez yeniden çizilir (tohum = kare sırası). Yalnız kenar gürültüsü kaynar; kuru fırça izleri sabit kalır.
 - **Kalem:** zaman eğriliğe göre (keskin dönüşte yavaşlar), basınç hıza göre (yavaş kalın), dönüşte mürekkep göllenir, kalkınca sarkık damla kalır, kalemin yalnız düz gölgesi görünür.
@@ -128,20 +128,20 @@ yargılanır. Kodu yazmadan önce yazılı bir tretman:
 - **Sel:** aynı dünya ters paletle selin içine kırpılarak ikinci kez çizilir; sınırı geçen çizgi rengini orada değiştirir.
 - **Tek vurgu rengi**, anlamlı bir yerde (mühür, kıvılcım). Glow, blur, cam yok.
 
-## 5. Yazı (ayrıntı: `reference/kinetik-yazi.md`)
+## 5. Yazı (ayrıntı: `reference/kinetic-type.md`)
 
 Dev kelime çerçeveyi doldurur; harfler maskeden sırayla yükselir; hızlıyken
 iki soluk kopya (smear). Metin Title Case, Türkçe büyük harf `toLocaleUpperCase("tr-TR")`.
 DOM'da degrade başlık (`background-clip: text`) harfleri ayrı taşınan
 kinetik yazıda **saydam kalır** — düz renk kullan.
 
-## 6. Ses (ayrıntı: `reference/ses.md`)
+## 6. Ses (ayrıntı: `reference/sound.md`)
 
 Görünen her olayın bir sesi var; ses de zaman çizelgesinden hesaplanır
 (`cuesBetween`). Sayfa içinde **varsayılan kapalı**, görünür butonla açılır,
 bağlam başlatan tıklamanın içinde açılır. Videoda: EV listesi → miks → −14 LUFS.
 
-## 7. İnceleme döngüsü — ölçmeden teslim yok (ayrıntı: `reference/inceleme-dongusu.md`)
+## 7. İnceleme döngüsü — ölçmeden teslim yok (ayrıntı: `reference/review-loop.md`)
 
 ```bash
 S=~/dev-starter/machine/skills/motion-film/scripts
@@ -173,7 +173,7 @@ sırayla aranarak yeniden üretilip bayt bayt karşılaştırılır. Teslimden �
 çoğunlukla 5–7; zaman kodlu, sayılı 5–10 düzeltme. Revizyon N. sürümü saklar
 ve jürinin saydığı güçlü yanları geriletmez.
 
-## 7b. Açıklayıcı figür ve canlı künye (ayrıntı: `reference/aciklayici-figur.md`)
+## 7b. Açıklayıcı figür ve canlı künye (ayrıntı: `reference/explainer-figure.md`)
 
 Bir sistemin nasıl çalıştığını anlatan figür ya da sayfa içi film için
 (wheresryan22/anatomy, MIT; Meng To'nun "visual explainer" figürü):
@@ -198,7 +198,7 @@ Bir sistemin nasıl çalıştığını anlatan figür ya da sayfa içi film içi
 gerekiyorsa anatomy skill'inin kendisini kullan (`machine/bootstrap.sh` kurar;
 şablon projesine kit: `~/dev-starter/scripts/add-figure-kit.mjs`).
 
-## 7c. Bütün arayüzün hareketini denetlemek (ayrıntı: `reference/arayuz-denetimi.md`)
+## 7c. Bütün arayüzün hareketini denetlemek (ayrıntı: `reference/ui-audit.md`)
 
 Skill'in sayıları yalnız filme değil, çalışan bir arayüzün her animasyonuna
 uygulanır: envanter → sınıf → sayı → ölçüm.
@@ -237,21 +237,21 @@ kesmesiz geçiş).
 
 | Dosya | Ne zaman |
 |-------|----------|
-| `reference/yonetmenlik.md` | Tretman, okumalar, animasyon ilkeleri, geçiş grameri, sık hatalar, çıta eserleri, "yine örnek film değil", çok agent'lı yapım |
-| `reference/kamera.md` | Takip, dalış, nefes, hızlı nesne kuralı, ≥ 4 hareket + imza plan, özne ≥ 1/3 |
-| `reference/murekkep-ve-kagit.md` | Fırça, boil, kalem, kağıt, sel, damla, mühür, renk |
-| `reference/kinetik-yazi.md` | Tuval ve DOM kinetik yazı, kerning'li parça konumu, karaoke kuralları, künye, degrade tuzağı |
-| `reference/ses.md` | Sayfa içi ses kuralları, tarifler, video miksi, senkron noktaları, mono güvenliği, anlatım/TTS |
-| `reference/muzik-klibi.md` | Şarkıdan film: ölçülmüş vuruş ızgarası, sözden türeyen kesme, sözcük düzeyinde hizalama hattı, mp3 gecikme tuzağı, hak durumu |
-| `reference/inceleme-dongusu.md` | Temas sayfası, şerit, canlı ölçüm, matris, en zor 2–4 sn kontrolü ve sıra-bağımsızlık testi, bağımsız jüri (7 boyut), temaslar, ölçümle ve sahada bulunan tuzaklar |
-| `reference/video-uretimi.md` | Sözleşme, belirlilik, MP4, alt kare bulanıklığı, renk etiketi, mantıksal düzen/fiziksel piksel, durumlu ön sarma, loudness, Canvas dışı yollar |
-| `reference/sayilar.md` | Eğri tablosu, ζ, süre ve kademe, hiyerarşi, vuruş ızgarası, bekleme (harf ÷ 15 + 1,5), kısa film satırı, zemin parlaklığı, kamera, WCAG, sıfat → sayı çevirisi |
-| `reference/aciklayici-figur.md` | Nesne-açıklama, figür kartı, canlı künye, sahne çipleri, hareket ve erişilebilirlik kuralları, inceleme (anatomy), FACTS.md ve veri dürüstlüğü |
-| `reference/karakter.md` | Karakter kuklası: çizilmiş görünüşler, oynanan duygu geçişi, plana göre boy, temaslar (ayak, el, atış) |
-| `reference/stil-tarifleri.md` | Morph, çizgi, sıvı, Bauhaus, piksel tarifleri (sayılarla); film stili kartı, değişikliğin üç kovası, CHANGES.md + deneme filmi |
-| `reference/arayuz-denetimi.md` | Bütün arayüzün animasyonlarını sayıyla denetleme: yöntem, sınıf başına sayı, ölçümle bulunan tuzaklar, son kareyi basan figür deseni |
-| `reference/prompt-kaliplari.md` | Sekiz satırlık yönlendirilmiş prompt, yasak listesi, kare numaralı inceleme notları, belirti → düzeltme tablosu, film tretmanı iskeleti, önce girdiler/vuruş listesi, tür iskeletleri, tek cümlelik A/B tabanı, fiş |
-| `reference/kaynaklar.md` | Açık kaynaklar ve makaleler, lisansları ve neyin nereden alındığı |
+| `reference/directing.md` | Tretman, okumalar, animasyon ilkeleri, geçiş grameri, sık hatalar, çıta eserleri, "yine örnek film değil", çok agent'lı yapım |
+| `reference/camera.md` | Takip, dalış, nefes, hızlı nesne kuralı, ≥ 4 hareket + imza plan, özne ≥ 1/3 |
+| `reference/ink-and-paper.md` | Fırça, boil, kalem, kağıt, sel, damla, mühür, renk |
+| `reference/kinetic-type.md` | Tuval ve DOM kinetik yazı, kerning'li parça konumu, karaoke kuralları, künye, degrade tuzağı |
+| `reference/sound.md` | Sayfa içi ses kuralları, tarifler, video miksi, senkron noktaları, mono güvenliği, anlatım/TTS |
+| `reference/music-video.md` | Şarkıdan film: ölçülmüş vuruş ızgarası, sözden türeyen kesme, sözcük düzeyinde hizalama hattı, mp3 gecikme tuzağı, hak durumu |
+| `reference/review-loop.md` | Temas sayfası, şerit, canlı ölçüm, matris, en zor 2–4 sn kontrolü ve sıra-bağımsızlık testi, bağımsız jüri (7 boyut), temaslar, ölçümle ve sahada bulunan tuzaklar |
+| `reference/video-generation.md` | Sözleşme, belirlilik, MP4, alt kare bulanıklığı, renk etiketi, mantıksal düzen/fiziksel piksel, durumlu ön sarma, loudness, Canvas dışı yollar |
+| `reference/numbers.md` | Eğri tablosu, ζ, süre ve kademe, hiyerarşi, vuruş ızgarası, bekleme (harf ÷ 15 + 1,5), kısa film satırı, zemin parlaklığı, kamera, WCAG, sıfat → sayı çevirisi |
+| `reference/explainer-figure.md` | Nesne-açıklama, figür kartı, canlı künye, sahne çipleri, hareket ve erişilebilirlik kuralları, inceleme (anatomy), FACTS.md ve veri dürüstlüğü |
+| `reference/character.md` | Karakter kuklası: çizilmiş görünüşler, oynanan duygu geçişi, plana göre boy, temaslar (ayak, el, atış) |
+| `reference/style-recipes.md` | Morph, çizgi, sıvı, Bauhaus, piksel tarifleri (sayılarla); film stili kartı, değişikliğin üç kovası, CHANGES.md + deneme filmi |
+| `reference/ui-audit.md` | Bütün arayüzün animasyonlarını sayıyla denetleme: yöntem, sınıf başına sayı, ölçümle bulunan tuzaklar, son kareyi basan figür deseni |
+| `reference/prompt-patterns.md` | Sekiz satırlık yönlendirilmiş prompt, yasak listesi, kare numaralı inceleme notları, belirti → düzeltme tablosu, film tretmanı iskeleti, önce girdiler/vuruş listesi, tür iskeletleri, tek cümlelik A/B tabanı, fiş |
+| `reference/sources.md` | Açık kaynaklar ve makaleler, lisansları ve neyin nereden alındığı |
 
 ## 9. Proje kuralları her zaman üstte
 

@@ -1363,14 +1363,14 @@ else
 fi
 
 # ─────────────────────────────────────────────────────────────
-# on-stop.sh — Stop kancası (kurulum-denetimi skill'i, şablonlara kopya)
+# on-stop.sh — Stop kancası (setup-audit skill'i, şablonlara kopya)
 # Sözleşme: yerelde dokunmaz; bulutta check.sh düşerse exit 2 (1 değil —
 # 1'i Claude Code "bozuk kanca" sayar ve Claude düzeltmeden biter);
 # geçen ağacı yeniden koşturmaz; üç düşüşten sonra vazgeçer.
 # ─────────────────────────────────────────────────────────────
 echo
 echo "on-stop.sh"
-STOP="$REPO_ROOT/machine/skills/kurulum-denetimi/scripts/on-stop.sh"
+STOP="$REPO_ROOT/machine/skills/setup-audit/scripts/on-stop.sh"
 mkdir -p "$SANDBOX/stop/scripts" && cd "$SANDBOX/stop" || exit 1
 git init -q . && git config user.email t@t && git config user.name t
 echo 'exit 1' > scripts/check.sh && echo x > a.txt

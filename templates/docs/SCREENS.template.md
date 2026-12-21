@@ -11,22 +11,28 @@
 
 ## Ekran Detayları
 
-### Landing (/)
-**Layout**: Public (Header + Footer)
-**Referans**: [bölüm başına kaynak site + `docs/references/<bölüm>.md` — `/reference`; yoksa "yok"]
-**Bileşenler**:
-- Hero section (başlık + CTA)
-- Features grid
-- How it works
-- Testimonials
-- Footer CTA
+> Her ekran bir **künye** ile başlar; kod ondan sonra yazılır. Alan adları sabittir,
+> `screen-check.mjs` bunları okur (`~/dev-starter/machine/skills/designer-eye/SKILL.md` § 1).
+> Adres ve klasör adı İngilizce, ekran adı ve metin Türkçe.
 
-### Dashboard (/dashboard)
-**Layout**: App (Header + Sidebar)
-**Bileşenler**:
-- Stats overview (kartlar)
-- Ana içerik alanı
-- Quick actions
+### Tanıtım (/)
+**Kim**: [hangi kişi, hangi anda, hangi cihazda]
+**Tek İş**: [tek fiil; iki fiil varsa ekran ikidir]
+**Kalıp**: Tanıtım Sayfası
+**Birincil Eylem**: "[İşin adı, örn. Ücretsiz Dene]"
+**Sıradaki Adım**: [eylemden sonra kullanıcı nereye gelir, ne görür]
+**Durumlar**: boş: yok, sabit içerik · yükleniyor: yok, statik · hata: [form düşerse] · bitti: [kayıt sonrası]
+**Referans**: [bölüm başına kaynak + `docs/references/<bölüm>.md`; yoksa "yok"]
+**Bileşenler**: [kahraman, özellikler, son çağrı…]
+
+### Bugün (/dashboard)
+**Kim**: [..]
+**Tek İş**: [..]
+**Kalıp**: [`patterns.md` adı ya da Adım Akışı | Sıradaki Adım | Görev Listesi | Durum Çizgisi | Form | özel: neden]
+**Birincil Eylem**: "[..]"
+**Sıradaki Adım**: [..]
+**Durumlar**: boş: [..] · yükleniyor: [..] · hata: [..] · bitti: [..]
+**Bileşenler**: [..]
 
 ## Paylaşılan Bileşenler
 

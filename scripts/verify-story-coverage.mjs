@@ -7,7 +7,7 @@
  * Storybook'un iki kapsam testinin TARAYICISIZ aynası (aynı kural, aynı kaynaklar):
  *   1. Pusula örnek uygulaması: storybook/stories/showcase/_*.tsx
  *      (Kapsam.stories.tsx → "Kapsam Tablosu", %100 bekler)
- *   2. Her Şey Bir Arada: storybook/stories/amiral/*.tsx
+ *   2. Her Şey Bir Arada: storybook/stories/flagship/*.tsx
  *      (AllInOne.stories.tsx → COVERED === TOTAL)
  * Bir bileşen `snippets/ui/`e eklenip bu sayfalara yerleştirilmezse CI'ın
  * "Storybook Tests" işi kırılır; o iş ~4 dakika ve gerçek Chromium ister, ci:local
@@ -34,7 +34,7 @@ function imported(dir, filter) {
 
 const SETS = [
   { name: 'Pusula (showcase/_*.tsx)', used: imported('storybook/stories/showcase', (f) => /^_.*\.tsx$/.test(f)) },
-  { name: 'Her Şey Bir Arada (amiral/*.tsx)', used: imported('storybook/stories/amiral', (f) => f.endsWith('.tsx')) },
+  { name: 'Her Şey Bir Arada (amiral/*.tsx)', used: imported('storybook/stories/flagship', (f) => f.endsWith('.tsx')) },
 ]
 
 let failed = false

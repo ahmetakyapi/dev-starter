@@ -7,8 +7,8 @@
 Bu agent çalışmadan önce şunları oku:
 
 - `~/dev-starter/agents/AGENT_PROTOCOL.md` — haberleşme protokolü, güncel teknoloji
-- `~/dev-starter/knowledge/mistakes.md`
-- `~/dev-starter/knowledge/patterns.md`
+- `~/dev-starter/knowledge/mistakes.md` ve `patterns.md` — yalnız story'nin dokunduğu konu (`grep`); bütünü okunmaz
+- `~/dev-starter/machine/skills/designer-eye/SKILL.md` — kullanıcının göreceği ekran kuruyorsan: ekranın tek işi, sıradaki adım, dikkat bütçesi
 - `~/dev-starter/knowledge/design-directions.md` → `sakin-akis` + `guides/10` → "Sakin Akış Turu" — portfolyo, akış, lab ya da sakin ürün yüzeyi kuruyorsan: ölçülen hareket değerleri ve hazır bileşenler (`profile-intro`, `shot-card`, `scroll-focus`…)
 - `~/dev-starter/rules/immutable-architecture.md` — mimari kurallar
 - `~/dev-starter/rules/design-tokens.md` — token enforcement
@@ -44,7 +44,9 @@ ana oturumun aracıdır); aynı işi aşağıdaki komutlar doğrudan yapar:
 | Kütüphane bileşeni kur (`snippets/ui`) | `node ~/dev-starter/scripts/add-ui.mjs --list` · `node ~/dev-starter/scripts/add-ui.mjs . <ad...> --dry-run` · `--install` |
 | Kök snippet (reveal, modal, toast…) | `~/dev-starter/snippets/<ad>.tsx` dosyasını oku, projeye uyarla (`guides/05-components.md` § 2) |
 | AI slop taraması | `bash ~/dev-starter/scripts/slop-scan.sh app components` (YÜKSEK bulgu = teslim yok) |
-| Davranış taraması (katman kökü, basış/odak, spinner gecikmesi, sürükleme, liste anahtarı, tablo) | `node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs app components` (✗ bulgu = düzelt ya da `davranis-ok: <neden>`); kuralın gerekçesi ve süreleri `~/dev-starter/machine/skills/davranis-zanaati/reference/<aile>.md` |
+| Davranış taraması (katman kökü, basış/odak, spinner gecikmesi, sürükleme, liste anahtarı, tablo) | `node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs app components` (✗ bulgu = düzelt ya da `davranis-ok: <neden>`); kuralın gerekçesi ve süreleri `~/dev-starter/machine/skills/interaction-craft/reference/<aile>.md` |
+| Ekran künyesi ve kalıp uyumu | `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check` (✗ = teslim yok; kasıtlıysa `ekran-ok: <neden>`). Künyesi olmayan ekranı kodlama: `AGENT_ERROR` ile iste |
+| Dosya, klasör, rota adı İngilizce | `node ~/dev-starter/scripts/scan-names.mjs . --changed --check` |
 | Token sızıntısı | `grep -rnE 'dark:\|bg-white\|text-(gray\|slate)-[0-9]\|#[0-9a-fA-F]{6}' app components --include='*.tsx'` |
 
 ## Agent İletişimi

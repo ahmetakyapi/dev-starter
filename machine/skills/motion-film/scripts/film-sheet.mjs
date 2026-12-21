@@ -164,7 +164,7 @@ if (errors.length) {
  */
 async function cutTimes() {
   const { TL, DUR } = await page.evaluate(() => ({ TL: Array.isArray(window.TIMELINE) ? window.TIMELINE : null, DUR: window.DUR }));
-  if (!TL) { console.error("--cuts window.TIMELINE ister: [{ id, start, end }] (video-uretimi.md)."); await env.browser.close(); process.exit(2); }
+  if (!TL) { console.error("--cuts window.TIMELINE ister: [{ id, start, end }] (video-generation.md)."); await env.browser.close(); process.exit(2); }
   const edges = [...new Set(TL.flatMap(e => [e.start, e.end]).map(b => Math.round(b * cutFps)))]
     .filter(f => f > 0 && f < Math.round(DUR * cutFps)).sort((a, b) => a - b);
   if (!edges.length) { console.error("TIMELINE'da 0 ile DUR arasında sahne sınırı yok."); await env.browser.close(); process.exit(2); }

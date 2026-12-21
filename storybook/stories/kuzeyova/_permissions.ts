@@ -1,5 +1,5 @@
 import { createSlice, nextId } from "./_core";
-import { PERMISSIONS, PERMISSION_START, ROLES, USERS, type RoleId, type SettingsUser } from "./_data-operasyon";
+import { PERMISSIONS, PERMISSION_START, ROLES, USERS, type RoleId, type SettingsUser } from "./_data-operations";
 
 /**
  * Yetki, oturum ve iki göz onayı: hepsi tek depoda, her sayfa aynı kaynaktan okur.

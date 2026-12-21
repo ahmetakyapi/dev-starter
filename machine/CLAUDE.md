@@ -66,6 +66,10 @@ Proje konfigürasyonu aksini belirtmediği sürece:
 - Interface yerine `type` — union/intersection'lar için
 - Bağımlılık dizilerini (`useCallback`, `useMemo`, `useEffect`) eksiksiz doldur
 
+### Adlandırma — Kod İngilizce, Arayüz Türkçe
+Dosya, klasör, rota (`/settings`), sayfa, bileşen, değişken, tablo adı ve belge dosyası İngilizce; ekranda okunan metin Türkçe.
+Canlı bir adres değişecekse eskisinden 308 yönlendirme. Denetim: `node ~/dev-starter/scripts/scan-names.mjs . --changed --check`
+
 ### Her Projede Akılda Tutulacak Üç Kural
 - **Server Action herkese açık POST ucudur**: her birinde `auth()` + zod + sahiplik (ayrıntı `nextjs-react.md`)
 - **Migration her zaman yeni dosya**, deploy'da uygulanmaz; env ve migration deploy'dan ÖNCE (ayrıntı `data-env.md`)
@@ -139,8 +143,7 @@ kabul etti, ayrıca uyarma.
 seferinde açık onay ister (proje ayarlarında `permissions.ask`). "Commitle"nin
 getirdiği düz push o onayın kendisidir; kapsamı yalnız o commit'tir.
 
-Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` ile yalnızca
-amaçlanan dosyaların girdiğini doğrula, `typecheck` ve `build` çalıştır.
+Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` (yalnız amaçlanan dosyalar), `typecheck`, `build`.
 
 **CI: kırmızı yok, dakika boşa gitmez (11–12 Aralık 2026).** Push'tan önce
 CI'ın yerelde koşabilen bütün adımları çalışır (projede `ci:local` varsa o);
@@ -151,7 +154,7 @@ test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dal�
 PR başına tek CI koşusu; düzeltme commit'leri tek tek push'lanmaz; az ve büyük
 PR. Yeni test mevcut tek iş akışına girer, yeni iş akışı ya da matrix açılmaz
 (şekil: `ci.md`). Tarayıcı isteyen test yerelde koşamıyorsa push'tan sonra CI
-beklenir, kırmızıysa aynı turda düzeltilir; kırmızı koşuda `ci-kirmizi` skill'i.
+beklenir, kırmızıysa aynı turda düzeltilir; kırmızı koşuda `ci-failure` skill'i.
 
 **Commit yazarı her depoda Ahmet.** Yazarı yalnızca "Claude" olan commit
 atılmaz; Claude mesajın sonundaki `Co-Authored-By:` satırıyla görünür. Bulut
@@ -194,5 +197,4 @@ kez reddedildiyse önerme; kurmayı kullanıcı yapar.
 /check         — sağlık kontrolü · /deploy — Vercel checklist · /roadmap — sıradaki işler
 ```
 
-Sırayla izlenecek rehber: `~/dev-starter/guides/` (00 kimlik → 01 ilk gün → 08 yayına çıkış).
-Ekosistem: `~/dev-starter/` · Knowledge base: `~/dev-starter/knowledge/`
+Rehber sırası: `~/dev-starter/guides/` (00 kimlik → 08 yayına çıkış) · bilgi tabanı `~/dev-starter/knowledge/`

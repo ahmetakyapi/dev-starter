@@ -441,7 +441,7 @@ yüzeyler. Yön: `knowledge/design-directions.md` → `gece-studyo`; degrade ail
 | Tek büyük ürün görselinin (elde telefon, cihaz) iki yanında hizmet/özellik kartları | `flank-showcase` | Görsel yoksa (`feature-list`, bento `feature-tile`); 8'den çok kart |
 | Yayımlanmış ürünün vaka kartı: ikon, sonuç satırı, mağaza puanı / değerlendirme, yelpaze ekranlar | `case-study-card` | Müşteri alıntısı (`story-card`); doğrulanamayan sonuç (`sample` künyesi şart) |
 | "Her yere bağlanırız" anlatımı: izometrik karo ağı, merkez karo, kesik bağlantılar, durum hapları | `iso-grid` | Gerçek akış/durum gösterimi (`signal-hub`, `workflow-trace`); veri |
-| Adım kartının çizgi illüstrasyonu (planla, kur, yayına al); sayfa düzeyi boş durumun sahnesi | `spot-art` | Panel içi küçük boşluk (`empty-state` `icon`); `sakin-akis`, `notr-masa`, editoryal yönlerin boş durumu (tek cümle yeter). Yeni çizim: `kalem-cizim` skill'i |
+| Adım kartının çizgi illüstrasyonu (planla, kur, yayına al); sayfa düzeyi boş durumun sahnesi | `spot-art` | Panel içi küçük boşluk (`empty-state` `icon`); `sakin-akis`, `notr-masa`, editoryal yönlerin boş durumu (tek cümle yeter). Yeni çizim: `pen-illustration` skill'i |
 | Kahraman altında 3-4 degrade panelde ürünün küçük arayüz parçaları | `showcase-strip` | Tek büyük ürün ekranı (`horizon-scene`, `app-window`); fotoğraf galerisi |
 | Paletin renklerini kopyalanabilir haplar olarak göstermek; palet/marka afişi | `swatch-list`, `PalettePoster` | Kullanıcının renk seçmesi (`color-picker`) |
 
@@ -481,6 +481,16 @@ Ekranlar/Randevu Kurulumu (kurgusal "Uğrak").
 Kurallar: birincil eylem her adımda aynı renk (`bg-cta`) ve çubuğun sağında; bekleyen
 buton genişliğini değiştirmez; önizleme soldaki her seçimi o an gösterir (yazılan ad,
 süre, mola). Dalga eylem başına bir kez; hareket azaltmada yalnız butonun yeşile dönüşü kalır.
+
+### Rehber Turu: Kullanıcıyı Yönlendiren Ekran (2026-12-21)
+
+Canlı örnek Storybook → Ekranlar/Taşınma Rehberi (kurgusal "Eşik"). Yeni bileşen yok;
+var olanların nasıl bir araya geldiğini gösterir. Gerekçe `machine/skills/designer-eye/`.
+
+| İhtiyaç | Parça | Ne zaman DEĞİL |
+|---|---|---|
+| Günlere yayılan iş: şimdi ne yapayım? | Sıradaki adım kartı (neden, süre, gereken, tek birincil buton) + `status-icon`lu görev listesi | Her gün aynı işi yapan kullanıcı; onu doğrudan işine aç |
+| Listedeki uzun iş | `step-flow`: ekran başına tek soru, göndermeden önce kontrol ekranı | İki alanlı kısa form (`sheet` yeter) |
 
 ## 5. Klavye Haritaları
 

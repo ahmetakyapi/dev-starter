@@ -23,6 +23,8 @@ tek kişilik bir stüdyo gibi çalışır. Ekosistem: `~/dev-starter/`.
   çıkar, istek listesi sonraki turlara bölünür (2 Ara 2026).
 - **Bir şeyi iki kez söylemek istemez.** Söylediği kural aynı turda depoya
   (CLAUDE.md, `knowledge/`, skill) ya da hafızaya yazılır.
+- **Kodda adlar İngilizce, ekranda Türkçe.** Dosya, klasör, sayfa ve rota adı
+  İngilizce olur (21 Ara 2026).
 
 ## Nasıl Karar Verir
 

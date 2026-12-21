@@ -5,7 +5,7 @@ import { LayoutGrid } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NotificationCenter, type NotificationItem } from "@/components/ui/notification-center";
 import type { BoardColumn, Period } from "./_data";
-import type { FeedItem } from "./_bildirim";
+import type { FeedItem } from "./_notifications";
 import { cn } from "@/lib/utils";
 
 /**

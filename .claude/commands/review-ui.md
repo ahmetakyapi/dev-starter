@@ -51,6 +51,15 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Liste satırında tek durum rozeti (istisna olan), gerekçe tek satır; üst üste
      rozet yığını satırı şişiriyor mu
 
+4b. **Yönlendirme** (`~/dev-starter/machine/skills/designer-eye/SKILL.md`)
+   - `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs` koş: ✗ bulguyu yaz, ? bulguya bağlamda bak
+   - Ekranın tek işi bir cümleyle söylenebiliyor mu; ilk bakışta sıradaki adım belli mi?
+   - Birincil eylem ne olacağını söylüyor mu ("Devam" yerine "Adresi Kaydet")?
+   - Çok adımlı işte: neredeyim, ne kaldı, geri dönünce yazdığım duruyor mu; bir ekranda bir soru mu?
+   - Görev listesinde biten satır soluk, sırası gelmeyen nedenini söylüyor; en çok üç dört durum adı
+   - Boş ekran ilk işi yaptırıyor, hata çıkış yolunu söylüyor, bitiş ekranı sonrasını gösteriyor mu?
+   - Hareket bir şeyi açıklıyor mu (nereden geldi, ne değişti)? Açıklamıyorsa kaldır
+
 5. **Duyarlı tasarım**
    - 390 ve 1280'de yatay taşma yok; dokunmatikte input ≥ 16 px
    - Çalışan adres varsa `node ~/dev-starter/scripts/responsive-scan.mjs --url <adres>`;
@@ -76,8 +85,8 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Bento görsel hikayesi: tasarımda başlıyor/bitiyor, ekran dışında duruyor,
      kartlar aynı anda oynamıyor, nesne `scale(0)`dan gelmiyor (`guides/04` § 14)
 
-7b. **Davranış** (`~/dev-starter/machine/skills/davranis-zanaati/SKILL.md`)
-   - `node ~/dev-starter/machine/skills/davranis-zanaati/scripts/davranis-tara.mjs app components` koş; ✗ bulguyu yaz, ? bulguya bağlamda bak
+7b. **Davranış** (`~/dev-starter/machine/skills/interaction-craft/SKILL.md`)
+   - `node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs app components` koş; ✗ bulguyu yaz, ? bulguya bağlamda bak
    - Açılan katman kökünden büyüyor, çıkış girişten kısa; aç-kapa 50 ms arayla on kez: kuyruk yok
    - Odak kapanınca tetikleyiciye dönüyor (Safari'de fareyle de)
    - Buton durumları arasında genişlik aynı; spinner 300 ms (butonda 100 ms) sonra, en az 500 ms

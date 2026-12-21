@@ -327,7 +327,7 @@ jobs:
     # ve paralel: ana hatti yavaslatmaz. Eskiden 150'den fazla `play` ve
     # `a11y: { test: "error" }` ayari vardi ama CI'da hicbiri kosmuyordu; koşunun
     # ilk gunu bir Select hatasini (liste hic acilmiyordu) yakaladi.
-    # Dislananlar ve a11y TODO listesi: storybook/A11Y-DURUM.md. Yerelde:
+    # Dislananlar ve a11y TODO listesi: storybook/A11Y-STATUS.md. Yerelde:
     # npm run ci:local -- --tests
 
     defaults:

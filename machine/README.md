@@ -10,7 +10,7 @@ yarım saatte aynı çalışma düzenine dönmek ve iki makine arasında kuralla
 | `CLAUDE.md` | Global kurallar; `~/.claude/CLAUDE.md` buna symlink'lenir. **Tek kaynak burası**. Her projede, her oturumda yüklenir: ~200 satır tavanı, yalnız her projede gereken kural |
 | `rules/` | Yol kapsamlı global kurallar (`paths:` frontmatter'ı); `~/.claude/rules/dev-starter/` buna symlink'lenir. Eşleşen dosya okununca yüklenir (React/Next, veri/env, görsel dil, tasarım skill'leri, canlı önizleme, oyun kodu, CI iş akışı) |
 | `bootstrap.sh` | Kurulum script'i; tekrar çalıştırmak güvenli |
-| `skills/` | Depoda taşınan skill'ler (bugün: `motion-design`, `motion-film`, `reference-to-game`, `game-dev`, `ci-kirmizi`, `magaza-incelemesi`, `kurulum-denetimi`, `piyasa-sinyali`, `davranis-zanaati`, `minyatur-ikon`, `kalem-cizim`) |
+| `skills/` | Depoda taşınan skill'ler (bugün: `motion-design`, `motion-film`, `reference-to-game`, `game-dev`, `ci-failure`, `store-review`, `setup-audit`, `market-signals`, `interaction-craft`, `designer-eye`, `miniature-icons`, `pen-illustration`) |
 
 > Global `CLAUDE.md`yi düzenlerken `~/.claude/CLAUDE.md`yi değil bu dosyayı
 > düzenle (symlink zaten buraya gider) ve depoya commit'le. Diğer makine
@@ -176,9 +176,9 @@ eski sürüm; `stitch-design-taste`, `image-to-code`, `industrial-brutalist-ui`,
 eklentisi de aynı gün kaldırıldı; yerini rehberler ve `design-reviewer` alt
 agent'ı aldı.
 
-**Depodan:** `motion-design`, `motion-film`, `game-dev` (`machine/skills/`; oyun kurma, kendi oyunlarımızdan parça, mobil mağaza) `ci-kirmizi` (kırmızı CI koşusunu bulup kalıcı kapatma) ve `magaza-incelemesi` (App Store'a göndermeden salt okunur denetim, ret kurtarma, 4.3). **Dış depodan:**
+**Depodan:** `motion-design`, `motion-film`, `game-dev` (`machine/skills/`; oyun kurma, kendi oyunlarımızdan parça, mobil mağaza) `ci-failure` (kırmızı CI koşusunu bulup kalıcı kapatma) ve `store-review` (App Store'a göndermeden salt okunur denetim, ret kurtarma, 4.3). **Dış depodan:**
 `anatomy` (wheresryan22/anatomy, MIT; izometrik açıklayıcı figür, WebGL, 3D —
-ne zaman kullanılacağı `motion-film/reference/aciklayici-figur.md`de; projeye
+ne zaman kullanılacağı `motion-film/reference/explainer-figure.md`de; projeye
 kurulumu `scripts/add-figure-kit.mjs`, şablon uyumu `npm run verify:anatomy`) ve
 `cinecode` (sarpstar/cinecode, MIT; MP4 teslim edilen kısa film, reklam,
 müzik videosu; `motion-film` ile iş bölümü o skill'in § 1b'sinde). Proje düzeyinde ayrıca

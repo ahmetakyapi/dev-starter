@@ -1,8 +1,8 @@
 import { createSlice } from "./_core";
 import { SAMPLE_HOLIDAYS, addBusinessDays, inWorkHours, isBusinessDay, nextBusinessDay } from "./_calendar";
 import { TODAY_KEY, daysBetween, parseDay, TODAY } from "./_data";
-import { accountOf, findCustomer } from "./_data-musteri";
-import { allInvoices, getFinance, isOverdue } from "./_data-finans";
+import { accountOf, findCustomer } from "./_data-customer";
+import { allInvoices, getFinance, isOverdue } from "./_data-finance";
 
 /**
  * Kesme ve bağlama kuralları. Bütün süreler ve takvim PARAMETREDİR (Ayarlar →

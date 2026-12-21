@@ -46,7 +46,7 @@ dosyalara ait kurallar `.claude/rules/*.md` içinde, `paths:` frontmatter'ı
 eşleşen dosya okununca yüklenir (Claude Code resmi önerisi):
 - `tokens.md` (kimlik, palet, token: `*.tsx`, `*.css`)
 - `motion.md` (hareket: `*.tsx`, `lib/motion.ts`, `hooks/`)
-- `feed.md` (AI akışı: `app/akis/`, `components/feed/`, `lib/feed*.ts`)
+- `feed.md` (AI akışı: `app/feed/`, `components/feed/`, `lib/feed*.ts`)
 - `figures.md` (anatomy figür kiti: `components/iso/`, `components/figures/`)
 Yeni bir kural yalnız belirli dizinler içinse buraya değil oraya yazılır.
 
@@ -119,7 +119,7 @@ Arayüz metninde uzun tire (em dash) yok; ayraç virgül, iki nokta ya da `·`.
 
 ## AI akışı ve figür
 
-`/akis`: agent hazırlar, kullanıcı karar verir (karara hazır kartlar). Ürün istemiyorsa silinir; parçalar, yetki ve demo kuralları `.claude/rules/feed.md`.
+`/feed`: agent hazırlar, kullanıcı karar verir (karara hazır kartlar). Ürün istemiyorsa silinir; parçalar, yetki ve demo kuralları `.claude/rules/feed.md`.
 
 Açıklayıcı figür (anatomy) kiti şablonda YOK: `node ~/dev-starter/scripts/add-figure-kit.mjs .` (`--example`, `--lathe`). Kurallar `.claude/rules/figures.md`.
 

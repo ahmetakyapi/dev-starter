@@ -20,17 +20,17 @@ kalanını varsayılanla doldur ve varsayımı yaz.
 
 ## 2. Araştır
 
-- **Bizde:** `~/dev-starter/machine/skills/game-dev/reference/calma-haritasi.md`
+- **Bizde:** `~/dev-starter/machine/skills/game-dev/reference/reuse-map.md`
   → ihtiyaç başına depo ve dosya. Gereken depoyu salt okunur klonla, ilgili
   dosyayı oku, alınacak fikri ve sabiti not et.
 - **Sektörde:** güncel motor, fizik ve tür pratiği (en az üç kaynak, tarihli).
   Mobil hedefte mağaza kuralları:
-  `~/dev-starter/machine/skills/game-dev/reference/mobil-magaza.md`.
+  `~/dev-starter/machine/skills/game-dev/reference/mobile-stores.md`.
 - Çıktı: `docs/research/<konu>.md` (kaynak bağlantılarıyla).
 
 ## 3. Karar Ver
 
-`~/dev-starter/machine/skills/game-dev/reference/kesif-ve-karar.md`
+`~/dev-starter/machine/skills/game-dev/reference/discovery-and-decisions.md`
 tablosuyla altı kararı ver: çekirdek döngü, görüntü (Canvas 2D / Pixi /
 Phaser / R3F), fizik, ağ, veri, mobil. Her birini gerekçe ve kaynakla
 `docs/GAME.md`ye yaz. Kullanıcıya üç satırlık özet ver; itiraz gelmezse sür.
