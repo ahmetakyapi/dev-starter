@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Harcama taleplerini bütçe ve politika bağlamıyla onaylayan kuyruk; seçili talebin etkisi sağda.\n\nBileşenler: `app-shell`, `data-table`, `dialog`, `toast`, `badge`.",
+          "Harcama taleplerini bütçe ve politika bağlamıyla onaylayan kuyruk; seçili talebin etkisi sağda.\n\nBileşenler: `app-shell`, `impact-bar`, `policy-checks`, `timeline`, `status-icon`, `dialog`, `toast`.",
       },
     },
   },
@@ -28,9 +28,16 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Onaylar/ })).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: /Seçilenleri Onayla/ })).toBeDisabled();
-    await userEvent.click(canvas.getByRole("button", { name: "Onayla: Webinar Eklentisi" }));
-    await waitFor(() => expect(canvas.queryByRole("button", { name: "Onayla: Webinar Eklentisi" })).toBeNull());
+    // Tek birincil eylem kararın yanında; toplu onay ancak seçim yapılınca görünür.
+    await expect(canvas.queryByRole("button", { name: /Seçilenleri Onayla/ })).toBeNull();
+    await userEvent.click(canvas.getByRole("checkbox", { name: /Seç: Webinar/ }));
+    await expect(canvas.getByRole("button", { name: /Seçilenleri Onayla/ })).toBeEnabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Webinar Eklentisi" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Onayla" }));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Webinar Eklentisi" })).toBeNull());
+    // Karardan sonra sıradaki talep açılır.
+    await expect(canvas.getByRole("button", { name: "Onayla" })).toBeInTheDocument();
+    (document.activeElement as HTMLElement | null)?.blur();
   },
 };
 
@@ -39,8 +46,8 @@ export const SuresiAsan: Story = {
   args: { initialTab: "asan" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("button", { name: /Reddet: Müşteri İlişkileri/ })).toBeInTheDocument();
-    await expect(canvas.queryByRole("button", { name: /Reddet: Webinar/ })).toBeNull();
+    await expect(await canvas.findByRole("button", { name: /Müşteri İlişkileri/ })).toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: /Webinar/ })).toBeNull();
   },
 };
 
@@ -48,7 +55,7 @@ export const RedDialog: Story = {
   name: "Reddet İletişim Kutusu",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: /Reddet: Grafik Aracı/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Reddet" }));
     const body = within(document.body);
     await expect(await body.findByRole("dialog", { name: "Talebi Reddet" })).toBeInTheDocument();
     await expect(body.getByText("Önerilen")).toBeInTheDocument();

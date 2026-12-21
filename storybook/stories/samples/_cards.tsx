@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
  */
 
 const CARD = "relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-overlay shadow-raised ring-1 ring-inset ring-line-soft";
-const INK_BTN = "inline-flex h-11 items-center justify-center rounded-xl bg-strong px-5 text-base font-medium text-page outline-none transition-[translate] hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
+const CTA_BTN = "inline-flex h-11 items-center justify-center rounded-xl bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none transition-[translate] hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
 
 /** Köşe ayraçları: boş alanı "kadraj" gibi çerçeveler (kartın odak nesnesi içinde durur). */
 function Brackets({ children }: { children: ReactNode }) {
@@ -47,7 +47,7 @@ export function BigPictureCard() {
           <Orb variant="globe" size={150} />
         </Brackets>
         <p className="max-w-[34ch] text-read text-muted">Önde gelen yapay zeka araştırmalarına ekibimiz ve ortaklarımızla birlikte katıl.</p>
-        <a href="#fiyat" className={INK_BTN}>
+        <a href="#fiyat" className={CTA_BTN}>
           Devamını Oku
         </a>
       </div>
@@ -100,7 +100,7 @@ export function ImpactCard() {
           <p className="text-base text-strong">
             <span className="text-muted">Güç kaynağı</span> KUZEY LAB
           </p>
-          <a href="#fiyat" className={cn(INK_BTN, "h-9 w-fit rounded-lg px-4 text-small")}>
+          <a href="#fiyat" className={cn(CTA_BTN, "h-9 w-fit rounded-lg px-4 text-small")}>
             Keşfet
           </a>
         </div>

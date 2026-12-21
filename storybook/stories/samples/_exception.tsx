@@ -202,7 +202,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
                     ]}
                   />
                   <div className="flex justify-end">
-                    <Button variant="primary" onClick={submit}>
+                    <Button variant="brand" onClick={submit}>
                       {choice === "reddet" ? "Faturayı Reddet" : "Düzeltme İste"}
                     </Button>
                   </div>

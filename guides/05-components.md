@@ -24,7 +24,7 @@ import { Button, ButtonLink, buttonClass } from "@/components/ui/Button";
 ```
 
 - Varyant: `brand | primary | secondary | soft | ghost | danger`. Boy: `sm | md | lg | icon`.
-  Board dili (2026-11): `brand`/`primary` üst kenar ışığı (`shadow-cta`), `secondary`
+  Board dili (2026-11): `brand`/`primary` düz okunan dolgu ve kısa, renksiz gölge (`shadow-cta`), `secondary`
   beyaz karo (kuyunun üstünde de ayrışır), `soft` vurgunun yıkanmış hali.
 - **`asChild` yok.** Bağlantı görünümlü buton `ButtonLink`, başka bir öğe
   `buttonClass()`. Tek bileşenin iki öğe gibi davranması tipi ve

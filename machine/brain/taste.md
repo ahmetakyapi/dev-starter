@@ -76,3 +76,4 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-12-07 — Her gece çalışan öneri turu — fazla iddialı; haftalık ve son turdan bu yana.
 - 2026-12-15 — Boş kalan alan: boyuna uzayan gri kuyu, tek hapı taşıyan koca kart, ızgarada tek kalan kart, dar bırakılıp ortada asılı kalan içerik — ekran dolu ve dengeli; yan yana iki kart aynı boyda.
 - 2026-12-15 — Haftalık turda onay beklemek — iş verilince tur kendiliğinden koşsun, öneriler uygulansın, sonra işe dönülsün.
+- 2026-12-21 — Panel boyunca uzayan, açık maviden laciverte inen parlak "₺8.900 Onayla" butonu — buton düz ve sakin, doğal genişliğinde; tutar yanındaki metinde; karar butonlarında ikon olur, ikonsuz hali sığ durur.

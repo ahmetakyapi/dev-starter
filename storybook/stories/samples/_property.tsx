@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { StatusText } from "@/components/ui/status-icon";
 import { Button } from "@/components/ui/Button";
 import { ChoiceChips } from "@/components/ui/choice-chips";
 import { ContactList } from "@/components/ui/contact-list";
@@ -263,7 +264,7 @@ function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChang
           <Button variant="ghost" onClick={() => close(false)}>
             İptal
           </Button>
-          <Button variant="primary" onClick={submit}>
+          <Button variant="brand" onClick={submit}>
             <Plus aria-hidden /> Mülk Ekle
           </Button>
         </>
@@ -307,7 +308,7 @@ function PropertyDetail({ p }: { p: Property }) {
       id="mulk-ayrinti"
       title={p.name}
       note={`${p.address}, ${p.district}`}
-      actions={<Badge tone={STATUS[status].tone} dot>{STATUS[status].label}</Badge>}
+      actions={<StatusText tone={STATUS[status].tone}>{STATUS[status].label}</StatusText>}
       className="min-w-0"
       bodyClassName="grid gap-5"
     >
@@ -436,7 +437,7 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
         description={`${all.length} mülk · ${units.toLocaleString("tr-TR")} birim · ${counts.risk} mülk bu hafta dikkat istiyor`}
         badge={<SampleStamp />}
         actions={
-          <Button variant="primary" onClick={() => { onAdd(); openAdd(); }}>
+          <Button variant="brand" onClick={() => { onAdd(); openAdd(); }}>
             <Plus aria-hidden /> Mülk Ekle
           </Button>
         }
@@ -516,14 +517,14 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
                           </span>
                         </button>
                       </th>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{p.units}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{p.units}</td>
                       <td className="px-3 py-2.5">
                         <HealthBar value={p.health} />
                       </td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{p.orders}</td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{p.cost ? tl(p.cost) : "—"}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{p.orders}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{p.cost ? tl(p.cost) : "—"}</td>
                       <td className="px-4 py-2.5">
-                        <Badge tone={st.tone} dot>{st.label}</Badge>
+                        <StatusText tone={st.tone}>{st.label}</StatusText>
                       </td>
                     </tr>
                   );
@@ -558,7 +559,7 @@ function VendorDetail({ v }: { v: Vendor }) {
       id="satici-ayrinti"
       title={v.name}
       note={`${v.trade}${v.preferred ? " · Tercihli satıcı" : ""}`}
-      actions={<Badge tone={v.insurance.tone} dot>{v.insurance.label}</Badge>}
+      actions={<StatusText tone={v.insurance.tone}>{v.insurance.label}</StatusText>}
       className="min-w-0"
       bodyClassName="grid gap-5"
     >
@@ -656,7 +657,7 @@ function Vendors() {
         description={`${VENDORS.length} aktif satıcı · ${new Set(VENDORS.map((v) => v.trade)).size} meslek grubu`}
         badge={<SampleStamp />}
         actions={
-          <Button variant="primary" onClick={() => toast("Satıcı ekleme formu bu örnekte kapalı")}>
+          <Button variant="brand" onClick={() => toast("Satıcı ekleme formu bu örnekte kapalı")}>
             <HardHat aria-hidden /> Satıcı Ekle
           </Button>
         }
@@ -728,18 +729,18 @@ function Vendors() {
                           </span>
                         </button>
                       </th>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{v.jobs}</td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa</td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">%{v.onTime}</td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{v.jobs}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">%{v.onTime}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">
                         <span className="inline-flex items-center gap-1">
                           <Star aria-hidden className="size-3.5 fill-warning text-warning" />
                           {v.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{tl(v.spend)}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{tl(v.spend)}</td>
                       <td className="px-4 py-2.5">
-                        <Badge tone={v.insurance.tone} dot>{v.insurance.label}</Badge>
+                        <StatusText tone={v.insurance.tone}>{v.insurance.label}</StatusText>
                       </td>
                     </tr>
                   );

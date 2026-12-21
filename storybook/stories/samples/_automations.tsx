@@ -2,7 +2,7 @@
 
 import { BarChart3, Home, Inbox, Plus, Users, Zap } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { StatusText } from "@/components/ui/status-icon";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { RecordList } from "@/components/ui/record-list";
 import { ScheduleList, type ScheduleItem } from "@/components/ui/schedule-list";
@@ -204,9 +204,9 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
       key: "status",
       header: "Durum",
       render: (a) => (
-        <Badge tone={a.status === "active" ? "success" : "neutral"} dot>
+        <StatusText tone={a.status === "active" ? "success" : "neutral"}>
           {a.status === "active" ? "Etkin" : "Duraklatıldı"}
-        </Badge>
+        </StatusText>
       ),
     },
   ];
@@ -221,7 +221,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           actions={
             <>
               <SegmentedControl<Period> aria-label="Dönem" options={PERIODS} value={period} onValueChange={setPeriod} size="sm" />
-              <Button variant="primary" size="sm">
+              <Button variant="brand" size="sm">
                 <Plus aria-hidden /> Yeni Otomasyon
               </Button>
             </>
@@ -293,9 +293,9 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
               value: `${nf.format(a.credits)} kredi`,
               meta: a.last,
               status: (
-                <Badge tone={a.status === "active" ? "success" : "neutral"} dot>
+                <StatusText tone={a.status === "active" ? "success" : "neutral"}>
                   {a.status === "active" ? "Etkin" : "Duraklatıldı"}
-                </Badge>
+                </StatusText>
               ),
             }))}
           />

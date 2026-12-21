@@ -85,7 +85,10 @@ Kalıbın yönlendirme tarafı (adım, durum, hata, bitiş) `reference/guidance.
 Bir ekranda dikkat sınırlıdır; nereye harcandığını sen seçersin.
 
 1. **Bir birincil eylem.** Dolgulu tek buton. İkinci dolgulu buton isteyen
-   ekran henüz karar vermemiştir.
+   ekran henüz karar vermemiştir. Buton düz dolguludur ve içeriği kadar
+   geniştir; tam genişlik yalnız telefonda ve tek sütunlu dar kartta. Etiketi
+   eylemdir (Onayla), tutar ve ad yanındaki metinde durur. Karar
+   çiftinde (Onayla / Reddet) her butonun önünde 16 px ikon olur.
 2. **Gezinme geri çekilir.** Menü ve üst çubuk içerikten bir ton soluktur:
    ikon 16 px ve gri, seçili satır yalnız gri zemin. Dikkati hak etmeyen parça
    onu istemez.
@@ -170,6 +173,8 @@ bitiş durumları çizildi, iki genişlik ve iki temada gerçekten bakıldı.
 
 Her düzeltme tarihli tek satırla girer.
 
+- 2026-12-21: panel boyunca uzayan, geçişli ve parlak "₺8.900 Onayla" butonu;
+  öne çıkarmak için büyütme ve parlatma, çevresini sadeleştir.
 - 2026-12-15: boyuna uzayan gri kutu, tek hapı taşıyan koca kart; sakinlik boş
   ekran değildir, içerik ekranı doldurur ve yan yana kartlar eş boydadır.
 - 2026-12-05: aynı eylem bir yerde siyah bir yerde mavi; birincil eylemin rengi

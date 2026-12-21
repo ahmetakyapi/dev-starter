@@ -157,7 +157,7 @@ export function TahminSenaryoPage() {
                 <Button variant="secondary" onClick={() => toast("Paylaşım bağlantısı kopyalandı (örnek)")}>
                   <Share2 aria-hidden /> Paylaş
                 </Button>
-                <Button variant="primary" onClick={openSave}>
+                <Button variant="brand" onClick={openSave}>
                   <Save aria-hidden /> Senaryoyu Kaydet
                 </Button>
               </>
@@ -226,7 +226,7 @@ export function TahminSenaryoPage() {
             <Button variant="ghost" onClick={() => setOpen(false)}>
               İptal
             </Button>
-            <Button variant="primary" onClick={save}>
+            <Button variant="brand" onClick={save}>
               Kaydet
             </Button>
           </>

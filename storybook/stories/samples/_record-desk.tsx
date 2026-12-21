@@ -34,6 +34,7 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { StatusText } from "@/components/ui/status-icon";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -160,7 +161,7 @@ const WORKSPACES = [
 /* ── Ortak parçalar ───────────────────────────────────────────────────── */
 
 /** Ekranın tek koyu birincil eylemi: `calm` butonun köşeli hali. */
-const PRIMARY = buttonClass({ variant: "calm", size: "sm", className: "rounded-md pointer-fine:min-h-8" });
+const PRIMARY = buttonClass({ variant: "brand", size: "sm", className: "rounded-md pointer-fine:min-h-8" });
 /** Kıl çizgili küçük ikincil buton. */
 const OUTLINE = buttonClass({ variant: "ghost", size: "sm", className: "border border-line text-strong pointer-fine:min-h-8" });
 
@@ -334,7 +335,7 @@ function ListScreen({
   ];
   const optional: Column<Contract>[] = [
     { key: "id", header: "Sözleşme No", render: (r) => <span className="font-mono text-small whitespace-nowrap">{r.id}</span> },
-    { key: "status", header: "Durum", render: (r) => <Badge tone={STATUS[r.status].tone} shape="rounded" dot>{STATUS[r.status].label}</Badge> },
+    { key: "status", header: "Durum", render: (r) => <StatusText tone={STATUS[r.status].tone}>{STATUS[r.status].label}</StatusText> },
     { key: "value", header: "Yıllık Değer", numeric: true, render: (r) => tl(r.value) },
     { key: "seats", header: "Lisans", numeric: true, render: (r) => r.seats },
     { key: "renewal", header: "Yenileme", render: (r) => (r.renewalAt ? <time dateTime={r.renewalAt} className="whitespace-nowrap tabular-nums">{r.renewal}</time> : <span className="text-muted">{r.renewal}</span>) },
@@ -498,7 +499,7 @@ function RecordScreen({ id, onClose, onMove }: { id: string; onClose: () => void
                   <KeyValueList
                     layout="property"
                     items={[
-                      { icon: property(Tag), label: "Durum", value: <Badge tone={status.tone} shape="rounded" dot>{status.label}</Badge> },
+                      { icon: property(Tag), label: "Durum", value: <StatusText tone={status.tone}>{status.label}</StatusText> },
                       { icon: property(CircleDollarSign), label: "Yıllık Değer", value: tl(record.value) },
                       { icon: property(Hash), label: "Lisans", value: `${record.seats} kullanıcı` },
                       { icon: property(CalendarClock), label: "Yenileme", value: record.renewal },
@@ -674,7 +675,7 @@ function SignInScreen() {
           </div>
           <Input label="E-Posta" type="email" name="email" autoComplete="email" placeholder="ad@sirket.com" />
           <Input label="Şifre" type="password" name="password" autoComplete="current-password" />
-          <Button type="submit" variant="calm" className="rounded-md">
+          <Button type="submit" variant="brand" className="rounded-md">
             Giriş Yap
           </Button>
           <div className="flex items-center gap-3 text-small text-muted" role="separator" aria-label="ya da">
@@ -863,7 +864,7 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
         description="Değişiklikler listeye anında uygulanır."
         icon={<SlidersHorizontal strokeWidth={1.75} />}
         footer={
-          <Button variant="calm" size="sm" className="rounded-md" onClick={() => setPanelOpen(false)}>
+          <Button variant="brand" size="sm" className="rounded-md" onClick={() => setPanelOpen(false)}>
             Bitti
           </Button>
         }
@@ -919,7 +920,7 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
         title="Tema"
         description="Seçimler anında uygulanır."
         footer={
-          <Button variant="calm" size="sm" className="rounded-md" onClick={() => setThemeOpen(false)}>
+          <Button variant="brand" size="sm" className="rounded-md" onClick={() => setThemeOpen(false)}>
             Bitti
           </Button>
         }

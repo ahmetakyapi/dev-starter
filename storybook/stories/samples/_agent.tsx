@@ -4,6 +4,7 @@ import { ArrowLeftRight, ArrowRight, BarChart3, Bot, Download, FileSearch, Layou
 import { useState, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { StatusText } from "@/components/ui/status-icon";
 import { Button } from "@/components/ui/Button";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { RecordList } from "@/components/ui/record-list";
@@ -150,9 +151,9 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
       key: "decision",
       header: "Karar",
       render: (a) => (
-        <Badge tone={DECISION[a.decision].tone} dot>
+        <StatusText tone={DECISION[a.decision].tone}>
           {DECISION[a.decision].label}
-        </Badge>
+        </StatusText>
       ),
     },
     { key: "when", header: "Ne Zaman", numeric: true, render: (a) => <span className="font-mono text-muted">{a.when}</span> },
@@ -171,7 +172,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
               <Button variant="secondary" size="sm">
                 <Download aria-hidden /> Dışa Aktar
               </Button>
-              <Button variant="primary" size="sm">
+              <Button variant="brand" size="sm">
                 <Plus aria-hidden /> Yeni Ajan
               </Button>
             </>
@@ -212,9 +213,9 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                 value: TL.format(a.amount),
                 meta: `${a.when} önce`,
                 status: (
-                  <Badge tone={DECISION[a.decision].tone} dot>
+                  <StatusText tone={DECISION[a.decision].tone}>
                     {DECISION[a.decision].label}
-                  </Badge>
+                  </StatusText>
                 ),
               }))}
             />
@@ -259,9 +260,9 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                     </div>
                     <div className="flex flex-col items-end gap-1">
                       <span className="font-mono text-strong">{TL.format(w.amount)}</span>
-                      <Badge tone={w.risk === "Orta" ? "warning" : "success"} dot>
+                      <StatusText tone={w.risk === "Orta" ? "warning" : "success"}>
                         {w.risk}
-                      </Badge>
+                      </StatusText>
                     </div>
                   </li>
                 ))}

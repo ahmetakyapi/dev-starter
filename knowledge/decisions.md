@@ -2697,3 +2697,25 @@ ekranlarına kalıp gözüyle bakıldı (ad ve adres depoya yazılmaz).
 
 **Bilinen bedel:** eski skill adını ya da `machine/skills/` yolunu yazan başka
 projeler `bootstrap.sh` sonrasında yolu güncellemelidir.
+
+### Grafik Serileri ve Dolu Buton — Değişti (2026-12-21)
+
+**Seriler.** Limon, sarı ve pembe dizisi hem ekranı bağırtıyordu hem ölçümden
+geçmiyordu (komşu serilerde renk körlüğü farkı 5,3; hedef en az 8). Yeni dizi
+adaçayı, mavi, leylak, gül, kum, deniz. Açıkta `#ffffff`, koyuda `#18181a`
+üstünde ölçüldü: en yakın komşu çift koyuda 8,2 (renk körlüğü), 15,4 (normal
+görme). Açık temada leylak ve kum zeminle 3:1'in altında kalır; bu yüzden değer
+grafiğin yanında hep yazıyla durur. Koyu tema artık altı değerin hepsini taşır.
+
+**Dolu buton.** Açık maviden laciverte inen 150° degrade, üst ışık çizgisi ve
+renkli gölge birlikte plastik bir parlaklık veriyordu; Ahmet reddetti. CTA
+degradesi yukarıdan aşağı tek basamağa indi (beyaz metin 4,90–5,91), gölge
+ince kenar ışığı ve kısa, renksiz düşüşe. Karar çiftinde ikon var (çarpı ve
+onay işareti): ikonsuz hali Ahmet'e sığ geldi. Marka degradesi (`--brand-gradient`, karo ve display
+başlık) değişmedi: kimlik duruyor, buton sakinleşti.
+
+**Buton boyu.** Birincil eylem masaüstünde içeriği kadar geniştir; tam genişlik
+yalnız telefonda ve tek sütunlu dar kartta. Tutar butonun içinde değil, hemen
+yanındaki metindedir.
+
+**Kapsam dışı:** Gece Stüdyosu, hero sahneleri ve Pusula kendi yönlerini korur.

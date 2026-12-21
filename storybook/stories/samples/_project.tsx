@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AttentionList } from "@/components/ui/attention-list";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { StatusText } from "@/components/ui/status-icon";
 import { Button } from "@/components/ui/Button";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { IconButton } from "@/components/ui/icon-button";
@@ -145,7 +146,7 @@ export function ProjeGorunumuPage() {
     },
     { key: "finish", header: "Biter", render: (t) => <span className={cn("font-mono", t.critical ? "text-danger" : "text-body")}>{t.finish}</span> },
     { key: "why", header: "Neden Önemli", render: (t) => <span className="text-body">{t.why}</span> },
-    { key: "status", header: "Durum", render: (t) => <Badge tone={t.tone}>{t.status}</Badge> },
+    { key: "status", header: "Durum", render: (t) => <StatusText tone={t.tone}>{t.status}</StatusText> },
   ];
 
   return (
@@ -173,7 +174,7 @@ export function ProjeGorunumuPage() {
               <Button variant="secondary" size="sm">
                 <Share2 aria-hidden /> Paylaş
               </Button>
-              <Button variant="primary" size="sm">
+              <Button variant="brand" size="sm">
                 <Plus aria-hidden /> Yeni Görev
               </Button>
             </>
@@ -237,7 +238,7 @@ export function ProjeGorunumuPage() {
                     <span className="font-mono">{brk.detail}</span> · <span className="font-medium text-success">{brk.gain}</span>
                   </p>
                 </div>
-                <Button variant="primary" size="sm">
+                <Button variant="secondary" size="sm">
                   {brk.action}
                 </Button>
               </div>
@@ -278,7 +279,7 @@ export function ProjeGorunumuPage() {
               subtitle: `${t.key} · ${t.area}`,
               value: t.finish,
               meta: `${t.owner} · ${t.spent}/${t.est}g`,
-              status: <Badge tone={t.tone}>{t.status}</Badge>,
+              status: <StatusText tone={t.tone}>{t.status}</StatusText>,
             }))}
           />
           <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">18 iş günlük iş kaldı · 1 iş tahmini aştı · Mağaza incelemesi ortalama 3 gün sürer</p>

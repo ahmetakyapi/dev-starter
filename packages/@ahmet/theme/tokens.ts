@@ -684,8 +684,8 @@ export const roles = {
  * Sıra sabit: birinci seri hep `1`. `track` çubuğun boş kısmı.
  */
 export const chart = {
-  light: { 1: '#a3e635', 2: '#3b82f6', 3: '#c084fc', 4: '#f472b6', 5: '#facc15', 6: '#34d399', track: 'rgb(0 0 0 / 0.06)', ink: '#0a0a0a' },
-  dark: { 1: '#a3e635', 2: '#60a5fa', 3: '#c084fc', 4: '#f472b6', 5: '#facc15', 6: '#34d399', track: 'rgb(255 255 255 / 0.08)', ink: '#0a0a0a' },
+  light: { 1: '#499a63', 2: '#347ec4', 3: '#aa90da', 4: '#c26578', 5: '#d9a54f', 6: '#069fa6', track: 'rgb(0 0 0 / 0.06)', ink: '#0a0a0a' },
+  dark: { 1: '#56a66f', 2: '#337dc3', 3: '#a78dd7', 4: '#c56277', 5: '#c2923f', 6: '#11a3a9', track: 'rgb(255 255 255 / 0.08)', ink: '#0a0a0a' },
 } as const
 
 /**
@@ -707,7 +707,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #0a2140 0%, #0e4a8f 44%, #1272c9 76%, #2493dd 100%)',
       displayGradientTight: 'linear-gradient(100deg, #0a2547 0%, #1e6fbe 100%)',
       brandGradient: 'linear-gradient(150deg, #5cc4ff 0%, #1f86e0 48%, #0b3f86 100%)',
-      ctaGradient: 'linear-gradient(150deg, #1673c4 0%, #0b3f86 100%)',
+      ctaGradient: 'linear-gradient(180deg, #1673c4 0%, #1366b0 100%)',
     },
     dark: {
       primary: '#35b8ff',
@@ -720,7 +720,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #f2f7fc 0%, #b6e2ff 44%, #74caff 76%, #3fbcff 100%)',
       displayGradientTight: 'linear-gradient(100deg, #eef5fc 0%, #58c4ff 100%)',
       brandGradient: 'linear-gradient(150deg, #5cc4ff 0%, #1f86e0 48%, #0b3f86 100%)',
-      ctaGradient: 'linear-gradient(150deg, #1673c4 0%, #0b3f86 100%)',
+      ctaGradient: 'linear-gradient(180deg, #1673c4 0%, #1366b0 100%)',
     },
   },
   verdant: {
@@ -735,7 +735,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #062a1f 0%, #0b5a42 44%, #0f7a5a 76%, #1f9a74 100%)',
       displayGradientTight: 'linear-gradient(100deg, #06301f 0%, #137a5c 100%)',
       brandGradient: 'linear-gradient(150deg, #6ee7b7 0%, #14a37a 48%, #08523c 100%)',
-      ctaGradient: 'linear-gradient(150deg, #0f7a5a 0%, #08523c 100%)',
+      ctaGradient: 'linear-gradient(180deg, #0f7a5a 0%, #0c6a4e 100%)',
     },
     dark: {
       primary: '#34d399',
@@ -748,7 +748,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #f0faf6 0%, #b4f0d8 44%, #6ee0b4 76%, #34d399 100%)',
       displayGradientTight: 'linear-gradient(100deg, #eefaf5 0%, #4fdcaa 100%)',
       brandGradient: 'linear-gradient(150deg, #6ee7b7 0%, #14a37a 48%, #08523c 100%)',
-      ctaGradient: 'linear-gradient(150deg, #0f7a5a 0%, #08523c 100%)',
+      ctaGradient: 'linear-gradient(180deg, #0f7a5a 0%, #0c6a4e 100%)',
     },
   },
   ember: {
@@ -763,7 +763,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #3b1a04 0%, #7a3606 44%, #b45309 76%, #d97706 100%)',
       displayGradientTight: 'linear-gradient(100deg, #431d05 0%, #a14a08 100%)',
       brandGradient: 'linear-gradient(150deg, #fcd34d 0%, #e07a0c 48%, #7a3306 100%)',
-      ctaGradient: 'linear-gradient(150deg, #b45309 0%, #7a3306 100%)',
+      ctaGradient: 'linear-gradient(180deg, #b45309 0%, #9e4908 100%)',
     },
     dark: {
       primary: '#fbbf24',
@@ -776,7 +776,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #fdf8ee 0%, #fde3a7 44%, #fcd062 76%, #fbbf24 100%)',
       displayGradientTight: 'linear-gradient(100deg, #fdf6e8 0%, #fbbf24 100%)',
       brandGradient: 'linear-gradient(150deg, #fcd34d 0%, #e07a0c 48%, #7a3306 100%)',
-      ctaGradient: 'linear-gradient(150deg, #b45309 0%, #7a3306 100%)',
+      ctaGradient: 'linear-gradient(180deg, #b45309 0%, #9e4908 100%)',
     },
   },
   iris: {
@@ -791,7 +791,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #1b1550 0%, #3a2d9e 44%, #5b4bd6 76%, #7d70e0 100%)',
       displayGradientTight: 'linear-gradient(100deg, #1e1858 0%, #5243c8 100%)',
       brandGradient: 'linear-gradient(150deg, #c7d2fe 0%, #6d5fe0 48%, #2e2490 100%)',
-      ctaGradient: 'linear-gradient(150deg, #5b4bd6 0%, #2e2490 100%)',
+      ctaGradient: 'linear-gradient(180deg, #5b4bd6 0%, #4c3dc0 100%)',
     },
     dark: {
       primary: '#a5b4fc',
@@ -804,7 +804,7 @@ export const palettes = {
       displayGradient: 'linear-gradient(112deg, #f4f5fe 0%, #d9defe 44%, #bcc6fd 76%, #a5b4fc 100%)',
       displayGradientTight: 'linear-gradient(100deg, #f1f3fe 0%, #a5b4fc 100%)',
       brandGradient: 'linear-gradient(150deg, #c7d2fe 0%, #6d5fe0 48%, #2e2490 100%)',
-      ctaGradient: 'linear-gradient(150deg, #5b4bd6 0%, #2e2490 100%)',
+      ctaGradient: 'linear-gradient(180deg, #5b4bd6 0%, #4c3dc0 100%)',
     },
   },
   /** cobalt — parlak mavi; SaaS, pano, üretkenlik aracı */

@@ -21,8 +21,8 @@ import { cn } from "@/lib/utils";
  * (doku token'dan SVG).
  */
 
-const INK_BTN =
-  "inline-flex h-11 items-center gap-2 rounded-full bg-strong px-5 text-base font-medium text-page shadow-raised outline-none transition-[translate,box-shadow] hover:-translate-y-px hover:shadow-floating focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
+const CTA_BTN =
+  "inline-flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none transition-[translate] hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
 const GHOST_BTN =
   "inline-flex h-11 items-center gap-2 rounded-full bg-surface px-5 text-base font-medium text-strong ring-1 ring-inset ring-line outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
 
@@ -112,7 +112,7 @@ export function ExhibitHero() {
                 <p className="text-lead text-pretty text-body">Bir plan, bir arsa ya da kısa bir tarifle başla. Düzenlenebilir bir yapı kurulur; bir kez değiştir, bütün plan, kesit ve görünüşler izler.</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <a href="#fiyat" className={INK_BTN}>
+                <a href="#fiyat" className={CTA_BTN}>
                   Ücretsiz Dene
                 </a>
                 <a href="#ozellikler" className={GHOST_BTN}>
@@ -253,7 +253,7 @@ export function BandHero() {
           <form className="flex w-full max-w-md items-center gap-2 rounded-full bg-surface p-1.5 ring-1 ring-inset ring-line" onSubmit={(e) => e.preventDefault()}>
             <label htmlFor="band-mail" className="sr-only">İş e-postan</label>
             <input id="band-mail" type="email" placeholder="İş e-postan" className="min-w-0 flex-1 bg-transparent px-3 text-base text-strong outline-none placeholder:text-muted" />
-            <button type="submit" className="inline-flex h-10 shrink-0 items-center rounded-full bg-strong px-4 text-base font-medium text-page outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2">
+            <button type="submit" className="inline-flex h-10 shrink-0 items-center rounded-full bg-cta px-4 text-base font-medium text-on-brand shadow-cta outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2">
               Demo İste
             </button>
           </form>
@@ -269,7 +269,7 @@ export function BandHero() {
           <p className="mt-1 font-display text-display font-medium tracking-[-0.03em] text-strong tabular-nums">13.550,14</p>
           <p className="mt-3 text-small text-muted">Alıcı Alır</p>
           <p className="text-title font-medium text-strong tabular-nums">250.000,00 ₺</p>
-          <a href="#fiyat" className="mt-4 flex h-10 items-center justify-center rounded-lg bg-strong text-base font-medium text-page outline-none focus-visible:ring-2 focus-visible:ring-line-focus">
+          <a href="#fiyat" className="mt-4 flex h-10 items-center justify-center rounded-lg bg-cta text-base font-medium text-on-brand shadow-cta outline-none focus-visible:ring-2 focus-visible:ring-line-focus">
             Onayla ve Gönder
           </a>
         </div>

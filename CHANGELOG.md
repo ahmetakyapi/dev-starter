@@ -16,6 +16,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Şablon rotaları `/akis→/feed`, `/hesap→/account`; hata sayfaları ne olduğunu ve ne yapılacağını söyler.
 - `uiux`, `frontend`, `gate`, `design-reviewer` rolleri künyeyle çalışır; skill ve agent metinleri için "Modele uyum" kuralları.
 - Örnek sayfa "Taşınma Rehberi": sıradaki adım kartı, sakin görev listesi, tek soruluk akış, kontrol ekranı.
+- Grafik serileri `--chart-1…6` sakinleşti (adaçayı, mavi, leylak, gül, kum, deniz); koyu tema kendi değerlerini taşır, komşu seriler renk körlüğünde ayrılır.
+- Dolu buton düz okunur: `--cta-gradient` tek basamak, `--shadow-button` ince kenar ışığı ve kısa, renksiz gölge (dört ana palette). **Yükseltme notu:** token'ları kopyalayan projelerde görünüş ancak eşitlenince değişir.
+- Örnek ekranlar aynı dile çekildi: Onay Kuyruğu tek kararlı panele indi (satırda buton ve sayaç yok), tablolardaki renkli haplar `StatusText` oldu, birincil eylem her örnekte aynı renk. `choice-chips` seçili hali vurgu zemini, `track-bar-chart` eşik aşımı kum tonu.
 
 ### Randevu Akışı turu: adım geçişi ve başarı dalgası — 2026-12-19
 

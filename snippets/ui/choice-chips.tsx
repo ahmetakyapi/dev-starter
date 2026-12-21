@@ -6,13 +6,13 @@ import { cn } from "@/lib/utils";
 
 /**
  * Çoklu seçim çipleri: bir listeden BİRDEN ÇOK etiket seçmek (bina
- * sistemleri, ilgi alanları, bildirim konuları, günler). Seçili çip koyu
- * dolgulu ve solda ✓; seçilmeyen kontur: durum renkle değil işaretle de
+ * sistemleri, ilgi alanları, bildirim konuları, günler). Seçili çip sakin
+ * vurgu zemininde ve solda ✓; seçilmeyen kontur: durum renkle değil işaretle de
  * söylenir.
  *
  * FARKI: `FilterChip` (`chip.tsx`) bir LİSTEYİ SÜZEN aç/kapa anahtarıdır
  * (hafif primary-wash, sayaçlı, satırın üstünde); bu bileşen bir FORM
- * ALANIDIR: ters yüzeyle (`bg-strong`) belirgin, gruplu, `legend`li, isteğe
+ * ALANIDIR: vurgu konturuyla (`primary-wash`) belirgin, gruplu, `legend`li, isteğe
  * `max` sınırlı ve seçimi `value` dizisi olarak taşır. Tek seçim gerekiyorsa
  * çip değil `option-cards.tsx` ya da `segmented-control.tsx`; seçenek 12'den
  * fazlaysa `tag-input.tsx` / `combobox.tsx`.
@@ -79,7 +79,7 @@ export function ChoiceChips({ options, value, onValueChange, legend, max, showCo
               onClick={() => toggle(option.value)}
               className={cn(
                 "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-base font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-150 select-none enabled:active:scale-[0.92] disabled:cursor-default disabled:opacity-50 pointer-fine:min-h-9 motion-reduce:transition-none",
-                selected ? "border-strong bg-strong text-page" : "border-line bg-overlay text-body shadow-raised hover:border-line-strong hover:text-strong",
+                selected ? "border-primary bg-primary-wash text-primary-ink" : "border-line bg-overlay text-body shadow-raised hover:border-line-strong hover:text-strong",
               )}
             >
               {selected ? <Check aria-hidden className="-ml-0.5 size-3.5 shrink-0" strokeWidth={2.5} /> : null}

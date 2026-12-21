@@ -19,7 +19,7 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  * "Oca", "Şub" sığar, "Ocak" sığmaz. Eksen değeri de kısa ("₺10 bin").
  *
  * EŞİK (`threshold`): hedef ya da sınır değeri (ör. "yanıt süresi hedefi 4 sa").
- * Eşiği AŞAN sütunlar `warning` tonuna döner ve her sütunun içinden kesikli bir
+ * Eşiği AŞAN sütunlar sakin kum tonuna (`chart-5`) döner ve her sütunun içinden kesikli bir
  * çizgi geçer; altta "Kesikli çizgi: Hedef 4 sa" notu yazar. Renk tek işaret
  * değil: `sr-only` tabloda aşan satırın değerine ", eşiği aştı" eklenir ve
  * başlığa eşik yazılır. Eşik `series` renginin yerine geçmez, yalnız aşanı boyar.
@@ -49,7 +49,7 @@ export function TrackBarChart({
   format?: (value: number) => string;
   /** Çizim alanı yüksekliği: Tailwind sınıfı. */
   height?: string;
-  /** Hedef/sınır: aşan sütun `warning` olur, kesikli çizgi çizilir. */
+  /** Hedef/sınır: aşan sütun `chart-5` olur, kesikli çizgi çizilir. */
   threshold?: { value: number; label?: string };
   className?: string;
 }) {
@@ -102,7 +102,7 @@ export function TrackBarChart({
                   )}
                 >
                   <div
-                    className={cn("bar absolute inset-x-0 bottom-0 rounded-md transition-[height] duration-500", exceeds(d.value) ? "bg-warning-fill" : SERIES_BG[series - 1])} /* davranis-ok: yuvarlak uçlu çubuk ölçekte ezilir; değer değişince bir kez */
+                    className={cn("bar absolute inset-x-0 bottom-0 rounded-md transition-[height] duration-500", exceeds(d.value) ? "bg-chart-5" : SERIES_BG[series - 1])} /* davranis-ok: yuvarlak uçlu çubuk ölçekte ezilir; değer değişince bir kez */
                     style={{ height: `${pct}%` }}
                   />
                   {threshold ? (

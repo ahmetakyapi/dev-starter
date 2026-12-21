@@ -14,12 +14,12 @@ import { ThemeScope, type ThemeName } from "./_lib/scope";
    örnek grafikler gerçek snippet bileşenleri (chart-card, stage-bars…). */
 
 const SERIES = [
-  { n: 1, cls: "bg-chart-1", name: "Limon", note: "Ana seri: bu dönem, toplam" },
+  { n: 1, cls: "bg-chart-1", name: "Adaçayı", note: "Ana seri: bu dönem, toplam" },
   { n: 2, cls: "bg-chart-2", name: "Mavi", note: "Karşılaştırma: geçen dönem" },
   { n: 3, cls: "bg-chart-3", name: "Leylak", note: "Üçüncü kategori" },
-  { n: 4, cls: "bg-chart-4", name: "Pembe", note: "Dördüncü kategori" },
-  { n: 5, cls: "bg-chart-5", name: "Sarı", note: "Beşinci kategori" },
-  { n: 6, cls: "bg-chart-6", name: "Nane", note: "Altıncı kategori" },
+  { n: 4, cls: "bg-chart-4", name: "Gül", note: "Dördüncü kategori" },
+  { n: 5, cls: "bg-chart-5", name: "Kum", note: "Beşinci kategori" },
+  { n: 6, cls: "bg-chart-6", name: "Deniz", note: "Altıncı kategori" },
 ] as const;
 
 const STROKE_TEXT = ["fill-chart-1", "fill-chart-2", "fill-chart-3", "fill-chart-4", "fill-chart-5", "fill-chart-6"] as const;
@@ -91,7 +91,7 @@ function GrafikRenkleriSayfasi() {
     <DocPage>
       <PageHero
         eyebrow="Tema / Grafik Renkleri"
-        title={<>Pastel ve Eşit Parlak <span className="text-muted">Sırası Sabit</span></>}
+        title={<>Sakin ve Ayırt Edilir <span className="text-muted">Sırası Sabit</span></>}
         lead="Altı seri rengi paletten bağımsız: veri her üründe aynı okunur. Birinci seri hep chart-1. Renk değer yazmaz; değeri yanında text-strong yazar."
       />
 
@@ -122,7 +122,7 @@ function GrafikRenkleriSayfasi() {
           );
         })}
       </ol>
-      <Note className="mt-3">Yalnız chart-2 temaya göre açılır (koyuda #60a5fa); diğerleri iki temada aynı.</Note>
+      <Note className="mt-3">Koyu tema kendi değerlerini taşır: aynı ton, koyu zeminde ölçülmüş açıklık. Komşu seriler renk körlüğünde de ayrılır.</Note>
 
       <Section
         id="ornek"
@@ -138,7 +138,7 @@ function GrafikRenkleriSayfasi() {
       <Section
         id="iz"
         title="İz ve Mürekkep"
-        description="chart-track çubuğun boş kısmı; chart-ink pastel dolgunun üstündeki ikon ve hap metni, iki temada da koyu."
+        description="chart-track çubuğun boş kısmı; chart-ink dolgunun üstündeki ikon ve hap metni, iki temada da koyu."
       >
         <div className="grid gap-4 lg:grid-cols-[1fr_1.3fr]">
           <div className="flex flex-col rounded-2xl bg-surface p-5">
@@ -169,7 +169,7 @@ function GrafikRenkleriSayfasi() {
       <Section
         id="metin-degil"
         title="Renk Metin Değildir"
-        description="Pastel seriler açık zeminde metin kontrastı tutmaz. Değer yanında güçlü metinle yazılır; renk nokta, dolgu ya da rozet zemininde kalır."
+        description="Seri renkleri açık zeminde metin kontrastı tutmaz. Değer yanında güçlü metinle yazılır; renk nokta, dolgu ya da rozet zemininde kalır."
       >
         <div className="grid gap-4 md:grid-cols-2">
           <figure className="rounded-2xl bg-surface p-5">

@@ -50,12 +50,9 @@
   --shadow-sm: 0 0 0 1px rgb(10 10 10 / 0.035), 0 1px 1px -0.5px rgb(10 10 10 / 0.08), 0 2px 6px -2px rgb(10 10 10 / 0.08);
   --shadow-md: 0 0 0 1px rgb(10 10 10 / 0.04), 0 2px 4px -1px rgb(10 10 10 / 0.06), 0 8px 16px -4px rgb(10 10 10 / 0.08), 0 16px 32px -12px rgb(10 10 10 / 0.12);
   --shadow-overlay: 0 0 0 1px rgb(10 10 10 / 0.05), 0 4px 8px -2px rgb(10 10 10 / 0.06), 0 16px 32px -8px rgb(10 10 10 / 0.12), 0 32px 64px -16px rgb(10 10 10 / 0.2);
-  /* Dolgulu buton: üstte ışık çizgisi, altta gölge çizgisi (hacim), dışta
-     kıl çizgi ve dolgunun KENDİ RENGİNDE kısa bir düşüş. Renkli düşüş
-     butonu zemine bağlar; gri gölge dolguyu kirli gösterir. */
-  --shadow-button:
-    inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -1px 0 rgb(0 0 0 / 0.12), 0 0 0 1px rgb(10 10 10 / 0.06),
-    0 1px 2px rgb(10 10 10 / 0.12), 0 6px 14px -6px color-mix(in srgb, var(--primary) 55%, transparent);
+  /* Dolgulu buton: ince üst kenar ışığı ve kısa, renksiz gölge.
+     Renkli düşüş ve parlama yok; butonu öne çıkaran dolgusudur (2026-12-21). */
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(10 10 10 / 0.2), 0 2px 6px -2px rgb(10 10 10 / 0.18);
   /* Kuyu (giriş alanı, bölümlü denetim rayı): içe doğru tek piksellik gölge.
      Alan sayfaya OYULMUŞ okunur; buton yükselir, alan çöker. */
   --shadow-inset: inset 0 1px 2px rgb(10 10 10 / 0.06);
@@ -69,12 +66,12 @@
 
   /* Grafik serileri (snippets/ui/chart-*): veri rengi, METİN DEĞİL. Değer
      yanında `text-strong` ile yazılır. Sıra sabit, ilk seri chart-1. */
-  --chart-1: #a3e635;
-  --chart-2: #3b82f6;
-  --chart-3: #c084fc;
-  --chart-4: #f472b6;
-  --chart-5: #facc15;
-  --chart-6: #34d399;
+  --chart-1: #499a63;
+  --chart-2: #347ec4;
+  --chart-3: #aa90da;
+  --chart-4: #c26578;
+  --chart-5: #d9a54f;
+  --chart-6: #069fa6;
   --chart-track: rgb(0 0 0 / 0.06);
   /* Pastel dolgunun üstündeki ikon ve hap metni: iki temada da koyu. */
   --chart-ink: #0a0a0a;
@@ -123,13 +120,16 @@
   --shadow-sm: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.5);
   --shadow-md: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.04), 0 2px 4px -1px rgb(0 0 0 / 0.4), 0 8px 16px -4px rgb(0 0 0 / 0.45), 0 16px 32px -8px rgb(0 0 0 / 0.6);
   --shadow-overlay: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.04), 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 16px 32px -8px rgb(0 0 0 / 0.55), 0 32px 64px -16px rgb(0 0 0 / 0.75);
-  --shadow-button:
-    inset 0 1px 0 rgb(255 255 255 / 0.24), inset 0 -1px 0 rgb(0 0 0 / 0.16), 0 0 0 1px rgb(0 0 0 / 0.5),
-    0 2px 6px rgb(0 0 0 / 0.35), 0 10px 20px -10px color-mix(in srgb, var(--primary) 45%, transparent);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.45);
   --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.45);
   --edge-light: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0.04));
 
-  --chart-2: #60a5fa;
+  --chart-1: #56a66f;
+  --chart-2: #337dc3;
+  --chart-3: #a78dd7;
+  --chart-4: #c56277;
+  --chart-5: #c2923f;
+  --chart-6: #11a3a9;
   --chart-track: rgb(255 255 255 / 0.08);
 
   --success: #3ddc97;
@@ -178,7 +178,7 @@
   /* Marka karosu: açık ucu beyaz metinle AA'yı geçmez, üstüne yazı konmaz. */
   --brand-gradient: linear-gradient(150deg, #5cc4ff 0%, #1f86e0 48%, #0b3f86 100%);
   /* Birincil CTA: aynı ailenin koyu yarısı, beyaz metinle her noktada AA. */
-  --cta-gradient: linear-gradient(150deg, #1673c4 0%, #0b3f86 100%);
+  --cta-gradient: linear-gradient(180deg, #1673c4 0%, #1366b0 100%);
 }
 
 :root[data-theme="dark"],

@@ -101,7 +101,7 @@ farkından gelir.
 | `--surface` | `bg-surface` | Kart = gri **kuyu**. İçindeki karo `bg-overlay shadow-raised`; kart içinde kart yok |
 | `--overlay` | `bg-overlay` | Karo, menü, diyalog. Açıkta beyaz, koyuda zeminden **açık** (`#18181a`) |
 | `--shadow-sm/md` | `shadow-raised/floating` | Açıkta kısa katmanlı gölge; koyuda üst kenarda 1 px ışık çizgisi (gölge koyuda görünmez, ışık görünür) |
-| `--shadow-button` | `shadow-cta` | Dolgulu buton: üstte ışık, altta gölge çizgisi, kıl halka, dolgunun kendi renginde kısa düşüş |
+| `--shadow-button` | `shadow-cta` | Dolgulu buton: ince üst kenar ışığı ve kısa, renksiz gölge; renkli düşüş yok |
 | `--shadow-inset` | `shadow-well` | Kuyu: giriş alanı, bölümlü denetim ve sekme rayı içe oyulur (buton yükselir, alan çöker) |
 | `--shadow-ring` | `shadow-focus` | Metin alanında odak halesi; 2 px odak çizgisinin YANINA konur, yerine değil |
 | `--warning-fill` / `--on-warning-fill` | `bg-warning-fill text-on-warning-fill` | Uyarı DOLGUSU: ikon karosu, gecikme rozeti, nokta. İki temada birebir aynı turuncu (`#ff9f0a`); metin rengi `--warning` (açık `#965600`, koyu `#ff9f0a`, ikisi 34-36° aynı aile) |
@@ -370,7 +370,8 @@ Varsayılan: metin düz renktir. İstisna yalnızca kısa display metninde ve d�
   (`bg-brand`). Veri gösteren paneller ve gövde metni degrade taşımaz
   (Açılış Zili ve Mimio kuralı).
 - Marka degradesinin açık ucu beyaz metinle AA'yı geçmez (signature
-  1,95:1): karoya metin yazılmaz. CTA ayrı degrade, ailenin koyu yarısı;
+  1,95:1): karoya metin yazılmaz. CTA ayrı degrade, ailenin koyu yarısı ve
+  yukarıdan aşağı TEK basamak (düz okunur; açık maviden laciverte inen parlak buton yok);
   her durağı `--on-brand` ile ölçülür (`tests/contract.test.ts`).
 
 ```css
@@ -378,7 +379,7 @@ Varsayılan: metin düz renktir. İstisna yalnızca kısa display metninde ve d�
   --display-gradient: linear-gradient(112deg, #0a2140 0%, #0e4a8f 44%, #1272c9 76%, #2493dd 100%);
   --display-gradient-tight: linear-gradient(100deg, #0a2547 0%, #1e6fbe 100%); /* 13–16 px, açık uç AA sınırında */
   --brand-gradient: linear-gradient(150deg, #5cc4ff 0%, #1f86e0 48%, #0b3f86 100%); /* marka karosu, metin yok */
-  --cta-gradient: linear-gradient(150deg, #1673c4 0%, #0b3f86 100%);                  /* birincil eylem, beyaz metin 4,90+ */
+  --cta-gradient: linear-gradient(180deg, #1673c4 0%, #1366b0 100%);                  /* birincil eylem, beyaz metin 4,90+ */
 }
 :root[data-theme="dark"] {
   --display-gradient: linear-gradient(112deg, #f2f7fc 0%, #b6e2ff 44%, #74caff 76%, #3fbcff 100%);
