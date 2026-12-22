@@ -10,7 +10,7 @@ import { SectionTitle, useApp } from "./_ui";
  * (takvimdeki 24 Kasım etkinliği) yalnız Atlas'ın kendi işleri bağlanır: teklif
  * görüşmesi (takvim) ve adres onayı, teklif tablosu, fiyat listesi (ekip panosu).
  * Pano kartları canlı durumdan okunur: Bitti'ye taşınan iş yoldan çıkar,
- * Müşteride kolonundaki iş "Engelli" görünür. Son tarihler yol boyunca hep
+ * Müşteride kolonundaki iş "Engel Var" görünür. Son tarihler yol boyunca hep
  * ileri gider; kritik yol kalın kırmızıdır.
  */
 

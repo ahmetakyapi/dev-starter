@@ -25,7 +25,7 @@ import { cn } from "../utils";
  * ERİŞİLEBİLİRLİK: çizim `aria-hidden`; aynı bilgi `sr-only` sıralı listede:
  * her iş "Ad, bilgi, kritik yolda, engelli, şunlardan sonra: …" diye okunur.
  * Kritik ve engelli durumu rengin yanında düğümde METİN rozetiyle de
- * yazılır ("Kritik", "Engelli"). Renk tek işaret değil. `title`/`meta`
+ * yazılır ("Kritik", "Engel Var"). Renk tek işaret değil. `title`/`meta`
  * düğüm olabilir (`ReactNode`); bu durumda ekran okuyucu metni için `sr`
  * ver ("Ödeme servisi, 2 gün"), yoksa düğümün metni okunmaz.
  *
@@ -174,7 +174,7 @@ export function PathGraph({ label, columns, start, goal, hideLegend = false, cla
             <span className="h-px w-5 bg-line-strong" /> Boşluğu var
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="path-graph-hatch size-3 rounded-[2px] border border-warning" /> Engelli
+            <span className="path-graph-hatch size-3 rounded-[2px] border border-warning" /> Engel Var
           </span>
         </div>
       )}
@@ -240,7 +240,7 @@ export function PathGraph({ label, columns, start, goal, hideLegend = false, cla
                       n.blocked ? "path-graph-badge-warning text-warning" : "path-graph-badge-danger text-danger",
                     )}
                   >
-                    {n.blocked ? "Engelli" : "Kritik"}
+                    {n.blocked ? "Engel Var" : "Kritik"}
                   </span>
                 ) : null}
                 <span className="min-w-0 flex-1">

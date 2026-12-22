@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Sparkles } from "lucide-react";
-import { m, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { m, type MotionStyle, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { AreaChart } from "@/components/ui/area-chart";
@@ -18,18 +18,18 @@ const since = (at: Date) => {
   return min < 60 ? `${min} dk` : min < 60 * 24 ? `${Math.round(min / 60)} sa` : `${Math.round(min / 1440)} g`;
 };
 
-/** Kahramanın altındaki canlı ürün kompozisyonu: hepsi gerçek bileşen, kaydırınca sütunlar farklı hızda akar. */
+/** Kahramanın altındaki canlı ürün kompozisyonu: hepsi gerçek bileşen, kaydırınca sütunlar farklı hızda akar (yalnız yan yana dururken: alt alta kartlar birbirine binerdi). */
 function Composition() {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
-  const slow = useTransform(scrollY, [0, 900], [0, -24]);
-  const fast = useTransform(scrollY, [0, 900], [0, -72]);
+  const slow = useTransform(scrollY, [0, 900], ["0px", "-24px"]);
+  const fast = useTransform(scrollY, [0, 900], ["0px", "-72px"]);
   const [day, setDay] = useState<Date | null>(new Date(2026, 10, 12));
   const [sent, setSent] = useState<string | null>(null);
 
   return (
     <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-12">
-      <m.div style={reduce ? undefined : { y: slow }} className="grid min-w-0 grid-cols-1 content-start gap-4 lg:col-span-7">
+      <m.div style={{ "--kay": reduce ? "0px" : slow } as MotionStyle} className="lg:translate-y-(--kay) grid min-w-0 grid-cols-1 content-start gap-4 lg:col-span-7">
         <ChartCard
           id="k-ciro"
           label="Kıyı Kahve · Ciro"
@@ -79,7 +79,7 @@ function Composition() {
         </div>
       </m.div>
 
-      <m.div style={reduce ? undefined : { y: fast }} className="grid min-w-0 grid-cols-1 content-start gap-4 lg:col-span-5">
+      <m.div style={{ "--kay": reduce ? "0px" : fast } as MotionStyle} className="lg:translate-y-(--kay) grid min-w-0 grid-cols-1 content-start gap-4 lg:col-span-5">
         <section aria-labelledby="k-bugun" className="rounded-2xl bg-surface p-2">
           <div className="flex items-center justify-between px-3 pt-2 pb-3">
             <h3 id="k-bugun" className="text-small font-medium text-muted">

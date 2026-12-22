@@ -422,7 +422,7 @@ export const MagicLink: Story = {
 
 export const Landing: Story = {
   name: "Tanıtım Sayfası",
-  render: () => <TanitimPage onSignIn={() => {}} />,
+  render: () => <TanitimPage onSignIn={() => window.open("?id=demo-app--signed-out&viewMode=story", "_self")} />,
   parameters: {
     // Sabit menü belge sayfasının üstüne binmesin: kendi çerçevesinde.
     docs: {

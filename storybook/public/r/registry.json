@@ -5242,7 +5242,7 @@
       "name": "status-icon",
       "type": "registry:ui",
       "title": "Durum İkonu",
-      "description": "İş/talep durumu şekille: Ön İnceleme (kesik daire), Yapılacak, Sürüyor (yarım dolu), Engelli (duraklat), Tamamlandı (tik), İptal (çapraz); `StatusPicker` gri hap + liste ; `StatusText`: liste sütununda şekil + metin (pastel hap yerine)",
+      "description": "İş/talep durumu şekille: Ön İnceleme (kesik daire), Yapılacak, Sürüyor (yarım dolu), Engel Var (duraklat), Tamamlandı (tik), İptal (çapraz); `StatusPicker` gri hap + liste ; `StatusText`: liste sütununda şekil + metin (pastel hap yerine)",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],

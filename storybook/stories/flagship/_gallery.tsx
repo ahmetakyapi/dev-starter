@@ -516,7 +516,7 @@ export function SplitButtonCell() {
 
 export function SelectionBarCell() {
   return (
-    <Cell file="selection-bar" name="Toplu İşlem Çubuğu" note="Satır seçilince alttan yükselen beyaz ada; ← → gezinir, Escape bırakır." align="stretch" span={4}>
+    <Cell file="selection-bar" name="Toplu İşlem Çubuğu" note="Satır seçilince alttan yükselen beyaz ada; ← → gezinir, Escape bırakır." align="stretch" span={4} className="isolate">
       <BasketDemo />
     </Cell>
   );

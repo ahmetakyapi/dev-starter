@@ -30,6 +30,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - İkinci bağımsız puanlama turunun bulguları işlendi (Pusula 27, Portal 43). Hesap: hedef halkası aynı birimi böler, tahsilat ve mutabakat sayıları ekranlar arasında tutar. Akış: tek birincil karar, planlı çalışma ve tedarikçi geçişi kendi penceresinde açılır, ham veride "Tümünü Yeniden İste" bir kez durur.
 - `area-chart` ve `line-chart`: ölçülmeyen nokta `null` verilir, çizgi kopar ve tablo "Veri Yok" yazar; eksen etiketleri eşit aralıklı. Yeni özellikler: `integration-card` `action`, `toc-nav` `numbered` ve `align`, `factor-list` `severityLabel`, `app-shell` `railSearch`.
 - `approval-card` kararları ikonlu, onay butonu birincil renk; `channel-matrix` üç kanala kadar telefona sığar; `notification-center` rozeti zili örtmez.
+- Tanıtım, portfolyo ve vitrin puanlamasının bulguları işlendi: "Ücretsiz Dene" girişe götürür, vitrinin telefonda bölüm menüsü var, köşedeki öğeler yapışkan menünün üstüne binmez, telefonda kartlar kaydırırken çakışmaz.
+- `tabs` seçili sekmeyi şeridin içinde görünür tutar; `tool-policy-list` açıklaması telefonda kesilmez; `status-icon` ve `path-graph` "Engelli" yerine "Engel Var" yazar; `prompt-bar` yayı yalnız odakta çizilir.
 - Hook: belge dışı fark yoksa Gate kanıtı yeniden istenmez, birleştirme ve squash commit'i takılmaz. `test-hooks.sh` boru hatası yüzünden arada yanlış "düştü" demiyor.
 
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21

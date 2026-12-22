@@ -62,7 +62,7 @@ export function ProofSection() {
           action={
             <StatStrip
               numberClassName="font-medium"
-              className="w-full border-t border-line-soft pt-8 [&>div:first-child]:pl-0 max-sm:grid-cols-3 max-sm:[&>div]:px-1 max-sm:[&_dd]:text-title max-sm:[&_dt]:text-small"
+              className="w-full border-t border-line-soft pt-8 [&>div:first-child]:pl-0 max-sm:grid-cols-3 max-sm:[&>div]:justify-end max-sm:[&>div]:px-1 max-sm:[&_dd]:text-title max-sm:[&_dt]:text-small"
               items={[
                 { value: num.format(YEAR.resolved), label: "çözülen talep, son 12 ay" },
                 { value: `${MONTH.avgFirst} dk`, label: "ortalama ilk yanıt, son 30 gün" },
@@ -222,10 +222,10 @@ const SHORTCUTS = [
 /** Sık sorulanlar: kuyu içinde akordeon; Ctrl+F kapalı yanıtı da bulur. */
 export function FaqSection() {
   const faq: [string, string][] = [
-    ["Kurulum Ne Kadar Sürer", "E-posta ve web formunu bağlamak birkaç dakika sürer; ekip aynı gün gelen kutusuna girer."],
-    ["Verim Kimde Kalır", "Talepler ve müşteriler senin hesabında; istediğin an CSV ya da JSON olarak dışa aktarırsın."],
-    ["Asistan Benim Yerime Gönderir mi", "Hayır. Asistan taslak yazar ve önerir; gönderme ve onay kararı her zaman insanda."],
-    ["Ekip Büyüyünce Ne Olur", "Yeni kişiyi eklersin, rolünü ve kuyruğunu seçersin; ücret kişi başınadır."],
+    ["Kurulum Ne Kadar Sürer?", "E-posta ve web formunu bağlamak birkaç dakika sürer; ekip aynı gün gelen kutusuna girer."],
+    ["Verilerim Kimde Kalır?", "Talepler ve müşteriler senin hesabında; istediğin an CSV ya da JSON olarak dışa aktarırsın."],
+    ["Asistan Benim Yerime Gönderir mi?", "Hayır. Asistan taslak yazar ve önerir; gönderme ve onay kararı her zaman insanda."],
+    ["Ekip Büyüyünce Ne Olur?", "Yeni kişiyi eklersin, rolünü ve kuyruğunu seçersin; ücret kişi başınadır."],
   ];
   return (
     <section id="tanitim-sss" aria-labelledby="tanitim-sss-baslik" className={`${SECTION} grid scroll-mt-24 gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>

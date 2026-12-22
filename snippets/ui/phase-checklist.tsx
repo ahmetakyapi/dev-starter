@@ -311,7 +311,7 @@ function Row({ item, onComplete, completeLabel }: { item: PhaseItem; onComplete:
             onKeyDown={(event) => event.repeat && event.key === "Enter" && event.preventDefault()}
             onClick={onComplete}
             aria-label={`${completeLabel}: ${item.title}`}
-            className="inline-flex h-6 items-center rounded-full bg-strong px-2.5 text-micro text-page transition-transform duration-150 active:scale-[0.97] pointer-coarse:h-11"
+            className="relative inline-flex h-6 items-center rounded-full bg-strong px-2.5 text-micro text-page transition-transform duration-150 active:scale-[0.97] pointer-coarse:h-8 pointer-coarse:px-3 pointer-coarse:before:absolute pointer-coarse:before:-inset-x-1 pointer-coarse:before:-inset-y-1.5"
           >
             {completeLabel}
           </button>

@@ -1060,8 +1060,8 @@ export function OdemelerPage({ params, go }: PageProps) {
           secondary={[
             { label: "Tahsilat Oranı", value: fmtPct(rate), foot: COLLECTION_SCOPE, goodWhen: "up" },
             { label: "Mutabakat Bekleyen", value: fmtNum(waiting), foot: "Kapatılmayı bekleyen ödeme", to: { page: "payments", params: { tab: "mutabakat" } } },
-            { label: "Zam (Tahsil Edilen)", value: fmtTlCompact(collectedFees), foot: "Bu ay ödemeyle gelen" },
-            { label: "Zam (Doğan ve Ödenmemiş)", value: fmtTlCompact(accruedFees), foot: "Vadesi geçmiş faturalarda işliyor", goodWhen: "down", to: { page: "payments", params: { tab: "kesme" } } },
+            { label: "Tahsil Edilen Zam", value: fmtTlCompact(collectedFees), foot: "Bu ay ödemeyle gelen" },
+            { label: "Ödenmemiş Zam", value: fmtTlCompact(accruedFees), foot: "Vadesi geçmiş faturalarda işliyor", goodWhen: "down", to: { page: "payments", params: { tab: "kesme" } } },
             { label: "Ödeme Planlı Abone", value: fmtNum(activePlans.length), foot: `${fmtTlCompact(activePlans.reduce((s, p) => s + p.total, 0))} plan toplamı`, to: { page: "payments", params: { tab: "planlar" } } },
             { label: "Ortalama Tahsilat", value: fmtTl(month.length ? Math.round(month.reduce((s, p) => s + p.amount, 0) / month.length) : 0), foot: "Bu ay ödeme başına" },
           ]}

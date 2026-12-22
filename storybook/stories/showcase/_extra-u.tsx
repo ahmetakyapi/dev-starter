@@ -72,7 +72,7 @@ function ReleasePanel() {
         items={[
           { id: "surum", eyebrow: "3.1", title: "Pencere Şeridi ve Kısayol Paleti", body: "Şeritte pencereler arasında klavyeyle gez." },
           { id: "canli", eyebrow: "Etkinlik", title: "6 Kasım Cuma 20.00'de Soru ve Cevap", body: "Yeni gelen kutusunu birlikte geziyoruz." },
-          { id: "arka", eyebrow: "3.0.2", title: "Sekiz Yeni Arka Plan", body: "Ayarlar içinden seç, hemen uygulanır." },
+          { id: "arka", eyebrow: "3.0.2", title: "Yeni Arka Planlar", body: "Ayarlar içinden seç, hemen uygulanır." },
         ]}
       />
     </div>

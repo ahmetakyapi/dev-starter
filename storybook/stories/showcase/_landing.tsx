@@ -252,7 +252,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
         extra={<AskAiRow subject={PRODUCT.name} url={`https://${PRODUCT.domain}`} />}
         legal={`© 2026 ${PRODUCT.name}`}
         credit="Denizli'de kuruldu"
-        scene={<DuotoneImage src={BRIDGE} alt="" tone="cream" engrave contrast={1.3} imgClassName="object-bottom" />}
+        scene={<DuotoneImage src={BRIDGE} alt="" colors={{ shadow: "var(--color-primary)", highlight: "var(--color-page)" }} engrave contrast={1.3} imgClassName="object-bottom" />}
         sceneHeight="sm"
       />
     </div>

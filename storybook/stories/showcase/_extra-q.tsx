@@ -42,7 +42,7 @@ const STEPS: StepTab[] = [
     icon: <Inbox />,
     panel: (
       <div className="grid h-64 place-items-center overflow-hidden rounded-[1.75rem] bg-surface px-6 ring-1 ring-line-soft sm:h-80">
-        <div className="w-full max-w-2xl"><Window title="Gelen Kutusu" icon={<Inbox className="size-3.5" />} rows={[["Kargo nerede? · Elif T.", "Yeni", "warning"], ["İade talebi · Can D.", "Yeni", "warning"], ["Fatura kopyası · Ayşe K.", "Yanıtlandı", "success"]]} /></div>
+        <div className="w-full max-w-2xl"><Window title="Gelen Kutusu" icon={<Inbox className="size-3.5" />} rows={[["Kargo nerede? · Lavanta Spa", "Yeni", "warning"], ["İade talebi · Nehir Butik Otel", "Yeni", "warning"], ["Fatura kopyası · Defne Otel", "Yanıtlandı", "success"]]} /></div>
       </div>
     ),
   },

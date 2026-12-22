@@ -5587,7 +5587,7 @@
       "name": "status-icon",
       "title": "Durum İkonu",
       "category": "Veri",
-      "description": "İş/talep durumu şekille: Ön İnceleme (kesik daire), Yapılacak, Sürüyor (yarım dolu), Engelli (duraklat), Tamamlandı (tik), İptal (çapraz); `StatusPicker` gri hap + liste ; `StatusText`: liste sütununda şekil + metin (pastel hap yerine)",
+      "description": "İş/talep durumu şekille: Ön İnceleme (kesik daire), Yapılacak, Sürüyor (yarım dolu), Engel Var (duraklat), Tamamlandı (tik), İptal (çapraz); `StatusPicker` gri hap + liste ; `StatusText`: liste sütununda şekil + metin (pastel hap yerine)",
       "file": "snippets/ui/status-icon.tsx",
       "client": true,
       "storyId": "status-icon",

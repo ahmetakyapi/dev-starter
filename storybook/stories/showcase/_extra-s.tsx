@@ -199,7 +199,7 @@ function ApiPanel() {
           { value: "geciken kargo", label: "Geciken Kargo" },
         ]}
         request={{ method: "GET", path: "/api/v1/talepler", params: [{ key: "q", value: "{preset}" }, { key: "ekip", value: "{input}" }, { key: "adet", value: "3" }] }}
-        results={OPEN_TICKETS.slice(0, 3).map((t, i) => ({ title: `${t.id} · ${customer(t.customerId).name}`, detail: status[i], value: ["0,94", "0,87", "0,70"][i] }))}
+        results={OPEN_TICKETS.slice(0, 3).map((t, i) => ({ title: `${t.id} · ${customer(t.customerId).name}`, detail: status[i], value: ["%94 eşleşme", "%87 eşleşme", "%70 eşleşme"][i] }))}
       />
     </div>
   );

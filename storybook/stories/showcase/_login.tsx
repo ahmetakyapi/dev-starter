@@ -98,7 +98,7 @@ export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
           ]}
         />
 
-        <div className="grid flex-1 place-items-center py-8 sm:py-10">
+        <div className="grid flex-1 content-start justify-items-center py-8 sm:py-10 sm:pt-[max(2.5rem,calc((100dvh-46rem)/2))]">
           <div className="grid w-full max-w-sm gap-6">
             <header className="grid gap-1.5">
               <h1 className="font-display text-heading font-bold tracking-tight text-strong">Tekrar Hoş Geldin</h1>
@@ -150,7 +150,7 @@ export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
                   <span className="text-small text-muted">Örnek uygulamada e-posta gitmez; bağlantı buradan açılır.</span>
                 </>
               }
-              footer={<span className="text-small text-muted">Hesabın yok mu? Çalışma alanı yöneticinden davet iste.</span>}
+              footer={<span className="text-small text-muted">Hesabın yok mu? Aynı bağlantı sana yeni bir çalışma alanı açar.</span>}
             />
           </div>
         </div>

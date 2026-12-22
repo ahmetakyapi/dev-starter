@@ -55,7 +55,7 @@ type Task = { id: string; key: string; area: string; name: string; owner: string
 const TASKS: readonly Task[] = [
   { id: "t1", key: "PRJ-230", area: "Yayın", name: "Mağaza İncelemesi", owner: "Cem Yıldız", est: 3, spent: 0, finish: "15 Ara", why: "Çıkış tarihini belirler", tone: "primary", status: "Yolda", critical: true },
   { id: "t2", key: "PRJ-221", area: "Test", name: "Ödeme Ekranı Testi", owner: "Mine Tan", est: 4, spent: 0, finish: "8 Ara", why: "Mine iki test turuna da atanmış", tone: "primary", status: "Yolda", critical: true },
-  { id: "t3", key: "PRJ-208", area: "Arka Uç", name: "Ödeme API v2", owner: "Serkan Okur", est: 5, spent: 4, finish: "2 Ara", why: "Sağlayıcının test anahtarları bekleniyor", tone: "warning", status: "Engelli 3g", critical: true },
+  { id: "t3", key: "PRJ-208", area: "Arka Uç", name: "Ödeme API v2", owner: "Serkan Okur", est: 5, spent: 4, finish: "2 Ara", why: "Sağlayıcının test anahtarları bekleniyor", tone: "warning", status: "Engel Var 3g", critical: true },
   { id: "t4", key: "PRJ-224", area: "Test", name: "Regresyon Turu", owner: "Mine Tan", est: 3, spent: 0, finish: "7 Ara", why: "Çıkıştan önce boşluğu var", tone: "neutral", status: "5g boşluk" },
   { id: "t5", key: "PRJ-197", area: "Arka Uç", name: "Çevrimdışı Taslak Eşitleme", owner: "Devrim Malkoç", est: 8, spent: 6, finish: "27 Kas", why: "Çıkıştan önce boşluğu var", tone: "neutral", status: "8g boşluk" },
   { id: "t6", key: "PRJ-212", area: "iOS", name: "İOS Ödeme", owner: "Ayşe Ural", est: 6, spent: 9, finish: "26 Kas", why: "Ödeme sayfası tasarımdan sonra yeniden yazıldı", tone: "danger", status: "3g aştı" },
@@ -257,7 +257,7 @@ export function ProjeGorunumuPage() {
             title="Dikkat Gerekenler"
             headingLevel={2}
             emptyText="Tahmini aşan ya da engelli iş yok."
-            items={TASKS.filter((t) => t.spent > t.est || t.status.startsWith("Engelli")).map((t) => ({
+            items={TASKS.filter((t) => t.spent > t.est || t.status.startsWith("Engel Var")).map((t) => ({
               id: t.id,
               title: t.name,
               subject: t.key,

@@ -16,9 +16,10 @@
 
 export const TODAY = new Date(2026, 10, 2, 9, 40);
 export const num = new Intl.NumberFormat("tr-TR");
-export const tlCompact = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", notation: "compact", maximumFractionDigits: 1 });
 export const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
 export const sum = (values: readonly number[]) => values.reduce((a, v) => a + v, 0);
+/** Kısa tutar: "₺362 bin". `compact` biçimi Türkçede "362 B" yazar ve milyar gibi okunur. */
+export const tlShort = (n: number) => (n >= 1_000_000 ? `₺${(n / 1_000_000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} milyon` : n >= 10_000 ? `₺${num.format(Math.round(n / 1000))} bin` : tl.format(n));
 /** Önceki döneme göre yüzde değişim, bir ondalık. */
 export const change = (now: number, before: number) => (before ? Math.round(((now - before) / before) * 1000) / 10 : 0);
 
@@ -65,7 +66,7 @@ export const REVENUE_TOTAL = sum(REVENUE_NOW);
 export const REVENUE_PREV = sum(REVENUE_BEFORE);
 export const REVENUE_CHANGE = change(REVENUE_TOTAL, REVENUE_PREV);
 /** Bin ₺ → "₺3,5 Mn". */
-export const fromK = (k: number) => tlCompact.format(k * 1000);
+export const fromK = (k: number) => tlShort(k * 1000);
 
 /* --- Kanallar: ciro toplamının bölünmesi ------------------------------ */
 

@@ -136,7 +136,7 @@ const GROUPS: readonly { label: string; pages: readonly Page[] }[] = [
   { label: "Finans", pages: ["invoices", "payments", "disputes"] },
   { label: "Operasyon", pages: ["outages", "calls", "leaks", "workorders", "grid"] },
   { label: "Piyasa", pages: ["suppliers"] },
-  { label: "Raporlar", pages: ["reports"] },
+  { label: "Analiz", pages: ["reports"] },
   { label: "Sistem", pages: ["compliance", "settings"] },
 ];
 

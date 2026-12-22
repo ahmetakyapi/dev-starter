@@ -48,9 +48,9 @@ function InboxScene() {
     <AppWindow title="Pusula · Gelen Kutusu" icon={<Inbox className="size-3.5" />} className="w-full">
       <ul className="grid gap-1 p-2.5 text-small">
         {[
-          ["PS-212", "Fatura adresi yanlış", "warning", "Bekliyor"],
-          ["PS-213", "Ekip daveti ulaşmadı", "success", "Çözüldü"],
-          ["PS-214", "Ödeme iki kez çekildi", "danger", "Acil"],
+          ["PSL-1172", "Fatura adresi yanlış", "warning", "Bekliyor"],
+          ["PSL-1173", "Ekip daveti ulaşmadı", "success", "Çözüldü"],
+          ["PSL-1174", "Ödeme iki kez çekildi", "danger", "Acil"],
         ].map(([id, title, tone, label]) => (
           <li key={id} className="flex items-center gap-2 rounded-md px-2 py-1.5 odd:bg-surface">
             <span className="font-mono text-micro text-soft">{id}</span>
@@ -378,12 +378,12 @@ export function PortfolyoPage() {
             avatar={<span className="grid size-full place-items-center bg-primary-wash text-title font-medium text-primary-ink">DA</span>}
           >
             <p>
-              İzmir&rsquo;de doğdum, büyüdüm; şu an <GlideLink href="#pusula">Pusula</GlideLink>&rsquo;da tasarım liderliği yapıyorum.
+              İzmir&rsquo;de doğdum, büyüdüm; şu an <GlideLink href="#calismalar">Pusula</GlideLink>&rsquo;da tasarım liderliği yapıyorum.
             </p>
             <p>Ürünleri ve siteleri hem tasarlıyor hem kuruyorum: bazen sıfırdan, bazen ekip büyümeye hazır olduğunda.</p>
             <p>
-              Birlikte çalıştıklarım: <GlideLink href="#kiyi">Kıyı Kahve</GlideLink>, <GlideLink href="#rota">Rota Lojistik</GlideLink>,{" "}
-              <GlideLink href="#liman">Liman Fırın</GlideLink>.
+              Birlikte çalıştıklarım: <GlideLink href="#calismalar">Kıyı Kahve</GlideLink>, <GlideLink href="#calismalar">Rota Lojistik</GlideLink>,{" "}
+              <GlideLink href="#calismalar">Liman Fırın</GlideLink>.
             </p>
           </ProfileIntro>
         </section>

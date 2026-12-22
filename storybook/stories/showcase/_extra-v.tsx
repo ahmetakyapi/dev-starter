@@ -64,7 +64,7 @@ function PhonePanel() {
       right={
         <>
           <FlankCard icon={<CalendarDays />} title="Vardiya Takvimi">
-            Kim nöbette, kim izinde: ekibin haftası tek ekranda.
+            Kim nöbette, kim izinde, tek ekranda.
           </FlankCard>
           <FlankCard icon={<ShieldCheck />} title="Güvenli Oturum">
             Cihaz kaybolursa oturumu uzaktan kapat.

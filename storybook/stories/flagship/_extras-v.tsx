@@ -115,7 +115,7 @@ export function CaseStudyCardCell() {
         metrics={[
           { stars: 4.8, value: "4,8", caption: "App Store" },
           { label: "Yaş", value: "4+" },
-          { label: "Değerlendirme", value: "1,2 B" },
+          { label: "Değerlendirme", value: "1,2 bin" },
         ]}
         action={
           <a href="#b-case-study-card" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cta px-5 text-base font-medium text-on-brand shadow-cta">

@@ -199,9 +199,9 @@ export function HalftoneImageCell() {
 export function MarkAnnotateCell() {
   return (
     <Cell file="mark-annotate" name="Fosforlu İşaret" note="Kalemle çizilmiş vurgu; sayfada en çok iki-üç tane." span={2} size="sm">
-      <p className="text-center text-title leading-loose font-semibold text-strong">
-        Siparişler <MarkAnnotate type="underline">saat 14:00'e</MarkAnnotate> kadar{" "}
-        <MarkAnnotate type="circle" delay={400}>
+      <p className="text-center text-title leading-[2.5] font-semibold text-strong">
+        Siparişler <MarkAnnotate type="underline" className="leading-snug">saat 14:00'e</MarkAnnotate> kadar{" "}
+        <MarkAnnotate type="circle" delay={400} className="mx-1.5 leading-snug">
           aynı gün
         </MarkAnnotate>{" "}
         kargoda.

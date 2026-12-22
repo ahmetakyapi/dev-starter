@@ -147,7 +147,7 @@ export function ToolPolicyList({
                       )}
                       <span className="grid min-w-0 flex-1">
                         <span className="truncate text-small font-medium text-strong">{t.name}</span>
-                        {t.description && <span className="truncate text-micro text-muted">{t.description}</span>}
+                        {t.description && <span className="text-micro text-pretty text-muted sm:truncate">{t.description}</span>}
                       </span>
                       <PolicySelect value={current} label={`${t.name} izni`} labels={labels} onChange={(next) => onValueChange({ ...value, [t.id]: next })} />
                     </div>

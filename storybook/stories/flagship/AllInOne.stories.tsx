@@ -8,7 +8,7 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { RouteProgress } from "@/components/ui/route-progress";
 import { cn } from "@/lib/utils";
-import { BRAND, GROUPS, GROUP_OF } from "./_data";
+import { BRAND, GROUPS, GROUP_OF, num } from "./_data";
 import { Blocks } from "./_blocks";
 import { GALLERY_GROUPS } from "./_sections";
 import { Dashboard } from "./_charts";
@@ -69,12 +69,13 @@ const STEPS = [
 function TopBar() {
   return (
     <div className="sticky top-0 z-30 border-b border-line-soft bg-page/85 backdrop-blur-md">
-      <nav aria-label="Sayfa Bölümleri" className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-5 sm:px-8">
+      {/* Telefonda bölümler ikinci satırda, yana kayan şerit: sayfa uzun, menüsüz kalmasın. */}
+      <nav aria-label="Sayfa Bölümleri" className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 px-5 sm:px-8 md:h-14 max-md:pt-1.5">
         <a href="#ust" className="flex min-h-11 items-center gap-2 text-base font-semibold text-strong">
           <span aria-hidden className="size-5 rounded-md bg-brand" />
           dev-starter
         </a>
-        <ul className="ml-auto hidden items-center gap-1 md:flex">
+        <ul className="flex items-center gap-1 max-md:order-last max-md:-mx-5 max-md:w-[calc(100%+2.5rem)] max-md:overflow-x-auto max-md:px-3 max-md:[scrollbar-width:none] md:ml-auto [&>li]:shrink-0">
           {NAV.map((n) => (
             <li key={n.href}>
               <a href={n.href} className="inline-flex min-h-11 items-center rounded-full px-3 text-small font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong">
@@ -110,7 +111,7 @@ function Numbers() {
         {items.map((it) => (
           <div key={it.label} className="flex flex-col rounded-xl bg-overlay p-5 shadow-raised">
             <dt className="order-2 mt-1 text-base font-semibold text-strong">{it.label}</dt>
-            <dd className="order-1 text-[clamp(2.25rem,4vw,3rem)] leading-none font-semibold tracking-[-0.04em] text-strong tabular-nums">{it.value}</dd>
+            <dd className="order-1 text-[clamp(2.25rem,4vw,3rem)] leading-none font-semibold tracking-[-0.04em] text-strong tabular-nums">{num.format(it.value)}</dd>
             <dd className="order-3 mt-1 text-small text-muted">{it.note}</dd>
           </div>
         ))}
@@ -121,7 +122,7 @@ function Numbers() {
 
 function Section({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-baslik`} className={cn("mt-28 scroll-mt-16 sm:mt-40", className)}>
+    <section id={id} aria-labelledby={`${id}-baslik`} className={cn("mt-28 scroll-mt-28 sm:mt-40 md:scroll-mt-16", className)}>
       {children}
     </section>
   );
@@ -156,7 +157,7 @@ function Coverage() {
           <span className="text-read text-body">bileşen bu sayfanın kaynağında içe aktarılıyor</span>
         </p>
       {/* Sütun akışı: grupların boyu 4 ile 37 arasında, ızgarada kısa grupların altı boş kalırdı. */}
-      <div className="mt-10 gap-x-8 sm:columns-2 lg:columns-4">
+      <div className="mt-10 columns-2 gap-x-4 sm:gap-x-8 lg:columns-4 max-sm:[&_a]:text-micro max-sm:[&_a]:[overflow-wrap:anywhere]">
         {groups.map((g) => (
           <div key={g.id} className="pb-8">
             <h3 className="flex break-after-avoid items-baseline justify-between border-b border-line pb-2 text-base font-semibold text-strong">
@@ -216,7 +217,7 @@ function Install() {
         {[
           { href: PUSULA, icon: <Compass />, t: "Pusula'yı Aç", d: `Aynı ${TOTAL} bileşen, gezilebilen gerçek bir uygulamada.` },
           { href: GALLERY, icon: <LayoutGrid />, t: "Vitrine Geç", d: "Grup grup vitrin sayfaları, her bileşen ayrı kuyuda." },
-          { href: GETTING_STARTED, icon: <Rocket />, t: "Başlangıç", d: "Board dilinin dört ilkesi ve token sayfaları." },
+          { href: GETTING_STARTED, icon: <Rocket />, t: "Başlangıç", d: "Tasarım dilinin ilkeleri ve token sayfaları." },
         ].map((l) => (
           <li key={l.t}>
             <a href={l.href} target="_top" className="group flex h-full items-start gap-4 rounded-2xl border border-line p-5 transition-colors hover:bg-surface">
@@ -405,7 +406,7 @@ function AllInOnePage() {
             </Section>
 
             <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-small text-muted">
-              <span>dev-starter · Board Dili · 2 Kasım 2026</span>
+              <span>dev-starter · 2 Kasım 2026</span>
               <span>Örnek Veri: {BRAND.name}, {BRAND.city}</span>
               <a href="#ust" className={buttonClass({ variant: "ghost", size: "sm" })}>
                 Başa Dön

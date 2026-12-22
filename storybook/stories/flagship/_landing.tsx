@@ -235,7 +235,7 @@ export function DriftColumnsCell() {
 
 export function CornerMascotCell() {
   return (
-    <Cell file="corner-mascot" name="Köşe Maskotu" note="Gözleri imleci izler, dokununca konuşur; yalnız tanıtım sayfasında." className="relative" span={3} size="sm">
+    <Cell file="corner-mascot" name="Köşe Maskotu" note="Gözleri imleci izler, dokununca konuşur; yalnız tanıtım sayfasında." className="relative isolate" span={3} size="sm">
       <p className="pr-20 text-small text-muted sm:max-w-md">
         Gerçek sayfada sağ alt köşede durur; burada kuyunun köşesinde. Dokununca sıradaki cümleyi söyler.
       </p>

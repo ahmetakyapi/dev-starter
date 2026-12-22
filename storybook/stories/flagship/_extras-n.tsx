@@ -93,8 +93,8 @@ export function ValueDiffCell() {
     <Cell file="value-diff" name="Değer Farkı" note="Eski ve yeni değer alt alta; değişen parçalar vurgulu." align="stretch" span={3}>
       <ValueDiff
         rows={[
-          { label: "Yürürlükteki Fiyat", groups: ["250", "gr", "Çekirdek", "₺180"], tone: "neutral" },
-          { label: "Yeni Fiyat", groups: ["250", "gr", "Çekirdek", "₺195"], tone: "good", note: "Çekirdek maliyeti arttı." },
+          { label: "Yürürlükteki Fiyat", groups: ["250", "g", "Çekirdek", "₺180"], tone: "neutral" },
+          { label: "Yeni Fiyat", groups: ["250", "g", "Çekirdek", "₺195"], tone: "good", note: "Çekirdek maliyeti arttı." },
         ]}
       />
     </Cell>

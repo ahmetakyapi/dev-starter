@@ -2,7 +2,7 @@
 
 import { LazyMotion, domMax, m } from 'motion/react'
 import Link from 'next/link'
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { SPRING } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -98,6 +98,17 @@ export function Tabs({
   const active = value ?? own
   const refs = useRef(new Map<string, HTMLButtonElement>())
   const enabled = items.filter((item) => !item.disabled)
+
+  // Dar ekranda kayan şeritte seçili sekme görünürde dursun. `scrollIntoView` sayfayı da
+  // oynatırdı; yalnız şeridin kendi yatay kaydırması değişir.
+  useEffect(() => {
+    const tab = active ? refs.current.get(active) : undefined
+    const list = tab?.parentElement
+    if (!tab || !list || list.scrollWidth <= list.clientWidth) return
+    const t = tab.getBoundingClientRect()
+    const l = list.getBoundingClientRect()
+    if (t.left < l.left || t.right > l.right) list.scrollLeft += t.left - l.left - (l.width - t.width) / 2
+  }, [active])
 
   function activate(next: string) {
     setOwn(next)

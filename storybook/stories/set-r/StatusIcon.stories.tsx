@@ -47,7 +47,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "İş ya da talep durumunu ŞEKİLLE söyleyen ikon: Ön İnceleme kesik daire, Yapılacak halka, Sürüyor yarım dolu, Engelli duraklat, Tamamlandı tik, İptal çapraz. Renk ikinci işaret (renk körlüğüne dayanıklı). Durum değişince yay dolar, tik çizilir (280 ms; hareket azaltmada anında). `StatusPicker`: gri hap tetikleyici + klavyeyle gezilen liste. Sakin Akış turundan (yalnız davranış).",
+          "İş ya da talep durumunu ŞEKİLLE söyleyen ikon: Ön İnceleme kesik daire, Yapılacak halka, Sürüyor yarım dolu, Engel Var duraklat, Tamamlandı tik, İptal çapraz. Renk ikinci işaret (renk körlüğüne dayanıklı). Durum değişince yay dolar, tik çizilir (280 ms; hareket azaltmada anında). `StatusPicker`: gri hap tetikleyici + klavyeyle gezilen liste. Sakin Akış turundan (yalnız davranış).",
       },
     },
   },
@@ -72,7 +72,7 @@ export const InList: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole("img")).toHaveLength(6);
-    await expect(canvas.getByRole("img", { name: "Durum: Engelli" })).toBeInTheDocument();
+    await expect(canvas.getByRole("img", { name: "Durum: Engel Var" })).toBeInTheDocument();
   },
 };
 
@@ -86,7 +86,7 @@ export const Selector: Story = {
     const list = await canvas.findByRole("listbox", { name: "Durum" });
     await waitFor(() => expect(list).toHaveFocus());
     await userEvent.keyboard("{ArrowDown}{Enter}");
-    await waitFor(() => expect(canvas.getByRole("button", { name: "Durum: Engelli" })).toHaveFocus());
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Durum: Engel Var" })).toHaveFocus());
     // Harfle atlama: "t" → Tamamlandı.
     await userEvent.keyboard("{ArrowDown}");
     await canvas.findByRole("listbox");

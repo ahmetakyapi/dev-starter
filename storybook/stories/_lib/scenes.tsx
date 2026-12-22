@@ -319,7 +319,7 @@ export function ProcessScene({ width = 1040 }: { width?: number }) {
       {/* Ayrıntı paneli */}
       <aside className={cn("flex flex-col gap-2.5 bg-surface/50 p-3", !full && "hidden")}>
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-strong">Yan Haklara Kayıt</span>
+          <span className="truncate text-strong">{TASKS[1].title}</span>
           <span className={cn("rounded-full px-2 py-0.5 text-[12px] transition-colors duration-300", done >= 2 ? "bg-success-wash text-success" : "bg-primary text-on-primary")}>
             {done >= 2 ? "Bitti" : "Bitti Olarak İşaretle"}
           </span>
@@ -330,9 +330,9 @@ export function ProcessScene({ width = 1040 }: { width?: number }) {
             ["Tür", <span key="t" className="flex items-center gap-1 text-strong"><ListTodo className="size-3" /> Talep</span>],
             ["Sahip", <span key="s" className="text-strong">BT Ekibi</span>],
             ["Açılış", <span key="a" className="flex items-center gap-1 text-strong"><Calendar className="size-3" /> 12 Eki 2026</span>],
-            ["Talep", <span key="k" className="flex items-center gap-1 text-strong"><Hash className="size-3" /> PS-100</span>],
+            ["Talep", <span key="k" className="flex items-center gap-1 text-strong"><Hash className="size-3" /> {TASKS[1].id}</span>],
             ["Bekleyen", <span key="b" className="flex items-center gap-1 text-strong"><Ring status={done >= 4 ? "done" : "todo"} /> Dizüstü Siparişi</span>],
-            ["Açtığı", <span key="u" className="flex items-center gap-1 truncate text-strong">İlk Gün Kurulumu <span className="rounded bg-surface px-1 text-[12px] text-muted">Engelli</span></span>],
+            ["Açtığı", <span key="u" className="flex items-center gap-1 truncate text-strong">İlk Gün Kurulumu <span className="rounded bg-surface px-1 text-[12px] text-muted">Bekliyor</span></span>],
           ].map(([k, v]) => (
             <div key={k as string} className="contents">
               <dt className="text-muted">{k}</dt>
@@ -346,7 +346,13 @@ export function ProcessScene({ width = 1040 }: { width?: number }) {
           </span>
           {["Haftalık Toplantılara Katıl", "Tanıtım Yazısını Hazırla", "Geri Bildirimleri Gözden Geçir", "Ölçüm Raporunu İncele"].map((t, i) => (
             <span key={t} className="flex items-center gap-1.5">
-              <span className={cn("size-3 rounded-[3px] ring-1", i < Math.max(0, done - 2) ? "bg-strong ring-strong" : "ring-line-strong")} />
+              <span className={cn("grid size-3 place-items-center rounded-[3px] ring-1", i < Math.max(0, done - 2) ? "bg-strong ring-strong" : "ring-line-strong")}>
+                {i < Math.max(0, done - 2) && (
+                  <svg viewBox="0 0 12 12" className="size-2.5 text-page">
+                    <path d="M3 6.2 5 8.2 9 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                )}
+              </span>
               <span className="min-w-0 flex-1 truncate">{t}</span>
               <span className="text-[12px] text-soft">{["4 Kas", "6 Kas", "10 Kas", "13 Kas"][i]}</span>
             </span>

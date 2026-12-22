@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Durum ikonu + durum seçici: iş, talep ya da görev durumunu ŞEKİLLE söyler.
  * Ön İnceleme kesik çizgili daire, Yapılacak boş halka, Sürüyor yarıya dolmuş
- * daire, Engelli halka içinde duraklat, Tamamlandı dolu daire + tik, İptal
+ * daire, Engel Var halka içinde duraklat, Tamamlandı dolu daire + tik, İptal
  * halka içinde çapraz çizgi. Renk ikinci işaret: renk körü kullanıcı da
  * durumu şekilden okur (`badge`deki nokta bunu yapamaz).
  *
@@ -28,14 +28,14 @@ import { cn } from "@/lib/utils";
  * (tr-TR küçük harf). Dış tıklama kapatır. Base UI yok: kitte kalır.
  *
  * Erişilebilirlik: `label` verilirse ikon `role="img"` + ad ("Durum:
- * Engelli"); verilmezse `aria-hidden` (adı yanındaki metin taşır).
+ * Engel Var"); verilmezse `aria-hidden` (adı yanındaki metin taşır).
  * Seçicinin tetikleyicisi "Durum: Sürüyor" diye okunur, liste `listbox`,
  * öğeler `option` + `aria-selected`, etkin öğe `aria-activedescendant`.
  *
  * Kaynak: Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod
  * alınmadı.
  *
- *   <StatusIcon status="blocked" label="Durum: Engelli" />
+ *   <StatusIcon status="blocked" label="Durum: Engel Var" />
  *   <StatusPicker value={status} onValueChange={setStatus} />
  */
 
@@ -46,7 +46,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   triage: "Ön İnceleme",
   todo: "Yapılacak",
   progress: "Sürüyor",
-  blocked: "Engelli",
+  blocked: "Engel Var",
   done: "Tamamlandı",
   cancelled: "İptal",
 };
@@ -139,7 +139,7 @@ export function StatusIcon({ status, label, size = 16, className }: StatusIconPr
         transform="rotate(-90 8 8)"
         opacity={fill > 0 && status !== "done" ? 1 : 0}
       />
-      {/* Duraklat çubukları (Engelli). */}
+      {/* Duraklat çubukları (Engel Var). */}
       <g opacity={status === "blocked" ? 1 : 0} fill="currentColor">
         <rect x="5.9" y="5.2" width="1.5" height="5.6" rx="0.6" />
         <rect x="8.6" y="5.2" width="1.5" height="5.6" rx="0.6" />
