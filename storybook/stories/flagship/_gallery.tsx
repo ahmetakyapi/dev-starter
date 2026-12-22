@@ -359,7 +359,7 @@ export function CloseButtonCell() {
             <CloseButton aria-label="İpucunu Kapat" onClick={() => setTip(false)} />
           </div>
           <p className="pr-8 text-base font-semibold text-strong">Demleme İpucu</p>
-          <p className="mt-1 text-small text-muted">V60 için 15 g kahveye 250 ml, 93 °C su.</p>
+          <p className="mt-1 text-small text-muted">V60 için 15 g kahveye 250&nbsp;ml, 93&nbsp;°C&nbsp;su.</p>
         </div>
       ) : (
         <div className="grid justify-items-center">
