@@ -124,9 +124,9 @@ kullanılmaz — arayüzde de, belgede de, yanıtta da:
 - `var` — sadece `const`/`let`
 - `console.log` commit'e gitmemeli (dev debug dışında)
 - Gereksiz `any` kullanımı
-- `// @ts-ignore` — gerçek sorunu çöz
+- `// @ts-ignore` / `@ts-expect-error` — geçici de olmaz, gerçek sorunu çöz
 - Magic number'lar — named constant kullan
-- `eslint-disable` yorum satırı — sorunu düzelt
+- `eslint-disable` yorumu — tek satırlık da olmaz, sorunu düzelt
 - Hardcoded renk ve `dark:` varyantı — her zaman token (ayrıntı `visual-language.md`)
 
 ---

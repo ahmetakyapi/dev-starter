@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - `voice.md`: kısalık madde azaltarak olur, cümleler tam kalır. Skill ve agent yazımına ("Modele uyum") kapsamsız üslup kuralı, kontrol miktarı ve efor maddeleri; `setup-audit`, `/evolve` ve `evals/` model değişimini kapsar.
 - Çelişkiler: `drizzle-kit push` öneren dört belge `generate` + `migrate`e döndü; şablon `AGENTS.md` sırası build → typecheck → lint → test; `/eval iyilestir` yasak `git checkout --` kullanmıyor; `/harvest`, `/new-project`, `/snippet`, `/retro`, `/evolve` içindeki bayat yol, sayı ve kurallar düzeldi.
 - Haftalık tur 2026-12-22 işlendi (`knowledge/proposed/`).
+- `eslint-disable`, `@ts-ignore` ve `@ts-expect-error` tamamen yasak; mimari kuraldaki tek satırlık ve geçici istisna kalktı.
 
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21
 

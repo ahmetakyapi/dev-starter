@@ -76,10 +76,10 @@
 ## 10. No Shortcuts, No Workarounds
 
 - `// TODO` bırakılmaz: ya yap ya story oluştur
-- `// @ts-ignore` / `// @ts-expect-error` — sadece geçici, Gate'de CRITICAL uyarı
+- `// @ts-ignore` / `// @ts-expect-error` yazılmaz, geçici olarak da: tip hatası bir sorunu gösterir, onu çöz
 - `any` kullanılmaz (bilinmeyen → `unknown`, sonra narrow et)
 - `!important` kullanılmaz (specificity sorununu kökünden çöz)
-- `eslint-disable` — satır düzeyinde kabul, dosya düzeyinde yok
+- `eslint-disable` yazılmaz, tek satırlık da: kuralın işaret ettiği kodu düzelt
 
 ---
 

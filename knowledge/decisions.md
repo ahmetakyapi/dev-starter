@@ -925,9 +925,10 @@ akış; değişiklik aynı siteyi önce ve sonra klonlayıp ölçmeyi ister.
    2026-10-03'te yeni projeler için "üç yer + tek aile" kimlik kuralı geldi.
 3. **Palet istisnaları**: `onepiece-hub` ✅ çözüldü. `ramazan-vakitleri`
    (mor+pembe+mavi) `iris`e yakın; hala açık.
-4. **`eslint-disable` ve `@ts-ignore`**: global kural ikisini de yasaklıyor,
-   `rules/immutable-architecture.md` § 10 tek satırlık `eslint-disable` ile geçici
-   `@ts-ignore`a izin veriyor. Yasağı daraltmak da genişletmek de Ahmet'in kararı.
+4. ~~**`eslint-disable` ve `@ts-ignore`**~~ → ✅ 2026-12-22: Ahmet tam yasağı
+   seçti; tek satırlık ve geçici kullanım da yok, `@ts-expect-error` dahil.
+   `rules/immutable-architecture.md` § 10 global kuralla hizalandı. Yasaktan önce
+   yazılmış yorumlar kütüphanede ve örnek ekranlarda duruyor; temizliği ayrı iş.
 
 ## Zanaat Turu — Davranış Skill'i ve Taraması (2026-12-19)
 
