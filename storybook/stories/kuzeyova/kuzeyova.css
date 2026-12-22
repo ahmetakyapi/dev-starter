@@ -160,7 +160,7 @@
   /* Koyu temada kuyu üstündeki soluk metin 4,02:1'de kalıyordu; kart içi kuyuda (iki basamak açık zemin) da 4,5:1 için %70. */
   --text-muted: color-mix(in oklab, var(--text-strong) 70%, var(--page-bg));
   /* Kırmızı metin kendi yıkaması üstünde 4,00:1 kalıyordu; bir ton açık. */
-  --danger: #ff8198;
+  --danger: color-mix(in oklab, var(--chart-6) 80%, var(--text-strong));
 }
 :root:not([data-theme="dark"]) .kz-shell #icerik {
   background-color: color-mix(in oklab, var(--text-strong) 4.5%, var(--page-bg));
