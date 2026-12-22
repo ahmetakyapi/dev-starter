@@ -46,6 +46,8 @@ ve kısa README paragrafına uygulanmaz.
   paragraf odur. Projenin ne olduğu ikinci paragrafta iki cümledir.
   ❌ "Karalama, arkadaşlarımla oynamak için geliştirdiğim bir oyun."
   ✅ "'İSTANBUL' kelimesini küçük harfe çevirince dokuz harf çıkıyor."
+  Açılış cümlesi tek olgu taşır. "Hızlandırmadan önce", "ölçerken gördük" gibi yan bilgi
+  ona yan cümle olarak eklenmez; olguyu değiştirmiyorsa atılır, değiştiriyorsa kendi cümlesini alır.
 - **Yanılgı, bedel ve kararsızlık silinmez.** "Önce yanlış yere baktım", "hala
   emin değilim", "bunu bilerek eksik bıraktım" fazlalık değil, metnin omurgasıdır.
 - **"Yapıyorum. Böylece oluyor." zinciri kırılır.** Her cümlesi doğru olan düz

@@ -71,7 +71,7 @@ export function RecordList({ items, label, className }: RecordListProps) {
       {items.map((item) => {
         const stretch = "text-start after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-line-focus";
         const title = (
-          <span className="block truncate text-base font-semibold text-strong">{item.title}</span>
+          <span className="line-clamp-2 break-words text-base font-semibold text-strong">{item.title}</span>
         );
         return (
           <li key={item.id} className="relative flex gap-3 px-4 py-4 transition-colors duration-150 hover:bg-surface">
@@ -99,7 +99,7 @@ export function RecordList({ items, label, className }: RecordListProps) {
                 // İki sütun: durum HER satırda sağda aynı sütunda kalır; uzun meta
                 // alta kaydırıp rozeti sola itmesin (check:align, 26 Kasım 2026).
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
-                  {item.meta ? <p className="truncate text-small text-muted tabular-nums">{item.meta}</p> : <span />}
+                  {item.meta ? <p className="line-clamp-2 text-small text-muted tabular-nums">{item.meta}</p> : <span />}
                   {item.status ? <div className="flex items-center justify-end gap-1.5">{item.status}</div> : null}
                 </div>
               ) : null}
