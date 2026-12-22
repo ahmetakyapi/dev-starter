@@ -10,10 +10,7 @@ paths:
 
 # Paket Kullanımı (`@ahmetakyapi/theme`, `@ahmetakyapi/ui`)
 
-> 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Paket Kullanımı" bölümüydü; paket,
-> snippet, şablon ya da Storybook dosyasına dokunulunca yüklensin diye buraya
-> taşındı (`knowledge/decisions.md` → "Bağlam Dosyaları"). Ayrıntı:
-> `guides/02-design-tokens.md`, `guides/00-brand-identity.md`.
+> Ayrıntı: `guides/02-design-tokens.md`, `guides/00-brand-identity.md`.
 
 Yeni bir Next.js projesinde (Tailwind v4):
 

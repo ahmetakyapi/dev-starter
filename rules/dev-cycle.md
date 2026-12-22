@@ -129,6 +129,8 @@ Developer (FE/BE Agent) kendi çıktısını Gate'e göndermeden önce şunları
 ```
 
 Herhangi biri fail ediyorsa → önce düzelt, Gate'e gönderme.
+Liste işin sonunda bir kez koşar; ara adımda yalnız değişen yerin testi. Kod
+değişmediyse geçen adım tekrarlanmaz, düzeltmeden sonra önce düşen adım koşar.
 Projede `./scripts/check.sh` varsa listenin tek komutu odur; bulutta Stop
 hook'u aynı betiği tur sonunda kendisi çalıştırır (en çok 3 deneme).
 Raporda komut çıktısı yoksa "bitti" sayılmaz.

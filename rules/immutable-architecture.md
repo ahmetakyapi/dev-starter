@@ -21,11 +21,11 @@
 
 ## 3. Database Migrations (Drizzle)
 
-- **Dev**: `drizzle-kit push` kabul edilir
-- **Production**: Sadece `drizzle-kit generate` + `drizzle-kit migrate`
-- Bir kez deploy edilmiş migration ASLA değiştirilmez
+- Her ortamda `drizzle-kit generate` + `drizzle-kit migrate`. `drizzle-kit push` kullanılmaz:
+  migration dosyası bırakmadan şemayı değiştirir (ayarlarda deny)
+- Bir kez deploy edilmiş migration değiştirilmez: başka ortamda zaten uygulanmıştır
 - Her migration geri alınabilir olmalı (up + down)
-- Schema değişikliği = yeni migration dosyası, mevcut dosyayı düzenleme YASAK
+- Schema değişikliği = yeni migration dosyası, mevcut dosya düzenlenmez
 
 ## 4. Serverless-Safe Database
 
@@ -45,15 +45,15 @@
 ## 6. Component Architecture
 
 - Her bileşen tek sorumluluk (Single Responsibility)
-- Bileşen prop'ları TypeScript interface ile tanımlanmalı
-- Hardcoded string/renk/boyut YASAK (design token kullan)
+- Bileşen prop'ları TypeScript `type` ile tanımlanır
+- Renk ve boyut tasarım token'ından gelir, sabit yazılmaz (tema değişince kırılır)
 - `cn()` utility ile conditional className
 - Bileşen dosya adı: `kebab-case.tsx` | Bileşen adı: `PascalCase`
 
 ## 7. State Management
 
 - **Tercih sırası**: Server state (DB) → URL state (searchParams) → React state → Zustand
-- Redux YASAK
+- Redux kullanılmaz (yukarıdaki sıra yeter)
 - Global state sadece gerçekten global olan şeyler için (theme, auth, toast)
 - Form state: `useActionState` + Server Action
 
@@ -64,7 +64,7 @@
 - Next 16: `proxy.ts` yalnızca çerez varlığına bakan ön eleme (Next ≤15: `middleware.ts` + `auth` wrapper)
 - Gerçek yetki her sayfada ve her Server Action'da `auth()` ile yeniden kontrol edilir — Server Action herkese açık bir POST ucudur
 - Protected route: layout seviyesinde redirect
-- Token'lar cookie-based (JWT), localStorage'da auth bilgisi YASAK
+- Token'lar cookie-based (JWT), localStorage'da auth bilgisi durmaz (XSS okuyabilir)
 
 ## 9. Error Handling
 
@@ -75,11 +75,11 @@
 
 ## 10. No Shortcuts, No Workarounds
 
-- `// TODO` YASAK — ya yap ya story oluştur
+- `// TODO` bırakılmaz: ya yap ya story oluştur
 - `// @ts-ignore` / `// @ts-expect-error` — sadece geçici, Gate'de CRITICAL uyarı
-- `any` type — YASAK (bilinmeyen → `unknown`, sonra narrow et)
-- `!important` CSS — YASAK (specificity sorununu kökünden çöz)
-- `eslint-disable` — line-level kabul, file-level YASAK
+- `any` kullanılmaz (bilinmeyen → `unknown`, sonra narrow et)
+- `!important` kullanılmaz (specificity sorununu kökünden çöz)
+- `eslint-disable` — satır düzeyinde kabul, dosya düzeyinde yok
 
 ---
 
@@ -87,8 +87,8 @@
 
 Production'a deploy edildikten sonra mimari **dondurulur**:
 
-- Breaking API change YASAK (sadece additive: yeni endpoint, yeni alan)
-- DB column silme/rename YASAK (yeni column ekle, eski deprecated işaretle)
-- Component interface değişikliği YASAK (yeni prop ekle, mevcut kaldırma)
+- API sözleşmesi kırılmaz (sadece additive: yeni endpoint, yeni alan)
+- DB sütunu silinmez, adı değişmez (yeni column ekle, eski deprecated işaretle)
+- Bileşenin prop'ları kırılmaz (yeni prop ekle, mevcut kaldırma)
 - Her fix regression test ile birlikte gelmeli
 - Breaking change gerekiyorsa → BA Agent'a escalate, major version kararı

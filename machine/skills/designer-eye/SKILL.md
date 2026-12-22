@@ -175,6 +175,9 @@ Her düzeltme tarihli tek satırla girer.
 
 - 2026-12-21: panel boyunca uzayan, geçişli ve parlak "₺8.900 Onayla" butonu;
   öne çıkarmak için büyütme ve parlatma, çevresini sadeleştir.
+- 2026-12-18: telefon maketi içerik kadar uzatıldı, aynı gün geri alındı; bir
+  şikâyeti çözerken nesnenin gerçek karşılığını bozma (telefon sabit boydadır,
+  uzun içerik içinde kayar).
 - 2026-12-15: boyuna uzayan gri kutu, tek hapı taşıyan koca kart; sakinlik boş
   ekran değildir, içerik ekranı doldurur ve yan yana kartlar eş boydadır.
 - 2026-12-05: aynı eylem bir yerde siyah bir yerde mavi; birincil eylemin rengi

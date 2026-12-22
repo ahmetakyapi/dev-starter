@@ -25,7 +25,7 @@ KICKOFF.md yoksa sor:
 
 - `nextjs-fullstack` — oturum ve veritabanı olan uygulama: Drizzle + Neon,
   next-auth v5, `proxy.ts`, tema (çerez + `data-theme`), bileşen kataloğu
-- `landing` — tek sayfalık tanıtım/vitrin: tema, motion kataloğu, yedi kahraman
+- `landing` — tek sayfalık tanıtım/vitrin: tema, motion kataloğu, on dokuz kahraman
   düzeni (`lib/content.ts` → `hero.variant`), SEO dosyaları, veritabanı yok
   Ürün tanıtımı (Mac uygulaması, geliştirici aracı, SaaS) ise Tanıtım grubu
   hazır: `node ~/dev-starter/scripts/add-ui.mjs . docking-nav blur-in liquid-glass trust-line app-window dock hand-callout`

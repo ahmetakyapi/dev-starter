@@ -118,12 +118,9 @@ export const tableName = pgTable('table_name', {
 ### Migration Workflow
 
 ```bash
-# Geliştirme: push (migration dosyası üretmeden)
-npx drizzle-kit push
-
-# Production: generate + migrate
+# Her ortamda aynı yol; `push` migration dosyası bırakmaz, ayarlarda deny
 npx drizzle-kit generate
-npx drizzle-kit migrate
+npx drizzle-kit migrate   # üretimde yalnız kullanıcı onayıyla
 ```
 
 **Migration deploy'da UYGULANMAZ** — canlıdaki kod migration'dan önce yayına

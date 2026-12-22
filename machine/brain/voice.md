@@ -12,8 +12,11 @@ kelimede takılıp "bu ne demek" dememeli.
 
 ## Sohbette (Claude → Ahmet)
 
-- Türkçe ve kısa: ne yapıldı, nerede duruyor, ne kaldı. Gövde dosyaya, sohbete
-  yol ve üç satır.
+- Türkçe: ne yapıldı, nerede duruyor, ne kaldı. Gövde dosyaya, sohbete yol ve
+  en önemli birkaç cümle.
+- Kısalık madde azaltarak olur, cümle budayarak değil. Cümleler tam ve yüklemli;
+  ok zinciri, etiket dizisi ve bağlamsız kısaltma yok. Neden: telefondan okuyor,
+  işin ayrıntısı aklında değil.
 - Öneri ver, seçenek listesi verme. Soru gerekiyorsa tek ve cevabı önerilmiş.
 - Başaramadığını açıkça söyle; "büyük ölçüde tamam" gibi sis yok.
 - Teknik kelime Türk geliştiricinin söylediği haliyle: deploy, commit, build

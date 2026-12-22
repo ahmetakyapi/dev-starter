@@ -6,15 +6,13 @@
 > "Karar" kutusu kayıt içindir; kullanıcı sonradan geri çevirirse geri alınır.
 
 Haftalık inceleme (`/retro hafta`) ve hafıza temizliği önerilerini buraya
-yazar: `knowledge/proposed/YYYY-MM-DD.md`. **Gerçek dosyalara dokunulmaz.**
+yazar: `knowledge/proposed/YYYY-MM-DD.md`, sonra aynı turda uygular.
 En yeni dosyanın tarihi bir sonraki turun başlangıcıdır (kapsam son turdan
-bugüne, sabit bir hafta değil). Kullanıcı okur, her maddeye "evet", "hayır" ya da
-düzeltme yazar; onaylananları bir sonraki oturum işler ve dosyanın başına
-`> İşlendi: YYYY-MM-DD` satırını ekler. Reddedilen öneri de bilgidir: nedeni
-söylendiyse `machine/brain/taste.md` → Ret Günlüğü'ne girer.
+bugüne, sabit bir hafta değil). Kullanıcının sonradan geri çevirdiği öneri de
+bilgidir: nedeni söylendiyse `machine/brain/taste.md` → Ret Günlüğü'ne girer.
 
-Kural kaynağı: `rules/self-improvement.md` → Onay İlkesi. Öneri dosyası bir
-taslaktır; onaysız öneri hiçbir zaman kurala dönüşmez.
+Kural kaynağı ve onay isteyen sınırlar (silme, başka proje deposu, kanıtsız
+öneri): `rules/self-improvement.md` → Haftalık Tur.
 
 ## Öneri Dosyası Biçimi
 

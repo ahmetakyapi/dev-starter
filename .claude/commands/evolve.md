@@ -31,6 +31,9 @@ projeye bağlanmaz). Yollar depo köküne göredir.
      şöyle görünüyor, kanıtı şu satırlar" (yazılmamış kural bulunursa öneri).
    - `evals/`: her eval son 30 günde koşuldu mu (`results/`); skill ya da hedef
      dosya o zamandan beri değiştiyse `/eval <ad>` öner
+   - Son turdan beri model değiştiyse `/doctor prompt-audit`: eskiyen, çelişen ve
+     kapsamsız üslup kuralları (ölçüt `.claude/rules/orchestration.md` → Modele uyum).
+     Betikten: `claude -p "/doctor prompt-audit" --permission-mode plan`, arka planda; uzun sürer
 3. **Dış tarama** (`researcher` subagent'ı): Claude Code ekosistemi ve benzer
    starter/orkestrasyon projelerinde (spec-kit, BMAD, agent-os, claude-flow
    vb.) son dönemde öne çıkan desenler; her bulgu kaynaklı ve "dev-starter'a
@@ -43,8 +46,8 @@ projeye bağlanmaz). Yollar depo köküne göredir.
    CLAUDE.md tablosu; kural → `rules/` + AGENT_PROTOCOL referansı. Sonunda
    health-check yeniden koş, CHANGELOG'a işle.
 
-Kural: `rules/self-improvement.md` — onaysız hiçbir kural/bilgi dosyası
-değişmez; her uygulanan madde CHANGELOG'da bir satırdır.
+Kural: `rules/self-improvement.md` — bu komutta onaysız kural/bilgi
+dosyası değişmez (onaysız uygulama yalnız haftalık turun istisnasıdır); her uygulanan madde CHANGELOG'da bir satırdır.
 
 Çıktı: sağlık özeti (health-check ve test-hooks son satırları), bayatlayan
 bilgi dosyaları, dış tarama raporunun yolu, öncelikli liste (en çok 7) ve

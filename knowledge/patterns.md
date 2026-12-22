@@ -67,8 +67,7 @@ export const users = pgTable('users', {
 ### Migration Workflow
 ```bash
 npx drizzle-kit generate  # migration dosyası oluştur
-npx drizzle-kit push      # DB'ye uygula (dev)
-npx drizzle-kit migrate   # production'da çalıştır
+npx drizzle-kit migrate   # DB'ye uygula (üretimde onayla; `push` kullanılmaz)
 ```
 
 ---

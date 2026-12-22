@@ -6,7 +6,7 @@
  *
  * Storybook'un iki kapsam testinin TARAYICISIZ aynası (aynı kural, aynı kaynaklar):
  *   1. Pusula örnek uygulaması: storybook/stories/showcase/_*.tsx
- *      (Kapsam.stories.tsx → "Kapsam Tablosu", %100 bekler)
+ *      (Coverage.stories.tsx → "Kapsam Tablosu", %100 bekler)
  *   2. Her Şey Bir Arada: storybook/stories/flagship/*.tsx
  *      (AllInOne.stories.tsx → COVERED === TOTAL)
  * Bir bileşen `snippets/ui/`e eklenip bu sayfalara yerleştirilmezse CI'ın

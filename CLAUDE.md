@@ -55,9 +55,12 @@ metin, bekleme, bildirim, tablo, klavye, sayfa geçişi, panel, grafik, tarih, b
 
 İnsan onay sorusunu değil, sonucu denetler. Bu depoda ve şablonlarda:
 
-- **Deny**: geri alınmayan komutlar (`.claude/settings.json`); auto modda tek fren budur.
+- **Deny**: geri alınmayan komutlar (`.claude/settings.json`); auto modda da geçer (`ask` listesi de öyle).
 - **`bash scripts/check.sh`**: "bitti"nin tek komutu (health-check + test-hooks + test).
   Bulutta Stop hook'u tur sonunda kendisi koşar, düşerse geri yollar, 3 denemede vazgeçer.
+- **Kontrol işin riski kadar**: ara adımda değişen yerin testi, sonda bir kez tam takım;
+  kod değişmediyse tekrar yok. İsteneni yap, görülen başka işi sonda listele. Başka ajanın
+  sözünü dosyadan doğrula (`machine/CLAUDE.md` → Çalışma Biçimi).
 - **`REVIEW.md`**: taze bağlamlı incelemenin talimatı; yazan ajan kendi işini onaylamaz.
 - Prosedürü başka depoya uygulamak: `machine/skills/setup-audit/SKILL.md`.
   Gerekçe ve seçilmeyenler: `knowledge/decisions.md` → "Uzun Oturum Kurulumu".
@@ -157,7 +160,7 @@ Tüm agent'lar `rules/` altındaki kurallara uyar:
 | `context-curation.md` | Agent bazlı filtered context, token bütçesi, referansla aktarım |
 | `agentic-ui.md` | LLM tool çağırıyorsa: guardrail sunucuda, model yetkilendirmez, sandbox, token bütçesi, tool testi |
 | `live-preview.md` | İçerik/metin/görsel/yazı tipi düzenleyen her ekranın yanında sitenin kendisi: masaüstü + telefon, açık/koyu, yazdıkça güncellenir, font anında; taslak canlıya sızmaz (kit: `snippets/live-preview/`) |
-| `self-improvement.md` | Öğrenme kanalları, onay ilkesi (agent taslak önerir, onaysız yazamaz), terfi merdiveni, boy tavanları |
+| `self-improvement.md` | Öğrenme kanalları, onay ilkesi (agent taslak önerir; onaysız yalnız haftalık tur uygular), terfi merdiveni, boy tavanları |
 
 ---
 

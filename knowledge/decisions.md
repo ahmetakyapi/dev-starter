@@ -891,6 +891,28 @@ hook, CI ve taze gözden inceleme. Prosedür `machine/skills/setup-audit/`.
 Ahmet açıkça istedi ("yasağı kaldır ve mergele"): bu depodaki ajan, CI yeşilken
 PR'ı main'e alabilir. Şablonların `settings.json`undaki yasak ve
 `setup-audit` önerisi yeni projeler için aynen duruyor.
+## Yeni Model Geçişi — Eskiyen Talimat Ayıklama (2026-12-22)
+
+Kaynak: Claude Code ekibinin yeni model rehberi (21 Aralık 2026) ve
+`/doctor prompt-audit` koşusu. Rehberin özü: işi bütün olarak ver, kendini
+ölçeceği bir yol ver, kontrolün miktarını söyle, eski üslup kurallarını sil.
+
+- **Yeni bölüm "Çalışma Biçimi"** (`machine/CLAUDE.md`): bitti ölçüsü, kontrolün
+  sınırı, isteneni yapma, başka ajanın sözünü doğrulama. Bulutta global dosya
+  yüklenmediği için özü kök ve şablon `CLAUDE.md`lerinde de var.
+- **`ci:local` kuralı değişmedi.** Rehber testi azaltmayı öneriyor; azaltılan ara
+  adımlardaki tekrar, main öncesi tam kontrol değil (mistakes #123, #135).
+- **Sohbet kısalığı** `voice.md`de yeniden tarif edildi: madde azalır, cümle
+  budanmaz. Depoda "dilbilgisinden kıs" türü kural yoktu.
+- **Çelişkiler giderildi**: `drizzle-kit push` ayarda yasakken dört belgede
+  öneriliyordu; şablon `AGENTS.md`si typecheck'i build'den önce koşturuyordu;
+  `/eval iyilestir` yasak bir komutla geri alıyordu.
+- **Büyük harfli YASAK/ASLA** `immutable-architecture.md`de düz cümle ve neden oldu;
+  kurallar aynı.
+
+**Uygulanmayan:** `/clone-website`te parça başına ajan kuralını gevşetmek. Çalışan
+akış; değişiklik aynı siteyi önce ve sonra klonlayıp ölçmeyi ister.
+
 ## Açık Kararlar
 
 > 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Ecosystem Health Check" bölümünün
@@ -903,6 +925,10 @@ PR'ı main'e alabilir. Şablonların `settings.json`undaki yasak ve
    2026-10-03'te yeni projeler için "üç yer + tek aile" kimlik kuralı geldi.
 3. **Palet istisnaları**: `onepiece-hub` ✅ çözüldü. `ramazan-vakitleri`
    (mor+pembe+mavi) `iris`e yakın; hala açık.
+4. **`eslint-disable` ve `@ts-ignore`**: global kural ikisini de yasaklıyor,
+   `rules/immutable-architecture.md` § 10 tek satırlık `eslint-disable` ile geçici
+   `@ts-ignore`a izin veriyor. Yasağı daraltmak da genişletmek de Ahmet'in kararı.
+
 ## Zanaat Turu — Davranış Skill'i ve Taraması (2026-12-19)
 
 Ahmet'in tasarım görüşlerini beğendiği bir tasarım mühendisinin açık skill

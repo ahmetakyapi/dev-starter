@@ -2,14 +2,10 @@
 
 Bu dosya tüm projelerde geçerlidir. Proje seviyesindeki CLAUDE.md dosyaları bunu override eder.
 
-**Bu dosyanın sözleşmesi:** her oturumda, her projede yüklenir; yalnız her
-projede gereken kural burada durur. Belirli dosyalara ait kurallar
-`~/.claude/rules/dev-starter/` altında (kaynak `~/dev-starter/machine/rules/`,
-`bootstrap.sh` bağlar) `paths:` frontmatter'ıyla, ilgili dosya okununca
-yüklenir. Yeni kural eklerken önce "her projede, her işte gerekli mi?" diye
-sor; değilse yol kapsamlı kurala ya da skill'e yaz. Tavan ~200 satır
-(`scripts/health-check.sh`). Karar: `~/dev-starter/knowledge/decisions.md` →
-"Bağlam Dosyaları".
+**Bu dosyanın sözleşmesi:** yalnız her projede, her işte gereken kural burada durur;
+tavan 200 satır (`scripts/health-check.sh`). Gerisi yol kapsamlı kurala
+(`~/dev-starter/machine/rules/` → `~/.claude/rules/dev-starter/`, ilgili dosya okununca
+yüklenir) ya da skill'e yazılır. Karar: `knowledge/decisions.md` → "Bağlam Dosyaları".
 
 | Yol kapsamlı kural (`machine/rules/`) | Ne zaman yüklenir | İçerik |
 |---|---|---|
@@ -37,6 +33,19 @@ kural söylerse tek satırı tarihiyle ilgili dosyaya aynı turda yaz (taste →
 Gün içi not ve can sıkıntısı: `~/dev-starter/knowledge/inbox.md`.
 
 ---
+
+## Çalışma Biçimi
+
+- **Bitti ölçüsü işle birlikte yazılır**: düşen test, hedef sayı ya da kontrol komutu, bir de aynı
+  kalacaklar. Yolu sen seç; ölçü yoksa ilk iş onu bulmaktır.
+- **Kontrol işin riski kadar.** Çalışırken yalnız değişen yerin testi, bir kez; bütün takım işin
+  sonunda bir kez (push öncesi kuralı aşağıda, aynen geçerli). Kod değişmediyse geçen kontrol
+  yeniden koşmaz, istenmeyen kıyas ölçümü yapılmaz. Zor tekrarlanan hatada ve migration, ödeme,
+  yetki gibi riskli değişiklikte gerektiği kadar.
+- **İsteneni yap.** Yolda görülen başka iş sonda liste olur, dokunulmaz.
+- **Başka ajanın sözü kanıt değildir.** Uyarısını ve "bitti"sini dosyadan ya da komuttan doğrula;
+  küçük yan etki için durma, rapora yaz. `me.md` → "Her zaman sor" ve deny kuralları aynen geçerli.
+- Uzun işte başta tek cümle plan, büyük adımlarda tek cümle durum.
 
 ## Temel Tech Stack
 
@@ -180,21 +189,12 @@ git config user.email "ahmetakyapii@gmail.com"
 
 ## Paralel Oturumlar — cmux Önerisi
 
-Kullanıcı kendi Mac'inde aynı anda birden çok Claude Code oturumu yürütüyorsa
-cmux'u bir kez, tek cümleyle öner (`~/dev-starter/machine/README.md → Paralel
-Oturumlar`). Bulut oturumunda, cmux içindeyken (`CMUX_WORKSPACE_ID`) ya da bir
-kez reddedildiyse önerme; kurmayı kullanıcı yapar.
+Mac'te aynı anda birden çok oturum yürüyorsa cmux'u bir kez öner (`~/dev-starter/machine/README.md
+→ Paralel Oturumlar`). Bulutta, cmux içinde (`CMUX_WORKSPACE_ID`) ya da reddedildiyse önerme.
 
 ## Yeni Proje Başlarken
 
-```
-/kickoff       — fikirden plana: pazar, yön, palet, MVP (strategist)
-/new-project   — şablon seç ve kur (nextjs-fullstack · landing · + agentic-chat)
-/plan          — P1→P6: belgeler + story'ler · /theme — palet/tema uygula
-/story         — story'yi uçtan uca işle (dağıt → gate → commit)
-/status        — kaldığın yer + sıradaki işler · /gate — commit kontrolü
-/fix           — TDD bugfix · /research — benzer çözümler · /retro — ders kaydı
-/check         — sağlık kontrolü · /deploy — Vercel checklist · /roadmap — sıradaki işler
-```
+`/kickoff` (fikirden plana) → `/new-project` (şablon) → `/plan` (belgeler, story'ler) → `/story`
+(dağıt, gate, commit). Kaldığın yer `/status`, hata `/fix`, sağlık `/check`, yayın `/deploy`.
 
 Rehber sırası: `~/dev-starter/guides/` (00 kimlik → 08 yayına çıkış) · bilgi tabanı `~/dev-starter/knowledge/`

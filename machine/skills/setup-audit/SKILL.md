@@ -39,6 +39,8 @@ Her satır için sor: "Claude bunu koddan görebilir mi?" Görebiliyorsa çıkar
 | Klasör ağacı, tech stack listesi, "nerede ne var" turu | Claude kodu okur; tarif bayatlar. Bir satırlık işaretçi (`proje-haritasi.md`) yeter |
 | "Derin düşün", "dikkatli ol" | Efor seviyesiyle ayarlanır |
 | BÜYÜK HARFLİ YASAK / ASLA / ZORUNLU / MUTLAKA | Fazla geniş uygulanır; kuralı düz cümleyle ve gerekçesiyle yaz |
+| Kapsamsız "kısa yaz", "dilbilgisinden kıs", "cümle kurma" | Yeni modeller harfiyen uyar, yanıt okunmaz olur. Sil; gerekiyorsa hangi metin ve okuyucu için olduğunu yaz |
+| İki dosyada çelişen kural | Model temkinli olanı seçer; eskisini yeniye göre düzelt, yasak ya da onaysa sahibine sor |
 | Adım adım prosedür | Hedefi bilen model adımı seçer; gerçek prosedür (yayın, yeni şehir) skill'e |
 | Aylar önceki bir hatanın düzeltmesi | Muhtemelen başka bir modeldi; tekrar ediyor mu, bak (`mistakes.md`'de kalır) |
 | Bir aracın denetleyebildiği şey (biçim, import sırası) | Linter ya da kanca her seferinde yapar |
@@ -61,8 +63,13 @@ gerekçe, yardımcının nerede gerekmediğini de söyler.
 Muhakemeye düşmeyen her kural yine CLAUDE.md'de tek düz cümleyle kalır, çünkü
 otomatik mod ve proje iş parçacıkları onu okur. Tablo raporun ekidir.
 
-Kullanıcıya bırakılan: model değişince `/doctor prompt-audit`, bağlam payı
-için `/context`.
+**Eklenir: kontrolün miktarı.** Yeni modeller kendiliğinden çok test koşar. Üç
+satır yeter: değişen yerin testi bir kez, bütün takım sonda bir kez; istenmeden
+kıyas ölçümü yok, görülen başka iş listeye; zor hata ve migration'da serbest.
+Projenin push öncesi tam kontrolü bununla azaltılmaz.
+
+Model değişince `/doctor prompt-audit` koşulur, bulguları tek tek tartılır
+(gerekçeli kural ve onay kapısı kalır). Kullanıcıya bırakılan: `/context`.
 
 ## 2. Onay — Otomatik Mod ve Eski İzinler
 

@@ -53,7 +53,8 @@ sınar: harika cevap hepsinden geçmeli, ham girdi en az birine takılmalı
   katlayan değişiklik tutulmaya değmeyebilir.
 - **Silme testi**: biriken bir adımı (ikinci inceleme turu, uzun bir kural bölümü)
   açık ve kapalı koş; yerini hak ediyor mu gör.
-- **Yeni model çıkınca** sınavı yeniden koş.
+- **Yeni model çıkınca** sınavı yeniden koş: aynı görev eski ve yeni modelde, yenide
+  birkaç efor seviyesiyle (varsayılandan başla). Eski modelin seviyesi taşınmaz.
 - Gerçek işte ajan yanılınca o örnek `cases/`e eklenir: bir dahaki sefere yakalanır.
 
 ## İyileştirme Döngüsü

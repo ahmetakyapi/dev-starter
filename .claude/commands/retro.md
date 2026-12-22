@@ -1,6 +1,6 @@
 ---
 description: Retrospektif — oturum/iş bitiminde sinyalleri toplar (düzeltmeler, sürtünme, yeni desenler), kanıtıyla sunar ve ONAYLA bilgi tabanına işler (mistakes/patterns/decisions + guides adımı). Sürekli öğrenme döngüsünün komutu.
-argument-hint: "[kapsam — boşsa bu oturum; 'story STORY-NNN', 'faz', 'hafta' ya da 'inbox']"
+argument-hint: "[kapsam — boşsa bu oturum; 'story STORY-NNN', 'faz', 'hafta', 'inbox' ya da 'onay']"
 ---
 
 # /retro — Dersleri Bilgi Tabanına İşle
@@ -10,7 +10,7 @@ Kapsam: **$ARGUMENTS** (boşsa bu oturum).
 Kuralların kaynağı: `~/dev-starter/rules/self-improvement.md` — agent taslak
 önerir, **onaysız yazamaz**; koşu başına en fazla 1-2 damıtılmış ders.
 
-**Kipler:** `hafta` ve `inbox` aşağıda. `inbox` gerçek dosyaya yazmaz; `hafta` öneri
+**Kipler:** `hafta`, `inbox` ve `onay` aşağıda. `inbox` gerçek dosyaya yazmaz; `hafta` öneri
 dosyasını yazar ve önerileri **onay beklemeden uygular** (2026-12-15, kullanıcının isteği;
 sınırlar `rules/self-improvement.md` → Haftalık Tur).
 

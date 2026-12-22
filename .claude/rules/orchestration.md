@@ -11,10 +11,7 @@ paths:
 
 # Orkestrasyon: Subagent'lar, Komutlar, Skill'ler
 
-> 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Kayıtlı Subagent'lar", "Context
-> Curation" ve komut tablosunun "Dosya" sütunuydu; agent/komut/kural
-> dosyasına dokunulunca yüklensin diye buraya taşındı (`knowledge/decisions.md`
-> → "Bağlam Dosyaları"). Komutların kısa listesi kök `CLAUDE.md`de kaldı.
+> Komutların kısa listesi kök `CLAUDE.md`de.
 
 ## Kayıtlı Subagent'lar
 
@@ -176,7 +173,17 @@ düzelttiğim her hata; bir sayfayı geçmesin."
   - "İki kez kontrol et", "çok dikkatli ol", "mutlaka subagent kullan" gibi
     genel baskı cümlesi yok; yerine çalışan komut ve ölçü.
   - Derinlik metinle değil `effort` ile ayarlanır; model adı ve pencere boyu
-    gibi bayatlayan sayılar kurala yazılmaz.
+    gibi bayatlayan sayılar kurala yazılmaz. Seviyeler modeller arasında aynı
+    anlama gelmez: yeni modelde varsayılandan başlanır, birkaç seviye denenir.
+  - Kapsamsız "kısa yaz", "dilbilgisinden kıs" kuralı yazılmaz (22 Aralık 2026):
+    yeni model harfiyen uyar, metin okunmaz olur. Kısalık gerekiyorsa hangi
+    metin ve hangi okuyucu için olduğu yazılır.
+  - Kontrolün miktarı söylenir: ara adımda hangi test, sonda hangi takım, kaç
+    inceleme turu. Söylenmezse model gerekenden çok koşar.
+  - Aynı konuda iki dosya ayrı şey diyorsa model temkinli olanı seçer. Yeni kural
+    eskisini değiştiriyorsa eski metin aynı commit'te düzeltilir.
+  - Model değişince `/doctor prompt-audit` koşar. Bulgular öneridir: gerekçeli
+    kural, onay kapısı ve güvenlik kuralı onun sözüyle silinmez.
 - Tekrar tekrar kullanılan Görev Tanımları hangi skill'in yazılacağını gösterir;
   `/retro hafta` elle iki kez yapılan işi skill adayı olarak önerir.
 

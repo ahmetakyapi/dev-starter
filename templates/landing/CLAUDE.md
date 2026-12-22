@@ -28,6 +28,9 @@ olmadan durur (aşağıda SEO).
 `npm test`, `npm run build`. Görsel değişiklik ayrıca tarayıcıda 390 ve 1280
 genişlikte, iki temada ve "hareketi azalt" açıkken gözle kontrol edilir.
 
+Bu dördü işin sonunda bir kez koşar; ara adımda yalnız değişen yerin testi, kod
+değişmediyse tekrar yok. İsteneni yap, görülen başka işi sonda listele.
+
 Aktif story'si olan işte commit iznini `/gate` açar: sonuç
 `docs/ROUTEMAP.md`'nin Gate kolonuna işlenir ve `gate-guard` hook'u PASSED
 olmayan aktif story varken commit'i bloklar (`.claude/settings.json` →

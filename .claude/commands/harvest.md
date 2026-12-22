@@ -107,11 +107,11 @@ Bir şablon kopyasında (scratchpad'e `templates/nextjs-fullstack` kopyala,
 - `snippets/ui/README.md` → ilgili gruba satır (yoksa yeni `###` grup ve tur notu)
 - `npm run registry:ui` ve `npm run kit:ui`; kit sayısı değiştiyse
   `packages/@ahmet/ui/README.md` + `package.json` açıklaması
-- Storybook: `storybook/stories/yeni-<harf>/<Ad>.stories.tsx` (`tags: ["autodocs", "yeni"]`,
+- Storybook: `storybook/stories/set-<harf>/<Ad>.stories.tsx` (`tags: ["autodocs", "yeni"]`,
   kimlik İngilizce). Sabit konumlu öğe (`fixed`) içeren hikaye
   `parameters.docs.story.inline = false`. Her yeni bileşen Pusula'da
   (`storybook/stories/showcase/_*.tsx`) gerçek bir yerde kullanılır; yeni sayfa
-  dosyası açtıysan `Kapsam.stories.tsx` → `PAGE_OF`. Aynı bileşen "Her Şey
+  dosyası açtıysan `Coverage.stories.tsx` → `PAGE_OF`. Aynı bileşen "Her Şey
   Bir Arada"da da bir kuyu alır (`storybook/stories/flagship/_extras.tsx` ya da
   grubun dosyası + `_data.ts` → `GROUP_OF`); iki kapsam testi de koşar:
   `coverage--table` ve `showcase--all-in-one` (`mistakes.md #120`). Gereken font
@@ -119,7 +119,7 @@ Bir şablon kopyasında (scratchpad'e `templates/nextjs-fullstack` kopyala,
 - `knowledge/references.md` (en üste satır: ne aldık, nerede yaşıyor),
   `knowledge/decisions.md` (tur kararı), `guides/10` (ne zaman hangisi),
   `CHANGELOG.md` → Yayınlanmamış
-- Sayılar: `CLAUDE.md` (bileşen, kit, hikaye), sonra `npm run readme:assets`
+- Sayılar: `docs/ECOSYSTEM.md` (bileşen, kit, hikaye), sonra `npm run readme:assets`
 
 ## 6. Kapı
 

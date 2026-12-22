@@ -126,7 +126,7 @@ const sql = neon(process.env.DATABASE_URL!)
 **Çözüm**: Her migration sonrası Drizzle/Prisma ile tip yeniden üret:
 
 ```bash
-npx drizzle-kit generate && npx drizzle-kit push
+npx drizzle-kit generate && npx drizzle-kit migrate
 # veya
 npx prisma generate
 ```

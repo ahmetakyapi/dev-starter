@@ -43,7 +43,8 @@ tekrarla en çok N kez:
   2. target'ta onu düzeltecek TEK küçük değişiklik (gerekçesiyle: "X, çünkü Y")
   3. Puan Modu'nu yeniden koş
   4. oran arttıysa: commit  "test(eval): <ad> — <değişiklik> (<önce> → <sonra>)"
-     artmadıysa:  git checkout -- <target>
+     artmadıysa:  adım 2'deki değişikliği Edit ile geri yaz; `git diff -- <target>` boş olmalı,
+                  değilse dur (`git checkout --` bu depoda deny)
   5. log.md'ye tek satır
   oran ≥ stopAt ise erken dur
 sonunda holdout/ örneklerini bir kez koş ve ayrı raporla

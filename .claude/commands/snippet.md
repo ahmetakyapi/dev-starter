@@ -59,7 +59,7 @@ aşağıdaki adımlarla uyarla.
 - `'use client'` yalnızca etkileşimli bileşende.
 - Reveal: kahraman/LCP öğesini sarma; reduced-motion'da `initial={false}` yok.
 - Erişilebilirlik: diyaloglarda odak tuzağı + `Esc` + sayaçlı kaydırma kilidi
-  (`use-scroll-lock`), dokunma hedefi ≥ 44 px, `aria-label` cümle düzeninde.
+  (`use-scroll-lock`), dokunma hedefi ≥ 44 px, kontrolü adlandıran `aria-label` Title Case.
   `modal`, `drawer`, `confirm` `./use-scroll-lock`tan `useScrollLock` +
   `useLayer` (katman yığını, odak, Escape) alır: o dosyayı yanına birlikte
   kopyala, katman başına ayrı kilit ya da Escape dinleyicisi yazma.

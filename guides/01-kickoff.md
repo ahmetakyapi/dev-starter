@@ -65,7 +65,7 @@ Dört cümle yaz (kimin için, ne zaman, hangi yön, tek ölçü), `docs/PRODUCT
 | Şablon | Ne zaman | İçinde |
 |--------|----------|--------|
 | `nextjs-fullstack` | Oturumu, veritabanı olan her uygulama | Drizzle + Neon, next-auth v5, proxy.ts, tema, bileşen kataloğu |
-| `landing` | Tek sayfalık tanıtım, vitrin | Tema, hareket kataloğu, yedi kahraman düzeni (`hero.variant`), SEO dosyaları, veritabanı yok |
+| `landing` | Tek sayfalık tanıtım, vitrin | Tema, hareket kataloğu, on dokuz kahraman düzeni (`hero.variant`), SEO dosyaları, veritabanı yok |
 | `+ agentic-chat` | Üstüne LLM sohbeti eklenecekse | AG-UI overlay, `/agentic` ile karar ver |
 
 ```text

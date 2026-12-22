@@ -34,8 +34,8 @@ kontrolleri commit'ten önce ELLE çalıştır.
 - **Commit**: `<tip>(<kapsam>): <açıklama>` (feat, fix, refactor, style,
   docs, test, chore, perf, ci). Sır, `.env`, `console.log`, `@ts-ignore`
   girmez.
-- **Commit öncesi** (sırayla): `npm run lint && npm run typecheck && npm test
-  && npm run build`, sonra `bash ~/dev-starter/scripts/slop-scan.sh app components`.
+- **Commit öncesi** (sırayla): `npm run build && npm run typecheck && npm run lint
+  && npm test`, sonra `bash ~/dev-starter/scripts/slop-scan.sh app components`.
 - **Push ve CI** (GitHub Actions dakikası sınırlı): yukarıdaki kontroller
   push'tan ÖNCE yerelde. İş bitince tek push, PR başına tek CI koşusu;
   düzeltme commit'leri tek tek push'lanmaz, az ve büyük PR. Yeni test mevcut

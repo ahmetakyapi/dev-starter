@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Yeni model geçişi: eskiyen talimat ayıklama — 2026-12-22
+
+- `machine/CLAUDE.md` → "Çalışma Biçimi": ölçülebilir bitti tanımı, ara adımda yalnız değişen yerin testi, istenenin dışına çıkmama, başka ajanın sözünü doğrulama. Özü kök ve şablon `CLAUDE.md`lerinde. Main öncesi `ci:local` kuralı aynı.
+- `voice.md`: kısalık madde azaltarak olur, cümleler tam kalır. Skill ve agent yazımına ("Modele uyum") kapsamsız üslup kuralı, kontrol miktarı ve efor maddeleri; `setup-audit`, `/evolve` ve `evals/` model değişimini kapsar.
+- Çelişkiler: `drizzle-kit push` öneren dört belge `generate` + `migrate`e döndü; şablon `AGENTS.md` sırası build → typecheck → lint → test; `/eval iyilestir` yasak `git checkout --` kullanmıyor; `/harvest`, `/new-project`, `/snippet`, `/retro`, `/evolve` içindeki bayat yol, sayı ve kurallar düzeldi.
+- Haftalık tur 2026-12-22 işlendi (`knowledge/proposed/`).
+
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21
 
 - `designer-eye` skill'i: ekranın tek işi, dokuz ekran kalıbı, sıradaki adımı söyleyen yönlendirme, kendi ekranını eleştirme. `calm-palette.mjs` marka renginden iki temalı, kontrastı ölçülmüş sakin palet üretir.

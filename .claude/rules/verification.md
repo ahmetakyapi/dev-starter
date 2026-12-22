@@ -9,11 +9,7 @@ paths:
 
 # Ekosistem Denetim Komutları
 
-> 8 Kasım 2026'ya dek kök `CLAUDE.md`nin "Ecosystem Health Check" bölümüydü
-> (verify:agentic, anatomy, cinecode, slop taraması, canlı proje denetimi);
-> script'lere dokunulunca yüklensin diye buraya taşındı
-> (`knowledge/decisions.md` → "Bağlam Dosyaları"). Komutların kısa listesi
-> kök `CLAUDE.md`de kaldı.
+> Komutların kısa listesi kök `CLAUDE.md`de.
 
 ## CI Paritesi (main'e göndermeden önce)
 
