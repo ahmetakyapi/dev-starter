@@ -26,6 +26,9 @@ yön ve palet seçimi `~/dev-starter/knowledge/design-directions.md`.
   da şablondur: iş uymuyorsa kalıbı bırak.
 - **Tasarımcı öneri getirir.** Üç seçenek sıralayıp kararı kullanıcıya bırakmaz;
   birini seçer, nedenini tek cümleyle söyler, bedelini de yazar.
+- **İstenmeyeni karara katma.** İstekte ya da belgede olmayan özellik, veri, kural ve
+  varsayılan değer (hazır saat, "Geri Al", yeni ekran) karara girmez. Gerçekten gerekli
+  görünüyorsa ayrı bir "Öneri:" satırı olur; karar onsuz da ayakta durur.
 
 ## 1. Oku — Kod Yazmadan Önce Beş Satır
 
@@ -87,7 +90,7 @@ Bir ekranda dikkat sınırlıdır; nereye harcandığını sen seçersin.
 1. **Bir birincil eylem.** Dolgulu tek buton. İkinci dolgulu buton isteyen
    ekran henüz karar vermemiştir. Buton düz dolguludur ve içeriği kadar
    geniştir; tam genişlik yalnız telefonda ve tek sütunlu dar kartta. Etiketi
-   eylemdir (Onayla), tutar ve ad yanındaki metinde durur. Karar
+   işin adıdır ("Talebi Onayla"), tutar ve kişi adı yanındaki metinde durur. Karar
    çiftinde (Onayla / Reddet) her butonun önünde 16 px ikon olur.
 2. **Gezinme geri çekilir.** Menü ve üst çubuk içerikten bir ton soluktur:
    ikon 16 px ve gri, seçili satır yalnız gri zemin. Dikkati hak etmeyen parça
