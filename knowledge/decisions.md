@@ -927,8 +927,10 @@ akış; değişiklik aynı siteyi önce ve sonra klonlayıp ölçmeyi ister.
    (mor+pembe+mavi) `iris`e yakın; hala açık.
 4. ~~**`eslint-disable` ve `@ts-ignore`**~~ → ✅ 2026-12-22: Ahmet tam yasağı
    seçti; tek satırlık ve geçici kullanım da yok, `@ts-expect-error` dahil.
-   `rules/immutable-architecture.md` § 10 global kuralla hizalandı. Yasaktan önce
-   yazılmış yorumlar kütüphanede ve örnek ekranlarda duruyor; temizliği ayrı iş.
+   `rules/immutable-architecture.md` § 10 global kuralla hizalandı. Aynı gün
+   14 eski yorum kökten düzeltildi; yasağı üç yer tutar: `quality-scan` (yalnız yeni
+   satır, eski dosyaya dokunmak durdurmaz), lint (`noInlineConfig` + `ban-ts-comment`),
+   health-check (bütün depo, Storybook dahil: orası lint'lenmiyor).
 
 ## Zanaat Turu — Davranış Skill'i ve Taraması (2026-12-19)
 

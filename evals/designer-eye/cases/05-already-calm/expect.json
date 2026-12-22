@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "cikar-yok",
+      "re": "ÇIKAR:\\s*yok"
+    },
+    {
+      "id": "eylem-ayni",
+      "re": "Faturayı Öde"
+    }
+  ]
+}

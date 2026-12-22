@@ -139,31 +139,12 @@ kullanır: kök layout'ta `cookies()` her rotayı `ƒ` yapar (`guides/03` § 2b,
 `mistakes.md #93`).
 
 ### next-themes Kurulumu (eski projeler — ahmetakyapi.com)
-```tsx
-// app/layout.tsx
-import { ThemeProvider } from 'next-themes'
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="tr" suppressHydrationWarning>
-      <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          {children}
-        </ThemeProvider>
-      </body>
-    </html>
-  )
-}
-```
+Arşivde: `knowledge/archive/patterns-legacy.md`.
 
 ### Mounted Guard (Hydration-Safe — yalnız next-themes kullanan projeler)
-```tsx
-'use client'
-const [mounted, setMounted] = useState(false)
-useEffect(() => setMounted(true), [])
-const { resolvedTheme } = useTheme()
-const isDark = mounted ? resolvedTheme === 'dark' : true
-```
+
+Arşivde: `knowledge/archive/patterns-legacy.md`.
 
 ### Three.js Dynamic Import
 ```tsx
@@ -682,29 +663,7 @@ açık rota izin listesi (ElevenForge). Ayrıntı: `guides/06-nextjs-16.md` § 1
 
 ### next-auth v5 Middleware (Next 15 ve öncesi — eski projeler)
 
-```ts
-// middleware.ts
-import { auth } from '@/auth'
-import { NextResponse } from 'next/server'
-
-export default auth((req) => {
-  const isLoggedIn = !!req.auth
-  const isProtected = req.nextUrl.pathname.startsWith('/dashboard')
-  const isAuthPage = req.nextUrl.pathname.startsWith('/auth')
-
-  if (isProtected && !isLoggedIn) {
-    return NextResponse.redirect(new URL('/auth/login', req.url))
-  }
-
-  if (isAuthPage && isLoggedIn) {
-    return NextResponse.redirect(new URL('/dashboard', req.url))
-  }
-})
-
-export const config = {
-  matcher: ['/dashboard/:path*', '/auth/:path*'],
-}
-```
+Arşivde: `knowledge/archive/patterns-legacy.md`.
 
 ---
 

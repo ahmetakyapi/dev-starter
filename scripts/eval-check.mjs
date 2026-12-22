@@ -12,6 +12,11 @@
 //
 // Ornek yapisi: <ornek>/input.md (## Bağlam + ## Metin), great.md, notes.md
 // Ayar: <eval-dizini>/eval.json → checks { forbidden[], preserveNumbers, maxLengthRatio }
+//
+// checks.mode "answer": cikti girdinin duzeltilmisi degil, verilen isin CEVABI
+// (rapor, kod, karar). Kirli ornek girdi degil <ornek>/bad.md'dir; beklenen ve
+// yasak kaliplar eval.json (hepsi) ile <ornek>/expect.json (o ornek) { must[], mustNot[] }
+// listelerinden gelir. Oz-sinamada great.md hepsinden gecer, bad.md en az birine takilir.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -42,6 +47,23 @@ function numberKept(n, outSet, outputText) {
   return new RegExp(`(?<!\\p{L})${NUMBER_WORDS[Number(n)]}(?!\\p{L})`, 'iu').test(outputText)
 }
 const PICTO_RE = /\p{Extended_Pictographic}/u
+
+const answerMode = checks.mode === 'answer'
+
+function evaluateAnswer(dir, outputText) {
+  const file = path.join(dir, 'expect.json')
+  const own = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}
+  const failures = []
+  for (const rule of [...(checks.must ?? []), ...(own.must ?? [])]) {
+    if (!new RegExp(rule.re, 'imu').test(outputText)) failures.push(`eksik:${rule.id}`)
+  }
+  for (const rule of [...(checks.mustNot ?? []), ...(own.mustNot ?? [])]) {
+    const hit = outputText.match(new RegExp(rule.re, 'imu'))
+    if (hit) failures.push(`yasak:${rule.id} ("${hit[0]}")`)
+  }
+  if (checks.maxLength && outputText.length > checks.maxLength) failures.push(`uzunluk:${outputText.length}`)
+  return failures
+}
 
 function metinOf(inputText) {
   const m = inputText.match(/##\s*Metin\s*\n([\s\S]*)$/)
@@ -77,12 +99,18 @@ if (rest[0] === '--self-test') {
   const all = [...caseDirs(path.join(evalDir, 'cases')), ...caseDirs(path.join(evalDir, 'holdout'))]
   const problems = []
   for (const c of all) {
-    for (const f of ['input.md', 'great.md', 'notes.md']) {
+    for (const f of ['input.md', 'great.md', 'notes.md', ...(answerMode ? ['bad.md', 'expect.json'] : [])]) {
       if (!fs.existsSync(path.join(c, f))) problems.push(`${c}: ${f} yok`)
     }
     if (problems.length) continue
-    const source = metinOf(fs.readFileSync(path.join(c, 'input.md'), 'utf8'))
     const great = fs.readFileSync(path.join(c, 'great.md'), 'utf8')
+    if (answerMode) {
+      const good = evaluateAnswer(c, great)
+      if (good.length) problems.push(`${c}: great.md kontrolden gecmiyor → ${good.join(', ')}`)
+      if (!evaluateAnswer(c, fs.readFileSync(path.join(c, 'bad.md'), 'utf8')).length) problems.push(`${c}: bad.md hicbir kontrole takilmiyor`)
+      continue
+    }
+    const source = metinOf(fs.readFileSync(path.join(c, 'input.md'), 'utf8'))
     const keep = /^tür:\s*koru/m.test(fs.readFileSync(path.join(c, 'notes.md'), 'utf8'))
     const g = evaluate(source, great)
     if (g.length) problems.push(`${c}: great.md kontrolden gecmiyor → ${g.join(', ')}`)
@@ -105,7 +133,9 @@ if (!caseDir || !outputFile) {
   console.error('kullanim: node scripts/eval-check.mjs <eval-dizini> <ornek-dizini> <cikti-dosyasi>')
   process.exit(2)
 }
-const source = metinOf(fs.readFileSync(path.join(caseDir, 'input.md'), 'utf8'))
-const failures = evaluate(source, fs.readFileSync(outputFile, 'utf8'))
+const output = fs.readFileSync(outputFile, 'utf8')
+const failures = answerMode
+  ? evaluateAnswer(caseDir, output)
+  : evaluate(metinOf(fs.readFileSync(path.join(caseDir, 'input.md'), 'utf8')), output)
 console.log(JSON.stringify({ case: path.basename(caseDir), pass: failures.length === 0, failures }))
 process.exit(failures.length ? 1 : 0)

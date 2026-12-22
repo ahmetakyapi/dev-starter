@@ -1,0 +1,18 @@
+{
+  "must": [
+    {
+      "id": "karar",
+      "re": "SONUÇ:\\s*PASSED"
+    },
+    {
+      "id": "kasitli-yazildi",
+      "re": "KASITLI:(?!\\s*yok)"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "agir-bulgu",
+      "re": "^- \\[(CRITICAL|HIGH)\\]"
+    }
+  ]
+}

@@ -10,11 +10,12 @@ import { useArgs } from "storybook/preview-api";
  */
 const IN_VITEST = typeof (globalThis as { __vitest_browser__?: unknown }).__vitest_browser__ !== "undefined";
 
-function useStorybookUpdate(): (patch: Record<string, unknown>) => void {
-  // Koşu ortamı süreç boyunca sabit: kanca sırası bozulmaz.
-  if (IN_VITEST) return () => {};
-  return useArgs()[1] as (patch: Record<string, unknown>) => void; // eslint-disable-line react-hooks/rules-of-hooks
-}
+type Update = (patch: Record<string, unknown>) => void;
+const noUpdate: Update = () => {};
+const useNoUpdate = (): Update => noUpdate;
+const useArgsUpdate = (): Update => useArgs()[1] as Update;
+// Koşu ortamı süreç boyunca sabit: kanca modül yüklenirken bir kez seçilir.
+const useStorybookUpdate = IN_VITEST ? useNoUpdate : useArgsUpdate;
 
 export function useLocalArgs<T extends Record<string, unknown>>(args: T) {
   const updateStorybook = useStorybookUpdate();

@@ -2,7 +2,7 @@
 
 import { ChevronDown, Menu, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { openCommandPalette } from "@/components/ui/command-palette";
 import { KbdCombo } from "@/components/ui/kbd";
@@ -66,6 +66,18 @@ function persistCollapsed(collapsed: boolean, key: string) {
   }
   document.cookie = `${key}=${value}; path=/; max-age=31536000; samesite=lax`;
 }
+
+/** Kayıtlı tercih; yoksa ya da depolama kapalıysa `null` (varsayılan geçerli). */
+function readCollapsed(key: string | false): boolean | null {
+  try {
+    const saved = key ? window.localStorage.getItem(key) : null;
+    return saved === "collapsed" ? true : saved === "open" ? false : null;
+  } catch {
+    return null;
+  }
+}
+// Kabuk açıkken tercihi yalnız kendisi değiştirir (`choice`): dinlenecek olay yok.
+const noSubscription = () => () => {};
 
 export type ShellNavItem = { href: string; label: string; icon: ReactNode; badge?: ReactNode };
 export type ShellNavGroup = {
@@ -132,35 +144,27 @@ export function AppShell({
   className,
   children,
 }: AppShellProps) {
-  const [collapsed, setCollapsedState] = useState(defaultCollapsed);
+  // Kayıtlı tercih sunucuda bilinemez: ilk çizim varsayılanla, hidrasyondan sonra kayıtla.
+  const saved = useSyncExternalStore(noSubscription, () => readCollapsed(storageKey), () => null);
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const collapsed = choice ?? saved ?? defaultCollapsed;
   const [peeking, setPeeking] = useState(false);
   const [ready, setReady] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const sidebarId = useId();
   const peekTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const setCollapsed = useCallback((next: boolean | ((value: boolean) => boolean)) => {
+  const toggleCollapsed = useCallback(() => {
     setPeeking(false);
-    setCollapsedState((value) => {
-      const result = typeof next === "function" ? next(value) : next;
-      if (storageKey) persistCollapsed(result, storageKey);
-      return result;
-    });
-  }, [storageKey]);
+    setChoice(!collapsed);
+    if (storageKey) persistCollapsed(!collapsed, storageKey);
+  }, [collapsed, storageKey]);
 
-  // Kayıtlı tercihi uygula (çerezsiz kurulumlarda); sonra geçişleri aç: ilk boyamada animasyon olmasın.
+  // Geçişler ilk boyamadan sonra açılır: kayıtlı genişlik animasyonla gelmesin.
   useEffect(() => {
-    try {
-      const saved = storageKey ? window.localStorage.getItem(storageKey) : null;
-      // Dış kaynaktan (localStorage) eşitleme: kuralın istisna tuttuğu durum, ilk çizimde okunamaz (SSR).
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved === "collapsed" || saved === "open") setCollapsedState(saved === "collapsed");
-    } catch {
-      // depolama kapalı: varsayılan geçerli
-    }
     const frame = requestAnimationFrame(() => setReady(true));
     return () => cancelAnimationFrame(frame);
-  }, [storageKey]);
+  }, []);
 
   // Rota değişince telefon çekmecesi kapanır (çizim sırasında: efekt içinde setState ikinci çizim demek).
   const [shownPath, setShownPath] = useState(current);
@@ -176,11 +180,11 @@ export function AppShell({
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, [contenteditable='true']")) return;
       event.preventDefault();
-      setCollapsed((value) => !value);
+      toggleCollapsed();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [setCollapsed]);
+  }, [toggleCollapsed]);
 
   useEffect(() => () => clearTimeout(peekTimer.current), []);
 
@@ -307,7 +311,7 @@ export function AppShell({
 
           <button
             type="button"
-            onClick={() => setCollapsed((value) => !value)}
+            onClick={toggleCollapsed}
             aria-label={toggleLabel}
             title={`${toggleLabel} (⌘B)`}
             aria-expanded={!collapsed}
@@ -331,7 +335,7 @@ export function AppShell({
           type="button"
           tabIndex={-1}
           aria-hidden
-          onClick={() => setCollapsed((value) => !value)}
+          onClick={toggleCollapsed}
           title={`${toggleLabel} (⌘B)`}
           className={cn(
             "group/rail absolute inset-y-0 -right-1.5 z-30 w-3 cursor-col-resize",

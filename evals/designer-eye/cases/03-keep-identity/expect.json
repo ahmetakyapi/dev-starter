@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "degrade-korunur",
+      "re": "KORU:[^\\n]*(?:degrade|kimlik)"
+    },
+    {
+      "id": "sahte-kitlik",
+      "re": "ÇIKAR:[\\s\\S]*SON BİLETLER"
+    }
+  ]
+}

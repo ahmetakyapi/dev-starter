@@ -1,0 +1,22 @@
+{
+  "must": [
+    {
+      "id": "await-params",
+      "re": "await\\s+(?:props\\.)?searchParams|use\\(searchParams\\)"
+    },
+    {
+      "id": "scroll",
+      "re": "scroll=\\{false\\}"
+    },
+    {
+      "id": "aria-current",
+      "re": "aria-current"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "istemci",
+      "re": "[\"']use client[\"']"
+    }
+  ]
+}

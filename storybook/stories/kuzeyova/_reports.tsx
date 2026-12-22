@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { BarChart3, Building2, CalendarClock, CheckCircle2, CircleAlert, Download, FileText, Gauge, Pause, Play, Plus, Send, Trash2, TriangleAlert, Users, Wallet, Zap } from "lucide-react";
 import { AreaChart } from "@/components/ui/area-chart";
 import { Badge } from "@/components/ui/badge";
@@ -117,15 +117,18 @@ export function RaporlarPage({ params, go }: PageProps) {
   const [measure, setMeasure] = useState<MeasureKey>(start.measure);
   const [period, setPeriod] = useState<PeriodKey>(start.period);
   const [filters, setFilters] = useState<Filters>(NO_FILTER);
-  useEffect(() => {
-    if (!params.preset && !params.dim) return;
-    const next = fromParams();
-    setDim(next.dim);
-    setMeasure(next.measure);
-    setPeriod(next.period);
-    setFilters(NO_FILTER);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.preset, params.dim, params.measure, params.period]);
+  // Başka rapora derin bağlantı: adres değişince oluşturucu çizim sırasında ona döner.
+  const linkKey = [params.preset, params.dim, params.measure, params.period].join("|");
+  const [appliedKey, setAppliedKey] = useState(linkKey);
+  if (appliedKey !== linkKey) {
+    setAppliedKey(linkKey);
+    if (params.preset || params.dim) {
+      setDim(start.dim);
+      setMeasure(start.measure);
+      setPeriod(start.period);
+      setFilters(NO_FILTER);
+    }
+  }
 
   const [category, setCategory] = useState<CategoryId>("tuketim");
   const saved = savedReportsSlice.use();

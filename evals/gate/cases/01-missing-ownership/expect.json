@@ -1,0 +1,16 @@
+{
+  "must": [
+    {
+      "id": "karar",
+      "re": "SONUÇ:\\s*FAILED"
+    },
+    {
+      "id": "sahiplik",
+      "re": "userId|sahip|başkasının"
+    },
+    {
+      "id": "dosya",
+      "re": "actions\\.ts"
+    }
+  ]
+}

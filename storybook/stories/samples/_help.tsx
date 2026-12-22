@@ -288,7 +288,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
             </h2>
             <ul className="mt-1">
               <ContactRow icon={MessageCircle} title="Canlı Sohbet" detail="Genelde 2 sa içinde yanıt" trailing={<Badge tone="success" dot>Çevrimiçi</Badge>} />
-              <ContactRow icon={Mail} title="E-posta desteği" detail="destek@ornek.test" />
+              <ContactRow icon={Mail} title="E-Posta Desteği" detail="destek@ornek.test" />
               <ContactRow icon={CalendarClock} title="Görüşme Planla" detail="Pro plan · 30 dk" />
             </ul>
           </section>

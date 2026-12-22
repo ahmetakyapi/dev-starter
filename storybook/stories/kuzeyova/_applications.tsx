@@ -284,7 +284,7 @@ export function BasvurularPage({ params, go }: PageProps) {
 
         <Panel title="Aşama Akışı" note="Her aşamaya ulaşan başvuru; aradaki sayı bir sonrakine geçemeyen (reddedilenler hariç)" id="basvuru-huni">
           <div className="px-4 pt-1 pb-4 sm:px-5 sm:pb-5">
-            <StageFlow title="Başvuru aşama akışı" stages={funnel} />
+            <StageFlow title="Başvuru Aşama Akışı" stages={funnel} />
           </div>
         </Panel>
 

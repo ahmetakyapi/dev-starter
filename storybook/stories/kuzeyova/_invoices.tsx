@@ -656,7 +656,7 @@ function InvoiceList({ params, go }: PageProps) {
                         notify(res.ok ? { title: `${r.invoiceIds.length} Faturanın Vadesi ${r.days} Gün Uzatıldı`, tone: "success" } : { title: res.error, tone: "info" });
                       }}
                     >
-                      Onayla
+                      Uzatmayı Onayla
                     </Button>
                     <Button
                       variant="ghost"
@@ -1358,16 +1358,17 @@ function PaymentDialog({ open, onOpenChange, inv }: { open: boolean; onOpenChang
   const [reference, setReference] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const due = dueNow(inv, date);
-  useEffect(() => {
+  // Açılışta (yalnız o an) varsayılan tutar; çizim sırasında, eski değer hiç boyanmaz.
+  const [wasOpen, setWasOpen] = useState(false);
+  if (wasOpen !== open) {
+    setWasOpen(open);
     if (open) {
       setAmount((due.total / 100).toFixed(2).replace(".", ","));
       setSubmitted(false);
       setReference("");
       setDate(TODAY_KEY);
     }
-    // yalnız açılışta varsayılan tutar
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }
   const parsed = Math.round(Number(amount.replace(/\./g, "").replace(",", ".")) * 100) || 0;
   const check = checkPayment(inv, { amount: parsed, reference, date });
   return (

@@ -83,7 +83,7 @@ dev-starter/
 │
 ├── hooks/
 │   ├── gate-guard.sh          → Commit öncesi Gate PASSED + kapsam izi kontrolü (kolon başlıktan, #99; lib/gate-hash.sh)
-│   ├── quality-scan.sh        → Sır (AWS/PEM/JWT + sağlayıcı anahtarları), .env, debug, @ts-ignore, kilit, agentic cast, TDD/format uyarıları
+│   ├── quality-scan.sh        → Sır (AWS/PEM/JWT + sağlayıcı anahtarları), .env, debug, susturma yorumu, kilit, agentic cast, TDD/format uyarıları
 │   ├── routemap-sync.sh       → ROUTEMAP tazelik + DONE⇒PASSED değişmezi
 │   ├── git-pre-commit.sh      → Terminal commit'leri için aynı Gate + sır taraması (git pre-commit köprüsü; --install)
 │   ├── session-brief.sh       → SessionStart: ROUTEMAP özeti + sıradaki iş önerisi

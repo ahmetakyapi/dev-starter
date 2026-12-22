@@ -109,6 +109,15 @@ else
   fail "scripts/test-hooks.sh EKSIK — hook'lar dogrulanmiyor"
 fi
 
+# Susturma yorumu yasagi (2026-12-22): Storybook lint'lenmedigi icin yorumlar
+# orada gorunmeden birikiyordu; butun izlenen kod burada taranir.
+MUTED=$(git grep -nE '(//|/\*+)[[:space:]]*(eslint-disable|@ts-(ignore|expect-error|nocheck))' -- '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.mts' ':!*.d.ts' 2>/dev/null || true)
+if [ -z "$MUTED" ]; then
+  pass "eslint-disable / @ts-ignore yorumu yok"
+else
+  fail "Susturma yorumu var (yasak, kodu duzelt): $(echo "$MUTED" | head -3 | cut -c1-120 | tr '\n' ' ')"
+fi
+
 # AI slop tarayicisi da ayni ilkeyle: dosya degil davranis. Kirli ornegi
 # yakalamayan ya da temiz ornege bulgu basan desen burada kirilir.
 if [ -f "scripts/test-slop-scan.sh" ]; then

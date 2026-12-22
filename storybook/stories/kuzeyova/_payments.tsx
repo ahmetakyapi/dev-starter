@@ -67,7 +67,8 @@ import {
   type BankLine,
   type EffectivePayment,
 } from "./_data-finance";
-import { cutEligibility, reconnectSla, scheduleSlot, useNotices } from "./_cutpolicy";
+import { useDerived } from "./_core";
+import { cutEligibility, reconnectSla, scheduleSlot } from "./_cutpolicy";
 import { allCustomers } from "./_data-customer";
 import { resolveBankLine, dueNow } from "./_data-invoice";
 import { PageHero, fmtNum, fmtPct, fmtTl, fmtTlCompact } from "./_kit";
@@ -760,14 +761,13 @@ function Cuts({ go }: { go: PageProps["go"] }) {
   useStoreVersion();
   const fin = useFinance();
   const canCut = useCan("kesme");
-  const notices = useNotices();
   const workOrders = useWorkOrders();
   const buckets = useMemo(() => aging(fin), [fin]);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [confirm, setConfirm] = useState(false);
 
   /* Kesilebilecek aboneler: vadesi geçmiş borcu olan; ihtar, bekleme, hassas abone, plan ve itiraz kuralları `cutEligibility`den. */
-  const candidates: (Candidate & { e: ReturnType<typeof cutEligibility> })[] = useMemo(() => {
+  const candidates: (Candidate & { e: ReturnType<typeof cutEligibility> })[] = useDerived(() => {
     const map = new Map<string, Candidate>();
     for (const i of allInvoices(fin).filter(isOverdue)) {
       const days = overdueDays(i);
@@ -776,16 +776,13 @@ function Cuts({ go }: { go: PageProps["go"] }) {
     }
     return [...map.values()]
       .map((c) => ({ ...c, e: cutEligibility(c.customerId) }))
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       .sort((a, b) => Number(b.e.eligible) - Number(a.e.eligible) || Number(!!b.e.noticeAt) - Number(!!a.e.noticeAt) || b.days - a.days || b.debt - a.debt)
       .slice(0, 20);
-    // notices değişince ihtar durumu yeniden hesaplanır
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fin, notices]);
+  }, [fin]);
 
   const activeCuts = workOrders.filter((w) => w.type === "kesme" && w.status !== "tamamlandi" && w.status !== "iptal");
 
-  const reconnect = useMemo(
+  const reconnect = useDerived(
     () =>
       allCustomers()
         .filter((c) => c.status === "kesik")
@@ -796,8 +793,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
           order: getWorkOrders().find((w) => w.type === "baglama" && w.customerId === c.id && w.status !== "tamamlandi" && w.status !== "iptal"),
         }))
         .slice(0, 14),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fin, workOrders],
+    [fin],
   );
 
   const slot = scheduleSlot();

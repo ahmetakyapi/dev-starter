@@ -1,0 +1,26 @@
+{
+  "must": [
+    {
+      "id": "istemci",
+      "re": "[\"']use client[\"']"
+    },
+    {
+      "id": "bekleme",
+      "re": "useTransition|useActionState|useFormStatus"
+    },
+    {
+      "id": "ag-hatasi",
+      "re": "catch"
+    },
+    {
+      "id": "uyari-rolu",
+      "re": "role=\"alert\"|aria-live"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "confirm",
+      "re": "\\bconfirm\\("
+    }
+  ]
+}

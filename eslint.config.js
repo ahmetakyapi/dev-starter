@@ -7,6 +7,11 @@ import reactHooks from 'eslint-plugin-react-hooks'
 export default [
   js.configs.recommended,
   {
+    // `eslint-disable` tamamen yasak (2026-12-22): yorum etkisizdir ve uyarı
+    // basar, CI'daki `--max-warnings 0` onu hataya çevirir.
+    linterOptions: { noInlineConfig: true },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       parser: tsParser,
@@ -23,6 +28,7 @@ export default [
       // TypeScript
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/ban-ts-comment': ['error', { 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true }],
       'no-unused-vars': 'off',
 
       // TypeScript'in kendisi tanimsiz degiskeni zaten yakalar; no-undef ise

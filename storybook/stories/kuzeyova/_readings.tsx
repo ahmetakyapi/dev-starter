@@ -331,7 +331,7 @@ function RoutesTab({ go }: { go: PageProps["go"] }) {
                     notify({ title: "Tur Okuyucuya Gönderildi", body: `${r.regionName}: ${reader}, ${s.total - s.done} sayaç.`, tone: "success", undo: () => readingUi.set((u) => ({ ...u, sent: u.sent.filter((x) => x !== r.regionId) })) });
                   }}
                 >
-                  {isSent ? <CheckCircle2 aria-hidden /> : <Send aria-hidden />} {isSent ? "Gönderildi" : "Okuyucuya gönder"}
+                  {isSent ? <CheckCircle2 aria-hidden /> : <Send aria-hidden />} {isSent ? "Gönderildi" : "Okuyucuya Gönder"}
                 </Button>
               </div>
             </article>
@@ -770,7 +770,7 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
           <>
             <Button variant="secondary" onClick={() => decide(reading.id, "tahmini")}>Tahmini Yaz</Button>
             <Button variant="secondary" onClick={() => setFixing((v) => !v)} aria-expanded={fixing}>Düzelt</Button>
-            <Button variant="primary" onClick={() => decide(reading.id, "dogrulandi")}>Onayla</Button>
+            <Button variant="primary" onClick={() => decide(reading.id, "dogrulandi")}>Okumayı Onayla</Button>
           </>
         ) : (
           <Button variant="secondary" onClick={onClose}>Kapat</Button>

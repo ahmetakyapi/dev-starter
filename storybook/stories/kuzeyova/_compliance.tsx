@@ -149,7 +149,7 @@ function ApprovalsTab() {
   const actions = (a: Approval) =>
     a.status === "bekliyor" ? (
       <span className="flex gap-2">
-        <Button size="sm" variant="primary" onClick={() => act(a, true)}>Onayla</Button>
+        <Button size="sm" variant="primary" onClick={() => act(a, true)}>İşlemi Onayla</Button>
         <Button size="sm" variant="secondary" onClick={() => { setRejecting(a); setReason(""); }}>Reddet</Button>
       </span>
     ) : (

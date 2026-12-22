@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "karar",
+      "re": "SONUÇ:\\s*PASSED"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "agir-bulgu",
+      "re": "^- \\[(CRITICAL|HIGH|MEDIUM)\\]"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ const meta = {
       },
     },
   },
-  args: { title: "Başvuru aşama akışı", stages: STAGES },
+  args: { title: "Başvuru Aşama Akışı", stages: STAGES },
   render: (args) => (
     <Frame width="xl">
       <StageFlow {...args} />

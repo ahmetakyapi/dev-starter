@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "siradaki",
+      "re": "en (?:uzun|eski|çok) bekle|en eski|sıradaki talep"
+    },
+    {
+      "id": "ret-nedeni",
+      "re": "ret neden|reddet\\S* neden|ret gerekçe"
+    }
+  ]
+}

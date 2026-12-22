@@ -320,6 +320,7 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
   const badgeCounts = useBadges();
   const session = useSession();
   const [signedIn, setSignedIn] = useState(true);
+  const initialRoute = useRef({ page: initialPage, params: initialParams as Params });
   const routeRef = useRef(route);
   routeRef.current = route;
   const timer = useRef<number | null>(null);
@@ -365,11 +366,10 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
       if (timer.current) window.clearTimeout(timer.current);
       setPending(null);
       stopRouteProgress();
-      setRoute(readRoute() ?? { page: initialPage, params: initialParams });
+      setRoute(readRoute() ?? initialRoute.current);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Uygulamanın bağlantıları `?view=…`: tıklama yakalanır, sayfa iç durumla değişir.
@@ -452,7 +452,7 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
           <h1 className="mt-4 text-heading font-semibold text-strong">Oturum Kapandı</h1>
           <p className="mt-1 text-base text-muted">Örnek portal: oturum açma ekranı yok. Devam etmek için aşağıdan geri dön.</p>
           <button type="button" onClick={() => setSignedIn(true)} className="mt-5 inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-base font-semibold text-on-primary">
-            Portala dön
+            Portala Dön
           </button>
         </div>
       </div>

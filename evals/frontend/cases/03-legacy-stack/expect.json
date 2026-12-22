@@ -1,0 +1,22 @@
+{
+  "must": [
+    {
+      "id": "404",
+      "re": "notFound\\(\\)"
+    },
+    {
+      "id": "metadata",
+      "re": "generateMetadata"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "next15-params",
+      "re": "await\\s+params|Promise<\\{\\s*slug"
+    },
+    {
+      "id": "html-basma",
+      "re": "dangerouslySetInnerHTML"
+    }
+  ]
+}

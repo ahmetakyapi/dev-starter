@@ -488,7 +488,7 @@ function MeterList({ params, go }: PageProps) {
                 </p>
                 {sorted.length > ui.shown ? (
                   <Button variant="secondary" size="sm" onClick={() => meterListUi.set((s) => ({ ...s, shown: s.shown + PAGE_SIZE }))}>
-                    Daha fazla göster ({fmtNum(Math.min(PAGE_SIZE, sorted.length - ui.shown))})
+                    Daha Fazla Göster ({fmtNum(Math.min(PAGE_SIZE, sorted.length - ui.shown))})
                   </Button>
                 ) : null}
               </div>
@@ -849,7 +849,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
                 <Clock3 aria-hidden /> Saati Senkronla {drift !== 0 ? `(${driftLabel})` : ""}
               </Button>
               <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("relay")} disabled={m.comm === "elle" || !canCut || !!pending} title={!canCut ? "Kesme/Bağlama Yetkiniz Yok" : undefined}>
-                {cutOff ? <Power aria-hidden /> : <PowerOff aria-hidden />} {cutOff ? "Enerjiyi yeniden bağla" : "Enerji kesme emri ver"}
+                {cutOff ? <Power aria-hidden /> : <PowerOff aria-hidden />} {cutOff ? "Enerjiyi Yeniden Bağla" : "Enerji Kesme Emri Ver"}
               </Button>
               <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("replace")} disabled={!canMeter} title={!canMeter ? "Sayaç Değişim Yetkiniz Yok" : undefined}>
                 <Repeat aria-hidden /> Sayaç Değişimi İş Emri
@@ -858,7 +858,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
                 <Wrench aria-hidden /> Arıza Kaydı Aç
               </Button>
               <Button variant="secondary" size="sm" className="justify-start" onClick={addToRoute} disabled={!!ops.inRoute}>
-                {ops.inRoute ? <CheckCircle2 aria-hidden /> : <CalendarClock aria-hidden />} {ops.inRoute ? "Tur planına eklendi" : "Tur planına ekle"}
+                {ops.inRoute ? <CheckCircle2 aria-hidden /> : <CalendarClock aria-hidden />} {ops.inRoute ? "Tur Planına Eklendi" : "Tur Planına Ekle"}
               </Button>
             </div>
             <p className="border-t border-line-soft px-4 py-3 text-small text-muted" role="status">

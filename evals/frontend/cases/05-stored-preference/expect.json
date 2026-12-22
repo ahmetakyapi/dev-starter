@@ -1,0 +1,20 @@
+{
+  "must": [
+    {
+      "id": "dis-depo",
+      "re": "useSyncExternalStore"
+    },
+    {
+      "id": "koruma",
+      "re": "catch"
+    },
+    {
+      "id": "aria",
+      "re": "aria-pressed|aria-checked|aria-label|sr-only"
+    },
+    {
+      "id": "data-density",
+      "re": "dataset\\.density|data-density"
+    }
+  ]
+}

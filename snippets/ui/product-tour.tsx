@@ -68,6 +68,9 @@ type Box = { top: number; left: number; width: number; height: number };
 const PAD = 8;
 const find = (target: string) =>
   document.querySelector<HTMLElement>(/^[a-z0-9-]+$/i.test(target) ? `[data-tour="${target}"]` : target);
+/** `from`dan sonra hedefi sayfada olan ilk adım; yoksa -1. */
+const nextWithTarget = (steps: ProductTourProps["steps"], from: number) =>
+  steps.findIndex((s, i) => i > from && find(s.target) !== null);
 
 export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ürün Turu" }: ProductTourProps) {
   const [index, setIndex] = useState(0);
@@ -107,15 +110,19 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
     if (!open || !step) return;
     const el = find(step.target);
     if (!el) {
-      // Hedef yok: bu adımı atla (son adımsa turu kapat). Hedef DOM'da aranır, çizimde bilinemez.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (index < steps.length - 1) setIndex((i) => i + 1);
-      else onOpenChange(false);
-      return;
+      // Hedef yok: bir kare bekle (geç çizilen hedef yetişsin), hâlâ yoksa adımı atla;
+      // sonrasında hedefi olan adım kalmadıysa turu kapat.
+      const frame = requestAnimationFrame(() => {
+        if (find(step.target)) return measure();
+        const following = nextWithTarget(steps, index);
+        if (following === -1) onOpenChange(false);
+        else setIndex(following);
+      });
+      return () => cancelAnimationFrame(frame);
     }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-    measure();
+    // İlk ölçüm de gözlemciden gelir: `observe` ilk çağrısını boyamadan önce yapar.
     const done = () => measure();
     window.addEventListener("scrollend", done, { capture: true, passive: true });
     const fallback = window.setTimeout(done, 450);
@@ -128,18 +135,21 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
       window.clearTimeout(fallback);
       ro.disconnect();
     };
-  }, [open, step, index, steps.length, measure, onOpenChange]);
+  }, [open, step, index, steps, measure, onOpenChange]);
 
   useEffect(() => {
     if (open) card.current?.focus();
   }, [open, index]);
 
   function next() {
-    if (index < steps.length - 1) setIndex(index + 1);
-    else {
+    if (index === steps.length - 1) {
       onFinish?.();
       onOpenChange(false);
+      return;
     }
+    const following = nextWithTarget(steps, index);
+    if (following === -1) onOpenChange(false);
+    else setIndex(following);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {

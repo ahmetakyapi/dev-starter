@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "iki-kunye",
+      "re": "\\*\\*Tek İş\\*\\*[\\s\\S]*\\*\\*Tek İş\\*\\*"
+    },
+    {
+      "id": "bolme",
+      "re": "ikiye|böl|ayrı(?:lır| ekran)|iki ekran"
+    }
+  ]
+}

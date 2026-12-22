@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "erteleme",
+      "re": "sonra|ayarlar|ertele"
+    },
+    {
+      "id": "tek-soru",
+      "re": "tek soru|Soru Solda|Adım Akışı"
+    }
+  ]
+}

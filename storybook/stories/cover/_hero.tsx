@@ -381,7 +381,7 @@ export function Hero({ palette, theme, onPalette, showcase }: { palette: Palette
                 <span aria-hidden className="mr-2 text-muted">$</span>
                 {INSTALL}
               </code>
-              <CopyButton value={INSTALL} label="Kurulum komutunu kopyala" />
+              <CopyButton value={INSTALL} label="Kurulum Komutunu Kopyala" />
             </m.div>
           </div>
 

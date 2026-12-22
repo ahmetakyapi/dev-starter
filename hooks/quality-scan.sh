@@ -156,10 +156,30 @@ if [ -n "$ENV_HITS" ]; then
   ERRORS=$((ERRORS + 1))
 fi
 
-# 5. @ts-ignore / any kontrolü
-TS_IGNORE=$(staged0 '\.tsx?$' | xargs -0 grep -lnE -e '@ts-ignore|@ts-expect-error|: any([^a-zA-Z_]|$)' -- 2>/dev/null | grep -vE '\.test\.|\.spec\.|\.d\.ts$' || true)
-if [ -n "$TS_IGNORE" ]; then
-  warn "⚠️  TYPESCRIPT: @ts-ignore veya 'any' type bulundu:" "$(echo "$TS_IGNORE" | sed 's/^/   /')"
+# 5a. Susturma yorumu: eslint-disable, @ts-ignore, @ts-expect-error, @ts-nocheck
+# tamamen yasak (2026-12-22, rules/immutable-architecture.md § 10). YALNIZ yeni
+# eklenen satır bloklar: yasaktan önce yazılmış yorumu taşıyan dosyaya dokunmak
+# commit'i durdurmaz. İzlenmeyen dosyanın bütünü yenidir. Yorum başlangıcı aranır;
+# kuralı anlatan düz yazı (`eslint-disable` ters tırnakta) eşleşmez.
+SUPPRESS_RE='(//|/\*+)[[:space:]]*(eslint-disable|@ts-(ignore|expect-error|nocheck))'
+SUPPRESS_HITS=$(printf '%s\n' "$STAGED" | grep -E '\.(tsx?|jsx?|[mc][jt]s)$' | grep -vE '\.d\.ts$' | while IFS= read -r sf; do
+  if git ls-files --error-unmatch -- "$sf" >/dev/null 2>&1 && git rev-parse -q --verify HEAD >/dev/null 2>&1; then
+    added=$(git diff HEAD --no-ext-diff --no-color -U0 -- "$sf" 2>/dev/null | grep -E '^\+' | grep -vE '^\+\+\+ ' || true)
+  else
+    added=$(cat -- "$sf" 2>/dev/null || true)
+  fi
+  if grep -qE -e "$SUPPRESS_RE" <<<"$added"; then printf '%s\n' "$sf"; fi
+done || true)
+if [ -n "$SUPPRESS_HITS" ]; then
+  echo "❌ SUSTURMA: eslint-disable / @ts-ignore / @ts-expect-error yasak; işaret edilen kodu düzelt:"
+  echo "$SUPPRESS_HITS" | sed 's/^/   /'
+  ERRORS=$((ERRORS + 1))
+fi
+
+# 5b. any kontrolü
+ANY_HITS=$(staged0 '\.tsx?$' | xargs -0 grep -lnE -e ': any([^a-zA-Z_]|$)' -- 2>/dev/null | grep -vE '\.test\.|\.spec\.|\.d\.ts$' || true)
+if [ -n "$ANY_HITS" ]; then
+  warn "⚠️  TYPESCRIPT: 'any' type bulundu:" "$(echo "$ANY_HITS" | sed 's/^/   /')"
 fi
 
 # 6. Lockfile tutarlılığı — package.json/package-lock.json stage'lendiyse

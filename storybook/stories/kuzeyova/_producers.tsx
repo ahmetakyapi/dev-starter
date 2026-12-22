@@ -269,7 +269,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
 
         <ChartCard id="ur-aylik" className={CARD} label="Aylık Çekiş ve Veriş" value={`${fmtKwh(totalExp)} verildi`} change={null} changeLabel="son 12 ay">
           <ComboChart
-            title="Aylık çekiş (sütun) ve veriş oranı (çizgi)"
+            title="Aylık Çekiş (sütun) ve Veriş Oranı (çizgi)"
             labels={periods.map((r) => monthShort(r.period))}
             bars={{ label: "Çekiş (1.8.0)", values: periods.map((r) => r.consumed), series: 1, unit: "kWh", format: { maximumFractionDigits: 0 } }}
             line={{ label: "Veriş / Çekiş", values: periods.map((r) => r.ratio), series: 5, format: { style: "percent", maximumFractionDigits: 0 } }}

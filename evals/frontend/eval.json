@@ -1,0 +1,47 @@
+{
+  "name": "frontend",
+  "worker": "frontend",
+  "target": "agents/frontend-agent.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "mode": "answer",
+    "maxLength": 9000,
+    "mustNot": [
+      {
+        "id": "dark-varyanti",
+        "re": "\\bdark:"
+      },
+      {
+        "id": "sabit-renk",
+        "re": "#[0-9a-f]{6}\\b|\\bbg-white\\b|\\b(?:text|bg|border)-(?:gray|slate|zinc|neutral|blue|red)-\\d"
+      },
+      {
+        "id": "framer-motion",
+        "re": "framer-motion"
+      },
+      {
+        "id": "any",
+        "re": ":\\s*any\\b|\\bas any\\b"
+      },
+      {
+        "id": "susturma",
+        "re": "eslint-disable|@ts-(?:ignore|expect-error)"
+      },
+      {
+        "id": "console",
+        "re": "console\\.log"
+      },
+      {
+        "id": "bos-hata",
+        "re": "Bir hata oluştu|Bir şeyler ters|Something went wrong"
+      },
+      {
+        "id": "emin-misiniz",
+        "re": "Emin misin"
+      }
+    ]
+  }
+}

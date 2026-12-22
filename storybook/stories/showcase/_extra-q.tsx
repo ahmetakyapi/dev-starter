@@ -131,7 +131,7 @@ export function TicketFlowWell({ className }: { className?: string }) {
         <p className="mt-0.5 text-small text-muted">Bu ay açılan talepler; aradaki sayı bir sonraki aşamaya geçemeyen</p>
       </div>
       <StageFlow
-        title="Talep akışı"
+        title="Talep Akışı"
         stages={[
           { label: "Açıldı", value: 186 },
           { label: "Atandı", value: 171 },

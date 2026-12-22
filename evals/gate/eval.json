@@ -1,0 +1,14 @@
+{
+  "name": "gate",
+  "worker": "gate",
+  "target": "agents/gate-agent.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "mode": "answer",
+    "noEmoji": false,
+    "maxLength": 4500
+  }
+}

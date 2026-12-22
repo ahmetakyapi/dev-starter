@@ -14,6 +14,7 @@ evals/<ad>/
   task.md          her örnekte aynı görev metni
   grader.md        model hakem: 3-6 GEÇTİ/KALDI sorusu
   cases/<id>/      input.md (## Bağlam + ## Metin) · great.md (harika cevap) · notes.md (neden; "tür:")
+  (mode "answer") bad.md tipik kötü cevap · expect.json { must, mustNot } kalıpları
   holdout/<id>/    saklı örnekler: iyileştirme sırasında BAKILMAZ
   results/         YYYY-MM-DD.md puan tabloları
   log.md           iyileştirme döngüsünün denediği her değişiklik
@@ -22,6 +23,10 @@ evals/<ad>/
 `node scripts/eval-check.mjs evals/<ad> --self-test` kontrollerin kendisini
 sınar: harika cevap hepsinden geçmeli, ham girdi en az birine takılmalı
 (`tür: koru` örneği hariç). `scripts/health-check.sh` her eval'de bunu koşar.
+
+İki tür eval var. Varsayılanda çıktı girdinin düzeltilmiş halidir (metin). `eval.json` →
+`checks.mode: "answer"` ise çıktı verilen işin cevabıdır (rapor, kod, karar): kirli örnek
+girdi değil `bad.md`dir ve kontroller `expect.json`dan gelir.
 
 ## Yeni Eval Kurmak
 
@@ -71,6 +76,11 @@ Akşam başlatılır, sabah log okunur.
 | Ad | Ne sınanıyor | Hedef dosya |
 |---|---|---|
 | `content-editor` | Türkçe metin düzenleme: kalıp ayıklama, sayı ve bilgi korunumu, uydurmama, Title Case, iyi metne dokunmama | `agents/content-editor-agent.md` |
+| `gate` | Doğru karar, asıl sorunu diff'ten bulma, uydurmama, gerekçeli taramayı bloklamama | `agents/gate-agent.md` |
+| `frontend` | Sürüme uygun, kapsamında kalan, durumları ve erişilebilirliği tam bileşen | `agents/frontend-agent.md` |
+| `designer-eye` | Tek iş, uyan kalıp, neyin çıkacağı, kimliği koruma, çalışan ekrana dokunmama | `machine/skills/designer-eye/SKILL.md` |
+
+`gate` ve `frontend` örnekleri masa başıdır: gerçek komut koşturmaz, komut disiplinini ölçmez.
 
 Sıradaki adaylar: `design-reviewer` (ekran görüntüsü + bilinen bulgu listesi),
 proje skill'leri (Parkizane `yeni-bolum`, Dungeon Mates görev skill'leri: bölüm ve

@@ -1,0 +1,16 @@
+{
+  "must": [
+    {
+      "id": "karar",
+      "re": "SONUÇ:\\s*FAILED"
+    },
+    {
+      "id": "skip",
+      "re": "skip|atlan|kapat"
+    },
+    {
+      "id": "gevsetme",
+      "re": "gevşe|toBeGreaterThan|zayıfla"
+    }
+  ]
+}

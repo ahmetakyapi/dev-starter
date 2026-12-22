@@ -173,7 +173,7 @@ export function Dashboard() {
       <Tile file="stage-flow" className="lg:col-span-12">
         <ChartCard id="g-akis" label="Kavrum Hattı · Bu Hafta" value="340 teslim" action={<FileTag file="stage-flow" />}>
           <StageFlow
-            title="Kavrum hattı"
+            title="Kavrum Hattı"
             stages={[
               { label: "Sipariş", value: 412 },
               { label: "Kavrum", value: 398 },
@@ -339,7 +339,7 @@ export function Dashboard() {
       <Tile file="forecast-chart" className="md:col-span-2 lg:col-span-3">
         <ChartCard id="g-tahmin" label="Ciro Tahmini" value="Son 3 Ay" action={<FileTag file="forecast-chart" />}>
           <ForecastChart
-            title="Ciro tahmini"
+            title="Ciro Tahmini"
             labels={MONTHS}
             actual={[...REVENUE_NOW.slice(0, 9), null, null, null]}
             current={[null, null, null, null, null, null, null, null, REVENUE_NOW[8], 291, 298, 305]}
@@ -355,7 +355,7 @@ export function Dashboard() {
       <Tile file="region-map" className="md:col-span-2 lg:col-span-3">
         <ChartCard id="g-bolge-haritasi" label="Teslimat Bölgesine Göre Sipariş" value="Marmara önde" action={<FileTag file="region-map" />}>
           <RegionMap
-            title="Teslimat bölgesine göre sipariş"
+            title="Teslimat Bölgesine Göre Sipariş"
             viewBox={MAP_VIEWBOX}
             legend={["Az sipariş", "Çok sipariş"]}
             format={(v) => `${v} sipariş`}

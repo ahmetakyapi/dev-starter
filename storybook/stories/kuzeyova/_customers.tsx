@@ -201,7 +201,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
 
   const all = allCustomers();
   const hasSort = Boolean(params.sort);
-  const query: ListQuery = {
+  const query = useMemo<ListQuery>(() => ({
     q,
     status: params.status ?? "",
     kind: params.kind ?? "",
@@ -211,8 +211,8 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
     tag: params.tag ?? "",
     sort: params.sort ?? "risk",
     dir: hasSort ? (params.dir === "desc" ? "desc" : "asc") : "desc",
-  };
-  const rows = useMemo(() => filterCustomers(all, query), [all, query.q, query.status, query.kind, query.volt, query.region, query.supplier, query.tag, query.sort, query.dir]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [q, params, hasSort]);
+  const rows = useMemo(() => filterCustomers(all, query), [all, query]);
   const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const page = Math.min(Math.max(1, Number(params.page) || 1), pageCount);
   const pageRows = rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);

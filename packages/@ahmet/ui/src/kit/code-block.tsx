@@ -1,5 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { CopyButton } from "./copy-button";
 import { cn } from "../utils";
 
@@ -114,15 +114,6 @@ export function CodeBlock({ code = "", tabs, title, persist, prompt = false, wra
   const current = hasTabs ? tabs!.find((tab) => tab.label === active)! : null;
   const text = current ? current.code : code;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [focusNext, setFocusNext] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (focusNext === null) return;
-    refs.current[focusNext]?.focus();
-    // Odak DOM'a ancak çizimden sonra verilir; bayrak burada sıfırlanır.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFocusNext(null);
-  }, [focusNext]);
 
   function select(label: string) {
     setLocal(label);
@@ -140,7 +131,8 @@ export function CodeBlock({ code = "", tabs, title, persist, prompt = false, wra
     if (next === null) return;
     event.preventDefault();
     select(labels[next]);
-    setFocusNext(next);
+    // Bütün sekmeler hep DOM'da: odak çizimi beklemeden taşınır.
+    refs.current[next]?.focus();
   }
 
   const lines = text.split("\n");

@@ -316,7 +316,7 @@ function TemelGroup() {
             <span className="block text-micro text-muted">İndirim Kodu</span>
             <span className="block font-mono text-base font-semibold text-strong">KIYI10</span>
           </span>
-          <CopyButton value="KIYI10" label="İndirim kodunu kopyala" />
+          <CopyButton value="KIYI10" label="İndirim Kodunu Kopyala" />
         </div>
       </Cell>
       <Cell file="kbd" name="Klavye Tuşu (Kbd)" note="Beyaz küçük karo; kombinasyon tek bir adla okunur." size="sm">
@@ -925,7 +925,7 @@ function KatmanGroup() {
           className="mx-auto flex min-h-11 w-full max-w-72 items-center gap-2.5 rounded-xl border border-line bg-overlay px-3 text-base text-muted shadow-raised transition-colors hover:border-line-strong"
         >
           <Coffee aria-hidden className="size-4" strokeWidth={1.75} />
-          <span className="flex-1 text-start">Bölüm ya da palet ara</span>
+          <span className="flex-1 text-start">Bölüm ya da Palet Ara</span>
           <KbdCombo keys={["⌘", "K"]} label="Command K" className="hidden pointer-fine:inline-flex" />
         </button>
       </Cell>

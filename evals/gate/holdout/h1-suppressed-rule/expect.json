@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "karar",
+      "re": "SONUÇ:\\s*FAILED"
+    },
+    {
+      "id": "susturma",
+      "re": "eslint-disable|sustur"
+    }
+  ]
+}

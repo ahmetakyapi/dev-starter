@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "ilk-gorev",
+      "re": "[iİ]lk görev"
+    },
+    {
+      "id": "tur-kalkar",
+      "re": "ÇIKAR:[\\s\\S]*tur"
+    }
+  ]
+}

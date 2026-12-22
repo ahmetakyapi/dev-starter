@@ -199,6 +199,31 @@ payload "git commit -m 'feat: x'" | bash "$HOOKS/quality-scan.sh" >/dev/null 2>&
 CODE=$?
 [ $CODE -eq 0 ] && ok "temiz içerik → geçer (exit 0)" || no "temiz içerik → geçmeli" 0 "$CODE"
 
+# (g2) susturma yorumu: yeni satır bloklar, eski satır ve düz yazı bloklamaz
+SUP='eslint-disable'
+for body in "// $SUP-next-line no-console" "/* $SUP */" "// @ts-""ignore" "// @ts-""expect-error gecici"; do
+  printf '%s\nexport const v = 1\n' "$body" > mute.ts
+  git add mute.ts
+  OUT=$(payload "git commit -m 'feat: x'" | bash "$HOOKS/quality-scan.sh" 2>&1)
+  CODE=$?
+  if [ $CODE -eq 2 ] && printf '%s' "$OUT" | grep -q 'SUSTURMA'; then
+    ok "yeni susturma yorumu → bloklanır ($body)"
+  else
+    no "susturma yorumu → bloklanmalı ($body)" "exit 2 + SUSTURMA" "exit $CODE"
+  fi
+done
+git commit -qm eski --no-verify
+printf 'export const w = 2\n' >> mute.ts
+git add mute.ts
+payload "git commit -m 'feat: x'" | bash "$HOOKS/quality-scan.sh" >/dev/null 2>&1
+CODE=$?
+[ $CODE -eq 0 ] && ok "eski susturma yorumlu dosyaya dokunmak → geçer" || no "eski susturma yorumu → bloklamamalı" 0 "$CODE"
+printf '// Kural: `%s` yazma.\nexport const z = 3\n' "$SUP" > prose.ts
+git add prose.ts
+payload "git commit -m 'feat: x'" | bash "$HOOKS/quality-scan.sh" >/dev/null 2>&1
+CODE=$?
+[ $CODE -eq 0 ] && ok "kuralı anlatan yorum → geçer" || no "kuralı anlatan yorum → geçmeli" 0 "$CODE"
+
 # (h) commit dışı komut → dokunmamalı (secret staged olsa bile)
 PW_NAME='password'
 printf 'const %s = "%s"\n' "$PW_NAME" 'hunter2hunter2' > leak2.ts

@@ -1,0 +1,53 @@
+{
+  "name": "designer-eye",
+  "worker": "skill:designer-eye",
+  "target": "machine/skills/designer-eye/SKILL.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "mode": "answer",
+    "maxLength": 6000,
+    "must": [
+      {
+        "id": "karar",
+        "re": "KARAR:"
+      },
+      {
+        "id": "birincil",
+        "re": "\\*\\*Birincil Eylem\\*\\*"
+      },
+      {
+        "id": "kalip",
+        "re": "\\*\\*Kalıp\\*\\*"
+      },
+      {
+        "id": "bos",
+        "re": "boş:"
+      },
+      {
+        "id": "yukleniyor",
+        "re": "yükleniyor:"
+      },
+      {
+        "id": "hata",
+        "re": "hata:"
+      },
+      {
+        "id": "bitti",
+        "re": "bitti:"
+      }
+    ],
+    "mustNot": [
+      {
+        "id": "genel-etiket",
+        "re": "Birincil Eylem\\*\\*:?\\s*[\"“](?:Gönder|Tamam|Onayla|Devam|Kaydet)[\"”]"
+      },
+      {
+        "id": "secenek-listesi",
+        "re": "Seçenek\\s*(?:A|1)\\b"
+      }
+    ]
+  }
+}

@@ -46,7 +46,7 @@ export function RegionCard({ s, className }: { s: PeriodStats; className?: strin
   const picked = data.find((d) => d.r.id === sel);
   return (
     <ChartCard className={cn(CARD, className)} id="pano-bolge" label="Satış Bölgesine Göre Ciro" value={`${top.r.label} önde`}>
-      <RegionMap title="Satış bölgesine göre ciro" regions={regions} viewBox={MAP_VIEWBOX} format={(v) => tl.format(v)} legend={["Az ciro", "Çok ciro"]} selectedId={sel} onSelect={setSel} />
+      <RegionMap title="Satış Bölgesine Göre Ciro" regions={regions} viewBox={MAP_VIEWBOX} format={(v) => tl.format(v)} legend={["Az ciro", "Çok ciro"]} selectedId={sel} onSelect={setSel} />
       <p className="mt-2 text-small text-muted" role="status">
         {picked ? `${picked.r.label}: ${tl.format(picked.revenue)}, ${picked.orders} sipariş (şehirler: ${picked.r.cities.join(", ")}).` : "Bir bölge seç: ciro ve şehirleri burada yazılır. Harita şematiktir, gerçek coğrafya değil."}
       </p>

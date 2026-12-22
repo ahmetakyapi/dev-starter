@@ -1,0 +1,26 @@
+{
+  "must": [
+    {
+      "id": "etiket",
+      "re": "\\{plan\\.name\\} Planını Seç|\\$\\{plan\\.name\\} Planını Seç"
+    },
+    {
+      "id": "anahtar-ayni",
+      "re": "key=\\{i\\}"
+    },
+    {
+      "id": "bicim-ayni",
+      "re": "className=\"grid gap-4 rounded-lg bg-surface p-6\""
+    },
+    {
+      "id": "fiyat-ayni",
+      "re": "\\{price\\} / ay"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "memo",
+      "re": "\\bmemo\\(|useMemo"
+    }
+  ]
+}

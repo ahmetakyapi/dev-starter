@@ -73,7 +73,7 @@ Kurulum. Kullanıcı seçtikçe ne elde ettiğini görür; açıklama metni kıs
 
 - Başlık eylemi ve nesneyi söyler: "Kuzey Depo Siparişini Onayla".
 - Bir satır sonuç: "Onaylarsan ₺48.200 bugün tedarikçiye geçer."
-- Sağda iki buton: çerçeveli "Reddet", dolgulu "Onayla". Renkli iki buton yok.
+- Sağda iki buton: çerçeveli "Reddet", dolgulu ve işin adını söyleyen "Talebi Onayla" (yalın "Onayla" değil). Renkli iki buton yok.
 - Sonuçtan sonra kart yerinde kısalır ve kimin ne zaman onayladığını söyler.
 - Geri alınabilen işte onay sorulmaz; yapılır, "Geri Al" sunulur.
 - Bizde: `approval-card`, `agent-approval`.

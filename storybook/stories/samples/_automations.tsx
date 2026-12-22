@@ -251,10 +251,10 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
                 format={(n) => nf.format(n)}
                 segments={[
                   { label: "Destek Triyajı", value: 320, series: 4 },
-                  { label: "Kayıp riski", value: 240, series: 3 },
-                  { label: "Geri bildirim", value: 108, series: 2 },
+                  { label: "Kayıp Riski", value: 240, series: 3 },
+                  { label: "Geri Bildirim", value: 108, series: 2 },
                   { label: "Rakip İzleme", value: 69, series: 6 },
-                  { label: "Sürüm notu", value: 51, series: 5 },
+                  { label: "Sürüm Notu", value: 51, series: 5 },
                 ]}
               />
             </Panel>

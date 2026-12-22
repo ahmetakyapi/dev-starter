@@ -13,7 +13,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - `voice.md`: kısalık madde azaltarak olur, cümleler tam kalır. Skill ve agent yazımına ("Modele uyum") kapsamsız üslup kuralı, kontrol miktarı ve efor maddeleri; `setup-audit`, `/evolve` ve `evals/` model değişimini kapsar.
 - Çelişkiler: `drizzle-kit push` öneren dört belge `generate` + `migrate`e döndü; şablon `AGENTS.md` sırası build → typecheck → lint → test; `/eval iyilestir` yasak `git checkout --` kullanmıyor; `/harvest`, `/new-project`, `/snippet`, `/retro`, `/evolve` içindeki bayat yol, sayı ve kurallar düzeldi.
 - Haftalık tur 2026-12-22 işlendi (`knowledge/proposed/`).
-- `eslint-disable`, `@ts-ignore` ve `@ts-expect-error` tamamen yasak; mimari kuraldaki tek satırlık ve geçici istisna kalktı.
+- `eslint-disable`, `@ts-ignore` ve `@ts-expect-error` tamamen yasak; mimari kuraldaki tek satırlık ve geçici istisna kalktı. Yeni eklenen yorum commit'i bloklar, kök ve şablon lint'inde etkisizdir, health-check bütün depoyu tarar. 14 eski yorum kökten düzeltildi (`app-shell`, `code-block`, `product-tour`, `scramble-text`, `CustomCursor`, örnek ekranlar).
+- `product-tour`: hedefi sayfada olmayan adımlar tek seferde atlanır, geç çizilen hedef bir kare beklenir.
+- `evals/`: `gate`, `frontend` ve `designer-eye` için 5'er örnek + 1'er saklı örnek; `eval-check.mjs` cevap türü çıktıyı (`mode: "answer"`) denetler.
+- Storybook bağımlılıkları güncellendi (Next 16.5.3; çalışma zamanı bağımlılıklarında bilinen açık 0). Örnek ekranlarda genel "Onayla" butonları işin adını söylüyor, 20 kadar buton ve başlık Title Case. `patterns.md`deki eski proje desenleri `archive/patterns-legacy.md`ye taşındı.
 
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21
 

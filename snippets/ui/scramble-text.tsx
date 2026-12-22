@@ -41,38 +41,32 @@ export function ScrambleText({ text, trigger = "inView", duration = 900, as: Tag
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const [shown, setShown] = useState(text);
+  // Yalnız karışan kare durumda tutulur; metniyle eşleşmiyorsa (metin değişti) düz metin çizilir.
+  const [scramble, setScramble] = useState({ text, value: text });
+  const shown = !reduce && scramble.text === text ? scramble.value : text;
   const frame = useRef<number | undefined>(undefined);
 
   const run = useCallback(() => {
-    if (reduce) {
-      setShown(text);
-      return;
-    }
     cancelAnimationFrame(frame.current ?? 0);
+    if (reduce) return;
     const chars = [...text];
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
       const settled = Math.floor(t * chars.length);
-      setShown(
-        chars
-          .map((ch, i) => (i < settled || FIXED.test(ch) ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
-          .join(""),
-      );
+      const value = chars
+        .map((ch, i) => (i < settled || FIXED.test(ch) ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+        .join("");
+      setScramble({ text, value });
       if (t < 1) frame.current = requestAnimationFrame(tick);
     };
     frame.current = requestAnimationFrame(tick);
   }, [duration, reduce, text]);
 
-  // Tetik gelince karıştırma döngüsü başlar (rAF, dış sistem); yoksa düz metin.
-  // run() ilk karede düz metni basar: aynı durumu paylaştığı için çizimde türetilemez.
-  /* eslint-disable react-hooks/set-state-in-effect */
+  // Tetik gelince karıştırma döngüsü başlar (rAF, dış sistem); durum yalnız karede yazılır.
   useEffect(() => {
     if (trigger === "mount" || (trigger === "inView" && inView)) run();
-    else setShown(text);
-  }, [inView, run, text, trigger]);
-  /* eslint-enable react-hooks/set-state-in-effect */
+  }, [inView, run, trigger]);
 
   useEffect(() => () => cancelAnimationFrame(frame.current ?? 0), []);
 

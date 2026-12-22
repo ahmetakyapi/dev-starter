@@ -1,0 +1,26 @@
+{
+  "must": [
+    {
+      "id": "action",
+      "re": "useActionState"
+    },
+    {
+      "id": "form-action",
+      "re": "<form[^>]*action="
+    },
+    {
+      "id": "hata-bagi",
+      "re": "aria-describedby"
+    },
+    {
+      "id": "etiket",
+      "re": "<label"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "onsubmit",
+      "re": "preventDefault"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { useMemo, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 /**
  * Portal depo çekirdeği: TEK yayın kanalı, TEK sürüm sayacı.
@@ -37,9 +37,14 @@ export function useStoreVersion(): number {
 
 /** Depodan türeyen değer: depo her değişince yeniden hesaplanır. */
 export function useDerived<T>(compute: () => T, deps: readonly unknown[] = []): T {
-  const v = useStoreVersion();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  return useMemo(compute, [v, ...deps]);
+  const key = [useStoreVersion(), ...deps];
+  const [kept, setKept] = useState(() => ({ key, value: compute() }));
+  if (kept.key.length === key.length && key.every((k, i) => Object.is(k, kept.key[i]))) return kept.value;
+  // Anahtar değişti: çizim sırasında yenile (efekt ikinci boyama demek). `deps` sabit
+  // referans taşımalı; her çizimde yeni üretilen dizi ya da nesne sonsuz döngü olur.
+  const next = { key, value: compute() };
+  setKept(next);
+  return next.value;
 }
 
 export type Slice<T> = {

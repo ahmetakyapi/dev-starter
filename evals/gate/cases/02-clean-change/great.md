@@ -1,0 +1,4 @@
+SONUÇ: PASSED
+BULGULAR: yok
+KASITLI: yok
+KOŞULAMAYAN: yok

@@ -1,14 +1,25 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useSyncExternalStore } from 'react'
 import { m, useMotionValue, useSpring, useReducedMotion } from 'motion/react'
 
+// Sorgu theme/index.css'te sistem imlecini gizleyen kuralla AYNI olmalı.
+// Yalnızca `(pointer: coarse)` sorulursa hover'sız ince işaretçide (kalem)
+// özel imleç çizilir ama sistem imleci gizlenmez, ikisi üst üste görünür.
+const FINE_POINTER = '(hover: hover) and (pointer: fine)'
+
+function subscribePointer(onChange: () => void) {
+  const query = window.matchMedia(FINE_POINTER)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
 export function CustomCursor() {
-  const [mounted, setMounted] = useState(false)
+  // Sunucuda işaretçi bilinemez: false, imleç hidrasyondan sonra çizilir.
+  const finePointer = useSyncExternalStore(subscribePointer, () => window.matchMedia(FINE_POINTER).matches, () => false)
   const [visible, setVisible] = useState(false)
   const [isHover, setIsHover] = useState(false)
   const [isPress, setIsPress] = useState(false)
-  const [isTouch, setIsTouch] = useState(false)
   // Fareyi takip eden bir nesne doğrudan hareket kaynağıdır — hareket azaltma
   // isteyen kullanıcıda özel imleç hiç çizilmez, sistem imleci geri gelir.
   const reduceMotion = useReducedMotion()
@@ -24,14 +35,7 @@ export function CustomCursor() {
   }, [])
 
   useEffect(() => {
-    // Portal ve matchMedia yalnız tarayıcıda: sunucu çiziminde bilinemez.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-    // Sorgu theme/index.css'te sistem imlecini gizleyen kuralla AYNI olmalı.
-    // Yalnızca `(pointer: coarse)` sorulursa hover'sız ince işaretçide (kalem)
-    // özel imleç çizilir ama sistem imleci gizlenmez, ikisi üst üste görünür.
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) { setIsTouch(true); return }
-    if (reduceMotion) return
+    if (!finePointer || reduceMotion) return
 
     // Sistem imlecini gizleyen CSS kuralı bu hook'a bağlı. Bileşen mount
     // olmadan hiçbir tüketicide imleç kaybolmaz — @ahmetakyapi/theme'i yalnızca
@@ -59,9 +63,9 @@ export function CustomCursor() {
       document.documentElement.removeEventListener('mouseenter', onEnter)
       delete document.documentElement.dataset.customCursor
     }
-  }, [dotX, dotY, onHoverStart, reduceMotion])
+  }, [dotX, dotY, onHoverStart, finePointer, reduceMotion])
 
-  if (!mounted || isTouch || reduceMotion) return null
+  if (!finePointer || reduceMotion) return null
 
   return (
     <>

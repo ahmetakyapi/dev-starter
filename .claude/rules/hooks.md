@@ -15,7 +15,7 @@ Kurallar kağıt üstünde kalmaz — bash hook'ları ile fiziksel olarak uygula
 | Hook | Tetik | Ne Yapar |
 |------|-------|----------|
 | `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (rapordaki `Kapsam:` izi, `hooks/lib/gate-hash.sh`) bloklar; kolon başlıktan bulunur, docs-only muaf — #99 |
-| `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Sır (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), `.env` (iç içe dahil), debug kodu, `@ts-ignore`, kilit, agentic cast; TDD'siz fix, format dışı mesaj, test zayıflatma uyarıları |
+| `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Sır (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), `.env` (iç içe dahil), debug kodu, yeni eklenen susturma yorumu (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`: bloklar), kilit, agentic cast; TDD'siz fix, format dışı mesaj, test zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE ⇒ Gate PASSED değişmezi |
 | `hooks/session-brief.sh` | SessionStart | ROUTEMAP özeti + sıradaki iş önerisi bağlama basılır; dev-starter'da işlenmemiş öneri varsa ya da son haftalık turdan 7+ gün geçip iş biriktiyse tek satır: ilk işten önce turu koş ve önerileri uygula (`DEV_STARTER_REMINDERS=0` kapatır) |
 | `machine/skills/setup-audit/scripts/on-stop.sh` | Stop (yalnız bulutta) | Tur sonunda `scripts/check.sh`; düşerse exit 2 ile Claude'u geri yollar, aynı ağaç geçtiyse koşmaz, 3 düşüşte vazgeçer. Şablonlarda kopyası `.claude/hooks/on-stop.sh` (bayt bayt aynı, test-hooks denetler) |
