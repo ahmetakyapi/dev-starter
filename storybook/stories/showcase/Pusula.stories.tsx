@@ -168,6 +168,12 @@ export const TicketDetail: Story = {
     const sheet = await within(canvasElement).findByRole("dialog", { name: TICKETS[0].subject });
     await userEvent.click(within(sheet).getByRole("tab", { name: /Olay Akışı/ }));
     await expect(within(sheet).getByRole("heading", { name: "Olay Akışı" })).toBeInTheDocument();
+    // Onaylanan taslak talebe işler: durum değişir, metin kalır, onay butonu geri gelmez.
+    await userEvent.click(within(sheet).getByRole("tab", { name: "Genel" }));
+    await userEvent.click(within(sheet).getByRole("button", { name: "Taslağı Onayla" }));
+    await within(sheet).findByRole("heading", { name: "Gönderilen Yanıt" });
+    await expect(within(sheet).getByText("Beklemede")).toBeInTheDocument();
+    await expect(within(sheet).queryByRole("button", { name: "Taslağı Onayla" })).toBeNull();
     await settle(globals);
   }),
 };
