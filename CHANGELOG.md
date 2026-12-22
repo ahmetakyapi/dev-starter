@@ -16,7 +16,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - `eslint-disable`, `@ts-ignore` ve `@ts-expect-error` tamamen yasak; mimari kuraldaki tek satırlık ve geçici istisna kalktı. Yeni eklenen yorum commit'i bloklar, kök ve şablon lint'inde etkisizdir, health-check bütün depoyu tarar. 14 eski yorum kökten düzeltildi (`app-shell`, `code-block`, `product-tour`, `scramble-text`, `CustomCursor`, örnek ekranlar).
 - `product-tour`: hedefi sayfada olmayan adımlar tek seferde atlanır, geç çizilen hedef bir kare beklenir.
 - `evals/`: `gate`, `frontend` ve `designer-eye` için 5'er örnek + 1'er saklı örnek; `eval-check.mjs` cevap türü çıktıyı (`mode: "answer"`) denetler.
-- `designer-eye`: istekte olmayan özellik ve varsayılan karara girmez, ayrı "Öneri:" satırı olur; sınamada 19/25'ten 23/25'e.
+- `designer-eye`: istekte olmayan özellik ve varsayılan karara girmez, ayrı "Öneri:" satırı olur. Tekrarlanan kısa iş ve arada bir çıktı almak için kalıp seçimi eklendi; kalıbın istediği veri yoksa o parça çıkar. Sınama geçmişi: `evals/designer-eye/log.md`.
 - Storybook bağımlılıkları güncellendi (Next 16.5.3; çalışma zamanı bağımlılıklarında bilinen açık 0). Örnek ekranlarda genel "Onayla" butonları işin adını söylüyor, 20 kadar buton ve başlık Title Case. `patterns.md`deki eski proje desenleri `archive/patterns-legacy.md`ye taşındı.
 
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21

@@ -82,8 +82,9 @@ Kurulum. Kullanıcı seçtikçe ne elde ettiğini görür; açıklama metni kıs
 
 İzleme ekranı. Yönetici sayıya bakar, sorun varsa listeye iner.
 
-- En çok dört sayı, her biri bir karşılaştırmayla ("geçen haftadan %8 az").
-- Altında yalnız dikkat isteyenler; hepsi yolundaysa bunu söyleyen tek satır.
+- En çok dört sayı; karşılaştırma ("geçen haftadan %8 az") yalnız ürün o veriyi tutuyorsa.
+- Altında yalnız dikkat isteyenler; hepsi yolundaysa bunu söyleyen tek satır. Neyin dikkat
+  istediğini ürünün kendi kuralı söyler; kural yoksa istisna listesi de yoktur, tek sayı yeter.
 - Grafik bir soruya cevap veriyorsa vardır; soru grafiğin başlığıdır.
 - Bizde: `attention-list`, `sparkline`, `chart-card`.
 

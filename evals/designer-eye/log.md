@@ -6,6 +6,8 @@ Her satır bir ölçüm. Koşu çıktıları `results/<tarih>/`.
 |---|---|---|---|
 | 2026-12-22 | 4/5 (ilk sınırla 2/5) | 19/25 | 5 örnek, taban |
 | 2026-12-22 | 6/6 | 23/25 + saklı 5/5 | `d3`: "İstenmeyeni karara katma" kuralı eklendi |
+| 2026-12-22 | 10/10 | 5, 5, 5, `04` 4-4-4, `05` 5-5-5, saklı 5 | `d4`: karar tablosuna iki satır, "var olan durum denetlenir"; ara sürüm |
+| 2026-12-22 | 8/8 | 22/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5`: kalıbın istediği veri yoksa o parça çıkar; yayımlanan sürüm |
 
 1 işçi koşusu, 1 hakem okuması (farklı model); `runsPerCase: 3` tam koşu değil, taban ölçümü. Saklı örnek koşulmadı.
 
@@ -22,3 +24,10 @@ Uydurma sorusu (5.): 1/5'ten 5/5'e. Örnekler: 5, 5, 5, 4, 4.
 Kalanlar: `04` iki ekrana da "Sıradaki Adım" dedi, gerekçesi zayıf; `05` var olan durumları denetlemeden "aynen kalır" dedi (tabanda da düşmüştü).
 Saklı örneğin taban puanı yok, gelişme kanıtı değil.
 Örnek borcu: `03`ün `great.md`si "Künyeli Vitrin" diyor, `patterns.md` o kalıbı ürün tanıtımı için tanımlıyor; gözden geçirilecek.
+
+## d4 ve d5 — depo ve fatura örnekleri
+
+- `04`: "Kalıp" sorusu d4'ten beri her koşuda geçti. d4'te puan uydurmaya kaçtı: "Üç Sayı ve İstisna" karşılaştırma ve istisna istiyordu, girdide verisi yoktu. Kalıp tarifi düzeldi; d5'te üç koşu, üç okuma, hepsi 5/5.
+- `05`: davranış değişti ("aynen kalır" yerine "görmedim, şunu söylemeli"), puan kararsız: d4 hakemi üç koşuyu da geçirdi, d5'te üç okumadan ikisi kaldırdı. `grader.md` 4. soru gerçek metin istiyor, görülmeyen metin uydurulamaz, `great.md` de "var, korunur" diyor. Ölçüt sonuç görüldükten sonra değiştirilmedi; açık karar.
+- `01` (3/3 okuma): girdide olmayan yeşil/kırmızı butonu var sayıp kaldırdı. `02` (2/3 okuma): "randevu aralığı buna göre açılır" kuralını ekledi.
+- d3'ün 23/25'i tek okumaydı, d5'in 22/25'i çoğunluk; fark gürültü içinde. Kural iki örneğe bakılarak yazıldı: `04`ün iyileşmesi başka ekranlar için kanıt değil.

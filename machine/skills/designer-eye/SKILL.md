@@ -28,7 +28,8 @@ yön ve palet seçimi `~/dev-starter/knowledge/design-directions.md`.
   birini seçer, nedenini tek cümleyle söyler, bedelini de yazar.
 - **İstenmeyeni karara katma.** İstekte ya da belgede olmayan özellik, veri, kural ve
   varsayılan değer (hazır saat, "Geri Al", yeni ekran) karara girmez. Gerçekten gerekli
-  görünüyorsa ayrı bir "Öneri:" satırı olur; karar onsuz da ayakta durur.
+  görünüyorsa ayrı bir "Öneri:" satırı olur; karar onsuz da ayakta durur. Kalıbın istediği
+  veri üründe yoksa kalıbın o parçası çıkar, veri uydurulmaz.
 
 ## 1. Oku — Kod Yazmadan Önce Beş Satır
 
@@ -64,6 +65,10 @@ için geldi" satırında iki fiil varsa ekran ikidir ya da biri ikincildir.
 Var olan ekranda önce gerçekten aç ve bak (1440 ve 390). Sonra şunu yaz: göz
 ilk nereye gidiyor, oraya mı gitmeliydi?
 
+Var olan durum "var" diye geçilmez. Boş, yükleniyor, hata ve bitti için ekranda ne
+yazdığını ve kullanıcının oradan nereye gittiğini yaz. Göremediğini "görmedim" diye
+belirt ve neyi sağlaması gerektiğini söyle; görmeden "tamam" deme.
+
 ## 2. Karar Ver — İş → Kalıp
 
 | Kullanıcının işi | Kalıp (`reference/patterns.md`) | Yanlış seçim |
@@ -76,6 +81,11 @@ ilk nereye gidiyor, oraya mı gitmeliydi?
 | Bir şeye onay vermek | Onay kartı: ne, sonucu ne, iki buton | "Emin misiniz?" penceresi |
 | Gün boyu akan bir kuyruğu eritmek | Sıradaki adım kartı (en uzun bekleyen) + altında iki üç kısa liste | Her satırda dolgulu buton, üstte sayı şeridi |
 | Bir durumu izlemek | Üç dört sayı + istisna listesi | Sekiz grafik |
+| Aynı kısa işi gün boyu art arda yapmak | Tek soruluk başlangıç: tek alan, sonuç hemen altında, alan yenisine hazır | Sıradaki adım kartı: seçilecek sıra yok, iş elden gelir |
+| Arada bir çıktı alıp göndermek | Üç sayı ve istisna: gidecek rakam ve tek eylem; istisna yalnız kuralı varsa | Her gün açılan ekranın köşesinde buton |
+
+Gerekçe işin biçimine dayanır: ne sıklıkta, tek iş mi kuyruk mu, sırayı kim belirliyor.
+Ekran bölündüyse her parçanın kalıbı ayrı seçilir ve ayrı gerekçelenir.
 
 Künyedeki **Kalıp** adı `patterns.md` başlıklarından biri ya da Sıradaki Adım, Görev
 Listesi, Adım Akışı, Durum Çizgisi, Form, Tanıtım Sayfası olur; hiçbiri değilse
