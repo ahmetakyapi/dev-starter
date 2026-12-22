@@ -20,11 +20,12 @@ değiştirilebildiğini söyle.
 
 - Ekranda bir tane, en üstte, listedekinden belirgin büyük.
 - Üç parça: fiille başlayan ad ("Elektriği Üzerine Al"), neden şimdi ("Taşınmadan
-  en az 3 gün önce gerekir"), tahmini süre. Süre biliniyorsa yazılır, uydurulmaz.
+  en az 3 gün önce gerekir"), tahmini süre. Neden ve süre biliniyorsa yazılır, uydurulmaz.
 - Buton işin adını taşır: "Başvuruyu Aç". "Devam", "İleri" yalnız sıra belliyken.
 - Bitince kart yerinde değişir: kısa onay, sonra yeni sıradaki adım. Kullanıcı
   listeye dönüp aramaz.
-- "Sonra Yap" vardır; atlanan iş kaybolmaz, listede durur.
+- Sıra zorunlu değilse kullanıcı listeden başka işe geçebilir; atlanan iş kaybolmaz,
+  listede durur. Ayrı bir "Sonra Yap" butonu yalnız üründe erteleme varsa konur.
 
 ## 3. Görev Listesi
 
@@ -42,7 +43,8 @@ değiştirilebildiğini söyle.
 ## 4. Soru Ekranı
 
 - En sık durum ilk seçenek ve gerekirse önceden seçili.
-- Bilgi neden isteniyorsa altında tek satırla söylenir; izin ve hassas bilgi
+- Bilginin neden istendiği biliniyorsa altında tek satırla söylenir, bilinmiyorsa
+  neden uydurulmaz; izin ve hassas bilgi
   işe yarayacağı adımda istenir, girişte değil.
 - Daha önce girilen bir daha sorulmaz. Geri dönünce yazılan durur.
 - Sonucu geri alınmayan gönderimden önce "Kontrol Et" ekranı: her cevap ve

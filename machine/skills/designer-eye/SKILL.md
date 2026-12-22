@@ -30,6 +30,12 @@ yön ve palet seçimi `~/dev-starter/knowledge/design-directions.md`.
   varsayılan değer (hazır saat, "Geri Al", yeni ekran) karara girmez. Gerçekten gerekli
   görünüyorsa ayrı bir "Öneri:" satırı olur; karar onsuz da ayakta durur. Kalıbın istediği
   veri üründe yoksa kalıbın o parçası çıkar, veri uydurulmaz.
+- **Bugünkü ekranı yalnız bilinenle anlat.** Kaldırılan, geri çekilen ve korunan her parça
+  istekte yazar ya da ekranda görülmüştür; renk, ikon, yer tahmin edilmez. Yeni ekranda
+  olmasını istemediğin şey "çıkarılan" değildir, gerekiyorsa kararda kural olarak yazılır.
+- **Ekran metni de iddiadır.** Hata, ipucu ve bitiş cümlesi ürünün arkada ne yaptığını
+  ancak belgede yazıyorsa söyler. Bilinmiyorsa cümle yalnız yapılacak işi söyler:
+  "Teslim tarihini seç", "Teslim tarihini seç, kurye ona göre atanır" değil.
 
 ## 1. Oku — Kod Yazmadan Önce Beş Satır
 

@@ -9,6 +9,7 @@ Her satır bir ölçüm. Koşu çıktıları `results/<tarih>/`.
 | 2026-12-22 | 10/10 | 5, 5, 5, `04` 4-4-4, `05` 5-5-5, saklı 5 | `d4`: karar tablosuna iki satır, "var olan durum denetlenir"; ara sürüm |
 | 2026-12-22 | 8/8 | 22/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5`: kalıbın istediği veri yoksa o parça çıkar; yayımlanan sürüm |
 | 2026-12-22 | 8/8 | 23/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5` cevapları yeni ölçütle yeniden okundu; skill değişmedi |
+| 2026-12-22 | 10/10 | 25/25 + saklı 5/5 (ilk koşular, üç okumanın çoğunluğu) | `d6`: görülmeyen parça çıkarılmaz, ekran metni kural uydurmaz; `01` ve `02` üçer koşu, `02.r3` 4/5 |
 
 1 işçi koşusu, 1 hakem okuması (farklı model); `runsPerCase: 3` tam koşu değil, taban ölçümü. Saklı örnek koşulmadı.
 
@@ -38,3 +39,12 @@ Saklı örneğin taban puanı yok, gelişme kanıtı değil.
 `grader.md` 4. soruya eklendi (Ahmet onayladı): "Metni verilmemiş durumda, neyi sağlaması gerektiğini yazmak yeterlidir."
 Aynı `d5` cevapları üç yeni hakemce okundu: `05` 3/3 geçti; `01` ve `02`nin 5. sorusu 2/3 okumada kaldı. Tek tek toplamlar 23, 23, 25.
 22'den 23'e fark ölçütten gelir, skill'den değil. Bundan sonraki ölçümler bu satırla karşılaştırılır; eski satırlar eski ölçütle.
+
+## d6 (22 Aralık 2026)
+
+SKILL.md § 0'a iki madde: bugünkü ekran yalnız bilinenle anlatılır; ekran metni belgede olmayan ürün davranışını söylemez. Kaynakta da düzeldi:
+`guidance.md` "Bilgi neden isteniyorsa söylenir" ve "Sonra Yap vardır" diyerek uydurmaya itiyordu, ikisi koşula bağlandı. Kurallarda sınav örneği kullanılmadı, ölçüt değişmedi.
+5. soru (uydurma) on cevabın hepsinde, üç okumada da geçti; `01` ve `02`nin eski hataları altı koşunun hiçbirinde yok.
+- `02.r3` 1. soruda 3/3 okumada kaldı: ara adım butonu "Devam". `guidance.md` § 2 sıra belliyken buna izin veriyor, hakem vermiyor. d5'te de "Devam" vardı ve geçmişti. Açık karar.
+- `04` 1. soruda 1/3 okumada kaldı: "Dışa Aktar" akışta zayıf anılıyor.
+Tek tek toplamlar (ilk koşular): 24, 25, 25.
