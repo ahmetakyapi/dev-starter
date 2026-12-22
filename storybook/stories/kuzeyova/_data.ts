@@ -88,7 +88,7 @@ export const int = (rand: () => number, lo: number, hi: number) => Math.round(be
 /* --- Şirket ve kullanıcı ------------------------------------------------ */
 
 export const PRODUCT = { name: "Kuzeyova", legalName: "Kuzeyova Elektrik Dağıtım A.Ş.", portal: "Dağıtım Portalı" } as const;
-export const ME = { id: "u-1", name: "Aylin Yıldırım", role: "Ölçüm ve Tahakkuk Müdürü", email: "aylin.yildirim@kuzeyova-dagitim.example" } as const;
+export const ME = { id: "u-1", name: "Aylin Yıldırım", role: "Tahakkuk Müdürü", email: "aylin.yildirim@kuzeyova-dagitim.example" } as const;
 
 /* --- Bölgeler, trafo merkezleri ------------------------------------------ */
 
@@ -347,6 +347,8 @@ function buildMeters(): Meter[] {
     const og = c.voltage === "OG";
     const status = weighted(rand, ["okunuyor", "iletisim-yok", "arizali", "mudahale"] as const, (s) => ({ okunuyor: 96.2, "iletisim-yok": 1.6, arizali: 1.2, mudahale: 1 })[s]);
     const comm: MeterComm = og ? "gsm" : c.kind === "tarim" ? weighted(rand, ["gsm", "elle"] as const, (k) => (k === "gsm" ? 60 : 40)) : weighted(rand, ["ami", "gsm", "elle"] as const, (k) => ({ ami: 68, gsm: 20, elle: 12 })[k]);
+    // Elle okunan sayaçta modem yok: "iletişim yok" durumu ona ait olamaz.
+    const shownStatus = comm === "elle" && status === "iletisim-yok" ? "okunuyor" : status;
     const last = status === "okunuyor" ? addDays(TODAY, 0) : addDays(TODAY, -int(rand, status === "iletisim-yok" ? 2 : 1, status === "iletisim-yok" ? 19 : 9));
     const tr = pick(rand, TRANSFORMERS.filter((x) => x.regionId === c.regionId));
     const sub = substation(tr.substationId);
@@ -368,7 +370,7 @@ function buildMeters(): Meter[] {
       customerId: c.id,
       substationId: sub.id,
       comm,
-      status,
+      status: shownStatus,
       multiplier: ctRatio * vtRatio,
       ct: og ? `${ctRatio * 5}/5` : "—",
       vt: withVt ? "15.8 kV/100 V" : "—",

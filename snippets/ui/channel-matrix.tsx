@@ -49,6 +49,8 @@ type ChannelMatrixProps = {
 };
 
 export function ChannelMatrix({ caption, hideCaption = true, channels, rows, value, onValueChange, rowHeader = "Olay", className }: ChannelMatrixProps) {
+  /** Üç kanala kadar tablo telefona sığar; fazlasında sütunlar okunur kalsın diye kaydırılır. */
+  const fits = channels.length <= 3;
   const has = (row: string, ch: string) => (value[row] ?? []).includes(ch);
   const toggle = (row: string, ch: string) => {
     const list = value[row] ?? [];
@@ -68,18 +70,18 @@ export function ChannelMatrix({ caption, hideCaption = true, channels, rows, val
     <div className={cn("overflow-x-auto rounded-xl ring-1 ring-line", className)}>
       {/* `border-separate` + sıfır aralık: çökmüş kenarlık yapışkan hücreye ait
           değildir, kaydırınca arkada kalırdı; çizgi her hücrenin kendisinde. */}
-      <table className="w-full min-w-[30rem] border-separate border-spacing-0 text-base">
+      <table className={cn("w-full border-separate border-spacing-0 text-base", fits ? "sm:min-w-[30rem]" : "min-w-[34rem]")}>
         <caption className={cn(hideCaption ? "sr-only" : "px-4 pt-3 text-start text-small font-medium text-muted")}>{caption}</caption>
         <thead>
           <tr className="bg-surface-solid">
-            <th scope="col" className="sticky left-0 z-10 bg-surface-solid px-4 py-2.5 text-start text-small font-medium text-soft">
+            <th scope="col" className="sticky left-0 z-10 bg-surface-solid px-4 py-2.5 text-start text-small font-medium text-soft max-sm:pr-1 max-sm:pl-3">
               {rowHeader}
             </th>
             {channels.map((ch) => {
               const on = editable.filter((r) => has(r.id, ch.id)).length;
               const all = editable.length > 0 && on === editable.length;
               return (
-                <th key={ch.id} scope="col" className="w-28 px-3 py-2.5 text-small font-medium whitespace-nowrap text-soft">
+                <th key={ch.id} scope="col" className={cn("py-2.5 text-small font-medium whitespace-nowrap text-soft sm:w-28 sm:px-3", fits ? "w-14 px-1" : "w-20 px-2")}>
                   <span className="flex flex-col items-center gap-1.5">
                     {ch.label}
                     <Checkbox
@@ -99,12 +101,12 @@ export function ChannelMatrix({ caption, hideCaption = true, channels, rows, val
         <tbody>
           {rows.map((row) => (
             <tr key={row.id} className="group/row transition-colors hover:bg-surface-solid [&:not(:first-child)>*]:border-t [&:not(:first-child)>*]:border-line-soft">
-              <th scope="row" className="sticky left-0 z-10 bg-overlay px-4 py-2.5 text-start font-normal transition-colors group-hover/row:bg-surface-solid">
+              <th scope="row" className={cn("sticky left-0 z-10 bg-overlay px-4 py-2.5 text-start font-normal transition-colors max-sm:pr-1 max-sm:pl-3 group-hover/row:bg-surface-solid", !fits && "max-sm:max-w-36")}>
                 <span className="block font-medium text-strong">{row.label}</span>
                 {row.hint ? <span className="block text-small text-muted">{row.hint}</span> : null}
               </th>
               {channels.map((ch) => (
-                <td key={ch.id} className="px-3 py-2.5 text-center">
+                <td key={ch.id} className="px-1 py-2.5 sm:px-3 text-center">
                   <span className="inline-grid place-items-center">
                     <Checkbox
                       aria-label={`${row.label}, ${ch.label}`}

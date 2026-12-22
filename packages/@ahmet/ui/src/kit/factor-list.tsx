@@ -58,12 +58,15 @@ export type Factor = {
 export function FactorList({
   title,
   severity,
+  severityLabel,
   factors,
   headingLevel = 3,
   className,
 }: {
   title: ReactNode;
   severity: Severity;
+  /** Rozetteki sözcük; ürünün kendi öncelik adı varsa ver ("Acil"), aynı kademe iki adla anılmasın. */
+  severityLabel?: string;
   factors: readonly Factor[];
   headingLevel?: 2 | 3 | 4;
   className?: string;
@@ -86,7 +89,7 @@ export function FactorList({
           </span>
           <span>
             <span className="sr-only">Önem: </span>
-            {sev.label}
+            {severityLabel ?? sev.label}
           </span>
         </p>
       </div>

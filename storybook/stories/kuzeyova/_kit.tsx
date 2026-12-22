@@ -10,7 +10,7 @@ import { SearchField } from "@/components/ui/search-field";
 import { Sparkline } from "@/components/ui/sparkline";
 import { cn } from "@/lib/utils";
 import { useDerived } from "./_core";
-import { CURRENT_PERIOD, TODAY, customer, daysBetween, parseDay, region, regionLoss } from "./_data";
+import { CURRENT_PERIOD, TODAY, customer, daysBetween, parseDay, periodLabel, region, regionLoss } from "./_data";
 import { getAuditLog } from "./_audit";
 import { ROLES, useCan, useRole } from "./_permissions";
 import {
@@ -124,6 +124,8 @@ export type MetricProps = {
   /** Önceki döneme göre değişim yüzdesi. */
   delta?: number;
   deltaLabel?: string;
+  /** Oran ölçülerinde fark yüzde değil puandır ("+0,2 puan"). */
+  deltaPoints?: boolean;
   /** Hangi yön İYİ: renk kuralı. `neutral`: renk yok (yalnız ok). */
   goodWhen?: "up" | "down" | "neutral";
   /** Eğilim çizgisi: bir şeritte HEPSİNDE ya da HİÇBİRİNDE olsun. */
@@ -142,7 +144,7 @@ export type MetricProps = {
 };
 
 /** Değişim: yalnız metin ve ok, renk yalnız anlam (pastel hap yok). */
-function Delta({ value, goodWhen = "neutral", label }: { value: number; goodWhen?: "up" | "down" | "neutral"; label?: string }) {
+function Delta({ value, goodWhen = "neutral", label, points }: { value: number; goodWhen?: "up" | "down" | "neutral"; label?: string; points?: boolean }) {
   const up = value > 0;
   const flat = value === 0;
   const good = goodWhen === "neutral" || flat ? null : goodWhen === "up" ? up : !up;
@@ -152,7 +154,7 @@ function Delta({ value, goodWhen = "neutral", label }: { value: number; goodWhen
       {flat ? null : <Icon aria-hidden className="size-3.5" />}
       <span className="sr-only">{flat ? "Değişmedi" : up ? "Arttı" : "Azaldı"} </span>
       {value > 0 ? "+" : ""}
-      {fmtPct(value)}
+      {points ? `${fmtDec(value)} puan` : fmtPct(value)}
       {label ? <span className="sr-only"> {label}</span> : null}
     </span>
   );
@@ -165,11 +167,11 @@ function Delta({ value, goodWhen = "neutral", label }: { value: number; goodWhen
  * kart yok; ayrım sağ kenardaki kıl çizgidir). Değişim metin olarak bağlam satırının başında; eğilim çizgisi değerin yanında.
  * Etiket HER ZAMAN büyük harfle başlar (Title Case).
  */
-export function Metric({ label, value, unit, delta, deltaLabel, goodWhen, spark, foot, icon, visual, to, size = "md", className }: MetricProps) {
+export function Metric({ label, value, unit, delta, deltaLabel, deltaPoints, goodWhen, spark, foot, icon, visual, to, size = "md", className }: MetricProps) {
   const lg = size === "lg";
   const context = foot ?? deltaLabel;
   return (
-    <div className={cn("relative flex min-w-0 flex-col justify-center gap-0.5", lg ? "gap-1 bg-overlay px-4 py-3.5 lg:px-5" : "px-4 py-2.5", to && "transition-colors hover:bg-surface-raised focus-within:bg-surface-raised", className)}>
+    <div className={cn("relative flex min-w-0 flex-col justify-start gap-0.5", lg ? "gap-1 bg-overlay px-4 py-3.5 lg:px-5" : "px-4 py-2.5", to && "transition-colors hover:bg-surface-raised focus-within:bg-surface-raised", className)}>
       <p className="flex min-w-0 items-center gap-1.5 text-small text-muted" title={label}>
         {icon ? <span aria-hidden className="shrink-0 [&_svg]:size-3.5">{icon}</span> : null}
         {to ? (
@@ -189,7 +191,7 @@ export function Metric({ label, value, unit, delta, deltaLabel, goodWhen, spark,
       </div>
       {delta !== undefined || context ? (
         <p className="flex min-w-0 items-center gap-1.5 text-small text-muted" title={[deltaLabel, foot].filter(Boolean).join(" · ")}>
-          {delta !== undefined ? <Delta value={delta} goodWhen={goodWhen} label={deltaLabel} /> : null}
+          {delta !== undefined ? <Delta value={delta} goodWhen={goodWhen} label={deltaLabel} points={deltaPoints} /> : null}
           {context ? <span className="line-clamp-2">{context}</span> : null}
         </p>
       ) : null}
@@ -297,7 +299,7 @@ export function todayItems(role: string): TodayItem[] {
       return [
         { id: "onay", count: approvals, label: "İki Göz Onayı Bekliyor", tone: "warning", to: { page: "compliance", params: { tab: "onaylar" } }, cta: "Onayla" },
         { id: "sla", count: workOrderSlaBreaches().length, label: "İş Emrinde Süre Aşıldı", tone: "danger", to: { page: "workorders" }, cta: "İş Emirleri" },
-        { id: "kayip", count: lossOver, label: "Bölgede Kayıp/Kaçak Hedefi Aşıldı", tone: "danger", to: { page: "dashboard", params: { focus: "kayip" } }, cta: "Haritayı Aç" },
+        { id: "kayip", count: lossOver, label: "Bölgede Kayıp/Kaçak Hedefi Aşıldı", hint: `${periodLabel(month)} · Panodaki dönem seçiminden bağımsız`, tone: "danger", to: { page: "dashboard", params: { focus: "kayip" } }, cta: "Haritayı Aç" },
         { id: "kvkk", count: dataRequestsDue().length, label: "KVKK Talebinin Süresi Yaklaşıyor", tone: "warning", to: { page: "compliance", params: { tab: "kvkk" } }, cta: "Talepler" },
       ];
   }
@@ -436,14 +438,16 @@ export function StepCountChart({ data, title, unit = "", height = 150, className
   const pad = { l: 26, r: 8, t: 10, b: 20 };
   const max = Math.max(...data.map((d) => d.value), 1);
   const top = Math.max(2, Math.ceil(max));
-  const x = (i: number) => pad.l + (i / Math.max(1, data.length - 1)) * (W - pad.l - pad.r);
+  // Her gün bir basamak genişliği: son gün de (bugün) çizgi değil, düz bir basamak.
+  const x = (i: number) => pad.l + (i / Math.max(1, data.length)) * (W - pad.l - pad.r);
   const y = (v: number) => pad.t + (1 - v / top) * (height - pad.t - pad.b);
   const step = data.map((d, i) => `${i === 0 ? "M" : "H"}${x(i).toFixed(1)}${i === 0 ? ` ${y(d.value).toFixed(1)}` : ""} V${y(d.value).toFixed(1)}`).join(" ");
-  const area = `${step} V${(height - pad.b).toFixed(1)} H${x(0).toFixed(1)} Z`;
+  const line = `${step} H${x(data.length).toFixed(1)}`;
+  const area = `${line} V${(height - pad.b).toFixed(1)} H${x(0).toFixed(1)} Z`;
   const ticks = Array.from(new Set([0, Math.round(top / 2), top]));
   const labelEvery = Math.ceil(data.length / 6);
   const last = data.at(-1);
-  const shown = data.map((d, i) => ((i % labelEvery === 0 && data.length - 1 - i >= labelEvery) || i === data.length - 1 ? { d, i } : null)).filter((v): v is { d: { label: string; value: number }; i: number } => v !== null);
+  const shown = data.map((d, i) => ((data.length - 1 - i) % labelEvery === 0 && (i === data.length - 1 || i >= 2) ? { d, i } : null)).filter((v): v is { d: { label: string; value: number }; i: number } => v !== null);
   // Çizim SVG (esner), etiketler HTML: SVG ölçeklenince yazı büyümesin ve kesilmesin.
   return (
     <figure className={cn("relative", className)} style={{ height }}>
@@ -452,7 +456,7 @@ export function StepCountChart({ data, title, unit = "", height = 150, className
           <line key={t} x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} stroke="var(--line-soft)" strokeDasharray={t === 0 ? undefined : "3 3"} vectorEffect="non-scaling-stroke" />
         ))}
         <path d={area} fill="var(--chart-1)" opacity={0.12} />
-        <path d={step} fill="none" stroke="var(--chart-1)" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+        <path d={line} fill="none" stroke="var(--chart-1)" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <div aria-hidden className="pointer-events-none absolute inset-0 text-micro tabular-nums text-muted">
         {ticks.map((t) => (
@@ -461,7 +465,7 @@ export function StepCountChart({ data, title, unit = "", height = 150, className
           </span>
         ))}
         {shown.map(({ d, i }) => (
-          <span key={d.label} className="absolute bottom-0 whitespace-nowrap" style={{ left: `${(x(i) / W) * 100}%`, transform: i === data.length - 1 ? "translateX(-100%)" : i === 0 ? "none" : "translateX(-50%)" }}>
+          <span key={d.label} className={cn("absolute bottom-0 whitespace-nowrap", (data.length - 1 - i) % (labelEvery * 2) !== 0 && "max-sm:hidden")} style={{ left: `${(x(i) / W) * 100}%`, transform: i === data.length - 1 ? "translateX(-100%)" : i === 0 ? "none" : "translateX(-50%)" }}>
             {d.label}
           </span>
         ))}

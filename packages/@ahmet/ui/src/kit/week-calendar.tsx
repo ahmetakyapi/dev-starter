@@ -483,7 +483,8 @@ function CardBlock({
   // Kısa kartta eylem kaybolmasın: sağ üstte ikon butonu (adı tam metin).
   const showActionIcon = Boolean(e.action) && !showAction && height >= 40;
   return (
-    <div className="relative size-full">
+    // Kart yarı saydam; altındaki opak katman saat çizgisini örter, yazının üstünden geçmez.
+    <div className="relative size-full rounded-lg bg-overlay">
       <EventShell
         event={e}
         onSelect={onSelect}

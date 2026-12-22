@@ -27,6 +27,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Örnek ekranların bağımsız puanlaması ve onarımı (Pusula, Portal, tanıtım, portfolyo): ekranlar arasında çelişen sayılar tek kaynağa bağlandı, telefonda taşan içerik ve 44 px altı dokunma alanları giderildi, uygulamada birincil buton her ekranda vurgu rengi, gecikme kartı sakinleşti.
 - Grafikler: kısa sayı ekseni "400 B" yerine "400 bin" yazar, `₺` öne gelir; `area-chart` serisinde `dashed` (önceki dönem), `combo-chart` oran ekseni %100'de biter, `heatmap` `cell="lg"`, `impact-bar` `goal`.
 - `week-calendar` saati noktayla yazar (11.30); `record-list` alt satırı tam eni kullanır; etiketsiz `checkbox` dokunmatikte 44 px alan tutar; `date-calendar` tıklamada ay atlamaz.
+- İkinci bağımsız puanlama turunun bulguları işlendi (Pusula 27, Portal 43). Hesap: hedef halkası aynı birimi böler, tahsilat ve mutabakat sayıları ekranlar arasında tutar. Akış: tek birincil karar, planlı çalışma ve tedarikçi geçişi kendi penceresinde açılır, ham veride "Tümünü Yeniden İste" bir kez durur.
+- `area-chart` ve `line-chart`: ölçülmeyen nokta `null` verilir, çizgi kopar ve tablo "Veri Yok" yazar; eksen etiketleri eşit aralıklı. Yeni özellikler: `integration-card` `action`, `toc-nav` `numbered` ve `align`, `factor-list` `severityLabel`, `app-shell` `railSearch`.
+- `approval-card` kararları ikonlu, onay butonu birincil renk; `channel-matrix` üç kanala kadar telefona sığar; `notification-center` rozeti zili örtmez.
 - Hook: belge dışı fark yoksa Gate kanıtı yeniden istenmez, birleştirme ve squash commit'i takılmaz. `test-hooks.sh` boru hatası yüzünden arada yanlış "düştü" demiyor.
 
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21

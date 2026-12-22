@@ -9,6 +9,7 @@ import { CloseButton } from "@/components/ui/close-button";
 import { KanbanBoard, type KanbanCard, type KanbanColumn } from "@/components/ui/kanban-board";
 import { MorphIcon } from "@/components/ui/morph-icon";
 import { QuickPoll } from "@/components/ui/quick-poll";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Sheet } from "@/components/ui/sheet";
 import { TaskList } from "@/components/ui/task-list";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ import { PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 const TODAY_KEY = dayKey(TODAY);
 /** Yaklaşan son tarihlerde kapalıyken görünen iş sayısı. */
-const UPCOMING_LIMIT = 5;
+const UPCOMING_LIMIT = 3;
 const parse = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d);
@@ -42,6 +43,7 @@ export function GorevlerPage() {
   // Pano durumu uygulamada: kenar çubuğundaki "Görevler" rozeti ve başlık aynı sayıyı okur.
   const { notify, board: columns, setBoard: setColumns } = useApp();
   const [tip, setTip] = useState(true);
+  const [layout, setLayout] = useState<"board" | "list">("board");
   const [allUpcoming, setAllUpcoming] = useState(false);
   const [vote, setVote] = useState<string | null>(null);
   // Açık kart: kimliği tutulur, ayrıntı her zaman panonun güncel durumundan okunur.
@@ -97,14 +99,24 @@ export function GorevlerPage() {
 
         <section aria-labelledby="gorev-pano" className="grid grid-cols-1 gap-3">
           <SectionTitle id="gorev-pano" title="Ekip Panosu" note="Sürüyor kolonu en fazla 4 iş alır" />
-          <div className={QUIET_STATUS}>
+          {/* Aynı işler iki biçimde: alt alta iki blok yerine tek yerde seçilir. */}
+          <SegmentedControl<"board" | "list">
+            aria-label="Pano Biçimi"
+            className="w-fit"
+            value={layout}
+            onValueChange={setLayout}
+            options={[
+              { value: "board", label: "Pano" },
+              { value: "list", label: "Liste" },
+            ]}
+          />
+          {layout === "list" ? <TaskViewsWell /> : null}
+          <div hidden={layout !== "board"} className={QUIET_STATUS}>
             <KanbanBoard key={boardKey} label="Ekip İşleri" defaultColumns={columns} onChange={onChange} onCardOpen={(c) => setOpenId(c.id)} today={TODAY_KEY} />
           </div>
         </section>
 
         <LaunchPath />
-
-        <TaskViewsWell />
 
         <PriceListWell />
 
@@ -158,7 +170,7 @@ export function GorevlerPage() {
 
           {/* Ekip kararı: panodaki "Kış sezonu fiyat listesi taslağı" (son tarih 6 Kas) için; seçenekler Ayarlar'daki %12 indirim sınırıyla tutarlı. */}
           <Well labelledBy="gorev-karar" className="lg:col-span-2">
-            <WellTitle id="gorev-karar" hint="Panodaki işe bağlı küçük kararlar; sonuç oy verince görünür.">
+            <WellTitle id="gorev-karar" hint="Panodaki işe bağlı küçük kararlar.">
               Ekip Kararı
             </WellTitle>
             {/* Anket + bağlam: kuyu tam genişlik, sağ yarı boş kalmasın; bağlam panodaki CANLI karttan (kolon taşınınca değişir). */}
@@ -274,9 +286,9 @@ function DecisionContext({ columns, vote, counts }: { columns: readonly KanbanCo
         <dd className="text-strong tabular-nums">
           {num.format(total)} kişi{vote ? " · senin oyun dahil" : ""}
         </dd>
-        <dt className="text-muted">Önde</dt>
-        <dd className="text-strong tabular-nums">
-          {!vote ? "Oy verince görünür" : lead ? `${POLL_LABEL[lead[0]] ?? lead[0]} · ${num.format(lead[1])} oy` : "Henüz oy yok"}
+        {vote ? <dt className="text-muted">Önde</dt> : null}
+        <dd hidden={!vote} className="text-strong tabular-nums">
+          {lead ? `${POLL_LABEL[lead[0]] ?? lead[0]} · ${num.format(lead[1])} oy` : "Henüz oy yok"}
         </dd>
         <dt className="text-muted">Kural</dt>
         <dd className="text-strong">Satış indirimi en çok %12</dd>

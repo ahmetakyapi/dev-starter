@@ -305,6 +305,8 @@
       "storyId": "area-chart",
       "exports": {
         "values": [
+          "tickPlan",
+          "segments",
           "monotonePath",
           "areaPath",
           "niceTicks",

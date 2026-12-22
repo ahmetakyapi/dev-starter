@@ -256,11 +256,11 @@ export type SavedReport = {
 
 export const SEED_REPORTS: readonly SavedReport[] = [
   { id: "sr-1", name: "Aylık Bölge Tüketimi", owner: "Aylin Yıldırım", presetId: "tuketim-bolge", dim: "region", measure: "kwh", period: "1", cadence: "aylik", format: "pdf", recipients: "yonetim@kuzeyova-dagitim.example", lastRun: "2026-11-01 06:00", status: "basarili", paused: false },
-  { id: "sr-2", name: "Haftalık Geciken Alacak", owner: "Dilek Yurt", presetId: "tahsilat-alacak", dim: "kind", measure: "overdue", period: "6", cadence: "haftalik", format: "xlsx", recipients: "tahsilat@kuzeyova-dagitim.example", lastRun: "2026-11-16 08:00", status: "basarili", paused: false },
-  { id: "sr-3", name: "Günlük Şüpheli Okuma", owner: "Kerem Aydoğan", presetId: "okuma-supheli", dim: "substation", measure: "flagged", period: "1", cadence: "gunluk", format: "csv", recipients: "olcum@kuzeyova-dagitim.example", lastRun: "2026-11-21 07:30", status: "basarili", paused: false },
+  { id: "sr-2", name: "Haftalık Geciken Alacak", owner: "Selin Akgül", presetId: "tahsilat-alacak", dim: "kind", measure: "overdue", period: "6", cadence: "haftalik", format: "xlsx", recipients: "tahsilat@kuzeyova-dagitim.example", lastRun: "2026-11-16 08:00", status: "basarili", paused: false },
+  { id: "sr-3", name: "Günlük Şüpheli Okuma", owner: "Kerem Şahin", presetId: "okuma-supheli", dim: "substation", measure: "flagged", period: "1", cadence: "gunluk", format: "csv", recipients: "olcum@kuzeyova-dagitim.example", lastRun: "2026-11-21 07:30", status: "basarili", paused: false },
   { id: "sr-4", name: "Kayıp Kaçak Eğilimi", owner: "Aylin Yıldırım", presetId: "kayip-trend", dim: "month", measure: "loss", period: "12", cadence: "aylik", format: "pdf", recipients: "yonetim@kuzeyova-dagitim.example", lastRun: "2026-11-01 06:00", status: "hata", paused: false },
-  { id: "sr-5", name: "Tedarikçi Hacim Raporu", owner: "Selin Karataş", presetId: "tedarikci-hacim", dim: "supplier", measure: "kwh", period: "3", cadence: "yok", format: "pdf", recipients: "", lastRun: "2026-10-28 14:12", status: "basarili", paused: false },
-  { id: "sr-6", name: "Uzaktan Okuma Takibi", owner: "Kerem Aydoğan", presetId: "okuma-uzaktan", dim: "region", measure: "remote", period: "3", cadence: "haftalik", format: "pdf", recipients: "olcum@kuzeyova-dagitim.example", lastRun: "2026-11-09 08:00", status: "bekliyor", paused: true },
+  { id: "sr-5", name: "Tedarikçi Hacim Raporu", owner: "Mert Aksoy", presetId: "tedarikci-hacim", dim: "supplier", measure: "kwh", period: "3", cadence: "yok", format: "pdf", recipients: "", lastRun: "2026-10-28 14:12", status: "basarili", paused: false },
+  { id: "sr-6", name: "Uzaktan Okuma Takibi", owner: "Kerem Şahin", presetId: "okuma-uzaktan", dim: "region", measure: "remote", period: "3", cadence: "haftalik", format: "pdf", recipients: "olcum@kuzeyova-dagitim.example", lastRun: "2026-11-09 08:00", status: "bekliyor", paused: true },
 ];
 
 /** Bir sonraki çalışma: bugünden sonraki ilk uygun tarih ve saat (ISO + kısa metinler). */

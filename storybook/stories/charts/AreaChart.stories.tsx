@@ -46,7 +46,7 @@ const meta = {
   render: ({ noktaSayisi, seriSayisi, labels, series, ...args }) => {
     const n = Math.min(noktaSayisi, labels.length);
     const shown = series.slice(0, seriSayisi).map((s) => ({ ...s, values: s.values.slice(0, n) }));
-    const sums = shown.map((s) => toplam(s.values));
+    const sums = shown.map((s) => toplam(s.values.map((v) => v ?? 0)));
     return (
       <Sahne width="lg">
         <ChartCard
@@ -236,4 +236,30 @@ export const AllVariants: Story = {
       </GrafikHucre>
     </Gallery>
   ),
+};
+
+const SAATLER = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
+
+export const Gaps: Story = {
+  name: "Ölçülmeyen Aralık",
+  parameters: { docs: { description: { story: "Ölçüm gelmeyen noktaya `0` değil `null` ver: çizgi orada kopar, balon ve tablo \"Veri Yok\" yazar. Sıfır, gerçekten ölçülmüş bir değerdir." } } },
+  render: () => (
+    <ChartCard id="alan-bosluk" label="Saatlik Tüketim" value="21 saat ölçüldü">
+      <AreaChart
+        title="Saatlik Tüketim"
+        labels={SAATLER}
+        unit="kWh"
+        height="h-40"
+        series={[{ label: "Tüketim", values: SAATLER.map((_, i) => (i >= 9 && i <= 11 ? null : 4 + (i % 7))), series: 1 }]}
+        bands={[{ from: 9, to: 11, label: "Veri Yok", tone: "danger" }]}
+      />
+    </ChartCard>
+  ),
+  play: async ({ canvasElement }) => {
+    const cells = [...canvasElement.querySelectorAll("table td")].filter((c) => c.textContent?.includes("Veri Yok"));
+    await expect(cells).toHaveLength(3);
+    // Kopan çizgi iki parça: iki ayrı "M" komutu.
+    const line = [...canvasElement.querySelectorAll('path[fill="none"]')].map((p) => p.getAttribute("d") ?? "").find((d) => d.length > 40) ?? "";
+    await expect(line.match(/M/g)).toHaveLength(2);
+  },
 };

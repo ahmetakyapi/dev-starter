@@ -92,6 +92,7 @@ const tabOf = (params: PageProps["params"], suspectOpen: number): Tab => {
 
 type Resolution = "dogrulandi" | "duzeltildi" | "yeniden" | "tahmini";
 const RESOLUTION_LABEL: Record<Resolution, string> = { dogrulandi: "Onaylandı", duzeltildi: "Düzeltildi", yeniden: "Yeniden okuma istendi", tahmini: "Tahmini yazıldı" };
+const ACTION_LABEL: Record<Resolution, string> = { dogrulandi: "Okumayı Onayla", duzeltildi: "Düzeltmeyi Kaydet", yeniden: "Yeniden Okuma İste", tahmini: "Tahmini Yaz" };
 const DECISION: Record<Resolution, ReadingDecision> = { dogrulandi: "onayla", duzeltildi: "duzelt", yeniden: "yeniden", tahmini: "tahmini" };
 
 /** Okumanın son çözüm durumu (depodan): yamalı okumada `duzeltildi`/`dogrulandi`. */
@@ -721,6 +722,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
 
 function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | undefined; onResolve: (id: string, how: Resolution, note?: string) => void; onClose: () => void; go: PageProps["go"] }) {
   const [fixing, setFixing] = useState(false);
+  const [picked, setPicked] = useState<{ id: string; how: Resolution } | null>(null);
   const [fixed, setFixed] = useState<number | null>(null);
   const meter = reading ? meterById(reading.meterId) : undefined;
   const c = reading ? customer(reading.customerId) : undefined;
@@ -730,6 +732,10 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
   const resolved = reading ? resolutionOf(reading, baseReading) : undefined;
   const isSuspect = !!reading && reading.status === "supheli";
   /** Karar verilince çekmece kapanır: liste güncellenmiş haliyle görünür. */
+  /** Öneri, rozet ve ön seçim aynı hesaptan: ani sıçramada yeniden okuma, ötekilerde onay. */
+  const suggested: Resolution = reading?.flags.includes("ani-sicrama") ? "yeniden" : "dogrulandi";
+  const choice: Resolution = picked && picked.id === reading?.id ? picked.how : suggested;
+
   const decide = (id: string, how: Resolution) => {
     if (how === "duzeltildi" && reading && meter && fixed !== null) {
       const prevIdx = readingsOf(reading.meterId).filter((r) => r.status !== "bekliyor" && r.period < reading.period).at(-1)?.index ?? meter.base;
@@ -759,19 +765,14 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
       icon={<BookOpenCheck />}
       status={reading ? (resolved ? <Badge tone="success" dot>{RESOLUTION_LABEL[resolved]}</Badge> : <ReadingBadge status={reading.status} />) : undefined}
       footerStart={
-        isSuspect && reading ? (
-          <Button variant="ghost" onClick={() => decide(reading.id, "yeniden")}>
-            <RadioTower aria-hidden /> Yeniden Okuma İste
-          </Button>
+        isSuspect ? (
+          <Button variant="ghost" onClick={onClose}>Vazgeç</Button>
         ) : undefined
       }
       footer={
         isSuspect && reading ? (
-          <>
-            <Button variant="secondary" onClick={() => decide(reading.id, "tahmini")}>Tahmini Yaz</Button>
-            <Button variant="secondary" onClick={() => setFixing((v) => !v)} aria-expanded={fixing}>Düzelt</Button>
-            <Button variant="primary" onClick={() => decide(reading.id, "dogrulandi")}>Okumayı Onayla</Button>
-          </>
+          // Tek birincil düğme, yukarıda seçilen eylemi uygular; dört ayrı düğme seçimi tekrar ediyordu.
+          <Button variant="primary" onClick={() => decide(reading.id, choice)}>{ACTION_LABEL[choice]}</Button>
         ) : (
           <Button variant="secondary" onClick={onClose}>Kapat</Button>
         )
@@ -810,14 +811,15 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
             <OptionCards
               legend="Önerilen Eylem"
               name={`okuma-eylem-${reading.id}`}
-              defaultValue={reading.flags.includes("ani-sicrama") ? "yeniden" : "dogrulandi"}
+              value={choice}
               onValueChange={(v) => {
-                if (v === "duzeltildi") setFixing(true);
+                setPicked({ id: reading.id, how: v as Resolution });
+                setFixing(v === "duzeltildi");
               }}
               options={[
-                { value: "dogrulandi", title: "Onayla", description: "Okuma doğru kabul edilir ve faturaya yansır." },
+                { value: "dogrulandi", title: "Onayla", description: "Okuma doğru kabul edilir ve faturaya yansır.", badge: suggested === "dogrulandi" ? "Önerilen" : undefined },
                 { value: "duzeltildi", title: "Düzelt", description: "T1 endeksini elle düzeltip yeniden hesapla." },
-                { value: "yeniden", title: "Yeniden Okuma İste", description: "Saha ekibine yeni görev açılır.", badge: "Önerilen" },
+                { value: "yeniden", title: "Yeniden Okuma İste", description: "Saha ekibine yeni görev açılır.", badge: suggested === "yeniden" ? "Önerilen" : undefined },
                 { value: "tahmini", title: "Tahmini Yaz", description: "Son üç dönem ortalamasıyla geçici değer yazılır." },
               ]}
             />
@@ -826,10 +828,6 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
           {fixing && isSuspect ? (
             <div className="grid gap-3 rounded-xl bg-surface p-4">
               <NumberField label="Düzeltilmiş T1 Endeks (kWh)" value={fixed ?? reading.index.t1} onValueChange={setFixed} min={0} />
-              <div className="flex gap-2">
-                <Button variant="primary" size="sm" onClick={() => decide(reading.id, "duzeltildi")}>Düzeltmeyi Kaydet</Button>
-                <Button variant="ghost" size="sm" onClick={() => setFixing(false)}>Vazgeç</Button>
-              </div>
             </div>
           ) : null}
 

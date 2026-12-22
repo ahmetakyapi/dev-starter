@@ -37,6 +37,7 @@ import {
   bestResolution,
   bucketize,
   buildTelegram,
+  type Bucket,
   emptyRuns,
   gapsOf,
   measureOf,
@@ -170,11 +171,13 @@ export function HamVeriPage({ params, go }: PageProps) {
   const labels = buckets.map((b) => b.label);
   const values = buckets.map((b) => b.value);
   const compareLabel = compare === "onceki" ? "Önceki Dönem" : `${meterById(otherId)?.serial ?? "Diğer sayaç"}`;
+  // Saatlik toplamda yarım gelen saat sahte bir düşüş çizer: o saat de boşluk sayılır. Günlükte eksik pay küçük, gün kalır.
+  const hole = (b: Bucket) => b.empty || (b.partial && res === "60" && measure.kind === "sum");
   const series = [
-    { label: meter.serial, values, series: 1 as const },
-    ...(compareBuckets && compareBuckets.length === buckets.length ? [{ label: compareLabel, values: compareBuckets.map((b) => b.value), series: 3 as const }] : []),
+    { label: meter.serial, values: buckets.map((b) => (hole(b) ? null : b.value)), series: 1 as const },
+    ...(compareBuckets && compareBuckets.length === buckets.length ? [{ label: compareLabel, values: compareBuckets.map((b) => (hole(b) ? null : b.value)), series: 3 as const }] : []),
   ];
-  const bands = emptyRuns(buckets, 2).map((r) => ({ from: r.from, to: r.to, label: "Veri Yok", tone: "danger" as const }));
+  const bands = emptyRuns(buckets.map((b) => ({ ...b, empty: hole(b) })), 3).map((r) => ({ from: r.from, to: r.to, label: "Veri Yok", tone: "danger" as const }));
 
   const total = rows.reduce((s, r) => s + r.kwh, 0);
   const peak = rows.reduce((m, r) => (r.kw > m.kw ? r : m), rows[0] ?? ({ kw: 0, time: "--:--", day: days[0] } as RawRow));
@@ -396,12 +399,12 @@ export function HamVeriPage({ params, go }: PageProps) {
             footer={
               <div className="grid gap-2 px-3 pb-3">
                 <ChartLegend
-                  items={series.map((s, i) => ({ label: s.label, value: summarize(s.values), series: s.series ?? ((i + 1) as 1 | 3), unit: measure.unit }))}
+                  items={series.map((s, i) => ({ label: s.label, value: summarize((i === 0 ? buckets : (compareBuckets ?? [])).filter((b) => !b.empty).map((b) => b.value)), series: s.series ?? ((i + 1) as 1 | 3), unit: measure.unit }))}
                 />
                 <p className="px-1 text-small text-muted">
                   {headlineNote[0].toUpperCase() + headlineNote.slice(1)}.{" "}
                   {stats.gaps
-                    ? `${stats.gaps} kayıp aralık, ${num.format(stats.missing)} paket eksik${bands.length ? "; kırmızı bantlar tamamen veri gelmeyen saatler" : ""}. Ayrıntı: Kayıp Paketler.`
+                    ? `${stats.gaps} kayıp aralık, ${num.format(stats.missing)} paket eksik${bands.length ? "; kırmızı bantlar verisi eksik saatler" : ""}. Ayrıntı: Kayıp Paketler.`
                     : "Bu aralıkta veri kesintisi yok."}
                 </p>
               </div>
@@ -431,13 +434,6 @@ export function HamVeriPage({ params, go }: PageProps) {
               id="ham-kayip"
               title="Kayıp Paketler"
               note={gaps.length ? `${gaps.length} boşluk · ${pending.length} bekliyor` : "Bu aralıkta kayıp paket yok"}
-              actions={
-                pending.length ? (
-                  <Button variant="secondary" size="sm" onClick={() => request(pending.map((g) => g.id))}>
-                    <RefreshCw /> Tümünü Yeniden İste
-                  </Button>
-                ) : null
-              }
             >
               {gaps.length === 0 ? (
                 <div className="px-4 py-6">
@@ -451,7 +447,7 @@ export function HamVeriPage({ params, go }: PageProps) {
                       kind="warning"
                       title="Eksik Paketleri Toplu İste"
                       headingLevel={3}
-                      actions={<Button variant="secondary" size="sm" onClick={() => request(pending.map((g) => g.id))}>Tümünü İste</Button>}
+                      actions={<Button variant="secondary" size="sm" onClick={() => request(pending.map((g) => g.id))}><RefreshCw /> Tümünü Yeniden İste</Button>}
                     >
                       {pending.length} aralıkta {num.format(pending.reduce((s, g) => s + g.packets, 0))} paket eksik. Tek seferde istemek, fatura dönemi kapanmadan faturalanabilir tüketimi korur.
                     </InsightCallout>

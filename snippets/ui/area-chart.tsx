@@ -69,7 +69,8 @@ const BAND_TEXT = { success: "text-success", danger: "text-danger", neutral: "te
 type AreaSeries = {
   /** Lejant ve balon adı: "Bu Yıl". */
   label: string;
-  values: readonly number[];
+  /** `null`: ölçüm yok. Çizgi orada kopar; sıfır tüketim gibi çizilmez. */
+  values: readonly (number | null)[];
   series?: Series;
   /** Kıyas serisi (önceki dönem): dolgusuz, kesikli çizgi. Asıl seriyle karışmaz. */
   dashed?: boolean;
@@ -83,6 +84,40 @@ const H = 200;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Point = readonly [number, number];
+
+/**
+ * Zaman ekseninde hangi etiketler görünür: ilk ve son her zaman, aradakiler EŞİT aralıkla.
+ * Sayı etiketin uzunluğuna göre: "15 Kas 00:00" telefonda üç, "Kas" beş kez sığar. Adım atlayan
+ * eski kural ("her 26'ncı") uçlara yakın etiketi eleyip ekseni düzensiz bırakıyordu.
+ */
+export function tickPlan(labels: readonly string[]): { sm: Set<number>; md: Set<number>; lg: Set<number> } {
+  const n = labels.length;
+  const long = Math.max(...labels.map((l) => l.length), 0);
+  const [sm, md, lg] = long <= 3 ? [4, 6, 10] : long <= 6 ? [3, 5, 9] : [2, 4, 6];
+  const pick = (gaps: number) => {
+    if (n < 2) return new Set([0]);
+    const last = n - 1;
+    // Kısa etikette ("08", "Kas") tam adım: 00, 06, 12, 18 gibi yuvarlak kalsın, son etiket yine görünsün.
+    if (long <= 3) {
+      const step = Math.ceil(n / gaps);
+      return new Set(labels.map((_, i) => i).filter((i) => i === 0 || i === last || (i % step === 0 && last - i >= step * 0.7)));
+    }
+    const k = Math.min(gaps, last);
+    return new Set(Array.from({ length: k + 1 }, (_, j) => Math.round((j * last) / k)));
+  };
+  return { sm: pick(sm), md: pick(md), lg: pick(lg) };
+}
+
+/** Boşluklarda bölünmüş ardışık parçalar: `[sıra, değer]`. */
+export function segments(values: readonly (number | null)[]): Point[][] {
+  const out: Point[][] = [];
+  values.forEach((v, i) => {
+    if (v === null) return;
+    if (i > 0 && values[i - 1] !== null && out.length) out[out.length - 1].push([i, v]);
+    else out.push([[i, v]]);
+  });
+  return out;
+}
 
 /** Monoton kübik eğri (d3 `curveMonotoneX` ile aynı teğetler). Saf; test edilebilir. */
 export function monotonePath(points: readonly Point[]): string {
@@ -173,35 +208,29 @@ export function AreaChart({
   // Para simgesi başa ("₺1.200"), birim sona ("1.200 adet").
   const fmt = (v: number) => (unit === "₺" ? `₺${full.format(v)}` : full.format(v) + (unit ? ` ${unit}` : ""));
 
+  const read = (v: number | null | undefined) => (v === null || v === undefined ? "Veri Yok" : fmt(v));
+
   const n = labels.length;
-  const max = Math.max(...series.flatMap((s) => s.values), 0);
+  const max = Math.max(...series.flatMap((s) => s.values.map((v) => v ?? 0)), 0);
   const ticks = niceTicks(max);
   const top = ticks.at(-1) || 1;
   const x = (i: number) => (n < 2 ? W / 2 : (i / (n - 1)) * W);
   const y = (v: number) => H - (v / top) * H;
   const pct = (i: number) => (n < 2 ? 50 : (i / (n - 1)) * 100);
 
-  // Etiket seyreltme: telefonda en çok ~5, geniş ekranda ~10 etiket.
-  const stepSm = Math.max(1, Math.ceil(n / 4));
-  const stepMd = Math.max(1, Math.ceil(n / 6));
-  const stepLg = Math.max(1, Math.ceil(n / 10));
-  // Son etiket hep görünür; ona bir tam adımdan yakın düşen etiket gizlenir. Son etiket sağa
-  // yaslı (ortalı değil), yani yarım etiket kadar sola taşar: 0,8 adımda telefonda "28 Eki2 Kas" diye bitişiyordu.
-  // Uçtaki etiketler kenara yaslı (ortalı değil), yani bir tam etiket enini kaplar: komşusu
-  // en az 1,5 adım uzakta olmalı, yoksa "15 Kas 00:0016 Kas 02:00" diye bitişir (26 Kasım 2026).
-  const showTick = (i: number, step: number) => i === 0 || i === n - 1 || (i % step === 0 && i >= step * 1.5 && n - 1 - i >= step * 1.5);
+  const { sm, md, lg } = tickPlan(labels);
 
   // Bantlar: sıralar sınırlanır, değer aralığın toplamı. Sütun bir noktanın yarım adım iki yanına uzanır.
   const half = n < 2 ? 50 : 50 / (n - 1);
   const marked = bands.map((b) => {
     const from = Math.max(0, Math.min(n - 1, b.from));
     const to = Math.max(from, Math.min(n - 1, b.to ?? b.from));
-    const sum = (s: AreaSeries) => s.values.slice(from, to + 1).reduce((a, v) => a + (v ?? 0), 0);
+    const sum = (s: AreaSeries) => s.values.slice(from, to + 1).reduce<number>((a, v) => a + (v ?? 0), 0);
     const left = Math.max(0, pct(from) - half);
     const right = Math.min(100, pct(to) + half);
     const center = (left + right) / 2;
     const where = from === to ? labels[from] : `${labels[from]} – ${labels[to]}`;
-    return { ...b, from, to, left, right, center, where, tone: b.tone ?? "neutral", totals: series.map(sum) };
+    return { ...b, from, to, left, right, center, where, tone: b.tone ?? "neutral", totals: series.map(sum), blank: series.map((s) => s.values.slice(from, to + 1).every((v) => v === null)) };
   });
   const bandAt = (i: number) => marked.find((b) => i >= b.from && i <= b.to);
 
@@ -222,7 +251,7 @@ export function AreaChart({
     event.preventDefault();
     setActive(next);
     const band = bandAt(next);
-    setLive(`${labels[next]}${band ? ` (${band.label})` : ""}: ${series.map((s) => `${s.label} ${fmt(s.values[next] ?? 0)}`).join(", ")}`);
+    setLive(`${labels[next]}${band ? ` (${band.label})` : ""}: ${series.map((s) => `${s.label} ${read(s.values[next])}`).join(", ")}`);
   }
 
   const draw = (delay: number) => ({ duration: reduce ? 0 : 1.1, delay: reduce ? 0 : delay, ease: EASE });
@@ -248,7 +277,7 @@ export function AreaChart({
             <tr key={label + i}>
               <th scope="row">{label}</th>
               {series.map((s) => (
-                <td key={s.label}>{fmt(s.values[i] ?? 0)}</td>
+                <td key={s.label}>{read(s.values[i])}</td>
               ))}
             </tr>
           ))}
@@ -256,7 +285,7 @@ export function AreaChart({
       </table>
         {marked.length ? (
           <p>
-            İşaretli dönemler: {marked.map((b) => `${b.label}, ${b.where}: ${series.map((s, si) => `${s.label} ${fmt(b.totals[si])}`).join(", ")}`).join("; ")}.
+            İşaretli dönemler: {marked.map((b) => `${b.label}, ${b.where}: ${series.map((s, si) => `${s.label} ${b.blank[si] ? "Veri Yok" : fmt(b.totals[si])}`).join(", ")}`).join("; ")}.
           </p>
         ) : null}
       </div>
@@ -320,12 +349,12 @@ export function AreaChart({
               {[...series].reverse().map((s, ri) => {
                 const si = series.length - 1 - ri;
                 const tone = (s.series ?? ((si + 1) as Series)) - 1;
-                const pts = s.values.map((v, i) => [x(i), y(v)] as const);
+                const runs = segments(s.values).map((run) => run.map(([i, v]) => [x(i), y(v)] as const));
                 return (
                   <g key={s.label} clipPath={`url(#${clip})`}>
                     {s.dashed ? null : (
                       <m.path
-                        d={areaPath(pts, H)}
+                        d={runs.map((pts) => areaPath(pts, H)).join("")}
                         className={FILL[tone]}
                         initial={{ opacity: 0 }}
                         animate={seen ? { opacity: 1 } : undefined}
@@ -333,7 +362,7 @@ export function AreaChart({
                       />
                     )}
                     <path
-                      d={monotonePath(pts)}
+                      d={runs.map(monotonePath).join("")}
                       fill="none"
                       strokeWidth={s.dashed ? 1.5 : 2}
                       strokeDasharray={s.dashed ? "5 5" : undefined}
@@ -348,7 +377,10 @@ export function AreaChart({
             </svg>
 
             {/* Bant çipleri çizginin ÜSTÜNDE (okunur kalsın), balonun altında. Kenara yakın çip içeri yaslanır. */}
-            {marked.map((b) => {
+            {marked.map((b, bi) => {
+              // Öncekine yakın düşen çip gizlenir (telefonda eşik geniş): bant rengi ve eksen etiketi kalır, yazılar üst üste binmez.
+              const gap = Math.min(...marked.slice(0, bi).map((o) => Math.abs(b.center - o.center)), 100);
+              const crowded = gap < 12 ? "hidden" : gap < 34 && "max-sm:hidden";
               // Telefonda çip grafiğin üçte birini kaplar: kenara yaslanma eşiği daha geniş, yoksa kartın dışına taşar.
               const align =
                 b.center < 14
@@ -365,12 +397,13 @@ export function AreaChart({
               return (
                 <div key={`chip-${b.label}-${b.from}`} aria-hidden>
                   {/* İmleç bu bantta: balon aynı değeri söylüyor, üst çip çekilir (üst üste binmesin). */}
-                  <span className={cn(chip, "top-1.5 transition-opacity duration-150", align, active !== null && bandAt(active) === b && "opacity-0")} style={at}>
+                  <span className={cn(chip, crowded, "top-1.5 transition-opacity duration-150", align, active !== null && bandAt(active) === b && "opacity-0")} style={at}>
                     <span className={cn("font-medium", BAND_TEXT[b.tone])}>{b.label}</span>
-                    <span className="font-semibold text-strong tabular-nums">{compact.format(b.totals[0] ?? 0)}</span>
+                    {b.blank[0] ? null : <span className="font-semibold text-strong tabular-nums">{compact.format(b.totals[0] ?? 0)}</span>}
                   </span>
-                  {series[1] ? (
-                    <span className={cn(chip, "bottom-1.5", align)} style={at}>
+                  {/* İlk seride değer yoksa ikincinin çipi de yok: karşılaştıracak sayı kalmadı. */}
+                  {series[1] && !b.blank[0] && !b.blank[1] ? (
+                    <span className={cn(chip, crowded, "bottom-1.5", align)} style={at}>
                       <span className={cn("size-1.5 rounded-full", SERIES_BG[(series[1].series ?? 2) - 1])} />
                       {/* Telefonda iki alt çip yan yana sığsın: adı lejant söylüyor, çipte nokta + değer kalır. */}
                       <span className="text-muted max-sm:hidden">{series[1].label}</span>
@@ -391,7 +424,8 @@ export function AreaChart({
                 <span className="absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-line-strong" />
                 {series.map((s, si) => {
                   const tone = (s.series ?? ((si + 1) as Series)) - 1;
-                  const v = s.values[active] ?? 0;
+                  const v = s.values[active];
+                  if (v === null || v === undefined) return null;
                   return (
                     <span key={s.label} className="absolute top-0 left-0 h-full w-0" style={{ transform: `translateY(${(1 - v / top) * 100}%)` }}>
                       <span className={cn("absolute top-0 left-0 size-2.5 -translate-1/2 rounded-full ring-2 ring-overlay", SERIES_BG[tone])} />
@@ -410,7 +444,7 @@ export function AreaChart({
                       <li key={s.label} className="flex items-center gap-1.5 text-small whitespace-nowrap">
                         <span className={cn("size-2 shrink-0 rounded-[3px]", SERIES_BG[(s.series ?? ((si + 1) as Series)) - 1])} />
                         <span className="text-muted">{s.label}</span>
-                        <span className="ml-auto pl-3 font-semibold text-strong tabular-nums">{fmt(s.values[active] ?? 0)}</span>
+                        <span className="ml-auto pl-3 font-semibold text-strong tabular-nums">{read(s.values[active])}</span>
                       </li>
                     ))}
                   </ul>
@@ -430,9 +464,9 @@ export function AreaChart({
                 className={cn(
                   "absolute top-0 whitespace-nowrap",
                   i === 0 ? "left-0" : i === n - 1 ? "right-0" : "-translate-x-1/2",
-                  !showTick(i, stepSm) && "@max-lg:hidden",
-                  !showTick(i, stepMd) && "@lg:@max-4xl:hidden",
-                  !showTick(i, stepLg) && "@4xl:hidden",
+                  !sm.has(i) && "@max-lg:hidden",
+                  !md.has(i) && "@lg:@max-4xl:hidden",
+                  !lg.has(i) && "@4xl:hidden",
                   bandAt(i) && cn("font-semibold", BAND_TEXT[bandAt(i)!.tone]),
                 )}
                 style={i === 0 || i === n - 1 ? undefined : { left: `${pct(i)}%` }}

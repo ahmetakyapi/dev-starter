@@ -57,6 +57,8 @@ type IntegrationCardProps = {
   onConnect?: () => void;
   /** Sağ üstte durumun yanında: kebab menü. */
   menu?: ReactNode;
+  /** Yazılı eylem ("Bağlantıyı Kes"): açıklamanın altında, adı sıkıştırmaz. Üç nokta menüsü `menu`de kalır. */
+  action?: ReactNode;
   connectLabel?: string;
   /** Kart başlığı düzeyi, 2-4. Varsayılan 3. */
   headingLevel?: 2 | 3 | 4;
@@ -75,6 +77,7 @@ export function IntegrationCard({
   onToggle,
   onConnect,
   menu,
+  action,
   connectLabel = "Bağla",
   headingLevel = 3,
   className,
@@ -87,7 +90,7 @@ export function IntegrationCard({
           {icon}
         </span>
         <div className="min-w-0 flex-1">
-          <H className="truncate text-read font-semibold text-strong">{name}</H>
+          <H className="line-clamp-2 text-read font-semibold text-pretty text-strong">{name}</H>
           <p className="truncate text-small text-muted">{category}</p>
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -105,11 +108,12 @@ export function IntegrationCard({
               {connectLabel}
             </button>
           )}
-          {menu}
+          {action ? null : menu}
         </div>
       </header>
 
       <p className="line-clamp-2 text-small leading-relaxed text-body">{description}</p>
+      {action ? <div className="-ml-2.5 flex">{action}</div> : null}
 
       <footer className="mt-auto flex items-center justify-between gap-3 border-t border-line-soft pt-3 text-small text-muted">
         {connected ? (

@@ -137,6 +137,9 @@ function FigureMedia({ figure, share, caption }: { figure: string; share: number
   );
 }
 
+/** "Son 30 Gün" → "Son 30 gün": cümle içinde dönem adı küçük harfle sürer. */
+const sentence = (label: string) => label.charAt(0) + label.slice(1).toLocaleLowerCase("tr-TR");
+
 /** Asistanın dönem özeti: cümleler ve kartlar aynı `periodStats`ten, uydurma sayı yok. */
 function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; loading: boolean }) {
   if (loading) {
@@ -158,7 +161,7 @@ function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; lo
   return (
     <div className="grid grid-cols-1 gap-4">
       <p className="max-w-3xl text-base text-body">
-        {label} içinde {num.format(s.orderCount)} sipariş ve {tl.format(s.revenue)} ciro var{trend}.
+        {sentence(label)} içinde {num.format(s.orderCount)} sipariş ve {tl.format(s.revenue)} ciro var{trend}.
         {lead ? ` En çok alan ${lead.customer.name}; cirodaki payı %${pct(lead.revenue, s.revenue).toLocaleString("tr-TR")}.` : ""} Çözülen talep oranı %
         {resolvedPct.toLocaleString("tr-TR")}.
       </p>
@@ -574,7 +577,7 @@ export function RaporlarPage() {
         </div>
 
         <Well labelledBy="rapor-ozet">
-          <WellTitle id="rapor-ozet" hint={`Asistan ${PERIOD_NAMES[period]} verisinden yazdı; karta basınca ayrıntı açılır.`}>
+          <WellTitle id="rapor-ozet" hint="Seçili dönemin sipariş ve talep kayıtlarından; karta basınca ayrıntı açılır.">
             Dönem Özeti
           </WellTitle>
           <PeriodDigest s={s} label={PERIOD_NAMES[period]} loading={showSkeleton} />

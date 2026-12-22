@@ -106,7 +106,8 @@ const MARKER_CSS = `
 @media (prefers-reduced-motion: reduce) { .ui-map-pulse { animation: none; opacity: 0; } }`;
 
 const num = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
-const STEPS = [8, 22, 38, 56, 76] as const;
+/* Üst sınır %58: koyu temada beyaz etiket en dolu bölgede de 4,5:1 kalır. */
+const STEPS = [8, 20, 32, 45, 58] as const;
 
 export function RegionMap({
   title,

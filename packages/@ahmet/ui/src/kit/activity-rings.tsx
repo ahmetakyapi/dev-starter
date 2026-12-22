@@ -39,6 +39,9 @@ export type ActivityRing = {
 };
 
 const STROKE = ["stroke-chart-1", "stroke-chart-2", "stroke-chart-3", "stroke-chart-4", "stroke-chart-5", "stroke-chart-6"] as const;
+/** Türkçede ₺ ve % sayının önünde yazılır; öteki birimler arkasında. */
+const prefix = (unit?: string) => (unit === "₺" || unit === "%" ? unit : "");
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 const number = new Intl.NumberFormat("tr-TR");
 const percent = new Intl.NumberFormat("tr-TR", { style: "percent", maximumFractionDigits: 0 });
@@ -166,13 +169,13 @@ export function ActivityRings({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-small text-muted">{ring.label}</span>
                   <span className="block text-base font-semibold text-strong tabular-nums">
-                    {ring.unit === "₺" ? "₺" : ""}
+                    {prefix(ring.unit)}
                     {number.format(ring.value)}
                     <span className="font-medium text-muted">
                       {" "}
-                      / {ring.unit === "₺" ? "₺" : ""}
+                      / {prefix(ring.unit)}
                       {number.format(ring.goal)}
-                      {ring.unit && ring.unit !== "₺" ? ` ${ring.unit}` : ""}
+                      {ring.unit && !prefix(ring.unit) ? ` ${ring.unit}` : ""}
                     </span>
                   </span>
                 </span>

@@ -123,7 +123,7 @@ export function meterEvents(m: Meter): MeterEvent[] {
     push({
       kind: "gerilim",
       at: at(int(rand, 3, 80), int(rand, 0, 23), int(rand, 0, 59)),
-      title: rand() < 0.5 ? "Gerilim kesintisi" : "Düşük gerilim",
+      title: rand() < 0.5 ? "Gerilim Kesintisi" : "Düşük Gerilim",
       detail: rand() < 0.5 ? `${int(rand, 2, 41)} dakika süren kesinti, enerji kendiliğinden geldi.` : `Gerilim ${int(rand, 188, 205)} V'a düştü, ${int(rand, 3, 25)} dakika sürdü.`,
       tone: "warning",
     });
@@ -143,9 +143,11 @@ export function meterEvents(m: Meter): MeterEvent[] {
       if (flag === "manyetik") push({ kind: "manyetik", at: new Date(`${r.date}T09:10:00`), title: "Manyetik Müdahale", detail: `${r.period} okumasında manyetik alan bayrağı bulundu.`, tone: "danger" });
     }
   }
-  push({ kind: "okuma", at: at(0, 0, 5), title: "Gece Yarısı Endeksi Alındı", detail: m.comm === "elle" ? "Elle okunan sayaç: otomatik endeks yok." : "Günlük endeks ve 15 dakikalık yük profili baş uç sistemine iletildi.", tone: "success" });
+  // İletişimi kopan sayaçtan son paketten sonra otomatik kayıt gelmez; elle okunanda gece endeksi hiç yok.
+  const lost = m.status === "iletisim-yok";
+  if (m.comm !== "elle") push({ kind: "okuma", at: lost ? new Date(m.lastSeen.getFullYear(), m.lastSeen.getMonth(), m.lastSeen.getDate(), 0, 5) : at(0, 0, 5), title: "Gece Yarısı Endeksi Alındı", detail: "Günlük endeks ve 15 dakikalık yük profili baş uç sistemine iletildi.", tone: "success" });
 
-  return out.filter((e) => e.at <= TODAY).sort((a, b) => b.at.getTime() - a.at.getTime());
+  return out.filter((e) => e.at <= (lost ? m.lastSeen : TODAY)).sort((a, b) => b.at.getTime() - a.at.getTime());
 }
 
 /* --- Okumalar: gecikme, tur planı, toplu içe aktarma -------------------------- */

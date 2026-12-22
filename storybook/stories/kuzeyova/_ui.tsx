@@ -159,7 +159,8 @@ export function PageHead({ title, description, actions, crumb, greeting }: { tit
   const listLabel = info.label;
   const items = [
     { label: "Kuzeyova", href: href("dashboard"), icon: <Zap /> },
-    { label: info.section },
+    // Ayrıntıda bölüm adı düşer: yer, kaydın kendi adına kalır.
+    ...(detail ? [] : [{ label: info.section }]),
     detail ? { label: listLabel, href: href(page) } : { label: title },
     ...(detail ? [{ label: detail }] : []),
   ];

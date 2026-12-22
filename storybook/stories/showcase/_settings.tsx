@@ -398,7 +398,7 @@ export function AyarlarPage() {
             Günlük Özet Saati
           </WellTitle>
           <div className="grid flex-1 grid-cols-1 content-center rounded-xl bg-surface px-4 pt-5 pb-4 ring-1 ring-inset ring-line-soft">
-            <TimeScrubber label="Günlük Özet Saati" value={prefs.digestAt} onValueChange={(digestAt) => setPrefs((p) => ({ ...p, digestAt }))} hint="Hafta İçi Her Gün" />
+            <TimeScrubber label="Günlük Özet Saati" value={prefs.digestAt} onValueChange={(digestAt) => setPrefs((p) => ({ ...p, digestAt }))} hint="Her Gün" />
           </div>
         </Well>
       </>
@@ -539,7 +539,7 @@ export function AyarlarPage() {
           <WellTitle id="ayar-kisayol" hint="Mac'te ⌘, Windows ve Linux'ta Ctrl.">
             Klavye Kısayolları
           </WellTitle>
-          <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+          <ul className="grid flex-1 auto-rows-fr grid-cols-1 gap-x-8 sm:grid-cols-2">
             {SHORTCUTS.map((s) => (
               <li key={s.label} className="flex min-h-11 items-center justify-between gap-3 border-t border-line-soft py-2 text-base text-body">
                 {s.label}
@@ -579,7 +579,7 @@ export function AyarlarPage() {
             label: t.label,
             panel: opened.includes(t.value) ? (
               <div className="grid grid-cols-1 gap-4">
-                <TocNav label={`${t.label} Bölümleri`} sections={t.sections} />
+                <TocNav label={`${t.label} Bölümleri`} sections={t.sections} numbered={false} align="start" />
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{panels[t.value]}</div>
               </div>
             ) : null,

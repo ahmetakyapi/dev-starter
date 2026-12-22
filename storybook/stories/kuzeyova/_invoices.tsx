@@ -117,7 +117,7 @@ import { AgingBars, BarTarget, EmptyStateX, FilterBar, PageHero, UnitLegend, fmt
 import { useCan, currentUser } from "./_permissions";
 import { COLLECTION_SCOPE, collectionRate } from "./_selectors";
 import { requestInvoiceCancel, useStoreVersion } from "./_store";
-import { IconTile, InvoiceBadge, PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
+import { CARD, IconTile, InvoiceBadge, PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
 
 /* ======================================================================== */
 /* Ortak                                                                     */
@@ -549,7 +549,7 @@ function InvoiceList({ params, go }: PageProps) {
                   type="button"
                   aria-pressed={bucket === b.id}
                   onClick={() => setBucket(b.id)}
-                  className="cursor-pointer rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-primary aria-pressed:bg-primary-wash"
+                  className="cursor-pointer max-sm:last:col-span-2 rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-primary aria-pressed:bg-primary-wash"
                 >
                   <span className="block text-small text-muted">{b.label}</span>
                   <span className="kz-mono text-heading font-semibold text-strong">{num.format(b.count)}</span>
@@ -679,7 +679,7 @@ function InvoiceList({ params, go }: PageProps) {
         ) : null}
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-          <ChartCard id="fat-donem" className="xl:col-span-2" label="Dönem Tahakkuku" value={fmtTlCompact(all.filter((i) => !i.cancelled && chartPeriods.includes(i.period)).reduce((s, i) => s + i.total, 0))} change={null} changeLabel="son altı dönem">
+          <ChartCard id="fat-donem" className={`${CARD} xl:col-span-2`} label="Dönem Tahakkuku" value={fmtTlCompact(all.filter((i) => !i.cancelled && chartPeriods.includes(i.period)).reduce((s, i) => s + i.total, 0))} change={null} changeLabel="son altı dönem">
             <StackedBarChart
               title="Dönemlere Göre Tutar Durumu"
               data={stacked}
@@ -690,7 +690,7 @@ function InvoiceList({ params, go }: PageProps) {
             />
             <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
           </ChartCard>
-          <ChartCard id="fat-tur" label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
+          <ChartCard id="fat-tur" className={CARD} label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
             <BarTarget rows={byKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Tahakkuk" />
             <div className="mt-5 border-t border-line-soft pt-4">
               <p className="mb-1 text-small font-medium text-strong">Türe Göre Geciken Alacak</p>

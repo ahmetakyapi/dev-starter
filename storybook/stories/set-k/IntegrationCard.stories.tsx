@@ -67,3 +67,16 @@ export const Default: Story = {
     await expect(canvas.getByRole("switch", { name: "Takvim: eşitleme" })).toBeInTheDocument();
   },
 };
+
+export const WithAction: Story = {
+  name: "Kart İçi İşlem",
+  parameters: { docs: { description: { story: "`action`: açıklamanın altındaki ikincil işlem (bağlantıyı kes, günlüğü aç). Anahtar eşitlemeyi durdurur, bu işlem bağlantının kendisine dokunur." } } },
+  render: (args) => (
+    <div className="mx-auto max-w-sm p-6">
+      <IntegrationCard {...args} syncing onToggle={() => {}} action={<button type="button" className="min-h-11 text-small font-semibold text-body underline-offset-4 hover:underline">Bağlantıyı Kes</button>} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("button", { name: "Bağlantıyı Kes" })).toBeVisible();
+  },
+};

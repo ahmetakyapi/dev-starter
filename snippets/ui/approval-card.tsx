@@ -266,15 +266,14 @@ export function ApprovalCard({
           <div className="flex flex-wrap justify-end gap-2">
             <button type="button" data-decide="rejected" disabled={busy} onClick={() => decide("rejected", text)} className={cn(BTN, "bg-overlay text-strong ring-1 ring-line hover:bg-surface")}>
               {spinning && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
+              {spinning && pressed === "rejected" ? null : <X aria-hidden className="size-4" />}
               {rejectLabel}
             </button>
-            <button type="button" data-decide="approved" disabled={busy} onClick={() => decide("approved", text)} className={cn(BTN, "bg-strong text-page shadow-raised hover:bg-strong/90")}>
+            <button type="button" data-decide="approved" disabled={busy} onClick={() => decide("approved", text)} className={cn(BTN, "bg-primary text-on-primary shadow-cta hover:bg-primary-hover")}>
               {spinning && pressed === "approved" ? (
                 <Spinner size="sm" label="Gönderiliyor" tone="current" />
               ) : (
-                <span aria-hidden className="grid size-4 place-items-center rounded-full bg-success text-on-brand">
-                  <Check className="size-2.5" strokeWidth={3.5} />
-                </span>
+                <Check aria-hidden className="size-4" />
               )}
               {approveLabel}
             </button>
@@ -337,10 +336,12 @@ export function ApprovalStrip({
         <span className="flex gap-1.5">
           <button type="button" data-decide="rejected" disabled={busy} onClick={() => decide("rejected", "")} className={cn(PILL, "text-danger")}>
             {spinning && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
+            {spinning && pressed === "rejected" ? null : <X aria-hidden className="size-3.5" />}
             {rejectLabel}
           </button>
           <button type="button" data-decide="approved" disabled={busy} onClick={() => decide("approved", "")} className={cn(PILL, "text-success")}>
             {spinning && pressed === "approved" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
+            {spinning && pressed === "approved" ? null : <Check aria-hidden className="size-3.5" />}
             {approveLabel}
           </button>
         </span>

@@ -214,8 +214,8 @@ export function CagriPage({ params, go }: PageProps) {
     </div>
   );
 
-  const panels: { value: TabId; label: string; panel: ReactNode }[] = [
-    { value: "liste", label: `Açık Çağrılar (${open.length})`, panel: <div className="pt-5">{list}</div> },
+  const panels: { value: TabId; label: string; count?: number; panel: ReactNode }[] = [
+    { value: "liste", label: "Açık Çağrılar", count: open.length || undefined, panel: <div className="pt-5">{list}</div> },
     { value: "yogunluk", label: "Yoğunluk ve Memnuniyet", panel: density },
   ];
 
@@ -254,7 +254,7 @@ export function CagriPage({ params, go }: PageProps) {
           ]}
         />
 
-        <Tabs aria-label="Çağrı Merkezi Görünümleri" variant="underline" value={tab} onValueChange={(v) => go("calls", { tab: v })} items={panels.map((p) => ({ value: p.value, label: p.label, panel: p.value === tab ? p.panel : null }))} />
+        <Tabs aria-label="Çağrı Merkezi Görünümleri" variant="underline" value={tab} onValueChange={(v) => go("calls", { tab: v })} items={panels.map((p) => ({ value: p.value, label: p.label, count: p.count, panel: p.value === tab ? p.panel : null }))} />
       </PageBody>
 
       <CallSheet call={detail ?? null} canCall={canCall} onClose={() => go("calls", { tab })} go={go} />

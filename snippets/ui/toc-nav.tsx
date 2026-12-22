@@ -37,6 +37,9 @@ const CSS = `
 @keyframes ui-toc-progress { from { scale: 0 1; } to { scale: 1 1; } }`;
 
 type TocNavProps = {
+  /** Sıra anlam taşıyorsa (makale, adım) numara; ayar bölümlerinde `false`. */
+  numbered?: boolean;
+  align?: "center" | "start";
   sections: readonly TocSection[];
   label?: string;
   /** Yapışkan üst boşluk (başlık çubuğu varsa onun boyu). */
@@ -44,7 +47,7 @@ type TocNavProps = {
   className?: string;
 };
 
-export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", className }: TocNavProps) {
+export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", numbered = true, align = "center", className }: TocNavProps) {
   const [active, setActive] = useState(sections[0]?.id);
   const list = useRef<HTMLUListElement>(null);
   // Tıklanan bölüm görünür kaldıkça etkin kalır: iki sütunlu düzende yan yana
@@ -112,7 +115,7 @@ export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", classN
       <style href="ui-toc-nav" precedence="default">
         {CSS}
       </style>
-      <div className="relative mx-auto w-fit max-w-full overflow-hidden rounded-xl bg-overlay shadow-floating ring-1 ring-line">
+      <div className={cn("relative w-fit max-w-full overflow-hidden rounded-xl bg-overlay shadow-floating ring-1 ring-line", align === "center" && "mx-auto")}>
         <ul ref={list} className="flex gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]">
           {sections.map((s, i) => {
             const on = s.id === active;
@@ -127,9 +130,11 @@ export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", classN
                     on ? "bg-surface-raised text-strong" : "text-muted hover:text-strong",
                   )}
                 >
-                  <span aria-hidden className="font-mono text-micro text-muted tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  {numbered ? (
+                    <span aria-hidden className="font-mono text-micro text-muted tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  ) : null}
                   {s.label}
                 </a>
               </li>

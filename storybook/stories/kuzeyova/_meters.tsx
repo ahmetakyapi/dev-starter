@@ -486,7 +486,7 @@ function MeterList({ params, go }: PageProps) {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3">
                 <p className="text-small text-muted" aria-live="polite">
-                  {fmtNum(visible.length)} / {fmtNum(sorted.length)} sayaç gösteriliyor · j/k ile satır gez
+                  {fmtNum(visible.length)} / {fmtNum(sorted.length)} sayaç gösteriliyor<span className="pointer-coarse:hidden"> · J ve K ile satır gez</span>
                 </p>
                 {sorted.length > ui.shown ? (
                   <Button variant="secondary" size="sm" onClick={() => meterListUi.set((s) => ({ ...s, shown: s.shown + PAGE_SIZE }))}>
@@ -615,7 +615,9 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
     return [...extra, ...meterEvents(m)].sort((a, b) => b.at.getTime() - a.at.getTime());
   }, [m, ops.clockSyncedAt, ops.inRoute, related.length, workOrders]);
 
-  const profileDay = dayKey(addDays(TODAY, -Number(day)));
+  // İletişimi kopan sayaçta profil son tam günden geriye gider: kopuştan sonrası için veri yok.
+  const lost = m.status === "iletisim-yok";
+  const profileDay = dayKey(addDays(lost ? m.lastSeen : TODAY, -Number(day)));
   const profile = useMemo(() => loadProfile(m.id, profileDay), [m.id, profileDay]);
   const hourly = Array.from({ length: 24 }, (_, h) => {
     const slice = profile.slice(h * 4, h * 4 + 4).filter((p) => !p.missing);
@@ -699,7 +701,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               <ArrowLeft aria-hidden /> Sayaçlara Dön
             </Button>
             <Button variant="primary" size="sm" onClick={startLive} disabled={live.state === "reading" || m.status === "iletisim-yok"}>
-              {live.state === "reading" ? <Spinner size="sm" label="Okunuyor" /> : <RadioTower aria-hidden />} Anlık okuma iste
+              {live.state === "reading" ? <Spinner size="sm" label="Okunuyor" /> : <RadioTower aria-hidden />} Anlık Okuma İste
             </Button>
           </>
         }
@@ -761,7 +763,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               changeLabel={`en yüksek talep, ${peak.time}`}
               id="yuk-grafik"
               className="rounded-xl bg-overlay p-1.5 shadow-raised ring-1 ring-line"
-              action={<SegmentedControl aria-label="Gün" size="sm" value={day} onValueChange={setDay} options={[{ value: "1", label: "Dün" }, { value: "2", label: "2 Gün" }, { value: "7", label: "7 Gün" }]} />}
+              action={<SegmentedControl aria-label="Gün" size="sm" value={day} onValueChange={setDay} options={[{ value: "1", label: lost ? "Son Gün" : "Dün" }, { value: "2", label: "2 Gün" }, { value: "7", label: "7 Gün" }]} />}
             >
               <AreaChart title={`${m.serial} ${dayLabel(profileDay)} saatlik talep`} labels={hourly.map((_, h) => String(h).padStart(2, "0"))} series={[{ label: "Talep", values: hourly, series: 3 }]} unit="kW" valueFormat={{ maximumFractionDigits: 2 }} height="h-44" />
             </ChartCard>
@@ -787,6 +789,12 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
             </div>
             <div className="px-3 pb-3 md:hidden">
               <RecordList label="Sayacın Son Okumaları" items={readingItems} />
+            </div>
+          </Panel>
+
+          <Panel title="Olay Günlüğü" note="Son 90 gün" id="olaylar">
+            <div className="p-4 sm:p-5">
+              <Timeline events={timeline} />
             </div>
           </Panel>
         </div>
@@ -885,12 +893,6 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               </ul>
             </Panel>
           ) : null}
-
-          <Panel title="Olay Günlüğü" note="Son 90 gün" id="olaylar">
-            <div className="p-4 sm:p-5">
-              <Timeline events={timeline} />
-            </div>
-          </Panel>
         </aside>
       </PageBody>
 

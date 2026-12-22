@@ -122,7 +122,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
         {unread.length ? (
           <span
             aria-hidden
-            className="absolute top-1.5 right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-micro leading-none font-bold text-on-primary tabular-nums ring-2 ring-page"
+            className="absolute top-0.5 right-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-micro leading-none font-bold text-on-primary tabular-nums ring-2 ring-page"
           >
             {badge}
           </span>
@@ -148,7 +148,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
                 className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md px-2.5 text-small font-medium text-primary-ink transition-[background-color,opacity] enabled:hover:bg-primary-wash disabled:cursor-default disabled:opacity-40 pointer-fine:min-h-8"
               >
                 <CheckCheck aria-hidden className="size-3.5" strokeWidth={2} />
-                Tümünü Okundu İşaretle
+                Tümünü Okundu Say
               </button>
             </div>
 

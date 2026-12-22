@@ -512,6 +512,7 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
             </nav>
           )}
           searchLabel="Ara"
+          railSearch={false}
           className="kz-shell [&>aside]:sticky [&>aside]:top-0 [&>aside]:h-dvh [&>aside]:self-start"
         >
           {loadingPage ? (

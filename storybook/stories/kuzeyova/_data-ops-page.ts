@@ -92,9 +92,8 @@ export function reliabilityOf(outages: readonly Outage[], days: number) {
 export function dailyOpen(outages: readonly Outage[], days: number) {
   return Array.from({ length: days }, (_, i) => {
     const day = addDays(TODAY, i - (days - 1));
-    const start = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime();
-    const end = start + 86_400_000;
-    return outages.filter((o) => o.kind === "plansiz" && o.start.getTime() < end && (o.end === null ? true : o.end.getTime() >= start)).length;
+    const end = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime() + 86_400_000;
+    return outages.filter((o) => o.kind === "plansiz" && o.start.getTime() < end && (o.end === null || o.end.getTime() >= end)).length;
   });
 }
 

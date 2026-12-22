@@ -57,10 +57,12 @@ export function OpenTicketsCard({ className }: { className?: string }) {
 
 /* ── Gelen Kutusu: müşteri paneli ─────────────────────────────────────── */
 
+const AREA: Readonly<Record<string, string>> = { İstanbul: "212", Bodrum: "252", Muğla: "252", Antalya: "242", Ankara: "312", Eskişehir: "222", İzmir: "232", Trabzon: "462" };
+
 /** Kurgusal iletişim: telefon 555'li, e-posta ayrılmış `.example` alanında. */
 const contactOf = (id: string) => {
   const i = Math.max(0, CUSTOMERS.findIndex((c) => c.id === id));
-  return { phone: `0 212 555 01 ${String(10 + i * 7).padStart(2, "0")}`, email: `satinalma@${id}.example` };
+  return { phone: `0 ${AREA[CUSTOMERS[i].city] ?? "212"} 555 01 ${String(10 + i * 7).padStart(2, "0")}`, email: `satinalma@${id}.example` };
 };
 
 /** Talebin müşterisi: iletişim, sipariş özeti ve çözüldüyse karar damgası. */
@@ -87,10 +89,11 @@ export function TicketCustomerPanel({ t }: { t: Ticket }) {
           ]}
         />
       </DetailSection>
-      <DetailSection title="Sipariş Özeti" count={mine.length} headingLevel={4}>
+      <DetailSection title="Sipariş Geçmişi" headingLevel={4}>
         <KeyValueList
           items={[
-            { label: "Teslim Edilen Tutar", value: <Money value={spent} currency="TRY" /> },
+            { label: "Toplam Sipariş", value: num.format(mine.length) },
+            { label: "Teslim Edilen Tutar", value: <Money value={spent} currency="TRY" fractionless /> },
             { label: "Geciken Sipariş", value: num.format(late), tone: late ? "danger" : "neutral" },
           ]}
         />

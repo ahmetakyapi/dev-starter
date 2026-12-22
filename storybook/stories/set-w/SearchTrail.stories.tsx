@@ -48,7 +48,7 @@ export const Running: Story = {
   name: "Sürüyor",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("button", { name: "3 arama yapıldı" })).toHaveAttribute("aria-expanded", "true");
+    await expect(canvas.getByRole("button", { name: "Aranıyor" })).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("status")).toHaveTextContent("Aranıyor: React bileşen lisansı ticari kullanım");
     const sources = canvas.getByRole("button", { name: /Kaynaklar/ });
     await userEvent.click(sources);

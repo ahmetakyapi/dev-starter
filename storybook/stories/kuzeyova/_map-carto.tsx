@@ -314,8 +314,8 @@ export function CartoMap({
           ))}
         </g>
 
-        {/* İlçeler */}
-        <g aria-hidden>
+        {/* İlçeler: telefonda yazı 6 px'e iniyordu, orada yalnız bölge adları kalır. */}
+        <g aria-hidden className="max-sm:hidden">
           {TOWNS.map((t) => (
             <g key={t.name}>
               <circle cx={t.at[0]} cy={t.at[1]} r="1.8" style={{ fill: L.town }} />
@@ -336,7 +336,7 @@ export function CartoMap({
                 <text x={s.at[0]} y={s.at[1]} textAnchor="middle" fontSize={9.5} className="font-semibold tracking-[0.16em]" style={{ fill: L.label, paintOrder: "stroke", stroke: L.halo, strokeWidth: 3 } as CSSProperties}>
                   {r.label.toLocaleUpperCase("tr-TR")}
                 </text>
-                <text x={s.at[0]} y={s.at[1] + 11} textAnchor="middle" fontSize={10} className="font-medium tabular-nums" style={{ fill: r.tone === "danger" ? "var(--danger)" : L.town, paintOrder: "stroke", stroke: L.halo, strokeWidth: 2.6 } as CSSProperties}>
+                <text x={s.at[0]} y={s.at[1] + 11} textAnchor="middle" fontSize={10} className="font-medium tabular-nums" style={{ fill: r.tone === "danger" ? (night ? "color-mix(in oklab, var(--danger) 45%, white)" : "var(--danger)") : L.town, paintOrder: "stroke", stroke: L.halo, strokeWidth: 2.6 } as CSSProperties}>
                   {r.value}
                 </text>
               </g>

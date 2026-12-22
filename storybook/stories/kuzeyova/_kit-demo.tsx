@@ -87,7 +87,7 @@ function RoleSwitch() {
           role="radio"
           aria-checked={current === r.id}
           onClick={() => setViewAs(r.id)}
-          className={`min-h-9 cursor-pointer rounded-full border px-3 text-base font-medium ${current === r.id ? "border-transparent bg-primary-wash text-primary-ink" : "border-line bg-overlay text-body shadow-raised"}`}
+          className={`min-h-11 cursor-pointer pointer-fine:min-h-9 rounded-full border px-3 text-base font-medium ${current === r.id ? "border-transparent bg-primary-wash text-primary-ink" : "border-line bg-overlay text-body shadow-raised"}`}
         >
           {r.label}
         </button>
@@ -130,7 +130,7 @@ export function KitGallery() {
       <section aria-labelledby="kit-hero" className="grid gap-3">
         <h2 id="kit-hero" className="text-read font-semibold text-strong">PageHero ve Metric</h2>
         <PageHero
-          primary={{ label: "Tahsilat Oranı", value: fmtPct(94.4), delta: -2.5, deltaLabel: "önceki 3 aya göre", goodWhen: "up", spark: SPARK, foot: "Vadesi gelen faturalarda", icon: <Receipt /> }}
+          primary={{ label: "Tahsilat Oranı", value: fmtPct(94.4), delta: -2.5, deltaPoints: true, deltaLabel: "önceki 3 aya göre", goodWhen: "up", spark: SPARK, foot: "Vadesi gelen faturalarda", icon: <Receipt /> }}
           secondary={[
             { label: "Aktif Abone", value: "328", delta: 0.6, goodWhen: "up", foot: "Konut 180 · Ticarethane 75" },
             { label: "Tüketim", value: "2,6", unit: "GWh", delta: -9.6, goodWhen: "neutral", foot: "Okunan sayaçlar" },

@@ -64,7 +64,7 @@ export function IntegrationsWell() {
         <RequirementList
           title="Teklif Akışını Açmak İçin"
           items={[
-            { id: "muhasebe", name: "Muhasebe", icon: <CreditCard />, status: connected.has("muhasebe") ? "connected" : "missing" },
+            { id: "muhasebe", name: "Muhasebe", icon: <Calculator />, status: connected.has("muhasebe") ? "connected" : "missing" },
             { id: "takvim", name: "Takvim Eşitleme", icon: <CalendarDays />, status: connected.has("takvim") ? "connected" : "missing" },
           ]}
           onConnect={(id) => connect(id as AppId)}

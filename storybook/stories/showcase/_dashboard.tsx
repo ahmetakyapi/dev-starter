@@ -43,6 +43,7 @@ import {
   periodStats,
   tl,
   type Period,
+  WEEKDAY_NAMES,
 } from "./_data";
 import { ProductTour, type TourStep } from "@/components/ui/product-tour";
 import { Button } from "@/components/ui/Button";
@@ -136,7 +137,7 @@ function StatCell({
 }
 
 const TOUR: readonly TourStep[] = [
-  { target: "donem", title: "Dönemi Seç", body: "Hafta, ay ya da yıl: panodaki bütün sayılar bu seçime göre hesaplanır." },
+  { target: "donem", title: "Dönemi Seç", body: "Hafta, ay ya da yıl: Özet ve Ayrıntılar bu seçime göre hesaplanır." },
   { target: "ozet", title: "Özet", body: "Ciro, sipariş, sepet ve talep; her biri önceki döneme göre değişimiyle." },
   { target: "gecikme", title: "Geciken Siparişler", body: "Söz verilen tarihi geçenler en uzun bekleyenden başlar. Satıra tıkla, talebi aç." },
   { target: 'nav a[href="?view=inbox"]', title: "Gelen Kutusu", body: "Çözülmemiş talepler burada. Birden çok talebi seçip tek seferde işleyebilirsin." },
@@ -163,7 +164,7 @@ export function PanoPage() {
   const goals = [
     { label: "Ciro", value: s.revenue, goal: target, unit: "₺", series: 1 },
     { label: "Çözülen Talep", value: q.resolved, goal: s.ticketCount, unit: "talep", series: 2 },
-    { label: "30 Dakikada Yanıt", value: fastReplies, goal: Math.round(s.ticketCount * FIRST_REPLY_GOAL), unit: "talep", series: 3 },
+    { label: "30 Dakikada Yanıt", value: pct(fastReplies, s.ticketCount, 0), goal: Math.round(FIRST_REPLY_GOAL * 100), unit: "%", series: 3 },
   ] as const;
   // Birleşik grafikte en çok 10 sütun: 30 günlük dönem üçer günlük dilimlere toplanır (etiket dilimin ilk günü).
   const step = Math.ceil(w.buckets.length / 10);
@@ -388,7 +389,7 @@ export function PanoPage() {
         className={cn(CARD, "lg:col-span-2")}
         id="pano-gun"
         label="Haftanın Gününe Göre İlk Yanıt"
-        value={`${byWeekday.reduce((a, d) => (d.value > a.value ? d : a)).label} en yavaş`}
+        value={`${WEEKDAY_NAMES[byWeekday.reduce((best, d, i) => (d.value > byWeekday[best].value ? i : best), 0)]} En Yavaş`}
       >
         <TrackBarChart title="Haftanın Gününe Göre Ortalama İlk Yanıt Süresi (dakika)" data={byWeekday} series={1} height="h-44 lg:h-80" format={(v) => `${v} dk`} threshold={{ value: 30, label: "Hedef" }} />
       </ChartCard>

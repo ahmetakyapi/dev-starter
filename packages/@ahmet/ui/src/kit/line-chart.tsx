@@ -3,7 +3,7 @@ import { m, useInView, useReducedMotion } from "motion/react";
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../utils";
 import { SERIES_BG, type Series } from "./chart-card";
-import { monotonePath, niceTicks } from "./area-chart";
+import { monotonePath, niceTicks, segments, tickPlan } from "./area-chart";
 
 /**
  * Çizgi grafiği: sıralı bir eksende 2-5 seriyi KIYASLAMAK için (kanal başına
@@ -41,7 +41,8 @@ import { monotonePath, niceTicks } from "./area-chart";
 export type LineSeries = {
   /** Lejant, balon ve tablo adı: "Organik". */
   label: string;
-  values: readonly number[];
+  /** `null`: ölçüm yok, çizgi orada kopar. */
+  values: readonly (number | null)[];
   series?: Series;
   /** Kesik çizgi: tahmin, geçen dönem. */
   dashed?: boolean;
@@ -162,7 +163,7 @@ export function LineChart({
   const tone = (s: LineSeries, i: number) => (s.series ?? (((i % 6) + 1) as Series)) - 1;
   const shown = series.map((s, i) => ({ s, i })).filter(({ s }) => !hidden.has(s.label));
   const n = labels.length;
-  const max = Math.max(...shown.flatMap(({ s }) => s.values), target?.value ?? 0, 0);
+  const max = Math.max(...shown.flatMap(({ s }) => s.values.map((v) => v ?? 0)), target?.value ?? 0, 0);
   const ticks = niceTicks(max);
   const top = ticks.at(-1) || 1;
   const x = (i: number) => (n < 2 ? W / 2 : (i / (n - 1)) * W);
@@ -170,13 +171,7 @@ export function LineChart({
   const pct = (i: number) => (n < 2 ? 50 : (i / (n - 1)) * 100);
   const hPct = (v: number) => (v / top) * 100;
 
-  const stepSm = Math.max(1, Math.ceil(n / 4));
-  const stepMd = Math.max(1, Math.ceil(n / 6));
-  const stepLg = Math.max(1, Math.ceil(n / 10));
-  // Son etiket sağa yaslı: ona bir tam adımdan yakın düşen etiket gizlenir (area-chart ile aynı).
-  // Uçtaki etiketler kenara yaslı (ortalı değil), yani bir tam etiket enini kaplar: komşusu
-  // en az 1,5 adım uzakta olmalı, yoksa "15 Kas 00:0016 Kas 02:00" diye bitişir (26 Kasım 2026).
-  const showTick = (i: number, step: number) => i === 0 || i === n - 1 || (i % step === 0 && i >= step * 1.5 && n - 1 - i >= step * 1.5);
+  const { sm, md, lg } = tickPlan(labels);
 
   const nearest = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -184,8 +179,9 @@ export function LineChart({
     return Math.round(ratio * (n - 1));
   };
 
+  const read = (v: number | null | undefined) => (v === null || v === undefined ? "Veri Yok" : fmt(v));
   const rowsAt = (i: number) =>
-    shown.map(({ s, i: si }) => ({ s, si, v: s.values[i] ?? 0 })).sort((a, b) => b.v - a.v);
+    shown.map(({ s, i: si }) => ({ s, si, v: s.values[i] ?? null })).sort((a, b) => (b.v ?? -Infinity) - (a.v ?? -Infinity));
 
   function onKey(event: KeyboardEvent<HTMLDivElement>) {
     if (n === 0) return;
@@ -198,7 +194,7 @@ export function LineChart({
     if (next === null) return;
     event.preventDefault();
     setActive(next);
-    setLive(`${labels[next]}: ${rowsAt(next).map(({ s, v }) => `${s.label} ${fmt(v)}`).join(", ")}`);
+    setLive(`${labels[next]}: ${rowsAt(next).map(({ s, v }) => `${s.label} ${read(v)}`).join(", ")}`);
   }
 
   function toggle(key: string) {
@@ -235,7 +231,7 @@ export function LineChart({
               <tr key={label + i}>
                 <th scope="row">{label}</th>
                 {series.map((s) => (
-                  <td key={s.label}>{fmt(s.values[i] ?? 0)}</td>
+                  <td key={s.label}>{read(s.values[i])}</td>
                 ))}
                 {target ? <td>{fmt(target.value)}</td> : null}
               </tr>
@@ -307,7 +303,7 @@ export function LineChart({
                 {[...series].reverse().map((s, ri) => {
                   const si = series.length - 1 - ri;
                   const off = hidden.has(s.label);
-                  const d = monotonePath(s.values.map((v, i) => [x(i), y(v)] as const));
+                  const d = segments(s.values).map((run) => monotonePath(run.map(([i, v]) => [x(i), y(v)] as const))).join("");
                   return (
                     <m.path
                       key={s.label}
@@ -343,7 +339,7 @@ export function LineChart({
             {/* Veri noktası halkaları: HTML, esnemede yuvarlak kalsın */}
             {markers
               ? shown.map(({ s, i: si }) =>
-                  s.values.map((v, i) => (
+                  s.values.map((v, i) => v === null ? null : (
                     <span
                       key={`${s.label}-${i}`}
                       aria-hidden
@@ -388,7 +384,8 @@ export function LineChart({
               >
                 <span className="absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-line-strong" />
                 {shown.map(({ s, i: si }) => {
-                  const v = s.values[active] ?? 0;
+                  const v = s.values[active];
+                  if (v === null || v === undefined) return null;
                   return (
                     <span key={s.label} className="absolute top-0 left-0 h-full w-0" style={{ transform: `translateY(${100 - hPct(v)}%)` }}>
                       <span className={cn("absolute top-0 left-0 size-2.5 -translate-1/2 rounded-full ring-2 ring-overlay", SERIES_BG[tone(s, si)])} />
@@ -407,7 +404,7 @@ export function LineChart({
                       <li key={s.label} className="flex items-center gap-1.5 text-small whitespace-nowrap">
                         <span className={cn("size-2 shrink-0 rounded-[3px]", SERIES_BG[tone(s, si)])} />
                         <span className="text-muted">{s.label}</span>
-                        <span className="ml-auto pl-3 font-semibold text-strong tabular-nums">{fmt(v)}</span>
+                        <span className="ml-auto pl-3 font-semibold text-strong tabular-nums">{read(v)}</span>
                       </li>
                     ))}
                   </ul>
@@ -433,9 +430,9 @@ export function LineChart({
                 className={cn(
                   "absolute top-0 whitespace-nowrap",
                   i === 0 ? "left-0" : i === n - 1 ? "right-0" : "-translate-x-1/2",
-                  !showTick(i, stepSm) && "@max-lg:hidden",
-                  !showTick(i, stepMd) && "@lg:@max-4xl:hidden",
-                  !showTick(i, stepLg) && "@4xl:hidden",
+                  !sm.has(i) && "@max-lg:hidden",
+                  !md.has(i) && "@lg:@max-4xl:hidden",
+                  !lg.has(i) && "@4xl:hidden",
                 )}
                 style={i === 0 || i === n - 1 ? undefined : { left: `${pct(i)}%` }}
               >

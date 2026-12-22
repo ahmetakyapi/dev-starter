@@ -228,7 +228,7 @@ export function qualityOf(rows: readonly RawRow[]) {
 
 /* --- Toplama --------------------------------------------------------------------- */
 
-export type Bucket = { label: string; value: number; empty: boolean };
+export type Bucket = { label: string; value: number; empty: boolean; /** Bu dilimin paketlerinden bir kısmı gelmedi: toplamı olduğundan düşük görünür. */ partial: boolean };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const monthShort = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
@@ -274,11 +274,11 @@ export function bucketize(rows: readonly RawRow[], res: Resolution, measure: Mea
     const values = live.map(pick);
     const round = (v: number) => Math.round(v * 10_000) / 10_000;
     const value = empty ? 0 : measure.kind === "sum" ? values.reduce((s, v) => s + v, 0) : measure.kind === "max" ? Math.max(...values) : values.reduce((s, v) => s + v, 0) / values.length;
-    return { label: labelOf(g[0]), value: round(value), empty };
+    return { label: labelOf(g[0]), value: round(value), empty, partial: live.length > 0 && live.length < g.length };
   });
 }
 
-/** Boş (tamamen eksik) saatlerin ardışık aralıkları, en uzundan başlayarak en çok `limit` tane (grafik bandı). */
+/** Boş dilimlerin ardışık aralıkları, en uzundan başlayarak en çok `limit` tane (grafik bandı). */
 export function emptyRuns(buckets: readonly Bucket[], limit = 2): { from: number; to: number }[] {
   const runs: { from: number; to: number }[] = [];
   let start = -1;

@@ -216,7 +216,7 @@ export function SearchTrail({
   }, [running, startedAt]);
 
   const searches = steps.filter((s) => s.kind !== "read").length;
-  const heading = title ?? `${searches} arama yapıldı`;
+  const heading = title ?? (running ? "Aranıyor" : `${searches} arama yapıldı`);
   const time =
     elapsed !== undefined ? elapsed : startedAt !== undefined && now !== null ? Math.max(0, (now - startedAt) / 1000) : undefined;
   const current = steps.find((s) => s.status === "running");

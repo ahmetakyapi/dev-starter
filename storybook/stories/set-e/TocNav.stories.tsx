@@ -10,10 +10,10 @@ const SECTIONS = [
   { id: "toc-sss", label: "Sık Sorulanlar" },
 ];
 
-function Page() {
+function Page({ compact = false }: { compact?: boolean }) {
   return (
     <div className="mx-auto max-w-2xl px-4 pb-[60vh]">
-      <TocNav sections={SECTIONS} />
+      <TocNav sections={SECTIONS} numbered={!compact} align={compact ? "start" : undefined} />
       {SECTIONS.map((s, i) => (
         <section key={s.id} className="mt-10 grid gap-3">
           <h2 id={s.id} className="scroll-mt-24 text-heading font-semibold">
@@ -61,5 +61,16 @@ export const Default: Story = {
     await userEvent.click(within(nav).getByRole("link", { name: /Yayın/ }));
     await waitFor(() => expect(within(nav).getByRole("link", { name: /Yayın/ })).toHaveAttribute("aria-current", "location"));
     await expect(canvasElement.ownerDocument.getElementById("toc-yayin")).toHaveFocus();
+  },
+};
+
+export const Plain: Story = {
+  name: "Numarasız, Başa Yaslı",
+  parameters: { docs: { description: { story: "Sırası olmayan bölümler (ayar sayfası) için `numbered={false}`; içerik sola yaslıysa `align=\"start\"`." } } },
+  render: () => <Page compact />,
+  play: async ({ canvasElement }) => {
+    const nav = within(canvasElement).getByRole("navigation", { name: "Bu Sayfada" });
+    await expect(within(nav).getByRole("link", { name: "Kurulum" })).toBeVisible();
+    await expect(nav.textContent).not.toMatch(/1/);
   },
 };

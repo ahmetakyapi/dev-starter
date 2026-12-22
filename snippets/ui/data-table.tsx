@@ -332,7 +332,7 @@ export function ScaleBar({
   const ratio = Math.min(1, Math.abs(value) / max) * 100;
   const negative = value < 0;
   return (
-    <span aria-hidden className="mt-1.5 ml-auto block h-[3px] w-full max-w-32 rounded-full bg-line-soft">
+    <span aria-hidden data-scale-bar={signed ? "signed" : ""} className="mt-1.5 ml-auto block h-[3px] w-full max-w-32 rounded-full bg-line-soft">
       <span
         className={cn(
           "block h-full rounded-full",

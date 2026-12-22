@@ -111,6 +111,7 @@ export function TicketPriorityFactors({ t }: { t: Ticket }) {
     <FactorList
       title="Neden Öncelikli"
       severity={SEVERITY[t.priority] ?? "medium"}
+      severityLabel={t.priority}
       headingLevel={3}
       // Çekmecedeki öteki bölümlerle aynı genişlik.
       className="max-w-none"

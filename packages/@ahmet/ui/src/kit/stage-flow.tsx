@@ -32,12 +32,12 @@ export function StageFlow({ stages, title, className }: { stages: readonly FlowS
   const drops = stages.map((s, i) => (i === 0 ? 0 : Math.max(0, stages[i - 1].value - s.value)));
   const worst = drops.reduce((best, d, i) => (d > drops[best] ? i : best), 0);
   return (
-    <ol aria-label={title} className={cn("grid grid-flow-col auto-cols-[minmax(6.5rem,1fr)] overflow-x-auto [scrollbar-width:thin]", className)}>
+    <ol aria-label={title} className={cn("grid grid-flow-col auto-cols-[minmax(5rem,1fr)] overflow-x-auto [scrollbar-width:thin]", className)}>
       {stages.map((s, i) => {
         const share = s.value / first;
         const hot = i === worst && drops[i] > 0;
         return (
-          <li key={i} className="relative grid min-w-0 content-start gap-3 px-3 first:pl-0 last:pr-0">
+          <li key={i} className="relative grid min-w-0 content-start gap-3 px-2 first:pl-0 sm:px-3 last:pr-0">
             {/* Aşamalar arası kayıp: sütunların arasındaki ince çizginin üstünde. */}
             {i > 0 ? (
               <span aria-hidden className="absolute top-0 bottom-0 -left-px w-px bg-line-soft">

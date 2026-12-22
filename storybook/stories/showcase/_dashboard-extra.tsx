@@ -18,6 +18,7 @@ import {
   pct,
   type CalendarEvent,
   type PeriodStats,
+  WEEKDAY_NAMES,
 } from "./_data";
 import { CARD, Well } from "./_ui";
 
@@ -40,7 +41,7 @@ export function TicketStackCard({ s, className }: { s: PeriodStats; className?: 
   }));
   const busiest = data.reduce((best, d, i) => (d.values.reduce((a, b) => a + b, 0) > data[best].values.reduce((a, b) => a + b, 0) ? i : best), 0);
   return (
-    <ChartCard className={cn(CARD, className)} id="pano-gun-kanal" label="Gün ve Kanala Göre Talep" value={`${WEEKDAYS[busiest]} en yoğun`}>
+    <ChartCard className={cn(CARD, className)} id="pano-gun-kanal" label="Gün ve Kanala Göre Talep" value={`${WEEKDAY_NAMES[busiest]} En Yoğun`}>
       {/* Üst boşluk: en yüksek sütunun toplam balonu başlığa binmesin. */}
       <div className="pt-6">
         <StackedBarChart

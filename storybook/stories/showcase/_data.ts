@@ -41,6 +41,9 @@ export const num = new Intl.NumberFormat("tr-TR");
 export const shortDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
 export const longDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
 export const monthShort = new Intl.DateTimeFormat("tr-TR", { month: "short" });
+/** Pazartesiden başlayan tam gün adları: başlıkta kısaltma okunmaz. */
+export const WEEKDAY_NAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"] as const;
+
 const clockFormat = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
 /** Ekranda okunan saat: Türkçede noktayla, "11.30". Makine değeri gereken yerde kullanma. */
 export const clock = { format: (d: Date) => clockFormat.format(d).replace(":", ".") };
@@ -362,7 +365,8 @@ function generateStubs(): TicketStub[] {
         date,
         channel,
         firstResponseMin,
-        resolved: firstResponseMin !== null && rand() < 0.94,
+        // Bekleyen her talep Gelen Kutusu'nda: son sekiz günden eskisi açık kalmaz, sayılar ekranlar arasında tutar.
+        resolved: true,
         satisfied: rand() < 0.86 - (back / HISTORY_DAYS) * 0.1,
       });
     }

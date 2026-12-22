@@ -193,6 +193,7 @@ function Collections({ params, go }: PageProps) {
         <ChartCard id="od-pay" className={CARD} label="Bu Ay Kanal Payı" value={tlShort(all.filter((p) => p.date.startsWith(monthKey)).reduce((s, p) => s + p.amount, 0))} change={null}>
           <BarList title="Kanala Göre Aylık Tahsilat" columns={["Kanal", "Bin ₺"]} items={share} valueFormat={{ maximumFractionDigits: 0 }} series={1} />
           <div className="mt-5 border-t border-line-soft pt-4">
+            <p className="mb-2 text-small font-medium text-strong">Mutabakat Bekleyen · Bütün Dönemler</p>
             <BarList title="Kanala Göre Mutabakat Bekleyen" columns={["Kanal", "Ödeme"]} items={pendingByChannel} valueFormat={{ maximumFractionDigits: 0 }} series={3} />
           </div>
         </ChartCard>
@@ -754,6 +755,7 @@ function AutoPay({ params, go }: PageProps) {
 
 type Candidate = { customerId: string; debt: number; days: number; invoices: number };
 
+const slotShort = (d: Date) => new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
 const slotText = (d: Date) => new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(d);
 
 function Cuts({ go }: { go: PageProps["go"] }) {
@@ -807,7 +809,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
     if (!c.e.noticeAt) return <Badge tone={c.e.overdueDays >= 15 ? "warning" : "neutral"} dot>{c.e.overdueDays >= 15 ? "İhtar gerekli" : "Hatırlatma"}</Badge>;
     return <Badge tone="warning" dot>İhtar bekleme</Badge>;
   };
-  const reason = (c: (typeof candidates)[number]) => (c.e.eligible ? `Emir: ${slotText(slot)}` : c.e.blockers[0] ?? "");
+  const reason = (c: (typeof candidates)[number]) => (c.e.eligible ? `Emir ${slotShort(slot)}` : c.e.blockers[0] ?? "");
 
   const allPicked = candidates.length > 0 && candidates.every((c) => picked.includes(c.customerId));
   const columns: readonly Column<(typeof candidates)[number]>[] = [
@@ -829,7 +831,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
     },
     { key: "d", header: "Gecikme", numeric: true, render: (c) => <span className="kz-mono">{c.days} gün</span> },
     { key: "b", header: "Borç (Zam Dahil)", numeric: true, render: (c) => <span className="kz-mono font-medium text-strong">{tl(c.debt)}</span> },
-    { key: "s", header: "Durum", render: (c) => <span className="grid gap-0.5">{state(c)}<span className="text-micro text-muted">{reason(c)}</span></span> },
+    { key: "s", header: "Durum", width: "24%", render: (c) => <span className="grid gap-0.5">{state(c)}<span className="text-micro text-muted">{reason(c)}</span></span> },
   ];
   const items: RecordItem[] = candidates.map((c) => ({
     id: c.customerId,
@@ -864,8 +866,8 @@ function Cuts({ go }: { go: PageProps["go"] }) {
 
   return (
     <div className="grid grid-cols-1 gap-5">
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
-        <ChartCard id="od-yas" className={`${CARD} self-start xl:col-span-2`} label="Vadesi Geçen Bakiye" value={tlShort(totalDebt)} change={null} changeLabel="yaşa göre">
+      <div className="grid grid-cols-1 gap-5">
+        <ChartCard id="od-yas" className={CARD} label="Vadesi Geçen Bakiye" value={tlShort(totalDebt)} change={null} changeLabel="yaşa göre">
           <BarList
             title="Gecikme Yaşına Göre Bakiye (bin ₺)"
             columns={["Gecikme yaşı", "Bin ₺"]}
@@ -881,7 +883,6 @@ function Cuts({ go }: { go: PageProps["go"] }) {
         <Panel
           title="Kesilebilecek Aboneler"
           note={`${num.format(eligible.length)} abone kesilebilir. Yazılı ihtar, bekleme süresi, hassas abone, itiraz ve ödeme planı kuralları uygulanır (ÖRNEK parametre).`}
-          className="self-start xl:col-span-3"
           actions={
             <>
               <Button

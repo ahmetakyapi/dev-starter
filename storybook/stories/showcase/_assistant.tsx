@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CircleCheck, MessageSquarePlus } from "lucide-react";
+import { CircleCheck, MessageSquarePlus, Send } from "lucide-react";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { AgentPlan } from "@/components/ui/agent-plan";
 import { BorderBeam } from "@/components/ui/border-beam";
@@ -131,6 +131,7 @@ function SendApproval() {
               Gönderimi İptal Et
             </Button>
             <Button size="sm" onClick={() => setState("sent")}>
+              <Send aria-hidden />
               {MAILS.length} E-postayı Gönder
             </Button>
           </div>
@@ -192,7 +193,7 @@ function PlanTools({ planIndex }: { planIndex: number }) {
           status={status(2)}
           durationMs={1180}
           input={DELAYED.map((o) => o.id).join(", ")}
-          output={`${DELAYED.length} gönderi aktarma merkezinde bekliyor.`}
+          output={`${DELAYED.length} gönderi aktarma merkezinde bekliyor. Son konum 10.00'da alındı.`}
         />
       ) : null}
       {planIndex >= 4 ? (
@@ -308,7 +309,7 @@ export function AsistanPage() {
                 <AgentPlan steps={PLAN_STEPS} activeIndex={planIndex} stepLabels={PLAN_LABELS} title="Geciken Siparişler" />
               </BorderBeam>
               <PlanTools planIndex={planIndex} />
-              {done ? null : <TextShimmer live className="text-small">Taslaklar yazılıyor…</TextShimmer>}
+              {done ? null : <TextShimmer live className="text-small">{`${PLAN_LABELS[Math.min(planIndex, PLAN_LABELS.length - 1)]}…`}</TextShimmer>}
             </div>
           ),
         },

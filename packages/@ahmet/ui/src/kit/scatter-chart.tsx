@@ -49,7 +49,6 @@ const short = (text: string) => text.replace(/\sB$/, " bin");
 
 type Axis = { label: string; format?: Intl.NumberFormatOptions; unit?: string };
 
-const RING = ["ring-chart-1", "ring-chart-2", "ring-chart-3", "ring-chart-4", "ring-chart-5", "ring-chart-6"] as const;
 const W = 600;
 const H = 300;
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -280,10 +279,10 @@ export function ScatterChart({
                   {/* Giriş hareketi dış kapta; sönme/büyüme içte CSS ile (motion'ın satır içi opaklığı sınıfı ezmesin). */}
                   <span
                     className={cn(
-                      "absolute bottom-0 left-0 block -translate-x-1/2 translate-y-1/2 rounded-full ring-1 ring-inset transition-[opacity,scale] duration-200 ease-out",
+                      "absolute bottom-0 left-0 block -translate-x-1/2 translate-y-1/2 rounded-full ring-1 transition-[opacity,scale] duration-200 ease-out",
                       SERIES_BG[tone],
-                      RING[tone],
-                      off ? "opacity-0" : active !== null && !isActive ? "opacity-35" : "opacity-70",
+                      "ring-overlay",
+                      off ? "opacity-0" : active !== null && !isActive ? "opacity-35" : "opacity-100",
                       isActive && "scale-125 opacity-100 ring-2 ring-overlay",
                     )}
                     style={{ width: d, height: d }}
@@ -329,7 +328,7 @@ export function ScatterChart({
             {xt.map((t, i) => (
               <span
                 key={t}
-                className={cn("absolute top-0 whitespace-nowrap", i === 0 ? "left-0" : i === xt.length - 1 ? "right-0" : "-translate-x-1/2", i % 2 === 1 && i !== xt.length - 1 && "max-sm:hidden")}
+                className={cn("absolute top-0 whitespace-nowrap", i === 0 ? "left-0" : i === xt.length - 1 ? "right-0" : "-translate-x-1/2", xt.length > 4 && i % 2 === 1 && i !== xt.length - 1 && "max-sm:hidden")}
                 style={i === 0 || i === xt.length - 1 ? undefined : { left: `${px(t)}%` }}
               >
                 {short(cx.format(t))}

@@ -117,6 +117,9 @@
 /* Isı haritası tablo dokusunda ama veri tablosu değil: hücre boşluğu kareyi 2 px çizgiye indiriyordu. */
 [data-product="kuzeyova"] table.kz-heat td { padding: 0; }
 [data-product="kuzeyova"] table.kz-heat th { padding-inline: 0; }
+/* Pay çubuğu da sayıyla aynı kenardan başlar; artı/eksi yönlü çubuk ortadan açıldığı için dışarıda. */
+[data-product="kuzeyova"] table [data-scale-bar=""] { margin-left: 0; }
+[data-product="kuzeyova"] table [data-scale-bar=""] > span { margin-left: 0 !important; }
 /* Yetki matrisi: kutu kendi sütun başlığının altında ortada durur (tek hiza kuralı onu sola çekiyordu). */
 [data-product="kuzeyova"] .kz-center table :is(th, td):not(:first-child) { text-align: center; }
 /* Düz metin hücresi (tür, atanan) iki satıra kırılmaz; uzun metin taşıyan hücre kendi kırpmasını yapar. */

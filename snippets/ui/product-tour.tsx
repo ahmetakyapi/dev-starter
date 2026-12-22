@@ -236,7 +236,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "ÃœrÃ
             type="button"
             onClick={() => onOpenChange(false)}
             aria-label="Turu Kapat"
-            className="-mt-1.5 -mr-1.5 grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong"
+            className="-mt-2.5 -mr-2.5 grid size-11 place-items-center rounded-full pointer-fine:-mt-1.5 pointer-fine:-mr-1.5 pointer-fine:size-9 text-muted transition-colors hover:bg-surface-raised hover:text-strong"
           >
             <X aria-hidden className="size-4" strokeWidth={2} />
           </button>
@@ -259,7 +259,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "ÃœrÃ
               <button
                 type="button"
                 onClick={back}
-                className="min-h-10 shrink-0 rounded-md px-3 text-base font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong"
+                className="min-h-11 shrink-0 rounded-full px-3 pointer-fine:min-h-10 text-base font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong"
               >
                 Geri
               </button>
@@ -267,7 +267,7 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "ÃœrÃ
             <button
               type="button"
               onClick={next}
-              className="min-h-10 min-w-0 rounded-md bg-primary px-4 text-base font-semibold text-on-primary shadow-cta transition-[background-color,scale] duration-150 hover:bg-primary-hover active:scale-[0.97]"
+              className="min-h-11 min-w-0 rounded-full bg-primary px-4 pointer-fine:min-h-10 text-base font-semibold text-on-primary shadow-cta transition-[background-color,scale] duration-150 hover:bg-primary-hover active:scale-[0.97]"
             >
               <span className="block truncate">{following === -1 ? "Turu Bitir" : `SÄ±rada: ${steps[following].title}`}</span>
             </button>

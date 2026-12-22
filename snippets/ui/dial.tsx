@@ -198,7 +198,7 @@ export function Dial({
           className="absolute rounded-full bg-overlay shadow-raised transition-[rotate] duration-150"
           style={{ inset: size * 0.19, rotate: `${angle}deg` }}
         >
-          <span className="absolute top-[9%] left-1/2 h-[14%] w-1 -translate-x-1/2 rounded-full bg-primary" />
+          <span className="absolute top-[5%] left-1/2 h-[10%] w-1 -translate-x-1/2 rounded-full bg-primary" />
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0 grid place-content-center text-center">
           <DigitRoll value={value} format={format} className="text-title font-semibold tracking-tight text-strong" />

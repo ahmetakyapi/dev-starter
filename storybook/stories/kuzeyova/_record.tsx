@@ -51,7 +51,6 @@ type Form = {
   phone: string;
   email: string;
   sms: boolean;
-  eInvoice: boolean;
   kvkk: boolean;
   area: string;
   street: string;
@@ -86,7 +85,6 @@ const INITIAL: Form = {
   phone: "",
   email: "",
   sms: true,
-  eInvoice: false,
   kvkk: false,
   area: CITY_DISTRICTS[0].value,
   street: "",
@@ -163,7 +161,7 @@ function validate(step: number, f: Form): Errors {
   const e: Errors = {};
   if (step === 0) {
     if (f.name.trim().length < 3) e.name = f.kind === "bireysel" ? "Ad soyad en az 3 karakter olmalı." : "Unvan en az 3 karakter olmalı.";
-    if (f.kind === "bireysel" ? !validTckn(f.idNo) : !validVkn(f.idNo)) e.idNo = f.kind === "bireysel" ? "T.C. kimlik numarası geçersiz (11 hane, sağlama hanesi tutmuyor)." : "Vergi kimlik numarası geçersiz (10 hane, sağlama hanesi tutmuyor).";
+    if (f.kind === "bireysel" ? !validTckn(f.idNo) : !validVkn(f.idNo)) e.idNo = !f.idNo ? (f.kind === "bireysel" ? "T.C. kimlik numarasını yaz." : "Vergi kimlik numarasını yaz.") : f.kind === "bireysel" ? "T.C. kimlik numarası geçersiz (11 hane, sağlama hanesi tutmuyor)." : "Vergi kimlik numarası geçersiz (10 hane, sağlama hanesi tutmuyor).";
     else if (duplicateByIdentity(f) && !f.addOnTenancy) e.idNo = "Bu kimlikle kayıtlı bir abone var. Ek tesisat olarak açacaksanız aşağıdaki kutuyu işaretleyin.";
   }
   if (step === 1) {
@@ -472,7 +470,7 @@ export function KayitPage({ params, go }: PageProps) {
               e.preventDefault();
               next();
             }}
-            className="xl:col-span-2"
+            className={step === STEPS.length - 1 ? "xl:col-span-3" : "xl:col-span-2"}
           >
             <Panel title={`${step + 1}. ${STEPS[step].label}`} note={STEPS[step].description} id="kayit-adim">
               <div className="grid gap-5 p-4 sm:p-5">
@@ -529,10 +527,9 @@ export function KayitPage({ params, go }: PageProps) {
                     </div>
                     <div className="grid gap-1 rounded-xl bg-surface p-3">
                       <Switch label="SMS ile Bilgilendirme" hint="Fatura, kesinti ve okuma günü mesajları." checked={form.sms} onChange={(e) => set("sms", e.target.checked)} />
-                      <Switch label="E-Fatura" hint="Fatura e-posta ile iletilir, kağıt fatura gönderilmez." checked={form.eInvoice} onChange={(e) => set("eInvoice", e.target.checked)} />
                     </div>
                     <div>
-                      <Checkbox label="KVKK aydınlatma metnini okudum, kişisel verilerimin işlenmesini anladım." name="kvkk" checked={form.kvkk} onChange={(e) => set("kvkk", e.target.checked)} />
+                      <Checkbox label="KVKK aydınlatma metnini okudum, kişisel verilerimin nasıl işlendiğini anladım." name="kvkk" checked={form.kvkk} onChange={(e) => set("kvkk", e.target.checked)} />
                       {errors.kvkk ? (
                         <p role="alert" className="mt-1 text-small text-danger">
                           {errors.kvkk}
@@ -685,7 +682,7 @@ export function KayitPage({ params, go }: PageProps) {
                       onChange={(v) => set("notifyVia", v as Form["notifyVia"])}
                       options={[
                         { value: "sms", label: "SMS", hint: "Bağlantı ile" },
-                        { value: "email", label: "E-Posta", hint: "PDF ek" },
+                        { value: "email", label: "E-Posta", hint: "E-fatura, PDF ek" },
                         { value: "basili", label: "Basılı", hint: "Posta ile" },
                       ]}
                     />
@@ -703,7 +700,7 @@ export function KayitPage({ params, go }: PageProps) {
                   <div className="grid gap-4">
                     <div className="grid gap-3 sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2">
                       <Summary title="Abone" onEdit={() => setStep(0)} rows={[[form.kind === "bireysel" ? "Ad Soyad" : "Unvan", form.name], [idLabel(form), `${"•".repeat(Math.max(0, form.idNo.length - 3))}${form.idNo.slice(-3)}`], ["Ek Tesisat", form.addOnTenancy ? "Evet, mevcut aboneye" : "Hayır"]]} />
-                      <Summary title="İletişim" onEdit={() => setStep(1)} rows={[["Telefon", fmtPhone(form.phone)], ["E-Posta", form.email], ["Bilgilendirme", [form.sms && "SMS", form.eInvoice && "E-fatura"].filter(Boolean).join(", ") || "Yok"]]} />
+                      <Summary title="İletişim" onEdit={() => setStep(1)} rows={[["Telefon", fmtPhone(form.phone)], ["E-Posta", form.email], ["Bilgilendirme", form.sms ? "SMS" : "Yok"]]} />
                       <Summary title="Tesisat" onEdit={() => setStep(2)} rows={[["Adres", `${form.street}, ${district}`], ["Bölge", region(regionId).name], ["Gerilim ve Güç", `${form.voltage} · ${form.power} kW`], ["Tarife", `${TARIFFS.find((t) => t.value === form.tariff)?.label} · ${form.zone === "tek-zamanli" ? "tek zamanlı" : "çok zamanlı"}`], ["Tedarikçi", form.free && freeEligible(form) ? supplier(form.supplierId).name : `${SUPPLIERS[0].name} (görevli)`]]} />
                       <Summary title="Sayaç" onEdit={() => setStep(3)} rows={[["Sayaç", form.meterMode === "pool" ? (stock.find((m) => m.id === form.poolId)?.serial ?? "—") : form.serial.toUpperCase()], ["Çarpan", fmtNum(multiplierOf(form))], ["İlk Endeks", form.zone === "cok-zamanli" ? `${form.idx1} / ${form.idx2} / ${form.idx3} kWh` : `${form.idx1} kWh`], ["Mühür", form.seal]]} />
                       <Summary title="Ödeme" onEdit={() => setStep(4)} rows={[["Otomatik Ödeme", form.autoPay ? `Açık · ${form.iban.replace(/\s/g, "").slice(0, 4)} •••• ${form.iban.replace(/\s/g, "").slice(-4)}` : "Kapalı"], ["Tebliğ", { sms: "SMS", email: "E-posta", basili: "Basılı" }[form.notifyVia]], ["Teminat", fmtTl(guarantee(form))]]} />
@@ -724,7 +721,7 @@ export function KayitPage({ params, go }: PageProps) {
                 <Button type="button" variant="ghost" onClick={back} disabled={step === 0}>
                   <ArrowLeft /> Geri
                 </Button>
-                <p className="text-small text-muted" aria-live="polite">
+                <p className="text-small text-muted max-sm:hidden">
                   Adım {step + 1} / {STEPS.length}
                 </p>
                 <Button type="submit" variant="primary">
@@ -742,7 +739,8 @@ export function KayitPage({ params, go }: PageProps) {
             </Panel>
           </form>
 
-          <aside aria-label="Canlı Özet" className="grid content-start gap-5 xl:sticky xl:top-4 xl:self-start">
+          {/* Son adım özetin kendisi: canlı özet yanında ikinci kez durmaz. */}
+          <aside aria-label="Canlı Özet" hidden={step === STEPS.length - 1} className="grid [&[hidden]]:hidden content-start gap-5 xl:sticky xl:top-4 xl:self-start">
             <Panel title="Canlı Özet" note="Girdikçe dolar" id="kayit-ozet">
               <dl className="grid gap-3 p-4 text-base sm:p-5">
                 <Live label="Abone" value={form.name || "—"} done={form.name.length >= 3} />
@@ -752,7 +750,7 @@ export function KayitPage({ params, go }: PageProps) {
                 <Live label="Tesisat" value={step > 2 ? `${form.voltage} · ${form.power || 0} kW · ${KIND_LABEL[kind]}` : "—"} done={step > 2} />
                 <Live label="Sayaç" value={step > 3 ? (form.meterMode === "pool" ? (stock.find((m) => m.id === form.poolId)?.serial ?? "—") : form.serial.toUpperCase() || "—") : "—"} done={step > 3} />
               </dl>
-              <div className="border-t border-line-soft px-4 py-3 sm:px-5">
+              <div className="border-t border-line-soft px-4 py-3 max-sm:hidden sm:px-5">
                 <TickMeter label="Tamamlanan Adım" value={step} max={STEPS.length} text={`${step} / ${STEPS.length}`} />
               </div>
             </Panel>

@@ -631,10 +631,10 @@ export function RaporlarPage({ params, go }: PageProps) {
   const summary = (
     <div className="grid gap-5">
       <PageHero
-        primary={{ label: "Kayıp / Kaçak · Bu Ay", value: fmtPct(live.lossPct), delta: Math.round((live.lossPct - live.lossBefore) * 10) / 10, goodWhen: "down", deltaLabel: "önceki aya göre", foot: "Giriş enerjisine oranla · bölge dökümü Pano'da", to: { page: "dashboard", params: { focus: "kayip" } }, icon: <TriangleAlert /> }}
+        primary={{ label: "Kayıp / Kaçak · Bu Ay", value: fmtPct(live.lossPct), delta: Math.round((live.lossPct - live.lossBefore) * 10) / 10, deltaPoints: true, goodWhen: "down", deltaLabel: "önceki aya göre", foot: "Giriş enerjisine oranla · bölge dökümü Pano'da", to: { page: "dashboard", params: { focus: "kayip" } }, icon: <TriangleAlert /> }}
         secondary={[
           { label: "Tahakkuk", value: fmtTlCompact(live.billed), delta: pct1(live.billed, live.billedBefore), goodWhen: "up", deltaLabel: "önceki aya göre", foot: "Kesilen faturalar" },
-          { label: "Tahsilat Oranı", value: fmtPct(live.collectionRate), delta: Math.round((live.collectionRate - live.collectionBefore) * 10) / 10, goodWhen: "up", deltaLabel: "önceki aya göre", foot: COLLECTION_SCOPE },
+          { label: "Tahsilat Oranı", value: fmtPct(live.collectionRate), delta: Math.round((live.collectionRate - live.collectionBefore) * 10) / 10, deltaPoints: true, goodWhen: "up", deltaLabel: "önceki aya göre", foot: COLLECTION_SCOPE },
           { label: "SAIDI · 30 Gün", value: `${fmtDec(rel30.saidi, 1)} dk`, foot: `SAIFI ${fmtDec(rel30.saifi, 2)} · ${rel30.count} uzun kesinti` },
           { label: "Okuma Oranı", value: fmtPct(readRate), foot: `${fmtNum(nowReadings.filter((r) => r.status === "bekliyor").length)} sayaç bekliyor` },
           { label: "Açık İtiraz", value: fmtNum(openDisp), foot: lateDisp ? `${lateDisp} tanesi süresini aştı` : "Hepsi süresinde", to: { page: "disputes" } },
@@ -706,7 +706,7 @@ export function RaporlarPage({ params, go }: PageProps) {
         </Panel>
       </div>
 
-      <Panel id="ozet-kesinti" title="En Çok Etkileyen Kesintiler" note="Son 30 günde etkilenen abone sayısına göre ilk altı plansız kesinti.">
+      <Panel id="ozet-kesinti" title="En Çok Etkileyen Kesintiler" note="Son 30 günde abone × süre toplamına göre ilk altı plansız kesinti.">
           <ul role="list" aria-label="En Çok Etkileyen Kesintiler" className="grid grid-cols-1 divide-y divide-line-soft md:grid-cols-2 md:divide-y-0 md:[&>li]:border-b md:[&>li]:border-line-soft">
             {brk.top.map((o) => (
               <li key={o.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 py-2.5 sm:px-5">
@@ -743,10 +743,10 @@ export function RaporlarPage({ params, go }: PageProps) {
           onValueChange={setTab}
           items={[
             { value: "ozet", label: "Yönetici Özeti", panel: summary },
-            { value: "hazir", label: `Hazır Raporlar (${PRESETS.length})`, panel: ready },
+            { value: "hazir", label: "Hazır Raporlar", count: PRESETS.length || undefined, panel: ready },
             { value: "olustur", label: "Rapor Oluşturucu", panel: builder },
-            { value: "kayitli", label: `Kayıtlı ve Zamanlanmış (${saved.length})`, panel: savedTab },
-            { value: "epdk", label: `EPDK Bildirimleri (${pendingFilings.length})`, panel: epdk },
+            { value: "kayitli", label: "Kayıtlı ve Zamanlanmış", count: saved.length || undefined, panel: savedTab },
+            { value: "epdk", label: "EPDK Bildirimleri", count: pendingFilings.length || undefined, panel: epdk },
           ]}
         />
       </PageBody>

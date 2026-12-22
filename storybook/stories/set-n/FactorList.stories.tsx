@@ -79,3 +79,14 @@ export const WideContainer: Story = {
     await expect(section.getBoundingClientRect().width).toBeLessThanOrEqual(448 + 1);
   },
 };
+
+export const OwnLabel: Story = {
+  name: "Ürünün Kendi Adı",
+  parameters: { docs: { description: { story: "`severityLabel`: ürün en üst kademeye \"Acil\" diyorsa rozet de öyle yazar." } } },
+  args: { severityLabel: "Acil" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Acil")).toBeInTheDocument();
+    await expect(canvas.queryByText("Kritik")).toBeNull();
+  },
+};

@@ -63,16 +63,16 @@ export function Breadcrumb({
                   {item.icon}
                 </span>
               ) : null}
-              <span className={hideText ? 'sr-only' : undefined}>{item.label}</span>
+              <span className={hideText ? 'sr-only' : 'truncate'}>{item.label}</span>
             </>
           )
           return (
-            <li key={index} className="inline-flex items-center gap-0.5">
+            <li key={index} className={cn('inline-flex items-center gap-0.5', last && 'min-w-0')}>
               {last || !item.href ? (
                 <span
                   aria-current={last ? 'page' : undefined}
                   className={cn(
-                    'inline-flex min-h-8 items-center gap-1.5 px-1.5',
+                    'inline-flex min-h-8 min-w-0 items-center gap-1.5 px-1.5',
                     last ? 'font-medium text-strong' : 'text-muted',
                   )}
                 >

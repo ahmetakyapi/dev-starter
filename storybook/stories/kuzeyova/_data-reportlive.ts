@@ -38,7 +38,7 @@ export function liveChecks(f: Filing): readonly LiveCheck[] {
       ];
     }
     case "f-3": {
-      const recon = allPayments(getFinance()).filter((p) => p.recon === "bekliyor").length;
+      const recon = allPayments(getFinance()).filter((p) => p.recon !== "mutabik").length;
       const credits = openCredits().length;
       return [
         { label: recon ? `${recon} ödeme mutabakat bekliyor` : "Tahsilat mutabakatı tamam", ok: recon === 0 },

@@ -23,7 +23,7 @@ import { VoiceNote, VoiceNotePlayer } from "@/components/ui/voice-note";
 import { WheelPicker, WheelPickerGroup } from "@/components/ui/wheel-picker";
 import { cn } from "@/lib/utils";
 import { CUSTOMERS, EVENTS, ORDERS, TODAY, addDays, customer, dayKey, num, tl, type PeriodStats } from "./_data";
-import { CARD, Well, WellTitle } from "./_ui";
+import { CARD, Well, WellTitle, useApp } from "./_ui";
 
 /**
  * Canlı Karo turunun Pusula yerleşimleri. Panonun üstü günün durumunu
@@ -162,10 +162,11 @@ const TOMORROW_CITIES = [
 /* ── Operasyon: servis durumu ─────────────────────────────────────────── */
 
 /** 90 günlük çalışma geçmişi: sabit tohumla, her çizimde aynı. */
-function uptimeDays(seed: number): UptimeDay[] {
+function uptimeDays(seed: number, today?: UptimeDay["status"]): UptimeDay[] {
   const start = Date.UTC(2026, 7, 5);
   return Array.from({ length: 90 }, (_, i) => {
     const date = new Date(start + i * 86_400_000).toISOString().slice(0, 10);
+    if (i === 89 && today === "down") return { date, status: today, downtimeMin: 40, note: "Kargo anahtarının süresi 10.00'da doldu" };
     const r = (seed * (i + 7) * 9301 + 49297) % 233280;
     if (r % 41 === 0) return { date, status: "down" as const, downtimeMin: 4 + (r % 17) };
     if (r % 57 === 0) return { date, status: "maintenance" as const, downtimeMin: 30 };
@@ -272,6 +273,7 @@ const CANDLES = [
 
 /** Ekibin günlük işleri: plan, notlar, ay kapanışı, sistemler, hammadde ve pano düzeni. */
 export function OperationsPanel() {
+  const { carrier } = useApp();
   return (
     <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
       <Well labelledBy="pano-teslim">
@@ -303,7 +305,7 @@ export function OperationsPanel() {
         <div className="flex flex-1 flex-col justify-between gap-5">
           <UptimeBar name="Sipariş Hattı" days={uptimeDays(3)} />
           <UptimeBar name="Ödeme Servisi" days={uptimeDays(11)} />
-          <UptimeBar name="Kargo Bağlantısı" days={uptimeDays(5)} legend />
+          <UptimeBar name="Kargo Bağlantısı" days={uptimeDays(5, carrier === "expired" ? "down" : "up")} legend />
         </div>
       </Well>
       <Well labelledBy="pano-endeks">

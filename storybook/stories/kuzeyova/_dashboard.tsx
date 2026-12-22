@@ -85,7 +85,7 @@ function buildAttention(): Attention[] {
       rows.push({
         id: r.id,
         kind: "okuma",
-        what: r.flags[0] ? FLAG_LABEL[r.flags[0]] : "Şüpheli okuma",
+        what: r.flags[0] ? FLAG_LABEL[r.flags[0]] : "Şüpheli Okuma",
         who: customer(r.customerId).name,
         detail: `${meterById(r.meterId)?.serial ?? r.meterId}`,
         to: { page: "readings", params: { id: r.id } },
@@ -99,7 +99,7 @@ function buildAttention(): Attention[] {
       rows.push({
         id: i.id,
         kind: "fatura",
-        what: `${daysBetween(parseDay(i.due), TODAY)} gün gecikmiş fatura`,
+        what: `${daysBetween(parseDay(i.due), TODAY)} Gün Gecikmiş Fatura`,
         who: customer(i.customerId).name,
         detail: tl(balanceOf(i)),
         to: { page: "invoices", params: { id: i.id } },
@@ -113,7 +113,7 @@ function buildAttention(): Attention[] {
       rows.push({
         id: m.id,
         kind: "sayac",
-        what: `${daysBetween(m.lastSeen, TODAY)} gündür iletişim yok`,
+        what: `${daysBetween(m.lastSeen, TODAY)} Gündür İletişim Yok`,
         who: customer(m.customerId).name,
         detail: m.serial,
         to: { page: "meters", params: { id: m.id } },
@@ -442,8 +442,8 @@ export function PanoPage({ go, params }: PageProps) {
     ariza: { label: "Açık Arızada Etkilenen Abone", value: fmtNum(openOutageSub), foot: `${fmtNum(stats.openOutages)} açık arıza · listeyi aç`, to: { page: "outages", params: { status: "acik" } }, icon: <Zap /> },
     abone: { label: "Aktif Abone", value: fmtNum(stats.active), foot: `${fmtNum(meters.length)} sayaç`, to: { page: "customers" }, icon: <Users /> },
     tuketim: { label: `Tüketim · ${label}`, value: fmtKwh(stats.usage), delta: pctChange(stats.usage, stats.usageBefore), goodWhen: "neutral", deltaLabel: prevLabel, icon: <Zap /> },
-    oran: { label: "Tahsilat Oranı", value: fmtPct(stats.collectionRate), delta: Math.round((stats.collectionRate - stats.collectionBefore) * 10) / 10, goodWhen: "up", deltaLabel: prevLabel, to: { page: "payments" }, icon: <Receipt /> },
-    kayip: { label: "Kayıp / Kaçak", value: fmtPct(stats.lossPct), delta: Math.round((stats.lossPct - stats.lossBefore) * 10) / 10, goodWhen: "down", deltaLabel: prevLabel, foot: `${overRegions.length} bölge hedef üstü`, to: { page: "dashboard", params: { focus: "kayip" } }, icon: <Gauge /> },
+    oran: { label: "Tahsilat Oranı", value: fmtPct(stats.collectionRate), delta: Math.round((stats.collectionRate - stats.collectionBefore) * 10) / 10, deltaPoints: true, goodWhen: "up", deltaLabel: prevLabel, to: { page: "payments" }, icon: <Receipt /> },
+    kayip: { label: "Kayıp / Kaçak", value: fmtPct(stats.lossPct), delta: Math.round((stats.lossPct - stats.lossBefore) * 10) / 10, deltaPoints: true, goodWhen: "down", deltaLabel: prevLabel, foot: `${overRegions.length} bölge hedef üstü`, to: { page: "dashboard", params: { focus: "kayip" } }, icon: <Gauge /> },
     ariza2: { label: "Açık Arıza", value: fmtNum(stats.openOutages), foot: `${fmtNum(openOutageSub)} abone etkileniyor`, to: { page: "outages", params: { status: "acik" } }, icon: <Zap /> },
     okunamayan: { label: "Okunamayan Sayaç", value: fmtNum(stats.unreadable), foot: `${commsLost} iletişim yok · ${faulty} arızalı`, to: { page: "meters", params: { tab: "kesik" } }, icon: <WifiOff /> },
   };
@@ -499,13 +499,8 @@ export function PanoPage({ go, params }: PageProps) {
           <Panel
             id="pano-dikkat"
             title="Dikkat Gerektirenler"
-            note="En acil olan üstte"
+            note={`En acil ${Math.min(7, attention.length)} kayıt, en acil olan üstte`}
             className="xl:col-span-3"
-            actions={
-              <Badge tone="danger" dot>
-                {attention.length} kayıt
-              </Badge>
-            }
           >
             <ul role="list" aria-label="Dikkat Gerektirenler" className="divide-y divide-line-soft">
               {attention.slice(0, 7).map((r) => (
@@ -528,7 +523,7 @@ export function PanoPage({ go, params }: PageProps) {
             </ul>
           </Panel>
 
-          <Panel id="pano-sirada" title="Sıradaki İşler" note={`${fmtNum(upcoming.length)} planlı iş`} className="xl:col-span-2">
+          <Panel id="pano-sirada" title="Sıradaki İşler" note={`${fmtNum(upcoming.length)} planlı işin ilk ${schedule.length} tanesi`} actions={<Button size="sm" variant="ghost" onClick={() => go("workorders")}>Tümünü Aç</Button>} className="xl:col-span-2">
             <div className="p-4 sm:p-5">
               <ScheduleList label="Planlı İş Emirleri" items={schedule} />
             </div>
@@ -541,7 +536,7 @@ export function PanoPage({ go, params }: PageProps) {
             className={`${FLAT} xl:col-span-3`}
             label="Günlük Yük Eğrisi"
             // Başlık bir yargı: tepe yükün değeri ve saati (Türkçe ek saate göre değiştiği için ek yok) (Sakin Akış grafik dili: değer + bağlam tek cümle).
-            value={`${fmtDec(peak(yesterday), 2)} MW · Tepe ${String(yesterday.indexOf(peak(yesterday))).padStart(2, "0")}.00`}
+            value={`${fmtDec(peak(yesterday), 2)} MW · Tepe ${String(yesterday.indexOf(peak(yesterday))).padStart(2, "0")}:00`}
             change={Math.round(((peak(yesterday) - peak(lastWeek)) / peak(lastWeek)) * 1000) / 10}
             changeLabel="geçen haftaya göre (dünün tepe yükü)"
             action={<Badge tone="neutral">Saatlik · MW</Badge>}

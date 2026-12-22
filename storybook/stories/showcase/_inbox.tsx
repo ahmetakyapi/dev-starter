@@ -138,7 +138,7 @@ function folderLabel(folder: FolderId) {
   if (kind === "durum") return value;
   if (kind === "etiket") return `Etiket: ${value}`;
   if (kind === "kanal") return `Kanal: ${value}`;
-  return "Bütün Talepler";
+  return "Son 8 Gün";
 }
 
 function matchesFolder(t: Ticket, folder: FolderId) {
@@ -159,7 +159,7 @@ function initialFolder(params: Params): FolderId {
 
 /** Ağacın düz hali: ağacın gizlendiği genişlikte araç çubuğundaki seçici. */
 const FOLDER_ITEMS: SelectItem[] = [
-  { value: "tum", label: "Bütün Talepler" },
+  { value: "tum", label: "Son 8 Gün" },
   ...STATUSES.map((st) => ({ value: `durum:${st}`, label: st })),
   ...TAGS.map((tag) => ({ value: `etiket:${tag}`, label: `Etiket: ${tag}` })),
   ...TICKET_CHANNELS.map((ch) => ({ value: `kanal:${ch}`, label: `Kanal: ${ch}` })),
@@ -420,10 +420,10 @@ export function GelenPage() {
       id: "tum",
       label: (
         <span className="flex w-full items-center">
-          Bütün Talepler <Count n={tickets.length} />
+          Son 8 Gün <Count n={tickets.length} />
         </span>
       ),
-      textValue: "Bütün Talepler",
+      textValue: "Son 8 Gün",
       icon: <Inbox />,
       children: STATUSES.map((st) => ({
         id: `durum:${st}`,

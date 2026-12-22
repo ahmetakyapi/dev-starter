@@ -78,12 +78,12 @@ export const OpensOnClick: Story = {
 };
 
 export const MarkAllRead: Story = {
-  name: "Tümünü Okundu İşaretle",
+  name: "Tümünü Okundu Say",
   tags: ["!autodocs"],
   play: async ({ args, canvasElement, globals }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Bildirimler, 3 okunmamış" }));
     const popup = await screen.findByRole("dialog", { name: /Bildirimler/ });
-    await userEvent.click(within(popup).getByRole("button", { name: "Tümünü Okundu İşaretle" }));
+    await userEvent.click(within(popup).getByRole("button", { name: "Tümünü Okundu Say" }));
     await expect(args.onMarkRead).toHaveBeenCalledWith(["1", "2", "3"]);
     await waitFor(() => expect(within(canvasElement).getByRole("button", { name: "Bildirimler" })).toBeInTheDocument());
     await settle(globals);

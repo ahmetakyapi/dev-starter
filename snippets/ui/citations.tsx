@@ -185,7 +185,7 @@ export function Cite({ n, className }: { /** Kaynağın sırası, 1'den. */ n: n
         onFocus={(e) => show(e.currentTarget)}
         onBlur={() => setShown(false)}
         onKeyDown={onKey}
-        className={cn(mark, "bg-primary-wash text-primary-ink transition-colors hover:bg-primary hover:text-on-primary")}
+        className={cn(mark, "bg-overlay text-primary-ink ring-1 ring-primary/30 transition-colors hover:bg-primary hover:text-on-primary")}
       >
         <span aria-hidden>{n}</span>
         <span className="sr-only">{`Kaynak ${n}: ${source.title}`}</span>

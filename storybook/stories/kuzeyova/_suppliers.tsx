@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { ArrowLeft, Building2, CheckCircle2, FileWarning, Phone, Receipt } from "lucide-react";
+import { ArrowLeft, ArrowRightLeft, Building2, CheckCircle2, FileWarning, Phone, Receipt } from "lucide-react";
 import { AreaChart } from "@/components/ui/area-chart";
 import { Badge } from "@/components/ui/badge";
 import { BarList } from "@/components/ui/bar-list";
@@ -100,6 +100,8 @@ export function TedarikcilerPage({ params, go }: PageProps) {
 }
 
 function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageProps["params"]; go: PageProps["go"] }) {
+  const canStart = useCan("musteri");
+  const [starting, setStarting] = useState(false);
   const transfers = useTransfers();
   useRecon();
   const tab: TabId = (TABS as readonly string[]).includes(params.tab ?? "") ? (params.tab as TabId) : "genel";
@@ -191,11 +193,12 @@ function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageP
         title="Tedarikçiler"
         description="Görevli tedarik ve perakende satış şirketleri, geçiş talepleri ve dağıtım bedeli mutabakatı."
         actions={
-          <Button variant="primary" size="sm" onClick={() => go("suppliers", { tab: "piyasa" })}>
-            Geçiş Başlat
+          <Button variant="primary" size="sm" disabled={!canStart} title={canStart ? undefined : "Geçiş Başlatma Yetkiniz Yok"} onClick={() => setStarting(true)}>
+            <ArrowRightLeft aria-hidden /> Geçiş Başlat
           </Button>
         }
       />
+      {starting ? <TransferDialog onClose={() => setStarting(false)} go={go} /> : null}
       <PageBody>
         <PageHero
           primary={{ label: "Mutabakat Bekleyen Fark", value: fmtTl(open.total), foot: open.count ? `${open.count} dönem-tedarikçi kaydında dağıtım bedeli farkı var` : "Bütün toplu faturalar mutabık", goodWhen: "down", to: { page: "suppliers", params: { tab: "mutabakat" } } }}
@@ -338,13 +341,13 @@ function TransferBoard({ go }: { go: PageProps["go"] }) {
                         </p>
                       ) : null}
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {t.stage === "talep" ? <Button size="sm" variant="primary" disabled={!canMove} onClick={() => verify(t)}>Doğrulamaya Al</Button> : null}
+                        {t.stage === "talep" ? <Button size="sm" variant="secondary" disabled={!canMove} onClick={() => verify(t)}>Doğrulamaya Al</Button> : null}
                         {t.stage === "dogrulama" ? (
-                          <Button size="sm" variant="primary" disabled={!!t.blocker || !canMove} onClick={() => { setEffective(dayKey(addDays(TODAY, 7))); setDateError(""); setDateFor(t); }}>
+                          <Button size="sm" variant="secondary" disabled={!!t.blocker || !canMove} onClick={() => { setEffective(dayKey(addDays(TODAY, 7))); setDateError(""); setDateFor(t); }}>
                             Geçiş Tarihi Ver
                           </Button>
                         ) : null}
-                        {t.stage === "tarih" ? <Button size="sm" variant="primary" disabled={!canMove} onClick={() => complete(t)}>Tamamla</Button> : null}
+                        {t.stage === "tarih" ? <Button size="sm" variant="secondary" disabled={!canMove} onClick={() => complete(t)}>Tamamla</Button> : null}
                         {t.stage !== "tamam" ? (
                           <Button size="sm" variant="ghost" disabled={!canMove} onClick={() => setRejectFor(t)}>Reddet</Button>
                         ) : (
@@ -573,6 +576,44 @@ function ReconTab({ go }: { go: PageProps["go"] }) {
 /* ======================================================================== */
 /* Piyasa: seçenekler ve akış                                                */
 /* ======================================================================== */
+
+/** Başlıktaki "Geçiş Başlat": abone ve yeni tedarikçi aynı pencerede seçilir, talep burada açılır. */
+function TransferDialog({ onClose, go }: { onClose: () => void; go: PageProps["go"] }) {
+  const { notify } = useApp();
+  const free = CUSTOMERS.filter((c) => c.free).slice(0, 40);
+  const [who, setWho] = useState(free[0].id);
+  const [to, setTo] = useState("");
+  const offers = customerOffers(customer(who)).filter((o) => !o.current && o.eligible).sort((a, b) => a.monthly - b.monthly);
+  const start = () => {
+    const t = startTransferFor(who, to);
+    onClose();
+    if (!t) return notify({ title: "Geçiş Başlatılamadı", body: "Bu abonenin açık bir geçiş talebi var.", tone: "info" });
+    notify({ title: `${t.id} Oluşturuldu`, body: `${customer(who).name} → ${SUPPLIER_SHORT[to]} · Geçiş Talepleri'nda`, tone: "success" });
+    go("suppliers", { tab: "gecis" });
+  };
+  return (
+    <Dialog
+      open
+      onOpenChange={(o) => !o && onClose()}
+      title="Tedarikçi Geçişi Başlat"
+      description="Talep, Geçiş Talepleri panosuna düşer; doğrulamadan sonra geçiş tarihi verilir."
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose}>Vazgeç</Button>
+          <Button variant="primary" disabled={!to} onClick={start}>
+            <ArrowRightLeft aria-hidden /> Talebi Oluştur
+          </Button>
+        </>
+      }
+    >
+      <div className="grid gap-4">
+        <Select label="Abone" items={free.map((c) => ({ value: c.id, label: `${c.name} · ${c.id}` }))} value={who} onValueChange={(v) => { if (v) { setWho(v); setTo(""); } }} />
+        <Select label="Yeni Tedarikçi" items={offers.map((o) => ({ value: o.supplier.id, label: `${o.supplier.name} · ayda ${tlShort(o.monthly)}` }))} value={to || null} onValueChange={(v) => setTo(v ?? "")} />
+        <p className="text-small text-muted">Şu anki tedarikçi: {customerOffers(customer(who)).find((o) => o.current)?.supplier.name}. Aylık tutar son üç dönemin ortalama tüketiminden hesaplanır.</p>
+      </div>
+    </Dialog>
+  );
+}
 
 function MarketTab({ go }: { go: PageProps["go"] }) {
   const { notify } = useApp();

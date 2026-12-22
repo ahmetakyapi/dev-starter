@@ -476,7 +476,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
           ]}
         />
 
-        <Panel title="Abone Listesi" note={chips.length ? `${fmtNum(rows.length)} sonuç, ${fmtNum(stats.total)} abone içinde` : "Varsayılan sıra: riskli önce. Süzgeç ve sıralama adresle birlikte durur."} id="musteri-liste">
+        <Panel title="Abone Listesi" note={chips.length ? `${fmtNum(rows.length)} sonuç, ${fmtNum(stats.total)} abone içinde` : "Varsayılan sıra: riskli önce. Seçimlerin bağlantıyla paylaşılır."} id="musteri-liste">
           <div className="space-y-3 border-b border-line-soft px-4 py-3 sm:px-5">
             <FilterBar
               search={{ value: q, onChange: setQ, placeholder: "Ad, abone no, sayaç seri no", label: "Ad, abone no, tesisat no, sayaç seri no ya da kimlik/VKN ile ara" }}
@@ -844,7 +844,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
         ) : null}
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:grid-cols-3">
-          <section aria-label="Abone Kartı" className="flex min-w-0 flex-col gap-4 rounded-xl bg-overlay p-5 shadow-raised ring-1 ring-line xl:col-span-1">
+          <section aria-label="Abone Kartı" className="flex min-w-0 flex-col gap-4 self-start rounded-xl bg-overlay p-5 shadow-raised ring-1 ring-line xl:col-span-1">
             <div className="flex items-start gap-3">
               <Avatar name={c.name} size="lg" />
               <div className="min-w-0 flex-1">

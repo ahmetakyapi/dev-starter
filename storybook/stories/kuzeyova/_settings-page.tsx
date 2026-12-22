@@ -57,11 +57,16 @@ const SECTIONS: readonly { id: SectionId; label: string; hint: string; icon: Rea
 
 const ROLE_OPTIONS = ROLES.map((r) => ({ value: r.id, label: r.label }));
 const roleLabel = (id: RoleId) => ROLES.find((r) => r.id === id)!.label;
-const unitText = (t: Tariff) => `${t.value.toLocaleString("tr-TR", { maximumFractionDigits: 2 })} ${t.unit}`;
+const unitText = (t: Tariff) => t.unit.startsWith("%") ? `%${t.value.toLocaleString("tr-TR", { maximumFractionDigits: 2 })}${t.unit.slice(1)}` : `${t.value.toLocaleString("tr-TR", { minimumFractionDigits: t.unit.startsWith("TL") ? 2 : 0, maximumFractionDigits: 2 })} ${t.unit}`;
 const DAY_OPTIONS = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: `Her ayın ${i + 1}'i` }));
 const READER_OPTIONS = READERS.map((r) => ({ value: r, label: r }));
 const smsLength = (text: string) => (/^[\u0020-\u007E\n]*$/.test(text) ? 160 : 70);
-const fill = (body: string) => TEMPLATE_VARS.reduce((s, v) => s.split(v).join(TEMPLATE_SAMPLE[v]), body);
+const ASCII: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", Ç: "C", Ğ: "G", İ: "I", Ö: "O", Ş: "S", Ü: "U", "₺": "TL" };
+/** Türkçe harfsiz yazılan SMS'te değişkenler de sadeleşir: tek harf yüzünden mesaj ikiye bölünmez. */
+const fill = (body: string) => {
+  const plain = smsLength(body) === 160;
+  return TEMPLATE_VARS.reduce((s, v) => s.split(v).join(plain ? TEMPLATE_SAMPLE[v].replace(/[^\u0020-\u007E]/g, (ch) => ASCII[ch] ?? "") : TEMPLATE_SAMPLE[v]), body);
+};
 
 /** Bölüm adresi: sekme `?tab=`. Kaydedilmemiş değişiklik varken bölüm değişirse onay sorulur. */
 export function AyarlarPage({ params, go }: PageProps) {
@@ -329,10 +334,9 @@ function TariffSection({ tariffs, applied, pendingIds, onEdit }: { tariffs: read
   };
 
   const columns: Column<(typeof tariffs)[number]>[] = [
-    { key: "l", header: "Kalem", render: (t) => <span className="font-medium text-strong">{t.label}{pendingIds.includes(t.id) ? <Badge tone="warning" className="ml-2">Onay bekliyor</Badge> : null}</span> },
+    { key: "l", header: "Kalem", render: (t) => <span className="kz-stack block min-w-44"><span className="font-medium text-strong">{t.label}{pendingIds.includes(t.id) ? <Badge tone="warning" className="ml-2">Onay bekliyor</Badge> : null}</span><span className="block text-small text-pretty text-muted">{t.note}</span></span> },
     { key: "v", header: "Değer", numeric: true, render: (t) => <span className="kz-mono">{unitText(t)}</span> },
     { key: "e", header: "Yürürlük", render: (t) => fullDate.format(parseDay(t.effective)) },
-    { key: "n", header: "Not", render: (t) => <span className="text-muted">{t.note}</span> },
     { key: "a", header: <span className="sr-only">Düzenle</span>, render: (t) => <Button size="sm" variant="secondary" onClick={() => open(t)}>Düzenle</Button> },
   ];
   const events = applied.map((h) => ({ id: h.id, at: h.effective, when: fullDate.format(parseDay(h.effective)), title: `${h.label}: ${h.from.toLocaleString("tr-TR")} → ${h.to.toLocaleString("tr-TR")}`, description: `Düzenleyen: ${h.by}`, tone: "neutral" as const }));
@@ -427,7 +431,7 @@ function IntegrationsSection({ connected, setConnected }: { connected: Readonly<
     <div className="grid gap-5">
       <Panel id="ay-entegrasyon" title="Entegrasyonlar" note={`${Object.values(connected).filter(Boolean).length} bağlı, ${Object.values(connected).filter((v) => !v).length} bağlanabilir`}>
         <div className="p-3 sm:p-4">
-          <IntegrationGrid>
+          <IntegrationGrid className="lg:grid-cols-2 [&>:last-child:nth-child(odd)]:sm:col-span-2">
             {INTEGRATIONS.map((i) => (
               <IntegrationCard
                 key={i.id}
@@ -441,7 +445,7 @@ function IntegrationsSection({ connected, setConnected }: { connected: Readonly<
                 syncing={syncing[i.id] ?? true}
                 onToggle={(next) => { setSyncing({ ...syncing, [i.id]: next }); notify({ title: `${i.name}: eşitleme ${next ? "açıldı" : "durduruldu"}`, tone: "info" }); }}
                 onConnect={() => { setConnected({ ...connected, [i.id]: true }); setSyncing({ ...syncing, [i.id]: true }); notify({ title: `${i.name} bağlandı`, body: "İlk eşitleme birkaç dakika sürebilir", tone: "success" }); }}
-                menu={connected[i.id] ? <Button size="sm" variant="ghost" onClick={() => { setConnected({ ...connected, [i.id]: false }); notify({ title: `${i.name} bağlantısı kesildi`, body: "Mevcut veri korunur, yeni veri akmaz", tone: "info" }); }}>Bağlantıyı Kes</Button> : undefined}
+                action={connected[i.id] ? <Button size="sm" variant="ghost" onClick={() => { setConnected({ ...connected, [i.id]: false }); notify({ title: `${i.name} bağlantısı kesildi`, body: "Mevcut veri korunur, yeni veri akmaz", tone: "info" }); }}>Bağlantıyı Kes</Button> : undefined}
               />
             ))}
           </IntegrationGrid>
@@ -501,7 +505,7 @@ function TemplatesSection({ templates, setTemplates }: { templates: readonly Tem
           </div>
           <Textarea label="Metin" value={t.body} onChange={(e) => patch({ body: e.target.value })} minRows={4} error={unknown.length ? `Tanımsız değişken: ${unknown.join(", ")}` : undefined} />
           <div>
-            <p className="text-small text-muted">Değişken ekle</p>
+            <p className="text-small text-muted">Değişken Ekle</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {TEMPLATE_VARS.map((v) => (
                 <button key={v} type="button" onClick={() => patch({ body: `${t.body}${t.body.endsWith(" ") || !t.body ? "" : " "}${v}` })} className="kz-mono min-h-9 rounded-md bg-surface px-2.5 text-small text-body ring-1 ring-line hover:bg-surface-raised hover:text-strong">
@@ -516,7 +520,7 @@ function TemplatesSection({ templates, setTemplates }: { templates: readonly Tem
               <span>{preview.length} karakter · {parts} SMS</span>
             </p>
             <p className="mt-1.5 rounded-lg bg-surface p-3 text-small text-strong">{preview}</p>
-            <p className="mt-1.5 text-micro text-muted">{limit === 70 ? "Türkçe karakter (ş, ğ, ı, İ) var: SMS 70 karakterlik parçalara bölünür. Karakter kullanmazsanız parça 160 karakter olur." : "Yalnız ASCII karakter: SMS 160 karakterlik parçalara bölünür."}</p>
+            <p className="mt-1.5 text-micro text-muted">{limit === 70 ? "Türkçe karakter (ş, ğ, ı, İ) var: SMS 70 karakterlik parçalara bölünür. Bu harfler olmadan parça 160 karakter olur." : "Türkçe harf yok: SMS 160 karakterlik parçalara bölünür."}</p>
           </div>
           <p className="inline-flex items-center gap-2 text-micro text-muted"><Mail aria-hidden className="size-3.5" /> E-posta için aynı metin sade şablonla gider.</p>
         </div>

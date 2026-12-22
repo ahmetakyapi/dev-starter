@@ -158,10 +158,10 @@ export function ArizaPage({ params, go }: PageProps) {
     return { id: x.id, regionId: x.regionId, label: `${x.name}: ${down ? "açık arıza" : work ? "planlı çalışma" : "çalışıyor"}`, tone: down ? "danger" : work ? "warning" : "success" };
   });
 
-  const panels: { value: TabId; label: string; panel: ReactNode }[] = [
+  const panels: { value: TabId; label: string; count?: number; panel: ReactNode }[] = [
     {
       value: "acik",
-      label: `Açık Arızalar (${open.length})`,
+      label: "Açık Arızalar", count: open.length || undefined,
       panel: (
         <div className="grid gap-5 pt-5">
           {/* items-start: liste kartı haritanın boyuna gerilip içinde boşluk bırakmasın (tasarım turu). */}
@@ -213,7 +213,7 @@ export function ArizaPage({ params, go }: PageProps) {
               ) : null}
             </Panel>
           </div>
-          <Panel id="ariza-gunluk" title="Günlük Açık Arıza" note="Her günün sonunda süren plansız kayıt sayısı; ayrık sayım basamaklı çizilir.">
+          <Panel id="ariza-gunluk" title="Günlük Açık Arıza" note="Her günün sonunda süren plansız kayıt sayısı.">
             <div className="grid gap-3 p-4 sm:p-5">
               <StepCountChart data={dailyOpen(list, 30).map((v, i) => ({ label: new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(addDays(TODAY, i - 29)), value: v }))} title="Son 30 günün günlük açık arıza sayısı" unit=" arıza" />
               <UnitLegend items={[{ label: "Açık Arıza", series: 1, value: `${open.length} bugün` }]} />
@@ -224,10 +224,10 @@ export function ArizaPage({ params, go }: PageProps) {
     },
     {
       value: "planli",
-      label: `Planlı Kesintiler (${planned.length})`,
+      label: "Planlı Kesintiler", count: planned.length || undefined,
       panel: (
         <div className="grid gap-5 pt-5">
-          <Panel id="ariza-planli" title="Planlı Çalışmalar" note="İş günü ve mesai içine oturur; duyuru çalışmadan en az 48 saat önce gider." actions={canOps ? <Button size="sm" variant="primary" onClick={() => setPlanOpen(true)}>Çalışma Planla</Button> : null}>
+          <Panel id="ariza-planli" title="Planlı Çalışmalar" note="İş günü ve mesai içine oturur; duyuru çalışmadan en az 48 saat önce gider.">
             {planned.length ? <PlannedList rows={planned} go={go} /> : <EmptyStateX title="Planlı Çalışma Yok" hint="Çalışma Planla ile bir bakım ya da trafo değişimi ekleyebilirsin." />}
           </Panel>
           <Panel id="ariza-takvim" title="Takvim" note="Önümüzdeki planlı çalışmalar, tarih sırasıyla.">
@@ -372,11 +372,11 @@ export function ArizaPage({ params, go }: PageProps) {
             { label: "SAIDI · 30 Gün", value: fmtDec(reliab.saidi), unit: "dk", foot: "Abone başına süre", icon: <Timer />, to: { page: "outages", params: { tab: "guvenilirlik" } } },
             { label: "SAIFI · 30 Gün", value: fmtDec(reliab.saifi, 2), foot: "Abone başına kesinti", icon: <AlertTriangle />, to: { page: "outages", params: { tab: "guvenilirlik" } } },
             { label: "Ortalama Onarım", value: fmtDur(reliab.mttr), foot: "Giderilen plansız kayıtlar", icon: <Clock /> },
-            { label: "Planlı Çalışma", value: fmtNum(planned.length), foot: `${fmtNum(getWorkOrders().filter((w) => w.type === "ariza" && w.status !== "tamamlandi" && w.status !== "iptal").length)} onarım iş emri açık`, icon: <CalendarClock />, to: { page: "outages", params: { tab: "planli" } } },
+            { label: "Planlı Çalışma", value: fmtNum(planned.length), foot: planned.length ? "Önümüzdeki bakım işleri" : "Planlı bakım yok", icon: <CalendarClock />, to: { page: "outages", params: { tab: "planli" } } },
           ]}
         />
 
-        <Tabs aria-label="Arıza ve Kesinti Görünümleri" variant="underline" value={tab} onValueChange={(v) => go("outages", { tab: v })} items={panels.map((p) => ({ value: p.value, label: p.label, panel: p.value === tab ? p.panel : null }))} />
+        <Tabs aria-label="Arıza ve Kesinti Görünümleri" variant="underline" value={tab} onValueChange={(v) => go("outages", { tab: v })} items={panels.map((p) => ({ value: p.value, label: p.label, count: p.count, panel: p.value === tab ? p.panel : null }))} />
       </PageBody>
       {dialogs}
     </>

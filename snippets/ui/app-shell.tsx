@@ -104,6 +104,8 @@ type AppShellProps = {
   /** Arama tetikleyici; verilmezse `command-palette.tsx` açılır. */
   onSearch?: () => void;
   searchLabel?: string;
+  /** Masaüstü rayındaki arama. Üst çubukta zaten bir arama alanı varsa kapat: iki alan aynı işi yapmasın. */
+  railSearch?: boolean;
   defaultCollapsed?: boolean;
   /** Daralmış rayın üzerine gelince geçici açılma (ince işaretçi). Varsayılan: açık. */
   peek?: boolean;
@@ -135,6 +137,7 @@ export function AppShell({
   userAction,
   onSearch = openCommandPalette,
   searchLabel = "Ara",
+  railSearch = true,
   defaultCollapsed = false,
   peek = true,
   storageKey = DEFAULT_STORAGE_KEY,
@@ -288,22 +291,24 @@ export function AppShell({
             </Link>
           )}
 
-          <button
-            type="button"
-            onClick={onSearch}
-            title={open ? undefined : searchLabel}
-            aria-label={open ? undefined : searchLabel}
-            className={cn(
-              "flex shrink-0 items-center gap-2.5 overflow-hidden rounded-md border border-line bg-overlay text-base text-muted transition-colors hover:border-line-strong hover:text-strong [&_svg]:size-4 [&_svg]:shrink-0",
-              compact ? "h-11 px-[0.5625rem] pointer-fine:h-8" : "h-10 px-[0.8125rem]",
-            )}
-          >
-            <Search aria-hidden strokeWidth={1.75} />
-            <Fade open={open} className="flex flex-1 items-center gap-2">
-              <span className="flex-1 text-start">{searchLabel}</span>
-              <span aria-hidden className="inline-flex"><KbdCombo keys={["⌘", "K"]} label="Komut K" /></span>
-            </Fade>
-          </button>
+          {railSearch ? (
+            <button
+              type="button"
+              onClick={onSearch}
+              title={open ? undefined : searchLabel}
+              aria-label={open ? undefined : searchLabel}
+              className={cn(
+                "flex shrink-0 items-center gap-2.5 overflow-hidden rounded-md border border-line bg-overlay text-base text-muted transition-colors hover:border-line-strong hover:text-strong [&_svg]:size-4 [&_svg]:shrink-0",
+                compact ? "h-11 px-[0.5625rem] pointer-fine:h-8" : "h-10 px-[0.8125rem]",
+              )}
+            >
+              <Search aria-hidden strokeWidth={1.75} />
+              <Fade open={open} className="flex flex-1 items-center gap-2">
+                <span className="flex-1 text-start">{searchLabel}</span>
+                <span aria-hidden className="inline-flex"><KbdCombo keys={["⌘", "K"]} label="Komut K" /></span>
+              </Fade>
+            </button>
+          ) : null}
 
           <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 [scrollbar-width:thin]">
             <ShellNav groups={groups} current={current} collapsed={!open} density={density} />
