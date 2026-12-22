@@ -208,7 +208,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
       />
       <PageBody>
         <PageHero
-          primary={{ label: "Devreden Alacak", value: `${num.format(p.creditKwh)} kWh`, foot: p.creditKwh ? `${fmtTl(creditValue(p, p.creditKwh))} değerinde (ÖRNEK fiyat); geçen yıldan devreden dahil` : "Mahsup bekleyen enerji yok", goodWhen: "down" }}
+          primary={{ label: "Devreden Alacak", value: `${num.format(p.creditKwh)} kWh`, foot: p.creditKwh ? `${fmtTl(creditValue(p, p.creditKwh))} değerinde (ÖRNEK fiyat) · son 12 ayın netinden` : "Mahsup bekleyen enerji yok", goodWhen: "down" }}
           secondary={[
             { label: `${monthShort(last.period)} Çekiş (1.8.0)`, value: fmtKwh(last.consumed), foot: periodLabel(last.period) },
             { label: `${monthShort(last.period)} Veriş (2.8.0)`, value: fmtKwh(last.exported), foot: p.status === "devrede" ? "Şebekeye verilen" : "Devreye alınınca" },
@@ -229,7 +229,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
                 checks={[
                   { id: "abone", label: "Abonelik Durumu", detail: c.status === "aktif" ? "Aktif abone" : `Abonelik ${c.status}`, state: c.status === "aktif" ? "pass" : "fail" },
                   head
-                    ? { id: "trafo", label: "Trafo Kapasitesi", detail: `${head.id} boş güç ${head.headroomKw.toLocaleString("tr-TR")} kW, kurulu GES ${p.installedKw} kW`, state: head.warn ? "warn" : "pass" }
+                    ? { id: "trafo", label: "Trafo Kapasitesi", detail: `${head.id.replace("-", " ")} boş güç ${head.headroomKw.toLocaleString("tr-TR")} kW, kurulu GES ${p.installedKw} kW`, state: head.warn ? "warn" : "pass" }
                     : { id: "trafo", label: "Trafo Kapasitesi", detail: "Sayaç bir trafoya bağlı değil", state: "warn" },
                   { id: "sayac", label: "Çift Yönlü Sayaç", detail: meter ? `${meter.serial} kayıtlı` : "Sayaç kaydı bulunamadı", state: meter ? "pass" : "fail" },
                   { id: "yetki", label: "Yetkin", detail: canStep ? "Aşamayı ilerletebilirsin" : "Aşamayı ilerletme yetkin yok", state: canStep ? "pass" : "fail" },
@@ -243,7 +243,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
           <Panel title="Trafo Kapasitesi" note="Üreticinin sayacının bağlı olduğu dağıtım trafosunda boş güç ve bağlantı sınırı.">
             <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
               {[
-                ["Trafo", `${head.id} · ${head.kva} kVA`],
+                ["Trafo", `${head.id.replace("-", " ")} · ${head.kva} kVA`],
                 ["Doluluk", `%${head.loadPct.toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`],
                 ["Boş Güç", `${head.headroomKw.toLocaleString("tr-TR")} kW`],
                 ["Kurulu GES", `${p.installedKw} kW`],

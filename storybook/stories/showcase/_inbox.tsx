@@ -103,7 +103,7 @@ import {
   type TicketStatus,
 } from "./_data";
 import { TICKETS_PER_PAGE, dotClock, dotDateTime } from "./_state";
-import { PageBar, fromSlug, href, slug, useApp, type Params } from "./_ui";
+import { PageBar, downloadCsv, fromSlug, href, slug, useApp, type Params } from "./_ui";
 
 const STATUS_TONE = { Açık: "primary", Beklemede: "warning", Çözüldü: "success" } as const;
 
@@ -582,7 +582,10 @@ export function GelenPage() {
                 </div>
                 <DropdownMenuItem
                   icon={<Download />}
-                  onClick={() => notify({ tone: "success", title: "Talepler Dışa Aktarıldı", body: `${num.format(rows.length)} satır · talepler-kasim.csv` })}
+                  onClick={() => {
+                    downloadCsv("talepler-kasim.csv", ["Talep No;Tarih;Müşteri;Konu;Öncelik;Durum;Kanal", ...rows.map((t) => [t.id, dayKey(t.date), customer(t.customerId).name, `"${t.subject.replaceAll('"', '""')}"`, t.priority, t.status, t.channel].join(";"))]);
+                    notify({ tone: "success", title: "Talepler Dışa Aktarıldı", body: `${num.format(rows.length)} satır · talepler-kasim.csv` });
+                  }}
                 >
                   CSV Olarak İndir
                 </DropdownMenuItem>
@@ -699,7 +702,7 @@ export function GelenPage() {
                   <FilterChip
                     key={p}
                     selected={priorities.includes(p)}
-                    count={tickets.filter((t) => t.priority === p && matchesFolder(t, folder) && (!who || t.customerId === who.value)).length}
+                    count={tickets.filter((t) => t.priority === p && matchesFolder(t, folder) && (!who || t.customerId === who.value) && inSpan(t) && matchesQuery(t)).length}
                     onClick={() => {
                       setPriorities((list) => (list.includes(p) ? list.filter((x) => x !== p) : [...list, p]));
                       resetPage();
@@ -1059,7 +1062,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
           <p className="rounded-xl bg-surface p-3 text-small whitespace-pre-line text-body">{reply}</p>
           <p role="status" className="flex items-center gap-2 text-small text-muted">
             <CheckCheck aria-hidden className="size-4 text-success" />
-            {dotClock(TODAY)} itibarıyla müşteride; sıra onun yanıtında.
+            {t.status === "Çözüldü" ? `Bugün ${dotClock(TODAY)} itibarıyla gönderildi.` : `${dotClock(TODAY)} itibarıyla müşteride; sıra onun yanıtında.`}
           </p>
         </section>
       ) : t.status !== "Çözüldü" ? (

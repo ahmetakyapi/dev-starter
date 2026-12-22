@@ -139,8 +139,9 @@ export function transformerCurve(id: string, offsetDays = 0): number[] {
   const peak = l?.loadPct ?? 50;
   const rand = seeded(hashSeed(`trc:${id}:${offsetDays}`));
   const raw = Array.from({ length: 24 }, (_, h) => 0.5 + 0.28 * Math.exp(-((h - 10) ** 2) / 14) + 0.5 * Math.exp(-((h - 20) ** 2) / 9));
-  const top = Math.max(...raw);
-  return raw.map((v) => Math.round(((v / top) * peak * between(rand, offsetDays ? 0.9 : 0.97, offsetDays ? 0.98 : 1.0)) * 10) / 10);
+  const noisy = raw.map((v) => v * between(rand, 0.95, 1));
+  const top = Math.max(...noisy);
+  return noisy.map((v) => Math.round((v / top) * peak * 10) / 10);
 }
 export const loadTone = (pct: number): "danger" | "warning" | "success" => (pct >= 90 ? "danger" : pct >= 75 ? "warning" : "success");
 

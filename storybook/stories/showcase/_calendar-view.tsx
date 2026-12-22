@@ -58,7 +58,19 @@ const weekOf = (d: Date): DateRange => {
 /** Ekrandaki saat Türkçe yazımla noktalı: "14.30". Alan değeri "14:30" kalır. */
 const dotted = (text: string) => text.replace(":", ".");
 const timeOf = (d: Date) => dotted(clock.format(d));
-const isSunday = (d: Date) => d.getDay() === 0;
+/** Izgara iş haftasını gösterir (Pzt–Cum, 09.00–18.00); randevu da yalnız oraya verilir. */
+const isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
+const DAY_START = 9;
+const DAY_END = 18;
+const timeProblem = (day: Date | null, time: string | null, minutes: number | null): string | undefined => {
+  if (!time) return undefined;
+  const [h, m] = time.split(":").map(Number);
+  const from = h * 60 + m;
+  if (from < DAY_START * 60 || from >= DAY_END * 60) return "Mesai dışında. 09.00–18.00 arasında bir saat seç.";
+  if (from + (minutes ?? 0) > DAY_END * 60) return "Görüşme 18.00'den sonra bitiyor. Saati öne al ya da süreyi kısalt.";
+  if (day && dayKey(day) === dayKey(TODAY) && from <= TODAY.getHours() * 60 + TODAY.getMinutes()) return "Bu saat geçti. Daha geç bir saat seç.";
+  return undefined;
+};
 
 export function TakvimPage() {
   const { notify, events, setEvents, board } = useApp();
@@ -108,8 +120,9 @@ export function TakvimPage() {
     setRange({ start, end: addDays(start, 6) });
   };
 
+  const problem = timeProblem(day, time, minutes);
   const ready0 = Boolean(who && kind && owner);
-  const ready1 = Boolean(day && time && minutes);
+  const ready1 = Boolean(day && time && minutes) && !problem;
 
   const create = () => {
     if (!day || !time || !who || !kind || !owner || !minutes) return;
@@ -186,15 +199,15 @@ export function TakvimPage() {
               week={dayKey(range.start)}
               events={weekEvents}
               now={iso(TODAY)}
-              startHour={9}
-              endHour={17}
+              startHour={DAY_START}
+              endHour={DAY_END}
               hourHeight={104}
             />
           </div>
         </section>
 
         <Well labelledBy="randevu" className="scroll-mt-4">
-          <WellTitle id="randevu" hint="Üç adım: müşteri, zaman, onay. Pazar günleri kapalı.">
+          <WellTitle id="randevu" hint="Üç adım: müşteri, zaman, onay. Hafta sonu kapalı.">
             Randevu Oluştur
           </WellTitle>
           <div className="rounded-lg bg-surface p-4 ring-1 ring-inset ring-line-soft sm:p-6">
@@ -213,11 +226,11 @@ export function TakvimPage() {
                     value={day}
                     onValueChange={setDay}
                     min={TODAY}
-                    isDateDisabled={isSunday}
+                    isDateDisabled={isWeekend}
                     defaultMonth={TODAY}
-                    hint="Pazar günleri seçilemez."
+                    hint="Hafta sonu seçilemez."
                   />
-                  <TimeField label="Saat" value={time} onValueChange={setTime} minuteStep={15} hint="Mesai 09.00–18.00." />
+                  <TimeField label="Saat" value={time} onValueChange={setTime} minuteStep={15} hint="Mesai 09.00–18.00." error={problem} />
                   <TickRuler label="Süre" min={15} max={180} step={15} majorEvery={2} unit="dk" value={minutes ?? 45} onValueChange={setMinutes} spacing={18} />
                 </div>
               ) : (

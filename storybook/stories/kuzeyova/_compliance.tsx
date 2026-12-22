@@ -91,7 +91,7 @@ export function UyumPage({ params }: PageProps) {
     <>
       <PageHead
         title="Uyum Merkezi"
-        description={`${currentUser().name} · ${roleLabel(role)}${session.viewAs ? " (rol simülasyonu)" : ""} · onaylar, yetki, denetim izi ve KVKK`}
+        description={`${currentUser().name} · ${roleLabel(role)}${session.viewAs ? " (rol simülasyonu)" : ""} · onaylar, yetki, denetim günlüğü ve KVKK`}
         actions={
           session.viewAs ? (
             <Button size="sm" variant="secondary" onClick={() => setViewAs(null)}>
@@ -182,7 +182,7 @@ function ApprovalsTab() {
           </div>
         ) : null}
         {approvals.length === 0 ? (
-          <p className="p-6 text-center text-base text-muted">Bekleyen ya da karara bağlanmış onay yok. Ayarlar'dan tarife değiştirmeyi, Faturalar'dan iptal istemeyi ya da Ödemeler'den kesme emri vermeyi deneyin: onay buraya düşer.</p>
+          <p className="p-6 text-center text-base text-muted">Bekleyen ya da karara bağlanmış onay yok. Ayarlar'dan tarife değiştirmeyi, Faturalar'dan iptal istemeyi ya da Ödemeler'den kesme emri vermeyi dene: onay buraya düşer.</p>
         ) : (
           <>
             <div className="max-md:hidden">
@@ -306,7 +306,7 @@ function RolesTab() {
 }
 
 /* ------------------------------------------------------------------------ */
-/* 3. Denetim izi                                                             */
+/* 3. Denetim günlüğü                                                           */
 /* ------------------------------------------------------------------------ */
 
 /** Reddedilen işlem yapılmamıştır: "Mutabakatı onayladı" yerine "Mutabakatı onaylamayı denedi". */
@@ -578,7 +578,7 @@ function KvkkTab() {
         <div className="grid gap-3">
           <Input label="Abone No" placeholder="Örn. C-10001" value={rcid} onChange={(e) => setRcid(e.target.value)} error={rcid && !rcust ? "Bu numarada abone yok" : undefined} hint={rcust ? rcust.name : undefined} />
           <Select label="Alan" items={FIELDS} value={field} onValueChange={setField} />
-          <Textarea label="Gerekçe" value={why} onChange={(e) => setWhy(e.target.value)} hint="En az 10 karakter: neden bu alana bakıyorsunuz?" />
+          <Textarea label="Gerekçe" value={why} onChange={(e) => setWhy(e.target.value)} hint="En az 10 karakter: neden bu alana bakıyorsun?" />
         </div>
       </Dialog>
     </div>
@@ -598,7 +598,7 @@ function SessionTab() {
   const me = currentUser();
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      <Panel id="uy-oturum" title="Oturum" note="Demo: kullanıcı değiştirerek iki göz onayını deneyin; aynı kişi kendi isteğini onaylayamaz.">
+      <Panel id="uy-oturum" title="Oturum" note="Demo: kullanıcı değiştirerek iki göz onayını dene; aynı kişi kendi isteğini onaylayamaz.">
         <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:items-end">
           <dl className="grid gap-2 text-base sm:grid-cols-3">
             <div><dt className="text-small text-muted">Giriş Yapan</dt><dd className="font-medium text-strong">{me.name}</dd></div>
@@ -637,7 +637,7 @@ function SessionTab() {
         </ul>
       </Panel>
 
-      <Panel id="uy-red" title="Başarısız ve Reddedilen Denemeler" note="Yetkisiz işlem, iki göz reddi ve başarısız giriş (denetim izinden).">
+      <Panel id="uy-red" title="Başarısız ve Reddedilen Denemeler" note="Yetkisiz işlem, iki göz reddi ve başarısız giriş (denetim günlüğünden).">
         <div className="p-3 sm:p-4">
           {failures.length === 0 ? (
             <p className="p-4 text-center text-base text-muted">Reddedilen deneme yok.</p>
@@ -646,7 +646,7 @@ function SessionTab() {
               {failures.map((f) => (
                 <li key={f.id} className="flex items-center justify-between gap-3 px-1 py-2.5">
                   <span className="min-w-0">
-                    <span className="block truncate font-medium text-strong">{f.action}</span>
+                    <span className="block truncate font-medium text-strong">{attempted(f.action)}</span>
                     <span className="block truncate text-small text-muted">{f.target} · {f.user} · {dateTime(f.at)}</span>
                   </span>
                   <Badge tone="danger" dot>Reddedildi</Badge>

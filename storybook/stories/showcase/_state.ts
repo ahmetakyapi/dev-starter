@@ -63,6 +63,8 @@ export function useSharedState() {
   const [replies, setReplies] = useState<Readonly<Record<string, string>>>({});
   const [events, setEvents] = useState<readonly CalendarEvent[]>(EVENTS);
   const [tasks, setTasks] = useState<readonly Task[]>(MY_TASKS);
+  /** Ekip Kararı anketindeki oy. */
+  const [vote, setVote] = useState<string | null>(null);
   const [density, setDensity] = useState<TableDensity>("comfortable");
 
   const tickets = useMemo(
@@ -92,9 +94,9 @@ export function useSharedState() {
   return useMemo(
     () => ({
       tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies,
-      prefs, setPrefs, carrier, setCarrier, events, setEvents, tasks, setTasks, density, setDensity,
+      prefs, setPrefs, carrier, setCarrier, events, setEvents, tasks, setTasks, density, setDensity, vote, setVote,
     }),
-    [tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies, prefs, carrier, events, tasks, density],
+    [tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies, prefs, carrier, events, tasks, density, vote],
   );
 }
 

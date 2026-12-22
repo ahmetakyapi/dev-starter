@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/Button";
 import {
   ASSISTANT_MODELS,
   DELAYED,
-  OPEN_TICKETS,
   PLAN_STEPS,
   PRIORITIES,
   PROMISE_DAYS,
@@ -31,6 +30,7 @@ import {
   shortDate,
   tl,
   TODAY,
+  type Ticket,
 } from "./_data";
 import { PageBar, href, useApp } from "./_ui";
 import { AgentHubPanel } from "./_extra-q";
@@ -40,7 +40,7 @@ const PLAN_LABELS = PLAN_STEPS.map((s) => s.title);
 const STEP_MS = 2400;
 
 /** Asistanın yanıtı: sorudaki anahtar sözcüğe göre, panodaki sayılarla. */
-function answer(text: string): string {
+function answer(text: string, open: readonly Ticket[]): string {
   const q = text.toLocaleLowerCase("tr-TR");
   if (q.includes("satış") || q.includes("ciro")) {
     const s = periodStats("hafta");
@@ -50,9 +50,10 @@ function answer(text: string): string {
     return `Son 7 günde ${num.format(s.orderCount)} sipariş geldi. Ciro ${tl.format(s.revenue)}, ${trend}. En çok alan ${top.customer.name} (${tl.format(top.revenue)}). Ayrıntı Pano'da, aynı dönemle.`;
   }
   if (q.includes("talep") || q.includes("öncelik")) {
-    const parts = PRIORITIES.map((p) => `${OPEN_TICKETS.filter((t) => t.priority === p).length} ${p.toLocaleLowerCase("tr-TR")}`);
-    const ours = OPEN_TICKETS.filter((t) => t.status === "Açık").length;
-    return `${num.format(OPEN_TICKETS.length)} talep çözülmedi; ${ours} tanesi bizde, ${OPEN_TICKETS.length - ours} tanesi müşteride. Önceliğe göre ${parts.join(", ")}. İlk sıraya ${OPEN_TICKETS[0].id} (“${OPEN_TICKETS[0].subject}”) koydum.`;
+    const parts = PRIORITIES.map((p) => `${open.filter((t) => t.priority === p).length} ${p.toLocaleLowerCase("tr-TR")}`);
+    if (!open.length) return "Çözülmemiş talep kalmadı.";
+    const ours = open.filter((t) => t.status === "Açık").length;
+    return `${num.format(open.length)} talep çözülmedi; ${ours} tanesi bizde, ${open.length - ours} tanesi müşteride. Önceliğe göre ${parts.join(", ")}. İlk sıraya ${open[0].id} (“${open[0].subject}”) koydum.`;
   }
   if (q.includes("teklif") || q.includes("atlas")) {
     return "Atlas Konaklama'nın son 12 aydaki ortalama siparişi üzerinden 420 oda için havlu ve nevresim tablosunu çıkarıyorum; Mert'in taslağına ekleyeceğim.";
@@ -94,16 +95,17 @@ function SendApproval() {
   // Gönderim uygulama durumunda: Gelen Kutusu'nda onaylanan taslak burada yeniden gönderilmez, buradan giden de orada görünür.
   const { tickets, replies, sendReplies } = useApp();
   const [rejected, setRejected] = useState(false);
-  const waiting = MAILS.filter(({ t }) => !(t.id in replies));
+  const solved = (id: string) => tickets.find((x) => x.id === id)?.status === "Çözüldü";
+  const waiting = MAILS.filter(({ t }) => !(t.id in replies) && !solved(t.id));
   const state = waiting.length === 0 ? "sent" : rejected ? "rejected" : "pending";
   const send = () => sendReplies(waiting.map(({ t, body }) => ({ ticket: tickets.find((x) => x.id === t.id) ?? t, body })));
   return (
     <section aria-labelledby="asistan-onay" className="overflow-hidden rounded-xl bg-overlay ring-1 ring-line">
       <div className="px-4 pt-4 pb-3">
         <h2 id="asistan-onay" className="text-read font-semibold text-strong">
-          Gönderilecek E-postalar
+          {state === "sent" ? "Gönderilen E-postalar" : "Gönderilecek E-postalar"}
         </h2>
-        <p className="mt-0.5 text-small text-muted">Satıra bas, müşteriye gidecek metnin tamamını oku.</p>
+        <p className="mt-0.5 text-small text-muted">Satıra bas, müşteriye {state === "sent" ? "giden" : "gidecek"} metnin tamamını oku.</p>
       </div>
       <Accordion className="border-b-0 px-4">
         {MAILS.map(({ o, t, c, body }, i) => (
@@ -118,7 +120,7 @@ function SendApproval() {
                     {c.name} · {o.id}
                   </span>
                 </span>
-                <span className="text-small font-medium whitespace-nowrap text-body tabular-nums">{delayOf(o).days} gün gecikti</span>
+                <span className="text-small font-medium whitespace-nowrap text-body tabular-nums">{t.id in replies ? "Gönderildi" : solved(t.id) ? "Talep çözüldü" : `${delayOf(o).days} gün gecikti`}</span>
               </span>
             }
           >
@@ -143,7 +145,7 @@ function SendApproval() {
         ) : state === "sent" ? (
           <p className="flex items-center gap-2 text-base text-strong">
             <CircleCheck aria-hidden className="size-4 shrink-0 text-success" />
-            {MAILS.length} e-posta gönderildi, taleplere yanıt olarak eklendi.
+            {num.format(MAILS.filter(({ t }) => t.id in replies).length)} e-posta gönderildi, taleplere yanıt olarak eklendi.
           </p>
         ) : (
           <p className="text-base text-body">Gönderim iptal edildi; taslaklar Gelen Kutusu&apos;nda duruyor.</p>
@@ -154,6 +156,7 @@ function SendApproval() {
 }
 
 function Drafts() {
+  const { replies } = useApp();
   const intro = useStreamed(DRAFTS_INTRO);
   return (
     <div className="grid grid-cols-1 gap-3">
@@ -168,16 +171,16 @@ function Drafts() {
       </Citations>
       <SendApproval />
       <a href={href("inbox", { tag: "gecikme" })} className="inline-flex min-h-11 items-center justify-self-start text-base font-medium text-primary-ink underline underline-offset-4">
-        Taslakları Gelen Kutusunda Aç
+        {MAILS.every(({ t }) => t.id in replies) ? "Talepleri" : "Taslakları"} Gelen Kutusunda Aç
       </a>
     </div>
   );
 }
 
-const THOUGHT = `${num.format(OPEN_TICKETS.length)} açık talebin bir kısmı kargo sorusu; önce bunları siparişlerle eşleştirmeliyim. Teslim tarihi geçen ${DELAYED.length} sipariş var, en eskisi ${DELAYED[0].id.replace("-", "\u2011")}. Hazır şablonu göndermek yerine kolinin nerede beklediğini yazarsam ikinci bir talep açılmaz.`;
+const thought = (open: number) => `${num.format(open)} açık talebin bir kısmı kargo sorusu; önce bunları siparişlerle eşleştirmeliyim. Teslim tarihi geçen ${DELAYED.length} sipariş var, en eskisi ${DELAYED[0].id.replace("-", "\u2011")}. Hazır şablonu göndermek yerine kolinin nerede beklediğini yazarsam ikinci bir talep açılmaz.`;
 
 /** Planın adımlarına bağlı araç çağrıları: nereye baktı, ne buldu. Kullanıcının diliyle; işlev adı ve JSON yok. */
-function PlanTools({ planIndex }: { planIndex: number }) {
+function PlanTools({ planIndex, open }: { planIndex: number; open: number }) {
   const status = (step: number): ToolCallStatus => (planIndex > step ? "success" : "running");
   return (
     <div className="grid grid-cols-1 gap-2">
@@ -188,7 +191,7 @@ function PlanTools({ planIndex }: { planIndex: number }) {
         status={status(0)}
         durationMs={640}
         input="Çözülmemiş talepler"
-        output={`${OPEN_TICKETS.length} talep bulundu.`}
+        output={`${open} talep bulundu.`}
       />
       {planIndex >= 2 ? (
         <ToolCall
@@ -271,6 +274,8 @@ function useFollowEnd() {
 }
 
 export function AsistanPage() {
+  const { tickets } = useApp();
+  const open = tickets.filter((t) => t.status !== "Çözüldü");
   const [planIndex, setPlanIndex] = useState(1);
   const [extra, setExtra] = useState<ChatMessage[]>([]);
   const [thinking, setThinking] = useState(false);
@@ -305,15 +310,15 @@ export function AsistanPage() {
           content: (
             <div className="grid grid-cols-1 gap-3">
               <p>
-                Çözülmemiş {num.format(OPEN_TICKETS.length)} talebe ve son 8 günün siparişlerine bakıyorum. Kargo durumu teslim tarihini geçenleri
+                Çözülmemiş {num.format(open.length)} talebe ve son 8 günün siparişlerine bakıyorum. Kargo durumu teslim tarihini geçenleri
                 ayırıp her müşteri için kısa bir bilgi e-postası yazacağım.
               </p>
-              <Reasoning streaming={!done}>{THOUGHT}</Reasoning>
-              <OrderResearch done={planIndex >= 3} />
+              <Reasoning streaming={!done}>{thought(open.length)}</Reasoning>
+              <OrderResearch done={planIndex >= 3} open={open.length} />
               <BorderBeam active={!done} className="rounded-xl">
                 <AgentPlan steps={PLAN_STEPS} activeIndex={planIndex} stepLabels={PLAN_LABELS} title="Geciken Siparişler" />
               </BorderBeam>
-              <PlanTools planIndex={planIndex} />
+              <PlanTools planIndex={planIndex} open={open.length} />
               {done ? null : <TextShimmer live className="text-small">{`${PLAN_LABELS[Math.min(planIndex, PLAN_LABELS.length - 1)]}…`}</TextShimmer>}
             </div>
           ),
@@ -330,7 +335,7 @@ export function AsistanPage() {
     timer.current = window.setTimeout(() => {
       // Görsel istendiyse yanıt üretim çerçevesiyle gelir.
       const image = /görsel|resim|kapak/i.test(text);
-      setExtra((list) => [...list, { id: `a-${list.length}`, role: "assistant", content: image ? <ImageAnswer /> : answer(text) }]);
+      setExtra((list) => [...list, { id: `a-${list.length}`, role: "assistant", content: image ? <ImageAnswer /> : answer(text, open) }]);
       setThinking(false);
     }, 1200);
   }

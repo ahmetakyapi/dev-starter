@@ -319,7 +319,7 @@ export function BasvurularPage({ params, go }: PageProps) {
                 on="surface"
                 stickyFirst={false}
                 minWidth="62rem"
-                empty={<EmptyStateX title="Bu Süzgece Uyan Başvuru Yok" hint="Görünümü değiştirin ya da süzgeçleri temizleyin." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
+                empty={<EmptyStateX title="Bu Süzgece Uyan Başvuru Yok" hint="Görünümü değiştir ya da süzgeçleri temizle." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
               />
             </RowClickable>
           </div>
@@ -641,8 +641,8 @@ function NewApplicationDialog({ open, onClose, onCreated }: { open: boolean; onC
   const kw = Number(power);
   const errors = {
     applicant: applicant.trim().length < 3 ? "Ad ya da unvan en az 3 karakter olmalı." : undefined,
-    street: street.trim().length < 6 ? "Cadde, sokak ve kapı numarasını yazın." : undefined,
-    power: !(kw > 0) ? "Güç sıfırdan büyük olmalı." : voltage === "AG" && kw > 55 ? "Alçak gerilimde 55 kW üstü için orta gerilim seçin." : voltage === "OG" && kw < 100 ? "Orta gerilimde güç en az 100 kW olmalı." : undefined,
+    street: street.trim().length < 6 ? "Cadde, sokak ve kapı numarasını yaz." : undefined,
+    power: !(kw > 0) ? "Güç sıfırdan büyük olmalı." : voltage === "AG" && kw > 55 ? "Alçak gerilimde 55 kW üstü için orta gerilim seç." : voltage === "OG" && kw < 100 ? "Orta gerilimde güç en az 100 kW olmalı." : undefined,
   };
   const [touched, setTouched] = useState(false);
   const bad = Object.values(errors).some(Boolean);

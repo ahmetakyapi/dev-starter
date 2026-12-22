@@ -30,7 +30,8 @@ import { customerOf } from "./_data-ops-page";
 import { BarTarget, EmptyStateX, FilterBar, PageHero, RowAnchor, RowLink, fmtDur, fmtNum, useListKeys } from "./_kit";
 import { useCan } from "./_permissions";
 import { scheduleSlot } from "./_cutpolicy";
-import { WORK_FLOW, WORK_STATUS_LABEL, WORK_TYPE_LABEL, advanceWorkOrder, assignWorkOrder, cancelWorkOrder, createWorkOrder, fieldHold, useWorkOrders, type WorkOrderX, type WorkResult, type WorkStatus, type WorkType } from "./_store";
+import { WORK_FLOW, WORK_STATUS_LABEL, WORK_TYPE_LABEL, advanceWorkOrder, assignWorkOrder, cancelWorkOrder, createWorkOrder, fieldHold, orderBlockers, requestCut, requestReconnect, useWorkOrders, type WorkOrderX, type WorkResult, type WorkStatus, type WorkType } from "./_store";
+import { useDerived } from "./_core";
 import { IconTile, PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
 
 
@@ -374,6 +375,9 @@ export function IsEmirleriPage({ params, go }: PageProps) {
 /* Ayrıntı                                                                   */
 /* ------------------------------------------------------------------------ */
 
+/** Açılıştan bitişe geçen süre (dakika). */
+const spentMinutes = (w: WorkOrderX) => ((w.history[w.history.length - 1]?.at ?? w.scheduled).getTime() - w.createdAt.getTime()) / 60_000;
+
 function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrderX | null; view: ViewId; canEdit: boolean; onClose: () => void; go: PageProps["go"]; onComplete: (id: string) => void }) {
   const { notify } = useApp();
   const [assignSel, setAssignSel] = useState<string | null>(null);
@@ -383,10 +387,9 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
   const link = linkedLink(w?.linkedId ?? null);
   const events: TimelineEvent[] = (w?.history ?? []).map((h, i) => ({ id: `${w?.id}-${i}`, at: h.at.toISOString(), when: dateTime(h.at), title: WORK_STATUS_LABEL[h.status], description: h.by, tone: h.status === "tamamlandi" ? "success" : h.status === "iptal" ? "danger" : "neutral" }));
   const nextStatus = w && isOpen(w) ? WORK_FLOW[WORK_FLOW.indexOf(w.status) + 1] : null;
+  const hold = w && nextStatus && nextStatus !== "atandi" ? fieldHold(w) : null;
   const advance = () => {
-    if (!w || !nextStatus) return;
-    const hold = nextStatus !== "atandi" ? fieldHold(w) : null;
-    if (hold) return notify({ title: "Kesme Günü Gelmedi", body: hold, tone: "info" });
+    if (!w || !nextStatus || hold) return;
     if (nextStatus === "tamamlandi") return onComplete(w.id);
     // Atama emri "Atandı"ya kendisi taşır; ayrıca ilerletmek bir adımı atlardı.
     if (nextStatus === "atandi") assignWorkOrder(w.id, w.assignee ?? crewOf(w.regionId));
@@ -409,13 +412,14 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
         footer={
           <>
             <Button variant="ghost" onClick={onClose}>Kapat</Button>
-            {w && canEdit && nextStatus ? <Button variant="primary" onClick={advance}>{nextStatus === "tamamlandi" ? "Tamamla" : `${WORK_STATUS_LABEL[nextStatus]} Olarak İşaretle`}</Button> : null}
+            {w && canEdit && nextStatus ? <Button variant="primary" onClick={advance} disabled={!!hold}>{nextStatus === "tamamlandi" ? "Tamamla" : `${WORK_STATUS_LABEL[nextStatus]} Olarak İşaretle`}</Button> : null}
           </>
         }
       >
         {w ? (
           <div className="grid gap-5">
             <p className="rounded-lg bg-surface p-3 text-base text-strong">{w.reason}</p>
+            {hold && canEdit ? <InsightCallout kind="warning" label="Beklemede" title="Kesme Günü Gelmedi" headingLevel={3}>{hold}</InsightCallout> : null}
             {isOpen(w) ? (
               <FactorList
                 title="Neden Önce Yapılmalı"
@@ -433,7 +437,7 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
               <div><dt className="text-muted">Sayaç</dt><dd className="font-medium text-strong">{meter ? <a href={href("meters", { id: meter })} className="kz-mono hover:underline">{meter}</a> : "—"}</dd></div>
               <div><dt className="text-muted">Bağlı Kayıt</dt><dd className="font-medium text-strong">{link ? <a href={link.to} className="hover:underline">{link.label}</a> : "—"}</dd></div>
               {isOpen(w) ? null : <div><dt className="text-muted">Atanan</dt><dd className="font-medium text-strong">{w.assignee ?? "Atanmadı"}</dd></div>}
-              {isOpen(w) ? null : <div><dt className="text-muted">SLA</dt><dd className="font-medium text-strong">{w.slaHours} saat hedefti</dd></div>}
+              {isOpen(w) ? null : <div><dt className="text-muted">SLA</dt><dd className="font-medium text-strong">{w.slaHours} saat hedefti{w.status === "tamamlandi" ? ` · ${fmtDur(spentMinutes(w))} sürdü${spentMinutes(w) > w.slaHours * 60 ? " (süre aşıldı)" : ""}` : ""}</dd></div>}
               <div><dt className="text-muted">Açılış</dt><dd className="font-medium text-strong">{dateTime(w.createdAt)}</dd></div>
             </dl>
             {w.result && (w.result.oldSerial || w.result.newSerial || w.result.note) ? (
@@ -568,14 +572,38 @@ function CompleteDialog({ w, onClose }: { w: WorkOrderX | null; onClose: () => v
 }
 
 function CreateDialog({ open, onClose, onCreated }: { open: boolean; onClose: () => void; onCreated: (w: WorkOrderX) => void }) {
+  const { notify } = useApp();
   const items: ComboboxItem[] = useMemo(() => allCustomers().map((c) => ({ value: c.id, label: `${c.name} · Tesisat ${c.installation}` })), []);
   const [type, setType] = useState<string | null>("kontrol");
   const [cust, setCust] = useState<ComboboxItem | null>(null);
   const [reg, setReg] = useState<string | null>("merkez");
   const [crew, setCrew] = useState<string | null>(null);
   const [reason, setReason] = useState("");
+  const blockers = useDerived(() => (type ? orderBlockers(type as WorkType, cust?.value ?? null) : []), [type, cust]);
+  const guarded = type === "kesme" || type === "baglama";
   const submit = () => {
-    if (!type) return;
+    if (!type || blockers.length) return;
+    // Kesme ve bağlama tek yoldan geçer: kural, yetki ve ikinci göz onayı burada da işler.
+    if (type === "kesme" && cust) {
+      const r = requestCut(cust.value, reason.trim());
+      if (!r.ok) return notify({ title: "Kesme Emri Verilemedi", body: r.blockers[0], tone: "info" });
+      if (r.status === "onay-bekliyor") {
+        notify({ title: "İkinci Göz Onayı Bekleniyor", body: `${r.approval.id} · onaylanınca iş emri açılır`, tone: "info" });
+        setReason("");
+        setCust(null);
+        return onClose();
+      }
+      setReason("");
+      setCust(null);
+      return onCreated(r.workOrder);
+    }
+    if (type === "baglama" && cust) {
+      const order = requestReconnect(cust.value, reason.trim());
+      if (!order) return;
+      setReason("");
+      setCust(null);
+      return onCreated(order);
+    }
     const w = createWorkOrder({ type: type as WorkType, customerId: cust?.value ?? null, regionId: cust ? customerOf(cust.value).regionId : reg ?? undefined, reason: reason.trim() || WORK_TYPE_LABEL[type as WorkType], assignee: crew ?? undefined, scheduled: scheduleSlot() });
     setReason("");
     setCust(null);
@@ -591,18 +619,23 @@ function CreateDialog({ open, onClose, onCreated }: { open: boolean; onClose: ()
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>Vazgeç</Button>
-          <Button variant="primary" onClick={submit} disabled={!type || reason.trim().length < 3}>İş Emri Aç</Button>
+          <Button variant="primary" onClick={submit} disabled={!type || blockers.length > 0 || reason.trim().length < 3}>İş Emri Aç</Button>
         </>
       }
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Select label="İş Türü" items={TYPE_ORDER.map((t) => ({ value: t, label: WORK_TYPE_LABEL[t] }))} value={type} onValueChange={setType} />
-        <Select label="Ekip (İsteğe Bağlı)" items={CREWS.map((c) => ({ value: c, label: c }))} value={crew} onValueChange={setCrew} placeholder="Sonra ata" />
+        <Select label="Ekip (İsteğe Bağlı)" items={CREWS.map((c) => ({ value: c, label: c }))} value={guarded ? null : crew} onValueChange={setCrew} placeholder="Sonra ata" disabled={guarded} />
         <Combobox label="Abone" items={items} value={cust} onValueChange={setCust} placeholder="Ad ya da tesisat no" emptyText="Eşleşen abone yok." />
         <Select label="Bölge" items={REGIONS.map((r) => ({ value: r.id, label: r.name }))} value={cust ? customerOf(cust.value).regionId : reg} onValueChange={setReg} disabled={!!cust} />
         <div className="sm:col-span-2">
           <Textarea label="Neden" value={reason} onChange={(e) => setReason(e.target.value)} minRows={2} />
         </div>
+        {blockers.length ? (
+          <div className="sm:col-span-2">
+            <InsightCallout kind="warning" label="Engel" title="Bu İş Emri Şimdilik Açılamaz" headingLevel={3}>{blockers.join(" · ")}.</InsightCallout>
+          </div>
+        ) : null}
       </div>
     </Dialog>
   );

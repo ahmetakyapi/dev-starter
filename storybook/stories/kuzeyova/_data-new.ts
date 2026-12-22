@@ -208,6 +208,8 @@ export type LeakCase = {
   months: number;
   amount: number;
   tutanakNo: string | null;
+  /** Bu oturumda doldurulan tutanak; önceden verilmiş olanın yalnız numarası kayıtlı. */
+  report?: { finding: string; note: string };
   assignedTo: string;
   /** Kontrol iş emri, itiraz kaydı. */
   workOrderId: string | null;
@@ -382,6 +384,12 @@ export type Producer = {
   creditKwh: number;
 };
 
+/** Son 12 dönemde devreden alacak: verişi fazla olan ay ekler, çekişi fazla olan ay düşer; sıfırın altına inmez. */
+const carriedCredit = (meterId: string) =>
+  READINGS.filter((r) => r.meterId === meterId && r.status !== "bekliyor")
+    .sort((a, b) => (a.period < b.period ? -1 : 1))
+    .reduce((left, r) => Math.max(0, left + Math.round(r.exportKwh ?? 0) - Math.round(r.usage.total)), 0);
+
 function buildProducers(): Producer[] {
   const rand = seeded(9171);
   const ids = [...PRODUCER_CUSTOMER_IDS];
@@ -399,7 +407,7 @@ function buildProducers(): Producer[] {
       status,
       appliedAt: dayKey(addDays(TODAY, -int(rand, status === "basvuru" ? 4 : 120, status === "basvuru" ? 20 : 700))),
       acceptedAt: status === "basvuru" ? null : dayKey(addDays(TODAY, -int(rand, status === "kabul" ? 3 : 60, status === "kabul" ? 12 : 600))),
-      creditKwh: status === "devrede" ? int(rand, 0, 900) : 0,
+      creditKwh: status === "devrede" ? carriedCredit(m.id) : 0,
     };
   });
 }

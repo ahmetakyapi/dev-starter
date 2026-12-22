@@ -258,7 +258,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
       ) : null}
 
       <div className="grid gap-5 lg:grid-cols-5">
-        <Panel id="trafo-doluluk" title="Doluluk" note={`Kullanılabilir kapasite ${fmtDec(t.kva * 0.9, 0)} kVA (güç faktörü 0,9 varsayımı)`} className="lg:col-span-2">
+        <Panel id="trafo-doluluk" title="Tepe Doluluk" note={`Son 24 saatin en yüksek saati. Kullanılabilir kapasite ${fmtDec(t.kva * 0.9, 0)} kVA (güç faktörü 0,9 varsayımı)`} className="lg:col-span-2">
           <div className="grid gap-3 p-4 sm:p-5">
             <GaugeChart title={`${t.name} doluluğu`} parts={[{ label: "Doluluk", value: pct, series: pct >= LIMIT ? 6 : tone === "warning" ? 4 : 1 }]} max={Math.max(100, pct)} label="Doluluk" />
             <p className="text-center text-small text-muted"><Badge tone={tone} dot>{TONE_LABEL[tone]}</Badge> · yük {fmtDec(l?.loadKw ?? 0)} kW · bağlı {fmtNum(l?.connectedKva ?? 0)} kVA</p>

@@ -141,6 +141,19 @@ export const WorkOrders: Story = {
     // Bugün Cumartesi, emir Pazartesiye planlı: kesme günü gelmeden sahaya çıkmaz.
     advanceWorkOrder(cut!.id);
     expect(getWorkOrders().find((w) => w.id === cut!.id)?.status).toBe("atandi");
+    // Form da kesme kurallarından geçer: borcu olmayan aboneye kesme emri açılmaz. Liste diyaloğun içinde açılır.
+    await userEvent.click(within(canvasElement.ownerDocument.querySelector<HTMLElement>("dialog[open]")!).getAllByRole("button", { name: "Kapat" })[0]);
+    const free = CUSTOMERS.find((c) => c.status === "aktif" && cutStatus(c.id).overdueDays === 0)!;
+    await waitFor(() => expect(canvasElement.ownerDocument.querySelector("dialog[open]")).toBeNull());
+    await userEvent.click(within(canvasElement).getAllByRole("button", { name: /İş Emri Aç/ }).filter(visible)[0]);
+    const form = within(await body.findByRole("dialog", { name: "İş Emri Aç" }));
+    await userEvent.click(form.getByRole("combobox", { name: "İş Türü" }));
+    await userEvent.click(await form.findByRole("option", { name: "Enerji Kesme" }));
+    await userEvent.type(form.getByRole("combobox", { name: "Abone" }), free.installation);
+    await userEvent.click(await form.findByRole("option", { name: new RegExp(free.installation) }));
+    await userEvent.type(form.getByRole("textbox", { name: "Neden" }), "Deneme");
+    await expect(form.getByText("Bu İş Emri Şimdilik Açılamaz")).toBeVisible();
+    await expect(form.getByRole("button", { name: "İş Emri Aç" })).toBeDisabled();
   }),
 };
 

@@ -6,7 +6,7 @@ import { ContextMeter } from "@/components/ui/context-meter";
 import { GenerationFrame } from "@/components/ui/generation-frame";
 import { SearchTrail, type SearchStep } from "@/components/ui/search-trail";
 import { UsageLimits } from "@/components/ui/usage-limits";
-import { DELAYED, OPEN_TICKETS, TODAY, WORKSPACE } from "./_data";
+import { DELAYED, TODAY, WORKSPACE } from "./_data";
 import { Well, WellTitle } from "./_ui";
 
 /**
@@ -18,8 +18,8 @@ import { Well, WellTitle } from "./_ui";
  * Veriler ÖRNEK; alan adları uydurma.
  */
 
-const TRAIL: readonly SearchStep[] = [
-  { id: "t", where: "Talepler", query: "çözülmemiş", count: OPEN_TICKETS.length, unit: "talep", status: "done" },
+const trail = (open: number): readonly SearchStep[] => [
+  { id: "t", where: "Talepler", query: "çözülmemiş", count: open, unit: "talep", status: "done" },
   { id: "s", where: "Siparişler", query: "teslim tarihi geçmiş, son 8 gün", count: DELAYED.length, unit: "sipariş", status: "done" },
   {
     id: "k",
@@ -37,7 +37,8 @@ const TRAIL: readonly SearchStep[] = [
 ];
 
 /** Asistanın ilk yanıtında, plandan önce: nerelere baktı. Plan bitene dek son satır sürer. */
-export function OrderResearch({ done }: { done: boolean }) {
+export function OrderResearch({ done, open }: { done: boolean; open: number }) {
+  const TRAIL = trail(open);
   const [t0] = useState(() => Date.now());
   const steps: SearchStep[] = done
     ? [...TRAIL]

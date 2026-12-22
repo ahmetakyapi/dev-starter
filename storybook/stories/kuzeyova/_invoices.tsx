@@ -579,7 +579,7 @@ function InvoiceList({ params, go }: PageProps) {
           <div className="p-4">
             <EmptyStateX
               title="Eşleşen Fatura Yok"
-              hint="Süzgeçleri gevşetin, başka bir görünüm ya da dönem seçin."
+              hint="Süzgeçleri gevşet, başka bir görünüm ya da dönem seç."
               action={<Button variant="secondary" size="sm" onClick={clearFilters}>Süzgeçleri Temizle</Button>}
             />
           </div>
@@ -688,7 +688,7 @@ function InvoiceList({ params, go }: PageProps) {
               format={(v) => (v >= 1000 ? `₺${(v / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} mn` : `₺${num.format(v)} bin`)}
               showLegend={false}
             />
-            <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken (Son 6 Ay)", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
+            <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş (Son 6 Ay)", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken (Son 6 Ay)", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
           </ChartCard>
           <ChartCard id="fat-tur" className={CARD} label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
             <BarTarget rows={byKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Tahakkuk" />
@@ -767,7 +767,7 @@ function ExtendDialog({ open, onOpenChange, ids, onDone }: { open: boolean; onOp
       : { id: "sinir", label: "Doğrudan Uygulama Sınırı", detail: `${EXTEND_DIRECT_MAX_DAYS} gün içinde, hemen uygulanır ve geri alınabilir`, state: "pass" },
     reason.trim().length >= 5
       ? { id: "gerekce", label: "Gerekçe", detail: "Denetim izine yazılacak", state: "pass" }
-      : { id: "gerekce", label: "Gerekçe", detail: "En az 5 karakter yazın", state: "warn" },
+      : { id: "gerekce", label: "Gerekçe", detail: "En az 5 karakter yaz", state: "warn" },
   ];
   useEffect(() => {
     if (!open) {
@@ -1049,7 +1049,7 @@ function AccrualDialog({ open, onOpenChange, go }: { open: boolean; onOpenChange
       ) : step === "calisiyor" ? (
         <div className="grid gap-3 py-2">
           <Progress label="Faturalar Kesiliyor" value={progress} valueText={`%${Math.round(progress)}`} hint={`${num.format(Math.round((drafts.length * progress) / 100))} / ${num.format(drafts.length)} fatura`} />
-          <p className="text-small text-muted">Pencereyi kapatmayın; işlem birkaç saniye sürer.</p>
+          <p className="text-small text-muted">Pencereyi kapatma; işlem birkaç saniye sürer.</p>
         </div>
       ) : (
         <div className="grid gap-3 py-2">
@@ -1455,7 +1455,7 @@ function DisputeDialog({ open, onOpenChange, inv }: { open: boolean; onOpenChang
             { value: "Sayaç doğruluğu", title: "Sayaç Doğruluğu", description: "Sayaç testi talep edilir; sonuç gelene dek tahsilat durur." },
             { value: "Yanlış tarife", title: "Yanlış Tarife", description: "Abone türü ya da tarife kaydı hatalı." },
             { value: "Mükerrer fatura", title: "Mükerrer Fatura", description: "Aynı dönem için iki fatura kesilmiş." },
-            { value: "Diğer", title: "Diğer", description: "Açıklama alanına nedeni yazın." },
+            { value: "Diğer", title: "Diğer", description: "Açıklama alanına nedeni yaz." },
           ]}
         />
         <Textarea label="Açıklama" value={note} onChange={(e) => setNote(e.target.value)} minRows={2} maxLength={240} />

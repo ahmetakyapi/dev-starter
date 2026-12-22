@@ -40,13 +40,11 @@ import {
   REPORT_FAQ,
   SAVED_REPORTS,
   TEAM,
-  TICKETS,
   WORKSPACE,
   customer,
   dayKey,
   delayOf,
   num,
-  outcomeOf,
   pct,
   periodStats,
   survey,
@@ -57,7 +55,7 @@ import {
   type PeriodStats,
 } from "./_data";
 import { RevenueScenarioWell } from "./_extra-n";
-import { CARD, PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
+import { CARD, downloadCsv, PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 type Row = { customer: Customer; orders: number; revenue: number };
 
@@ -113,7 +111,7 @@ function reportFigure(tag: (typeof SAVED_REPORTS)[number]["tag"], s: PeriodStats
     return { label: "Ortalama İlk Yanıt", value: `${num.format(s.quality.avgFirst)} dk`, series: daily };
   }
   if (tag === "Operasyon") {
-    const onWay = s.orders.filter((o) => outcomeOf(o.status) === "Yolda");
+    const onWay = s.orders.filter((o) => o.status === "Yolda");
     return { label: "Yolda", value: `${num.format(onWay.length)} sipariş`, series: s.window.buckets.map((b) => onWay.filter((o) => o.date >= b.start && o.date < b.end).length) };
   }
   return { label: "Ciro", value: tl.format(s.revenue), series: s.revenueSeries };
@@ -274,9 +272,9 @@ function SalesSkeleton() {
 }
 
 export function RaporlarPage() {
-  const { period, setPeriod, params, notify } = useApp();
-  const s = useMemo(() => periodStats(period), [period]);
-  const month = useMemo(() => periodStats("ay"), []);
+  const { period, setPeriod, params, notify, tickets } = useApp();
+  const s = useMemo(() => periodStats(period, tickets), [period, tickets]);
+  const month = useMemo(() => periodStats("ay", tickets), [tickets]);
   const [tab, setTab] = useState(params.tab ?? "sales");
   // Paylaşım: hangi raporun penceresi açık, rapor başına erişim (ekip açık, bağlantı kapalı başlar).
   const [sharing, setSharing] = useState<string | null>(null);
@@ -297,6 +295,8 @@ export function RaporlarPage() {
       first.current = false;
       return;
     }
+    // Hazır dosya önceki dönemindir; yeni dönem yeniden oluşturulur.
+    setExporting("idle");
     setLoading(true);
     const id = window.setTimeout(() => setLoading(false), 650);
     return () => window.clearTimeout(id);
@@ -323,7 +323,7 @@ export function RaporlarPage() {
   }, [upload]);
 
   const showSkeleton = loading || forceLoading;
-  const openByMember = TEAM.map((m) => ({ m, open: TICKETS.filter((t) => t.assignee === m.id && t.status !== "Çözüldü").length }));
+  const openByMember = TEAM.map((m) => ({ m, open: tickets.filter((t) => t.assignee === m.id && t.status !== "Çözüldü").length }));
   const channelTotal = s.channels.reduce((a, c) => a + c.orders, 0);
   const poll = survey(s.tickets);
 
@@ -347,12 +347,12 @@ export function RaporlarPage() {
     document.getElementById("rapor-sekmeler")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const shared = SAVED_REPORTS.find((r) => r.id === sharing);
-  const sharedFigure = shared ? reportFigure(shared.tag, periodStats(shared.period)) : null;
+  const sharedFigure = shared ? reportFigure(shared.tag, periodStats(shared.period, tickets)) : null;
   const access = (id: string) => shareState[id] ?? { team: true, link: false };
   const setAccess = (id: string, change: Partial<{ team: boolean; link: boolean }>) => setShareState((m) => ({ ...m, [id]: { ...access(id), ...change } }));
 
   const slides = SAVED_REPORTS.map((r) => {
-    const figure = reportFigure(r.tag, periodStats(r.period));
+    const figure = reportFigure(r.tag, periodStats(r.period, tickets));
     return (
       <article key={r.id} className="flex h-full flex-col rounded-xl bg-overlay p-5 shadow-raised">
         <p className="text-micro font-semibold text-muted">
@@ -562,19 +562,13 @@ export function RaporlarPage() {
             className="w-full"
             label={fileName}
             value={exporting === "done" ? 100 : exporting === "running" ? null : 0}
-            hint={exporting === "done" ? "Dosya indirilmeye hazır." : "Sipariş no, tarih, müşteri, kanal, tutar, durum"}
+            hint={exporting === "done" ? (format === "csv" ? "Dosya indirilmeye hazır." : "Örnek uygulamada yalnız CSV iner.") : "Sipariş no, tarih, müşteri, kanal, tutar, durum"}
           />
-          {exporting === "done" ? (
+          {exporting === "done" && format === "csv" ? (
             <Button
               onClick={() => {
-                if (format !== "csv") {
-                  notify({ tone: "info", title: "Bu Biçim Örnekte İnmez", body: "Excel ve PDF'i sunucu üretir; örnek uygulamada CSV iner." });
-                  return;
-                }
                 const rows = s.orders.map((o) => [o.id, dayKey(o.date), CUSTOMERS.find((c) => c.id === o.customerId)?.name ?? "", o.channel, o.total, o.status].join(";"));
-                const url = URL.createObjectURL(new Blob([`\uFEFF${["Sipariş No;Tarih;Müşteri;Kanal;Tutar;Durum", ...rows].join("\n")}`], { type: "text/csv" }));
-                Object.assign(document.createElement("a"), { href: url, download: `siparisler-${period}.csv` }).click();
-                URL.revokeObjectURL(url);
+                downloadCsv(`siparisler-${period}.csv`, ["Sipariş No;Tarih;Müşteri;Kanal;Tutar;Durum", ...rows]);
               }}
             >
               <Download aria-hidden />
@@ -582,7 +576,7 @@ export function RaporlarPage() {
             </Button>
           ) : null}
           <SplitButton
-            variant={exporting === "done" ? "secondary" : "primary"}
+            variant={exporting === "done" && format === "csv" ? "secondary" : "primary"}
             // Renk bileşenden (vurgu); yalnız biçim kabuğun hap butonuna uyar (pusula.css).
             className="rounded-full shadow-none [&_button:first-of-type]:rounded-l-full [&_button:last-of-type]:rounded-r-full"
             disabled={exporting === "pending" || exporting === "running"}

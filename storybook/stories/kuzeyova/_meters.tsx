@@ -466,7 +466,7 @@ function MeterList({ params, go }: PageProps) {
           {sorted.length === 0 ? (
             <div className="grid justify-items-center gap-3 p-8 text-center">
               <p className="text-read font-semibold text-strong">{ui.view === "bugun" && active.length === 0 ? "Bugün müdahale gerektiren sayaç yok." : "Bu görünümde sayaç bulunamadı."}</p>
-              <p className="max-w-md text-base text-muted">Arama ya da süzgeçleri gevşetin; bütün sayaçları görmek için “Hepsi” görünümüne geçin.</p>
+              <p className="max-w-md text-base text-muted">Arama ya da süzgeçleri gevşet; bütün sayaçları görmek için “Hepsi” görünümüne geçin.</p>
               <div className="flex gap-2">
                 <Button variant="secondary" size="sm" onClick={clearFilters}>
                   Süzgeçleri Temizle
@@ -507,7 +507,7 @@ function MeterList({ params, go }: PageProps) {
             targets.forEach((r) => patchMeter(r.m.id, {}, "Okuma talebi gönderdi", r.m.serial));
             notify({
               title: "Okuma Talebi Gönderildi",
-              body: targets.length === pickedRows.length ? `${fmtNum(targets.length)} sayaç: yanıt birkaç dakika içinde gelir.` : `${fmtNum(targets.length)} sayaca gitti; ${fmtNum(pickedRows.length - targets.length)} sayaç uzaktan okunamıyor (elle ya da iletişim kesik), tur planına ekleyin.`,
+              body: targets.length === pickedRows.length ? `${fmtNum(targets.length)} sayaç: yanıt birkaç dakika içinde gelir.` : `${fmtNum(targets.length)} sayaca gitti; ${fmtNum(pickedRows.length - targets.length)} sayaç uzaktan okunamıyor (elle ya da iletişim kesik), tur planına ekle.`,
               tone: "success",
             });
             setSelected(new Set());
@@ -714,7 +714,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               <p>
                 <span className="font-semibold">{m.status === "iletisim-yok" ? "Sayaçla iletişim yok." : m.status === "arizali" ? "Sayaç arızalı görünüyor." : "Müdahale şüphesi var."}</span>{" "}
                 {m.status === "iletisim-yok"
-                  ? `Son paket ${seenText(m.lastSeen).toLowerCase()} alındı; anlık okuma istenemez, saha okuma turuna ekleyin.`
+                  ? `Son paket ${seenText(m.lastSeen).toLowerCase()} alındı; anlık okuma istenemez, saha okuma turuna ekle.`
                   : m.status === "arizali"
                     ? "Ölçüm devresi tutarsız; sayaç değişimi iş emri açmanız önerilir."
                     : "Kapak açma ve manyetik alan kayıtları var; mühür ve kablo bağlantısı yerinde kontrol edilmeli."}
@@ -725,7 +725,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
             <div role="status" className="flex items-start gap-3 rounded-xl bg-surface p-4 text-base text-body ring-1 ring-line">
               <Repeat aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" />
               <p>
-                <span className="font-semibold text-strong">Muayene süresi geçti ({insp.text}).</span> {INSPECTION_YEARS} yıllık süre örnek bir parametredir; sayaç değişimi ya da muayene için iş emri açın.
+                <span className="font-semibold text-strong">Muayene süresi geçti ({insp.text}).</span> {INSPECTION_YEARS} yıllık süre örnek bir parametredir; sayaç değişimi ya da muayene için iş emri aç.
               </p>
             </div>
           ) : null}
@@ -779,7 +779,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               </Fact>
             </dl>
             <p className="border-t border-line-soft px-4 py-3 text-small text-muted">
-              Ham aralık verisi için <a href={href("rawdata", { meter: m.id })} className="font-medium text-primary-ink hover:underline">Ham Veri sayfasını</a> açın.
+              Ham aralık verisi için <a href={href("rawdata", { meter: m.id })} className="font-medium text-primary-ink hover:underline">Ham Veri sayfasını</a> aç.
             </p>
           </Panel>
 
@@ -1006,7 +1006,7 @@ function ReplaceDialog({ open, onClose, meter, customerId, lastIndex, go }: { op
   const [reason, setReason] = useState("muayene");
   const [finish, setFinish] = useState(false);
   const [touched, setTouched] = useState(false);
-  const error = touched && !stockId ? "Stoktan yeni sayacı seçin." : undefined;
+  const error = touched && !stockId ? "Stoktan yeni sayacı seç." : undefined;
   const pickedStock = free.find((s) => s.id === stockId);
   const grouped = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ").split(" ");
   const REASONS = [

@@ -158,6 +158,25 @@ export const Inbox: Story = {
   }),
 };
 
+/** Kapatılan talep yalnız listeden değil, Pano'daki açık taleplerden de düşer. */
+export const SolvedEverywhere: Story = {
+  name: "Çözülen Talep Her Ekranda",
+  args: { initialPage: "dashboard" },
+  play: testOnly(async ({ canvasElement, globals }) => {
+    const canvas = within(canvasElement);
+    const open = TICKETS.filter((t) => t.status !== "Çözüldü");
+    const target = open.find((t) => !t.orderId && t.firstResponseMin !== null)!;
+    const openList = async () => within((await canvas.findByRole("heading", { name: /Diğer Açık Talepler/ })).closest("section")!);
+    await expect((await openList()).getByText(target.subject)).toBeInTheDocument();
+    await userEvent.click(canvas.getAllByRole("link", { name: /Gelen Kutusu/ })[0]);
+    await userEvent.click(await canvas.findByRole("checkbox", { name: new RegExp(target.id) }));
+    await userEvent.click(canvas.getAllByRole("button", { name: /Çözüldü/ }).filter((b) => b.offsetParent !== null).at(-1)!);
+    await userEvent.click(canvas.getAllByRole("link", { name: /Pano/ })[0]);
+    expect((await openList()).queryByText(target.subject)).toBeNull();
+    await settle(globals);
+  }),
+};
+
 export const TicketDetail: Story = {
   name: "Gelen Kutusu (Talep Ayrıntısı)",
   args: { initialPage: "inbox", initialParams: { ticket: TICKETS[0].id } },

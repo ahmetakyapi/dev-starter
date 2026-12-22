@@ -67,7 +67,7 @@ export function checkReading(args: {
     checks.push({ tone: "danger", text: "Endeks önceki okumadan küçük (geri sayım). Sayaç değişmiş ya da taşmış olabilir: yerinde tekrar okuyun." });
   } else if (expected > 0 && total > expected * 2.5) {
     flag = "ani-sicrama";
-    checks.push({ tone: "warning", text: `Tüketim beklenenin ${(total / expected).toFixed(1).replace(".", ",")} katı: ani sıçrama. Rakamları yeniden kontrol edin.` });
+    checks.push({ tone: "warning", text: `Tüketim beklenenin ${(total / expected).toFixed(1).replace(".", ",")} katı: ani sıçrama. Rakamları yeniden kontrol et.` });
   } else if (expected > 0 && total < expected * 0.25) {
     flag = "dusuk-tuketim";
     checks.push({ tone: "warning", text: "Tüketim beklenenin çeyreğinin altında: sayaç durmuş ya da boş konut olabilir." });

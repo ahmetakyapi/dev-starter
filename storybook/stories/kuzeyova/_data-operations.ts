@@ -418,8 +418,11 @@ export const AUDIT_ACTIONS = ["Okuma onayladı", "Okumayı düzeltti", "Fatura i
 
 const AUDIT_PERMISSION: Partial<Record<(typeof AUDIT_ACTIONS)[number], string>> = { "Okuma onayladı": "okuma", "Okumayı düzeltti": "okuma", "Fatura itirazını kapattı": "fatura", "Tarife güncelledi": "tarife", "Sayaç değiştirdi": "sayac", "Kullanıcı davet etti": "kullanici", "Kesme emri oluşturdu": "kesme", "Şablon düzenledi": "kullanici", "Mutabakatı onayladı": "odeme", "Abone kaydetti": "musteri" };
 
+/** Abone, sayaç ve itiraz işlemleri kaydın kendi tarihini taşır; rastgele bir aboneye yazılırsa kayıtla çelişir. */
+const AUDIT_FROM_RECORDS: ReadonlySet<string> = new Set(["Fatura itirazını kapattı", "Sayaç değiştirdi", "Abone kaydetti", "Okumayı düzeltti"]);
+
 /** Başlangıçtaki kesme emirlerini sistem açar (İş Emirleri); burada kişiye yazılmaz. Tarife değişikliği kendi geçmişinden, giriş de o günkü ilk işlemden türer: ikisi rastgele seçilmez. */
-const AUDIT_DRAWN = AUDIT_ACTIONS.filter((a) => a !== "Giriş yaptı" && a !== "Tarife güncelledi" && a !== "Kesme emri oluşturdu");
+const AUDIT_DRAWN = AUDIT_ACTIONS.filter((a) => a !== "Giriş yaptı" && a !== "Tarife güncelledi" && a !== "Kesme emri oluşturdu" && !AUDIT_FROM_RECORDS.has(a));
 
 export const AUDIT_LOG: readonly AuditEntry[] = (() => {
   const rand = seeded(90210);

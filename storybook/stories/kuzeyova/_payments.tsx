@@ -211,7 +211,7 @@ function Collections({ params, go }: PageProps) {
         </div>
         {filtered.length === 0 ? (
           <div className="p-4">
-            <EmptyState icon={<Wallet />} title="Eşleşen Tahsilat Yok" hint="Süzgeçleri gevşetin ya da tarih aralığını genişletin." />
+            <EmptyState icon={<Wallet />} title="Eşleşen Tahsilat Yok" hint="Süzgeçleri gevşet ya da tarih aralığını genişletin." />
           </div>
         ) : (
           <>
@@ -237,6 +237,8 @@ function Collections({ params, go }: PageProps) {
 /* ============================== MUTABAKAT ==================================== */
 
 const SOFT_BLOCK = /^(Gecikme|Yazılı ihtar|İhtar bekleme)/;
+/** Yazılı ihtarı gönderilebilecek abone: ihtar yok, süre doldu, ihtarla açılmayan bir engel de yok. */
+const noticeDue = (e: ReturnType<typeof cutStatus>) => !e.eligible && !e.inProgress && !e.noticeAt && e.overdueDays >= 15 && e.blockers.every((b) => SOFT_BLOCK.test(b));
 const NO_LINES: ReturnType<typeof unmatchedLines> = [];
 
 function Reconcile() {
@@ -456,7 +458,7 @@ function Reconcile() {
                 ? "Mükerrer satırı aboneye iade etmek ya da avans yazmak doğrudur; faturaya atamak borcu iki kez düşürür."
                 : lineDialog.kind === "fazla"
                   ? "Fazla tutarı sonraki faturaya sayılacak avans olarak almak en az sürtünmeyle kapanır."
-                  : "Eksik tutarı faturaya atayın; fatura kısmi ödenmiş kalır ve kalan bakiye tahsilat listesinda görünür."}
+                  : "Eksik tutarı faturaya ata; fatura kısmi ödenmiş kalır ve kalan bakiye tahsilat listesinda görünür."}
             </InsightCallout>
             <OptionCards
               legend="Nasıl Kapansın"
@@ -771,6 +773,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
   const buckets = useMemo(() => aging(fin), [fin]);
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [confirm, setConfirm] = useState(false);
+  const [shown, setShown] = useState(20);
 
   /* Kesilebilecek aboneler: vadesi geçmiş borcu olan; ihtar, bekleme, hassas abone, plan ve itiraz kuralları `cutStatus`den. */
   const candidates: (Candidate & { e: ReturnType<typeof cutStatus> })[] = useDerived(() => {
@@ -782,8 +785,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
     }
     return [...map.values()]
       .map((c) => ({ ...c, e: cutStatus(c.customerId) }))
-      .sort((a, b) => Number(b.e.eligible) - Number(a.e.eligible) || Number(!!b.e.noticeAt) - Number(!!a.e.noticeAt) || b.days - a.days || b.debt - a.debt)
-      .slice(0, 20);
+      .sort((a, b) => Number(b.e.eligible) - Number(a.e.eligible) || Number(noticeDue(b.e)) - Number(noticeDue(a.e)) || Number(!!b.e.noticeAt) - Number(!!a.e.noticeAt) || b.days - a.days || b.debt - a.debt);
   }, [fin]);
 
   const activeCuts = workOrders.filter((w) => w.type === "kesme" && w.status !== "tamamlandi" && w.status !== "iptal");
@@ -806,7 +808,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
   const eligible = candidates.filter((c) => c.e.eligible);
   const selected = candidates.filter((c) => picked.includes(c.customerId));
   const selectedEligible = selected.filter((c) => c.e.eligible);
-  const needNotice = selected.filter((c) => !c.e.noticeAt && c.e.overdueDays >= 15);
+  const needNotice = selected.filter((c) => noticeDue(c.e));
 
   const state = (c: (typeof candidates)[number]) => {
     if (c.e.inProgress) return <Badge tone="primary" dot>Kesme Sürüyor</Badge>;
@@ -818,11 +820,12 @@ function Cuts({ go }: { go: PageProps["go"] }) {
   };
   const reason = (c: (typeof candidates)[number]) => (c.e.eligible ? `Emir ${slotShort(slot)}` : c.e.blockers[0] ?? "");
 
-  const allPicked = candidates.length > 0 && candidates.every((c) => picked.includes(c.customerId));
+  const listed = candidates.slice(0, shown);
+  const allPicked = listed.length > 0 && listed.every((c) => picked.includes(c.customerId));
   const columns: readonly Column<(typeof candidates)[number]>[] = [
     {
       key: "pick",
-      header: <Checkbox aria-label="Bütün Aboneleri Seç" checked={allPicked} onChange={(e) => setPicked(e.target.checked ? candidates.map((c) => c.customerId) : [])} />,
+      header: <Checkbox aria-label="Görünen Aboneleri Seç" checked={allPicked} onChange={(e) => setPicked(e.target.checked ? listed.map((c) => c.customerId) : [])} />,
       width: "3rem",
       render: (c) => <Checkbox aria-label={`${customer(c.customerId).name} seç`} checked={picked.includes(c.customerId)} onChange={(e) => setPicked(e.target.checked ? [...picked, c.customerId] : picked.filter((x) => x !== c.customerId))} />,
     },
@@ -840,7 +843,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
     { key: "b", header: "Borç (Zam Dahil)", numeric: true, render: (c) => <span className="kz-mono font-medium text-strong">{tl(c.debt)}</span> },
     { key: "s", header: "Durum", width: "24%", render: (c) => <span className="grid gap-0.5">{state(c)}<span className="text-micro text-muted">{reason(c)}</span></span> },
   ];
-  const items: RecordItem[] = candidates.map((c) => ({
+  const items: RecordItem[] = listed.map((c) => ({
     id: c.customerId,
     title: customer(c.customerId).name,
     subtitle: `${c.invoices} fatura · ${c.days} gün gecikme`,
@@ -918,10 +921,14 @@ function Cuts({ go }: { go: PageProps["go"] }) {
           ) : (
             <>
               <div className="max-md:hidden">
-                <DataTable<(typeof candidates)[number]> caption="Kesilebilecek aboneler" columns={columns} rows={candidates} rowKey={(c) => c.customerId} density="comfortable" on="surface" minWidth="36rem" />
+                <DataTable<(typeof candidates)[number]> caption="Kesilebilecek aboneler" columns={columns} rows={listed} rowKey={(c) => c.customerId} density="comfortable" on="surface" minWidth="36rem" />
               </div>
               <div className="px-3 pb-3 md:hidden">
                 <RecordList label="Kesilebilecek Aboneler" items={items} />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3 sm:px-5">
+                <p className="text-small text-muted">{candidates.length > listed.length ? `Geciken ${num.format(candidates.length)} abonenin ilk ${num.format(listed.length)}'si` : `Geciken ${num.format(candidates.length)} abonenin hepsi`}{picked.length ? ` · ${num.format(picked.length)} seçili` : ""}</p>
+                {candidates.length > listed.length ? <Button variant="secondary" size="sm" onClick={() => setShown((n) => n + 20)}>Sonraki {num.format(Math.min(20, candidates.length - listed.length))} Aboneyi Göster</Button> : null}
               </div>
             </>
           )}
@@ -958,7 +965,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
               const ok = r.debt === 0 || r.plan;
               const sla = r.order ? reconnectSla(r.order.createdAt) : null;
               return (
-                <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3 max-sm:[&>span.rounded-full]:ml-13 sm:px-5">
+                <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3 max-sm:[&>:is(span.rounded-full,button,p)]:ml-11 sm:px-5">
                   <IconTile tone={r.order ? "success" : "danger"}><Zap /></IconTile>
                   <div className="min-w-0 flex-1 max-sm:min-w-[70%]">
                     <p className="truncate font-medium text-strong">{customer(r.id).name}</p>

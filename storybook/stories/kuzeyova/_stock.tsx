@@ -440,7 +440,7 @@ function ReceiveDialog({ meter, onClose }: { meter: StockMeter | null; onClose: 
   const [seal, setSeal] = useState("");
   const [condition, setCondition] = useState("iyi");
   const [touched, setTouched] = useState(false);
-  const error = touched && !seal.trim() ? "Sökülürken mühür durumunu yazın (örnek: sağlam, kopuk)." : undefined;
+  const error = touched && !seal.trim() ? "Sökülürken mühür durumunu yaz (örnek: sağlam, kopuk)." : undefined;
   const done = () => {
     setTouched(false);
     setSeal("");

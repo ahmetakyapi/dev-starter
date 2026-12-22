@@ -221,3 +221,10 @@ export function WellTitle({ id, children, hint }: { id: string; children: ReactN
     </div>
   );
 }
+
+/** Satırları Excel'in Türkçe açtığı CSV olarak indirir (BOM + noktalı virgül). */
+export function downloadCsv(name: string, lines: readonly string[]) {
+  const url = URL.createObjectURL(new Blob([`\uFEFF${lines.join("\n")}`], { type: "text/csv" }));
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  URL.revokeObjectURL(url);
+}

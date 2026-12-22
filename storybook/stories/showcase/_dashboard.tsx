@@ -145,8 +145,8 @@ const TOUR: readonly TourStep[] = [
 ];
 
 export function PanoPage() {
-  const { period } = useApp();
-  const s = useMemo(() => periodStats(period), [period]);
+  const { period, tickets } = useApp();
+  const s = useMemo(() => periodStats(period, tickets), [period, tickets]);
   const w = s.window;
   const conversion = pct(s.funnel.orders, s.funnel.visits);
   const q = s.quality;
@@ -314,7 +314,7 @@ export function PanoPage() {
           title="Web Mağaza Siparişi ve Dönüşüm Oranı"
           height="h-56 lg:h-96"
           labels={groups.map((g) => g.label)}
-          bars={{ label: step > 1 ? `Sipariş (${step} Gün)` : "Sipariş", values: groups.map((g) => g.orders), series: 1, unit: "sipariş" }}
+          bars={{ label: step > 1 ? `Sipariş (${step} ${period === "yil" ? "Ay" : "Gün"})` : "Sipariş", values: groups.map((g) => g.orders), series: 1, unit: "sipariş" }}
           line={{ label: "Dönüşüm", values: groups.map((g) => (g.visits ? g.orders / g.visits : 0)), series: 4, format: { style: "percent", maximumFractionDigits: 1 } }}
         />
       </ChartCard>

@@ -9,8 +9,8 @@ import { KeyValueList } from "@/components/ui/key-value-list";
 import { Money } from "@/components/ui/money";
 import { Stamp } from "@/components/ui/stamp";
 import { WorkspaceSwitcher } from "@/components/ui/workspace-switcher";
-import { CUSTOMERS, DELAYED, OPEN_TICKETS, ORDERS, PRIORITIES, WORKSPACE, customer, num, type Ticket } from "./_data";
-import { Well, WellTitle, href } from "./_ui";
+import { CUSTOMERS, DELAYED, ORDERS, PRIORITIES, WORKSPACE, customer, num, type Ticket } from "./_data";
+import { Well, WellTitle, href, useApp } from "./_ui";
 
 /**
  * Dördüncü görsel turunun Pusula yerleşimleri (Fixora, Brick, Noticeline ve
@@ -30,7 +30,8 @@ const DAY = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
  */
 export function OpenTicketsCard({ className }: { className?: string }) {
   const delayedIds = new Set(DELAYED.map((o) => o.id));
-  const rows = OPEN_TICKETS.filter((t) => !t.orderId || !delayedIds.has(t.orderId)).sort(
+  const { tickets } = useApp();
+  const rows = tickets.filter((t) => t.status !== "Çözüldü" && (!t.orderId || !delayedIds.has(t.orderId))).sort(
     (a, b) => PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority) || a.date.getTime() - b.date.getTime(),
   );
   return (

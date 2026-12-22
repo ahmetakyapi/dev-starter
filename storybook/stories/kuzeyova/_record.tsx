@@ -162,7 +162,7 @@ function validate(step: number, f: Form): Errors {
   if (step === 0) {
     if (f.name.trim().length < 3) e.name = f.kind === "bireysel" ? "Ad soyad en az 3 karakter olmalı." : "Unvan en az 3 karakter olmalı.";
     if (f.kind === "bireysel" ? !validTckn(f.idNo) : !validVkn(f.idNo)) e.idNo = !f.idNo ? (f.kind === "bireysel" ? "T.C. kimlik numarasını yaz." : "Vergi kimlik numarasını yaz.") : f.kind === "bireysel" ? "T.C. kimlik numarası geçersiz (11 hane, sağlama hanesi tutmuyor)." : "Vergi kimlik numarası geçersiz (10 hane, sağlama hanesi tutmuyor).";
-    else if (duplicateByIdentity(f) && !f.addOnTenancy) e.idNo = "Bu kimlikle kayıtlı bir abone var. Ek tesisat olarak açacaksanız aşağıdaki kutuyu işaretleyin.";
+    else if (duplicateByIdentity(f) && !f.addOnTenancy) e.idNo = "Bu kimlikle kayıtlı bir abone var. Ek tesisat olarak açacaksan aşağıdaki kutuyu işaretle.";
   }
   if (step === 1) {
     if (!validPhone(f.phone)) e.phone = "Telefon 05XX XXX XX XX biçiminde 11 hane olmalı.";
@@ -170,15 +170,15 @@ function validate(step: number, f: Form): Errors {
     if (!f.kvkk) e.kvkk = "Devam için KVKK aydınlatma metninin okunduğu onaylanmalı.";
   }
   if (step === 2) {
-    if (f.street.trim().length < 6) e.street = "Cadde, sokak ve kapı numarasını yazın.";
-    else if (duplicateByAddress(f) && !f.addressAck) e.street = "Bu adreste kayıtlı bir tesisat var. Farklı bir bağımsız bölümse aşağıdaki kutuyu işaretleyin.";
+    if (f.street.trim().length < 6) e.street = "Cadde, sokak ve kapı numarasını yaz.";
+    else if (duplicateByAddress(f) && !f.addressAck) e.street = "Bu adreste kayıtlı bir tesisat var. Farklı bir bağımsız bölümse aşağıdaki kutuyu işaretle.";
     const kw = Number(f.power);
     if (!Number.isFinite(kw) || kw <= 0) e.power = "Sözleşme gücü sıfırdan büyük olmalı.";
     else if (f.voltage === "AG" && kw > 55) e.power = "Alçak gerilimde 55 kW üstü güç için orta gerilim tesisat gerekir.";
     else if (f.voltage === "OG" && kw < 100) e.power = "Orta gerilimde sözleşme gücü en az 100 kW olmalı.";
   }
   if (step === 3) {
-    if (f.meterMode === "pool" && !f.poolId) e.poolId = "Depodan bir sayaç seçin ya da yeni sayaç tanımlayın.";
+    if (f.meterMode === "pool" && !f.poolId) e.poolId = "Depodan bir sayaç seç ya da yeni sayaç tanımla.";
     if (f.meterMode === "new") {
       if (!/^[A-Z]{3}-\d{2}-\d{6}$/.test(f.serial.trim().toUpperCase())) e.serial = "Seri no KZA-26-123456 biçiminde olmalı.";
       if (f.voltage === "OG" && !ctRatio(f.ct)) e.ct = "Akım trafosu oranı 200/5 biçiminde olmalı.";
@@ -447,8 +447,8 @@ export function KayitPage({ params, go }: PageProps) {
           <div role="note" className={`flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 text-base ring-1 ${appReady ? "bg-primary-wash ring-primary/20" : "bg-warning-wash ring-warning/20"}`}>
             <TriangleAlert aria-hidden className={`size-5 shrink-0 ${appReady ? "text-primary-ink" : "text-warning"}`} />
             <p className="min-w-0 flex-1 text-body">
-              <strong className="font-semibold text-strong">{application.id} başvurusundan geliyorsunuz.</strong>{" "}
-              {appReady ? "Kaydı tamamlayınca başvuru enerjilendirilir, abonelik ve sayaç açılır." : "Başvuru henüz enerjilendirme aşamasında değil; bilgileri doldurabilirsin ama kaydı tamamlamak için başvuruyu önce ilerletin."}
+              <strong className="font-semibold text-strong">{application.id} başvurusundan geliyorsun.</strong>{" "}
+              {appReady ? "Kaydı tamamlayınca başvuru enerjilendirilir, abonelik ve sayaç açılır." : "Başvuru henüz enerjilendirme aşamasında değil; bilgileri doldurabilirsin ama kaydı tamamlamak için başvuruyu önce ilerlet."}
             </p>
             <a className={buttonClass({ variant: "secondary", size: "sm" })} href={href("applications", { id: application.id })}>
               Başvuruyu Aç
@@ -633,7 +633,7 @@ export function KayitPage({ params, go }: PageProps) {
                           <p className="text-small text-muted">{fmtNum(freeStock.length)} sayaç stokta. Kayıt tamamlanınca seçilen sayaç stoktan düşer ve aboneye tahsis edilir.</p>
                         </>
                       ) : (
-                        <p role="note" className="rounded-xl bg-warning-wash p-4 text-base text-body ring-1 ring-warning/20">Stokta sayaç kalmadı. Yeni sayaç tanımlayın ya da Envanter sayfasından sayaç alın.</p>
+                        <p role="note" className="rounded-xl bg-warning-wash p-4 text-base text-body ring-1 ring-warning/20">Stokta sayaç kalmadı. Yeni sayaç tanımla ya da Envanter sayfasından sayaç al.</p>
                       )
                     ) : (
                       <div className="grid gap-4 sm:grid-cols-2">

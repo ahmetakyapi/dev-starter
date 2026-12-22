@@ -305,7 +305,7 @@ function UsersSection({ users, setUsers, perms, setPerms, force, setForce }: { u
         }
       >
         <div className="grid gap-3">
-          <Input label="E-posta" type="email" value={email} onChange={(e) => setEmail(e.target.value)} error={email && !emailOk ? "Geçerli bir e-posta yazın" : undefined} />
+          <Input label="E-posta" type="email" value={email} onChange={(e) => setEmail(e.target.value)} error={email && !emailOk ? "Geçerli bir e-posta yaz" : undefined} />
           <Select label="Rol" items={ROLE_OPTIONS} value={role} onValueChange={setRole} />
           <p className="text-small text-muted">{ROLES.find((r) => r.id === role)?.hint}</p>
           <Switch label="İkinci Doğrulamayı Zorunlu Tut" checked={twoFactor || force} disabled={force} onChange={(e) => setTwoFactor(e.target.checked)} />
@@ -383,7 +383,7 @@ function TariffSection({ tariffs, applied, pendingIds, onEdit }: { tariffs: read
         }
       >
         <div className="grid gap-3">
-          <Input label={`Yeni değer (${editing?.unit ?? ""})`} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} error={value && !(parsed > 0) ? "Sıfırdan büyük bir sayı yazın" : undefined} />
+          <Input label={`Yeni değer (${editing?.unit ?? ""})`} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} error={value && !(parsed > 0) ? "Sıfırdan büyük bir sayı yaz" : undefined} />
           <Input label="Yürürlük Tarihi" type="date" value={effective} min={TODAY_KEY} onChange={(e) => setEffective(e.target.value)} hint="Geçmişe dönük değişiklik yapılamaz." />
         </div>
       </Dialog>
@@ -501,7 +501,7 @@ function TemplatesSection({ templates, setTemplates }: { templates: readonly Tem
         </ul>
       </Panel>
 
-      <Panel id="ay-sablon-duzen" title={t.label} note="Değişkenleri metne ekleyin; önizleme örnek değerlerle dolar." className="xl:col-span-3">
+      <Panel id="ay-sablon-duzen" title={t.label} note="Değişkenleri metne ekle; önizleme örnek değerlerle dolar." className="xl:col-span-3">
         <div className="grid gap-4 p-4 sm:p-5">
           <div className="grid gap-3 sm:grid-cols-2">
             <Select label="Kanal" items={CHANNEL_OPTIONS} value={t.channel} onValueChange={(v) => v && patch({ channel: v as Template["channel"] })} />

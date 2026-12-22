@@ -163,7 +163,7 @@ export function PageHead({ title, description, actions, crumb, greeting }: { tit
     // Ayrıntıda bölüm adı düşer: yer, kaydın kendi adına kalır.
     ...(detail ? [] : [{ label: info.section }]),
     detail ? { label: listLabel, href: href(page) } : { label: title },
-    ...(detail ? [{ label: detail }] : []),
+    ...(detail ? [{ label: detail.replace(/^DTR-/, "DTR ") }] : []),
   ];
   return (
     <header className="border-b border-line-soft bg-page">

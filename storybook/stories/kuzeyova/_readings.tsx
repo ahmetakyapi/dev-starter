@@ -207,12 +207,12 @@ export function OkumalarPage({ params, go }: PageProps) {
           <Metric icon={<BookOpenCheck />} label="Okunma Oranı" value={fmtPct(inPeriod.length ? (doneCount / inPeriod.length) * 100 : 0)} foot={`${fmtNum(doneCount)} / ${fmtNum(inPeriod.length)} sayaç okundu`} />
           <Metric icon={<Clock3 />} label="Okuma Bekleyen" value={fmtNum(pending)} foot={period === CURRENT_PERIOD ? "Dönem sonuna dek" : "Seçili dönemde"} to={{ page: "readings", params: { tab: "tur" } }} />
           <Metric icon={<ShieldAlert />} label="Şüpheli Okuma" value={fmtNum(suspect)} foot={`${fmtNum(resolvedCount)} okuma çözüldü`} to={{ page: "readings", params: { tab: "supheli" } }} />
-          <Metric icon={<AlertTriangle />} label="Tahmini Okuma" value={fmtNum(estimated)} foot={`${fmtPct(inPeriod.length ? (estimated / inPeriod.length) * 100 : 0)} · mahsup`} />
+          <Metric icon={<AlertTriangle />} label="Tahmini Okuma" value={fmtNum(estimated)} foot={`${fmtPct(inPeriod.length ? (estimated / inPeriod.length) * 100 : 0)} · ${fmtNum(inPeriod.length)} sayaçta`} />
           <Metric icon={<CalendarClock />} label="Ortalama Gecikme" value={fmtDec(avgDelay)} unit="gün" foot="Plan gününe göre" />
           <Metric icon={<Gauge />} label="Girilen Okuma" value={fmtNum(ui.entries.length)} foot="Giriş sekmesinden" to={{ page: "readings", params: { tab: "giris" } }} />
         </MetricStrip>
 
-        <Panel title="Okuma Kaynakları" note={`${period === "all" ? "Son 12 dönem" : periodLabel(period)}: kayıt başına okuma yolu`} id="kaynaklar">
+        <Panel title="Okuma Kaynakları" note={`${period === "all" ? "Son 12 dönem" : periodLabel(period)}: okunan kayıtların okuma yolu`} id="kaynaklar">
           <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-2">
             <SourceBars sources={sources} />
             <p className="text-base text-muted">
@@ -481,9 +481,9 @@ function EntryTab({ prefill, setPrefill }: { prefill: string | null; setPrefill:
   return (
     <div className="grid min-w-0 gap-5 xl:grid-cols-3">
       <div className="grid min-w-0 content-start gap-5 xl:col-span-2">
-        <Panel title="Okuma Girişi" note="Sayacı seçin, endeksi yazın: doğrulama anında çalışır" id="giris">
+        <Panel title="Okuma Girişi" note="Sayacı seç, endeksi yaz: doğrulama anında çalışır" id="giris">
           <div className="grid gap-5 p-4 sm:p-5">
-            <Combobox label="Sayaç" items={METER_ITEMS} value={picked} onValueChange={choose} placeholder="Seri no ya da abone adı yazın" emptyText="Eşleşen sayaç yok" />
+            <Combobox label="Sayaç" items={METER_ITEMS} value={picked} onValueChange={choose} placeholder="Seri no ya da abone adı yaz" emptyText="Eşleşen sayaç yok" />
 
             {!meter || !prev ? (
               <EmptyState icon={<Gauge />} variant="inline" title="Önce Bir Sayaç Seç" hint="Seri numarası, abone adı ya da tesisat numarasıyla arayabilirsin." />
@@ -676,7 +676,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
       >
         {rows.length === 0 ? (
           <div className="p-6">
-            <EmptyState icon={<CheckCircle2 />} title="Açık Şüpheli Okuma Yok" hint={period === "all" ? "Bütün okumalar incelendi." : "Bu dönemde şüpheli okuma kalmadı; dönem seçiciden başka bir dönem deneyin."} />
+            <EmptyState icon={<CheckCircle2 />} title="Açık Şüpheli Okuma Yok" hint={period === "all" ? "Bütün okumalar incelendi." : "Bu dönemde şüpheli okuma kalmadı; dönem seçiciden başka bir dönem dene."} />
           </div>
         ) : (
           <>

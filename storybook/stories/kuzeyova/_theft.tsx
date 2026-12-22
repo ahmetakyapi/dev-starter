@@ -22,7 +22,6 @@ import { SignaturePad } from "@/components/ui/signature-pad";
 import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
 import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
-import { audit } from "./_audit";
 import { PERIODS_12, FLAG_LABEL, METERS, TODAY, TODAY_KEY, daysBetween, parseDay, shortDate, dateTime, meterById, regionLoss, region, periodLabel } from "./_data";
 import { meterEvents } from "./_data-meter";
 import { DISPUTE_STATUS_LABEL, LEAK_STAGES, type LeakCase, type LeakStage } from "./_data-new";
@@ -31,7 +30,7 @@ import { CartoLegend, CartoMap, type CartoRegion } from "./_map-carto";
 import { BarTarget, EmptyStateX, PageHero, RowAnchor, RowLink, fmtDec, fmtKwh, fmtNum, fmtPct, fmtTl, fmtTlCompact, useListKeys } from "./_kit";
 import { useCan } from "./_permissions";
 import { flaggedReadings } from "./_selectors";
-import { WORK_STATUS_LABEL, advanceLeak, createDispute, createLeak, getDisputes, setLeakAmount, useLeaks, useWorkOrders } from "./_store";
+import { WORK_STATUS_LABEL, advanceLeak, createDispute, createLeak, getDisputes, getLeaks, saveLeakReport, setLeakAmount, useLeaks, useWorkOrders } from "./_store";
 import { PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
 import { useDerived } from "./_core";
 
@@ -55,6 +54,8 @@ function shortFlag(flag: string): string {
 const VIEWS = ["pano", "liste", "supheli", "kayip"] as const;
 type ViewId = (typeof VIEWS)[number];
 const STAGE_IDS = LEAK_STAGES.map((s) => s.id as string);
+/** Vakanın bağlandığı kontrol emri: yeni açıldı ya da süren emre bağlandı. */
+const controlNote = (id: string) => `Saha kontrol iş emri: ${getLeaks().find((l) => l.id === id)?.workOrderId ?? ""}`;
 const stageIndex = (l: LeakCase) => STAGE_IDS.indexOf(l.stage);
 const stageLabel = (s: LeakStage) => LEAK_STAGES.find((x) => x.id === s)?.label ?? s;
 const STAGE_TONE: Record<LeakStage, "neutral" | "warning" | "primary" | "danger" | "success"> = { supheli: "warning", kontrol: "primary", tutanak: "primary", bedel: "danger", itiraz: "warning", kapandi: "success" };
@@ -113,7 +114,8 @@ export function KacakPage({ params, go }: PageProps) {
       const next = STAGE_IDS.indexOf(to);
       if (!can) notify({ title: "Bu İşlem için Yetkin Yok", tone: "info" });
       else if (next !== stageIndex(l) + 1) notify({ title: "Aşama Atlanamaz", body: "Vaka sırayla ilerler: her aşamanın kendi kaydı vardır.", tone: "info" });
-      else if (advanceLeak(l.id)) notify({ title: `${l.id}: ${stageLabel(to as LeakStage)} Aşamasına Geçti`, body: to === "kontrol" ? "Saha kontrol iş emri oluştu" : to === "tutanak" ? "Tutanak numarası verildi" : undefined, tone: "success" });
+      else if (l.stage === "tutanak" && !l.report) notify({ title: "Önce Tutanağı Kaydet", body: `${l.id} bedel aşamasına imzalı tutanakla geçer.`, tone: "info" });
+      else if (advanceLeak(l.id)) notify({ title: `${l.id}: ${stageLabel(to as LeakStage)} Aşamasına Geçti`, body: to === "kontrol" ? controlNote(l.id) : to === "tutanak" ? "Tutanak numarası verildi" : undefined, tone: "success" });
       break;
     }
     setNonce((n) => n + 1);
@@ -303,6 +305,8 @@ function NewLeakDialog({ open, preset, suspects, onClose, onStart }: { open: boo
 /* Vaka ayrıntısı                                                            */
 /* ------------------------------------------------------------------------ */
 
+const FINDINGS = [{ value: "kapak", label: "Mühür Kopuk / Kapak Açılmış" }, { value: "manyetik", label: "Manyetik Müdahale" }, { value: "bypass", label: "Sayaç Öncesi Bağlantı (By-Pass)" }, { value: "ayar", label: "Sayaç Ayarı Değiştirilmiş" }];
+
 function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boolean }) {
   const { notify } = useApp();
   const orders = useWorkOrders();
@@ -321,7 +325,6 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
   const [finding, setFinding] = useState<string | null>("kapak");
   const [notes, setNotes] = useState("");
   const [signed, setSigned] = useState(false);
-  const [saved, setSaved] = useState(false);
   const kwhN = Math.max(0, Number(kwh) || 0);
   const calc = leakBreakdown(kwhN);
 
@@ -333,7 +336,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
 
   const advance = () => {
     if (!next) return;
-    if (advanceLeak(l.id)) notify({ title: `${l.id}: ${next.label} Aşamasına Geçti`, body: next.id === "kontrol" ? "Saha kontrol iş emri oluştu" : next.id === "tutanak" ? "Tutanak numarası verildi" : undefined, tone: "success" });
+    if (advanceLeak(l.id)) notify({ title: `${l.id}: ${next.label} Aşamasına Geçti`, body: next.id === "kontrol" ? controlNote(l.id) : next.id === "tutanak" ? "Tutanak numarası verildi" : undefined, tone: "success" });
   };
 
   return (
@@ -345,7 +348,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={() => go("leaks", {})}><ArrowLeft aria-hidden /> Vakalara Dön</Button>
-            {can && next ? <Button variant="primary" size="sm" onClick={advance}>{next.id === "kapandi" ? "Vakayı Kapat" : `${next.label} Aşamasına Geç`}</Button> : null}
+            {can && next ? <Button variant="primary" size="sm" onClick={advance} disabled={l.stage === "tutanak" && !l.report} title={l.stage === "tutanak" && !l.report ? "Önce tutanağı kaydet" : undefined}>{next.id === "kapandi" ? "Vakayı Kapat" : `${next.label} Aşamasına Geç`}</Button> : null}
           </>
         }
       />
@@ -388,17 +391,25 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <Panel className={idx >= 2 ? undefined : "self-start"} id="kd-tutanak" title="Tutanak" note={l.tutanakNo ? `Tutanak ${l.tutanakNo}` : "Tutanak aşamasında doldurulur."}>
+          <Panel className={idx === 2 ? undefined : "self-start"} id="kd-tutanak" title="Tutanak" note={l.tutanakNo ? `Tutanak ${l.tutanakNo}` : "Tutanak aşamasında doldurulur."}>
             <div className="grid gap-3 p-4 sm:p-5">
-              {idx >= 2 ? (
+              {idx > 2 || l.report ? (
+                <dl className="grid gap-3 text-base">
+                  <div><dt className="text-small text-muted">Tutanak No</dt><dd className="kz-mono font-medium text-strong">{l.tutanakNo}</dd></div>
+                  <div><dt className="text-small text-muted">Bulgu</dt><dd className="font-medium text-strong">{l.report ? FINDINGS.find((f) => f.value === l.report?.finding)?.label : l.flag}</dd></div>
+                  {l.report?.note ? <div><dt className="text-small text-muted">Saha Notu</dt><dd className="text-body">{l.report.note}</dd></div> : null}
+                  <div><dt className="text-small text-muted">Düzenleyen</dt><dd className="font-medium text-strong">{l.assignedTo}</dd></div>
+                  <p className="text-small text-muted">Tutanak imzalandı; içeriği değiştirilemez.</p>
+                </dl>
+              ) : idx === 2 ? (
                 <>
-                  <Select label="Tespit Edilen Bulgu" items={[{ value: "kapak", label: "Mühür Kopuk / Kapak Açılmış" }, { value: "manyetik", label: "Manyetik Müdahale" }, { value: "bypass", label: "Sayaç Öncesi Bağlantı (By-Pass)" }, { value: "ayar", label: "Sayaç Ayarı Değiştirilmiş" }]} value={finding} onValueChange={setFinding} />
+                  <Select label="Tespit Edilen Bulgu" items={FINDINGS} value={finding} onValueChange={setFinding} />
                   <Textarea label="Saha Notu" value={notes} onChange={(e) => setNotes(e.target.value)} minRows={3} />
                   <FileDropzone label="Fotoğraf ve Belge" hint="Mühür, sayaç ve bağlantı fotoğrafları (PNG, JPG)" accept={["image/png", "image/jpeg"]} multiple />
                   <SignaturePad label="Tespit Eden Personel İmzası" onValueChange={(v) => setSigned(!!v)} height={120} />
                   {can ? (
-                    <Button size="sm" variant="primary" className="w-fit" disabled={!signed || saved} onClick={() => { audit("Kaçak tutanağını kaydetti", `${l.id} · ${l.tutanakNo ?? ""}`, undefined, finding ?? ""); setSaved(true); notify({ title: "Tutanak Kaydedildi", body: l.tutanakNo ?? l.id, tone: "success" }); }}>
-                      {saved ? "Tutanak Kaydedildi" : "Tutanağı Kaydet"}
+                    <Button size="sm" variant="primary" className="w-fit" disabled={!signed || !finding} onClick={() => { saveLeakReport(l.id, { finding: finding ?? "", note: notes.trim() }); notify({ title: "Tutanak Kaydedildi", body: `${l.id} · bedel aşamasına geçebilirsin`, tone: "success" }); }}>
+                      Tutanağı Kaydet
                     </Button>
                   ) : null}
                   <PolicyChecks title="Tutanak Kontrolleri" checks={reportChecks} />

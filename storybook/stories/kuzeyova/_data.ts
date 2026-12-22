@@ -31,14 +31,16 @@ export const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMo
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 export const daysBetween = (a: Date, b: Date) => Math.round((startOfDay(b).getTime() - startOfDay(a).getTime()) / DAY_MS);
 
-export const tlFmt = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 });
-export const tlWhole = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
-export const tlCompact = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
+/** Eksi işareti tipografik (−). */
+const withMinus = (f: Intl.NumberFormat) => ({ format: (n: number) => f.format(n).replace("-", "−") });
+export const tlFmt = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 }));
+export const tlWhole = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }));
+export const tlCompact = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 }));
 /** Kuruştan TL metni: `tl(123456)` → "₺1.234,56". */
 export const tl = (kurus: number) => tlFmt.format(kurus / 100);
 export const tlShort = (kurus: number) => tlWhole.format(kurus / 100);
-export const num = new Intl.NumberFormat("tr-TR");
-export const num1 = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+export const num = withMinus(new Intl.NumberFormat("tr-TR"));
+export const num1 = withMinus(new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 export const kwh = (value: number) => `${num.format(Math.round(value))} kWh`;
 export const mwh = (value: number) => `${num1.format(value / 1000)} MWh`;
 export const shortDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
@@ -504,7 +506,8 @@ function buildReadings(): Reading[] {
       if (!future) idx = { t1: idx.t1 + Math.round((sign * used1) / div), t2: idx.t2 + Math.round((sign * used2) / div), t3: idx.t3 + Math.round((sign * used3) / div) };
       /* Reaktif: konutta ölçülmez (sıfır); diğerlerinde çoğu abone sınırın altında, bir kısmı üstünde. */
       const react = c.kind === "bireysel" ? 0 : Math.round(usedTotal * between(rand, 0.08, c.voltage === "OG" ? 0.3 : 0.24));
-      const exportKwh = PRODUCER_CUSTOMER_IDS.has(c.id) && !future ? Math.round(usedTotal * between(rand, 0.25, 0.75) * (monthIdx >= 3 && monthIdx <= 8 ? 1.4 : 0.5)) : undefined;
+      // Yazın veriş çekişi aşar, kışın altında kalır; tavan 10 kW dolayındaki çatı santralinin aylık üretimi.
+      const exportKwh = PRODUCER_CUSTOMER_IDS.has(c.id) && !future ? Math.min(1_400, Math.round(usedTotal * between(rand, 0.25, 0.75) * (monthIdx >= 3 && monthIdx <= 8 ? 3 : 0.5))) : undefined;
       out.push({
         id: `R-${m.id.slice(2)}-${period.replace("-", "")}`,
         meterId: m.id,

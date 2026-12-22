@@ -251,7 +251,7 @@ function DisputesTab({ params, go }: { params: PageProps["params"]; go: PageProp
               on="surface"
               stickyFirst={false}
               minWidth="56rem"
-              empty={<EmptyStateX title="Bu Görünümde İtiraz Yok" hint="Başka bir görünüm seçin ya da yeni itiraz açın." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
+              empty={<EmptyStateX title="Bu Görünümde İtiraz Yok" hint="Başka bir görünüm seç ya da yeni itiraz aç." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
             />
           </RowClickable>
         </div>
@@ -542,8 +542,8 @@ function NewDisputeDialog({ open, onClose, onCreated }: { open: boolean; onClose
   const subjectId = subjectOptions.length ? (subjectOptions.some((o) => o.value === subject) ? subject : subjectOptions[0].value) : subject.trim();
   const errors = {
     customer: customer ? undefined : "Abone numarası bulunamadı (örn. C-10001).",
-    subject: subjectId ? undefined : "İtiraz konusunu seçin ya da yazın.",
-    reason: reason.trim().length < 6 ? "Gerekçeyi en az 6 karakterle yazın." : undefined,
+    subject: subjectId ? undefined : "İtiraz konusunu seç ya da yaz.",
+    reason: reason.trim().length < 6 ? "Gerekçeyi en az 6 karakterle yaz." : undefined,
   };
   const bad = Object.values(errors).some(Boolean);
   return (
@@ -608,7 +608,7 @@ function CreditsTab({ credits }: { credits: readonly Credit[] }) {
   const rows = credits.filter((c) => !source || c.source === source).sort((a, b) => Number(b.status === "acik") - Number(a.status === "acik") || (a.createdAt < b.createdAt ? 1 : -1));
 
   const columns: Column<Credit>[] = [
-    { key: "id", header: "Alacak", width: "12rem", render: (c) => <div className="min-w-0"><span className="kz-mono block font-medium text-strong">{c.id}</span><a className="block truncate text-small text-primary-ink hover:underline" href={href("customers", { id: c.customerId })}>{customerName(c.customerId)}</a></div> },
+    { key: "id", header: "Alacak", width: "22rem", render: (c) => <div className="min-w-0"><span className="kz-mono block font-medium text-strong">{c.id}</span><a className="block truncate text-small text-primary-ink hover:underline" href={href("customers", { id: c.customerId })}>{customerName(c.customerId)}</a></div> },
     { key: "source", header: "Kaynak", render: (c) => CREDIT_SOURCE_LABEL[c.source] },
     { key: "amount", header: "Tutar", numeric: true, sortable: true, sortValue: (c) => c.amount, render: (c) => <span className="font-medium text-strong">{fmtTl(c.amount)}</span> },
     { key: "date", header: "Tarih", render: (c) => dayLabel(c.createdAt) },

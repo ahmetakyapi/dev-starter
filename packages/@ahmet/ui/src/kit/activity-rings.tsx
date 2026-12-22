@@ -39,6 +39,8 @@ export type ActivityRing = {
 };
 
 const STROKE = ["stroke-chart-1", "stroke-chart-2", "stroke-chart-3", "stroke-chart-4", "stroke-chart-5", "stroke-chart-6"] as const;
+/** Tamamlanmamış halka yuvarlamayla %100 yazmaz (1.121 / 1.122 → %99). */
+const percentText = (p: number) => percent.format(p < 1 ? Math.min(p, 0.99) : p);
 /** Türkçede ₺ ve % sayının önünde yazılır; öteki birimler arkasında. */
 const prefix = (unit?: string) => (unit === "₺" || unit === "%" ? unit : "");
 
@@ -87,7 +89,7 @@ export function ActivityRings({
         <svg
           aria-hidden={showList || undefined}
           role={showList ? undefined : "img"}
-          aria-label={showList ? undefined : `${title}: ${rings.map((r) => `${r.label} ${percent.format(ratio(r))}`).join(", ")}`}
+          aria-label={showList ? undefined : `${title}: ${rings.map((r) => `${r.label} ${percentText(ratio(r))}`).join(", ")}`}
           viewBox="0 0 200 200"
           className="size-full -rotate-90"
         >
@@ -185,7 +187,7 @@ export function ActivityRings({
                     done ? "bg-success-wash text-success" : "bg-surface-raised text-body",
                   )}
                 >
-                  {percent.format(p)}
+                  {percentText(p)}
                   {done ? <span className="sr-only">, hedef tamamlandı</span> : null}
                 </span>
               </li>

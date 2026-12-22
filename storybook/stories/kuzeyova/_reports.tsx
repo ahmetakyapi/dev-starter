@@ -489,7 +489,7 @@ export function RaporlarPage({ params, go }: PageProps) {
     },
     { key: "cadence", header: "Sıklık", render: (r) => <span className="text-small">{CADENCE_LABEL[r.cadence]}</span> },
     { key: "last", header: "Son Çalışma", render: (r) => <span className="text-small whitespace-nowrap text-muted">{stamp(r.lastRun)}</span> },
-    { key: "status", header: "Durum", render: (r) => <span className="kz-stack grid gap-0.5">{statusBadge(r)}{r.status === "hata" ? <span className="text-small text-muted">{RUN_ERROR}</span> : null}</span> },
+    { key: "status", header: "Durum", render: (r) => <span className="kz-stack grid justify-items-start gap-0.5">{statusBadge(r)}{r.status === "hata" ? <span className="text-small text-muted">{RUN_ERROR}</span> : null}</span> },
     {
       key: "actions",
       header: <span className="sr-only">İşlemler</span>,

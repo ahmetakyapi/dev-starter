@@ -41,11 +41,10 @@ const QUIET_STATUS = "[&_span.bg-warning-wash]:bg-transparent [&_span.bg-danger-
 
 export function GorevlerPage() {
   // Pano durumu uygulamada: kenar çubuğundaki "Görevler" rozeti ve başlık aynı sayıyı okur.
-  const { notify, board: columns, setBoard: setColumns, tasks, setTasks } = useApp();
+  const { notify, board: columns, setBoard: setColumns, tasks, setTasks, vote, setVote } = useApp();
   const [tip, setTip] = useState(true);
   const [layout, setLayout] = useState<"board" | "list">("board");
   const [allUpcoming, setAllUpcoming] = useState(false);
-  const [vote, setVote] = useState<string | null>(null);
   // Açık kart: kimliği tutulur, ayrıntı her zaman panonun güncel durumundan okunur.
   const [openId, setOpenId] = useState<string | null>(null);
   // Pano kontrolsüz: dışarıdan (ayrıntı panelinden) taşıyınca yeniden kurulur.
@@ -82,7 +81,7 @@ export function GorevlerPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <PageBar title="Görevler" description={`${num.format(open)} Açık İş · ${num.format(dueToday)} İşin Son Tarihi Geldi`} />
+      <PageBar title="Görevler" description={`${num.format(open)} Açık İş${dueToday ? ` · ${num.format(dueToday)} İşin Son Tarihi Geldi` : ""}`} />
       <div className="grid grid-cols-1 gap-6 p-4 sm:p-6">
         {tip ? (
           <div className="flex items-start gap-3 rounded-xl bg-surface p-4 pointer-coarse:hidden">

@@ -178,7 +178,9 @@ export function CloseTicketDialog({
   };
   // Yanıtsız ya da siparişi hala yolda kalan talep kapatılmaz: önce beklemeye alınır.
   const ranked: readonly CloseOutcome[] = unanswered || lateOrder ? ["beklemede", "ustlen", "cozuldu"] : ["cozuldu", "beklemede", "ustlen"];
-  const suggested = ranked.find((o) => !locks[o]) ?? "beklemede";
+  // Yanıt müşteride ya da sipariş yoldaysa kapatmayı önermeyiz: seçim kullanıcının.
+  const best = ranked.find((o) => !locks[o]);
+  const suggested = best === "cozuldu" && (waiting || lateOrder) ? null : (best ?? null);
   const effective = outcome && !locks[outcome] ? outcome : suggested;
   const extras = (value: CloseOutcome) => {
     const reason = locks[value];
@@ -197,12 +199,14 @@ export function CloseTicketDialog({
             Vazgeç
           </Button>
           <Button
+            disabled={!effective}
             onClick={() => {
+              if (!effective) return;
               onConfirm(effective, notify);
               onOpenChange(false);
             }}
           >
-            {OUTCOME_ACTION[effective]}
+            {effective ? OUTCOME_ACTION[effective] : "Sonuç Seç"}
           </Button>
         </>
       }
@@ -210,7 +214,7 @@ export function CloseTicketDialog({
       <div className="grid gap-4">
         <OptionCards
           legend="Bu Talep Ne Olsun?"
-          value={effective}
+          value={effective ?? ""}
           onValueChange={(v) => setOutcome(v as CloseOutcome)}
           options={[
             { value: "cozuldu", title: "Çözüldü Olarak Kapat", description: lateOrder ? `${lateOrder} henüz teslim edilmedi; kapatırsan talep bekleyenlerden çıkar.` : "Talep kapanır, bekleyenler listesinden çıkar.", ...extras("cozuldu") },

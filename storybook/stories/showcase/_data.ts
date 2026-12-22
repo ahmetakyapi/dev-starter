@@ -49,7 +49,8 @@ const clockFormat = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: 
 export const clock = { format: (d: Date) => clockFormat.format(d).replace(":", ".") };
 export const dateTime = (d: Date) => `${shortDate.format(d)}, ${clock.format(d)}`;
 export const pct = (part: number, whole: number, digits = 1) =>
-  whole ? Math.round((part / whole) * 100 * 10 ** digits) / 10 ** digits : 0;
+  // Tamamlanmamış iş yuvarlamayla %100 görünmez: 1.121 / 1.122 → %99,9.
+  whole ? (part < whole ? Math.min(100 - 10 ** -digits, Math.round((part / whole) * 100 * 10 ** digits) / 10 ** digits) : Math.round((part / whole) * 100 * 10 ** digits) / 10 ** digits) : 0;
 /** Önceki döneme göre yüzde değişim, bir ondalık. */
 export const change = (now: number, before: number) => (before ? Math.round(((now - before) / before) * 1000) / 10 : null);
 
@@ -529,13 +530,18 @@ function sumBy<T>(list: readonly T[], key: (item: T) => string, value: (item: T)
 }
 
 /** Bir dönemin bütün sayıları: pano, raporlar ve asistan bunu okur. */
-export function periodStats(period: Period) {
+/** `live`: uygulamadaki talepler. Verilirse çözülen ve yanıtlanan sayılar oturumda yapılanı da içerir. */
+export function periodStats(period: Period, live?: readonly Ticket[]) {
+  const now = new Map(live?.map((t) => [t.id, t]));
   const w = periodWindow(period);
   const prev = periodWindow(period, 1);
   const orders = ORDERS.filter((o) => inside(o.date, w));
   const prevOrders = ORDERS.filter((o) => inside(o.date, prev));
   const webOrders = orders.filter(isWeb);
-  const tickets = TICKET_STUBS.filter((t) => inside(t.date, w));
+  const tickets = TICKET_STUBS.filter((t) => inside(t.date, w)).map((t) => {
+    const mine = "id" in t ? now.get((t as Ticket).id) : undefined;
+    return mine ? { ...t, firstResponseMin: mine.firstResponseMin, resolved: mine.status === "Çözüldü" } : t;
+  });
   const prevTickets = TICKET_STUBS.filter((t) => inside(t.date, prev));
   const revenue = orders.reduce((s, o) => s + o.total, 0);
   const prevRevenue = prevOrders.reduce((s, o) => s + o.total, 0);

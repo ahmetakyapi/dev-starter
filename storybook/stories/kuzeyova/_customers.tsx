@@ -532,7 +532,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
                 empty={
                   <EmptyStateX
                     title="Bu Süzgece Uyan Abone Yok"
-                    hint="Aramayı kısaltın, bir süzgeci kaldırın ya da görünümü değiştirin."
+                    hint="Aramayı kısalt, bir süzgeci kaldır ya da görünümü değiştir."
                     action={
                       <Button variant="secondary" size="sm" onClick={clearFilters}>
                         Süzgeçleri Temizle
@@ -547,7 +547,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
             {items.length ? (
               <RecordList label="Abone Listesi" items={items} />
             ) : (
-              <EmptyStateX title="Bu Süzgece Uyan Abone Yok" hint="Süzgeçleri temizleyin." action={<Button variant="secondary" size="sm" onClick={clearFilters}>Süzgeçleri Temizle</Button>} />
+              <EmptyStateX title="Bu Süzgece Uyan Abone Yok" hint="Süzgeçleri temizle." action={<Button variant="secondary" size="sm" onClick={clearFilters}>Süzgeçleri Temizle</Button>} />
             )}
           </div>
 
@@ -785,7 +785,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
     { id: "contact", icon: <Pencil />, title: "İletişim Bilgilerini Güncelle", hint: canEdit ? "Telefon ve e-posta; doğrulama koduyla teyit edilir." : "Bu işlem için abone düzenleme yetkisi gerekir.", disabled: !canEdit || closed },
     { id: "tariff", icon: <Receipt />, title: "Tarife ve Adres Değişikliği", hint: canEdit ? "Zaman dilimi tarifesi ve fatura adresi." : "Bu işlem için abone düzenleme yetkisi gerekir.", disabled: !canEdit || closed },
     { id: "supplier", icon: <Repeat />, title: "Tedarikçi Değişikliği Başlat", hint: c.free ? "Serbest tüketici: perakende satış şirketi seçilebilir." : "Serbest tüketici değil: görevli tedarik şirketi.", disabled: !c.free || closed || !canEdit },
-    { id: "work", icon: c.status === "kesik" ? <Power /> : <PowerOff />, title: c.status === "kesik" ? "Yeniden Bağlama Talebi" : "Enerji Kesme Talebi", hint: canCut ? "Kural denetlenir; iş emri oluşturur, iki göz onayı ister." : "Bu işlem için kesme ve bağlama yetkisi gerekir.", disabled: closed || !canCut },
+    { id: "work", icon: c.status === "kesik" ? <Power /> : <PowerOff />, title: c.status === "kesik" ? "Yeniden Bağlama Talebi" : "Enerji Kesme Talebi", hint: closed ? "Abonelik kapalı: kesilecek enerji yok." : canCut ? "Kural denetlenir; iş emri oluşturur, iki göz onayı ister." : "Bu işlem için kesme ve bağlama yetkisi gerekir.", disabled: closed || !canCut },
     { id: "merge", icon: <Users />, title: "Yinelenen Kayıt Kontrolü", hint: dup ? `Aynı adla başka kayıt var: ${dup.id}.` : "Olası yinelenen kayıt bulunmadı." },
     { id: "close", icon: <X />, title: "Aboneliği Kapat", hint: canEdit ? "Geri alınamaz; bakiye ve sayaç durumu kontrol edilir." : "Bu işlem için abone düzenleme yetkisi gerekir.", disabled: closed || !canEdit },
   ];
@@ -1602,7 +1602,7 @@ function KvkkPanel({ customer: c, canEdit }: { customer: Customer; canEdit: bool
   const give = (k: ConsentKind) => consents.find((x) => x.customerId === c.id && x.kind === k);
   return (
     <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
-      <Panel title="Açık Rıza ve Bilgilendirme" note="Her değişiklik denetim kaydına yazılır" id="detay-riza">
+      <Panel title="Açık Rıza ve Bilgilendirme" note="Her değişiklik denetim günlüğüne yazılır" id="detay-riza">
         <div className="grid gap-1 p-4 sm:p-5">
           {kinds.map((k) => {
             const row = give(k);

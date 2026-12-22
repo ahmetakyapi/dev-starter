@@ -59,8 +59,10 @@ import { AppContext, href, type Page } from "./_ui";
 
 /* ── Sayı biçimi ─────────────────────────────────────────────────────────── */
 
-const grouped = (digits: number) => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: digits });
-const fixed = (digits: number) => new Intl.NumberFormat("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+/** Eksi işareti tipografik (−): kısa çizgi sayının yanında tire gibi okunuyor. */
+const withMinus = (f: Intl.NumberFormat) => ({ format: (n: number) => f.format(n).replace("-", "−") });
+const grouped = (digits: number) => withMinus(new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 0, maximumFractionDigits: digits }));
+const fixed = (digits: number) => withMinus(new Intl.NumberFormat("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits }));
 
 /** 12.345 (binlik nokta); `digits` en çok ondalık. */
 export const fmtNum = (n: number, digits = 0) => grouped(digits).format(n);
@@ -154,7 +156,7 @@ function Delta({ value, goodWhen = "neutral", label, points }: { value: number; 
       {flat ? null : <Icon aria-hidden className="size-3.5" />}
       <span className="sr-only">{flat ? "Değişmedi" : up ? "Arttı" : "Azaldı"} </span>
       {value > 0 ? "+" : ""}
-      {points ? `${fmtDec(value).replace("-", "−")} puan` : fmtPct(value)}
+      {points ? `${fmtDec(value)} puan` : fmtPct(value)}
       {label ? <span className="sr-only"> {label}</span> : null}
     </span>
   );
@@ -348,7 +350,7 @@ export function TodayBand({ className, tip }: { className?: string; tip?: ReactN
                 <span className="truncate text-base font-medium text-strong" title={i.label}>
                   {i.label}
                 </span>
-                <span className="truncate text-small text-muted" title={i.hint}>
+                <span className="text-small text-muted sm:truncate" title={i.hint}>
                   <span className={cn("font-medium", TONE_INK[i.tone])}>{TONE_TEXT[i.tone]}</span>
                   {i.hint ? ` · ${i.hint}` : ""}
                 </span>

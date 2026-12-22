@@ -358,8 +358,30 @@ const ROOT = cn(
 const ACTION =
   "relative inline-flex h-8 shrink-0 items-center rounded-md border border-line bg-overlay px-3 text-small font-semibold text-strong shadow-raised transition-[background-color,scale] duration-150 hover:bg-page active:scale-[0.97] motion-reduce:active:scale-100 before:absolute before:-inset-x-1 before:-inset-y-1.5 before:content-[''] pointer-fine:before:hidden";
 
+/** En üstteki açık `<dialog>`: odağın içinde olduğu, yoksa en son gelen. */
+const topDialog = (): HTMLElement | null =>
+  document.activeElement?.closest<HTMLElement>("dialog[open]") ?? [...document.querySelectorAll<HTMLElement>("dialog[open]")].at(-1) ?? null;
+
+function watchDialogs(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
+  return () => observer.disconnect();
+}
+const watchNothing = () => () => {};
+const noDialog = () => null;
+
+/** Bölge diyaloğa yerleşince üst katmana çıkar; yer değiştirdiğinde yeniden bağlanır. */
+function raise(region: HTMLDivElement | null) {
+  if (region?.popover === "manual" && region.isConnected && !region.matches(":popover-open")) region.showPopover();
+}
+
 function ToastList() {
   const { toasts } = Toast.useToastManager();
+  // Diyalog ya da çekmece açıkken gövdedeki bildirim üst katmanın ARKASINDA kalır ve
+  // tıklanamaz. Bölge açık diyaloğa taşınır; `popover` onu diyaloğun kırpmasından ve
+  // dönüşümünden çıkarır, yine ekranın köşesine oturur. Yalnız bildirim varken izlenir.
+  const active = toasts.length > 0;
+  const host = useSyncExternalStore(active ? watchDialogs : watchNothing, active ? topDialog : noDialog, noDialog);
 
   // Sağlayıcı yöneticiye KENDİ effect'inde abone olur; çocuk effect'leri
   // ondan önce koşar. Bir tur bekleyip sırayı boşaltmak abonelikten sonraya düşer.
@@ -392,10 +414,13 @@ function ToastList() {
   const hidden = toasts.filter((item) => item.limited && item.transitionStatus !== "ending").length;
 
   return (
-    <Toast.Portal>
+    <Toast.Portal container={host ?? undefined}>
       <Toast.Viewport
+        key={host ? "dialog" : "page"}
+        ref={raise}
+        popover={host ? "manual" : undefined}
         aria-label="Bildirimler"
-        className="group/viewport fixed right-4 bottom-4 left-4 z-60 outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[22.5rem]" /* davranis-ok: bölge F6 ile odaklanır, odak hemen karoya geçer; halka karoda */
+        className="group/viewport fixed top-auto right-4 bottom-4 left-4 z-60 h-auto w-auto overflow-visible bg-transparent text-inherit outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[22.5rem]" /* davranis-ok: bölge F6 ile odaklanır, odak hemen karoya geçer; halka karoda */
       >
         {hidden > 0 ? (
           <p

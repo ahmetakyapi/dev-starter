@@ -125,8 +125,8 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
     const stage: WorkStatus = inField && w.type === "kesme" ? "atandi" : drawn;
     const scheduled = stage !== "atandi" && inField ? new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate(), 9, stage === "yolda" ? 30 : 0) : w.scheduled;
     const crew = CREWS[Math.max(0, REGIONS.findIndex((r) => r.id === w.regionId))];
-    // Açılış bugünden önce: planlı işler son iki gün içinde, tamamlananlar işten iki gün önce açılmış.
-    const createdAt = planned ? new Date(TODAY.getTime() - (4 + ((i * 11) % 44)) * 3_600_000) : addDays(w.scheduled, -2);
+    // Açılış bugünden önce: planlı işler son iki gün içinde, tamamlananlar hedef süresi içinde bitmiş.
+    const createdAt = planned ? new Date(TODAY.getTime() - (4 + ((i * 11) % 44)) * 3_600_000) : new Date(w.scheduled.getTime() - (SLA_BY_TYPE[w.type] >= 48 ? 46 : SLA_BY_TYPE[w.type] >= 24 ? 22 : SLA_BY_TYPE[w.type] / 2) * 3_600_000);
     // İş bugün sahadaysa oraya bugün, planlı saatinde gitmiştir.
     const movedAt = stage === "yolda" || stage === "sahada" ? scheduled : planned ? new Date((createdAt.getTime() + TODAY.getTime()) / 2) : w.scheduled;
     return {
@@ -173,6 +173,9 @@ export function createWorkOrder(input: NewWorkOrder): WorkOrderX {
   audit("İş emri oluşturdu", `${wo.id} · ${WORK_TYPE_LABEL[wo.type]}`, undefined, wo.reason);
   return wo;
 }
+
+/** Aynı abonede aynı türden süren iş emri. */
+export const openOrderOf = (type: WorkType, customerId: string) => workOrders.get().find((w) => w.type === type && w.customerId === customerId && w.status !== "tamamlandi" && w.status !== "iptal");
 
 /** Kesme, planlı iş gününden önce sahaya çıkmaz; engel varsa nedeni, yoksa null. Çekmece ve pano aynı soruyu sorar. */
 export const fieldHold = (w: WorkOrderX): string | null => (w.type === "kesme" && dayKey(w.scheduled) > TODAY_KEY ? `Kesme ${dayKey(w.scheduled).split("-").reverse().join(".")} gününe planlı. Hafta sonu ve planlı gününden önce sahaya çıkılmaz.` : null);
@@ -252,7 +255,7 @@ function createCutOrder(customerId: string, reason: string): WorkOrderX {
 /** Kesme uygunluğu + süren iş: açık emri ya da bekleyen onayı olan aboneye ikinci kesme emri verilmez. */
 export function cutStatus(customerId: string): CutEligibility & { inProgress: boolean } {
   const e = cutEligibility(customerId);
-  const order = workOrders.get().find((w) => w.type === "kesme" && w.customerId === customerId && w.status !== "tamamlandi" && w.status !== "iptal");
+  const order = openOrderOf("kesme", customerId);
   const approval = getApprovals().find((a) => a.kind === "kesme" && a.target === customerId && a.status === "bekliyor");
   const hold = order ? `${order.id} açık` : approval ? `${approval.id} onay bekliyor` : null;
   return hold ? { ...e, eligible: false, inProgress: true, blockers: [hold, ...e.blockers] } : { ...e, inProgress: false };
@@ -275,6 +278,20 @@ export function requestCut(customerId: string, reason: string): CutResult {
     return { ok: true, status: "onay-bekliyor", approval };
   }
   return { ok: true, status: "olusturuldu", workOrder: createCutOrder(customerId, reason) };
+}
+
+/** İş emri formunun ön denetimi: engel varsa nedenleri. Kesme ve bağlama, abone sayfasındaki kurallardan geçer. */
+export function orderBlockers(type: WorkType, customerId: string | null): string[] {
+  if (type === "kesme" || type === "baglama") {
+    if (!can("kesme")) return ["Kesme ve bağlama emri yetkin yok"];
+    if (!customerId) return ["Bu iş türü bir aboneye açılır: abone seç"];
+  }
+  if (!customerId) return [];
+  if (type === "kesme") return cutStatus(customerId).blockers;
+  const same = openOrderOf(type, customerId);
+  if (same) return [`Bu abonede ${same.id} (${WORK_TYPE_LABEL[type]}) açık`];
+  if (type === "baglama" && findCustomer(customerId)?.status !== "kesik") return ["Abonenin enerjisi zaten açık"];
+  return [];
 }
 
 /** Yeniden bağlama: SLA sayaçlı iş emri; ödeme/plan sonrası verilir. */
@@ -525,11 +542,22 @@ export function advanceLeak(id: string): boolean {
   const next = order[Math.min(order.indexOf(l.stage) + 1, order.length - 1)] as LeakStage;
   if (next === l.stage) return false;
   const patch: Partial<LeakCase> = { stage: next };
-  if (next === "kontrol") patch.workOrderId = createWorkOrder({ type: "kontrol", customerId: l.customerId, meterId: l.meterId, reason: `${l.id}: ${l.flag}`, linkedId: l.id }).id;
+  if (l.stage === "tutanak" && !l.report) return false;
+  if (next === "kontrol") {
+    // Abonede süren kontrol emri varsa ikinci ekip gönderilmez: vaka ona bağlanır.
+    const running = openOrderOf("kontrol", l.customerId);
+    if (running) patchWork(running.id, (w) => ({ ...w, linkedId: w.linkedId ?? l.id }));
+    patch.workOrderId = running?.id ?? createWorkOrder({ type: "kontrol", customerId: l.customerId, meterId: l.meterId, reason: `${l.id}: ${l.flag}`, linkedId: l.id }).id;
+  }
   if (next === "tutanak") patch.tutanakNo = `TT-2026-${String(400 + leaks.get().length)}`;
   patchLeak(id, patch);
   audit("Kaçak vakasını ilerletti", id, l.stage, next);
   return true;
+}
+/** Tutanağı kaydeder; vaka bedel aşamasına ancak bundan sonra geçer. */
+export function saveLeakReport(id: string, report: NonNullable<LeakCase["report"]>) {
+  patchLeak(id, { report });
+  audit("Kaçak tutanağını kaydetti", `${id} · ${leaks.get().find((x) => x.id === id)?.tutanakNo ?? ""}`, undefined, report.note || undefined);
 }
 export function setLeakAmount(id: string, kwh: number, months: number) {
   patchLeak(id, { estimatedKwh: kwh, months, amount: Math.round(kwh * 3.1 * 1.3 * 1.2 * 100) });

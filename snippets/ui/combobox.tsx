@@ -2,7 +2,7 @@
 
 import { Combobox as Base } from "@base-ui/react/combobox";
 import { Check, ChevronDown, X } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -60,8 +60,15 @@ export function Combobox({
   className,
 }: ComboboxProps) {
   const id = useId();
+  // Yerel <dialog> üst katmanda açılır; gövdeye taşınan liste onun ARKASINDA kalır
+  // ve fareyle seçilemezdi. Diyalog içindeysek liste diyaloğa taşınır (`select.tsx` ile aynı).
+  const anchor = useRef<HTMLDivElement>(null);
+  const [host, setHost] = useState<HTMLElement | null>(null);
   return (
     <Base.Root
+      onOpenChange={(open) => {
+        if (open) setHost(anchor.current?.closest("dialog") ?? null);
+      }}
       items={items as ComboboxItem[]}
       name={name}
       value={value}
@@ -70,7 +77,7 @@ export function Combobox({
       isItemEqualToValue={(a: ComboboxItem, b: ComboboxItem) => a.value === b.value}
       locale="tr-TR"
     >
-      <div className={cn("grid content-start gap-1.5", className)}>
+      <div ref={anchor} className={cn("grid content-start gap-1.5", className)}>
         <label htmlFor={id} className={hideLabel ? "sr-only" : "text-small font-semibold text-strong"}>
           {label}
         </label>
@@ -96,7 +103,7 @@ export function Combobox({
           </div>
         </Base.InputGroup>
       </div>
-      <Base.Portal>
+      <Base.Portal container={host ?? undefined}>
         <Base.Positioner sideOffset={6} collisionPadding={8} className="z-50 outline-none">
           <Base.Popup className="w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) rounded-xl border border-line bg-overlay p-1.5 text-body shadow-modal transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:scale-[0.96] data-starting-style:opacity-0">
             <Base.Empty className="px-3 py-5 text-center text-base text-muted empty:hidden">{emptyText}</Base.Empty>

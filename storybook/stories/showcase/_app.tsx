@@ -166,6 +166,11 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
     if (timer.current) window.clearTimeout(timer.current);
     // Aynı sayfada parametre değişimi (sıralama, sayfa, ayrıntı) anında.
     if (page === routeRef.current.page) {
+      // Sayfa içi sekme değişince içerik baştan okunur (telefonda sekme çubuğu yukarıda kalıyordu).
+      if (clean.tab && clean.tab !== routeRef.current.params.tab) {
+        window.scrollTo({ top: 0 });
+        document.getElementById("icerik")?.scrollTo({ top: 0 });
+      }
       setPending(null);
       setRoute({ page, params: clean });
       if (INBOX_FILTERS.some((key) => key in clean)) setRevision((r) => r + 1);

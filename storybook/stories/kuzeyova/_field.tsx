@@ -71,7 +71,7 @@ export function SahaPage({ go }: PageProps) {
   const activeStop = stops.find((s) => s.meter.id === active);
 
   const sync = () => {
-    if (field.offline) return notify({ title: "Çevrimdışı", body: "Bağlantıyı açıp tekrar deneyin.", tone: "info" });
+    if (field.offline) return notify({ title: "Çevrimdışı", body: "Bağlantıyı açıp tekrar dene.", tone: "info" });
     let n = 0;
     for (const q of field.queue) {
       if (q.kind === "okuma" && q.input) {
@@ -182,7 +182,7 @@ export function SahaPage({ go }: PageProps) {
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => go("readings", { tab: "supheli" })}>Şüpheli Okumalar</Button>
               </div>
-              {queued > 0 ? <p role="status" className="text-small text-warning">Önce {queued} kaydı gönderin.</p> : null}
+              {queued > 0 ? <p role="status" className="text-small text-warning">Önce {queued} kaydı gönder.</p> : null}
             </div>
           </Panel>
           <Panel title="Kurallar" id="kurallar">
@@ -290,7 +290,7 @@ function StopSheet({ stop, onClose, offline }: { stop: Meter | null; onClose: ()
     if (offline) {
       const item: FieldQueueItem = { id: nextId("Q-"), kind: "okuma", meterId: stop.id, readingId: target.id, at: TODAY_KEY, input, photo: photo ?? undefined };
       fieldState.set((s) => ({ ...s, queue: [...s.queue, item] }));
-      notify({ title: "Cihaza Kaydedildi", body: `${stop.serial}: bağlantı gelince gönderin.`, tone: "info" });
+      notify({ title: "Cihaza Kaydedildi", body: `${stop.serial}: bağlantı gelince gönder.`, tone: "info" });
     } else {
       enterReading(target.id, input);
       readingUi.set((u) => ({ ...u, entries: [...u.entries, { meterId: stop.id, readingId: target.id, at: TODAY_KEY, source: "saha", total: result.total, flags }] }));

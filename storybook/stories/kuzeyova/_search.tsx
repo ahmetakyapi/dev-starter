@@ -4,6 +4,7 @@ import { useMemo, type ReactNode } from "react";
 import { ClipboardList, Gauge, Headset, Receipt, Scale, ShieldAlert, Users, Wrench, Zap } from "lucide-react";
 import type { Command } from "@/components/ui/command-palette";
 import { createSlice, useDerived } from "./_core";
+import { pendingApprovals } from "./_selectors";
 import { customer, PERIODS, type Period } from "./_data";
 import { allCustomers } from "./_data-customer";
 import { CALL_KIND_LABEL } from "./_data-new";
@@ -60,7 +61,7 @@ export function useSearchCommands({
       { id: "supheli", label: "Şüpheli Okumaları İncele", hint: `${badges.readings} okuma`, group: "Eylemler", icon: icons.readings, keywords: ["anomali", "endeks"], to: () => navigate("readings", { status: "supheli" }) },
       { id: "acik-ariza", label: "Açık Arızaları Göster", hint: `${badges.outages} kayıt`, group: "Eylemler", icon: <Zap />, keywords: ["kesinti", "elektrik"], to: () => navigate("outages", { status: "acik" }) },
       { id: "acik-cagri", label: "Açık Çağrıları Göster", hint: `${badges.calls} çağrı`, group: "Eylemler", icon: <Headset />, keywords: ["ihbar", "çağrı merkezi"], to: () => navigate("calls", { status: "acik" }) },
-      { id: "bekleyen-onay", label: "Bekleyen Onayları Göster", hint: `${badges.compliance} kayıt`, group: "Eylemler", icon: icons.compliance, keywords: ["iki göz", "onay"], to: () => navigate("compliance", { tab: "onaylar" }) },
+      { id: "bekleyen-onay", label: "Bekleyen Onayları Göster", hint: `${pendingApprovals().length} onay`, group: "Eylemler", icon: icons.compliance, keywords: ["iki göz", "onay"], to: () => navigate("compliance", { tab: "onaylar" }) },
       ...PERIODS.map((p) => ({ id: `donem-${p.value}`, label: `Dönem: ${p.label}`, group: "Pano", icon: icons.dashboard, keywords: ["ay", "dönem"], to: () => { setPeriod(p.value); navigate("dashboard"); } })),
       ...customers.map((c) => ({ id: c.id, label: `${c.id} · ${c.name}`, hint: `Tesisat ${c.installation} · ${c.district}`, group: "Aboneler", icon: <Users />, keywords: [c.installation, c.district], to: () => navigate("customers", { id: c.id }) })),
       ...meters.map((m) => ({ id: m.id, label: m.serial, hint: `${customer(m.customerId).name} · ${m.id}`, group: "Sayaçlar", icon: <Gauge />, keywords: [m.id, customer(m.customerId).installation], to: () => navigate("meters", { id: m.id }) })),

@@ -228,7 +228,7 @@ export function requestExtension(ids: readonly string[], days: number, reason: s
     auditDenied("Vade uzattı", `${ids.length} fatura`);
     return { ok: false, error: "Vade uzatma yetkin yok." };
   }
-  if (reason.trim().length < 5) return { ok: false, error: "Gerekçe yazın (en az 5 karakter)." };
+  if (reason.trim().length < 5) return { ok: false, error: "Gerekçe yaz (en az 5 karakter)." };
   if (ids.length === 0) return { ok: false, error: "Fatura seçilmedi." };
   if (ids.length > EXTEND_MAX_INVOICES) return { ok: false, error: `Tek işlemde en çok ${EXTEND_MAX_INVOICES} fatura.` };
   if (days > EXTEND_DIRECT_MAX_DAYS) {
