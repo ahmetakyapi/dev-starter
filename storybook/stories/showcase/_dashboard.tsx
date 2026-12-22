@@ -40,6 +40,7 @@ import {
   num,
   orderDays,
   pct,
+  pctOf,
   periodStats,
   tl,
   type Period,
@@ -455,10 +456,10 @@ export function PanoPage() {
         <section aria-labelledby="pano-ozet" data-tour="ozet" className="grid grid-cols-1 gap-3">
           <SectionTitle id="pano-ozet" title="Özet" note={`${w.label} · ${w.caption}`} />
           <div className="pusula-strip grid grid-cols-1 overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line sm:grid-cols-2 xl:grid-cols-4">
-            <StatCell icon={<Wallet />} label="Ciro" value={tl.format(s.revenue)} change={s.revenueChange} changeLabel={s.window.prevLabel} series={s.revenueSeries} trend={`${w.label} ciro eğilimi`} foot={`Hedefin %${pct(s.revenue, target, 0)}'i · ${tl.format(target)}`} />
+            <StatCell icon={<Wallet />} label="Ciro" value={tl.format(s.revenue)} change={s.revenueChange} changeLabel={s.window.prevLabel} series={s.revenueSeries} trend={`${w.label} ciro eğilimi`} foot={`Hedefin ${pctOf(pct(s.revenue, target, 0))} · ${tl.format(target)}`} />
             <StatCell icon={<ShoppingBag />} label="Sipariş" value={num.format(s.orderCount)} change={s.orderChange} changeLabel={s.window.prevLabel} series={s.orderSeries} trend={`${w.label} sipariş eğilimi`} foot={`Web mağaza dönüşümü %${conversion.toLocaleString("tr-TR")}`} />
             <StatCell icon={<Receipt />} label="Ortalama Sepet" value={tl.format(s.basket)} change={s.basketChange} changeLabel={s.window.prevLabel} series={s.basketSeries.filter((v) => v > 0)} trend={`${w.label} ortalama sepet eğilimi`} foot={`${num.format(s.orderCount)} siparişin ortalaması`} />
-            <StatCell icon={<MessagesSquare />} label="Gelen Talep" value={num.format(s.ticketCount)} change={s.ticketChange} changeLabel={s.window.prevLabel} series={s.ticketSeries} positiveIsGood={false} trend={`${w.label} talep eğilimi`} foot={`%${pct(q.resolved, s.ticketCount, 0)}'i çözüldü`} />
+            <StatCell icon={<MessagesSquare />} label="Gelen Talep" value={num.format(s.ticketCount)} change={s.ticketChange} changeLabel={s.window.prevLabel} series={s.ticketSeries} positiveIsGood={false} trend={`${w.label} talep eğilimi`} foot={`${pctOf(pct(q.resolved, s.ticketCount, 0))} çözüldü`} />
           </div>
         </section>
 

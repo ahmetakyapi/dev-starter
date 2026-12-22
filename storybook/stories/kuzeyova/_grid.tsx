@@ -10,11 +10,11 @@ import { InsightCallout } from "@/components/ui/insight-callout";
 import { StatusList } from "@/components/ui/status-list";
 import { TreeTable, type TreeTableRow } from "@/components/ui/tree-table";
 import { useDerived } from "./_core";
-import { FEEDERS, METERS, REGIONS, SUBSTATIONS, SYSTEMS, TRANSFORMERS, substation, transformer } from "./_data";
+import { FEEDERS, METERS, REGIONS, SUBSTATIONS, SYSTEMS, TODAY, TRANSFORMERS, substation, transformer } from "./_data";
 import { TRANSFORMER_LOADS } from "./_data-new";
 import { buildGrid, customerOf, impactOf, isSensitive, loadOf, loadTone, transformerCurve, type GridNode } from "./_data-ops-page";
 import { CartoLegend, CartoMap, type CartoMarker, type CartoRegion } from "./_map-carto";
-import { EmptyStateX, PageHero, RowAnchor, RowLink, fmtDec, fmtNum, fmtPct, useListKeys } from "./_kit";
+import { EmptyStateX, PageHero, RowAnchor, RowLink, fmtDec, fmtNum, fmtPct, useListKeys, UnitLegend } from "./_kit";
 import { openOutages, overloadedTransformers } from "./_selectors";
 import { averageUsage } from "./_data-customer";
 import { useProducers } from "./_store";
@@ -73,7 +73,7 @@ function rowOf(n: GridNode, feedersWithOutage: ReadonlySet<string>, selected: st
 
 export function SebekePage({ params, go }: PageProps) {
   const grid = useMemo(() => buildGrid(), []);
-  const producerKw = useProducers().reduce((s, p) => s + p.installedKw, 0);
+  const producerKw = useProducers().filter((p) => p.status === "devrede").reduce((s, p) => s + p.installedKw, 0);
   const outages = useDerived(() => openOutages());
   const feedersWithOutage = useMemo(() => new Set(outages.map((o) => o.feederId).filter(Boolean) as string[]), [outages]);
   const over = overloadedTransformers(LIMIT);
@@ -120,7 +120,7 @@ export function SebekePage({ params, go }: PageProps) {
             { label: "Ortalama Doluluk", value: fmtPct(avg), foot: "Modellenen yük ÷ kullanılabilir kapasite", icon: <GaugeIcon /> },
             { label: "Yüksek Yük (%75+)", value: fmtNum(high), foot: "İzlemeye alınacak trafolar", icon: <Activity /> },
             { label: "Kesintideki Fider", value: fmtNum(feedersWithOutage.size), foot: `${fmtNum(outages.length)} açık arıza`, icon: <Zap />, to: { page: "outages", params: { tab: "acik" } } },
-            { label: "Net Ölçüm Üretimi", value: fmtNum(producerKw), unit: "kW", foot: "Kurulu güç, çift yönlü sayaç", icon: <SunMedium /> },
+            { label: "Net Ölçüm Üretimi", value: fmtNum(producerKw), unit: "kW", foot: "Devrede kurulu güç", icon: <SunMedium /> },
             { label: "SCADA Aktarımı", value: scada?.status === "operational" ? "Çalışıyor" : "Bakımda", foot: "Yük değerleri son aktarımdan", icon: <Radio /> },
           ]}
         />
@@ -232,9 +232,10 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
   const pct = l?.loadPct ?? 0;
   const tone = loadTone(pct);
   const labels = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:00`);
-  const today = transformerCurve(id, 0);
+  // Günün geçmemiş saatleri ölçülmedi: çizgi şu anki saatte biter.
+  const today = transformerCurve(id, 0).map((v, h) => (h <= TODAY.getHours() ? v : null));
   const yest = transformerCurve(id, 1);
-  const peakHour = today.indexOf(Math.max(...today));
+  const peakHour = yest.indexOf(Math.max(...yest));
   const sameFeeder = TRANSFORMER_LOADS.filter((x) => transformer(x.id).feederId === t.feederId && x.id !== id).sort((a, b) => a.loadPct - b.loadPct);
   const transfer = sameFeeder[0];
 
@@ -259,7 +260,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
       <div className="grid gap-5 lg:grid-cols-5">
         <Panel id="trafo-doluluk" title="Doluluk" note={`Kullanılabilir kapasite ${fmtDec(t.kva * 0.9, 0)} kVA (güç faktörü 0,9 varsayımı)`} className="lg:col-span-2">
           <div className="grid gap-3 p-4 sm:p-5">
-            <GaugeChart title={`${t.name} doluluğu`} parts={[{ label: "Doluluk", value: pct, series: pct >= LIMIT ? 6 : 1 }]} max={Math.max(100, pct)} label="Doluluk" />
+            <GaugeChart title={`${t.name} doluluğu`} parts={[{ label: "Doluluk", value: pct, series: pct >= LIMIT ? 6 : tone === "warning" ? 4 : 1 }]} max={Math.max(100, pct)} label="Doluluk" />
             <p className="text-center text-small text-muted"><Badge tone={tone} dot>{TONE_LABEL[tone]}</Badge> · yük {fmtDec(l?.loadKw ?? 0)} kW · bağlı {fmtNum(l?.connectedKva ?? 0)} kVA</p>
             {pct >= LIMIT ? (
               <InsightCallout kind="warning" label="Öneri" title="Yük Dengeleme Öner" headingLevel={3}>
@@ -268,9 +269,10 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
             ) : null}
           </div>
         </Panel>
-        <Panel id="trafo-egri" title="24 Saatlik Yük" note={`Tepe saat ${String(peakHour).padStart(2, "0")}:00 · kapasiteye oran (%)`} className="lg:col-span-3">
+        <Panel id="trafo-egri" title="24 Saatlik Yük" note={`Dünkü tepe saat ${String(peakHour).padStart(2, "0")}:00 · kapasiteye oran (%)`} className="lg:col-span-3">
           <div className="p-4 sm:p-5">
             <AreaChart title={`${t.name} gün içi doluluk`} labels={labels} series={[{ label: "Bugün", values: today, series: 1 }, { label: "Dün", values: yest, series: 3 }]} unit="%" valueFormat={{ maximumFractionDigits: 1 }} />
+            <UnitLegend className="mt-3" items={[{ label: "Bugün", series: 1, value: `${TODAY.getHours()}:00'a kadar` }, { label: "Dün", series: 3 }]} />
           </div>
         </Panel>
       </div>

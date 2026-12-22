@@ -19,10 +19,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import {
-  BOARD,
   CUSTOMERS,
-  EVENTS,
-  MY_TASKS,
   TEAM,
   TODAY,
   addDays,
@@ -64,8 +61,7 @@ const timeOf = (d: Date) => dotted(clock.format(d));
 const isSunday = (d: Date) => d.getDay() === 0;
 
 export function TakvimPage() {
-  const { notify } = useApp();
-  const [events, setEvents] = useState<readonly CalendarEvent[]>(EVENTS);
+  const { notify, events, setEvents, board } = useApp();
   const [range, setRange] = useState<DateRange>(weekOf(TODAY));
   const [step, setStep] = useState(0);
   const [who, setWho] = useState<string | null>("atlas");
@@ -101,7 +97,7 @@ export function TakvimPage() {
         attendees: e.kind === "İç Toplantı" ? TEAM.map((m) => m.name) : [member(e.owner).name, ...(e.customerId ? [customer(e.customerId).contact] : [])],
       })),
     // Tüm gün satırı (kırmızı nokta yalnız gecikende): ekip panosundaki bitmemiş işlerin son tarihleri (Görevler ile aynı kayıt).
-    ...BOARD.filter((c) => !c.done)
+    ...board.filter((c) => !c.done)
       .flatMap((c) => c.cards)
       .filter((c) => c.due)
       .map((c) => ({ id: `son-${c.id}`, title: c.title, start: `${c.due}T00:00`, end: `${c.due}T23:59`, allDay: true, series: c.due! < dayKey(TODAY) ? (6 as const) : (3 as const) })),
@@ -302,7 +298,7 @@ function TodayPanel({
 }) {
   const today = dayKey(TODAY);
   const weekEnd = dayKey(weekOf(TODAY).end!);
-  const [todos, setTodos] = useState<Todo[]>(() => MY_TASKS.map((t) => ({ id: t.id, title: t.title, done: t.done, due: t.due })));
+  const { events, tasks: todos, setTasks: setTodos } = useApp();
   const [tab, setTab] = useState("yapilacak");
   const groups: readonly Group[] = [
     { id: "bugun", label: "Bugün", match: (t) => t.due === today, due: today },
@@ -311,8 +307,8 @@ function TodayPanel({
     { id: "plansiz", label: "Planlanmamış", match: (t) => !t.due },
   ];
   const open = todos.filter((t) => !t.done).length;
-  // Ay takviminde etkinlik günleri (Pusula EVENTS: takvimle aynı kayıt).
-  const markedDays = new Set(EVENTS.map((e) => dayKey(e.date)));
+  // Ay takviminde etkinlik günleri (takvimle aynı kayıt).
+  const markedDays = new Set(events.map((e) => dayKey(e.date)));
 
   const yapilacak = (
     <div className="grid gap-1 pt-3">

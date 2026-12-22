@@ -13,7 +13,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Sheet } from "@/components/ui/sheet";
 import { TaskList } from "@/components/ui/task-list";
 import { cn } from "@/lib/utils";
-import { ME, MY_TASKS, TODAY, dayKey, num, shortDate } from "./_data";
+import { ME, TODAY, dayKey, num, shortDate } from "./_data";
 import { LaunchPath } from "./_tasks-extra";
 import { TaskViewsWell } from "./_extra-l";
 import { PriceListWell } from "./_extra-n";
@@ -41,7 +41,7 @@ const QUIET_STATUS = "[&_span.bg-warning-wash]:bg-transparent [&_span.bg-danger-
 
 export function GorevlerPage() {
   // Pano durumu uygulamada: kenar çubuğundaki "Görevler" rozeti ve başlık aynı sayıyı okur.
-  const { notify, board: columns, setBoard: setColumns } = useApp();
+  const { notify, board: columns, setBoard: setColumns, tasks, setTasks } = useApp();
   const [tip, setTip] = useState(true);
   const [layout, setLayout] = useState<"board" | "list">("board");
   const [allUpcoming, setAllUpcoming] = useState(false);
@@ -121,7 +121,7 @@ export function GorevlerPage() {
         <PriceListWell />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <TaskList title={`${ME.name.split(" ")[0]} · Yapılacaklar`} defaultTasks={MY_TASKS} today={TODAY_KEY} className={cn("p-3", allUpcoming ? "self-start" : "h-full", QUIET_STATUS)} />
+          <TaskList title={`${ME.name.split(" ")[0]} · Yapılacaklar`} defaultTasks={tasks} onChange={setTasks} today={TODAY_KEY} className={cn("p-3", allUpcoming ? "self-start" : "h-full", QUIET_STATUS)} />
 
           <Well labelledBy="gorev-yakin">
             <WellTitle id="gorev-yakin" hint="Panodaki bitmemiş işler, son tarihe göre.">

@@ -332,7 +332,7 @@ function Reconcile() {
                 disabled={autoMatchable === 0 || !canPay}
                 onClick={() => {
                   const n = approveMatched(lineIds, recentDays);
-                  notify({ title: `${num.format(n)} Eşleşen Ödeme Onaylandı`, body: lines.length ? `${num.format(lines.length)} satır elle çözülmeyi bekliyor.` : "Mutabakatı kapatabilirsiniz.", tone: "success" });
+                  notify({ title: `${num.format(n)} Eşleşen Ödeme Onaylandı`, body: lines.length ? `${num.format(lines.length)} satır elle çözülmeyi bekliyor.` : "Mutabakatı kapatabilirsin.", tone: "success" });
                 }}
               >
                 <CheckCircle2 aria-hidden /> Eşleşenleri Onayla ({num.format(autoMatchable)})
@@ -379,7 +379,7 @@ function Reconcile() {
           <HoldButton
             tone="neutral"
             disabled={!file || lines.length > 0 || waitingDays.length === 0 || !canPay}
-            hint={!file ? "Önce dosya yükleyin" : lines.length ? "Önce eşleşmeyenleri çözün" : waitingDays.length === 0 ? "Kapatılacak gün yok" : "Kapatmak için basılı tutun"}
+            hint={!file ? "Önce dosya yükle" : lines.length ? "Önce eşleşmeyenleri çöz" : waitingDays.length === 0 ? "Kapatılacak gün yok" : "Kapatmak için basılı tut"}
             doneLabel="Mutabakat Kapandı"
             onConfirm={() => {
               const n = closeReconciliation(recentDays);
@@ -676,7 +676,7 @@ function Plans() {
           </>
         }
       >
-        <p className="text-small text-body">Bu işlem geri alınamaz; yeni bir plan açabilirsiniz.</p>
+        <p className="text-small text-body">Bu işlem geri alınamaz; yeni bir plan açabilirsin.</p>
       </Dialog>
     </div>
   );
@@ -910,7 +910,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
             </>
           }
         >
-          {!canCut ? <p className="border-b border-line-soft bg-warning-wash px-4 py-2 text-small text-warning sm:px-5">Kesme ve bağlama emri yetkiniz yok: liste yalnız izleme amaçlı.</p> : null}
+          {!canCut ? <p className="border-b border-line-soft bg-warning-wash px-4 py-2 text-small text-warning sm:px-5">Kesme ve bağlama emri yetkin yok: liste yalnız izleme amaçlı.</p> : null}
           {candidates.length === 0 ? (
             <div className="p-4">
               <EmptyState icon={<CheckCircle2 />} title="Kesilecek Abone Yok" hint="Vadesi geçen bakiyesi olan abone kalmadı." />
@@ -929,7 +929,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
       </div>
 
       {activeCuts.length > 0 ? (
-        <Panel title="Açık Kesme Emirleri" note="Ödeme gelirse emir iptal edilir; iptal denetim izine yazılır.">
+        <Panel title="Açık Kesme Emirleri" note="Ödeme gelirse emir iptal edilir; iptal denetim günlüğüne yazılır.">
           <ul className="grid divide-y divide-line-soft">
             {activeCuts.map((w) => (
               <li key={w.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
@@ -958,9 +958,9 @@ function Cuts({ go }: { go: PageProps["go"] }) {
               const ok = r.debt === 0 || r.plan;
               const sla = r.order ? reconnectSla(r.order.createdAt) : null;
               return (
-                <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-5">
+                <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3 max-sm:[&>span.rounded-full]:ml-13 sm:px-5">
                   <IconTile tone={r.order ? "success" : "danger"}><Zap /></IconTile>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 max-sm:min-w-[70%]">
                     <p className="truncate font-medium text-strong">{customer(r.id).name}</p>
                     <p className="text-small text-muted">{r.debt > 0 ? `${tl(r.debt)} borç${r.plan ? " · ödeme planı var" : ""}` : "Borç yok"}</p>
                   </div>
@@ -975,7 +975,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
                       disabled={!ok || !canCut}
                       onClick={() => {
                         const wo = requestReconnect(r.id, r.debt === 0 ? "Borç kapandı" : "Ödeme planı kuruldu");
-                        notify(wo ? { title: "Bağlama Emri Oluşturuldu", body: `${customer(r.id).name} · ${slotText(wo.scheduled)}; hedef 24 saat.`, tone: "success" } : { title: "Bağlama Yetkiniz Yok", tone: "info" });
+                        notify(wo ? { title: "Bağlama Emri Oluşturuldu", body: `${customer(r.id).name} · ${slotText(wo.scheduled)}; hedef 24 saat.`, tone: "success" } : { title: "Bağlama Yetkin Yok", tone: "info" });
                       }}
                     >
                       Bağlama Emri
@@ -997,7 +997,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirm(false)}>Vazgeç</Button>
-            <HoldButton tone="danger" hint="Onaylamak için basılı tutun" doneLabel="Emir Verildi" onConfirm={runCuts}>
+            <HoldButton tone="danger" hint="Onaylamak için basılı tut" doneLabel="Emir Verildi" onConfirm={runCuts}>
               Kesme Emrini Ver
             </HoldButton>
           </>
@@ -1014,7 +1014,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
               { id: "muaf", label: "Muafiyetler", detail: "Hassas abone, açık itiraz ve ödeme planı olanlar otomatik atlanır", state: "pass" },
               { id: "zaman", label: "İş Günü ve Mesai", detail: `İlk uygun zaman: ${slotText(slot)}`, state: "pass" },
               { id: "onay", label: "İkinci Göz Onayı", detail: "İstenirse emir onaylanınca açılır", state: "warn" },
-              can("kesme") ? { id: "yetki", label: "Yetkiniz", detail: "Kesme emri verebilirsiniz", state: "pass" } : { id: "yetki", label: "Yetkiniz", detail: "Kesme emri verme yetkiniz yok", state: "fail" },
+              can("kesme") ? { id: "yetki", label: "Yetkin", detail: "Kesme emri verebilirsin", state: "pass" } : { id: "yetki", label: "Yetkin", detail: "Kesme emri verme yetkin yok", state: "fail" },
             ]}
           />
         </div>

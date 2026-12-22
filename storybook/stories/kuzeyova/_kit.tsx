@@ -67,7 +67,7 @@ export const fmtNum = (n: number, digits = 0) => grouped(digits).format(n);
 /** Sabit ondalık: 25,4 (virgül). SAIDI/SAIFI dahil her ondalık sayı bunu kullanır. */
 export const fmtDec = (n: number, digits = 1) => fixed(digits).format(n);
 /** %94,4 */
-export const fmtPct = (n: number, digits = 1) => `${n < 0 ? "-" : ""}%${fixed(digits).format(Math.abs(n))}`;
+export const fmtPct = (n: number, digits = 1) => `${n < 0 ? "−" : ""}%${fixed(digits).format(Math.abs(n))}`;
 /** 1.273 kWh · 12,4 MWh · 2,6 GWh */
 export const fmtKwh = (kwh: number) => (kwh >= 1_000_000 ? `${fixed(1).format(kwh / 1_000_000)} GWh` : kwh >= 10_000 ? `${fixed(1).format(kwh / 1_000)} MWh` : `${grouped(0).format(kwh)} kWh`);
 /** Kuruş tamsayıdan ₺6.202,37 */
@@ -154,7 +154,7 @@ function Delta({ value, goodWhen = "neutral", label, points }: { value: number; 
       {flat ? null : <Icon aria-hidden className="size-3.5" />}
       <span className="sr-only">{flat ? "Değişmedi" : up ? "Arttı" : "Azaldı"} </span>
       {value > 0 ? "+" : ""}
-      {points ? `${fmtDec(value)} puan` : fmtPct(value)}
+      {points ? `${fmtDec(value).replace("-", "−")} puan` : fmtPct(value)}
       {label ? <span className="sr-only"> {label}</span> : null}
     </span>
   );

@@ -25,7 +25,7 @@ import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { audit } from "./_audit";
 import { PERIODS_12, FLAG_LABEL, METERS, TODAY, TODAY_KEY, daysBetween, parseDay, shortDate, dateTime, meterById, regionLoss, region, periodLabel } from "./_data";
 import { meterEvents } from "./_data-meter";
-import { LEAK_STAGES, type LeakCase, type LeakStage } from "./_data-new";
+import { DISPUTE_STATUS_LABEL, LEAK_STAGES, type LeakCase, type LeakStage } from "./_data-new";
 import { LEAK_PARAMS, consumption12, customerOf, leakBreakdown, suspectMeters, usageDrop } from "./_data-ops-page";
 import { CartoLegend, CartoMap, type CartoRegion } from "./_map-carto";
 import { BarTarget, EmptyStateX, PageHero, RowAnchor, RowLink, fmtDec, fmtKwh, fmtNum, fmtPct, fmtTl, fmtTlCompact, useListKeys } from "./_kit";
@@ -440,7 +440,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
             <p className="text-base text-body"><a href={href("customers", { id: cust.id })} className="font-semibold text-strong hover:underline">{cust.name}</a> · Tesisat {cust.installation} · {region(cust.regionId).name}, {cust.district}</p>
             {disputes.length ? (
               <ul role="list" className="grid gap-1 text-small">
-                {disputes.map((d) => (<li key={d.id}>İtiraz <a href={href("disputes", { id: d.id })} className="kz-mono font-medium text-strong hover:underline">{d.id}</a> · {d.status} · {d.reason}</li>))}
+                {disputes.map((d) => (<li key={d.id}>İtiraz <a href={href("disputes", { id: d.id })} className="kz-mono font-medium text-strong hover:underline">{d.id}</a> · {DISPUTE_STATUS_LABEL[d.status]} · {d.reason}</li>))}
               </ul>
             ) : (
               <p className="text-small text-muted">Bu vaka için itiraz kaydı yok.</p>

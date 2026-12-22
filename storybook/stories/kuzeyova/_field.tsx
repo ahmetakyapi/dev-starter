@@ -90,7 +90,7 @@ export function SahaPage({ go }: PageProps) {
 
   const setOffline = (offline: boolean) => {
     fieldState.set((s) => ({ ...s, offline }));
-    notify({ title: offline ? "Çevrimdışı Mod" : "Bağlantı Geri Geldi", body: offline ? "Girdiğiniz okumalar cihazda saklanır." : field.queue.length ? `${field.queue.length} kayıt gönderilmeyi bekliyor.` : "Gönderilecek kayıt yok.", tone: "info" });
+    notify({ title: offline ? "Çevrimdışı Mod" : "Bağlantı Geri Geldi", body: offline ? "Girdiğin okumalar cihazda saklanır." : field.queue.length ? `${field.queue.length} kayıt gönderilmeyi bekliyor.` : "Gönderilecek kayıt yok.", tone: "info" });
   };
 
   return (
@@ -339,7 +339,7 @@ function StopSheet({ stop, onClose, offline }: { stop: Meter | null; onClose: ()
     >
       {stop && prev ? (
         <div className="grid gap-4">
-          {offline ? <p role="status" className="rounded-lg bg-warning-wash p-3 text-small text-strong ring-1 ring-warning/20">Çevrimdışısınız: kayıt cihazda saklanır, bağlantı gelince gönderilir.</p> : null}
+          {offline ? <p role="status" className="rounded-lg bg-warning-wash p-3 text-small text-strong ring-1 ring-warning/20">Çevrimdışısın: kayıt cihazda saklanır, bağlantı gelince gönderilir.</p> : null}
           {skip ? (
             <div className="grid gap-3 rounded-xl bg-surface p-4">
               <RadioGroup name="skip-reason" legend="Neden Okunamadı?" value={reason} onChange={setReason} options={SKIP_REASONS.map((r) => ({ value: r.value, label: r.label }))} />

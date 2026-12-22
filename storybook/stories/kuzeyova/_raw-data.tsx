@@ -331,10 +331,10 @@ export function HamVeriPage({ params, go }: PageProps) {
           <span className="text-muted">{meter.multiZone ? "Çok zamanlı (T1/T2/T3)" : "Tek zamanlı"}</span>
           <MeterBadge status={meter.status} />
           <span className="ml-auto flex gap-3">
-            <a href={href("meters", { id: meter.id })} className="font-medium text-primary-ink underline-offset-2 hover:underline">
+            <a href={href("meters", { id: meter.id })} className="inline-flex items-center font-medium text-primary-ink underline-offset-2 hover:underline pointer-coarse:min-h-11">
               Sayaç Ayrıntısı
             </a>
-            <a href={href("readings", { meter: meter.id })} className="font-medium text-primary-ink underline-offset-2 hover:underline">
+            <a href={href("readings", { meter: meter.id })} className="inline-flex items-center font-medium text-primary-ink underline-offset-2 hover:underline pointer-coarse:min-h-11">
               Okumalar
             </a>
           </span>

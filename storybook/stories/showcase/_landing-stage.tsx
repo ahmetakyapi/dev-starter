@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Bot, CalendarCheck, ChevronDown, Filter, Inbox, ListChecks, Mail, MessageSquare, Phone, Search, Sparkles, Truck, Users } from "lucide-react";
+import { ArrowLeft, Bot, CalendarCheck, ChevronDown, Filter, Inbox, ListChecks, Mail, MessageSquare, NotebookPen, Phone, Search, Sparkles, Truck, Users } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { DigitRoll } from "@/components/ui/digit-roll";
 import { GlossTile } from "@/components/ui/gloss-tile";
@@ -21,7 +21,7 @@ import { DELAYED, EVENTS, OPEN_TICKETS, clock, customer, member } from "./_data"
  * boş çubuk değil, aynı gelen kutusunun verisi.
  */
 
-const CHANNEL = { E: Mail, T: Phone, S: MessageSquare } as const;
+const CHANNEL = { "E-Posta": Mail, Telefon: Phone, "Canlı Sohbet": MessageSquare, "Web Formu": NotebookPen } as const;
 const ROWS = OPEN_TICKETS.slice(0, 6).map((t, i) => ({
   id: t.id,
   subject: t.subject,
@@ -29,7 +29,7 @@ const ROWS = OPEN_TICKETS.slice(0, 6).map((t, i) => ({
   assignee: member(t.assignee).name,
   who: customer(t.customerId).contact,
   company: customer(t.customerId).name,
-  channel: (["E", "T", "S", "E", "S", "E"] as const)[i],
+  channel: t.channel,
   sla: ["12 dk", "28 dk", "1 sa", "2 sa", "3 sa", "5 sa"][i],
 }));
 const DRAFT = "Merhaba, gecikme için özür dileriz. Koliniz aktarma merkezinde; yarın dağıtıma çıkmasını istedik.";

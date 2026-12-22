@@ -411,7 +411,7 @@ export function KayitPage({ params, go }: PageProps) {
       return nextForm;
     });
     setErrors({});
-    notify({ title: "Örnek Bilgiler Dolduruldu", body: "Alanları değiştirebilirsiniz; doğrulamalar çalışmaya devam eder.", tone: "info" });
+    notify({ title: "Örnek Bilgiler Dolduruldu", body: "Alanları değiştirebilirsin; doğrulamalar çalışmaya devam eder.", tone: "info" });
   }
 
   if (done) return <Basari record={done} onNew={reset} go={go} />;
@@ -434,7 +434,7 @@ export function KayitPage({ params, go }: PageProps) {
               variant="secondary"
               onClick={() => {
                 DRAFT = { form, step };
-                notify({ title: "Taslak Kaydedildi", body: "Bu sayfaya dönünce kaldığınız yerden devam edersiniz.", tone: "success" });
+                notify({ title: "Taslak Kaydedildi", body: "Bu sayfaya dönünce kaldığın yerden devam edersin.", tone: "success" });
               }}
             >
               <Save /> Taslağı Kaydet
@@ -448,7 +448,7 @@ export function KayitPage({ params, go }: PageProps) {
             <TriangleAlert aria-hidden className={`size-5 shrink-0 ${appReady ? "text-primary-ink" : "text-warning"}`} />
             <p className="min-w-0 flex-1 text-body">
               <strong className="font-semibold text-strong">{application.id} başvurusundan geliyorsunuz.</strong>{" "}
-              {appReady ? "Kaydı tamamlayınca başvuru enerjilendirilir, abonelik ve sayaç açılır." : "Başvuru henüz enerjilendirme aşamasında değil; bilgileri doldurabilirsiniz ama kaydı tamamlamak için başvuruyu önce ilerletin."}
+              {appReady ? "Kaydı tamamlayınca başvuru enerjilendirilir, abonelik ve sayaç açılır." : "Başvuru henüz enerjilendirme aşamasında değil; bilgileri doldurabilirsin ama kaydı tamamlamak için başvuruyu önce ilerletin."}
             </p>
             <a className={buttonClass({ variant: "secondary", size: "sm" })} href={href("applications", { id: application.id })}>
               Başvuruyu Aç
@@ -687,10 +687,10 @@ export function KayitPage({ params, go }: PageProps) {
                       ]}
                     />
                     <div className="rounded-xl bg-primary-wash p-4 ring-1 ring-primary/15">
-                      <p className="text-small font-medium text-primary-ink">Teminat bedeli (örnek hesap)</p>
+                      <p className="text-small font-medium text-primary-ink">Teminat Bedeli (Örnek Hesap)</p>
                       <p className="mt-1 text-heading font-semibold tabular-nums text-strong">{fmtTl(guarantee(form))}</p>
                       <p className="mt-1 text-small text-body">
-                        {form.power || 0} kW × {TARIFFS.find((t) => t.value === form.tariff)?.perKw} TL/kW. Tutarlar örnektir; gerçek bedel düzenleyici kararla belirlenir.
+                        {form.power || 0} kW × {TARIFFS.find((t) => t.value === form.tariff)?.perKw} ₺/kW. Tutarlar örnektir; gerçek bedel düzenleyici kararla belirlenir.
                       </p>
                     </div>
                   </>
@@ -925,7 +925,7 @@ function ContractDialog({ open, onClose, customer: c, meter: m }: { open: boolea
       onOpenChange={(o) => !o && onClose()}
       size="lg"
       title="Şebeke Kullanım Sözleşmesi"
-      description="Örnek belge: yazdırma penceresinden PDF olarak kaydedebilirsiniz."
+      description="Örnek belge: yazdırma penceresinden PDF olarak kaydedebilirsin."
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>

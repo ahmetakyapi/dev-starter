@@ -299,9 +299,9 @@ export function StokPage({ go }: PageProps) {
               {calendar.length ? <div className="px-4 py-2"><ScheduleList items={calendar} label="Yaklaşan Muayeneler" /></div> : <p className="p-5 text-base text-muted">Yaklaşan muayene yok.</p>}
               <p className="border-t border-line-soft px-4 py-3 text-small text-muted">Muayene süreleri örnek parametredir; gerçek süre sayaç tipine ve mevzuata göre değişir.</p>
             </Panel>
-            <Panel title="Son Sayımlar" note={reports.length ? undefined : "Henüz sayım yapılmadı"} id="sayimlar">
+            <Panel className="self-start" title="Son Sayımlar" note={reports.length ? undefined : "Henüz sayım yapılmadı"} id="sayimlar">
               {reports.length === 0 ? (
-                <p className="p-5 text-base text-muted">“Stok sayımı” ile depo başına fiziksel adedi girin; fark raporu burada kalır.</p>
+                <p className="p-5 text-base text-muted">“Stok Sayımı” ile depo başına fiziksel adedi gir; fark raporu burada kalır.</p>
               ) : (
                 <ul className="divide-y divide-line-soft">
                   {reports.slice(0, 4).map((r) => {
@@ -382,7 +382,7 @@ function AllocateDialog({ meter, onClose, go }: { meter: StockMeter | null; onCl
   const [touched, setTouched] = useState(false);
   const montaj = applications.filter((a) => a.stage === "montaj" || a.stage === "bedel");
   const customer = custId.trim() ? findCustomer(custId.trim().toUpperCase()) : undefined;
-  const error = touched ? (mode === "basvuru" ? (appId ? undefined : "Montaj bekleyen bir başvuru seçin.") : customer ? undefined : "Geçerli bir abone kimliği girin (örnek: C-10001).") : undefined;
+  const error = touched ? (mode === "basvuru" ? (appId ? undefined : "Montaj bekleyen bir başvuru seç.") : customer ? undefined : "Geçerli bir abone kimliği gir (örnek: C-10001).") : undefined;
 
   const done = () => {
     setTouched(false);
@@ -499,7 +499,7 @@ function CountDialog({ open, onClose, stock }: { open: boolean; onClose: () => v
       open={open}
       onOpenChange={(o) => !o && onClose()}
       title="Stok Sayımı"
-      description="Depo başına fiziksel adedi girin; boş bırakılan depo sistem adediyle aynı sayılır. Fark raporu kaydedilir ve CSV olarak iner."
+      description="Depo başına fiziksel adedi gir; boş bırakılan depo sistem adediyle aynı sayılır. Fark raporu kaydedilir ve CSV olarak iner."
       size="lg"
       footer={
         <>

@@ -88,6 +88,7 @@ import {
   TICKETS,
   TICKET_CHANNELS,
   customer,
+  dayKey,
   member,
   num,
   order,
@@ -101,10 +102,8 @@ import {
   type Ticket,
   type TicketStatus,
 } from "./_data";
-import { dotClock, dotDateTime } from "./_state";
-import { PageBar, fromSlug, href, useApp, type Params } from "./_ui";
-
-const PER_PAGE = 8;
+import { TICKETS_PER_PAGE, dotClock, dotDateTime } from "./_state";
+import { PageBar, fromSlug, href, slug, useApp, type Params } from "./_ui";
 
 const STATUS_TONE = { Açık: "primary", Beklemede: "warning", Çözüldü: "success" } as const;
 
@@ -133,6 +132,8 @@ const CUSTOMER_ITEMS: ComboboxItem[] = CUSTOMERS.map((c) => ({ value: c.id, labe
 /** Ağaçtaki klasör kimliği: "tum", "durum:Açık", "etiket:Kargo", "kanal:Telefon". */
 type FolderId = string;
 
+const unanswered = (t: Ticket) => t.firstResponseMin === null;
+
 function folderLabel(folder: FolderId) {
   const [kind, value] = folder.split(":");
   if (kind === "durum") return value;
@@ -153,6 +154,8 @@ function matchesFolder(t: Ticket, folder: FolderId) {
 function initialFolder(params: Params): FolderId {
   const tag = fromSlug([...new Set(TICKETS.flatMap((t) => t.tags))], params.tag);
   if (tag) return `etiket:${tag}`;
+  const channel = fromSlug(TICKET_CHANNELS, params.channel);
+  if (channel) return `kanal:${channel}`;
   const status = STATUSES.find((st) => STATUS_SLUG[st] === params.status);
   return status ? `durum:${status}` : "tum";
 }
@@ -174,6 +177,14 @@ const WHEN: readonly RangePreset[] = [
 ];
 const ALL_TIME: DateRangeValue = { kind: "preset", id: "tum" };
 
+/** Adresteki `when`: hazır aralık kimliği ya da "2026-10-28_2026-10-30". */
+function initialWhen(params: Params): DateRangeValue {
+  const preset = WHEN.find((w) => w.id === params.when);
+  if (preset) return { kind: "preset", id: preset.id };
+  const [start, end] = (params.when ?? "").split("_").map((d) => new Date(`${d}T00:00`));
+  return start && end && !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) ? { kind: "custom", start, end } : ALL_TIME;
+}
+
 /** Telefondaki filtre çekmecesinin sıralama seçenekleri → adresteki `sort`/`dir`. */
 const SORTS = [
   { value: "yeni", label: "En Yeni", sort: "tarih", dir: "desc" },
@@ -187,19 +198,22 @@ function Count({ n }: { n: number }) {
 
 export function GelenPage() {
   // Talepler uygulama durumunda: kapatılan talep kenar çubuğundaki sayıdan da düşer.
-  const { params, navigate, notify, tickets, patchTickets, archiveTickets, restoreTickets } = useApp();
+  const { params, navigate, notify, tickets, patchTickets, archiveTickets, restoreTickets, density } = useApp();
+  const perPage = TICKETS_PER_PAGE[density];
+  /** Sayfa içi gezinmede taşınan adres: filtre ekranın kendi durumunda, burada yalnız sıra ve sayfa. */
+  const place = { sort: params.sort, dir: params.dir, page: params.page };
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [folder, setFolder] = useState<FolderId>(initialFolder(params));
-  const [who, setWho] = useState<ComboboxItem | null>(null);
-  const [priorities, setPriorities] = useState<readonly Priority[]>([]);
-  const [text, setText] = useState("");
-  const [query, setQuery] = useState("");
+  const [who, setWho] = useState<ComboboxItem | null>(() => CUSTOMER_ITEMS.find((c) => c.value === params.customer) ?? null);
+  const [priorities, setPriorities] = useState<readonly Priority[]>(() => PRIORITIES.filter((p) => params.priority?.split(",").includes(slug(p))));
+  const [text, setText] = useState(params.q ?? "");
+  const [query, setQuery] = useState(params.q ?? "");
   const [view, setView] = useState<"liste" | "musteri">("liste");
   // Kanal sütunu geniş ekranda açık; 1280 px altında kapalı başlar (konu sütunu ~10 harfe iniyordu).
   // "Görünüm" menüsünden her genişlikte açılır.
   const [showChannel, setShowChannel] = useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 96rem)").matches);
   const [showMessages, setShowMessages] = useState(false);
-  const [when, setWhen] = useState<DateRangeValue>(ALL_TIME);
+  const [when, setWhen] = useState<DateRangeValue>(() => initialWhen(params));
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   /** Konu, numara, müşteri ve yetkili adında; Türkçe harfler düzlenir ("cinar" → Çınar). */
@@ -227,7 +241,7 @@ export function GelenPage() {
 
   const setStatus = (t: Ticket, status: TicketStatus) => {
     patchTickets([t.id], { status, resolved: status === "Çözüldü" });
-    notify({ tone: "success", title: `${t.id} → ${status}`, body: t.subject });
+    notify({ tone: "success", title: `${t.id} → ${status}`, body: t.subject, undo: () => patchTickets([t.id], { status: t.status, resolved: t.resolved }) });
   };
   const assignToMe = (t: Ticket) => {
     patchTickets([t.id], { assignee: ME.id });
@@ -241,9 +255,22 @@ export function GelenPage() {
       body: "Arşivdeki talepler raporlarda sayılmaya devam eder.",
       undo: () => restoreTickets([t.id]),
     });
-    if (params.ticket === t.id) navigate("inbox", { ...params, ticket: undefined });
+    if (params.ticket === t.id) navigate("inbox", { ...place, ticket: undefined });
   };
-  const open = (t: Ticket) => navigate("inbox", { ...params, ticket: t.id });
+  /** Paylaşılan adres ekrandaki filtrelerin tamamını taşır; açan aynı listeyi görür. */
+  const [folderKind, folderValue] = folder.split(":");
+  const shareHref = href("inbox", {
+    status: folderKind === "durum" ? STATUS_SLUG[folderValue as TicketStatus] : undefined,
+    tag: folderKind === "etiket" ? slug(folderValue) : undefined,
+    channel: folderKind === "kanal" ? slug(folderValue) : undefined,
+    customer: who?.value,
+    priority: priorities.map(slug).join(","),
+    when: when.kind === "custom" ? `${dayKey(when.start)}_${dayKey(when.end)}` : when.id === "tum" ? undefined : when.id,
+    q: query,
+    sort: params.sort,
+    dir: params.dir,
+  });
+  const open = (t: Ticket) => navigate("inbox", { ...place, ticket: t.id });
   const [closing, setClosing] = useState(false);
 
   /* Toplu işlemler: seçim çubuğundan. Tek bildirim, tek geri alma. */
@@ -253,8 +280,22 @@ export function GelenPage() {
     setPicked([]);
   };
   const bulkResolve = () => {
-    patchTickets(picked, { status: "Çözüldü", resolved: true });
-    notify({ tone: "success", title: `${picked.length} Talep Çözüldü` });
+    // Yanıtlanmamış talep toplu işlemde de kapanmaz: tekil akıştaki kilit burada da geçerli.
+    const chosen = tickets.filter((t) => picked.includes(t.id) && t.status !== "Çözüldü");
+    const ready = chosen.filter((t) => !unanswered(t));
+    const left = chosen.length - ready.length;
+    const note = left ? `${left} talep yanıtlanmadığı için açık kaldı.` : undefined;
+    if (!ready.length) {
+      notify({ tone: "info", title: "Çözülen Talep Yok", body: note ?? "Seçtiklerin zaten çözülmüş." });
+      return;
+    }
+    patchTickets(ready.map((t) => t.id), { status: "Çözüldü", resolved: true });
+    notify({
+      tone: "success",
+      title: `${ready.length} Talep Çözüldü`,
+      body: note,
+      undo: () => ready.forEach((t) => patchTickets([t.id], { status: t.status, resolved: t.resolved })),
+    });
     setPicked([]);
   };
   const bulkArchive = () => {
@@ -292,14 +333,13 @@ export function GelenPage() {
             </ContextMenuItem>
             <ContextMenuSub label="Durumu Değiştir" icon={<CheckCheck />}>
               {STATUSES.map((st) => (
-                <ContextMenuItem key={st} onClick={() => setStatus(t, st)} disabled={t.status === st}>
-                  {st}
+                <ContextMenuItem key={st} onClick={() => setStatus(t, st)} disabled={t.status === st || (st === "Çözüldü" && unanswered(t))}>
+                  {st === "Çözüldü" && unanswered(t) ? "Çözüldü (Önce Yanıtla)" : st}
                 </ContextMenuItem>
               ))}
             </ContextMenuSub>
             <ContextMenuItem
               icon={<Link2 />}
-              shortcut={["⌘", "L"]}
               onClick={() => {
                 navigator.clipboard?.writeText(t.id).catch(() => undefined);
                 notify({ tone: "info", title: `${t.id} Panoya Kopyalandı` });
@@ -380,9 +420,9 @@ export function GelenPage() {
 
   const sort = parseSort(params, ["oncelik", "atanan", "tarih"], { key: "tarih", dir: "desc" });
   const sorted = sortRows(rows, columns, sort);
-  const pageCount = Math.max(1, Math.ceil(sorted.length / PER_PAGE));
+  const pageCount = Math.max(1, Math.ceil(sorted.length / perPage));
   const page = Math.min(pageCount, Math.max(1, Number(params.page) || 1));
-  const visible = sorted.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const visible = sorted.slice((page - 1) * perPage, page * perPage);
   const pageIds = visible.map((t) => t.id);
   const pickedOnPage = pageIds.filter((id) => picked.includes(id)).length;
   const tableColumns: Column<Ticket>[] = [
@@ -514,10 +554,10 @@ export function GelenPage() {
                 <Share2 aria-hidden />
                 Paylaş
               </PopoverTrigger>
-              <PopoverContent title="Görünümü Paylaş" description="Bağlantıyı alan ekip arkadaşı aynı filtreleri görür.">
+              <PopoverContent title="Görünümü Paylaş" description="Bağlantı açık filtreleri, aramayı ve sıralamayı taşır.">
                 <div className="flex items-center gap-2 rounded-md bg-surface py-1 pr-1 pl-3 text-small text-body">
-                  <span className="min-w-0 flex-1 truncate">lidya.pusula.app/{href("inbox", { sort: params.sort, dir: params.dir })}</span>
-                  <CopyButton value={`https://lidya.pusula.app/${href("inbox", { sort: params.sort, dir: params.dir })}`} label="Bağlantıyı Kopyala" />
+                  <span className="min-w-0 flex-1 truncate">lidya.pusula.app/{shareHref}</span>
+                  <CopyButton value={`https://lidya.pusula.app/${shareHref}`} label="Bağlantıyı Kopyala" />
                 </div>
               </PopoverContent>
             </Popover>
@@ -542,7 +582,6 @@ export function GelenPage() {
                 </div>
                 <DropdownMenuItem
                   icon={<Download />}
-                  shortcut="E"
                   onClick={() => notify({ tone: "success", title: "Talepler Dışa Aktarıldı", body: `${num.format(rows.length)} satır · talepler-kasim.csv` })}
                 >
                   CSV Olarak İndir
@@ -741,6 +780,7 @@ export function GelenPage() {
                 sort={sort}
                 sortHref={(key, dir) => href("inbox", { sort: key, dir })}
                 stickyFirst={false}
+                density={density}
                 minWidth="46rem"
               />
               {/* Telefonda tablo yerine kart listesi: altı sütun yana kaydırılmaz, bir bakışta okunur. */}
@@ -782,7 +822,7 @@ export function GelenPage() {
               />
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3">
                 <p className="text-small text-muted tabular-nums">
-                  {num.format(sorted.length)} talepten {num.format((page - 1) * PER_PAGE + 1)}–{num.format(Math.min(page * PER_PAGE, sorted.length))}
+                  {num.format(sorted.length)} talepten {num.format((page - 1) * perPage + 1)}–{num.format(Math.min(page * perPage, sorted.length))}
                 </p>
                 {pageCount > 1 ? (
                   <Pagination
@@ -848,7 +888,7 @@ export function GelenPage() {
       <Sheet
         open={Boolean(current)}
         onOpenChange={(next) => {
-          if (!next) navigate("inbox", { ...params, ticket: undefined });
+          if (!next) navigate("inbox", { ...place, ticket: undefined });
         }}
         side="right"
         size="lg"
@@ -909,7 +949,7 @@ export function GelenPage() {
           onConfirm={(outcome) => {
             if (outcome === "cozuldu") {
               setStatus(current, "Çözüldü");
-              navigate("inbox", { ...params, ticket: undefined });
+              navigate("inbox", { ...place, ticket: undefined });
             } else if (outcome === "beklemede") {
               setStatus(current, "Beklemede");
             } else {
@@ -970,12 +1010,18 @@ function Metric({ label, value, note, bar }: { label: string; value: ReactNode; 
 const REPLY_TARGET_MIN = 30;
 
 function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => void }) {
-  const { notify } = useApp();
+  const { notify, replies, sendReplies } = useApp();
+  const reply = replies[t.id];
   const c = customer(t.customerId);
   const [watchers, setWatchers] = useState<string[]>([...t.watchers]);
   const [tab, setTab] = useState("genel");
   const o = t.orderId ? order(t.orderId) : undefined;
-  const events = ticketEvents(t);
+  // Şimdi giden yanıt: ilk yanıtsa olay zaten akışta, değilse sona eklenir.
+  const base = ticketEvents(t);
+  const events =
+    reply && !base.some((e) => e.id === "yanit" && e.at.getTime() >= TODAY.getTime() - 60_000)
+      ? [...base, { id: "yanit-son", at: TODAY, title: "Yanıt Gönderildi", description: "Asistan taslağı, senin onayınla", tone: "primary" as const }]
+      : base;
   const first = t.firstResponseMin;
 
   const genel = (
@@ -983,7 +1029,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
       <div className="grid grid-cols-3 gap-2">
         <Metric
           label="İlk Yanıt"
-          value={first === null ? "Yok" : `${first} dk`}
+          value={first === null ? "Yok" : first < 120 ? `${first} dk` : `${num.format(Math.round(first / 60))} sa`}
           note={first === null ? "Henüz yanıtlanmadı" : first <= REPLY_TARGET_MIN ? "Hedef içinde" : "Hedefi aştı"}
           bar={first === null ? undefined : { pct: (first / REPLY_TARGET_MIN) * 100, tone: first <= REPLY_TARGET_MIN ? "success" : "danger" }}
         />
@@ -1007,7 +1053,16 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
 
       {/* Sakin Akış: yapay zeka sohbet balonu değil iş akışının içinde. Asistan taslağı hazırlar,
           gönderme kararı insanda (rules/agentic-ui.md: model yetkilendirmez). Çözülen talepte yok. */}
-      {t.status !== "Çözüldü" ? (
+      {reply ? (
+        <section aria-labelledby="talep-taslak" className="grid gap-2 [&>h3]:mb-0">
+          <PanelLabel id="talep-taslak">Gönderilen Yanıt</PanelLabel>
+          <p className="rounded-xl bg-surface p-3 text-small whitespace-pre-line text-body">{reply}</p>
+          <p role="status" className="flex items-center gap-2 text-small text-muted">
+            <CheckCheck aria-hidden className="size-4 text-success" />
+            {dotClock(TODAY)} itibarıyla müşteride; sıra onun yanıtında.
+          </p>
+        </section>
+      ) : t.status !== "Çözüldü" ? (
         <section aria-labelledby="talep-taslak" className="grid gap-2 [&>h3]:mb-0">
           <PanelLabel id="talep-taslak">Asistanın Yanıt Taslağı</PanelLabel>
           <p className="rounded-xl bg-surface p-3 text-small whitespace-pre-line text-body">{replyDraft(t)}</p>
@@ -1017,7 +1072,10 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
             approveLabel="Taslağı Onayla"
             // Dar panelde metin kesilmez, butonlar alt satıra iner.
             className="[&>span:first-child]:basis-52"
-            onDecision={(d) => notify({ tone: d === "approved" ? "success" : "info", title: d === "approved" ? `${t.id} Yanıtı Gönderildi` : "Taslak Geri Çekildi", body: t.subject })}
+            onDecision={(d) => {
+              if (d === "approved") sendReplies([{ ticket: t, body: replyDraft(t) }]);
+              notify({ tone: d === "approved" ? "success" : "info", title: d === "approved" ? `${t.id} Yanıtı Gönderildi` : "Taslak Geri Çekildi", body: t.subject });
+            }}
           />
         </section>
       ) : null}

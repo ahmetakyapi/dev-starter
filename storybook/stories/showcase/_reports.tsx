@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, FileSpreadsheet, FileText, Globe, Share2 } from "lucide-react";
+import { ArrowUpRight, Download, FileSpreadsheet, FileText, Globe, Share2 } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { IconButton } from "@/components/ui/icon-button";
 import { SharePanel } from "@/components/ui/share-panel";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { BannerAlert } from "@/components/ui/banner-alert";
 import { Carousel } from "@/components/ui/carousel";
 import { ChartCard } from "@/components/ui/chart-card";
@@ -33,6 +34,7 @@ import { Button } from "@/components/ui/Button";
 import {
   CHANNELS,
   CHANNEL_SERIES,
+  CUSTOMERS,
   MONTHLY_TARGET,
   PERIODS,
   REPORT_FAQ,
@@ -40,6 +42,9 @@ import {
   TEAM,
   TICKETS,
   WORKSPACE,
+  customer,
+  dayKey,
+  delayOf,
   num,
   outcomeOf,
   pct,
@@ -47,6 +52,7 @@ import {
   survey,
   tl,
   type Customer,
+  type Order,
   type Period,
   type PeriodStats,
 } from "./_data";
@@ -194,6 +200,57 @@ function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; lo
   );
 }
 
+/** Teslimat sekmesi: dönemin siparişleri durumuna göre ve takip isteyenler. Üç sayı aynı sipariş listesinden. */
+function DeliveryPanel({ s }: { s: PeriodStats }) {
+  const total = s.orders.length;
+  const statuses = ["Hazırlanıyor", "Yolda", "Gecikti", "Teslim Edildi", "İade"] as const;
+  const watch = s.orders.filter((o) => o.status === "Gecikti" || o.status === "Yolda" || o.status === "İade").sort((a, b) => Number(b.status === "Gecikti") - Number(a.status === "Gecikti") || a.date.getTime() - b.date.getTime());
+  const columns: Column<Order>[] = [
+    {
+      key: "siparis",
+      header: "Sipariş",
+      render: (o) => (
+        <span className="grid grid-cols-1">
+          <span className="font-medium text-strong">{customer(o.customerId).name}</span>
+          <span className="font-mono text-micro text-muted">{o.id}</span>
+        </span>
+      ),
+    },
+    {
+      key: "durum",
+      header: "Durum",
+      render: (o) => <Badge tone={o.status === "Gecikti" ? "danger" : o.status === "İade" ? "neutral" : "warning"}>{o.status === "Gecikti" ? `${delayOf(o).days} Gün Gecikti` : o.status}</Badge>,
+    },
+    { key: "tutar", header: "Tutar", numeric: true, render: (o) => tl.format(o.total) },
+  ];
+  return (
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <Well labelledBy="rapor-durum">
+        <WellTitle id="rapor-durum" hint={`${num.format(total)} sipariş · ${s.window.caption}`}>
+          Sipariş Durumu
+        </WellTitle>
+        <div className="grid grid-cols-1 gap-5">
+          {statuses.map((st) => {
+            const n = s.orders.filter((o) => o.status === st).length;
+            return <Progress key={st} label={st} value={pct(n, total, 0)} hint={`${num.format(n)} sipariş`} size="sm" />;
+          })}
+        </div>
+      </Well>
+      <Well labelledBy="rapor-takip" className="min-w-0 max-sm:px-2 max-sm:[&>div:first-child]:px-2 lg:col-span-2">
+        <WellTitle id="rapor-takip" hint="Geciken önce; ardından yoldaki ve iade edilenler, eskiden yeniye.">
+          Takip İsteyen Siparişler
+        </WellTitle>
+        {watch.length ? (
+          <DataTable caption="Takip İsteyen Siparişler" columns={columns} rows={watch.slice(0, 8)} rowKey={(o) => o.id} minWidth="0px" density="compact" stickyFirst={false} />
+        ) : (
+          <p className="text-base text-body">Bu dönemde yolda, geciken ya da iade edilen sipariş yok.</p>
+        )}
+        {watch.length > 8 ? <p className="mt-auto px-3 pt-4 text-small text-muted">{num.format(watch.length)} siparişten ilk 8 tanesi.</p> : null}
+      </Well>
+    </div>
+  );
+}
+
 /** Grafik kartının iskeleti: tablo yüklenirken yanındaki grafik dolu durmaz, kart boyu aynı kalır. */
 function ChartSkeleton() {
   return (
@@ -231,6 +288,7 @@ export function RaporlarPage() {
   // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms: hızlı başlayan dışa aktarımda yanıp sönmez.
   const exportSpinner = useDelayedFlag(exporting === "pending", 100, 500);
   const [format, setFormat] = useState<"csv" | "xlsx" | "pdf">("csv");
+  const fileName = `siparisler-${period}.${format}`;
   const [upload, setUpload] = useState<{ name: string; value: number } | null>(null);
 
   // Dönem değişince tablo kısa bir süre iskelet gösterir (sunucudan geliyormuş gibi).
@@ -252,11 +310,11 @@ export function RaporlarPage() {
     if (exporting === "running") {
       const id = window.setTimeout(() => {
         setExporting("done");
-        notify({ tone: "success", title: "Dışa Aktarma Hazır", body: `${num.format(s.orderCount)} sipariş · siparisler-${period}.${format}` });
+        notify({ tone: "success", title: "Dışa Aktarma Hazır", body: `${num.format(s.orderCount)} sipariş · ${fileName}` });
       }, 1400);
       return () => window.clearTimeout(id);
     }
-  }, [exporting, notify, period, s.orderCount, format]);
+  }, [exporting, notify, fileName, s.orderCount]);
 
   useEffect(() => {
     if (!upload || upload.value >= 100) return;
@@ -285,7 +343,7 @@ export function RaporlarPage() {
 
   const openReport = (r: (typeof SAVED_REPORTS)[number]) => {
     setPeriod(r.period);
-    setTab(r.tag === "Destek" ? "support" : "sales");
+    setTab(r.tag === "Destek" ? "support" : r.tag === "Operasyon" ? "delivery" : "sales");
     document.getElementById("rapor-sekmeler")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const shared = SAVED_REPORTS.find((r) => r.id === sharing);
@@ -502,11 +560,29 @@ export function RaporlarPage() {
           )}
           <Progress
             className="w-full"
-            label={`siparisler.${format}`}
+            label={fileName}
             value={exporting === "done" ? 100 : exporting === "running" ? null : 0}
             hint={exporting === "done" ? "Dosya indirilmeye hazır." : "Sipariş no, tarih, müşteri, kanal, tutar, durum"}
           />
+          {exporting === "done" ? (
+            <Button
+              onClick={() => {
+                if (format !== "csv") {
+                  notify({ tone: "info", title: "Bu Biçim Örnekte İnmez", body: "Excel ve PDF'i sunucu üretir; örnek uygulamada CSV iner." });
+                  return;
+                }
+                const rows = s.orders.map((o) => [o.id, dayKey(o.date), CUSTOMERS.find((c) => c.id === o.customerId)?.name ?? "", o.channel, o.total, o.status].join(";"));
+                const url = URL.createObjectURL(new Blob([`\uFEFF${["Sipariş No;Tarih;Müşteri;Kanal;Tutar;Durum", ...rows].join("\n")}`], { type: "text/csv" }));
+                Object.assign(document.createElement("a"), { href: url, download: `siparisler-${period}.csv` }).click();
+                URL.revokeObjectURL(url);
+              }}
+            >
+              <Download aria-hidden />
+              Dosyayı İndir
+            </Button>
+          ) : null}
           <SplitButton
+            variant={exporting === "done" ? "secondary" : "primary"}
             // Renk bileşenden (vurgu); yalnız biçim kabuğun hap butonuna uyar (pusula.css).
             className="rounded-full shadow-none [&_button:first-of-type]:rounded-l-full [&_button:last-of-type]:rounded-r-full"
             disabled={exporting === "pending" || exporting === "running"}
@@ -590,6 +666,7 @@ export function RaporlarPage() {
             onValueChange={setTab}
             items={[
               { value: "sales", label: "Satış", panel: <div className="pt-4">{satis}</div> },
+              { value: "delivery", label: "Teslimat", panel: <div className="pt-4"><DeliveryPanel s={s} /></div> },
               { value: "support", label: "Destek", panel: <div className="pt-4">{destek}</div> },
               { value: "export", label: "Dışa ve İçe Aktar", panel: <div className="pt-4">{aktar}</div> },
             ]}

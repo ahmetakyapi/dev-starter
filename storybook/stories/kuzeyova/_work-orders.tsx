@@ -30,7 +30,7 @@ import { customerOf } from "./_data-ops-page";
 import { BarTarget, EmptyStateX, FilterBar, PageHero, RowAnchor, RowLink, fmtDur, fmtNum, useListKeys } from "./_kit";
 import { useCan } from "./_permissions";
 import { scheduleSlot } from "./_cutpolicy";
-import { WORK_FLOW, WORK_STATUS_LABEL, WORK_TYPE_LABEL, advanceWorkOrder, assignWorkOrder, cancelWorkOrder, createWorkOrder, useWorkOrders, type WorkOrderX, type WorkResult, type WorkStatus, type WorkType } from "./_store";
+import { WORK_FLOW, WORK_STATUS_LABEL, WORK_TYPE_LABEL, advanceWorkOrder, assignWorkOrder, cancelWorkOrder, createWorkOrder, fieldHold, useWorkOrders, type WorkOrderX, type WorkResult, type WorkStatus, type WorkType } from "./_store";
 import { IconTile, PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
 
 
@@ -177,6 +177,8 @@ export function IsEmirleriPage({ params, go }: PageProps) {
         notify({ title: "Bu İşlem için Yetkin Yok", body: "İş emri durumunu değiştirmek saha ya da müşteri hizmetleri yetkisi ister.", tone: "info" });
       } else if (from < 0 || next <= from) {
         notify({ title: "Durum Geri Alınamaz", body: "İptal için ayrıntıyı aç; tamamlanan iş yeniden açılmaz.", tone: "info" });
+      } else if (to !== "atandi" && fieldHold(w)) {
+        notify({ title: "Kesme Günü Gelmedi", body: fieldHold(w) ?? undefined, tone: "info" });
       } else if (to === "tamamlandi") {
         setCompleteFor(w.id);
       } else {
@@ -185,6 +187,9 @@ export function IsEmirleriPage({ params, go }: PageProps) {
         for (let i = w.assignee ? from : Math.max(from, 1); i < next; i++) advanceWorkOrder(w.id);
         notify({ title: `${w.id} ${WORK_STATUS_LABEL[to as WorkStatus]} Durumuna Taşındı`, body: !w.assignee ? `${crewOf(w.regionId)} otomatik atandı` : w.assignee, tone: "success" });
       }
+      // Pano yeniden kurulur; klavyeyle taşıyan kişi aynı kartta kalsın.
+      const id = w.id;
+      window.setTimeout(() => document.querySelector<HTMLElement>(`[data-card="${id}"] [tabindex], [data-card="${id}"] button`)?.focus({ preventScroll: true }), 60);
       break;
     }
     setNonce((n) => n + 1);
@@ -217,7 +222,7 @@ export function IsEmirleriPage({ params, go }: PageProps) {
 
   const body: Record<ViewId, ReactNode> = {
     pano: (
-      <Panel id="is-pano" title="İş Emri Panosu" note="Kartı sürükle ya da klavyeyle taşı (Boşluk, ok tuşları); Enter ayrıntıyı açar. Emirler yalnız sonraki aşamaya geçer.">
+      <Panel id="is-pano" title="İş Emri Panosu" note="Kartı sürükle ya da klavyeyle taşı (Boşluk, ok tuşları); Enter ayrıntıyı açar. Emirler yalnız ileri aşamaya geçer.">
         <div className="p-3 sm:p-4">
           <div className="max-h-[46rem] overflow-y-auto overscroll-contain"><KanbanBoard key={`${signature}-${nonce}-${filtered.length}`} label="İş Emirleri" defaultColumns={columns} today={TODAY_KEY} onChange={onBoardChange} onCardOpen={(c) => go("workorders", { tab: view, id: c.id })} /></div>
         </div>
@@ -380,6 +385,8 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
   const nextStatus = w && isOpen(w) ? WORK_FLOW[WORK_FLOW.indexOf(w.status) + 1] : null;
   const advance = () => {
     if (!w || !nextStatus) return;
+    const hold = nextStatus !== "atandi" ? fieldHold(w) : null;
+    if (hold) return notify({ title: "Kesme Günü Gelmedi", body: hold, tone: "info" });
     if (nextStatus === "tamamlandi") return onComplete(w.id);
     // Atama emri "Atandı"ya kendisi taşır; ayrıca ilerletmek bir adımı atlardı.
     if (nextStatus === "atandi") assignWorkOrder(w.id, w.assignee ?? crewOf(w.regionId));

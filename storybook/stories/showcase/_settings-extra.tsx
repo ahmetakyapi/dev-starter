@@ -9,7 +9,7 @@ import { RequirementList } from "@/components/ui/requirement-list";
 import { StatusList } from "@/components/ui/status-list";
 import { PRODUCT } from "./_data";
 import { CarrierDialog } from "./_carrier";
-import { Well, WellTitle, useApp } from "./_ui";
+import { Well, WellTitle, href, useApp } from "./_ui";
 
 /**
  * Ayarlar eki (MailPulse turu): entegrasyon kartları, "Gerekenler" listesi
@@ -87,14 +87,14 @@ export function IntegrationsWell() {
 export function HelpWell() {
   return (
     <Well labelledBy="ayar-yardim" className="lg:col-span-2">
-      <WellTitle id="ayar-yardim" hint="Konusuna göre kısa rehberler.">
-        Yardım Rehberleri
+      <WellTitle id="ayar-yardim" hint="Konuya bas, ilgili ekran açılır.">
+        Nereden Başlamalı
       </WellTitle>
       <CategoryGrid className="lg:grid-cols-2">
-        <CategoryCard href="#ayar-yardim" tone="primary" icon={<Compass />} title="Başlangıç" description="Çalışma alanını kur, kanalları bağla, ilk talebi yanıtla." meta="12 makale" />
-        <CategoryCard href="#ayar-yardim" tone="primary" icon={<Headphones />} title="Destek ve Gelen Kutusu" description="Öncelik, etiket, devretme ve yanıt şablonları." meta="18 makale" />
-        <CategoryCard href="#ayar-yardim" tone="primary" icon={<ListChecks />} title="Görevler ve Takvim" description="Pano, son tarih, teslimat ve görüşme planı." meta="9 makale" />
-        <CategoryCard href="#ayar-yardim" tone="primary" icon={<CreditCard />} title="Plan ve Fatura" description="Koltuk, depolama ve fatura bilgileri." meta="6 makale" />
+        <CategoryCard href={href("settings", { tab: "workspace" })} tone="primary" icon={<Compass />} title="Başlangıç" description="Çalışma alanını kur, kanalları bağla, alanları seç." meta="Çalışma Alanı Ayarları" />
+        <CategoryCard href={href("inbox")} tone="primary" icon={<Headphones />} title="Destek ve Gelen Kutusu" description="Öncelik, etiket, devretme ve yanıt şablonları." meta="Gelen Kutusu" />
+        <CategoryCard href={href("tasks")} tone="primary" icon={<ListChecks />} title="Görevler ve Takvim" description="Pano, son tarih, teslimat ve görüşme planı." meta="Görevler" />
+        <CategoryCard href={href("settings", { tab: "usage" })} tone="primary" icon={<CreditCard />} title="Plan ve Kullanım" description="Asistan sınırı, dosya alanı ve etkinlik." meta="Kullanım Ayarları" />
       </CategoryGrid>
     </Well>
   );

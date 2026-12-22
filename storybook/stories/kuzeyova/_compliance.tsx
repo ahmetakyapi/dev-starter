@@ -48,7 +48,7 @@ type TabId = "yetki" | "denetim" | "kvkk" | "onaylar" | "oturum";
 const TABS: readonly { id: TabId; label: string }[] = [
   { id: "onaylar", label: "İki Göz Onayları" },
   { id: "yetki", label: "Yetki ve Roller" },
-  { id: "denetim", label: "Denetim İzi" },
+  { id: "denetim", label: "Denetim Günlüğü" },
   { id: "kvkk", label: "KVKK" },
   { id: "oturum", label: "Oturum ve Güvenlik" },
 ];
@@ -105,7 +105,7 @@ export function UyumPage({ params }: PageProps) {
           <Metric label="Bekleyen Onay" value={fmtNum(pending)} foot={pending ? "İkinci göz karar bekliyor" : "Bekleyen yok"} to={{ page: "compliance", params: { tab: "onaylar" } }} icon={<Check />} />
           <Metric label="Reddedilen Deneme" value={fmtNum(denied)} foot="Yetkisiz işlem girişimi" to={{ page: "compliance", params: { tab: "denetim", sonuc: "red" } }} icon={<X />} />
           <Metric label="KVKK Talebi" value={fmtNum(openRequests)} foot={late ? `${late} talebin süresi geçti` : due ? `${due} talebin süresi yaklaşıyor` : "Süresi yaklaşan yok"} to={{ page: "compliance", params: { tab: "kvkk" } }} icon={<FileLock2 />} />
-          <Metric label="2FA Kapalı Kullanıcı" value={fmtNum(noTwoFactor)} foot="Etkin hesaplar" to={{ page: "compliance", params: { tab: "oturum" } }} icon={<ShieldCheck />} />
+          <Metric label="İkinci Doğrulaması Kapalı" value={fmtNum(noTwoFactor)} foot="Etkin hesaplar" to={{ page: "compliance", params: { tab: "oturum" } }} icon={<ShieldCheck />} />
         </MetricStrip>
 
         <TabLinks
@@ -178,7 +178,7 @@ function ApprovalsTab() {
       <Panel id="uy-onay" title="Onay Bekleyenler" note={`Giriş yapan: ${me.name}. İsteği açan kişi kendi isteğini onaylayamaz; kararı veren, ilgili işlemin yetkisine sahip olmalı.`}>
         {stuck.length ? (
           <div role="note" className="m-3 rounded-lg bg-warning-wash p-3 text-base text-body sm:m-4">
-            <span className="font-semibold text-strong">{stuck.length} istek için onaylayabilecek başka kullanıcı yok.</span> İlgili izin yalnız isteği açan kişide. Ayarlar → Kullanıcılar ve Roller'den başka bir role izin verin, ya da aşağıdaki "İkinci Göz" kuralını kapatın.
+            <span className="font-semibold text-strong">{stuck.length} istek için onaylayabilecek başka kullanıcı yok.</span> İlgili izin yalnız isteği açan kişide. Ayarlar → Kullanıcılar ve Roller'den başka bir role izin ver, ya da aşağıdaki "İkinci Göz" kuralını kapatın.
           </div>
         ) : null}
         {approvals.length === 0 ? (
@@ -195,7 +195,7 @@ function ApprovalsTab() {
         )}
       </Panel>
 
-      <Panel id="uy-politika" title="Hangi İşlemler İkinci Göz İster" note="Kural değişikliği denetim izine işlenir.">
+      <Panel id="uy-politika" title="Hangi İşlemler İkinci Göz İster" note="Kural değişikliği denetim günlüğüne işlenir.">
         <div className="grid gap-3 p-4 sm:p-5">
           {(Object.keys(APPROVAL_LABEL) as ApprovalKind[]).map((kind) => (
             <Switch
@@ -224,7 +224,7 @@ function ApprovalsTab() {
           </>
         }
       >
-        <Textarea label="Gerekçe" value={reason} onChange={(e) => setReason(e.target.value)} hint="En az 5 karakter; isteyen kişiye ve denetim izine yazılır." />
+        <Textarea label="Gerekçe" value={reason} onChange={(e) => setReason(e.target.value)} hint="En az 5 karakter; isteyen kişiye ve denetim günlüğüne yazılır." />
       </Dialog>
     </div>
   );
@@ -241,7 +241,7 @@ function RolesTab() {
   const active = currentRole();
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
-      <Panel id="uy-rol" title="Şu Rol Olarak Gör" note="Gerçek kullanıcı değişmez; yetkiler, Pano'daki 'Bugün Senin İşin' ve butonlar seçilen role göre hesaplanır.">
+      <Panel id="uy-rol" title="Şu Rol Olarak Gör" note="Gerçek kullanıcı değişmez; yetkiler, Pano'daki günlük iş listesi ve butonlar seçilen role göre hesaplanır.">
         <div className="grid gap-2 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-5">
           {ROLES.map((r) => {
             const on = active === r.id;
@@ -267,7 +267,7 @@ function RolesTab() {
         </div>
       </Panel>
 
-      <Panel id="uy-matris" title="Yetki Matrisi (Özet)" note="Değiştirmek için Ayarlar → Kullanıcılar ve Roller. Değişiklik anında etkilidir ve denetim izine yazılır.">
+      <Panel id="uy-matris" title="Yetki Matrisi (Özet)" note="Değiştirmek için Ayarlar → Kullanıcılar ve Roller. Değişiklik anında etkilidir ve denetim günlüğüne yazılır.">
         <div className="relative overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left text-base">
             <caption className="sr-only">Rollere göre yetkiler</caption>
@@ -309,13 +309,20 @@ function RolesTab() {
 /* 3. Denetim izi                                                             */
 /* ------------------------------------------------------------------------ */
 
+/** Reddedilen işlem yapılmamıştır: "Mutabakatı onayladı" yerine "Mutabakatı onaylamayı denedi". */
+const attempted = (action: string) => {
+  const stem = action.replace(/[dt][ıiuü]$/, "");
+  if (stem === action) return action;
+  const vowel = [...stem].reverse().find((ch) => "aıoueiöü".includes(ch)) ?? "e";
+  return `${stem}${"aıou".includes(vowel) ? "mayı" : "meyi"} denedi`;
+};
 const toEntry = (a: AuditRecord): AuditEntry => ({
   id: a.id,
   at: a.at.toISOString(),
   when: dateTime(a.at),
   actor: a.user,
   actorDetail: roleLabel(a.role),
-  action: a.action,
+  action: a.ok === false ? attempted(a.action) : a.action,
   target: a.target,
   before: a.before,
   after: a.after,
@@ -356,7 +363,7 @@ export function AuditTab() {
   const exportCsv = () => {
     downloadCsv("denetim-izi.csv", [["Zaman", "Kullanıcı", "Rol", "İşlem", "Hedef", "Önce", "Sonra", "Sonuç", "Kaynak"], ...rows.map((a) => [dateTime(a.at), a.user, roleLabel(a.role), a.action, a.target, a.before ?? "", a.after ?? "", a.ok ? "Başarılı" : "Reddedildi", a.origin === "portal" ? "Bu oturum" : "Geçmiş"])]);
     audit("Denetim izini dışa aktardı", `${rows.length} kayıt`);
-    notify({ title: "Denetim İzi İndirildi", body: `${rows.length} kayıt · CSV`, tone: "success" });
+    notify({ title: "Denetim Günlüğü İndirildi", body: `${rows.length} kayıt · CSV`, tone: "success" });
   };
 
   const toolbar = (
@@ -375,10 +382,10 @@ export function AuditTab() {
   );
 
   return (
-    <Panel id="uy-denetim" title="Denetim İzi" note={`${fmtNum(rows.length)} kayıt · portalda yapılan her değişiklik üste eklenir ve silinemez`}>
+    <Panel id="uy-denetim" title="Denetim Günlüğü" note={`${fmtNum(rows.length)} kayıt · portalda yapılan her değişiklik üste eklenir ve silinemez`}>
       <div className="grid gap-3 p-3 sm:p-4">
         <AuditLog entries={rows.slice(0, 80).map(toEntry)} toolbar={toolbar} label="Denetim Günlüğü" />
-        {rows.length > 80 ? <p className="text-small text-muted">İlk 80 kayıt gösteriliyor; hepsi için CSV'yi indirin.</p> : null}
+        {rows.length > 80 ? <p className="text-small text-muted">İlk 80 kayıt gösteriliyor; hepsi için CSV'yi indir.</p> : null}
       </div>
     </Panel>
   );
@@ -467,7 +474,7 @@ function KvkkTab() {
             <div key={s.kind} className="bg-overlay p-4">
               <p className="text-small text-muted">{CONSENT_LABEL[s.kind]}</p>
               <p className="mt-1 text-heading font-semibold tracking-tight text-strong tabular-nums">{fmtPct(s.pct, 0)}</p>
-              <p className="text-small text-muted">{fmtNum(s.given)} / {fmtNum(s.total)} abone izin verdi</p>
+              <p className="text-small text-muted">{fmtNum(s.given)} / {fmtNum(s.total)} {s.kind === "aydinlatma" ? "abone bilgilendirildi" : "abone izin verdi"}</p>
             </div>
           ))}
         </div>
@@ -490,7 +497,7 @@ function KvkkTab() {
       <Panel
         id="uy-riza"
         title="Rıza Kayıtları"
-        note="Bir tercihi değiştirmek denetim izine yazılır."
+        note="Bir tercihi değiştirmek denetim günlüğüne yazılır."
         actions={<div className="w-56"><Input label="Abone Ara" hideLabel type="search" placeholder="Abone adı ya da no" value={q} onChange={(e) => setQ(e.target.value)} /></div>}
       >
         <ul role="list" className="divide-y divide-line-soft">
@@ -519,7 +526,7 @@ function KvkkTab() {
         <p className="border-t border-line-soft px-5 py-3 text-small text-muted">Aydınlatma metni bilgilendirmedir, geri alınamaz; ticari ileti, SMS ve e-posta tercihleri açılıp kapatılır.</p>
       </Panel>
 
-      <Panel id="uy-maske" title="Maskeli Alanı Görüntüle" note="Kimlik, telefon, e-posta ve IBAN varsayılan maskelidir. Görmek için gerekçe yazılır ve erişim denetim izine düşer.">
+      <Panel id="uy-maske" title="Maskeli Alanı Görüntüle" note="Kimlik, telefon, e-posta ve IBAN varsayılan maskelidir. Görmek için gerekçe yazılır ve erişim denetim günlüğüne düşer.">
         <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
           <p className="max-w-xl text-base text-body">Gerekçesiz görüntüleme yoktur. Aynı alana kısa sürede tekrar bakmak da kayıt üretir.</p>
           <Button variant="secondary" onClick={() => setReveal(true)}><Eye aria-hidden /> Alanı Görüntüle</Button>
@@ -623,7 +630,7 @@ function SessionTab() {
               </span>
               <span className="flex items-center gap-2">
                 {!u.active ? <Badge tone="neutral" dot>Pasif hesap</Badge> : null}
-                {u.twoFactor || forceTwoFactor ? <Badge tone="success" dot>2FA açık</Badge> : <Badge tone="warning" dot>2FA kapalı</Badge>}
+                {u.twoFactor || forceTwoFactor ? <Badge tone="success" dot>İkinci Doğrulama Açık</Badge> : <Badge tone="warning" dot>İkinci Doğrulama Kapalı</Badge>}
               </span>
             </li>
           ))}

@@ -74,7 +74,7 @@ export function AyarlarPage({ params, go }: PageProps) {
   const section: SectionId = (SECTIONS.some((s) => s.id === params.tab) ? params.tab : "kullanici") as SectionId;
 
   /* Kayıtlı ayar tek depoda (`_data-settings.ts`): sayfa değişince kaybolmaz. Taslak sayfada tutulur, Kaydet'e kadar uygulanmaz.
-     Yetki matrisi, tarife ve kural ise ANINDA uygulanır (depoya yazılır, denetim izine düşer). */
+     Yetki matrisi, tarife ve kural ise ANINDA uygulanır (depoya yazılır, denetim günlüğüne düşer). */
   const saved = useAyar();
   const perms = usePermissionMatrix();
   const settings = useSettings();
@@ -100,7 +100,7 @@ export function AyarlarPage({ params, go }: PageProps) {
     else document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     saveAyar({ users, forceTwoFactor, routes, connected, templates, look });
     for (const id of dirty) audit("Ayarları kaydetti", SECTIONS.find((s) => s.id === id)?.label ?? id);
-    notify({ title: "Ayarlar Kaydedildi", body: `${dirty.size} bölümde değişiklik uygulandı · denetim izine işlendi`, tone: "success" });
+    notify({ title: "Ayarlar Kaydedildi", body: `${dirty.size} bölümde değişiklik uygulandı · denetim günlüğüne işlendi`, tone: "success" });
     setDirty(new Set());
   };
   const discard = () => {
@@ -113,7 +113,7 @@ export function AyarlarPage({ params, go }: PageProps) {
     setDirty(new Set());
     notify({ title: "Değişiklikler Geri Alındı", body: "Ayarlar son kaydedilen haline döndü", tone: "info" });
   };
-  /** Yetki matrisi anında etkilidir: fark bulunur, her değişiklik depoya ve denetim izine yazılır. */
+  /** Yetki matrisi anında etkilidir: fark bulunur, her değişiklik depoya ve denetim günlüğüne yazılır. */
   const changePerms = (next: MatrixValue) => {
     for (const p of PERMISSIONS) {
       const before = new Set<string>(perms[p.id] ?? []);
@@ -134,7 +134,7 @@ export function AyarlarPage({ params, go }: PageProps) {
       const r = updateTariff(t.id, value, effective);
       if (r.status === "uygulandi") notify({ title: "Tarife Uygulandı", body: `${t.label}: ${value.toLocaleString("tr-TR")} · yürürlük ${effective} · sonraki tahakkuk yeni değerle hesaplanır`, tone: "success" });
       else if (r.status === "onay-bekliyor") notify({ title: "İkinci Göz Onayı Bekleniyor", body: `${t.label} değişikliği Uyum Merkezi → İki Göz Onayları'nda`, tone: "info" });
-      else notify({ title: "Yetkiniz Yok", body: "Tarife değiştirme yetkisi bu rolde kapalı; deneme denetim izine yazıldı", tone: "info" });
+      else notify({ title: "Yetkin Yok", body: "Tarife değiştirme yetkisi bu rolde kapalı; deneme denetim günlüğüne yazıldı", tone: "info" });
     }} />,
     politika: <PolicySection go={go} />,
     okuma: <RoutesSection routes={routes} setRoutes={(r) => { setRoutes(r); mark("okuma"); }} />,
@@ -512,7 +512,7 @@ function TemplatesSection({ templates, setTemplates }: { templates: readonly Tem
             <p className="text-small text-muted">Değişken Ekle</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {TEMPLATE_VARS.map((v) => (
-                <button key={v} type="button" onClick={() => patch({ body: `${t.body}${t.body.endsWith(" ") || !t.body ? "" : " "}${v}` })} className="kz-mono min-h-9 rounded-md bg-surface px-2.5 text-small text-body ring-1 ring-line hover:bg-surface-raised hover:text-strong">
+                <button key={v} type="button" onClick={() => patch({ body: `${t.body}${t.body.endsWith(" ") || !t.body ? "" : " "}${v}` })} className="kz-mono min-h-9 pointer-coarse:min-h-11 rounded-md bg-surface px-2.5 text-small text-body ring-1 ring-line hover:bg-surface-raised hover:text-strong">
                   {v}
                 </button>
               ))}
@@ -543,12 +543,12 @@ function TemplatesSection({ templates, setTemplates }: { templates: readonly Tem
 
 function LookSection({ look, setLook }: { look: { theme: "light" | "dark" | "system"; density: "comfortable" | "compact"; language: string }; setLook: (l: { theme: "light" | "dark" | "system"; density: "comfortable" | "compact"; language: string }) => void }) {
   return (
-    <Panel id="ay-gorunum" title="Görünüm" note="Bu ayarlar yalnız sizin hesabınızı etkiler. Kaydet'e basınca uygulanır.">
+    <Panel id="ay-gorunum" title="Görünüm" note="Bu ayarlar yalnız senin hesabını etkiler. Kaydet'e basınca uygulanır.">
       <div className="grid gap-5 p-4 sm:p-5">
         <div className="grid gap-2">
           <p className="text-small font-medium text-strong">Tema</p>
           <SegmentedControl<"light" | "dark" | "system"> aria-label="Tema" value={look.theme} onValueChange={(theme) => setLook({ ...look, theme })} options={[{ value: "light", label: "Açık" }, { value: "dark", label: "Koyu" }, { value: "system", label: "Sistem" }]} />
-          <p className="text-micro text-muted">Sistem seçilirse cihazınızın tercihi izlenir.</p>
+          <p className="text-micro text-muted">Sistem seçilirse cihazının tercihi izlenir.</p>
         </div>
         <div className="grid gap-2">
           <p className="text-small font-medium text-strong">Tablo Yoğunluğu</p>

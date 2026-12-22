@@ -445,6 +445,15 @@ export function replyDraft(t: Pick<Ticket, "customerId" | "orderId" | "subject" 
     : `${hello} “${t.subject}” konulu talebiniz üzerinde çalışıyoruz. Sonucu bu yazışmadan bildireceğiz.`;
 }
 
+/** Yüzdeyi iyelik ekiyle yazar: "%92'si", "%110'u", "%100'ü". Ek sayının okunuşundan gelir. */
+export function pctOf(n: number): string {
+  const units = ["", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"];
+  const tens = ["", "u", "si", "u", "ı", "si", "ı", "i", "i", "ı"];
+  const v = Math.abs(Math.round(n));
+  const suffix = v === 0 ? "ı" : v % 10 ? units[v % 10] : v % 100 ? tens[(v % 100) / 10] : v % 1000 ? "ü" : "i";
+  return `%${v}'${suffix}`;
+}
+
 /** Bir talebin olay akışı: oluşturma, atama, ilk yanıt, durum. */
 export function ticketEvents(t: Ticket) {
   const plus = (min: number) => new Date(t.date.getTime() + min * 60_000);
@@ -621,11 +630,12 @@ export type PeriodStats = ReturnType<typeof periodStats>;
 
 export const RADAR_AXES = ["İlk Yanıt", "Yanıtlanan", "Çözülen", "Memnuniyet", "Canlı Sohbet", "SLA Uyumu"] as const;
 
-/** Isı haritası: günlük sipariş sayısı. */
+/** Isı haritası: günlük sipariş sayısı. Izgara gibi Pazartesi başlar; toplam ile çizilen hücreler aynı günler. */
 export function orderDays(weeks: number) {
   const counts = sumBy(ORDERS, (o) => dayKey(o.date), () => 1);
-  return Array.from({ length: weeks * 7 }, (_, i) => {
-    const d = addDays(TODAY, i - weeks * 7 + 1);
+  const passed = ((TODAY.getDay() + 6) % 7) + 1;
+  return Array.from({ length: (weeks - 1) * 7 + passed }, (_, i) => {
+    const d = addDays(TODAY, i - (weeks - 1) * 7 - passed + 1);
     return { date: dayKey(d), value: counts.get(dayKey(d)) ?? 0 };
   });
 }

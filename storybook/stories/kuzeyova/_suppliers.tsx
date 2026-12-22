@@ -21,7 +21,7 @@ import { Select } from "@/components/ui/select";
 import { Tabs } from "@/components/ui/tabs";
 import { TickMeter } from "@/components/ui/tick-meter";
 import { Textarea } from "@/components/ui/textarea";
-import { CUSTOMERS, KIND_LABEL, PERIODS_12, SUPPLIERS, TODAY, addDays, customer, dayKey, fullDate, num, num1, parseDay, periodLabel, tl, tlShort, type Supplier } from "./_data";
+import { CURRENT_PERIOD, CUSTOMERS, KIND_LABEL, PERIODS_12, SUPPLIERS, TODAY, addDays, customer, dayKey, fullDate, num, num1, parseDay, periodLabel, tl, tlShort, type Supplier } from "./_data";
 import {
   FLOW_LINKS,
   SUPPLIER_SHORT,
@@ -74,8 +74,9 @@ const TABS = ["genel", "gecis", "mutabakat", "piyasa"] as const;
 type TabId = (typeof TABS)[number];
 const TAB_LABEL: Record<TabId, string> = { genel: "Genel", gecis: "Geçiş Talepleri", mutabakat: "Dağıtım Bedeli Mutabakatı", piyasa: "Piyasa ve Seçenekler" };
 
-function ReconBadge({ diff, state }: { diff: number; state?: BatchInvoice["state"] }) {
+function ReconBadge({ diff, period, state }: { diff: number; period?: string; state?: BatchInvoice["state"] }) {
   if (state?.status === "itirazli") return <Badge tone="warning" dot>Tedarikçi itirazı</Badge>;
+  if (period === CURRENT_PERIOD) return <Badge tone="neutral" dot>Sürüyor</Badge>;
   if (diff === 0) return <Badge tone="success" dot>Mutabık</Badge>;
   return <Badge tone="warning" dot>{diff > 0 ? "+" : "−"}{tl(Math.abs(diff))} fark</Badge>;
 }
@@ -148,7 +149,7 @@ function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageP
       header: "Mutabakat",
       render: (r) => {
         const b = batchInvoice(r.supplier.id, PERIODS_12[10]);
-        return <ReconBadge diff={effectiveDiff(b)} state={b.state} />;
+        return <ReconBadge period={b.period} diff={effectiveDiff(b)} state={b.state} />;
       },
     },
   ];
@@ -161,7 +162,7 @@ function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageP
       leading: <IconTile tone="neutral"><Building2 /></IconTile>,
       value: `${num.format(r.customers)} abone`,
       meta: `Bitiş ${day(r.supplier.contractEnd)}`,
-      status: <ReconBadge diff={effectiveDiff(b)} state={b.state} />,
+      status: <ReconBadge period={b.period} diff={effectiveDiff(b)} state={b.state} />,
       href: href("suppliers", { id: r.supplier.id }),
       onSelect: () => go("suppliers", { id: r.supplier.id }),
     };
@@ -194,7 +195,7 @@ function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageP
         title="Tedarikçiler"
         description="Görevli tedarik ve perakende satış şirketleri, geçiş talepleri ve dağıtım bedeli mutabakatı."
         actions={
-          <Button variant="primary" size="sm" disabled={!canStart} title={canStart ? undefined : "Geçiş Başlatma Yetkiniz Yok"} onClick={() => setStarting(true)}>
+          <Button variant="primary" size="sm" disabled={!canStart} title={canStart ? undefined : "Geçiş Başlatma Yetkin Yok"} onClick={() => setStarting(true)}>
             <ArrowRightLeft aria-hidden /> Geçiş Başlat
           </Button>
         }
@@ -259,7 +260,7 @@ function TransferDateChecks({ row, effective }: { row: TransferRow; effective: s
         checks={[
           effective
             ? { id: "sure", label: "Azami Geçiş Süresi", detail: `Talepten ${used + toDate} gün sonra; sınır ${TRANSFER_MAX_DAYS} gün (ÖRNEK)`, state: within ? "pass" : "fail" }
-            : { id: "sure", label: "Azami Geçiş Süresi", detail: "Bir tarih seçin", state: "warn" },
+            : { id: "sure", label: "Azami Geçiş Süresi", detail: "Bir tarih seç", state: "warn" },
           row.blocker ? { id: "engel", label: "Doğrulama", detail: row.blocker, state: "fail" } : { id: "engel", label: "Doğrulama", detail: "Engel yok", state: "pass" },
           { id: "sms", label: "Abone Bildirimi", detail: "Tarih onaylanınca SMS gider", state: "pass" },
         ]}
@@ -447,7 +448,7 @@ function ReconTab({ go }: { go: PageProps["go"] }) {
     },
     { key: "b", header: "Abone Faturaları Toplamı", numeric: true, render: (b) => <span className="kz-mono">{tl(b.billed)}</span> },
     { key: "t", header: "Toplu Fatura (Kuzeyova)", numeric: true, render: (b) => <span className="kz-mono font-medium text-strong">{tl(b.batch)}</span> },
-    { key: "d", header: "Fark", render: (b) => <ReconBadge diff={effectiveDiff(b)} state={b.state} /> },
+    { key: "d", header: "Fark", render: (b) => <ReconBadge period={b.period} diff={effectiveDiff(b)} state={b.state} /> },
     {
       key: "a",
       header: <span className="sr-only">İşlemler</span>,
@@ -490,7 +491,7 @@ function ReconTab({ go }: { go: PageProps["go"] }) {
             <li key={b.id} className="grid gap-2 rounded-lg bg-surface p-3">
               <div className="flex items-start justify-between gap-2">
                 <p className="font-medium text-strong">{SUPPLIER_SHORT[b.supplierId]}</p>
-                <ReconBadge diff={effectiveDiff(b)} state={b.state} />
+                <ReconBadge period={b.period} diff={effectiveDiff(b)} state={b.state} />
               </div>
               <p className="kz-mono text-small text-muted">{tl(b.billed)} / {tl(b.batch)}</p>
               {b.diff !== 0 && !b.state ? <Button size="sm" variant="secondary" disabled={!canAct} onClick={() => setObjection(b)}>İtirazı Kaydet</Button> : null}
@@ -538,12 +539,12 @@ function ReconTab({ go }: { go: PageProps["go"] }) {
               />
               <InsightCallout kind="warning" title={`${fmtTl(Math.abs(objection.diff))} Fark Var`} headingLevel={3} label="Dikkat">
                 {objection.diff > 0
-                  ? "Toplu fatura abone faturalarındaki toplamdan yüksek: kalemleri karşılaştırıp fazla kesilen tutar için düzeltme isteyin."
+                  ? "Toplu fatura abone faturalarındaki toplamdan yüksek: kalemleri karşılaştırıp fazla kesilen tutar için düzeltme iste."
                   : "Toplu fatura abone faturalarındaki toplamdan düşük: eksik kesilen bedel sonraki dönemde mahsup edilir."}
               </InsightCallout>
             </>
           ) : null}
-          <Textarea label="İtiraz Gerekçesi" value={note} onChange={(e) => setNote(e.target.value)} minRows={3} hint="Tedarikçiden gelen yazıdaki gerekçeyi özetleyin." />
+          <Textarea label="İtiraz Gerekçesi" value={note} onChange={(e) => setNote(e.target.value)} minRows={3} hint="Tedarikçiden gelen yazıdaki gerekçeyi özetle." />
         </div>
       </Dialog>
       <Dialog
@@ -626,7 +627,7 @@ function MarketTab({ go }: { go: PageProps["go"] }) {
   const freeOptions = CUSTOMERS.filter((c) => c.free).slice(0, 40).map((c) => ({ value: c.id, label: `${c.name} · ${c.id}` }));
   const start = (to: string) => {
     const t = startTransferFor(chosen, to);
-    if (!t) return notify({ title: "Geçiş Başlatılamadı", body: "Bu abonenin açık bir geçiş talebi var ya da yetkiniz yok.", tone: "info" });
+    if (!t) return notify({ title: "Geçiş Başlatılamadı", body: "Bu abonenin açık bir geçiş talebi var ya da yetkin yok.", tone: "info" });
     notify({ title: `${t.id} Oluşturuldu`, body: `${customer(chosen).name} → ${SUPPLIER_SHORT[to]} · Geçiş Talepleri'nda`, tone: "success" });
     go("suppliers", { tab: "gecis" });
   };
@@ -807,7 +808,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
                 { key: "p", header: "Dönem", render: (r) => periodLabel(r.period) },
                 { key: "b", header: "Abone Faturaları Toplamı", numeric: true, render: (r) => tl(r.billed) },
                 { key: "t", header: "Toplu Fatura (Kuzeyova)", numeric: true, render: (r) => tl(r.batch) },
-                { key: "d", header: "Fark", numeric: true, render: (r) => <ReconBadge diff={effectiveDiff(r)} state={r.state} /> },
+                { key: "d", header: "Fark", numeric: true, render: (r) => <ReconBadge period={r.period} diff={effectiveDiff(r)} state={r.state} /> },
               ]}
             />
           </div>
@@ -818,7 +819,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
                   <p className="font-medium text-strong">{periodLabel(r.period)}</p>
                   <p className="text-small text-muted">{tl(r.billed)} / {tl(r.batch)}</p>
                 </div>
-                <ReconBadge diff={effectiveDiff(r)} state={r.state} />
+                <ReconBadge period={r.period} diff={effectiveDiff(r)} state={r.state} />
               </li>
             ))}
           </ul>

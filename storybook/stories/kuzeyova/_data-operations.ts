@@ -233,11 +233,11 @@ export const minutesOf = (o: Outage) => Math.max(0, outageMinutes(o));
 
 export type OutageEventKind = "bildirim" | "ekip" | "sahada" | "onarildi" | "enerji";
 export const OUTAGE_STEPS: readonly { id: OutageEventKind; label: string }[] = [
-  { id: "bildirim", label: "Arıza bildirimi alındı" },
-  { id: "ekip", label: "Ekip atandı" },
-  { id: "sahada", label: "Ekip sahada" },
-  { id: "onarildi", label: "Arıza onarıldı" },
-  { id: "enerji", label: "Enerji verildi" },
+  { id: "bildirim", label: "Arıza Bildirimi Alındı" },
+  { id: "ekip", label: "Ekip Atandı" },
+  { id: "sahada", label: "Ekip Sahada" },
+  { id: "onarildi", label: "Arıza Onarıldı" },
+  { id: "enerji", label: "Enerji Verildi" },
 ];
 
 /** Bir kaydın zaman çizelgesi: kayıt tamamsa beş adım da var, açıksa üçüncü adıma kadar. */
@@ -358,7 +358,7 @@ export const TARIFFS_START: readonly Tariff[] = [
   { id: "reaktif-endukt", label: "Reaktif Sınır (Endüktif)", unit: "% (aktife oran)", value: DEFAULT_PARAMS.reactiveInductiveLimit * 100, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı; konut muaf" },
   { id: "reaktif-kapasitif", label: "Reaktif Sınır (Kapasitif)", unit: "% (aktife oran)", value: DEFAULT_PARAMS.reactiveCapacitiveLimit * 100, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
   { id: "reaktif-bedel", label: "Aşan Reaktif Bedeli", unit: "₺/kVArh", value: DEFAULT_PARAMS.reactiveRate, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE" },
-  { id: "guc-asim", label: "Sözleşme Gücü Aşım Bedeli", unit: "TL/kW", value: DEFAULT_PARAMS.powerOverRate, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · yalnız OG" },
+  { id: "guc-asim", label: "Sözleşme Gücü Aşım Bedeli", unit: "₺/kW", value: DEFAULT_PARAMS.powerOverRate, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · yalnız OG" },
   { id: "t2-carpan", label: "Puant (T2) Fiyat Çarpanı", unit: "× T1", value: DEFAULT_PARAMS.zoneMultiplier.t2, effective: "2025-01-01", by: "Aylin Yıldırım", note: `ÖRNEK PARAMETRE · ${DEFAULT_PARAMS.zoneHours.t2}` },
   { id: "t3-carpan", label: "Gece (T3) Fiyat Çarpanı", unit: "× T1", value: DEFAULT_PARAMS.zoneMultiplier.t3, effective: "2025-01-01", by: "Aylin Yıldırım", note: `ÖRNEK PARAMETRE · ${DEFAULT_PARAMS.zoneHours.t3}` },
   { id: "serbest-limit", label: "Serbest Tüketici Yıllık Sınırı", unit: "kWh/yıl", value: 3000, effective: "2026-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · yıllık tüketime göre belirlenir, doğrulanmalı" },
@@ -366,10 +366,10 @@ export const TARIFFS_START: readonly Tariff[] = [
 
 export type TariffChange = { id: string; label: string; from: number; to: number; effective: string; by: string };
 export const TARIFF_HISTORY: readonly TariffChange[] = [
-  { id: "h1", label: "YEKDEM Bedeli", from: 0.05, to: 0.06, effective: "2026-10-01", by: "Selin Akgül" },
+  { id: "h1", label: "YEKDEM Bedeli", from: 0.05, to: 0.06, effective: "2026-10-01", by: "Aylin Yıldırım" },
   { id: "h2", label: "Dağıtım Bedeli (Konut)", from: 0.74, to: 0.79, effective: "2026-07-01", by: "Aylin Yıldırım" },
   { id: "h3", label: "Dağıtım Bedeli (Ticarethane)", from: 0.62, to: 0.66, effective: "2026-07-01", by: "Aylin Yıldırım" },
-  { id: "h4", label: "YEKDEM Bedeli", from: 0.07, to: 0.05, effective: "2026-07-01", by: "Selin Akgül" },
+  { id: "h4", label: "YEKDEM Bedeli", from: 0.07, to: 0.05, effective: "2026-07-01", by: "Aylin Yıldırım" },
 ];
 
 export const READERS = READER_NAMES.slice(0, REGIONS.length);
@@ -418,8 +418,8 @@ export const AUDIT_ACTIONS = ["Okuma onayladı", "Okumayı düzeltti", "Fatura i
 
 const AUDIT_PERMISSION: Partial<Record<(typeof AUDIT_ACTIONS)[number], string>> = { "Okuma onayladı": "okuma", "Okumayı düzeltti": "okuma", "Fatura itirazını kapattı": "fatura", "Tarife güncelledi": "tarife", "Sayaç değiştirdi": "sayac", "Kullanıcı davet etti": "kullanici", "Kesme emri oluşturdu": "kesme", "Şablon düzenledi": "kullanici", "Mutabakatı onayladı": "odeme", "Abone kaydetti": "musteri" };
 
-/** Tarife değişikliği kendi geçmişinden, giriş de o günkü ilk işlemden türer: ikisi rastgele seçilmez. */
-const AUDIT_DRAWN = AUDIT_ACTIONS.filter((a) => a !== "Giriş yaptı" && a !== "Tarife güncelledi");
+/** Başlangıçtaki kesme emirlerini sistem açar (İş Emirleri); burada kişiye yazılmaz. Tarife değişikliği kendi geçmişinden, giriş de o günkü ilk işlemden türer: ikisi rastgele seçilmez. */
+const AUDIT_DRAWN = AUDIT_ACTIONS.filter((a) => a !== "Giriş yaptı" && a !== "Tarife güncelledi" && a !== "Kesme emri oluşturdu");
 
 export const AUDIT_LOG: readonly AuditEntry[] = (() => {
   const rand = seeded(90210);
@@ -446,7 +446,7 @@ export const AUDIT_LOG: readonly AuditEntry[] = (() => {
     const c = pick(rand, CUSTOMERS);
     const target =
       action === "Şablon düzenledi" ? pick(rand, TEMPLATES_START).label
-      : action === "Kullanıcı davet etti" ? "Yeni kullanıcı"
+      : action === "Kullanıcı davet etti" ? pick(rand, USERS.filter((x) => !x.active).length ? USERS.filter((x) => !x.active) : USERS).name
       : action === "Rapor indirdi" ? "Aylık tahakkuk raporu"
       : action === "Mutabakatı onayladı" ? `Ödeme ${c.id}`
       : `${c.id} · ${c.name}`;
@@ -465,7 +465,7 @@ export const AUDIT_LOG: readonly AuditEntry[] = (() => {
   return rows.sort((a, b) => b.at.getTime() - a.at.getTime()).map((r, i) => ({ ...r, id: `L-${9000 + i}` }));
 })();
 
-// Son giriş günlükten okunur: "Oturum ve Güvenlik" ile "Denetim İzi" aynı saati gösterir.
+// Son giriş günlükten okunur: "Oturum ve Güvenlik" ile "Denetim Günlüğü" aynı saati gösterir.
 for (const u of USERS) {
   const last = AUDIT_LOG.find((e) => e.user === u.name && e.action === "Giriş yaptı");
   if (last) u.lastLogin = `${dayKey(last.at)}T${String(last.at.getHours()).padStart(2, "0")}:${String(last.at.getMinutes()).padStart(2, "0")}`;

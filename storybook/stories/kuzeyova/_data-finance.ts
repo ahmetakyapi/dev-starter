@@ -164,23 +164,23 @@ const when = (key: string) => fmt.format(parseDay(key));
 export function invoiceEvents(inv: EffectiveInvoice, s: Store): InvoiceEvent[] {
   const events: InvoiceEvent[] = [];
   const reading = READINGS.find((r) => r.customerId === inv.customerId && r.period === inv.period);
-  if (reading) events.push({ id: "e-read", at: reading.date, when: when(reading.date), title: "Endeks okundu", detail: reading.source === "uzaktan" ? "Uzaktan okuma ile alındı" : "Saha okuması", tone: "neutral" });
-  events.push({ id: "e-issue", at: inv.issued, when: when(inv.issued), title: "Fatura kesildi", detail: `Son ödeme tarihi ${when(inv.due)}`, tone: "primary" });
+  if (reading) events.push({ id: "e-read", at: reading.date, when: when(reading.date), title: "Endeks Okundu", detail: reading.source === "uzaktan" ? "Uzaktan okuma ile alındı" : "Saha okuması", tone: "neutral" });
+  events.push({ id: "e-issue", at: inv.issued, when: when(inv.issued), title: "Fatura Kesildi", detail: `Son ödeme tarihi ${when(inv.due)}`, tone: "primary" });
   for (const p of [...s.extraPayments, ...PAYMENTS].filter((x) => x.invoiceId === inv.id)) {
     events.push({
       id: `e-${p.id}`,
       at: p.date,
       when: when(p.date),
-      title: `Ödeme alındı · ${CHANNEL_SHORT[p.channel]}`,
+      title: `Ödeme Alındı · ${CHANNEL_SHORT[p.channel]}`,
       detail: `${money(p.amount)}${p.lateFee ? ` · gecikme zammı ${money(p.lateFee)}` : ""} · ${p.reference}`,
       tone: "success",
     });
   }
   if (!inv.cancelled && inv.status !== "odendi" && inv.due < TODAY_KEY && !s.patches[inv.id]?.due) {
-    events.push({ id: "e-late", at: addDaysKey(inv.due, 1), when: when(addDaysKey(inv.due, 1)), title: "Vade geçti", detail: "Gecikme zammı işliyor", tone: "danger" });
+    events.push({ id: "e-late", at: addDaysKey(inv.due, 1), when: when(addDaysKey(inv.due, 1)), title: "Vade Geçti", detail: "Gecikme zammı işliyor", tone: "danger" });
   }
   if (inv.dispute && !s.patches[inv.id]?.events.some((e) => e.id.startsWith("e-dispute"))) {
-    events.push({ id: "e-dispute-base", at: addDaysKey(inv.issued, 6), when: when(addDaysKey(inv.issued, 6)), title: "İtiraz kaydı açıldı", detail: inv.dispute, tone: "warning" });
+    events.push({ id: "e-dispute-base", at: addDaysKey(inv.issued, 6), when: when(addDaysKey(inv.issued, 6)), title: "İtiraz Kaydı Açıldı", detail: inv.dispute, tone: "warning" });
   }
   events.push(...(s.patches[inv.id]?.events ?? []));
   return events.sort((a, b) => (a.at === b.at ? a.id.localeCompare(b.id) : a.at < b.at ? -1 : 1));
@@ -223,7 +223,7 @@ export function recordPayment(invoiceId: string, input: { channel: PaymentChanne
   const lateFee = Math.max(inv.lateFee, dueFee);
   const status: InvoiceStatus = deriveStatus({ total: inv.total, paid, due: inv.due, disputed: false }, TODAY_KEY);
   const detail = `${money(principal)}${feeToCollect ? ` + gecikme zammı ${money(feeToCollect)}` : ""} · ${CHANNEL_SHORT[input.channel]}`;
-  const patch = { ...addEvent(invoiceId, { key: "pay", title: "Elle tahsilat girildi", detail, tone: "success" }), paid, lateFee, lateFeePaid, status, dispute: null as null };
+  const patch = { ...addEvent(invoiceId, { key: "pay", title: "Elle Tahsilat Girildi", detail, tone: "success" }), paid, lateFee, lateFeePaid, status, dispute: null as null };
   set({ extraPayments: [payment, ...live().extraPayments], patches: { ...live().patches, [invoiceId]: patch } });
   audit("Ödeme girdi", `${invoiceId} · ${inv.customerId}`, `Bakiye ${money(inv.total - inv.paid)}`, `Bakiye ${money(inv.total - paid)}`);
 }
@@ -233,7 +233,7 @@ export function extendDue(invoiceId: string, days: number) {
   if (!inv) return;
   const due = addDaysKey(inv.due < TODAY_KEY ? TODAY_KEY : inv.due, days);
   const status: InvoiceStatus = deriveStatus({ total: inv.total, paid: inv.paid, due, disputed: inv.status === "itirazli" }, TODAY_KEY);
-  set({ patches: { ...live().patches, [invoiceId]: { ...addEvent(invoiceId, { key: "due", title: "Vade uzatıldı", detail: `Yeni son ödeme tarihi ${when(due)}`, tone: "primary" }), due, status } } });
+  set({ patches: { ...live().patches, [invoiceId]: { ...addEvent(invoiceId, { key: "due", title: "Vade Uzatıldı", detail: `Yeni son ödeme tarihi ${when(due)}`, tone: "primary" }), due, status } } });
   audit("Vade uzattı", invoiceId, `Vade ${when(inv.due)}`, `Vade ${when(due)}`);
 }
 
@@ -268,7 +268,7 @@ export function issueCorrection(invoiceId: string): Invoice | null {
 
 export function fileDispute(invoiceId: string, reason: string, note: string) {
   const text = note.trim() ? `${reason}: ${note.trim()}` : reason;
-  set({ patches: { ...live().patches, [invoiceId]: { ...addEvent(invoiceId, { key: "dispute", title: "İtiraz kaydı açıldı", detail: text, tone: "warning" }), status: "itirazli", dispute: reason } } });
+  set({ patches: { ...live().patches, [invoiceId]: { ...addEvent(invoiceId, { key: "dispute", title: "İtiraz Kaydı Açıldı", detail: text, tone: "warning" }), status: "itirazli", dispute: reason } } });
   audit("Fatura itirazı açtı", invoiceId, undefined, reason);
 }
 
@@ -280,7 +280,7 @@ export function resolveDispute(invoiceId: string, outcome: "kabul" | "red") {
     patches: {
       ...live().patches,
       [invoiceId]: {
-        ...addEvent(invoiceId, { key: "dispute", title: outcome === "kabul" ? "İtiraz kabul edildi" : "İtiraz reddedildi", detail: outcome === "kabul" ? "Düzeltme faturası kesilecek" : "Fatura geçerli, tahsilat sürüyor", tone: outcome === "kabul" ? "success" : "neutral" }),
+        ...addEvent(invoiceId, { key: "dispute", title: outcome === "kabul" ? "İtiraz Kabul Edildi" : "İtiraz Reddedildi", detail: outcome === "kabul" ? "Düzeltme faturası kesilecek" : "Fatura geçerli, tahsilat sürüyor", tone: outcome === "kabul" ? "success" : "neutral" }),
         status,
         dispute: null,
       },
@@ -293,7 +293,7 @@ export function cancelInvoice(invoiceId: string, rebill: boolean) {
   set({
     patches: {
       ...live().patches,
-      [invoiceId]: { ...addEvent(invoiceId, { key: "cancel", title: rebill ? "İptal edildi, düzeltme faturası kesilecek" : "Fatura iptal edildi", detail: "İptal faturası sisteme işlendi", tone: "danger" }), cancelled: true },
+      [invoiceId]: { ...addEvent(invoiceId, { key: "cancel", title: rebill ? "İptal Edildi, Düzeltme Faturası Kesilecek" : "Fatura İptal Edildi", detail: "İptal faturası sisteme işlendi", tone: "danger" }), cancelled: true },
     },
   });
   audit("Fatura iptal etti", invoiceId, "Geçerli", rebill ? "İptal, düzeltme bekliyor" : "İptal");

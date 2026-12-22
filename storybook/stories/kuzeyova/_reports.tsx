@@ -489,7 +489,7 @@ export function RaporlarPage({ params, go }: PageProps) {
     },
     { key: "cadence", header: "Sıklık", render: (r) => <span className="text-small">{CADENCE_LABEL[r.cadence]}</span> },
     { key: "last", header: "Son Çalışma", render: (r) => <span className="text-small whitespace-nowrap text-muted">{stamp(r.lastRun)}</span> },
-    { key: "status", header: "Durum", render: (r) => <span className="grid gap-0.5">{statusBadge(r)}{r.status === "hata" ? <span className="text-small text-muted">{RUN_ERROR}</span> : null}</span> },
+    { key: "status", header: "Durum", render: (r) => <span className="kz-stack grid gap-0.5">{statusBadge(r)}{r.status === "hata" ? <span className="text-small text-muted">{RUN_ERROR}</span> : null}</span> },
     {
       key: "actions",
       header: <span className="sr-only">İşlemler</span>,
@@ -499,7 +499,7 @@ export function RaporlarPage({ params, go }: PageProps) {
   const savedItems: RecordItem[] = saved.map((r) => ({
     id: r.id,
     title: r.name,
-    subtitle: `${r.owner} · ${CADENCE_LABEL[r.cadence]}`,
+    subtitle: CADENCE_LABEL[r.cadence],
     meta: r.status === "hata" ? RUN_ERROR : r.lastRun ? `Son: ${stamp(r.lastRun).split(",")[0]}` : "Henüz çalışmadı",
     status: statusBadge(r),
     actions: savedActions(r),
@@ -561,7 +561,7 @@ export function RaporlarPage({ params, go }: PageProps) {
           <p className="text-small text-muted">Gönderim öncesi doğrulamalar tamamlanmadan gönder butonu açılmaz.</p>
         </header>
         <ul role="list" aria-label="Bildirimler" className="divide-y divide-line-soft">
-          {filings.map((f) => {
+          {[...filings].sort((a, b) => Number(a.status === "gonderildi") - Number(b.status === "gonderildi") || a.deadline.localeCompare(b.deadline)).map((f) => {
             const left = daysBetween(TODAY, parseDay(f.deadline));
             const ok = f.checks.every((c) => c.ok);
             const expanded = open === f.id;

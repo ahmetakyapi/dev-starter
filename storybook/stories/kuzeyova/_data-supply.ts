@@ -70,7 +70,7 @@ export function moveToVerify(id: string): boolean {
 }
 
 export function giveTransferDate(id: string, effective: string): { ok: true } | { ok: false; error: string } {
-  if (!guard("Geçiş tarihi verdi", id)) return { ok: false, error: "Yetkiniz yok." };
+  if (!guard("Geçiş tarihi verdi", id)) return { ok: false, error: "Yetkin yok." };
   const t = stored.get().find((x) => x.id === id);
   if (!t) return { ok: false, error: "Talep bulunamadı." };
   if (t.blocker) return { ok: false, error: "Engel kapanmadan tarih verilemez." };

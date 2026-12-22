@@ -32,7 +32,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import type { NotificationItem } from "@/components/ui/notification-center";
 import { cn } from "@/lib/utils";
-import { DELAYED, OPEN_TICKETS, TICKETS, WORKSPACE, customer, member, num, periodStats, tl } from "./_data";
+import { DELAYED, OPEN_TICKETS, TICKETS, WORKSPACE, customer, member, num, pctOf, periodStats, tl } from "./_data";
 import { formatClock } from "@/components/ui/time-scrubber";
 import { CarrierDialog } from "./_carrier";
 import { DEFAULT_MATRIX, type ChannelId, type NotificationPrefs } from "./_state";
@@ -182,10 +182,10 @@ export function buildItems(now = Date.now()): Item[] {
       day: "dun",
       icon: <HardDrive />,
       tone: "neutral",
-      label: `Dosya alanının %${storagePct}'i dolu`,
+      label: `Dosya alanının ${pctOf(storagePct)} dolu`,
       title: (
         <>
-          Dosya alanının <b className="font-medium">%{storagePct}</b>’i dolu ({WORKSPACE.storage.usedGb.toLocaleString("tr-TR")} / {WORKSPACE.storage.totalGb} GB)
+          Dosya alanının <b className="font-medium">{pctOf(storagePct)}</b> dolu ({WORKSPACE.storage.usedGb.toLocaleString("tr-TR")} / {WORKSPACE.storage.totalGb} GB)
         </>
       ),
       meta: `${WORKSPACE.plan} · Dün 09.12`,
@@ -245,7 +245,7 @@ const digestItems = (at: number) => [
 
 /** Zil kutusunun satırı: aynı kayıt, düz başlıkla. */
 export function toBell(item: Item): NotificationItem {
-  return { id: item.id, title: item.label, body: item.meta.replace(/ · [^·]*önce$/, ""), at: item.at, read: item.read, actor: item.actor };
+  return { id: item.id, title: item.label, body: item.meta.replace(/(^|\s· )[^·]*önce$/, ""), at: item.at, read: item.read, actor: item.actor };
 }
 
 export function BildirimPage() {
@@ -389,7 +389,12 @@ export function BildirimPage() {
                               const row = [...document.querySelectorAll<HTMLElement>(`[data-feed-row="${item.id}"]`)].find((el) => el.offsetParent);
                               if (row) await dissolveOut(row);
                               setItems((list) => list.filter((i) => i.id !== item.id));
-                              notify({ tone: "info", title: "Bu Konu Sessize Alındı", body: "Yeni gelişmeler akışa düşmez; tercihlerden geri açılır." });
+                              notify({
+                                tone: "info",
+                                title: "Bu Konu Sessize Alındı",
+                                body: "Yeni gelişmeler akışa düşmez.",
+                                undo: () => setItems((list) => [item, ...list].sort((a, b) => b.at.localeCompare(a.at))),
+                              });
                             }}
                           >
                             Bu Konuyu Sessize Al

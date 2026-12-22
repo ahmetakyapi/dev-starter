@@ -54,6 +54,9 @@ export const href = (page: Page, params: Record<string, string | undefined> = {}
   return `?${q.toString()}`;
 };
 
+/** Gelen Kutusu'nun adreste taşıdığı filtreler; biri varsa sayfa o filtreyle açılır. */
+export const INBOX_FILTERS = ["status", "tag", "channel", "customer", "priority", "when", "q"] as const;
+
 export type Toast = {
   id: number;
   title: string;

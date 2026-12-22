@@ -26,7 +26,8 @@ import { Badge } from "@/components/ui/badge";
  *           yeniden bağlanır; odak elle geri verilir). Odak karttan ayrılırsa
  *           kart olduğu yere bırakılır.
  *
- * SÜRÜKLEME HAYALETİ `document.body`ye portal: ata bir `transform`
+ * SÜRÜKLEME HAYALETİ `[data-product]` kabına, yoksa `document.body`ye portal
+ * (ürünün kendi paleti hayalette de sürer): ata bir `transform`
  * taşırsa `position: fixed` ona göre hesaplanır, kart parmaktan kayardı.
  * Hayalet 1,5° eğik ve `shadow-floating` ile "elde" durur; yerinde kesik
  * çizgili boş bir yuva açılır. Diğer kartlar yuvaya `layout` animasyonuyla
@@ -206,6 +207,7 @@ export function KanbanBoard({
   const [over, setOver] = useState<Target | null>(null);
   const [grab, setGrab] = useState<{ id: string; snapshot: KanbanColumn[] } | null>(null);
   const [live, setLive] = useState("");
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
   const dragRef = useRef<Drag | null>(null);
   const overRef = useRef<Target | null>(null);
   // Sürüklemenin ardından gelebilen tık kartı açmasın.
@@ -442,7 +444,7 @@ export function KanbanBoard({
   return (
     <LazyMotion features={domMax}>
       {/* flex-col + kaydırıcı flex-1: pano yanındaki karttan uzun bir satırda kolonlar satırın dibine kadar uzar. */}
-      <div className={cn("flex w-full flex-col", className)}>
+      <div ref={setHost} className={cn("flex w-full flex-col", className)}>
         <p id={help} className="sr-only">
           {onCardOpen ? "Açmak için Enter. " : null}Taşımak için Boşluk tuşuna bas; yukarı ve aşağı ok sırayı, sol ve sağ ok kolonu değiştirir. Bırakmak için Boşluk, vazgeçmek için Escape.
         </p>
@@ -584,7 +586,8 @@ export function KanbanBoard({
               >
                 <CardBody card={dragged} today={today} done={columns.find((c) => c.id === draggedFrom)?.done} />
               </div>,
-              document.body,
+              // Ürün paleti alt ağaçta tanımlıysa (`data-product`) hayalet de o kapsamda kalır.
+              host?.closest("[data-product]") ?? document.body,
             )
           : null}
       </div>

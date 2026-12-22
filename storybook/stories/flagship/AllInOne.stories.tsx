@@ -17,6 +17,7 @@ import { COVERED, STORY_COUNT, SNIPPETS, TOTAL, UNGROUPED, USED, anchorOf, inGro
 import { PALETTE_COUNT, PALETTE_LABELS, PaletteCards, ThemeCompare } from "./_theme";
 import { GroupHead, Reveal, SectionHead } from "./_ui";
 import { href as pageHref } from "../_lib/href";
+import { testOnly } from "../_lib/testOnly";
 
 /* Storybook içi bağlantılar: İngilizce kimlikler (ana oturumun adlandırması). */
 const story = (id: string) => pageHref(id);
@@ -265,10 +266,11 @@ function AllInOnePage() {
   return (
     <div id="ust" className="min-h-dvh w-full bg-page text-body">
       {/* Tek sayfada iki yüz elli bileşen yan yana: birincil buton hepsinde aynı vurgu renginde. Degrade ve koyu hap
-          kendi sayfalarında kalır; burada üç ayrı "birincil" yan yana durunca hangisi önemli belli olmuyordu. */}
+          kendi sayfalarında kalır, köşe de tek; burada üç ayrı "birincil" yan yana durunca hangisi önemli belli olmuyordu. */}
       <style href="aio-tek-birincil" precedence="default">{`
         #ust :is(a, button):is(.bg-cta, .bg-strong):not([aria-pressed], [aria-checked], [aria-current], [role]) { background: var(--primary); color: var(--on-primary); }
         #ust :is(a, button):is(.bg-cta, .bg-strong):not([aria-pressed], [aria-checked], [aria-current], [role]):not(:disabled, [aria-disabled="true"]):hover { background: var(--primary-hover); filter: none; }
+        #ust :is(a, button):is(.bg-cta, .bg-strong, .bg-primary):is(.rounded-lg, .rounded-xl, .rounded-full):not([aria-pressed], [aria-checked], [aria-current], [role], .size-7, .size-8, .size-9, .size-10, .size-11) { border-radius: var(--radius-md); }
       `}</style>
       <Suspense fallback={null}>
         <RouteProgress />
@@ -468,7 +470,7 @@ type Story = StoryObj<typeof meta>;
 
 export const AllInOne: Story = {
   name: "Tüm Kütüphane",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = document.documentElement;
     const before = root.dataset.palette ?? "signature";
@@ -488,5 +490,5 @@ export const AllInOne: Story = {
     window.scrollTo({ top: 0 });
     await waitFor(() => expect(cards.getByRole("button", { name: new RegExp(`^${PALETTE_LABELS[before as keyof typeof PALETTE_LABELS] ?? "Mavi"} `) })).toHaveAttribute("aria-pressed", "true"), { timeout: 5_000 });
     (document.activeElement as HTMLElement | null)?.blur();
-  },
+  }),
 };

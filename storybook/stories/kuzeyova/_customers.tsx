@@ -760,6 +760,8 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
   })();
   const lastUsage = usageByPeriod[usageByPeriod.length - 1] || usageByPeriod[usageByPeriod.length - 2] || 0;
   const avg12 = averageUsage(c);
+  /** İhtar dışında kesmeyi durduran neden (ödeme planı, itiraz, hassas abone, süren emir). */
+  const cutReason = cutStatus(c.id).blockers.find((b) => !/^(Gecikme|Yazılı ihtar|İhtar bekleme)/.test(b));
   const lastInvoice = invoices.at(-1);
   const dup = useMemo(
     () => allCustomers().find((o) => o.id !== c.id && o.status !== "kapali" && o.name.toLocaleLowerCase("tr-TR") === c.name.toLocaleLowerCase("tr-TR")),
@@ -928,7 +930,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                           <FactorList title="Neden Riskli" severity={riskFactors.severity} factors={riskFactors.factors} headingLevel={3} />
                           <div className="content-center rounded-lg bg-overlay p-4 ring-1 ring-line-soft">
                             <p className="text-base font-medium text-strong">Sıradaki Adım</p>
-                            <p className="mt-1 text-base text-body">{account.overdue > 0 ? "Ödeme planı önerilebilir ya da kesme süreci başlatılabilir." : "Saha ekibi sayaç kaydını kontrol etmeli."}</p>
+                            <p className="mt-1 text-base text-body">{account.overdue > 0 ? (cutReason ? `Kesme süreci başlatılamaz: ${cutReason}. Aboneyi arayıp ödemeyi takip et.` : "Ödeme planı önerilebilir ya da kesme süreci başlatılabilir.") : "Saha ekibi sayaç kaydını kontrol etmeli."}</p>
                           </div>
                         </div>
                       ) : null}
@@ -1296,7 +1298,7 @@ function ContactDialog({ open, onClose, customer: c }: { open: boolean; onClose:
       open={open}
       onOpenChange={(o) => !o && onClose()}
       title="İletişim Bilgilerini Güncelle"
-      description="Yalnız değiştirmek istediğiniz alanı doldurun."
+      description="Yalnız değiştirmek istediğin alanı doldur."
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
@@ -1419,7 +1421,7 @@ function cutChecks(p: ReturnType<typeof cutStatus>): PolicyCheck[] {
   const hassas = p.blockers.find((b) => b.endsWith("kesme listesine alınmaz"));
   const checks: PolicyCheck[] = [
     row("ihtar", "Yazılı İhtar", p.noticeAt ? `Tebliğ edildi (${dayLabel(p.noticeAt)})` : "Yapıldı", blocked("Yazılı ihtar")),
-    row("bekleme", "İhtar Bekleme Süresi", "Süre doldu", blocked("İhtar bekleme")),
+    row("bekleme", "İhtar Bekleme Süresi", "Süre doldu", p.noticeAt ? blocked("İhtar bekleme") : "Başlamadı"),
     row("gecikme", "Gecikme Süresi", `${p.overdueDays} gün`, blocked("Gecikme ")),
     row("bakiye", "Açık Bakiye", "Borç açık", blocked("Açık bakiye yok")),
     row("hassas", "Hassas Abone", "Muaf değil", hassas),
@@ -1460,7 +1462,7 @@ function WorkDialog({ open, onClose, customer: c, balance }: { open: boolean; on
               if (kind === "baglama") {
                 const wo = requestReconnect(c.id, reason);
                 if (!wo) {
-                  setDenied(["Bağlama emri yetkiniz yok"]);
+                  setDenied(["Bağlama emri yetkin yok"]);
                   return;
                 }
                 notify({ title: "Bağlama İş Emri Açıldı", body: `${wo.id} · 24 saat hedef süre`, tone: "success" });
@@ -1608,12 +1610,12 @@ function KvkkPanel({ customer: c, canEdit }: { customer: Customer; canEdit: bool
               <Switch
                 key={k}
                 label={CONSENT_LABEL[k]}
-                hint={row ? `${row.given ? "Verildi" : "Geri alındı"} · ${dayLabel(row.at)} · ${row.channel === "sube" ? "şube" : row.channel === "web" ? "web" : row.channel === "cagri" ? "çağrı merkezi" : "mobil"}` : "Kayıt yok"}
+                hint={row ? `${row.given ? "Verildi" : "Geri alındı"} · ${row.at.slice(0, 10).split("-").reverse().join(".")} · ${row.channel === "sube" ? "şube" : row.channel === "web" ? "web" : row.channel === "cagri" ? "çağrı merkezi" : "mobil"}` : "Kayıt yok"}
                 checked={row?.given ?? false}
                 disabled={!canEdit}
                 onChange={(e) => {
                   setConsent(c.id, k, e.target.checked);
-                  notify({ title: e.target.checked ? "Rıza kaydedildi" : "Rıza geri alındı", body: CONSENT_LABEL[k], tone: "success" });
+                  notify({ title: e.target.checked ? "Rıza Kaydedildi" : "Rıza Geri Alındı", body: CONSENT_LABEL[k], tone: "success" });
                 }}
               />
             );

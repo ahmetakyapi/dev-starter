@@ -371,7 +371,7 @@ function MeterList({ params, go }: PageProps) {
             ) : null}
           </span>
         ) : (
-          <span className="text-small text-muted">{all.length ? <><span aria-hidden>—</span><span className="sr-only">Durum sütununda belirtildi</span></> : "Sorun yok"}</span>
+          <span className="text-small text-muted">{all.length ? METER_STATUS_LABEL[m.status] : "Sorun yok"}</span>
         );
       },
     },
@@ -691,7 +691,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
         crumb={m.serial}
         description={
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Mono>{m.serial}</Mono> · {c.name} · Tesisat <Mono>{c.installation}</Mono>
+            {c.name} · Tesisat <Mono>{c.installation}</Mono>
             <MeterBadge status={m.status} />
           </span>
         }
@@ -858,10 +858,10 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               <Button variant="secondary" size="sm" className="justify-start" onClick={syncClock} disabled={drift === 0 || m.comm === "elle"}>
                 <Clock3 aria-hidden /> Saati Senkronla {drift !== 0 ? `(${driftLabel})` : ""}
               </Button>
-              <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("relay")} disabled={m.comm === "elle" || !canCut || !!pending} title={!canCut ? "Kesme/Bağlama Yetkiniz Yok" : undefined}>
+              <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("relay")} disabled={m.comm === "elle" || !canCut || !!pending} title={!canCut ? "Kesme/Bağlama Yetkin Yok" : undefined}>
                 {cutOff ? <Power aria-hidden /> : <PowerOff aria-hidden />} {cutOff ? "Enerjiyi Yeniden Bağla" : "Enerji Kesme Emri Ver"}
               </Button>
-              <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("replace")} disabled={!canMeter} title={!canMeter ? "Sayaç Değişim Yetkiniz Yok" : undefined}>
+              <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("replace")} disabled={!canMeter} title={!canMeter ? "Sayaç Değişim Yetkin Yok" : undefined}>
                 <Repeat aria-hidden /> Sayaç Değişimi İş Emri
               </Button>
               <Button variant="secondary" size="sm" className="justify-start" onClick={() => setDialog("fault")}>
@@ -934,7 +934,7 @@ function RelayDialog({ open, onClose, cutting, meter, customerId, go }: { open: 
   const confirmReconnect = () => {
     const wo = requestReconnect(customerId, label);
     close();
-    if (!wo) notify({ title: "Yetki Yok", body: "Bağlama emri verme yetkiniz yok.", tone: "info" });
+    if (!wo) notify({ title: "Yetki Yok", body: "Bağlama emri verme yetkin yok.", tone: "info" });
     else notify({ title: "Bağlama İş Emri Açıldı", body: `${wo.id}: ${meter.serial}. Bağlama süre sayacı başladı.`, tone: "success" });
   };
 

@@ -60,7 +60,7 @@ export function NightSection() {
         <div className="mt-12 grid w-full gap-4 text-left text-strong lg:grid-cols-2">
           <WorkflowTrace
             title="Teslimat Gecikmesi Algılandı"
-            subtitle={`${late.id} · ${customer(late.customerId).name}`}
+            subtitle={`${late.orderId ?? late.id} · ${customer(late.customerId).name}`}
             icon={<PackageX aria-hidden className="size-4" />}
             steps={[
               { title: "Sorun Algılandı", detail: "Kargo kaydı dört gündür değişmedi", time: "02.14", tone: "danger" },

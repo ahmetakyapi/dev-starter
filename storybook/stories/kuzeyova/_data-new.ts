@@ -108,7 +108,8 @@ function buildApplications(): Application[] {
       voltage: og ? "OG" : "AG",
       stage,
       createdAt: dayKey(addDays(TODAY, -created)),
-      stageSince: dayKey(addDays(TODAY, -Math.min(created, int(rand, 1, 9)))),
+      // İlk aşamada bekleyen başvuru, alındığı günden beri oradadır.
+      stageSince: dayKey(addDays(TODAY, -Math.min(created, Math.max(int(rand, 1, 9), stage === "basvuru" ? created : 0)))),
       docs: DOC_LABELS.map((label, d) => ({ id: `d${d}`, label, ok: d < docsOk })),
       connectionFee: fee,
       deposit: Math.round(powerKw * 6_000),
@@ -216,10 +217,10 @@ export type LeakCase = {
 function buildLeaks(): LeakCase[] {
   const rand = seeded(88213);
   const pool: { meter: Meter; flag: string; source: LeakCase["source"] }[] = [];
-  for (const m of METERS.filter((x) => x.status === "mudahale")) pool.push({ meter: m, flag: "Müdahale şüphesi (sayaç durumu)", source: "denetim" });
+  for (const m of METERS.filter((x) => x.status === "mudahale")) pool.push({ meter: m, flag: "Müdahale Şüphesi (Sayaç Durumu)", source: "denetim" });
   for (const r of FLAGGED_READINGS.filter((x) => x.flags.includes("manyetik") || x.flags.includes("kapak-acma") || x.flags.includes("dusuk-tuketim"))) {
     const m = METERS.find((x) => x.id === r.meterId)!;
-    if (!pool.some((p) => p.meter.id === m.id)) pool.push({ meter: m, flag: r.flags.includes("manyetik") ? "Manyetik müdahale kaydı" : r.flags.includes("kapak-acma") ? "Kapak açma kaydı" : "Beklenenin çok altında tüketim", source: "okuma" });
+    if (!pool.some((p) => p.meter.id === m.id)) pool.push({ meter: m, flag: r.flags.includes("manyetik") ? "Manyetik Müdahale Kaydı" : r.flags.includes("kapak-acma") ? "Kapak Açma Kaydı" : "Düşük Tüketim", source: "okuma" });
   }
   const stages: LeakStage[] = ["supheli", "supheli", "supheli", "kontrol", "kontrol", "kontrol", "tutanak", "tutanak", "bedel", "bedel", "bedel", "itiraz", "itiraz", "kapandi", "kapandi"];
   return stages.slice(0, Math.min(stages.length, pool.length)).map((stage, i) => {
@@ -439,7 +440,9 @@ function buildDisputes(): Dispute[] {
   INVOICES.filter((i) => i.status === "itirazli").slice(0, 6).forEach((i, k) => add("fatura", i.id, i.customerId, i.dispute ?? "Tüketim beklenenden yüksek", 2 + k * 2, k < 2 ? "acik" : k < 4 ? "inceleme" : "karar"));
   const faulty = METERS.filter((m) => m.status === "arizali" || m.status === "iletisim-yok").slice(0, 3);
   faulty.forEach((m, k) => add("sayac", m.id, m.customerId, "Sayaç fazla gösteriyor, doğruluk testi istiyorum", 3 + k * 4, k === 0 ? "inceleme" : "acik", null, true));
-  LEAKS.filter((l) => l.stage === "itiraz" || l.stage === "kapandi").slice(0, 2).forEach((l, k) => add("kacak", l.id, l.customerId, "Tutanak hatalı, müdahale etmedim", 6 + k * 6, k === 0 ? "karar" : "kapandi", k === 0 ? null : "kismi"));
+  // İtiraz aşamasındaki vakanın itirazı açık, kapanmış vakanınki kapalıdır.
+  LEAKS.filter((l) => l.stage === "itiraz").forEach((l, k) => add("kacak", l.id, l.customerId, "Tutanak hatalı, müdahale etmedim", 6 + k * 3, k === 0 ? "karar" : "inceleme"));
+  LEAKS.filter((l) => l.stage === "kapandi").slice(0, 1).forEach((l) => add("kacak", l.id, l.customerId, "Bedel yüksek hesaplandı", 14, "kapandi", "kismi"));
   const cut = CUSTOMERS.find((c) => c.status === "kesik");
   if (cut) add("kesme", cut.id, cut.id, "Ödeme yaptım ama enerji verilmedi", 1, "acik");
   return rows;

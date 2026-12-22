@@ -57,6 +57,8 @@ export type AuthProvider = { id: string; label: string; icon?: ReactNode };
 
 type AuthCardProps = {
   action: (state: AuthState, formData: FormData) => Promise<AuthState>;
+  /** İlk durum: sunucudan dönen hata ya da "gönderildi" paneli açık başlasın diye. */
+  initialState?: AuthState;
   /** Sağlayıcıyla giriş; verilmezse sosyal satır çizilmez. */
   socialAction?: (formData: FormData) => void | Promise<void>;
   providers?: readonly AuthProvider[];
@@ -104,6 +106,7 @@ const FIELD =
 
 export function AuthCard({
   action,
+  initialState = {},
   socialAction,
   providers = DEFAULT_PROVIDERS,
   title = "Tekrar Hoş Geldin",
@@ -123,7 +126,7 @@ export function AuthCard({
   sentAction,
   className,
 }: AuthCardProps) {
-  const [state, formAction, pending] = useActionState(action, {});
+  const [state, formAction, pending] = useActionState(action, initialState);
   // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
   const spinning = useDelayedFlag(pending, 100, 500);
   const [reveal, setReveal] = useState(false);

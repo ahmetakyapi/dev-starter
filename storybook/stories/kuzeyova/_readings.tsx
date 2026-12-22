@@ -134,13 +134,13 @@ function SourceBars({ sources }: { sources: readonly { label: string; value: num
   return (
     <ul aria-label="Okuma Kaynağı Dağılımı" className="grid gap-3">
       {shown.map((s) => (
-        <li key={s.label} className="grid grid-cols-[7.5rem_1fr_5.5rem] items-center gap-3 text-base">
+        <li key={s.label} className="grid grid-cols-[7.5rem_1fr_6rem] items-center gap-3 text-base">
           <span className="text-body">{s.label}</span>
           <span aria-hidden className="h-2.5 overflow-hidden rounded-full bg-chart-track">
             <span className="block h-full rounded-full bg-chart-1" style={{ width: `${(s.value / total) * 100}%` }} />
           </span>
           <span className="text-right tabular-nums text-strong">
-            {fmtNum(s.value)} <span className="text-small text-muted">{s.value / total < 0.01 ? "<%1" : `%${Math.round((s.value / total) * 100)}`}</span>
+            {fmtNum(s.value)} <span className="text-small text-muted">{s.value / total < 0.01 ? "<%1" : fmtPct((s.value / total) * 100)}</span>
           </span>
         </li>
       ))}
@@ -176,7 +176,7 @@ export function OkumalarPage({ params, go }: PageProps) {
   const closeSheet = () => go("readings", { tab: params.tab, status: params.status });
   const resolve = (id: string, how: Resolution, note?: string) => {
     if (!canApprove) {
-      notify({ title: "Yetki Yok", body: "Okuma onayı ve düzeltme yetkiniz yok.", tone: "info" });
+      notify({ title: "Yetki Yok", body: "Okuma onayı ve düzeltme yetkin yok.", tone: "info" });
       return;
     }
     resolveReading(id, DECISION[how], note);
@@ -444,7 +444,7 @@ function EntryTab({ prefill, setPrefill }: { prefill: string | null; setPrefill:
   const save = () => {
     if (!meter || !calc || !prev) return;
     if (!canApprove) {
-      notify({ title: "Yetki Yok", body: "Okuma girme yetkiniz yok.", tone: "info" });
+      notify({ title: "Yetki Yok", body: "Okuma girme yetkin yok.", tone: "info" });
       return;
     }
     const target = currentReadingOf(meter.id);
@@ -486,7 +486,7 @@ function EntryTab({ prefill, setPrefill }: { prefill: string | null; setPrefill:
             <Combobox label="Sayaç" items={METER_ITEMS} value={picked} onValueChange={choose} placeholder="Seri no ya da abone adı yazın" emptyText="Eşleşen sayaç yok" />
 
             {!meter || !prev ? (
-              <EmptyState icon={<Gauge />} variant="inline" title="Önce Bir Sayaç Seçin" hint="Seri numarası, abone adı ya da tesisat numarasıyla arayabilirsiniz." />
+              <EmptyState icon={<Gauge />} variant="inline" title="Önce Bir Sayaç Seç" hint="Seri numarası, abone adı ya da tesisat numarasıyla arayabilirsin." />
             ) : (
               <>
                 <MeterBrief meter={meter} prev={prev} expected={expected} go={go} />
@@ -514,7 +514,7 @@ function EntryTab({ prefill, setPrefill }: { prefill: string | null; setPrefill:
                   accept={["image/png", "image/jpeg"]}
                   onFiles={(ok) => ok[0] && setPhoto(ok[0].name)}
                 />
-                <div className="flex items-center gap-2 text-small text-muted"><Camera aria-hidden className="size-4" /> Fotoğraf denetim izine eklenir; abone itirazında kanıt olur.</div>
+                <div className="flex items-center gap-2 text-small text-muted"><Camera aria-hidden className="size-4" /> Fotoğraf denetim günlüğüne eklenir; abone itirazında kanıt olur.</div>
               </>
             )}
           </div>
@@ -694,7 +694,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
         <SelectionAction
           icon={<CheckCircle2 />}
           onClick={() => {
-            if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma onayı yetkiniz yok.", tone: "info" });
+            if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma onayı yetkin yok.", tone: "info" });
             selected.forEach((id) => resolveReading(id, "onayla"));
             notify({ title: `${selected.size} okuma onaylandı`, body: "Faturalamaya serbest bırakıldı.", tone: "success" });
             setSelected(new Set());
@@ -705,7 +705,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
         <SelectionAction
           icon={<RadioTower />}
           onClick={() => {
-            if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma onayı yetkiniz yok.", tone: "info" });
+            if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma onayı yetkin yok.", tone: "info" });
             selected.forEach((id) => resolveReading(id, "yeniden"));
             notify({ title: `${selected.size} sayaç için yeniden okuma istendi`, body: "Saha turuna eklendi.", tone: "success" });
             setSelected(new Set());
@@ -797,10 +797,10 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
             <FactorList
               title="Neden Şüpheli"
               headingLevel={3}
-              severity={reading.flags.length > 1 ? "high" : "medium"}
+              severity={reading.flags.some((f) => f === "manyetik" || f === "kapak-acma") ? "critical" : reading.flags.length > 1 ? "high" : "medium"}
               factors={[
                 { label: "Bu Dönem Tüketim", value: kwh(reading.usage.total), tone: "danger" },
-                { label: "Beklenen (Son 3 Dönem)", value: exp ? kwh(exp) : "—" },
+                { label: "Beklenen (Son 3 Doğrulanmış Dönem)", value: exp ? kwh(exp) : "—" },
                 { label: "Sapma", value: exp ? `${reading.usage.total < exp ? "−" : "+"}%${Math.abs(Math.round((reading.usage.total / exp) * 100) - 100)}` : "—", tone: "warning", hint: "Önceki üç doğrulanmış okumanın ortalamasına göre" },
                 ...reading.flags.map((f) => ({ label: FLAG_LABEL[f], value: "Var", tone: "warning" as const })),
               ]}
@@ -1066,7 +1066,7 @@ function ImportTab() {
               variant="primary"
               onClick={() => {
                 setConfirm(false);
-                if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma girme yetkiniz yok.", tone: "info" });
+                if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma girme yetkin yok.", tone: "info" });
                 const n = importGood(good);
                 setImported(n);
                 notify({ title: `${n} okuma içe aktarıldı`, body: `${bad.length} hatalı satır atlandı; okumalar faturalamaya serbest.`, tone: "success" });

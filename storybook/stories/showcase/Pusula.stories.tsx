@@ -385,23 +385,8 @@ export const SignedOut: Story = {
     await userEvent.type(canvas.getByLabelText("E-Posta"), "deniz@lidyatekstil.com.tr");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Bağlantısı Gönder" }));
     await canvas.findByRole("heading", { name: "Bağlantıyı Gönderdik" }, { timeout: 3000 });
-    await settle(globals);
-  }),
-};
-
-export const SampleAccount: Story = {
-  name: "Kayıtlı Hesapla Giriş",
-  args: { signedOut: true },
-  parameters: {
-    docs: {
-      description: {
-        story: "Bu cihazda kayıtlı hesaba tek dokunuş: form gönderilmez, şifre sorulmaz, pano açılır.",
-      },
-    },
-  },
-  play: testOnly(async ({ canvasElement, globals }) => {
-    const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: /Deniz Akın.*olarak devam et/ }));
+    // Bu cihazda kayıtlı hesap: form gönderilmeden tek dokunuşla pano açılır.
+    await userEvent.click(canvas.getByRole("button", { name: /Deniz Akın.*olarak devam et/ }));
     await canvas.findByRole("heading", { name: "Pano" }, { timeout: 3000 });
     await settle(globals);
   }),
@@ -409,12 +394,10 @@ export const SampleAccount: Story = {
 
 export const MagicLink: Story = {
   name: "Bağlantıyla Giriş",
-  args: { signedOut: true },
+  args: { signedOut: "link-sent" },
   parameters: { docs: { description: { story: "E-postaya giriş bağlantısı: gönderilince form “Bağlantıyı Gönderdik” paneline döner, bağlantı panoyu açar; “Başka Adres Kullan” forma geri getirir." } } },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(await canvas.findByLabelText("E-Posta"), "deniz@lidyatekstil.com.tr");
-    await userEvent.click(canvas.getByRole("button", { name: "Giriş Bağlantısı Gönder" }));
     const heading = await canvas.findByRole("heading", { name: "Bağlantıyı Gönderdik" }, { timeout: 3000 });
     await waitFor(() => expect(heading).toHaveFocus());
     await userEvent.click(canvas.getByRole("button", { name: "Başka Adres Kullan" }));

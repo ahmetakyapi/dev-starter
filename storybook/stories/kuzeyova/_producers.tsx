@@ -100,7 +100,7 @@ function ProducerList({ producers, go }: { producers: readonly Producer[]; go: P
     { key: "c", header: "Son Dönem Çekiş", numeric: true, render: (r) => <span className="kz-mono">{r.p.status === "devrede" ? `${num.format(r.last.consumed)} kWh` : "—"}</span> },
     { key: "e", header: "Son Dönem Veriş", numeric: true, render: (r) => <span className="kz-mono">{r.p.status === "devrede" ? `${num.format(r.last.exported)} kWh` : "—"}</span> },
     { key: "cr", header: "Devreden Alacak", numeric: true, sortable: true, sortValue: (r) => r.p.creditKwh, render: (r) => <span className={r.p.creditKwh ? "kz-mono font-medium text-strong" : "kz-mono text-muted"}>{r.p.creditKwh ? `${num.format(r.p.creditKwh)} kWh` : "—"}</span> },
-    { key: "w", header: "Trafo", render: (r) => (r.warn ? <Badge tone="warning" dot>Kapasite uyarısı</Badge> : <span className="text-muted">—</span>) },
+    { key: "w", header: "Trafo", render: (r) => (r.warn ? <Badge tone="warning" dot>Kapasite uyarısı</Badge> : <span className="text-muted">{meterById(r.p.meterId)?.transformerId?.replace("-", " ") ?? "—"}</span>) },
   ];
   const items: RecordItem[] = rows.map((r) => ({
     id: r.p.id,
@@ -121,7 +121,7 @@ function ProducerList({ producers, go }: { producers: readonly Producer[]; go: P
         <PageHero
           primary={{ label: "Devrede Kurulu Güç", value: `${num.format(installed)} kW`, foot: `${live.length} üretici devrede · ${fmtNum(producers.length)} kayıt` }}
           secondary={[
-            { label: "Şebekeye Verilen (Son Dönem)", value: fmtKwh(exported), foot: "2.8.0 toplamı" },
+            { label: "Şebekeye Verilen", value: fmtKwh(exported), foot: "Son dönem, 2.8.0 toplamı" },
             { label: "Devreden Alacak", value: fmtKwh(credit), foot: "Mahsup bekleyen enerji", goodWhen: "down" },
             { label: "Bekleyen Başvuru", value: fmtNum(waiting), foot: "Başvuru ya da kabul aşamasında" },
             { label: "Trafo Kapasite Uyarısı", value: fmtNum(warn), foot: "Doluluk ≥ %85 ya da güç sınırı aşıldı", goodWhen: "down", to: { page: "grid" } },
@@ -208,12 +208,12 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
       />
       <PageBody>
         <PageHero
-          primary={{ label: "Devreden Alacak", value: `${num.format(p.creditKwh)} kWh`, foot: p.creditKwh ? `${fmtTl(creditValue(p, p.creditKwh))} değerinde (ÖRNEK fiyat)` : "Mahsup bekleyen enerji yok", goodWhen: "down" }}
+          primary={{ label: "Devreden Alacak", value: `${num.format(p.creditKwh)} kWh`, foot: p.creditKwh ? `${fmtTl(creditValue(p, p.creditKwh))} değerinde (ÖRNEK fiyat); geçen yıldan devreden dahil` : "Mahsup bekleyen enerji yok", goodWhen: "down" }}
           secondary={[
             { label: `${monthShort(last.period)} Çekiş (1.8.0)`, value: fmtKwh(last.consumed), foot: periodLabel(last.period) },
             { label: `${monthShort(last.period)} Veriş (2.8.0)`, value: fmtKwh(last.exported), foot: p.status === "devrede" ? "Şebekeye verilen" : "Devreye alınınca" },
             { label: "Net Pozisyon", value: fmtKwh(Math.abs(last.net)), foot: last.net <= 0 ? "Üretici lehine (alacak doğar)" : "Şebekeden net çekiş" },
-            { label: "12 Ay Veriş / Çekiş", value: totalCon ? fmtPct((totalExp / totalCon) * 100, 0) : "-", foot: `${fmtKwh(totalExp)} / ${fmtKwh(totalCon)}` },
+            { label: `Son ${read.length} Ay Veriş / Çekiş`, value: totalCon ? fmtPct((totalExp / totalCon) * 100, 0) : "-", foot: `${fmtKwh(totalExp)} / ${fmtKwh(totalCon)}` },
           ]}
         />
 
@@ -232,7 +232,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
                     ? { id: "trafo", label: "Trafo Kapasitesi", detail: `${head.id} boş güç ${head.headroomKw.toLocaleString("tr-TR")} kW, kurulu GES ${p.installedKw} kW`, state: head.warn ? "warn" : "pass" }
                     : { id: "trafo", label: "Trafo Kapasitesi", detail: "Sayaç bir trafoya bağlı değil", state: "warn" },
                   { id: "sayac", label: "Çift Yönlü Sayaç", detail: meter ? `${meter.serial} kayıtlı` : "Sayaç kaydı bulunamadı", state: meter ? "pass" : "fail" },
-                  { id: "yetki", label: "Yetkiniz", detail: canStep ? "Aşamayı ilerletebilirsiniz" : "Aşamayı ilerletme yetkiniz yok", state: canStep ? "pass" : "fail" },
+                  { id: "yetki", label: "Yetkin", detail: canStep ? "Aşamayı ilerletebilirsin" : "Aşamayı ilerletme yetkin yok", state: canStep ? "pass" : "fail" },
                 ]}
               />
             </div>
@@ -269,7 +269,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
           </Panel>
         ) : null}
 
-        <ChartCard id="ur-aylik" className={CARD} label="Aylık Çekiş ve Veriş" value={`${fmtKwh(totalExp)} verildi`} change={null} changeLabel="son 12 ay">
+        <ChartCard id="ur-aylik" className={CARD} label="Aylık Çekiş ve Veriş" value={`${fmtKwh(totalExp)} verildi`} change={null} changeLabel={`son ${read.length} ay`}>
           <ComboChart
             title="Aylık Çekiş (sütun) ve Veriş Oranı (çizgi)"
             labels={read.map((r) => monthShort(r.period))}
@@ -293,7 +293,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
                 </tr>
               </thead>
               <tbody>
-                {[...indexes].reverse().map((r) => (
+                {[...indexes].filter((r) => read.some((x) => x.period === r.period)).reverse().map((r) => (
                   <tr key={r.period} className="border-t border-line-soft">
                     <th scope="row" className="px-5 py-2 text-left font-medium text-strong">{periodLabel(r.period)}</th>
                     <td className="px-3 py-2 text-right text-body">{num.format(r.imp)}</td>

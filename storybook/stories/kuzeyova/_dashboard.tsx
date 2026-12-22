@@ -302,8 +302,8 @@ function Spotlight({ metric, go }: { metric: MetricProps; go: PageProps["go"] })
           ) : null}
         </div>
         {isDebt && oldest ? (
-          <p className="truncate text-small text-muted" title={customer(oldest.customerId).name}>
-            En eskisi {customer(oldest.customerId).name}, {fmtNum(daysBetween(parseDay(oldest.due), TODAY))} gün
+          <p className="text-small text-pretty text-muted">
+            En eskisi {fmtNum(daysBetween(parseDay(oldest.due), TODAY))} gün: {customer(oldest.customerId).name}
           </p>
         ) : metric.foot ? (
           <p className="text-small text-muted">{metric.foot}</p>

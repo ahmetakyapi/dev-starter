@@ -2,7 +2,8 @@
 
 import { useCallback, useMemo, useState } from "react";
 import type { MatrixValue } from "@/components/ui/channel-matrix";
-import { TICKETS, clock, shortDate, type Ticket } from "./_data";
+import type { Task } from "@/components/ui/task-list";
+import { EVENTS, MY_TASKS, TICKETS, TODAY, clock, shortDate, type CalendarEvent, type Ticket } from "./_data";
 
 /**
  * Birden çok ekranın gösterdiği durum tek yerde: talep listesi (Gelen Kutusu,
@@ -49,11 +50,20 @@ const DEFAULT_PREFS: NotificationPrefs = {
 /** Kargo anahtarının süresi bugün 10.00'da doldu; yenilenene dek takip durur. */
 export type CarrierStatus = "expired" | "connected";
 
+/** Tablo yoğunluğu: Ayarlar → Görünüm seçer, Gelen Kutusu uygular. */
+export type TableDensity = "comfortable" | "compact";
+export const TICKETS_PER_PAGE: Record<TableDensity, number> = { comfortable: 8, compact: 14 };
+
 export function useSharedState() {
   const [overrides, setOverrides] = useState<Readonly<Record<string, Partial<Ticket>>>>({});
   const [archived, setArchived] = useState<readonly string[]>([]);
   const [prefs, setPrefs] = useState<NotificationPrefs>(DEFAULT_PREFS);
   const [carrier, setCarrier] = useState<CarrierStatus>("expired");
+  /** Onaylanan taslaklar: talep numarası → gönderilen metin. Gelen Kutusu ve Asistan aynı kaydı okur. */
+  const [replies, setReplies] = useState<Readonly<Record<string, string>>>({});
+  const [events, setEvents] = useState<readonly CalendarEvent[]>(EVENTS);
+  const [tasks, setTasks] = useState<readonly Task[]>(MY_TASKS);
+  const [density, setDensity] = useState<TableDensity>("comfortable");
 
   const tickets = useMemo(
     () => TICKETS.filter((t) => !archived.includes(t.id)).map((t): Ticket => ({ ...t, ...overrides[t.id] })),
@@ -63,12 +73,28 @@ export function useSharedState() {
     (ids: readonly string[], change: Partial<Ticket>) => setOverrides((o) => ({ ...o, ...Object.fromEntries(ids.map((id) => [id, { ...o[id], ...change }])) })),
     [],
   );
+  /** Yanıt gidince sıra müşteriye geçer; ilk yanıtsa süresi şu ana kadar geçen dakikadır. */
+  const sendReplies = useCallback((list: readonly { ticket: Ticket; body: string }[]) => {
+    setReplies((r) => ({ ...r, ...Object.fromEntries(list.map(({ ticket, body }) => [ticket.id, body])) }));
+    setOverrides((o) => ({
+      ...o,
+      ...Object.fromEntries(
+        list.map(({ ticket: t }) => [
+          t.id,
+          { ...o[t.id], status: "Beklemede" as const, messages: t.messages + 1, firstResponseMin: t.firstResponseMin ?? Math.max(1, Math.round((TODAY.getTime() - t.date.getTime()) / 60_000)) },
+        ]),
+      ),
+    }));
+  }, []);
   const archiveTickets = useCallback((ids: readonly string[]) => setArchived((a) => [...a, ...ids]), []);
   const restoreTickets = useCallback((ids: readonly string[]) => setArchived((a) => a.filter((id) => !ids.includes(id))), []);
 
   return useMemo(
-    () => ({ tickets, patchTickets, archiveTickets, restoreTickets, prefs, setPrefs, carrier, setCarrier }),
-    [tickets, patchTickets, archiveTickets, restoreTickets, prefs, carrier],
+    () => ({
+      tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies,
+      prefs, setPrefs, carrier, setCarrier, events, setEvents, tasks, setTasks, density, setDensity,
+    }),
+    [tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies, prefs, carrier, events, tasks, density],
   );
 }
 

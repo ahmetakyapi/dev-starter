@@ -67,7 +67,7 @@ export type SettleResult = { ok: true; applied: number; remainder: number; invoi
 export function settleToInvoice(p: Producer, kwh: number): SettleResult {
   if (!can("odeme")) {
     auditDenied("Üretici alacağını mahsup etti", p.id);
-    return { ok: false, error: "Yetkiniz yok." };
+    return { ok: false, error: "Yetkin yok." };
   }
   if (!(kwh > 0)) return { ok: false, error: "kWh sıfırdan büyük olmalı." };
   if (kwh > p.creditKwh) return { ok: false, error: `Devreden alacak ${p.creditKwh} kWh; fazlası mahsup edilemez.` };

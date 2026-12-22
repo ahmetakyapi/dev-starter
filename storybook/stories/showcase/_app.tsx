@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Activity, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   BarChart3,
   Bell,
@@ -38,7 +38,7 @@ import { RaporlarPage } from "./_reports";
 import { TakvimPage } from "./_calendar-view";
 import { useSharedState } from "./_state";
 import "./pusula.css";
-import { AppContext, PAGES, href, type Page, type Params, type Toast } from "./_ui";
+import { AppContext, INBOX_FILTERS, PAGES, href, type Page, type Params, type Toast } from "./_ui";
 
 /** Sayfa geçişinde iskeletin kalma süresi: gezinme göstergesi görünsün, hap çıkmasın (420 ms). */
 const LOAD_MS = 360;
@@ -135,13 +135,18 @@ export type PusulaAppProps = {
   /** Açılıştaki adres parametreleri: `{ ticket: "PSL-1186" }`, `{ tab: "export" }`. */
   initialParams?: Params;
   initialPeriod?: Period;
-  /** Oturum kapalı başlar: giriş kartı. */
-  signedOut?: boolean;
+  /** Oturum kapalı başlar: giriş kartı. `"link-sent"`: bağlantı gönderilmiş hali. */
+  signedOut?: boolean | "link-sent";
 };
 
 export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initialPeriod = "ay", signedOut = false }: PusulaAppProps) {
   const [route, setRoute] = useState<{ page: Page; params: Params }>({ page: initialPage, params: initialParams });
   const [pending, setPending] = useState<Page | null>(null);
+  // Aynı sayfaya hazır bir filtreyle gelince sayfa o filtreyle yeniden kurulur.
+  const [revision, setRevision] = useState(0);
+  // Ayarlar bir kez açılınca sökülmez, gizlenir: "Anında Kaydedilir" diyen alanlar sayfadan çıkınca sıfırlanmaz.
+  const [settingsOpened, setSettingsOpened] = useState(initialPage === "settings");
+  if (route.page === "settings" && !settingsOpened) setSettingsOpened(true);
   const [period, setPeriod] = useState<Period>(initialPeriod);
   // Tek bildirim kaydı: zil kutusu, Bildirimler sayfası ve kenar çubuğu rozeti aynı listeyi okur.
   const [feed, setFeed] = useState<FeedItem[]>(() => buildItems());
@@ -163,6 +168,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
     if (page === routeRef.current.page) {
       setPending(null);
       setRoute({ page, params: clean });
+      if (INBOX_FILTERS.some((key) => key in clean)) setRevision((r) => r + 1);
       // Gezinme göstergesi bağlantı tıklamasında kendiliğinden başlar; aynı sayfada iş anında bitti.
       stopRouteProgress();
       return;
@@ -205,7 +211,14 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
   const notify = useCallback((notice: Omit<Toast, "id">) => {
     const id = ++noticeId.current;
     const options = { description: notice.body };
-    if (notice.undo) toast.undo(notice.title, notice.undo, options);
+    // Geri alınan işlemin kaydı da akıştan kalkar.
+    const undo = notice.undo
+      ? () => {
+          notice.undo?.();
+          setFeed((list) => list.filter((n) => n.id !== `t${id}`));
+        }
+      : undefined;
+    if (undo) toast.undo(notice.title, undo, options);
     else if (notice.tone === "success") toast.success(notice.title, options);
     else toast.info(notice.title, options);
     // İşlem sonucu da akışa düşer (zil ve sayfa aynı kaydı görür).
@@ -284,6 +297,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
     return (
       <div data-product="pusula" className="contents">
       <GirisPage
+        linkSent={signedOut === "link-sent"}
         onSignedIn={() => {
           setSignedIn(true);
           setRoute({ page: "dashboard", params: {} });
@@ -309,7 +323,12 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
         searchLabel="Ara ya da Git"
         className="pusula-shell [&>aside]:sticky [&>aside]:top-0 [&>aside]:h-dvh [&>aside]:self-start"
       >
-        {loadingPage ? <PageLoading page={loadingPage} /> : <PageView key={`${route.page}:${route.params.status ?? ""}:${route.params.tag ?? ""}`} page={route.page} />}
+        {loadingPage ? <PageLoading page={loadingPage} /> : route.page !== "settings" ? <PageView key={`${route.page}:${revision}`} page={route.page} /> : null}
+        {settingsOpened ? (
+          <Activity mode={!loadingPage && route.page === "settings" ? "visible" : "hidden"}>
+            <PageView page="settings" />
+          </Activity>
+        ) : null}
       </AppShell>
       <CommandPalette commands={commands} placeholder="Sayfa, talep ya da komut ara" />
       <Toaster />

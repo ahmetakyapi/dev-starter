@@ -368,7 +368,7 @@ function CallSheet({ call, canCall, onClose, go }: { call: Call | null; canCall:
               <div className="flex flex-wrap gap-2">
                 {call.status === "acik" ? <Button size="sm" variant="secondary" onClick={() => (setCallStatus(call.id, "islemde"), notify({ title: `${call.id} İşleme Alındı`, tone: "info" }))}>İşleme Al</Button> : null}
                 {call.kind === "ariza" && call.transformerId && !call.outageId ? (
-                  <Button size="sm" variant="primary" onClick={() => { const o = createOutageFromCalls(call.transformerId!); if (o) { notify({ title: "Arıza Kaydı Açıldı", body: `${o.id} · ${call.transformerId}`, tone: "success" }); onClose(); go("outages", { id: o.id }); } }}>
+                  <Button size="sm" variant="primary" onClick={() => { const o = createOutageFromCalls(call.transformerId!); if (o) { notify({ title: "Arıza Kaydı Açıldı", body: `${o.id} · ${call.transformerId?.replace("-", " ")}`, tone: "success" }); onClose(); go("outages", { id: o.id }); } }}>
                     <Zap aria-hidden /> Arıza Kaydına Çevir
                   </Button>
                 ) : null}
@@ -386,7 +386,7 @@ function CallSheet({ call, canCall, onClose, go }: { call: Call | null; canCall:
               {call.kind === "ariza" && !call.outageId ? (
                 <InsightCallout kind="insight" label="Öneri" title={call.transformerId ? "Ortak Arıza Olabilir" : "Mevcut Arızayla Eşleştir"} headingLevel={4}>
                   {call.transformerId
-                    ? `${call.transformerId} trafosundan gelen çağrıyı arıza kaydına çevirirsen onarım iş emri de açılır.`
+                    ? `${call.transformerId.replace("-", " ")} trafosundan gelen çağrıyı arıza kaydına çevirirsen onarım iş emri de açılır.`
                     : outages.length ? "Aynı bölgede açık arıza varsa çağrıyı ona bağla; böylece abone tek duyuruyla bilgilenir." : "Açık arıza yok: çağrıyı işleme alıp ekip yönlendir."}
                 </InsightCallout>
               ) : null}

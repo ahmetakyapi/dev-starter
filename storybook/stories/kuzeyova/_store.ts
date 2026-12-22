@@ -54,7 +54,7 @@ import { NOTICES, REGIONS, SUBSTATIONS, SUPPLIERS, TODAY, TODAY_KEY, TRANSFORMER
  * Hepsi `_core.ts` içindeki TEK yayın kanalına bağlıdır: herhangi bir dilim
  * değişince bütün türetilmiş değerler (`_selectors.ts`) aynı anda güncellenir.
  *
- * Her mutasyon `audit()` ile denetim izine yazılır; yetkisiz deneme işlem YAPMAZ,
+ * Her mutasyon `audit()` ile denetim günlüğüne yazılır; yetkisiz deneme işlem YAPMAZ,
  * yalnız reddedildiği kaydedilir.
  */
 
@@ -127,7 +127,8 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
     const crew = CREWS[Math.max(0, REGIONS.findIndex((r) => r.id === w.regionId))];
     // Açılış bugünden önce: planlı işler son iki gün içinde, tamamlananlar işten iki gün önce açılmış.
     const createdAt = planned ? new Date(TODAY.getTime() - (4 + ((i * 11) % 44)) * 3_600_000) : addDays(w.scheduled, -2);
-    const movedAt = planned ? new Date((createdAt.getTime() + TODAY.getTime()) / 2) : w.scheduled;
+    // İş bugün sahadaysa oraya bugün, planlı saatinde gitmiştir.
+    const movedAt = stage === "yolda" || stage === "sahada" ? scheduled : planned ? new Date((createdAt.getTime() + TODAY.getTime()) / 2) : w.scheduled;
     return {
     id: w.id,
     type: w.type,
@@ -143,7 +144,7 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
     slaHours: SLA_BY_TYPE[w.type],
     history: [{ at: createdAt, status: "acik" as const, by: "Sistem" }, ...(stage === "acik" ? [] : [{ at: movedAt, status: stage, by: "Sistem" }])],
     };
-  }),
+  }).sort((a, b) => a.scheduled.getTime() - b.scheduled.getTime()),
 );
 export const useWorkOrders = () => workOrders.use();
 export const getWorkOrders = () => workOrders.get();
@@ -173,6 +174,9 @@ export function createWorkOrder(input: NewWorkOrder): WorkOrderX {
   return wo;
 }
 
+/** Kesme, planlı iş gününden önce sahaya çıkmaz; engel varsa nedeni, yoksa null. Çekmece ve pano aynı soruyu sorar. */
+export const fieldHold = (w: WorkOrderX): string | null => (w.type === "kesme" && dayKey(w.scheduled) > TODAY_KEY ? `Kesme ${dayKey(w.scheduled).split("-").reverse().join(".")} gününe planlı. Hafta sonu ve planlı gününden önce sahaya çıkılmaz.` : null);
+
 const patchWork = (id: string, patch: (w: WorkOrderX) => WorkOrderX) => workOrders.set((l) => l.map((w) => (w.id === id ? patch(w) : w)));
 let workClock = 0;
 
@@ -186,6 +190,7 @@ export function advanceWorkOrder(id: string, result?: WorkResult) {
   const w = workOrders.get().find((x) => x.id === id);
   if (!w || w.status === "tamamlandi" || w.status === "iptal") return;
   const next = WORK_FLOW[Math.min(WORK_FLOW.indexOf(w.status) + 1, WORK_FLOW.length - 1)];
+  if (next !== "atandi" && fieldHold(w)) return;
   patchWork(id, (x) => ({ ...x, status: next, result: result ?? x.result, history: [...x.history, { at: new Date(2026, 10, 21, 10, 40 + ++workClock), status: next, by: currentUser().name }] }));
   audit("İş emrini ilerletti", id, WORK_STATUS_LABEL[w.status], WORK_STATUS_LABEL[next]);
   if (next === "tamamlandi") completeWorkOrder({ ...w, status: next, result: result ?? w.result });
@@ -249,7 +254,7 @@ export function cutStatus(customerId: string): CutEligibility & { inProgress: bo
   const e = cutEligibility(customerId);
   const order = workOrders.get().find((w) => w.type === "kesme" && w.customerId === customerId && w.status !== "tamamlandi" && w.status !== "iptal");
   const approval = getApprovals().find((a) => a.kind === "kesme" && a.target === customerId && a.status === "bekliyor");
-  const hold = order ? `Açık kesme emri var: ${order.id}` : approval ? `Kesme onayı bekliyor: ${approval.id}` : null;
+  const hold = order ? `${order.id} açık` : approval ? `${approval.id} onay bekliyor` : null;
   return hold ? { ...e, eligible: false, inProgress: true, blockers: [hold, ...e.blockers] } : { ...e, inProgress: false };
 }
 
@@ -257,7 +262,7 @@ export function cutStatus(customerId: string): CutEligibility & { inProgress: bo
 export function requestCut(customerId: string, reason: string): CutResult {
   if (!can("kesme")) {
     auditDenied("Kesme emri verdi", customerId);
-    return { ok: false, status: "yetki", blockers: ["Kesme emri yetkiniz yok"] };
+    return { ok: false, status: "yetki", blockers: ["Kesme emri yetkin yok"] };
   }
   const e = cutStatus(customerId);
   if (!e.eligible) {

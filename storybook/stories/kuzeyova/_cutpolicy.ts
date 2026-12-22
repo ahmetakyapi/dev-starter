@@ -1,6 +1,6 @@
 import { createSlice } from "./_core";
 import { SAMPLE_HOLIDAYS, addBusinessDays, inWorkHours, isBusinessDay, nextBusinessDay } from "./_calendar";
-import { TODAY_KEY, daysBetween, parseDay, TODAY } from "./_data";
+import { WORK_ORDERS, TODAY_KEY, daysBetween, parseDay, TODAY } from "./_data";
 import { accountOf, findCustomer } from "./_data-customer";
 import { allInvoices, getFinance, isOverdue } from "./_data-finance";
 
@@ -54,9 +54,11 @@ export const setCutPolicy = (patch: Partial<CutPolicyParams>) => policy.set((p) 
 function seedNotices(): Record<string, string> {
   const day = new Date(TODAY.getTime() - 14 * 86_400_000);
   const key = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
-  const out: Record<string, string> = {};
+  // Açık kesme emri olan abonenin ihtarı kesinlikle yapılmıştır.
+  const out: Record<string, string> = Object.fromEntries(WORK_ORDERS.flatMap((w) => (w.type === "kesme" && w.customerId ? [[w.customerId, key]] : [])));
+  const ordered = Object.keys(out).length;
   for (const inv of allInvoices(getFinance())) {
-    if (Object.keys(out).length >= 14) break;
+    if (Object.keys(out).length >= ordered + 14) break;
     if (!isOverdue(inv) || out[inv.customerId]) continue;
     if (daysBetween(parseDay(inv.due), TODAY) < 30) continue;
     const c = findCustomer(inv.customerId);

@@ -17,7 +17,7 @@
  */
 
 import { DEFAULT_PARAMS, computeInvoice, deriveStatus, lateInterest, zonePrices } from "./_billing";
-import { isWeekend, nextBusinessDay, prevBusinessDay } from "./_calendar";
+import { isWeekend, isBusinessDay, nextBusinessDay, prevBusinessDay } from "./_calendar";
 
 /* --- Takvim ve biçim ---------------------------------------------------- */
 
@@ -830,7 +830,10 @@ function buildOutages(): Outage[] {
     const daysAgo = i < 5 ? 0 : int(rand, 1, 58);
     const hour = int(rand, 0, daysAgo === 0 ? 9 : 23);
     // Planlı çalışma mesai içinde başlar; arıza saat seçmez.
-    const start = new Date(2026, 10, 21 - daysAgo, planned ? 8 + (hour % (daysAgo === 0 ? 2 : 6)) : hour, int(rand, 0, 59));
+    let back = daysAgo;
+    // Planlı çalışma iş gününde yapılır: hafta sonu ve tatil bir önceki iş gününe çekilir.
+    while (planned && !isBusinessDay(dayKey(new Date(2026, 10, 21 - back)))) back += 1;
+    const start = new Date(2026, 10, 21 - back, planned ? 8 + (hour % (daysAgo === 0 ? 2 : 6)) : hour, int(rand, 0, 59));
     const dur = planned ? int(rand, 120, 360) : Math.round(between(rand, 18, 260));
     const planEnd = new Date(start.getTime() + dur * 60_000);
     // Başlamış planlı çalışma "giderildi" sayılır: bitişi bugünü geçemez.
@@ -907,7 +910,9 @@ function buildWorkOrders(): WorkOrder[] {
       reason: "Vadesi 15 günü aşan fatura borcu",
     });
   });
-  const reconnect = CUSTOMERS.filter((c) => c.status === "kesik").slice(0, 6);
+  // Biten bağlama: borcu kapanmış, enerjisi verilmiş abone. Bekleyenler hâlâ kesik olanlardan.
+  const owing = new Set(OVERDUE_INVOICES.map((i) => i.customerId));
+  const reconnect = [...CUSTOMERS.filter((c) => c.status === "aktif" && !owing.has(c.id) && !exempt.has(c.id)).slice(20, 22), ...CUSTOMERS.filter((c) => c.status === "kesik").slice(2, 6)];
   reconnect.forEach((c, i) =>
     rows.push({ id: `IE-${3100 + i}`, type: "baglama", customerId: c.id, regionId: c.regionId, scheduled: i < 2 ? new Date(2026, 10, 20, 11 + i, 0) : atBusinessDay(23, 9 + i, 0), status: i < 2 ? "tamamlandi" : "planlandi", reason: "Borç ödendi, yeniden bağlama talebi" }),
   );

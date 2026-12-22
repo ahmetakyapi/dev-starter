@@ -38,7 +38,7 @@ import { SetupWell } from "./_extra-n";
 import { CarrierConnectWell } from "./_extra-x";
 import { WorkspaceWell } from "./_extra-p";
 import { UsageWell } from "./_extra-w";
-import { DEFAULT_MATRIX, type ChannelId } from "./_state";
+import { DEFAULT_MATRIX, TICKETS_PER_PAGE, type ChannelId, type TableDensity } from "./_state";
 import { PageBar, Well, WellTitle, useApp } from "./_ui";
 
 const LANGS = [
@@ -129,7 +129,7 @@ const EVENTS = [
 ] as const;
 
 export function AyarlarPage() {
-  const { notify, params, navigate, prefs, setPrefs } = useApp();
+  const { notify, params, navigate, prefs, setPrefs, density, setDensity } = useApp();
   const [quickOpen, setQuickOpen] = useState(false);
   const [signature, setSignature] = useState(`${ME.name}\n${ME.role} · ${WORKSPACE.name}\n0258 *** 41 07`);
   const [twoStep, setTwoStep] = useState(true);
@@ -296,12 +296,13 @@ export function AyarlarPage() {
             </div>
             <RadioGroup
               name="yogunluk"
-              legend="Tablo Yoğunluğu"
+              legend="Gelen Kutusu Yoğunluğu"
               orientation="horizontal"
-              defaultValue="rahat"
+              value={density}
+              onChange={(v) => setDensity(v as TableDensity)}
               options={[
-                { value: "rahat", label: "Rahat", hint: "Sayfada 8 talep" },
-                { value: "sik", label: "Sık", hint: "Sayfada 14 talep" },
+                { value: "comfortable", label: "Rahat", hint: `Sayfada ${TICKETS_PER_PAGE.comfortable} talep` },
+                { value: "compact", label: "Sık", hint: `Sayfada ${TICKETS_PER_PAGE.compact} talep` },
               ]}
             />
           </div>

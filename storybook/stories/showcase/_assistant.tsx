@@ -32,7 +32,7 @@ import {
   tl,
   TODAY,
 } from "./_data";
-import { PageBar, href } from "./_ui";
+import { PageBar, href, useApp } from "./_ui";
 import { AgentHubPanel } from "./_extra-q";
 import { ImageAnswer, OrderResearch, useAttachments } from "./_extra-w";
 
@@ -91,7 +91,12 @@ const DRAFTS_INTRO = `${MAILS.length} geciken sipariş için e-postalar hazır. 
  * metin. İşlev adı ve ham girdi burada yer almaz (22 Aralık 2026).
  */
 function SendApproval() {
-  const [state, setState] = useState<"pending" | "sent" | "rejected">("pending");
+  // Gönderim uygulama durumunda: Gelen Kutusu'nda onaylanan taslak burada yeniden gönderilmez, buradan giden de orada görünür.
+  const { tickets, replies, sendReplies } = useApp();
+  const [rejected, setRejected] = useState(false);
+  const waiting = MAILS.filter(({ t }) => !(t.id in replies));
+  const state = waiting.length === 0 ? "sent" : rejected ? "rejected" : "pending";
+  const send = () => sendReplies(waiting.map(({ t, body }) => ({ ticket: tickets.find((x) => x.id === t.id) ?? t, body })));
   return (
     <section aria-labelledby="asistan-onay" className="overflow-hidden rounded-xl bg-overlay ring-1 ring-line">
       <div className="px-4 pt-4 pb-3">
@@ -127,12 +132,12 @@ function SendApproval() {
       <div role="status" className="border-t border-line-soft px-4 py-3">
         {state === "pending" ? (
           <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary" size="sm" onClick={() => setState("rejected")}>
+            <Button variant="secondary" size="sm" onClick={() => setRejected(true)}>
               Gönderimi İptal Et
             </Button>
-            <Button size="sm" onClick={() => setState("sent")}>
+            <Button size="sm" onClick={send}>
               <Send aria-hidden />
-              {MAILS.length} E-postayı Gönder
+              {waiting.length} E-postayı Gönder
             </Button>
           </div>
         ) : state === "sent" ? (

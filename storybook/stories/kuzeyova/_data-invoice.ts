@@ -117,7 +117,7 @@ export function checkPayment(inv: EffectiveInvoice, input: { amount: number; ref
   return { errors, warnings, principal: principalPaid, fee: due.fee, excess };
 }
 
-/** Ödemeyi uygular: fazlası alacak (`fazla-odeme`) olur; denetim izine yazılır. */
+/** Ödemeyi uygular: fazlası alacak (`fazla-odeme`) olur; denetim günlüğüne yazılır. */
 export function submitPayment(inv: EffectiveInvoice, input: { amount: number; channel: "banka" | "ptt" | "online" | "otomatik"; reference: string; date: string }) {
   if (!can("odeme")) {
     auditDenied("Ödeme girdi", inv.id);
@@ -146,7 +146,7 @@ export const getFollowUps = () => followUps.get();
 export function logFollowUp(customerId: string, state: CallState, input: { promiseDate?: string; note?: string } = {}) {
   if (!can("odeme")) {
     auditDenied("Tahsilat görüşmesi kaydetti", customerId);
-    return { ok: false as const, error: "Yetkiniz yok." };
+    return { ok: false as const, error: "Yetkin yok." };
   }
   if (state === "soz-verdi") {
     if (!input.promiseDate) return { ok: false as const, error: "Söz tarihi gerekli." };
@@ -226,7 +226,7 @@ function applyExtension(ids: readonly string[], days: number) {
 export function requestExtension(ids: readonly string[], days: number, reason: string): ExtendResult {
   if (!can("fatura")) {
     auditDenied("Vade uzattı", `${ids.length} fatura`);
-    return { ok: false, error: "Vade uzatma yetkiniz yok." };
+    return { ok: false, error: "Vade uzatma yetkin yok." };
   }
   if (reason.trim().length < 5) return { ok: false, error: "Gerekçe yazın (en az 5 karakter)." };
   if (ids.length === 0) return { ok: false, error: "Fatura seçilmedi." };
@@ -253,8 +253,8 @@ export function requestExtension(ids: readonly string[], days: number, reason: s
 export function decideExtension(id: string, ok: boolean): { ok: true } | { ok: false; error: string } {
   const r = extensions.get().find((x) => x.id === id);
   if (!r || r.status !== "bekliyor") return { ok: false, error: "İstek bulunamadı ya da karara bağlandı." };
-  if (!can("fatura")) return { ok: false, error: "Karar verme yetkiniz yok." };
-  if (r.requestedBy === currentUser().name) return { ok: false, error: "Kendi isteğinizi onaylayamazsınız." };
+  if (!can("fatura")) return { ok: false, error: "Karar verme yetkin yok." };
+  if (r.requestedBy === currentUser().name) return { ok: false, error: "Kendi isteğini onaylayamazsın." };
   const previous = ok ? applyExtension(r.invoiceIds, r.days) : undefined;
   extensions.set((l) => l.map((x) => (x.id === id ? { ...x, status: ok ? ("onaylandi" as const) : ("reddedildi" as const), decidedBy: currentUser().name, previous } : x)));
   audit(ok ? "Vade uzatmayı onayladı" : "Vade uzatmayı reddetti", id, `${r.invoiceIds.length} fatura`, `${r.days} gün`);
@@ -312,7 +312,7 @@ export type LineChoice = "faturaya" | "avans" | "iade";
 export function resolveBankLine(line: BankLine, how: LineChoice): { credit: ReturnType<typeof createCredit> | null; note: string } {
   if (!can("odeme")) {
     auditDenied("Banka satırı çözdü", line.reference);
-    return { credit: null, note: "Yetkiniz yok." };
+    return { credit: null, note: "Yetkin yok." };
   }
   let credit: ReturnType<typeof createCredit> | null = null;
   const excess = Math.max(0, line.bankAmount - line.systemAmount);

@@ -46,7 +46,7 @@ const CHANNELS = [
  * Düzen: solda giriş, sağda (geniş ekranda) ürünün ne yaptığı:
  * kimliksiz üç örnek satır, üç adım ve kanal şeridi. Telefonda yalnız giriş sütunu.
  */
-export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
+export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => void; linkSent?: boolean }) {
   async function sendLink(_: AuthState, data: FormData): Promise<AuthState> {
     await new Promise((resolve) => setTimeout(resolve, 600));
     const email = String(data.get("email") ?? "").trim();
@@ -136,6 +136,7 @@ export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
             <AuthCard
               method="link"
               action={sendLink}
+              initialState={linkSent ? { sentTo: ME.email, email: ME.email } : undefined}
               title="E-Postayla Gir"
               description="Şifre yok: adresine tek kullanımlık giriş bağlantısı gelir."
               submitLabel="Giriş Bağlantısı Gönder"

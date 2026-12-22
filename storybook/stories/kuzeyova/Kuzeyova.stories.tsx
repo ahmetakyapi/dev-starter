@@ -6,7 +6,7 @@ import { MapOptions } from "./_map-options";
 import { KuzeyovaApp } from "./_app";
 import { KitGallery } from "./_kit-demo";
 import { settle } from "./_settle";
-import { cutStatus, getWorkOrders } from "./_store";
+import { advanceWorkOrder, cutStatus, getWorkOrders } from "./_store";
 
 /** Telefonda masaüstü öğeleri gizli: yalnızca görüneni tıkla. */
 function visible(el: Element | null | undefined): el is HTMLElement {
@@ -138,6 +138,9 @@ export const WorkOrders: Story = {
     await userEvent.click(await body.findByRole("button", { name: /Atandı Olarak İşaretle/ }));
     await waitFor(() => expect(getWorkOrders().find((w) => w.id === cut!.id)).toMatchObject({ status: "atandi" }));
     expect(getWorkOrders().find((w) => w.id === cut!.id)?.assignee).toBeTruthy();
+    // Bugün Cumartesi, emir Pazartesiye planlı: kesme günü gelmeden sahaya çıkmaz.
+    advanceWorkOrder(cut!.id);
+    expect(getWorkOrders().find((w) => w.id === cut!.id)?.status).toBe("atandi");
   }),
 };
 

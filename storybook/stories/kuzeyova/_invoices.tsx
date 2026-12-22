@@ -688,7 +688,7 @@ function InvoiceList({ params, go }: PageProps) {
               format={(v) => (v >= 1000 ? `₺${(v / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} mn` : `₺${num.format(v)} bin`)}
               showLegend={false}
             />
-            <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
+            <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken (Son 6 Ay)", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
           </ChartCard>
           <ChartCard id="fat-tur" className={CARD} label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
             <BarTarget rows={byKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Tahakkuk" />
@@ -972,13 +972,13 @@ function AccrualDialog({ open, onOpenChange, go }: { open: boolean; onOpenChange
       onOpenChange={(next) => (step === "calisiyor" ? undefined : onOpenChange(next))}
       dismissible={step !== "calisiyor"}
       title="Tahakkuk Çalıştır"
-      description="Önce kuru çalıştırma: neyin kesileceğini görün. Kesildikten sonra bu oturumda “Geri Al” ile döndürebilirsiniz."
+      description="Önce kuru çalıştırma: neyin kesileceğini gör. Kesildikten sonra bu oturumda “Geri Al” ile döndürebilirsin."
       size="lg"
       footer={
         step === "onizleme" ? (
           <>
             <Button variant="ghost" onClick={() => onOpenChange(false)}>Vazgeç</Button>
-            <HoldButton tone="neutral" disabled={already} hint="Başlatmak için basılı tutun" onConfirm={() => setStep("calisiyor")} doneLabel="Başladı">
+            <HoldButton tone="neutral" disabled={already} hint="Başlatmak için basılı tut" onConfirm={() => setStep("calisiyor")} doneLabel="Başladı">
               Tahakkuku Başlat
             </HoldButton>
           </>
@@ -1159,7 +1159,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                     <dt className="text-muted">Tesisat No</dt><dd className="kz-mono text-body">{c.installation}</dd>
                     <dt className="text-muted">Tür / Gerilim</dt><dd className="text-body">{KIND_LABEL[c.kind]} · {c.voltage}</dd>
                     <dt className="text-muted">Tarife</dt><dd className="text-body">{c.tariff === "cok-zamanli" ? "Çok zamanlı" : "Tek zamanlı"}</dd>
-                    <dt className="text-muted">Vergi No</dt><dd className="kz-mono text-body">{c.taxMasked}</dd>
+                    <dt className="text-muted">{c.kind === "bireysel" ? "T.C. Kimlik No" : "Vergi No"}</dt><dd className="kz-mono text-body">{c.taxMasked}</dd>
                   </dl>
                 </section>
                 <section aria-labelledby="fd-tedarik">
@@ -1292,7 +1292,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
               ) : null}
               {isOverdue(inv) && inv.status !== "itirazli" && due.fee > 0 && inv.status !== "odendi" ? (
                 <InsightCallout title="Gecikme Zammı Doğuyor" headingLevel={3} label="Öneri">
-                  {late} gündür gecikmiş: günlük zam işliyor. Vade uzatma ya da ödeme planıyla zammı durdurabilirsiniz.
+                  {late} gündür gecikmiş: günlük zam işliyor. Vade uzatma ya da ödeme planıyla zammı durdurabilirsin.
                 </InsightCallout>
               ) : null}
               {inv.cancelled ? <p className="text-small text-muted">Bu fatura iptal edildi.</p> : null}
@@ -1483,7 +1483,7 @@ function CancelDialog({ open, onOpenChange, inv, go }: { open: boolean; onOpenCh
             onConfirm={() => {
               const r = requestInvoiceCancel(inv.id, true);
               onOpenChange(false);
-              if (!r.ok) return notify({ title: "Fatura İptal Yetkiniz Yok", tone: "info" });
+              if (!r.ok) return notify({ title: "Fatura İptal Yetkin Yok", tone: "info" });
               if (r.status === "onay-bekliyor") return notify({ title: "İptal İkinci Göz Onayına Gönderildi", body: `${r.approval.id} · isteyen ${currentUser().name}`, tone: "info" });
               const fix = issueCorrection(inv.id);
               notify({ title: "Fatura İptal Edildi", body: fix ? `${fix.id} düzeltme faturası kesildi.` : "Okuma bulunamadığı için düzeltme kesilemedi.", tone: "success" });

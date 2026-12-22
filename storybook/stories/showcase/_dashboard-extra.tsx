@@ -7,7 +7,6 @@ import { StackedBarChart } from "@/components/ui/stacked-bar-chart";
 import { TickMeter } from "@/components/ui/tick-meter";
 import { cn } from "@/lib/utils";
 import {
-  EVENTS,
   FIRST_REPLY_GOAL,
   TICKET_CHANNELS,
   TODAY,
@@ -20,7 +19,7 @@ import {
   type PeriodStats,
   WEEKDAY_NAMES,
 } from "./_data";
-import { CARD, Well } from "./_ui";
+import { CARD, Well, useApp } from "./_ui";
 
 /**
  * Pano eki (Plotline, baobun ve Axon turları): talepleri haftanın gününe ve
@@ -61,7 +60,10 @@ export function TicketStackCard({ s, className }: { s: PeriodStats; className?: 
 
 /** Takvimden bugünden sonraki ilk beş etkinlik. */
 export function UpcomingCard({ className }: { className?: string }) {
-  const items: ScheduleItem[] = EVENTS.filter((e) => e.date >= TODAY)
+  const { events } = useApp();
+  const items: ScheduleItem[] = [...events]
+    .filter((e) => e.date >= TODAY)
+    .sort((a, b) => a.date.getTime() - b.date.getTime())
     .slice(0, 5)
     .map((e) => ({
       id: e.id,
