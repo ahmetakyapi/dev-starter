@@ -340,6 +340,12 @@ export const Settings: Story = {
   },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
+    // Açık başlar; kapatıp yeniden açınca kod yeniden istenir.
+    await canvas.findByText("İki Adımlı Doğrulama Açık");
+    const twoStep = canvas.getByRole("switch", { name: /İki Adımlı Doğrulama/ });
+    await userEvent.click(twoStep);
+    await waitFor(() => expect(canvas.queryByText("İki Adımlı Doğrulama Açık")).not.toBeInTheDocument());
+    await userEvent.click(twoStep);
     const group = await canvas.findByRole("group", { name: "Doğrulama Kodu" });
     await userEvent.click(within(group).getAllByRole("textbox")[0]);
     await userEvent.keyboard("482913");

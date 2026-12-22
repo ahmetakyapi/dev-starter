@@ -771,7 +771,7 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
       }
       footer={
         isSuspect && reading ? (
-          // Tek birincil düğme, yukarıda seçilen eylemi uygular; dört ayrı düğme seçimi tekrar ediyordu.
+          // Tek birincil buton, yukarıda seçilen eylemi uygular; dört ayrı buton seçimi tekrar ediyordu.
           <Button variant="primary" onClick={() => decide(reading.id, choice)}>{ACTION_LABEL[choice]}</Button>
         ) : (
           <Button variant="secondary" onClick={onClose}>Kapat</Button>

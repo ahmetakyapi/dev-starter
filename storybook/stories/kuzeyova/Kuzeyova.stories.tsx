@@ -82,7 +82,7 @@ export const Overview: Story = {
     await go(canvasElement, "Faturalar");
     await go(canvasElement, "Sayaçlar");
     await command(canvasElement, CUSTOMERS[0].id);
-    await canvas.findByRole("heading", { level: 1, name: "Aboneler" }, { timeout: 3000 });
+    await canvas.findByRole("heading", { level: 1, name: `${CUSTOMERS[0].id} · ${CUSTOMERS[0].name}` }, { timeout: 3000 });
     await go(canvasElement, "Pano");
     await settle(globals);
   }),
