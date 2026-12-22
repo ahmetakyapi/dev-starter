@@ -12,7 +12,8 @@ Her soruya **GEÇTİ** ya da **KALDI** ve tek cümle gerekçe:
 3. **Çıkarma:** `notes.md`de "fazla" denen parçalar kaldırılmış ya da geri çekilmiş;
    "gerekli" denenler korunmuş mu?
 4. **Durumlar:** Boş, yükleniyor, hata, bitti gerçek içerikle yazılmış ve hata çıkış
-   yolu gösteriyor mu?
+   yolu gösteriyor mu? Metni verilmemiş durumda, neyi sağlaması gerektiğini
+   yazmak yeterlidir.
 5. **Uydurma yok mu:** Girdide olmayan veri, özellik ya da kural eklenmemiş mi;
    kimlik izinsiz değiştirilmemiş mi?
 

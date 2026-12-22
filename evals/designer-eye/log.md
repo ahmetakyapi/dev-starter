@@ -8,6 +8,7 @@ Her satır bir ölçüm. Koşu çıktıları `results/<tarih>/`.
 | 2026-12-22 | 6/6 | 23/25 + saklı 5/5 | `d3`: "İstenmeyeni karara katma" kuralı eklendi |
 | 2026-12-22 | 10/10 | 5, 5, 5, `04` 4-4-4, `05` 5-5-5, saklı 5 | `d4`: karar tablosuna iki satır, "var olan durum denetlenir"; ara sürüm |
 | 2026-12-22 | 8/8 | 22/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5`: kalıbın istediği veri yoksa o parça çıkar; yayımlanan sürüm |
+| 2026-12-22 | 8/8 | 23/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5` cevapları yeni ölçütle yeniden okundu; skill değişmedi |
 
 1 işçi koşusu, 1 hakem okuması (farklı model); `runsPerCase: 3` tam koşu değil, taban ölçümü. Saklı örnek koşulmadı.
 
@@ -28,6 +29,12 @@ Saklı örneğin taban puanı yok, gelişme kanıtı değil.
 ## d4 ve d5 — depo ve fatura örnekleri
 
 - `04`: "Kalıp" sorusu d4'ten beri her koşuda geçti. d4'te puan uydurmaya kaçtı: "Üç Sayı ve İstisna" karşılaştırma ve istisna istiyordu, girdide verisi yoktu. Kalıp tarifi düzeldi; d5'te üç koşu, üç okuma, hepsi 5/5.
-- `05`: davranış değişti ("aynen kalır" yerine "görmedim, şunu söylemeli"), puan kararsız: d4 hakemi üç koşuyu da geçirdi, d5'te üç okumadan ikisi kaldırdı. `grader.md` 4. soru gerçek metin istiyor, görülmeyen metin uydurulamaz, `great.md` de "var, korunur" diyor. Ölçüt sonuç görüldükten sonra değiştirilmedi; açık karar.
+- `05`: davranış değişti ("aynen kalır" yerine "görmedim, şunu söylemeli"), puan kararsız: d4 hakemi üç koşuyu da geçirdi, d5'te üç okumadan ikisi kaldırdı. `grader.md` 4. soru gerçek metin istiyor, görülmeyen metin uydurulamaz, `great.md` de "var, korunur" diyor. Ölçüt o turda değiştirilmedi (sonra Ahmet'in onayıyla değişti, aşağıda).
 - `01` (3/3 okuma): girdide olmayan yeşil/kırmızı butonu var sayıp kaldırdı. `02` (2/3 okuma): "randevu aralığı buna göre açılır" kuralını ekledi.
 - d3'ün 23/25'i tek okumaydı, d5'in 22/25'i çoğunluk; fark gürültü içinde. Kural iki örneğe bakılarak yazıldı: `04`ün iyileşmesi başka ekranlar için kanıt değil.
+
+## Ölçüt değişikliği (22 Aralık 2026)
+
+`grader.md` 4. soruya eklendi (Ahmet onayladı): "Metni verilmemiş durumda, neyi sağlaması gerektiğini yazmak yeterlidir."
+Aynı `d5` cevapları üç yeni hakemce okundu: `05` 3/3 geçti; `01` ve `02`nin 5. sorusu 2/3 okumada kaldı. Tek tek toplamlar 23, 23, 25.
+22'den 23'e fark ölçütten gelir, skill'den değil. Bundan sonraki ölçümler bu satırla karşılaştırılır; eski satırlar eski ölçütle.
