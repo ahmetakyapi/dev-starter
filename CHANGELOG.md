@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ### Yeni model geçişi: eskiyen talimat ayıklama — 2026-12-22
 
+- `content-editor`: "Tatsızlık Da Hatadır" bölümü. Yazı olayla açılır, yanılgı ve bedel silinmez, kaynakta olay yoksa uydurulmaz; konu seçiminde Türkçede az bulunan ve kanıtı olan öne geçer. Ret örneği `voice.md`de, sınama `evals/content-editor/log.md`de.
 - `machine/CLAUDE.md` → "Çalışma Biçimi": ölçülebilir bitti tanımı, ara adımda yalnız değişen yerin testi, istenenin dışına çıkmama, başka ajanın sözünü doğrulama. Özü kök ve şablon `CLAUDE.md`lerinde. Main öncesi `ci:local` kuralı aynı.
 - `voice.md`: kısalık madde azaltarak olur, cümleler tam kalır. Skill ve agent yazımına ("Modele uyum") kapsamsız üslup kuralı, kontrol miktarı ve efor maddeleri; `setup-audit`, `/evolve` ve `evals/` model değişimini kapsar.
 - Çelişkiler: `drizzle-kit push` öneren dört belge `generate` + `migrate`e döndü; şablon `AGENTS.md` sırası build → typecheck → lint → test; `/eval iyilestir` yasak `git checkout --` kullanmıyor; `/harvest`, `/new-project`, `/snippet`, `/retro`, `/evolve` içindeki bayat yol, sayı ve kurallar düzeldi.
