@@ -226,6 +226,11 @@ Paralel route → app/@modal/
 - Three.js → `dynamic(..., { ssr: false })`
 - `params`, `searchParams`, `cookies()`, `headers()` → Next 15+'ta await edilmeli (16'da zorunlu)
 - `useSearchParams` → Suspense boundary içinde
+- Kabul kriterinde olmayan davranış eklenmez (sekmeler arası eşitleme, kısayol, ek prop):
+  yararlı görünüyorsa kodlama, teslimde `istek:` satırına yaz. Hata, bekleme ve boş durum ek sayılmaz
+- İki durumlu tek buton tek etiket taşır: etiket sabit, durum `aria-pressed`te. Ekranda okunan
+  her sözcük erişilebilir adda da geçer. İki seçenek yan yana görünecekse iki ayrı denetimdir
+  (`radiogroup`); tek buton iki parçalı seçici gibi çizilmez
 
 ## TypeScript Standartları
 
