@@ -500,12 +500,12 @@ function KvkkTab() {
                 <span className="block truncate font-medium text-strong">{r.name}</span>
                 <span className="kz-mono text-small text-muted">{r.id}</span>
               </span>
-              <span className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+              <span className="grid gap-2 sm:grid-cols-2 sm:gap-x-10 xl:grid-cols-4">
                 {r.list.map((c) => (
                   <Switch
                     key={c.id}
                     label={CONSENT_LABEL[c.kind]}
-                    hint={`${dayLabel(c.at)} · ${({ sube: "Şube", web: "Web", cagri: "Çağrı", mobil: "Mobil" } as const)[c.channel]}`}
+                    hint={`${c.at.slice(0, 10).split("-").reverse().join(".")} · ${({ sube: "Şube", web: "Web", cagri: "Çağrı", mobil: "Mobil" } as const)[c.channel]}`}
                     checked={c.given}
                     disabled={c.kind === "aydinlatma"}
                     onChange={(e) => setConsent(r.id, c.kind, e.target.checked)}

@@ -317,7 +317,7 @@ export function AyarlarPage() {
         </Well>
         </div>
         <Well labelledBy="ayar-guvenlik" className="lg:col-span-2">
-          <WellTitle id="ayar-guvenlik" hint="Hesaba yeni bir cihazdan girerken SMS kodu sorulur.">
+          <WellTitle id="ayar-guvenlik" hint="Girişi ve dışa aktarılan dosyaları koru.">
             Güvenlik
           </WellTitle>
           <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-2">

@@ -7,6 +7,8 @@ import {
   CUSTOMERS,
   KIND_LABEL,
   METERS,
+  PERIODS_12,
+  READINGS,
   REGIONS,
   SUPPLIERS,
   TODAY_KEY,
@@ -238,6 +240,22 @@ export function matchesQuery(c: Customer, q: string): boolean {
   return needle.split(/\s+/).every((part) => hay.includes(part));
 }
 
+/** Son 12 dönemin okunmuş aylık ortalaması (kWh): liste, dışa aktarma ve ayrıntı aynı sayıyı gösterir. */
+const usageAverages = (() => {
+  const byCustomer = new Map<string, Map<string, number>>();
+  for (const r of READINGS) {
+    if (r.status === "bekliyor" || !PERIODS_12.includes(r.period)) continue;
+    const periods = byCustomer.get(r.customerId) ?? new Map<string, number>();
+    periods.set(r.period, (periods.get(r.period) ?? 0) + r.usage.total);
+    byCustomer.set(r.customerId, periods);
+  }
+  return new Map([...byCustomer].map(([id, periods]) => {
+    const used = [...periods.values()].filter((v) => v > 0);
+    return [id, used.length ? Math.round(used.reduce((a, b) => a + b, 0) / used.length) : 0] as const;
+  }));
+})();
+export const averageUsage = (c: Customer): number => usageAverages.get(c.id) ?? c.baseKwh;
+
 export function filterCustomers(rows: readonly Customer[], query: ListQuery): Customer[] {
   const out = rows.filter((c) => {
     if (query.kind && c.kind !== query.kind) return false;
@@ -255,7 +273,7 @@ export function filterCustomers(rows: readonly Customer[], query: ListQuery): Cu
   const key: (c: Customer) => number | string = {
     name: (c: Customer) => c.name,
     id: (c: Customer) => c.id,
-    usage: (c: Customer) => c.baseKwh,
+    usage: averageUsage,
     balance: (c: Customer) => accountOf(c.id).balance,
     risk: (c: Customer) => riskScore(c),
     region: (c: Customer) => c.regionId,

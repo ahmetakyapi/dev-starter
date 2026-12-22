@@ -139,7 +139,7 @@ export function CagriPage({ params, go }: PageProps) {
           onRemoveFilter={removeFilter}
           onClearFilters={() => { setValue({}); setView("hepsi"); }}
           views={{ items: VIEWS, value: view, onChange: (id) => { setView(id); setValue(viewFilter(id)); setLimit(30); } }}
-          drawer={{ groups: GROUPS, value, onChange: setValue, resultCount: filtered.length, resultLabel: (n) => `${n} çağrıyı göster` }}
+          drawer={{ groups: GROUPS, value, onChange: setValue, resultCount: filtered.length, resultLabel: (n) => `${n} Çağrıyı Göster` }}
           summary={`${fmtNum(filtered.length)} çağrı`}
         />
       </div>
@@ -154,7 +154,7 @@ export function CagriPage({ params, go }: PageProps) {
                     <div className="grid min-w-0 gap-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <RowAnchor to={{ page: "calls", params: { id: c.id } }} className="kz-mono">{c.id}</RowAnchor>
-                        <Badge tone={KIND_TONE[c.kind]} dot>{CALL_KIND_LABEL[c.kind]}</Badge>
+                        <Badge tone={c.priority === "yuksek" ? "neutral" : KIND_TONE[c.kind]} dot>{CALL_KIND_LABEL[c.kind]}</Badge>
                         {c.priority === "yuksek" ? <Badge tone="danger">Yüksek Öncelik</Badge> : null}
                         {c.outageId ? <Badge tone="primary">{c.outageId}</Badge> : null}
                       </div>
@@ -198,7 +198,7 @@ export function CagriPage({ params, go }: PageProps) {
       <div className="grid gap-5 lg:grid-cols-2">
         <Panel id="cagri-takvim" title="Günlük Çağrı Hacmi" note="Son 30 gün, günlük toplam.">
           <div className="p-4 sm:p-5">
-            <AreaChart title="Son 30 Günün Günlük Çağrı Sayısı" labels={volume.map((d) => dayLabel(d.date))} unit="çağrı" height="h-64" series={[{ label: "Çağrı", values: volume.map((d) => d.value), series: 1 }]} />
+            <AreaChart title="Son 30 Günün Günlük Çağrı Sayısı" labels={volume.map((d) => dayLabel(d.date))} unit="çağrı" valueFormat={{ maximumFractionDigits: 0 }} height="h-64" series={[{ label: "Çağrı", values: volume.map((d) => d.value), series: 1 }]} />
           </div>
         </Panel>
         <Panel id="cagri-memnuniyet" title="Memnuniyet ve Kanal" note={`${rated.length} değerlendirme`}>
@@ -310,8 +310,8 @@ function CallSheet({ call, canCall, onClose, go }: { call: Call | null; canCall:
   const [outageSel, setOutageSel] = useState<string | null>(null);
   const [ratingSel, setRatingSel] = useState<string | null>("5");
   const cust = call?.customerId ? customerOf(call.customerId) : null;
-  const history = call?.customerId ? calls.filter((c) => c.customerId === call.customerId).sort((a, b) => b.at.getTime() - a.at.getTime()) : [];
-  const events: TimelineEvent[] = history.slice(0, 8).map((c) => ({ id: c.id, at: c.at.toISOString(), when: dateTime(c.at), title: `${CALL_KIND_LABEL[c.kind]} · ${c.id}`, description: c.note, tone: c.id === call?.id ? "primary" : c.status === "kapandi" ? "neutral" : "warning" }));
+  const history = call?.customerId ? calls.filter((c) => c.customerId === call.customerId && c.id !== call.id).sort((a, b) => b.at.getTime() - a.at.getTime()) : [];
+  const events: TimelineEvent[] = history.slice(0, 8).map((c) => ({ id: c.id, at: c.at.toISOString(), when: dateTime(c.at), title: `${CALL_KIND_LABEL[c.kind]} · ${c.id}`, description: c.note, tone: c.status === "kapandi" ? "neutral" : "warning" }));
   const workType = call ? WORK_BY_KIND[call.kind] : undefined;
   const invoice = call?.customerId ? liveInvoices().find((i) => i.customerId === call.customerId && i.status !== "odendi") ?? liveInvoices().find((i) => i.customerId === call.customerId) : undefined;
   const disputeKind = call?.kind === "fatura" ? "fatura" : call?.kind === "sayac" ? "sayac" : call?.kind === "kesme" ? "kesme" : null;

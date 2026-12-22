@@ -54,7 +54,7 @@ import { RouteProgress, startRouteProgress, stopRouteProgress } from "@/componen
 import { Skeleton, SkeletonCard } from "@/components/ui/skeleton";
 import { Toaster, toast } from "@/components/ui/toast";
 import type { NotificationItem } from "@/components/ui/notification-center";
-import { ME, type Period } from "./_data";
+import { ME, TODAY_KEY, type Period } from "./_data";
 import { markNotificationsRead, pushNotification, useNotifications } from "./_store";
 import { useBadges, type Badges } from "./_selectors";
 import { ROLES, setViewAs, useCan, useRole, useSession, currentUser } from "./_permissions";
@@ -493,7 +493,7 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
               </DropdownMenuContent>
             </DropdownMenu>
           }
-          mobileActions={<NotificationCenter items={notices} onMarkRead={markRead} />}
+          mobileActions={<NotificationCenter now={`${TODAY_KEY}T10:40`} items={notices} onMarkRead={markRead} />}
           bottomBar={({ openMenu }) => (
             <nav aria-label="Alt Gezinme" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-overlay pb-[env(safe-area-inset-bottom)] lg:hidden">
               {BOTTOM.map((id) => {

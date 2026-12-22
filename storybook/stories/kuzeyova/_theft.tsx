@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import { KanbanBoard, type KanbanCard, type KanbanColumn } from "@/components/ui/kanban-board";
 import { LineChart } from "@/components/ui/line-chart";
 import { RecordList, type RecordItem } from "@/components/ui/record-list";
-import { RegionMap, type MapRegion } from "@/components/ui/region-map";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { SignaturePad } from "@/components/ui/signature-pad";
@@ -27,12 +26,12 @@ import { audit } from "./_audit";
 import { PERIODS_12, FLAG_LABEL, METERS, TODAY, TODAY_KEY, daysBetween, parseDay, shortDate, dateTime, meterById, regionLoss, region, periodLabel } from "./_data";
 import { meterEvents } from "./_data-meter";
 import { LEAK_STAGES, type LeakCase, type LeakStage } from "./_data-new";
-import { LEAK_PARAMS, consumption12, customerOf, leakBreakdown, suspectMeters } from "./_data-ops-page";
-import { MAP_SHAPES, MAP_VIEWBOX } from "./_map";
+import { LEAK_PARAMS, consumption12, customerOf, leakBreakdown, suspectMeters, usageDrop } from "./_data-ops-page";
+import { CartoLegend, CartoMap, type CartoRegion } from "./_map-carto";
 import { BarTarget, EmptyStateX, PageHero, RowAnchor, RowLink, fmtDec, fmtKwh, fmtNum, fmtPct, fmtTl, fmtTlCompact, useListKeys } from "./_kit";
 import { useCan } from "./_permissions";
 import { flaggedReadings } from "./_selectors";
-import { advanceLeak, createDispute, createLeak, getDisputes, setLeakAmount, useLeaks, useWorkOrders } from "./_store";
+import { WORK_STATUS_LABEL, advanceLeak, createDispute, createLeak, getDisputes, setLeakAmount, useLeaks, useWorkOrders } from "./_store";
 import { PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
 import { useDerived } from "./_core";
 
@@ -139,10 +138,13 @@ export function KacakPage({ params, go }: PageProps) {
   const subRows = [...bySub.entries()].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, label: id.replace(" Havzası", ""), value: n }));
   // En çok vaka birden çok merkezde eşitse hepsi yazılır; biri seçilip öteki saklanmaz.
   const topSubs = subRows.filter((r) => r.value === subRows[0].value);
-  const lossMap: MapRegion[] = MAP_SHAPES.map((s) => {
-    const r = loss.find((x) => x.region.id === s.id)!;
-    return { id: s.id, label: region(s.id).name, path: s.path, at: s.at, value: r.lossPct, tone: r.lossPct > r.region.lossTarget ? "danger" : undefined, note: `hedef ${fmtPct(r.region.lossTarget)}` };
-  });
+  const lossMap: CartoRegion[] = loss.map((r) => ({
+    id: r.region.id,
+    label: r.region.name,
+    value: `Kayıp ${fmtPct(r.lossPct)}`,
+    note: `hedef ${fmtPct(r.region.lossTarget)}`,
+    tone: r.lossPct > r.region.lossTarget ? "danger" : "success",
+  }));
 
   const flagged = flaggedReadings().filter((r) => r.flags.some((f) => (FLAGS_FOR_LEAK as readonly string[]).includes(f)));
 
@@ -221,7 +223,8 @@ export function KacakPage({ params, go }: PageProps) {
         <Panel id="kacak-kayip" title="Bölgeye Göre Kayıp" note={`${periodLabel(prev)} dönemi; çizgi hedef, hedefi aşan bölge kırmızı.`}>
           <div className="grid gap-4 p-4 sm:p-5">
             <BarTarget aria-label="Bölgeye Göre Kayıp Oranı" targetLabel="hedef" format={(v) => fmtPct(v)} rows={loss.map((r) => ({ id: r.region.id, label: r.region.name, value: r.lossPct, target: r.region.lossTarget }))} />
-            <RegionMap title="Bölgeye Göre Kayıp Oranı" regions={lossMap} viewBox={MAP_VIEWBOX} format={(v) => fmtPct(v)} legend={["Düşük kayıp", "Yüksek kayıp"]} />
+            <CartoMap title="Bölgeye Göre Kayıp Oranı" regions={lossMap} />
+            <CartoLegend items={[{ tone: "success", label: "Hedefte", kind: "area" }, { tone: "danger", label: "Hedef Üstü", kind: "area" }]} />
           </div>
         </Panel>
         <Panel id="kacak-dtr" title="Trafo Merkezine Göre Açık Vaka" note="Açık vakaların sayaçları hangi trafo merkezinden besleniyor.">
@@ -312,15 +315,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
   const series = consumption12(l.meterId);
   const events = useMemo<TimelineEvent[]>(() => (meter ? meterEvents(meter) : []).filter((e) => ["kapak", "manyetik", "gerilim", "saat"].includes(e.kind)).slice(0, 8).map((e) => ({ id: e.id, at: e.at.toISOString(), when: dateTime(e.at), title: e.title, description: e.detail, tone: e.tone })), [meter]);
 
-  const drop = useMemo(() => {
-    const v = series.values;
-    if (v.length < 6) return null;
-    const recent = v.slice(-3);
-    const before = v.slice(0, -3);
-    const avgR = recent.reduce((x, y) => x + y, 0) / recent.length;
-    const avgB = before.reduce((x, y) => x + y, 0) / before.length;
-    return avgB > 0 ? Math.round(((avgB - avgR) / avgB) * 100) : null;
-  }, [series]);
+  const drop = usageDrop(series.values);
   const [kwh, setKwh] = useState(String(l.estimatedKwh));
   const [months, setMonths] = useState(String(l.months));
   const [finding, setFinding] = useState<string | null>("kapak");
@@ -393,7 +388,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <Panel id="kd-tutanak" title="Tutanak" note={l.tutanakNo ? `Tutanak ${l.tutanakNo}` : "Tutanak aşamasında doldurulur."}>
+          <Panel className={idx >= 2 ? undefined : "self-start"} id="kd-tutanak" title="Tutanak" note={l.tutanakNo ? `Tutanak ${l.tutanakNo}` : "Tutanak aşamasında doldurulur."}>
             <div className="grid gap-3 p-4 sm:p-5">
               {idx >= 2 ? (
                 <>
@@ -411,7 +406,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
               ) : (
                 <p className="text-small text-muted">Vaka tutanak aşamasına gelince bulgu, saha notu, fotoğraf ve imza buradan girilir.{wo ? " Saha kontrolü iş emri yolda." : ""}</p>
               )}
-              {wo ? <p className="text-small text-muted">Saha kontrol iş emri: <a href={href("workorders", { id: wo.id })} className="kz-mono font-medium text-strong hover:underline">{wo.id}</a> ({wo.status})</p> : null}
+              {wo ? <p className="text-small text-muted">Saha kontrol iş emri: <a href={href("workorders", { id: wo.id })} className="kz-mono font-medium text-strong hover:underline">{wo.id}</a> ({WORK_STATUS_LABEL[wo.status]})</p> : null}
             </div>
           </Panel>
 

@@ -529,7 +529,8 @@ const BANKS = ["Ova Bankası", "Merkez Katılım", "Yeşilırmak Bank", "Kuzey T
 export function autoPayRows(s: Store): AutoPayRow[] {
   return CUSTOMERS.filter((c) => c.autoPay).map((c) => {
     const h = hash(`auto:${c.id}`) % 100;
-    const base: AutoPayState = h < 78 ? "aktif" : h < 90 ? "onay-bekliyor" : "basarisiz";
+    // Vadesi geçmiş borcu olanın talimatı çalışmamış demektir.
+    const base: AutoPayState = allInvoices(s).some((i) => i.customerId === c.id && isOverdue(i)) ? "basarisiz" : h < 78 ? "aktif" : h < 90 ? "onay-bekliyor" : "basarisiz";
     const last = allPayments(s).find((p) => p.customerId === c.id && p.channel === "otomatik");
     return { customerId: c.id, bank: BANKS[hash(`bank:${c.id}`) % BANKS.length], state: s.autoPay[c.id] ?? base, last: last?.date ?? null, lastAmount: last?.amount ?? null };
   });

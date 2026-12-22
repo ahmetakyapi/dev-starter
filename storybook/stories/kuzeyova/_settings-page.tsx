@@ -57,8 +57,8 @@ const SECTIONS: readonly { id: SectionId; label: string; hint: string; icon: Rea
 
 const ROLE_OPTIONS = ROLES.map((r) => ({ value: r.id, label: r.label }));
 const roleLabel = (id: RoleId) => ROLES.find((r) => r.id === id)!.label;
-const unitText = (t: Tariff) => t.unit.startsWith("%") ? `%${t.value.toLocaleString("tr-TR", { maximumFractionDigits: 2 })}${t.unit.slice(1)}` : `${t.value.toLocaleString("tr-TR", { minimumFractionDigits: t.unit.startsWith("TL") ? 2 : 0, maximumFractionDigits: 2 })} ${t.unit}`;
-const DAY_OPTIONS = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: `Her ayın ${i + 1}'i` }));
+const unitText = (t: Tariff) => t.unit.startsWith("%") ? `%${t.value.toLocaleString("tr-TR", { maximumFractionDigits: 2 })}${t.unit.slice(1)}` : `${t.value.toLocaleString("tr-TR", { minimumFractionDigits: t.unit.startsWith("₺") ? 2 : 0, maximumFractionDigits: 2 })} ${t.unit}`;
+const DAY_OPTIONS = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: `Her Ayın ${i + 1}. Günü` }));
 const READER_OPTIONS = READERS.map((r) => ({ value: r, label: r }));
 const smsLength = (text: string) => (/^[\u0020-\u007E\n]*$/.test(text) ? 160 : 70);
 const ASCII: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", Ç: "C", Ğ: "G", İ: "I", Ö: "O", Ş: "S", Ü: "U", "₺": "TL" };
@@ -347,7 +347,7 @@ function TariffSection({ tariffs, applied, pendingIds, onEdit }: { tariffs: read
 
   return (
     <div className="grid gap-5">
-      <Panel id="ay-tarife" title="Tarifeler ve Bedeller" note="ÖRNEK PARAMETRELER (mevzuat sayısı değil, doğrulanmalı). Değişiklik depoya yazılır: sonraki tahakkuk yeni değerle hesaplanır, geçmiş faturalar değişmez. İkinci göz kuralı açıksa onay bekler.">
+      <Panel id="ay-tarife" title="Tarifeler ve Bedeller" note="ÖRNEK PARAMETRELER (mevzuat sayısı değil, doğrulanmalı). Sonraki tahakkuk yeni değerle hesaplanır, geçmiş faturalar değişmez. İkinci göz kuralı açıksa onay bekler.">
         <div className="max-md:hidden">
           <DataTable caption="Tarife ve bedel tablosu" columns={columns} rows={tariffs} rowKey={(t) => t.id} density="comfortable" on="surface" stickyFirst={false} />
         </div>
@@ -649,7 +649,7 @@ function PolicySection({ go }: { go: PageProps["go"] }) {
         <div className="border-t border-line-soft p-3"><Button size="sm" variant="secondary" onClick={() => go("settings", { tab: "tarife" })}>Tarifeler'de Düzenle</Button></div>
       </Panel>
 
-      <Panel id="ay-dilim" title="Zaman Dilimleri ve Sınır Değerler" note="ÖRNEK parametreler: faturalama çekirdeği bunları okur. Düzenleme Tarifeler bölümünde.">
+      <Panel id="ay-dilim" title="Zaman Dilimleri ve Sınır Değerler" note="ÖRNEK parametreler. Fatura hesabı bu değerleri kullanır; Tarifeler bölümünde düzenlenir.">
         <dl className="grid gap-px overflow-hidden bg-line-soft sm:grid-cols-2 xl:grid-cols-3">
           {[
             ["Gündüz (T1)", zone.t1],

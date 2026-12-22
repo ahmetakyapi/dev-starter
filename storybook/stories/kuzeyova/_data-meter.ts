@@ -121,11 +121,12 @@ export function meterEvents(m: Meter): MeterEvent[] {
 
   const volts = int(rand, 1, 3);
   for (let i = 0; i < volts; i += 1) {
+    const outage = rand() < 0.5;
     push({
       kind: "gerilim",
       at: at(int(rand, 3, 80), int(rand, 0, 23), int(rand, 0, 59)),
-      title: rand() < 0.5 ? "Gerilim Kesintisi" : "Düşük Gerilim",
-      detail: rand() < 0.5 ? `${int(rand, 2, 41)} dakika süren kesinti, enerji kendiliğinden geldi.` : `Gerilim ${int(rand, 188, 205)} V'a düştü, ${int(rand, 3, 25)} dakika sürdü.`,
+      title: outage ? "Gerilim Kesintisi" : "Düşük Gerilim",
+      detail: outage ? `${int(rand, 2, 41)} dakika süren kesinti, enerji kendiliğinden geldi.` : `Gerilim ${int(rand, 188, 205)} V'a düştü, ${int(rand, 3, 25)} dakika sürdü.`,
       tone: "warning",
     });
   }

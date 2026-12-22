@@ -401,9 +401,9 @@ export function RaporlarPage({ params, go }: PageProps) {
               <p className="text-small font-medium text-muted">{m.kind === "ratio" ? "Genel oran" : "Toplam"}</p>
               <p className="text-heading font-semibold tracking-tight text-strong tabular-nums">{formatValue(measure, result.total)}</p>
             </div>
-            {dashboardTotal !== null ? (
-              <Badge tone={matchesDashboard ? "success" : "warning"} dot>
-                {matchesDashboard ? "Pano toplamıyla aynı" : "Pano toplamından farklı"}
+            {dashboardTotal !== null && !matchesDashboard ? (
+              <Badge tone="warning" dot>
+                Pano Toplamından Farklı
               </Badge>
             ) : null}
           </div>
@@ -464,6 +464,7 @@ export function RaporlarPage({ params, go }: PageProps) {
       </Badge>
     );
   const openSaved = (r: SavedReport) => openBuilder({ dim: r.dim, measure: r.measure, period: r.period });
+  const RUN_ERROR = "Okuma eksik";
   const savedActions = (r: SavedReport) => (
     <div className="flex items-center gap-0.5">
       <IconButton aria-label={`${r.name} raporunu şimdi çalıştır`} icon={Play} variant="ghost" size="sm" onClick={() => runNow(r.id)} />
@@ -488,7 +489,7 @@ export function RaporlarPage({ params, go }: PageProps) {
     },
     { key: "cadence", header: "Sıklık", render: (r) => <span className="text-small">{CADENCE_LABEL[r.cadence]}</span> },
     { key: "last", header: "Son Çalışma", render: (r) => <span className="text-small whitespace-nowrap text-muted">{stamp(r.lastRun)}</span> },
-    { key: "status", header: "Durum", render: statusBadge },
+    { key: "status", header: "Durum", render: (r) => <span className="grid gap-0.5">{statusBadge(r)}{r.status === "hata" ? <span className="text-small text-muted">{RUN_ERROR}</span> : null}</span> },
     {
       key: "actions",
       header: <span className="sr-only">İşlemler</span>,
@@ -499,7 +500,7 @@ export function RaporlarPage({ params, go }: PageProps) {
     id: r.id,
     title: r.name,
     subtitle: `${r.owner} · ${CADENCE_LABEL[r.cadence]}`,
-    meta: r.lastRun ? `Son: ${stamp(r.lastRun).split(",")[0]}` : "Henüz çalışmadı",
+    meta: r.status === "hata" ? RUN_ERROR : r.lastRun ? `Son: ${stamp(r.lastRun).split(",")[0]}` : "Henüz çalışmadı",
     status: statusBadge(r),
     actions: savedActions(r),
     onSelect: () => openSaved(r),
@@ -635,7 +636,7 @@ export function RaporlarPage({ params, go }: PageProps) {
           { label: "SAIDI · 30 Gün", value: `${fmtDec(rel30.saidi, 1)} dk`, foot: `SAIFI ${fmtDec(rel30.saifi, 2)} · ${rel30.count} uzun kesinti` },
           { label: "Okuma Oranı", value: fmtPct(readRate), foot: `${fmtNum(nowReadings.filter((r) => r.status === "bekliyor").length)} sayaç bekliyor` },
           { label: "Açık İtiraz", value: fmtNum(openDisp), foot: lateDisp ? `${lateDisp} tanesi süresini aştı` : "Hepsi süresinde", to: { page: "disputes" } },
-          { label: "İş Emri / Onay", value: `${fmtNum(slaOver)} / ${fmtNum(approvalsOpen)}`, foot: "SLA aşan iş emri / bekleyen onay", to: { page: "workorders" } },
+          { label: "SLA Aşan İş Emri", value: fmtNum(slaOver), foot: approvalsOpen ? `${fmtNum(approvalsOpen)} onay da bekliyor` : "Bekleyen onay yok", to: { page: "workorders" } },
         ]}
       />
 

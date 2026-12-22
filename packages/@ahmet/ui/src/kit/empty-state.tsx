@@ -48,7 +48,7 @@ export function EmptyState({ title, hint, action, icon, scene, variant = "icon",
       <div className={cn("flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3", className)}>
         <p className="text-base text-muted">
           <span className="font-medium text-body">{title}</span>
-          {hint ? <> {hint}</> : null}
+          {hint ? <span className="block">{hint}</span> : null}
         </p>
         {action}
       </div>

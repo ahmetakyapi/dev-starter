@@ -51,7 +51,7 @@ import { TickMeter } from "@/components/ui/tick-meter";
 import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { useDerived } from "./_core";
 import { audit, useAuditLog } from "./_audit";
-import { cutEligibility } from "./_cutpolicy";
+import { cutStatus } from "./_store";
 import {
   COMM_LABEL,
   FLAG_LABEL,
@@ -99,6 +99,7 @@ import {
   validPhone,
   useCustomerStore,
   type ListQuery,
+  averageUsage,
 } from "./_data-customer";
 import { BUILTIN_VIEWS, FILTER_KEYS, activeViewId, deleteCustomerView, saveCustomerView, useSavedCustomerViews } from "./_data-customer2";
 import { EmptyStateX, FilterBar, Metric, PageHero, fmtNum, fmtPct, fmtTl, useListKeys } from "./_kit";
@@ -282,7 +283,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
   function exportCsv() {
     const head = ["Abone No", "Ad", "Tür", "Gerilim", "Bölge", "Tedarikçi", "Aylık Ort. kWh", "Açık Bakiye (TL)", "Durum"];
     const lines = chosen.map((c) =>
-      [c.id, `"${c.name}"`, KIND_LABEL[c.kind], c.voltage, region(c.regionId).name, `"${supplier(c.supplierId).name}"`, c.baseKwh, (accountOf(c.id).balance / 100).toFixed(2), c.status].join(";"),
+      [c.id, `"${c.name}"`, KIND_LABEL[c.kind], c.voltage, region(c.regionId).name, `"${supplier(c.supplierId).name}"`, averageUsage(c), (accountOf(c.id).balance / 100).toFixed(2), c.status].join(";"),
     );
     const blob = new Blob(["﻿", [head.join(";"), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -373,7 +374,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
         </div>
       ),
     },
-    { key: "usage", header: "Aylık Ort.", numeric: true, sortable: true, sortValue: (c) => c.baseKwh, render: (c) => kwh(c.baseKwh) },
+    { key: "usage", header: "Aylık Ort.", numeric: true, sortable: true, sortValue: averageUsage, render: (c) => kwh(averageUsage(c)) },
     {
       key: "balance",
       header: "Açık Bakiye",
@@ -414,7 +415,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
       title: c.name,
       subtitle: `${c.id} · ${KIND_LABEL[c.kind]} · ${c.voltage}`,
       leading: <Avatar name={c.name} size="sm" />,
-      value: accountOf(c.id).balance > 0 ? tl(accountOf(c.id).balance) : kwh(c.baseKwh),
+      value: accountOf(c.id).balance > 0 ? tl(accountOf(c.id).balance) : kwh(averageUsage(c)),
       meta: reason ?? `${region(c.regionId).name} · ${c.district}`,
       status: (
         <span className="flex flex-wrap gap-1">
@@ -758,7 +759,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
     return { severity, factors };
   })();
   const lastUsage = usageByPeriod[usageByPeriod.length - 1] || usageByPeriod[usageByPeriod.length - 2] || 0;
-  const avg12 = hasUsage ? Math.round(usageByPeriod.reduce((a, b) => a + b, 0) / usageByPeriod.filter((v) => v > 0).length) : 0;
+  const avg12 = averageUsage(c);
   const lastInvoice = invoices.at(-1);
   const dup = useMemo(
     () => allCustomers().find((o) => o.id !== c.id && o.status !== "kapali" && o.name.toLocaleLowerCase("tr-TR") === c.name.toLocaleLowerCase("tr-TR")),
@@ -773,7 +774,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
   const events: TimelineEvent[] = [
     ...auditEvents,
     ...historyOf(c.id).filter((h) => !audited.has(h.title)).map((h) => ({ id: h.id, at: h.at, when: h.when, title: h.title, description: h.description, tone: h.tone })),
-    ...invoices.slice(-3).reverse().map((i) => ({ id: `i-${i.id}`, at: i.issued, when: dayLabel(i.issued), title: `${i.id} numaralı fatura kesildi`, description: `${tl(i.total)} · vade ${dayLabel(i.due)}`, tone: (i.status === "gecikti" ? "danger" : "neutral") as TimelineEvent["tone"] })),
+    ...invoices.slice(-3).reverse().map((i) => ({ id: `i-${i.id}`, at: i.issued, when: dayLabel(i.issued), title: `Fatura Kesildi · ${i.id}`, description: `${tl(i.total)} · vade ${dayLabel(i.due)}`, tone: (i.status === "gecikti" ? "danger" : "neutral") as TimelineEvent["tone"] })),
     ...payments.slice(0, 3).map((p) => ({ id: `p-${p.id}`, at: p.date, when: dayLabel(p.date), title: "Ödeme Alındı", description: `${tl(p.amount)} · ${CHANNEL_LABEL[p.channel]}`, tone: "success" as const })),
     { id: "since", at: c.since, when: fullDate.format(parseDay(c.since)), title: "Abonelik Açıldı", description: `${region(c.regionId).name}, ${c.district}`, tone: "primary" as const },
   ].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
@@ -899,7 +900,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
               checked={c.autoPay}
               disabled={closed}
               onChange={(e) => {
-                patchCustomer(c.id, { autoPay: e.target.checked }, { title: e.target.checked ? "Otomatik ödeme açıldı" : "Otomatik ödeme kapatıldı", tone: e.target.checked ? "success" : "warning" });
+                patchCustomer(c.id, { autoPay: e.target.checked }, { title: e.target.checked ? "Otomatik Ödeme Açıldı" : "Otomatik Ödeme Kapatıldı", tone: e.target.checked ? "success" : "warning" });
                 notify({ title: e.target.checked ? "Otomatik ödeme açıldı" : "Otomatik ödeme kapatıldı", tone: "success" });
               }}
             />
@@ -1116,7 +1117,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                         <dl className="grid grid-cols-1 gap-x-6 gap-y-4 p-4 text-base sm:grid-cols-2 sm:p-5">
                           <Fact label="Tedarikçi" value={sup.name} />
                           <Fact label="Lisans" value={sup.license} />
-                          <Fact label="Birim Enerji Bedeli" value={`${sup.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL/kWh`} />
+                          <Fact label="Birim Enerji Bedeli" value={`${sup.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} ₺/kWh`} />
                           <Fact label="Sözleşme Dönemi" value={`${fullDate.format(parseDay(contract.start))} – ${fullDate.format(parseDay(contract.end))}`} />
                           <Fact label="Sözleşme Gücü" value={`${contract.power} kW`} />
                           <Fact label="Tarife" value={contract.tariffLabel} />
@@ -1168,7 +1169,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                           <Timeline events={events.slice(0, 10)} />
                         </div>
                       </Panel>
-                      <Panel title="Notlar" id="detay-not" note="Yalnız ekip içi görünür">
+                      <Panel className="self-start" title="Notlar" id="detay-not" note="Yalnız ekip içi görünür">
                         <div className="grid gap-4 p-4 sm:p-5">
                           <Textarea label="Yeni Not" value={note} onChange={(e) => setNote(e.target.value)} minRows={3} hint="Abone görüşmesi, saha bilgisi, takip kararı." />
                           <div>
@@ -1391,13 +1392,13 @@ function SupplierDialog({ open, onClose, customer: c }: { open: boolean; onClose
     >
       <div className="grid gap-4">
         <p className="rounded-lg bg-surface p-3 text-base text-body">
-          Mevcut tedarikçi: <strong className="text-strong">{supplier(c.supplierId).name}</strong> ({supplier(c.supplierId).unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL/kWh)
+          Mevcut tedarikçi: <strong className="text-strong">{supplier(c.supplierId).name}</strong> ({supplier(c.supplierId).unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} ₺/kWh)
         </p>
         <Select
           label="Yeni Tedarikçi"
           value={pick}
           onValueChange={(v) => v && setPick(v)}
-          items={options.map((s) => ({ value: s.id, label: `${s.name} · ${s.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL/kWh` }))}
+          items={options.map((s) => ({ value: s.id, label: `${s.name} · ${s.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} ₺/kWh` }))}
         />
         <p className="text-small text-muted">Yürürlük tarihi örnek olarak 1 Aralık. Gerçek süreç sözleşme ve mevzuat sürelerine göre belirlenir.</p>
       </div>
@@ -1411,7 +1412,7 @@ const WORK_REASONS = {
 } as const;
 
 /** Kesme kuralları sonucunu denetim satırlarına çevirir (motorun `blockers` metinlerinden). */
-function cutChecks(p: ReturnType<typeof cutEligibility>): PolicyCheck[] {
+function cutChecks(p: ReturnType<typeof cutStatus>): PolicyCheck[] {
   const blocked = (prefix: string) => p.blockers.find((b) => b.startsWith(prefix));
   const row = (id: string, label: string, ok: string, bad: string | undefined): PolicyCheck => ({ id, label, state: bad ? "fail" : "pass", detail: bad ?? ok });
   const known = ["Gecikme ", "Yazılı ihtar", "İhtar bekleme", "Açık fatura itirazı", "Aktif ödeme planı", "Açık bakiye yok"];
@@ -1436,7 +1437,7 @@ function WorkDialog({ open, onClose, customer: c, balance }: { open: boolean; on
   const [reason, setReason] = useState<string>(WORK_REASONS[kind][0]);
   const [ack, setAck] = useState(false);
   const [denied, setDenied] = useState<readonly string[]>([]);
-  const policy = kind === "kesme" ? cutEligibility(c.id) : null;
+  const policy = kind === "kesme" ? cutStatus(c.id) : null;
   const canHold = ack && (kind === "baglama" || Boolean(policy?.eligible));
   return (
     <Dialog

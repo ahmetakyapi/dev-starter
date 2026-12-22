@@ -828,7 +828,9 @@ function buildOutages(): Outage[] {
     const trs = TRANSFORMERS.filter((x) => x.feederId === fdr.id && trMeterCount(x.id) > 0);
     const trIds = (planned ? trs.slice(0, Math.max(1, int(rand, 1, trs.length))) : trs).map((x) => x.id);
     const daysAgo = i < 5 ? 0 : int(rand, 1, 58);
-    const start = new Date(2026, 10, 21 - daysAgo, int(rand, 0, daysAgo === 0 ? 9 : 23), int(rand, 0, 59));
+    const hour = int(rand, 0, daysAgo === 0 ? 9 : 23);
+    // Planlı çalışma mesai içinde başlar; arıza saat seçmez.
+    const start = new Date(2026, 10, 21 - daysAgo, planned ? 8 + (hour % (daysAgo === 0 ? 2 : 6)) : hour, int(rand, 0, 59));
     const dur = planned ? int(rand, 120, 360) : Math.round(between(rand, 18, 260));
     const planEnd = new Date(start.getTime() + dur * 60_000);
     // Başlamış planlı çalışma "giderildi" sayılır: bitişi bugünü geçemez.

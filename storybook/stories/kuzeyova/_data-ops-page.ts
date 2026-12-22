@@ -88,17 +88,19 @@ export function reliabilityOf(outages: readonly Outage[], days: number) {
   };
 }
 
-/** Günlük açık arıza sayısı (her günün sonunda süren kayıtlar), son `days` gün; canlı arıza listesinden. */
-export function dailyOpen(outages: readonly Outage[], days: number) {
+/** O gün başlayan plansız kesinti sayısı, son `days` gün; canlı arıza listesinden. */
+export function dailyStarted(outages: readonly Outage[], days: number) {
   return Array.from({ length: days }, (_, i) => {
     const day = addDays(TODAY, i - (days - 1));
-    const end = new Date(day.getFullYear(), day.getMonth(), day.getDate()).getTime() + 86_400_000;
-    return outages.filter((o) => o.kind === "plansiz" && o.start.getTime() < end && (o.end === null || o.end.getTime() >= end)).length;
+    return outages.filter((o) => o.kind === "plansiz" && dayKey(o.start) === dayKey(day)).length;
   });
 }
 
 /** Bölgeye göre plansız kesinti SAYISI (tek ölçü). */
-export const outageCountByRegion = (outages: readonly Outage[]) => REGIONS.map((r) => ({ region: r, count: outages.filter((o) => o.kind === "plansiz" && o.regionId === r.id).length }));
+export const outageCountByRegion = (outages: readonly Outage[], days = 30) => {
+  const from = addDays(TODAY, -days).getTime();
+  return REGIONS.map((r) => ({ region: r, count: outages.filter((o) => o.kind === "plansiz" && o.regionId === r.id && o.start.getTime() >= from && o.start.getTime() <= TODAY.getTime()).length }));
+};
 
 export const ETA_CHOICES = [30, 60, 90, 120, 180, 240] as const;
 export const OUTAGE_CAUSES = ["Kablo arızası", "Trafo aşırı yüklenme", "Fırtına, hat kopması", "Kuş teması", "Ağaç dalı teması", "Hatalı üçüncü kişi müdahalesi", "Izgara parçası arızası"] as const;
@@ -167,6 +169,13 @@ export function buildGrid(): GridNode[] {
 
 const FLAG_POINTS: Record<string, number> = { manyetik: 30, "kapak-acma": 25, "dusuk-tuketim": 20, "geri-sayim": 15, "ani-sicrama": 10, "faz-kaybi": 12 };
 export type SuspectRow = { meterId: string; customerId: string; score: number; flags: string[]; drop: number; status: string };
+/** Tüketim düşüşü (%): son üç dönemin ortalaması, önceki dokuzun ortalamasına göre. Liste ve vaka aynı hesabı kullanır. */
+export function usageDrop(values: readonly number[]): number | null {
+  if (values.length < 6) return null;
+  const mean = (v: readonly number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+  const before = mean(values.slice(-12, -3));
+  return before > 0 ? Math.max(0, Math.round((1 - mean(values.slice(-3)) / before) * 100)) : null;
+}
 /** Şüpheli sayaç skoru: son üç dönemdeki bayraklar + müdahale durumu + tüketim düşüşü. */
 export function suspectMeters(): SuspectRow[] {
   const rows = new Map<string, SuspectRow>();
@@ -176,10 +185,7 @@ export function suspectMeters(): SuspectRow[] {
     const rs = (byMeter.get(m.id) ?? []).filter((r) => r.status !== "bekliyor").sort((a, b) => a.period.localeCompare(b.period));
     const last3 = rs.slice(-3);
     const flags = [...new Set(last3.flatMap((r) => r.flags))];
-    const prior = rs.slice(-9, -3);
-    const avgPrior = prior.length ? prior.reduce((s, r) => s + r.usage.total, 0) / prior.length : 0;
-    const avgLast = last3.length ? last3.reduce((s, r) => s + r.usage.total, 0) / last3.length : 0;
-    const drop = avgPrior > 0 ? Math.max(0, Math.round((1 - avgLast / avgPrior) * 100)) : 0;
+    const drop = usageDrop(rs.slice(-12).map((r) => r.usage.total)) ?? 0;
     const score = flags.reduce((s, f) => s + (FLAG_POINTS[f] ?? 5), 0) + (m.status === "mudahale" ? 30 : 0) + Math.min(25, drop / 2);
     if (score >= 20) rows.set(m.id, { meterId: m.id, customerId: m.customerId, score: Math.round(score), flags, drop, status: m.status });
   }

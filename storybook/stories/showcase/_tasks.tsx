@@ -177,7 +177,7 @@ export function GorevlerPage() {
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
               <QuickPoll
                 question="Kış sezonu fiyat listesinde bayi indirimi kaç olsun?"
-                meta="Mert Aksoy soruyor · Kış sezonu fiyat listesi taslağı · 6 Kas'a kadar"
+                meta={"Mert Aksoy soruyor · Kış sezonu fiyat listesi taslağı · 6\u00a0Kas'a\u00a0kadar"}
                 options={[
                   { id: "8", label: "%8 · marjı korumak için" },
                   { id: "10", label: "%10 · hacim artışı için" },

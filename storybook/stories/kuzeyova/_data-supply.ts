@@ -88,7 +88,7 @@ export function completeTransfer(id: string): boolean {
   const t = stored.get().find((x) => x.id === id);
   if (!t) return false;
   patchRow(id, { stage: "tamam" });
-  patchCustomer(t.customerId, { supplierId: t.to, supplierChange: null }, { title: "Tedarikçi değişti", description: `${t.from} → ${t.to} (${id})`, tone: "success" });
+  patchCustomer(t.customerId, { supplierId: t.to, supplierChange: null }, { title: "Tedarikçi Değişti", description: `${t.from} → ${t.to} (${id})`, tone: "success" });
   audit("Geçişi tamamladı", id, t.from, t.to);
   return true;
 }
@@ -98,7 +98,7 @@ export function rejectTransfer(id: string, reason: string, note: string): boolea
   const t = materialize(id);
   if (!t) return false;
   stored.set((l) => l.filter((x) => x.id !== id));
-  if (t.source === "musteri" || patchOf(t.customerId)?.supplierChange) patchCustomer(t.customerId, { supplierChange: null }, { title: "Tedarikçi değişikliği reddedildi", description: reason, tone: "warning" });
+  if (t.source === "musteri" || patchOf(t.customerId)?.supplierChange) patchCustomer(t.customerId, { supplierChange: null }, { title: "Tedarikçi Değişikliği Reddedildi", description: reason, tone: "warning" });
   audit("Geçiş talebini reddetti", id, undefined, `${reason}${note.trim() ? ` · ${note.trim()}` : ""}`);
   return true;
 }

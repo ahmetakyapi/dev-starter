@@ -254,7 +254,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
                 </div>
               ))}
               <div className="grid gap-3 sm:col-span-2 lg:col-span-4">
-                <ImpactBar label="Trafo Boş Gücü ve Kurulu GES" current={Math.round(head.kva * 0.9 - head.headroomKw)} added={p.installedKw} limit={Math.round(head.kva * 0.9)} format={(n) => `${n.toLocaleString("tr-TR")} kW`} />
+                <ImpactBar label="Trafo Yükü ve Kurulu GES" current={Math.round(head.kva * 0.9 - head.headroomKw)} added={p.installedKw} limit={Math.round(head.kva * 0.9)} format={(n) => `${n.toLocaleString("tr-TR")} kW`} />
                 {head.warn ? (
                   <InsightCallout kind="warning" title="Trafo Kapasite Çalışması Gerekebilir" headingLevel={3} label="Dikkat">
                     Trafo doluluğu yüksek ya da kurulu güç boş gücü aşıyor. Güç artırımı ya da yeni üretici için kapasite çalışması yapılmalı.
@@ -311,7 +311,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
         <Panel title="Düzenleyici Bildirim" note="Lisanssız üretim bilgileri aylık bildirim dosyasına dahil edilir.">
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
             <p className="text-small text-body">
-              {p.status === "devrede" ? `${periodLabel(CURRENT_PERIOD)} dönemi veriş verisi bildirim dosyasında hazır.` : "Devreye alınınca bildirim dosyasına eklenir."}
+              {p.status === "devrede" ? `${periodLabel(CURRENT_PERIOD)} okuması tamamlanınca veriş verisi bildirim dosyasına eklenir.` : "Devreye alınınca bildirim dosyasına eklenir."}
             </p>
             <Button variant="secondary" size="sm" onClick={() => go("reports", { tab: "epdk" })}>Bildirimlere Git</Button>
           </div>

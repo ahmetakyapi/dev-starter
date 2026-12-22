@@ -270,7 +270,7 @@ export function TreemapChart({
                   {showValue ? (
                     <span aria-hidden className="mt-0.5 block truncate text-base font-semibold text-strong tabular-nums">
                       {fmt(tile.value)}
-                      {!showShare && r.w >= 104 ? <span className="ml-1.5 text-small font-normal text-body">%{share(tile.value)}</span> : null}
+                      {!showShare && r.w >= 148 ? <span className="ml-1.5 text-small font-normal text-body">%{share(tile.value)}</span> : null}
                     </span>
                   ) : null}
                   {showShare ? (

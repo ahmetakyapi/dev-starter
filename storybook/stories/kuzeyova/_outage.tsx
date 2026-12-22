@@ -11,7 +11,6 @@ import { PolicyChecks, type PolicyCheck } from "@/components/ui/policy-checks";
 import { Input } from "@/components/ui/input";
 import { RecordList, type RecordItem } from "@/components/ui/record-list";
 import { CartoLegend, CartoMap, type CartoMarker, type CartoRegion } from "./_map-carto";
-import { ScheduleList, type ScheduleItem } from "@/components/ui/schedule-list";
 import { Select } from "@/components/ui/select";
 import { Tabs } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,7 +24,7 @@ import {
   PLAN_CAUSES,
   affectedCustomers,
   affectedSensitive,
-  dailyOpen,
+  dailyStarted,
   feederTransformers,
   impactOf,
   outageCountByRegion,
@@ -213,10 +212,10 @@ export function ArizaPage({ params, go }: PageProps) {
               ) : null}
             </Panel>
           </div>
-          <Panel id="ariza-gunluk" title="Günlük Açık Arıza" note="Her günün sonunda süren plansız kayıt sayısı.">
+          <Panel id="ariza-gunluk" title="Günlük Yeni Arıza" note="Her gün başlayan plansız kesinti sayısı.">
             <div className="grid gap-3 p-4 sm:p-5">
-              <StepCountChart data={dailyOpen(list, 30).map((v, i) => ({ label: new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(addDays(TODAY, i - 29)), value: v }))} title="Son 30 günün günlük açık arıza sayısı" unit=" arıza" />
-              <UnitLegend items={[{ label: "Açık Arıza", series: 1, value: `${open.length} bugün` }]} />
+              <StepCountChart data={dailyStarted(list, 30).map((v, i) => ({ label: new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(addDays(TODAY, i - 29)), value: v }))} title="Son 30 günde başlayan arıza sayısı" unit=" arıza" />
+              <UnitLegend items={[{ label: "Yeni Arıza", series: 1, value: `30 günde ${dailyStarted(list, 30).reduce((a, b) => a + b, 0)}` }]} />
             </div>
           </Panel>
         </div>
@@ -229,27 +228,6 @@ export function ArizaPage({ params, go }: PageProps) {
         <div className="grid gap-5 pt-5">
           <Panel id="ariza-planli" title="Planlı Çalışmalar" note="İş günü ve mesai içine oturur; duyuru çalışmadan en az 48 saat önce gider.">
             {planned.length ? <PlannedList rows={planned} go={go} /> : <EmptyStateX title="Planlı Çalışma Yok" hint="Çalışma Planla ile bir bakım ya da trafo değişimi ekleyebilirsin." />}
-          </Panel>
-          <Panel id="ariza-takvim" title="Takvim" note="Önümüzdeki planlı çalışmalar, tarih sırasıyla.">
-            <div className="p-4 sm:p-5">
-              {planned.length ? (
-                <ScheduleList
-                  label="Planlı Çalışma Takvimi"
-                  items={planned.slice(0, 8).map<ScheduleItem>((o) => ({
-                    id: o.id,
-                    at: `${dayKey(o.start)}T${clock.format(o.start)}`,
-                    time: `${clock.format(o.start)}-${o.end ? clock.format(o.end) : ""}`,
-                    day: new Intl.DateTimeFormat("tr-TR", { weekday: "short", day: "numeric" }).format(o.start),
-                    title: `${substation(o.substationId).name} · ${o.cause}`,
-                    detail: `${region(o.regionId).name} · ${fmtNum(o.affected)} abone`,
-                    color: 4,
-                    href: href("outages", { id: o.id }),
-                  }))}
-                />
-              ) : (
-                <p className="text-small text-muted">Planlı çalışma yok.</p>
-              )}
-            </div>
           </Panel>
         </div>
       ),
@@ -545,7 +523,7 @@ function OutageDetail({ o, patch, go, canOps, onSms, onClose }: { o: Outage; pat
             </Panel>
             <Panel id="ad-harita" title="Bölge" note={`${region(o.regionId).name} · ${o.feederId ? FEEDERS.find((f) => f.id === o.feederId)?.name : substation(o.substationId).name}`}>
               <div className="p-4 sm:p-5">
-                <div className="mx-auto max-w-md"><CartoMap title="Kesintinin Bölgesi" regions={regionMap} markers={regionMarkers} selectedId={o.regionId} /></div>
+                <div className="mx-auto max-w-3xl"><CartoMap title="Kesintinin Bölgesi" regions={regionMap} markers={regionMarkers} selectedId={o.regionId} /></div>
               </div>
             </Panel>
           </div>
@@ -839,7 +817,7 @@ function PlanDialog({ open, planFor, onClose, onPlan }: { open: boolean; planFor
   const shifted = keyOf(slot) !== date || slot.getHours() !== wantedHour;
   const end = new Date(slot.getTime() + Number(duration) * 3_600_000);
   const lead = Math.round((slot.getTime() - TODAY.getTime()) / 3_600_000);
-  const msg = `Bakim calismasi nedeniyle ${keyOf(slot)} tarihinde ${clock.format(slot)}-${clock.format(end)} saatleri arasinda ${region(t.reg).name} bolgesinde elektrik kesilecektir. Anlayisiniz icin tesekkur ederiz.`;
+  const msg = `Bakim calismasi nedeniyle ${keyOf(slot).split("-").reverse().join(".")} tarihinde ${clock.format(slot)}-${clock.format(end)} saatleri arasinda ${region(t.reg).name} bolgesinde elektrik kesilecektir. Anlayisiniz icin tesekkur ederiz.`;
 
   const planChecks: PolicyCheck[] = [
     { id: "gun", label: "İş Günü", detail: business ? "Seçilen gün iş günü" : "Seçilen gün iş günü değil", state: business ? "pass" : "warn" },
@@ -871,7 +849,7 @@ function PlanDialog({ open, planFor, onClose, onPlan }: { open: boolean; planFor
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <Input label="Tarih" type="date" value={date} min={dayKey(addDays(TODAY, 1))} onChange={(e) => setDate(e.target.value)} />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 [&_button]:min-w-0 [&>*]:min-w-0">
           <Select label="Başlangıç Saati" items={Array.from({ length: 10 }, (_, i) => String(i + 7).padStart(2, "0")).map((h) => ({ value: h, label: `${h}:00` }))} value={hour} onValueChange={(v) => v && setHour(v)} />
           <Select label="Süre" items={[2, 3, 4, 6, 8].map((h) => ({ value: String(h), label: `${h} Saat` }))} value={duration} onValueChange={(v) => v && setDuration(v)} />
         </div>

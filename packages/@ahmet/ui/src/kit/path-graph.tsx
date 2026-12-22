@@ -98,8 +98,8 @@ const SCROLL_FADE_CSS = `
 
 const COL = 232; // sütun genişliği
 const NODE_W = 172;
-const ROW = 72; // satır
-const NODE_H = 52;
+const ROW = 84; // satır
+const NODE_H = 64;
 const HEAD = 40; // aşama başlığı
 const PAD = 16;
 
@@ -168,10 +168,10 @@ export function PathGraph({ label, columns, start, goal, hideLegend = false, cla
       {hideLegend ? null : (
         <div aria-hidden className="mb-3 flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-micro text-muted">
           <span className="flex items-center gap-1.5">
-            <span className="h-0.5 w-5 rounded-full bg-danger" /> Kritik yol
+            <span className="h-0.5 w-5 rounded-full bg-danger" /> Kritik Yol
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-px w-5 bg-line-strong" /> Boşluğu var
+            <span className="h-px w-5 bg-line-strong" /> Boşluğu Var
           </span>
           <span className="flex items-center gap-1.5">
             <span className="path-graph-hatch size-3 rounded-[2px] border border-warning" /> Engel Var

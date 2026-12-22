@@ -83,7 +83,7 @@ import {
 } from "./_data-meter";
 import { findCustomer, patchOf } from "./_data-customer";
 import { effectiveMeters, effectiveReadings, getMeterOps, patchMeter, useMeterOps } from "./_ops";
-import { cutEligibility } from "./_cutpolicy";
+import { cutStatus } from "./_store";
 import { useCan } from "./_permissions";
 import {
   advanceWorkOrder,
@@ -914,7 +914,7 @@ function RelayDialog({ open, onClose, cutting, meter, customerId, go }: { open: 
     { value: "bakim", label: "Bakım Çalışması" },
   ];
   const label = REASONS.find((r) => r.value === reason)?.label ?? "";
-  const elig = useDerived(() => (open && cutting ? cutEligibility(customerId) : null), [open, cutting, customerId]);
+  const elig = useDerived(() => (open && cutting ? cutStatus(customerId) : null), [open, cutting, customerId]);
   const cannot = cutting && elig && !elig.eligible;
   const close = () => {
     setBlockers([]);

@@ -217,7 +217,8 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
         title: notice.title,
         label: notice.title,
         meta: notice.body ? `${notice.body} · az önce` : "az önce",
-        read: false,
+        // Kullanıcının kendi işleminin sonucu: akışa düşer ama okunmamış sayılmaz.
+        read: true,
         icon: notice.tone === "success" ? <CheckCircle2 /> : <Info />,
         tone: notice.tone === "success" ? "success" : "primary",
         at: new Date().toISOString(),

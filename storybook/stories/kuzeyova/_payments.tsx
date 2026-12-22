@@ -68,13 +68,13 @@ import {
   type EffectivePayment,
 } from "./_data-finance";
 import { useDerived } from "./_core";
-import { cutEligibility, reconnectSla, scheduleSlot } from "./_cutpolicy";
+import { reconnectSla, scheduleSlot } from "./_cutpolicy";
 import { allCustomers } from "./_data-customer";
 import { resolveBankLine, dueNow } from "./_data-invoice";
 import { PageHero, fmtNum, fmtPct, fmtTl, fmtTlCompact } from "./_kit";
 import { can, useCan } from "./_permissions";
 import { COLLECTION_SCOPE, collectionRate } from "./_selectors";
-import { cancelWorkOrder, getWorkOrders, requestCut, requestReconnect, sendNotice, useStoreVersion, useWorkOrders } from "./_store";
+import { cancelWorkOrder, cutStatus, getWorkOrders, requestCut, requestReconnect, sendNotice, useStoreVersion, useWorkOrders } from "./_store";
 import { CARD, IconTile, PageBody, PageHead, Panel, ReconBadge, href, useApp, type PageProps } from "./_ui";
 
 const PAGE_SIZE = 10;
@@ -186,11 +186,10 @@ function Collections({ params, go }: PageProps) {
             title="Günlere ve Kanallara Göre Tahsilat (bin ₺)"
             data={stacked}
             series={CHANNELS.map((ch, i) => ({ name: CHANNEL_LABEL[ch], color: ([1, 3, 2, 5] as const)[i] }))}
-            highlight={stacked.length - 1}
             unit=" bin ₺"
           />
         </ChartCard>
-        <ChartCard id="od-pay" className={CARD} label="Bu Ay Kanal Payı" value={tlShort(all.filter((p) => p.date.startsWith(monthKey)).reduce((s, p) => s + p.amount, 0))} change={null}>
+        <ChartCard id="od-pay" className={CARD} label="Bu Ay Kanal Payı (Gecikme Zammı Hariç)" value={tlShort(all.filter((p) => p.date.startsWith(monthKey)).reduce((s, p) => s + p.amount, 0))} change={null}>
           <BarList title="Kanala Göre Aylık Tahsilat" columns={["Kanal", "Bin ₺"]} items={share} valueFormat={{ maximumFractionDigits: 0 }} series={1} />
           <div className="mt-5 border-t border-line-soft pt-4">
             <p className="mb-2 text-small font-medium text-strong">Mutabakat Bekleyen · Bütün Dönemler</p>
@@ -237,6 +236,9 @@ function Collections({ params, go }: PageProps) {
 
 /* ============================== MUTABAKAT ==================================== */
 
+const SOFT_BLOCK = /^(Gecikme|Yazılı ihtar|İhtar bekleme)/;
+const NO_LINES: ReturnType<typeof unmatchedLines> = [];
+
 function Reconcile() {
   const { notify } = useApp();
   const fin = useFinance();
@@ -245,7 +247,9 @@ function Reconcile() {
   const [lineDialog, setLineDialog] = useState<BankLine | null>(null);
   const [how, setHow] = useState<"faturaya" | "avans" | "iade">("faturaya");
 
-  const lines = useMemo(() => unmatchedLines(fin), [fin]);
+  const allLines = useMemo(() => unmatchedLines(fin), [fin]);
+  // Eşleşmeyen satır banka dosyasından çıkar: dosya yoksa gösterilecek satır da yok.
+  const lines = file ? allLines : NO_LINES;
   const recentDays = Array.from({ length: 4 }, (_, i) => dayKey(addDays(TODAY, -i)));
   const waitingDays = recentDays.filter((d) => all.some((p) => p.date === d && p.recon === "bekliyor"));
   const pending = all.filter((p) => p.recon === "bekliyor" && recentDays.includes(p.date));
@@ -370,7 +374,7 @@ function Reconcile() {
 
       <Panel
         title="Eşleşmeyen Satırlar"
-        note={`${lines.length ? "Her satır faturaya atanır, avansa alınır ya da iade edilir." : "Bütün satırlar eşleşti."} Eski dönemlerden ${num.format(olderDiffs(fin))} tutar farkı ayrıca bekliyor.`}
+        note={`${!file ? "Banka dosyası yüklenince eşleşmeyen satırlar burada listelenir." : lines.length ? "Her satır faturaya atanır, avansa alınır ya da iade edilir." : "Bütün satırlar eşleşti."} Eski dönemlerden ${num.format(olderDiffs(fin))} tutar farkı ayrıca bekliyor.`}
         actions={
           <HoldButton
             tone="neutral"
@@ -389,7 +393,7 @@ function Reconcile() {
       >
         {lines.length === 0 ? (
           <div className="p-4">
-            <EmptyState icon={<ShieldCheck />} title="Çözülecek Satır Yok" hint={pending.length ? `${num.format(pending.length)} ödeme mutabakatı kapatmayı bekliyor.` : "Bütün ödemeler mutabık."} />
+            <EmptyState icon={<ShieldCheck />} title={file ? "Çözülecek Satır Yok" : "Banka Dosyası Bekleniyor"} hint={!file ? "Yukarıdan dosyayı yükle; sistemdeki ödemelerle karşılaştırılır." : pending.length ? `${num.format(pending.length)} ödeme mutabakatı kapatmayı bekliyor.` : "Bütün ödemeler mutabık."} />
           </div>
         ) : (
           <>
@@ -768,8 +772,8 @@ function Cuts({ go }: { go: PageProps["go"] }) {
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [confirm, setConfirm] = useState(false);
 
-  /* Kesilebilecek aboneler: vadesi geçmiş borcu olan; ihtar, bekleme, hassas abone, plan ve itiraz kuralları `cutEligibility`den. */
-  const candidates: (Candidate & { e: ReturnType<typeof cutEligibility> })[] = useDerived(() => {
+  /* Kesilebilecek aboneler: vadesi geçmiş borcu olan; ihtar, bekleme, hassas abone, plan ve itiraz kuralları `cutStatus`den. */
+  const candidates: (Candidate & { e: ReturnType<typeof cutStatus> })[] = useDerived(() => {
     const map = new Map<string, Candidate>();
     for (const i of allInvoices(fin).filter(isOverdue)) {
       const days = overdueDays(i);
@@ -777,7 +781,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
       map.set(i.customerId, { customerId: i.customerId, debt: (cur?.debt ?? 0) + dueNow(i).total, days: Math.max(cur?.days ?? 0, days), invoices: (cur?.invoices ?? 0) + 1 });
     }
     return [...map.values()]
-      .map((c) => ({ ...c, e: cutEligibility(c.customerId) }))
+      .map((c) => ({ ...c, e: cutStatus(c.customerId) }))
       .sort((a, b) => Number(b.e.eligible) - Number(a.e.eligible) || Number(!!b.e.noticeAt) - Number(!!a.e.noticeAt) || b.days - a.days || b.debt - a.debt)
       .slice(0, 20);
   }, [fin]);
@@ -805,9 +809,12 @@ function Cuts({ go }: { go: PageProps["go"] }) {
   const needNotice = selected.filter((c) => !c.e.noticeAt && c.e.overdueDays >= 15);
 
   const state = (c: (typeof candidates)[number]) => {
+    if (c.e.inProgress) return <Badge tone="primary" dot>Kesme Sürüyor</Badge>;
     if (c.e.eligible) return <Badge tone="danger" dot>Kesilebilir</Badge>;
-    if (!c.e.noticeAt) return <Badge tone={c.e.overdueDays >= 15 ? "warning" : "neutral"} dot>{c.e.overdueDays >= 15 ? "İhtar gerekli" : "Hatırlatma"}</Badge>;
-    return <Badge tone="warning" dot>İhtar bekleme</Badge>;
+    // Hassas abone, itiraz, plan: ihtarla açılmayan engel; rozet gerekçeyle aynı şeyi söyler.
+    if (!SOFT_BLOCK.test(c.e.blockers[0] ?? "")) return <Badge tone="neutral" dot>Kesme Dışı</Badge>;
+    if (!c.e.noticeAt) return <Badge tone={c.e.overdueDays >= 15 ? "warning" : "neutral"} dot>{c.e.overdueDays >= 15 ? "İhtar Gerekli" : "Hatırlatma"}</Badge>;
+    return <Badge tone="warning" dot>İhtar Bekleme</Badge>;
   };
   const reason = (c: (typeof candidates)[number]) => (c.e.eligible ? `Emir ${slotShort(slot)}` : c.e.blockers[0] ?? "");
 
@@ -857,7 +864,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
     }
     notify({
       title: created ? `${created} kesme emri oluşturuldu` : pending ? `${pending} kesme emri ikinci göz onayında` : "Kesme emri verilemedi",
-      body: [created ? `Planlı zaman: ${slotText(slot)}.` : "", pending ? `${pending} emir ikinci yetkilinin onayını bekliyor (Ayarlar → Uyum Merkezi).` : "", blocked.length ? `${blocked.length} abone kural nedeniyle atlandı.` : ""].filter(Boolean).join(" "),
+      body: [created ? `Planlı zaman: ${slotText(slot)}.` : "", pending ? `${pending} emir ikinci yetkilinin onayını bekliyor (Uyum Merkezi → Onaylar).` : "", blocked.length ? `${blocked.length} abone kural nedeniyle atlandı.` : ""].filter(Boolean).join(" "),
       tone: created ? "success" : "info",
     });
     setPicked([]);

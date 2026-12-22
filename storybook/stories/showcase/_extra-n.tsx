@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { Globe, Phone, Sparkles, Truck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ChartCard } from "@/components/ui/chart-card";
@@ -34,6 +34,8 @@ import {
   tlCompact,
   type PeriodStats,
   type Ticket,
+  FIRST_REPLY_GOAL,
+  TICKET_CHANNELS,
 } from "./_data";
 import { DEFAULT_MATRIX } from "./_state";
 import { CARD, Well, WellTitle, useApp } from "./_ui";
@@ -62,12 +64,18 @@ export function PanoOneriCard({ s, className }: { s: PeriodStats; className?: st
   });
   const slowest = replies.reduce((worst, n, d) => (n > replies[worst] ? d : worst), 0);
   const late = replies[slowest] > REPLY_GOAL_MIN;
+  // Ortalama hedefte olsa da bir kanal geride kalabilir: "Kanala Göre 30 Dakikada Yanıt" kartıyla aynı hesap.
+  const channels = TICKET_CHANNELS.map((channel) => {
+    const own = s.tickets.filter((t) => t.channel === channel);
+    return { channel, share: own.length ? own.filter((t) => (t.firstResponseMin ?? 999) <= REPLY_GOAL_MIN).length / own.length : 1 };
+  }).sort((a, b) => a.share - b.share);
+  const weak = channels[0].share < FIRST_REPLY_GOAL ? channels[0] : null;
   return (
     <Well labelledBy="pano-oneri" className={className}>
       <WellTitle id="pano-oneri" hint="Dönem verisinden türeyen tek öneri; uygulamak senin kararın.">
         Günün Önerisi
       </WellTitle>
-      <InsightCallout title={late ? `${WEEKDAY_ACC[slowest]} Günleri için Yanıt Kapasitesini Artır` : "Vardiya Aynı Kalabilir"} label="Öneri" icon={Sparkles} kind="insight" headingLevel={3}
+      <InsightCallout title={late ? `${WEEKDAY_ACC[slowest]} Günleri için Yanıt Kapasitesini Artır` : weak ? `Önce ${weak.channel} Taleplerini Yanıtla` : "Vardiya Aynı Kalabilir"} label="Öneri" icon={Sparkles} kind="insight" headingLevel={3}
         actions={
           <Button size="sm" variant="secondary" onClick={() => navigate("inbox")}>
             Gelen Kutusunu Aç
@@ -76,6 +84,8 @@ export function PanoOneriCard({ s, className }: { s: PeriodStats; className?: st
       >
         {late
           ? `${WEEKDAY_ACC[slowest]} günü ilk yanıt ortalama ${replies[slowest]} dakika sürdü; hedef ${REPLY_GOAL_MIN} dakika. O gün bir kişiyi talep kuyruğuna ayırmak yeterli olur.`
+          : weak
+          ? `${weak.channel} taleplerinde ${REPLY_GOAL_MIN} dakikada yanıt oranı %${Math.round(weak.share * 100)}; hedef %${Math.round(FIRST_REPLY_GOAL * 100)}. Günlük ortalama hedefin içinde, geciken bu kanal.`
           : `İlk yanıt her gün ${REPLY_GOAL_MIN} dakikalık hedefin içinde; en yavaş gün ${WEEKDAY_ACC[slowest]}, ortalama ${replies[slowest]} dakika. En çok talep ${WEEKDAY_ACC[busiest]} günü geldi (${num.format(counts[busiest])}).`}
       </InsightCallout>
     </Well>
@@ -329,6 +339,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
       <div className="px-3 pb-3">
         <LeverGrid label="Senaryo Kaldıraçları" className="xl:grid-cols-3">
           <LeverCard
+            icon={<Truck />}
             title="Geciken Siparişleri Teslim Et"
             effect={`+${fmt(levers.late)}`}
             effectNote="aylık, üç aya yayılır"
@@ -338,6 +349,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
             description="Gecikmiş siparişlerin toplamı üç ayda tahsil edilir."
           />
           <LeverCard
+            icon={<Phone />}
             title="Telefon Sepetini %5 Büyüt"
             effect={`+${fmt(levers.phone)}`}
             effectNote="aylık"
@@ -347,6 +359,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
             description="Varsayım: telefon siparişlerinde ortalama tutar %5 artar."
           />
           <LeverCard
+            icon={<Globe />}
             title="Web Dönüşümünü %4 Artır"
             effect={`+${fmt(levers.web)}`}
             effectNote="aylık"

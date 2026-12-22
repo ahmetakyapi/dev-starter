@@ -222,7 +222,7 @@ const SHORTCUTS = [
 /** Sık sorulanlar: kuyu içinde akordeon; Ctrl+F kapalı yanıtı da bulur. */
 export function FaqSection() {
   const faq: [string, string][] = [
-    ["Kurulum Ne Kadar Sürer?", "E-posta ve web formunu bağlamak birkaç dakika sürer; ekip aynı gün gelen kutusuna girer."],
+    ["Kurulum Ne Kadar Sürer?", "E-posta ve web formunu bağlamak yaklaşık 2 dakika sürer; ekip aynı gün gelen kutusuna girer."],
     ["Verilerim Kimde Kalır?", "Talepler ve müşteriler senin hesabında; istediğin an CSV ya da JSON olarak dışa aktarırsın."],
     ["Asistan Benim Yerime Gönderir mi?", "Hayır. Asistan taslak yazar ve önerir; gönderme ve onay kararı her zaman insanda."],
     ["Ekip Büyüyünce Ne Olur?", "Yeni kişiyi eklersin, rolünü ve kuyruğunu seçersin; ücret kişi başınadır."],

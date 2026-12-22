@@ -19,7 +19,7 @@ import { TickMeter } from "@/components/ui/tick-meter";
 import { Textarea } from "@/components/ui/textarea";
 import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { audit } from "./_audit";
-import { REGIONS, TODAY, daysBetween, dayLabel, parseDay, region } from "./_data";
+import { REGIONS, TODAY, addDays, dayKey, daysBetween, dayLabel, parseDay, region } from "./_data";
 import { CITY_DISTRICTS } from "./_data-customer";
 import {
   APPLICATION_KIND_LABEL,
@@ -271,7 +271,7 @@ export function BasvurularPage({ params, go }: PageProps) {
       />
       <PageBody>
         <PageHero
-          primary={{ label: "Açık Başvuru", value: fmtNum(stats.open), foot: `${stats.sla} başvuru SLA hedefini aştı`, icon: <ClipboardList />, goodWhen: "down", to: { page: "applications", params: { g: "sla" } } }}
+          primary={{ label: "Açık Başvuru", value: fmtNum(stats.open), foot: "Enerjilenen ve reddedilenler dışında", icon: <ClipboardList />, goodWhen: "down", to: { page: "applications", params: { g: "acik" } } }}
           secondary={[
             { label: "SLA Aşımı", value: fmtNum(stats.sla), foot: "Aşamada hedef süreyi geçenler", to: { page: "applications", params: { g: "sla" } } },
             { label: "Evrak Eksik", value: fmtNum(stats.docs), foot: "Belge tamamlanmadan keşif yok", to: { page: "applications", params: { g: "evrak" } } },
@@ -387,9 +387,15 @@ function ApplicationSheet({ app, onClose }: { app: Application | undefined; onCl
   const linked = work.filter((w) => w.linkedId === app.id);
   const missingDocs = app.docs.filter((d) => !d.ok);
 
+  // Geçilen aşamalar: başvuru günü ile şimdiki aşamaya giriş arasında, sırayla.
+  const passed: TimelineEvent[] = STAGE_ORDER.slice(1, app.stage === "red" ? 1 : idx).map((s, i, list) => {
+    const day = dayKey(addDays(parseDay(app.createdAt), Math.round((totalDays(app) * (i + 1)) / (list.length + 1))));
+    return { id: `s-${s}`, at: day, when: dayLabel(day), title: `${stageLabel(s)} Tamamlandı`, tone: "success" as const };
+  }).reverse();
   const events: TimelineEvent[] = [
-    ...(app.stage === "tamam" || app.stage === "red" ? [{ id: "end", at: app.stageSince, when: dayLabel(app.stageSince), title: app.stage === "tamam" ? "Enerjilendi, abonelik açıldı" : "Başvuru reddedildi", description: app.note, tone: (app.stage === "tamam" ? "success" : "danger") as TimelineEvent["tone"] }] : [{ id: "stage", at: app.stageSince, when: dayLabel(app.stageSince), title: `${stageLabel(app.stage)} aşamasında`, description: `${daysIn(app)} gündür; hedef ${SLA_DAYS[app.stage]} gün`, tone: (slaOver(app) > 0 ? "danger" : "primary") as TimelineEvent["tone"] }]),
+    ...(app.stage === "tamam" || app.stage === "red" ? [{ id: "end", at: app.stageSince, when: dayLabel(app.stageSince), title: app.stage === "tamam" ? "Enerjilendi, Abonelik Açıldı" : "Başvuru Reddedildi", description: app.note, tone: (app.stage === "tamam" ? "success" : "danger") as TimelineEvent["tone"] }] : [{ id: "stage", at: app.stageSince, when: dayLabel(app.stageSince), title: `${stageLabel(app.stage)} Aşamasında`, description: `${daysIn(app)} gündür; hedef ${SLA_DAYS[app.stage]} gün`, tone: (slaOver(app) > 0 ? "danger" : "primary") as TimelineEvent["tone"] }]),
     ...linked.map((w) => ({ id: w.id, at: w.createdAt.toISOString(), when: dayLabel(w.createdAt.toISOString().slice(0, 10)), title: `${WORK_TYPE_LABEL[w.type]} iş emri ${w.id}`, description: WORK_STATUS_LABEL[w.status], tone: (w.status === "tamamlandi" ? "success" : "neutral") as TimelineEvent["tone"] })),
+    ...passed,
     { id: "created", at: app.createdAt, when: dayLabel(app.createdAt), title: "Başvuru Alındı", description: `${APPLICATION_KIND_LABEL[app.kind]} · ${app.assignedTo}`, tone: "neutral" },
   ];
 

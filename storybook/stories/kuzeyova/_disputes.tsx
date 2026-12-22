@@ -354,7 +354,7 @@ function DisputeSheet({ dispute: d, onClose }: { dispute: Dispute | undefined; o
             <Fact label="Atanan" value={d.assignedTo} />
             <Fact label="Karar" value={d.decision ? (d.decision === "kabul" ? "Kabul" : d.decision === "red" ? "Red" : "Kısmi kabul") : "Henüz yok"} />
           </dl>
-          <p className="rounded-xl bg-surface p-4 text-base text-body"><span className="block text-small font-medium text-muted">Abonenin gerekçesi</span>{d.reason}</p>
+          <p className="rounded-xl bg-surface p-4 text-base text-body"><span className="block text-small font-medium text-muted">Abonenin Gerekçesi</span>{d.reason}</p>
 
           {invoice ? (
             <Panel title="İtiraz Edilen Fatura" note={invoice.id} id="itiraz-fatura">
@@ -364,7 +364,7 @@ function DisputeSheet({ dispute: d, onClose }: { dispute: Dispute | undefined; o
                 <Fact label="Tüketim" value={`${fmtNum(invoice.usageKwh)} kWh`} />
                 <Fact label="Durum" value={invoice.cancelled ? "İptal edildi" : invoice.dispute ? "İtirazlı" : "Geçerli"} />
                 <Fact label="Kalan" value={fmtTl(owed(invoice))} />
-                <Fact label="Fatura" value={<a className="text-primary-ink hover:underline" href={href("invoices", { id: invoice.id })}>Faturayı aç</a>} />
+                <Fact label="Fatura" value={<a className="text-primary-ink hover:underline" href={href("invoices", { id: invoice.id })}>Faturayı Aç</a>} />
               </dl>
             </Panel>
           ) : null}
@@ -628,8 +628,8 @@ function CreditsTab({ credits }: { credits: readonly Credit[] }) {
   ];
   const items: RecordItem[] = rows.map((c) => ({
     id: c.id,
-    title: `${c.id} · ${CREDIT_SOURCE_LABEL[c.source]}`,
-    subtitle: customerName(c.customerId),
+    title: customerName(c.customerId),
+    subtitle: `${c.id} · ${CREDIT_SOURCE_LABEL[c.source]}`,
     value: fmtTl(c.amount),
     meta: dayLabel(c.createdAt),
     status: <Badge tone={CREDIT_STATUS[c.status].tone}>{CREDIT_STATUS[c.status].label}</Badge>,
@@ -652,7 +652,7 @@ function CreditsTab({ credits }: { credits: readonly Credit[] }) {
         id="alacak-liste"
       >
         <div className="border-b border-line-soft px-4 py-3 sm:px-5">
-          <Select label="Kaynak" value={source || "all"} onValueChange={(v) => setSource(v && v !== "all" ? v : "")} items={[{ value: "all", label: "Hepsi" }, ...(Object.keys(CREDIT_SOURCE_LABEL) as CreditSource[]).map((s) => ({ value: s, label: CREDIT_SOURCE_LABEL[s] }))]} />
+          <Select className="sm:max-w-64" label="Kaynak" value={source || "all"} onValueChange={(v) => setSource(v && v !== "all" ? v : "")} items={[{ value: "all", label: "Hepsi" }, ...(Object.keys(CREDIT_SOURCE_LABEL) as CreditSource[]).map((s) => ({ value: s, label: CREDIT_SOURCE_LABEL[s] }))]} />
         </div>
         <div className="max-md:hidden">
           <DataTable<Credit> caption="Alacak listesi" columns={columns} rows={rows} rowKey={(c) => c.id} density="comfortable" on="surface" stickyFirst={false} minWidth="52rem" empty={<EmptyStateX title="Bu Kaynakta Alacak Yok" />} />

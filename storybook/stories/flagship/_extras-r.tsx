@@ -133,7 +133,7 @@ function HideBarWell() {
 /* ── Tanıtım ──────────────────────────────────────────────────────────── */
 export function ProfileIntroCell() {
   return (
-    <Cell file="profile-intro" name="Profil Açılışı" note="Avatar, ad, tazelik satırı, koyu hap eylem, anlamına göre oynayan ikonlar." span={3} align="stretch">
+    <Cell file="profile-intro" name="Profil Açılışı" note="Avatar, ad, tazelik satırı, hap eylem, anlamına göre oynayan ikonlar." span={3} align="stretch">
       <ProfileIntro
         name="Ece Doğan"
         titleAs="h2"

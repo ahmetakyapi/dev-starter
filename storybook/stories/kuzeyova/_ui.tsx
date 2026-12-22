@@ -22,6 +22,7 @@ import {
   METER_STATUS_LABEL,
   READING_STATUS_LABEL,
   RECON_LABEL,
+  TODAY_KEY,
 } from "./_data";
 import { detailCrumb } from "./_crumb";
 
@@ -176,7 +177,7 @@ export function PageHead({ title, description, actions, crumb, greeting }: { tit
             <span aria-hidden className="size-1.5 rounded-full bg-success" />
             Güncellendi · 21 Kas, 10:40
           </span>
-          <NotificationCenter items={notifications} onMarkRead={markRead} />
+          <NotificationCenter now={`${TODAY_KEY}T10:40`} items={notifications} onMarkRead={markRead} />
         </div>
       </div>
       {detail ? <Breadcrumb items={items} className="px-4 pt-2 sm:px-6 lg:hidden" /> : null}

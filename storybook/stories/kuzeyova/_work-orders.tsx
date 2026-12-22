@@ -155,8 +155,8 @@ export function IsEmirleriPage({ params, go }: PageProps) {
           .map<KanbanCard>((w) => ({
             id: w.id,
             // "\u00a0·": ayraç önceki kelimeye yapışık; satır "· Merkez" diye başlamaz.
-            title: `${WORK_TYPE_LABEL[w.type]}\u00a0· ${w.customerId ? customerOf(w.customerId).name : region(w.regionId).name}`,
-            tags: [{ label: region(w.regionId).name, tone: TYPE_TONE(w.type) }, ...(isOpen(w) && slaLeft(w) < 0 ? [{ label: "SLA Aşıldı", tone: "chart-6" as const }] : [])],
+            title: w.customerId ? `${customerOf(w.customerId).name}\u00a0· ${region(w.regionId).name}` : region(w.regionId).name,
+            tags: [{ label: WORK_TYPE_LABEL[w.type], tone: TYPE_TONE(w.type) }, ...(isOpen(w) && slaLeft(w) < 0 ? [{ label: "SLA Aşıldı", tone: "chart-6" as const }] : [])],
             assignee: w.assignee ? { name: w.assignee } : undefined,
             due: dayKey(w.scheduled),
           })),
@@ -180,8 +180,9 @@ export function IsEmirleriPage({ params, go }: PageProps) {
       } else if (to === "tamamlandi") {
         setCompleteFor(w.id);
       } else {
+        // Atama durumu zaten "Atandı"ya taşır; yalnız kalan adımlar ilerletilir.
         if (!w.assignee) assignWorkOrder(w.id, crewOf(w.regionId));
-        for (let i = from; i < next; i++) advanceWorkOrder(w.id);
+        for (let i = w.assignee ? from : Math.max(from, 1); i < next; i++) advanceWorkOrder(w.id);
         notify({ title: `${w.id} ${WORK_STATUS_LABEL[to as WorkStatus]} Durumuna Taşındı`, body: !w.assignee ? `${crewOf(w.regionId)} otomatik atandı` : w.assignee, tone: "success" });
       }
       break;
@@ -342,7 +343,7 @@ export function IsEmirleriPage({ params, go }: PageProps) {
             filters={filters}
             onRemoveFilter={removeFilter}
             onClearFilters={() => { setValue({}); setQ(""); }}
-            drawer={{ groups: GROUPS, value, onChange: setValue, resultCount: filtered.length, resultLabel: (n) => `${n} iş emrini göster` }}
+            drawer={{ groups: GROUPS, value, onChange: setValue, resultCount: filtered.length, resultLabel: (n) => `${n} İş Emrini Göster` }}
             summary={`${fmtNum(filtered.length)} iş emri`}
             actions={
               <SegmentedControl<ViewId>
@@ -380,9 +381,10 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
   const advance = () => {
     if (!w || !nextStatus) return;
     if (nextStatus === "tamamlandi") return onComplete(w.id);
-    if (!w.assignee) assignWorkOrder(w.id, crewOf(w.regionId));
-    advanceWorkOrder(w.id);
-    notify({ title: `${w.id} ${WORK_STATUS_LABEL[nextStatus]} Durumuna Geçti`, tone: "success" });
+    // Atama emri "Atandı"ya kendisi taşır; ayrıca ilerletmek bir adımı atlardı.
+    if (nextStatus === "atandi") assignWorkOrder(w.id, w.assignee ?? crewOf(w.regionId));
+    else advanceWorkOrder(w.id);
+    notify({ title: `${w.id} ${WORK_STATUS_LABEL[nextStatus]} Durumuna Geçti`, body: nextStatus === "atandi" ? w.assignee ?? crewOf(w.regionId) : undefined, tone: "success" });
   };
   const meter = w?.meterId ?? (w?.customerId ? metersFor(w.customerId)[0]?.id : undefined);
   return (
@@ -415,7 +417,6 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
                 factors={[
                   { label: "SLA", value: slaLeft(w) < 0 ? `${fmtDur(-slaLeft(w) * 60)} Aşıldı` : `${fmtDur(slaLeft(w) * 60)} Kaldı`, hint: `${w.slaHours} saat hedef`, tone: slaLeft(w) < 0 ? "danger" : slaLeft(w) < 2 ? "warning" : "neutral" },
                   { label: "Ekip", value: w.assignee ? "Atandı" : "Atanmadı", hint: w.assignee ?? "Önce ekip yönlendir", tone: w.assignee ? "neutral" : "warning" },
-                  { label: "Bağlı Kayıt", value: link ? link.label : "Yok", hint: link ? "Arıza ya da çağrıyla bağlantılı" : "Bağımsız iş emri", tone: "neutral" },
                   { label: "Açık Kalma", value: fmtDur(Math.round(elapsedH(w) * 60)), hint: "Açılıştan bu yana", tone: "neutral" },
                 ]}
               />
@@ -424,8 +425,8 @@ function DetailSheet({ w, view, canEdit, onClose, go, onComplete }: { w: WorkOrd
               <div><dt className="text-muted">Abone</dt><dd className="font-medium text-strong">{cust ? <a href={href("customers", { id: cust.id })} className="hover:underline">{cust.name}</a> : "Bölge geneli"}</dd></div>
               <div><dt className="text-muted">Sayaç</dt><dd className="font-medium text-strong">{meter ? <a href={href("meters", { id: meter })} className="kz-mono hover:underline">{meter}</a> : "—"}</dd></div>
               <div><dt className="text-muted">Bağlı Kayıt</dt><dd className="font-medium text-strong">{link ? <a href={link.to} className="hover:underline">{link.label}</a> : "—"}</dd></div>
-              <div><dt className="text-muted">Atanan</dt><dd className="font-medium text-strong">{w.assignee ?? "Atanmadı"}</dd></div>
-              <div><dt className="text-muted">SLA</dt><dd className="font-medium text-strong"><SlaBadge w={w} />{!isOpen(w) ? `${w.slaHours} saat hedefti` : ""}</dd></div>
+              {isOpen(w) ? null : <div><dt className="text-muted">Atanan</dt><dd className="font-medium text-strong">{w.assignee ?? "Atanmadı"}</dd></div>}
+              {isOpen(w) ? null : <div><dt className="text-muted">SLA</dt><dd className="font-medium text-strong">{w.slaHours} saat hedefti</dd></div>}
               <div><dt className="text-muted">Açılış</dt><dd className="font-medium text-strong">{dateTime(w.createdAt)}</dd></div>
             </dl>
             {w.result && (w.result.oldSerial || w.result.newSerial || w.result.note) ? (

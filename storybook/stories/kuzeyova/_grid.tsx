@@ -6,7 +6,6 @@ import { AreaChart } from "@/components/ui/area-chart";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
 import { GaugeChart } from "@/components/ui/gauge-chart";
-import { ImpactBar } from "@/components/ui/impact-bar";
 import { InsightCallout } from "@/components/ui/insight-callout";
 import { StatusList } from "@/components/ui/status-list";
 import { TreeTable, type TreeTableRow } from "@/components/ui/tree-table";
@@ -17,9 +16,10 @@ import { buildGrid, customerOf, impactOf, isSensitive, loadOf, loadTone, transfo
 import { CartoLegend, CartoMap, type CartoMarker, type CartoRegion } from "./_map-carto";
 import { EmptyStateX, PageHero, RowAnchor, RowLink, fmtDec, fmtNum, fmtPct, useListKeys } from "./_kit";
 import { openOutages, overloadedTransformers } from "./_selectors";
+import { averageUsage } from "./_data-customer";
 import { useProducers } from "./_store";
 import { useCan } from "./_permissions";
-import { PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
+import { PageBody, PageHead, Panel, href, type PageProps } from "./_ui";
 
 /* ------------------------------------------------------------------------ */
 /* Ortak                                                                     */
@@ -101,10 +101,11 @@ export function SebekePage({ params, go }: PageProps) {
   });
 
   const expanded = useMemo(() => {
-    const base = grid.map((g) => g.id);
+    // Açılışta yalnız en dolu merkez açık: 13 merkez taranır, 39 fider ekranı doldurmaz.
+    const base = [[...grid].sort((a, b) => b.pct - a.pct)[0]?.id ?? ""];
     if (!selected) return base;
     const tr = transformer(selected);
-    return [...base, tr.feederId];
+    return [tr.substationId, tr.feederId];
   }, [grid, selected]);
   const rows = useMemo(() => grid.map((g) => rowOf(g, feedersWithOutage, selected)), [grid, feedersWithOutage, selected]);
 
@@ -212,13 +213,12 @@ export function SebekePage({ params, go }: PageProps) {
 
 function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
   // Ayrıntı haritanın altında: seçilince görünür alana gelir, basış boşa gitmiş gibi durmaz.
-  const anchor = useRef<HTMLSpanElement>(null);
+  const anchor = useRef<HTMLElement>(null);
   useEffect(() => {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const raf = requestAnimationFrame(() => anchor.current?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }));
     return () => cancelAnimationFrame(raf);
   }, [id]);
-  const { notify } = useApp();
   const canPlan = useCan("sayac") || useCan("musteri");
   const t = transformer(id);
   const l = loadOf(id);
@@ -239,7 +239,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
   const transfer = sameFeeder[0];
 
   return (
-    <section aria-labelledby="trafo-baslik" className="grid gap-5">
+    <section ref={anchor} aria-labelledby="trafo-baslik" className="grid scroll-mt-20 gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="trafo-baslik" className="text-heading font-semibold text-strong">
           {t.name} <span className="text-base font-normal text-muted">· {substation(t.substationId).name} · {FEEDERS.find((f) => f.id === t.feederId)?.name.split(" · ")[1]} · {fmtNum(t.kva)} kVA</span>
@@ -259,9 +259,8 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
       <div className="grid gap-5 lg:grid-cols-5">
         <Panel id="trafo-doluluk" title="Doluluk" note={`Kullanılabilir kapasite ${fmtDec(t.kva * 0.9, 0)} kVA (güç faktörü 0,9 varsayımı)`} className="lg:col-span-2">
           <div className="grid gap-3 p-4 sm:p-5">
-            <GaugeChart title={`${t.name} doluluğu`} parts={[{ label: "Doluluk", value: pct, series: 1 }]} max={Math.max(100, pct)} label="Doluluk" />
+            <GaugeChart title={`${t.name} doluluğu`} parts={[{ label: "Doluluk", value: pct, series: pct >= LIMIT ? 6 : 1 }]} max={Math.max(100, pct)} label="Doluluk" />
             <p className="text-center text-small text-muted"><Badge tone={tone} dot>{TONE_LABEL[tone]}</Badge> · yük {fmtDec(l?.loadKw ?? 0)} kW · bağlı {fmtNum(l?.connectedKva ?? 0)} kVA</p>
-            <ImpactBar label="Kapasite Kullanımı" current={l?.loadKw ?? 0} added={0} limit={t.kva * 0.9} warnAt={LIMIT} format={(n) => `${fmtDec(n, 0)} kW`} />
             {pct >= LIMIT ? (
               <InsightCallout kind="warning" label="Öneri" title="Yük Dengeleme Öner" headingLevel={3}>
                 Doluluk %{LIMIT} sınırının üstünde. {transfer ? `Yük aktarımı için aynı fiderdeki ${transformer(transfer.id).name} (${fmtPct(transfer.loadPct)}) uygun görünüyor.` : "Aynı fiderde aktarım için boş trafo yok."}
@@ -284,7 +283,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                 <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
                   <a href={href("customers", { id: c.id })} className="min-w-0 flex-1 truncate text-base font-medium text-strong hover:underline">{c.name}</a>
                   {isSensitive(c) ? <Badge tone="danger">Hassas</Badge> : null}
-                  <span className="text-small text-muted tabular-nums">{c.voltage} · {fmtNum(c.baseKwh)} kWh/ay</span>
+                  <span className="text-small text-muted tabular-nums">{c.voltage} · {fmtNum(averageUsage(c))} kWh/ay</span>
                 </li>
               ))}
             </ul>
@@ -325,13 +324,6 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
             </div>
           ))}
         </div>
-        {canPlan ? (
-          <div className="border-t border-line-soft p-4 sm:px-5">
-            <Button size="sm" variant="primary" onClick={() => { notify({ title: "Planlı Çalışma Formu Açıldı", body: `${t.name} önceden seçili`, tone: "info" }); go("outages", { tab: "planli", plan: id }); }}>
-              Bu Trafo için Çalışma Planla
-            </Button>
-          </div>
-        ) : null}
       </Panel>
     </section>
   );

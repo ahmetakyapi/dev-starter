@@ -721,7 +721,7 @@ function InvoiceList({ params, go }: PageProps) {
                   if (view === id) changeView("kuyruk");
                 },
               }}
-              drawer={{ groups: FILTER_GROUPS, value: filters, onChange: (v) => { setFilters(v); setPicked([]); }, resultCount: filtered.length, resultLabel: (n) => `${num.format(n)} faturayı göster` }}
+              drawer={{ groups: FILTER_GROUPS, value: filters, onChange: (v) => { setFilters(v); setPicked([]); }, resultCount: filtered.length, resultLabel: (n) => `${num.format(n)} Faturayı Göster` }}
             />
           </div>
           {body}
@@ -1154,7 +1154,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                 <section aria-labelledby="fd-abone">
                   <h2 id="fd-abone" className="text-micro font-semibold tracking-wide text-muted">ABONE</h2>
                   <p className="mt-1.5 font-semibold text-strong">{c.name}</p>
-                  <p className="text-small text-body">{c.address}, {c.district}</p>
+                  <p className="text-small text-body">{c.address}</p>
                   <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-small">
                     <dt className="text-muted">Tesisat No</dt><dd className="kz-mono text-body">{c.installation}</dd>
                     <dt className="text-muted">Tür / Gerilim</dt><dd className="text-body">{KIND_LABEL[c.kind]} · {c.voltage}</dd>

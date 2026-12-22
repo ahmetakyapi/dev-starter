@@ -104,7 +104,7 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
       onBlurCapture={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="flex items-start gap-3">
-        <div role="tablist" aria-label={label} className="-mx-1 flex min-w-0 flex-1 snap-x gap-6 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:gap-10">
+        <div role="tablist" aria-label={label} className="-mx-1 flex min-w-0 flex-1 snap-x gap-6 overflow-x-auto px-1 pb-1 max-sm:pr-8 max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:gap-10">
           {steps.map((s, i) => {
             const on = i === index;
             return (

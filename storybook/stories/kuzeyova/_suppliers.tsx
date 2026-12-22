@@ -55,6 +55,7 @@ import {
   type TransferRow,
 } from "./_data-supply";
 import { PageHero, fmtKwh, fmtNum, fmtTl, fmtTlCompact } from "./_kit";
+import { averageUsage } from "./_data-customer";
 import { useCan } from "./_permissions";
 import { useStoreVersion } from "./_store";
 import { CARD, IconTile, PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
@@ -740,7 +741,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
     },
     { key: "v", header: "Gerilim", render: (c) => c.voltage },
     { key: "f", header: "Seçim", render: (c) => (c.free ? <Badge tone="primary">Serbest tüketici</Badge> : <Badge tone="neutral">Görevli tedarik</Badge>) },
-    { key: "u", header: "Aylık Tüketim", numeric: true, render: (c) => `${num.format(c.baseKwh)} kWh` },
+    { key: "u", header: "Aylık Tüketim", numeric: true, render: (c) => `${num.format(averageUsage(c))} kWh` },
   ];
 
   return (
@@ -769,7 +770,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
         />
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
-          <ChartCard id="td-tuketim" className={`${CARD} xl:col-span-3`} label="Abonelerinin Tüketimi" value={fmtKwh(row.usage)} change={trend[4] ? Math.round(((trend[5] - trend[4]) / trend[4]) * 1000) / 10 : null} changeLabel="önceki aya göre" action={<Badge tone="neutral">Aylık, MWh</Badge>}>
+          <ChartCard id="td-tuketim" className={`${CARD} xl:col-span-3`} label="Abonelerinin Tüketimi" value={fmtKwh(row.usage)} change={trend[3] ? Math.round(((trend[4] - trend[3]) / trend[3]) * 1000) / 10 : null} changeLabel="Eylüle göre" action={<Badge tone="neutral">Aylık, MWh</Badge>}>
             <AreaChart title={`${s.name} abonelerinin aylık tüketimi`} labels={TREND_LABELS} series={[{ label: "Tüketim", values: trend, series: 1 }]} unit="MWh" valueFormat={{ maximumFractionDigits: 1 }} />
           </ChartCard>
 
@@ -870,7 +871,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
                   id: c.id,
                   title: c.name,
                   subtitle: `${c.id} · ${c.voltage}`,
-                  value: `${num.format(c.baseKwh)} kWh`,
+                  value: `${num.format(averageUsage(c))} kWh`,
                   status: c.free ? <Badge tone="primary">Serbest</Badge> : <Badge tone="neutral">Görevli</Badge>,
                   href: href("customers", { id: c.id }),
                   onSelect: () => go("customers", { id: c.id }),
@@ -890,7 +891,7 @@ function SupplierProfile({ s, mine }: { s: Supplier; mine: readonly (typeof CUST
   const total = Math.max(1, mine.length);
   const free = mine.filter((c) => c.free).length;
   const og = mine.filter((c) => c.voltage === "OG").length;
-  const kwh = mine.reduce((a, c) => a + c.baseKwh, 0);
+  const kwh = mine.reduce((a, c) => a + averageUsage(c), 0);
   const daysLeft = Math.max(0, Math.round((parseDay(s.contractEnd).getTime() - TODAY.getTime()) / 86_400_000));
   const monthsLeft = Math.round(daysLeft / 30.4);
   const byKind = [...mine.reduce((m, c) => m.set(c.kind, (m.get(c.kind) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);

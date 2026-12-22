@@ -93,7 +93,7 @@ export function buildItems(now = Date.now()): Item[] {
           <b className="font-medium">Mert Aksoy</b> <Mono>{quote.id}</Mono> teklifinde %{ASKED_DISCOUNT} indirim için onayını istiyor
         </>
       ),
-      meta: `Onay · Satış kuralının %${MAX_DISCOUNT} sınırını aşıyor · 4\u00a0dk\u00a0önce`,
+      meta: `Onay · Satış kuralının %${MAX_DISCOUNT} sınırını aşıyor\u00a0· 4\u00a0dk\u00a0önce`,
       read: false,
     },
     {
@@ -109,7 +109,7 @@ export function buildItems(now = Date.now()): Item[] {
           <b className="font-medium">{member(invoice.assignee).name}</b> düzeltilmiş proformayı <Mono>{invoice.id}</Mono> talebine yükledi
         </>
       ),
-      meta: `Gelen Kutusu · ${customer(invoice.customerId).name} · 15\u00a0dk\u00a0önce`,
+      meta: `Gelen Kutusu · ${customer(invoice.customerId).name}\u00a0· 15\u00a0dk\u00a0önce`,
       read: true,
     },
     {
@@ -124,7 +124,7 @@ export function buildItems(now = Date.now()): Item[] {
           <b className="font-medium">Can Demir</b> senden bahsetti: “@Deniz {customer(late.customerId).name}’nın kargosu hala aktarmada, müşteriyi sen arar mısın?”
         </>
       ),
-      meta: `Gelen Kutusu · ${late.id} · 25\u00a0dk\u00a0önce`,
+      meta: `Gelen Kutusu · ${late.id.replace("-", "\u2011")}\u00a0· 25\u00a0dk\u00a0önce`,
       read: false,
     },
     {
@@ -140,7 +140,7 @@ export function buildItems(now = Date.now()): Item[] {
           Kargo bağlantısının anahtarının süresi doldu: <b className="font-medium">{num.format(DELAYED.length)} siparişin</b> takibi bekliyor
         </>
       ),
-      meta: "Sistem · Entegrasyonlar · 40\u00a0dk\u00a0önce",
+      meta: "Sistem · Entegrasyonlar\u00a0· 40\u00a0dk\u00a0önce",
       read: false,
     },
     {

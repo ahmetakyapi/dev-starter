@@ -6,6 +6,7 @@ import { MapOptions } from "./_map-options";
 import { KuzeyovaApp } from "./_app";
 import { KitGallery } from "./_kit-demo";
 import { settle } from "./_settle";
+import { cutStatus, getWorkOrders } from "./_store";
 
 /** Telefonda masaüstü öğeleri gizli: yalnızca görüneni tıkla. */
 function visible(el: Element | null | undefined): el is HTMLElement {
@@ -119,6 +120,26 @@ export const Suppliers: Story = { name: "Tedarikçiler", args: { initialPage: "s
 export const Outages: Story = { name: "Arıza ve Kesintiler", args: { initialPage: "outages" }, play: async ({ globals }) => settle(globals) };
 export const Reports: Story = { name: "Raporlar", args: { initialPage: "reports" }, play: async ({ globals }) => settle(globals) };
 export const Settings: Story = { name: "Ayarlar", args: { initialPage: "settings" }, play: async ({ globals }) => settle(globals) };
+
+/** Açık iş emrinde "Atandı Olarak İşaretle" tek adım ilerler; bir adımı atlayıp "Yolda"ya geçmez. */
+export const WorkOrders: Story = {
+  name: "İş Emirleri",
+  args: { initialPage: "workorders" },
+  play: testOnly(async ({ canvasElement, globals }) => {
+    if (deepLinked()) return;
+    await settle(globals);
+    const cut = getWorkOrders().find((w) => w.type === "kesme" && w.status === "acik" && w.customerId);
+    expect(cut).toBeTruthy();
+    // Açık kesme emri olan aboneye ikinci emir verilemez.
+    expect(cutStatus(cut!.customerId!)).toMatchObject({ eligible: false, inProgress: true });
+    const body = within(canvasElement.ownerDocument.body);
+    const name = CUSTOMERS.find((c) => c.id === cut!.customerId)!.name;
+    await userEvent.click(within(canvasElement).getAllByText(new RegExp(name)).filter(visible)[0]);
+    await userEvent.click(await body.findByRole("button", { name: /Atandı Olarak İşaretle/ }));
+    await waitFor(() => expect(getWorkOrders().find((w) => w.id === cut!.id)).toMatchObject({ status: "atandi" }));
+    expect(getWorkOrders().find((w) => w.id === cut!.id)?.assignee).toBeTruthy();
+  }),
+};
 
 export const Kit: Story = {
   name: "Kit (Ortak Parçalar)",

@@ -39,9 +39,11 @@ export function TicketStackCard({ s, className }: { s: PeriodStats; className?: 
     label,
     values: TICKET_CHANNELS.map((ch) => s.tickets.filter((t) => (t.date.getDay() + 6) % 7 === i && t.channel === ch).length),
   }));
-  const busiest = data.reduce((best, d, i) => (d.values.reduce((a, b) => a + b, 0) > data[best].values.reduce((a, b) => a + b, 0) ? i : best), 0);
+  const totals = data.map((d) => d.values.reduce((a, b) => a + b, 0));
+  // Eşit günler birlikte yazılır; biri seçilip öteki saklanmaz.
+  const busiest = totals.flatMap((n, i) => (n > 0 && n === Math.max(...totals) ? [WEEKDAY_NAMES[i]] : []));
   return (
-    <ChartCard className={cn(CARD, className)} id="pano-gun-kanal" label="Gün ve Kanala Göre Talep" value={`${WEEKDAY_NAMES[busiest]} En Yoğun`}>
+    <ChartCard className={cn(CARD, className)} id="pano-gun-kanal" label="Gün ve Kanala Göre Talep" value={busiest.length === 0 ? "Talep Yok" : busiest.length <= 2 ? `${busiest.join(" ve ")} En Yoğun` : `${busiest.length} Gün Eşit Yoğun`}>
       {/* Üst boşluk: en yüksek sütunun toplam balonu başlığa binmesin. */}
       <div className="pt-6">
         <StackedBarChart

@@ -319,7 +319,7 @@ function RoutesTab({ go }: { go: PageProps["go"] }) {
                 items={READER_NAMES.map((n) => ({ value: n, label: n }))}
               />
               <div className="mt-auto flex flex-wrap gap-2">
-                <Button variant={isOpen ? "primary" : "secondary"} size="sm" onClick={() => setOpenId(r.regionId)} aria-pressed={isOpen}>
+                <Button variant="secondary" size="sm" className={isOpen ? "bg-surface-raised" : undefined} onClick={() => setOpenId(r.regionId)} aria-pressed={isOpen}>
                   <ClipboardList aria-hidden /> Rotayı Göster
                 </Button>
                 <Button
@@ -801,8 +801,8 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
               factors={[
                 { label: "Bu Dönem Tüketim", value: kwh(reading.usage.total), tone: "danger" },
                 { label: "Beklenen (Son 3 Dönem)", value: exp ? kwh(exp) : "—" },
-                { label: "Sapma", value: exp ? `%${Math.round((reading.usage.total / exp) * 100) - 100}` : "—", tone: "warning", hint: "Önceki üç doğrulanmış okumanın ortalamasına göre" },
-                ...reading.flags.map((f) => ({ label: FLAG_LABEL[f], value: "Bayrak", tone: "warning" as const })),
+                { label: "Sapma", value: exp ? `${reading.usage.total < exp ? "−" : "+"}%${Math.abs(Math.round((reading.usage.total / exp) * 100) - 100)}` : "—", tone: "warning", hint: "Önceki üç doğrulanmış okumanın ortalamasına göre" },
+                ...reading.flags.map((f) => ({ label: FLAG_LABEL[f], value: "Var", tone: "warning" as const })),
               ]}
             />
           ) : null}

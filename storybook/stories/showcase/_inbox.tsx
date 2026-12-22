@@ -527,6 +527,8 @@ export function GelenPage() {
                 Görünüm
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
+                {/* Sütun seçimi tablo içindir; telefonda liste kart düzenindedir. */}
+                <div className="contents max-md:hidden">
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>Sütunlar</DropdownMenuLabel>
                   <DropdownMenuCheckboxItem checked={showChannel} onCheckedChange={setShowChannel}>
@@ -537,6 +539,7 @@ export function GelenPage() {
                   </DropdownMenuCheckboxItem>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
+                </div>
                 <DropdownMenuItem
                   icon={<Download />}
                   shortcut="E"

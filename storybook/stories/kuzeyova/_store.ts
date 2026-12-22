@@ -1,9 +1,10 @@
 import { createSlice, nextId, resetAll, useDerived, useStoreVersion, bump } from "./_core";
 import { audit, auditDenied } from "./_audit";
 import { applyTariff, getSettings } from "./_settings";
-import { cutEligibility, markNotice, scheduleSlot } from "./_cutpolicy";
-import { can, createApproval, currentUser, decideApproval, requiresFourEyes, type Approval } from "./_permissions";
+import { cutEligibility, markNotice, scheduleSlot, type CutEligibility } from "./_cutpolicy";
+import { can, createApproval, currentUser, decideApproval, getApprovals, requiresFourEyes, type Approval } from "./_permissions";
 import { advanceCut, cancelInvoice, clearCutStage, recordPayment, resolveDispute as resolveInvoiceDispute } from "./_data-finance";
+import { CREWS } from "./_data-operations";
 import { addCustomer, addHistory, findCustomer, metersFor, patchCustomer } from "./_data-customer";
 import { assignOutageCrew, closeOutage, createOutage, effectiveOutages, patchMeter } from "./_ops";
 import {
@@ -37,7 +38,7 @@ import {
   type StockMeter,
   type StockStatus,
 } from "./_data-new";
-import { NOTICES, SUBSTATIONS, SUPPLIERS, TODAY, TODAY_KEY, TRANSFORMERS, WORK_ORDERS, addDays, dayKey, type Customer, type Meter, type WorkOrderType } from "./_data";
+import { NOTICES, REGIONS, SUBSTATIONS, SUPPLIERS, TODAY, TODAY_KEY, TRANSFORMERS, WORK_ORDERS, addDays, dayKey, type Customer, type Meter, type WorkOrderType } from "./_data";
 
 /**
  * Portal'ının TEK deposu: ortak bayrak, yeni varlıklar ve bütün sayfa
@@ -118,8 +119,12 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
   WORK_ORDERS.map((w, i) => {
     // Tohum dağılımı: planlı işlerin bir kısmı atanmış, yolda ya da sahada (kanban dolu görünsün).
     const planned = w.status === "planlandi";
-    const stage: WorkStatus = !planned ? (w.status === "tamamlandi" ? "tamamlandi" : "iptal") : (["acik", "acik", "atandi", "atandi", "yolda", "sahada", "acik"] as const)[i % 7];
-    const crew = ["Ekip A (Merkez)", "Ekip B (Kıyı)", "Ekip C (Vadi)", "Ekip D (Ova)", "Ekip E (Yayla)", "Ekip F (Sanayi)"][i % 6];
+    const drawn: WorkStatus = !planned ? (w.status === "tamamlandi" ? "tamamlandi" : "iptal") : (["acik", "acik", "atandi", "atandi", "yolda", "sahada", "acik"] as const)[i % 7];
+    // Yoldaki ya da sahadaki iş bugünün işidir. Kesme iş günü dışında yapılmaz: ekibi atanmış bekler.
+    const inField = drawn === "yolda" || drawn === "sahada";
+    const stage: WorkStatus = inField && w.type === "kesme" ? "atandi" : drawn;
+    const scheduled = stage !== "atandi" && inField ? new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate(), 9, stage === "yolda" ? 30 : 0) : w.scheduled;
+    const crew = CREWS[Math.max(0, REGIONS.findIndex((r) => r.id === w.regionId))];
     // Açılış bugünden önce: planlı işler son iki gün içinde, tamamlananlar işten iki gün önce açılmış.
     const createdAt = planned ? new Date(TODAY.getTime() - (4 + ((i * 11) % 44)) * 3_600_000) : addDays(w.scheduled, -2);
     const movedAt = planned ? new Date((createdAt.getTime() + TODAY.getTime()) / 2) : w.scheduled;
@@ -130,7 +135,7 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
     customerId: w.customerId,
     meterId: null,
     regionId: w.regionId,
-    scheduled: w.scheduled,
+    scheduled,
     createdAt,
     assignee: stage === "acik" || stage === "iptal" ? null : crew,
     reason: w.reason,
@@ -189,18 +194,18 @@ export function cancelWorkOrder(id: string, reason?: string) {
   const w = workOrders.get().find((x) => x.id === id);
   if (!w || w.status === "tamamlandi") return;
   patchWork(id, (x) => ({ ...x, status: "iptal", history: [...x.history, { at: new Date(2026, 10, 21, 10, 40 + ++workClock), status: "iptal", by: currentUser().name }] }));
-  if (w.customerId && (w.type === "kesme" || w.type === "baglama")) patchCustomer(w.customerId, { pendingWork: null }, { title: `${WORK_TYPE_LABEL[w.type]} emri iptal edildi`, description: reason, tone: "neutral" });
+  if (w.customerId && (w.type === "kesme" || w.type === "baglama")) patchCustomer(w.customerId, { pendingWork: null }, { title: `${WORK_TYPE_LABEL[w.type]} Emri İptal Edildi`, description: reason, tone: "neutral" });
   audit("İş emrini iptal etti", id, WORK_STATUS_LABEL[w.status], reason ?? "İptal");
 }
 
 function completeWorkOrder(w: WorkOrderX) {
   const meterId = w.meterId ?? (w.customerId ? findMeterId(w.customerId) : null);
   if (w.type === "kesme" && w.customerId) {
-    patchCustomer(w.customerId, { status: "kesik", pendingWork: null }, { title: "Enerji kesildi", description: `İş emri ${w.id}`, tone: "danger" });
+    patchCustomer(w.customerId, { status: "kesik", pendingWork: null }, { title: "Enerji Kesildi", description: `İş emri ${w.id}`, tone: "danger" });
     if (meterId) patchMeter(meterId, { relay: "kesik" });
     advanceCut([w.customerId], "kesildi");
   } else if (w.type === "baglama" && w.customerId) {
-    patchCustomer(w.customerId, { status: "aktif", pendingWork: null }, { title: "Enerji yeniden bağlandı", description: `İş emri ${w.id}`, tone: "success" });
+    patchCustomer(w.customerId, { status: "aktif", pendingWork: null }, { title: "Enerji Yeniden Bağlandı", description: `İş emri ${w.id}`, tone: "success" });
     if (meterId) patchMeter(meterId, { relay: "acik" });
     clearCutStage(w.customerId);
   } else if (w.type === "sayac-degisim" && meterId) {
@@ -228,15 +233,24 @@ export function sendNotice(customerId: string): boolean {
   }
   markNotice(customerId);
   advanceCut([customerId], "ihtar");
-  patchCustomer(customerId, {}, { title: "Yazılı ihtar gönderildi", description: "Bekleme süresi başladı", tone: "warning" });
+  patchCustomer(customerId, {}, { title: "Yazılı İhtar Gönderildi", description: "Bekleme süresi başladı", tone: "warning" });
   return true;
 }
 
 function createCutOrder(customerId: string, reason: string): WorkOrderX {
   const wo = createWorkOrder({ type: "kesme", customerId, reason, slaHours: 72 });
-  patchCustomer(customerId, { pendingWork: { id: wo.id, kind: "kesme", reason, date: dayKey(wo.scheduled) } }, { title: "Kesme emri verildi", description: `${wo.id} · ${dayKey(wo.scheduled)}`, tone: "warning" });
+  patchCustomer(customerId, { pendingWork: { id: wo.id, kind: "kesme", reason, date: dayKey(wo.scheduled) } }, { title: "Kesme Emri Verildi", description: `${wo.id} · ${dayKey(wo.scheduled)}`, tone: "warning" });
   advanceCut([customerId], "kesme-emri");
   return wo;
+}
+
+/** Kesme uygunluğu + süren iş: açık emri ya da bekleyen onayı olan aboneye ikinci kesme emri verilmez. */
+export function cutStatus(customerId: string): CutEligibility & { inProgress: boolean } {
+  const e = cutEligibility(customerId);
+  const order = workOrders.get().find((w) => w.type === "kesme" && w.customerId === customerId && w.status !== "tamamlandi" && w.status !== "iptal");
+  const approval = getApprovals().find((a) => a.kind === "kesme" && a.target === customerId && a.status === "bekliyor");
+  const hold = order ? `Açık kesme emri var: ${order.id}` : approval ? `Kesme onayı bekliyor: ${approval.id}` : null;
+  return hold ? { ...e, eligible: false, inProgress: true, blockers: [hold, ...e.blockers] } : { ...e, inProgress: false };
 }
 
 /** Kesme emri: yetki, kural (ihtar, bekleme, hassas abone, itiraz, plan) ve iki göz onayı denetlenir. */
@@ -245,7 +259,7 @@ export function requestCut(customerId: string, reason: string): CutResult {
     auditDenied("Kesme emri verdi", customerId);
     return { ok: false, status: "yetki", blockers: ["Kesme emri yetkiniz yok"] };
   }
-  const e = cutEligibility(customerId);
+  const e = cutStatus(customerId);
   if (!e.eligible) {
     audit("Kesme emri reddedildi (kural)", customerId, undefined, e.blockers.join("; "), false);
     return { ok: false, status: "engelli", blockers: e.blockers };
@@ -265,7 +279,7 @@ export function requestReconnect(customerId: string, reason: string): WorkOrderX
     return null;
   }
   const wo = createWorkOrder({ type: "baglama", customerId, reason, slaHours: 24, scheduled: scheduleSlot(TODAY_KEY, 9) });
-  patchCustomer(customerId, { pendingWork: { id: wo.id, kind: "baglama", reason, date: dayKey(wo.scheduled) } }, { title: "Bağlama emri verildi", description: wo.id, tone: "primary" });
+  patchCustomer(customerId, { pendingWork: { id: wo.id, kind: "baglama", reason, date: dayKey(wo.scheduled) } }, { title: "Bağlama Emri Verildi", description: wo.id, tone: "primary" });
   advanceCut([customerId], "baglama-emri");
   return wo;
 }

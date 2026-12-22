@@ -1,6 +1,6 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
 import { Check } from "lucide-react";
-import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, type ComponentProps, type KeyboardEvent, type ReactNode } from "react";
 import { Sheet } from "./sheet";
 import { cn } from "../utils";
 
@@ -55,6 +55,8 @@ type FilterSheetProps = {
   /** "Temizle" etkin mi; verilmezse herhangi bir grupta seçim varsa. */
   canClear?: boolean;
   title?: ReactNode;
+  /** Açıldığı kenar; geniş ekranda uzun şerit yerine "right" kullan. */
+  side?: ComponentProps<typeof Sheet>["side"];
   description?: ReactNode;
   clearLabel?: string;
   children?: ReactNode;
@@ -78,6 +80,7 @@ export function FilterSheet({
   onClear,
   canClear,
   title = "Filtre ve Sıralama",
+  side,
   description,
   clearLabel = "Temizle",
   children,
@@ -89,6 +92,7 @@ export function FilterSheet({
     <Sheet
       open={open}
       onOpenChange={onOpenChange}
+      side={side}
       title={title}
       description={description}
       footer={

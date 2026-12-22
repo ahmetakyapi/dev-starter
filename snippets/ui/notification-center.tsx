@@ -48,6 +48,8 @@ type NotificationCenterProps = {
   items: readonly NotificationItem[];
   onMarkRead: (ids: string[]) => void;
   onOpen?: (item: NotificationItem) => void;
+  /** "Bugün / Dün" ayrımının ve "dk önce"nin sayıldığı an (ISO). Verilmezse açılış anı; sabit tarihli demoda ver. */
+  now?: string;
   className?: string;
 };
 
@@ -92,7 +94,7 @@ function initials(name: string) {
 
 const ORDER = ["Bugün", "Dün", "Bu Hafta", "Daha Önce"] as const;
 
-export function NotificationCenter({ items, onMarkRead, onOpen, className }: NotificationCenterProps) {
+export function NotificationCenter({ items, onMarkRead, onOpen, now: clockNow, className }: NotificationCenterProps) {
   const [now, setNow] = useState(0);
   const uid = useId();
   const unread = items.filter((item) => !item.read);
@@ -110,7 +112,7 @@ export function NotificationCenter({ items, onMarkRead, onOpen, className }: Not
   })).filter((group) => group.list.length > 0);
 
   return (
-    <Base.Root onOpenChange={(open) => open && setNow(Date.now())}>
+    <Base.Root onOpenChange={(open) => open && setNow(clockNow ? new Date(clockNow).getTime() : Date.now())}>
       <Base.Trigger
         aria-label={triggerLabel}
         className={cn(

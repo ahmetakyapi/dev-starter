@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowRight, BookOpenCheck, ClipboardList, Gauge, Lightbulb, Receipt, Route, UserPlus, Users, WifiOff, Zap } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpenCheck, ClipboardList, Gauge, Lightbulb, Receipt, Route, UserPlus, Users, WifiOff, Wrench, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AreaChart } from "@/components/ui/area-chart";
 import { Badge } from "@/components/ui/badge";
@@ -182,7 +182,7 @@ function Brief({ go, tip }: { go: PageProps["go"]; tip: ReactNode }) {
     { label: "Okuma Turu", icon: <Route />, page: "field" as const },
     { label: "Arıza Kaydı", icon: <Zap />, page: "outages" as const },
     { label: "Tahakkuk", icon: <ClipboardList />, page: "invoices" as const },
-    { label: "Yeni Abone", icon: <UserPlus />, page: "register" as const },
+    { label: "İş Emirleri", icon: <Wrench />, page: "workorders" as const },
   ];
   return (
     <section aria-labelledby="pano-brief" className="grid content-start overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line">

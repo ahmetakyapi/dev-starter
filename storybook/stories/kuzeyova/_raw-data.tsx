@@ -492,7 +492,7 @@ export function HamVeriPage({ params, go }: PageProps) {
                 {saved.map((q) => (
                   <li key={q.id} className="flex items-center gap-2 px-4 py-3 sm:px-5">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-base font-medium text-strong">{q.name}</p>
+                      <p className="text-base font-medium text-pretty text-strong">{q.name}</p>
                       <p className="truncate text-small text-muted">
                         {meterById(q.meterId)?.serial} · {RANGES.find((r) => r.value === q.range)?.label} · {measureOf(q.measure).label}
                       </p>

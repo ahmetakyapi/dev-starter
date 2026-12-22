@@ -156,11 +156,11 @@ export function areaPath(points: readonly Point[], baseline: number): string {
 }
 
 /** 0'dan başlayan "yuvarlak" eksen değerleri: 1, 2, 2,5, 5 × 10ⁿ adımlarla. */
-export function niceTicks(max: number, count = 4): number[] {
+export function niceTicks(max: number, count = 4, whole = false): number[] {
   if (!(max > 0)) return [0, 1];
   const raw = max / count;
   const pow = 10 ** Math.floor(Math.log10(raw));
-  const step = ([1, 2, 2.5, 5, 10].find((s) => s * pow >= raw) ?? 10) * pow;
+  const step = ([1, 2, 2.5, 5, 10].find((s) => s * pow >= raw && (!whole || Number.isInteger(s * pow))) ?? 10) * pow;
   const top = Math.ceil(max / step) * step;
   return Array.from({ length: Math.round(top / step) + 1 }, (_, i) => Math.round(i * step * 1e6) / 1e6);
 }
@@ -212,7 +212,7 @@ export function AreaChart({
 
   const n = labels.length;
   const max = Math.max(...series.flatMap((s) => s.values.map((v) => v ?? 0)), 0);
-  const ticks = niceTicks(max);
+  const ticks = niceTicks(max, 4, valueFormat?.maximumFractionDigits === 0);
   const top = ticks.at(-1) || 1;
   const x = (i: number) => (n < 2 ? W / 2 : (i / (n - 1)) * W);
   const y = (v: number) => H - (v / top) * H;

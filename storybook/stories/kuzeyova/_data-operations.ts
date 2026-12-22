@@ -64,7 +64,7 @@ export const SUPPLIER_SHORT: Record<string, string> = {
   "S-06": "Çağ",
 };
 
-/** Dağıtım bedeli, TL/kWh (`_data.ts` fatura üretimiyle aynı değerler). */
+/** Dağıtım bedeli, ₺/kWh (`_data.ts` fatura üretimiyle aynı değerler). */
 export const DIST_RATE: Record<CustomerKind, number> = { bireysel: 0.79, ticari: 0.66, sanayi: 0.31, tarim: 0.4 };
 export const YEKDEM_RATE = 0.06;
 
@@ -344,20 +344,20 @@ export const PERMISSION_START: Record<string, readonly RoleId[]> = {
 
 export type Tariff = { id: string; label: string; unit: string; value: number; effective: string; by: string; note: string };
 export const TARIFFS_START: readonly Tariff[] = [
-  { id: "dist-bireysel", label: "Dağıtım Bedeli (Konut)", unit: "TL/kWh", value: DIST_RATE.bireysel, effective: "2026-07-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
-  { id: "dist-ticari", label: "Dağıtım Bedeli (Ticarethane)", unit: "TL/kWh", value: DIST_RATE.ticari, effective: "2026-07-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
-  { id: "dist-sanayi", label: "Dağıtım Bedeli (Sanayi)", unit: "TL/kWh", value: DIST_RATE.sanayi, effective: "2026-07-01", by: "Aylin Yıldırım", note: "OG abone" },
-  { id: "dist-tarim", label: "Dağıtım Bedeli (Tarımsal Sulama)", unit: "TL/kWh", value: DIST_RATE.tarim, effective: "2026-07-01", by: "Aylin Yıldırım", note: "Sulama sezonu tarifesi" },
-  { id: "yekdem", label: "YEKDEM Bedeli", unit: "TL/kWh", value: YEKDEM_RATE, effective: "2026-10-01", by: "Selin Akgül", note: "Aylık ilan edilen birim bedel" },
+  { id: "dist-bireysel", label: "Dağıtım Bedeli (Konut)", unit: "₺/kWh", value: DIST_RATE.bireysel, effective: "2026-07-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
+  { id: "dist-ticari", label: "Dağıtım Bedeli (Ticarethane)", unit: "₺/kWh", value: DIST_RATE.ticari, effective: "2026-07-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
+  { id: "dist-sanayi", label: "Dağıtım Bedeli (Sanayi)", unit: "₺/kWh", value: DIST_RATE.sanayi, effective: "2026-07-01", by: "Aylin Yıldırım", note: "OG abone" },
+  { id: "dist-tarim", label: "Dağıtım Bedeli (Tarımsal Sulama)", unit: "₺/kWh", value: DIST_RATE.tarim, effective: "2026-07-01", by: "Aylin Yıldırım", note: "Sulama sezonu tarifesi" },
+  { id: "yekdem", label: "YEKDEM Bedeli", unit: "₺/kWh", value: YEKDEM_RATE, effective: "2026-10-01", by: "Aylin Yıldırım", note: "Aylık ilan edilen birim bedel" },
   { id: "fon-konut", label: "Enerji Fonu (Konut)", unit: "% (enerji bedeli)", value: 3, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
   { id: "fon-diger", label: "Enerji Fonu (Diğer Aboneler)", unit: "% (enerji bedeli)", value: 1, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
   { id: "btv", label: "Belediye Tüketim Vergisi (Konut ve Ticarethane)", unit: "% (enerji + dağıtım)", value: 5, effective: "2025-01-01", by: "Aylin Yıldırım", note: "Sanayide %1, tarımda yok" },
   { id: "kdv", label: "KDV (Konut ve Ticarethane)", unit: "%", value: 20, effective: "2025-01-01", by: "Aylin Yıldırım", note: "Tarımsal sulamada %10" },
-  { id: "gecikme", label: "Gecikme Zammı", unit: "% (aylık)", value: 2.5, effective: "2024-01-01", by: "Selin Akgül", note: "ÖRNEK PARAMETRE · vade sonrası gün bazlı, tarih aralıklı oran tablosu" },
-  { id: "iletim", label: "İletim (Sistem Kullanım) Bedeli", unit: "TL/kWh", value: DEFAULT_PARAMS.transmission, effective: "2026-07-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · faturada dağıtım kaleminin içinde" },
+  { id: "gecikme", label: "Gecikme Zammı", unit: "% (aylık)", value: 2.5, effective: "2024-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · vade sonrası gün bazlı, tarih aralıklı oran tablosu" },
+  { id: "iletim", label: "İletim (Sistem Kullanım) Bedeli", unit: "₺/kWh", value: DEFAULT_PARAMS.transmission, effective: "2026-07-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · faturada dağıtım kaleminin içinde" },
   { id: "reaktif-endukt", label: "Reaktif Sınır (Endüktif)", unit: "% (aktife oran)", value: DEFAULT_PARAMS.reactiveInductiveLimit * 100, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı; konut muaf" },
   { id: "reaktif-kapasitif", label: "Reaktif Sınır (Kapasitif)", unit: "% (aktife oran)", value: DEFAULT_PARAMS.reactiveCapacitiveLimit * 100, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · doğrulanmalı" },
-  { id: "reaktif-bedel", label: "Aşan Reaktif Bedeli", unit: "TL/kVArh", value: DEFAULT_PARAMS.reactiveRate, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE" },
+  { id: "reaktif-bedel", label: "Aşan Reaktif Bedeli", unit: "₺/kVArh", value: DEFAULT_PARAMS.reactiveRate, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE" },
   { id: "guc-asim", label: "Sözleşme Gücü Aşım Bedeli", unit: "TL/kW", value: DEFAULT_PARAMS.powerOverRate, effective: "2025-01-01", by: "Aylin Yıldırım", note: "ÖRNEK PARAMETRE · yalnız OG" },
   { id: "t2-carpan", label: "Puant (T2) Fiyat Çarpanı", unit: "× T1", value: DEFAULT_PARAMS.zoneMultiplier.t2, effective: "2025-01-01", by: "Aylin Yıldırım", note: `ÖRNEK PARAMETRE · ${DEFAULT_PARAMS.zoneHours.t2}` },
   { id: "t3-carpan", label: "Gece (T3) Fiyat Çarpanı", unit: "× T1", value: DEFAULT_PARAMS.zoneMultiplier.t3, effective: "2025-01-01", by: "Aylin Yıldırım", note: `ÖRNEK PARAMETRE · ${DEFAULT_PARAMS.zoneHours.t3}` },
@@ -418,29 +418,55 @@ export const AUDIT_ACTIONS = ["Okuma onayladı", "Okumayı düzeltti", "Fatura i
 
 const AUDIT_PERMISSION: Partial<Record<(typeof AUDIT_ACTIONS)[number], string>> = { "Okuma onayladı": "okuma", "Okumayı düzeltti": "okuma", "Fatura itirazını kapattı": "fatura", "Tarife güncelledi": "tarife", "Sayaç değiştirdi": "sayac", "Kullanıcı davet etti": "kullanici", "Kesme emri oluşturdu": "kesme", "Şablon düzenledi": "kullanici", "Mutabakatı onayladı": "odeme", "Abone kaydetti": "musteri" };
 
+/** Tarife değişikliği kendi geçmişinden, giriş de o günkü ilk işlemden türer: ikisi rastgele seçilmez. */
+const AUDIT_DRAWN = AUDIT_ACTIONS.filter((a) => a !== "Giriş yaptı" && a !== "Tarife güncelledi");
+
 export const AUDIT_LOG: readonly AuditEntry[] = (() => {
   const rand = seeded(90210);
-  const rows: AuditEntry[] = [];
-  let at = TODAY.getTime();
-  for (let i = 0; i < 48; i++) {
-    at -= int(rand, 14, 190) * 60_000;
-    let u = pick(rand, USERS.filter((x) => x.active));
-    const action = pick(rand, AUDIT_ACTIONS);
+  const active = USERS.filter((x) => x.active);
+  const rows: Omit<AuditEntry, "id">[] = [];
+  // Mesai 08-18; Cumartesi yalnız bugün (nöbet). Mesai dışına düşen kayıt önceki iş gününün akşamına çekilir.
+  const intoHours = (d: Date) => {
+    let t = new Date(d);
+    const today = () => dayKey(t) === dayKey(TODAY);
+    while (t.getHours() < 9 || t.getHours() >= 18 || (!today() && (t.getDay() === 0 || t.getDay() === 6))) {
+      t = t.getHours() >= 18 && (today() || (t.getDay() !== 0 && t.getDay() !== 6)) ? new Date(t.getFullYear(), t.getMonth(), t.getDate(), 17, 40 - int(rand, 0, 25)) : new Date(t.getFullYear(), t.getMonth(), t.getDate() - 1, 17, 40 - int(rand, 0, 25));
+    }
+    return t;
+  };
+  let at = TODAY;
+  for (let i = 0; i < 40; i++) {
+    at = intoHours(new Date(at.getTime() - int(rand, 14, 150) * 60_000));
+    let u = pick(rand, active);
+    const action = pick(rand, AUDIT_DRAWN);
     // Günlük yetki matrisiyle tutar: yetkisiz işlem ya yetkili kişiye yazılır ya da (seyrek) reddedilir.
     const perm = AUDIT_PERMISSION[action];
     const can = (x: SettingsUser) => !perm || PERMISSION_START[perm].includes(x.role);
-    if (!can(u) && rand() < 0.75) u = pick(rand, USERS.filter((x) => x.active && can(x)));
+    if (!can(u) && rand() < 0.75) u = pick(rand, active.filter(can));
     const c = pick(rand, CUSTOMERS);
     const target =
-      action === "Giriş yaptı" ? "Portal"
-      : action === "Tarife güncelledi" ? pick(rand, TARIFFS_START).label
-      : action === "Şablon düzenledi" ? pick(rand, TEMPLATES_START).label
+      action === "Şablon düzenledi" ? pick(rand, TEMPLATES_START).label
       : action === "Kullanıcı davet etti" ? "Yeni kullanıcı"
       : action === "Rapor indirdi" ? "Aylık tahakkuk raporu"
       : action === "Mutabakatı onayladı" ? `Ödeme ${c.id}`
       : `${c.id} · ${c.name}`;
-    const denied = !can(u);
-    rows.push({ id: `L-${9000 + i}`, at: new Date(at), user: u.name, action, target, ip: `10.24.${int(rand, 1, 9)}.*`, ok: !denied });
+    rows.push({ at, user: u.name, action, target, ip: `10.24.${int(rand, 1, 9)}.*`, ok: can(u) });
   }
-  return rows;
+  // Her kişinin her günü bir girişle başlar; son giriş kaydı da buradan okunur (`USERS` altında).
+  const firsts = new Map<string, Omit<AuditEntry, "id">>();
+  for (const r of rows) firsts.set(`${r.user}|${dayKey(r.at)}`, r);
+  for (const r of firsts.values()) rows.push({ at: new Date(r.at.getFullYear(), r.at.getMonth(), r.at.getDate(), 8, int(rand, 5, 55)), user: r.user, action: "Giriş yaptı", target: "Portal", ip: r.ip, ok: true });
+  // Günlüğün kapsadığı günlerde işlem yapmadan giren kişinin girişi de kayıtlıdır.
+  const oldest = rows.reduce((m, r) => (r.at < m ? r.at : m), TODAY);
+  for (const u of active) {
+    const seed = new Date(u.lastLogin);
+    if (seed >= oldest && !firsts.has(`${u.name}|${dayKey(seed)}`)) rows.push({ at: seed, user: u.name, action: "Giriş yaptı", target: "Portal", ip: `10.24.${int(rand, 1, 9)}.*`, ok: true });
+  }
+  return rows.sort((a, b) => b.at.getTime() - a.at.getTime()).map((r, i) => ({ ...r, id: `L-${9000 + i}` }));
 })();
+
+// Son giriş günlükten okunur: "Oturum ve Güvenlik" ile "Denetim İzi" aynı saati gösterir.
+for (const u of USERS) {
+  const last = AUDIT_LOG.find((e) => e.user === u.name && e.action === "Giriş yaptı");
+  if (last) u.lastLogin = `${dayKey(last.at)}T${String(last.at.getHours()).padStart(2, "0")}:${String(last.at.getMinutes()).padStart(2, "0")}`;
+}

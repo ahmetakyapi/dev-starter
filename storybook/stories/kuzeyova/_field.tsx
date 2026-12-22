@@ -145,7 +145,7 @@ export function SahaPage({ go }: PageProps) {
                       </div>
                       {s.state === "okundu" ? <Badge tone="success" dot>Okundu</Badge> : s.state === "kuyrukta" ? <Badge tone="warning" dot>Gönderilecek</Badge> : s.state === "erisilemedi" ? <Badge tone="neutral" dot>Erişilemedi</Badge> : <Badge tone={s.meter.status === "iletisim-yok" ? "warning" : "neutral"} dot>{s.meter.status === "iletisim-yok" ? "İletişim yok" : "Bekliyor"}</Badge>}
                     </div>
-                    <p className="flex items-start gap-1.5 text-base text-body"><MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />{c.address}, {c.district}</p>
+                    <p className="flex items-start gap-1.5 text-base text-body"><MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />{c.address}</p>
                     <p className="text-small text-muted">{c.name} · beklenen {exp ? `${fmtKwh(Math.round(exp * 0.7))} – ${fmtKwh(Math.round(exp * 1.3))}` : "bilinmiyor"}</p>
                     {s.state === "bekliyor" ? (
                       <Button variant={next ? "primary" : "secondary"} size="sm" className="mt-1 w-full justify-center" onClick={() => setActive(s.meter.id)} disabled={!canRead}>
@@ -190,7 +190,7 @@ export function SahaPage({ go }: PageProps) {
               <li>Saha okumasında <strong className="text-strong">fotoğraf zorunlu</strong>; endeks ekranı net görünmeli.</li>
               <li>Geri sayım ya da ani sıçrama varsa yerinde tekrar okuma ve onay kutusu gerekir; kayıt “şüpheli”ye düşer.</li>
               <li>Erişilemeyen durakta neden seçilir; durak bir sonraki tura aktarılır.</li>
-              <li>Çevrimdışıyken girilenler cihazda kalır ve bağlantı gelince gönderilip depoya yazılır.</li>
+              <li>Çevrimdışıyken girilenler cihazda kalır ve bağlantı gelince kendiliğinden gönderilir.</li>
             </ul>
           </Panel>
         </aside>
@@ -322,7 +322,7 @@ function StopSheet({ stop, onClose, offline }: { stop: Meter | null; onClose: ()
       side="right"
       size="xl"
       title={stop ? `Durak · ${stop.serial}` : "Durak"}
-      description={stop && c ? `${c.name} · ${c.address}, ${c.district}` : undefined}
+      description={stop && c ? `${c.name} · ${c.address}` : undefined}
       icon={<Camera />}
       footerStart={
         <Button variant="ghost" onClick={() => setSkip((v) => !v)} aria-expanded={skip}>

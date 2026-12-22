@@ -169,7 +169,7 @@ function Drafts() {
   );
 }
 
-const THOUGHT = `${num.format(OPEN_TICKETS.length)} açık talebin bir kısmı kargo sorusu; önce bunları siparişlerle eşleştirmeliyim. Teslim tarihi geçen ${DELAYED.length} sipariş var, en eskisi ${DELAYED[0].id}. Hazır şablonu göndermek yerine kolinin nerede beklediğini yazarsam ikinci bir talep açılmaz.`;
+const THOUGHT = `${num.format(OPEN_TICKETS.length)} açık talebin bir kısmı kargo sorusu; önce bunları siparişlerle eşleştirmeliyim. Teslim tarihi geçen ${DELAYED.length} sipariş var, en eskisi ${DELAYED[0].id.replace("-", "\u2011")}. Hazır şablonu göndermek yerine kolinin nerede beklediğini yazarsam ikinci bir talep açılmaz.`;
 
 /** Planın adımlarına bağlı araç çağrıları: nereye baktı, ne buldu. Kullanıcının diliyle; işlev adı ve JSON yok. */
 function PlanTools({ planIndex }: { planIndex: number }) {

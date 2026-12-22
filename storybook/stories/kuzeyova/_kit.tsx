@@ -518,7 +518,7 @@ export function EmptyStateX({ title, hint, action, className }: { title: string;
   return <EmptyState title={title} hint={hint} action={action} className={className} />;
 }
 
-export function ErrorState({ title = "Veri yüklenemedi", hint = "Bağlantıyı kontrol edip yeniden dene.", onRetry, className }: { title?: string; hint?: ReactNode; onRetry?: () => void; className?: string }) {
+export function ErrorState({ title = "Veri Yüklenemedi", hint = "Bağlantıyı kontrol edip yeniden dene.", onRetry, className }: { title?: string; hint?: ReactNode; onRetry?: () => void; className?: string }) {
   return (
     <EmptyState
       icon={<AlertTriangle />}
@@ -544,7 +544,7 @@ export function Forbidden({ what = "Bu sayfa", permission, className }: { what?:
       <span aria-hidden className="grid size-11 place-items-center rounded-xl bg-surface text-muted ring-1 ring-line [&_svg]:size-5">
         <Lock />
       </span>
-      <p className="text-read font-semibold text-strong">{what} için yetkin yok</p>
+      <p className="text-read font-semibold text-strong">{what} için Yetkin Yok</p>
       <p className="text-base text-muted">
         {label} rolünün {permission ? `"${permission}" izni` : "bu izni"} yok. Yöneticiden izin iste ya da Ayarlar'da rolü değiştir.
       </p>
@@ -596,6 +596,8 @@ export type FilterBarProps = {
  */
 export function FilterBar({ search, filters, onRemoveFilter, onClearFilters, views, drawer, actions, summary, className }: FilterBarProps) {
   const [open, setOpen] = useState(false);
+  // Geniş ekranda sağdan panel, telefonda başparmağa yakın alttan çekmece.
+  const [wide, setWide] = useState(false);
   return (
     <div className={cn("grid gap-3", className)}>
       <div className="flex flex-wrap items-center gap-2">
@@ -613,7 +615,10 @@ export function FilterBar({ search, filters, onRemoveFilter, onClearFilters, vie
         {drawer ? (
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setWide(window.matchMedia("(min-width: 64rem)").matches);
+              setOpen(true);
+            }}
             aria-haspopup="dialog"
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-overlay px-3 text-base font-medium text-body shadow-raised hover:border-line-strong hover:text-strong pointer-fine:min-h-10 [&_svg]:size-4"
           >
@@ -630,6 +635,8 @@ export function FilterBar({ search, filters, onRemoveFilter, onClearFilters, vie
         <FilterSheet
           open={open}
           onOpenChange={setOpen}
+          title="Süzgeçler"
+          side={wide ? "right" : "bottom"}
           groups={drawer.groups}
           value={drawer.value}
           onValueChange={drawer.onChange}

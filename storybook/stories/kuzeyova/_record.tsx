@@ -599,7 +599,7 @@ export function KayitPage({ params, go }: PageProps) {
                             label="Tedarikçi"
                             value={form.supplierId}
                             onValueChange={(v) => v && set("supplierId", v)}
-                            items={SUPPLIERS.filter((s) => s.kind === "perakende").map((s) => ({ value: s.id, label: `${s.name} · ${s.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL/kWh` }))}
+                            items={SUPPLIERS.filter((s) => s.kind === "perakende").map((s) => ({ value: s.id, label: `${s.name} · ${s.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} ₺/kWh` }))}
                           />
                         </div>
                       ) : null}
