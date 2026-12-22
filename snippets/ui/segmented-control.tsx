@@ -1,7 +1,7 @@
 "use client";
 
 import { LazyMotion, domMax, m } from "motion/react";
-import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { SPRING } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +55,18 @@ export function SegmentedControl<T extends string>({
   const id = useId();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const enabled = options.filter((option) => !option.disabled);
+
+  const selectedIndex = options.findIndex((option) => option.value === value);
+
+  // Dar ekranda kayan şeritte seçili seçenek görünürde dursun (yalnız yatay; sayfa oynamaz).
+  useEffect(() => {
+    const node = refs.current[selectedIndex];
+    const list = node?.parentElement;
+    if (!node || !list || list.scrollWidth <= list.clientWidth) return;
+    const n = node.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    if (n.left < l.left || n.right > l.right) list.scrollLeft += n.left - l.left - (l.width - n.width) / 2;
+  }, [selectedIndex]);
 
   function move(event: KeyboardEvent, current: T) {
     const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];

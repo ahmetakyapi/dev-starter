@@ -137,7 +137,7 @@ export function SahaPage({ go }: PageProps) {
                 // Sıradaki durak tek: ilk bekleyen. Yalnız o birincil butonla öne çıkar, kalanlar sakin.
                 const next = s.meter.id === stops.find((x) => x.state === "bekliyor")?.meter.id;
                 return (
-                  <li key={s.meter.id} className={`grid gap-2 rounded-2xl bg-overlay p-4 ring-1 ${next ? "shadow-floating ring-2 ring-primary/40" : s.state === "bekliyor" ? "shadow-raised ring-line" : "ring-line-soft opacity-80"}`}>
+                  <li key={s.meter.id} className={`grid gap-2 rounded-2xl bg-overlay p-4 ring-1 ${next ? "shadow-floating ring-2 ring-primary/40" : s.state === "bekliyor" ? "shadow-raised ring-line" : "ring-line-soft"}`}>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-small text-muted">Durak {s.n}{next ? <span className="ml-1.5 font-medium text-primary-ink">· Sıradaki Durak</span> : null}</p>
@@ -177,7 +177,7 @@ export function SahaPage({ go }: PageProps) {
                 {waiting.length ? " Okunmayan duraklar bir sonraki tura aktarılır." : ""}
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button variant="primary" size="sm" onClick={() => setClosing(true)} disabled={closed || queued > 0 || total === 0} title={queued ? "Önce Gönderin" : undefined}>
+                <Button variant={waiting.length ? "secondary" : "primary"} size="sm" onClick={() => setClosing(true)} disabled={closed || queued > 0 || total === 0} title={queued ? "Önce Gönderin" : undefined}>
                   <Flag aria-hidden /> Turu Kapat
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => go("readings", { tab: "supheli" })}>Şüpheli Okumalar</Button>

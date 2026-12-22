@@ -22,7 +22,7 @@ import { TabLinks } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { audit } from "./_audit";
 import { dayDiff, DEFAULT_LATE_RATES, lateInterest, owed } from "./_billing";
-import { TODAY, TODAY_KEY, addDays, daysBetween, dayKey, dayLabel, parseDay } from "./_data";
+import { TODAY, TODAY_KEY, addDays, daysBetween, dayKey, dayLabel, parseDay, periodLabel } from "./_data";
 import { allInvoices, buildDraft, getFinance, issueCorrection, cancelInvoice, fileDispute } from "./_data-finance";
 import { effectiveReadings } from "./_ops";
 import { findCustomer, metersFor, validIban } from "./_data-customer";
@@ -359,7 +359,7 @@ function DisputeSheet({ dispute: d, onClose }: { dispute: Dispute | undefined; o
           {invoice ? (
             <Panel title="İtiraz Edilen Fatura" note={invoice.id} id="itiraz-fatura">
               <dl className="grid grid-cols-2 gap-x-4 gap-y-3 p-4 sm:grid-cols-3 sm:p-5">
-                <Fact label="Dönem" value={invoice.period} />
+                <Fact label="Dönem" value={periodLabel(invoice.period)} />
                 <Fact label="Tutar" value={fmtTl(invoice.total)} />
                 <Fact label="Tüketim" value={`${fmtNum(invoice.usageKwh)} kWh`} />
                 <Fact label="Durum" value={invoice.cancelled ? "İptal edildi" : invoice.dispute ? "İtirazlı" : "Geçerli"} />
@@ -538,7 +538,7 @@ function NewDisputeDialog({ open, onClose, onCreated }: { open: boolean; onClose
   const invoices = customer ? allInvoices(getFinance()).filter((i) => i.customerId === customer.id && !i.cancelled).slice(0, 12) : [];
   const meters = customer ? metersFor(customer.id) : [];
   const subjectOptions =
-    kind === "fatura" ? invoices.map((i) => ({ value: i.id, label: `${i.id} · ${i.period} · ${fmtTl(i.total)}` })) : kind === "sayac" ? meters.map((m) => ({ value: m.id, label: `${m.serial} (${m.id})` })) : [];
+    kind === "fatura" ? invoices.map((i) => ({ value: i.id, label: `${i.id} · ${periodLabel(i.period)} · ${fmtTl(i.total)}` })) : kind === "sayac" ? meters.map((m) => ({ value: m.id, label: `${m.serial} (${m.id})` })) : [];
   const subjectId = subjectOptions.length ? (subjectOptions.some((o) => o.value === subject) ? subject : subjectOptions[0].value) : subject.trim();
   const errors = {
     customer: customer ? undefined : "Abone numarası bulunamadı (örn. C-10001).",
@@ -705,7 +705,7 @@ function SettleDialog({ credit: c, onClose }: { credit: Credit | null; onClose: 
       <div className="grid gap-4">
         {fits.length ? (
           <>
-            <Select label="Mahsup Edilecek Fatura" value={chosen?.id ?? ""} onValueChange={(v) => v && setPick(v)} items={fits.map((i) => ({ value: i.id, label: `${i.id} · ${i.period} · kalan ${fmtTl(i.total - i.paid)}` }))} />
+            <Select label="Mahsup Edilecek Fatura" value={chosen?.id ?? ""} onValueChange={(v) => v && setPick(v)} items={fits.map((i) => ({ value: i.id, label: `${i.id} · ${periodLabel(i.period)} · kalan ${fmtTl(i.total - i.paid)}` }))} />
             {chosen ? (
               <dl className="grid grid-cols-2 gap-3 rounded-xl bg-surface p-4">
                 <Fact label="Faturanın Kalanı" value={fmtTl(chosen.total - chosen.paid)} />
@@ -895,7 +895,7 @@ function LateInterestPanel() {
                     </tbody>
                     <tfoot>
                       <tr className="border-t border-line text-strong">
-                        <th scope="row" colSpan={3} className="px-2 py-2.5 text-right font-semibold">Toplam (Hesap Çekirdeği)</th>
+                        <th scope="row" colSpan={3} className="px-2 py-2.5 text-right font-semibold">Toplam</th>
                         <td className="kz-mono px-2 py-2.5 text-right font-semibold">{fmtTl(total)}</td>
                       </tr>
                     </tfoot>
@@ -924,7 +924,7 @@ function LateInterestPanel() {
                     </table>
                   </div>
                 ) : null}
-                <p className="text-small text-muted">Parça tutarların toplamı yuvarlama nedeniyle toplam satırdan en çok birkaç kuruş sapabilir; geçerli tutar hesap çekirdeğindeki toplamdır.</p>
+                <p className="text-small text-muted">Parça tutarların toplamı yuvarlama nedeniyle toplam satırdan en çok birkaç kuruş sapabilir; geçerli tutar toplam satırdır.</p>
               </>
             ) : null}
           </>

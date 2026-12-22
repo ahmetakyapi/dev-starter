@@ -302,7 +302,7 @@ function RoutesTab({ go }: { go: PageProps["go"] }) {
             <article key={r.regionId} className={`flex flex-col gap-4 rounded-xl bg-overlay p-4 shadow-raised ring-1 ${isOpen ? "ring-primary" : "ring-line"}`}>
               <header className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-read font-semibold text-strong">{r.regionName} bölgesi</h3>
+                  <h3 className="text-read font-semibold text-strong">{r.regionName} Bölgesi</h3>
                   <p className="text-small text-muted">{region(r.regionId).districts.join(" · ")}</p>
                 </div>
                 <Badge tone={s.done === s.total ? "success" : "neutral"} variant="outline">{s.done} / {s.total}</Badge>
@@ -340,7 +340,7 @@ function RoutesTab({ go }: { go: PageProps["go"] }) {
         })}
       </section>
 
-      <Panel title={`${route.regionName} rotası`} note={`${ui.readers[route.regionId] ?? route.reader} · ${route.meters.length} sayaç, mahalleye göre sıralı`} id="rota" actions={<Button variant="secondary" size="sm" onClick={() => go("field")}>Saha Okuma Ekranı</Button>}>
+      <Panel title={`${route.regionName} Rotası`} note={`${ui.readers[route.regionId] ?? route.reader} · ${route.meters.length} sayaç, mahalleye göre sıralı`} id="rota" actions={<Button variant="secondary" size="sm" onClick={() => go("field")}>Saha Okuma Ekranı</Button>}>
         {rows.length === 0 ? (
           <div className="p-6">
             <EmptyState icon={<ClipboardList />} title="Bu Bölgede Saha Okuması Gereken Sayaç Yok" hint="Bütün sayaçlar uzaktan okunuyor." />
@@ -732,8 +732,8 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
   const resolved = reading ? resolutionOf(reading, baseReading) : undefined;
   const isSuspect = !!reading && reading.status === "supheli";
   /** Karar verilince çekmece kapanır: liste güncellenmiş haliyle görünür. */
-  /** Öneri, rozet ve ön seçim aynı hesaptan: ani sıçramada yeniden okuma, ötekilerde onay. */
-  const suggested: Resolution = reading?.flags.includes("ani-sicrama") ? "yeniden" : "dogrulandi";
+  /** Öneri, rozet ve ön seçim aynı hesaptan: ani sıçrama, geri sayım ya da müdahale kaydında yeniden okuma, ötekilerde onay. */
+  const suggested: Resolution = reading?.flags.some((f) => f === "ani-sicrama" || f === "geri-sayim" || f === "kapak-acma" || f === "manyetik") ? "yeniden" : "dogrulandi";
   const choice: Resolution = picked && picked.id === reading?.id ? picked.how : suggested;
 
   const decide = (id: string, how: Resolution) => {

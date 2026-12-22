@@ -250,7 +250,7 @@ export function BasvurularPage({ params, go }: PageProps) {
       render: (a) => (
         <div className="flex flex-col items-end gap-1">
           <span>{fmtTl(a.connectionFee, 0)}</span>
-          {a.feePaid ? <span className="sr-only">tahsil edildi</span> : <span className="kz-keep text-small text-muted">Bekliyor</span>}
+          {a.feePaid ? <span className="sr-only">tahsil edildi</span> : !(isOpen(a) && stageIndex(a.stage) >= stageIndex("bedel")) ? null : <span className="kz-keep text-small text-muted">Bekliyor</span>}
         </div>
       ),
     },
@@ -356,12 +356,12 @@ function Fact({ label, value }: { label: string; value: ReactNode }) {
 }
 
 const NEXT_LABEL: Record<ApplicationStage, string> = {
-  basvuru: "Evrak kontrolüne al",
-  evrak: "Keşfe gönder",
-  kesif: "Bedel ve sözleşmeye al",
-  bedel: "Montaja gönder",
-  montaj: "Enerjilendirmeye al",
-  enerji: "Enerjilendir, abonelik aç",
+  basvuru: "Evrak Kontrolüne Al",
+  evrak: "Keşfe Gönder",
+  kesif: "Bedel ve Sözleşmeye Al",
+  bedel: "Montaja Gönder",
+  montaj: "Enerjilendirmeye Al",
+  enerji: "Enerjilendir ve Aboneliği Aç",
   tamam: "",
   red: "",
 };
@@ -438,7 +438,7 @@ function ApplicationSheet({ app, onClose }: { app: Application | undefined; onCl
                   Sihirbazla Tamamla
                 </a>
               ) : null}
-              <Button variant="primary" disabled={!canEdit} onClick={advance}>
+              <Button variant="primary" disabled={!canEdit || !gate.ok} title={gate.ok ? undefined : gate.reason} onClick={advance}>
                 <Zap /> {NEXT_LABEL[app.stage]}
               </Button>
             </>

@@ -62,7 +62,7 @@ export function Switch({
       className={cn(
         'group/switch relative flex min-h-11 cursor-pointer items-center gap-3 py-1.5',
         placement === 'end' && 'justify-between',
-        disabled && 'cursor-default opacity-50',
+        disabled && 'cursor-default',
         className,
       )}
     >
@@ -87,6 +87,8 @@ export function Switch({
           'peer-checked:bg-primary peer-checked:ring-primary',
           'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-line-focus peer-focus-visible:outline-solid',
           placement === 'start' && 'order-1',
+          // Kapalı anahtarda yalnız ray soluklaşır: etiket ve açıklama okunur kalır.
+          disabled && 'opacity-50',
         )}
       >
         <span

@@ -793,15 +793,15 @@ export function GelenPage() {
             </div>
           ) : (
             <TreeTable
-              className="p-2"
+              className="p-2 sm:[--agac-taban:36rem]"
               caption="Müşteriye Göre Talepler"
               defaultExpanded={byCustomer.slice(0, 2).map((g) => g.c.id)}
-              minWidth="36rem"
+              minWidth="var(--agac-taban, 0)"
               columns={[
                 { key: "ad", header: "Müşteri / Talep" },
                 { key: "durum", header: "Durum" },
-                { key: "adet", header: "Talep", numeric: true },
-                { key: "son", header: "Son Talep", numeric: true },
+                { key: "adet", header: "Talep", numeric: true, hideOnPhone: true },
+                { key: "son", header: "Son Talep", numeric: true, hideOnPhone: true },
               ]}
               rows={byCustomer.map((g) => ({
                 id: g.c.id,

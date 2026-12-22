@@ -280,7 +280,7 @@ export function NewCallPage({ go, params }: PageProps) {
                 {kindInfo.templates.map((t) => {
                   const on = note === t;
                   return (
-                    <button key={t} type="button" aria-pressed={on} onClick={() => setNote(on ? "" : t)} className={cn("inline-flex min-h-9 cursor-pointer items-center rounded-full border px-3 text-small font-medium transition-colors", on ? "border-primary bg-primary-wash text-primary-ink" : "border-line bg-overlay text-body hover:border-line-strong hover:text-strong")}>
+                    <button key={t} type="button" aria-pressed={on} onClick={() => setNote(on ? "" : t)} className={cn("inline-flex min-h-11 cursor-pointer items-center rounded-full pointer-fine:min-h-9 border px-3 text-small font-medium transition-colors", on ? "border-primary bg-primary-wash text-primary-ink" : "border-line bg-overlay text-body hover:border-line-strong hover:text-strong")}>
                       {t}
                     </button>
                   );

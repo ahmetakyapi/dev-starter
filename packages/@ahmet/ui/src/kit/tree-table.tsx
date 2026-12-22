@@ -34,7 +34,7 @@ import { cn } from "../utils";
  * biçimlemesi sunucuda yapılır, tarayıcıya yalnızca sonuç iner.
  */
 
-export type TreeTableColumn = { key: string; header: ReactNode; numeric?: boolean; width?: string };
+export type TreeTableColumn = { key: string; header: ReactNode; numeric?: boolean; width?: string; /** Dar ekranda (sm altı) gizlenir: özet sütunları telefonda yer yemesin. */ hideOnPhone?: boolean };
 export type TreeTableRow = { id: string; cells: Record<string, ReactNode>; children?: readonly TreeTableRow[] };
 
 type Visible = { row: TreeTableRow; level: number; parent: string | null; posinset: number; setsize: number };
@@ -113,7 +113,7 @@ export function TreeTable({ caption, columns, rows, defaultExpanded = [], minWid
                 key={column.key}
                 scope="col"
                 style={column.width ? { width: column.width } : undefined}
-                className={cn("px-3 py-2.5 text-small font-medium whitespace-nowrap text-muted", column.numeric ? "text-end" : "text-start")}
+                className={cn("px-3 py-2.5 text-small font-medium whitespace-nowrap text-muted", column.numeric ? "text-end" : "text-start", column.hideOnPhone && "max-sm:hidden")}
               >
                 {column.header}
               </th>
@@ -153,6 +153,7 @@ export function TreeTable({ caption, columns, rows, defaultExpanded = [], minWid
                     className={cn(
                       "px-3 py-2.5 align-middle",
                       column.numeric && "text-end whitespace-nowrap tabular-nums",
+                      column.hideOnPhone && "max-sm:hidden",
                       index === 0 && level === 1 && "font-medium",
                     )}
                   >

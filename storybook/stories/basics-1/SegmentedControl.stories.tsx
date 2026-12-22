@@ -119,3 +119,19 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+export const NarrowStrip: Story = {
+  name: "Dar Şeritte Seçili Görünür",
+  parameters: { docs: { description: { story: "Şerit sığmayınca yatay kayar; seçili seçenek açılışta ve seçim dışarıdan değişince görünür alanda kalır." } } },
+  render: () => (
+    <div className="w-40">
+      <Local options={RANGE} initial="yil" label="Dar Zaman Aralığı" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const radio = within(canvasElement).getByRole("radio", { name: "Yıl" });
+    const strip = within(canvasElement).getByRole("radiogroup");
+    await expect(strip.scrollWidth).toBeGreaterThan(strip.clientWidth);
+    await waitFor(() => expect(radio.getBoundingClientRect().right).toBeLessThanOrEqual(strip.getBoundingClientRect().right + 1));
+  },
+};

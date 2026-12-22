@@ -48,26 +48,35 @@ const WEEKDAY_ACC = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "
 
 /* ── Pano: günün önerisi ──────────────────────────────────────────────── */
 
-/** Dönemin en yoğun gününe göre vardiya önerisi; sayılar talep kayıtlarından. */
+/** İlk yanıt hedefi (dakika): yandaki "Haftanın Gününe Göre İlk Yanıt" grafiğinin çizgisi. */
+const REPLY_GOAL_MIN = 30;
+
+/** En yavaş yanıtlanan güne göre vardiya önerisi; yandaki grafikle aynı ortalama, hedef aşılmıyorsa öneri de yok. */
 export function PanoOneriCard({ s, className }: { s: PeriodStats; className?: string }) {
   const { navigate } = useApp();
   const counts = Array.from({ length: 7 }, (_, d) => s.tickets.filter((t) => t.date.getDay() === d).length);
   const busiest = counts.reduce((best, n, d) => (n > counts[best] ? d : best), 0);
-  const avg = counts.reduce((a, b) => a + b, 0) / 7;
-  const over = avg ? Math.round(((counts[busiest] - avg) / avg) * 100) : 0;
+  const replies = Array.from({ length: 7 }, (_, d) => {
+    const answered = s.tickets.filter((t) => t.date.getDay() === d && t.firstResponseMin !== null);
+    return answered.length ? Math.round(answered.reduce((a, t) => a + (t.firstResponseMin ?? 0), 0) / answered.length) : 0;
+  });
+  const slowest = replies.reduce((worst, n, d) => (n > replies[worst] ? d : worst), 0);
+  const late = replies[slowest] > REPLY_GOAL_MIN;
   return (
     <Well labelledBy="pano-oneri" className={className}>
       <WellTitle id="pano-oneri" hint="Dönem verisinden türeyen tek öneri; uygulamak senin kararın.">
         Günün Önerisi
       </WellTitle>
-      <InsightCallout title={`${WEEKDAY_ACC[busiest]} Günleri için Yanıt Kapasitesini Artır`} label="Öneri" icon={Sparkles} kind="insight" headingLevel={3}
+      <InsightCallout title={late ? `${WEEKDAY_ACC[slowest]} Günleri için Yanıt Kapasitesini Artır` : "Vardiya Aynı Kalabilir"} label="Öneri" icon={Sparkles} kind="insight" headingLevel={3}
         actions={
           <Button size="sm" variant="secondary" onClick={() => navigate("inbox")}>
             Gelen Kutusunu Aç
           </Button>
         }
       >
-        {WEEKDAY_ACC[busiest]} günü {num.format(counts[busiest])} talep geldi, haftanın günü ortalamasının %{num.format(over)} üstünde. İlk yanıt süresi hedefini bu günler zorluyor; o gün için bir kişiyi talep kuyruğuna ayırmak yeterli olur.
+        {late
+          ? `${WEEKDAY_ACC[slowest]} günü ilk yanıt ortalama ${replies[slowest]} dakika sürdü; hedef ${REPLY_GOAL_MIN} dakika. O gün bir kişiyi talep kuyruğuna ayırmak yeterli olur.`
+          : `İlk yanıt her gün ${REPLY_GOAL_MIN} dakikalık hedefin içinde; en yavaş gün ${WEEKDAY_ACC[slowest]}, ortalama ${replies[slowest]} dakika. En çok talep ${WEEKDAY_ACC[busiest]} günü geldi (${num.format(counts[busiest])}).`}
       </InsightCallout>
     </Well>
   );

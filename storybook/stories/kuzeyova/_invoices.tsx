@@ -1178,13 +1178,13 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                 <section aria-labelledby="fd-tuketim" className="border-t border-line-soft py-5">
                   <h2 id="fd-tuketim" className="text-micro font-semibold tracking-wide text-muted">TÜKETİM</h2>
                   <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Endeks ve Tüketim Tablosu">
-                    <table className="kz-mono w-full min-w-[26rem] text-small">
+                    <table className="kz-mono w-full text-small sm:min-w-[26rem]">
                       <caption className="sr-only">Zaman dilimine göre önceki endeks, son endeks ve tüketim</caption>
                       <thead>
                         <tr className="text-muted">
-                          <th scope="col" className="py-1 text-left font-medium">Zaman Dilimi</th>
-                          <th scope="col" className="py-1 text-right font-medium">Önceki Endeks</th>
-                          <th scope="col" className="py-1 text-right font-medium">Son Endeks</th>
+                          <th scope="col" className="py-1 text-left font-medium"><span className="max-sm:sr-only">Zaman </span>Dilim<span className="max-sm:sr-only">i</span></th>
+                          <th scope="col" className="py-1 text-right font-medium">Önceki<span className="max-sm:sr-only"> Endeks</span></th>
+                          <th scope="col" className="py-1 text-right font-medium">Son<span className="max-sm:sr-only"> Endeks</span></th>
                           <th scope="col" className="py-1 text-right font-medium">Tüketim</th>
                         </tr>
                       </thead>
@@ -1218,14 +1218,14 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
 
               <section aria-labelledby="fd-kalem" className="border-t border-line-soft pt-5">
                 <h2 id="fd-kalem" className="text-micro font-semibold tracking-wide text-muted">FATURA KALEMLERİ</h2>
-                <table className="kz-mono mt-2 w-full text-small">
+                <table className="kz-mono kz-wrap mt-2 w-full text-small">
                   <caption className="sr-only">Fatura kalemleri ve tutarları</caption>
                   <tbody>
                     {lines.map((l) => (
                       <tr key={l.id} className="border-t border-line-soft first:border-t-0">
                         <th scope="row" className="py-1.5 pr-4 text-left font-normal text-body">
                           <span className={l.tone === "warning" ? "font-medium text-warning" : undefined}>{l.label}</span>
-                          {l.detail ? <span className="block text-micro text-muted">{l.detail}</span> : null}
+                          {l.detail ? <span className="block text-micro text-pretty whitespace-normal text-muted">{l.detail}</span> : null}
                         </th>
                         <td className="py-1.5 text-right align-top text-strong">{tl(l.amount)}</td>
                       </tr>
@@ -1243,7 +1243,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                     {due.fee > 0 || inv.lateFee > 0 ? (
                       <tr className="border-t border-line-soft">
                         <th scope="row" className="py-1.5 text-left font-normal text-body">
-                          Gecikme zammı{late > 0 ? ` (${late} gün)` : ""}
+                          Gecikme Zammı{late > 0 ? ` (${late} gün)` : ""}
                           <span className="block text-micro text-muted">Fatura tutarına dahil değil, ayrı alacak</span>
                         </th>
                         <td className="py-1.5 text-right align-top text-danger">{tl(Math.max(inv.lateFee, due.fee + inv.lateFeePaid))}</td>

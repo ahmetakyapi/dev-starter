@@ -17,9 +17,9 @@ import { cn } from "../utils";
  * ADRESLER: `ASSISTANTS` her asistanın sorgu parametresini taşır
  * (`?q=`) ve adın bulunma eki (`at`: "Claude'da", "Grok'ta"; ünlü uyumu
  * okunuşa göre, elle). Bunlar belgelenmiş API değil, kullanıcı arayüzünün davranışı;
- * değişebilir. Yayından önce her bağlantıyı bir kez tıkla. İkonlar marka
- * logosu değil, harf rozeti: logo kullanacaksan asistanın marka kurallarına
- * bak ve `icon` ile ver.
+ * değişebilir. Yayından önce her bağlantıyı bir kez tıkla. Asistanın adı
+ * yazıyla durur (tek harflik rozet dokunmatikte anlaşılmıyordu); logo
+ * ekleyeceksen marka kurallarına bak ve `icons` ile ver.
  *
  * ERİŞİLEBİLİRLİK: liste `ul`, etiket listenin adı (`aria-labelledby`).
  * Her bağlantının adı tam cümle ("ChatGPT'de Kıyı Kahve hakkında sor, yeni
@@ -29,10 +29,10 @@ import { cn } from "../utils";
  */
 
 export const ASSISTANTS = {
-  chatgpt: { name: "ChatGPT", at: "ChatGPT'de", mark: "G", href: (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}` },
-  claude: { name: "Claude", at: "Claude'da", mark: "C", href: (q: string) => `https://claude.ai/new?q=${encodeURIComponent(q)}` },
-  perplexity: { name: "Perplexity", at: "Perplexity'de", mark: "P", href: (q: string) => `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}` },
-  grok: { name: "Grok", at: "Grok'ta", mark: "X", href: (q: string) => `https://grok.com/?q=${encodeURIComponent(q)}` },
+  chatgpt: { name: "ChatGPT", at: "ChatGPT'de", href: (q: string) => `https://chatgpt.com/?q=${encodeURIComponent(q)}` },
+  claude: { name: "Claude", at: "Claude'da", href: (q: string) => `https://claude.ai/new?q=${encodeURIComponent(q)}` },
+  perplexity: { name: "Perplexity", at: "Perplexity'de", href: (q: string) => `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}` },
+  grok: { name: "Grok", at: "Grok'ta", href: (q: string) => `https://grok.com/?q=${encodeURIComponent(q)}` },
 } as const;
 
 export type AssistantId = keyof typeof ASSISTANTS;
@@ -59,7 +59,7 @@ export function AskAiRow({
   /** Hazır soru; verilmezse `askPrompt(subject, url)`. */
   prompt?: string;
   assistants?: readonly AssistantId[];
-  /** Harf rozeti yerine ikon (asistan adına göre). */
+  /** Adın önüne ikon (asistan adına göre). */
   icons?: Partial<Record<AssistantId, ReactNode>>;
   /** Görünen etiket; varsayılan "{subject} hakkında sor". */
   label?: ReactNode;
@@ -72,7 +72,7 @@ export function AskAiRow({
       <span id={labelId} className="text-base text-muted">
         {label ?? `${subject} hakkında sor`}
       </span>
-      <ul aria-labelledby={labelId} role="list" className="flex items-center gap-0.5">
+      <ul aria-labelledby={labelId} role="list" className="-ml-2.5 flex flex-wrap items-center gap-0.5">
         {assistants.map((key) => {
           const a = ASSISTANTS[key];
           return (
@@ -82,17 +82,10 @@ export function AskAiRow({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${a.at} ${subject} hakkında sor, yeni sekmede açılır`}
-                title={a.name}
-                className="grid size-11 place-items-center rounded-full text-body transition-colors hover:bg-surface-sunken hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-small font-medium text-body transition-colors hover:bg-surface-sunken hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
               >
-                {icons?.[key] ?? (
-                  <span
-                    aria-hidden
-                    className="grid size-7 place-items-center rounded-full bg-surface-sunken text-small font-semibold text-strong ring-1 ring-line-soft [&_svg]:size-4"
-                  >
-                    {a.mark}
-                  </span>
-                )}
+                {icons?.[key] ? <span aria-hidden className="[&_svg]:size-4">{icons[key]}</span> : null}
+                {a.name}
               </a>
             </li>
           );

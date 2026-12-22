@@ -43,7 +43,7 @@ export const overdueTotal = () => overdueInvoices().reduce((s, i) => s + (i.tota
 export const activeInvoices = (): EffectiveInvoice[] => liveInvoices().filter((i) => !i.cancelled);
 
 /** Tahsilat oranı kapsamı: etiket olmadan iki farklı yüzde karışır (Pano ve Ödemeler). */
-export const COLLECTION_SCOPE = "Vadesi gelmiş faturalarda, seçili dönem penceresi";
+export const COLLECTION_SCOPE = "Vadesi gelen faturalarda, son ay";
 export const collectionRate = (period: string) => collectionIn(period, activeInvoices() as Invoice[]);
 
 /* --- Okumalar, sayaçlar, arızalar --------------------------------------------- */
@@ -98,6 +98,8 @@ export const disputeSlaBreaches = () => openDisputes().filter((d) => d.dueAt < T
 export const openCredits = () => getCredits().filter((c) => c.status === "acik");
 export const openCreditTotal = () => openCredits().reduce((s, c) => s + c.amount, 0);
 export const dataRequestsDue = () => getDataRequests().filter((r) => r.status !== "tamam" && daysBetween(TODAY, parseDay(r.dueAt)) <= 5);
+/** Yanıt süresi geçmiş KVKK talepleri. */
+export const dataRequestsLate = () => dataRequestsDue().filter((r) => r.dueAt < TODAY_KEY);
 export const unreadNotifications = () => getNotifications().filter((n) => !n.read);
 
 /* --- Kenar çubuğu rozetleri ve komut paleti ---------------------------------------- */

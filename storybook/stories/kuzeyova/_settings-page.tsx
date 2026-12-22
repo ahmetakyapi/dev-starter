@@ -152,7 +152,11 @@ export function AyarlarPage({ params, go }: PageProps) {
       <PageBody className="pb-28">
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[15rem_minmax(0,1fr)]">
           <nav aria-label="Ayar Bölümleri" className="min-w-0">
-            <ul className="flex gap-1 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0">
+            <ul ref={(el) => {
+              // Telefonda kayan şerit: seçili bölüm görünür alana gelir (yalnız yatay kaydırma).
+              const on = el?.querySelector<HTMLElement>('[aria-current="page"]');
+              if (el && on && el.scrollWidth > el.clientWidth) el.scrollLeft += on.getBoundingClientRect().left - el.getBoundingClientRect().left - 24;
+            }} className="flex gap-1 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0">
               {SECTIONS.map((s) => {
                 const active = s.id === section;
                 return (
@@ -547,7 +551,7 @@ function LookSection({ look, setLook }: { look: { theme: "light" | "dark" | "sys
           <p className="text-micro text-muted">Sistem seçilirse cihazınızın tercihi izlenir.</p>
         </div>
         <div className="grid gap-2">
-          <p className="text-small font-medium text-strong">Tablo yoğunluğu</p>
+          <p className="text-small font-medium text-strong">Tablo Yoğunluğu</p>
           <SegmentedControl<"comfortable" | "compact"> aria-label="Tablo Yoğunluğu" value={look.density} onValueChange={(density) => setLook({ ...look, density })} options={[{ value: "comfortable", label: "Rahat" }, { value: "compact", label: "Sıkı" }]} />
           <p className="text-micro text-muted">Sıkı yoğunluk, uzun abone ve sayaç listelerinde ekrana daha çok satır sığdırır.</p>
         </div>
@@ -603,12 +607,12 @@ function PolicySection({ go }: { go: PageProps["go"] }) {
     <div className="grid gap-5">
       <Panel id="ay-kesme" title="Kesme ve Bağlama Kuralları" note="ÖRNEK süreler (yürürlükteki mevzuat doğrulanmalı). Değişiklik anında etkilidir; kesme emirleri iş gününe ve mesaiye oturur.">
         <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-5 xl:grid-cols-3">
-          {field("Hatırlatma (gecikme günü)", "remindAfterDays", "Vadeden kaç gün sonra SMS", 0, 10)}
-          {field("İhtar (gecikme günü)", "noticeAfterDays", "Yazılı bildirim kaçıncı günde", 1, 60)}
-          {field("İhtar sonrası bekleme (iş günü)", "waitBusinessDays", "Kesme emrinden önce en az", 1, 30)}
-          {field("Bağlama hedef süresi (saat)", "reconnectSlaHours", "Ödeme bildiriminden enerjilendirmeye", 1, 168)}
-          {field("Mesai başı (saat)", "workStart", "Kesme ve bağlama yalnız mesaide", 0, 12)}
-          {field("Mesai sonu (saat)", "workEnd", "24 saatlik gösterim", 12, 23)}
+          {field("Hatırlatma (Gecikme Günü)", "remindAfterDays", "Vadeden kaç gün sonra SMS", 0, 10)}
+          {field("İhtar (Gecikme Günü)", "noticeAfterDays", "Yazılı bildirim kaçıncı günde", 1, 60)}
+          {field("İhtar Sonrası Bekleme (İş Günü)", "waitBusinessDays", "Kesme emrinden önce en az", 1, 30)}
+          {field("Bağlama Hedef Süresi (Saat)", "reconnectSlaHours", "Ödeme bildiriminden enerjilendirmeye", 1, 168)}
+          {field("Mesai Başı (Saat)", "workStart", "Kesme ve bağlama yalnız mesaide", 0, 12)}
+          {field("Mesai Sonu (Saat)", "workEnd", "24 saatlik gösterim", 12, 23)}
         </div>
         <p className="border-t border-line-soft px-5 py-3 text-small text-muted">Muaf etiketler: {policy.exemptTags.join(", ")}. Muaf aboneler kesme listesine girmez, açık itirazı ya da aktif ödeme planı olan abone de.</p>
       </Panel>
@@ -619,7 +623,7 @@ function PolicySection({ go }: { go: PageProps["go"] }) {
             {policy.holidays.map((h) => (
               <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1.5 text-base ring-1 ring-line">
                 <span className="kz-mono">{fullDate.format(parseDay(h))}</span>
-                <button type="button" aria-label={`${h} tatilini kaldır`} className="grid size-6 place-items-center rounded-full text-muted hover:bg-surface-raised hover:text-strong" onClick={() => { setCutPolicy({ holidays: policy.holidays.filter((x) => x !== h) }); audit("Resmi tatil kaldırdı", h); }}>
+                <button type="button" aria-label={`${h} tatilini kaldır`} className="relative grid size-6 place-items-center rounded-full text-muted before:absolute before:-inset-2.5 pointer-fine:before:hidden hover:bg-surface-raised hover:text-strong" onClick={() => { setCutPolicy({ holidays: policy.holidays.filter((x) => x !== h) }); audit("Resmi tatil kaldırdı", h); }}>
                   ×
                 </button>
               </li>

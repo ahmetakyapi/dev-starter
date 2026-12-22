@@ -120,6 +120,9 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
     const planned = w.status === "planlandi";
     const stage: WorkStatus = !planned ? (w.status === "tamamlandi" ? "tamamlandi" : "iptal") : (["acik", "acik", "atandi", "atandi", "yolda", "sahada", "acik"] as const)[i % 7];
     const crew = ["Ekip A (Merkez)", "Ekip B (Kıyı)", "Ekip C (Vadi)", "Ekip D (Ova)", "Ekip E (Yayla)", "Ekip F (Sanayi)"][i % 6];
+    // Açılış bugünden önce: planlı işler son iki gün içinde, tamamlananlar işten iki gün önce açılmış.
+    const createdAt = planned ? new Date(TODAY.getTime() - (4 + ((i * 11) % 44)) * 3_600_000) : addDays(w.scheduled, -2);
+    const movedAt = planned ? new Date((createdAt.getTime() + TODAY.getTime()) / 2) : w.scheduled;
     return {
     id: w.id,
     type: w.type,
@@ -128,12 +131,12 @@ const workOrders = createSlice<readonly WorkOrderX[]>(
     meterId: null,
     regionId: w.regionId,
     scheduled: w.scheduled,
-    createdAt: addDays(w.scheduled, -2),
+    createdAt,
     assignee: stage === "acik" || stage === "iptal" ? null : crew,
     reason: w.reason,
     linkedId: null,
     slaHours: SLA_BY_TYPE[w.type],
-    history: [{ at: addDays(w.scheduled, -2), status: "acik" as const, by: "Sistem" }, ...(stage === "acik" ? [] : [{ at: addDays(w.scheduled, -1), status: stage, by: "Sistem" }])],
+    history: [{ at: createdAt, status: "acik" as const, by: "Sistem" }, ...(stage === "acik" ? [] : [{ at: movedAt, status: stage, by: "Sistem" }])],
     };
   }),
 );

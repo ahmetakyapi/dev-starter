@@ -100,7 +100,7 @@ export function SettingsDialog({
         </button>
       )}
       <Dialog open={isOpen} onOpenChange={setOpen} title={title} description={description} size="lg">
-        <div className="grid gap-4 pb-2 sm:h-[26rem] sm:grid-cols-[11.5rem_1fr] sm:gap-6">
+        <div className="grid gap-4 pb-2 sm:h-[22rem] sm:grid-cols-[11.5rem_1fr] sm:gap-6">
           <div
             role="tablist"
             aria-label={title}

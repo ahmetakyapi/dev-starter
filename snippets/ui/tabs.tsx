@@ -84,6 +84,18 @@ function Count({ value }: { value: ReactNode }) {
   )
 }
 
+/**
+ * Dar ekranda kayan şeritte seçili sekme görünürde dursun. `scrollIntoView` sayfayı da
+ * oynatırdı; yalnız şeridin kendi yatay kaydırması değişir.
+ */
+function revealTab(tab: HTMLElement | null | undefined) {
+  const list = tab?.parentElement
+  if (!tab || !list || list.scrollWidth <= list.clientWidth) return
+  const t = tab.getBoundingClientRect()
+  const l = list.getBoundingClientRect()
+  if (t.left < l.left || t.right > l.right) list.scrollLeft += t.left - l.left - (l.width - t.width) / 2
+}
+
 export function Tabs({
   items,
   variant = 'well',
@@ -99,15 +111,8 @@ export function Tabs({
   const refs = useRef(new Map<string, HTMLButtonElement>())
   const enabled = items.filter((item) => !item.disabled)
 
-  // Dar ekranda kayan şeritte seçili sekme görünürde dursun. `scrollIntoView` sayfayı da
-  // oynatırdı; yalnız şeridin kendi yatay kaydırması değişir.
   useEffect(() => {
-    const tab = active ? refs.current.get(active) : undefined
-    const list = tab?.parentElement
-    if (!tab || !list || list.scrollWidth <= list.clientWidth) return
-    const t = tab.getBoundingClientRect()
-    const l = list.getBoundingClientRect()
-    if (t.left < l.left || t.right > l.right) list.scrollLeft += t.left - l.left - (l.width - t.width) / 2
+    revealTab(active ? refs.current.get(active) : undefined)
   }, [active])
 
   function activate(next: string) {
@@ -203,9 +208,15 @@ type TabLinksProps = {
 
 export function TabLinks({ items, current, variant = 'well', className, ...props }: TabLinksProps) {
   const id = useId()
+  const nav = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    revealTab(nav.current?.querySelector<HTMLElement>('[aria-current="page"]'))
+  }, [current])
+
   return (
     <LazyMotion features={domMax}>
-      <nav aria-label={props['aria-label']} className={cn(LIST[variant], className)}>
+      <nav ref={nav} aria-label={props['aria-label']} className={cn(LIST[variant], className)}>
         {items.map((item) => {
           const selected = item.href === current
           return (

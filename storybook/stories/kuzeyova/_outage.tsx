@@ -585,7 +585,7 @@ function OutageDetail({ o, patch, go, canOps, onSms, onClose }: { o: Outage; pat
                     <div className="grid content-start gap-1.5">
                       <h3 className="text-base font-semibold text-strong">Abone Duyurusu</h3>
                       <p className="text-small text-muted">{patch?.smsSent ? `${fmtNum(patch.smsSent)} aboneye SMS gitti` : "SMS henüz gitmedi"}</p>
-                      <Button size="sm" variant={patch?.smsSent ? "ghost" : "primary"} className="mt-1 w-fit" onClick={onSms}>
+                      <Button size="sm" variant={patch?.smsSent ? "ghost" : isOpen ? "secondary" : "primary"} className="mt-1 w-fit" onClick={onSms}>
                         <MessageSquareText aria-hidden /> SMS Gönder
                       </Button>
                     </div>

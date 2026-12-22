@@ -204,7 +204,7 @@ function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageP
           primary={{ label: "Mutabakat Bekleyen Fark", value: fmtTl(open.total), foot: open.count ? `${open.count} dönem-tedarikçi kaydında dağıtım bedeli farkı var` : "Bütün toplu faturalar mutabık", goodWhen: "down", to: { page: "suppliers", params: { tab: "mutabakat" } } }}
           secondary={[
             { label: "Tedarikçi", value: fmtNum(rows.length), foot: "1 görevli, 5 perakende satış" },
-            { label: "Serbest Tüketici", value: fmtNum(free), foot: `${num.format(CUSTOMERS.length)} abonenin %${num1.format((free / CUSTOMERS.length) * 100)}'i seçim yapabilir` },
+            { label: "Serbest Tüketici", value: fmtNum(free), foot: `${num.format(CUSTOMERS.length)} aboneden seçim yapabilen: %${num1.format((free / CUSTOMERS.length) * 100)}` },
             { label: "Teslim Edilen Enerji", value: fmtKwh(rows.reduce((s, r) => s + r.usage, 0)), foot: periodLabel(PERIODS_12[10]) },
             { label: "Ortalama Birim Fiyat", value: unitPrice(avgPrice).replace(" ₺/kWh", ""), unit: "₺/kWh", foot: "Vergisiz, tedarikçi ortalaması" },
             { label: "Bekleyen Geçiş", value: fmtNum(pending.length), foot: overdue ? `${overdue} talepte azami süre aşıldı` : `${transfers.filter((t) => t.blocker).length} talepte engel var`, to: { page: "suppliers", params: { tab: "gecis" } } },
@@ -632,7 +632,7 @@ function MarketTab({ go }: { go: PageProps["go"] }) {
   const total = FLOW_LINKS.reduce((s, l) => s + l.value, 0);
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
       <Panel
         id="musteri-secenekleri"
         title="Abone Seçenekleri"
@@ -705,7 +705,7 @@ function MarketTab({ go }: { go: PageProps["go"] }) {
           targets={SUPPLIERS.map((s) => ({ id: `to-${s.id}`, label: SUPPLIER_SHORT[s.id] }))}
           links={FLOW_LINKS}
         />
-        <p className="mt-2 text-small text-muted">Solda ayrılan, sağda katılan tedarikçi. Çok küçük akışlar etiketsiz kalır; tam sayılar ekran okuyucu tablosunda.</p>
+        <p className="mt-2 text-small text-muted">Solda ayrılan, sağda katılan tedarikçi. Çok küçük akışlar etiketsiz kalır.</p>
       </ChartCard>
     </div>
   );
@@ -838,12 +838,12 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
             <Panel id="td-sozlesme" title="Sözleşme ve İletişim">
               <dl className="grid grid-cols-1 gap-x-6 gap-y-3 p-4 text-small sm:grid-cols-2 sm:p-5">
                 {[
-                  ["Lisans no", s.license],
+                  ["Lisans No", s.license],
                   ["Tür", s.kind === "gorevli" ? "Görevli tedarik şirketi" : "Perakende satış şirketi"],
-                  ["Sözleşme bitişi", day(s.contractEnd)],
-                  ["Birim enerji bedeli", unitPrice(s.unitPrice)],
-                  ["Dilim fiyatları", `T1 ${s.prices.t1.toFixed(2)} · T2 ${s.prices.t2.toFixed(2)} · T3 ${s.prices.t3.toFixed(2)} ₺/kWh`],
-                  ["Fatura düzenleyen", "Tedarikçi (dağıtım bedeli kalemiyle)"],
+                  ["Sözleşme Bitişi", day(s.contractEnd)],
+                  ["Birim Enerji Bedeli", unitPrice(s.unitPrice)],
+                  ["Dilim Fiyatları", `T1 ${unitPrice(s.prices.t1).replace(" ₺/kWh", "")} · T2 ${unitPrice(s.prices.t2).replace(" ₺/kWh", "")} · T3 ${unitPrice(s.prices.t3)}`],
+                  ["Fatura Düzenleyen", "Tedarikçi (dağıtım bedeli kalemiyle)"],
                 ].map(([k, v]) => (
                   <div key={k}><dt className="text-muted">{k}</dt><dd className="mt-0.5 font-medium text-strong">{v}</dd></div>
                 ))}

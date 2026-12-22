@@ -21,7 +21,7 @@ import { PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 const TODAY_KEY = dayKey(TODAY);
 /** Yaklaşan son tarihlerde kapalıyken görünen iş sayısı. */
-const UPCOMING_LIMIT = 3;
+const UPCOMING_LIMIT = 5;
 const parse = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d);
@@ -121,13 +121,13 @@ export function GorevlerPage() {
         <PriceListWell />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <TaskList title={`${ME.name.split(" ")[0]} · Yapılacaklar`} defaultTasks={MY_TASKS} today={TODAY_KEY} className={cn("h-full p-3", QUIET_STATUS)} />
+          <TaskList title={`${ME.name.split(" ")[0]} · Yapılacaklar`} defaultTasks={MY_TASKS} today={TODAY_KEY} className={cn("p-3", allUpcoming ? "self-start" : "h-full", QUIET_STATUS)} />
 
           <Well labelledBy="gorev-yakin">
             <WellTitle id="gorev-yakin" hint="Panodaki bitmemiş işler, son tarihe göre.">
               Yaklaşan Son Tarihler
             </WellTitle>
-            <ol id="gorev-yakin-liste" className="grid flex-1 lg:auto-rows-fr grid-cols-1 gap-1.5">
+            <ol id="gorev-yakin-liste" className="grid flex-1 grid-cols-1 gap-1.5">
               {due
                 .slice(0, allUpcoming ? due.length : UPCOMING_LIMIT)
                 .map(({ card, column }) => {

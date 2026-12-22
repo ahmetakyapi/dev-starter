@@ -198,7 +198,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
                 <AppWindow title="Asistan" icon={<Sparkles />} focused={focus === "asistan"} className={windowClass("asistan")}>
                   <div className="grid gap-2.5 p-3.5 text-small">
                     <p className="font-medium text-strong">Taslak Hazır: {customer(tickets[0].customerId).name}</p>
-                    <p className="rounded-lg bg-surface p-2.5 text-body">Merhaba, gecikme için özür dileriz. Koliniz bugün yola çıkıyor.</p>
+                    <p className="rounded-lg bg-surface p-2.5 text-body">Merhaba, gecikme için özür dileriz. Koliniz yarın dağıtıma çıkıyor.</p>
                     <p className="text-muted">Göndermeden önce oku.</p>
                   </div>
                 </AppWindow>

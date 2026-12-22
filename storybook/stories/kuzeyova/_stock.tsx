@@ -207,7 +207,7 @@ export function StokPage({ go }: PageProps) {
       .slice(0, 6)
       .map((s): ScheduleItem => {
         const late = s.inspectionDue < TODAY_KEY;
-        return { id: s.id, at: `${s.inspectionDue}T09:00`, time: late ? "Geçti" : "09:00", day: dayLabel(s.inspectionDue), title: <Mono>{s.serial}</Mono>, detail: `${s.model} · ${s.depot}${late ? " · muayene gerekli" : ` · ${parseDay(s.inspectionDue).getFullYear()}`}`, color: late ? 4 : 2 };
+        return { id: s.id, at: `${s.inspectionDue}T09:00`, time: late ? "Geçti" : "Yaklaşan", day: dayLabel(s.inspectionDue), title: <Mono>{s.serial}</Mono>, detail: `${s.model} · ${s.depot}${late ? " · muayene gerekli" : ` · ${parseDay(s.inspectionDue).getFullYear()}`}`, color: late ? 4 : 2 };
       });
   }, [stock]);
 

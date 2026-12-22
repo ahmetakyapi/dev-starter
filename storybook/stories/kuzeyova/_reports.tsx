@@ -300,7 +300,7 @@ export function RaporlarPage({ params, go }: PageProps) {
             <Cell icon={<Zap />} label="SAIDI · 90 Gün" value={`${fmtDec(rel90.saidi, 1)} dk`} foot="Planlı kesintiler hariç" />
           </Strip>
         ) : null}
-        <CategoryGrid className="lg:grid-cols-2 2xl:grid-cols-3">
+        <CategoryGrid className="xl:grid-cols-3">
           {presets.map((p) => (
             <CategoryCard
               key={p.id}
@@ -464,6 +464,13 @@ export function RaporlarPage({ params, go }: PageProps) {
       </Badge>
     );
   const openSaved = (r: SavedReport) => openBuilder({ dim: r.dim, measure: r.measure, period: r.period });
+  const savedActions = (r: SavedReport) => (
+    <div className="flex items-center gap-0.5">
+      <IconButton aria-label={`${r.name} raporunu şimdi çalıştır`} icon={Play} variant="ghost" size="sm" onClick={() => runNow(r.id)} />
+      {r.cadence !== "yok" ? <IconButton aria-label={r.paused ? `${r.name} zamanlamasını sürdür` : `${r.name} zamanlamasını duraklat`} icon={r.paused ? CalendarClock : Pause} variant="ghost" size="sm" aria-pressed={r.paused} onClick={() => togglePause(r.id)} /> : null}
+      <IconButton aria-label={`${r.name} raporunu sil`} icon={Trash2} variant="danger" size="sm" onClick={() => removeReport(r)} />
+    </div>
+  );
   const savedColumns: readonly Column<SavedReport>[] = [
     {
       key: "name",
@@ -473,7 +480,7 @@ export function RaporlarPage({ params, go }: PageProps) {
           <button type="button" onClick={() => openSaved(r)} className="text-start font-medium text-strong underline-offset-2 hover:underline">
             {r.name}
           </button>
-          <p className="text-small text-muted">
+          <p className="text-small text-muted" title={`${r.owner} · ${FORMAT_LABEL[r.format]}`}>
             {r.owner} · {FORMAT_LABEL[r.format]}
           </p>
         </div>
@@ -485,21 +492,16 @@ export function RaporlarPage({ params, go }: PageProps) {
     {
       key: "actions",
       header: <span className="sr-only">İşlemler</span>,
-      render: (r) => (
-        <div className="flex items-center justify-end gap-0.5">
-          <IconButton aria-label={`${r.name} raporunu şimdi çalıştır`} icon={Play} variant="ghost" size="sm" onClick={() => runNow(r.id)} />
-          {r.cadence !== "yok" ? <IconButton aria-label={r.paused ? `${r.name} zamanlamasını sürdür` : `${r.name} zamanlamasını duraklat`} icon={r.paused ? Play : Pause} variant="ghost" size="sm" aria-pressed={r.paused} onClick={() => togglePause(r.id)} /> : null}
-          <IconButton aria-label={`${r.name} raporunu sil`} icon={Trash2} variant="danger" size="sm" onClick={() => removeReport(r)} />
-        </div>
-      ),
+      render: savedActions,
     },
   ];
   const savedItems: RecordItem[] = saved.map((r) => ({
     id: r.id,
     title: r.name,
     subtitle: `${r.owner} · ${CADENCE_LABEL[r.cadence]}`,
-    meta: `Son: ${stamp(r.lastRun)}`,
+    meta: r.lastRun ? `Son: ${stamp(r.lastRun).split(",")[0]}` : "Henüz çalışmadı",
     status: statusBadge(r),
+    actions: savedActions(r),
     onSelect: () => openSaved(r),
   }));
 
@@ -528,13 +530,6 @@ export function RaporlarPage({ params, go }: PageProps) {
             </div>
             <div className="px-3 py-3 md:hidden">
               <RecordList label="Kayıtlı Raporlar" items={savedItems} />
-              <div className="mt-3 grid gap-2">
-                {saved.slice(0, 3).map((r) => (
-                  <Button key={r.id} variant="secondary" size="sm" onClick={() => runNow(r.id)}>
-                    {r.name}: Çalıştır
-                  </Button>
-                ))}
-              </div>
             </div>
           </>
         )}
@@ -546,6 +541,8 @@ export function RaporlarPage({ params, go }: PageProps) {
   );
 
   /* --- EPDK bildirimleri ------------------------------------------------------------------------ */
+  /** Sıradaki bildirim: gönderilebilenlerden son tarihi en yakın olan; ekranın tek birincil butonu onda. */
+  const nextFiling = [...filings].filter((f) => f.status !== "gonderildi" && f.checks.every((c) => c.ok)).sort((a, b) => a.deadline.localeCompare(b.deadline))[0];
   const epdk = (
     <div className="grid gap-5">
       <Strip>
@@ -588,7 +585,7 @@ export function RaporlarPage({ params, go }: PageProps) {
                       {expanded ? "Doğrulamayı Gizle" : "Doğrulama"}
                     </Button>
                     {f.status !== "gonderildi" ? (
-                      <Button variant="primary" size="sm" disabled={!ok} onClick={() => setSending(f)} title={ok ? undefined : "Eksik doğrulamalar var"}>
+                      <Button variant={f.id === nextFiling?.id ? "primary" : "secondary"} size="sm" disabled={!ok} onClick={() => setSending(f)} title={ok ? undefined : "Eksik doğrulamalar var"}>
                         <Send /> Gönder
                       </Button>
                     ) : null}
@@ -642,7 +639,7 @@ export function RaporlarPage({ params, go }: PageProps) {
         ]}
       />
 
-      <Panel id="ozet-epdk" title="Düzenleyici Bildirim Takvimi" note="Süre ve doğrulama durumu depodan canlı hesaplanır; gönderim için bütün kutular yeşil olmalı." actions={<Button size="sm" variant="secondary" onClick={() => setTab("epdk")}>Bildirimlere Git</Button>}>
+      <Panel id="ozet-epdk" title="Düzenleyici Bildirim Takvimi" note="Süre ve doğrulama durumu kayıtlardan hesaplanır; gönderim için bütün kutular yeşil olmalı." actions={<Button size="sm" variant="secondary" onClick={() => setTab("epdk")}>Bildirimlere Git</Button>}>
         <ul role="list" aria-label="Yaklaşan Bildirimler" className="divide-y divide-line-soft">
           {dueSoon.map((f) => {
             const left = daysBetween(TODAY, parseDay(f.deadline));
@@ -685,7 +682,7 @@ export function RaporlarPage({ params, go }: PageProps) {
           </dl>
         </Panel>
 
-        <Panel id="ozet-kalite" title="Ticari Kalite Göstergeleri" note="Süreler depodaki başvuru, çağrı ve itiraz kayıtlarından hesaplanır; hedefler ÖRNEK.">
+        <Panel id="ozet-kalite" title="Ticari Kalite Göstergeleri" note="Süreler başvuru, çağrı ve itiraz kayıtlarından hesaplanır; hedefler ÖRNEK.">
           <dl className="grid flex-1 auto-rows-fr gap-px bg-line-soft sm:grid-cols-2">
             {[
               ["Başvurudan enerjilendirmeye", quality.appFinished ? `${fmtDec(quality.appDays, 1)} gün` : "Veri yok", `${quality.appFinished} tamamlanan başvuru`],
@@ -726,12 +723,16 @@ export function RaporlarPage({ params, go }: PageProps) {
         description="Bu ayın özeti, hazır raporlar, rapor oluşturucu ve düzenleyici bildirimler."
         actions={
           <>
-            <Button variant="secondary" size="sm" onClick={() => setTab("epdk")}>
-              <Send /> EPDK Bildirimleri
-            </Button>
-            <Button variant="primary" size="sm" onClick={() => setTab("olustur")}>
-              <Plus /> Rapor Oluştur
-            </Button>
+            {tab === "epdk" ? null : (
+              <Button variant="secondary" size="sm" onClick={() => setTab("epdk")}>
+                <Send /> EPDK Bildirimleri
+              </Button>
+            )}
+            {tab === "ozet" || tab === "hazir" ? (
+              <Button variant="primary" size="sm" onClick={() => setTab("olustur")}>
+                <Plus /> Rapor Oluştur
+              </Button>
+            ) : null}
           </>
         }
       />

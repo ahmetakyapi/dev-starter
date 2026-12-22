@@ -22,7 +22,8 @@ import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { WeekCalendar, type CalendarEvent } from "@/components/ui/week-calendar";
 import type { ActiveFilter } from "@/components/ui/active-filters";
 import type { FilterGroup, FilterValue } from "@/components/ui/filter-sheet";
-import { TODAY, TODAY_KEY, addDays, clock, dateTime, dayKey, fullDate, region, REGIONS } from "./_data";
+import { cn } from "@/lib/utils";
+import { TODAY, TODAY_KEY, addDays, clock, dateTime, dayKey, fullDate, parseDay, region, REGIONS } from "./_data";
 import { allCustomers, metersFor } from "./_data-customer";
 import { CREWS } from "./_data-operations";
 import { customerOf } from "./_data-ops-page";
@@ -43,7 +44,13 @@ const STATUS_TONE: Record<WorkStatus, "neutral" | "primary" | "warning" | "succe
 const TYPE_ORDER = Object.keys(WORK_TYPE_LABEL) as WorkType[];
 const TYPE_SERIES: Record<WorkType, 1 | 2 | 3 | 4 | 5 | 6> = { kesme: 6, baglama: 1, "sayac-degisim": 4, sokum: 3, "okuma-turu": 2, kontrol: 5, kesif: 2, montaj: 1, ariza: 6 };
 const TYPE_TONE = (t: WorkType): "neutral" | "primary" | "chart-1" | "chart-4" | "chart-6" => (t === "kesme" || t === "ariza" ? "chart-6" : t === "baglama" || t === "montaj" ? "chart-1" : t === "sayac-degisim" || t === "sokum" ? "chart-4" : t === "kontrol" ? "primary" : "neutral");
+const SERIES_DOT = { 1: "bg-chart-1", 2: "bg-chart-2", 3: "bg-chart-3", 4: "bg-chart-4", 5: "bg-chart-5", 6: "bg-chart-6" } as const;
+const weekDay = new Intl.DateTimeFormat("tr-TR", { weekday: "short", day: "numeric" });
 const DAILY_CAPACITY = 6;
+/** Gün sütununda ilk açılışta görünen iş sayısı: yoğun gün ötekileri uzun boşlukla bırakmasın. */
+const DAY_LIMIT = 6;
+/** Takvim yalnız iş günlerini gösterir: hafta sonu biten hafta boş kalmasın, sıradaki iş haftası açılır. */
+const THIS_WEEK = TODAY.getDay() % 6 === 0 ? 1 : 0;
 
 const GROUPS: FilterGroup[] = [
   { id: "tur", label: "İş Türü", multiple: true, options: TYPE_ORDER.map((t) => ({ value: t, label: WORK_TYPE_LABEL[t] })) },
@@ -101,7 +108,8 @@ export function IsEmirleriPage({ params, go }: PageProps) {
   const [createOpen, setCreateOpen] = useState(false);
   const [completeFor, setCompleteFor] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
-  const [weekShift, setWeekShift] = useState(0);
+  const [openDays, setOpenDays] = useState<readonly string[]>([]);
+  const [weekShift, setWeekShift] = useState(THIS_WEEK);
   const listRef = useRef<HTMLUListElement>(null);
   useListKeys(listRef);
 
@@ -183,6 +191,8 @@ export function IsEmirleriPage({ params, go }: PageProps) {
 
   /* Takvim */
   const weekStart = dayKey(addDays(TODAY, weekShift * 7));
+  const monday = addDays(parseDay(weekStart), -((parseDay(weekStart).getDay() + 6) % 7));
+  const weekDays = Array.from({ length: 5 }, (_, i) => dayKey(addDays(monday, i)));
   const events: CalendarEvent[] = filtered
     .filter((w) => w.status !== "iptal")
     .map((w) => {
@@ -206,7 +216,7 @@ export function IsEmirleriPage({ params, go }: PageProps) {
 
   const body: Record<ViewId, ReactNode> = {
     pano: (
-      <Panel id="is-pano" title="İş Emri Panosu" note="Kartı sürükle ya da klavyeyle taşı (Boşluk, ok tuşları); Enter ayrıntıyı açar. Geri adım ve atlama yapılamaz: durum makinesi ileri akar.">
+      <Panel id="is-pano" title="İş Emri Panosu" note="Kartı sürükle ya da klavyeyle taşı (Boşluk, ok tuşları); Enter ayrıntıyı açar. Emirler yalnız sonraki aşamaya geçer.">
         <div className="p-3 sm:p-4">
           <div className="max-h-[46rem] overflow-y-auto overscroll-contain"><KanbanBoard key={`${signature}-${nonce}-${filtered.length}`} label="İş Emirleri" defaultColumns={columns} today={TODAY_KEY} onChange={onBoardChange} onCardOpen={(c) => go("workorders", { tab: view, id: c.id })} /></div>
         </div>
@@ -239,13 +249,44 @@ export function IsEmirleriPage({ params, go }: PageProps) {
         actions={
           <div className="flex items-center gap-2">
             <Button size="sm" variant="ghost" onClick={() => setWeekShift((s) => s - 1)}>Önceki Hafta</Button>
-            <Button size="sm" variant="ghost" onClick={() => setWeekShift(0)} disabled={weekShift === 0}>Bu Hafta</Button>
+            <Button size="sm" variant="ghost" onClick={() => setWeekShift(THIS_WEEK)} disabled={weekShift === THIS_WEEK}>{THIS_WEEK ? "Gelecek Hafta" : "Bu Hafta"}</Button>
             <Button size="sm" variant="ghost" onClick={() => setWeekShift((s) => s + 1)}>Sonraki Hafta</Button>
           </div>
         }
       >
         <div className="p-3 sm:p-4">
-          <WeekCalendar week={weekStart} events={events} startHour={7} endHour={19} weekdaysOnly label="İş Emri Takvimi" now={`${TODAY_KEY}T10:40`} onSelect={(e) => go("workorders", { tab: "takvim", id: e.id })} />
+          <div className="lg:hidden">
+            <WeekCalendar week={weekStart} events={events} startHour={7} endHour={19} weekdaysOnly label="İş Emri Takvimi" now={`${TODAY_KEY}T10:40`} onSelect={(e) => go("workorders", { tab: "takvim", id: e.id })} />
+          </div>
+          {/* Aynı saatte dört beş ekip çıkar: saat ızgarası geniş ekranda okunmaz şeritlere bölünüyordu. Gün sütunu işleri sırayla dizer. */}
+          <ol aria-label="Haftalık İş Planı" className="grid grid-cols-5 gap-3 max-lg:hidden">
+            {weekDays.map((key) => {
+              const items = events.filter((e) => e.start.startsWith(key)).sort((x, y) => x.start.localeCompare(y.start));
+              return (
+                <li key={key} className="grid min-w-0 content-start gap-2">
+                  <p className="flex items-baseline justify-between gap-2 px-1 text-small">
+                    <span className="font-medium text-strong">{weekDay.format(parseDay(key))}</span>
+                    <span className="text-muted tabular-nums">{items.length ? `${items.length} iş` : "Boş"}</span>
+                  </p>
+                  {items.slice(0, openDays.includes(key) ? items.length : DAY_LIMIT).map((e) => (
+                    <button key={e.id} type="button" onClick={() => go("workorders", { tab: "takvim", id: e.id })} className="grid min-w-0 cursor-pointer gap-0.5 rounded-lg bg-surface px-3 py-2.5 text-start transition-colors hover:bg-surface-raised">
+                      <span className="flex items-center gap-1.5 text-small text-muted tabular-nums">
+                        <span aria-hidden className={cn("size-2 shrink-0 rounded-full", SERIES_DOT[e.series ?? 1])} />
+                        {e.start.slice(11).replace(":", ".")}–{e.end.slice(11).replace(":", ".")}
+                      </span>
+                      <span className="text-base font-medium text-pretty text-strong">{e.title}</span>
+                      <span className="text-small text-muted">{e.location}</span>
+                    </button>
+                  ))}
+                  {items.length > DAY_LIMIT ? (
+                    <Button size="sm" variant="ghost" aria-expanded={openDays.includes(key)} onClick={() => setOpenDays((d) => (d.includes(key) ? d.filter((x) => x !== key) : [...d, key]))}>
+                      {openDays.includes(key) ? "Daha Az Göster" : `${items.length - DAY_LIMIT} İş Daha`}
+                    </Button>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </Panel>
     ),
@@ -281,7 +322,7 @@ export function IsEmirleriPage({ params, go }: PageProps) {
 
   return (
     <>
-      <PageHead title="İş Emirleri" description="Kesme, bağlama, sayaç değişimi, kaçak kontrolü ve arıza onarımı: tek durum makinesi." actions={can ? <Button size="sm" variant="primary" onClick={() => setCreateOpen(true)}><ClipboardList aria-hidden /> İş Emri Aç</Button> : null} />
+      <PageHead title="İş Emirleri" description="Kesme, bağlama, sayaç değişimi, kaçak kontrolü ve arıza onarımı." actions={can ? <Button size="sm" variant="primary" onClick={() => setCreateOpen(true)}><ClipboardList aria-hidden /> İş Emri Aç</Button> : null} />
       <PageBody>
         <PageHero
           primary={{ label: "Açık İş Emri", value: fmtNum(open.length), foot: `${fmtNum(onSite.length)} yolda ya da sahada`, icon: <Wrench /> }}

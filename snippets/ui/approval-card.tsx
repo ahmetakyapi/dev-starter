@@ -320,7 +320,7 @@ export function ApprovalStrip({
   const PILL = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-small font-medium ring-1 ring-line bg-overlay transition-[scale,background-color] duration-150 hover:bg-surface active:scale-[0.97] disabled:opacity-60 pointer-fine:min-h-7";
   return (
     <div ref={root} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface px-3 py-2", className)}>
-      <span className="flex min-w-0 flex-1 items-center gap-2 text-small text-body">
+      <span className="flex min-w-[min(100%,9rem)] flex-1 items-center gap-2 text-small text-body">
         <Face person={person} className="size-6" />
         <span className="min-w-0 truncate">{text ?? `${person.name} onayını bekliyor`}</span>
       </span>

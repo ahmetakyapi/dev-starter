@@ -134,7 +134,7 @@ export function AyarlarPage() {
   const [signature, setSignature] = useState(`${ME.name}\n${ME.role} · ${WORKSPACE.name}\n0258 *** 41 07`);
   const [twoStep, setTwoStep] = useState(true);
   const [handSign, setHandSign] = useState<SignatureValue>(null);
-  const [verified, setVerified] = useState(false);
+  const [verified, setVerified] = useState(true);
   const [otpError, setOtpError] = useState<string | undefined>();
   const [tags, setTags] = useState<string[]>(["Kargo", "Fatura", "Teklif", "İade"]);
   const [tagColor, setTagColor] = useState<string>(TAG_COLORS[0].value);
@@ -341,7 +341,7 @@ export function AyarlarPage() {
                     label="Doğrulama Kodu"
                     // Telefonda hane 44 px; altısı 390 px ekrana sığar.
                     className="max-sm:[&_[role=group]]:gap-1 max-sm:[&_input]:w-11"
-                    hint="Telefonuna gelen 6 haneli kodu yaz."
+                    hint="Açmak için telefonuna gelen 6 haneli kodu yaz."
                     error={otpError}
                     onValueChange={() => setOtpError(undefined)}
                     onComplete={(code) => {

@@ -24,7 +24,7 @@ import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
 import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { audit } from "./_audit";
-import { PERIODS_12, FLAG_LABEL, METERS, TODAY, TODAY_KEY, daysBetween, parseDay, shortDate, dateTime, meterById, regionLoss, region, transformer } from "./_data";
+import { PERIODS_12, FLAG_LABEL, METERS, TODAY, TODAY_KEY, daysBetween, parseDay, shortDate, dateTime, meterById, regionLoss, region, periodLabel } from "./_data";
 import { meterEvents } from "./_data-meter";
 import { LEAK_STAGES, type LeakCase, type LeakStage } from "./_data-new";
 import { LEAK_PARAMS, consumption12, customerOf, leakBreakdown, suspectMeters } from "./_data-ops-page";
@@ -131,12 +131,14 @@ export function KacakPage({ params, go }: PageProps) {
 
   const prev = PERIODS_12[10];
   const loss = regionLoss(prev);
-  const byTr = new Map<string, number>();
+  const bySub = new Map<string, number>();
   for (const l of open) {
-    const tr = meterById(l.meterId)?.transformerId;
-    if (tr) byTr.set(tr, (byTr.get(tr) ?? 0) + 1);
+    const sub = meterById(l.meterId)?.substationId;
+    if (sub) bySub.set(sub, (bySub.get(sub) ?? 0) + 1);
   }
-  const trRows = [...byTr.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => ({ id, label: `${transformer(id).name} · ${transformer(id).substationId}`, value: n }));
+  const subRows = [...bySub.entries()].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, label: id.replace(" Havzası", ""), value: n }));
+  // En çok vaka birden çok merkezde eşitse hepsi yazılır; biri seçilip öteki saklanmaz.
+  const topSubs = subRows.filter((r) => r.value === subRows[0].value);
   const lossMap: MapRegion[] = MAP_SHAPES.map((s) => {
     const r = loss.find((x) => x.region.id === s.id)!;
     return { id: s.id, label: region(s.id).name, path: s.path, at: s.at, value: r.lossPct, tone: r.lossPct > r.region.lossTarget ? "danger" : undefined, note: `hedef ${fmtPct(r.region.lossTarget)}` };
@@ -186,7 +188,7 @@ export function KacakPage({ params, go }: PageProps) {
                 />
               </div>
               <div className="p-3 md:hidden">
-                <RecordList label="Şüpheli Sayaçlar" items={suspects.slice(0, 15).map<RecordItem>((r) => ({ id: r.meterId, title: customerOf(r.customerId).name, subtitle: r.flags.map((f) => FLAG_LABEL[f as keyof typeof FLAG_LABEL] ?? f).join(", ") || "Müdahale şüphesi", value: `Skor ${r.score}`, status: known.has(r.meterId) ? <Badge tone="neutral">Vakası var</Badge> : undefined, onSelect: can && !known.has(r.meterId) ? () => startLeak(r.meterId, r.customerId, r.flags.length ? FLAG_LABEL[r.flags[0] as keyof typeof FLAG_LABEL] ?? r.flags[0] : "Müdahale şüphesi") : undefined }))} />
+                <RecordList label="Şüpheli Sayaçlar" items={suspects.slice(0, 15).map<RecordItem>((r) => ({ id: r.meterId, title: customerOf(r.customerId).name, subtitle: r.flags.map((f) => FLAG_LABEL[f as keyof typeof FLAG_LABEL] ?? f).join(", ") || "Müdahale şüphesi", value: `Skor ${r.score}`, status: known.has(r.meterId) ? <Badge tone="neutral">Vakası var</Badge> : undefined, actions: can && !known.has(r.meterId) ? <Button size="sm" variant="secondary" onClick={() => startLeak(r.meterId, r.customerId, r.flags.length ? FLAG_LABEL[r.flags[0] as keyof typeof FLAG_LABEL] ?? r.flags[0] : "Müdahale şüphesi")}>Vaka Aç</Button> : undefined }))} />
               </div>
             </>
           ) : (
@@ -216,16 +218,16 @@ export function KacakPage({ params, go }: PageProps) {
     ),
     kayip: (
       <div className="grid gap-5 lg:grid-cols-2">
-        <Panel id="kacak-kayip" title="Bölgeye Göre Kayıp" note={`${prev} dönemi; çizgi hedef, hedefi aşan bölge kırmızı.`}>
+        <Panel id="kacak-kayip" title="Bölgeye Göre Kayıp" note={`${periodLabel(prev)} dönemi; çizgi hedef, hedefi aşan bölge kırmızı.`}>
           <div className="grid gap-4 p-4 sm:p-5">
             <BarTarget aria-label="Bölgeye Göre Kayıp Oranı" targetLabel="hedef" format={(v) => fmtPct(v)} rows={loss.map((r) => ({ id: r.region.id, label: r.region.name, value: r.lossPct, target: r.region.lossTarget }))} />
             <RegionMap title="Bölgeye Göre Kayıp Oranı" regions={lossMap} viewBox={MAP_VIEWBOX} format={(v) => fmtPct(v)} legend={["Düşük kayıp", "Yüksek kayıp"]} />
           </div>
         </Panel>
-        <Panel id="kacak-dtr" title="Trafo Bazında Açık Vaka" note="Açık vakaların bağlı olduğu dağıtım trafoları: kayıp-kaçak kümelenmesi.">
+        <Panel id="kacak-dtr" title="Trafo Merkezine Göre Açık Vaka" note="Açık vakaların sayaçları hangi trafo merkezinden besleniyor.">
           <div className="p-4 sm:p-5">
-            {trRows.length ? <BarTarget aria-label="Trafoya Göre Açık Kaçak Vakası" format={(v) => `${fmtNum(v)} vaka`} rows={trRows} /> : <EmptyStateX title="Trafo Bağlı Vaka Yok" hint="Açık vakaların sayaçları bir dağıtım trafosuna bağlı değil." />}
-            <div className="mt-3"><InsightCallout kind="insight" label="Öneri" title="Saha Denetimini Yönlendir" headingLevel={3}>Aynı trafoda birikim, teknik olmayan kaybın o bölümde yoğunlaştığına işaret eder; saha denetimini oraya yönlendir.</InsightCallout></div>
+            {subRows.length ? <BarTarget aria-label="Trafo Merkezine Göre Açık Kaçak Vakası" format={(v) => `${fmtNum(v)} vaka`} rows={subRows} /> : <EmptyStateX title="Trafo Bağlı Vaka Yok" hint="Açık vakaların sayaçları bir trafo merkezine bağlı değil." />}
+            {subRows[0]?.value > 1 && topSubs.length <= 3 ? <div className="mt-3"><InsightCallout kind="insight" label="Öneri" title="Saha Denetimine En Yoğun Merkezden Başla" headingLevel={3}>{topSubs.map((r) => r.label).join(", ")}: {fmtNum(open.length)} açık vakanın {fmtNum(topSubs.reduce((n, r) => n + r.value, 0))} tanesi. Aynı merkezde birikim, teknik olmayan kaybın o bölümde yoğunlaştığına işaret eder.</InsightCallout></div> : null}
           </div>
         </Panel>
       </div>
@@ -362,8 +364,8 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
           secondary={[
             { label: "Aşama", value: stageLabel(l.stage), foot: next ? `Sonraki: ${next.label}` : "Süreç tamam", icon: <ShieldAlert /> },
             { label: "Tutanak", value: l.tutanakNo ?? "Yok", foot: l.tutanakNo ? "Tutanak numarası verildi" : "Tutanak aşamasında verilir", icon: <FileSignature /> },
-            { label: "Sorumlu", value: l.assignedTo.split(" ")[0], foot: l.assignedTo, icon: <Siren /> },
-            { label: "Açılış", value: shortDate.format(parseDay(l.openedAt)), foot: l.openedAt, icon: <Zap /> },
+            { label: "Sorumlu", value: l.assignedTo, foot: "Vakayı yürüten", icon: <Siren /> },
+            { label: "Açılış", value: shortDate.format(parseDay(l.openedAt)), foot: `${fmtNum(daysBetween(parseDay(l.openedAt), TODAY))} gündür açık`, icon: <Zap /> },
             { label: "Kaynak", value: SOURCE_LABEL[l.source], foot: "Vakayı başlatan kaynak", icon: <Search /> },
           ]}
         />
@@ -385,8 +387,8 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
               {series.values.length ? <LineChart title={`${cust.name} aylık tüketim`} labels={series.labels} series={[{ label: "Tüketim", values: series.values, series: 1 }]} unit="kWh" showToggles={false} markers /> : <EmptyStateX title="Okuma Geçmişi Yok" hint="Bu sayaç için doğrulanmış okuma bulunmuyor." />}
             </div>
           </Panel>
-          <Panel id="kd-olay" title="Sayaç Olay Günlüğü" note="Kapak açma, manyetik alan, gerilim ve saat olayları." className="xl:col-span-2">
-            <div className="p-4 sm:p-5">{events.length ? <Timeline events={events} /> : <p className="text-small text-muted">Son 90 günde ilgili olay yok.</p>}</div>
+          <Panel id="kd-olay" title="Sayaç Olay Günlüğü" note={events.length > 4 ? `Son 4 olay; 90 günde toplam ${fmtNum(events.length)}.` : "Kapak açma, manyetik alan, gerilim ve saat olayları."} className="xl:col-span-2">
+            <div className="p-4 sm:p-5">{events.length ? <Timeline events={events.slice(0, 4)} /> : <p className="text-small text-muted">Son 90 günde ilgili olay yok.</p>}</div>
           </Panel>
         </div>
 

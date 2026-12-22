@@ -264,6 +264,12 @@ function AllInOnePage() {
   const after = (n: number) => stage >= GALLERY_GROUPS.length + n;
   return (
     <div id="ust" className="min-h-dvh w-full bg-page text-body">
+      {/* Tek sayfada iki yüz elli bileşen yan yana: birincil buton hepsinde aynı vurgu renginde. Degrade ve koyu hap
+          kendi sayfalarında kalır; burada üç ayrı "birincil" yan yana durunca hangisi önemli belli olmuyordu. */}
+      <style href="aio-tek-birincil" precedence="default">{`
+        #ust :is(a, button):is(.bg-cta, .bg-strong):not([aria-pressed], [aria-checked], [aria-current], [role]) { background: var(--primary); color: var(--on-primary); }
+        #ust :is(a, button):is(.bg-cta, .bg-strong):not([aria-pressed], [aria-checked], [aria-current], [role]):not(:disabled, [aria-disabled="true"]):hover { background: var(--primary-hover); filter: none; }
+      `}</style>
       <Suspense fallback={null}>
         <RouteProgress />
       </Suspense>

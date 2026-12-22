@@ -172,7 +172,7 @@ export function FeaturesSection() {
                   <Sparkles aria-hidden className="size-4 shrink-0 text-primary-ink" />
                   <span className="truncate">Taslak Hazır: {customer(DELAYED[0].customerId).name}</span>
                 </p>
-                <p className="text-small text-body">Merhaba, gecikme için özür dileriz. Koliniz bugün yola çıkıyor.</p>
+                <p className="text-small text-body">Merhaba, gecikme için özür dileriz. Koliniz yarın dağıtıma çıkıyor.</p>
               </div>
             }
           />

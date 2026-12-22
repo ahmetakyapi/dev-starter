@@ -10,7 +10,6 @@ import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { RecordList, type RecordItem } from "@/components/ui/record-list";
 import { Select } from "@/components/ui/select";
-import { StatusList } from "@/components/ui/status-list";
 import { Switch } from "@/components/ui/switch";
 import { TabLinks } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
@@ -36,7 +35,7 @@ import {
   type ApprovalKind,
 } from "./_permissions";
 import { advanceDataRequest, createDataRequest, decide, revealMasked, setConsent, useConsents, useDataRequests } from "./_store";
-import { dataRequestsDue } from "./_selectors";
+import { dataRequestsDue, dataRequestsLate } from "./_selectors";
 import { audit } from "./_audit";
 import { Metric, fmtNum, fmtPct } from "./_kit";
 import { CARD, MetricStrip, PageBody, PageHead, Panel, href, useApp, type PageProps } from "./_ui";
@@ -74,7 +73,8 @@ export function UyumPage({ params }: PageProps) {
   const role = currentRole();
   const pending = approvals.filter((a) => a.status === "bekliyor").length;
   const due = useDerived(() => dataRequestsDue().length);
-  const denied = auditLog.filter((a) => !a.ok && a.origin === "portal").length;
+  const late = useDerived(() => dataRequestsLate().length);
+  const denied = auditLog.filter((a) => !a.ok).length;
   const { users } = useAyar();
   const noTwoFactor = users.filter((u) => u.active && !u.twoFactor).length;
   const openRequests = requests.filter((r) => r.status !== "tamam").length;
@@ -104,7 +104,7 @@ export function UyumPage({ params }: PageProps) {
         <MetricStrip>
           <Metric label="Bekleyen Onay" value={fmtNum(pending)} foot={pending ? "İkinci göz karar bekliyor" : "Bekleyen yok"} to={{ page: "compliance", params: { tab: "onaylar" } }} icon={<Check />} />
           <Metric label="Reddedilen Deneme" value={fmtNum(denied)} foot="Yetkisiz işlem girişimi" to={{ page: "compliance", params: { tab: "denetim", sonuc: "red" } }} icon={<X />} />
-          <Metric label="KVKK Talebi" value={fmtNum(openRequests)} foot={due ? `${due} talebin süresi yaklaşıyor` : "Süresi yaklaşan yok"} to={{ page: "compliance", params: { tab: "kvkk" } }} icon={<FileLock2 />} />
+          <Metric label="KVKK Talebi" value={fmtNum(openRequests)} foot={late ? `${late} talebin süresi geçti` : due ? `${due} talebin süresi yaklaşıyor` : "Süresi yaklaşan yok"} to={{ page: "compliance", params: { tab: "kvkk" } }} icon={<FileLock2 />} />
           <Metric label="2FA Kapalı Kullanıcı" value={fmtNum(noTwoFactor)} foot="Etkin hesaplar" to={{ page: "compliance", params: { tab: "oturum" } }} icon={<ShieldCheck />} />
         </MetricStrip>
 
@@ -275,7 +275,7 @@ function RolesTab() {
               <tr className="border-b border-line-soft text-small text-muted">
                 <th scope="col" className="px-4 py-2.5 font-medium">İşlem</th>
                 {ROLES.map((r) => (
-                  <th key={r.id} scope="col" className={`px-3 py-2.5 text-center font-medium ${r.id === active ? "text-strong" : ""}`}>{r.label}</th>
+                  <th key={r.id} scope="col" className={`px-3 py-2.5 font-medium ${r.id === active ? "text-strong" : ""}`}>{r.label}</th>
                 ))}
               </tr>
             </thead>
@@ -289,8 +289,8 @@ function RolesTab() {
                   {ROLES.map((r) => {
                     const on = matrix[p.id]?.includes(r.id);
                     return (
-                      <td key={r.id} className={`px-3 py-2.5 text-center ${r.id === active ? "bg-surface" : ""}`}>
-                        {on ? <Check aria-hidden className="mx-auto size-4 text-success" /> : <span aria-hidden className="text-muted">·</span>}
+                      <td key={r.id} className={`px-3 py-2.5 ${r.id === active ? "bg-surface" : ""}`}>
+                        {on ? <Check aria-hidden className="size-4 text-success" /> : <span aria-hidden className="text-muted">·</span>}
                         <span className="sr-only">{on ? "Var" : "Yok"}</span>
                       </td>
                     );
@@ -418,6 +418,10 @@ function KvkkTab() {
   });
 
   const left = (due: string) => daysBetween(TODAY, parseDay(due));
+  const leftText = (due: string) => {
+    const n = left(due);
+    return n < 0 ? `${-n} gün gecikti` : n === 0 ? "Bugün son gün" : `${n} gün kaldı`;
+  };
   const reqStatus = { acik: "Açık", isleniyor: "İşleniyor", tamam: "Tamamlandı" } as const;
 
   const reqColumns: Column<(typeof requests)[number]>[] = [
@@ -430,7 +434,7 @@ function KvkkTab() {
       render: (r) => {
         if (r.status === "tamam") return <span className="text-muted">Kapandı</span>;
         const n = left(r.dueAt);
-        return <Badge tone={n < 0 ? "danger" : n <= 5 ? "warning" : "neutral"} dot>{n < 0 ? `${-n} gün gecikti` : n === 0 ? "Bugün son gün" : `${n} gün kaldı`} · {dayLabel(r.dueAt)}</Badge>;
+        return <Badge tone={n < 0 ? "danger" : n <= 5 ? "warning" : "neutral"} dot>{leftText(r.dueAt)} · {dayLabel(r.dueAt)}</Badge>;
       },
     },
     { key: "s", header: "Durum", render: (r) => reqStatus[r.status] },
@@ -440,8 +444,8 @@ function KvkkTab() {
     id: r.id,
     title: `${r.id} · ${DATA_REQUEST_LABEL[r.kind]}`,
     subtitle: findCustomer(r.customerId)?.name ?? r.customerId,
-    meta: r.status === "tamam" ? "Kapandı" : `${left(r.dueAt)} gün kaldı`,
-    status: <Badge tone={r.status === "tamam" ? "success" : left(r.dueAt) <= 5 ? "warning" : "neutral"} dot>{reqStatus[r.status]}</Badge>,
+    meta: r.status === "tamam" ? "Kapandı" : leftText(r.dueAt),
+    status: <Badge tone={r.status === "tamam" ? "success" : left(r.dueAt) < 0 ? "danger" : left(r.dueAt) <= 5 ? "warning" : "neutral"} dot>{reqStatus[r.status]}</Badge>,
     actions: r.status === "tamam" ? undefined : <Button size="sm" variant="secondary" onClick={() => advanceDataRequest(r.id)}>{r.status === "acik" ? "İşleme Al" : "Tamamla"}</Button>,
   }));
 
@@ -590,9 +594,9 @@ function SessionTab() {
       <Panel id="uy-oturum" title="Oturum" note="Demo: kullanıcı değiştirerek iki göz onayını deneyin; aynı kişi kendi isteğini onaylayamaz.">
         <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:items-end">
           <dl className="grid gap-2 text-base sm:grid-cols-3">
-            <div><dt className="text-small text-muted">Giriş yapan</dt><dd className="font-medium text-strong">{me.name}</dd></div>
+            <div><dt className="text-small text-muted">Giriş Yapan</dt><dd className="font-medium text-strong">{me.name}</dd></div>
             <div><dt className="text-small text-muted">Rol</dt><dd className="font-medium text-strong">{roleLabel(me.role)}</dd></div>
-            <div><dt className="text-small text-muted">Görüntülenen rol</dt><dd className="font-medium text-strong">{session.viewAs ? roleLabel(session.viewAs) : "Kendi rolü"}</dd></div>
+            <div><dt className="text-small text-muted">Görüntülenen Rol</dt><dd className="font-medium text-strong">{session.viewAs ? roleLabel(session.viewAs) : "Kendi rolü"}</dd></div>
           </dl>
           <Select
             label="Şu Kullanıcı Olarak Giriş Yap (Simülasyon)"
@@ -631,15 +635,21 @@ function SessionTab() {
           {failures.length === 0 ? (
             <p className="p-4 text-center text-base text-muted">Reddedilen deneme yok.</p>
           ) : (
-            <StatusList
-              title="Son Reddedilenler"
-              headingLevel={3}
-              items={failures.map((f) => ({ id: f.id, label: `${f.action} · ${f.target}`, status: "degraded" as const }))}
-            />
+            <ul role="list" aria-label="Son Reddedilenler" className="divide-y divide-line-soft">
+              {failures.map((f) => (
+                <li key={f.id} className="flex items-center justify-between gap-3 px-1 py-2.5">
+                  <span className="min-w-0">
+                    <span className="block truncate font-medium text-strong">{f.action}</span>
+                    <span className="block truncate text-small text-muted">{f.target} · {f.user} · {dateTime(f.at)}</span>
+                  </span>
+                  <Badge tone="danger" dot>Reddedildi</Badge>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </Panel>
-      <p className="text-small text-muted">{TODAY_KEY} itibarıyla. Başarısız giriş sayısı ve IP bilgileri örnektir.</p>
+      <p className="text-small text-muted">{dayLabel(TODAY_KEY)} itibarıyla. Başarısız giriş sayısı ve IP bilgileri örnektir.</p>
     </div>
   );
 }

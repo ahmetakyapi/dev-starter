@@ -285,6 +285,9 @@ const CALL_NOTES: Record<CallKind, string[]> = {
   kesme: ["Ödeme yaptı, yeniden bağlama bekliyor", "Kesme ihtarı aldı, ödeme planı soruyor"],
 };
 
+/** Çağrı ve itirazı üstlenen müşteri hizmetleri ekibi (Ayarlar → Kullanıcılar'da ikisi de etkin). */
+const SERVICE_AGENTS = ["Burak Tunç", "Ece Sönmez"] as const;
+
 function buildCalls(): Call[] {
   const rand = seeded(54112);
   const rows: Call[] = [];
@@ -301,7 +304,7 @@ function buildCalls(): Call[] {
       transformerId: partial.transformerId ?? m?.transformerId ?? null,
       priority: partial.kind === "ariza" ? "yuksek" : "normal",
       status: "kapandi",
-      assignee: pick(rand, ["Burak Tunç", "Nilay Özer"]),
+      assignee: pick(rand, SERVICE_AGENTS),
       slaMinutes: partial.kind === "ariza" ? 120 : partial.kind === "kesme" ? 480 : 1440,
       outageId: null,
       note: pick(rand, CALL_NOTES[partial.kind]),
@@ -322,7 +325,7 @@ function buildCalls(): Call[] {
     const trs = o.transformerIds ?? [];
     const meters = METERS.filter((m) => m.transformerId && trs.includes(m.transformerId));
     meters.slice(0, 4).forEach((m, i) =>
-      rows.push(mk({ at: at(0, 7, 30 + i * 6), kind: "ariza", customerId: m.customerId, meterId: m.id, transformerId: m.transformerId ?? null, status: i < 2 ? "islemde" : "acik", outageId: o.id, note: "Mahallede enerji yok" })),
+      rows.push(mk({ at: new Date(Math.min(o.start.getTime() + (3 + i * 6) * 60_000, TODAY.getTime())), kind: "ariza", customerId: m.customerId, meterId: m.id, transformerId: m.transformerId ?? null, status: i < 2 ? "islemde" : "acik", outageId: o.id, note: "Mahallede enerji yok" })),
     );
   });
   // Olası arıza: bir DTR'ye 3+ çağrı, henüz arızaya bağlanmamış.
@@ -431,7 +434,7 @@ function buildDisputes(): Dispute[] {
   const rows: Dispute[] = [];
   const add = (kind: DisputeKind, subjectId: string, customerId: string, reason: string, daysAgo: number, status: DisputeStatus, decision: Dispute["decision"] = null, meterTest = false) => {
     const opened = dayKey(addDays(TODAY, -daysAgo));
-    rows.push({ id: `IT-26${pad(rows.length + 1)}`, kind, subjectId, customerId, reason, openedAt: opened, dueAt: dayKey(addDays(addDays(TODAY, -daysAgo), 15)), status, decision, meterTest, assignedTo: pick(rand, ["Burak Tunç", "Nilay Özer"]) });
+    rows.push({ id: `IT-26${pad(rows.length + 1)}`, kind, subjectId, customerId, reason, openedAt: opened, dueAt: dayKey(addDays(addDays(TODAY, -daysAgo), 15)), status, decision, meterTest, assignedTo: pick(rand, SERVICE_AGENTS) });
   };
   INVOICES.filter((i) => i.status === "itirazli").slice(0, 6).forEach((i, k) => add("fatura", i.id, i.customerId, i.dispute ?? "Tüketim beklenenden yüksek", 2 + k * 2, k < 2 ? "acik" : k < 4 ? "inceleme" : "karar"));
   const faulty = METERS.filter((m) => m.status === "arizali" || m.status === "iletisim-yok").slice(0, 3);
@@ -463,10 +466,10 @@ export const CREDITS: readonly Credit[] = buildCredits();
 /* ======================================================================== */
 
 export type ConsentKind = "aydinlatma" | "ticari-ileti" | "sms" | "eposta";
-export const CONSENT_LABEL: Record<ConsentKind, string> = { aydinlatma: "Aydınlatma metni", "ticari-ileti": "Ticari elektronik ileti", sms: "SMS bilgilendirme", eposta: "E-posta bilgilendirme" };
+export const CONSENT_LABEL: Record<ConsentKind, string> = { aydinlatma: "Aydınlatma Metni", "ticari-ileti": "Ticari Elektronik İleti", sms: "SMS Bilgilendirme", eposta: "E-Posta Bilgilendirme" };
 export type Consent = { id: string; customerId: string; kind: ConsentKind; given: boolean; at: string; channel: "sube" | "web" | "cagri" | "mobil" };
 export type DataRequestKind = "erisim" | "silme" | "duzeltme" | "itiraz";
-export const DATA_REQUEST_LABEL: Record<DataRequestKind, string> = { erisim: "Verime erişim", silme: "Verilerin silinmesi", duzeltme: "Düzeltme", itiraz: "İşlemeye itiraz" };
+export const DATA_REQUEST_LABEL: Record<DataRequestKind, string> = { erisim: "Verime Erişim", silme: "Verilerin Silinmesi", duzeltme: "Düzeltme", itiraz: "İşlemeye İtiraz" };
 export type DataRequest = { id: string; customerId: string; kind: DataRequestKind; openedAt: string; /** 30 gün (ÖRNEK parametre). */ dueAt: string; status: "acik" | "isleniyor" | "tamam" };
 
 function buildConsents(): Consent[] {

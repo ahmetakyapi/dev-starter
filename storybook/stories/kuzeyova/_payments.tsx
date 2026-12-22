@@ -181,7 +181,7 @@ function Collections({ params, go }: PageProps) {
   return (
     <div className="grid grid-cols-1 gap-5">
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        <ChartCard id="od-kanal" className={`${CARD} xl:col-span-2`} label="Son Yedi Gün Tahsilatı" value={tlShort(days.reduce((s, d) => s + all.filter((p) => p.date === d).reduce((x, p) => x + p.amount, 0), 0))} change={null} changeLabel="kanala göre">
+        <ChartCard id="od-kanal" className={`${CARD} xl:col-span-2`} label="Son Yedi Gün Tahsilatı (Bin ₺)" value={tlShort(days.reduce((s, d) => s + all.filter((p) => p.date === d).reduce((x, p) => x + p.amount, 0), 0))} change={null} changeLabel="kanala göre">
           <StackedBarChart
             title="Günlere ve Kanallara Göre Tahsilat (bin ₺)"
             data={stacked}

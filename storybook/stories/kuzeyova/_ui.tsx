@@ -184,7 +184,7 @@ export function PageHead({ title, description, actions, crumb, greeting }: { tit
         <div className="min-w-[min(100%,18rem)] flex-1">
           {/* Karşılama (yalnız Pano): kişiye ve güne seslenen tek satır, başlığın üstünde sakin. */}
           {greeting ? <p className="mb-1 text-base text-muted">{greeting}</p> : null}
-          <h1 className="text-heading font-medium tracking-[-0.025em] text-strong">{title}</h1>
+          <h1 className="text-heading font-medium tracking-[-0.025em] text-strong">{crumb ?? title}</h1>
           {description ? <p className="mt-1 text-base text-soft">{description}</p> : null}
         </div>
         {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}

@@ -32,6 +32,7 @@ import {
   type Outage,
   type Supplier,
 } from "./_data";
+import { READER_NAMES } from "./_data-meter";
 import { DEFAULT_PARAMS, computeInvoice } from "./_billing";
 
 /* --- Küçük yardımcılar (yerel kopya: `_data.ts` bunları dışa aktarmıyor) ------ */
@@ -309,6 +310,7 @@ export const USERS: readonly SettingsUser[] = [
   { id: "u-2", name: "Kerem Şahin", email: "kerem.sahin@kuzeyova-dagitim.example", role: "okuma", twoFactor: true, lastLogin: "2026-11-21T07:58", active: true },
   { id: "u-3", name: "Selin Akgül", email: "selin.akgul@kuzeyova-dagitim.example", role: "tahsilat", twoFactor: true, lastLogin: "2026-11-20T17:31", active: true },
   { id: "u-4", name: "Burak Tunç", email: "burak.tunc@kuzeyova-dagitim.example", role: "musteri", twoFactor: false, lastLogin: "2026-11-20T16:05", active: true },
+  { id: "u-9", name: "Ece Sönmez", email: "ece.sonmez@kuzeyova-dagitim.example", role: "musteri", twoFactor: true, lastLogin: "2026-11-21T08:15", active: true },
   { id: "u-5", name: "Derya Kalkan", email: "derya.kalkan@kuzeyova-dagitim.example", role: "okuma", twoFactor: true, lastLogin: "2026-11-19T09:12", active: true },
   { id: "u-6", name: "Okan Demirtaş", email: "okan.demirtas@kuzeyova-dagitim.example", role: "denetci", twoFactor: true, lastLogin: "2026-11-14T13:20", active: true },
   { id: "u-7", name: "Nilay Özer", email: "nilay.ozer@kuzeyova-dagitim.example", role: "tahsilat", twoFactor: false, lastLogin: "2026-10-30T10:04", active: false },
@@ -370,7 +372,7 @@ export const TARIFF_HISTORY: readonly TariffChange[] = [
   { id: "h4", label: "YEKDEM Bedeli", from: 0.07, to: 0.05, effective: "2026-07-01", by: "Selin Akgül" },
 ];
 
-export const READERS = ["Kerem Şahin", "Derya Kalkan", "Mehmet Aral", "Esin Çakır", "Volkan Tosun", "Gül Ersoy"];
+export const READERS = READER_NAMES.slice(0, REGIONS.length);
 export const READ_ROUTES_START = REGIONS.map((r, i) => ({
   regionId: r.id,
   reader: READERS[i],
@@ -405,7 +407,7 @@ export const INTEGRATIONS: readonly { id: IntegrationId; name: string; category:
   { id: "ami", name: "AMI Baş Uç Sistemi", category: "Sayaç okuma", description: "Uzaktan okunan sayaçların endeks ve yük profili verisini alır.", connected: true, lastSync: "4 dk önce", setup: "Ücretsiz · yerleşik", systemId: "ami" },
   { id: "sms", name: "SMS ve Bildirim Servisi", category: "İletişim", description: "Fatura, arıza ve planlı kesinti duyurularını abonelere gönderir.", connected: true, lastSync: "1 dk önce", setup: "Ücretsiz · yerleşik", systemId: "sms" },
   { id: "pay", name: "Ödeme Ağ Geçidi", category: "Tahsilat", description: "Banka, PTT ve online ödemeleri mutabakat için içeri aktarır.", connected: true, lastSync: "12 dk önce", setup: "Ücretsiz · yerleşik", systemId: "pay" },
-  { id: "efatura", name: "E-Fatura Entegratörü", category: "Mali", description: "Kesilen faturaları e-fatura ve e-arşiv olarak iletir.", connected: false, lastSync: "", setup: "Sözleşme gerekir · 1 gün" },
+  { id: "efatura", name: "E-Fatura Entegratörü", category: "Mali", description: "Kesilen faturaları e-fatura ve e-arşiv olarak iletir.", connected: true, lastSync: "25 dk önce", setup: "Sözleşme gerekir · 1 gün" },
   { id: "kurum", name: "Kurum Bildirim Servisi", category: "Düzenleme", description: "Kesinti ve kalite göstergelerini düzenleyici kuruma iletir.", connected: false, lastSync: "", setup: "Yetki belgesi gerekir · 2 gün" },
 ];
 
@@ -414,14 +416,20 @@ export const INTEGRATIONS: readonly { id: IntegrationId; name: string; category:
 export type AuditEntry = { id: string; at: Date; user: string; action: string; target: string; ip: string; ok: boolean };
 export const AUDIT_ACTIONS = ["Okuma onayladı", "Okumayı düzeltti", "Fatura itirazını kapattı", "Tarife güncelledi", "Sayaç değiştirdi", "Kullanıcı davet etti", "Rapor indirdi", "Kesme emri oluşturdu", "Giriş yaptı", "Şablon düzenledi", "Mutabakatı onayladı", "Abone kaydetti"] as const;
 
+const AUDIT_PERMISSION: Partial<Record<(typeof AUDIT_ACTIONS)[number], string>> = { "Okuma onayladı": "okuma", "Okumayı düzeltti": "okuma", "Fatura itirazını kapattı": "fatura", "Tarife güncelledi": "tarife", "Sayaç değiştirdi": "sayac", "Kullanıcı davet etti": "kullanici", "Kesme emri oluşturdu": "kesme", "Şablon düzenledi": "kullanici", "Mutabakatı onayladı": "odeme", "Abone kaydetti": "musteri" };
+
 export const AUDIT_LOG: readonly AuditEntry[] = (() => {
   const rand = seeded(90210);
   const rows: AuditEntry[] = [];
   let at = TODAY.getTime();
   for (let i = 0; i < 48; i++) {
     at -= int(rand, 14, 190) * 60_000;
-    const u = pick(rand, USERS.filter((x) => x.active));
+    let u = pick(rand, USERS.filter((x) => x.active));
     const action = pick(rand, AUDIT_ACTIONS);
+    // Günlük yetki matrisiyle tutar: yetkisiz işlem ya yetkili kişiye yazılır ya da (seyrek) reddedilir.
+    const perm = AUDIT_PERMISSION[action];
+    const can = (x: SettingsUser) => !perm || PERMISSION_START[perm].includes(x.role);
+    if (!can(u) && rand() < 0.75) u = pick(rand, USERS.filter((x) => x.active && can(x)));
     const c = pick(rand, CUSTOMERS);
     const target =
       action === "Giriş yaptı" ? "Portal"
@@ -431,8 +439,7 @@ export const AUDIT_LOG: readonly AuditEntry[] = (() => {
       : action === "Rapor indirdi" ? "Aylık tahakkuk raporu"
       : action === "Mutabakatı onayladı" ? `Ödeme ${c.id}`
       : `${c.id} · ${c.name}`;
-    // Rol dışı bir işlem: denetçi ya da müşteri hizmetleri tarife değiştirmeyi dener, reddedilir.
-    const denied = (u.role === "denetci" && action !== "Giriş yaptı" && action !== "Rapor indirdi") || (u.role === "musteri" && action === "Tarife güncelledi");
+    const denied = !can(u);
     rows.push({ id: `L-${9000 + i}`, at: new Date(at), user: u.name, action, target, ip: `10.24.${int(rand, 1, 9)}.*`, ok: !denied });
   }
   return rows;

@@ -312,7 +312,7 @@ export function StoryCardCell() {
 export function StatStripCell() {
   return (
     <Cell file="stat-strip" name="Sayı Şeridi" note="Üç dört büyük sayı, etiket, ince ayraç; rakamlar veriden türer." span={3} size="sm">
-      <StatStrip numberClassName="font-semibold whitespace-nowrap max-sm:text-title" items={[{ value: num.format(SUBSCRIBERS), label: "abone" }, { value: num.format(CAFES.length), label: "kafe" }, { value: fromK(REVENUE_TOTAL), label: "son 12 ay ciro" }]} />
+      <StatStrip numberClassName="text-heading font-semibold whitespace-nowrap max-sm:text-title" items={[{ value: num.format(SUBSCRIBERS), label: "abone" }, { value: num.format(CAFES.length), label: "kafe" }, { value: fromK(REVENUE_TOTAL), label: "son 12 ay ciro" }]} />
     </Cell>
   );
 }

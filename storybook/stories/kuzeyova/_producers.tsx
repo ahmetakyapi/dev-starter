@@ -153,6 +153,8 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
   const c = customer(p.customerId);
   const meter = meterById(p.meterId);
   const periods = useMemo(() => producerPeriods(p), [p]);
+  // Okuması gelmemiş dönem sıfır çekiş değildir: grafikte hiç çizilmez.
+  const read = periods.filter((r) => r.consumed > 0);
   const indexes = useMemo(() => producerIndexes(p), [p]);
   const head = transformerHeadroom(p);
   const target = settlementTarget(p.customerId);
@@ -243,7 +245,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
               {[
                 ["Trafo", `${head.id} · ${head.kva} kVA`],
                 ["Doluluk", `%${head.loadPct.toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`],
-                ["Boş güç", `${head.headroomKw.toLocaleString("tr-TR")} kW`],
+                ["Boş Güç", `${head.headroomKw.toLocaleString("tr-TR")} kW`],
                 ["Kurulu GES", `${p.installedKw} kW`],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg bg-surface p-3">
@@ -270,9 +272,9 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
         <ChartCard id="ur-aylik" className={CARD} label="Aylık Çekiş ve Veriş" value={`${fmtKwh(totalExp)} verildi`} change={null} changeLabel="son 12 ay">
           <ComboChart
             title="Aylık Çekiş (sütun) ve Veriş Oranı (çizgi)"
-            labels={periods.map((r) => monthShort(r.period))}
-            bars={{ label: "Çekiş (1.8.0)", values: periods.map((r) => r.consumed), series: 1, unit: "kWh", format: { maximumFractionDigits: 0 } }}
-            line={{ label: "Veriş / Çekiş", values: periods.map((r) => r.ratio), series: 5, format: { style: "percent", maximumFractionDigits: 0 } }}
+            labels={read.map((r) => monthShort(r.period))}
+            bars={{ label: "Çekiş (1.8.0)", values: read.map((r) => r.consumed), series: 1, unit: "kWh", format: { maximumFractionDigits: 0 } }}
+            line={{ label: "Veriş / Çekiş", values: read.map((r) => r.ratio), series: 5, format: { style: "percent", maximumFractionDigits: 0 } }}
           />
         </ChartCard>
 

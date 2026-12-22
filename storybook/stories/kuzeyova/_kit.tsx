@@ -16,7 +16,7 @@ import { ROLES, useCan, useRole } from "./_permissions";
 import {
   disputeSlaBreaches,
   commsLostMeters,
-  dataRequestsDue,
+  dataRequestsDue, dataRequestsLate,
   faultCandidates,
   flaggedReadings,
   openCalls,
@@ -260,6 +260,12 @@ export function PageHero({ primary, secondary, className }: { primary: MetricPro
 
 export type TodayItem = { id: string; count: number; label: string; hint?: string; tone: "danger" | "warning" | "neutral"; to: To; cta: string };
 
+/** KVKK satırı: süresi geçen varsa onu, yoksa yaklaşanı söyler. */
+const kvkkItem = (): Pick<TodayItem, "count" | "label" | "tone"> => {
+  const late = dataRequestsLate().length;
+  return late ? { count: late, label: "KVKK Talebinin Süresi Geçti", tone: "danger" } : { count: dataRequestsDue().length, label: "KVKK Talebinin Süresi Yaklaşıyor", tone: "warning" };
+};
+
 export function todayItems(role: string): TodayItem[] {
   const month = CURRENT_PERIOD;
   const overdue = overdueInvoices();
@@ -267,7 +273,7 @@ export function todayItems(role: string): TodayItem[] {
   const oldestHint = oldest ? `En eskisi: ${customer(oldest.customerId).name}, ${daysBetween(parseDay(oldest.due), TODAY)} gün` : undefined;
   const affected = openOutages().reduce((s, o) => s + o.affected, 0);
   const lossOver = regionLoss(month).filter((r) => r.lossPct > region(r.region.id).lossTarget).length;
-  const denied = getAuditLog().filter((a) => !a.ok && a.origin === "portal").length;
+  const denied = getAuditLog().filter((a) => !a.ok).length;
   const approvals = pendingApprovals().length;
   switch (role) {
     case "okuma":
@@ -292,7 +298,7 @@ export function todayItems(role: string): TodayItem[] {
     case "denetci":
       return [
         { id: "red", count: denied, label: "Reddedilen Deneme", tone: "warning", to: { page: "compliance", params: { tab: "denetim" } }, cta: "Günlüğü Aç" },
-        { id: "kvkk", count: dataRequestsDue().length, label: "KVKK Talebinin Süresi Yaklaşıyor", tone: "warning", to: { page: "compliance", params: { tab: "kvkk" } }, cta: "Talepler" },
+        { id: "kvkk", ...kvkkItem(), to: { page: "compliance", params: { tab: "kvkk" } }, cta: "Talepler" },
         { id: "onay", count: approvals, label: "İki Göz Onayı Bekliyor", tone: "neutral", to: { page: "compliance", params: { tab: "onaylar" } }, cta: "Onaylar" },
       ];
     default:
@@ -300,7 +306,7 @@ export function todayItems(role: string): TodayItem[] {
         { id: "onay", count: approvals, label: "İki Göz Onayı Bekliyor", tone: "warning", to: { page: "compliance", params: { tab: "onaylar" } }, cta: "Onayla" },
         { id: "sla", count: workOrderSlaBreaches().length, label: "İş Emrinde Süre Aşıldı", tone: "danger", to: { page: "workorders" }, cta: "İş Emirleri" },
         { id: "kayip", count: lossOver, label: "Bölgede Kayıp/Kaçak Hedefi Aşıldı", hint: `${periodLabel(month)} · Panodaki dönem seçiminden bağımsız`, tone: "danger", to: { page: "dashboard", params: { focus: "kayip" } }, cta: "Haritayı Aç" },
-        { id: "kvkk", count: dataRequestsDue().length, label: "KVKK Talebinin Süresi Yaklaşıyor", tone: "warning", to: { page: "compliance", params: { tab: "kvkk" } }, cta: "Talepler" },
+        { id: "kvkk", ...kvkkItem(), to: { page: "compliance", params: { tab: "kvkk" } }, cta: "Talepler" },
       ];
   }
 }

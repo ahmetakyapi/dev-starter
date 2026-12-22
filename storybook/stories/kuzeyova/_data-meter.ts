@@ -10,6 +10,7 @@ import {
   clock,
   customer,
   daysBetween,
+  periodLabel,
   shortDate,
   type Meter,
   type Reading,
@@ -139,8 +140,8 @@ export function meterEvents(m: Meter): MeterEvent[] {
   // Okuma bayrakları da günlüğe düşer: kapak açma ve manyetik kayıtları okumadan gelir.
   for (const r of READINGS.filter((x) => x.meterId === m.id && x.period >= "2026-09" && x.flags.length)) {
     for (const flag of r.flags) {
-      if (flag === "kapak-acma") push({ kind: "kapak", at: new Date(`${r.date}T09:10:00`), title: "Klemens Kapağı Açıldı", detail: `${r.period} okumasında kapak açma kaydı bulundu.`, tone: "warning" });
-      if (flag === "manyetik") push({ kind: "manyetik", at: new Date(`${r.date}T09:10:00`), title: "Manyetik Müdahale", detail: `${r.period} okumasında manyetik alan bayrağı bulundu.`, tone: "danger" });
+      if (flag === "kapak-acma") push({ kind: "kapak", at: new Date(Math.min(new Date(`${r.date}T09:10:00`).getTime(), TODAY.getTime())), title: "Klemens Kapağı Açıldı", detail: `${periodLabel(r.period)} okumasında kapak açma kaydı bulundu.`, tone: "warning" });
+      if (flag === "manyetik") push({ kind: "manyetik", at: new Date(Math.min(new Date(`${r.date}T09:10:00`).getTime(), TODAY.getTime())), title: "Manyetik Müdahale", detail: `${periodLabel(r.period)} okumasında manyetik alan bayrağı bulundu.`, tone: "danger" });
     }
   }
   // İletişimi kopan sayaçtan son paketten sonra otomatik kayıt gelmez; elle okunanda gece endeksi hiç yok.
@@ -160,7 +161,8 @@ export function readingDelay(r: Reading) {
   return int(rand, 0, 3);
 }
 
-const READERS = ["Selim Aktaş", "Dilek Uçar", "Tolga Bozkurt", "Nur Yaman", "Orhan Tuna", "Gülsüm Er", "Kerem Ay", "Pınar Sezer"];
+/** Bölge okuyucuları: Ayarlar → Okuma Planı ile aynı liste (`_data-operations.ts` bunu okur). */
+const READERS = ["Kerem Şahin", "Derya Kalkan", "Mehmet Aral", "Esin Çakır", "Volkan Tosun", "Gül Ersoy", "Kerem Ay", "Pınar Sezer"];
 export const READER_NAMES = READERS;
 
 export type Route = {

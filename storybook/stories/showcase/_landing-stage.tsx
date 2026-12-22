@@ -32,7 +32,7 @@ const ROWS = OPEN_TICKETS.slice(0, 6).map((t, i) => ({
   channel: (["E", "T", "S", "E", "S", "E"] as const)[i],
   sla: ["12 dk", "28 dk", "1 sa", "2 sa", "3 sa", "5 sa"][i],
 }));
-const DRAFT = "Merhaba, gecikme için özür dileriz. Koliniz aktarma merkezinden bugün çıkıyor, yarın öğleden önce elinizde olacak.";
+const DRAFT = "Merhaba, gecikme için özür dileriz. Koliniz aktarma merkezinde; yarın dağıtıma çıkmasını istedik.";
 
 export function InboxScene({ compact = false }: { compact?: boolean }) {
   // 0: ilk satır seçili · 1-3: taslak yazılır · 4: gönderildi · 5: sıradaki seçilir · 6: bekleme.

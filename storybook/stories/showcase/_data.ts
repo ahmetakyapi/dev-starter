@@ -312,7 +312,7 @@ type Draft = {
    siparişin sahibi (siparişler üretildiği için adı burada bilinmez). */
 const DRAFTS: readonly Draft[] = [
   { back: 0, at: "10:12", subject: "Siparişimiz hala teslim edilmedi", customerId: 0, channel: "Telefon", priority: "Acil", status: "Açık", assignee: "ahmet", firstResponseMin: 6, tags: ["Kargo", "Gecikme"], messages: 3, watchers: ["can", "mert"], order: 0, preview: "Kargo takip numarası 4 gündür aynı aktarma merkezinde görünüyor. Hafta sonu açılışımız var." },
-  { back: 0, at: "09:47", subject: "Proforma faturada KDV iki kez hesaplanmış", customerId: "defne", channel: "E-Posta", priority: "Yüksek", status: "Açık", assignee: "burak", firstResponseMin: 18, tags: ["Fatura"], messages: 2, watchers: ["ahmet"], order: "son", preview: ({ order }) => `${order?.id ?? "Sipariş"} proformasının toplamı onaydaki ${tl.format(order?.total ?? 0)} tutarından ${tl.format(kdvOf(order?.total ?? 0))} fazla; KDV iki kez eklenmiş. Düzeltilmiş proformayı bekliyoruz.` },
+  { back: 0, at: "09:47", subject: "Proformada KDV iki kez eklenmiş", customerId: "defne", channel: "E-Posta", priority: "Yüksek", status: "Açık", assignee: "burak", firstResponseMin: 18, tags: ["Fatura"], messages: 2, watchers: ["ahmet"], order: "son", preview: ({ order }) => `${order?.id ?? "Sipariş"} proformasının toplamı onaydaki ${tl.format(order?.total ?? 0)} tutarından ${tl.format(kdvOf(order?.total ?? 0))} fazla; KDV iki kez eklenmiş. Düzeltilmiş proformayı bekliyoruz.` },
   { back: 0, at: "09:05", subject: "Toplu yenileme için teklif rica ediyoruz", customerId: "atlas", channel: "E-Posta", priority: "Normal", status: "Açık", assignee: "mert", firstResponseMin: null, tags: ["Teklif"], messages: 1, preview: "Üç otelimizde 420 oda için havlu ve nevresim yenilemesi planlıyoruz; Aralık teslim mümkün mü?" },
   { back: 0, at: "08:31", subject: "Web mağazada ödeme adımı hata veriyor", customerId: "mavi", channel: "Canlı Sohbet", priority: "Yüksek", status: "Açık", assignee: "zeynep", firstResponseMin: 2, tags: ["Web Mağaza", "Ödeme"], messages: 6, watchers: ["can"], preview: "Kartla ödemede '3D doğrulama tamamlanamadı' uyarısı çıkıyor, iki kez denedim." },
   { back: 1, at: "17:20", subject: "Peştemal renk kartelası isteği", customerId: "lavanta", channel: "Web Formu", priority: "Düşük", status: "Beklemede", assignee: "selin", firstResponseMin: 41, tags: ["Numune"], messages: 2, preview: "Yeni spa katımız için toprak tonlarında peştemal arıyoruz, kartela gönderebilir misiniz?" },
@@ -672,7 +672,7 @@ const ev = (id: string, d: number, at: string, minutes: number, rest: Omit<Calen
 
 export const EVENTS: readonly CalendarEvent[] = [
   ev("e1", 2, "11:30", 45, { title: "Haftalık Destek Toplantısı", kind: "İç Toplantı", owner: "ahmet", place: "Toplantı Odası" }),
-  ev("e2", 2, "14:00", 45, { title: "Toplu Yenileme Teklifi Görüşmesi", customerId: "atlas", kind: "Görüşme", owner: "mert", place: "Görüntülü Görüşme" }),
+  ev("e2", 2, "14:00", 45, { title: "Yenileme Teklifi", customerId: "atlas", kind: "Görüşme", owner: "mert", place: "Görüntülü Görüşme" }),
   ev("e3", 3, "10:00", 60, { title: "Açılış Öncesi Teslimat", customerId: DELAYED[0]?.customerId ?? "cinar", kind: "Teslimat", owner: "can", place: "Müşteri Adresi" }),
   ev("e4", 4, "15:30", 45, { title: "Peştemal Kartelası Sunumu", customerId: "lavanta", kind: "Numune", owner: "selin", place: "Görüntülü Görüşme" }),
   ev("e5", 5, "09:30", 45, { title: "Eksik Ürün Teslimatı", customerId: "nehir", kind: "Teslimat", owner: "can", place: "Müşteri Adresi" }),

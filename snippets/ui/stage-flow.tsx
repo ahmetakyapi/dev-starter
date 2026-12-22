@@ -52,7 +52,7 @@ export function StageFlow({ stages, title, className }: { stages: readonly FlowS
             </span>
             <span className="grid gap-0.5">
               <span className="text-title font-semibold tracking-tight text-strong tabular-nums">{num.format(s.value)}</span>
-              <span className="truncate text-small font-medium text-body">{s.label}</span>
+              <span className="text-small leading-snug font-medium text-pretty text-body">{s.label}</span>
               <span className="text-micro text-muted tabular-nums">
                 {pctFmt.format(share)}
                 {hot ? <span className="font-medium text-warning"> · En çok burada takılıyor</span> : null}

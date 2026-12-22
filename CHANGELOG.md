@@ -32,6 +32,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - `approval-card` kararları ikonlu, onay butonu birincil renk; `channel-matrix` üç kanala kadar telefona sığar; `notification-center` rozeti zili örtmez.
 - Tanıtım, portfolyo ve vitrin puanlamasının bulguları işlendi: "Ücretsiz Dene" girişe götürür, vitrinin telefonda bölüm menüsü var, köşedeki öğeler yapışkan menünün üstüne binmez, telefonda kartlar kaydırırken çakışmaz.
 - `tabs` seçili sekmeyi şeridin içinde görünür tutar; `tool-policy-list` açıklaması telefonda kesilmez; `status-icon` ve `path-graph` "Engelli" yerine "Engel Var" yazar; `prompt-bar` yayı yalnız odakta çizilir.
+- Üçüncü bağımsız puanlama turunun bulguları (Portal 62, Pusula ve vitrin 14) ile denetçinin açmadığı görünümler işlendi. Portal: kesme emri, ödeme planı, şüpheli okuma ve denetim günlüğü kendi kurallarıyla tutar, tarih geleceğe düşmez, iş takvimi iş haftasıyla açılır, fatura kalemleri telefonda kesilmez. Pusula: günün önerisi yandaki grafikle aynı sayıdan çıkar.
+- `tree-table` `hideOnPhone` sütunu; `tabs`, `segmented-control` seçili seçeneği dar şeritte görünür tutar; `ask-ai-row` harf yerine asistanın adını yazar; `switch` kapalıyken yalnız rayı soluklaştırır; `approval-card` satırı dar yerde butonları alta alır; `stage-flow` etiketi kesmez.
 - Hook: belge dışı fark yoksa Gate kanıtı yeniden istenmez, birleştirme ve squash commit'i takılmaz. `test-hooks.sh` boru hatası yüzünden arada yanlış "düştü" demiyor.
 
 ### Rehber turu: tasarımcı gözü, ekran künyesi, İngilizce adlar — 2026-12-21

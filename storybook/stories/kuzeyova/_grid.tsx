@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Activity, AlertTriangle, Gauge as GaugeIcon, Network, Radio, SunMedium, Zap } from "lucide-react";
 import { AreaChart } from "@/components/ui/area-chart";
 import { Badge } from "@/components/ui/badge";
@@ -52,9 +52,9 @@ function rowOf(n: GridNode, feedersWithOutage: ReadonlySet<string>, selected: st
             {n.label}
           </a>
         ) : (
-          <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap text-strong">
+          <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-strong">
             {n.kind === "fider" ? n.label.split(" · ")[1] : n.label}
-            {n.extra ? <span className="text-small font-normal text-muted">{n.extra}</span> : null}
+            {n.extra ? <span className="text-small font-normal text-muted max-sm:hidden">{n.extra}</span> : null}
             {outage ? <Badge tone="danger" dot>Kesinti</Badge> : null}
           </span>
         ),
@@ -129,14 +129,15 @@ export function SebekePage({ params, go }: PageProps) {
             <div className="p-3 sm:p-4">
               <TreeTable
                 caption="Trafo merkezi, fider ve dağıtım trafosu yükü"
-                minWidth="38rem"
+                className="sm:[--agac-taban:38rem]"
+                minWidth="var(--agac-taban, 0)"
                 defaultExpanded={expanded}
                 columns={[
                   { key: "ad", header: "Düğüm" },
-                  { key: "kva", header: "Kapasite (kVA)", numeric: true },
-                  { key: "kw", header: "Yük (kW)", numeric: true },
+                  { key: "kva", header: "Kapasite (kVA)", numeric: true, hideOnPhone: true },
+                  { key: "kw", header: "Yük (kW)", numeric: true, hideOnPhone: true },
                   { key: "doluluk", header: "Doluluk", width: "9.5rem" },
-                  { key: "abone", header: "Abone", numeric: true },
+                  { key: "abone", header: "Abone", numeric: true, hideOnPhone: true },
                 ]}
                 rows={rows}
               />
@@ -210,6 +211,13 @@ export function SebekePage({ params, go }: PageProps) {
 /* ------------------------------------------------------------------------ */
 
 function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
+  // Ayrıntı haritanın altında: seçilince görünür alana gelir, basış boşa gitmiş gibi durmaz.
+  const anchor = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const raf = requestAnimationFrame(() => anchor.current?.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }));
+    return () => cancelAnimationFrame(raf);
+  }, [id]);
   const { notify } = useApp();
   const canPlan = useCan("sayac") || useCan("musteri");
   const t = transformer(id);

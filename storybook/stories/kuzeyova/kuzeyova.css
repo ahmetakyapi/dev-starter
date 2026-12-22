@@ -124,6 +124,17 @@
 [data-product="kuzeyova"] .kz-center table :is(th, td):not(:first-child) { text-align: center; }
 /* Düz metin hücresi (tür, atanan) iki satıra kırılmaz; uzun metin taşıyan hücre kendi kırpmasını yapar. */
 [data-product="kuzeyova"] table tbody :is(td, th) { white-space: nowrap; }
+/* Belge tablosu (fatura kalemleri): uzun kalem adı telefonda kırılır, tutar sütunu ekranda kalır. */
+[data-product="kuzeyova"] table.kz-wrap tbody th { white-space: normal; }
+/* Şebeke ağacı: uzun merkez adı kırılır, doluluk yüzdesi telefonda ekranda kalır. */
+[data-product="kuzeyova"] table[role="treegrid"] tbody td:first-child { white-space: normal; }
+/* Yetki matrisi: işlem adı dar sütunda kırılır, yoksa kutuların üstüne biniyordu. */
+[data-product="kuzeyova"] .kz-center table tbody :is(td, th):first-child { white-space: normal; min-width: 10.5rem; }
+/* Dokunmatikte tek başına duran kayıt bağlantısı (cümle içi değil): isabet alanı satır boyunca büyür. */
+@media (pointer: coarse) {
+  [data-product="kuzeyova"] :is(li, dd, div, section) > a.hover\:underline:not([class*="after:"]) { position: relative; }
+  [data-product="kuzeyova"] :is(li, dd, div, section) > a.hover\:underline:not([class*="after:"])::after { content: ""; position: absolute; inset: -0.75rem -0.25rem; }
+}
 [data-product="kuzeyova"] table thead th > a { flex-direction: row; }
 /* Yalnız hücrenin DOĞRUDAN sarmalayıcısı: rozet ve butonun kendi iç ortalamasına dokunulmaz. */
 [data-product="kuzeyova"] table tbody :is(td, th) > .flex-col:is(.items-end, .items-center) { align-items: flex-start; }

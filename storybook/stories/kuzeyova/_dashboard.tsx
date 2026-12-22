@@ -44,7 +44,7 @@ import { effectiveMeters } from "./_ops";
 import { WORK_TYPE_LABEL as WORK_LABEL_X, type WorkType } from "./_store";
 import { CartoLegend, CartoMap, type CartoMarker, type CartoRegion } from "./_map-carto";
 import { useRole } from "./_permissions";
-import { COLLECTION_SCOPE, flaggedReadings as flagged, overdueTotal, useBadges } from "./_selectors";
+import { flaggedReadings as flagged, overdueTotal, useBadges } from "./_selectors";
 import { useAging } from "./_data-dashboard";
 import { AgingBars, Metric, NavLink, RowAnchor, RowLink, todayItems, fmtDec, fmtKwh, fmtNum, fmtPct, fmtTl, fmtTlCompact, type MetricProps } from "./_kit";
 import { PageBody, PageHead, Panel, useApp, type PageProps } from "./_ui";
@@ -569,7 +569,7 @@ export function PanoPage({ go, params }: PageProps) {
               bars={{ label: "Tahakkuk", values: billedBars, series: 1, unit: "₺", format: { notation: "compact", maximumFractionDigits: 1 } }}
               line={{ label: "Tahsilat Oranı", values: rateLine, series: 2, format: { style: "percent", maximumFractionDigits: 1 } }}
             />
-            <p className="px-2 pt-2 text-small text-muted">{COLLECTION_SCOPE}.</p>
+            <p className="px-2 pt-2 text-small text-muted">Vadesi gelen faturalarda, seçili dönemde.</p>
           </ChartCard>
         </div>
 

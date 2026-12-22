@@ -7,7 +7,7 @@ import { BarList } from "@/components/ui/bar-list";
 import { Button } from "@/components/ui/Button";
 import { FactorList } from "@/components/ui/factor-list";
 import { InsightCallout } from "@/components/ui/insight-callout";
-import { Heatmap } from "@/components/ui/heatmap";
+import { AreaChart } from "@/components/ui/area-chart";
 import { Rating } from "@/components/ui/rating";
 import { Select } from "@/components/ui/select";
 import { Sheet } from "@/components/ui/sheet";
@@ -17,7 +17,7 @@ import type { ActiveFilter } from "@/components/ui/active-filters";
 import type { SavedView } from "@/components/ui/saved-views";
 import type { FilterGroup, FilterValue } from "@/components/ui/filter-sheet";
 import { useDerived } from "./_core";
-import { TODAY, TODAY_KEY, dateTime, dayKey, region } from "./_data";
+import { TODAY, TODAY_KEY, dateTime, dayKey, dayLabel, region } from "./_data";
 import { CALL_CHANNEL_LABEL, CALL_KIND_LABEL, type Call, type CallChannel, type CallKind } from "./_data-new";
 import { CALL_HOURS, callDays, callHourGrid, callRemaining, customerOf, isSensitive } from "./_data-ops-page";
 import { BarTarget, CandidateStrip, EmptyStateX, FilterBar, PageHero, RowAnchor, RowLink, fmtDec, fmtDur, fmtNum, useListKeys } from "./_kit";
@@ -125,6 +125,7 @@ export function CagriPage({ params, go }: PageProps) {
   };
 
   const heat = useDerived(() => callHourGrid(calls.filter((c) => TODAY.getTime() - c.at.getTime() <= 30 * 86_400_000)), [calls]);
+  const volume = callDays(calls).sort((a, b) => a.date.localeCompare(b.date)).slice(-30);
   const kindRows = (Object.keys(CALL_KIND_LABEL) as CallKind[]).map((k) => ({ label: CALL_KIND_LABEL[k], value: calls.filter((c) => c.kind === k).length }));
   const channelRows = (Object.keys(CALL_CHANNEL_LABEL) as CallChannel[]).map((k) => ({ id: k, label: CALL_CHANNEL_LABEL[k], value: calls.filter((c) => c.channel === k).length }));
   const ratingRows = [5, 4, 3, 2, 1].map((n) => ({ id: String(n), label: `${n} Yıldız`, value: rated.filter((c) => c.rating === n).length }));
@@ -159,7 +160,7 @@ export function CagriPage({ params, go }: PageProps) {
                       </div>
                       <p className="text-base text-body">{cust ? `${cust.name} · ${cust.district}` : "Kimliksiz arayan"} · {c.note}</p>
                     </div>
-                    <div className="grid gap-1 sm:justify-items-end sm:text-right">
+                    <div className="grid justify-items-start gap-1 sm:justify-items-end sm:text-right">
                       <SlaBadge c={c} />
                       <p className="text-small text-muted tabular-nums">{dateTime(c.at)} · {CALL_CHANNEL_LABEL[c.channel]} · {c.assignee}</p>
                     </div>
@@ -195,9 +196,9 @@ export function CagriPage({ params, go }: PageProps) {
         </Panel>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
-        <Panel id="cagri-takvim" title="Günlük Çağrı Hacmi" note="Son 6 hafta, günlük toplam.">
+        <Panel id="cagri-takvim" title="Günlük Çağrı Hacmi" note="Son 30 gün, günlük toplam.">
           <div className="p-4 sm:p-5">
-            <Heatmap title="Son Altı Haftanın Günlük Çağrı Sayısı" data={callDays(calls)} weeks={6} end={TODAY_KEY} unit="çağrı" />
+            <AreaChart title="Son 30 Günün Günlük Çağrı Sayısı" labels={volume.map((d) => dayLabel(d.date))} unit="çağrı" height="h-64" series={[{ label: "Çağrı", values: volume.map((d) => d.value), series: 1 }]} />
           </div>
         </Panel>
         <Panel id="cagri-memnuniyet" title="Memnuniyet ve Kanal" note={`${rated.length} değerlendirme`}>
@@ -285,7 +286,7 @@ function HourGrid({ grid }: { grid: number[][] }) {
           <tr key={d}>
             <th scope="row" className="pr-1 text-left font-medium text-muted">{d}</th>
             {grid[i].map((n, j) => (
-              <td key={j} className="h-8 rounded-md text-center tabular-nums text-strong" style={{ backgroundColor: n ? `color-mix(in srgb, var(--chart-1) ${10 + Math.round((n / max) * 80)}%, transparent)` : "var(--chart-track)" }}>
+              <td key={j} className="h-8 rounded-md text-center tabular-nums text-strong" style={{ backgroundColor: n ? `color-mix(in srgb, var(--chart-1) ${8 + Math.round((n / max) * 34)}%, transparent)` : "var(--chart-track)" }}>
                 <span className={n ? "" : "sr-only"}>{n}</span>
               </td>
             ))}
@@ -398,7 +399,7 @@ function CallSheet({ call, canCall, onClose, go }: { call: Call | null; canCall:
               {call.outageId ? <p className="text-small text-muted">Bu çağrı <a href={href("outages", { id: call.outageId })} className="font-medium text-strong hover:underline">{call.outageId}</a> kaydına bağlı.</p> : null}
               <div className="grid gap-2 border-t border-line-soft pt-3 sm:grid-cols-[1fr_auto] sm:items-end">
                 <Select label="Abone Memnuniyeti" items={[5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${n} Yıldız` }))} value={ratingSel} onValueChange={setRatingSel} />
-                <Button size="sm" variant="primary" onClick={() => (setCallStatus(call.id, "kapandi", Number(ratingSel)), notify({ title: `${call.id} Kapatıldı`, body: `${ratingSel} yıldız`, tone: "success" }))}>Çağrıyı Kapat</Button>
+                <Button size="sm" variant={call.kind === "ariza" && call.transformerId && !call.outageId ? "secondary" : "primary"} className="w-fit" onClick={() => (setCallStatus(call.id, "kapandi", Number(ratingSel)), notify({ title: `${call.id} Kapatıldı`, body: `${ratingSel} yıldız`, tone: "success" }))}>Çağrıyı Kapat</Button>
               </div>
             </section>
           ) : call.status === "kapandi" ? (

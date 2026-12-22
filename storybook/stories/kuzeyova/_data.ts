@@ -624,7 +624,8 @@ export const payDateOf = (invoiceId: string) => PAY_DATES.get(invoiceId);
 function buildInvoices(): Invoice[] {
   const out: Invoice[] = [];
   for (const r of READINGS) {
-    if (r.status === "bekliyor") continue;
+    // Onaylanmamış (şüpheli) okuma faturalanmaz; onaylanınca tahakkukta taslağı çıkar.
+    if (r.status === "bekliyor" || r.status === "supheli") continue;
     const c = customer(r.customerId);
     const sup = supplier(c.supplierId);
     const rand = seeded(hashSeed(`inv:${r.id}`));
@@ -775,7 +776,8 @@ function buildPlans(): PaymentPlan[] {
     return {
       id: `PL-${2026}${pad(i + 1)}`,
       customerId: id,
-      total: debt,
+      // `debt` bugün kalan borçtur; plan toplamı ödenen taksitleri de içerir.
+      total: Math.round((debt * installments) / (installments - done)),
       installments,
       paid: done,
       next: dayKey(addDays(TODAY, int(rand, 2, 24))),
@@ -828,7 +830,9 @@ function buildOutages(): Outage[] {
     const daysAgo = i < 5 ? 0 : int(rand, 1, 58);
     const start = new Date(2026, 10, 21 - daysAgo, int(rand, 0, daysAgo === 0 ? 9 : 23), int(rand, 0, 59));
     const dur = planned ? int(rand, 120, 360) : Math.round(between(rand, 18, 260));
-    const end = new Date(start.getTime() + dur * 60_000);
+    const planEnd = new Date(start.getTime() + dur * 60_000);
+    // Başlamış planlı çalışma "giderildi" sayılır: bitişi bugünü geçemez.
+    const end = planned && start < TODAY && planEnd > TODAY ? new Date(TODAY.getTime() - 5 * 60_000) : planEnd;
     const open = !planned && end > TODAY;
     rows.push({
       id: `K-${2026}${String(1100 + i)}`,
@@ -886,7 +890,9 @@ const atBusinessDay = (day: number, hour: number, minute: number) => {
 function buildWorkOrders(): WorkOrder[] {
   const rand = seeded(8123);
   const rows: WorkOrder[] = [];
-  const debtors = [...new Set(OVERDUE_INVOICES.filter((i) => daysBetween(parseDay(i.due), TODAY) > 14).map((i) => i.customerId))];
+  // Kesme kurallarının tohumdaki karşılığı (`_cutpolicy.ts`): kesik/kapalı, itirazlı ve ödeme planı süren aboneye emir açılmaz.
+  const exempt = new Set([...PAYMENT_PLANS.filter((p) => p.status === "devam").map((p) => p.customerId), ...INVOICES.filter((i) => i.status === "itirazli").map((i) => i.customerId), ...CUSTOMERS.filter((c) => c.status !== "aktif").map((c) => c.id)]);
+  const debtors = [...new Set(OVERDUE_INVOICES.filter((i) => daysBetween(parseDay(i.due), TODAY) > 14).map((i) => i.customerId))].filter((id) => !exempt.has(id));
   debtors.slice(0, 12).forEach((id, i) => {
     const c = customer(id);
     rows.push({

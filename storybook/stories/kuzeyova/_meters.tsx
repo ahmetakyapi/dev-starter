@@ -398,7 +398,7 @@ function MeterList({ params, go }: PageProps) {
     title: <Mono>{m.serial}</Mono>,
     subtitle: `${c.name} · ${c.district}`,
     value: <CommBadge comm={m.comm} />,
-    meta: reasons[0] ?? `Son okuma: ${seenText(m.lastSeen)}`,
+    meta: reasons.find((r) => r.toLocaleLowerCase("tr") !== METER_STATUS_LABEL[m.status].toLocaleLowerCase("tr")) ?? `Son okuma: ${seenText(m.lastSeen)}`,
     status: <MeterBadge status={m.status} />,
     actions: <Checkbox aria-label={`${m.serial} sayacını seç`} checked={selected.has(m.id)} onChange={() => toggle(m.id)} />,
     href: href("meters", { id: m.id }),

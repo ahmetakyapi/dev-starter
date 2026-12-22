@@ -600,8 +600,8 @@ function SmsDialog({ open, onClose, customers, onSent }: { open: boolean; onClos
     <Dialog
       open={open}
       onOpenChange={(o) => !o && onClose()}
-      title="Toplu SMS Gönder"
-      description={`${customers.length} aboneye, kayıtlı telefon numarasına gönderilir.`}
+      title={customers.length === 1 ? "SMS Gönder" : "Toplu SMS Gönder"}
+      description={`${customers.length === 1 ? customers[0].name : `${customers.length} aboneye`}, kayıtlı telefon numarasına gönderilir.`}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
@@ -612,8 +612,8 @@ function SmsDialog({ open, onClose, customers, onSent }: { open: boolean; onClos
             disabled={empty || over}
             onClick={() => {
               for (const c of customers) addHistory(c.id, { title: "SMS Gönderildi", description: text.length > 60 ? `${text.slice(0, 60)}…` : text, tone: "neutral" });
-              audit("Toplu SMS gönderdi", `${customers.length} abone`, undefined, SMS_TEMPLATES.find((t) => t.value === template)?.label);
-              notify({ title: `${customers.length} aboneye SMS kuyruğa alındı`, body: "Gönderim durumu Raporlar sayfasında izlenir.", tone: "success" });
+              audit(customers.length === 1 ? "SMS gönderdi" : "Toplu SMS gönderdi", customers.length === 1 ? customers[0].id : `${customers.length} abone`, undefined, SMS_TEMPLATES.find((t) => t.value === template)?.label);
+              notify({ title: `${customers.length} Aboneye SMS Kuyruğa Alındı`, body: "Gönderim durumu Raporlar sayfasında izlenir.", tone: "success" });
               onSent();
               onClose();
             }}
@@ -709,7 +709,7 @@ function unmasked(c: Customer) {
   };
 }
 
-type DetailDialog = "contact" | "supplier" | "work" | "tariff" | "close" | "merge" | "reveal" | null;
+type DetailDialog = "contact" | "sms" | "supplier" | "work" | "tariff" | "close" | "merge" | "reveal" | null;
 
 function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["go"] }) {
   const { notify } = useApp();
@@ -774,7 +774,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
     ...auditEvents,
     ...historyOf(c.id).filter((h) => !audited.has(h.title)).map((h) => ({ id: h.id, at: h.at, when: h.when, title: h.title, description: h.description, tone: h.tone })),
     ...invoices.slice(-3).reverse().map((i) => ({ id: `i-${i.id}`, at: i.issued, when: dayLabel(i.issued), title: `${i.id} numaralı fatura kesildi`, description: `${tl(i.total)} · vade ${dayLabel(i.due)}`, tone: (i.status === "gecikti" ? "danger" : "neutral") as TimelineEvent["tone"] })),
-    ...payments.slice(-2).reverse().map((p) => ({ id: `p-${p.id}`, at: p.date, when: dayLabel(p.date), title: "Ödeme Alındı", description: `${tl(p.amount)} · ${CHANNEL_LABEL[p.channel]}`, tone: "success" as const })),
+    ...payments.slice(0, 3).map((p) => ({ id: `p-${p.id}`, at: p.date, when: dayLabel(p.date), title: "Ödeme Alındı", description: `${tl(p.amount)} · ${CHANNEL_LABEL[p.channel]}`, tone: "success" as const })),
     { id: "since", at: c.since, when: fullDate.format(parseDay(c.since)), title: "Abonelik Açıldı", description: `${region(c.regionId).name}, ${c.district}`, tone: "primary" as const },
   ].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
 
@@ -782,7 +782,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
     { id: "contact", icon: <Pencil />, title: "İletişim Bilgilerini Güncelle", hint: canEdit ? "Telefon ve e-posta; doğrulama koduyla teyit edilir." : "Bu işlem için abone düzenleme yetkisi gerekir.", disabled: !canEdit || closed },
     { id: "tariff", icon: <Receipt />, title: "Tarife ve Adres Değişikliği", hint: canEdit ? "Zaman dilimi tarifesi ve fatura adresi." : "Bu işlem için abone düzenleme yetkisi gerekir.", disabled: !canEdit || closed },
     { id: "supplier", icon: <Repeat />, title: "Tedarikçi Değişikliği Başlat", hint: c.free ? "Serbest tüketici: perakende satış şirketi seçilebilir." : "Serbest tüketici değil: görevli tedarik şirketi.", disabled: !c.free || closed || !canEdit },
-    { id: "work", icon: c.status === "kesik" ? <Power /> : <PowerOff />, title: c.status === "kesik" ? "Yeniden bağlama talebi" : "Enerji kesme talebi", hint: canCut ? "Kural denetlenir; iş emri oluşturur, iki göz onayı ister." : "Bu işlem için kesme ve bağlama yetkisi gerekir.", disabled: closed || !canCut },
+    { id: "work", icon: c.status === "kesik" ? <Power /> : <PowerOff />, title: c.status === "kesik" ? "Yeniden Bağlama Talebi" : "Enerji Kesme Talebi", hint: canCut ? "Kural denetlenir; iş emri oluşturur, iki göz onayı ister." : "Bu işlem için kesme ve bağlama yetkisi gerekir.", disabled: closed || !canCut },
     { id: "merge", icon: <Users />, title: "Yinelenen Kayıt Kontrolü", hint: dup ? `Aynı adla başka kayıt var: ${dup.id}.` : "Olası yinelenen kayıt bulunmadı." },
     { id: "close", icon: <X />, title: "Aboneliği Kapat", hint: canEdit ? "Geri alınamaz; bakiye ve sayaç durumu kontrol edilir." : "Bu işlem için abone düzenleme yetkisi gerekir.", disabled: closed || !canEdit },
   ];
@@ -805,11 +805,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
             ) : null}
             <Button
               variant="primary"
-              onClick={() => {
-                addHistory(c.id, { title: "SMS Gönderildi", description: "Fatura bilgilendirme mesajı", tone: "neutral" });
-                audit("SMS gönderdi", c.id, undefined, "Fatura bilgilendirme");
-                notify({ title: "SMS Gönderildi", body: "Kayıtlı telefona fatura bilgilendirmesi iletildi.", tone: "success" });
-              }}
+              onClick={() => setDialog("sms")}
             >
               <MessageSquare /> SMS Gönder
             </Button>
@@ -927,11 +923,12 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                   panel: (
                     <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5">
                       {riskFactors ? (
-                        <div className="rounded-xl bg-surface p-4 sm:p-5">
+                        <div className="grid gap-4 rounded-xl bg-surface p-4 sm:p-5 2xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)] 2xl:gap-6">
                           <FactorList title="Neden Riskli" severity={riskFactors.severity} factors={riskFactors.factors} headingLevel={3} />
-                          <p className="mt-3 text-small text-muted">
-                            {account.overdue > 0 ? "Ödeme planı önerilebilir ya da kesme süreci başlatılabilir." : "Saha ekibi sayaç kaydını kontrol etmeli."}
-                          </p>
+                          <div className="content-center rounded-lg bg-overlay p-4 ring-1 ring-line-soft">
+                            <p className="text-base font-medium text-strong">Sıradaki Adım</p>
+                            <p className="mt-1 text-base text-body">{account.overdue > 0 ? "Ödeme planı önerilebilir ya da kesme süreci başlatılabilir." : "Saha ekibi sayaç kaydını kontrol etmeli."}</p>
+                          </div>
                         </div>
                       ) : null}
                       <Panel title="Aylık Tüketim" note="Son 12 dönem, kWh (çarpan dahil)" id="detay-tuketim">
@@ -990,7 +987,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                           </ul>
                         )}
                       </Panel>
-                      <Panel title="Son Okumalar" note="Doğrulanmış ve düzeltilmiş okumalar" id="detay-okuma">
+                      <Panel title="Son Okumalar" note="Son altı dönem; şüpheli olanlar onay bekler" id="detay-okuma">
                         {readings.length === 0 ? (
                           <EmptyState variant="inline" title="Henüz Okuma Yok" className="px-4" />
                         ) : (
@@ -1061,6 +1058,11 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                             ))}
                           </ul>
                         )}
+                        {invoices.length > 8 ? (
+                          <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">
+                            Son 8 kayıt gösteriliyor. <a href={href("invoices", { q: c.name })} className="font-medium text-strong underline underline-offset-4">Tüm Faturalar</a>
+                          </p>
+                        ) : null}
                       </Panel>
                     </div>
                   ),
@@ -1073,7 +1075,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                       {plan ? (
                         <Panel title="Ödeme Planı" note={`${plan.installments} taksit · sonraki ${dayLabel(plan.next)}`} id="detay-plan">
                           <div className="p-4 sm:p-5">
-                            <TickMeter label="Ödenen Taksit" value={Math.round((plan.paid / plan.total) * plan.installments)} max={plan.installments} text={`${tl(plan.paid)} / ${tl(plan.total)}`} />
+                            <TickMeter label="Ödenen Taksit" value={plan.paid} max={plan.installments} text={`${plan.paid} / ${plan.installments} · toplam ${tl(plan.total)}`} />
                           </div>
                         </Panel>
                       ) : null}
@@ -1082,7 +1084,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                           <EmptyState variant="inline" title="Bu Aboneye Ait Ödeme Kaydı Yok" className="px-4" />
                         ) : (
                           <ul className="divide-y divide-line-soft">
-                            {[...payments].reverse().slice(0, 8).map((p) => (
+                            {payments.slice(0, 8).map((p) => (
                               <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 sm:px-5">
                                 <div className="min-w-0 flex-1">
                                   <span className="font-medium text-strong">{CHANNEL_LABEL[p.channel]}</span>
@@ -1091,11 +1093,16 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                                   </p>
                                 </div>
                                 <span className="kz-mono text-strong">{tl(p.amount)}</span>
-                                {p.lateFee > 0 ? <Badge tone="warning">Gecikme zammı {tl(p.lateFee)}</Badge> : null}
+                                {p.lateFee > 0 ? <Badge tone="warning">Gecikme Zammı {tl(p.lateFee)}</Badge> : null}
                               </li>
                             ))}
                           </ul>
                         )}
+                        {payments.length > 8 ? (
+                          <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">
+                            Son 8 kayıt gösteriliyor. <a href={href("payments", { q: c.name })} className="font-medium text-strong underline underline-offset-4">Tüm Ödemeler</a>
+                          </p>
+                        ) : null}
                       </Panel>
                     </div>
                   ),
@@ -1110,7 +1117,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                           <Fact label="Tedarikçi" value={sup.name} />
                           <Fact label="Lisans" value={sup.license} />
                           <Fact label="Birim Enerji Bedeli" value={`${sup.unitPrice.toLocaleString("tr-TR", { minimumFractionDigits: 2 })} TL/kWh`} />
-                          <Fact label="Sözleşme Dönemi" value={`${dayLabel(contract.start)} — ${dayLabel(contract.end)}`} />
+                          <Fact label="Sözleşme Dönemi" value={`${fullDate.format(parseDay(contract.start))} – ${fullDate.format(parseDay(contract.end))}`} />
                           <Fact label="Sözleşme Gücü" value={`${contract.power} kW`} />
                           <Fact label="Tarife" value={contract.tariffLabel} />
                           <Fact label="Otomatik Yenileme" value={contract.autoRenew ? "Açık" : "Görevli tedarik kapsamında"} />
@@ -1148,12 +1155,12 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                 },
                 {
                   value: "kvkk",
-                  label: "KVKK ve Rıza",
+                  label: "KVKK",
                   panel: <KvkkPanel customer={c} canEdit={canEdit} />,
                 },
                 {
                   value: "history",
-                  label: "Geçmiş ve Notlar",
+                  label: "Geçmiş",
                   panel: (
                     <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
                       <Panel title="İşlem Geçmişi" id="detay-gecmis" note="En yeni üstte">
@@ -1226,6 +1233,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
         </Panel>
       </PageBody>
 
+      <SmsDialog open={dialog === "sms"} onClose={() => setDialog(null)} customers={[c]} onSent={() => undefined} />
       <ContactDialog open={dialog === "contact"} onClose={() => setDialog(null)} customer={c} />
       <TariffDialog open={dialog === "tariff"} onClose={() => setDialog(null)} customer={c} />
       <SupplierDialog open={dialog === "supplier"} onClose={() => setDialog(null)} customer={c} />
