@@ -3,8 +3,8 @@
 **Kural**: Ekosistem her işten ders çıkarır; ama agent, bilgi ve kural
 dosyalarını **onaysız değiştiremez**. Modelin öz-değerlendirmesi yanlıdır —
 otomatik "gece dersi çıkarma" cazip ve yanlış. Agent taslak üretir, insan seçer.
-Haftalık inceleme (`/retro hafta`) bu yüzden yalnız `knowledge/proposed/<tarih>.md`
-yazar; gerçek dosyaya kullanıcının onayladığı öneri girer (Değişti, 2026-12-07).
+Haftalık inceleme (`/retro hafta`) önce `knowledge/proposed/<tarih>.md` yazar.
+Tek istisna haftalık turdur: önerileri onay beklemeden uygular (aşağıda "Haftalık Tur").
 
 ---
 

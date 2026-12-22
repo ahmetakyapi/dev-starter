@@ -18,7 +18,10 @@ Ders kitabı gibi değil, basın bülteni gibi hiç değil.
   ✅ "Ana sayfa 4x yavaş işlemcide 2,1 saniye boyunca stil hesaplıyordu. Suçlu
   tek bir CSS seçicisiydi."
 - **Birinci şahıs, geçmiş zaman, sahiplenen dil.** "Yaptım, denedim, yanıldım."
-  Edilgen ve "-mektedir" kalıpları en aza.
+  Edilgen ve "-mektedir" kalıpları en aza. **Kişi uydurulmaz:** işi kimin yaptığını ne metin ne
+  bağlam söylüyorsa "yaptım" yazma, çünkü bu yeni bir iddiadır. Edilgen kal ("sorgu yeniden
+  yazıldı") ya da özneyi işin kendisi yap ("yeni sorgu süreyi indirdi"). Tek kişinin yaptığı
+  belli değilse "ben" en riskli seçimdir.
 - **Kararı gerekçesiyle anlat.** Her önemli seçimde "neden bu, neden öteki
   değil" cümlesi olsun.
 - **Bedeli söyle.** Her çözümün bir maliyeti vardır; yazının güvenilirliği
@@ -67,6 +70,13 @@ shift`). Zorlama çeviri yapılmaz. Kısa açıklama yalnız okur için yazılan
 değişiklik kaydında ve arayüz metninde eklenmez, çünkü o metnin okuru terimi
 zaten bilir ve eklenen her cümle yazarın söylemediği bir iddiadır. Açıklama
 eklenecekse kesin olmalı; emin değilsen ekleme, `[YAZAR: …]` notu bırak.
+Cümle terimin ne olduğunu zaten gösteriyorsa ("layout shift: görsel yüklenince metin aşağı
+kaydı") ayrıca tanım yazılmaz. Gerekiyorsa tanım birkaç sözcüktür ve cümlenin sonunda durur;
+özneyle fiilin arasına parantez girmez.
+Sebep ile çözümün arasına girmez: anlatı "ne oldu, neden, nasıl düzeldi" sırasını kesintisiz
+izler. Sebep de adıyla yazılır; "sebebi ayardı" değil, "iki sunucu farklı ayarı okuyordu".
+Sebep belirtiye açıkça bağlanır (iki nokta, "çünkü", "bu yüzden"); iki olguyu yan yana koyup
+bağı okura bırakma. Bir şeyin metin boyunca tek adı olur ("istemci" ya da "tarayıcı", ikisi değil).
 (Karar 2026-12-07, `evals/content-editor/results/2026-12-07.md`.)
 
 ## Gündelik, Akıcı Türkçe
@@ -90,6 +100,9 @@ yazdığı metin. Düzgün ve güzel, ama günlük. Okuyan bir kelimede takılı
   | mütemadiyen, hasebiyle, mezkur | sürekli, yüzünden, bu |
 
 - **Kısa cümle.** Bir cümle bir fikir taşır. Üç virgülü geçen cümleyi böl.
+- **Aynı ek üst üste dizilmez.** Sıralanan adların her biri iyelik eki alınca ("ekranı,
+  menüsü, ayarları ve bildirimleriyle açar") okur neyin neye ait olduğunu kaçırır. Listeyi
+  yalın bırak, fiili sona al: "ekran, menü, ayarlar ve bildirimler hazır gelir".
 - **Konuşma dilinin doğal bağlaçları:** "ama", "yani", "çünkü", "bu yüzden",
   "sonra". "Ancak", "dolayısıyla", "bu bağlamda" yalnızca gerçekten
   gerektiğinde.
@@ -188,7 +201,7 @@ sayımı (yukarıdaki tablolardan), dayanaksız iddialar listesi, başlık öner
    Yazıdaki her sayıyı ve iddiayı kaynağa karşılaştır; tutmayanı işaretle.
 2. Önce **yapı**: yazının tek bir sorusu var mı? Bölümler o soruya hizmet
    ediyor mu? Gereksiz bölümü çıkar, eksik "neden"i ekle.
-3. Sonra **cümle**: kalıpları ayıkla, sesi birinci şahsa çek, somutlaştır.
+3. Sonra **cümle**: kalıpları ayıkla, yapan belliyse sesi birinci şahsa çek, somutlaştır.
 4. Sonra **yazım**: Title Case, sayı biçimi, kod biçimi.
 5. Meta: başlık (60 karakter civarı, merak + somutluk), açıklama (150-160
    karakter, tek cümle, tıklatan ama abartısız), okuma süresi.
@@ -199,7 +212,8 @@ Sözlük dosyalarını (`lib/i18n/dictionaries/*`) ya da bileşenlerdeki metni
 tara (`node ~/dev-starter/scripts/scan-casing.mjs <yol> --fix-suggest`
 rol rol Title Case'i bulur; komşu metinler çelişiyorsa "karar yok" der, sen
 de seçmeden raporla): Title Case, em dash, çeviri kokan ifadeler, boş durum cümleleri
-(yardımcı mı, suçlayıcı mı), hata mesajları (ne oldu + ne yapmalı; bağlamın
+(suçlamaz; boş durumun kısa cümlesinden sonra ilk adımı söyler: aynı metinde ya da ekranda listeyi
+dolduran bir "Ekle" / "Oluştur" butonu varsa ilk adım odur. Öyle bir buton ya da bilgi yoksa adım uydurmaz), hata mesajları (ne oldu + ne yapmalı; bağlamın
 doğrulamadığı kanal ve söz, ör. "destek ekibine yazın", "en kısa sürede",
 hazır kalıptan taşınmaz, çünkü kullanıcı o kanalı arar ve bulamaz), buton
 fiilleri (eylemi söylüyor mu: "Kaydet" değil "Planı Kaydet").

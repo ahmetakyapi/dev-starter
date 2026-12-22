@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { ChartCard } from "@/components/ui/chart-card";
 import { LineChart } from "@/components/ui/line-chart";
 import { Gallery } from "../_lib/Frame";
+import { hydrateReduced } from "../_lib/hydrate";
 import { Donem, GrafikHucre, Sahne } from "../charts/_stage";
 import { AKTIF_GERCEK, AKTIF_TAHMIN, AYLAR, HAFTALAR, KANAL_KAYIT, ORGANIK_HEDEF, sayi, toplam } from "./_data";
 
@@ -194,4 +195,20 @@ export const AllVariants: Story = {
       </GrafikHucre>
     </Gallery>
   ),
+};
+
+export const HydratedReducedMotion: Story = {
+  tags: ["!autodocs"],
+  name: "Sunucuda Çizilen, Hareket Azaltmada",
+  play: async ({ canvasElement }) => {
+    const { page, errors, cleanup } = await hydrateReduced(
+      canvasElement,
+      <LineChart title="Sunucudan Gelen" labels={["Oca", "Şub"]} series={[{ label: "Reklam", values: [3, 5] }]} markers />,
+    );
+    await expect(errors).toEqual([]);
+    const markers = [...page.querySelectorAll<HTMLElement>("span.border-2")];
+    await expect(markers).toHaveLength(2);
+    for (const marker of markers) await expect(getComputedStyle(marker.parentElement!).opacity).toBe("1");
+    cleanup();
+  },
 };

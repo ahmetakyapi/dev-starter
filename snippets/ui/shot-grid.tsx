@@ -38,7 +38,7 @@ import { cn } from "@/lib/utils";
  * "Proje: Tümü" görünür metinle aynı), görünüm basılı/basılı değil
  * buton çifti (`aria-pressed`; araç çubuğunda oklar öğeler arası gezer,
  * radyo grubu oklarla çakışırdı). Sonuç sayısı
- * canlı bölgede ("12 iş gösteriliyor"). Boş sonuçta "Süzgeçleri Temizle".
+ * canlı bölgede ("12 iş gösteriliyor"). Boş sonuçta "Filtreleri Temizle".
  * Hareketi azaltan kullanıcıda geçiş yalnız solma.
  */
 
@@ -158,7 +158,7 @@ export function ShotGrid<T extends ShotGridItem>({
   renderItem,
   columns = 3,
   captionRatio = 0.16,
-  emptyText = "Bu süzgeçlerle eşleşen iş yok.",
+  emptyText = "Bu filtrelerle eşleşen iş yok.",
   className,
 }: ShotGridProps<T>) {
   const ref = useRef<HTMLDivElement>(null);
@@ -203,7 +203,7 @@ export function ShotGrid<T extends ShotGridItem>({
             onClick={grid.clear}
             className="rounded-full bg-overlay px-3 py-1.5 text-small text-strong shadow-raised ring-1 ring-line transition-transform active:scale-[0.97]"
           >
-            Süzgeçleri Temizle
+            Filtreleri Temizle
           </button>
         </div>
       ) : (
@@ -241,7 +241,7 @@ const ITEM = "outline-none focus-visible:ring-2 focus-visible:ring-line-focus";
 export function ShotGridToolbar<T extends ShotGridItem>({
   grid,
   label = "Akış Görünümü",
-  viewLabels = { feed: "Akış", masonry: "Masonry" },
+  viewLabels = { feed: "Akış", masonry: "Döşeme" },
   shuffleLabel = "Karıştır",
   allLabel = "Tümü",
   className,
@@ -290,7 +290,7 @@ export function ShotGridToolbar<T extends ShotGridItem>({
         const value = grid.values[filter.key] ?? ALL;
         const current = value === ALL ? allLabel : filter.options.find((o) => o.value === value)?.label;
         return (
-          <label key={filter.key} className="relative flex h-9 items-center gap-1.5 rounded-full px-2.5 hover:bg-surface sm:px-3 has-[select:focus-visible]:ring-2 has-[select:focus-visible]:ring-line-focus">
+          <label key={filter.key} className="relative flex h-11 items-center pointer-fine:h-9 gap-1.5 rounded-full px-2.5 hover:bg-surface sm:px-3 has-[select:focus-visible]:ring-2 has-[select:focus-visible]:ring-line-focus">
             {/* Telefonda önek gizli (çubuk 390 px'e sığsın); seçim adı yine okunur. */}
             <span className="text-muted max-sm:sr-only">{filter.label}</span>
             <span className="font-medium text-strong">{current}</span>
@@ -327,7 +327,7 @@ export function ShotGridToolbar<T extends ShotGridItem>({
               grid.setView(v);
             }}
             className={cn(
-              "h-8 rounded-full px-2.5 transition-[color,background-color,box-shadow] duration-200 sm:px-3",
+              "h-11 rounded-full px-3 transition-[color,background-color,box-shadow] duration-200 pointer-fine:h-8 pointer-fine:max-sm:px-2.5",
               ITEM,
               grid.view === v ? "bg-overlay text-strong shadow-raised" : "text-muted hover:text-strong",
             )}
@@ -345,7 +345,7 @@ export function ShotGridToolbar<T extends ShotGridItem>({
           grid.shuffle();
         }}
         aria-label={shuffleLabel}
-        className={cn("group flex h-9 items-center gap-1.5 rounded-full px-2.5 font-medium text-strong hover:bg-surface active:scale-[0.97] sm:px-3", ITEM)}
+        className={cn("group flex h-11 min-w-11 items-center justify-center pointer-fine:h-9 pointer-fine:min-w-9 gap-1.5 rounded-full px-2.5 font-medium text-strong hover:bg-surface active:scale-[0.97] sm:px-3", ITEM)}
       >
         <Shuffle aria-hidden className="size-4 transition-transform duration-300 group-active:rotate-180" />
         <span aria-hidden className="max-sm:hidden">

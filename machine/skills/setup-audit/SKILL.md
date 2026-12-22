@@ -36,7 +36,7 @@ Her satır için sor: "Claude bunu koddan görebilir mi?" Görebiliyorsa çıkar
 
 | Çıkar | Neden |
 |---|---|
-| Klasör ağacı, tech stack listesi, "nerede ne var" turu | Claude kodu okur; tarif bayatlar. Bir satırlık işaretçi (`proje-haritasi.md`) yeter |
+| Klasör ağacı, tech stack listesi, "nerede ne var" turu | Claude kodu okur; tarif bayatlar. Bir satırlık işaretçi (`project-map.md`) yeter |
 | "Derin düşün", "dikkatli ol" | Efor seviyesiyle ayarlanır |
 | BÜYÜK HARFLİ YASAK / ASLA / ZORUNLU / MUTLAKA | Fazla geniş uygulanır; kuralı düz cümleyle ve gerekçesiyle yaz |
 | Kapsamsız "kısa yaz", "dilbilgisinden kıs", "cümle kurma" | Yeni modeller harfiyen uyar, yanıt okunmaz olur. Sil; gerekiyorsa hangi metin ve okuyucu için olduğunu yaz |

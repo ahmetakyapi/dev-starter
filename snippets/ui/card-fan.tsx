@@ -170,7 +170,7 @@ export function CardFan({ cards, spread = "md", label, interactive, onSelect, se
           <>
             <span className="line-clamp-2 text-small leading-snug font-semibold sm:text-base">{card.title}</span>
             <span className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-1.5">
-              <span className="truncate text-micro opacity-85">{card.meta}</span>
+              <span className="truncate text-micro">{card.meta}</span>
               {card.badge ? (
                 <span
                   className={cn(

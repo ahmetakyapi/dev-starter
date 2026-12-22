@@ -278,7 +278,7 @@ function UsersSection({ users, setUsers, perms, setPerms, force, setForce }: { u
       </Panel>
 
       <Panel id="ay-yetki" title="Yetki Matrisi" note="Her kutu bir rolün o işlemi yapıp yapamayacağını belirler. Sütun başlığındaki kutu bütün işlemleri açar ya da kapatır.">
-        <div className="p-2 sm:p-3">
+        <div className="kz-center p-2 sm:p-3">
           <ChannelMatrix caption="Rollere göre yetkiler" rowHeader="İşlem" channels={ROLES.map((r) => ({ id: r.id, label: r.label }))} rows={PERMISSIONS.map((p) => ({ id: p.id, label: p.label, hint: p.hint, locked: p.locked }))} value={perms} onValueChange={setPerms} />
         </div>
       </Panel>

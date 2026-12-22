@@ -4,7 +4,7 @@
 oturum kaç dakika, oyuncuyu ne geri getirir.}}
 
 Tasarım kararları ve gerekçeleri: `docs/GAME.md`. Araştırma notları:
-`docs/research/`. Uzun dosya haritası: `.claude/proje-haritasi.md`.
+`docs/research/`. Uzun dosya haritası: `.claude/project-map.md`.
 
 ## Altın Kurallar
 

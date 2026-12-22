@@ -109,7 +109,9 @@ export function ForecastChart({
   const clip = `fc-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const reduce = useReducedMotion();
   const frame = useRef<HTMLElement>(null);
-  const seen = useInView(frame, { once: true, amount: 0.3 }) || reduce === true;
+  // Hareket azaltma tercihi sunucuda bilinmez: işaretlemeyi değil yalnız animasyonu
+  // etkiler (`animate`); noktalar `motion-reduce:` sınıfıyla görünür, hidrasyon bozulmaz.
+  const seen = useInView(frame, { once: true, amount: 0.3 });
   const [active, setActive] = useState<number | null>(null);
   const [live, setLive] = useState("");
 
@@ -219,10 +221,10 @@ export function ForecastChart({
             {labels.map((label, i) => (
               <tr key={label + i}>
                 <th scope="row">{label}</th>
-                <td>{finite(act[i]) ? format(act[i] as number) : "—"}</td>
-                <td>{i > au && finite(cur[i]) ? format(cur[i] as number) : "—"}</td>
-                {chg ? <td>{i > au && finite(chg[i]) ? format(chg[i] as number) : "—"}</td> : null}
-                {lowHigh ? <td>{lowHigh[i] && i > au ? `${format(lowHigh[i]![0])} – ${format(lowHigh[i]![1])}` : "—"}</td> : null}
+                <td>{finite(act[i]) ? format(act[i] as number) : "Yok"}</td>
+                <td>{i > au && finite(cur[i]) ? format(cur[i] as number) : "Yok"}</td>
+                {chg ? <td>{i > au && finite(chg[i]) ? format(chg[i] as number) : "Yok"}</td> : null}
+                {lowHigh ? <td>{lowHigh[i] && i > au ? `${format(lowHigh[i]![0])} – ${format(lowHigh[i]![1])}` : "Yok"}</td> : null}
                 {target ? <td>{format(target.value)}</td> : null}
               </tr>
             ))}
@@ -253,12 +255,25 @@ export function ForecastChart({
               {label}
             </li>
           ))}
+        {/* Dar ekranda hedef hapı veri çizgisini örter: orada adı ve değeri lejantta. */}
+        {target ? (
+          <li className="flex items-center gap-1.5 sm:hidden">
+            <span className="h-0 w-4 border-t border-dashed border-line-strong" />
+            {target.label ?? "Hedef"} {format(target.value)}
+          </li>
+        ) : null}
       </ul>
 
       <div className="flex gap-2">
-        <div aria-hidden className={cn("relative w-10 shrink-0 text-micro text-muted tabular-nums", height)}>
+        <div aria-hidden className={cn("relative min-w-10 shrink-0 text-micro text-muted tabular-nums", height)}>
+          {/* Sütun en uzun etiket kadar geniş ("₺1,2 milyon"): etiket kırılmaz, çizginin üstüne binmez. */}
+          <span className="invisible grid h-0 overflow-hidden whitespace-nowrap">
+            {ticks.map((t) => (
+              <span key={t}>{format(t)}</span>
+            ))}
+          </span>
           {ticks.map((t) => (
-            <span key={t} className="absolute right-0 translate-y-1/2" style={{ bottom: `${hPct(t)}%` }}>
+            <span key={t} className="absolute right-0 translate-y-1/2 whitespace-nowrap" style={{ bottom: `${hPct(t)}%` }}>
               {format(t)}
             </span>
           ))}
@@ -286,7 +301,7 @@ export function ForecastChart({
                     height={H + 16}
                     style={{ originX: 0 }}
                     initial={{ scaleX: 0 }}
-                    animate={seen ? { scaleX: 1 } : undefined}
+                    animate={seen || reduce ? { scaleX: 1 } : undefined}
                     transition={{ duration: reduce ? 0 : 1.1, ease: EASE }}
                   />
                 </clipPath>
@@ -305,24 +320,22 @@ export function ForecastChart({
             </svg>
 
             {/* Veri noktaları: HTML, esnemede yuvarlak kalsın */}
-            {seen
-              ? ([
-                  ["actual", act, 0],
-                  ["current", cur, au + 1],
-                  ["changes", chg ?? [], au + 1],
-                ] as const).map(([tone, values, from]) =>
-                  values.map((v, i) =>
-                    finite(v) && i >= from ? (
-                      <span key={`${tone}-${i}`} aria-hidden className="pointer-events-none absolute top-0 h-full w-0" style={{ left: `${pct(i)}%`, transform: `translateY(${100 - hPct(v)}%)` }}>
-                        <span className={cn("absolute top-0 left-0 size-2.5 -translate-1/2 rounded-full", dot[tone as "actual" | "current" | "changes"])} />
-                      </span>
-                    ) : null,
-                  ),
-                )
-              : null}
+            {([
+              ["actual", act, 0],
+              ["current", cur, au + 1],
+              ["changes", chg ?? [], au + 1],
+            ] as const).map(([tone, values, from]) =>
+              values.map((v, i) =>
+                finite(v) && i >= from ? (
+                  <span key={`${tone}-${i}`} aria-hidden className={cn("pointer-events-none absolute top-0 h-full w-0", !seen && "opacity-0 motion-reduce:opacity-100")} style={{ left: `${pct(i)}%`, transform: `translateY(${100 - hPct(v)}%)` }}>
+                    <span className={cn("absolute top-0 left-0 size-2.5 -translate-1/2 rounded-full", dot[tone as "actual" | "current" | "changes"])} />
+                  </span>
+                ) : null,
+              ),
+            )}
 
             {target ? (
-              <span aria-hidden className="pointer-events-none absolute inset-0" style={{ transform: `translateY(${100 - hPct(target.value)}%)` }}>
+              <span aria-hidden className="pointer-events-none absolute inset-0 max-sm:hidden" style={{ transform: `translateY(${100 - hPct(target.value)}%)` }}>
                 <span className="absolute top-0 left-0 -translate-y-1/2 rounded-full border border-line bg-overlay px-2 py-0.5 text-micro font-medium whitespace-nowrap text-body shadow-raised">
                   {target.label ?? "Hedef"} {format(target.value)}
                 </span>

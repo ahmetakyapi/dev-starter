@@ -109,7 +109,7 @@ export function ContactList({
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="underline decoration-line-strong underline-offset-4 hover:decoration-current"
+                  className="relative underline decoration-line-strong underline-offset-4 before:absolute before:-inset-x-1 before:-inset-y-3.5 before:content-[''] hover:decoration-current pointer-fine:before:hidden"
                 >
                   {body}
                 </a>

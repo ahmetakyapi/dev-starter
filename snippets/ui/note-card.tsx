@@ -75,7 +75,7 @@ type NoteCardProps = {
   className?: string;
 };
 
-const ACTION = "-my-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-small text-muted transition-colors duration-200 hover:text-strong";
+const ACTION = "-my-2 inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 pointer-fine:min-w-0 rounded-full px-2 text-small text-muted transition-colors duration-200 hover:text-strong";
 const fmt = (n: number) => new Intl.NumberFormat("tr-TR").format(n);
 
 function Text({ children }: { children: ReactNode }) {

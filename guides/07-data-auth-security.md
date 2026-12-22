@@ -136,7 +136,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
     Credentials({
       authorize: async (credentials, request) => {
-        if (!rateLimit(await signInKey(request), SIGN_IN_LIMIT, WINDOW_MS).allowed) return null; // 1
+        if (!rateLimit(await signInKey(request), SIGN_IN_LIMIT, WINDOW_MS).ok) return null; // 1
         const parsed = signInSchema.safeParse(credentials);
         if (!parsed.success) return null;
         const user = await findUser(parsed.data.identifier);
@@ -239,21 +239,8 @@ projeye eklemeden önce onun `next.config`ine bak.
 
 ## 6. Hız Sınırı ve Sınırları
 
-```ts
-// lib/rate-limit.ts — bellek içi
-const buckets = new Map<string, { count: number; reset: number }>();
-
-export function rateLimit(key: string, limit: number, windowMs: number) {
-  const now = Date.now();
-  const b = buckets.get(key);
-  if (!b || b.reset < now) {
-    buckets.set(key, { count: 1, reset: now + windowMs });
-    return { allowed: true, remaining: limit - 1 } as const;
-  }
-  b.count += 1;
-  return { allowed: b.count <= limit, remaining: Math.max(0, limit - b.count) } as const;
-}
-```
+Şablondaki `lib/rate-limit.ts`i kullan, yeniden yazma: `rateLimit(key, limit, windowMs)`
+→ `{ ok, remaining, retryAfterMs }`; süresi dolan anahtarları kendisi budar.
 
 **Sınırlaması yoruma yazılır:** bellek içi sayaç her sunucusuz örnekte
 ayrıdır; soğuk başlangıçta sıfırlanır, paralel örnekler arasında

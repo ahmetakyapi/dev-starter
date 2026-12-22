@@ -100,8 +100,10 @@ export function ChartLegend({ items, columns = 2, className }: { items: readonly
             <span className="truncate">{item.label}</span>
           </dt>
           <dd className="mt-0.5 text-base font-medium text-strong tabular-nums">
+            {/* Para simgesi Türkçe arayüzde sayıdan önce gelir. */}
+            {item.unit === "₺" ? "₺" : ""}
             {number.format(item.value)}
-            {item.unit ? <span className="font-medium text-muted"> {item.unit}</span> : null}
+            {item.unit && item.unit !== "₺" ? <span className="font-medium text-muted"> {item.unit}</span> : null}
           </dd>
         </div>
       ))}

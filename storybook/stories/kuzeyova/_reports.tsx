@@ -666,7 +666,7 @@ export function RaporlarPage({ params, go }: PageProps) {
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
         <Panel id="ozet-saidi" title="SAIDI / SAIFI Hesap Dökümü · Son 30 Gün" note="Yalnız plansız ve 3 dakikayı aşan (uzun) kesintiler sayılır; payda aktif abone sayısıdır. ÖRNEK kural: yürürlükteki tanım doğrulanmalı.">
-          <dl className="grid h-full auto-rows-fr gap-px bg-line-soft sm:grid-cols-2">
+          <dl className="grid h-full auto-rows-fr gap-px overflow-hidden rounded-b-2xl bg-line-soft sm:grid-cols-2">
             {[
               ["Payda: aktif abone", fmtNum(brk.denominator)],
               ["Uzun kesinti (sayılan)", fmtNum(brk.longCount)],
@@ -709,8 +709,8 @@ export function RaporlarPage({ params, go }: PageProps) {
       <Panel id="ozet-kesinti" title="En Çok Etkileyen Kesintiler" note="Son 30 günde etkilenen abone sayısına göre ilk altı plansız kesinti.">
           <ul role="list" aria-label="En Çok Etkileyen Kesintiler" className="grid grid-cols-1 divide-y divide-line-soft md:grid-cols-2 md:divide-y-0 md:[&>li]:border-b md:[&>li]:border-line-soft">
             {brk.top.map((o) => (
-              <li key={o.id} className="flex items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
-                <span className="min-w-0 truncate text-base text-body"><span className="kz-mono text-strong">{o.id}</span> · {o.cause}</span>
+              <li key={o.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-4 py-2.5 sm:px-5">
+                <span className="min-w-0 text-base text-body"><span className="kz-mono text-strong">{o.id}</span> · {o.cause}</span>
                 <span className="shrink-0 text-small text-muted tabular-nums">{fmtNum(o.affected)} abone · {fmtDur(Math.round((o.end ? o.end.getTime() : TODAY.getTime()) / 60000 - o.start.getTime() / 60000))}</span>
               </li>
             ))}

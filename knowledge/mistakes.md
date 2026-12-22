@@ -37,6 +37,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Kırmızı CI Taraması (2026-12-11) | 136–137 | github-actions, npm-yayın, vercel-önizleme, ci-local, e-posta |
 | Katalog Telefon Taraması (2026-12-17) | 138 | storybook, taşma, grid, mobil, imleç-katmanı |
 | Zanaat Turu Kararları (2026-12-19) | 139 | server-component, onClick, şablon, ci-local, verify-anatomy |
+| Kapsamlı Denetim (2026-12-22) | 140 | eval, eval-check, sessiz geçiş, yol |
 
 ---
 
@@ -2135,6 +2136,21 @@ dahil) eklenmez. Şablon bileşenine dokunan değişiklik main'den önce
 → CI Paritesi).
 
 ---
+### 140. Sınav Betiği Bulamadığı Ölçütü Atlayıp "Geçti" Dedi
 
-*Son güncelleme: 2026-12-19*
+**Hata**: `eval-check.mjs` kısa örnek adıyla (`03-keep-identity`) çağrıldı,
+örneğin `expect.json`ını bulamadı ve hiçbir şey denetlemeden `pass: true` verdi.
+Altı tur boyunca puan tablosuna olduğundan yüksek betik puanı yazıldı.
+
+**Sebep**: "Dosya yoksa o kontrolü atla" kuralı, yanlış yol ile gerçekten
+ölçütsüz örneği ayırmıyordu.
+
+**Çözüm**: Örnek yolu yoksa betik `exit 2` ile durur; eski turlar yeniden koşuldu.
+
+**Kural**: Denetim betiği girdisini bulamazsa düşer, geçmez. Yeni denetim
+yazılınca bir kez de yanlış yol ve bozuk girdiyle koşulur.
+
+---
+
+*Son güncelleme: 2026-12-22*
 *Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*

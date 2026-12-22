@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import { useId, useState, type ElementType, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ElementType, type ReactNode, type RefObject } from "react";
 import { Spinner } from "@/components/ui/spinner";
 import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { cn } from "@/lib/utils";
@@ -77,14 +77,31 @@ function Face({ person, className }: { person: ApprovalPerson; className?: strin
   );
 }
 
-function useDecision(state: ApprovalState | undefined, onDecision: ((d: ApprovalDecision, note: string) => void | Promise<void>) | undefined, errorText: string) {
+function useDecision(
+  root: RefObject<HTMLElement | null>,
+  state: ApprovalState | undefined,
+  onDecision: ((d: ApprovalDecision, note: string) => void | Promise<void>) | undefined,
+  errorText: string,
+) {
   const [own, setOwn] = useState<ApprovalState>("pending");
   const [pressed, setPressed] = useState<ApprovalDecision | null>(null);
   const [error, setError] = useState<string | null>(null);
   const current = state ?? own;
+  const acted = useRef(false);
+
+  // Basılan buton çekilir (ya da kapanır) ve odak gövdeye düşer: karar sonuç metnine,
+  // hata basılan butona taşır. Kullanıcı bu arada başka yere geçtiyse dokunulmaz.
+  useEffect(() => {
+    if (!acted.current || current === "submitting" || (current === "pending" && !error)) return;
+    acted.current = false;
+    if (document.activeElement && document.activeElement !== document.body) return; // davranis-ok: odağın kaybolup kaybolmadığı
+    const target = current === "pending" ? `[data-decide="${pressed}"]` : "[data-decision-result]";
+    root.current?.querySelector<HTMLElement>(target)?.focus();
+  }, [root, current, error, pressed]);
 
   async function decide(d: ApprovalDecision, note: string) {
     if (current !== "pending") return;
+    acted.current = true;
     setError(null);
     setPressed(d);
     const result = onDecision?.(d, note);
@@ -160,14 +177,15 @@ export function ApprovalCard({
 }: ApprovalCardProps) {
   const id = useId();
   const [text, setText] = useState("");
-  const { current, pressed, error, decide } = useDecision(state, onDecision, errorText);
+  const root = useRef<HTMLElement>(null);
+  const { current, pressed, error, decide } = useDecision(root, state, onDecision, errorText);
   const decided = current === "approved" || current === "rejected";
   const busy = current === "submitting";
   // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
   const spinning = useDelayedFlag(busy, 100, 500);
 
   return (
-    <section aria-labelledby={`${id}-t`} className={cn("relative overflow-hidden rounded-[1.25rem] bg-overlay ring-1 ring-line shadow-raised", className)}>
+    <section ref={root} aria-labelledby={`${id}-t`} className={cn("relative overflow-hidden rounded-[1.25rem] bg-overlay ring-1 ring-line shadow-raised", className)}>
       {/* Üst şerit: çok açık gri degrade, kartı "pencere" değil belge gibi açar. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-linear-to-b from-surface-sunken to-transparent" />
       <div className="relative grid gap-4 p-5">
@@ -221,7 +239,7 @@ export function ApprovalCard({
         <div role="status" className="contents">
           {decided && (
             <div className="grid gap-2 border-t border-line-soft pt-4">
-              <p className="flex flex-wrap items-center gap-2 text-small">
+              <p data-decision-result="" tabIndex={-1} className="flex w-fit flex-wrap items-center gap-2 rounded-sm text-small">
                 <span
                   aria-hidden
                   className={cn(
@@ -246,11 +264,11 @@ export function ApprovalCard({
 
         {!decided && (
           <div className="flex flex-wrap justify-end gap-2">
-            <button type="button" disabled={busy} onClick={() => decide("rejected", text)} className={cn(BTN, "bg-overlay text-strong ring-1 ring-line hover:bg-surface")}>
+            <button type="button" data-decide="rejected" disabled={busy} onClick={() => decide("rejected", text)} className={cn(BTN, "bg-overlay text-strong ring-1 ring-line hover:bg-surface")}>
               {spinning && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
               {rejectLabel}
             </button>
-            <button type="button" disabled={busy} onClick={() => decide("approved", text)} className={cn(BTN, "bg-strong text-page shadow-raised hover:bg-strong/90")}>
+            <button type="button" data-decide="approved" disabled={busy} onClick={() => decide("approved", text)} className={cn(BTN, "bg-strong text-page shadow-raised hover:bg-strong/90")}>
               {spinning && pressed === "approved" ? (
                 <Spinner size="sm" label="Gönderiliyor" tone="current" />
               ) : (
@@ -294,21 +312,22 @@ export function ApprovalStrip({
   errorText = "Karar gönderilemedi. Yeniden dene.",
   className,
 }: ApprovalStripProps) {
-  const { current, pressed, error, decide } = useDecision(state, onDecision, errorText);
+  const root = useRef<HTMLDivElement>(null);
+  const { current, pressed, error, decide } = useDecision(root, state, onDecision, errorText);
   const decided = current === "approved" || current === "rejected";
   const busy = current === "submitting";
   // Buton içi spinner 100 ms sonra, çıktıysa en az 500 ms.
   const spinning = useDelayedFlag(busy, 100, 500);
   const PILL = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-small font-medium ring-1 ring-line bg-overlay transition-[scale,background-color] duration-150 hover:bg-surface active:scale-[0.97] disabled:opacity-60 pointer-fine:min-h-7";
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface px-3 py-2", className)}>
+    <div ref={root} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl bg-surface px-3 py-2", className)}>
       <span className="flex min-w-0 flex-1 items-center gap-2 text-small text-body">
         <Face person={person} className="size-6" />
         <span className="min-w-0 truncate">{text ?? `${person.name} onayını bekliyor`}</span>
       </span>
       <span role="status" className="contents">
         {decided && (
-          <span className={cn("flex items-center gap-1 text-small font-medium", current === "approved" ? "text-success" : "text-danger")}>
+          <span data-decision-result="" tabIndex={-1} className={cn("flex items-center gap-1 rounded-sm text-small font-medium", current === "approved" ? "text-success" : "text-danger")}>
             {current === "approved" ? <Check aria-hidden className="size-3.5" /> : <X aria-hidden className="size-3.5" />}
             {current === "approved" ? approvedLabel : rejectedLabel}
           </span>
@@ -316,11 +335,11 @@ export function ApprovalStrip({
       </span>
       {!decided && (
         <span className="flex gap-1.5">
-          <button type="button" disabled={busy} onClick={() => decide("rejected", "")} className={cn(PILL, "text-danger")}>
+          <button type="button" data-decide="rejected" disabled={busy} onClick={() => decide("rejected", "")} className={cn(PILL, "text-danger")}>
             {spinning && pressed === "rejected" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
             {rejectLabel}
           </button>
-          <button type="button" disabled={busy} onClick={() => decide("approved", "")} className={cn(PILL, "text-success")}>
+          <button type="button" data-decide="approved" disabled={busy} onClick={() => decide("approved", "")} className={cn(PILL, "text-success")}>
             {spinning && pressed === "approved" && <Spinner size="sm" label="Gönderiliyor" tone="current" />}
             {approveLabel}
           </button>

@@ -61,7 +61,7 @@ açıdan net okunan bir nesne (film makinesi, masa telefonu) en iyi çapadır.
 Paleti ve vurgu hex'ini de yaz; istem oradan beslenir.
 
 ```bash
-node ~/dev-starter/machine/skills/miniature-icons/scripts/check-icons.mjs ikonlar.json --yalniz-liste
+node ~/dev-starter/machine/skills/miniature-icons/scripts/check-icons.mjs icons.json --yalniz-liste
 ```
 
 Liste denetimi yazı/marka isteyen, iki nesne ya da stil kelimesi içeren,
@@ -101,13 +101,13 @@ node ~/dev-starter/machine/skills/miniature-icons/scripts/cut-icons.mjs ham/*.pn
 ```
 
 Çıktı: `ana/<ad>.png` (1024² ana kopya), `<ad>@1x.png` ve `<ad>@2x.png`
-(`public/ikonlar/`e taşınır), `<ad>.onizleme.png`. Yöntem, ayarlar, boy
+(`public/icons/`e taşınır), `<ad>.onizleme.png`. Yöntem, ayarlar, boy
 tablosu ve WebP: `reference/post-processing.md`.
 
 ### 2.5 Seti Denetle
 
 ```bash
-node ~/dev-starter/machine/skills/miniature-icons/scripts/check-icons.mjs public/ikonlar/ikonlar.json --check
+node ~/dev-starter/machine/skills/miniature-icons/scripts/check-icons.mjs public/icons/icons.json --check
 ```
 
 Sonra önizlemelere ve ikonları gösterim boyunda yan yana koyan sayfaya bak

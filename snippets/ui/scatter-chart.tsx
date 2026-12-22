@@ -45,6 +45,9 @@ export type ScatterPoint = {
   category: string;
 };
 
+/** Tarayıcı kısa biçimde "400 B" basıyor; bin mi milyar mı belli değil: "bin" yazılır. */
+const short = (text: string) => text.replace(/\sB$/, " bin");
+
 type Axis = { label: string; format?: Intl.NumberFormatOptions; unit?: string };
 
 const RING = ["ring-chart-1", "ring-chart-2", "ring-chart-3", "ring-chart-4", "ring-chart-5", "ring-chart-6"] as const;
@@ -210,10 +213,10 @@ export function ScatterChart({
         {yAxis.unit ? ` (${yAxis.unit})` : ""}
       </p>
       <div className="flex gap-2">
-        <div aria-hidden className={cn("relative w-9 shrink-0 text-micro text-muted tabular-nums", height)}>
+        <div aria-hidden className={cn("relative w-11 shrink-0 text-micro text-muted tabular-nums", height)}>
           {yt.map((t) => (
-            <span key={t} className="absolute right-0 translate-y-1/2" style={{ bottom: `${py(t)}%` }}>
-              {cy.format(t)}
+            <span key={t} className="absolute right-0 translate-y-1/2 whitespace-nowrap" style={{ bottom: `${py(t)}%` }}>
+              {short(cy.format(t))}
             </span>
           ))}
         </div>
@@ -330,7 +333,7 @@ export function ScatterChart({
                 className={cn("absolute top-0 whitespace-nowrap", i === 0 ? "left-0" : i === xt.length - 1 ? "right-0" : "-translate-x-1/2", i % 2 === 1 && i !== xt.length - 1 && "max-sm:hidden")}
                 style={i === 0 || i === xt.length - 1 ? undefined : { left: `${px(t)}%` }}
               >
-                {cx.format(t)}
+                {short(cx.format(t))}
               </span>
             ))}
           </div>

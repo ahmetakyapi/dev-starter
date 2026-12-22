@@ -157,7 +157,7 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Adımları durdur" : "Adımları oynat"}
-            className="mt-4 grid size-9 shrink-0 place-items-center rounded-full text-muted outline-none hover:bg-surface hover:text-strong focus-visible:ring-2 focus-visible:ring-line-focus"
+            className="mt-4 grid size-11 pointer-fine:size-9 shrink-0 place-items-center rounded-full text-muted outline-none hover:bg-surface hover:text-strong focus-visible:ring-2 focus-visible:ring-line-focus"
           >
             {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
           </button>

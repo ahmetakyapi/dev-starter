@@ -1,209 +1,193 @@
-import { ArrowUpRight, Bell, CalendarDays, Inbox, Mail, MessageSquare, ShieldCheck, Sparkles, Users, Zap } from "lucide-react";
-import { CaseStudyCard, FannedShots } from "@/components/ui/case-study-card";
+"use client";
+
+import { Bell, CalendarDays, Inbox, Mail, MessageSquare, NotebookPen, Phone, ShieldCheck, Sparkles, Users, Zap } from "lucide-react";
 import { DeviceFrame } from "@/components/ui/device-frame";
-import { EclipseHorizon } from "@/components/ui/eclipse-horizon";
 import { FlankCard, FlankShowcase } from "@/components/ui/flank-showcase";
+import { FocusStack } from "@/components/ui/focus-stack";
+import { FrameRails, RuledCell, RuledRow } from "@/components/ui/frame-rails";
 import { IsoGrid } from "@/components/ui/iso-grid";
+import { ScrollFocus } from "@/components/ui/scroll-focus";
+import { ShotCard } from "@/components/ui/shot-card";
 import { ShowcaseCard, ShowcasePanel, ShowcaseStrip } from "@/components/ui/showcase-strip";
-import { PalettePoster } from "@/components/ui/swatch-list";
-import { sheens } from "../../../packages/@ahmet/theme/tokens";
-import { PRODUCT, WORKSPACE } from "./_data";
+import { Tabs } from "@/components/ui/tabs";
+import { MetricsScene, RepliesScene, useNarrow } from "../_lib/scenes";
+import { EVENTS, OPEN_TICKETS, PRODUCT, clock, customer, num, pct, periodStats, tl, DELAYED } from "./_data";
 import { H2, SECTION } from "./_landing-extra";
+import { PhoneAlerts } from "./_landing-stage";
 
 /**
- * Tanıtım sayfası: Işıltı turu (10 Aralık 2026). Altı bölüm:
- *   1. "Pusula'nın İçinden": ışıltı degradeli dört panelde küçük ekranlar.
- *   2. "Telefonda da Yanında": ortada telefon, iki yanında özellik kartları.
- *   3. "Her Yerden Gelen Talep": izometrik kanal ağı (e-posta, sohbet, form).
- *   4. "Müşteri Hikayesi": Lidya Tekstil vaka kartı (ÖRNEK).
- *   5. "Gece Vardiyası": koyu gezegen ufku bandı.
- *   6. "Marka Renkleri": basın kiti yanında palet afişi.
- * Veriler ÖRNEK.
+ * Tanıtım sayfası → "Pusula'nın İçinden": ürünün ekranları tek bölümde,
+ * sekmelerde (22 Aralık 2026). Önce beş ayrı bölümdü (asistan ekranları, telefon,
+ * bildirim panelleri, kanal ağı, odak yığını); aynı "ürünün içine bak"
+ * sözünü beş kez söylüyordu. Sayılar ve adlar Pusula verisinden (ÖRNEK).
  */
 
-function Screen({ title }: { title: string }) {
+function AssistantPanel() {
+  // Sahne küçültülmez, kuyunun genişliğinde çizilir: metin telefonda da 12 px altına inmez.
+  const width = useNarrow() ? 320 : 460;
   return (
-    <div className="grid gap-2.5 p-4 pt-10">
-      <p className="text-base font-semibold text-strong">{title}</p>
-      {Array.from({ length: 4 }, (_, i) => (
-        <div key={i} className="flex items-center gap-2">
-          <span className="size-7 rounded-full bg-primary-wash" />
-          <span className="h-2.5 flex-1 rounded-full bg-surface" />
-        </div>
-      ))}
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 [&>*]:h-full">
+      <ScrollFocus>
+        <ShotCard title="Yanıt Şablonları" description="Önce hazır seçenek, sonra doğal dil; gönderme kararı sende kalır." titleAs="h3" fit={width} tone="surface">
+          <RepliesScene width={width} />
+        </ShotCard>
+      </ScrollFocus>
+      <ScrollFocus>
+        <ShotCard title="Ekibin Sayıları" description="Yanıt süresi ve memnuniyet ne durumda, tek bakışta gör." titleAs="h3" fit={width} tone="surface">
+          <MetricsScene width={width} />
+        </ShotCard>
+      </ScrollFocus>
     </div>
   );
 }
 
-export function IsiltiSections() {
+function PhonePanel() {
   return (
-    <>
-      <section aria-labelledby="tanitim-ic-baslik" className={SECTION}>
-        <h2 id="tanitim-ic-baslik" className={H2}>
-          {PRODUCT.name}'nın İçinden
-        </h2>
-        <p className="mt-3 max-w-lg text-read text-body">Talep, onay, hatırlatma ve haftalık özet: her biri tek dokunuşluk küçük ekranlar.</p>
-        <ShowcaseStrip label={`${PRODUCT.name} ekranları`} className="mt-10">
-          <ShowcasePanel background="bg-sheen-lagoon" caption="Yeni Talep">
-            <ShowcaseCard>
-              <p className="flex items-center gap-2 text-base font-medium text-strong">
-                <Inbox aria-hidden className="size-4 text-primary-ink" /> Yeni Talep
-              </p>
-              <p className="mt-1 text-base text-body">Otel Ege · 40 nevresim</p>
-            </ShowcaseCard>
-          </ShowcasePanel>
-          <ShowcasePanel background="bg-sheen-ember" caption="Onay">
-            <ShowcaseCard>
-              <p className="text-small text-muted">İade Onayı</p>
-              <p className="mt-1 text-title font-semibold text-strong">2.450 ₺</p>
-              <span className="mt-3 block rounded-lg bg-cta py-2 text-center text-base font-medium text-on-brand">Onayla</span>
-            </ShowcaseCard>
-          </ShowcasePanel>
-          <ShowcasePanel background="bg-sheen-dawn" ink="dark" caption="Hatırlatma">
-            <ShowcaseCard>
-              <p className="flex items-center gap-2 text-base font-medium text-strong">
-                <Bell aria-hidden className="size-4 text-primary-ink" /> Yarın 10:00
-              </p>
-              <p className="mt-1 text-base text-body">Sevkiyatı müşteriye bildir.</p>
-            </ShowcaseCard>
-          </ShowcasePanel>
-          <ShowcasePanel background="bg-sheen-mint" ink="dark" caption="Haftalık Özet">
-            <ShowcaseCard>
-              <p className="text-small text-muted">Bu Hafta</p>
-              <p className="mt-1 text-title font-semibold text-strong">126 Talep</p>
-              <p className="text-base text-body">%94'ü ilk gün yanıtlandı</p>
-            </ShowcaseCard>
-          </ShowcasePanel>
-        </ShowcaseStrip>
-      </section>
+    <FlankShowcase
+      glow
+      label="Telefon uygulamasının özellikleri"
+      media={
+        <DeviceFrame size={240}>
+          <PhoneAlerts />
+        </DeviceFrame>
+      }
+      left={
+        <>
+          <FlankCard icon={<Bell />} title="Anında Bildirim">
+            Sana atanan talep düştüğü an cebinde.
+          </FlankCard>
+          <FlankCard icon={<Zap />} title="Hazır Yanıt">
+            Şablonlar ve asistan taslağı elinin altında.
+          </FlankCard>
+        </>
+      }
+      right={
+        <>
+          <FlankCard icon={<CalendarDays />} title="Vardiya Takvimi">
+            Kim nöbette, kim izinde: ekibin haftası tek ekranda.
+          </FlankCard>
+          <FlankCard icon={<ShieldCheck />} title="Güvenli Oturum">
+            Cihaz kaybolursa oturumu uzaktan kapat.
+          </FlankCard>
+        </>
+      }
+    />
+  );
+}
 
-      <section aria-labelledby="tanitim-tel-baslik" className={SECTION}>
-        <h2 id="tanitim-tel-baslik" className={`${H2} text-center`}>
-          Telefonda da Yanında
-        </h2>
-        <FlankShowcase
-          className="mt-12"
-          glow
-          label="Telefon uygulamasının özellikleri"
-          media={
-            <DeviceFrame size={240}>
-              <Screen title="Gelen Kutusu" />
-            </DeviceFrame>
-          }
-          left={
-            <>
-              <FlankCard icon={<Bell />} title="Anında Bildirim">
-                Sana atanan talep düştüğü an cebinde.
-              </FlankCard>
-              <FlankCard icon={<Zap />} title="Tek Dokunuşla Yanıt">
-                Hazır yanıtlar ve asistan taslağı tek dokunuşta.
-              </FlankCard>
-            </>
-          }
-          right={
-            <>
-              <FlankCard icon={<CalendarDays />} title="Vardiya Takvimi">
-                Kim nöbette, kim izinde: ekibin haftası tek ekranda.
-              </FlankCard>
-              <FlankCard icon={<ShieldCheck />} title="Güvenli Oturum">
-                Cihaz kaybolursa oturumu uzaktan kapat.
-              </FlankCard>
-            </>
-          }
-        />
-      </section>
+function ChannelsPanel() {
+  return (
+    <FrameRails top bottom marks width="max-w-none" className="px-0 sm:px-0">
+      <IsoGrid
+        className="py-8"
+        label="E-posta, telefon, canlı sohbet ve web formu tek gelen kutusuna akar"
+        columns={6}
+        rows={5}
+        flow
+        hub={{ icon: <Inbox />, label: PRODUCT.name, x: 3, y: 2 }}
+        tiles={[
+          { id: "mail", icon: <Mail />, x: 0, y: 0, label: "E-Posta" },
+          { id: "chat", icon: <MessageSquare />, x: 2, y: 0, label: "Canlı Sohbet", tone: "accent" },
+          { id: "phone", icon: <Phone />, x: 5, y: 1, label: "Telefon" },
+          { id: "form", icon: <NotebookPen />, x: 1, y: 4, label: "Web Formu" },
+          { id: "team", icon: <Users />, x: 5, y: 4, label: "Ekip", tone: "accent" },
+        ]}
+        badges={[
+          { label: "Atandı", x: 16, y: 20 },
+          { label: "Yanıtlandı", x: 80, y: 90 },
+        ]}
+      />
+      <RuledRow label="Bağlanan Kanallar" edges="top">
+        <RuledCell icon={<Mail aria-hidden />}>E-Posta</RuledCell>
+        <RuledCell icon={<Phone aria-hidden />}>Telefon</RuledCell>
+        <RuledCell icon={<MessageSquare aria-hidden />}>Canlı Sohbet</RuledCell>
+        <RuledCell icon={<NotebookPen aria-hidden />}>Web Formu</RuledCell>
+      </RuledRow>
+    </FrameRails>
+  );
+}
 
-      <section aria-labelledby="tanitim-kanal-baslik" className={SECTION}>
-        <h2 id="tanitim-kanal-baslik" className={`${H2} text-center`}>
-          Her Yerden Gelen Talep Tek Kutuda
-        </h2>
-        <IsoGrid
-          className="mt-8"
-          label="E-posta, sohbet, form ve ekip kanalları tek gelen kutusuna akar"
-          columns={6}
-          rows={5}
-          flow
-          hub={{ icon: <Inbox />, label: PRODUCT.name, x: 3, y: 2 }}
-          tiles={[
-            { id: "mail", icon: <Mail />, x: 0, y: 0, label: "E-posta" },
-            { id: "chat", icon: <MessageSquare />, x: 2, y: 0, label: "Canlı Sohbet", tone: "accent" },
-            { id: "team", icon: <Users />, x: 5, y: 1, label: "Ekip Kanalı" },
-            { id: "ai", icon: <Sparkles />, x: 1, y: 4, label: "Asistan" },
-            { id: "cal", icon: <CalendarDays />, x: 5, y: 4, label: "Takvim", tone: "accent" },
-          ]}
-          badges={[
-            { label: "Atandı", x: 16, y: 20 },
-            { label: "Yanıtlandı", x: 78, y: 72 },
-          ]}
-        />
-      </section>
+function AlertsPanel() {
+  const ticket = OPEN_TICKETS[0];
+  const late = DELAYED[0];
+  const week = periodStats("hafta").quality;
+  return (
+    <ShowcaseStrip label={`${PRODUCT.name} bildirimleri`}>
+      <ShowcasePanel background="bg-sheen-lagoon" caption="Yeni Talep">
+        <ShowcaseCard>
+          <p className="flex items-center gap-2 text-base font-medium text-strong">
+            <Inbox aria-hidden className="size-4 text-primary-ink" /> Yeni Talep
+          </p>
+          <p className="mt-1 text-base text-body">
+            {customer(ticket.customerId).name}: {ticket.subject}
+          </p>
+        </ShowcaseCard>
+      </ShowcasePanel>
+      <ShowcasePanel background="bg-sheen-ember" caption="Geciken Sipariş">
+        <ShowcaseCard>
+          <p className="text-small text-muted">Geciken Sipariş · {late.id}</p>
+          <p className="mt-1 text-title font-semibold text-strong tabular-nums">{tl.format(late.total)}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-base text-body">
+            <Sparkles aria-hidden className="size-4 shrink-0 text-primary-ink" /> Yanıt taslağı hazır
+          </p>
+        </ShowcaseCard>
+      </ShowcasePanel>
+      <ShowcasePanel background="bg-sheen-dawn" ink="dark" caption="Hatırlatma">
+        <ShowcaseCard>
+          <p className="flex items-center gap-2 text-base font-medium text-strong">
+            <Bell aria-hidden className="size-4 text-primary-ink" /> Yarın {clock.format(EVENTS[2].date)}
+          </p>
+          <p className="mt-1 text-base text-body">{EVENTS[2].title}</p>
+        </ShowcaseCard>
+      </ShowcasePanel>
+      <ShowcasePanel background="bg-sheen-mint" ink="dark" caption="Haftalık Özet">
+        <ShowcaseCard>
+          <p className="text-small text-muted">Son 7 Gün</p>
+          <p className="mt-1 text-title font-semibold text-strong tabular-nums">{num.format(week.total)} Talep</p>
+          <p className="text-base text-body">%{pct(week.answered, week.total, 0)}&apos;i yanıtlandı</p>
+        </ShowcaseCard>
+      </ShowcasePanel>
+    </ShowcaseStrip>
+  );
+}
 
-      <section aria-labelledby="tanitim-vaka-baslik" className={SECTION}>
-        <h2 id="tanitim-vaka-baslik" className={H2}>
-          Müşteri Hikayesi
-        </h2>
-        <CaseStudyCard
-          className="mt-10"
-          sample
-          as="h3"
-          icon={<span className="grid size-14 place-items-center rounded-2xl bg-primary-wash text-lead font-semibold text-primary-ink">L</span>}
-          name={WORKSPACE.name}
-          result="İlk Yanıt Süresi 6 Saatten 40 Dakikaya"
-          description={`${WORKSPACE.city}'de otel ve mağazalara ev tekstili satan ekip, e-posta ve telefonla gelen talepleri ${PRODUCT.name}'da tek kutuya topladı.`}
-          metrics={[
-            { stars: 4.8, value: "4,8", caption: "Ekip memnuniyeti" },
-            { label: "Ekip", value: "6 kişi" },
-            { label: "Aylık Talep", value: "520" },
-          ]}
-          action={
-            <a href="#hikaye" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cta px-5 text-base font-medium text-on-brand shadow-cta">
-              Hikayeyi Oku <ArrowUpRight aria-hidden className="size-4" />
-            </a>
-          }
-          media={
-            <FannedShots label={`${WORKSPACE.name} ekranları`}>
-              <DeviceFrame size={200}>
-                <Screen title="Gelen Kutusu" />
-              </DeviceFrame>
-              <DeviceFrame size={200}>
-                <Screen title="Onaylar" />
-              </DeviceFrame>
-            </FannedShots>
-          }
-        />
-      </section>
+function QueuePanel() {
+  const phone = useNarrow();
+  const items = OPEN_TICKETS.slice(0, 7).map((t) => ({
+    id: t.id,
+    icon: phone ? undefined : <Inbox aria-hidden />,
+    title: t.subject,
+    subtitle: `${customer(t.customerId).name} · ${t.id}`,
+  }));
+  return (
+    <div className="grid gap-8 rounded-[1.75rem] bg-surface p-5 ring-1 ring-line-soft md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:p-10">
+      <div>
+        <h3 className="text-title font-medium text-strong">Sıradaki Talep Hep Odakta</h3>
+        <p className="mt-2 max-w-md text-read text-body">Açık talepler sırayla öne gelir. <span className="pointer-coarse:hidden">Üzerine gelince döngü durur; ok tuşlarıyla sen gezersin.</span></p>
+      </div>
+      <FocusStack label="Açık talepler" items={items} itemHeight={76} className="mx-auto w-full max-w-md" />
+    </div>
+  );
+}
 
-      <section aria-labelledby="tanitim-gece-baslik" className="pb-28">
-        <EclipseHorizon rim="mid" contentClassName="pt-20 pb-48 sm:pb-60">
-          <h2 id="tanitim-gece-baslik" className="text-display font-medium tracking-[-0.035em] text-balance sm:text-hero">
-            Gece Vardiyası Hiç Uyumaz
-          </h2>
-          <p className="mx-auto mt-4 max-w-lg text-lead opacity-80">Mesai bitince gelen talepler sabaha sıralanmış ve taslağı hazır bekler.</p>
-        </EclipseHorizon>
-      </section>
-
-      <section aria-labelledby="tanitim-renk-baslik" className={`${SECTION} grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center`}>
-        <div>
-          <h2 id="tanitim-renk-baslik" className={H2}>
-            Marka Renkleri
-          </h2>
-          <p className="mt-3 max-w-md text-read text-body">Afiş ve sosyal paylaşımlarda yalnız bu dört renk; koda dokununca kopyalanır.</p>
-        </div>
-        <PalettePoster
-          background={sheens.lagoon.css}
-          ink={sheens.lagoon.ink}
-          eyebrow={`${PRODUCT.name} · Basın Kiti`}
-          title={
-            <>
-              Lagün
-              <br />
-              Işıltısı
-            </>
-          }
-          colors={sheens.lagoon.stops.map((value) => ({ value }))}
-          className="mx-auto max-w-md"
-        />
-      </section>
-    </>
+export function InsideSection() {
+  return (
+    <section id="tanitim-ekran" aria-labelledby="tanitim-ekran-baslik" className={`${SECTION} scroll-mt-24`}>
+      <h2 id="tanitim-ekran-baslik" className={H2}>
+        {PRODUCT.name}&apos;nın İçinden
+      </h2>
+      <p className="mt-3 max-w-lg text-read text-body">Masada, telefonda ve bildirimde aynı talep; hangisinden bakarsan bak iş yarım kalmaz.</p>
+      <Tabs
+        aria-label={`${PRODUCT.name} ekranları`}
+        className="mt-8 max-sm:[&_[role=tab]]:px-2"
+        items={[
+          { value: "asistan", label: "Asistan", panel: <AssistantPanel /> },
+          { value: "telefon", label: "Telefon", panel: <PhonePanel /> },
+          { value: "kanallar", label: "Kanallar", panel: <ChannelsPanel /> },
+          { value: "bildirimler", label: "Bildirim", panel: <AlertsPanel /> },
+          { value: "sira", label: "Sıradaki", panel: <QueuePanel /> },
+        ]}
+      />
+    </section>
   );
 }

@@ -227,11 +227,11 @@ export function bloom(options: BloomOptions = {}): void {
 }
 
 /** Kanca: bükülecek kap ref'ten okunur; dönen işlev kaynağı alır. */
-export function useSuccessBloom(ripple?: RefObject<Element | null>, options?: Omit<BloomOptions, "origin" | "ripple">) {
+export function useSuccessBloom(rippleRef?: RefObject<Element | null>, options?: Omit<BloomOptions, "origin" | "ripple">) {
   const particles = options?.particles;
   const edge = options?.edge;
   return useCallback(
-    (origin?: BloomOptions["origin"]) => bloom({ origin, ripple: ripple?.current ?? null, particles, edge }),
-    [ripple, particles, edge],
+    (origin?: BloomOptions["origin"]) => bloom({ origin, ripple: rippleRef?.current ?? null, particles, edge }),
+    [rippleRef, particles, edge],
   );
 }

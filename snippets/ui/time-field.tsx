@@ -1,7 +1,7 @@
 "use client";
 
 import { Clock } from "lucide-react";
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,6 +18,9 @@ import { cn } from "@/lib/utils";
  *   geçer, "1" yazınca ikinci rakamı bekler ("14"). ←/→ ve ":" segment
  *   değiştirir, Backspace segmenti boşaltır.
  * Tek sekme durağı değil, iki: her segment ayrı denetim, Tab da gezer.
+ * Segment gerçek bir `<input inputMode="numeric">`: telefonda dokununca rakam
+ * klavyesi açılır (düzenlenemeyen `span` klavye açmıyor, değer girilemiyordu).
+ * Bu yüzden Enter, her metin girişindeki gibi, içinde durduğu formu gönderir.
  *
  * Değer `"HH:MM"` ya da yarım kalmışsa `null`; formda gizli giriş
  * (`name`) aynı biçimi gönderir.
@@ -74,12 +77,26 @@ export function TimeField({
   // içeride kalır, tam olunca bildirilir.
   const external = value === undefined ? null : parse(value);
   const parts = external && format(external) !== null && format(inner) !== format(external) ? external : inner;
-  const refs = { h: useRef<HTMLSpanElement>(null), m: useRef<HTMLSpanElement>(null) };
+  const refs = { h: useRef<HTMLInputElement>(null), m: useRef<HTMLInputElement>(null) };
   const typed = useRef<string>("");
+
+  // Dışarıdan temizleme: `value` doluyken `null` olduysa ve bunu bu alan bildirmediyse
+  // (Backspace ile yarım kalmak da `null` bildirir) içerideki değer de boşalır.
+  const outer = value === undefined ? undefined : format(parse(value));
+  const [seenOuter, setSeenOuter] = useState(outer);
+  const [reported, setReported] = useState(outer);
+  if (outer !== seenOuter) {
+    setSeenOuter(outer);
+    if (outer !== undefined && outer !== reported) {
+      setReported(outer);
+      if (outer === null) setInner({ h: null, m: null });
+    }
+  }
 
   function update(next: Parts) {
     setInner(next);
     const text = format(next);
+    setReported(text);
     if (text !== format(parts)) onValueChange?.(text);
   }
 
@@ -91,7 +108,34 @@ export function TimeField({
     refs[seg].current?.focus();
   }
 
-  function onKeyDown(event: KeyboardEvent<HTMLSpanElement>, seg: Segment) {
+  /** Bir rakam yazar; segment dolduysa (sıradakine geçildiyse) `true`. */
+  function typeDigit(digit: string, seg: Segment) {
+    const buffer = typed.current + digit;
+    const n = Number(buffer);
+    // İkinci rakam bu segmenti aşacaksa ilk rakam tek başına yeter.
+    const done = buffer.length === 2 || n * 10 > max[seg];
+    update({ ...parts, [seg]: Math.min(n, max[seg]) });
+    typed.current = done ? "" : buffer;
+    if (done && seg === "h") focusSegment("m");
+    return done;
+  }
+
+  function clearSegment(seg: Segment) {
+    typed.current = "";
+    update({ ...parts, [seg]: null });
+  }
+
+  // Ekran klavyesi: Android'de `keydown` hangi rakam olduğunu söylemez (229), rakam
+  // `input` olayında gelir. Fiziksel klavyede `keydown` engellendiği için buraya düşmez.
+  function onInput(event: FormEvent<HTMLInputElement>, seg: Segment) {
+    const native = event.nativeEvent as InputEvent;
+    if (native.inputType?.startsWith("delete")) return clearSegment(seg);
+    // Birleştirmede (IME) `data` o ana kadar yazılanın tamamıdır: baştan sayılır.
+    if (native.inputType === "insertCompositionText") typed.current = "";
+    for (const digit of (native.data ?? "").replace(/\D/g, "")) if (typeDigit(digit, seg)) break;
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLInputElement>, seg: Segment) {
     if (disabled) return;
     const current = parts[seg];
     const step = seg === "m" ? minuteStep : 1;
@@ -137,19 +181,12 @@ export function TimeField({
       case "Backspace":
       case "Delete":
         event.preventDefault();
-        typed.current = "";
-        update({ ...parts, [seg]: null });
+        clearSegment(seg);
         break;
       default:
         if (/^\d$/.test(event.key)) {
           event.preventDefault();
-          const buffer = typed.current + event.key;
-          const n = Number(buffer);
-          // İkinci rakam bu segmenti aşacaksa ilk rakam tek başına yeter.
-          const done = buffer.length === 2 || n * 10 > max[seg];
-          set(Math.min(n, max[seg]));
-          typed.current = done ? "" : buffer;
-          if (done && seg === "h") focusSegment("m");
+          typeDigit(event.key, seg);
         }
     }
   }
@@ -157,32 +194,32 @@ export function TimeField({
   const segment = (seg: Segment, labelText: string) => {
     const current = parts[seg];
     return (
-      <span
+      <input
         ref={refs[seg]}
+        type="text"
         role="spinbutton"
-        // Devre dışıyken tıklamayla da odak almaz (tabIndex -1 fareyle odaklanırdı).
-        tabIndex={disabled ? undefined : 0}
+        inputMode="numeric"
+        autoComplete="off"
+        disabled={disabled}
+        value={current === null ? "" : pad(current)}
+        placeholder="––"
         aria-label={labelText}
         aria-valuemin={0}
         aria-valuemax={max[seg]}
         aria-valuenow={current ?? undefined}
         aria-valuetext={current === null ? "Boş" : pad(current)}
-        aria-disabled={disabled || undefined}
         aria-invalid={error ? true : undefined}
-        inputMode="numeric"
+        onChange={(event) => onInput(event, seg)}
         onKeyDown={(event) => onKeyDown(event, seg)}
         onFocus={() => {
           typed.current = "";
         }}
         className={cn(
-          "rounded-sm px-1 py-0.5 tabular-nums caret-transparent outline-none transition-colors", /* davranis-ok: odakta dolgu (bg-primary) halkanın yerini tutar */
+          "w-[calc(2ch+0.5rem)] rounded-sm bg-transparent px-1 py-0.5 text-center text-strong tabular-nums caret-transparent outline-none transition-colors placeholder:text-muted", /* davranis-ok: odakta dolgu (bg-primary) halkanın yerini tutar */
           // Dolgu: alan zemininde wash + ink 4,27:1 kalıyordu; primary/on-primary AA (testli).
-          "focus:bg-primary focus:text-on-primary",
-          current === null ? "text-muted" : "text-strong",
+          "focus:bg-primary focus:text-on-primary focus:placeholder:text-on-primary",
         )}
-      >
-        {current === null ? "––" : pad(current)}
-      </span>
+      />
     );
   };
 

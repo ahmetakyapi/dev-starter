@@ -473,11 +473,11 @@ export function PanoPage({ go, params }: PageProps) {
         actions={
           <>
             <PeriodControl />
-            <Button variant="secondary" size="sm" onClick={() => go("reports")}>
+            <Button variant="secondary" size="sm" className="max-sm:hidden" onClick={() => go("reports")}>
               Raporlar
             </Button>
             <Button variant="primary" size="sm" onClick={() => go("register")}>
-              Yeni Abone
+              <UserPlus aria-hidden /> Yeni Abone
             </Button>
           </>
         }

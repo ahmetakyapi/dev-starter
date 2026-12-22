@@ -77,8 +77,7 @@ yine döner, çünkü bilgi taşır.
   işleyici yutuyor, tooltip açılabiliyor; basış .92 (19 Ara 2026).
 - Şablon `Button`: `aria-disabled` iken `Button`/`ButtonLink` tıklamayı
   yutuyor; hover ve basış yalnız etkin butonda; basış .97, `icon` boyu .92.
-- `copy-button`: işaret .85'ten pop'la geliyor; etiketli kullanımda paylaşılan
-  hücre yok.
+- `copy-button`: işaret .85'ten pop'la geliyor; etiket yüzleri tek hücrede.
 - `input`: hata ipucunun yerini alıyor; ipucu yoksa satır açılıp alttaki
   içerik zıplıyor. Hata olabilen alanda `min-h-[1lh]` ayır.
 - `button-group`: bitişik düzende çocuklar basış ölçeğini taşıyor.

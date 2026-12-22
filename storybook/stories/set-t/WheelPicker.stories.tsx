@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { WheelPicker, WheelPickerGroup, type WheelOption } from "@/components/ui/wheel-picker";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -79,6 +79,50 @@ export const Default: Story = {
     // Satıra tıklamak seçer.
     await userEvent.click(within(list).getByRole("option", { name: "7 Kişi" }));
     await expect(selected()).toHaveTextContent("7 Kişi");
+  },
+};
+
+const MOUSE = { pointerId: 1, pointerType: "mouse", button: 0, isPrimary: true, bubbles: true };
+
+export const MouseReleasedOutside: Story = {
+  tags: ["!autodocs"],
+  name: "Dışarıda Bırakılan Fare",
+  play: async ({ canvasElement }) => {
+    const list = within(canvasElement).getByRole("listbox", { name: "Kişi Sayısı" });
+    const box = list.getBoundingClientRect();
+    const at = { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+    const before = list.scrollTop;
+
+    // Eşik aşılmadan dışarıda bırakıldı (pointerup gelmedi): tuşsuz gezinme tekerleği çevirmez.
+    await fireEvent.pointerDown(list, { ...MOUSE, ...at, buttons: 1 });
+    await fireEvent.pointerMove(list, { ...MOUSE, ...at, clientY: at.clientY - 60, buttons: 0 });
+    await expect(list.scrollTop).toBe(before);
+  },
+};
+
+export const ClickAfterDrag: Story = {
+  tags: ["!autodocs"],
+  name: "Sürüklemeden Sonra Tık",
+  play: async ({ args, canvasElement }) => {
+    const list = within(canvasElement).getByRole("listbox", { name: "Kişi Sayısı" });
+    const row = within(list).getAllByRole("option")[0].offsetHeight;
+    const box = list.getBoundingClientRect();
+    const at = { clientX: box.left + box.width / 2, clientY: box.top + box.height / 2 };
+
+    // İki satır yukarı çek ve bırak: 4 Kişi. Ardından gelen tıklama (aynı görevde) yutulur.
+    list.dispatchEvent(new PointerEvent("pointerdown", { ...MOUSE, ...at, buttons: 1 }));
+    await fireEvent.pointerMove(list, { ...MOUSE, ...at, clientY: at.clientY - row * 2, buttons: 1 });
+    list.dispatchEvent(new PointerEvent("pointerup", { ...MOUSE, ...at, clientY: at.clientY - row * 2 }));
+    within(list).getByRole("option", { name: "1 Kişi" }).click();
+    await waitFor(() => expect(args.onValueChange).toHaveBeenLastCalledWith("4"));
+
+    // Sürüklemenin tıklaması hiç gelmese de sonraki ilk tık seçer.
+    await fireEvent.pointerDown(list, { ...MOUSE, ...at, buttons: 1 });
+    await fireEvent.pointerMove(list, { ...MOUSE, ...at, clientY: at.clientY - row, buttons: 1 });
+    await fireEvent.pointerUp(list, { ...MOUSE, ...at, clientY: at.clientY - row });
+    await new Promise((done) => setTimeout(done, 50));
+    await userEvent.click(within(list).getByRole("option", { name: "3 Kişi" }));
+    await expect(args.onValueChange).toHaveBeenLastCalledWith("3");
   },
 };
 

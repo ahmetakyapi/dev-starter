@@ -159,7 +159,8 @@ export function SearchField({
   const hintId = `${id}-hint`;
   const ref = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastSent = useRef(defaultValue.trim());
+  const lastSent = useRef<string | null>(defaultValue.trim());
+  const emitted = useRef(value ?? defaultValue);
   const onSearchRef = useRef(onSearch);
   const [inner, setInner] = useState(defaultValue);
   // Hızlı sonuçta spinner hiç çıkmaz; çıktıysa en az 500 ms kalır (yanıp sönmez).
@@ -175,6 +176,17 @@ export function SearchField({
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
   }, []);
+
+  // Değer DIŞARIDAN değiştiyse "son gönderilen sorgu" bayattır: sıfırlanıp aynı kelime
+  // yeniden yazılınca arama yine yapılmalı. Boşaltma bekleyen aramayı da iptal eder.
+  // Üst bileşenin yalnız boşluk kırpması dışarıdan değişim sayılmaz.
+  useEffect(() => {
+    if (value === undefined || value.trim() === emitted.current.trim()) return;
+    emitted.current = value;
+    const empty = value.trim() === "";
+    lastSent.current = empty ? "" : null;
+    if (empty && timer.current) clearTimeout(timer.current);
+  }, [value]);
 
   // Sayfa geneli kısayol.
   useEffect(() => {
@@ -208,6 +220,7 @@ export function SearchField({
   }
 
   function update(next: string, now = false) {
+    emitted.current = next;
     if (value === undefined) setInner(next);
     onValueChange?.(next);
     send(next, now);

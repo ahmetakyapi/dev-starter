@@ -122,6 +122,8 @@ export function SortableList<T extends SortableItem>({
   const drop = useRef<AnimationPlaybackControls | null>(null);
   const pointer = useRef({ clientY: 0, grab: 0 });
   const release = useRef<(() => void) | null>(null);
+  // Geri Al butonu kaybolunca odağın gideceği tutamaç.
+  const refocus = useRef<string | null>(null);
   // Pencere dinleyicileri (sürükleme) her zaman SON çizimin değerlerini okur.
   const latest = useRef({ view, committed, active });
   useLayoutEffect(() => {
@@ -157,6 +159,12 @@ export function SortableList<T extends SortableItem>({
       const grip = grips.current.get(active.id);
       if (grip && document.activeElement !== grip) grip.focus();
     }
+  });
+
+  useLayoutEffect(() => {
+    if (refocus.current === null) return;
+    grips.current.get(refocus.current)?.focus();
+    refocus.current = null;
   });
 
   function commit(next: readonly T[], moved: Active, announce: (item: T, to: number) => string) {
@@ -204,7 +212,12 @@ export function SortableList<T extends SortableItem>({
         const el = rows.current.get(other.id);
         if (el && el.offsetTop + el.offsetHeight / 2 < center) to += 1;
       }
-      if (from !== -1 && to !== from) setDraft(moveTo(now, from, to));
+      if (from !== -1 && to !== from) {
+        const next = moveTo(now, from, to);
+        setDraft(next);
+        // Hızlı bırakışta `pointerup` çizimden önce gelir: son sırayı beklemeden yaz.
+        latest.current = { ...latest.current, view: next };
+      }
     };
     const end = (e: PointerEvent) => {
       release.current?.();
@@ -281,13 +294,25 @@ export function SortableList<T extends SortableItem>({
 
   function onUndo() {
     if (!undo) return;
-    const next = undo.items.slice();
-    if (controlled === undefined) setOwn(next);
+    const { id } = undo.move;
+    const from = committed.findIndex((item) => item.id === id);
+    if (from === -1) return;
+    // Eski kopya değil GÜNCEL liste: arada silinen öğe geri gelmesin. Öğe, taşımadan
+    // önce üstünde duran ve hâlâ listede olan en yakın komşunun altına döner.
+    const rest = committed.filter((item) => item.id !== id);
+    const above = undo.items.slice(0, undo.move.from).reverse().find((item) => rest.some((other) => other.id === item.id));
+    const to = above ? rest.findIndex((item) => item.id === above.id) + 1 : 0;
+    refocus.current = id;
     setUndo(null);
     setLive("Son taşıma geri alındı");
-    onReorder?.(next, { id: undo.move.id, from: undo.move.to, to: undo.move.from });
+    if (to === from) return;
+    const next = moveTo(committed, from, to);
+    if (controlled === undefined) setOwn(next);
+    onReorder?.(next, { id, from, to });
   }
 
+  // Taşınan öğe listeden silindiyse geri alınacak bir şey kalmadı.
+  const undoText = undo && committed.some((item) => item.id === undo.move.id) ? undo.text : null;
   const hintId = `${uid}-hint`;
   const transition = reduce ? { duration: 0 } : SPRING.snappy;
 
@@ -350,8 +375,8 @@ export function SortableList<T extends SortableItem>({
         </ol>
         {undoable ? (
           <div className="flex min-h-11 items-center justify-between gap-3 px-1.5 pt-1">
-            <p className="min-w-0 truncate text-small text-muted">{undo ? undo.text : ""}</p>
-            {undo ? (
+            <p className="min-w-0 truncate text-small text-muted">{undoText}</p>
+            {undoText !== null ? (
               <button
                 type="button"
                 onClick={onUndo}

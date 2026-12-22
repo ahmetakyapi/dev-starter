@@ -3,9 +3,9 @@
 // boyu ve biçimi var mı, boyları eşit mi, zemin silinmiş mi, nesne ortada ve setle aynı ağırlıkta mı.
 // Yalnız node yerleşikleri.
 //
-//   node check-icons.mjs public/ikonlar/ikonlar.json             → manifestin klasörüne bakar
-//   node check-icons.mjs ikonlar.json --klasor public/ikonlar     → dosyalar başka yerdeyse
-//   node check-icons.mjs ikonlar.json --yalniz-liste             → üretimden önce yalnız listeyi denetle
+//   node check-icons.mjs public/icons/icons.json             → manifestin klasörüne bakar
+//   node check-icons.mjs icons.json --klasor public/icons     → dosyalar başka yerdeyse
+//   node check-icons.mjs icons.json --yalniz-liste             → üretimden önce yalnız listeyi denetle
 //   --json (makine okuması) · --check (✗ varsa exit 1; ? düşürmez) · --self-test
 //
 // Manifest (örnek: ../assets/icons.example.json):
@@ -19,7 +19,7 @@ import { decodePng, encodePng, pngHeader, webpHeader } from "./png.mjs";
 
 export const EYLEMLER = ["bas", "sallan", "zipla", "don", "suzul", "yok"];
 const AD = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const YAZI = /\b(yaz[ıi]|harf|rakam|say[ıi]l[ıi]|logo|marka|etiketli|text|letter|logo|brand|number)/i;
+const YAZI = /(?<!\p{L})(yaz[ıi](?!c[ıi])|harf|rakam|say[ıi]l[ıi]|logo|marka|etiketli|(?:text|letter|brand|number)s?(?!\p{L}))/iu;
 const STIL = /(?:^|[\s,])(3d|izometrik|isometric|render|ı[şs][ıi]k|lighting|stüdyo|studio|parlak|glossy|fotoger[çc]ek|photoreal|pixar|clay|kil)(?=$|[\s,])/i;
 const IKI = /\s(ve|ile|and|with)\s|,/i;
 

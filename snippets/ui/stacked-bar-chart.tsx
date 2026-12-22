@@ -105,7 +105,7 @@ export function StackedBarChart({
       <div className="flex gap-3">
         <div aria-hidden className={cn("relative w-9 shrink-0 text-micro text-muted tabular-nums", height)}>
           {axis.map((t, ti) => (
-            <span key={`${t}-${ti}`} className="absolute right-0 translate-y-1/2" style={{ bottom: `${(t / max) * 100}%` }}>
+            <span key={`${t}-${ti}`} className="absolute right-0 translate-y-1/2 whitespace-nowrap" style={{ bottom: `${(t / max) * 100}%` }}>
               {format(t)}
             </span>
           ))}

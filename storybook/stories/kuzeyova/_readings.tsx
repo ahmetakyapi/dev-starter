@@ -342,7 +342,7 @@ function RoutesTab({ go }: { go: PageProps["go"] }) {
       <Panel title={`${route.regionName} rotası`} note={`${ui.readers[route.regionId] ?? route.reader} · ${route.meters.length} sayaç, mahalleye göre sıralı`} id="rota" actions={<Button variant="secondary" size="sm" onClick={() => go("field")}>Saha Okuma Ekranı</Button>}>
         {rows.length === 0 ? (
           <div className="p-6">
-            <EmptyState icon={<ClipboardList />} title="Bu bölgede saha okuması gereken sayaç yok" hint="Bütün sayaçlar uzaktan okunuyor." />
+            <EmptyState icon={<ClipboardList />} title="Bu Bölgede Saha Okuması Gereken Sayaç Yok" hint="Bütün sayaçlar uzaktan okunuyor." />
           </div>
         ) : (
           <>
@@ -485,7 +485,7 @@ function EntryTab({ prefill, setPrefill }: { prefill: string | null; setPrefill:
             <Combobox label="Sayaç" items={METER_ITEMS} value={picked} onValueChange={choose} placeholder="Seri no ya da abone adı yazın" emptyText="Eşleşen sayaç yok" />
 
             {!meter || !prev ? (
-              <EmptyState icon={<Gauge />} variant="inline" title="Önce bir sayaç seçin." hint="Seri numarası, abone adı ya da tesisat numarasıyla arayabilirsiniz." />
+              <EmptyState icon={<Gauge />} variant="inline" title="Önce Bir Sayaç Seçin" hint="Seri numarası, abone adı ya da tesisat numarasıyla arayabilirsiniz." />
             ) : (
               <>
                 <MeterBrief meter={meter} prev={prev} expected={expected} go={go} />
@@ -642,7 +642,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
         </span>
       ),
     },
-    { key: "f", header: "Bayrak", render: (r) => <span className="flex flex-wrap gap-1">{r.flags.length ? r.flags.map((f) => <Badge key={f} tone={FLAG_TONE[f]} dot>{FLAG_LABEL[f]}</Badge>) : <Badge tone="warning" dot>Tahmini okuma</Badge>}</span> },
+    { key: "f", header: "Bayrak", render: (r) => <span className="flex flex-wrap gap-1">{r.flags.length ? r.flags.map((f) => <Badge key={f} tone={FLAG_TONE[f]} dot>{FLAG_LABEL[f]}</Badge>) : <Badge tone="warning" dot>Tahmini Okuma</Badge>}</span> },
     {
       key: "u",
       header: "Tüketim / Beklenen",
@@ -660,7 +660,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
     title: <Mono>{meterById(r.meterId)?.serial}</Mono>,
     subtitle: `${customer(r.customerId).name} · ${periodLabel(r.period)}`,
     value: kwh(r.usage.total),
-    meta: r.flags.length ? FLAG_LABEL[r.flags[0]] : "Tahmini okuma",
+    meta: r.flags.length ? FLAG_LABEL[r.flags[0]] : "Tahmini Okuma",
     status: resolved[r.id] ? <Badge tone="success" dot>{RESOLUTION_LABEL[resolved[r.id]]}</Badge> : <ReadingBadge status={r.status} />,
     href: href("readings", { tab, id: r.id }),
   }));

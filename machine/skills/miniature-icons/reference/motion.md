@@ -9,8 +9,8 @@ Sayılar SKILL.md § 7'de, tek yerde. Burada yalnız uygulama: önce CSS (bası�
 // Dekoratif: yanında metin var, alt boş. Boyut taban, kaynak @1x/@2x.
 <span className="nesne-ikon" data-eylem="bas">
   <img
-    src="/ikonlar/zil@1x.png"
-    srcSet="/ikonlar/zil@1x.png 1x, /ikonlar/zil@2x.png 2x"
+    src="/icons/zil@1x.png"
+    srcSet="/icons/zil@1x.png 1x, /icons/zil@2x.png 2x"
     width={96}
     height={96}
     alt=""
@@ -21,9 +21,9 @@ Sayılar SKILL.md § 7'de, tek yerde. Burada yalnız uygulama: önce CSS (bası�
 </span>
 ```
 
-Next projesinde `next/image`: `src="/ikonlar/zil@2x.png" width={96} height={96} alt=""`;
+Next projesinde `next/image`: `src="/icons/zil@2x.png" width={96} height={96} alt=""`;
 Next 1x/2x ve WebP/AVIF'i kendisi çıkarır. Ekranın ilk görünen ikonunda
-`loading="lazy"` yerine `priority` (en çok bir iki tane).
+`loading="lazy"` yerine `preload` (en çok bir iki tane).
 
 Hareket her zaman ikonun kendisinde değil kabukta olur: `img` sabit kalır,
 böylece `srcSet` değişince ya da görsel geç yüklenince animasyon sıfırlanmaz.

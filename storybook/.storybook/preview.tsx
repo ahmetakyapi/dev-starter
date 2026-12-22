@@ -17,6 +17,8 @@ const THEMES: Record<string, string> = { light: "light", dark: "dark", Açık: "
 
 const withRootAttributes: Decorator = (Story, context) => {
   const root = document.documentElement;
+  // Hikaye çerçevesi `lang="en"` ile gelir: `uppercase` "BİLGİ" yerine "BILGI" yazar, okuyucu İngilizce seslendirir.
+  if (root.lang !== "tr") root.lang = "tr";
   const theme = THEMES[String(context.globals.theme)] ?? "light";
   const palette = String(context.globals.palette ?? "signature");
   if (root.dataset.theme !== theme) root.dataset.theme = theme;

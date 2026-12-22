@@ -7,13 +7,13 @@ import { ChartCard } from "@/components/ui/chart-card";
 import { RegionMap, type MapRegion } from "@/components/ui/region-map";
 import { SavedViews, type SavedView } from "@/components/ui/saved-views";
 import { MAP_SHAPES, MAP_VIEWBOX } from "../kuzeyova/_map";
-import { ME, TEAM, customer, tl, type PeriodStats } from "./_data";
+import { TEAM, TICKETS, customer, tl, type PeriodStats } from "./_data";
 import { CARD, Well, WellTitle, useApp } from "./_ui";
 import { cn } from "@/lib/utils";
 
 /**
  * Üçüncü ek (Kuzeyova portalı turu parçaları Pusula'da): bölge haritası (Pano), kayıtlı
- * görünüm + etkin süzgeç çipleri (Görevler), denetim kaydı (Ayarlar).
+ * görünüm + etkin filtre çipleri (Görevler), denetim kaydı (Ayarlar).
  * Harita ŞEMATİKTİR: satış bölgeleri gerçek coğrafya değil, beş stilize alan.
  */
 
@@ -54,17 +54,16 @@ export function RegionCard({ s, className }: { s: PeriodStats; className?: strin
   );
 }
 
-/* ── Görevler: kayıtlı görünümler ve etkin süzgeçler ──────────────────── */
+/* ── Görevler: kayıtlı görünümler ve etkin filtreler ──────────────────── */
 
 type ViewDef = SavedView & { filters: readonly ActiveFilter[] };
 
 export function TaskViewsWell() {
   const { board } = useApp();
   const open = useMemo(() => board.filter((c) => !c.done).flatMap((c) => c.cards.map((card) => ({ ...card, column: c.title }))), [board]);
-  const mine = ME.name;
   const base: ViewDef[] = [
     { id: "hepsi", label: "Hepsi", builtin: true, filters: [] },
-    { id: "benim", label: "Bana Atananlar", builtin: true, filters: [{ id: "assignee", label: "Sorumlu", value: mine }] },
+    { id: "musteride", label: "Müşteride Bekleyenler", builtin: true, filters: [{ id: "column", label: "Kolon", value: "Müşteride" }] },
     { id: "satis", label: "Satış İşleri", builtin: true, filters: [{ id: "area", label: "Alan", value: "Satış" }] },
   ];
   const [custom, setCustom] = useState<ViewDef[]>([]);
@@ -75,13 +74,13 @@ export function TaskViewsWell() {
   const filters = view.filters.filter((f) => !removed.has(f.id));
 
   const match = (card: (typeof open)[number], list: readonly ActiveFilter[]) =>
-    list.every((f) => (f.id === "assignee" ? card.assignee?.name === f.value : card.tags?.some((t) => t.label === f.value)));
+    list.every((f) => (f.id === "column" ? card.column === f.value : card.tags?.some((t) => t.label === f.value)));
   const shown = open.filter((c) => match(c, filters));
   const countOf = (v: ViewDef) => open.filter((c) => match(c, v.filters)).length;
 
   return (
     <Well labelledBy="gorev-gorunum">
-      <WellTitle id="gorev-gorunum" hint="Sık baktığın süzgeçleri görünüm olarak kaydet; etkin süzgeç çipleri neyi görüntülediğini söyler.">
+      <WellTitle id="gorev-gorunum" hint="Ekip panosundaki açık işler. Sık baktığın filtreleri görünüm olarak kaydet; seçili filtre listenin üstünde yazar.">
         Görevlere Bakış
       </WellTitle>
       <SavedViews
@@ -104,10 +103,12 @@ export function TaskViewsWell() {
       />
       <ActiveFilters className="mt-3" filters={filters} onRemove={(id) => setRemoved((r) => new Set(r).add(id))} onClear={() => setRemoved(new Set(view.filters.map((f) => f.id)))} summary={`${shown.length} görev`} />
       <ul role="list" className="mt-3 divide-y divide-line-soft">
-        {shown.slice(0, 6).map((c) => (
-          <li key={c.id} className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-2 text-base">
-            <span className="min-w-0 truncate font-medium text-strong">{c.title}</span>
-            <span className="text-small text-muted">{c.column}{c.assignee ? ` · ${c.assignee.name}` : ""}</span>
+        {/* Kolon ve sorumlu her satırda aynı sütunda; telefonda başlığın altına iner. */}
+        {shown.map((c) => (
+          <li key={c.id} className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 py-2 text-base sm:grid-cols-[minmax(0,1fr)_6rem_8rem]">
+            <span className="col-span-2 min-w-0 font-medium text-strong sm:col-span-1">{c.title}</span>
+            <span className="text-small text-muted">{c.column}</span>
+            <span className="min-w-0 truncate text-small text-muted">{c.assignee?.name ?? "Atanmadı"}</span>
           </li>
         ))}
         {shown.length === 0 ? <li className="py-4 text-center text-base text-muted">Bu görünümde görev yok.</li> : null}
@@ -118,11 +119,15 @@ export function TaskViewsWell() {
 
 /* ── Ayarlar: hesap etkinliği ─────────────────────────────────────────── */
 
+/** Zeynep'in kapattığı son talep: günlükteki numara Gelen Kutusu'nda açılabilen gerçek kayıt. */
+const SOLVED = TICKETS.find((t) => t.assignee === TEAM[1].id && t.status === "Çözüldü");
+
 const ACTIVITY: readonly AuditEntry[] = [
-  { id: "a1", at: "2026-11-02T10:12:00+03:00", when: "2 Kas, 10:12", actor: TEAM[0].name, actorDetail: "Yönetici", action: "SLA hedefini güncelledi", target: "ilk-yanıt", before: "%75 · 30 dk", after: "%80 · 30 dk" },
-  { id: "a2", at: "2026-11-02T09:47:00+03:00", when: "2 Kas, 09:47", actor: TEAM[1].name, action: "talebi çözüldü işaretledi", target: "T-1042", before: "Açık", after: "Çözüldü" },
-  { id: "a3", at: "2026-11-02T09:20:00+03:00", when: "2 Kas, 09:20", actor: TEAM[2].name, actorDetail: "Destek", action: "API anahtarı oluşturmayı denedi", target: "api-anahtari", after: "Yalnızca yönetici anahtar oluşturabilir", denied: true },
-  { id: "a4", at: "2026-11-01T17:05:00+03:00", when: "1 Kas, 17:05", actor: TEAM[0].name, actorDetail: "Yönetici", action: "Kargo Takip entegrasyonunu bağladı", target: "entegrasyon" },
+  { id: "a1", at: "2026-11-02T10:12:00+03:00", when: "2 Kas, 10.12", actor: TEAM[0].name, actorDetail: "Yönetici", action: "SLA hedefini güncelledi", target: "ilk-yanıt", before: "%75 · 30 dk", after: "%80 · 30 dk" },
+  { id: "a3", at: "2026-11-02T09:20:00+03:00", when: "2 Kas, 09.20", actor: TEAM[2].name, actorDetail: TEAM[2].role, action: "API anahtarı oluşturmayı denedi", target: "api-anahtari", after: "Yalnızca yönetici anahtar oluşturabilir", denied: true },
+  { id: "a4", at: "2026-11-01T17:05:00+03:00", when: "1 Kas, 17.05", actor: TEAM[0].name, actorDetail: "Yönetici", action: "Kargo Takip entegrasyonunu bağladı", target: "entegrasyon" },
+  // Saat, talebin kendi akışındaki kapanıştan: PSL-1178, 31 Eki 10.10'da geldi, 141 dakikada kapandı.
+  { id: "a2", at: "2026-10-31T12:31:00+03:00", when: "31 Eki, 12.31", actor: TEAM[1].name, action: "talebi çözüldü işaretledi", target: SOLVED?.id ?? "PSL-1178", before: "Açık", after: "Çözüldü" },
 ];
 
 export function ActivityWell() {

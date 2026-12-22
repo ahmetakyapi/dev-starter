@@ -292,20 +292,13 @@ type Snapshot = { step: number; node: ReactNode };
  */
 export function StepFrame({ children, className }: { children: ReactNode; className?: string }) {
   const { step, reduced } = useStepFlow();
-  const [prevStep, setPrevStep] = useState(step);
+  const [shown, setShown] = useState<Snapshot>({ step, node: children });
   const [leaving, setLeaving] = useState<Snapshot | null>(null);
-  const lastNode = useRef<ReactNode>(children);
 
   // Adım değiştiği çizimde eski düğüm hemen yakalanır: arada bir kare bile
   // eski katman sökülmesin (sökülürse durumunu kaybeder, yeniden oynar).
-  if (prevStep !== step) {
-    setPrevStep(step);
-    setLeaving({ step: prevStep, node: lastNode.current });
-  }
-
-  useLayoutEffect(() => {
-    lastNode.current = children;
-  });
+  if (shown.step !== step) setLeaving(shown);
+  if (shown.step !== step || !Object.is(shown.node, children)) setShown({ step, node: children });
 
   useEffect(() => {
     if (!leaving) return;

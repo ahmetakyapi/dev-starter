@@ -58,9 +58,17 @@ echo "  $NAME"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 # ─── 1. Degrade metin ────────────────────────────────────────────────────────
+# Belgeli istisna (guides/02 § 7): .display-ink tanimi ve tone-text bileseni sayilmaz.
 section "Degrade metin (AI tell)"
 report "bg-clip-text / background-clip:text" \
-  "$(grep -rn "${EXCLUDES[@]}" "${INCLUDES[@]}" -E 'bg-clip-text|background-clip:\s*text' "$TARGET" 2>/dev/null)"
+  "$(grep -rn "${EXCLUDES[@]}" "${INCLUDES[@]}" -E 'bg-clip-text|background-clip:\s*text' "$TARGET" 2>/dev/null \
+     | grep -v '/tone-text\.tsx:' \
+     | while IFS= read -r hit; do
+         rest="${hit#*:}"
+         # CSS'te kuralın sahibi, üstteki en yakın sınıf seçicisidir.
+         owner=$(head -n "${rest%%:*}" "${hit%%:*}" 2>/dev/null | grep -E '^[[:space:]]*\.[A-Za-z]' | tail -1)
+         case "${hit%%:*}:$owner" in *.css:*.display-ink*) ;; *) printf '%s\n' "$hit" ;; esac
+       done)"
 
 # ─── 2. Elle yazilmis renk degradesi ─────────────────────────────────────────
 section "Elle yazilmis renk degradesi"

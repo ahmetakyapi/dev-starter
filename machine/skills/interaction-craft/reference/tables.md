@@ -93,7 +93,7 @@ TanStack Query `placeholderData: keepPreviousData`.
 - `data-table` (sunucu bileşeni): sıralama URL'de, `aria-sort`, sayılar
   sağda + tabular, sabit ilk kolon opak, boşlar sonda, sağ kenar solması.
   Eksik: iki durumlu döngü azalanla başlıyor ve "yok" yok; ok ikon
-  değiştiriyor; `border-collapse` + yapışkan kolon; başlık yapışkan değil;
+  değiştiriyor; başlık yapışkan değil;
   yeniden yüklemede satırları koruma tarifi yok.
   Sayısal sıralama (`numeric: true`) ve boş hücrede "—" 19 Ara 2026'da geldi.
 - `tree-table`: `border-collapse`.

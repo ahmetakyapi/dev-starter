@@ -11,7 +11,7 @@ kontrolü "mevcut" diyordu. Bu rehberdeki her adım **bir komut çalıştırır*
 ## 1. Commit Öncesi: Dört Komut
 
 ```bash
-npm run typecheck   # tsc --noEmit (önce build ya da `npx next typegen`, bkz. 06 § 3)
+npm run typecheck   # tsc --noEmit (önce build ya da `SKIP_ENV_VALIDATION=1 npx next typegen`, bkz. 06 § 3)
 npm run lint        # eslint, --max-warnings 0
 npm test            # node --import tsx --test tests/*.test.ts
 npm run build

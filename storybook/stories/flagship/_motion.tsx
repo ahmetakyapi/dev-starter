@@ -21,14 +21,7 @@ import { Terminal } from "@/components/ui/terminal";
 import { TextShimmer } from "@/components/ui/text-shimmer";
 import { ThinkingOrb } from "@/components/ui/thinking-orb";
 import { ToolCall } from "@/components/ui/tool-call";
-import { HareketEk } from "./_extras";
-import { AjanQ } from "./_extras-q";
-import { AjanR } from "./_extras-r";
-import { AjanS } from "./_extras-s";
-import { AjanW } from "./_extras-w";
-import { HareketX } from "./_extras-x";
-import { CanliKaroT } from "./_extras-t";
-import { Cell, CellGrid } from "./_ui";
+import { Cell } from "./_ui";
 
 /* Hareket ve Doku + Yapay Zeka grupları (secki.dev turu, 2026-11-06). Her
    kuyu kendi bileşeninin gerçek kullanımı; kahve dükkanı verisi diğer
@@ -77,158 +70,227 @@ function MenuToggle() {
   );
 }
 
-export function HareketGroup() {
+export function BorderBeamCell() {
   return (
-    <CellGrid>
-      <Cell file="border-beam" name="Işıklı Kenar" note="Çalışan kartın çerçevesinde dolaşan ışık; iş bitince söner." span={2}>
-        <BorderBeam className="rounded-xl bg-overlay p-4 shadow-raised">
-          <p className="text-micro text-muted">İçe aktarma</p>
-          <TextShimmer className="mt-1 text-small">Ekim siparişleri okunuyor…</TextShimmer>
-        </BorderBeam>
-      </Cell>
-      <Cell file="slot-text" name="Dönen Kelimeler" note="Değişen harf yuvarlanır, değişmeyen yerinde kalır." span={2}>
-        <StatusSlot />
-      </Cell>
-      <Cell file="scramble-text" name="Çözülen Metin (Scramble)" note="Kısa display metninde bir kez; eşit enli yazıyla kımıldamaz." span={2}>
-        <p className="text-center">
-          <ScrambleText text="TERAZİ BAĞLANDI" className="font-mono text-title font-semibold text-strong" />
-        </p>
-      </Cell>
-      <Cell file="animated-icon" name="Animasyonlu İkon" note="Üzerine gelince ikon anlamına uygun hareket eder." span={2}>
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button size="sm" className="group">
-            Siparişe Geç <AnimatedIcon icon={ArrowRight} motion="nudge" size={16} />
-          </Button>
-          <Button size="sm" variant="secondary" className="group">
-            <AnimatedIcon icon={Bell} motion="ring" size={16} /> Hatırlat
-          </Button>
-          <Button size="sm" variant="secondary" className="group">
-            <AnimatedIcon icon={RefreshCw} motion="spin" size={16} /> Yenile
-          </Button>
-        </div>
-      </Cell>
-      <Cell file="morph-icon" name="Dönüşen İkon (Morph)" note="Aynı butonun iki hali arasında çizgiler yeniden dizilir." span={2}>
-        <div className="grid justify-items-center">
-          <MenuToggle />
-        </div>
-      </Cell>
-      <Cell file="pixel-loader" name="Piksel Yükleyici" note="Nokta matrisinde sarmal; kart düzeyinde bekleme." span={2}>
-        <div className="grid justify-items-center gap-3">
-          <PixelLoader pattern="spiral" grid={5} dot={6} glow label="Etiket basılıyor" />
-          <span className="text-small text-muted">Etiket basılıyor</span>
-        </div>
-      </Cell>
-      <Cell file="terminal" name="Terminal" note="Kurulum akışı harf harf yazılır; bitince yeniden oynatılır." span={3} align="stretch">
-        <Terminal
-          title="~/kiyi-kahve"
-          lines={[
-            { kind: "command", text: "npm run seed -- --sube alsancak" },
-            { kind: "output", text: "38 ürün, 214 sipariş, 12 abone eklendi" },
-            { kind: "output", text: "✓ Tohum verisi hazır", tone: "success" },
-          ]}
-        />
-      </Cell>
-      <Cell file="dial" name="Döner Ayar (Dial)" note="270° kadran; sürükle, oklar ya da odaktayken tekerlek." span={3}>
-        <div className="flex flex-wrap justify-center gap-6">
-          <Dial label="Öğütme" min={1} max={40} defaultValue={18} size={116} />
-          <Dial label="Su" min={85} max={96} defaultValue={93} unit="°C" size={116} />
-        </div>
-      </Cell>
-      <Cell file="book-cover" name="Kitap Kapağı" note="Rehber ve e-kitap; üzerine gelince okura döner." span={2} size="lg">
-        <div className="flex justify-center gap-6">
-          <BookCover title="Demleme Rehberi" subtitle="V60, Chemex, moka" author="Kıyı Kahve" mark="01" width={132} />
-          <BookCover tone="ink" title="Toptan Katalog" subtitle="Kasım 2026" author="Kıyı Kahve" mark="02" width={132} />
-        </div>
-      </Cell>
-      <Cell file="pattern-bg" name="Desenli Arka Plan" note="Token renginde desen, solma ve ışık; paletle döner." span={2} size="lg" className="relative isolate overflow-hidden">
-        <PatternBackground pattern="grid" fade="center" glow="horizon-bottom" size={22} intensity={0.5} />
-        <p className="text-center text-title font-semibold text-strong">Yeni sezon çekirdekleri</p>
-      </Cell>
-      <Cell file="halftone-image" name="Yarım Ton Görsel (Halftone)" note="Fotoğraf markanın tek rengine iner; imleç çevresi koyulaşır." span={2} size="lg" className="p-0">
-        <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl">
-          <HalftoneImage src={BEANS} alt="Işık alan iki küre" cell={7} className="text-primary" />
-        </div>
-      </Cell>
-      <Cell file="mark-annotate" name="Fosforlu İşaret" note="Kalemle çizilmiş vurgu; sayfada en çok iki-üç tane." span={3}>
-        <p className="text-center text-title leading-snug font-semibold text-strong">
-          Siparişler <MarkAnnotate type="underline">saat 14:00'e</MarkAnnotate> kadar{" "}
-          <MarkAnnotate type="circle" delay={400}>
-            aynı gün
-          </MarkAnnotate>{" "}
-          kargoda.
-        </p>
-      </Cell>
-      <Cell file="expandable-card" name="Genişleyen Kart" note="Kart yerinden pencereye büyür; görsel ve başlık akar." span={3}>
-        <div className="mx-auto grid max-w-sm grid-cols-2 gap-3">
-          <ExpandableCard
-            title="Kıyı Harmanı"
-            summary="1 kg · 790 ₺"
-            media={
-              <span className="relative isolate block size-full">
-                <PatternBackground pattern="dots" glow="corner" size={12} tone="primary" intensity={0.55} />
-              </span>
-            }
-          >
-            Brezilya Cerrado ve Etiyopya Sidamo. Fındık, sütlü çikolata, hafif portakal kabuğu. Kavrulduktan sonra 5-21 gün arası en iyi dönemi.
-          </ExpandableCard>
-          <ExpandableCard
-            title="Yirgacheffe"
-            summary="250 g · 340 ₺"
-            media={
-              <span className="relative isolate block size-full">
-                <PatternBackground pattern="rings" glow="bloom" size={14} tone="primary" intensity={0.45} />
-              </span>
-            }
-          >
-            Yıkanmış işlem, 1.900-2.200 m. Bergamot, yasemin, limon. V60 için 94 °C su, üç dakikada bitir.
-          </ExpandableCard>
-        </div>
-      </Cell>
-      <HareketEk />
-      <HareketX />
-    </CellGrid>
+    <Cell file="border-beam" name="Işıklı Kenar" note="Çalışan kartın çerçevesinde dolaşan ışık; iş bitince söner." span={3} size="sm">
+      <BorderBeam className="rounded-xl bg-overlay p-4 shadow-raised">
+        <p className="text-micro text-muted">İçe aktarma</p>
+        <TextShimmer className="mt-1 text-small">Ekim siparişleri okunuyor…</TextShimmer>
+      </BorderBeam>
+    </Cell>
+  );
+}
+
+export function SlotTextCell() {
+  return (
+    <Cell file="slot-text" name="Dönen Kelimeler" note="Değişen harf yuvarlanır, değişmeyen yerinde kalır." span={2} size="sm">
+      <StatusSlot />
+    </Cell>
+  );
+}
+
+export function ScrambleTextCell() {
+  return (
+    <Cell file="scramble-text" name="Çözülen Metin (Scramble)" note="Kısa display metninde bir kez; eşit enli yazıyla kımıldamaz." span={2} size="sm">
+      <p className="text-center">
+        <ScrambleText text="TERAZİ BAĞLANDI" className="font-mono text-title font-semibold text-strong" />
+      </p>
+    </Cell>
+  );
+}
+
+export function AnimatedIconCell() {
+  return (
+    <Cell file="animated-icon" name="Animasyonlu İkon" note="Üzerine gelince ikon anlamına uygun hareket eder." span={2} size="sm">
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button size="sm" className="group">
+          Siparişe Geç <AnimatedIcon icon={ArrowRight} motion="nudge" size={16} />
+        </Button>
+        <Button size="sm" variant="secondary" className="group">
+          <AnimatedIcon icon={Bell} motion="ring" size={16} /> Hatırlat
+        </Button>
+        <Button size="sm" variant="secondary" className="group">
+          <AnimatedIcon icon={RefreshCw} motion="spin" size={16} /> Yenile
+        </Button>
+      </div>
+    </Cell>
+  );
+}
+
+export function MorphIconCell() {
+  return (
+    <Cell file="morph-icon" name="Dönüşen İkon (Morph)" note="Aynı butonun iki hali arasında çizgiler yeniden dizilir." span={3} size="sm">
+      <div className="grid justify-items-center">
+        <MenuToggle />
+      </div>
+    </Cell>
+  );
+}
+
+export function PixelLoaderCell() {
+  return (
+    <Cell file="pixel-loader" name="Piksel Yükleyici" note="Nokta matrisinde sarmal; kart düzeyinde bekleme." span={2} size="sm">
+      <div className="grid justify-items-center gap-3">
+        <PixelLoader pattern="spiral" grid={5} dot={6} glow label="Etiket basılıyor" />
+        <span className="text-small text-muted">Etiket basılıyor</span>
+      </div>
+    </Cell>
+  );
+}
+
+export function TerminalCell() {
+  return (
+    <Cell file="terminal" name="Terminal" note="Kurulum akışı harf harf yazılır; bitince yeniden oynatılır." align="stretch" span={3}>
+      <Terminal
+        title="~/kiyi-kahve"
+        lines={[
+          { kind: "command", text: "npm run seed -- --sube alsancak" },
+          { kind: "output", text: "38 ürün, 214 sipariş, 12 abone eklendi" },
+          { kind: "output", text: "✓ Tohum verisi hazır", tone: "success" },
+          { kind: "command", text: "npm run dev" },
+          { kind: "output", text: "Pano hazır: localhost:3000" },
+        ]}
+      />
+    </Cell>
+  );
+}
+
+export function DialCell() {
+  return (
+    <Cell file="dial" name="Döner Ayar (Dial)" note="270° kadran; sürükle, oklar ya da odaktayken tekerlek." span={3}>
+      <div className="flex flex-wrap justify-center gap-6">
+        <Dial label="Öğütme" min={1} max={40} defaultValue={18} size={116} />
+        <Dial label="Su" min={85} max={96} defaultValue={93} unit="°C" size={116} />
+      </div>
+    </Cell>
+  );
+}
+
+export function BookCoverCell() {
+  return (
+    <Cell file="book-cover" name="Kitap Kapağı" note="Rehber ve e-kitap; üzerine gelince okura döner." span={2}>
+      <div className="flex justify-center gap-6">
+        <BookCover tone="paper" title="Demleme Rehberi" subtitle="V60, Chemex, moka" author="Kıyı Kahve" mark="01" width={132} />
+        <BookCover tone="ink" title="Toptan Katalog" subtitle="Kasım 2026" author="Kıyı Kahve" mark="02" width={132} />
+      </div>
+    </Cell>
+  );
+}
+
+export function PatternBgCell() {
+  return (
+    <Cell file="pattern-bg" name="Desenli Arka Plan" note="Token renginde desen, solma ve ışık; paletle döner." className="relative isolate overflow-hidden" span={3}>
+      <PatternBackground pattern="grid" fade="center" glow="horizon-bottom" size={22} intensity={0.5} />
+      <p className="text-center text-title font-semibold text-strong">Yeni sezon çekirdekleri</p>
+    </Cell>
+  );
+}
+
+export function HalftoneImageCell() {
+  return (
+    <Cell file="halftone-image" name="Yarım Ton Görsel (Halftone)" note="Fotoğraf markanın tek rengine iner; imleç çevresi koyulaşır." span={2} align="fill">
+      <div className="size-full min-h-60 *:size-full">
+        <HalftoneImage src={BEANS} alt="Işık alan iki küre" cell={7} className="text-primary" />
+      </div>
+    </Cell>
+  );
+}
+
+export function MarkAnnotateCell() {
+  return (
+    <Cell file="mark-annotate" name="Fosforlu İşaret" note="Kalemle çizilmiş vurgu; sayfada en çok iki-üç tane." span={2} size="sm">
+      <p className="text-center text-title leading-loose font-semibold text-strong">
+        Siparişler <MarkAnnotate type="underline">saat 14:00'e</MarkAnnotate> kadar{" "}
+        <MarkAnnotate type="circle" delay={400}>
+          aynı gün
+        </MarkAnnotate>{" "}
+        kargoda.
+      </p>
+    </Cell>
+  );
+}
+
+export function ExpandableCardCell() {
+  return (
+    <Cell file="expandable-card" name="Genişleyen Kart" note="Kart yerinden pencereye büyür; görsel ve başlık akar." span={3}>
+      <div className="mx-auto grid max-w-sm grid-cols-2 gap-3">
+        <ExpandableCard
+          title="Kıyı Harmanı"
+          summary="1 kg · ₺790"
+          media={
+            <span className="relative isolate block size-full">
+              <PatternBackground pattern="dots" glow="corner" size={12} tone="primary" intensity={0.55} />
+            </span>
+          }
+        >
+          Brezilya Cerrado ve Etiyopya Sidamo. Fındık, sütlü çikolata, hafif portakal kabuğu. Kavrulduktan sonra 5-21 gün arası en iyi dönemi.
+        </ExpandableCard>
+        <ExpandableCard
+          title="Yirgacheffe"
+          summary="250 g · ₺340"
+          media={
+            <span className="relative isolate block size-full">
+              <PatternBackground pattern="rings" glow="bloom" size={14} tone="primary" intensity={0.45} />
+            </span>
+          }
+        >
+          Yıkanmış işlem, 1.900-2.200 m. Bergamot, yasemin, limon. V60 için 94 °C su, üç dakikada bitir.
+        </ExpandableCard>
+      </div>
+    </Cell>
   );
 }
 
 const THOUGHT =
   "Ekimde 1 kg paketlerin payı arttı; kasımda abonelik yenilemeleri 12'sinde toplanıyor. Kavurucu takvimini 10'una çekersek paketler dinlenmiş gider.";
 
-export function AjanGroup() {
+export function ThinkingOrbCell() {
   return (
-    <CellGrid>
-      <Cell file="thinking-orb" name="Düşünme Küresi" note="Bekliyor, düşünüyor, konuşuyor; renk paletle döner." span={2}>
-        <div className="flex items-center justify-center gap-5">
-          <ThinkingOrb state="idle" size={44} />
-          <ThinkingOrb state="thinking" size={88} label="Asistan düşünüyor" />
-          <ThinkingOrb state="speaking" level={0.5} size={44} />
-        </div>
-      </Cell>
-      <Cell file="tool-call" name="Araç Çağrısı (Tool Call)" note="Ne yaptı, durumu, süresi; açınca girdi ve çıktı." span={4} align="stretch">
-        <div className="grid gap-2">
-          <ToolCall name="roast.schedule" label="Kavurucu Takvimi" status="running" input={{ ay: "2026-11" }} />
-          <ToolCall
-            name="orders.forecast"
-            label="Abonelik Tahmini"
-            status="success"
-            durationMs={1260}
-            input={{ ay: "2026-11" }}
-            output={{ yenileme: 214, tepe_gün: "12 Kasım" }}
-          />
-        </div>
-      </Cell>
-      <Cell file="reasoning" name="Düşünce Bloğu (Reasoning)" note="Akarken açık, bitince “6 sn düşündü” satırına iner." span={3} align="stretch">
+    <Cell file="thinking-orb" name="Düşünme Küresi" note="Bekliyor, düşünüyor, konuşuyor; renk paletle döner." span={2}>
+      <div className="flex items-center justify-center gap-5">
+        <ThinkingOrb state="idle" size={44} />
+        <ThinkingOrb state="thinking" size={88} label="Asistan düşünüyor" />
+        <ThinkingOrb state="speaking" level={0.5} size={44} />
+      </div>
+    </Cell>
+  );
+}
+
+export function ToolCallCell() {
+  return (
+    <Cell file="tool-call" name="Araç Çağrısı (Tool Call)" note="Ne yaptı, durumu, süresi; açınca girdi ve çıktı." align="stretch" span={4}>
+      <div className="grid gap-2">
+        <ToolCall name="roast.schedule" label="Kavurucu Takvimi" status="running" input={{ ay: "2026-11" }} />
+        <ToolCall
+          name="orders.forecast"
+          label="Abonelik Tahmini"
+          status="success"
+          durationMs={1260}
+          input={{ ay: "2026-11" }}
+          output={{ yenileme: 214, tepe_gün: "12 Kasım" }}
+        />
+      </div>
+    </Cell>
+  );
+}
+
+export function ReasoningCell() {
+  return (
+    <Cell file="reasoning" name="Düşünce Bloğu (Reasoning)" note="Akarken açık, bitince “6 sn düşündü” satırına iner." align="stretch" span={3}>
+      <div className="grid gap-1">
         <Reasoning streaming={false} durationSec={6}>
           {THOUGHT}
         </Reasoning>
-      </Cell>
-      <Cell file="stream-text" name="Akan Yanıt (Streaming)" note="Yalnız yeni gelen sözcük belirir; önceki metin kıpırdamaz." span={3} align="stretch">
-        <StreamText text="Kavurucu takvimini 10 Kasım'a çekmeyi öneririm: 214 yenilemenin çoğu 12'sinde, paketler iki gün dinlenmiş gider." className="text-base text-strong" />
-      </Cell>
-      <AjanQ />
-      <AjanR />
-      <AjanS />
-      <CanliKaroT />
-      <AjanW />
-    </CellGrid>
+        <p className="text-read text-strong">Kavurmayı 10 Kasım&apos;a almanı öneririm.</p>
+      </div>
+    </Cell>
+  );
+}
+
+export function StreamTextCell() {
+  return (
+    <Cell file="stream-text" name="Akan Yanıt (Streaming)" note="Yalnız yeni gelen sözcük belirir; önceki metin kıpırdamaz." align="stretch" span={3}>
+      <StreamText text="Kavurucu takvimini 10 Kasım'a çekmeyi öneririm: 214 yenilemenin çoğu 12'sinde, paketler iki gün dinlenmiş gider." className="text-base text-strong" />
+    </Cell>
   );
 }

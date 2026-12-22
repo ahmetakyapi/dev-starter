@@ -30,6 +30,9 @@ yön ve palet seçimi `~/dev-starter/knowledge/design-directions.md`.
   varsayılan değer (hazır saat, "Geri Al", yeni ekran) karara girmez. Gerçekten gerekli
   görünüyorsa ayrı bir "Öneri:" satırı olur; karar onsuz da ayakta durur. Kalıbın istediği
   veri üründe yoksa kalıbın o parçası çıkar, veri uydurulmaz.
+- **Buton ancak ürünün yapabildiğini söyler.** İşin son adımı ürünün dışında kalıyorsa (dosya
+  indirilir, gönderimi kişi yapar) birincil eylem ürünün yapabildiği son eylemdir; dışarıda
+  kalan adım "Sıradaki Adım"da kullanıcıya söylenir, uygulama içi özelliğe çevrilmez.
 - **Bugünkü ekranı yalnız bilinenle anlat.** Kaldırılan, geri çekilen ve korunan her parça
   istekte yazar ya da ekranda görülmüştür; renk, ikon, yer tahmin edilmez. Yeni ekranda
   olmasını istemediğin şey "çıkarılan" değildir, gerekiyorsa kararda kural olarak yazılır.
@@ -106,7 +109,9 @@ Bir ekranda dikkat sınırlıdır; nereye harcandığını sen seçersin.
 1. **Bir birincil eylem.** Dolgulu tek buton. İkinci dolgulu buton isteyen
    ekran henüz karar vermemiştir. Buton düz dolguludur ve içeriği kadar
    geniştir; tam genişlik yalnız telefonda ve tek sütunlu dar kartta. Etiketi
-   işin adıdır ("Talebi Onayla"), tutar ve kişi adı yanındaki metinde durur. Karar
+   işin adıdır ("Talebi Onayla"), tutar ve kişi adı yanındaki metinde durur. Birincil
+   eylem Tek İş'i BİTİREN eylemdir; hazırlık onun içinde olur ya da ondan önce kendiliğinden
+   yapılır, bitiren eylem ikincile düşmez. Karar
    çiftinde (Onayla / Reddet) her butonun önünde 16 px ikon olur.
 2. **Gezinme geri çekilir.** Menü ve üst çubuk içerikten bir ton soluktur:
    ikon 16 px ve gri, seçili satır yalnız gri zemin. Dikkati hak etmeyen parça

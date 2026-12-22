@@ -101,7 +101,7 @@ npm run lint                          # config dosyası var mı, önce onu doğr
   yoksa lint ya hiç çalışmaz ya da yanlış dosyaları tarar (`mistakes.md` #49).
   `ls eslint.config.* .eslintrc* 2>/dev/null` ile doğrula; `.eslintrc*` varsa
   ve proje Next 16'daysa bulgu.
-- Next 16 projesinde typecheck'ten önce build (ya da `npx next typegen`):
+- Next 16 projesinde typecheck'ten önce build (ya da `SKIP_ENV_VALIDATION=1 npx next typegen`):
   `PageProps` tipleri yoksa hata koddan değil sıradan gelir (`mistakes.md` #77).
 - TypeScript strict hataları, unused import, circular dep
 - Naming: PascalCase bileşen, camelCase fonksiyon, kebab-case dosya; dosya, klasör ve
@@ -167,7 +167,7 @@ grep -rn "from ['\"]framer-motion" app components                  # yeni projed
 
 - **Bulguları körü körüne düzeltme.** Kalıp taraması yanlış pozitif üretir ve
   kasıtlı kararları hata sanabilir. Her bulguyu oku, kasıtlıysa gerekçesini
-  rapora yaz. Ekranın kendisini ölçmek için `design-reviewer` subagent'ı.
+  rapora yaz. Ekranın kendisi ölçülecekse raporda ana oturuma `design-reviewer` öner.
 - **Ekran künyesine uyuyor mu?** Değişen her ekranın `docs/SCREENS.md` künyesi var; kuran
   ekran künyedeki tek işi, birincil eylemi ve dört durumu (boş, yükleniyor, hata, bitti)
   taşıyor. Karar değiştiyse önce künye değişir. Künyesiz yeni ekran FAIL

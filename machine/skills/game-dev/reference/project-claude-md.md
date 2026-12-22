@@ -13,7 +13,7 @@ sınıf, canavar, eşya, ses, mod, denge değişikliği, ağ kodu, yayın…).
   kurallar, kısa dizin haritası, "iş → nereden" tablosu, doğrulama sırası.
 - Konu ayrıntısı `.claude/rules/<konu>.md` dosyalarında, `paths:`
   frontmatter'ıyla (ör. `game/boss*.ts` açılınca `bosses.md` yüklenir).
-- Uzun dosya haritası `.claude/proje-haritasi.md` (otomatik yüklenmez).
+- Uzun dosya haritası `.claude/project-map.md` (otomatik yüklenmez).
 - Her yeni araç ya da ders öğrenildiğinde tabloya bir satır.
 
 ## Görev Skill'i Kalıbı

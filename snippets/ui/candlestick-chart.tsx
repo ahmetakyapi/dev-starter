@@ -246,7 +246,7 @@ export function CandlestickChart({
         ))}
         {hasVolume && typeof shown.volume === "number" ? (
           <span className="whitespace-nowrap">
-            <span className="text-muted">Hacim</span> <span className="font-semibold text-strong">{compact.format(shown.volume)}</span>
+            <span className="text-muted">Hacim</span> <span className="font-semibold text-strong">{compact.format(shown.volume).replace(/\sB$/, " bin")}</span>
           </span>
         ) : null}
       </div>

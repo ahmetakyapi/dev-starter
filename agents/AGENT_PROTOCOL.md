@@ -179,7 +179,7 @@ Bug bildirimi
       ↓
    Gate Agent
       ↓
-   Commit + mistakes.md güncelle
+   Commit + hata sınıfı yeniyse mistakes.md taslağı
 ```
 
 ---
@@ -347,10 +347,11 @@ Kuralların kağıt üstünde kalmaması için bash hook'ları:
 
 | Hook | Tetik | Ne Yapar |
 |------|-------|----------|
-| `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (`docs/gate/<id>.md` → `Kapsam:` izi, `hooks/lib/gate-hash.sh`) commit bloklar; kolonu başlıktan bulur, docs-only muaf |
+| `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif ya da bu commit'te DONE'a çekilen story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (`docs/gate/<id>.md` → `Kapsam:` izi, `hooks/lib/gate-hash.sh`) commit bloklar; kolonu başlıktan bulur, docs-only muaf |
 | `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Secret (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), .env, debug kodu, `@ts-ignore`, kilit, agentic cast, TDD/commit-format/test-zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE⇒Gate PASSED değişmezi |
 | `hooks/session-brief.sh` | SessionStart | ROUTEMAP özetini ve sıradaki iş önerisini bağlama basar; dev-starter'da işlenmemiş öneri ya da biriken iş varsa haftalık tur talimatı (ilk işten önce koşar, öneriler uygulanır) |
+| `setup-audit/scripts/on-stop.sh` | Stop (yalnız bulutta) | `scripts/check.sh` düşerse Claude'u geri yollar |
 
 Kayıt yeri: `.claude/settings.json` (paylaşılan, versiyonlanır). impeccable
 3.0.0'da kaldırıldı. Commit hook'ları handler düzeyinde `if` ile süzülür, engelleme
@@ -409,7 +410,7 @@ belgeli. Durum ve standart uyumu: `knowledge/live-projects-audit.md`.
 | ahmetakyapi.com | `themes/ahmetakyapi.md` | Next 14, Three.js, next-themes — kişisel site; eski indigo/emerald paleti |
 | Açılış Zili | `themes/acilis-zili.md` | Next 16, Tailwind v4, motion, Neon — **ekosistemin referansı**: `signature` paleti ve token mimarisi buradan |
 | Mimio | `themes/mimio.md` | Next.js, custom `data-theme`, varsayılan açık |
-| Keskealsaydım | `themes/keskealsaydim.md` | Go backend + `frontend/` içinde Next.js (monorepo) |
+| Keskealsaydım | `themes/keskealsaydim.md` | Go backend + `frontend/` içinde React + Vite (monorepo) |
 | Ramazan Vakitleri | `themes/ramazan-vakitleri.md` | React + Vite, dark-only, mor–pembe–mavi (token'lı) |
 | DigyNotes | `themes/digynotes.md` | Belgeli ama `~/Desktop/Projects/` altında **yok** — taşınmış olabilir |
 | onepiece-hub | *(belgesiz)* | Next 14, dark-only, `ocean/gold/sea/luffy/fruit` paleti |
@@ -511,12 +512,12 @@ projelerinde bunların hiçbiri yok.
 **Tailwind v4** — `tailwind.config.ts` **yok**; token'lar CSS'te iki katman:
 ham rol değişkenleri `:root[data-theme]`, köprü `@theme inline`. `@import "tailwindcss"`,
 PostCSS eklentisi `@tailwindcss/postcss`. `dark:` kullanılmaz (`guides/02-design-tokens.md`).
-
-**motion** — `motion/react`, kökte `LazyMotion strict` → bileşende `m.*`; `framer-motion`
-yeni projeye kurulmaz (`guides/04-motion.md`).
 **v3'te tam tersi**: config dosyası var, `@tailwind base/components/utilities`
 direktifleri kullanılır ve `postcss.config.js` olmadan utility'ler işlenmez
 (`mistakes.md` #28).
+
+**motion** — `motion/react`, kökte `LazyMotion strict` → bileşende `m.*`; `framer-motion`
+yeni projeye kurulmaz (`guides/04-motion.md`).
 
 **Tailwind — her iki sürümde**: `@layer components` içindeki özel sınıflar
 kullanılmıyorsa **purge edilir**, üretilen CSS'e hiç girmez. Bir sınıfın

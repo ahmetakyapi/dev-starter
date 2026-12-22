@@ -66,7 +66,7 @@ export function SplitButton({ children, onClick, items, menuLabel = "Diğer Biç
         <DropdownMenuTrigger
           disabled={disabled}
           aria-label={menuLabel}
-          className={cn(half, "group rounded-r-md px-2.5", t.face)}
+          className={cn(half, "group min-w-11 rounded-r-md px-2.5 pointer-fine:min-w-9", t.face)}
         >
           <ChevronDown aria-hidden className="transition-[rotate] duration-200 group-data-popup-open:rotate-180" strokeWidth={2.25} />
         </DropdownMenuTrigger>

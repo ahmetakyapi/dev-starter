@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * GERÇEK RADYO GRUBU: her kart bir `<input type="radio">` (aynı `name`)
  * sarar, kapsayıcı `fieldset` + `legend`. Ok tuşları, Home/End, odak ve
  * form gönderimi tarayıcıdan gelir; ekran okuyucu "Tedarikçiden Düzeltme
- * İste, radyo butonu, 3 seçenekten 1." der. Seçili kart koyu çerçeve +
+ * İste, radyo butonu, 3 seçenekten 1." der. Seçili kart vurgu çerçevesi +
  * dolu nokta: renk tek işaret değil (nokta şekil).
  *
  * KİLİTLİ SEÇENEK (`locked: { reason }`): seçilemez ama GİZLENMEZ; kullanıcı
@@ -83,7 +83,7 @@ export function OptionCards({ options, legend, name, value, defaultValue, onValu
               "group/card relative grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-0.5 rounded-xl border bg-overlay p-4 transition-[border-color,background-color,box-shadow] duration-150",
               locked
                 ? "cursor-default border-line-soft bg-surface text-muted"
-                : "cursor-pointer border-line shadow-raised hover:border-line-strong has-checked:border-strong has-checked:bg-surface",
+                : "cursor-pointer border-line shadow-raised hover:border-line-strong has-checked:border-primary has-checked:bg-primary-wash",
               "has-focus-visible:ring-2 has-focus-visible:ring-line-focus has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-page",
             )}
           >
@@ -102,14 +102,14 @@ export function OptionCards({ options, legend, name, value, defaultValue, onValu
               aria-hidden
               className={cn(
                 "col-start-1 row-span-2 mt-0.5 grid size-5 place-items-center rounded-full border bg-overlay transition-colors",
-                locked ? "border-line" : "border-line-strong group-has-checked/card:border-strong",
+                locked ? "border-line" : "border-line-strong group-has-checked/card:border-primary",
               )}
             >
-              <span className="size-2.5 scale-0 rounded-full bg-strong transition-transform duration-150 group-has-checked/card:scale-100 motion-reduce:transition-none" />
+              <span className="size-2.5 scale-0 rounded-full bg-primary transition-transform duration-150 group-has-checked/card:scale-100 motion-reduce:transition-none" />
             </span>
             <span id={`${id}-t`} className={cn("col-start-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-base font-medium", locked ? "text-muted" : "text-strong")}>
               {option.title}
-              {option.badge ? <span className="rounded-full bg-primary-wash px-2 py-0.5 text-micro font-medium text-primary-ink">{option.badge}</span> : null}
+              {option.badge ? <span className="rounded-full bg-overlay px-2 py-0.5 text-micro font-medium text-primary-ink ring-1 ring-primary/30">{option.badge}</span> : null}
             </span>
             {locked ? <Lock aria-hidden className="col-start-3 row-start-1 mt-0.5 size-4 text-muted" strokeWidth={1.75} /> : null}
             {option.description ? (

@@ -78,7 +78,7 @@ E5: Final Acceptance
 **Kontrol listesi**:
 - [ ] Lighthouse score: Performance > 90
 - [ ] LCP < 2.5s (Largest Contentful Paint)
-- [ ] FID < 100ms (First Input Delay)
+- [ ] INP < 200ms (Interaction to Next Paint)
 - [ ] CLS < 0.1 (Cumulative Layout Shift)
 - [ ] Bundle size kontrol (gereksiz import yok)
 - [ ] Image optimization (next/image, WebP/AVIF)

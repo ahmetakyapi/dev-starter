@@ -28,7 +28,7 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  * ÇİZİM: bantlar esneyen bir SVG'de (`preserveAspectRatio="none"`, yalnızca
  * dolgu var, çizgi yok, esneme bozmaz); düğüm çubukları ve etiketler HTML,
  * yüzde konumla aynı yere oturur. Telefonda etiket sütunları daralır, ad
- * kısalırsa `truncate`; ad 10-12 harfi geçmesin.
+ * iki satıra iner, sonra kısalır; ad 10-12 harfi geçmesin.
  *
  * Hareket: ekrana girince bantlar soldan sağa AKAR (kırpma dikdörtgeni
  * `scaleX`), düğümler belirir. Hareketi azaltan kullanıcıda süre 0.
@@ -215,7 +215,7 @@ export function SankeyChart({
         </span>
       ) : (
         <>
-          <span className="max-w-full truncate text-small font-medium text-strong">{node.label}</span>
+          <span className="line-clamp-2 max-w-full text-small leading-tight font-medium text-strong">{node.label}</span>
           <span className="text-micro text-muted tabular-nums">{number.format(r.value)}</span>
         </>
       )}

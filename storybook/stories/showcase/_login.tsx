@@ -1,26 +1,38 @@
 "use client";
 
 import "./pusula.css";
-import { ArrowRight, BookOpen, CalendarDays, ChevronRight, Compass, ImageIcon, Inbox, Keyboard, ListChecks } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, ChevronRight, Compass, ImageIcon, Inbox, Keyboard, ListChecks, Mail, MessageSquare, NotebookPen, Phone, ReceiptText, Truck } from "lucide-react";
 import { AuthCard, type AuthState } from "@/components/ui/auth-card";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/marquee";
 import { MorphNav, MorphNavGrid } from "@/components/ui/morph-nav";
 import { ScrambleText } from "@/components/ui/scramble-text";
-import { CUSTOMERS, DELAYED, EVENTS, ME, OPEN_TICKETS, TODAY, PRODUCT, WORKSPACE, customer, dayKey, longDate } from "./_data";
+import { ME, PRODUCT, WORKSPACE } from "./_data";
 
 /** Tanıtım sayfası aynı Storybook çerçevesinde açılır (Pusula → Tanıtım Sayfası). */
 const LANDING = "?id=demo-app--landing&viewMode=story";
 
-const PRIORITY_ORDER = { Acil: 0, Yüksek: 1, Normal: 2, Düşük: 3 } as const;
-const TODAY_EVENTS = EVENTS.filter((e) => dayKey(e.date) === dayKey(TODAY));
-const SUMMARY = [
-  { value: OPEN_TICKETS.filter((t) => t.priority === "Acil").length, label: "acil talep" },
-  { value: DELAYED.length, label: "geciken sipariş" },
-  { value: TODAY_EVENTS.length, label: "bugünkü toplantı" },
+/* Oturum açılmadan çalışma alanının müşterisi, talebi ve sayısı GÖSTERİLMEZ (22 Aralık
+   2026): giriş ekranını herkes açabilir. Panel ürünün ne yaptığını kimliksiz örnekle anlatır. */
+const EXAMPLES = [
+  { icon: Truck, title: "Teslimat Sorusu", detail: "Asistan taslağı yazar, sen gönderirsin", state: "Taslak Hazır" },
+  { icon: ReceiptText, title: "Fatura Düzeltmesi", detail: "Muhasebeye görev olarak geçer", state: "Atandı" },
+  { icon: CalendarDays, title: "Görüşme İsteği", detail: "Uygun saat takvime işlenir", state: "Planlandı" },
 ];
-const WAITING = [...OPEN_TICKETS].sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]).slice(0, 3);
+const STEPS = [
+  { title: "Topla", detail: "Her kanal tek listede" },
+  { title: "Yanıtla", detail: "Hazır taslakla başla" },
+  { title: "Takip Et", detail: "Sahibi ve günü belli" },
+];
+const CHANNELS = [
+  { label: "E-Posta", icon: Mail },
+  { label: "Telefon", icon: Phone },
+  { label: "Canlı Sohbet", icon: MessageSquare },
+  { label: "Web Formu", icon: NotebookPen },
+  { label: "Takvim", icon: CalendarDays },
+  { label: "Sipariş ve Kargo", icon: Truck },
+];
 
 /**
  * Oturum kapalıyken: Pusula'ya giriş. İki yol, ikisi de ŞİFRESİZ:
@@ -31,8 +43,8 @@ const WAITING = [...OPEN_TICKETS].sort((a, b) => PRIORITY_ORDER[a.priority] - PR
  * soruyordu (sahibinin itirazı, 2026-11-17). Bağlantıyla giriş gerçek
  * ürünlerde de var; burada "e-posta" sahnelenir: "Bağlantıyı Aç" panoyu açar.
  *
- * Düzen: solda giriş, sağda (geniş ekranda) ürünün renkli paneli: bugün
- * bekleyen işler ve müşteri şeridi. Telefonda yalnız giriş sütunu.
+ * Düzen: solda giriş, sağda (geniş ekranda) ürünün ne yaptığı:
+ * kimliksiz üç örnek satır, üç adım ve kanal şeridi. Telefonda yalnız giriş sütunu.
  */
 export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
   async function sendLink(_: AuthState, data: FormData): Promise<AuthState> {
@@ -76,8 +88,8 @@ export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
               content: (
                 <MorphNavGrid
                   links={[
-                    { href: `${LANDING}#tanitim-rehber-baslik`, title: "Rehberler", description: "Ekibin ilk haftası", icon: BookOpen },
-                    { href: `${LANDING}#tanitim-duvar-baslik`, title: "Duvar Kağıtları", description: "Sekiz sahne, iki boy", icon: ImageIcon },
+                    { href: `${LANDING}#tanitim-kaynak`, title: "Rehberler", description: "Ekibin ilk haftası", icon: BookOpen },
+                    { href: `${LANDING}#tanitim-kaynak`, title: "Duvar Kağıtları", description: "Sekiz sahne, iki boy", icon: ImageIcon },
                   ]}
                 />
               ),
@@ -90,9 +102,7 @@ export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
           <div className="grid w-full max-w-sm gap-6">
             <header className="grid gap-1.5">
               <h1 className="font-display text-heading font-bold tracking-tight text-strong">Tekrar Hoş Geldin</h1>
-              <p className="text-base text-body">
-                {WORKSPACE.name} çalışma alanına gir; {OPEN_TICKETS.length} talep yanıt bekliyor.
-              </p>
+              <p className="text-base text-body">{WORKSPACE.name} çalışma alanına gir, kaldığın yerden sür.</p>
             </header>
 
             {/* Hesap seçici: bu cihazda daha önce girmiş hesap. Örnek uygulamanın tek tık girişi. */}
@@ -147,51 +157,49 @@ export function GirisPage({ onSignedIn }: { onSignedIn: () => void }) {
       </main>
 
       {/* Sakin Akış (27 Kasım 2026): renkli marka paneli yerine gri kuyu; içinde beyaz karolar. Bilgi verir, eylem taşımaz. */}
-      <aside aria-labelledby="giris-bugun" className="relative isolate hidden bg-surface ring-1 ring-line-soft overflow-hidden lg:sticky lg:top-3 lg:m-3 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col lg:justify-between lg:rounded-[1.75rem] lg:p-10 xl:p-12">
+      <aside aria-labelledby="giris-urun" className="relative isolate hidden bg-surface ring-1 ring-line-soft overflow-hidden lg:sticky lg:top-3 lg:m-3 lg:flex lg:min-h-[calc(100dvh-1.5rem)] lg:flex-col lg:justify-center lg:gap-8 lg:rounded-[1.75rem] lg:p-10 xl:p-12">
         <div className="grid gap-8">
           <div className="grid gap-3">
-            <p className="text-small text-muted">{longDate.format(TODAY)}</p>
-            <h2 id="giris-bugun" className="font-display text-display leading-tight font-semibold tracking-[-0.03em] text-strong text-balance">
-              <ScrambleText text={`${OPEN_TICKETS.length} Talep Seni Bekliyor`} />
+            <p className="text-small text-muted">Girince Seni Karşılayan Düzen</p>
+            <h2 id="giris-urun" className="font-display text-display leading-tight font-semibold tracking-[-0.03em] text-strong text-balance">
+              <ScrambleText text="Bütün Talepler Tek Şeritte" />
             </h2>
-            <p className="max-w-[44ch] text-read text-body">{DELAYED.length} siparişin teslim tarihi geçti. Girince ilk bunlar karşılar; en acil olan en üstte.</p>
+            <p className="max-w-[44ch] text-read text-body">Gelen her istek sahibini, gününü ve yanıtını aynı yerde bulur; en acil olan en üstte durur.</p>
           </div>
-          <ul className="grid max-w-md gap-2">
-            {WAITING.map((t) => (
-              <li key={t.id} className="flex items-center gap-3 rounded-xl bg-overlay px-4 py-3 ring-1 ring-line-soft">
+          <ul aria-label="Örnek talepler" className="grid gap-2">
+            {EXAMPLES.map((e) => (
+              <li key={e.title} className="flex items-center gap-3 rounded-xl bg-overlay px-4 py-3 ring-1 ring-line-soft">
+                <e.icon aria-hidden className="size-5 shrink-0 text-muted" strokeWidth={1.75} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-base font-medium text-strong">{t.subject}</span>
-                  <span className="block truncate text-small text-muted">
-                    {t.id} · {customer(t.customerId).name}
-                  </span>
+                  <span className="block truncate text-base font-medium text-strong">{e.title}</span>
+                  <span className="block truncate text-small text-muted">{e.detail}</span>
                 </span>
-                {/* Sakin Akış: öncelik yalnız metin rengiyle (Gelen Kutusu ile aynı dil); Acil kırmızı. */}
-                <span className={`shrink-0 text-small ${t.priority === "Acil" ? "font-medium text-danger" : t.priority === "Yüksek" ? "text-warning" : "text-muted"}`}>{t.priority}</span>
+                <span className="shrink-0 text-small text-body">{e.state}</span>
               </li>
             ))}
           </ul>
         </div>
-        <dl className="grid max-w-md grid-cols-3 divide-x divide-line-soft rounded-xl bg-overlay ring-1 ring-line-soft">
-          {SUMMARY.map((s) => (
-            <div key={s.label} className="grid gap-0.5 px-4 py-3">
-              <dt className="order-2 text-small text-muted">{s.label}</dt>
-              <dd className="order-1 font-display text-heading font-medium text-strong tabular-nums">{s.value}</dd>
-            </div>
+        <ol className="grid grid-cols-3 divide-x divide-line-soft rounded-xl bg-overlay ring-1 ring-line-soft">
+          {STEPS.map((s) => (
+            <li key={s.title} className="grid content-start gap-0.5 px-4 py-3">
+              <span className="text-read font-medium text-strong">{s.title}</span>
+              <span className="text-small text-muted">{s.detail}</span>
+            </li>
           ))}
-        </dl>
+        </ol>
         <section
-          aria-labelledby="giris-musteriler"
-          // Şeridin "Durdur" butonu `text-muted` gelir; renkli zeminde okunmuyordu.
-          className="grid gap-3 text-strong [&_.ui-marquee-control]:text-muted [&_.ui-marquee-control:hover]:bg-overlay [&_.ui-marquee-control:hover]:text-strong"
+          aria-labelledby="giris-kanallar"
+          // Şeridin "Durdur" butonu kitaplıkta ortalı gelir; panelin geri kalanı gibi sola yaslanır.
+          className="grid gap-3 text-strong [&_.ui-marquee-control]:-ml-3 [&_.ui-marquee-control]:justify-self-start [&_.ui-marquee-control]:text-muted [&_.ui-marquee-control:hover]:bg-overlay [&_.ui-marquee-control:hover]:text-strong"
         >
-          <h2 id="giris-musteriler" className="text-small text-muted">
-            {WORKSPACE.name} Bu Müşterilere Hizmet Veriyor
+          <h2 id="giris-kanallar" className="text-small text-muted">
+            Bağlayabildiğin Kanallar
           </h2>
-          <Marquee label={`${WORKSPACE.name} müşterileri`} duration={36}>
-            {CUSTOMERS.map((c) => (
-              <span key={c.id} className="inline-flex items-baseline gap-1.5 text-base font-medium text-strong">
-                {c.name}
-                <span className="text-small font-normal text-muted">{c.city}</span>
+          <Marquee label="Bağlanan kanallar" duration={36}>
+            {CHANNELS.map((c) => (
+              <span key={c.label} className="inline-flex items-center gap-2 text-base font-medium text-strong">
+                <c.icon aria-hidden className="size-4 text-muted" />
+                {c.label}
               </span>
             ))}
           </Marquee>

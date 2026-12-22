@@ -135,3 +135,16 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+export const PasteKeepsDraft: Story = {
+  tags: ["!autodocs"],
+  name: "Yapıştırma Taslağı Silmez",
+  args: { label: "Alıcılar", defaultValue: [], suggestions: [], maxTags: undefined, hint: undefined },
+  play: async ({ canvasElement, args }) => {
+    const field = within(canvasElement).getByRole("combobox", { name: "Alıcılar" });
+    await userEvent.type(field, "yarim");
+    await userEvent.paste("a,b");
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(["a", "b"]);
+    await expect(field).toHaveValue("yarim");
+  },
+};

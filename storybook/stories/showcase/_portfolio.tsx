@@ -24,7 +24,8 @@ import { ShotGrid, ShotGridToolbar, useShotGrid } from "@/components/ui/shot-gri
 import { Sparkline } from "@/components/ui/sparkline";
 import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
-import { SCENES } from "../_lib/scenes";
+import { periodStats } from "./_data";
+import { SCENES, useNarrow } from "../_lib/scenes";
 
 /**
  * Portfolyo: Pusula'nın tasarım liderinin kişisel sayfası (kurgu kişi).
@@ -44,10 +45,10 @@ import { SCENES } from "../_lib/scenes";
 
 function InboxScene() {
   return (
-    <AppWindow title="Pusula · Gelen Kutusu" icon={<Inbox className="size-3.5" />} className="w-full max-w-md">
+    <AppWindow title="Pusula · Gelen Kutusu" icon={<Inbox className="size-3.5" />} className="w-full">
       <ul className="grid gap-1 p-2.5 text-small">
         {[
-          ["PS-212", "Fatura adresi güncellenmiyor", "warning", "Bekliyor"],
+          ["PS-212", "Fatura adresi yanlış", "warning", "Bekliyor"],
           ["PS-213", "Ekip daveti ulaşmadı", "success", "Çözüldü"],
           ["PS-214", "Ödeme iki kez çekildi", "danger", "Acil"],
         ].map(([id, title, tone, label]) => (
@@ -62,23 +63,26 @@ function InboxScene() {
   );
 }
 
+/* Son noktası uygulamanın son 7 gün ortalaması (periodStats("hafta")). */
+const REPLY = [31, 28, 29, 25, 24, 19, periodStats("hafta").quality.avgFirst];
+
 function PulseScene() {
   return (
-    <div className="grid w-full max-w-sm gap-3 rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line">
+    <div className="grid w-full max-w-md gap-3 rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line">
       <span className="flex items-center gap-2 text-small text-muted">
-        <BarChart3 aria-hidden className="size-3.5" /> Haftalık Çözüm Süresi
+        <BarChart3 aria-hidden className="size-3.5" /> Haftalık İlk Yanıt
       </span>
       <span className="text-title leading-none font-medium text-strong tabular-nums">
-        3,4 <span className="text-small text-muted">saat</span>
+        {REPLY.at(-1)} <span className="text-small text-muted">dk</span>
       </span>
-      <Sparkline values={[6.1, 5.4, 5.8, 4.9, 4.4, 3.9, 3.4]} title="Son yedi hafta çözüm süresi" width={280} height={40} className="w-full" />
+      <Sparkline values={REPLY} title="Son yedi hafta ortalama ilk yanıt" width={280} height={40} className="w-full" />
     </div>
   );
 }
 
 function SettingsScene() {
   return (
-    <div className="grid w-full max-w-xs gap-2 rounded-xl bg-overlay p-3 shadow-raised ring-1 ring-line">
+    <div className="grid w-full max-w-md gap-2 rounded-xl bg-overlay p-3 shadow-raised ring-1 ring-line">
       {["Yeni talep bildirimi", "Haftalık özet e-postası", "Mesai dışı sessiz"].map((label, i) => (
         <div key={label} className="rounded-md bg-surface px-2.5 py-1.5 text-small">
           <Switch label={label} defaultChecked={i !== 1} />
@@ -93,11 +97,14 @@ type Work = {
   title: string;
   description: string;
   meta: readonly string[];
-  ratio: number;
   likes: number;
-  tags: { project: string; kind: string };
-  scene: () => ReactNode;
-  fit?: number;
+  tags: { kind: string };
+  /** Sahne, verilen tasarım genişliğinde çizilir (yazı küçülmesin diye dar düzeni var). */
+  scene: (width?: number) => ReactNode;
+  /** Akıştaki, büyütülmüş ve dar (telefon, döşeme) tasarım genişliği. */
+  fit: number;
+  wide: number;
+  narrow: number;
   tone?: "surface" | "page";
 };
 
@@ -107,19 +114,19 @@ const WORKS: readonly Work[] = [
     title: sc.title,
     description: sc.description,
     meta: ["2026", sc.meta[1]],
-    ratio: sc.ratio ?? 1.41,
     likes: [48, 22, 15, 31][i],
-    tags: { project: "pusula", kind: ["urun", "ai", "urun", "pano"][i] },
+    tags: { kind: ["urun", "ai", "urun", "pano"][i] },
     scene: sc.render,
-    fit: sc.fit,
+    fit: [680, 620, 640, 640][i],
+    wide: sc.fit,
+    narrow: 320,
     tone: sc.tone,
   })),
-  { id: "ayarlar", title: "Bildirim Ayarları", description: "Anında etki eden anahtarlar, kaydet butonu yok.", meta: ["2025", "Ürün"], ratio: 3 / 4, likes: 9, tags: { project: "rota", kind: "urun" }, scene: SettingsScene },
-  { id: "nabiz", title: "Çözüm Nabzı", description: "Ekibin haftası tek sayı ve yedi noktalık eğri.", meta: ["2025", "Pano"], ratio: 5 / 4, likes: 5, tags: { project: "rota", kind: "pano" }, scene: PulseScene },
+  { id: "ayarlar", title: "Bildirim Ayarları", description: "Anında etki eden anahtarlar, kaydet butonu yok.", meta: ["2025", "Ürün"], likes: 9, fit: 380, wide: 380, narrow: 320, tags: { kind: "urun" }, scene: () => <SettingsScene /> },
+  { id: "nabiz", title: "Yanıt Nabzı", description: "Ekibin haftası tek sayı ve yedi noktalık eğri.", meta: ["2025", "Pano"], likes: 5, fit: 400, wide: 400, narrow: 320, tags: { kind: "pano" }, scene: () => <PulseScene /> },
 ];
 
 const FILTERS = [
-  { key: "project", label: "Proje", options: [{ value: "pusula", label: "Pusula" }, { value: "rota", label: "Rota" }] },
   { key: "kind", label: "Tür", options: [{ value: "urun", label: "Ürün" }, { value: "pano", label: "Pano" }, { value: "ai", label: "Yapay Zeka" }] },
 ] as const;
 
@@ -131,7 +138,7 @@ const LINKS = [
 
 /* Katkı takvimi: deterministik örnek veri (rastgele değil; her açılışta aynı). */
 const CONTRIB = Array.from({ length: 26 * 7 }, (_, i) => {
-  const d = new Date(Date.UTC(2026, 4, 31) + i * 86_400_000);
+  const d = new Date(Date.UTC(2026, 4, 5) + i * 86_400_000);
   const weekday = d.getUTCDay();
   const v = weekday === 0 || weekday === 6 ? (i % 5 === 0 ? 1 : 0) : ((i * 7) % 11) % 6;
   return { date: d.toISOString().slice(0, 10), value: v };
@@ -141,37 +148,41 @@ const CONTRIB = Array.from({ length: 26 * 7 }, (_, i) => {
 
 function Feed() {
   const grid = useShotGrid({ items: WORKS, filters: FILTERS, storageKey: null });
+  const phone = useNarrow();
   const items: LightboxItem[] = useMemo(
-    () => grid.visible.map((w) => ({ id: w.id, title: w.title, description: w.description, node: <w.scene /> })),
-    [grid.visible],
+    () =>
+      grid.visible.map((w) => {
+        const width = phone ? w.narrow : w.wide;
+        return { id: w.id, title: w.title, description: w.description, node: w.scene(width), fit: width };
+      }),
+    [grid.visible, phone],
   );
   const box = useLightbox(items.length);
   return (
     <div className="grid gap-6">
       <ScrollHideBar>
-        <div className="rounded-full bg-overlay p-1 shadow-floating ring-1 ring-line">
-          <ShotGridToolbar grid={grid} />
-        </div>
+        {/* Hap zemini çubuğun kendisinde; dokunmatikte her denetim 44 px. */}
+        <ShotGridToolbar grid={grid} className="pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:min-w-11 pointer-coarse:[&_label]:min-h-11" />
       </ScrollHideBar>
       <ShotGrid
         grid={grid}
         columns={2}
         renderItem={(w, { view, index }) => {
-          const Scene = w.scene;
+          // Dar kuyuda (telefon, döşeme) dar düzen: sahne okunmaz boya küçülmez.
+          const width = phone || view === "masonry" ? w.narrow : w.fit;
           return (
             <ScrollFocus>
               <ShotCard
                 title={w.title}
                 description={w.description}
                 meta={w.meta}
-                ratio={view === "masonry" ? (w.ratio ?? 1.41) : w.fit ? undefined : 16 / 10}
-                fit={w.fit}
+                fit={width}
                 tone={w.tone}
                 titleAs="h3"
                 onOpen={() => box.show(index)}
                 actions={<LikeButton count={w.likes} />}
               >
-                <Scene />
+                {w.scene(width)}
               </ShotCard>
             </ScrollFocus>
           );
@@ -182,18 +193,18 @@ function Feed() {
   );
 }
 
-const NOW = new Date("2026-11-27T10:00:00+03:00");
+const NOW = new Date("2026-11-02T10:40:00+03:00");
 
 function Notes() {
   return (
     <NoteList label="Notlar">
-      <NoteCard author={{ name: "Deniz Aydın", handle: "denizaydin" }} time="2026-11-26T22:00:00+03:00" now={NOW} likes={31} replies={2}>
+      <NoteCard author={{ name: "Deniz Aydın", handle: "denizaydin" }} time="2026-11-01T22:00:00+03:00" now={NOW} likes={31} replies={2}>
         <p>Durum değişimi kayınca arayüz daha sakin hissettiriyor.</p>
         <p>Sekme, anahtar, menü, akordeon: bir şeyi hareket ettir, gerisi onu izlesin.</p>
       </NoteCard>
       <NoteCard
         author={{ name: "Deniz Aydın", handle: "denizaydin" }}
-        time="2026-11-20T09:30:00+03:00"
+        time="2026-10-26T09:30:00+03:00"
         now={NOW}
         likes={220}
         replies={14}
@@ -206,7 +217,7 @@ function Notes() {
       >
         <p>Kenar çubuğu yerinde dursun, içerik üstünden kaysın. İkisi birden oynayınca göz nereye bakacağını bilemiyor.</p>
       </NoteCard>
-      <NoteCard author={{ name: "Deniz Aydın", handle: "denizaydin" }} time="2026-11-12T14:10:00+03:00" now={NOW} likes={6}>
+      <NoteCard author={{ name: "Deniz Aydın", handle: "denizaydin" }} time="2026-10-18T14:10:00+03:00" now={NOW} likes={6}>
         <p>Asistan kullanıcıya &ldquo;ne yapıyorsun&rdquo; diye sormamalı; sabah ne olduğunu kendisi anlatmalı.</p>
       </NoteCard>
     </NoteList>
@@ -214,8 +225,10 @@ function Notes() {
 }
 
 function Cases() {
+  // Telefonda son dört ay: takvim sığar, en yeni günler kaydırmadan görünür.
+  const phone = useNarrow();
   return (
-    <div className="grid gap-6">
+    <div className="grid grid-cols-1 gap-6">
       <article className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl p-4 ring-1 ring-line">
         <span aria-hidden className="grid size-10 place-items-center rounded-xl bg-primary-wash text-primary-ink">
           <Inbox className="size-5" />
@@ -226,7 +239,7 @@ function Cases() {
           <p className="text-micro text-soft tabular-nums">212 PR · 640 commit</p>
         </div>
       </article>
-      <Heatmap data={CONTRIB} title="Son Altı Ay Katkı" end="2026-11-27" levels={[1, 3, 5]} />
+      <Heatmap key={phone ? "dar" : "genis"} data={CONTRIB} weeks={phone ? 18 : 26} title={phone ? "Son Dört Ay Katkı" : "Son Altı Ay Katkı"} end="2026-11-02" levels={[1, 3, 5]} />
     </div>
   );
 }
@@ -236,15 +249,15 @@ const ONBOARDING: PhaseGroup[] = [
     id: "once",
     title: "İlk Günden Önce",
     items: [
-      { id: "laptop", title: "Dizüstü bilgisayarı gönder", kind: "form", state: "ready" },
-      { id: "bordro", title: "Bordro ve yan haklar kaydı", kind: "flow", state: "locked", waitingOn: { label: "Dizüstü bilgisayarı gönder" } },
+      { id: "laptop", title: "Dizüstünü gönder", kind: "form", state: "ready" },
+      { id: "bordro", title: "Bordro ve yan haklar kaydı", kind: "flow", state: "locked", waitingOn: { label: "Dizüstünü gönder" } },
     ],
   },
   {
     id: "ilk-gun",
     title: "İlk Gün",
     items: [
-      { id: "rehber", title: "Rehberle tanış", kind: "scheduled", state: "locked", unlocksAt: "2026-11-28" },
+      { id: "rehber", title: "Rehberle tanış", kind: "scheduled", state: "locked", unlocksAt: "2026-11-03" },
       { id: "kanallar", title: "Ekip kanallarına katıl", kind: "manual", state: "locked", waitingOn: { label: "Rehberle tanış" } },
     ],
   },
@@ -273,7 +286,14 @@ const AGENT_TOOLS: PolicyGroup[] = [
 
 function StatusLab() {
   const [status, setStatus] = useState<Status>("progress");
-  return <StatusPicker value={status} onValueChange={setStatus} label="Talep durumu" />;
+  return (
+    <div className="flex w-full max-w-xs items-center justify-between gap-4 rounded-2xl bg-overlay p-3 pl-4 shadow-raised ring-1 ring-line">
+      <span className="truncate text-base font-medium text-strong">Atlas teklif tablosu</span>
+      <span className="shrink-0">
+        <StatusPicker value={status} onValueChange={setStatus} label="Talep durumu" />
+      </span>
+    </div>
+  );
 }
 
 function AgentLab() {
@@ -286,6 +306,7 @@ function AgentLab() {
         description={<p>Ece klasördeki faturaları görebilecek ve yeni dosya yükleyebilecek.</p>}
         people={[{ name: "Ece Doğan" }]}
         note={false}
+        approveLabel="Erişimi Ver"
       />
       <div className="rounded-2xl bg-overlay p-4 shadow-raised ring-1 ring-line">
         <ToolPolicyList groups={AGENT_TOOLS} value={policy} onValueChange={setPolicy} />
@@ -299,7 +320,7 @@ function Lab() {
   const bars = { gun: [3, 5, 4, 7, 6, 8, 5], hafta: [6, 4, 7, 5, 8, 6, 9], ay: [8, 7, 9, 6, 7, 5, 6] }[range];
   return (
     <div className="grid gap-12">
-      <DemoFrame title="Yumuşak Durum Değişimi." description="Sekme, anahtar ve menü yeni durumuna atlamaz, kayar." href="#lab">
+      <DemoFrame title="Yumuşak Durum Değişimi." description="Sekme, anahtar ve menü yeni durumuna atlamaz, kayar.">
         <div className="grid w-56 justify-items-center gap-4 rounded-2xl bg-overlay p-4 shadow-raised ring-1 ring-line">
           <SegmentedControl
             aria-label="Dönem"
@@ -314,7 +335,7 @@ function Lab() {
           />
           <div aria-hidden className="flex h-16 w-full items-end justify-between gap-1">
             {bars.map((h, i) => (
-              <span key={i} className="w-full rounded-sm bg-surface transition-[height] duration-300 ease-(--ease-brand)" style={{ height: `${h * 10}%` }} />
+              <span key={i} className="h-full w-full origin-bottom rounded-sm bg-primary transition-transform duration-300 ease-(--ease-brand) motion-reduce:transition-none" style={{ transform: `scaleY(${h / 10})` }} />
             ))}
           </div>
         </div>
@@ -345,13 +366,13 @@ const SECTIONS = [
 export function PortfolyoPage() {
   return (
     <div className="min-h-dvh bg-page text-body">
-      <RulerToc sections={SECTIONS} label="Bu Sayfada" />
-      <main className="mx-auto grid max-w-3xl gap-16 px-5 pt-14 pb-28 sm:pt-20">
+      <RulerToc sections={SECTIONS} label="Bu Sayfada" className="max-md:hidden" />
+      <main className="mx-auto grid max-w-3xl grid-cols-1 gap-16 px-5 pt-14 pb-28 sm:pt-20">
         <section id="hos-geldin" aria-label="Hoş Geldin" className="mx-auto w-full max-w-[34rem]">
           <ProfileIntro
             name="Deniz Aydın"
-            updated="2026-11-22"
-            cta={{ label: "Görüşme Planla", href: "#gorusme" }}
+            updated="2026-10-30"
+            cta={{ label: "Görüşme Planla", href: "mailto:deniz@ornek.com" }}
             links={LINKS}
             email="deniz@ornek.com"
             avatar={<span className="grid size-full place-items-center bg-primary-wash text-title font-medium text-primary-ink">DA</span>}
@@ -366,10 +387,11 @@ export function PortfolyoPage() {
             </p>
           </ProfileIntro>
         </section>
-        <section id="calismalar" aria-label="Çalışmalar" className="grid gap-8">
+        <section id="calismalar" aria-label="Çalışmalar" className="grid grid-cols-1 gap-8">
           <Tabs
             aria-label="Bölümler"
-            className="mx-auto"
+            // Sekme listesi profil sütunuyla aynı sol kenardan başlar (34rem ölçü, 48rem akış).
+            className="sm:[&>[role=tablist]]:ml-[max(0px,calc((100%-34rem)/2))]"
             items={[
               { value: "akis", label: "Akış", panel: <Feed /> },
               { value: "notlar", label: "Notlar", panel: <div className="mx-auto max-w-[34rem]"><Notes /></div> },

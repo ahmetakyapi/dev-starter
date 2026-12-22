@@ -24,6 +24,9 @@ import { cn } from "../utils";
  * "3 talep seçildi" der; butonlara odak zorla taşınmaz (kullanıcı satır
  * seçmeye devam ediyor olabilir).
  *
+ * DAR EKRAN: kabından taşmaz. Telefonda iki satır: üstte sayı ve bırak,
+ * altta işlemler (sığmazsa kendi içinde kayar); bırak butonu hep görünür.
+ *
  * HAREKET: 16 px aşağıdan ve 0,96 ölçekten yayla gelir, sayı değişince
  * yeniden canlanmaz. Hareketi azaltanda yalnız solar (MotionConfig).
  *
@@ -87,8 +90,10 @@ export function SelectionBar({ count, noun = "öğe", onClear, children, positio
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
             className={cn(
-              "z-40 flex max-w-[calc(100vw-1.5rem)] items-center gap-1 overflow-x-auto rounded-2xl bg-overlay p-1.5 text-strong shadow-modal ring-1 ring-line [scrollbar-width:none]",
-              position === "fixed" ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2" : "sticky bottom-4 mx-auto w-fit",
+              "z-40 flex flex-wrap items-center gap-1 rounded-2xl bg-overlay p-1.5 text-strong shadow-modal ring-1 ring-line sm:flex-nowrap",
+              position === "fixed"
+                ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2"
+                : "sticky bottom-4 mx-auto w-fit max-w-full",
               className,
             )}
           >
@@ -96,10 +101,12 @@ export function SelectionBar({ count, noun = "öğe", onClear, children, positio
               <span className="grid h-6 min-w-6 place-items-center rounded-full bg-primary-wash px-1.5 text-small font-semibold text-primary-ink tabular-nums">{count}</span>
               <span className="text-base font-medium whitespace-nowrap">{noun} seçildi</span>
             </span>
-            <span aria-hidden className="mx-1 h-6 w-px shrink-0 bg-line" />
-            {children}
-            <span aria-hidden className="mx-1 h-6 w-px shrink-0 bg-line" />
-            <SelectionAction onClick={onClear} icon={<X />} label="Seçimi Bırak" />
+            <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-line sm:block" />
+            <div className="order-last flex min-w-0 basis-full items-center gap-1 overflow-x-auto [scrollbar-width:none] sm:order-none sm:basis-auto">{children}</div>
+            <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-line sm:block" />
+            <span className="ml-auto flex shrink-0 sm:ml-0">
+              <SelectionAction onClick={onClear} icon={<X />} label="Seçimi Bırak" />
+            </span>
           </m.div>
         ) : null}
       </AnimatePresence>
@@ -127,9 +134,9 @@ export function SelectionAction({ children, icon, onClick, tone = "default", lab
       aria-label={iconOnly ? label : undefined}
       title={iconOnly ? label : undefined}
       className={cn(
-        "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl text-base font-medium whitespace-nowrap transition-[background-color,scale] duration-150 disabled:opacity-40 [&_svg]:size-4",
+        "inline-flex min-h-10 shrink-0 pointer-coarse:min-h-11 items-center gap-1.5 rounded-xl text-base font-medium whitespace-nowrap transition-[background-color,scale] duration-150 disabled:opacity-40 [&_svg]:size-4",
         // Basış boya bağlı: 40 px ikon .92, etiketli buton .97.
-        iconOnly ? "w-10 justify-center active:scale-[0.92]" : "px-3 active:scale-[0.97]",
+        iconOnly ? "w-10 pointer-coarse:w-11 justify-center active:scale-[0.92]" : "px-3 active:scale-[0.97]",
         tone === "danger" ? "bg-danger-wash text-danger hover:bg-danger/15" : "text-body hover:bg-surface hover:text-strong",
       )}
     >

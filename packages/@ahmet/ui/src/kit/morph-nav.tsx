@@ -85,6 +85,7 @@ export function MorphNav({ brand, items, action, label = "Ana menü", className 
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [glide, setGlide] = useState<{ x: number; w: number } | null>(null);
   const root = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const triggers = useRef<(HTMLElement | null)[]>([]);
   const panels = useRef<(HTMLDivElement | null)[]>([]);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -147,7 +148,10 @@ export function MorphNav({ brand, items, action, label = "Ana menü", className 
   const onRootKey = (event: KeyboardEvent) => {
     if (event.key !== "Escape") return;
     if (active !== null) close(active);
-    if (mobileOpen) setMobileOpen(false);
+    if (mobileOpen) {
+      setMobileOpen(false);
+      menuButton.current?.focus();
+    }
   };
 
   return (
@@ -226,6 +230,7 @@ export function MorphNav({ brand, items, action, label = "Ana menü", className 
         <div className="ml-auto hidden shrink-0 md:block">{action}</div>
 
         <button
+          ref={menuButton}
           type="button"
           aria-expanded={mobileOpen}
           aria-controls={`${baseId}-mobile`}
@@ -274,6 +279,10 @@ export function MorphNav({ brand, items, action, label = "Ana menü", className 
       {mobileOpen ? (
         <div
           id={`${baseId}-mobile`}
+          // Sayfa içi bağlantıda sayfa değişmez: menü bölümün üstünde açık kalmasın.
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a[href]")) setMobileOpen(false);
+          }}
           className="absolute inset-x-0 top-full z-50 mt-2 grid max-h-[calc(100dvh-6rem)] gap-4 overflow-y-auto rounded-2xl bg-overlay p-4 shadow-floating ring-1 ring-line md:hidden"
         >
           {items.map((item) =>

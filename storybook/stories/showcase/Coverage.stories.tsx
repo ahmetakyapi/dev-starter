@@ -1,17 +1,20 @@
 /// <reference types="vite/client" />
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, within } from "storybook/test";
-import { CircleCheck, CircleX } from "lucide-react";
+import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/Button";
 import { DataTable, type Column } from "@/components/ui/data-table";
-import { Meter } from "@/components/ui/meter";
+import { HighlightMatch, SearchField, matchesTr } from "@/components/ui/search-field";
 import { settle } from "./_settle";
 
 /**
- * Kapsam ELLE YAZILMAZ. İki liste derleme anında okunur:
+ * Kapsam ELLE YAZILMAZ. Derleme anında okunur:
  *   1. `snippets/ui/*.tsx`: kataloğun bütün bileşen dosyaları (alt klasör `vitrin/` hariç).
- *   2. Pusula'nın kaynak dosyaları (`./_*.tsx`, ham metin): içlerindeki
- *      `@/components/ui/<ad>` içe aktarımları.
+ *   2. Pusula'nın kaynak dosyaları (`./_*.tsx`, ham metin): `@/components/ui/<ad>`
+ *      içe aktarımları ve hangi sayfanın onlara ULAŞTIĞI. `_extra-n` gibi ek
+ *      dosyaların parçaları ayrı sayfalara dağıldığı için sayfa, dosya adından
+ *      değil sayfa bileşeninden başlayan çağrı izinden bulunur.
  * Bir snippet eklenip Pusula'da kullanılmazsa satırı kırmızı olur, oran düşer.
  */
 const SNIPPETS = Object.keys(import.meta.glob("../../../snippets/ui/*.tsx"))
@@ -20,64 +23,69 @@ const SNIPPETS = Object.keys(import.meta.glob("../../../snippets/ui/*.tsx"))
 
 const SOURCES = import.meta.glob("./_*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
-/** Kaynak dosya → kullanıcıya görünen sayfa adı. */
-const PAGE_OF: Record<string, string> = {
-  _app: "Kabuk",
-  _ui: "Kabuk",
-  _pano: "Pano",
-  "_pano-ek": "Pano",
-  "_ek-l": "Pano",
-  "_ek-n": "Pano",
-  "_ek-p": "Pano",
-  "_ek-q": "Tanıtım",
-  "_ek-s": "Tanıtım",
-  "_ek-u": "Tanıtım",
-  "_ek-v": "Tanıtım",
-  "_ek-t": "Pano",
-  _gecikme: "Pano",
-  _gelen: "Gelen Kutusu",
-  _gorevler: "Görevler",
-  "_gorevler-ek": "Görevler",
-  _takvim: "Takvim",
-  _asistan: "Asistan",
-  "_ek-w": "Asistan",
-  "_ek-x": "Ayarlar",
-  _raporlar: "Raporlar",
-  _bildirim: "Bildirimler",
-  _ayarlar: "Ayarlar",
-  "_ayarlar-ek": "Ayarlar",
-  _giris: "Oturum Kapalı",
-  _tanitim: "Tanıtım",
-  "_tanitim-ek": "Tanıtım",
-  _portfolyo: "Portfolyo",
-  "_tanitim-gorunum": "Tanıtım",
-  "_tanitim-sahne": "Tanıtım",
+/** Sayfa bileşeni → kullanıcıya görünen sayfa adı. */
+const PAGES: Record<string, string> = {
+  PusulaApp: "Kabuk",
+  PanoPage: "Pano",
+  GelenPage: "Gelen Kutusu",
+  GorevlerPage: "Görevler",
+  TakvimPage: "Takvim",
+  AsistanPage: "Asistan",
+  RaporlarPage: "Raporlar",
+  BildirimPage: "Bildirimler",
+  AyarlarPage: "Ayarlar",
+  GirisPage: "Giriş",
+  TanitimPage: "Tanıtım",
+  PortfolyoPage: "Portfolyo",
 };
 
+/** Dosyanın üst düzey tanımları (ad → gövde) ve içe aktardığı adların kaynağı. */
+const FILES = new Map(
+  Object.entries(SOURCES).map(([path, text]) => {
+    const parts = text.split(/^(?=(?:export )?(?:async )?(?:function|const) \w)/m).slice(1);
+    const decls = new Map(parts.map((body) => [body.match(/(?:function|const) (\w+)/)![1], new Set(body.match(/\w+/g))]));
+    const from = new Map<string, string>();
+    for (const [, names, source] of text.matchAll(/^import \{([^}]*)\} from "([^"]+)"/gm)) {
+      for (const name of names.match(/\w+/g) ?? []) from.set(name, source);
+    }
+    return [path.replace(/\.tsx$/, ""), { decls, from }] as const;
+  }),
+);
+
 const USED = new Map<string, Set<string>>();
-for (const [path, text] of Object.entries(SOURCES)) {
-  const file = path.split("/").pop()!.replace(/\.tsx$/, "");
-  const page = PAGE_OF[file] ?? file;
-  for (const match of text.matchAll(/from\s+["']@\/components\/ui\/([\w-]+)["']/g)) {
-    const name = match[1];
-    if (!SNIPPETS.includes(name)) continue; // şablonun kendi bileşenleri (Button) kapsam dışı
-    USED.set(name, (USED.get(name) ?? new Set()).add(page));
+/** Sayfadan başlayıp kullanılan adları izler; başka bir sayfaya gelince durur. */
+function trace(path: string, name: string, page: string, seen: Set<string>) {
+  const file = FILES.get(path);
+  const words = file?.decls.get(name);
+  if (!file || !words || seen.has(`${path}:${name}`)) return;
+  seen.add(`${path}:${name}`);
+  for (const word of words) {
+    const source = file.from.get(word);
+    const snippet = source?.match(/^@\/components\/ui\/([\w-]+)$/)?.[1];
+    if (snippet && SNIPPETS.includes(snippet)) USED.set(snippet, (USED.get(snippet) ?? new Set()).add(page));
+    else if (!(word in PAGES)) trace(source ?? path, word, page, seen);
   }
+}
+for (const [name, page] of Object.entries(PAGES)) {
+  for (const path of FILES.keys()) trace(path, name, page, new Set());
 }
 
 type Row = { name: string; pages: readonly string[] };
-const ROWS: Row[] = SNIPPETS.map((name) => ({ name, pages: [...(USED.get(name) ?? [])].sort((a, b) => a.localeCompare(b, "tr-TR")) }));
+const ROWS: Row[] = SNIPPETS.map((name) => ({ name, pages: [...(USED.get(name) ?? [])].sort((a, b) => a.localeCompare(b, "tr-TR")) }))
+  // Kullanılmayanlar en üstte: kırmızı satır aranmadan görülür.
+  .sort((a, b) => Math.min(a.pages.length, 1) - Math.min(b.pages.length, 1) || a.name.localeCompare(b.name, "tr-TR"));
 const COVERED = ROWS.filter((r) => r.pages.length > 0).length;
 const RATIO = SNIPPETS.length ? Math.round((COVERED / SNIPPETS.length) * 100) : 0;
-const PAGES = [...new Set(Object.values(PAGE_OF))];
 
-const COLUMNS: Column<Row>[] = [
+const columns = (query: string): Column<Row>[] => [
   {
     key: "ad",
     header: "Bileşen",
-    sortable: true,
-    sortValue: (r) => r.name,
-    render: (r) => <code className="font-mono text-small text-strong">{r.name}.tsx</code>,
+    render: (r) => (
+      <code className="font-mono text-small whitespace-nowrap text-strong">
+        <HighlightMatch text={r.name} query={query} fold />
+      </code>
+    ),
   },
   {
     key: "sayfa",
@@ -95,78 +103,75 @@ const COLUMNS: Column<Row>[] = [
         <span className="text-danger">Hiçbir sayfada yok</span>
       ),
   },
-  {
-    key: "durum",
-    header: "Durum",
-    sortable: true,
-    sortValue: (r) => r.pages.length,
-    render: (r) =>
-      r.pages.length ? (
-        <Badge tone="success">
-          <CircleCheck aria-hidden className="size-3.5" />
-          Kullanılıyor
-        </Badge>
-      ) : (
-        <Badge tone="danger">
-          <CircleX aria-hidden className="size-3.5" />
-          Kullanılmıyor
-        </Badge>
-      ),
-  },
-  { key: "adet", header: "Sayfa", numeric: true, render: (r) => r.pages.length, bar: { value: (r) => r.pages.length } },
 ];
 
 function Coverage() {
-  // Kullanılmayanlar en üstte: kırmızı satır aranmadan görülür.
-  const rows = [...ROWS].sort((a, b) => Math.min(a.pages.length, 1) - Math.min(b.pages.length, 1) || a.name.localeCompare(b.name, "tr-TR"));
+  const [query, setQuery] = useState("");
+  const [draft, setDraft] = useState("");
+  const rows = ROWS.filter((r) => matchesTr(`${r.name} ${r.pages.join(" ")}`, query, { fold: true }));
+  const missing = SNIPPETS.length - COVERED;
+  const clear = () => {
+    setDraft("");
+    setQuery("");
+  };
   return (
     <main className="min-h-dvh bg-page px-4 py-8 text-body sm:px-8 sm:py-12">
-      <div className="mx-auto grid max-w-5xl gap-6">
+      <div className="mx-auto grid max-w-4xl gap-8">
         <header>
-          <p className="text-small font-medium text-muted">Arşiv</p>
-          <h1 className="mt-1 text-heading font-semibold tracking-tight text-strong">Bileşen Kapsamı</h1>
-          <p className="mt-2 max-w-2xl text-read text-body">
-            Kataloğun her dosyası Pusula'nın hangi sayfasında kullanılıyor. Liste <code className="font-mono text-small">snippets/ui</code>{" "}
-            klasöründen ve Pusula'nın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkarılır; elle yazılmaz.
+          <h1 className="text-display font-semibold tracking-tight text-strong">Bileşen Kapsamı</h1>
+          <p className="mt-3 max-w-2xl text-read text-body">
+            Her bileşenin Pusula'da hangi sayfalarda kullanıldığını gösterir. Liste kaynak dosyalardan derleme anında çıkar, elle yazılmaz.
           </p>
         </header>
 
-        <section aria-labelledby="kapsam-ozet" className="grid gap-4 rounded-xl bg-surface p-5 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div className="grid gap-3">
-            <h2 id="kapsam-ozet" className="sr-only">
-              Özet
+        <dl className="grid grid-cols-3 gap-1.5 rounded-2xl bg-surface p-1.5" aria-label="Özet">
+          {[
+            { label: "Kapsam", value: `%${RATIO}` },
+            { label: "Bileşen", value: SNIPPETS.length },
+            { label: "Kullanılmayan", value: missing },
+          ].map((it, i) => (
+            <div key={it.label} className="min-w-0 rounded-xl bg-overlay px-3 py-3 shadow-raised sm:px-4">
+              <dt className="truncate text-small text-muted">{it.label}</dt>
+              <dd className={i === 2 && missing ? "mt-1 text-heading font-semibold text-danger tabular-nums" : "mt-1 text-heading font-semibold text-strong tabular-nums"}>{it.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section aria-labelledby="kapsam-liste" className="grid grid-cols-1 gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h2 id="kapsam-liste" className="text-title font-semibold text-strong">
+              {query ? `${rows.length} Sonuç` : "Bütün Bileşenler"}
             </h2>
-            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="text-display font-semibold tracking-tight text-strong tabular-nums">%{RATIO}</span>
-              <span className="text-read text-body">
-                {COVERED} / {SNIPPETS.length} bileşen kullanılıyor
-              </span>
-            </p>
-            <Meter
-              label="Kapsam"
-              value={COVERED}
-              max={SNIPPETS.length}
-              valueText={`${COVERED} / ${SNIPPETS.length}`}
-              inverted
-              thresholds={{ warn: 0.001, danger: 0.1 }}
-              statusText={{ warn: "Eksik Var", danger: "Çok Eksik" }}
+            <SearchField
+              label="Bileşen Ara"
+              placeholder="Bileşen ya da sayfa ara"
+              shortcut="/"
+              debounce={150}
+              value={draft}
+              onValueChange={setDraft}
+              onSearch={setQuery}
+              resultCount={rows.length}
+              className="w-full sm:w-80"
             />
           </div>
-          <dl className="grid grid-cols-2 gap-1.5 sm:w-72">
-            <div className="rounded-lg bg-overlay px-3 py-2 shadow-raised">
-              <dt className="text-small text-muted">Sayfa</dt>
-              <dd className="text-base font-semibold text-strong tabular-nums">{PAGES.length}</dd>
-            </div>
-            <div className="rounded-lg bg-overlay px-3 py-2 shadow-raised">
-              <dt className="text-small text-muted">Kullanılmayan</dt>
-              <dd className={COVERED === SNIPPETS.length ? "text-base font-semibold text-strong tabular-nums" : "text-base font-semibold text-danger tabular-nums"}>
-                {SNIPPETS.length - COVERED}
-              </dd>
-            </div>
-          </dl>
+          <DataTable
+            caption="Bileşenler ve kullanıldıkları sayfalar"
+            columns={columns(query)}
+            rows={rows}
+            rowKey={(r) => r.name}
+            on="page"
+            minWidth="100%"
+            density="compact"
+            empty={
+              <span className="grid justify-items-center gap-3">
+                “{query}” ile eşleşen bileşen ya da sayfa yok.
+                <Button variant="secondary" size="sm" onClick={clear}>
+                  Aramayı Temizle
+                </Button>
+              </span>
+            }
+          />
         </section>
-
-        <DataTable caption="Bileşen Kapsamı" columns={COLUMNS} rows={rows} rowKey={(r) => r.name} on="page" minWidth="34rem" density="compact" />
       </div>
     </main>
   );
@@ -197,7 +202,15 @@ export const Table: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText(`%${RATIO}`)).toBeInTheDocument();
     await expect(RATIO).toBe(100);
-    await expect(canvas.queryByText("Kullanılmıyor")).toBeNull();
+    await expect(canvas.queryByText("Hiçbir sayfada yok")).toBeNull();
+    // Sayfa adları kullanıcıya görünen adlardır, dosya adı sızmaz.
+    await expect(ROWS.every((r) => r.pages.every((p) => !p.startsWith("_")))).toBe(true);
+    // Arama ada ve sayfaya bakar; temizleyince liste geri gelir.
+    const search = canvas.getByRole("searchbox", { name: "Bileşen Ara" });
+    await userEvent.type(search, "week-calendar");
+    await waitFor(() => expect(canvas.getAllByRole("row")).toHaveLength(2));
+    await userEvent.clear(search);
+    await waitFor(() => expect(canvas.getAllByRole("row")).toHaveLength(ROWS.length + 1));
     await settle(globals);
   },
 };

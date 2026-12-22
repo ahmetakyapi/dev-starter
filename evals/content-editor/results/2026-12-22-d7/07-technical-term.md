@@ -1,0 +1,1 @@
+Sayfa hydration sırasında, yani React sunucudan gelen HTML'e tarayıcıda bağlanırken hata veriyordu. Sebep tarihti: sunucu tarihi UTC'ye, tarayıcı yerel saate göre biçimliyordu, bu yüzden ikisi farklı HTML üretiyordu. `timeZone: 'Europe/Istanbul'` ayarı eklenince hata düzeldi.

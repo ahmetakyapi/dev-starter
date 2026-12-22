@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 import { Well, WellTitle } from "./_ui";
 
 /**
- * Pusula: Randevu Akışı turu (19 Aralık 2026). Ayarlar → Kargo Takibini
- * Bağla: üç adımlı küçük kurulum (`StepFlow` + `StepFrame`, kendi düzeni);
+ * Pusula: Randevu Akışı turu (19 Aralık 2026). Ayarlar → Kargo Firması
+ * Ekle: üç adımlı küçük kurulum (`StepFlow` + `StepFrame`, kendi düzeni);
  * bağlantı kurulunca takip adresi kopyalanır ve başarı dalgası yalnız o an
  * (`useSuccessBloom`). Firma ve adres ÖRNEK.
  */
@@ -29,11 +29,11 @@ export function CarrierConnectWell() {
 
   return (
     <Well labelledBy="ayar-kargo" className="lg:col-span-2">
-      <WellTitle id="ayar-kargo" hint="Sipariş durumu taleplerin yanında görünsün; üç adım, bir dakika.">
-        Kargo Takibini Bağla
+      <WellTitle id="ayar-kargo" hint="İkinci bir firmayla da gönderiyorsan onu da bağla; üç adım, bir dakika.">
+        Kargo Firması Ekle
       </WellTitle>
       <section ref={box} aria-label="Kargo kurulumu" className="rounded-xl bg-surface p-4 sm:p-5">
-        <StepFlow step={step} total={3} onStepChange={setStep} label="Kargo Takibi Kurulumu">
+        <StepFlow step={step} total={3} onStepChange={setStep} label="Kargo Firması Kurulumu">
           <StepFrame>
             {step === 0 ? (
               <>
@@ -49,7 +49,7 @@ export function CarrierConnectWell() {
                         className={cn(
                           "flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-lg bg-overlay px-3 text-base font-medium text-strong ring-1",
                           "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-line-focus",
-                          carrier === c ? "ring-2 ring-strong" : "ring-line",
+                          carrier === c ? "ring-2 ring-primary" : "ring-line",
                         )}
                       >
                         <input type="radio" name="kargo" className="sr-only" checked={carrier === c} onChange={() => setCarrier(c)} />
@@ -88,7 +88,7 @@ export function CarrierConnectWell() {
               {step > 0 && step < 2 ? <StepBack /> : <span className="text-small text-muted">{step + 1} / 3</span>}
               {step < 2 ? (
                 <StepAction to={step + 1} task={wait} disabled={step === 1 && key.trim().length < 6}>
-                  {step === 0 ? "Devam Et" : "Bağla"}
+                  {step === 0 ? "Anahtara Geç" : "Bağla"}
                 </StepAction>
               ) : (
                 <StepAction to={0} arrow={false}>

@@ -115,7 +115,7 @@ export function SavedViews({
                   onDelete?.(view.id);
                   requestAnimationFrame(() => saveRef.current?.focus());
                 }}
-                className="grid min-h-11 w-9 cursor-pointer place-items-center rounded-r-full border border-l-0 border-line bg-overlay text-muted shadow-raised outline-none hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-line-focus pointer-fine:min-h-8"
+                className="grid min-h-11 w-11 pointer-fine:w-9 cursor-pointer place-items-center rounded-r-full border border-l-0 border-line bg-overlay text-muted shadow-raised outline-none hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-line-focus pointer-fine:min-h-8"
               >
                 <X aria-hidden className="size-3.5" strokeWidth={2.5} />
               </button>

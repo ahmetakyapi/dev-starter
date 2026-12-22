@@ -70,7 +70,7 @@ function Composition() {
                 </>
               ) : (
                 <>
-                  Ekim'de ciro <span className="font-semibold text-strong">%{REVENUE_CHANGE.toLocaleString("tr-TR")}</span> arttı; en hızlı büyüyen kanal abonelik.
+                  Son 12 ayda ciro <span className="font-semibold text-strong">%{REVENUE_CHANGE.toLocaleString("tr-TR")}</span> arttı; en hızlı büyüyen kanal abonelik.
                 </>
               )}
             </p>
@@ -92,8 +92,8 @@ function Composition() {
               <li key={n.id} className="flex items-center gap-3 rounded-xl bg-overlay px-3 py-2.5 shadow-raised">
                 <Avatar name={n.actor} size="sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-base text-strong">{n.title}</span>
-                  {"body" in n && n.body ? <span className="block truncate text-small text-muted">{n.body}</span> : null}
+                  <span className="block text-base text-pretty text-strong">{n.title}</span>
+                  {"body" in n && n.body ? <span className="block text-small text-pretty text-muted">{n.body}</span> : null}
                 </span>
                 <time dateTime={n.at.toISOString()} className="shrink-0 text-small text-muted tabular-nums">
                   {since(n.at)}
@@ -110,7 +110,7 @@ function Composition() {
             </p>
           </div>
           <div className="rounded-xl bg-overlay p-3 shadow-raised">
-            <DateCalendar label="Tadım Günü" value={day} onValueChange={setDay} defaultMonth={new Date(2026, 10, 1)} min={TODAY} />
+            <DateCalendar className="mx-auto" label="Tadım Günü" value={day} onValueChange={setDay} defaultMonth={new Date(2026, 10, 1)} min={TODAY} />
           </div>
         </div>
       </m.div>
@@ -128,12 +128,12 @@ export function Hero({ covered, total, pusulaHref }: { covered: number; total: n
         <m.a
           {...enter(0)}
           href="#kapsam"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-overlay py-1 pr-3 pl-1 text-small shadow-raised transition-[border-color] hover:border-line-strong"
+          className="relative inline-flex items-center gap-2 rounded-full border border-line bg-overlay py-1 pr-3 pl-1 text-small before:absolute before:-inset-y-2 before:inset-x-0 shadow-raised transition-[border-color] hover:border-line-strong"
         >
           <span className="rounded-full bg-success-wash px-2 py-0.5 font-semibold text-success tabular-nums">
             {covered}/{total}
           </span>
-          <span className="text-strong">Bu Sayfada {covered}/{total} Bileşen</span>
+          <span className="text-strong">Bileşen Bu Sayfada</span>
           <ArrowRight aria-hidden className="size-3.5 text-muted" />
         </m.a>
         <m.h1 {...enter(0.05)} className="mt-7 text-[clamp(2.5rem,6.5vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-strong">

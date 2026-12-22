@@ -1,0 +1,1 @@
+Sunucu ile tarayıcı farklı HTML ürettiği için hydration hatası çıkıyordu. Fark tarihten geliyordu: sunucu tarihi UTC'ye, tarayıcı ise yerel saate göre biçimliyordu. `timeZone: 'Europe/Istanbul'` ayarı eklenince hata düzeldi.

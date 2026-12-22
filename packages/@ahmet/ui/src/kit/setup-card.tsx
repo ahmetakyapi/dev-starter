@@ -15,7 +15,7 @@ import { cn } from "../utils";
  * renk ya da çember tek işaret değil. Halka dolgusu `stroke-dashoffset` ile
  * dolar; hareket azaltmada geçiş yok.
  *
- * EYLEMLER: "Sonraki" birincil, "Atla" sönük ikincil; ikisi de gerçek
+ * EYLEMLER: sıradaki işin adı birincil (`nextLabel`, ör. "Sensörleri Bağla"), "Atla" sönük ikincil; ikisi de gerçek
  * buton (`onNext`, `onSkip`). Kurulum bittiğinde (`step >= total`) kartı
  * gösterme: çağıran render etmez ya da `done` ile kısa "Hazır" hali verir
  * (`doneText`). Kapatma butonu yok: atlamak kartı çağıranın ağacından
@@ -38,6 +38,7 @@ type SetupCardProps = {
   onSkip?: () => void;
   onNext?: () => void;
   skipLabel?: string;
+  /** Sıradaki işin adı ("Sensörleri Bağla"); "Sonraki" yazma. */
   nextLabel?: string;
   /** Başlığın üstünde küçük, süs ikon (karo yok). */
   icon?: LucideIcon;
@@ -58,7 +59,7 @@ export function SetupCard({
   onSkip,
   onNext,
   skipLabel = "Atla",
-  nextLabel = "Sonraki",
+  nextLabel = "Kurulumu Sürdür",
   icon: Icon,
   doneText = "Kurulum tamamlandı",
   headingLevel = 3,
@@ -111,7 +112,7 @@ export function SetupCard({
               <button
                 type="button"
                 onClick={onSkip}
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-md px-2 text-small font-medium text-muted transition-colors hover:text-strong pointer-fine:min-h-8"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md px-2 text-small font-medium text-muted transition-colors hover:text-strong pointer-fine:min-h-8"
               >
                 {skipLabel}
               </button>

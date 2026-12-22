@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ActivityRings } from "@/components/ui/activity-rings";
 import { AreaChart } from "@/components/ui/area-chart";
 import { BarList } from "@/components/ui/bar-list";
+import { CandlestickChart } from "@/components/ui/candlestick-chart";
 import { ChartCard, ChartLegend } from "@/components/ui/chart-card";
 import { ComboChart } from "@/components/ui/combo-chart";
 import { FunnelChart } from "@/components/ui/funnel-chart";
@@ -22,6 +23,7 @@ import { StageBars } from "@/components/ui/stage-bars";
 import { StageFlow } from "@/components/ui/stage-flow";
 import { ForecastChart } from "@/components/ui/forecast-chart";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
+import { TreemapChart } from "@/components/ui/treemap-chart";
 import { cn } from "@/lib/utils";
 import { MAP_SHAPES, MAP_VIEWBOX } from "../kuzeyova/_map";
 import { href } from "../_lib/href";
@@ -63,6 +65,19 @@ import {
   sum,
 } from "./_data";
 
+/** Çiğ kahve endeksi, Ekim 2026 iş günleri (ÖRNEK). */
+const CANDLES = [
+  { date: "2026-10-19", open: 212.4, high: 215.1, low: 210.8, close: 214.6, volume: 3120 },
+  { date: "2026-10-20", open: 214.6, high: 218.2, low: 213.9, close: 217.4, volume: 4010 },
+  { date: "2026-10-21", open: 217.4, high: 219.0, low: 214.2, close: 215.1, volume: 3580 },
+  { date: "2026-10-22", open: 215.1, high: 216.3, low: 209.7, close: 210.9, volume: 5260 },
+  { date: "2026-10-23", open: 210.9, high: 213.8, low: 209.9, close: 213.2, volume: 2940 },
+  { date: "2026-10-26", open: 213.2, high: 217.7, low: 212.6, close: 216.8, volume: 3770 },
+  { date: "2026-10-27", open: 216.8, high: 220.4, low: 216.1, close: 219.5, volume: 4480 },
+  { date: "2026-10-28", open: 219.5, high: 220.1, low: 215.3, close: 216.2, volume: 3910 },
+  { date: "2026-10-30", open: 216.2, high: 218.9, low: 215.8, close: 218.1, volume: 3300 },
+];
+
 /** Kartın sağ üstünde dosya adı: panoda hangi bileşenin ne olduğu okunsun. Kapsam dizini buraya bağlanır. */
 function FileTag({ file }: { file: string }) {
   const page = PAGE_OF[file];
@@ -73,7 +88,7 @@ function FileTag({ file }: { file: string }) {
       href={href(`${page}--docs`)}
       target="_top"
       aria-label={`${file} bileşeninin sayfasını aç`}
-      className={cn(cls, "relative inline-flex items-center gap-1 transition-colors before:absolute before:-inset-y-1 before:inset-x-0 hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none")}
+      className={cn(cls, "relative inline-flex items-center gap-1 transition-colors before:absolute before:-inset-y-2.5 before:inset-x-0 hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none")}
     >
       <code>{file}</code>
       <ArrowUpRight aria-hidden className="size-3" />
@@ -170,21 +185,6 @@ export function Dashboard() {
         </ChartCard>
       </Tile>
 
-      <Tile file="stage-flow" className="lg:col-span-12">
-        <ChartCard id="g-akis" label="Kavrum Hattı · Bu Hafta" value="340 teslim" action={<FileTag file="stage-flow" />}>
-          <StageFlow
-            title="Kavrum Hattı"
-            stages={[
-              { label: "Sipariş", value: 412 },
-              { label: "Kavrum", value: 398 },
-              { label: "Paketleme", value: 361 },
-              { label: "Kargo", value: 352 },
-              { label: "Teslim", value: 340 },
-            ]}
-          />
-        </ChartCard>
-      </Tile>
-
       <Tile file="ring-chart" className="lg:col-span-4">
         <ChartCard
           id="g-plan"
@@ -199,6 +199,21 @@ export function Dashboard() {
               <p className="text-small text-muted">aktif abone</p>
             </div>
           </RingChart>
+        </ChartCard>
+      </Tile>
+
+      <Tile file="stage-flow" className="md:col-span-2 lg:col-span-12">
+        <ChartCard id="g-kavrum-hatti" label="Kavrum Hattı · Bu Hafta" value="340 teslim" action={<FileTag file="stage-flow" />}>
+          <StageFlow
+            title="Kavrum Hattı"
+            stages={[
+              { label: "Sipariş", value: 412 },
+              { label: "Kavrum", value: 398 },
+              { label: "Paketleme", value: 361 },
+              { label: "Kargo", value: 352 },
+              { label: "Teslim", value: 340 },
+            ]}
+          />
         </ChartCard>
       </Tile>
 
@@ -239,8 +254,8 @@ export function Dashboard() {
           id="g-kanal-ay"
           label="Kanala Göre Ciro · Son 12 Ay"
           value={fromK(REVENUE_TOTAL)}
-          change={change(sum(CHANNEL_MONTHLY[2].slice(-3)), sum(CHANNEL_MONTHLY[2].slice(-6, -3)))}
-          changeLabel="abonelik, önceki çeyreğe göre"
+          change={REVENUE_CHANGE}
+          changeLabel="önceki 12 aya göre"
           action={<FileTag file="line-chart" />}
         >
           <LineChart
@@ -264,13 +279,13 @@ export function Dashboard() {
         </ChartCard>
       </Tile>
 
-      <Tile file="combo-chart" className="md:col-span-2 lg:col-span-6">
+      <Tile file="combo-chart" className="lg:col-span-6">
         <ChartCard
           id="g-web-ay"
-          label="Web Siparişi ve Dönüşüm · 5 Ay"
-          value={`${num.format(sum(WEB_MONTHS.map((m) => m.orders)))} sipariş`}
+          label="Web Siparişi ve Dönüşüm · Ekim"
+          value={`${num.format(WEB_MONTHS[4].orders)} sipariş`}
           change={change(WEB_MONTHS[4].orders, WEB_MONTHS[3].orders)}
-          changeLabel="Ekim, Eylül'e göre"
+          changeLabel="Eylül'e göre"
           action={<FileTag file="combo-chart" />}
         >
           <ComboChart
@@ -282,7 +297,7 @@ export function Dashboard() {
         </ChartCard>
       </Tile>
 
-      <Tile file="scatter-chart" className="md:col-span-2 lg:col-span-6">
+      <Tile file="scatter-chart" className="lg:col-span-6">
         <ChartCard
           id="g-fiyat"
           label="Fiyat ve Tadım Puanı · 30 Gün"
@@ -302,9 +317,9 @@ export function Dashboard() {
         </ChartCard>
       </Tile>
 
-      <Tile file="stacked-bar-chart" className="md:col-span-2 lg:col-span-6">
+      <Tile file="stacked-bar-chart" className="lg:col-span-6">
         <ChartCard
-          id="g-kanal-ay"
+          id="g-kanal-yigin"
           label="Kanala Göre Ciro · Son 6 Ay"
           value={fromK(sum(CHANNEL_MONTHLY.map((m) => sum(m.slice(-6)))))}
           action={<FileTag file="stacked-bar-chart" />}
@@ -320,7 +335,7 @@ export function Dashboard() {
         </ChartCard>
       </Tile>
 
-      <Tile file="path-graph" className="md:col-span-2 lg:col-span-6">
+      <Tile file="path-graph" className="lg:col-span-6">
         <ChartCard id="g-cikis-yolu" label="Kasım Harmanı Çıkış Yolu" value="9 Kasım" action={<FileTag file="path-graph" />}>
           <PathGraph
             label="Kasım Harmanı Çıkış Yolu"
@@ -328,7 +343,7 @@ export function Dashboard() {
             start={{ title: "Bugün", meta: "2 Kas" }}
             columns={[
               { id: "hazirlik", label: "Hazırlık", nodes: [{ id: "giris", title: "Çuval girişi", meta: "2g · 4 Kas", critical: true, after: [] }, { id: "etiket", title: "Etiket baskısı", meta: "1g · 4 Kas", after: [] }] },
-              { id: "kavrum", label: "Kavrum", nodes: [{ id: "lot", title: "Lot 45 kavrumu", meta: "1g · 5 Kas", critical: true, after: ["giris"] }, { id: "tadim", title: "Tadım testi", meta: "1g · 6 Kas", after: ["giris"] }] },
+              { id: "kavrum", label: "Kavrum", nodes: [{ id: "lot", title: "Lot 47 kavrumu", meta: "1g · 5 Kas", critical: true, after: ["giris"] }, { id: "tadim", title: "Tadım testi", meta: "1g · 6 Kas", after: ["giris"] }] },
               { id: "paket", label: "Paket", nodes: [{ id: "paketleme", title: "Paketleme", meta: "2g · 7 Kas", critical: true, after: ["lot", "etiket", "tadim"] }] },
             ]}
             goal={{ title: "Satışta", meta: "9 Kas", after: ["paketleme"] }}
@@ -336,23 +351,23 @@ export function Dashboard() {
         </ChartCard>
       </Tile>
 
-      <Tile file="forecast-chart" className="md:col-span-2 lg:col-span-3">
-        <ChartCard id="g-tahmin" label="Ciro Tahmini" value="Son 3 Ay" action={<FileTag file="forecast-chart" />}>
+      <Tile file="forecast-chart" className="lg:col-span-6">
+        <ChartCard id="g-tahmin" label="Ciro Tahmini · Kasım, Aralık, Ocak" value="3 Ay" action={<FileTag file="forecast-chart" />}>
           <ForecastChart
             title="Ciro Tahmini"
-            labels={MONTHS}
-            actual={[...REVENUE_NOW.slice(0, 9), null, null, null]}
-            current={[null, null, null, null, null, null, null, null, REVENUE_NOW[8], 291, 298, 305]}
-            withChanges={[null, null, null, null, null, null, null, null, REVENUE_NOW[8], 302, 316, 331]}
-            range={{ low: [null, null, null, null, null, null, null, null, REVENUE_NOW[8], 276, 275, 276], high: [null, null, null, null, null, null, null, null, REVENUE_NOW[8], 306, 321, 334] }}
-            target={{ value: 350, label: "Hedef" }}
+            labels={[...MONTHS.slice(3), "Kas", "Ara", "Oca"]}
+            actual={[...REVENUE_NOW.slice(3), null, null, null]}
+            current={[null, null, null, null, null, null, null, null, REVENUE_NOW[11], 366, 372, 381]}
+            withChanges={[null, null, null, null, null, null, null, null, REVENUE_NOW[11], 377, 394, 412]}
+            range={{ low: [null, null, null, null, null, null, null, null, REVENUE_NOW[11], 350, 347, 344], high: [null, null, null, null, null, null, null, null, REVENUE_NOW[11], 382, 402, 418] }}
+            target={{ value: 400, label: "Hedef" }}
             actualUntil={8}
-            format={(v) => `${num.format(v)} bin ₺`}
+            format={(v) => `₺${num.format(v)} bin`}
           />
         </ChartCard>
       </Tile>
 
-      <Tile file="region-map" className="md:col-span-2 lg:col-span-3">
+      <Tile file="region-map" className="lg:col-span-6">
         <ChartCard id="g-bolge-haritasi" label="Teslimat Bölgesine Göre Sipariş" value="Marmara önde" action={<FileTag file="region-map" />}>
           <RegionMap
             title="Teslimat Bölgesine Göre Sipariş"
@@ -366,6 +381,23 @@ export function Dashboard() {
               { id: "ic", label: "İç Anadolu", value: 52, shape: "merkez" },
               { id: "karadeniz", label: "Karadeniz", value: 23, shape: "ova" },
             ].map(({ shape, ...r }) => ({ ...r, path: MAP_SHAPES.find((m) => m.id === shape)!.path, at: MAP_SHAPES.find((m) => m.id === shape)!.at }))}
+          />
+        </ChartCard>
+      </Tile>
+
+      <Tile file="candlestick-chart" className="lg:col-span-6">
+        <ChartCard id="g-endeks" label="Çiğ Kahve Endeksi · Son 9 İş Günü" value="218,1 puan" action={<FileTag file="candlestick-chart" />}>
+          <CandlestickChart title="Çiğ Kahve Endeksi" unit="puan" volumeUnit="lot" data={CANDLES} className="w-full" />
+        </ChartCard>
+      </Tile>
+
+      <Tile file="treemap-chart" className="lg:col-span-6">
+        <ChartCard id="g-dagilim" label="Ürün Grubuna Göre Ciro · Son 12 Ay" value={fromK(REVENUE_TOTAL)} action={<FileTag file="treemap-chart" />}>
+          <TreemapChart
+            title="Ürün Grubuna Göre Ciro"
+            unit="bin ₺"
+            className="w-full"
+            items={CATEGORIES.map((c) => ({ label: c.label, value: sum(FLOWS.filter((f) => f.target === c.id).map((f) => f.value)) }))}
           />
         </ChartCard>
       </Tile>

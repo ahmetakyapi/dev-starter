@@ -296,7 +296,7 @@ export function ColorPicker({
                     if (exact && next) set(next, exact);
                   }}
                   className={cn(
-                    "size-8 rounded-full ring-1 ring-line ring-inset transition-[scale] duration-150 hover:scale-110 motion-reduce:hover:scale-100 pointer-fine:size-6",
+                    "relative size-8 rounded-full ring-1 ring-line ring-inset transition-[scale] duration-150 hover:scale-110 motion-reduce:hover:scale-100 before:absolute before:-inset-1.5 before:content-[''] pointer-fine:size-6 pointer-fine:before:hidden",
                     selected && "outline-2 outline-offset-2 outline-line-focus",
                   )}
                   style={{ backgroundColor: preset.value }}

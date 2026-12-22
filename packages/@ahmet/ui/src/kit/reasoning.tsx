@@ -34,7 +34,7 @@ type ReasoningProps = {
 
 export function Reasoning({ children, streaming, startedAt, durationSec, className }: ReasoningProps) {
   const [open, setOpen] = useState(streaming);
-  const touched = useRef(false);
+  const [touched, setTouched] = useState(false);
   const start = useRef(startedAt ?? 0);
   const [elapsed, setElapsed] = useState(durationSec ?? 0);
 
@@ -51,7 +51,7 @@ export function Reasoning({ children, streaming, startedAt, durationSec, classNa
   const [wasStreaming, setWasStreaming] = useState(streaming);
   if (wasStreaming !== streaming) {
     setWasStreaming(streaming);
-    if (!touched.current) setOpen(streaming);
+    if (!touched) setOpen(streaming);
   }
 
   const seconds = durationSec ?? elapsed;
@@ -63,10 +63,10 @@ export function Reasoning({ children, streaming, startedAt, durationSec, classNa
         type="button"
         aria-expanded={open}
         onClick={() => {
-          touched.current = true;
+          setTouched(true);
           setOpen((v) => !v);
         }}
-        className="inline-flex min-h-9 items-center gap-1.5 justify-self-start rounded-md pr-2 text-small text-muted hover:text-strong"
+        className="inline-flex min-h-11 items-center gap-1.5 justify-self-start pointer-fine:min-h-9 rounded-md pr-2 text-small text-muted hover:text-strong"
       >
         {streaming ? <TextShimmer>{`Düşünüyor · ${seconds} sn`}</TextShimmer> : <span>{done}</span>}
         <ChevronRight aria-hidden className={cn("size-3.5 transition-[rotate] duration-200", open && "rotate-90")} />

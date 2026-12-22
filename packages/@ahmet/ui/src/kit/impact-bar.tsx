@@ -20,6 +20,9 @@ import { cn } from "../utils";
  * "Limit aşılıyor" yazar (renk tek işaret değil). `warnAt` (varsayılan %90)
  * aşılırsa yalnız metin `warning` tonuna döner, "Limite yakın" yazılır.
  *
+ * `goal`: sınır yerine HEDEF (ciro hedefi). Geçmek iyi haberdir: metin `success`
+ * tonunda "Hedef aşılıyor" yazar, dilim kırmızıya dönmez, "yakın" uyarısı çıkmaz.
+ *
  * SATIR UZUNLUĞU: en çok 36rem (`max-w-xl`); etiket ile sağdaki sayı satırı
  * geniş kapta birbirinden kopmasın. Geniş istersen `max-w-none`.
  *
@@ -38,6 +41,7 @@ export function ImpactBar({
   limit,
   format = (n) => n.toLocaleString("tr-TR"),
   warnAt = 0.9,
+  goal = false,
   className,
 }: {
   label: string;
@@ -50,6 +54,8 @@ export function ImpactBar({
   format?: (value: number) => string;
   /** Bu oranı (0-1) geçince metin uyarı tonuna döner. */
   warnAt?: number;
+  /** `limit` bir üst sınır değil, ulaşılmak istenen hedef. */
+  goal?: boolean;
   className?: string;
 }) {
   const num = (n: number) => (Number.isFinite(n) ? Math.max(n, 0) : 0);
@@ -61,17 +67,19 @@ export function ImpactBar({
   const pct = Math.round((after / cap) * 100);
   const scale = Math.max(cap, after);
   const w = (n: number) => `${(n / scale) * 100}%`;
-  const near = !over && after / cap >= warnAt;
-  const status = over ? "Limit aşılıyor" : near ? "Limite yakın" : "";
-  const valueText = `${label}: şu an ${format(cur)}, onaylanırsa ${format(after)}, limit ${format(cap)}, yüzde ${pct}${status ? `, ${status.toLocaleLowerCase("tr-TR")}` : ""}`;
+  const near = !goal && !over && after / cap >= warnAt;
+  const status = over ? (goal ? "Hedef aşılıyor" : "Limit aşılıyor") : near ? "Limite yakın" : "";
+  const valueText = `${label}: şu an ${format(cur)}, onaylanırsa ${format(after)}, ${goal ? "hedef" : "limit"} ${format(cap)}, yüzde ${pct}${status ? `, ${status.toLocaleLowerCase("tr-TR")}` : ""}`;
 
   return (
     <div className={cn("min-w-0 max-w-xl", className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <span className="text-base text-strong">{label}</span>
-        <span aria-hidden className={cn("font-mono text-small tabular-nums", over ? "text-danger" : near ? "text-warning" : "text-muted")}>
-          {format(cur)} → {format(after)} / {format(cap)} · %{pct}
-          {status ? <span className="font-sans font-medium"> · {status}</span> : null}
+        <span aria-hidden className={cn("flex flex-wrap gap-x-2 font-mono text-small tabular-nums", over ? (goal ? "text-success" : "text-danger") : near ? "text-warning" : "text-muted")}>
+          <span>
+            {format(cur)} → {format(after)} / {format(cap)} · %{pct}
+          </span>
+          {status ? <span className="font-sans font-medium">{status}</span> : null}
         </span>
       </div>
       <div
@@ -85,7 +93,7 @@ export function ImpactBar({
       >
         <div className="absolute inset-0 flex overflow-hidden rounded-full">
           <span aria-hidden className="h-full bg-primary" style={{ width: w(cur) }} />
-          <span aria-hidden className={cn("impact-bar-added h-full", over && "impact-bar-over")} style={{ width: w(add) }} />
+          <span aria-hidden className={cn("impact-bar-added h-full", over && !goal && "impact-bar-over")} style={{ width: w(add) }} />
         </div>
         {over ? (
           <span

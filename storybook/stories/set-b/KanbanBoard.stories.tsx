@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { KanbanBoard, type KanbanColumn } from "@/components/ui/kanban-board";
 import { Gallery } from "../_lib/Frame";
 import { GrafikHucre, Sahne } from "../charts/_stage";
@@ -182,4 +182,54 @@ export const AllVariants: Story = {
       </GrafikHucre>
     </Gallery>
   ),
+};
+
+export const OpenCard: Story = {
+  tags: ["!autodocs"],
+  name: "Kartı Açma",
+  args: { onCardOpen: fn() },
+  play: async ({ canvasElement, args }) => {
+    const card = within(canvasElement).getByRole("button", { name: /^Fatura e-postasına PDF eki/ });
+    // Dokunma ve ekran okuyucu: yalnız `click` gelir.
+    card.click();
+    await expect(args.onCardOpen).toHaveBeenCalledTimes(1);
+    // Fare: bas-bırak + `click`, yine tek açılış.
+    await userEvent.click(card);
+    await expect(args.onCardOpen).toHaveBeenCalledTimes(2);
+    await expect(args.onCardOpen).toHaveBeenLastCalledWith(expect.objectContaining({ title: expect.stringMatching(/^Fatura e-postasına PDF eki/) }));
+    // Sürükleyip kendi yerine bırakmanın ardından gelen tık açmaz.
+    const { x, y } = card.getBoundingClientRect();
+    const mouse = { pointerId: 1, pointerType: "mouse", button: 0, bubbles: true };
+    card.dispatchEvent(new PointerEvent("pointerdown", { ...mouse, clientX: x + 20, clientY: y + 20 }));
+    window.dispatchEvent(new PointerEvent("pointermove", { ...mouse, clientX: x + 30, clientY: y + 20 }));
+    window.dispatchEvent(new PointerEvent("pointerup", { ...mouse, clientX: x + 30, clientY: y + 20 }));
+    card.click();
+    await expect(args.onCardOpen).toHaveBeenCalledTimes(2);
+  },
+};
+
+export const BlurDropsCard: Story = {
+  tags: ["!autodocs"],
+  name: "Tutarken Ayrılınca Bırakır",
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    canvas.getByRole("button", { name: /^Fatura e-postasına PDF eki/ }).focus();
+    await userEvent.keyboard(" ");
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(args.onChange).not.toHaveBeenCalled();
+    await userEvent.tab();
+    await waitFor(() => expect(args.onChange).toHaveBeenCalledTimes(1));
+    await expect(canvasElement.querySelector("[aria-live]")).toHaveTextContent("Fatura e-postasına PDF eki bırakıldı. Sürüyor kolonu");
+    await expect(canvas.queryByRole("button", { pressed: true })).toBeNull();
+    // Pano kilitli değil: fareyle sürükleme çalışır.
+    const card = canvas.getByRole("button", { name: /^Proje şablonları galerisi/ });
+    const from = card.getBoundingClientRect();
+    const to = canvasElement.querySelector('[data-column="todo"]')!.getBoundingClientRect();
+    const mouse = { pointerId: 1, pointerType: "mouse", button: 0 };
+    await fireEvent.pointerDown(card, { ...mouse, clientX: from.x + 20, clientY: from.y + 20 });
+    await fireEvent.pointerMove(window, { ...mouse, clientX: to.x + 40, clientY: to.y + 60 });
+    await fireEvent.pointerUp(window, { ...mouse, clientX: to.x + 40, clientY: to.y + 60 });
+    await waitFor(() => expect(kolon(canvasElement, "Yapılacak").getByText(/^Proje şablonları galerisi/)).toBeInTheDocument());
+    await expect(args.onChange).toHaveBeenCalledTimes(2);
+  },
 };

@@ -1,0 +1,1 @@
+Hydration hatasının sebebi tarihti: sunucu UTC'ye göre biçimlendiriyordu, tarayıcı yerel saate göre. Hydration, React'in sunucudan gelen HTML'i tarayıcıda devralmasıdır; iki taraf farklı HTML üretince hata verir. Tarih biçimlendirmesine `timeZone: 'Europe/Istanbul'` ekledim, hata düzeldi.

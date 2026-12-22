@@ -91,3 +91,50 @@ export const Default: Story = {
     await waitFor(() => expect(opener).toHaveFocus());
   },
 };
+
+const CLIP: LightboxItem[] = [
+  { id: "v", title: "Kurulum Videosu", kind: "video", src: "data:video/mp4;base64,", alt: "Kurulum adımlarının ekran kaydı" },
+  ITEMS[1],
+];
+
+function EdgeDemo() {
+  const box = useLightbox(CLIP.length);
+  return (
+    <Frame width="sm">
+      <button type="button" onClick={() => box.show(0)} className="min-h-11 rounded-md border border-line px-4 text-base text-strong">
+        Videoyu Büyüt
+      </button>
+      <MediaLightbox items={CLIP} loop={false} {...box.props} />
+    </Frame>
+  );
+}
+
+/** Kapalıyken video DOM'da yok (inmez, sesi sürmez); uçta basılan buton odağı tutar; kendinden önceki sayfa kilidini sökmez. */
+export const VideoAndEdges: Story = {
+  name: "Video ve Uçlar",
+  tags: ["!autodocs"],
+  render: () => <EdgeDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = document.documentElement;
+    await expect(canvasElement.querySelector("video")).toBeNull();
+
+    root.style.overflow = "hidden";
+    await userEvent.click(canvas.getByRole("button", { name: "Videoyu Büyüt" }));
+    const dialog = await canvas.findByRole("dialog", { name: "Kurulum Videosu" });
+    await expect(dialog.querySelector("video")).not.toBeNull();
+    const next = within(dialog).getByRole("button", { name: "Sonraki" });
+    next.focus();
+    await userEvent.keyboard("{Enter}");
+    await waitFor(() => expect(within(dialog).getByText("2 / 2")).toBeInTheDocument());
+    await expect(next).toHaveFocus();
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+    await userEvent.keyboard("{Enter}");
+    await expect(within(dialog).getByText("2 / 2")).toBeInTheDocument();
+    await userEvent.keyboard("{ArrowLeft}{Escape}");
+    await waitFor(() => expect(canvas.queryByRole("dialog")).toBeNull());
+    await expect(canvasElement.querySelector("video")).toBeNull();
+    await expect(root.style.overflow).toBe("hidden");
+    root.style.removeProperty("overflow");
+  },
+};

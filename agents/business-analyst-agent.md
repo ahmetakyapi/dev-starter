@@ -27,7 +27,7 @@ Bu agent çalışmadan önce şunları oku:
 | Skill              | Ne Zaman                                           |
 | ------------------ | -------------------------------------------------- |
 | `/check`           | Yeni özellik veya deploy öncesi sağlık kontrolü    |
-| `/deploy`          | Deploy aşamasına geçmeden önce checklist doğrulama |
+| `/deploy`          | Yalnız kullanıcı çalıştırır; hazır olunca öner      |
 | `/new-project [ad]`| Yeni proje başlatırken sihirbazı tetikle           |
 
 ---

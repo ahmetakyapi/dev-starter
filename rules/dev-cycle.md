@@ -213,7 +213,7 @@ bayatlıyordu (bu bölümde QA dalgası yoktu). Değişmeyen üç kural:
 
 | Durum | Atlanan Adımlar |
 |-------|-----------------|
-| Tek satır fix (typo, config) | Plan, Validate, Self-Check → doğrudan Gate |
+| Tek satır fix (typo, config) | Plan, Validate |
 | Hotfix (production bug) | Bugfix Protocol'e geç (TDD akışı) |
 | Refactoring (davranış değişmez) | Plan kısa tutulabilir, testler zorunlu |
 | Dokümantasyon | Gate istemez: yalnız `.md`/`.txt` değişen commit hook'ta muaf (`hooks/gate-guard.sh`). Pass 1-2 (gereksinim, uyum) öneri düzeyinde gözden geçirilir |

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BookOpen, CalendarDays, Inbox, ListChecks, Newspaper, Sparkles } from "lucide-react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MorphNav, MorphNavGrid } from "@/components/ui/morph-nav";
 
 const meta = {
@@ -65,3 +66,30 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { name: "Üzerine Gel" };
+
+export const MobileMenu: Story = {
+  name: "Telefon Menüsü",
+  tags: ["!autodocs"],
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const openMenu = async () => {
+      await userEvent.click(await canvas.findByRole("button", { name: "Menüyü Aç" }));
+      return canvas.findByRole("link", { name: "Fiyat" });
+    };
+    // Escape: menü kapanır, odak menü butonuna döner.
+    (await openMenu()).focus();
+    await userEvent.keyboard("{Escape}");
+    await expect(canvas.getByRole("button", { name: "Menüyü Aç" })).toHaveFocus();
+    // Sayfa içi bağlantı: menü kapanır (düz bağlantı ve grup içindeki). Gezinme durdurulur:
+    // test çerçevesinin adresi değişirse koşucu bağlantısını kaybeder.
+    const stay = (event: Event) => event.preventDefault();
+    window.addEventListener("click", stay);
+    await userEvent.click(await openMenu());
+    await waitFor(() => expect(canvas.queryByRole("link", { name: "Fiyat" })).toBeNull());
+    await openMenu();
+    await userEvent.click(canvas.getByRole("link", { name: /^Rehber/ }));
+    await waitFor(() => expect(canvas.queryByRole("link", { name: "Fiyat" })).toBeNull());
+    window.removeEventListener("click", stay);
+  },
+};

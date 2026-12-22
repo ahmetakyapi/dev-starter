@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, fireEvent, userEvent, within } from "storybook/test";
 import { ArcCarousel } from "@/components/ui/arc-carousel";
 import { WALLPAPER_NAMES, WALLPAPER_SCENES, Wallpaper } from "@/components/ui/wallpaper";
 
@@ -36,3 +37,38 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { name: "Sekiz Sahne" };
 export const Narrow: Story = { name: "İki Yan", args: { visible: 2, initialIndex: 0 } };
+
+export const EdgeAndDrag: Story = {
+  tags: ["!autodocs"],
+  name: "Uçta Odak ve Bırakılmış Fare",
+  args: { initialIndex: ITEMS.length - 2 },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const live = canvasElement.querySelector("[aria-live]")!;
+    const next = canvas.getByRole("button", { name: "Sonraki" });
+    next.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(live).toHaveTextContent(`${ITEMS.length} / ${ITEMS.length}`);
+    // Uçta buton kapalı ama odak onda kalır.
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+    await expect(next).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(live).toHaveTextContent(`${ITEMS.length} / ${ITEMS.length}`);
+
+    // Tuş galerinin dışında bırakıldı: basılı olmayan fare kartları sürüklemez.
+    const stage = canvas.getByRole("group", { name: /ile gez/ });
+    const mouse = { pointerType: "mouse", pointerId: 1, clientY: 100 };
+    fireEvent.pointerDown(stage, { ...mouse, clientX: 300, buttons: 1 });
+    fireEvent.pointerMove(stage, { ...mouse, clientX: 310, buttons: 1 });
+    fireEvent.pointerMove(stage, { ...mouse, clientX: 420, buttons: 0 });
+    fireEvent.pointerMove(stage, { ...mouse, clientX: 520, buttons: 0 });
+    await new Promise((done) => requestAnimationFrame(done));
+    await expect(live).toHaveTextContent(`${ITEMS.length} / ${ITEMS.length}`);
+    // Basılıyken sürükleme çalışır.
+    fireEvent.pointerDown(stage, { ...mouse, clientX: 300, buttons: 1 });
+    fireEvent.pointerMove(stage, { ...mouse, clientX: 360, buttons: 1 });
+    fireEvent.pointerUp(stage, { ...mouse, clientX: 360, buttons: 0 });
+    await new Promise((done) => requestAnimationFrame(done));
+    await expect(live).toHaveTextContent(`${ITEMS.length - 1} / ${ITEMS.length}`);
+  },
+};

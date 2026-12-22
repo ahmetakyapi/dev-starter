@@ -45,7 +45,7 @@ const CSS = `
 }`;
 
 const TONES = {
-  primary: { face: "bg-cta text-on-brand", back: "bg-primary-hover", meta: "text-on-brand/80" },
+  primary: { face: "bg-cta text-on-brand", back: "bg-primary-hover", meta: "text-on-brand" },
   ink: { face: "bg-strong text-page", back: "bg-strong", meta: "text-page/70" },
   paper: { face: "bg-overlay text-strong edge-lit", back: "bg-surface-sunken", meta: "text-muted" },
 } as const;

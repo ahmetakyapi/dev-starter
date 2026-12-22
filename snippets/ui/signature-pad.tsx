@@ -63,6 +63,8 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
   const id = useId();
   const [mode, setMode] = useState<"draw" | "type">("draw");
   const [strokes, setStrokes] = useState<Stroke[]>([]);
+  // Çizgilerin SVG'si, bildirildiği anda saklanır: gizli alan ile `onValueChange` aynı metni taşır.
+  const [svg, setSvg] = useState("");
   const [typed, setTyped] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
   const live = useRef<Stroke | null>(null);
@@ -103,10 +105,11 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
     [],
   );
 
-  // Boyut ve tema değişince noktalardan yeniden çiz.
+  // Boyut ve tema değişince noktalardan yeniden çiz. Sekme değişince tuval yeniden kurulur ve boş
+  // gelir: `mode` izlenmezse imza değerde durur, ekranda görünmez.
   useEffect(() => {
     const c = canvas.current;
-    if (!c) return;
+    if (mode !== "draw" || !c) return;
     const resize = () => {
       const w = c.clientWidth;
       const dpr = window.devicePixelRatio || 1;
@@ -124,10 +127,17 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
       ro.disconnect();
       mo.disconnect();
     };
-  }, [draw, strokes, height]);
+  }, [draw, strokes, height, mode]);
 
   function emit(next: SignatureValue) {
     onValueChange?.(next);
+  }
+
+  function keep(next: Stroke[]) {
+    const drawn = next.length ? svgOf(next) : "";
+    setStrokes(next);
+    setSvg(drawn);
+    emit(drawn ? { kind: "drawn", svg: drawn } : null);
   }
 
   function point(event: PointerEvent<HTMLCanvasElement>): Point {
@@ -151,8 +161,7 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
     if (!live.current) return;
     const next = [...strokes, live.current];
     live.current = null;
-    setStrokes(next);
-    emit({ kind: "drawn", svg: svgOf(next) });
+    keep(next);
   }
 
   function svgOf(list: readonly Stroke[]) {
@@ -160,18 +169,15 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
   }
 
   function undo() {
-    const next = strokes.slice(0, -1);
-    setStrokes(next);
-    emit(next.length ? { kind: "drawn", svg: svgOf(next) } : null);
+    keep(strokes.slice(0, -1));
   }
 
   function clear() {
-    setStrokes([]);
-    emit(null);
+    keep([]);
   }
 
   const empty = mode === "draw" ? strokes.length === 0 : typed.trim() === "";
-  const value = mode === "draw" ? (strokes.length ? svgOf(strokes) : "") : typed.trim();
+  const value = mode === "draw" ? svg : typed.trim();
 
   return (
     <div role="group" aria-labelledby={`${id}-label`} className={cn("grid gap-2", className)}>
@@ -192,10 +198,10 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
               aria-pressed={mode === m}
               onClick={() => {
                 setMode(m);
-                emit(m === "draw" ? (strokes.length ? { kind: "drawn", svg: svgOf(strokes) } : null) : typed.trim() ? { kind: "typed", name: typed.trim() } : null);
+                emit(m === "draw" ? (svg ? { kind: "drawn", svg } : null) : typed.trim() ? { kind: "typed", name: typed.trim() } : null);
               }}
               className={cn(
-                "min-h-8 rounded-sm px-2.5 text-small font-medium transition-[background-color,color,box-shadow] duration-150",
+                "min-h-8 rounded-sm px-2.5 pointer-coarse:min-h-11 pointer-coarse:px-3 text-small font-medium transition-[background-color,color,box-shadow] duration-150",
                 mode === m ? "bg-overlay text-strong shadow-raised" : "text-muted hover:text-strong",
               )}
             >
@@ -236,7 +242,7 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
                 disabled={empty}
                 aria-label="Son Çizgiyi Geri Al"
                 title="Geri Al"
-                className="inline-grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong disabled:opacity-0"
+                className="inline-grid size-9 place-items-center pointer-coarse:size-11 rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong disabled:opacity-0"
               >
                 <Undo2 aria-hidden className="size-4" strokeWidth={2} />
               </button>
@@ -246,7 +252,7 @@ export function SignaturePad({ label, name, onValueChange, height = 160, classNa
                 disabled={empty}
                 aria-label="İmzayı Temizle"
                 title="Temizle"
-                className="inline-grid size-9 place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong disabled:opacity-0"
+                className="inline-grid size-9 place-items-center pointer-coarse:size-11 rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong disabled:opacity-0"
               >
                 <Eraser aria-hidden className="size-4" strokeWidth={2} />
               </button>

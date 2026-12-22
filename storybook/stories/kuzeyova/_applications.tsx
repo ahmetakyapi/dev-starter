@@ -319,12 +319,12 @@ export function BasvurularPage({ params, go }: PageProps) {
                 on="surface"
                 stickyFirst={false}
                 minWidth="62rem"
-                empty={<EmptyStateX title="Bu süzgece uyan başvuru yok." hint="Görünümü değiştirin ya da süzgeçleri temizleyin." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
+                empty={<EmptyStateX title="Bu Süzgece Uyan Başvuru Yok" hint="Görünümü değiştirin ya da süzgeçleri temizleyin." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
               />
             </RowClickable>
           </div>
           <div className="md:hidden">
-            {items.length ? <RecordList label="Başvuru Listesi" items={items} /> : <EmptyStateX title="Bu süzgece uyan başvuru yok." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
+            {items.length ? <RecordList label="Başvuru Listesi" items={items} /> : <EmptyStateX title="Bu Süzgece Uyan Başvuru Yok" action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
           </div>
         </Panel>
       </PageBody>

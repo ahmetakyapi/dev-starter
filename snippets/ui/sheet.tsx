@@ -86,10 +86,15 @@ const SCROLL_SHADOW = {
 } as const;
 
 let lockCount = 0;
+// Sayfa zaten kilitliyse (panelin üstünde açılan katman) kilit alttakinindir:
+// kapanırken sökülürse o hâlâ açıkken arkadaki sayfa kaymaya başlar.
+let ownsLock = false;
 
 function lockScroll() {
   lockCount += 1;
   if (lockCount === 1) {
+    ownsLock = document.documentElement.style.overflow !== "hidden";
+    if (!ownsLock) return;
     const gap = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.overflow = "hidden";
     // Kaydırma çubuğu kaybolunca sayfa yana kaymasın (yan panel masaüstünde açılır).
@@ -99,7 +104,7 @@ function lockScroll() {
 
 function unlockScroll() {
   lockCount = Math.max(0, lockCount - 1);
-  if (lockCount === 0) {
+  if (lockCount === 0 && ownsLock) {
     document.documentElement.style.removeProperty("overflow");
     document.documentElement.style.removeProperty("padding-right");
   }
@@ -251,6 +256,8 @@ export function Sheet({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {
+        // İçerideki dosya seçicinin (İptal) ve iç içe diyaloğun `cancel` olayı da buraya gelir.
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         onOpenChange(false);
       }}
@@ -321,7 +328,7 @@ export function Sheet({
           {children}
         </div>
         {footer || footerStart ? (
-          <footer className="flex flex-col-reverse gap-2 border-t border-line-soft bg-surface px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-end max-sm:[&>*]:w-full">
+          <footer className="flex flex-col-reverse gap-2 border-t border-line-soft bg-surface px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:flex-wrap sm:items-center sm:justify-end max-sm:[&>*]:w-full">
             {footerStart ? <div className="flex items-center sm:mr-auto max-sm:justify-center">{footerStart}</div> : null}
             {footer}
           </footer>

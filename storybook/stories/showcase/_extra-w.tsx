@@ -6,7 +6,7 @@ import { ContextMeter } from "@/components/ui/context-meter";
 import { GenerationFrame } from "@/components/ui/generation-frame";
 import { SearchTrail, type SearchStep } from "@/components/ui/search-trail";
 import { UsageLimits } from "@/components/ui/usage-limits";
-import { WORKSPACE } from "./_data";
+import { DELAYED, OPEN_TICKETS, TODAY, WORKSPACE } from "./_data";
 import { Well, WellTitle } from "./_ui";
 
 /**
@@ -19,13 +19,13 @@ import { Well, WellTitle } from "./_ui";
  */
 
 const TRAIL: readonly SearchStep[] = [
-  { id: "t", where: "Talepler", query: "kargo, gecikme, nerede", count: 14, unit: "talep", status: "done" },
-  { id: "s", where: "Siparişler", query: "teslim tarihi geçmiş, son 8 gün", count: 5, unit: "sipariş", status: "done" },
+  { id: "t", where: "Talepler", query: "çözülmemiş", count: OPEN_TICKETS.length, unit: "talep", status: "done" },
+  { id: "s", where: "Siparişler", query: "teslim tarihi geçmiş, son 8 gün", count: DELAYED.length, unit: "sipariş", status: "done" },
   {
     id: "k",
     where: "Kargo",
     query: "aktarma merkezinde bekleyen gönderiler",
-    count: 3,
+    count: DELAYED.length,
     unit: "kayıt",
     status: "done",
     sources: [
@@ -99,7 +99,8 @@ const HOUR = 3600_000;
 
 /** Ayarlar: asistanın plan limitleri ve son sohbetin bağlamı, yan yana (iki sütun, boşluk kalmasın). */
 export function UsageWell() {
-  const [now] = useState(() => Date.now());
+  // Uygulamanın "şimdi"si: sıfırlanma günleri öteki ekranlardaki tarihle aynı takvimden.
+  const now = TODAY.getTime();
   return (
     <Well labelledBy="ayar-asistan-limit" className="lg:col-span-2">
       <WellTitle id="ayar-asistan-limit" hint="Asistan saatlik ve haftalık pencerelerle çalışır; dolan pencere sıfırlanınca yeniden açılır.">
@@ -117,9 +118,10 @@ export function UsageWell() {
             { label: "Haftalık · Görsel Üretimi", used: 0.05, resetsAt: now + 4 * 24 * HOUR },
           ]}
         />
-        <div className="grid content-start gap-2">
-          <p className="text-small font-medium text-body">Son Sohbetin Bağlamı</p>
+        {/* Döküm kartı doldurur (bileşenin kendi 18rem genişliği dar kullanım için). */}
           <ContextMeter
+            label="Son Sohbetin Bağlamı"
+            className="block w-full [&_[id$=-panel]]:w-full"
             max={200000}
             defaultOpen
             parts={[
@@ -129,7 +131,6 @@ export function UsageWell() {
               { label: "Dosyalar", tokens: 9600 },
             ]}
           />
-        </div>
       </div>
     </Well>
   );

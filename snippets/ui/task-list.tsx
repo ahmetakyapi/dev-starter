@@ -131,14 +131,15 @@ export function TaskList({
     const text = draft.trim();
     if (!text) return;
     created.current += 1;
-    update([...tasks, { id: `${uid}-yeni-${created.current}`, title: text, done: false, priority: "medium" }]);
+    // Zaman damgası: kaydedilip yenilenen listede sayaç baştan başlar, kimlik yinelenmesin.
+    update([...tasks, { id: `yeni-${Date.now().toString(36)}-${created.current}`, title: text, done: false, priority: "medium" }]);
     setDraft("");
     setLive(`${text} eklendi`);
   }
 
   return (
     <section aria-labelledby={`${uid}-title`} className={cn("rounded-xl bg-surface p-2", className)}>
-      <header className="flex items-start justify-between gap-3 px-3 pt-3 pb-3">
+      <header className="flex flex-wrap items-start justify-between gap-3 px-3 pt-3 pb-3">
         <div className="min-w-0">
           <h3 id={`${uid}-title`} className="text-small font-medium text-muted">
             {title}
@@ -204,6 +205,8 @@ export function TaskList({
                             if (el) el.indeterminate = partial;
                           }}
                           aria-describedby={`${cb}-meta`}
+                          // Etiket ayrı öğe: dokunmatikte kutunun kendisi de 44 px'lik hedef olsun.
+                          className="pointer-coarse:before:absolute pointer-coarse:before:-inset-[0.8125rem] pointer-coarse:before:content-['']"
                         />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -300,7 +303,7 @@ export function TaskList({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setDraft("")}
-            placeholder="Görev ekle, Enter ile kaydet"
+            placeholder="Yeni görev yaz"
             enterKeyHint="done"
             autoComplete="off"
             className="h-11 min-w-0 flex-1 bg-transparent text-base text-strong outline-none placeholder:text-muted pointer-fine:h-9 pointer-fine:text-small"
@@ -310,7 +313,7 @@ export function TaskList({
             disabled={!draft.trim()}
             className="inline-flex h-11 shrink-0 items-center rounded-md bg-cta px-3 text-small font-semibold text-on-brand shadow-cta transition-opacity duration-150 disabled:cursor-default disabled:bg-none disabled:bg-surface-raised disabled:text-muted disabled:shadow-none pointer-fine:h-8"
           >
-            Ekle
+            Görevi Ekle
           </button>
         </form>
       </div>

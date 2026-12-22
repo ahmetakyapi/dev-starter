@@ -105,7 +105,7 @@ export function NoticeDeck({ items, label = "Duyurular", interval = 6000, onDism
               onDismiss?.();
             }}
             aria-label={`${label}: kapat`}
-            className="grid size-8 place-items-center rounded-full text-muted hover:bg-surface hover:text-strong [&_svg]:size-4"
+            className="grid size-11 place-items-center rounded-full text-muted pointer-fine:size-8 hover:bg-surface hover:text-strong [&_svg]:size-4"
           >
             <X aria-hidden />
           </button>
@@ -114,7 +114,7 @@ export function NoticeDeck({ items, label = "Duyurular", interval = 6000, onDism
               type="button"
               onClick={() => setIndex((i) => (i + 1) % items.length)}
               aria-label={`${(index % items.length) + 1}/${items.length} · Sıradaki duyuru`}
-              className="min-h-8 rounded-full px-1.5 text-micro font-semibold text-muted tabular-nums hover:text-strong"
+              className="min-h-11 min-w-11 rounded-full px-1.5 pointer-fine:min-h-8 pointer-fine:min-w-8 text-micro font-semibold text-muted tabular-nums hover:text-strong"
             >
               {(index % items.length) + 1}/{items.length}
             </button>

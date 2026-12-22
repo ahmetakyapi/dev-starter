@@ -1,0 +1,1 @@
+Hydration hatası, sunucu ile tarayıcı farklı HTML ürettiği için çıkıyordu: sunucu tarihi UTC'ye, tarayıcı ise yerel saate göre biçimliyordu. `timeZone: 'Europe/Istanbul'` parametresi eklenince hata düzeldi.

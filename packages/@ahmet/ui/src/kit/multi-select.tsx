@@ -96,6 +96,8 @@ export function MultiSelect({
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const search = useRef<HTMLInputElement>(null);
+  /** Kaldırılan çipin sırası: çizimden sonra odak oradaki komşuya geçer. */
+  const removedAt = useRef<number | null>(null);
 
   const [inner, setInner] = useState<string[]>([...defaultValue]);
   const selected = value ? [...value] : inner;
@@ -161,6 +163,14 @@ export function MultiSelect({
     setOpen(false);
     if (returnFocus) toggle.current?.focus();
   }
+
+  // Çip kaldırılınca butonu da gider: odak yerine gelen çipe, yoksa öncekine, hiç kalmadıysa tetikleyiciye.
+  useEffect(() => {
+    if (removedAt.current === null) return;
+    const chips = root.current?.querySelectorAll<HTMLButtonElement>("[data-chip-remove]") ?? [];
+    (chips[Math.min(removedAt.current, chips.length - 1)] ?? toggle.current)?.focus();
+    removedAt.current = null;
+  });
 
   // Açılınca odak aramaya.
   useEffect(() => {
@@ -243,7 +253,9 @@ export function MultiSelect({
         <div
           onClick={(event) => {
             // Kutunun boş yerine tıklamak da açar; çip ve butonların kendi işi var.
-            if (event.target === event.currentTarget) (open ? closePanel(true) : openPanel());
+            if (event.target !== event.currentTarget) return;
+            if (open) closePanel(true);
+            else openPanel();
           }}
           className={cn(
             "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken px-1.5 py-1.5 shadow-well transition-[border-color,box-shadow]",
@@ -256,7 +268,7 @@ export function MultiSelect({
           {chosen.length ? (
             // `contents` Safari'de liste rolünü siler; `role` geri verir.
             <ul role="list" aria-label="Seçilenler" className="contents">
-              {shown.map((option) => (
+              {shown.map((option, index) => (
                 <li
                   key={option.value}
                   className="flex h-8 max-w-full items-center gap-0.5 rounded-full border border-line bg-overlay pr-0.5 pl-3 text-small font-semibold text-strong shadow-raised"
@@ -264,10 +276,16 @@ export function MultiSelect({
                   <span className="truncate">{option.label}</span>
                   <button
                     type="button"
+                    data-chip-remove=""
                     aria-label={`${option.label} seçimini kaldır`}
                     disabled={disabled}
-                    onClick={() => removeValue(option.value)}
-                    className="relative grid size-7 shrink-0 place-items-center rounded-full text-muted transition-colors before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default focus-visible:outline-2 focus-visible:outline-line-focus pointer-fine:size-6 pointer-fine:before:hidden"
+                    // Basılı tutulan Enter, odak komşuya geçtikçe bütün çipleri silmesin.
+                    onKeyDown={(event) => event.repeat && event.key === "Enter" && event.preventDefault()}
+                    onClick={() => {
+                      removedAt.current = index;
+                      removeValue(option.value);
+                    }}
+                    className="relative grid size-7 shrink-0 place-items-center rounded-full text-muted transition-colors before:absolute before:-inset-x-2 before:-inset-y-2 before:content-[''] enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default focus-visible:outline-2 focus-visible:outline-line-focus pointer-fine:size-6 pointer-fine:before:hidden"
                   >
                     <X aria-hidden className="size-3.5" strokeWidth={2.25} />
                   </button>
@@ -289,7 +307,6 @@ export function MultiSelect({
             aria-controls={panelId}
             aria-labelledby={`${labelId} ${summaryId}`}
             aria-describedby={describedBy}
-            aria-invalid={error ? true : undefined}
             disabled={disabled}
             onClick={() => (open ? closePanel(true) : openPanel())}
             onKeyDown={(event) => {
@@ -324,6 +341,9 @@ export function MultiSelect({
               aria-label={searchPlaceholder}
               aria-autocomplete="list"
               aria-expanded={open}
+              // Buton rolü `aria-invalid` taşıyamaz; hata tetikleyicide açıklamayla, burada durumla okunur.
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? errorId : undefined}
               aria-controls={listId}
               aria-activedescendant={open && activeOption ? `${listId}-${active}` : undefined}
               autoComplete="off"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ElementType } from "react";
+import { useState, type CSSProperties, type ElementType } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,12 +58,11 @@ type StreamTextProps = {
 };
 
 export function StreamText({ text, streaming = false, effect = "blur", as: Tag = "p", className }: StreamTextProps) {
-  const parts = settled(text, streaming).split(/(\s+)/);
-  const seen = useRef(0);
-  const before = seen.current;
-  useEffect(() => {
-    seen.current = parts.length;
-  });
+  const visible = settled(text, streaming);
+  const parts = visible.split(/(\s+)/);
+  // `before`: bu parçadan önce ekranda olan sözcük sayısı; gecikme ondan sonrasına verilir.
+  const [seen, setSeen] = useState({ visible, count: parts.length, before: 0 });
+  if (seen.visible !== visible) setSeen({ visible, count: parts.length, before: seen.count });
 
   return (
     <>
@@ -82,7 +81,7 @@ export function StreamText({ text, streaming = false, effect = "blur", as: Tag =
             <span
               key={i}
               className="ui-stream-word"
-              style={{ "--stream-delay": `${Math.min(Math.max(0, i - before) / 2, MAX_STEPS) * STEP_MS}ms` } as CSSProperties}
+              style={{ "--stream-delay": `${Math.min(Math.max(0, i - seen.before) / 2, MAX_STEPS) * STEP_MS}ms` } as CSSProperties}
             >
               {part}
             </span>

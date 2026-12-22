@@ -202,7 +202,7 @@ export function Metric({ label, value, unit, delta, deltaLabel, goodWhen, spark,
 export type AgingBucket = { id: string; label: string; value: number; count: number };
 export function AgingBars({ buckets, format, className }: { buckets: readonly AgingBucket[]; format: (value: number) => string; className?: string }) {
   const total = buckets.reduce((s, b) => s + b.value, 0) || 1;
-  const tones = ["bg-warning/45", "bg-warning", "bg-danger/70", "bg-danger"];
+  const tones = ["bg-chart-3", "bg-warning", "bg-danger/60", "bg-danger"];
   const summary = buckets.map((b) => `${b.label}: ${format(b.value)}, ${b.count} fatura`).join("; ");
   return (
     <div className={cn("grid gap-2", className)}>
@@ -378,8 +378,8 @@ export type CandidateItem = { id: string; title: string; detail: string; action?
 export function CandidateStrip({ items, className }: { items: readonly CandidateItem[]; className?: string }) {
   if (items.length === 0) return null;
   return (
-    <section aria-label="Olası Ortak Arızalar" className={cn("overflow-hidden rounded-xl bg-warning-wash ring-1 ring-warning/30", className)}>
-      <ul role="list" className="divide-y divide-warning/20">
+    <section aria-label="Olası Ortak Arızalar" className={cn("overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line", className)}>
+      <ul role="list" className="divide-y divide-line-soft">
         {items.map((c) => (
           <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
             <AlertTriangle aria-hidden className="size-4 shrink-0 text-warning" />

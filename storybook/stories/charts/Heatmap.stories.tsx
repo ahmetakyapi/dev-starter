@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { ChartCard } from "@/components/ui/chart-card";
 import { Heatmap } from "@/components/ui/heatmap";
 import { Gallery } from "../_lib/Frame";
+import { hydrateReduced } from "../_lib/hydrate";
 import { Donem, GrafikHucre, Sahne } from "./_stage";
 import { gunluk, sayi, toplam } from "./_data";
 
@@ -114,4 +115,18 @@ export const AllVariants: Story = {
       })}
     </Gallery>
   ),
+};
+
+export const HydratedReducedMotion: Story = {
+  tags: ["!autodocs"],
+  name: "Sunucuda Çizilen, Hareket Azaltmada",
+  play: async ({ canvasElement }) => {
+    const data = gunluk({ weeks: 8, peak: 9 });
+    const { page, errors, cleanup } = await hydrateReduced(canvasElement, <Heatmap title="Sunucudan Gelen" data={data} weeks={8} />);
+    const cells = [...page.querySelectorAll<HTMLElement>("[data-i]")];
+    await expect(cells.length).toBeGreaterThan(40);
+    await expect(cells.filter((cell) => getComputedStyle(cell).opacity !== "1")).toHaveLength(0);
+    await expect(errors).toEqual([]);
+    cleanup();
+  },
 };

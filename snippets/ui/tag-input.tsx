@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
  * `formData.getAll(name)`.
  *
  * Çip beyaz karo, 0.9'dan büyüyerek gelir (hareket azaltanda yalnız solar).
- * Kapatma butonu dokunmatikte 32 px; asıl dokunmatik yol çipin kendisi
+ * Kapatma butonu dokunmatikte 28 px görünür, dokunma alanı 44 px; asıl dokunmatik yol çipin kendisi
  * değil Backspace olmadığı için buton her çipte görünür durur.
  *
  *   <TagInput label="Beceriler" suggestions={["Figma", "React", "Kullanıcı Araştırması"]}
@@ -89,7 +89,7 @@ export function TagInput({
     onValueChange?.(next);
   }
 
-  function add(raw: readonly string[]) {
+  function add(raw: readonly string[], keepDraft = false) {
     const next = [...tags];
     const added: string[] = [];
     for (const item of raw) {
@@ -103,7 +103,7 @@ export function TagInput({
       update(next);
       setMessage(`${added.join(", ")} eklendi`);
     }
-    setDraft("");
+    if (!keepDraft) setDraft("");
     setActive(-1);
   }
 
@@ -146,7 +146,8 @@ export function TagInput({
     const text = event.clipboardData.getData("text");
     if (!/[,\n]/.test(text)) return;
     event.preventDefault();
-    add(text.split(/[,\n]/));
+    // Yarım yazılan etiket yapıştırmayla silinmez, alanda kalır.
+    add(text.split(/[,\n]/), true);
   }
 
   return (
@@ -158,7 +159,7 @@ export function TagInput({
         <div
           onClick={() => inputRef.current?.focus()}
           className={cn(
-            "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken shadow-well px-1.5 py-1.5 transition-[color,background-color,border-color,box-shadow]",
+            "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken shadow-well px-1.5 py-1.5 pointer-coarse:gap-y-3 transition-[color,background-color,border-color,box-shadow]",
             "has-[input:focus-visible]:border-line-focus has-[input:focus-visible]:shadow-focus has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-line-focus",
             error && "border-danger",
             disabled ? "cursor-default opacity-50" : "cursor-text hover:border-primary-soft",
@@ -191,7 +192,7 @@ export function TagInput({
                         event.stopPropagation();
                         remove(index);
                       }}
-                      className="grid size-7 place-items-center rounded-full text-muted transition-colors enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default pointer-fine:size-6"
+                      className="relative grid size-7 place-items-center rounded-full text-muted transition-colors enabled:hover:bg-surface-raised enabled:hover:text-strong disabled:cursor-default pointer-coarse:before:absolute pointer-coarse:before:-inset-2 pointer-coarse:before:content-[''] pointer-fine:size-6"
                     >
                       <X aria-hidden className="size-3.5" strokeWidth={2.25} />
                     </button>

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Ürün turu: yeni kullanıcıya ekranın önemli parçalarını sırayla gösterir.
  * Sayfa karartılır, hedef öğe bir "pencere" ile açıkta kalır; yanında kısa
- * başlık + bir cümle, "2 / 4" ve Geri / İleri. Dört-beş adımı geçme: uzun
+ * başlık + bir cümle, "2 / 4", Geri ve sıradaki adımı söyleyen buton. Dört-beş adımı geçme: uzun
  * tur okunmaz, atlanır. Tur bir kez gösterilir; tekrar açma yolu (bir
  * "Turu Başlat" butonu) ekranda kalır.
  *
@@ -57,7 +57,7 @@ type ProductTourProps = {
   steps: readonly TourStep[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Son adımda "Bitir"e basılınca (Escape ya da Geç ile kapatmada değil). */
+  /** Gösterilecek adım kalmayınca "Turu Bitir"e basılınca (Escape ya da Geç ile kapatmada değil). */
   onFinish?: () => void;
   /** Turun adı (ekran okuyucu): "Pano Turu". */
   label?: string;
@@ -71,6 +71,11 @@ const find = (target: string) =>
 /** `from`dan sonra hedefi sayfada olan ilk adım; yoksa -1. */
 const nextWithTarget = (steps: ProductTourProps["steps"], from: number) =>
   steps.findIndex((s, i) => i > from && find(s.target) !== null);
+/** `from`dan önce hedefi sayfada olan en yakın adım; yoksa -1. */
+function previousWithTarget(steps: ProductTourProps["steps"], from: number) {
+  for (let i = from - 1; i >= 0; i--) if (find(steps[i].target)) return i;
+  return -1;
+}
 
 export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ürün Turu" }: ProductTourProps) {
   const [index, setIndex] = useState(0);
@@ -142,14 +147,16 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
   }, [open, index]);
 
   function next() {
-    if (index === steps.length - 1) {
-      onFinish?.();
-      onOpenChange(false);
-      return;
-    }
     const following = nextWithTarget(steps, index);
-    if (following === -1) onOpenChange(false);
-    else setIndex(following);
+    if (following !== -1) return setIndex(following);
+    // Kalan adımların hedefi sayfada yoksa da tur bitmiştir.
+    onFinish?.();
+    onOpenChange(false);
+  }
+
+  function back() {
+    const before = previousWithTarget(steps, index);
+    if (before !== -1) setIndex(before);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -159,9 +166,9 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
       next();
-    } else if (event.key === "ArrowLeft" && index > 0) {
+    } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      setIndex(index - 1);
+      back();
     } else if (event.key === "Tab") {
       const items = [...(card.current?.querySelectorAll<HTMLElement>("button:not(:disabled)") ?? [])];
       if (!items.length) return;
@@ -191,6 +198,9 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
           left: Math.min(Math.max(16, box.left), vw - 16 - 352),
         };
   const titleId = `tour-title-${index}`;
+  // Hedefi olmayan adım sayılmaz: buton gerçekten gidilecek adımı söyler.
+  const following = nextWithTarget(steps, index);
+  const canGoBack = previousWithTarget(steps, index) !== -1;
 
   return createPortal(
     <div className="fixed inset-0 z-[90]">
@@ -237,18 +247,19 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
         <p id={`${titleId}-body`} className="mt-1.5 text-base">
           {step.body}
         </p>
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <div aria-hidden className="flex gap-1">
+        {/* Uzun başlıkta butonlar noktaların altına iner, orada da sığmayan ad kısalır. */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div aria-hidden className="flex shrink-0 gap-1">
             {steps.map((s, i) => (
               <span key={s.title} className={cn("h-1.5 rounded-full transition-[width,background-color] duration-300", i === index ? "w-4 bg-primary" : "w-1.5 bg-line-strong")} /* davranis-ok: adım noktası etkin olunca uzar; 6 px'lik tek öğe */ />
             ))}
           </div>
-          <div className="flex gap-2">
-            {index > 0 ? (
+          <div className="ml-auto flex max-w-full min-w-0 gap-2">
+            {canGoBack ? (
               <button
                 type="button"
-                onClick={() => setIndex(index - 1)}
-                className="min-h-10 rounded-md px-3 text-base font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong"
+                onClick={back}
+                className="min-h-10 shrink-0 rounded-md px-3 text-base font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong"
               >
                 Geri
               </button>
@@ -256,9 +267,9 @@ export function ProductTour({ steps, open, onOpenChange, onFinish, label = "Ür�
             <button
               type="button"
               onClick={next}
-              className="min-h-10 rounded-md bg-primary px-4 text-base font-semibold text-on-primary shadow-cta transition-[background-color,scale] duration-150 hover:bg-primary-hover active:scale-[0.97]"
+              className="min-h-10 min-w-0 rounded-md bg-primary px-4 text-base font-semibold text-on-primary shadow-cta transition-[background-color,scale] duration-150 hover:bg-primary-hover active:scale-[0.97]"
             >
-              {index === steps.length - 1 ? "Bitir" : "İleri"}
+              <span className="block truncate">{following === -1 ? "Turu Bitir" : `Sırada: ${steps[following].title}`}</span>
             </button>
           </div>
         </div>

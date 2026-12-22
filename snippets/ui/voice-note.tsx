@@ -204,6 +204,11 @@ export function VoiceNote({
   );
 }
 
+/** Ses öğesi React'in dışında yaşar; konumu yalnız olay anında buradan yazılır. */
+function seekAudio(audio: HTMLAudioElement, sec: number) {
+  audio.currentTime = sec;
+}
+
 type PlayerState = { playing: boolean; current: number; duration: number };
 
 export function VoiceNotePlayer({
@@ -269,7 +274,7 @@ export function VoiceNotePlayer({
 
   function seek(sec: number) {
     const next = Math.min(duration, Math.max(0, sec));
-    if (audio) audio.currentTime = next;
+    if (audio) seekAudio(audio, next);
     else onSeek?.(next);
   }
 

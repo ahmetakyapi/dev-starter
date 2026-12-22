@@ -344,7 +344,7 @@ Portfolyo, Portal. Ölçüler kaynak analizinden, bileşen seçimi `guides/10` �
 - **Durum:** iş durumu ikon ŞEKLİYLE (`status-icon`); gecikme yalnız metin rengi; gri rozet tür ve
   kilit; tek açık tonlu rozet kayıt başına en çok bir. Kayıt kimliği 2 px renkli çizgi, asla durum.
 - **Sayaç:** "12 / 12", ilk sayı koyu, bölü ve toplam soluk. Meta hap: etiket gri, değer koyu.
-- **Eylem:** birincil koyu hap (`bg-strong text-page`), ikincil çerçeveli hap; satır eylemi hover'da.
+- **Eylem:** birincil hap; ürün uygulamasında vurgu renginde (`bg-primary`), kişisel sayfada koyu (`bg-strong text-page`), ikincil çerçeveli hap; satır eylemi hover'da.
 - **Yapay zeka:** sohbet balonu değil iş akışında: öneri çipleri, "Hazırlayan: asistan" künyesi,
   `approval-card` / `ApprovalStrip`, `tool-policy-list`.
 - **Ürün ekranı vitrini:** `shot-card fit` (oran verilmezse kuyu sahnenin boyunu alır; dar sahne en

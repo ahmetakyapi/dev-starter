@@ -355,10 +355,11 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
         </div>
       ),
     },
-    { key: "region", width: "11.5rem", header: "Bölge", sortable: true, sortValue: (c) => c.regionId, render: (c) => (
-        <div>
+    { key: "region", width: "10rem", header: "Bölge", sortable: true, sortValue: (c) => c.regionId, render: (c) => (
+        // Mahalle bu genişlikte "Orga…" kalıyordu: ipucunda, telefonda ve ayrıntıda tam okunur.
+        <div title={c.district}>
           <span className="text-body">{region(c.regionId).name}</span>
-          <span className="text-small text-muted">{c.district}</span>
+          <span className="sr-only">, {c.district}</span>
         </div>
       ) },
     {
@@ -414,10 +415,11 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
       subtitle: `${c.id} · ${KIND_LABEL[c.kind]} · ${c.voltage}`,
       leading: <Avatar name={c.name} size="sm" />,
       value: accountOf(c.id).balance > 0 ? tl(accountOf(c.id).balance) : kwh(c.baseKwh),
-      meta: reason ? `${reason} · ${region(c.regionId).name}` : `${region(c.regionId).name} · ${c.district}`,
+      meta: reason ?? `${region(c.regionId).name} · ${c.district}`,
       status: (
         <span className="flex flex-wrap gap-1">
-          <CustomerBadge status={c.status} />
+          {/* Riskli ve aktif: "Aktif" bir şey söylemiyor, neden metnine yer kalır. */}
+          {reason && c.status === "aktif" ? null : <CustomerBadge status={c.status} />}
           {reason ? <Badge tone={reason.startsWith("Sayaç") ? "warning" : "danger"}>Riskli</Badge> : null}
         </span>
       ),
@@ -435,6 +437,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
           <>
             <Button
               variant="secondary"
+              size="sm"
               onClick={() => {
                 const everyone = rows;
                 const head = ["Abone No", "Ad", "Tür", "Bölge", "Tedarikçi", "Açık Bakiye (TL)", "Durum", "Risk"];
@@ -453,8 +456,8 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
               <Download /> Envanter CSV
             </Button>
             {canEdit ? (
-              <a className={buttonClass({ variant: "primary" })} href={href("register")}>
-                <UserPlus /> Yeni Abone
+              <a className={buttonClass({ variant: "primary", size: "sm" })} href={href("register")}>
+                <UserPlus aria-hidden /> Yeni Abone
               </a>
             ) : null}
           </>
@@ -476,7 +479,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
         <Panel title="Abone Listesi" note={chips.length ? `${fmtNum(rows.length)} sonuç, ${fmtNum(stats.total)} abone içinde` : "Varsayılan sıra: riskli önce. Süzgeç ve sıralama adresle birlikte durur."} id="musteri-liste">
           <div className="space-y-3 border-b border-line-soft px-4 py-3 sm:px-5">
             <FilterBar
-              search={{ value: q, onChange: setQ, placeholder: "Ad, abone no, tesisat no, sayaç seri no, kimlik/VKN", label: "Abone Ara" }}
+              search={{ value: q, onChange: setQ, placeholder: "Ad, abone no, sayaç seri no", label: "Ad, abone no, tesisat no, sayaç seri no ya da kimlik/VKN ile ara" }}
               filters={chips}
               onRemoveFilter={(id) => {
                 if (id === "q") setQ("");
@@ -527,7 +530,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
                 minWidth="64rem"
                 empty={
                   <EmptyStateX
-                    title="Bu süzgece uyan abone yok."
+                    title="Bu Süzgece Uyan Abone Yok"
                     hint="Aramayı kısaltın, bir süzgeci kaldırın ya da görünümü değiştirin."
                     action={
                       <Button variant="secondary" size="sm" onClick={clearFilters}>
@@ -543,7 +546,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
             {items.length ? (
               <RecordList label="Abone Listesi" items={items} />
             ) : (
-              <EmptyStateX title="Bu süzgece uyan abone yok." hint="Süzgeçleri temizleyin." action={<Button variant="secondary" size="sm" onClick={clearFilters}>Süzgeçleri Temizle</Button>} />
+              <EmptyStateX title="Bu Süzgece Uyan Abone Yok" hint="Süzgeçleri temizleyin." action={<Button variant="secondary" size="sm" onClick={clearFilters}>Süzgeçleri Temizle</Button>} />
             )}
           </div>
 
@@ -948,7 +951,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                               height="h-44"
                             />
                           ) : (
-                            <EmptyState variant="inline" title="Henüz tüketim verisi yok." hint="İlk okuma sonrasında grafik oluşur." />
+                            <EmptyState variant="inline" title="Henüz Tüketim Verisi Yok" hint="İlk okuma sonrasında grafik oluşur." />
                           )}
                         </div>
                       </Panel>
@@ -968,7 +971,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                     <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-5">
                       <Panel title="Tesisat Sayaçları" note={`Tesisat ${c.installation}`} id="detay-sayac">
                         {meters.length === 0 ? (
-                          <EmptyState variant="inline" title="Bu tesisata sayaç atanmamış." className="px-4" />
+                          <EmptyState variant="inline" title="Bu Tesisata Sayaç Atanmamış" className="px-4" />
                         ) : (
                           <ul className="divide-y divide-line-soft">
                             {meters.map((m) => (
@@ -989,7 +992,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                       </Panel>
                       <Panel title="Son Okumalar" note="Doğrulanmış ve düzeltilmiş okumalar" id="detay-okuma">
                         {readings.length === 0 ? (
-                          <EmptyState variant="inline" title="Henüz okuma yok." className="px-4" />
+                          <EmptyState variant="inline" title="Henüz Okuma Yok" className="px-4" />
                         ) : (
                           <div className="overflow-x-auto">
                             <table className="w-full min-w-[34rem] text-left text-base">
@@ -1039,7 +1042,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                     <div className="mt-4">
                       <Panel title="Fatura Geçmişi" note={account.balance > 0 ? `Açık bakiye ${tl(account.balance)}` : "Açık bakiye yok"} id="detay-fatura">
                         {invoices.length === 0 ? (
-                          <EmptyState variant="inline" title="Bu aboneye henüz fatura kesilmedi." className="px-4" />
+                          <EmptyState variant="inline" title="Bu Aboneye Henüz Fatura Kesilmedi" className="px-4" />
                         ) : (
                           <ul className="divide-y divide-line-soft">
                             {[...invoices].reverse().slice(0, 8).map((i) => (
@@ -1076,7 +1079,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                       ) : null}
                       <Panel title="Ödeme Hareketleri" note="Kanal, gecikme zammı ve mutabakat dahil" id="detay-odeme">
                         {payments.length === 0 ? (
-                          <EmptyState variant="inline" title="Bu aboneye ait ödeme kaydı yok." className="px-4" />
+                          <EmptyState variant="inline" title="Bu Aboneye Ait Ödeme Kaydı Yok" className="px-4" />
                         ) : (
                           <ul className="divide-y divide-line-soft">
                             {[...payments].reverse().slice(0, 8).map((p) => (

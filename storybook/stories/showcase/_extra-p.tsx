@@ -9,8 +9,8 @@ import { KeyValueList } from "@/components/ui/key-value-list";
 import { Money } from "@/components/ui/money";
 import { Stamp } from "@/components/ui/stamp";
 import { WorkspaceSwitcher } from "@/components/ui/workspace-switcher";
-import { CUSTOMERS, DELAYED, ORDERS, TODAY, WORKSPACE, customer, daysBetween, num, tl, type Ticket } from "./_data";
-import { Well, WellTitle, useApp } from "./_ui";
+import { CUSTOMERS, DELAYED, OPEN_TICKETS, ORDERS, PRIORITIES, WORKSPACE, customer, num, type Ticket } from "./_data";
+import { Well, WellTitle, href } from "./_ui";
 
 /**
  * Dördüncü görsel turunun Pusula yerleşimleri (Fixora, Brick, Noticeline ve
@@ -21,30 +21,33 @@ import { Well, WellTitle, useApp } from "./_ui";
 
 const DAY = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
 
-/* ── Pano: gecikenler ─────────────────────────────────────────────────── */
+/* ── Pano: yanıt bekleyen talepler ────────────────────────────────────── */
 
-/** En eski geciken siparişler: kim, kaç gündür, ne tutarda; tek tıkla müşteriye yazmaya götürür. */
-export function DelayedAttentionCard({ className }: { className?: string }) {
-  const { navigate } = useApp();
+/**
+ * Bugün bakılacak talepler: gecikme kartındaki siparişlere bağlı olanlar
+ * DIŞINDA kalan açık talepler, önceliğe göre. Aynı sipariş panoda iki kez
+ * sayılmaz; satırdaki bağlantı talebi açar.
+ */
+export function OpenTicketsCard({ className }: { className?: string }) {
+  const delayedIds = new Set(DELAYED.map((o) => o.id));
+  const rows = OPEN_TICKETS.filter((t) => !t.orderId || !delayedIds.has(t.orderId)).sort(
+    (a, b) => PRIORITIES.indexOf(a.priority) - PRIORITIES.indexOf(b.priority) || a.date.getTime() - b.date.getTime(),
+  );
   return (
-    <Well labelledBy="pano-geciken" className={className}>
-      <WellTitle id="pano-geciken" hint="En eski gecikmeden başlayarak; her satırda müşteriye yazmak tek tık.">
-        Geciken Siparişler
-      </WellTitle>
+    <Well className={className}>
       <AttentionList
-        title="Bugün Bakılacaklar"
+        title="Diğer Açık Talepler"
         headingLevel={3}
-        emptyText="Geciken sipariş yok."
-        items={DELAYED.slice(0, 4).map((o) => ({
-          id: o.id,
-          title: customer(o.customerId).name,
-          subject: o.id,
-          tone: "danger" as const,
-          detail: `${num.format(Math.max(0, daysBetween(o.date, TODAY)))} gündür gecikmiş · ${tl.format(o.total)}`,
+        emptyText="Açık talep kalmadı."
+        items={rows.map((t) => ({
+          id: t.id,
+          title: t.subject,
+          tone: t.firstResponseMin === null || t.priority === "Yüksek" ? ("warning" as const) : ("neutral" as const),
+          detail: `${customer(t.customerId).name} · ${t.firstResponseMin === null ? "İlk yanıt bekliyor" : t.status === "Beklemede" ? "Müşteride bekliyor" : `${t.priority} öncelik`}`,
           action: (
-            <button type="button" onClick={() => navigate("inbox")}>
-              Müşteriye Yaz
-            </button>
+            <a href={href("inbox", { ticket: t.id })} aria-label={`Talebi Aç: ${t.subject}`} className="inline-block py-0.5">
+              Talebi Aç
+            </a>
           ),
         }))}
       />

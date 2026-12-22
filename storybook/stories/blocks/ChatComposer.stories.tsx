@@ -75,7 +75,7 @@ export const Typed: Story = {
     const area = canvas.getByLabelText("Mesaj");
     await userEvent.type(area, "Geçen çeyreğin destek taleplerini özetle.{Shift>}{Enter}{/Shift}En sık üç sorunu örnekleriyle çıkar.");
     await expect(area).toHaveValue("Geçen çeyreğin destek taleplerini özetle.\nEn sık üç sorunu örnekleriyle çıkar.");
-    await expect(canvas.getByRole("button", { name: "Gönder" })).toBeEnabled();
+    await expect(canvas.getByRole("button", { name: "Mesajı Gönder" })).toBeEnabled();
   },
 };
 
@@ -86,7 +86,7 @@ export const Sending: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const area = canvas.getByLabelText("Mesaj");
-    await expect(canvas.getByRole("button", { name: "Gönder" })).toBeDisabled();
+    await expect(canvas.getByRole("button", { name: "Mesajı Gönder" })).toBeDisabled();
     await userEvent.type(area, "Açık talepleri önceliğe göre sırala{Enter}");
     await expect(args.onSend).toHaveBeenCalledWith("Açık talepleri önceliğe göre sırala");
     await waitFor(() => expect(area).toHaveValue(""));

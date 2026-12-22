@@ -33,7 +33,12 @@ test("env: üretim derlemesi site adresi olmadan durur", () => {
 
 test("env: üretimde AUTH_SECRET zorunlu", () => {
   assert.throws(() => parseServerEnv({ NODE_ENV: "production" }), /AUTH_SECRET/);
-  assert.doesNotThrow(() => parseServerEnv({ NODE_ENV: "production", AUTH_SECRET: "x" }));
+  assert.doesNotThrow(() => parseServerEnv({ NODE_ENV: "production", AUTH_SECRET: "x".repeat(32) }));
+});
+
+test("env: kısa sır reddedilir", () => {
+  assert.throws(() => parseServerEnv({ AUTH_SECRET: "kisa" }), /AUTH_SECRET/);
+  assert.throws(() => parseServerEnv({ CRON_SECRET: "abc" }), /CRON_SECRET/);
 });
 
 test("env: yarım sağlayıcı yapılandırması reddedilir", () => {

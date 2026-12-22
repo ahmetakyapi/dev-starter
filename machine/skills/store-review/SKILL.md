@@ -61,7 +61,7 @@ yapılacağını söyler. **Karar Ahmet'in**: skill gönderimi engellemez, bulgu
 6. **İnceleme notu taslağı**: `assets/review-note.md` şablonunu doldur.
    Koddan doğrulanamayan cümleyi sil (ör. "tekrar dene düğmesi var" yazmadan
    önce düğmeyi bul).
-7. **Raporu yaz**: `docs/magaza/inceleme-<YYYY-MM-DD>.md` (biçim § 5),
+7. **Raporu yaz**: `docs/store/review-<YYYY-MM-DD>.md` (biçim § 5),
    sohbete yol + üç satır özet.
 
 ## 3. Elle Bakılacaklar (Tarayıcı Göremez)
@@ -99,7 +99,7 @@ kelimesine alınır (madde, cümle, cihaz, derleme). Dört yoldan biri seçilir:
 **İtiraz** (uyduk, açıklama işe yaramadı) · **Yorum sor** (madde belirsiz).
 Kısa, kibar, İngilizce bir Resolution Center cevabı ve inceleme notunun
 başına "For Guideline X we changed…" satırı taslaklanır. Vaka projenin
-`docs/magaza/ret-gunlugu.md` dosyasına işlenir; yeni bir kural çıktıysa
+`docs/store/rejection-log.md` dosyasına işlenir; yeni bir kural çıktıysa
 `reference/rules.md`ye ve bu dosyanın "Kaçınılacak Hatalar" bölümüne öneri
 olarak getirilir.
 

@@ -19,7 +19,7 @@ Bug bildirimi
     ↓
 5. REGRESSION — Mevcut testlerin hala geçtiğini doğrula
     ↓
-6. DOCUMENT — knowledge/mistakes.md'ye ekle
+6. DOCUMENT — hata sınıfı yeniyse mistakes.md taslağı öner
     ↓
 7. GATE — Gate Agent kalite kontrolü
 ```
@@ -60,7 +60,7 @@ test('should [beklenen davranış] when [koşul]', () => {
 
 ```bash
 # Sadece ilgili test dosyasını çalıştır
-npm test -- --grep "[test adı]"
+node --import tsx --test tests/<dosya>.test.ts
 
 # Tüm test suite'i çalıştır
 npm test
@@ -74,7 +74,8 @@ npm test
 
 ### 6. Document
 
-Bug'ı `knowledge/mistakes.md`'ye ekle:
+Hata sınıfı yeniyse `knowledge/mistakes.md` için taslak öner; onaysız yazma
+(`rules/self-improvement.md`). Biçim:
 
 ```markdown
 ### [N]. [Bug Başlığı]
@@ -110,4 +111,4 @@ Gate Agent'a gönder — normal 6+1 adımlı kalite kontrolü uygulanır.
 - "Hızlı fix" diye shortcut almak
 - Bug'ı düzeltirken scope genişletmek (refactoring)
 - Semptomu düzeltip root cause'u bırakmak
-- `mistakes.md`'yi güncellememek (aynı bug tekrar edilir)
+- Yeni hata sınıfını taslak olarak önermeden kapatmak (aynı bug tekrar edilir)

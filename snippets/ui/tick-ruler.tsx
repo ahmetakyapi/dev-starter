@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   type AnimationPlaybackControls,
 } from "motion/react";
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { DigitRoll } from "@/components/ui/digit-roll";
 import { cn } from "@/lib/utils";
 
@@ -137,18 +137,6 @@ export function TickRuler({
     });
   };
 
-  // Dışarıdan gelen değer (denetimli kullanım): kendi yaydığımız değilse oraya kay.
-  useEffect(() => {
-    if (value === undefined) return;
-    const i = indexOf(value);
-    if (i !== shown.current) {
-      follow.current = false;
-      shown.current = i;
-      settleTo(i);
-    }
-    // Bağımlılık yalnız dış değer: kendi yaydığımız değer buraya geri döner ve atlanır.
-  }, [value]);
-
   const bound = (raw: number) => {
     const lo = -last * spacing;
     // Uçta lastik: taşan mesafenin üçte biri kadar gider.
@@ -156,6 +144,30 @@ export function TickRuler({
     if (raw < lo) return lo + (raw - lo) / 3;
     return raw;
   };
+
+  // Effect'ler ve tekerlek dinleyicisi bunlardan okur: ölçü değişince dinleyici yeniden kurulmaz.
+  const latest = useRef<{ indexOf: typeof indexOf; settleTo: typeof settleTo; dragTo: (raw: number) => void; settle: () => void } | null>(null);
+  useLayoutEffect(() => {
+    latest.current = {
+      indexOf,
+      settleTo,
+      dragTo: (raw) => x.set(bound(raw)),
+      settle: () => settleTo(clampIndex(Math.round(-x.get() / spacing))),
+    };
+  });
+
+  // Dışarıdan gelen değer (denetimli kullanım): kendi yaydığımız değilse oraya kay.
+  useEffect(() => {
+    const ruler = latest.current;
+    if (value === undefined || !ruler) return;
+    const i = ruler.indexOf(value);
+    if (i !== shown.current) {
+      follow.current = false;
+      shown.current = i;
+      ruler.settleTo(i);
+    }
+    // Bağımlılık yalnız dış değer: kendi yaydığımız değer buraya geri döner ve atlanır.
+  }, [value]);
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -191,17 +203,16 @@ export function TickRuler({
       run.current?.stop();
       follow.current = true;
       const delta = horizontal ? e.deltaX : e.deltaY;
-      x.set(bound(x.get() - delta));
+      latest.current?.dragTo(x.get() - delta);
       clearTimeout(idle);
-      idle = setTimeout(() => settleTo(clampIndex(Math.round(-x.get() / spacing))), 120);
+      idle = setTimeout(() => latest.current?.settle(), 120);
     };
     node.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       clearTimeout(idle);
       node.removeEventListener("wheel", onWheel);
     };
-    // Dinleyici ölçü değişince yeniden kurulur; okuduğu geri kalan her şey ref.
-  }, [spacing, last, reduce]);
+  }, [x]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const base = index;

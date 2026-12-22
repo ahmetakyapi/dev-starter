@@ -55,8 +55,8 @@
   --text-strong: #0a0a0a;
   --text-body: #525252;
   --text-soft: #525252;
-  /* Kuyunun (surface) üstünde de AA: sayfa 5,33 · kuyu 4,99. */
-  --text-muted: #6b6b6b;
+  /* Sayfada 6,0:1. Pay bırakır: saydam yüzeyler üst üste binince de AA (4,5) kalır. */
+  --text-muted: #636363;
   --line: rgb(0 0 0 / 0.08);
   --line-soft: rgb(0 0 0 / 0.05);
   --line-strong: rgb(0 0 0 / 0.14);
@@ -125,7 +125,7 @@
   --text-strong: #f5f5f5;
   --text-body: #a1a1a1;
   --text-soft: #a1a1a1;
-  --text-muted: #8a8a8a;
+  --text-muted: #949496;
   --line: rgb(255 255 255 / 0.08);
   --line-soft: rgb(255 255 255 / 0.05);
   --line-strong: rgb(255 255 255 / 0.15);

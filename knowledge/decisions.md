@@ -1411,6 +1411,11 @@ merdiveni alındı (ölçülen hedef: sayfa #0d0d0d → kart #1d1d1d → kart i�
 - Referanstan ALINMAYAN: tamamen gri grafik (vurgu bilgisini siler),
   çok büyük köşe yarıçapları (yoğun ekranda yer kaplar), eşik altı soluk metin.
 
+**Değişti (2026-12-22):** soluk metin genel temada da bir basamak
+güçlendi: açık `#6b6b6b` → `#636363`, koyu `#8a8a8a` → `#949496` (tema paketi
+ve iki şablon). Tek yüzeyde eski değerler yetiyordu; saydam yüzeyler üst üste
+binince (gömük sekme yuvası, seçili kart içi) oran 4,5'in altına iniyordu.
+
 *Ne zaman değişir:* bu merdiven bir projede daha tutarsa genel koyu
 temaya (`globals.css` → `--overlay`, `--surface`, `--line`) taşınır; o
 zaman bütün kataloğun kontrastı yeniden ölçülür.
@@ -2137,6 +2142,14 @@ görsel, font ve imleç alınmadı, hepsi token'la sıfırdan yazıldı.
   16 px, birincil eylem koyu hap (palet rengi yalnız bilgi taşıdığı yerde), sayfa girişi
   480 ms buğu. Sayfaların yapısı ve verisi aynı.
 
+### Değişti (2026-12-22): Uygulamada birincil buton yine vurgu renginde
+
+- Sahibi: "talepleri gör butonu siyah olmasın." 17 Kasım'da verilen karar ("Mürekkep buton
+  kalktı") bu turda sessizce geri alınmıştı. `pusula.css` ve `kuzeyova.css` birincil eylemi
+  artık `--primary` ile çizer; hap biçimi kaldı. Koyu hap yalnız kişisel sayfa dilinde.
+- Aynı ret: satır sonundaki dolu turuncu hap ve her satırda aynı durağı gösteren adım çubuğu.
+  Gecikme kartı artık tek metin söyler ("4 gün gecikti", altında söz tarihi).
+
 ### Storybook düzen koruması (2026-11-27)
 
 - Sahibi: "değişik bir edit moduna giriyoruz, çok kötü, çıkmak zor." Neden: Storybook'un tek harf
@@ -2748,3 +2761,9 @@ yalnız telefonda ve tek sütunlu dar kartta. Tutar butonun içinde değil, heme
 yanındaki metindedir.
 
 **Kapsam dışı:** Gece Stüdyosu, hero sahneleri ve Pusula kendi yönlerini korur.
+
+**Değişti (2026-12-22): "Devam" izni kalktı.** Sıra belliyken ara adımda
+"Devam"a izin vardı; Ahmet tamamen kaldırttı. Ara adımın butonu sonraki işin
+adını taşır ("Çalışma Saatlerini Gir"), son adımınki sonucu ("Salonu Yayınla").
+Buton ürünün yapamadığı işi de vaat etmez. `screen-check` bunu künyede hata,
+kodda gözden geçirilecek satır sayar.

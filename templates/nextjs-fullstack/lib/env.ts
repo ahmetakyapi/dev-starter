@@ -20,6 +20,9 @@ const blankToUndefined = (value: unknown) =>
   typeof value === "string" && value.trim() === "" ? undefined : value;
 
 const optionalString = z.preprocess(blankToUndefined, z.string().optional());
+/** Sır: tanımlıysa kısa olamaz (`npx auth secret` 32+ karakter üretir). */
+const optionalSecret = (min: number) =>
+  z.preprocess(blankToUndefined, z.string().min(min, `en az ${min} karakter`).optional());
 const optionalUrl = z.preprocess(blankToUndefined, z.url().optional());
 
 /*
@@ -34,10 +37,10 @@ export const serverSchema = z
   .object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
     DATABASE_URL: optionalUrl,
-    AUTH_SECRET: optionalString,
+    AUTH_SECRET: optionalSecret(32),
     AUTH_GITHUB_ID: optionalString,
     AUTH_GITHUB_SECRET: optionalString,
-    CRON_SECRET: optionalString,
+    CRON_SECRET: optionalSecret(16),
   })
   .superRefine((env, ctx) => {
     // Auth.js üretimde anahtarsız oturum imzalayamaz; ilk girişte değil

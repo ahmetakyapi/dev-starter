@@ -14,3 +14,9 @@ Biçim: `YYYY-MM-DD · deneme N · değişiklik (tek cümle) · önce → sonra 
 - 2026-12-07 · deneme 3 · hata mesajında bağlamın doğrulamadığı kanal ve söz taşınmaz · %88,1 → %92,3 (betik 23/24, hakem 132/144) · tutuldu (08: 9 → 14)
 - 2026-12-07 · deneme 4 · YAZAR notu son çare, tek cümle, çıkarılanı alıntılamaz · %92,3 → %97,6 (betik 24/24, hakem 140/144) · tutuldu (gereksiz not 01 ve 02'den kalktı, 05 betik 0/3 → 3/3); stopAt %95 aşıldı, döngü durdu
 - 2026-12-07 · saklı 2 · son kural · %86 → %92,1 (betik 9/9, hakem 49/54) · h1'de hakem eklenen birinci tekil özneyi bilgi ekleme saydı (2 koşu). Özet: results/2026-12-07-loop-2.md
+- 2026-12-22 · yeniden ölçüm · denetim turundan sonra (12 cevap, 3 hakemin çoğunluğu) · — → betik 12/12 · 02 (üst üste iyelik eki) ve 03 (boş durumda sonraki adım yok) düştü
+- 2026-12-22 · d5 · iki kural: aynı ek dizilmez, boş durum ilk adımı söyler · 02 ve 03 üçer koşuda tam; 07 5/6 (terim tanımı sebep ile çözümün arasında) · tutuldu
+- 2026-12-22 · d6 · tanımın yeri ve sebebin adı · 07 5/6 (uzun parantez özneyle fiilin arasında), saklı h1 5/6 ve h3 4/6: rehberin "birinci şahıs" kuralı girdide olmayan "ben"i ekletiyor · düzeltildi
+- 2026-12-22 · d7 · "kişi uydurulmaz" · hakeme verilmedi, koşu sürerken rehber değişti; yerine d8
+- 2026-12-22 · d8 · cümle terimi gösteriyorsa tanım yok · 24 cevap (8 örnek x 3): 144/144, betik 27/27; saklı 18/18 (tek okumalar 18, 18, 17; biri h3'te sonucu öne istedi) · tutuldu
+- 2026-12-22 · sınır · "kişi uydurulmaz" kuralı saklı h1 ve h3 görülerek yazıldı. İkisi artık bağımsız kanıt sayılmaz; yeni saklı örnek gerekiyor.

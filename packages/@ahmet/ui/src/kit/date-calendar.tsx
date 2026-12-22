@@ -47,7 +47,7 @@ type CommonProps = {
   /** Bu günlerde bir şey var (etkinlik, son tarih): altta soluk nokta, adında `markedLabel`. */
   markedDates?: (date: Date) => boolean;
   markedLabel?: string;
-  /** İlk görünen ay; verilmezse seçim ya da bugün. Sunucu çizimi için verin. */
+  /** İlk görünen ay; verilmezse seçim ya da bugün (sunucuda bugün bilinmez: takvim hidrasyona dek yer tutar). */
   defaultMonth?: Date;
   /** Açılınca seçili (ya da bugünkü) güne odaklan: açılır kutu içinde. */
   autoFocus?: boolean;
@@ -94,6 +94,13 @@ const key = (date: Date) =>
 const weekday = (date: Date) => (date.getDay() + 6) % 7; // Pazartesi = 0
 const sameMonth = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
 
+/** `key`in tersi: "2026-12-22" → yerel gün. */
+function fromKey(value: string) {
+  const [y, mo, d] = value.split("-").map(Number);
+  return new Date(y, mo - 1, d);
+}
+const monthOf = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
+
 const subscribe = () => () => {};
 function useTodayKey() {
   return useSyncExternalStore(
@@ -117,24 +124,48 @@ export function DateCalendar(props: DateCalendarProps) {
   const single = !isRange ? (props.value !== undefined ? props.value : innerSingle) : null;
   const range = isRange ? (props.value !== undefined ? props.value : innerRange) : null;
 
-  const anchor = day(single ?? range?.start ?? defaultMonth ?? new Date());
-  const [focused, setFocused] = useState<Date>(anchor);
-  const [month, setMonth] = useState<Date>(new Date(anchor.getFullYear(), anchor.getMonth(), 1));
+  const selectedStart = single ?? range?.start ?? null;
+  const anchor = selectedStart ?? defaultMonth ?? null;
+  const [focusedState, setFocused] = useState<Date | null>(anchor && day(anchor));
+  const [monthState, setMonth] = useState<Date | null>(anchor && monthOf(anchor));
+  // Seçim ve `defaultMonth` yoksa bugünden açılır. Bugün yalnız istemcide okunur: statik
+  // sayfa başka ayda derlenmiş olabilir. O ana dek sabit bir ay GÖRÜNMEZ yer tutar.
+  const pending = monthState === null && todayKey === null;
+  const focused = focusedState ?? fromKey(todayKey ?? "2024-01-01");
+  const month = monthState ?? monthOf(focused);
   const [direction, setDirection] = useState(0);
   const [hovered, setHovered] = useState<Date | null>(null);
   const [gridFocus, setGridFocus] = useState(false);
+
+  // Seçim dışarıdan değişti (hazır aralık, "Yarın" butonu): takvim o aya gider. Kendi
+  // seçiminde odak zaten o gündedir; odak (DOM) taşınmaz.
+  const startKey = selectedStart && key(selectedStart);
+  const [seenStart, setSeenStart] = useState(startKey);
+  // Üst bileşen seçimi yuvarlayabilir (haftanın pazartesisi): yeni gün zaten görünüyorsa ay
+  // değişmez, yoksa tıklanan buton sayfadan silinir ve odak kaybolur.
+  const [picked, setPicked] = useState(false);
+  if (startKey !== seenStart) {
+    setSeenStart(startKey);
+    setPicked(false);
+    if (selectedStart && startKey !== key(focused)) {
+      const first = addDays(month, -weekday(month));
+      const visible = day(selectedStart) >= first && day(selectedStart) < addDays(first, 42);
+      setFocused(day(selectedStart));
+      if (!picked || !visible) showMonth(selectedStart);
+    }
+  }
 
   const disabled = (date: Date) =>
     (min !== undefined && date < day(min)) || (max !== undefined && date > day(max)) || Boolean(isDateDisabled?.(date));
 
   useEffect(() => {
-    if (!pendingFocus.current) return;
+    if (!pendingFocus.current || pending) return;
     pendingFocus.current = false;
     tableRef.current?.querySelector<HTMLButtonElement>(`[data-date="${key(focused)}"]`)?.focus();
-  }, [focused, month]);
+  }, [focused, month, pending]);
 
   function showMonth(next: Date) {
-    const first = new Date(next.getFullYear(), next.getMonth(), 1);
+    const first = monthOf(next);
     if (first.getTime() === month.getTime()) return;
     setDirection(first > month ? 1 : -1);
     setMonth(first);
@@ -154,6 +185,7 @@ export function DateCalendar(props: DateCalendarProps) {
 
   function select(date: Date) {
     if (disabled(date)) return;
+    setPicked(true);
     setFocused(date);
     if (!sameMonth(date, month)) showMonth(date);
     if (props.mode === "range") {
@@ -208,7 +240,7 @@ export function DateCalendar(props: DateCalendarProps) {
   const monthKey = key(month);
 
   return (
-    <div className={cn("w-full max-w-[22rem] select-none", className)}>
+    <div className={cn("w-full max-w-[22rem] select-none", pending && "invisible", className)}>
       <div className="mb-2 flex items-center justify-between gap-2">
         <button
           type="button"

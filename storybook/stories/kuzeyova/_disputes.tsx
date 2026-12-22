@@ -251,11 +251,11 @@ function DisputesTab({ params, go }: { params: PageProps["params"]; go: PageProp
               on="surface"
               stickyFirst={false}
               minWidth="56rem"
-              empty={<EmptyStateX title="Bu görünümde itiraz yok." hint="Başka bir görünüm seçin ya da yeni itiraz açın." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
+              empty={<EmptyStateX title="Bu Görünümde İtiraz Yok" hint="Başka bir görünüm seçin ya da yeni itiraz açın." action={<Button variant="secondary" size="sm" onClick={clear}>Süzgeçleri Temizle</Button>} />}
             />
           </RowClickable>
         </div>
-        <div className="md:hidden">{items.length ? <RecordList label="İtiraz Listesi" items={items} /> : <EmptyStateX title="Bu görünümde itiraz yok." />}</div>
+        <div className="md:hidden">{items.length ? <RecordList label="İtiraz Listesi" items={items} /> : <EmptyStateX title="Bu Görünümde İtiraz Yok" />}</div>
       </Panel>
 
       <DisputeSheet dispute={selected} onClose={() => go("disputes", { ...params, id: undefined })} />
@@ -655,9 +655,9 @@ function CreditsTab({ credits }: { credits: readonly Credit[] }) {
           <Select label="Kaynak" value={source || "all"} onValueChange={(v) => setSource(v && v !== "all" ? v : "")} items={[{ value: "all", label: "Hepsi" }, ...(Object.keys(CREDIT_SOURCE_LABEL) as CreditSource[]).map((s) => ({ value: s, label: CREDIT_SOURCE_LABEL[s] }))]} />
         </div>
         <div className="max-md:hidden">
-          <DataTable<Credit> caption="Alacak listesi" columns={columns} rows={rows} rowKey={(c) => c.id} density="comfortable" on="surface" stickyFirst={false} minWidth="52rem" empty={<EmptyStateX title="Bu kaynakta alacak yok." />} />
+          <DataTable<Credit> caption="Alacak listesi" columns={columns} rows={rows} rowKey={(c) => c.id} density="comfortable" on="surface" stickyFirst={false} minWidth="52rem" empty={<EmptyStateX title="Bu Kaynakta Alacak Yok" />} />
         </div>
-        <div className="md:hidden">{items.length ? <RecordList label="Alacak Listesi" items={items} /> : <EmptyStateX title="Bu kaynakta alacak yok." />}</div>
+        <div className="md:hidden">{items.length ? <RecordList label="Alacak Listesi" items={items} /> : <EmptyStateX title="Bu Kaynakta Alacak Yok" />}</div>
       </Panel>
 
       <LateInterestPanel />
@@ -857,7 +857,7 @@ function LateInterestPanel() {
     <Panel title="Gecikme Zammı Hesap Dökümü" note="Vadeden bugüne gecikmiş anapara × gün × o günkü aylık oran ÷ 30 (ÖRNEK oran tablosu)" id="alacak-zam">
       <div className="grid gap-4 p-4 sm:p-5">
         {overdue.length === 0 ? (
-          <EmptyStateX title="Vadesi geçmiş açık fatura yok." hint="Gecikme zammı dökümü vadesi geçen faturalar için gösterilir." />
+          <EmptyStateX title="Vadesi Geçmiş Açık Fatura Yok" hint="Gecikme zammı dökümü vadesi geçen faturalar için gösterilir." />
         ) : (
           <>
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">

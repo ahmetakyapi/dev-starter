@@ -81,7 +81,9 @@ const DOT = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5
 
 const dayShort = new Intl.DateTimeFormat("tr-TR", { weekday: "short" });
 const dayLong = new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long" });
-const time = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
+const clock = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
+/** Türkçede saat noktayla yazılır: 11.30. */
+const time = { format: (d: Date) => clock.format(d).replace(":", ".") };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -257,8 +259,8 @@ export function WeekCalendar({
               {list.length ? (
                 <ol className="mt-2 grid gap-1.5">
                   {list.map((e) => (
-                    <li key={e.id}>
-                      <EventShell event={e} onSelect={onSelect} spoken={spoken(e)} className="flex gap-3 rounded-lg bg-overlay px-3 py-2.5 text-left shadow-raised">
+                    <li key={e.id} className="rounded-lg bg-overlay shadow-raised">
+                      <EventShell event={e} onSelect={onSelect} spoken={spoken(e)} className="flex gap-3 rounded-lg px-3 py-2.5 text-left">
                         <span aria-hidden className={cn("mt-1.5 size-2 shrink-0 rounded-full", DOT[(e.series ?? 1) - 1])} />
                         <span className="min-w-0 flex-1">
                           <span className="block text-micro text-muted tabular-nums">{range(e)}</span>
@@ -271,6 +273,20 @@ export function WeekCalendar({
                           ) : null}
                         </span>
                       </EventShell>
+                      {/* Etkinlik butonunun DIŞINDA: iç içe buton geçersiz. */}
+                      {e.action ? (
+                        <div className="px-3 pb-3">
+                          <button
+                            type="button"
+                            onClick={e.action.onClick}
+                            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md bg-primary px-3 text-small font-semibold text-on-primary shadow-cta transition-colors hover:bg-primary-hover [&_svg]:size-4"
+                          >
+                            {e.action.icon}
+                            {e.action.label}
+                            <span className="sr-only">: {e.title}</span>
+                          </button>
+                        </div>
+                      ) : null}
                     </li>
                   ))}
                 </ol>
@@ -353,7 +369,7 @@ export function WeekCalendar({
           <div aria-hidden className="relative text-micro text-muted tabular-nums">
             {hours.map((h, i) => (
               <span key={h} className={cn("absolute right-2", i === 0 ? "top-0" : "-translate-y-1/2")} style={i === 0 ? undefined : { top: `${(i / (hours.length - 1)) * 100}%` }}>
-                {i === hours.length - 1 ? "" : `${pad(h)}:00`}
+                {i === hours.length - 1 ? "" : `${pad(h)}.00`}
               </span>
             ))}
           </div>
@@ -386,7 +402,8 @@ export function WeekCalendar({
                   <ol className="absolute inset-0">
                     {placed.map(({ event: e, lane, lanes }) => {
                       const s = minutes(new Date(e.start));
-                      const en = minutes(new Date(e.end));
+                      // Bitiş başka gündeyse (gece yarısı 00:00 dahil) blok günün sonuna kadar uzanır.
+                      const en = ymd(new Date(e.end)) > key ? 1440 : minutes(new Date(e.end));
                       const short = en - s < 45;
                       return (
                         <li

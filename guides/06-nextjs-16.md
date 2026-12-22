@@ -96,7 +96,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/hisse/[symbol]"
 `.next` gitignore'da olduğu için **temiz kopyada tipler yoktur**:
 
 ```bash
-npm run build        # ya da: npx next typegen
+npm run build        # ya da: SKIP_ENV_VALIDATION=1 npx next typegen
 npm run typecheck
 ```
 
@@ -177,16 +177,20 @@ export default defineConfig([
 ```ts
 // app/robots.ts
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { INDEXABLE, SITE_URL } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const isProd = process.env.VERCEL_ENV === "production";
+  if (!INDEXABLE) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: isProd ? { userAgent: "*", allow: "/" } : { userAgent: "*", disallow: "/" },
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/"] },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
 ```
+
+`INDEXABLE` yalnız Vercel önizlemesinde ve `SITE_INDEXABLE=false` iken kapanır.
+`VERCEL_ENV === "production"` arama: kendi sunucunda o değişken yoktur ve canlı
+site dizinden çıkar (11 § 4).
 
 Tek OG şablonu: ahmetakyapi.com'un `OgFrame`i gibi bir çerçeve bileşeni,
 her rotanın `opengraph-image.tsx`i yalnızca başlığı ve künyeyi verir.
@@ -346,12 +350,8 @@ startTransition(async () => {
 });
 ```
 
-- Hata sınırında `reset()` tek başına yetmez; sunucu verisini de tazele:
-
-```tsx
-// app/error.tsx
-startTransition(() => { router.refresh(); reset(); });
-```
+- Hata sınırı `retry()` çağırır (Next 16.3+, şablonun `app/error.tsx`i): segmenti
+  sunucudan yeniden ister. `reset()` ağa çıkmaz, aynı hata geri gelir.
 
 ---
 

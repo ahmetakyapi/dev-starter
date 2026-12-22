@@ -103,7 +103,8 @@ matrisini işlet: `node ~/dev-starter/scripts/pick-direction.mjs --sector …
 --audience … --density … --tone … --theme … --kind …` ile üç aday çıkar,
 AskUserQuestion ile seçtir (son beş projenin yönü aday olmaz). Ardından:
 
-1. `docs/DESIGN.md` frontmatter'ına `direction`, `direction-reason`, `palette`,
+1. Önce şablonu getir: `mkdir -p "$TARGET/docs"; [ -f "$TARGET/docs/DESIGN.md" ] || cp
+   ~/dev-starter/templates/docs/DESIGN.template.md "$TARGET/docs/DESIGN.md"`. Sonra frontmatter'ına `direction`, `direction-reason`, `palette`,
    `font`, `hero`, `shell`, `card`, `popup`, `density`, `motion` yaz (boş alan yok).
 2. `knowledge/direction-log.md` (dev-starter deposunda) EN ALTA satır ekle:
    tarih, proje, yön, palet, hero, kabuk, tek cümle not.
@@ -127,7 +128,7 @@ Kimlik ortak, palet projeye göre (`~/dev-starter/guides/00-brand-identity.md`):
 
 | Palet | Ne zaman |
 |-------|----------|
-| `signature` (varsayılan) | Finans, araç, editoryal, kişisel site |
+| `signature` | Finans, araç, editoryal, kişisel site |
 | `verdant` | Sağlık, terapi, doğa |
 | `ember` | Oyun, eğlence, topluluk |
 | `iris` | Yaratıcı araç, yapay zeka ürünü |
@@ -150,13 +151,12 @@ Dosyalar: `~/dev-starter/knowledge/themes/<ad>.md`. (`digynotes` arşivde; seçe
 ## 5. Belgeler
 
 ```bash
-mkdir -p "$TARGET/docs"
-for d in PRODUCT ROUTEMAP DESIGN; do
+for d in PRODUCT ROUTEMAP; do
   [ -f "$TARGET/docs/$d.md" ] || cp ~/dev-starter/templates/docs/$d.template.md "$TARGET/docs/$d.md"
 done
 ```
 
-`PRODUCT.md`nin başına ürün sorusunun üç cümlesi (kimin için, ne zaman, tek
+`DESIGN.md` 4. adımda kopyalandı. `PRODUCT.md`nin başına ürün sorusunun üç cümlesi (kimin için, ne zaman, tek
 ölçü). `ROUTEMAP.md` yalnızca durum tutar. Büyük projede istenirse
 `ARCHITECTURE.template.md` ve `SCREENS.template.md` de kopyalanır.
 
@@ -221,7 +221,7 @@ P1→P6 ile story'leri çıkaralım mı?"** Sonra
 
 - [ ] `.env.local` dolduruldu (`DATABASE_URL`, istenirse OAuth; yerel
       `AUTH_SECRET` 6. adımda üretildi, üretiminki ayrı: `npx auth secret`)
-- [ ] Neon projesi (eu-central-1) + geliştirme dalı, `npm run db:migrate`
+- [ ] Neon projesi (eu-central-1) + geliştirme dalı, `npm run db:generate && npm run db:migrate`
 - [ ] `vercel link`, env Vercel'e eklendi, boş sayfayla ilk deploy
 - [ ] CI yeşil ve bir kez bilerek kırmızıya düşürüldü
 - [ ] Alan adı + `NEXT_PUBLIC_SITE_URL`

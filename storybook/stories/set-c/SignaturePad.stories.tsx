@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
+import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { SignaturePad } from "@/components/ui/signature-pad";
 import { Frame } from "../_lib/Frame";
 
@@ -53,6 +53,28 @@ export const Typed: Story = {
     await userEvent.type(canvas.getByLabelText("Adın ve soyadın"), "Deniz Akın");
     await expect(args.onValueChange).toHaveBeenLastCalledWith({ kind: "typed", name: "Deniz Akın" });
     await expect(canvasElement.querySelector<HTMLInputElement>('input[name="imza-kind"]')?.value).toBe("typed");
+  },
+};
+
+/** Sekme değişince tuval yeniden kurulur: çizilen imza geri dönünce ekranda da durur. */
+export const KeepsDrawing: Story = {
+  tags: ["!autodocs"],
+  name: "Sekme Değişince",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const pad = () => canvas.getByRole<HTMLCanvasElement>("img", { name: /çizim alanı/ });
+    const inked = () => {
+      const c = pad();
+      return c.getContext("2d")?.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0) ?? false;
+    };
+    const r = pad().getBoundingClientRect();
+    fireEvent.pointerDown(pad(), { clientX: r.left + 40, clientY: r.top + 60, pointerId: 1 });
+    fireEvent.pointerMove(pad(), { clientX: r.left + 140, clientY: r.top + 80, pointerId: 1 });
+    fireEvent.pointerUp(pad(), { pointerId: 1 });
+    await waitFor(() => expect(inked()).toBe(true));
+    await userEvent.click(canvas.getByRole("button", { name: "Yazarak" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Çizerek" }));
+    await waitFor(() => expect(inked()).toBe(true));
   },
 };
 

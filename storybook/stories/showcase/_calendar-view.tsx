@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CalendarCheck2, CalendarPlus, ChevronDown, ChevronLeft, ChevronRight, Handshake, MapPin, Plus, Shirt, Truck, Users, Video } from "lucide-react";
+import { CalendarCheck2, CalendarPlus, ChevronDown, ChevronLeft, ChevronRight, Handshake, MapPin, Plus, Shirt, Truck, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { DateCalendar, type DateRange } from "@/components/ui/date-calendar";
@@ -58,6 +58,9 @@ const weekOf = (d: Date): DateRange => {
   const start = addDays(d, -((d.getDay() + 6) % 7));
   return { start, end: addDays(start, 6) };
 };
+/** Ekrandaki saat Türkçe yazımla noktalı: "14.30". Alan değeri "14:30" kalır. */
+const dotted = (text: string) => text.replace(":", ".");
+const timeOf = (d: Date) => dotted(clock.format(d));
 const isSunday = (d: Date) => d.getDay() === 0;
 
 export function TakvimPage() {
@@ -96,16 +99,12 @@ export function TakvimPage() {
         icon: KIND_ICON[e.kind],
         // Katılımcılar: sorumlu + müşteri yetkilisi; iç toplantıda ekip.
         attendees: e.kind === "İç Toplantı" ? TEAM.map((m) => m.name) : [member(e.owner).name, ...(e.customerId ? [customer(e.customerId).contact] : [])],
-        action:
-          e.place === "Görüntülü Görüşme"
-            ? { label: "Görüşmeye Katıl", icon: <Video />, onClick: () => notify({ tone: "info", title: "Görüşme Bağlantısı Açıldı", body: `${e.title} · ${clock.format(e.date)}` }) }
-            : undefined,
       })),
-    // Tüm gün satırı: ekip panosundaki bitmemiş işlerin son tarihleri (Görevler ile aynı kayıt).
+    // Tüm gün satırı (kırmızı nokta yalnız gecikende): ekip panosundaki bitmemiş işlerin son tarihleri (Görevler ile aynı kayıt).
     ...BOARD.filter((c) => !c.done)
       .flatMap((c) => c.cards)
       .filter((c) => c.due)
-      .map((c) => ({ id: `son-${c.id}`, title: c.title, start: `${c.due}T00:00`, end: `${c.due}T23:59`, allDay: true, series: 6 as const })),
+      .map((c) => ({ id: `son-${c.id}`, title: c.title, start: `${c.due}T00:00`, end: `${c.due}T23:59`, allDay: true, series: c.due! < dayKey(TODAY) ? (6 as const) : (3 as const) })),
   ];
 
   const shift = (weeks: number) => {
@@ -128,7 +127,7 @@ export function TakvimPage() {
     setRange(weekOf(date));
     setConfirm(false);
     setStep(0);
-    notify({ tone: "success", title: "Randevu Oluşturuldu", body: `${title} · ${longDate.format(date)}, ${clock.format(date)}` });
+    notify({ tone: "success", title: "Randevu Oluşturuldu", body: `${title} · ${longDate.format(date)}, ${timeOf(date)}` });
   };
 
   return (
@@ -137,7 +136,7 @@ export function TakvimPage() {
         title="Takvim"
         description={`Kasım 2026 · ${num.format(monthEvents.length)} Etkinlik`}
         actions={
-          <Button size="sm" onClick={() => document.getElementById("randevu")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+          <Button variant="secondary" size="sm" onClick={() => document.getElementById("randevu")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
             <CalendarPlus aria-hidden />
             Randevu Oluştur
           </Button>
@@ -170,13 +169,13 @@ export function TakvimPage() {
                   items={KINDS.map((k) => ({ value: k, label: k }))}
                 />
                 <ButtonGroup aria-label="Hafta Gezinmesi">
-                  <Button variant="secondary" size="sm" onClick={() => shift(-1)} aria-label="Önceki Hafta">
+                  <Button variant="secondary" size="sm" className="pointer-coarse:min-w-11" onClick={() => shift(-1)} aria-label="Önceki Hafta">
                     <ChevronLeft aria-hidden />
                   </Button>
                   <Button variant="secondary" size="sm" onClick={() => setRange(weekOf(TODAY))}>
                     Bu Hafta
                   </Button>
-                  <Button variant="secondary" size="sm" onClick={() => shift(1)} aria-label="Sonraki Hafta">
+                  <Button variant="secondary" size="sm" className="pointer-coarse:min-w-11" onClick={() => shift(1)} aria-label="Sonraki Hafta">
                     <ChevronRight aria-hidden />
                   </Button>
                 </ButtonGroup>
@@ -193,7 +192,7 @@ export function TakvimPage() {
               now={iso(TODAY)}
               startHour={9}
               endHour={17}
-              hourHeight={112}
+              hourHeight={104}
             />
           </div>
         </section>
@@ -230,7 +229,7 @@ export function TakvimPage() {
                   {[
                     ["Müşteri", who ? `${customer(who).name} · ${customer(who).contact}` : "Seçilmedi"],
                     ["Tür ve Sorumlu", `${kind ?? "Seçilmedi"} · ${owner ? member(owner).name : "Seçilmedi"}`],
-                    ["Zaman", day && time ? `${longDate.format(day)}, ${time} · ${minutes ?? 0} dk` : "Seçilmedi"],
+                    ["Zaman", day && time ? `${longDate.format(day)}, ${dotted(time)} · ${minutes ?? 0} dk` : "Seçilmedi"],
                   ].map(([k, v]) => (
                     <div key={k} className="rounded-lg bg-surface px-3 py-2.5">
                       <dt className="text-small text-muted">{k}</dt>
@@ -246,7 +245,7 @@ export function TakvimPage() {
               </Button>
               {step < 2 ? (
                 <Button disabled={step === 0 ? !ready0 : !ready1} onClick={() => setStep((s) => s + 1)}>
-                  Devam
+                  {step === 0 ? "Zamanı Seç" : "Özete Geç"}
                 </Button>
               ) : (
                 <Button onClick={() => setConfirm(true)}>Randevuyu Onayla</Button>
@@ -263,7 +262,7 @@ export function TakvimPage() {
         title="Randevu Oluşturulsun mu?"
         description={
           who && day && time
-            ? `${customer(who).contact} (${customer(who).name}) için ${longDate.format(day)}, ${time} saatine ${minutes ?? 0} dakikalık ${kind?.toLocaleLowerCase("tr-TR")} eklenecek ve davet e-postası gidecek.`
+            ? `${customer(who).contact} (${customer(who).name}) için ${longDate.format(day)}, ${dotted(time)} saatine ${minutes ?? 0} dakikalık ${kind?.toLocaleLowerCase("tr-TR")} eklenecek ve davet gönderilecek.`
             : undefined
         }
         footer={
@@ -284,7 +283,7 @@ type Group = { id: string; label: string; match: (t: Todo) => boolean; due?: str
 
 /**
  * Sol "Bugün" paneli: ay takvimi (aralık seçer, ızgara onu izler) ve iki
- * sekme. Yapılacaklar Ahmet'in görev listesinden (Görevler ile aynı kayıt),
+ * sekme. Yapılacaklar Deniz'in görev listesinden (Görevler ile aynı kayıt),
  * son tarihe göre gruplu; her grup açılıp kapanır ve "+" ile o gruba iş
  * eklenir (Planlanmamış: tarihsiz). Etkinlikler seçili aralığın ajandası.
  */
@@ -330,19 +329,11 @@ function TodayPanel({
   );
 
   const etkinlik = (
-    <div className="grid gap-3 pt-3">
-      {next ? (
-        <div className="rounded-lg bg-surface p-3 ring-1 ring-inset ring-line-soft">
-          <p className="text-micro text-muted">Sıradaki · {longDate.format(next.date)}</p>
-          <p className="mt-1 text-small font-medium text-strong">
-            <span className="tabular-nums">{clock.format(next.date)}</span> · {next.title}
-          </p>
-        </div>
-      ) : null}
+    <div className="grid grid-cols-1 gap-3 pt-3">
       {inRange.length === 0 ? (
         <EmptyState className="bg-surface" icon={<CalendarCheck2 />} title="Bu Aralıkta Etkinlik Yok" hint="Takvimden başka bir hafta seç." />
       ) : (
-        <ol className="grid gap-3">
+        <ol className="grid grid-cols-1 gap-3">
           {days.map((key) => {
             const list = inRange.filter((e) => dayKey(e.date) === key);
             return (
@@ -351,14 +342,14 @@ function TodayPanel({
                   {longDate.format(list[0].date)}
                   {key === today ? <span className="text-primary-ink"> · Bugün</span> : null}
                 </h3>
-                <ul className="mt-1 grid gap-0.5">
+                <ul className="mt-1 grid grid-cols-1 gap-0.5">
                   {list.map((e) => (
                     <li key={e.id} className="flex items-start gap-2 rounded-md px-1 py-1.5">
                       <time dateTime={e.date.toISOString()} className="w-10 shrink-0 text-small font-semibold text-strong tabular-nums">
-                        {clock.format(e.date)}
+                        {timeOf(e.date)}
                       </time>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-small text-strong">{e.title}</span>
+                        <span className="block text-small text-pretty text-strong">{e.title}</span>
                         <span className="flex items-center gap-1 text-micro text-muted">
                           <MapPin aria-hidden className="size-3" />
                           {e.place}
@@ -400,6 +391,15 @@ function TodayPanel({
         defaultMonth={TODAY}
         markedDates={(d) => markedDays.has(dayKey(d))}
       />
+      {/* Sıradaki etkinlik iki sekmede de görünür: panelin en sık sorusu. */}
+      {next ? (
+        <div className="mt-4 rounded-lg bg-surface p-3 ring-1 ring-inset ring-line-soft">
+          <p className="text-small text-muted">Sıradaki · {longDate.format(next.date)}</p>
+          <p className="mt-1 text-base font-medium text-strong">
+            <span className="tabular-nums">{timeOf(next.date)}</span> · {next.title}
+          </p>
+        </div>
+      ) : null}
       </div>
       <Tabs
         aria-label="Bugün Paneli"
@@ -417,7 +417,7 @@ function TodayPanel({
 
 function TodoGroup({ group, items, onToggle, onAdd }: { group: Group; items: readonly Todo[]; onToggle: (id: string) => void; onAdd: (title: string) => void }) {
   const id = useId();
-  const [open, setOpen] = useState(group.id !== "sonra");
+  const [open, setOpen] = useState(true);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState("");
   const submit = () => {
@@ -435,11 +435,11 @@ function TodoGroup({ group, items, onToggle, onAdd }: { group: Group; items: rea
           aria-expanded={open}
           aria-controls={`${id}-list`}
           onClick={() => setOpen((v) => !v)}
-          className="flex min-h-10 flex-1 items-center gap-1.5 rounded-md px-1 text-small font-semibold text-strong hover:bg-surface"
+          className="flex min-h-11 flex-1 items-center gap-1.5 rounded-md px-1 text-small font-semibold text-strong hover:bg-surface"
         >
           <ChevronDown aria-hidden className={cn("size-4 text-muted transition-transform duration-150", !open && "-rotate-90")} />
           {group.label}
-          <span className="font-normal text-muted tabular-nums">{num.format(items.length)}</span>
+          <span className="font-normal text-muted tabular-nums">{num.format(items.filter((t) => !t.done).length)}</span>
         </button>
         <button
           type="button"

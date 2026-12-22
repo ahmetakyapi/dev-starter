@@ -1,17 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowUpRight, Blocks as BlocksIcon, ChartArea, Compass, LayoutGrid, Palette, Rocket, SwatchBook } from "lucide-react";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { startTransition, Suspense, useEffect, useState, type ReactNode } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { buttonClass } from "@/components/ui/Button";
 import { CommandPalette, type Command } from "@/components/ui/command-palette";
 import { CopyButton } from "@/components/ui/copy-button";
-import { Meter } from "@/components/ui/meter";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { RouteProgress } from "@/components/ui/route-progress";
 import { cn } from "@/lib/utils";
 import { BRAND, GROUPS, GROUP_OF } from "./_data";
 import { Blocks } from "./_blocks";
-import { GALLERY_GROUPS } from "./_gallery";
+import { GALLERY_GROUPS } from "./_sections";
 import { Dashboard } from "./_charts";
 import { Hero } from "./_hero";
 import { COVERED, STORY_COUNT, SNIPPETS, TOTAL, UNGROUPED, USED, anchorOf, inGroup } from "./_coverage";
@@ -71,20 +70,20 @@ function TopBar() {
   return (
     <div className="sticky top-0 z-30 border-b border-line-soft bg-page/85 backdrop-blur-md">
       <nav aria-label="Sayfa Bölümleri" className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-5 sm:px-8">
-        <a href="#ust" className="flex items-center gap-2 text-base font-semibold text-strong">
+        <a href="#ust" className="flex min-h-11 items-center gap-2 text-base font-semibold text-strong">
           <span aria-hidden className="size-5 rounded-md bg-brand" />
           dev-starter
         </a>
         <ul className="ml-auto hidden items-center gap-1 md:flex">
           {NAV.map((n) => (
             <li key={n.href}>
-              <a href={n.href} className="rounded-full px-3 py-1.5 text-small font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong">
+              <a href={n.href} className="inline-flex min-h-11 items-center rounded-full px-3 text-small font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong">
                 {n.label}
               </a>
             </li>
           ))}
         </ul>
-        <a href="#kapsam" className="ml-auto rounded-full bg-success-wash px-2.5 py-1 text-small font-semibold text-success tabular-nums md:ml-2">
+        <a href="#kapsam" className="relative ml-auto rounded-full bg-success-wash px-2.5 py-1 text-small before:absolute before:-inset-x-1 before:-inset-y-3 font-semibold text-success tabular-nums md:ml-2">
           {COVERED}/{TOTAL}
           <span className="sr-only"> bileşen bu sayfada</span>
         </a>
@@ -135,7 +134,7 @@ function GroupJump() {
         <li key={g.id}>
           <a
             href={`#grup-${g.id}`}
-            className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-overlay px-3.5 text-small font-medium text-strong shadow-raised transition-[border-color] hover:border-line-strong"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-overlay px-3.5 text-small font-medium text-strong shadow-raised transition-[border-color] hover:border-line-strong"
           >
             {g.title}
             <span className="text-muted tabular-nums">{g.n}</span>
@@ -150,27 +149,17 @@ function Coverage() {
   const groups = [...GROUPS.map((g) => ({ id: g.id as string, title: g.title, names: inGroup(g.id) })), ...(UNGROUPED.length ? [{ id: "grupsuz", title: "Grupsuz", names: UNGROUPED }] : [])];
   return (
     <>
-      <div className="grid gap-4 rounded-2xl bg-surface p-5 sm:grid-cols-[1fr_18rem] sm:items-end sm:p-7">
-        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <span className="text-[clamp(2.5rem,5.5vw,3.5rem)] leading-none font-medium tracking-[-0.04em] text-strong tabular-nums">
             {COVERED}/{TOTAL}
           </span>
           <span className="text-read text-body">bileşen bu sayfanın kaynağında içe aktarılıyor</span>
         </p>
-        <Meter
-          label="Kapsam"
-          value={COVERED}
-          max={TOTAL}
-          valueText={`${COVERED} / ${TOTAL}`}
-          inverted
-          thresholds={{ warn: 0.001, danger: 0.1 }}
-          statusText={{ warn: "Eksik Var", danger: "Çok Eksik" }}
-        />
-      </div>
-      <div className="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+      {/* Sütun akışı: grupların boyu 4 ile 37 arasında, ızgarada kısa grupların altı boş kalırdı. */}
+      <div className="mt-10 gap-x-8 sm:columns-2 lg:columns-4">
         {groups.map((g) => (
-          <div key={g.id}>
-            <h3 className="flex items-baseline justify-between border-b border-line pb-2 text-base font-semibold text-strong">
+          <div key={g.id} className="pb-8">
+            <h3 className="flex break-after-avoid items-baseline justify-between border-b border-line pb-2 text-base font-semibold text-strong">
               {g.title}
               <span className="font-mono text-micro font-normal text-muted tabular-nums">{g.names.length}</span>
             </h3>
@@ -182,7 +171,7 @@ function Coverage() {
                     <a
                       href={anchorOf(name)}
                       className={cn(
-                        "flex min-h-8 items-center gap-2 rounded-md px-1.5 font-mono text-small transition-colors hover:bg-surface-raised",
+                        "flex min-h-8 items-center gap-2 rounded-md px-1.5 pointer-coarse:min-h-11 font-mono text-small transition-colors hover:bg-surface-raised",
                         used ? "text-body hover:text-strong" : "text-danger",
                       )}
                     >
@@ -213,7 +202,7 @@ function Install() {
               <p className="mt-1.5 text-base text-body">{s.d}</p>
             </div>
             <div className="relative mt-auto rounded-xl bg-overlay shadow-raised">
-              <pre className="mr-11 overflow-x-auto p-4 pr-1 font-mono text-small leading-relaxed text-strong" tabIndex={0} aria-label={`Adım ${i + 1} kodu`}>
+              <pre className="mr-11 p-4 pr-1 font-mono text-small leading-relaxed break-words whitespace-pre-wrap text-strong">
                 <code>{s.code}</code>
               </pre>
               <div className="absolute top-0 right-0">
@@ -249,7 +238,29 @@ function Install() {
 
 /* --- Sayfa --------------------------------------------------------------- */
 
+/** Galeri grupları + grafikler, bloklar, tema, kapsam, kurulum ve alt satır. */
+const STAGE_COUNT = GALLERY_GROUPS.length + 5;
+/** Kahramanın giriş hareketi (0,8 sn) bitmeden ağır bölümler başlamaz; yoksa hareket takılır. */
+const ENTRANCE_MS = 900;
+
+/**
+ * 250 canlı bileşen tek seferde bağlanınca ilk ekran saniyelerce boş kalıyordu.
+ * Kahraman hemen çizilir; bölümler sırayla, her biri ayrı geçişte altına eklenir.
+ * Yalnız sona eklendiği için görünen yer kıpırdamaz.
+ */
+function useStages(total: number) {
+  const [stage, setStage] = useState(0);
+  useEffect(() => {
+    if (stage >= total) return;
+    const id = window.setTimeout(() => startTransition(() => setStage((s) => s + 1)), stage === 0 ? ENTRANCE_MS : 0);
+    return () => window.clearTimeout(id);
+  }, [stage, total]);
+  return stage;
+}
+
 function AllInOnePage() {
+  const stage = useStages(STAGE_COUNT);
+  const after = (n: number) => stage >= GALLERY_GROUPS.length + n;
   return (
     <div id="ust" className="min-h-dvh w-full bg-page text-body">
       <Suspense fallback={null}>
@@ -274,17 +285,15 @@ function AllInOnePage() {
           />
           <GroupJump />
           <div className="mt-14 grid gap-20">
-            {GALLERY_GROUPS.map(({ id, ids, title, Groups }) => {
+            {GALLERY_GROUPS.slice(0, stage).map(({ id, ids, title, note: noteOf, Group }) => {
               const parts = ids.map((x) => GROUPS.find((g) => g.id === x)!);
-              const note = parts.length === 1 ? parts[0].note : parts.map((g) => g.title).join(" · ");
+              const note = noteOf ?? parts[0].note;
               return (
                 <section key={id} id={`grup-${id}`} aria-labelledby={`grup-${id}-baslik`} className="grid scroll-mt-20 gap-8">
                   <GroupHead id={`grup-${id}-baslik`} title={title || parts[0].title} count={ids.reduce((n, x) => n + count(x), 0)} note={note} />
                   <Reveal>
-                    <div className="grid gap-8">
-                      {Groups.map((Group, k) => (
-                        <Group key={k} />
-                      ))}
+                    <div className="grid gap-10">
+                      <Group />
                     </div>
                   </Reveal>
                 </section>
@@ -293,105 +302,117 @@ function AllInOnePage() {
           </div>
         </Section>
 
-        <Section id="grafikler">
-          <SectionHead
-            id="grafikler-baslik"
-            index="02"
-            eyebrow="Grafikler"
-            title={
-              <>
-                {count("grafik")} Grafik <span className="text-muted">Tek Bir Pano</span>
-              </>
-            }
-            lead="Kanal payı akışın kaynaklarıyla, huninin son aşaması ısı haritasının Ekim toplamıyla, abonelik halkası abone sayısıyla aynı. Hiçbir toplam elle yazılmadı."
-          />
-          <Reveal className="mt-10">
-            <div id="b-chart-card" className="scroll-mt-20">
-              <Dashboard />
+        {after(1) ? (
+          <Section id="grafikler">
+            <SectionHead
+              id="grafikler-baslik"
+              index="02"
+              eyebrow="Grafikler"
+              title={
+                <>
+                  {count("grafik")} Grafik <span className="text-muted">Tek Bir Pano</span>
+                </>
+              }
+              lead="Kanal payı akışın kaynaklarıyla, huninin son aşaması ısı haritasının Ekim toplamıyla, abonelik halkası abone sayısıyla aynı. Hiçbir toplam elle yazılmadı."
+            />
+            <Reveal className="mt-10">
+              <div id="b-chart-card" className="scroll-mt-20">
+                <Dashboard />
+              </div>
+            </Reveal>
+          </Section>
+        ) : null}
+
+        {after(2) ? (
+          <Section id="bloklar">
+            <SectionHead
+              id="bloklar-baslik"
+              index="03"
+              eyebrow="Bloklar"
+              title={
+                <>
+                  Parçalar Birleşince <span className="text-muted">Ürün Olur</span>
+                </>
+              }
+              lead="Uygulama kabuğunun içinde yapay zeka asistanı planını adım adım yürütür; yaz ve gönder, cevap gelir. Giriş kartı ile ayarlar penceresi aynı dilde."
+            />
+            <Reveal className="mt-10">
+              <Blocks />
+            </Reveal>
+          </Section>
+        ) : null}
+
+        {after(3) ? (
+          <Section id="tema">
+            <SectionHead
+              id="tema-baslik"
+              index="04"
+              eyebrow="Tema"
+              title={
+                <>
+                  On Palet <span className="text-muted">İki Tema</span>
+                </>
+              }
+              lead="Sistem renkleri nötr kalır; palet yalnızca birincil eylemi, marka karosunu ve kısa başlığı boyar. Bir karta dokun: bütün sayfa o paletle döner."
+            />
+            <div className="mt-10">
+              <PaletteCards />
             </div>
-          </Reveal>
-        </Section>
+            <p id="b-palette-switcher" className="mt-4 scroll-mt-20 text-small text-muted">
+              Aynı seçim ekranın altında yüzen palet hapında da (<code className="font-mono">palette-switcher</code>); yanındaki anahtar açık ve koyu temayı değiştirir.
+            </p>
+            <div className="mt-14">
+              <ThemeCompare />
+            </div>
+          </Section>
+        ) : null}
 
-        <Section id="bloklar">
-          <SectionHead
-            id="bloklar-baslik"
-            index="03"
-            eyebrow="Bloklar"
-            title={
-              <>
-                Parçalar Birleşince <span className="text-muted">Ürün Olur</span>
-              </>
-            }
-            lead="Uygulama kabuğunun içinde yapay zeka asistanı planını adım adım yürütür; yaz ve gönder, cevap gelir. Giriş kartı ile ayarlar penceresi aynı dilde."
-          />
-          <Reveal className="mt-10">
-            <Blocks />
-          </Reveal>
-        </Section>
+        {after(4) ? (
+          <Section id="kapsam">
+            <SectionHead
+              id="kapsam-baslik"
+              index="05"
+              eyebrow="Kapsam"
+              title={
+                <>
+                  Kaynaktan <span className="text-muted">Sayıldı</span>
+                </>
+              }
+              lead={`Liste snippets/ui klasöründen (${SNIPPETS.length} dosya) ve bu sayfanın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkar. Bir ada dokun, kuyusuna gidersin.`}
+            />
+            <div className="mt-10">
+              <Coverage />
+            </div>
+          </Section>
+        ) : null}
 
-        <Section id="tema">
-          <SectionHead
-            id="tema-baslik"
-            index="04"
-            eyebrow="Tema"
-            title={
-              <>
-                On Palet <span className="text-muted">İki Tema</span>
-              </>
-            }
-            lead="Sistem renkleri nötr kalır; palet yalnızca birincil eylemi, marka karosunu ve kısa başlığı boyar. Bir karta dokun: bütün sayfa o paletle döner."
-          />
-          <div className="mt-10">
-            <PaletteCards />
-          </div>
-          <p id="b-palette-switcher" className="mt-4 scroll-mt-20 text-small text-muted">
-            Aynı seçim ekranın altında yüzen palet hapında da (<code className="font-mono">palette-switcher</code>); yanındaki anahtar açık ve koyu temayı değiştirir.
-          </p>
-          <div className="mt-14">
-            <ThemeCompare />
-          </div>
-        </Section>
+        {after(5) ? (
+          <>
+            <Section id="kurulum">
+              <SectionHead
+                id="kurulum-baslik"
+                index="06"
+                eyebrow="Kurulum"
+                title={
+                  <>
+                    Üç Adımda <span className="text-muted">Senin Projende</span>
+                  </>
+                }
+              />
+              <div className="mt-10">
+                <Install />
+              </div>
+            </Section>
 
-        <Section id="kapsam">
-          <SectionHead
-            id="kapsam-baslik"
-            index="05"
-            eyebrow="Kapsam"
-            title={
-              <>
-                Sayılan <span className="text-muted">Sayılmayan Değil</span>
-              </>
-            }
-            lead={`Liste snippets/ui klasöründen (${SNIPPETS.length} dosya) ve bu sayfanın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkar. Bir ada dokun, kuyusuna gidersin.`}
-          />
-          <div className="mt-10">
-            <Coverage />
-          </div>
-        </Section>
-
-        <Section id="kurulum">
-          <SectionHead
-            id="kurulum-baslik"
-            index="06"
-            eyebrow="Kurulum"
-            title={
-              <>
-                Üç Adımda <span className="text-muted">Senin Projende</span>
-              </>
-            }
-          />
-          <div className="mt-10">
-            <Install />
-          </div>
-        </Section>
-
-        <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-small text-muted">
-          <span>dev-starter · Board Dili · 2 Kasım 2026</span>
-          <span>Örnek Veri: {BRAND.name}, {BRAND.city}</span>
-          <a href="#ust" className={buttonClass({ variant: "ghost", size: "sm" })}>
-            Başa Dön
-          </a>
-        </footer>
+            <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-small text-muted">
+              <span>dev-starter · Board Dili · 2 Kasım 2026</span>
+              <span>Örnek Veri: {BRAND.name}, {BRAND.city}</span>
+              <a href="#ust" className={buttonClass({ variant: "ghost", size: "sm" })}>
+                Başa Dön
+              </a>
+            </footer>
+          </>
+        ) : null}
       </main>
       <CommandPalette commands={COMMANDS} placeholder="Bölüm ya da palet ara" />
       {/* Palet çubuğu kahramanın grafiğine binmesin: ilk ekran geçilince belirir (Sakin Akış: yüzen çubuk içerikten sonra). */}
@@ -448,14 +469,17 @@ export const AllInOne: Story = {
     await expect(COVERED).toBe(TOTAL);
     await expect(canvas.getAllByText(`${COVERED}/${TOTAL}`).length).toBeGreaterThan(0);
     // 2. Palet kartı <html data-palette>ı değiştirir, alttaki hap aynı seçimi gösterir.
+    // Bölümler ilk ekrandan sonra sırayla bağlanır; tema bölümü gelene kadar bekle.
+    // Beklerken rol sorgusu yok: `findByRole` her DOM değişikliğinde bütün sayfayı baştan tarar, bağlamayı yavaşlatır.
+    await waitFor(() => expect(canvasElement.querySelector('ul[aria-label="Paletler"]')).not.toBeNull(), { timeout: 30_000, interval: 250 });
     const cards = within(canvas.getByRole("list", { name: "Paletler" }));
     await userEvent.click(cards.getByRole("button", { name: /^Kırmızı / }));
     await waitFor(() => expect(root.dataset.palette).toBe("ruby"));
-    await expect(cards.getByRole("button", { name: /^Kırmızı / })).toHaveAttribute("aria-pressed", "true");
+    await waitFor(() => expect(cards.getByRole("button", { name: /^Kırmızı / })).toHaveAttribute("aria-pressed", "true"), { timeout: 5_000 });
     // 3. Geri al: toolbar'daki seçim neyse o.
     root.dataset.palette = before;
     window.scrollTo({ top: 0 });
-    await waitFor(() => expect(cards.getByRole("button", { name: new RegExp(`^${PALETTE_LABELS[before as keyof typeof PALETTE_LABELS] ?? "Mavi"} `) })).toHaveAttribute("aria-pressed", "true"));
+    await waitFor(() => expect(cards.getByRole("button", { name: new RegExp(`^${PALETTE_LABELS[before as keyof typeof PALETTE_LABELS] ?? "Mavi"} `) })).toHaveAttribute("aria-pressed", "true"), { timeout: 5_000 });
     (document.activeElement as HTMLElement | null)?.blur();
   },
 };

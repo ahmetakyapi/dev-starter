@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { useLocalArgs } from "../_lib/useLocalArgs";
-import { expect, fn, screen, userEvent, within } from "storybook/test";
+import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import { Truck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
+import { Dialog } from "@/components/ui/dialog";
 import { Sheet } from "@/components/ui/sheet";
 import { settle } from "./_settle";
 import { Frame } from "../_lib/Frame";
@@ -193,6 +195,69 @@ export const LongContent: Story = {
     await expect(getComputedStyle(body).overscrollBehaviorY).toBe("contain");
     body.scrollTo({ top: 120, behavior: "instant" });
     await expect(within(sheet).getByRole("button", { name: "Dışa Aktar" })).toBeVisible();
+    await settle(globals);
+  },
+};
+
+function StackedLayers() {
+  const [sheet, setSheet] = useState(true);
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <>
+      <Sheet
+        open={sheet}
+        onOpenChange={setSheet}
+        side="right"
+        title="Kayıt Ayrıntısı"
+        footer={
+          <Button variant="danger" onClick={() => setConfirm(true)}>
+            Kaydı Sil
+          </Button>
+        }
+      >
+        <label className="grid gap-1 text-small text-body">
+          Ek dosya
+          <input type="file" className="text-base" />
+        </label>
+      </Sheet>
+      <Dialog
+        open={confirm}
+        onOpenChange={setConfirm}
+        title="Kayıt Silinsin mi?"
+        size="sm"
+        footer={
+          <Button variant="secondary" onClick={() => setConfirm(false)}>
+            Vazgeç
+          </Button>
+        }
+      />
+    </>
+  );
+}
+
+/** Panelin üstünde diyalog açılıp kapanınca arkadaki sayfa kilitli kalır; dosya seçmekten vazgeçmek paneli kapatmaz. */
+export const DialogOnTop: Story = {
+  name: "Üstünde Diyalog",
+  tags: ["!autodocs"],
+  render: () => <StackedLayers />,
+  play: async ({ globals }) => {
+    const root = document.documentElement;
+    const sheet = await screen.findByRole<HTMLDialogElement>("dialog", { name: "Kayıt Ayrıntısı" });
+    await expect(root.style.overflow).toBe("hidden");
+
+    within(sheet).getByLabelText("Ek dosya").dispatchEvent(new Event("cancel", { bubbles: true }));
+    await settle(globals);
+    await expect(sheet.open).toBe(true);
+
+    await userEvent.click(within(sheet).getByRole("button", { name: "Kaydı Sil" }));
+    const dialog = await screen.findByRole<HTMLDialogElement>("dialog", { name: "Kayıt Silinsin mi?" });
+    await userEvent.click(within(dialog).getByRole("button", { name: "Vazgeç" }));
+    await waitFor(() => expect(dialog.open).toBe(false));
+    await expect(sheet.open).toBe(true);
+    await expect(root.style.overflow).toBe("hidden");
+
+    await userEvent.click(within(sheet).getByRole("button", { name: "Kapat" }));
+    await waitFor(() => expect(root.style.overflow).toBe(""));
     await settle(globals);
   },
 };

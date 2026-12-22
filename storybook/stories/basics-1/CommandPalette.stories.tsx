@@ -105,3 +105,17 @@ export const NoResults: Story = {
     await settle(globals);
   },
 };
+
+export const ReopensClean: Story = {
+  name: "Kısayolla Kapanınca Temiz Açılır",
+  tags: ["!autodocs"],
+  play: async ({ globals }) => {
+    await userEvent.keyboard("{Control>}k{/Control}");
+    await userEvent.type(await screen.findByRole("combobox"), "must");
+    await userEvent.keyboard("{Control>}k{/Control}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await userEvent.keyboard("{Control>}k{/Control}");
+    await expect(await screen.findByRole("combobox")).toHaveValue("");
+    await settle(globals);
+  },
+};

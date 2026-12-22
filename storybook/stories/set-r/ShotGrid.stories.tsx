@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kartları iki düzende gösterir: Akış (tek sütun, aynı boy) ve Masonry (2-3 sütun, her kart kendi oranında, sıradaki kart en kısa sütuna). Süzgeç (yerel `<select>`), görünüm ve Karıştır ayrı bir araç çubuğunda (`ShotGridToolbar`, `role=\"toolbar\"`, ← → gezinme) — `ScrollHideBar` içine konabilir. Değişimde akış 480 ms'de solarak gelir, sayfa yerinde kalır; sonuç sayısı canlı bölgede. Görünüm tercihi `localStorage`. Sakin Akış turundan (yalnız davranış).",
+          "Kartları iki düzende gösterir: Akış (tek sütun, aynı boy) ve Döşeme (2-3 sütun, her kart kendi oranında, sıradaki kart en kısa sütuna). Süzgeç (yerel `<select>`), görünüm ve Karıştır ayrı bir araç çubuğunda (`ShotGridToolbar`, `role=\"toolbar\"`, ← → gezinme) — `ScrollHideBar` içine konabilir. Değişimde akış 480 ms'de solarak gelir, sayfa yerinde kalır; sonuç sayısı canlı bölgede. Görünüm tercihi `localStorage`. Sakin Akış turundan (yalnız davranış).",
       },
     },
   },
@@ -53,8 +53,8 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole("article")).toHaveLength(6);
     const toolbar = canvas.getByRole("toolbar", { name: "Akış Görünümü" });
-    await userEvent.click(within(toolbar).getByRole("button", { name: "Masonry" }));
-    await expect(within(toolbar).getByRole("button", { name: "Masonry" })).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(within(toolbar).getByRole("button", { name: "Döşeme" }));
+    await expect(within(toolbar).getByRole("button", { name: "Döşeme" })).toHaveAttribute("aria-pressed", "true");
     // Süzgeç: yalnız Liman Fırın işleri.
     await userEvent.selectOptions(within(toolbar).getAllByRole("combobox")[0], "liman");
     await waitFor(() => expect(canvas.getAllByRole("article")).toHaveLength(3));
@@ -71,8 +71,8 @@ export const Empty: Story = {
     const [project, kind] = within(toolbar).getAllByRole("combobox");
     await userEvent.selectOptions(project, "liman");
     await userEvent.selectOptions(kind, "marka");
-    await expect(await canvas.findByText("Bu süzgeçlerle eşleşen iş yok.")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Süzgeçleri Temizle" }));
+    await expect(await canvas.findByText("Bu filtrelerle eşleşen iş yok.")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Filtreleri Temizle" }));
     await waitFor(() => expect(canvas.getAllByRole("article")).toHaveLength(6));
   },
 };
@@ -89,6 +89,6 @@ export const KeyboardToolbar: Story = {
     await userEvent.keyboard("{End}");
     await expect(shuffle).toHaveFocus();
     await userEvent.keyboard("{ArrowLeft}");
-    await expect(within(toolbar).getByRole("button", { name: "Masonry" })).toHaveFocus();
+    await expect(within(toolbar).getByRole("button", { name: "Döşeme" })).toHaveFocus();
   },
 };

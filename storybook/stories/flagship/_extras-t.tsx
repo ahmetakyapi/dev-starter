@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Archive, ArrowRight, Pin, Trash2 } from "lucide-react";
 import { burst, ClickBurst } from "@/components/ui/burst";
-import { CandlestickChart } from "@/components/ui/candlestick-chart";
 import { Citations, CitationList, Cite } from "@/components/ui/citations";
 import { ContextMeter } from "@/components/ui/context-meter";
 import { FeedbackWidget } from "@/components/ui/feedback-widget";
@@ -16,7 +15,6 @@ import { SortableList } from "@/components/ui/sortable-list";
 import { StatefulButton } from "@/components/ui/stateful-button";
 import { SwipeList, SwipeRow } from "@/components/ui/swipe-row";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { TreemapChart } from "@/components/ui/treemap-chart";
 import { UptimeBar, type UptimeDay } from "@/components/ui/uptime-bar";
 import { VoiceNote, VoiceNotePlayer } from "@/components/ui/voice-note";
 import { WheelPicker, WheelPickerGroup } from "@/components/ui/wheel-picker";
@@ -31,7 +29,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** 90 günlük çalışma geçmişi: sabit tohumla, her çizimde aynı. */
 function uptimeDays(seed: number): UptimeDay[] {
-  const start = Date.UTC(2026, 8, 7);
+  const start = Date.UTC(2026, 7, 5);
   return Array.from({ length: 90 }, (_, i) => {
     const date = new Date(start + i * 86_400_000).toISOString().slice(0, 10);
     const r = (seed * (i + 7) * 9301 + 49297) % 233280;
@@ -40,18 +38,6 @@ function uptimeDays(seed: number): UptimeDay[] {
     return { date, status: "up" as const };
   });
 }
-
-const CANDLES = [
-  { date: "2026-11-24", open: 212.4, high: 215.1, low: 210.8, close: 214.6, volume: 3120 },
-  { date: "2026-11-25", open: 214.6, high: 218.2, low: 213.9, close: 217.4, volume: 4010 },
-  { date: "2026-11-26", open: 217.4, high: 219.0, low: 214.2, close: 215.1, volume: 3580 },
-  { date: "2026-11-27", open: 215.1, high: 216.3, low: 209.7, close: 210.9, volume: 5260 },
-  { date: "2026-11-28", open: 210.9, high: 213.8, low: 209.9, close: 213.2, volume: 2940 },
-  { date: "2026-12-01", open: 213.2, high: 217.7, low: 212.6, close: 216.8, volume: 3770 },
-  { date: "2026-12-02", open: 216.8, high: 220.4, low: 216.1, close: 219.5, volume: 4480 },
-  { date: "2026-12-03", open: 219.5, high: 220.1, low: 215.3, close: 216.2, volume: 3910 },
-  { date: "2026-12-04", open: 216.2, high: 218.9, low: 215.8, close: 218.1, volume: 3300 },
-];
 
 const HOURS = Array.from({ length: 10 }, (_, i) => {
   const v = String(i + 9).padStart(2, "0");
@@ -84,9 +70,9 @@ function Picker() {
 
 function Inbox() {
   const [mails, setMails] = useState([
-    { id: "1", subject: "Kavurma Takvimi Güncellendi", from: "Üretim · Elif" },
-    { id: "2", subject: "Urla Bağ Evi Siparişi", from: "Satış · Mert" },
-    { id: "3", subject: "Kasım Faturası Hazır", from: "Muhasebe · Deniz" },
+    { id: "1", subject: "Kavurma Takvimi Güncellendi", from: "Kavurucu · Kerem" },
+    { id: "2", subject: "Urla Bağ Evi Siparişi", from: "Toptan Satış · Selin" },
+    { id: "3", subject: "Ekim Faturası Hazır", from: "Muhasebe · Barış" },
   ]);
   const drop = (id: string) => setMails((list) => list.filter((m) => m.id !== id));
   return (
@@ -125,148 +111,199 @@ function Voice() {
           onSend={() => setRecording(false)}
         />
       </div>
-      <VoiceNotePlayer label="Sesli Not, Elif" peaks={[0.2, 0.5, 0.8, 0.4, 0.9, 0.6, 0.3, 0.7, 0.5, 0.25, 0.6, 0.4]} durationSec={42} />
+      <VoiceNotePlayer label="Sesli Not, Ece" peaks={[0.2, 0.5, 0.8, 0.4, 0.9, 0.6, 0.3, 0.7, 0.5, 0.25, 0.6, 0.4]} durationSec={42} />
     </div>
   );
 }
 
-export function CanliKaroT() {
+export function SortableListCell() {
   return (
-    <>
-      <Cell file="sortable-list" name="Sürükle-Bırak Liste" note="Tutamaçtan sürükle ya da Boşluk ile tut, oklarla taşı; komşular yayla yer açar." span={2} align="stretch">
-        <SortableList
-          label="Pano Bölümleri"
-          defaultItems={[
-            { id: "ozet", label: "Haftalık Özet" },
-            { id: "gecikenler", label: "Geciken Teslimatlar" },
-            { id: "tahsilat", label: "Bekleyen Tahsilatlar" },
-            { id: "ekip", label: "Ekip Yükü" },
-          ]}
-          undoable
-        />
-      </Cell>
-      <Cell file="stateful-button" name="Durumlu Buton (Loading)" note="Bekliyor, yükleniyor, başarı ya da hata; genişlik yumuşak değişir." span={2}>
-        <StatefulButton onAction={() => wait(900)} loadingLabel="Kaydediliyor" successLabel="Kaydedildi">
-          Değişiklikleri Kaydet
-        </StatefulButton>
-      </Cell>
-      <Cell file="slide-confirm" name="Kaydırarak Onayla" note="Sona kadar kaydırınca onaylar, erken bırakılırsa döner; klavyede ok tuşları." span={2} align="stretch">
-        <div className="grid w-full content-center gap-4">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-            <p className="truncate text-base text-strong">Urla Bağ Evi · 18 Koli</p>
-            <p className="text-base font-semibold text-strong tabular-nums">₺12.480</p>
-          </div>
-          <SlideConfirm label="Teslim Almak için Kaydır" confirmedLabel="Teslim Alındı" onConfirm={() => undefined} />
+    <Cell file="sortable-list" name="Sürükle-Bırak Liste" note="Tutamaçtan sürükle ya da Boşluk ile tut, oklarla taşı; komşular yayla yer açar." align="stretch" span={3}>
+      <SortableList
+        label="Pano Bölümleri"
+        defaultItems={[
+          { id: "ozet", label: "Haftalık Özet" },
+          { id: "gecikenler", label: "Geciken Teslimatlar" },
+          { id: "tahsilat", label: "Bekleyen Tahsilatlar" },
+          { id: "ekip", label: "Ekip Yükü" },
+        ]}
+        undoable
+      />
+    </Cell>
+  );
+}
+
+export function StatefulButtonCell() {
+  return (
+    <Cell file="stateful-button" name="Durumlu Buton (Loading)" note="Bekliyor, yükleniyor, başarı ya da hata; genişlik yumuşak değişir." span={2} align="hug" size="sm">
+      <StatefulButton onAction={() => wait(900)} loadingLabel="Kaydediliyor" successLabel="Kaydedildi">
+        Değişiklikleri Kaydet
+      </StatefulButton>
+    </Cell>
+  );
+}
+
+export function SlideConfirmCell() {
+  return (
+    <Cell file="slide-confirm" name="Kaydırarak Onayla" note="Sona kadar kaydırınca onaylar, erken bırakılırsa döner; klavyede ok tuşları." align="stretch" span={2} size="sm">
+      <div className="grid w-full content-center gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
+          <p className="truncate text-base text-strong">Urla Bağ Evi · 18 Koli</p>
+          <p className="text-base font-semibold text-strong tabular-nums">₺12.480</p>
         </div>
-      </Cell>
-      <Cell file="wheel-picker" name="Tekerlek Seçici" note="Telefon tarzı sütun: yerel momentumla kayar, ortadaki satır seçili." span={2}>
-        <Picker />
-      </Cell>
-      <Cell file="multi-select" name="Çoklu Seçim (Multi Select)" note="Aranır, gruplu; seçilenler kaldırılabilir çip, fazlası +N." span={2} align="stretch">
-        <MultiSelect
-          label="Teslimat Bölgeleri"
-          defaultValue={["alsancak", "urla"]}
-          options={[
-            { value: "alsancak", label: "Alsancak", group: "Merkez" },
-            { value: "bornova", label: "Bornova", group: "Merkez" },
-            { value: "karsiyaka", label: "Karşıyaka", group: "Merkez" },
-            { value: "urla", label: "Urla", group: "Yarımada" },
-            { value: "cesme", label: "Çeşme", group: "Yarımada" },
-          ]}
-        />
-      </Cell>
-      <Cell file="swipe-row" name="Kaydırmalı Satır (Swipe)" note="Sola ya da sağa kaydırınca eylemler çıkar; klavyede Diğer Eylemler." span={2} align="stretch">
-        <Inbox />
-      </Cell>
-      <Cell file="magnetic" name="Mıknatıs Efekti" note="Sayfanın tek asıl eylemi imlece birkaç piksel çekilir; dokunmatikte düz." span={2}>
-        <Magnetic strength={6}>
-          <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-cta px-5 text-base font-semibold text-on-brand shadow-cta">
-            Ücretsiz Dene
-            <ArrowRight aria-hidden className="size-4" />
-          </button>
-        </Magnetic>
-      </Cell>
-      <Cell file="tilt-card" name="Eğilen Kart (Tilt)" note="Vitrin kartı imleci izleyerek birkaç derece eğilir; parlama imlecin altında." span={2}>
-        <TiltCard maxTilt={5} className="w-full max-w-64 rounded-xl bg-overlay p-6 shadow-raised">
-          <p className="text-small font-semibold text-primary-ink">Ekip Planı</p>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-strong">₺490 / Ay</p>
-          <p className="mt-2 text-small text-body">On kişiye kadar ortak pano.</p>
-        </TiltCard>
-      </Cell>
-      <Cell file="burst" name="Konfeti" note="Yalnız gerçek başarı anında: hedefe ulaşınca konfeti, beğenide küçük serpinti." span={2}>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center rounded-md bg-cta px-4 text-base font-semibold text-on-brand shadow-cta"
-            onClick={(e) => burst({ origin: e.currentTarget, count: 60 })}
-          >
-            Ayı Kapat
-          </button>
-          <ClickBurst>
-            <LikeButton count={24} />
-          </ClickBurst>
-        </div>
-      </Cell>
-      <Cell file="feedback-widget" name="Geri Bildirim Kutusu" note="Köşedeki hap aynı yerden büyüyerek forma döner; teşekkür ya da yeniden dene." span={2}>
-        <FeedbackWidget inline title="Pusula'yı Değerlendir" onSubmit={() => wait(700)} />
-      </Cell>
-      <Cell file="uptime-bar" name="Çalışma Süresi (Uptime)" note="Gün başına bir çubuk; kesinti ve bakım renk ve desenle ayrılır." span={4} align="stretch">
-        <div className="grid w-full content-center gap-6">
-          <UptimeBar name="Sipariş API" days={uptimeDays(3)} />
-          <UptimeBar name="Ödeme Servisi" days={uptimeDays(11)} legend />
-        </div>
-      </Cell>
-      <Cell file="candlestick-chart" name="Mum Grafiği (Candlestick)" note="Açılış, kapanış ve uç değer; hacim çubukları, son fiyat çizgisi, artı imleç." span={3} align="stretch">
-        <CandlestickChart title="Çiğ Kahve Endeksi" unit="puan" volumeUnit="lot" data={CANDLES} className="w-full" />
-      </Cell>
-      <Cell file="treemap-chart" name="Karo Haritası (Treemap)" note="Bütünün parçaları alan olarak; küçük dilimler Diğer'de toplanır." span={3} align="stretch">
-        <TreemapChart
-          title="Satış Dağılımı"
-          unit="₺"
-          className="w-full"
-          items={[
-            { label: "Filtre Kahve", value: 184_000 },
-            { label: "Espresso Çekirdek", value: 142_000 },
-            { label: "Abonelik", value: 96_000 },
-            { label: "Ekipman", value: 58_000 },
-            { label: "Atölye", value: 31_000 },
-            { label: "Hediye Kutusu", value: 18_000 },
-            { label: "Kupa", value: 7_400 },
-          ]}
-        />
-      </Cell>
-      <Cell file="citations" name="Kaynakça (Citations)" note="Yanıt içinde üst simge; üzerine gelince önizleme, altta katlanır liste." span={3} align="stretch">
-        <Citations
-          sources={[
-            { title: "Teslimat Süreleri", url: "https://yardim.example.com/teslimat", quote: "Hafta içi 14.00'e kadar verilen siparişler aynı gün yola çıkar." },
-            { title: "İade Koşulları", url: "https://yardim.example.com/iade", quote: "Açılmamış paket on dört gün içinde iade edilir." },
-          ]}
+        <SlideConfirm label="Teslim Almak için Kaydır" confirmedLabel="Teslim Alındı" onConfirm={() => undefined} />
+      </div>
+    </Cell>
+  );
+}
+
+export function WheelPickerCell() {
+  return (
+    <Cell file="wheel-picker" name="Tekerlek Seçici" note="Telefon tarzı sütun: yerel momentumla kayar, ortadaki satır seçili." span={3} align="hug">
+      <Picker />
+    </Cell>
+  );
+}
+
+export function MultiSelectCell() {
+  return (
+    <Cell file="multi-select" name="Çoklu Seçim (Multi Select)" note="Aranır, gruplu; seçilenler kaldırılabilir çip, fazlası +N." align="stretch" span={2}>
+      <MultiSelect
+        label="Teslimat Bölgeleri"
+        defaultValue={["alsancak", "urla"]}
+        options={[
+          { value: "alsancak", label: "Alsancak", group: "Merkez" },
+          { value: "bornova", label: "Bornova", group: "Merkez" },
+          { value: "karsiyaka", label: "Karşıyaka", group: "Merkez" },
+          { value: "urla", label: "Urla", group: "Yarımada" },
+          { value: "cesme", label: "Çeşme", group: "Yarımada" },
+        ]}
+      />
+    </Cell>
+  );
+}
+
+export function SwipeRowCell() {
+  return (
+    <Cell file="swipe-row" name="Kaydırmalı Satır (Swipe)" note="Sola ya da sağa kaydırınca eylemler çıkar; klavyede Diğer Eylemler." align="stretch" span={3}>
+      <Inbox />
+    </Cell>
+  );
+}
+
+export function MagneticCell() {
+  return (
+    <Cell file="magnetic" name="Mıknatıs Efekti" note="Sayfanın tek asıl eylemi imlece birkaç piksel çekilir; dokunmatikte düz." span={2} align="hug" size="sm">
+      <Magnetic strength={6}>
+        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-cta px-5 text-base font-semibold text-on-brand shadow-cta">
+          Ücretsiz Dene
+          <ArrowRight aria-hidden className="size-4" />
+        </button>
+      </Magnetic>
+    </Cell>
+  );
+}
+
+export function TiltCardCell() {
+  return (
+    <Cell file="tilt-card" name="Eğilen Kart (Tilt)" note="Vitrin kartı imleci izleyerek birkaç derece eğilir; parlama imlecin altında." span={2} size="sm">
+      <TiltCard maxTilt={5} className="mx-auto w-full max-w-64 rounded-xl bg-overlay p-6 shadow-raised">
+        <p className="text-small font-semibold text-primary-ink">Ekip Planı</p>
+        <p className="mt-2 text-heading font-semibold tracking-tight text-strong">₺490 / ay</p>
+        <p className="mt-2 text-small text-body">On kişiye kadar ortak pano.</p>
+      </TiltCard>
+    </Cell>
+  );
+}
+
+export function BurstCell() {
+  return (
+    <Cell file="burst" name="Konfeti" note="Yalnız gerçek başarı anında: hedefe ulaşınca konfeti, beğenide küçük serpinti." span={2} size="sm">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          className="inline-flex min-h-11 items-center rounded-md bg-cta px-4 text-base font-semibold text-on-brand shadow-cta"
+          onClick={(e) => burst({ origin: e.currentTarget, count: 60 })}
         >
-          <p className="text-base text-strong">
-            Öğleden önce verdiğin sipariş aynı gün yola çıkar<Cite n={1} />. Açılmamış paketi on dört gün içinde iade edebilirsin
-            <Cite n={2} />.
-          </p>
-          <CitationList />
-        </Citations>
-      </Cell>
-      <Cell file="context-meter" name="Bağlam Doluluğu" note="Sohbetin bağlam doluluğu; açınca döküm, sınıra yaklaşınca uyarı ve Özetle." span={3}>
-        <ContextMeter
-          max={200_000}
-          onCompact={() => undefined}
-          parts={[
-            { label: "Sistem", tokens: 4_200 },
-            { label: "Mesajlar", tokens: 61_800 },
-            { label: "Araç Sonuçları", tokens: 38_400 },
-            { label: "Dosyalar", tokens: 19_600 },
-          ]}
-        />
-      </Cell>
-      <Cell file="file-diff" name="Dosya Farkı (Diff)" note="Ajanın değişikliği: +/− işaretli satırlar, sayaçlar, katlanan bağlam." span={3} align="stretch">
-        <FileDiff path="lib/kargo.ts" lines={parsePatch(PATCH)} className="w-full" />
-      </Cell>
-      <Cell file="voice-note" name="Sesli Not" note="Mikrofon kayıt çubuğuna açılır; kaydı uygulama yönetir. Altında oynatıcı." span={3} align="stretch">
-        <Voice />
-      </Cell>
-    </>
+          Ekim Hesabını Kapat
+        </button>
+        <ClickBurst>
+          <LikeButton count={24} />
+        </ClickBurst>
+      </div>
+    </Cell>
+  );
+}
+
+export function FeedbackWidgetCell() {
+  return (
+    <Cell file="feedback-widget" name="Geri Bildirim Kutusu" note="Köşedeki hap aynı yerden büyüyerek forma döner; teşekkür ya da yeniden dene." span={2} align="hug" size="sm">
+      <div className="w-fit">
+        <FeedbackWidget inline title="Kıyı Kahve'yi Değerlendir" onSubmit={() => wait(700)} />
+      </div>
+    </Cell>
+  );
+}
+
+export function UptimeBarCell() {
+  return (
+    <Cell file="uptime-bar" name="Çalışma Süresi (Uptime)" note="Gün başına bir çubuk; kesinti ve bakım renk ve desenle ayrılır." align="stretch" span={3}>
+      <div className="grid w-full content-center gap-6">
+        <UptimeBar name="Sipariş API" days={uptimeDays(3)} />
+        <UptimeBar name="Ödeme Servisi" days={uptimeDays(11)} legend />
+      </div>
+    </Cell>
+  );
+}
+
+export function CitationsCell() {
+  return (
+    <Cell file="citations" name="Kaynakça (Citations)" note="Yanıt içinde üst simge; üzerine gelince önizleme, altta katlanır liste." align="stretch" span={3}>
+      <Citations
+        sources={[
+          { title: "Teslimat Süreleri", url: "https://yardim.example.com/teslimat", quote: "Hafta içi 14.00'e kadar verilen siparişler aynı gün yola çıkar." },
+          { title: "İade Koşulları", url: "https://yardim.example.com/iade", quote: "Açılmamış paket on dört gün içinde iade edilir." },
+        ]}
+      >
+        <p className="text-base text-strong">
+          Öğleden önce verdiğin sipariş aynı gün yola çıkar<Cite n={1} />. Açılmamış paketi on dört gün içinde iade edebilirsin
+          <Cite n={2} />.
+        </p>
+        <CitationList />
+      </Citations>
+    </Cell>
+  );
+}
+
+export function ContextMeterCell() {
+  return (
+    <Cell file="context-meter" name="Bağlam Doluluğu" note="Sohbetin bağlam doluluğu; açınca döküm, sınıra yaklaşınca uyarı ve Özetle." span={3} align="hug" size="sm">
+      <ContextMeter
+        max={200_000}
+        onCompact={() => undefined}
+        parts={[
+          { label: "Sistem", tokens: 4_200 },
+          { label: "Mesajlar", tokens: 61_800 },
+          { label: "Araç Sonuçları", tokens: 38_400 },
+          { label: "Dosyalar", tokens: 19_600 },
+        ]}
+      />
+    </Cell>
+  );
+}
+
+export function FileDiffCell() {
+  return (
+    <Cell file="file-diff" name="Dosya Farkı (Diff)" note="Ajanın değişikliği: +/− işaretli satırlar, sayaçlar, katlanan bağlam." align="stretch" span={3}>
+      <FileDiff path="lib/kargo.ts" lines={parsePatch(PATCH)} className="w-full" />
+    </Cell>
+  );
+}
+
+export function VoiceNoteCell() {
+  return (
+    <Cell file="voice-note" name="Sesli Not" note="Mikrofon kayıt çubuğuna açılır; kaydı uygulama yönetir. Altında oynatıcı." align="stretch" span={3}>
+      <Voice />
+    </Cell>
   );
 }

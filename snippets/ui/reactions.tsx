@@ -95,7 +95,7 @@ export function Reactions({ label, value, defaultValue = [], onValueChange, clas
             title={kind.label}
             onClick={() => toggle(r.kind)}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-small font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-150 active:scale-[0.92]",
+              "inline-flex min-h-11 pointer-fine:min-h-9 items-center gap-1.5 rounded-full px-3 text-small font-semibold tabular-nums transition-[background-color,color,box-shadow,scale] duration-150 active:scale-[0.92]",
               r.mine ? "bg-primary-wash text-primary-ink shadow-[inset_0_0_0_1px_var(--primary-soft)]" : "bg-overlay text-body shadow-raised hover:text-strong",
             )}
           >
@@ -117,7 +117,7 @@ export function Reactions({ label, value, defaultValue = [], onValueChange, clas
         <PopoverTrigger
           aria-label="Tepki Ekle"
           title="Tepki Ekle"
-          className="inline-grid size-9 place-items-center rounded-full bg-overlay text-muted shadow-raised transition-[color,scale] duration-150 hover:text-strong active:scale-[0.92]"
+          className="inline-grid size-11 pointer-fine:size-9 place-items-center rounded-full bg-overlay text-muted shadow-raised transition-[color,scale] duration-150 hover:text-strong active:scale-[0.92]"
         >
           <SmilePlus aria-hidden className="size-4" strokeWidth={2} />
         </PopoverTrigger>
@@ -136,7 +136,7 @@ export function Reactions({ label, value, defaultValue = [], onValueChange, clas
                     if (!mine) toggle(k);
                   }}
                   className={cn(
-                    "inline-grid size-10 place-items-center rounded-lg transition-[background-color,color,scale] duration-150 hover:scale-110 hover:bg-surface-raised",
+                    "inline-grid size-11 pointer-fine:size-10 place-items-center rounded-lg transition-[background-color,color,scale] duration-150 hover:scale-110 hover:bg-surface-raised",
                     mine ? "text-primary-ink" : "text-body",
                   )}
                 >

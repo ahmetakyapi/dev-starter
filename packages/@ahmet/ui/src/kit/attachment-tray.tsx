@@ -91,7 +91,10 @@ function Tile({ item, onRemove }: { item: AttachmentItem; onRemove?: (id: string
         )}
       >
         {item.kind === "image" && item.previewUrl ? (
-          <img src={item.previewUrl} alt="" className={cn("size-full object-cover", uploading && "opacity-70")} />
+          // `picture` içinde sade <img> (`shot-card` ile aynı): kit next/image'e bağlanmaz, `blob:` adresi de çalışır.
+          <picture className="contents">
+            <img src={item.previewUrl} alt="" className={cn("size-full object-cover", uploading && "opacity-70")} />
+          </picture>
         ) : (
           <span aria-hidden className="grid size-full place-items-center content-center gap-0.5 text-body">
             {fileGlyph(item.name)}

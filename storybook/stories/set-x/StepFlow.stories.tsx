@@ -37,7 +37,7 @@ function Demo() {
           <>
             {step > 0 ? <StepBack /> : <span className="text-base text-muted">Yaklaşık 1 dakika</span>}
             <StepAction to={step < STEPS.length - 1 ? step + 1 : undefined} task={wait} arrow={step < STEPS.length - 1}>
-              {step < STEPS.length - 1 ? "Devam Et" : "Bitir"}
+              {step < STEPS.length - 1 ? STEPS[step + 1].title : "Kurulumu Bitir"}
             </StepAction>
           </>
         }
@@ -81,7 +81,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 1, name: "Deponu Adlandır" })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Devam Et" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Kargo Firmasını Seç" }));
     const next = await canvas.findByRole("heading", { level: 1, name: "Kargo Firmasını Seç" }, { timeout: 3000 });
     await waitFor(() => expect(canvasElement.querySelector("[data-step-announce]")).toHaveTextContent("Adım 2 / 3"));
     await waitFor(() => expect(next).toHaveFocus());

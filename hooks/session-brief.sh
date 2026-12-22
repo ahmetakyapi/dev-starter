@@ -106,7 +106,7 @@ grep -E '^\*\*(Proje|Durum)\*\*' "$ROUTEMAP" | head -2 | sed 's/^/   /' || true
 ACTIVE=$(routemap_story_rows "$ROUTEMAP" | awk -F'\t' '$2 ~ /^(IN_PROGRESS|IN_REVIEW|BLOCKED)$/' || true)
 if [ -n "$ACTIVE" ]; then
   echo "   Aktif işler:"
-  echo "$ACTIVE" | head -5 | awk -F'\t' '{ printf "     - %s  durum=%s  gate=%s\n", $1, $2, ($3 == "" ? "—" : $3) }'
+  awk -F'\t' 'NR > 5 { exit } { printf "     - %s  durum=%s  gate=%s\n", $1, $2, ($3 == "" ? "—" : $3) }' <<<"$ACTIVE"
   BLOCKED=$(echo "$ACTIVE" | grep -c 'BLOCKED' || true)
   [ "${BLOCKED:-0}" -gt 0 ] && echo "   ⚠️  $BLOCKED iş BLOCKED — önce blokajı çöz ya da kullanıcıya sor."
 else

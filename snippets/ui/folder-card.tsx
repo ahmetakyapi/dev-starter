@@ -79,7 +79,7 @@ const CSS = `
   box-shadow: inset 0 1px 0 color-mix(in oklab, white 45%, transparent), inset 0 0 0 1px color-mix(in oklab, white 16%, transparent),
     0 12px 24px -14px color-mix(in oklab, var(--tone) 55%, black);
   transition: rotate 0.5s var(--ease-brand); }
-.ui-folder-front[data-ink="dark"] { color: color-mix(in oklab, var(--tone) 22%, black); }
+.ui-folder-front[data-ink="dark"] { color: color-mix(in oklab, var(--tone) 14%, black); }
 ${OPEN(".ui-folder-paper")} { translate: 0 var(--paper-open); rotate: var(--paper-turn); }
 ${OPEN(".ui-folder-front")} { rotate: x -28deg; }
 @media (hover: hover) and (pointer: fine) {
@@ -141,7 +141,7 @@ export function FolderCard({ title, subtitle, status, tone = "primary", papers =
       <span data-ink={t.pale ? "dark" : "light"} className={cn("ui-folder-front flex flex-col justify-between p-[7%]", !t.pale && "text-on-brand")}>
         <span className="line-clamp-2 text-base leading-snug font-semibold tracking-tight sm:text-lead">{title}</span>
         <span className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-          <span className="truncate text-small opacity-85">{subtitle}</span>
+          <span className="truncate text-small opacity-90">{subtitle}</span>
           {status ? (
             <span
               className={cn(

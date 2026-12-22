@@ -89,10 +89,11 @@ export function RecordList({ items, label, className }: RecordListProps) {
                   ) : (
                     title
                   )}
-                  {item.subtitle ? <p className="mt-0.5 truncate text-small text-muted">{item.subtitle}</p> : null}
                 </div>
                 {item.value ? <div className="shrink-0 text-base font-semibold text-strong tabular-nums">{item.value}</div> : null}
               </div>
+              {/* Alt satır tam eni kullanır: değer sütununun yanında "Perakende satış · 2,…" kalıyordu. */}
+              {item.subtitle ? <p className="-mt-1.5 truncate text-small text-muted">{item.subtitle}</p> : null}
               {item.meta || item.status ? (
                 // İki sütun: durum HER satırda sağda aynı sütunda kalır; uzun meta
                 // alta kaydırıp rozeti sola itmesin (check:align, 26 Kasım 2026).

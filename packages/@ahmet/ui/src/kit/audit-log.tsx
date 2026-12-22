@@ -82,8 +82,10 @@ export function AuditLog({ entries, label = "Denetim Günlüğü", toolbar, empt
               {e.denied ? (
                 <p className="col-span-2 inline-flex items-center gap-1.5 text-small font-medium text-danger">
                   <ShieldX aria-hidden className="size-3.5" />
-                  Reddedildi
-                  {e.after ? <span className="font-normal text-muted">: {e.after}</span> : null}
+                  <span>
+                    Reddedildi
+                    {e.after ? <span className="font-normal text-muted">: {e.after}</span> : null}
+                  </span>
                 </p>
               ) : e.before !== undefined || e.after !== undefined ? (
                 <p className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-small">

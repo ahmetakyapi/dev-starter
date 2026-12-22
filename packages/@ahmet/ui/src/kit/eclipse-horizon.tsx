@@ -79,7 +79,7 @@ const CSS = `
 @media (min-width: 640px) { .ui-eclipse-planet { width: 175%; aspect-ratio: 2.7 / 1; } }
 /* Gezegenin gövdesi sayfa zeminine dikişsiz erir: bölümün altı düz bir
    çizgiyle bitmesin. Sonraki bölüm başka renkteyse --eclipse-fade-to ver. */
-.ui-eclipse-zone::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; pointer-events: none;
+.ui-eclipse-zone::after { content: ""; position: absolute; inset: auto 0 -1px; height: 45%; pointer-events: none;
   background: linear-gradient(to bottom, transparent, var(--eclipse-fade-to, var(--color-page))); }`;
 
 /** Altın oran adımlarıyla dağılan sabit yıldız konumları (her çizimde aynı). */
@@ -114,8 +114,9 @@ export function EclipseHorizon({ children, tone = "primary", rim = "low", stars 
       data-tone={tone}
       data-rim={rim}
       className={cn(
-        "ui-eclipse relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-horizon-dark text-horizon-light",
-        "[&_:is(h1,h2,h3,h4)]:text-inherit",
+        "ui-eclipse relative isolate flex min-h-[100svh] flex-col overflow-clip bg-horizon-dark text-horizon-light",
+        // Koyu banttaki `text-page` başlık kendi rengini korur (gömülü kart).
+        "[&_:is(h1,h2,h3,h4):not([class*='text-page'])]:text-inherit",
         className,
       )}
     >

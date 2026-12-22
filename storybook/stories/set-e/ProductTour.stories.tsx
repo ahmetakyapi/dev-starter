@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ProductTour, type TourStep } from "@/components/ui/product-tour";
 import { Button } from "@/components/ui/Button";
 
@@ -10,7 +10,7 @@ const STEPS: TourStep[] = [
   { target: "yeni", title: "Yeni Talep", body: "Telefonla gelen talebi buradan kaydet." },
 ];
 
-function Screen() {
+function Screen({ steps = STEPS, onFinish }: { steps?: readonly TourStep[]; onFinish?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="grid min-h-dvh content-start gap-6 p-6">
@@ -30,7 +30,7 @@ function Screen() {
           Yeni Talep
         </Button>
       </div>
-      <ProductTour label="Panel Turu" open={open} onOpenChange={setOpen} steps={STEPS} />
+      <ProductTour label="Panel Turu" open={open} onOpenChange={setOpen} steps={steps} onFinish={onFinish} />
     </div>
   );
 }
@@ -49,8 +49,8 @@ const meta = {
       },
     },
   },
-  args: { steps: STEPS, open: false, onOpenChange: () => undefined },
-  render: () => <Screen />,
+  args: { steps: STEPS, open: false, onOpenChange: () => undefined, onFinish: fn() },
+  render: ({ steps, onFinish }) => <Screen steps={steps} onFinish={onFinish} />,
 } satisfies Meta<typeof ProductTour>;
 
 export default meta;
@@ -67,10 +67,71 @@ export const Default: Story = {
     await expect(dialog).toHaveTextContent("1 / 3");
     await userEvent.keyboard("{ArrowRight}");
     await expect(await page.findByRole("dialog", { name: "Özet" })).toBeVisible();
-    await userEvent.click(page.getByRole("button", { name: "İleri" }));
+    await userEvent.click(page.getByRole("button", { name: "Sırada: Yeni Talep" }));
     await expect(await page.findByRole("dialog", { name: "Yeni Talep" })).toHaveTextContent("3 / 3");
+    await expect(page.getByRole("button", { name: "Turu Bitir" })).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(page.queryByRole("dialog")).toBeNull());
     await expect(start).toHaveFocus();
+  },
+};
+
+const WITH_MISSING: TourStep[] = [
+  STEPS[0]!,
+  { target: "kaldirilan-panel", title: "Kaldırılan Panel", body: "Bu hedef sayfada yok." },
+  STEPS[1]!,
+  { target: "yetkisiz-buton", title: "Yetkisiz Buton", body: "Bu hedef de yok." },
+];
+
+export const MissingTargets: Story = {
+  tags: ["!autodocs"],
+  name: "Hedefi Olmayan Adımlar",
+  args: { steps: WITH_MISSING },
+  play: async ({ canvasElement, args }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(page.getByRole("button", { name: "Turu Başlat" }));
+    await page.findByRole("dialog", { name: "Ara" });
+    // Geri gidilecek adım yok; buton atlanan adımı değil gerçekten gidileni söyler.
+    await expect(page.queryByRole("button", { name: "Geri" })).toBeNull();
+    await userEvent.keyboard("{ArrowRight}");
+    await page.findByRole("dialog", { name: "Özet" });
+    // Geri, hedefi olmayan 2. adımı aşar.
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(await page.findByRole("dialog", { name: "Ara" })).toBeVisible();
+    await userEvent.click(page.getByRole("button", { name: "Sırada: Özet" }));
+    await page.findByRole("dialog", { name: "Özet" });
+    // Son adımın hedefi yok: tur burada biter ve bitmiş sayılır.
+    await userEvent.click(page.getByRole("button", { name: "Turu Bitir" }));
+    await waitFor(() => expect(page.queryByRole("dialog")).toBeNull());
+    await expect(args.onFinish).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const LongTitles: Story = {
+  tags: ["!autodocs"],
+  name: "Uzun Adım Adı, Dar Ekran",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    steps: [
+      STEPS[0]!,
+      { ...STEPS[1]!, title: "Dönem Karşılaştırması" },
+      { ...STEPS[2]!, title: "Kaydedilmiş Görünümler ve Ekiple Paylaşılan Süzgeçler" },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(page.getByRole("button", { name: "Turu Başlat" }));
+    await page.findByRole("dialog", { name: "Ara" });
+    await userEvent.keyboard("{ArrowRight}");
+    const dialog = await page.findByRole("dialog", { name: "Dönem Karşılaştırması" });
+    const next = within(dialog).getByRole("button", { name: /^Sırada: Kaydedilmiş Görünümler/ });
+    const box = dialog.getBoundingClientRect();
+    const button = next.getBoundingClientRect();
+    // Tek satır, kartın içinde; Geri tam okunur.
+    await expect(button.height).toBeLessThanOrEqual(44);
+    await expect(button.right).toBeLessThanOrEqual(box.right - 16);
+    await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth);
+    const back = within(dialog).getByRole("button", { name: "Geri" });
+    await expect(back.scrollWidth).toBeLessThanOrEqual(back.clientWidth);
   },
 };

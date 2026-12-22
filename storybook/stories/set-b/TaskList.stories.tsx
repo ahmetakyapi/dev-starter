@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
-import { TaskList } from "@/components/ui/task-list";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { TaskList, type Task } from "@/components/ui/task-list";
 import { Gallery } from "../_lib/Frame";
 import { GrafikHucre, Sahne } from "../charts/_stage";
 import { BUGUN, GOREVLER } from "./_data";
@@ -142,4 +144,40 @@ export const AllVariants: Story = {
       </GrafikHucre>
     </Gallery>
   ),
+};
+
+/** Sayfanın sunucudan gelip açılması: hidrasyonda `useId` her ziyarette aynı değeri verir. */
+function visit(page: HTMLElement, tasks: readonly Task[], onChange: (tasks: Task[]) => void) {
+  const app = <TaskList title="Kayıtlı İşler" defaultTasks={tasks} onChange={onChange} today={BUGUN} />;
+  page.innerHTML = renderToString(app);
+  return hydrateRoot(page, app);
+}
+
+export const AddAfterReload: Story = {
+  name: "Yenilemeden Sonra Ekleme",
+  tags: ["!autodocs"],
+  render: () => (
+    <Sahne width="md">
+      <div data-testid="page" />
+    </Sahne>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = canvas.getByTestId("page");
+    let saved: Task[] = [];
+    const save = (tasks: Task[]) => {
+      saved = tasks;
+    };
+    const first = visit(page, saved, save);
+    await userEvent.type(canvas.getByLabelText("Yeni görev"), "Teklifi gönder{Enter}");
+    await waitFor(() => expect(saved).toHaveLength(1));
+    first.unmount();
+    const second = visit(page, saved, save);
+    await userEvent.type(canvas.getByLabelText("Yeni görev"), "Faturayı kes{Enter}");
+    // Kimlikler ayrı: yalnız işaretlenen görev tamamlanır.
+    await userEvent.click(await canvas.findByRole("checkbox", { name: "Faturayı kes" }));
+    await expect(canvas.getByRole("checkbox", { name: "Faturayı kes" })).toBeChecked();
+    await expect(canvas.getByRole("checkbox", { name: "Teklifi gönder" })).not.toBeChecked();
+    second.unmount();
+  },
 };

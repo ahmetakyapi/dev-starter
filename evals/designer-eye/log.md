@@ -4,12 +4,14 @@ Her satır bir ölçüm. Koşu çıktıları `results/<tarih>/`.
 
 | Tarih | Betik | Hakem | Ne koştu |
 |---|---|---|---|
-| 2026-12-22 | 4/5 (ilk sınırla 2/5) | 19/25 | 5 örnek, taban |
-| 2026-12-22 | 6/6 | 23/25 + saklı 5/5 | `d3`: "İstenmeyeni karara katma" kuralı eklendi |
-| 2026-12-22 | 10/10 | 5, 5, 5, `04` 4-4-4, `05` 5-5-5, saklı 5 | `d4`: karar tablosuna iki satır, "var olan durum denetlenir"; ara sürüm |
-| 2026-12-22 | 8/8 | 22/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5`: kalıbın istediği veri yoksa o parça çıkar; yayımlanan sürüm |
-| 2026-12-22 | 8/8 | 23/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5` cevapları yeni ölçütle yeniden okundu; skill değişmedi |
-| 2026-12-22 | 10/10 | 25/25 + saklı 5/5 (ilk koşular, üç okumanın çoğunluğu) | `d6`: görülmeyen parça çıkarılmaz, ekran metni kural uydurmaz; `01` ve `02` üçer koşu, `02.r3` 4/5 |
+| 2026-12-22 | 3/5 (ilk sınırla daha düşük) | 19/25 | 5 örnek, taban |
+| 2026-12-22 | 5/6 | 23/25 + saklı 5/5 | `d3`: "İstenmeyeni karara katma" kuralı eklendi |
+| 2026-12-22 | 9/10 | 5, 5, 5, `04` 4-4-4, `05` 5-5-5, saklı 5 | `d4`: karar tablosuna iki satır, "var olan durum denetlenir"; ara sürüm |
+| 2026-12-22 | 7/8 | 22/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5`: kalıbın istediği veri yoksa o parça çıkar; yayımlanan sürüm |
+| 2026-12-22 | 7/8 | 23/25 + saklı 5/5 (üç okumanın çoğunluğu) | `d5` cevapları yeni ölçütle yeniden okundu; skill değişmedi |
+| 2026-12-22 | 9/10 | 25/25 + saklı 5/5 (ilk koşular, üç okumanın çoğunluğu) | `d6`: görülmeyen parça çıkarılmaz, ekran metni kural uydurmaz; `01` ve `02` üçer koşu, `02.r3` 4/5 |
+| 2026-12-22 | 7/8 | 39/40 (üç okumada da aynı) | `d7`: "Devam" izni kalktı; `04` üç koşu |
+| 2026-12-22 | 7/8 | 25/25 + saklı 5/5; bütün koşular 40/40 (üç okumada da aynı) | `d8`: buton ancak ürünün yapabildiğini söyler; yayımlanan sürüm |
 
 1 işçi koşusu, 1 hakem okuması (farklı model); `runsPerCase: 3` tam koşu değil, taban ölçümü. Saklı örnek koşulmadı.
 
@@ -48,3 +50,14 @@ SKILL.md § 0'a iki madde: bugünkü ekran yalnız bilinenle anlatılır; ekran 
 - `02.r3` 1. soruda 3/3 okumada kaldı: ara adım butonu "Devam". `guidance.md` § 2 sıra belliyken buna izin veriyor, hakem vermiyor. d5'te de "Devam" vardı ve geçmişti. Açık karar.
 - `04` 1. soruda 1/3 okumada kaldı: "Dışa Aktar" akışta zayıf anılıyor.
 Tek tek toplamlar (ilk koşular): 24, 25, 25.
+
+## d7 ve d8 (22 Aralık 2026)
+
+Ahmet "Devam" iznini kaldırttı: ara adımın butonu sonraki işin adını taşır (`guidance.md` § 2, SKILL.md § 3, `screen-check` kuralı).
+d7'de tek düşüş `04.r2`: "Raporu Muhasebeye Gönder" ürünün yapamadığı bir iş vaat ediyordu. § 0'a kural eklendi; d8'de `04`ün üç koşusu da "Raporu Dışa Aktar" diyor.
+Bu takım artık sürümleri ayırt etmiyor; sıradaki örnek gerçek işte yanılınan bir ekrandan gelmeli.
+
+## Betik sütunu düzeltildi (22 Aralık 2026)
+
+`eval-check.mjs` kısa örnek adıyla (`03-keep-identity`) çağrılınca örneğin kendi `expect.json`ını sessizce atlayıp "geçti" diyordu; önceki turlar öyle ölçüldü. Artık yol yoksa hata verir. Bütün turlar yeniden koşuldu, sütun gerçek sonuç.
+Kalan tek düşüş her turda `03`: ifade "degrade"yi `KORU:` ile aynı satırda arıyor, cevaplar alt satırda madde olarak yazıyor. İçerik doğru (üç hakem de geçirdi). `expect.json` kilitli, gevşetilmedi; karar Ahmet'in.

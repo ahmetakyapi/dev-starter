@@ -221,3 +221,41 @@ export const LongContent: Story = {
     await expect(within(dialog).getByRole("button", { name: "Kaydet" })).toBeVisible();
   },
 };
+
+function UploadDialog() {
+  const [open, setOpen] = useState(true);
+  return (
+    <Dialog open={open} onOpenChange={setOpen} title="Fatura Yükle" footer={<Button onClick={() => setOpen(false)}>Faturayı Kaydet</Button>}>
+      <div className="grid gap-4">
+        <Field label="Açıklama" name="note" />
+        <label className="grid gap-1 text-small text-body">
+          Fatura dosyası
+          <input type="file" className="text-base" />
+        </label>
+      </div>
+    </Dialog>
+  );
+}
+
+/** Dosya seçicide İptal: `<input type="file">`ın `cancel` olayı kabarcıklanır, diyalog açık ve yazılan yerinde kalır. */
+export const FilePickerCancel: Story = {
+  name: "Dosya Seçmekten Vazgeçince Açık Kalır",
+  tags: ["!autodocs"],
+  render: () => (
+    <Frame width="sm" className="min-h-96">
+      <UploadDialog />
+    </Frame>
+  ),
+  play: async ({ globals }) => {
+    const dialog = await screen.findByRole<HTMLDialogElement>("dialog", { name: "Fatura Yükle" });
+    const note = within(dialog).getByLabelText("Açıklama");
+    await userEvent.type(note, "Kasım kirası");
+    within(dialog).getByLabelText("Fatura dosyası").dispatchEvent(new Event("cancel", { bubbles: true }));
+    await settle(globals);
+    await expect(dialog.open).toBe(true);
+    await expect(note).toHaveValue("Kasım kirası");
+    // Diyaloğun kendi `cancel`ı (Escape) hâlâ kapatır.
+    dialog.dispatchEvent(new Event("cancel", { cancelable: true }));
+    await waitFor(() => expect(dialog.open).toBe(false));
+  },
+};

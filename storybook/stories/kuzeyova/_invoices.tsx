@@ -268,6 +268,8 @@ function InvoiceList({ params, go }: PageProps) {
   const paid = live.reduce((s, i) => s + i.paid, 0);
   const openNotDue = live.filter((i) => invoiceTab(i) === "kesilen").reduce((s, i) => s + (i.total - i.paid), 0);
   const agingNow = useAging();
+  // Ana tutar yaş dökümünün toplamıdır (Pano ile aynı); zam ayrı söylenir.
+  const overduePrincipal = agingNow.reduce((s, b) => s + b.value, 0);
   const overdueBalance = overdueAll.reduce((s, i) => s + dueNow(i).total, 0);
   const debtors = new Set(overdueAll.map((i) => i.customerId)).size;
   const rate = collectionRate(period === "tum" ? PERIODS_12[10] : period);
@@ -535,10 +537,11 @@ function InvoiceList({ params, go }: PageProps) {
                 type="button"
                 aria-pressed={bucket === "hepsi"}
                 onClick={() => setBucket("hepsi")}
-                className="cursor-pointer rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-strong aria-pressed:ring-1 aria-pressed:ring-strong"
+                className="cursor-pointer rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-primary aria-pressed:bg-primary-wash"
               >
                 <span className="block text-small text-muted">Hepsi</span>
                 <span className="kz-mono text-heading font-semibold text-strong">{num.format(overdueAll.length)}</span>
+                <span className="kz-mono block text-micro text-muted">{fmtTlCompact(overduePrincipal)}</span>
               </button>
               {buckets.map((b) => (
                 <button
@@ -546,7 +549,7 @@ function InvoiceList({ params, go }: PageProps) {
                   type="button"
                   aria-pressed={bucket === b.id}
                   onClick={() => setBucket(b.id)}
-                  className="cursor-pointer rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-strong aria-pressed:ring-1 aria-pressed:ring-strong"
+                  className="cursor-pointer rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-primary aria-pressed:bg-primary-wash"
                 >
                   <span className="block text-small text-muted">{b.label}</span>
                   <span className="kz-mono text-heading font-semibold text-strong">{num.format(b.count)}</span>
@@ -558,7 +561,7 @@ function InvoiceList({ params, go }: PageProps) {
               <div className="rounded-xl bg-surface p-3 ring-1 ring-line-soft">
                 {/* Sakin Akış: amber yıkama yerine gri kuyu; aciliyet listedeki gün sayısında. */}
                 <h3 className="text-small font-semibold text-strong">Bugün Aranacaklar ({num.format(toCall.length)} Abone)</h3>
-                <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                <ul className="mt-2 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
                   {today5.map((t) => (
                     <li key={t.cid} className="flex items-center justify-between gap-2 text-small">
                       <a {...link(go, "customers", { id: t.cid })} className="min-w-0 truncate font-medium text-strong hover:underline">
@@ -627,7 +630,7 @@ function InvoiceList({ params, go }: PageProps) {
       />
       <PageBody>
         <PageHero
-          primary={{ label: "Vadesi Geçmiş Alacak", value: fmtTlCompact(overdueBalance), foot: `${num.format(overdueAll.length)} fatura · ${num.format(debtors)} abone · gecikme zammı dahil`, goodWhen: "down", visual: <AgingBars buckets={agingNow} format={fmtTlCompact} />, to: { page: "invoices", params: { status: "kuyruk" } } }}
+          primary={{ label: "Vadesi Geçmiş Alacak", value: fmtTlCompact(overduePrincipal), foot: `${num.format(overdueAll.length)} fatura · ${num.format(debtors)} abone · ayrıca ${fmtTlCompact(overdueBalance - overduePrincipal)} gecikme zammı`, goodWhen: "down", visual: <AgingBars buckets={agingNow} format={fmtTlCompact} />, to: { page: "invoices", params: { status: "kuyruk" } } }}
           secondary={[
             { label: "Tahakkuk", value: fmtTlCompact(billed), foot: `${num.format(live.length)} fatura` },
             { label: "Tahsilat Oranı", value: fmtPct(rate), foot: COLLECTION_SCOPE, goodWhen: "up" },
@@ -682,10 +685,10 @@ function InvoiceList({ params, go }: PageProps) {
               data={stacked}
               series={[{ name: "Ödenen", color: 3 }, { name: "Vadesi gelmemiş", color: 2 }, { name: "Geciken", color: 6 }]}
               highlight={stacked.length - 1}
-              unit=" bin ₺"
+              format={(v) => (v >= 1000 ? `₺${(v / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} mn` : `₺${num.format(v)} bin`)}
               showLegend={false}
             />
-            <UnitLegend items={[{ label: "Ödenen", series: 3, value: `${num.format(sumSeries(0))} bin ₺` }, { label: "Vadesi Gelmemiş", series: 2, value: `${num.format(sumSeries(1))} bin ₺` }, { label: "Geciken", series: 6, value: `${num.format(sumSeries(2))} bin ₺` }]} className="mt-3" />
+            <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
           </ChartCard>
           <ChartCard id="fat-tur" label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
             <BarTarget rows={byKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Tahakkuk" />

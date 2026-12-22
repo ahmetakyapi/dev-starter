@@ -47,16 +47,17 @@ export function Cell({
   span?: Span;
   /** Kuyunun en küçük boyu: grubun ritmi (yoğun / ferah). */
   size?: "sm" | "md" | "lg";
-  align?: "center" | "start" | "stretch";
+  /** `center`: içerik kendi genişliğini kurar; `hug`: içerik boyu kadar, tam ortada;
+   *  `stretch`: kuyunun eninde; `fill`: iç boşluksuz, kuyunun tamamı (sahne). Hepsi dikeyde ortalı. */
+  align?: "center" | "hug" | "stretch" | "fill";
   children: ReactNode;
   className?: string;
 }) {
-  const min = { sm: "min-h-44", md: "min-h-60", lg: "min-h-80" }[size];
-  const place = { center: "items-center justify-center", start: "items-start justify-center", stretch: "items-stretch" }[align];
+  const min = { sm: "min-h-40", md: "min-h-52", lg: "min-h-72" }[size];
   return (
     <figure id={`b-${file}`} className={cn("row-span-2 grid min-w-0 scroll-mt-24 grid-rows-subgrid gap-y-3", SPAN[span])}>
-      <div className={cn("edge-lit flex min-w-0 rounded-2xl bg-surface p-5 sm:p-7", min, place, className)}>
-        <div className="w-full min-w-0">{children}</div>
+      <div className={cn("edge-lit flex min-w-0 rounded-2xl bg-surface", align === "fill" ? "items-stretch overflow-hidden" : "items-center p-5 sm:p-7", min, className)}>
+        <div className={cn("w-full min-w-0", align === "hug" && "flex justify-center")}>{children}</div>
       </div>
       <figcaption className="group/cap relative flex items-start justify-between gap-3 rounded-lg px-1">
         <span className="min-w-0">
@@ -79,7 +80,7 @@ export function CellName({ file, name }: { file: string; name: string }) {
     <a
       href={href(`${page}--docs`)}
       target="_top"
-      className="inline-flex items-center gap-1 text-base font-semibold text-strong decoration-line-strong underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-1.5 after:rounded-lg group-hover/cap:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
+      className="inline-flex items-center gap-1 text-base font-semibold text-strong decoration-line-strong underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-2 after:rounded-lg group-hover/cap:underline focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-primary"
     >
       {name}
       <ArrowUpRight aria-hidden className="size-4 text-muted transition-transform duration-200 group-hover/cap:translate-x-0.5 group-hover/cap:-translate-y-0.5 group-hover/cap:text-strong motion-reduce:transition-none" />

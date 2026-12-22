@@ -7,7 +7,7 @@ gelirse süre ikiye katlanır.
 ## 1. Mesajı Kaydet
 
 Apple'ın mesajından kelimesi kelimesine al, projenin
-`docs/magaza/ret-gunlugu.md` dosyasına yeni bir vaka olarak yaz:
+`docs/store/rejection-log.md` dosyasına yeni bir vaka olarak yaz:
 
 ```markdown
 ## <YYYY-MM-DD> — <sürüm> (<derleme>) — Guideline <madde>

@@ -1,5 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../utils";
 
@@ -19,7 +19,8 @@ import { cn } from "../utils";
  * matematiği `heatmapGrid` içinde, saf; bitiş günü VERİDEN gelir, `Date.now`
  * değil: sunucu ve istemci aynı ızgarayı basar.
  *
- * KARE BOYU SABİT (telefonda 12, geniş ekranda 15 px), esnek değil: esnek
+ * KARE BOYU SABİT (telefonda 12, geniş ekranda 15 px; `cell="lg"` ile geniş
+ * ekranda 23 px: az hafta gösteren büyük kart), esnek değil: esnek
  * kare geniş kartta iri bloklara döner. Sığmayan geçmiş yatay kaydırılır ve
  * kap açılışta EN SONA kayar (en yeni hafta görünür); gün etiketleri
  * kaydırmanın dışında, aynı satır şablonuyla hizalı. 26 hafta ~470 px.
@@ -90,6 +91,7 @@ export function Heatmap({
   end,
   levels,
   unit = "katkı",
+  cell = "md",
   className,
 }: {
   /** Günlük değerler, `YYYY-MM-DD`. Eksik gün 0 sayılır. */
@@ -103,15 +105,16 @@ export function Heatmap({
   levels?: readonly [number, number, number];
   /** Balondaki birim: "katkı", "sipariş". */
   unit?: string;
+  /** Geniş ekranda kare boyu: `md` 15, `lg` 23 px. Telefonda hep 12. */
+  cell?: "md" | "lg";
   className?: string;
 }) {
   const { cells, months } = heatmapGrid(data, { end, weeks, levels });
   const wrap = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  // Hareket azaltmada görünür olmayı BEKLEME: son hal hemen çizilir. Yoksa
-  // ekran dışındaki grafik baskıda, tam sayfa görüntüde ve kaydırmadan önce boş kalır.
-  const reduce = useReducedMotion();
-  const shown = useInView(scroller, { once: true, amount: 0.3 }) || reduce === true;
+  // Hareket azaltmada son hal hemen görünür; bunu hücredeki `motion-reduce:` sınıfı
+  // yapar. JS tercihi sunucuda bilinmez: sınıf farkı hidrasyonda düzelmez, harita boş kalırdı.
+  const shown = useInView(scroller, { once: true, amount: 0.3 });
   const [active, setActive] = useState<number | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; w: number } | null>(null);
   const [live, setLive] = useState("");
@@ -123,10 +126,10 @@ export function Heatmap({
   }, []);
 
   function place(index: number) {
-    const cell = scroller.current?.querySelector<HTMLElement>(`[data-i="${index}"]`);
+    const target = scroller.current?.querySelector<HTMLElement>(`[data-i="${index}"]`);
     const box = wrap.current?.getBoundingClientRect();
-    if (!cell || !box) return;
-    const r = cell.getBoundingClientRect();
+    if (!target || !box) return;
+    const r = target.getBoundingClientRect();
     setActive(index);
     setTip({ x: r.left + r.width / 2 - box.left, y: r.top - box.top, w: box.width });
   }
@@ -178,7 +181,7 @@ export function Heatmap({
       </table>
       </div>
 
-      <div className="flex gap-1.5 [--cell:12px] sm:[--cell:15px]">
+      <div className={cn("flex gap-1.5 [--cell:12px]", cell === "lg" ? "sm:[--cell:15px] xl:[--cell:23px]" : "sm:[--cell:15px]")}>
         {/* Gün etiketleri kaydırmanın DIŞINDA: kare boyu sabit, satırlar aynı şablonla hizalı */}
         <div aria-hidden className="grid shrink-0 gap-[3px] text-micro leading-none text-muted" style={{ gridTemplateRows: ROWS }}>
           <span />
@@ -274,7 +277,7 @@ function Week({
             className={cn(
               "rounded-[3px] transition-[opacity,transform] duration-300 ease-out",
               LEVEL[cell.level],
-              shown ? "scale-100 opacity-100" : "scale-[0.85] opacity-0",
+              shown ? "scale-100 opacity-100" : "scale-[0.85] opacity-0 motion-reduce:scale-100 motion-reduce:opacity-100",
               active === i && "ring-2 ring-strong ring-offset-1 ring-offset-surface",
             )}
             style={{ transitionDelay: shown ? delay : "0ms" }}

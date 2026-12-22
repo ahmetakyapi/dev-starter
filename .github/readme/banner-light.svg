@@ -27,7 +27,7 @@
 <text x="162" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-1.7" fill="#0a0a0a">dev-starter</text>
 <text x="88" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.5" fill="url(#display)">Fikirden Canlıya,</text>
 <text x="88" y="268" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.5" fill="#0a0a0a">Aynı Kimlikle</text>
-<text x="88" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6b6b6b">Next 16  ·  React 19  ·  Tailwind v4  ·  motion  ·  Drizzle  ·  Neon  ·  Auth.js v5</text>
+<text x="88" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#636363">Next 16  ·  React 19  ·  Tailwind v4  ·  motion  ·  Drizzle  ·  Neon  ·  Auth.js v5</text>
 <g transform="translate(672 74)">
   <rect width="43" height="216" rx="13.4" fill="url(#chip-signature)"/>
   <rect x="0.5" y="0.5" width="42" height="215" rx="13.4" fill="none" stroke="#fff" stroke-opacity="0.28"/>
@@ -78,6 +78,6 @@
   <rect x="0.5" y="0.5" width="42" height="215" rx="13.4" fill="none" stroke="#fff" stroke-opacity="0.28"/>
   <circle cx="21.5" cy="21.5" r="4.8" fill="#ffffff"/>
 </g>
-<text x="1192" y="338" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#6b6b6b">10 palet  ·  açık + koyu  ·  tek token mimarisi</text>
+<text x="1192" y="338" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#636363">10 palet  ·  açık + koyu  ·  tek token mimarisi</text>
 <rect x="0.5" y="0.5" width="1279" height="399" rx="27.5" fill="none" stroke="rgb(0,0,0)" stroke-opacity="0.08"/>
 </svg>

@@ -166,6 +166,36 @@ export const SwipeGesture: Story = {
   },
 };
 
+export const MouseReleasedOutside: Story = {
+  tags: ["!autodocs"],
+  name: "Dışarıda Bırakılan Fare",
+  render: () => <Inbox fullSwipe />,
+  play: async ({ canvasElement }) => {
+    onDelete.mockClear();
+    const canvas = within(canvasElement);
+    const row = canvas.getByText("Kira Sözleşmesi").closest(".touch-pan-y") as HTMLElement;
+    const more = canvas.getByRole("button", { name: "Diğer Eylemler: Kira Sözleşmesi" });
+    const box = row.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const mouse = { pointerId: 1, pointerType: "mouse", button: 0, isPrimary: true, bubbles: true };
+
+    // Kilitlenmeden dışarıda bırakıldı (pointerup gelmedi): tuşsuz gezinme satırı çekmez.
+    await fireEvent.pointerDown(row, { ...mouse, buttons: 1, clientX: x, clientY: y });
+    await fireEvent.pointerMove(row, { ...mouse, buttons: 0, clientX: x - 60, clientY: y });
+    await expect(row.style.transform).toBe("translateX(0px)");
+
+    // Basılıyken sürükleme çalışır; bırakış kaçarsa satır kapanır, tam kaydırma eylemi tetiklenmez.
+    await fireEvent.pointerDown(row, { ...mouse, buttons: 1, clientX: x, clientY: y });
+    await fireEvent.pointerMove(row, { ...mouse, buttons: 1, clientX: x - box.width * 0.7, clientY: y });
+    await expect(row.style.transform).not.toBe("translateX(0px)");
+    await fireEvent.pointerMove(row, { ...mouse, buttons: 0, clientX: x - box.width * 0.7, clientY: y });
+    await fireEvent.pointerMove(row, { ...mouse, buttons: 0, clientX: x - 20, clientY: y });
+    await expect(onDelete).not.toHaveBeenCalled();
+    await expect(more).toBeInTheDocument();
+  },
+};
+
 export const Single: Story = {
   name: "Tek Satır",
   render: () => (

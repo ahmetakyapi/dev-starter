@@ -8,9 +8,9 @@ import { HeadMark } from "@/components/ui/head-mark";
 import { Orb } from "@/components/ui/orb";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SignalHub } from "@/components/ui/signal-hub";
-import { StageFlow } from "@/components/ui/stage-flow";
 import { StepTabs, type StepTab } from "@/components/ui/step-tabs";
 import type { ReactNode } from "react";
+import { DELAYED, OPEN_TICKETS } from "./_data";
 
 /**
  * Sergi turu (25 Kasım 2026) Pusula'da: Tanıtım sayfasında "nasıl çalışır"
@@ -64,7 +64,7 @@ const STEPS: StepTab[] = [
     icon: <Truck />,
     panel: (
       <div className="grid h-64 place-items-center overflow-hidden rounded-[1.75rem] bg-surface px-6 ring-1 ring-line-soft sm:h-80">
-        <div className="w-full max-w-2xl"><Window title="Siparişler" icon={<PackageCheck className="size-3.5" />} rows={[["#3105 · Filtre Kahve", "Yolda", "warning"], ["#3104 · Soğuk Demleme", "Teslim", "success"], ["#3102 · Kakule Latte", "Teslim", "success"]]} /></div>
+        <div className="w-full max-w-2xl"><Window title="Siparişler" icon={<PackageCheck className="size-3.5" />} rows={[["SP-3512 · Havlu", "Yolda", "warning"], ["SP-3510 · Nevresim", "Teslim", "success"], ["SP-3508 · Peştemal", "Teslim", "success"]]} /></div>
       </div>
     ),
   },
@@ -91,7 +91,6 @@ export function SergiSection() {
       />
       <StepTabs label="Pusula nasıl çalışır" steps={STEPS} autoPlay={6000} />
       <FeatureList
-        className="max-w-3xl"
         items={[
           { id: "a", title: "Tek Gelen Kutusu", description: "Bütün kanallardan gelen talepler aynı listede, aynı etiketlerle.", icon: <Inbox />, color: 1 },
           { id: "b", title: "Hazır Yanıtlar", description: "Sık sorulan sorulara tek tıkla, markanın sesiyle cevap.", icon: <Reply />, color: 4 },
@@ -110,36 +109,12 @@ export function AgentHubPanel() {
         label="Arka planda çalışan ajanlar (örnek)"
         mark={<Orb size={56} />}
         nodes={[
-          { id: "a", name: "Gelen Kutusu", status: "Etkin", progress: 0.5, detail: "48 e-postanın 24'ü sınıflandı", icon: <Inbox /> },
-          { id: "b", name: "Takvim", status: "Etkin", progress: 0.75, detail: "3 toplantı önerisi hazır", icon: <CalendarDays /> },
-          { id: "c", name: "Kargo Takip", status: "Beklemede", progress: 0.25, detail: "12 gönderinin 3'ü güncellendi", icon: <Truck /> },
+          { id: "a", name: "Gelen Kutusu", status: "Etkin", progress: 0.5, detail: `${OPEN_TICKETS.length} açık talep sıralanıyor`, icon: <Inbox /> },
+          { id: "b", name: "Takvim", status: "Etkin", progress: 0.75, detail: "Haftanın teslimatları denetleniyor", icon: <CalendarDays /> },
+          { id: "c", name: "Kargo", status: "Beklemede", progress: 0.25, detail: `${DELAYED.length} geciken sipariş izleniyor`, icon: <Truck /> },
         ]}
-        done={["Sabah özeti hazırlandı", "2 yanıt taslağı yazıldı"]}
+        done={["Sabah özeti hazırlandı", `${DELAYED.length} yanıt taslağı yazıldı`]}
       />
     </div>
-  );
-}
-
-/** Raporlar: talebin aşamalardan akışı; nerede takıldığı (Pusula kurgusu, ÖRNEK). */
-export function TicketFlowWell({ className }: { className?: string }) {
-  return (
-    <section aria-labelledby="rapor-akis" className={`flex h-full flex-col rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line sm:p-5 ${className ?? ""}`}>
-      <div className="-mx-4 mb-4 border-b border-line-soft px-4 pb-3 sm:-mx-5 sm:px-5">
-        <h2 id="rapor-akis" className="text-read font-semibold text-strong">
-          Talep Akışı
-        </h2>
-        <p className="mt-0.5 text-small text-muted">Bu ay açılan talepler; aradaki sayı bir sonraki aşamaya geçemeyen</p>
-      </div>
-      <StageFlow
-        title="Talep Akışı"
-        stages={[
-          { label: "Açıldı", value: 186 },
-          { label: "Atandı", value: 171 },
-          { label: "İlk Yanıt", value: 158 },
-          { label: "Çözüldü", value: 131 },
-          { label: "Onaylandı", value: 124 },
-        ]}
-      />
-    </section>
   );
 }

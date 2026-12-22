@@ -23,7 +23,8 @@ import { Badge } from "@/components/ui/badge";
  *           kolonu değiştirir, Boşluk ile bırak, Escape ile vazgeç (kart ilk
  *           yerine döner). Her adım canlı bölgede okunur: "Sürüyor kolonu,
  *           konum 2 / 3". Odak taşınan kartta kalır (kolon değişince öğe
- *           yeniden bağlanır; odak elle geri verilir).
+ *           yeniden bağlanır; odak elle geri verilir). Odak karttan ayrılırsa
+ *           kart olduğu yere bırakılır.
  *
  * SÜRÜKLEME HAYALETİ `document.body`ye portal: ata bir `transform`
  * taşırsa `position: fixed` ona göre hesaplanır, kart parmaktan kayardı.
@@ -44,8 +45,8 @@ import { Badge } from "@/components/ui/badge";
  * "Bugün" `today` prop'undan; verilmezse istemcide hesaplanır (sunucu ile
  * istemci saatinin farkı hidrasyon uyarısı üretmesin diye ilk çizimde yok).
  *
- * KARTI AÇMAK: `onCardOpen` verilirse sürüklemeden bırakılan tık (5 piksel
- * eşiğinin altı) ve klavyede Enter kartı açar (ayrıntı paneli); taşıma
+ * KARTI AÇMAK: `onCardOpen` verilirse sürüklemeden bırakılan tık (fare,
+ * dokunma, ekran okuyucu) ve klavyede Enter kartı açar (ayrıntı paneli); taşıma
  * Boşluk'ta kalır. Verilmezse Enter da tutar (eski davranış).
  * Durum içeride (kontrolsüz): `defaultColumns` + `onChange(columns)`.
  * Sunucuya yazmak için `onChange`te sunucu eylemini çağır.
@@ -207,6 +208,8 @@ export function KanbanBoard({
   const [live, setLive] = useState("");
   const dragRef = useRef<Drag | null>(null);
   const overRef = useRef<Target | null>(null);
+  // Sürüklemenin ardından gelebilen tık kartı açmasın.
+  const justDragged = useRef(false);
   const scroller = useRef<HTMLDivElement>(null);
   const lists = useRef(new Map<string, HTMLOListElement>());
   const cards = useRef(new Map<string, HTMLDivElement>());
@@ -228,7 +231,7 @@ export function KanbanBoard({
 
   // Pencere dinleyicileri: kimliği SABİT sarmalayıcılar (eklenen ile çıkarılan
   // aynı fonksiyon olmalı), içleri her çizimden sonra en güncel işleyiciyi çağırır.
-  const latest = useRef<{ move: (e: PointerEvent) => void; stop: (drop: boolean) => void } | null>(null);
+  const latest = useRef<{ move: (e: PointerEvent) => void; stop: (drop: boolean) => void; blur: (id: string) => void } | null>(null);
   const [listeners] = useState(() => ({
     move: (e: PointerEvent) => latest.current?.move(e),
     up: () => latest.current?.stop(true),
@@ -293,13 +296,12 @@ export function KanbanBoard({
     overRef.current = null;
     setDrag(null);
     setOver(null);
-    if (d && !d.started && drop) {
-      // Eşiğin altında kalan bas-bırak bir tıktır: kartı aç.
-      const hit = locate(columns, d.id);
-      if (hit) onCardOpen?.(hit.card);
-      return;
-    }
-    if (!d?.started || !drop || !target) return;
+    if (!d?.started) return;
+    justDragged.current = true;
+    window.setTimeout(() => {
+      justDragged.current = false;
+    }, 0);
+    if (!drop || !target) return;
     const cols = columns;
     const to = cols.find((c) => c.id === target.col)!;
     const from = locate(cols, d.id);
@@ -312,12 +314,30 @@ export function KanbanBoard({
     commit(moveCard(cols, d.id, target.col, target.index));
     setLive(`${from.card.title}: ${to.title} kolonuna taşındı, konum ${target.index + 1}.`);
   }
+  const position = (cols: readonly KanbanColumn[], id: string) => {
+    const at = locate(cols, id);
+    return at ? `${at.col.title} kolonu, konum ${at.index + 1} / ${at.col.cards.length}` : "";
+  };
+
+  /** Klavyeyle tutulan kartı olduğu yere bırakır ve taşımayı bildirir. */
+  function release(id: string) {
+    const at = locate(columns, id);
+    setGrab(null);
+    onChange?.(columns);
+    if (at) setLive(`${at.card.title} bırakıldı. ${position(columns, id)}.`);
+  }
+
+  function onHeldBlur(id: string) {
+    if (grab?.id === id && document.activeElement !== cards.current.get(id)) release(id);
+  }
+
   useLayoutEffect(() => {
-    latest.current = { move: onMove, stop };
+    latest.current = { move: onMove, stop, blur: onHeldBlur };
   });
 
   function startDrag(event: ReactPointerEvent<HTMLElement>, id: string, immediate: boolean) {
-    if (event.button !== 0 || grab) return;
+    if (event.button !== 0) return;
+    if (grab) release(grab.id);
     const el = cards.current.get(id);
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -360,11 +380,6 @@ export function KanbanBoard({
 
   /* ---------- Klavye ile taşıma ---------- */
 
-  const position = (cols: readonly KanbanColumn[], id: string) => {
-    const at = locate(cols, id);
-    return at ? `${at.col.title} kolonu, konum ${at.index + 1} / ${at.col.cards.length}` : "";
-  };
-
   function onCardKey(event: KeyboardEvent<HTMLDivElement>, id: string) {
     const at = locate(columns, id);
     if (!at) return;
@@ -385,9 +400,7 @@ export function KanbanBoard({
     if (grab.id !== id) return;
     if (key === " " || key === "Enter") {
       event.preventDefault();
-      setGrab(null);
-      onChange?.(columns);
-      setLive(`${at.card.title} bırakıldı. ${position(columns, id)}.`);
+      release(id);
       return;
     }
     if (key === "Escape") {
@@ -507,6 +520,12 @@ export function KanbanBoard({
                             aria-describedby={help}
                             aria-pressed={held}
                             onKeyDown={(e) => onCardKey(e, card.id)}
+                            // Kolon değişince öğe yeniden bağlanır ve odak bir an düşer; geri verildikten sonra bak.
+                            onBlur={() => window.setTimeout(() => latest.current?.blur(card.id), 0)}
+                            // Fare, dokunma ve ekran okuyucunun gönderdiği tık aynı yoldan açar.
+                            onClick={() => {
+                              if (!justDragged.current) onCardOpen?.(card);
+                            }}
                             onPointerDown={(e) => e.pointerType === "mouse" && startDrag(e, card.id, false)}
                             className={cn(
                               "group/card relative cursor-grab rounded-lg bg-overlay p-3 shadow-raised outline-offset-2 transition-[box-shadow,scale] duration-150 select-none active:cursor-grabbing",

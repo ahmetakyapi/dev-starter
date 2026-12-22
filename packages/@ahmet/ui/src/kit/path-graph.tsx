@@ -237,7 +237,7 @@ export function PathGraph({ label, columns, start, goal, hideLegend = false, cla
                   <span
                     className={cn(
                       "absolute -top-2 right-2 rounded-sm px-1 text-micro leading-4 font-medium",
-                      n.blocked ? "bg-warning-wash text-warning" : "bg-danger-wash text-danger",
+                      n.blocked ? "path-graph-badge-warning text-warning" : "path-graph-badge-danger text-danger",
                     )}
                   >
                     {n.blocked ? "Engelli" : "Kritik"}
@@ -289,6 +289,8 @@ export function PathGraph({ label, columns, start, goal, hideLegend = false, cla
       <style href="ui-scroll-fade" precedence="default">{SCROLL_FADE_CSS}</style>
       <style href="ui-path-graph" precedence="default">{`
         .path-graph-hatch{background-image:repeating-linear-gradient(135deg,var(--warning-wash) 0 4px,transparent 4px 8px)}
+        .path-graph-badge-warning{background:linear-gradient(var(--warning-wash),var(--warning-wash)),var(--overlay)}
+        .path-graph-badge-danger{background:linear-gradient(var(--danger-wash),var(--danger-wash)),var(--overlay)}
         .path-graph-hatch.border-warning{background-color:var(--overlay)}
       `}</style>
     </figure>

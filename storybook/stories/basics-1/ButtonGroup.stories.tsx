@@ -117,8 +117,8 @@ export const AllVariants: Story = {
       </Cell>
       <Cell label="attached · Dikey">
         <ButtonGroup aria-label="Sayfa" orientation="vertical">
-          <Button variant="secondary">Önceki</Button>
-          <Button variant="secondary">Sonraki</Button>
+          <Button variant="secondary">Önceki Sayfa</Button>
+          <Button variant="secondary">Sonraki Sayfa</Button>
         </ButtonGroup>
       </Cell>
     </Gallery>

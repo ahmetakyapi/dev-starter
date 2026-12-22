@@ -57,6 +57,11 @@ export default [
       'react-hooks/purity': 'error',
       'react-hooks/set-state-in-effect': 'error',
       'react-hooks/static-components': 'error',
+      // 2026-12-22: sablon lint'i bunlari da kosar; `add-ui.mjs --all` 21 hata veriyordu.
+      'react-hooks/refs': 'error',
+      'react-hooks/immutability': 'error',
+      'react-hooks/preserve-manual-memoization': 'error',
+      'react-hooks/exhaustive-deps': 'error',
     },
   },
   {

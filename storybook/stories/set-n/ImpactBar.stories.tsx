@@ -61,3 +61,13 @@ export const Over: Story = {
     await expect(meter).toHaveAttribute("aria-valuetext", expect.stringContaining("limit aşılıyor"));
   },
 };
+
+export const Goal: Story = {
+  name: "Hedef Aşılıyor",
+  args: { label: "Dönem Ciro Hedefi", current: 6800, added: 900, limit: 7000, goal: true },
+  play: async ({ canvasElement }) => {
+    const meter = within(canvasElement).getByRole("meter", { name: "Dönem Ciro Hedefi" });
+    await expect(meter).toHaveAttribute("aria-valuetext", expect.stringContaining("hedef aşılıyor"));
+    await expect(within(canvasElement).queryByText(/Limit/)).toBeNull();
+  },
+};

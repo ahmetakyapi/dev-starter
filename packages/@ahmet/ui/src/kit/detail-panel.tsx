@@ -114,7 +114,7 @@ export function DetailSection({
           {title}
           {count !== undefined ? <span className="text-small font-normal text-body tabular-nums">{count}</span> : null}
         </H>
-        {action ? <div className="shrink-0 text-small font-medium text-primary-ink [&_a]:underline [&_a]:underline-offset-4">{action}</div> : null}
+        {action ? <div className="-my-3 shrink-0 text-small font-medium text-primary-ink [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4">{action}</div> : null}
       </div>
       {children}
     </section>

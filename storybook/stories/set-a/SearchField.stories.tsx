@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { HighlightMatch, SearchField, matchesTr } from "@/components/ui/search-field";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_settle";
@@ -120,6 +120,8 @@ export const Default: Story = {
     await userEvent.keyboard("{Escape}");
     await expect(field).toHaveValue("");
     await userEvent.type(field, "cankiri");
+    // Önce tam liste döner; süzülmüş hali beklenir (yoksa denetim kaydırmalı listeye bakar).
+    await waitFor(() => expect(within(list).getAllByRole("listitem")).toHaveLength(1), { timeout: 5000 });
     await waitFor(() => expect(list).toHaveTextContent("Çankırı"), { timeout: 5000 });
   },
 };
@@ -202,4 +204,39 @@ export const AllVariants: Story = {
       </Cell>
     </Gallery>
   ),
+};
+
+function ResettableSearch(props: ComponentProps<typeof SearchField>) {
+  const [value, setValue] = useState("");
+  return (
+    <Frame width="sm">
+      <div className="grid gap-3">
+        <SearchField {...props} value={value} onValueChange={setValue} />
+        <button type="button" onClick={() => setValue("")} className="min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong">
+          Süzgeçleri Sıfırla
+        </button>
+      </div>
+    </Frame>
+  );
+}
+
+const search = fn();
+
+export const ResetFromOutside: Story = {
+  tags: ["!autodocs"],
+  name: "Dışarıdan Sıfırlanan",
+  args: { onSearch: search, debounce: 30 },
+  render: (args) => <ResettableSearch {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const field = canvas.getByRole("searchbox", { name: "İl Ara" });
+    await userEvent.type(field, "abc{Enter}");
+    await expect(search).toHaveBeenLastCalledWith("abc");
+    await userEvent.click(canvas.getByRole("button", { name: "Süzgeçleri Sıfırla" }));
+    await expect(field).toHaveValue("");
+    search.mockClear();
+    await userEvent.click(field);
+    await userEvent.paste("abc");
+    await waitFor(() => expect(search).toHaveBeenCalledWith("abc"));
+  },
 };

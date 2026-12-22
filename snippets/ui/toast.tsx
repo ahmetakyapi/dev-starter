@@ -126,6 +126,10 @@ export function readTime(title: ReactNode, description?: ReactNode, type: ToastT
   return hasAction ? Math.max(6_000, scaled) : scaled;
 }
 
+/** Hata ve yükleniyor kendiliğinden kapanmaz. */
+const defaultTimeout = (type: ToastType, title: ReactNode, description: ReactNode, action?: ToastAction) =>
+  type === "error" || type === "loading" ? 0 : readTime(title, description, type, Boolean(action));
+
 /** Yükleniyor durumu en az bu kadar görünür: hızlı sonuç bir an yanıp sönmesin. */
 const MIN_LOADING_MS = 600;
 
@@ -182,7 +186,7 @@ function show(type: ToastType, title: ReactNode, { description, action, timeout,
       type,
       title,
       description,
-      timeout: timeout ?? (type === "error" || type === "loading" ? 0 : readTime(title, description, type, Boolean(action))),
+      timeout: timeout ?? defaultTimeout(type, title, description, action),
       priority: type === "error" ? "high" : "low",
       actionProps: actionProps(action, id),
       onClose: key ? () => openByKey.delete(key) : undefined,
@@ -276,14 +280,31 @@ export const toast = Object.assign((title: ReactNode, options?: ToastOptions) =>
         },
       ),
     ),
-  update: (id: string, title: ReactNode, options: Omit<ToastOptions, "id"> & { type?: ToastType } = {}) =>
+  /**
+   * Yerinde günceller. `type` verilmezse yalnız verilen alanlar değişir
+   * (yükleniyor bildirimi ilerleme yazarken yükleniyor kalır). `type` yeni bir
+   * durumdur: açıklama, eylem ve süre o türe göre baştan kurulur.
+   */
+  update: (id: string, title: ReactNode, options: Omit<ToastOptions, "id"> & { type?: ToastType } = {}) => {
+    const { type, description, action, timeout } = options;
+    if (type) {
+      manager.update(id, {
+        title,
+        description,
+        type,
+        timeout: timeout ?? defaultTimeout(type, title, description, action),
+        priority: type === "error" ? "high" : "low",
+        actionProps: actionProps(action, id),
+      });
+      return;
+    }
     manager.update(id, {
       title,
-      description: options.description,
-      type: options.type,
-      timeout: options.timeout,
-      actionProps: actionProps(options.action, id),
-    }),
+      ...("description" in options && { description }),
+      ...(timeout !== undefined && { timeout }),
+      ...("action" in options && { actionProps: actionProps(action, id) }),
+    });
+  },
   /** Kimlik verilmezse hepsini kapatır. */
   dismiss: (id?: string) => manager.close(id),
 });

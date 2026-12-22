@@ -20,9 +20,10 @@ import { cn } from "../utils"
  * spring (SPRING.snappy'nin hissi); bileşen sunucuda kalabilsin diye
  * motion/react'e gerek yok. Hareketi azaltan kullanıcıda tutamak sıçrar.
  *
- * KONTRAST (WCAG 1.4.11, 3:1): tutamak her durumda rayından ayrışmalı.
- * Kapalı ray `bg-muted` (açıkta 5,3:1, koyuda 3,4:1 beyaz tutamağa karşı);
- * kapalı tutamak `bg-on-brand` (her temada beyaz). Açıkken ray vurgu,
+ * KONTRAST (WCAG 1.4.11, 3:1): kapalı ray DOLGUSUZ, `muted` kenarlı; tutamak
+ * da `muted` ve küçük. Dolu koyu gri ray, açık olandan ağır duruyordu:
+ * kapalı ayar göze önce çarpıyordu. Sınır ve tutamak zemine karşı 3:1'in
+ * üstünde kalır. Açıkken ray vurgu,
  * tutamak `on-primary`: koyu temada açık mavi raya beyaz tutamak 2,1:1
  * kalırdı. Board turundaki açık gri ray bu yüzden alınmadı.
  *
@@ -82,17 +83,17 @@ export function Switch({
       <span
         aria-hidden
         className={cn(
-          'relative inline-flex h-6 w-10 shrink-0 items-center rounded-full bg-muted p-0.5 transition-colors duration-200',
-          'peer-checked:bg-primary',
+          'relative inline-flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 ring-1 ring-muted transition-[background-color,box-shadow] duration-200 ring-inset',
+          'peer-checked:bg-primary peer-checked:ring-primary',
           'peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-line-focus peer-focus-visible:outline-solid',
           placement === 'start' && 'order-1',
         )}
       >
         <span
           className={cn(
-            'ui-spring block size-5 origin-left rounded-full bg-on-brand shadow-raised transition-[translate,scale,background-color]',
-            'group-has-[:checked]/switch:translate-x-4 group-has-[:checked]/switch:origin-right group-has-[:checked]/switch:bg-on-primary',
-            !disabled && 'group-active/switch:scale-x-[1.2]',
+            'ui-spring block size-5 origin-left translate-x-0.5 scale-[0.7] rounded-full bg-muted transition-[translate,scale,background-color]',
+            'group-has-[:checked]/switch:translate-x-4 group-has-[:checked]/switch:scale-100 group-has-[:checked]/switch:origin-right group-has-[:checked]/switch:bg-on-primary group-has-[:checked]/switch:shadow-raised',
+            !disabled && 'group-active/switch:scale-x-[1] group-has-[:checked]/switch:group-active/switch:scale-x-[1.2]',
           )}
         />
       </span>

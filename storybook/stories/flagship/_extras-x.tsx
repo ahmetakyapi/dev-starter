@@ -24,7 +24,7 @@ function MiniFlow() {
   const [step, setStep] = useState(0);
   const current = STEPS[step];
   return (
-    <StepFlow step={step} total={STEPS.length} onStepChange={setStep} label="Toptan Sipariş" className="w-full max-w-80 rounded-xl bg-overlay p-5 shadow-raised">
+    <StepFlow step={step} total={STEPS.length} onStepChange={setStep} label="Toptan Sipariş" className="mx-auto w-full max-w-80 rounded-xl bg-overlay p-5 shadow-raised">
       <StepFrame>
         <StepHeading as="h2" size="section" description={current.text}>
           {current.title}
@@ -39,7 +39,7 @@ function MiniFlow() {
         <div className="flex min-h-11 items-center justify-between gap-2">
           {step > 0 ? <StepBack /> : <span className="text-small text-muted">3 adım</span>}
           <StepAction to={step < STEPS.length - 1 ? step + 1 : 0} task={wait} arrow={step < STEPS.length - 1}>
-            {step < STEPS.length - 1 ? "Devam Et" : "Baştan"}
+            {["Gününü Seç", "Siparişi Oluştur", "Yeni Sipariş"][step]}
           </StepAction>
         </div>
       </StepFrame>
@@ -51,27 +51,30 @@ function BloomCopy() {
   const box = useRef<HTMLDivElement>(null);
   const celebrate = useSuccessBloom(box);
   return (
-    <div ref={box} className="grid w-full max-w-80 gap-3 rounded-xl bg-overlay p-4 shadow-raised">
+    <div ref={box} className="mx-auto grid w-full max-w-md gap-3 rounded-xl bg-overlay p-4 shadow-raised">
       <p className="text-small text-muted">Toptan sipariş bağlantın hazır</p>
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="min-w-0 flex-1 truncate text-base font-medium text-strong">kiyikahve.ornek/toptan</span>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <span className="grow text-base font-medium text-strong">kiyikahve.ornek/toptan</span>
         <CopyButton value="https://kiyikahve.ornek/toptan" tone="primary" copiedFill resetAfter={2000} onCopied={(button) => celebrate(button)}>
-          Kopyala
+          Bağlantıyı Kopyala
         </CopyButton>
       </div>
     </div>
   );
 }
 
-export function HareketX() {
+export function StepFlowCell() {
   return (
-    <>
-      <Cell file="step-flow" name="Adım Akışı" note="Kurulum ekranının geçişi: bekleyen buton, buğulanan çıkış, kademeli giriş, odak başlıkta." span={3}>
-        <MiniFlow />
-      </Cell>
-      <Cell file="success-bloom" name="Başarı Dalgası" note="Gerçek başarı anında yeşil halka, kısa bükülme ve noktalar; hareket azaltmada yok." span={3}>
-        <BloomCopy />
-      </Cell>
-    </>
+    <Cell file="step-flow" name="Adım Akışı" note="Kurulum ekranının geçişi: bekleyen buton, buğulanan çıkış, kademeli giriş, odak başlıkta." span={3}>
+      <MiniFlow />
+    </Cell>
+  );
+}
+
+export function SuccessBloomCell() {
+  return (
+    <Cell file="success-bloom" name="Başarı Dalgası" note="Gerçek başarı anında yeşil halka, kısa bükülme ve noktalar; hareket azaltmada yok." span={3}>
+      <BloomCopy />
+    </Cell>
   );
 }

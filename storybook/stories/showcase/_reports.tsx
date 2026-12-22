@@ -24,6 +24,7 @@ import { ScatterChart } from "@/components/ui/scatter-chart";
 import { Select } from "@/components/ui/select";
 import { Skeleton, SkeletonRow, SkeletonText } from "@/components/ui/skeleton";
 import { Sparkline } from "@/components/ui/sparkline";
+import { StageFlow } from "@/components/ui/stage-flow";
 import { Spinner } from "@/components/ui/spinner";
 import { SplitButton } from "@/components/ui/split-button";
 import { Tabs } from "@/components/ui/tabs";
@@ -40,6 +41,7 @@ import {
   TICKETS,
   WORKSPACE,
   num,
+  outcomeOf,
   pct,
   periodStats,
   survey,
@@ -49,14 +51,20 @@ import {
   type PeriodStats,
 } from "./_data";
 import { RevenueScenarioWell } from "./_extra-n";
-import { TicketFlowWell } from "./_extra-q";
 import { CARD, PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 type Row = { customer: Customer; orders: number; revenue: number };
 
-const TL_COMPACT: Intl.NumberFormatOptions = { style: "currency", currency: "TRY", notation: "compact", maximumFractionDigits: 1 };
+/** Grafik ekseni "400 bin" yazar: para biçiminde tarayıcı "₺400 B" basıyor, milyar okunuyordu. ₺ adda durur. */
+const TL_AXIS: Intl.NumberFormatOptions = { compactDisplay: "long", maximumFractionDigits: 0 };
 
 const PERIOD_NAMES: Record<Period, string> = { hafta: "Son 7 Gün", ay: "Son 30 Gün", yil: "Son 12 Ay" };
+
+/** Destek sekmesinin notları: ciro sorusu satış tablosunun altında "KDV dahil" diye yanıtlı, burada ilk yanıt var. */
+const SUPPORT_NOTES = [
+  { q: "İlk Yanıt Nasıl Ölçülür?", a: "Talebin geldiği an ile ekipten giden ilk yanıt arasındaki dakika. Yanıtlanmamış talep ortalamaya girmez." },
+  ...REPORT_FAQ.slice(1),
+];
 
 function SalesTable({ rows, total }: { rows: readonly Row[]; total: number }) {
   const columns: Column<Row>[] = [
@@ -68,7 +76,10 @@ function SalesTable({ rows, total }: { rows: readonly Row[]; total: number }) {
           <Avatar name={r.customer.name} size="sm" />
           <span className="grid grid-cols-1">
             <span className="font-medium text-strong">{r.customer.name}</span>
-            <span className="text-small text-muted">{r.customer.city}</span>
+            <span className="text-small text-muted max-sm:hidden">{r.customer.city}</span>
+            <span className="text-small text-muted tabular-nums sm:hidden">
+              {num.format(r.orders)} sipariş · %{pct(r.revenue, total).toLocaleString("tr-TR")} pay
+            </span>
           </span>
         </span>
       ),
@@ -78,10 +89,30 @@ function SalesTable({ rows, total }: { rows: readonly Row[]; total: number }) {
     { key: "pay", header: "Pay", numeric: true, render: (r) => `%${pct(r.revenue, total).toLocaleString("tr-TR")}` },
     { key: "ciro", header: "Ciro", numeric: true, render: (r) => tl.format(r.revenue), bar: { value: (r) => r.revenue } },
   ];
-  return <DataTable caption="Müşteri Bazında Ciro" columns={columns} rows={rows} rowKey={(r) => r.customer.id} minWidth="38rem" density="compact" stickyFirst={false} />;
+  return <DataTable caption="Müşteri Bazında Ciro" columns={columns} rows={rows} rowKey={(r) => r.customer.id} minWidth="var(--sales-min)" density="compact" stickyFirst={false} />;
 }
 
-/** Genişleyen kartın görseli: desen zemin üstünde kartın ana sayısı. */
+/**
+ * Hazır rapor kartının ölçüsü raporun KENDİ konusudur: talep raporunda ortalama
+ * ilk yanıt, kargo raporunda yoldaki sipariş, satışta ciro. Hepsi `periodStats`ten:
+ * dönem özeti, Destek sekmesi ve pano aynı sayıyı yazar.
+ */
+function reportFigure(tag: (typeof SAVED_REPORTS)[number]["tag"], s: PeriodStats): { label: string; value: string; series: readonly number[] } {
+  if (tag === "Destek") {
+    const daily = s.window.buckets.flatMap((b) => {
+      const list = s.tickets.flatMap((t) => (t.firstResponseMin !== null && t.date >= b.start && t.date < b.end ? [t.firstResponseMin] : []));
+      // Yanıtlanan talebi olmayan gün çizgiyi sıfıra düşürmesin.
+      return list.length ? [list.reduce((a, n) => a + n, 0) / list.length] : [];
+    });
+    return { label: "Ortalama İlk Yanıt", value: `${num.format(s.quality.avgFirst)} dk`, series: daily };
+  }
+  if (tag === "Operasyon") {
+    const onWay = s.orders.filter((o) => outcomeOf(o.status) === "Yolda");
+    return { label: "Yolda", value: `${num.format(onWay.length)} sipariş`, series: s.window.buckets.map((b) => onWay.filter((o) => o.date >= b.start && o.date < b.end).length) };
+  }
+  return { label: "Ciro", value: tl.format(s.revenue), series: s.revenueSeries };
+}
+
 /**
  * Özet kartının görseli: büyük sayı yumuşak vurgu zemininde, altında kıl
  * çizgili ölçek (Ingot'un nokta-çubuk ölçeği). Önceki ızgara deseni sayıyı
@@ -91,12 +122,12 @@ function FigureMedia({ figure, share, caption }: { figure: string; share: number
   const ticks = 24;
   const on = Math.round((Math.min(Math.max(share, 0), 100) / 100) * ticks);
   return (
-    <span className="flex size-full flex-col gap-3 bg-surface p-5">
+    <span className="flex size-full flex-col justify-center gap-3 bg-surface p-5">
       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-overlay px-2.5 py-1 text-small font-medium text-body ring-1 ring-line-soft">
         <span aria-hidden className="size-1.5 rounded-full bg-primary" />
         {caption}
       </span>
-      <span className="mt-auto text-display font-medium tracking-[-0.03em] text-strong tabular-nums">{figure}</span>
+      <span className="mt-1 text-display font-medium tracking-[-0.03em] text-strong tabular-nums">{figure}</span>
       <span aria-hidden className="flex gap-1">
         {Array.from({ length: ticks }, (_, i) => (
           <span key={i} className={cn("h-3 flex-1 rounded-full", i < on ? "bg-primary" : "bg-chart-track")} />
@@ -110,7 +141,7 @@ function FigureMedia({ figure, share, caption }: { figure: string; share: number
 function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; loading: boolean }) {
   if (loading) {
     return (
-      <div aria-busy="true" className="grid min-h-48 place-items-center gap-3 rounded-2xl bg-overlay p-6 ring-1 ring-line-soft">
+      <div aria-busy="true" className="grid min-h-48 content-center justify-items-center gap-4 rounded-2xl bg-overlay p-6 ring-1 ring-line-soft">
         <PixelLoader pattern="spiral" grid={5} dot={6} glow label="Asistan özeti yazıyor" />
         <p className="text-small text-muted">Asistan {label.toLocaleLowerCase("tr-TR")} verisini okuyor…</p>
       </div>
@@ -120,22 +151,26 @@ function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; lo
   const topChannel = s.channels.reduce((a, c) => (c.orders > a.orders ? c : a), s.channels[0]);
   const channelTotal = s.channels.reduce((a, c) => a + c.orders, 0);
   const resolvedPct = pct(s.quality.resolved, s.ticketCount, 0);
-  const change = s.revenueChange ?? 0;
+  const change = s.revenueChange;
+  const trend = change === null ? "" : change === 0 ? "; önceki dönemle aynı" : `; önceki döneme göre %${Math.abs(change).toLocaleString("tr-TR")} ${change > 0 ? "arttı" : "azaldı"}`;
+  // Görsel alanı 4:3 değil, içeriği kadar: sayının üstünde boş gri kuyu kalmaz.
+  const card = "h-full content-start [&>span:first-child]:aspect-auto";
   return (
     <div className="grid grid-cols-1 gap-4">
       <p className="max-w-3xl text-base text-body">
-        {label} içinde {num.format(s.orderCount)} sipariş ve {tl.format(s.revenue)} ciro var; önceki döneme göre %{change.toLocaleString("tr-TR")}.
+        {label} içinde {num.format(s.orderCount)} sipariş ve {tl.format(s.revenue)} ciro var{trend}.
         {lead ? ` En çok alan ${lead.customer.name}; cirodaki payı %${pct(lead.revenue, s.revenue).toLocaleString("tr-TR")}.` : ""} Çözülen talep oranı %
         {resolvedPct.toLocaleString("tr-TR")}.
       </p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {lead ? (
-          <ExpandableCard title="En Çok Alan Müşteri" summary={`${lead.customer.name} · ${tl.format(lead.revenue)}`} media={<FigureMedia figure={tl.format(lead.revenue)} share={pct(lead.revenue, s.revenue)} caption={`Cirodaki payı %${pct(lead.revenue, s.revenue, 0)}`} />}>
+          <ExpandableCard className={card} title="En Çok Alan Müşteri" summary={`${lead.customer.name} · ${num.format(lead.orders)} sipariş`} media={<FigureMedia figure={tl.format(lead.revenue)} share={pct(lead.revenue, s.revenue)} caption={`Cirodaki payı %${pct(lead.revenue, s.revenue, 0)}`} />}>
             {lead.customer.name} ({lead.customer.city}) bu dönemde {num.format(lead.orders)} sipariş verdi; ortalama sepet{" "}
             {tl.format(Math.round(lead.revenue / lead.orders))}. Yetkili: {lead.customer.contact}.
           </ExpandableCard>
         ) : null}
         <ExpandableCard
+          className={card}
           title="Kanal Dağılımı"
           summary={`En çok ${topChannel.channel} · ${num.format(topChannel.orders)} sipariş`}
           media={<FigureMedia figure={`%${pct(topChannel.orders, channelTotal, 0).toLocaleString("tr-TR")}`} share={pct(topChannel.orders, channelTotal)} caption={`${topChannel.channel} payı`} />}
@@ -143,9 +178,10 @@ function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; lo
           {s.channels.map((c) => `${c.channel}: ${num.format(c.orders)} sipariş`).join(" · ")}. Toplam {num.format(channelTotal)} sipariş.
         </ExpandableCard>
         <ExpandableCard
+          className={card}
           title="Destek Kalitesi"
-          summary={`${num.format(s.ticketCount)} talep · %${resolvedPct.toLocaleString("tr-TR")} çözüldü`}
-          media={<FigureMedia figure={`${num.format(s.quality.avgFirst)} dk`} share={resolvedPct} caption={`İlk yanıt · %${resolvedPct} çözüldü`} />}
+          summary={`${num.format(s.ticketCount)} talep · ilk yanıt ortalama ${num.format(s.quality.avgFirst)} dk`}
+          media={<FigureMedia figure={`%${resolvedPct.toLocaleString("tr-TR")}`} share={resolvedPct} caption="Çözülen talep payı" />}
         >
           İlk yanıt ortalaması {num.format(s.quality.avgFirst)} dakika. {num.format(s.quality.answered)} talep yanıtlandı, {num.format(s.quality.resolved)} talep
           çözüldü; çözülenlerin {num.format(s.quality.satisfied)} tanesinde müşteri memnun.
@@ -155,12 +191,22 @@ function PeriodDigest({ s, label, loading }: { s: PeriodStats; label: string; lo
   );
 }
 
+/** Grafik kartının iskeleti: tablo yüklenirken yanındaki grafik dolu durmaz, kart boyu aynı kalır. */
+function ChartSkeleton() {
+  return (
+    <div aria-hidden className={cn(CARD, "grid h-[32rem] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-6")}>
+      <SkeletonText lines={2} className="max-w-48 px-3 pt-3" />
+      <Skeleton className="mx-3 mb-3 h-auto" />
+    </div>
+  );
+}
+
 function SalesSkeleton() {
   return (
-    <div aria-busy="true" className="grid grid-cols-1 gap-3 rounded-xl bg-surface p-4">
+    <div aria-busy="true" className="grid grid-cols-1 gap-3">
       <p className="sr-only">Rapor yükleniyor</p>
       <Skeleton className="h-4 w-40" />
-      {Array.from({ length: 6 }, (_, i) => (
+      {Array.from({ length: 7 }, (_, i) => (
         <SkeletonRow key={i} />
       ))}
     </div>
@@ -240,12 +286,12 @@ export function RaporlarPage() {
     document.getElementById("rapor-sekmeler")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const shared = SAVED_REPORTS.find((r) => r.id === sharing);
-  const sharedStats = shared ? periodStats(shared.period) : null;
+  const sharedFigure = shared ? reportFigure(shared.tag, periodStats(shared.period)) : null;
   const access = (id: string) => shareState[id] ?? { team: true, link: false };
   const setAccess = (id: string, change: Partial<{ team: boolean; link: boolean }>) => setShareState((m) => ({ ...m, [id]: { ...access(id), ...change } }));
 
   const slides = SAVED_REPORTS.map((r) => {
-    const rs = periodStats(r.period);
+    const figure = reportFigure(r.tag, periodStats(r.period));
     return (
       <article key={r.id} className="flex h-full flex-col rounded-xl bg-overlay p-5 shadow-raised">
         <p className="text-micro font-semibold text-muted">
@@ -255,10 +301,10 @@ export function RaporlarPage() {
         <p className="mt-1 text-base text-body">{r.body}</p>
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div>
-            <p className="text-small text-muted">Ciro</p>
-            <p className="text-base font-semibold text-strong tabular-nums">{tl.format(rs.revenue)}</p>
+            <p className="text-small text-muted">{figure.label}</p>
+            <p className="text-base font-semibold text-strong tabular-nums">{figure.value}</p>
           </div>
-          <Sparkline title={`${r.title} ciro eğilimi`} values={rs.revenueSeries} width={110} height={34} tone="auto" />
+          <Sparkline title={`${r.title}: ${figure.label} eğilimi`} values={figure.series} width={110} height={34} />
         </div>
         <div className="mt-4 flex items-center gap-2">
           <Button variant="secondary" size="sm" className="flex-1" onClick={() => openReport(r)}>
@@ -273,32 +319,45 @@ export function RaporlarPage() {
 
   const satis = (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div className="grid grid-cols-1 min-w-0 content-start gap-3 lg:col-span-2">
-        {showSkeleton ? <SalesSkeleton /> : <SalesTable rows={s.byCustomer} total={s.revenue} />}
-        <p className="flex flex-wrap justify-between gap-2 px-1 text-small text-muted">
-          <span>
-            {num.format(s.orderCount)} sipariş · {s.window.caption}
-          </span>
-          <span className="font-semibold text-strong tabular-nums">Toplam {tl.format(s.revenue)}</span>
-        </p>
-      </div>
+      <Well labelledBy="rapor-musteri" className="min-w-0 max-sm:px-2 max-sm:[&>div:first-child]:px-2 lg:col-span-2">
+        <WellTitle id="rapor-musteri" hint={showSkeleton ? s.window.caption : `${num.format(s.orderCount)} sipariş · ${s.window.caption} · KDV dahil`}>
+          Müşteri Bazında Ciro
+        </WellTitle>
+        {showSkeleton ? (
+          <SalesSkeleton />
+        ) : (
+          <>
+            {/* Telefonda Ciro ikinci sütun: sipariş ve pay müşteri adının altına iner, yana kaydırma kalmaz. */}
+            <div className="[--sales-min:0px] sm:[--sales-min:35rem] max-sm:[&_:is(th,td):nth-child(n+2):nth-child(-n+4)]:hidden">
+              <SalesTable rows={s.byCustomer} total={s.revenue} />
+            </div>
+            <p className="mt-auto flex justify-between gap-2 px-3 pt-4 text-base font-semibold text-strong">
+              <span>Toplam</span>
+              <span className="tabular-nums">{tl.format(s.revenue)}</span>
+            </p>
+          </>
+        )}
+      </Well>
       <Well labelledBy="rapor-hedef">
-        <WellTitle id="rapor-hedef" hint="Hedef ve kota ölçüleri dönemden bağımsız.">
+        <WellTitle id="rapor-hedef" hint="Kanal dağılımı seçili dönemi, ötekiler bugünü gösterir.">
           Hedefler
         </WellTitle>
-        <div className="grid grid-cols-1 gap-6">
+        <div className="flex flex-1 flex-col divide-y divide-line-soft [&>*]:flex-auto [&>*]:content-center [&>*]:py-4">
           <Meter
             label="Aylık Ciro Hedefi"
             value={month.revenue}
             max={MONTHLY_TARGET}
             valueText={`${tl.format(month.revenue)} / ${tl.format(MONTHLY_TARGET)}`}
-            hint="Son 30 gün; hedefe yaklaştıkça iyi."
+            hint={`Son 30 gün · hedefe ulaşma oranı %${pct(month.revenue, MONTHLY_TARGET, 0)}`}
             inverted
             thresholds={{ warn: 0.4, danger: 0.6 }}
             statusText={{ warn: "Hedefin Gerisinde", danger: "Hedefin Çok Gerisinde" }}
           />
           <SegmentedMeter
-            label={`Kanal Dağılımı · ${PERIOD_NAMES[period]}`}
+            // Kota değil dağılım: "dolu / toplam" yazısı ve "Az Yer Kaldı" uyarısı burada anlamsız.
+            className="[&>div:first-child>span:last-child]:hidden"
+            warnAt={2}
+            label={`Kanal Dağılımı · ${num.format(channelTotal)} sipariş`}
             max={channelTotal}
             format={(n) => `${num.format(n)} sipariş`}
             segments={s.channels.map((c) => ({ label: c.channel, value: c.orders, series: c.series }))}
@@ -308,7 +367,9 @@ export function RaporlarPage() {
             value={WORKSPACE.seats.used}
             max={WORKSPACE.seats.total}
             valueText={`${WORKSPACE.seats.used} / ${WORKSPACE.seats.total}`}
-            statusText={{ warn: "Az Koltuk Kaldı", danger: "Bir Koltuk Kaldı" }}
+            hint={`${WORKSPACE.seats.total - WORKSPACE.seats.used} koltuk boş.`}
+            thresholds={{ warn: 0.85, danger: 1 }}
+            statusText={{ warn: "Bir Koltuk Kaldı", danger: "Koltuk Kalmadı" }}
           />
           <Meter
             label="Dosya Alanı"
@@ -319,50 +380,77 @@ export function RaporlarPage() {
         </div>
       </Well>
       <div className="grid grid-cols-1 gap-4 lg:col-span-3 lg:grid-cols-2">
-        <ChartCard className={CARD} id="rapor-birikim" label={`İlk Dört Müşteri · Birikimli Ciro`} value={tl.format(top.reduce((a, r) => a + r.revenue, 0))}>
-          <LineChart
-            title="İlk Dört Müşterinin Birikimli Cirosu"
-            labels={s.window.buckets.map((b) => b.label)}
-            valueFormat={TL_COMPACT}
-            series={top.map((r, i) => ({ label: r.customer.name, values: cumulative.map((c) => c[i]), series: ([1, 2, 3, 5] as const)[i] }))}
-          />
-        </ChartCard>
-        <ChartCard className={CARD} id="rapor-harita" label="Müşteri Haritası" value={`${num.format(points.length)} müşteri`}>
-          <ScatterChart
-            title="Sipariş Sayısına Göre Ortalama Sepet"
-            points={points}
-            categories={CHANNELS.map((c) => ({ key: c, label: c, series: CHANNEL_SERIES[c] }))}
-            x={{ label: "Sipariş", unit: "sipariş" }}
-            y={{ label: "Ortalama Sepet", format: { style: "currency", currency: "TRY", maximumFractionDigits: 0 } }}
-            size={{ label: "Ciro", format: { style: "currency", currency: "TRY", maximumFractionDigits: 0 } }}
-            height="h-60"
-          />
-        </ChartCard>
+        {showSkeleton ? (
+          <>
+            <ChartSkeleton />
+            <ChartSkeleton />
+          </>
+        ) : (
+          <>
+            <ChartCard className={CARD} id="rapor-birikim" label="İlk Dört Müşteri · Birikimli Ciro (₺)" value={tl.format(top.reduce((a, r) => a + r.revenue, 0))}>
+              <LineChart
+                title="İlk Dört Müşterinin Birikimli Cirosu"
+                className="[&_.w-9]:whitespace-nowrap"
+                height="h-56 lg:h-72"
+                labels={s.window.buckets.map((b) => b.label)}
+                valueFormat={TL_AXIS}
+                series={top.map((r, i) => ({ label: r.customer.name, values: cumulative.map((c) => c[i]), series: ([1, 2, 3, 5] as const)[i] }))}
+              />
+            </ChartCard>
+            <ChartCard className={CARD} id="rapor-harita" label="Müşteri Haritası" value={`${num.format(points.length)} müşteri`}>
+              <ScatterChart
+                title="Sipariş Sayısına Göre Ortalama Sepet"
+                points={points}
+                categories={CHANNELS.map((c) => ({ key: c, label: c, series: CHANNEL_SERIES[c] }))}
+                x={{ label: "Sipariş Sayısı" }}
+                y={{ label: "Ortalama Sepet (₺)", format: TL_AXIS }}
+                size={{ label: "Ciro (₺)", format: TL_AXIS }}
+                height="h-60"
+              />
+            </ChartCard>
+          </>
+        )}
       </div>
       <RevenueScenarioWell className="lg:col-span-3" />
-      <TicketFlowWell className="lg:col-span-3" />
     </div>
   );
 
   const destek = (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {/* Talep Kalitesi raporunun kendisi: aşamalar da ortalama da dönemin talep listesinden. */}
+      <Well labelledBy="rapor-akis" className="lg:col-span-2">
+        <WellTitle id="rapor-akis" hint={`${s.window.caption} · Ortalama ilk yanıt ${num.format(s.quality.avgFirst)} dk`}>
+          Talep Kalitesi
+        </WellTitle>
+        <StageFlow
+          title="Talep Kalitesi"
+          // En büyük kaybı metin söylüyor ("En çok burada takılıyor"); sütun ve hap ayrıca turuncuya boyanmaz.
+          className="[&_.bg-warning]:bg-primary [&_.bg-warning-wash]:bg-surface [&_.bg-warning-wash]:text-strong"
+          stages={[
+            { label: "Gelen Talep", value: s.quality.total },
+            { label: "Yanıtlanan", value: s.quality.answered },
+            { label: "Çözülen", value: s.quality.resolved },
+            { label: "Memnun Kalan", value: s.quality.satisfied },
+          ]}
+        />
+      </Well>
       <Well labelledBy="rapor-yuk">
         <WellTitle id="rapor-yuk" hint="Açık ve bekleyen talepler, kişi başı en fazla 4.">
           Ekip Yükü
         </WellTitle>
-        <ul className="grid grid-cols-1 gap-4">
+        <ul className="grid flex-1 grid-cols-1 content-between gap-4">
           {openByMember.map(({ m, open }) => (
             <li key={m.id} className="flex items-center gap-3">
               <Avatar name={m.name} size="sm" />
               <Meter
                 className="flex-1"
-                label={`${m.name} · ${m.role}`}
+                label={m.name}
                 value={open}
                 max={4}
                 valueText={`${open} / 4`}
                 look="ticks"
                 ticks={44}
-                thresholds={{ warn: 0.5, danger: 0.75 }}
+                thresholds={{ warn: 0.75, danger: 1 }}
                 statusText={{ warn: "Yoğun", danger: "Çok Yoğun" }}
               />
             </li>
@@ -374,7 +462,7 @@ export function RaporlarPage() {
           Rapor Notları
         </WellTitle>
         <Accordion variant="well" className="bg-transparent p-0">
-          {REPORT_FAQ.map((f, i) => (
+          {SUPPORT_NOTES.map((f, i) => (
             <AccordionItem key={f.q} title={f.q} defaultOpen={i === 0} exclusive="rapor-sss">
               {f.a}
             </AccordionItem>
@@ -416,6 +504,8 @@ export function RaporlarPage() {
             hint={exporting === "done" ? "Dosya indirilmeye hazır." : "Sipariş no, tarih, müşteri, kanal, tutar, durum"}
           />
           <SplitButton
+            // Renk bileşenden (vurgu); yalnız biçim kabuğun hap butonuna uyar (pusula.css).
+            className="rounded-full shadow-none [&_button:first-of-type]:rounded-l-full [&_button:last-of-type]:rounded-r-full"
             disabled={exporting === "pending" || exporting === "running"}
             icon={exportSpinner ? <Spinner size="sm" tone="current" label={null} /> : null}
             onClick={() => {
@@ -453,7 +543,7 @@ export function RaporlarPage() {
               <Progress label={`${upload.name} yükleniyor`} value={upload.value} />
             )
           ) : (
-            <SkeletonText lines={2} className="opacity-60" />
+            <p className="text-small text-muted">Dosyada sipariş no, tarih, müşteri, kanal ve tutar sütunları olmalı.</p>
           )}
         </div>
       </Well>
@@ -532,13 +622,13 @@ export function RaporlarPage() {
                   });
                 }}
               >
-                Bitti
+                Paylaşımı Kaydet
               </Button>
             </>
           ) : null
         }
       >
-        {shared && sharedStats ? (
+        {shared && sharedFigure ? (
           <div className="grid gap-5">
             {/* Önizleme: paylaşılan şeyin kendisi, gömük sahnede küçük kart. */}
             <div className="rounded-xl bg-surface px-5 pt-5 ring-1 ring-inset ring-line-soft">
@@ -550,9 +640,9 @@ export function RaporlarPage() {
                 <p className="mt-0.5 line-clamp-2 text-small text-body">{shared.body}</p>
                 <div className="mt-3 flex items-end justify-between gap-3">
                   <p className="text-small text-muted">
-                    Ciro <span className="font-semibold text-strong tabular-nums">{tl.format(sharedStats.revenue)}</span>
+                    {sharedFigure.label} <span className="font-semibold text-strong tabular-nums">{sharedFigure.value}</span>
                   </p>
-                  <Sparkline title={`${shared.title} ciro eğilimi`} values={sharedStats.revenueSeries} width={96} height={28} tone="auto" />
+                  <Sparkline title={`${shared.title}: ${sharedFigure.label} eğilimi`} values={sharedFigure.series} width={96} height={28} />
                 </div>
               </article>
             </div>

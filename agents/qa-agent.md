@@ -62,7 +62,7 @@ QA TESLİM
 ## Kesinlikle Yapma
 
 - Testi geçirmek için beklentiyi gevşetme (`.skip`, `.only`, silinen `expect`
-  — `hooks/quality-scan.sh` bunları commit'te yakalar)
+  — kanca `.skip`/`.only` için yalnız uyarır, silinen `expect`i görmez)
 - Implementasyon dosyası düzenleme — bulgu FE/BE'ye gider
 - "Test altyapısı yok" deyip geçme — kurmak bu rolün işi
 - Kanıtsız "testler geçiyor" deme (`AGENT_PROTOCOL.md → Doğrulama Disiplini`)

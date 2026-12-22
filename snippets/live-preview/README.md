@@ -182,7 +182,7 @@ import { saveDraft } from "../_lib/draft-actions";
 
 export function HomeEditor({ initial }: { initial: HomeCopy }) {
   const [values, setValues] = useState(initial);
-  const { session, preview, status, markSaved } = useLiveDraft("page:home", values, {
+  const { session, preview, status, snapshot, markSaved } = useLiveDraft("page:home", values, {
     save: saveDraft,
     vars: FONT_OPTIONS[values.fontPreset].vars,          // yazı tipi anında değişir
   });
@@ -210,6 +210,15 @@ export function HomeEditor({ initial }: { initial: HomeCopy }) {
     </div>
   );
 }
+```
+
+Kaydederken `snapshot`ı istekten ÖNCE al, dönünce `markSaved`a ver: istek
+sürerken yazılan metin "Yayındaki Hali" sayılmasın.
+
+```tsx
+const sent = snapshot;
+const result = await publishHome(values);
+if (result.ok) markSaved(sent);
 ```
 
 `session` hidrasyonda boş, hemen ardından dolar: `SitePreview`i yalnız

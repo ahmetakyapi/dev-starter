@@ -1,6 +1,6 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useRef, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 
@@ -43,9 +43,9 @@ type HandCalloutProps = {
 
 export function HandCallout({ children, direction = "down-right", tilt = -6, delay = 150, onClick, className }: HandCalloutProps) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
-  const drawn = inView || reduce;
+  // Hareket azaltmada ok CSS ile (`motion-reduce:`) doğrudan çizili gelir: tercih sunucuda
+  // bilinmez, çizim ona bağlansa hidrasyonda öznitelik farkı düzelmez ve ok görünmezdi.
+  const drawn = useInView(ref, { once: true });
   const up = direction.startsWith("up");
   const left = direction.endsWith("left");
 
@@ -74,7 +74,8 @@ export function HandCallout({ children, direction = "down-right", tilt = -6, del
         strokeLinecap="round"
         strokeDasharray={1}
         strokeDashoffset={drawn ? 0 : 1}
-        style={{ transition: reduce ? "none" : `stroke-dashoffset 900ms var(--ease-brand) ${delay}ms` }}
+        className="motion-reduce:transition-none! motion-reduce:[stroke-dashoffset:0]"
+        style={{ transition: `stroke-dashoffset 900ms var(--ease-brand) ${delay}ms` }}
       />
       <path
         d="M52 92 L66 100 L62 83"
@@ -83,7 +84,8 @@ export function HandCallout({ children, direction = "down-right", tilt = -6, del
         strokeLinecap="round"
         strokeLinejoin="round"
         opacity={drawn ? 1 : 0}
-        style={{ transition: reduce ? "none" : `opacity 200ms ease-out ${delay + 800}ms` }}
+        className="motion-reduce:opacity-100 motion-reduce:transition-none!"
+        style={{ transition: `opacity 200ms ease-out ${delay + 800}ms` }}
       />
     </svg>
   );

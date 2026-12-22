@@ -2,7 +2,7 @@
 /**
  * Davranış taraması — arayüzün kullanımda görünen kusurlarını koddan bulur.
  * Skill: machine/skills/interaction-craft/SKILL.md (kuralların gerekçesi
- * reference/<aile>.md dosyalarında).
+ * reference/ altında; aile → dosya eşlemesi REF).
  *
  * Kullanım:
  *   node behavior-scan.mjs [yol...]            varsayılan: .
@@ -16,8 +16,13 @@
  * Yorumlar taranmaz; test, hikaye ve derleme dizinleri atlanır.
  * Bağımlılık yok: Node 18+.
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** Aile → gerekçesinin durduğu reference dosyası. */
+const REF = { yuzey: "surfaces", durum: "states", niyet: "intent", surukleme: "dragging", liste: "lists", metin: "text", bekleme: "loading", bildirim: "notifications", tablo: "tables" };
+const refOf = (a) => fileURLToPath(new URL(`../reference/${REF[a]}.md`, import.meta.url));
 
 const SKIP_DIRS = new Set(["node_modules", ".next", "dist", "build", "out", ".git", "coverage", ".turbo", "storybook-static", "__tests__"]);
 const CODE = /\.(tsx|jsx|ts|js|mjs|css|scss|html|vue|svelte|astro)$/;
@@ -27,12 +32,12 @@ const SKIP_FILE = /\.(test|spec|stories)\.|\.d\.ts$|\.min\./;
 const DRAG_LIBS = /from\s+["'](vaul|@dnd-kit\/[^"']+|embla-carousel[^"']*|react-draggable|swiper[^"']*|keen-slider[^"']*)["']/;
 const DIALOG_LIBS = /from\s+["'](@base-ui-components\/react[^"']*|@base-ui\/react[^"']*|@radix-ui\/[^"']+|react-aria[^"']*|@headlessui\/react|focus-trap[^"']*)["']/;
 
-/** Yorumları boşlukla değiştirir, satır numaraları korunur. */
+/** Yorumları boşlukla değiştirir, satır numaraları korunur. Dizgeler atlanır: `accept="image/*"` yorum açmaz. */
 function blankComments(src) {
-  let out = src.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
-  out = out.replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, (m) => m.replace(/[^\n]/g, " "));
-  out = out.replace(/(^|[^:"'`\\])\/\/[^\n]*/g, (m, pre) => pre + " ".repeat(m.length - pre.length));
-  return out;
+  return src.replace(
+    /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|\/\*[\s\S]*?\*\/|(?<![:"'`\\])\/\/[^\n]*/g,
+    (m) => (/^\/[/*]/.test(m) ? m.replace(/[^\n]/g, " ") : m),
+  );
 }
 
 const has = (re) => (f) => re.test(f.text);
@@ -81,9 +86,11 @@ const RULES = [
   },
   {
     id: "title-tooltip", aile: "durum", sev: "✗",
-    re: /\btitle=\{?["'`]?[^>]*\baria-label=|\baria-label=[^>]*\btitle=/,
+    // Yalnız yerli öğe: bileşenin `title` prop'u başlık metnidir, iframe'de title erişilebilirlik gereğidir.
+    // Etiket önceki satırda açılmış olabilir: öğe adı `yerli` ile metinde geriye aranır.
+    re: /\btitle=[^<]*\baria-label=|\baria-label=[^<]*\btitle=/, yerli: true,
     fix: "aria-label yanında title çift, yavaş ve stilsiz yerli tooltip açar: title'ı kaldır, gerekiyorsa Tooltip kullan.",
-    bad: `<button aria-label="Kapat" title="Kapat"><X /></button>`, good: `<button aria-label="Kapat"><X /></button>`,
+    bad: `<button aria-label="Kapat" title="Kapat"><X /></button>`, good: `<Section title="Fatura" aria-label="Fatura" /><iframe title="Harita" aria-label="Harita" />`,
   },
   {
     id: "devre-disi-tooltipsiz", aile: "durum", sev: "?",
@@ -157,9 +164,10 @@ const RULES = [
   {
     id: "max-height-hilesi", aile: "liste", sev: "✗",
     re: /max-h-\[\d{3,}(px|rem)?\]|max-height:\s*\d{3,}(px)?/,
-    when: has(/transition/),
+    unless: /@media|@container|overflow(-y)?(-|:\s*)(auto|scroll)/,
+    when: has(/transition-\[[^\]]*max-height|transition-all|transition(-property)?:[^;]*(max-height|\ball\b)/),
     fix: "Daralt/genişlet: grid-template-rows 0fr → 1fr ya da interpolate-size; max-height hilesi yok.",
-    bad: `<div className="max-h-[1000px] transition-[max-height]" />`, good: `<div className="grid grid-rows-[0fr] transition-[grid-template-rows]" />`,
+    bad: `<div className="max-h-[1000px] transition-[max-height]" />`, good: `<div className="grid grid-rows-[0fr] transition-all" /><ul className="max-h-[320px] overflow-y-auto" />`,
   },
   // ── metin ──────────────────────────────────────────────────────────────
   {
@@ -241,6 +249,13 @@ function* walk(p) {
   }
 }
 
+/** Eşleşmenin içinde durduğu etiket yerli HTML öğesi mi (bileşen ve iframe değil)? */
+function yerliOge(lines, i, col) {
+  const once = [...lines.slice(Math.max(0, i - 30), i), lines[i].slice(0, col)].join("\n");
+  const ad = [...once.matchAll(/<([A-Za-z][\w.-]*)/g)].at(-1)?.[1];
+  return Boolean(ad) && /^[a-z]/.test(ad) && ad !== "iframe";
+}
+
 function scanText(file, raw, rules) {
   const text = blankComments(raw);
   const lines = text.split("\n");
@@ -253,6 +268,7 @@ function scanText(file, raw, rules) {
       const line = lines[i];
       if (!r.re.test(line)) continue;
       if (r.unless && r.unless.test(line)) continue;
+      if (r.yerli && !yerliOge(lines, i, line.search(r.re))) continue;
       if (r.near && !lines.slice(Math.max(0, i - 4), i + 1).some((l) => r.near.test(l))) continue;
       if (/davranis-ok/.test(rawLines[i] || "")) continue;
       found.push({ id: r.id, aile: r.aile, sev: r.sev, file, line: i + 1, snippet: rawLines[i].trim().slice(0, 110), fix: r.fix });
@@ -272,17 +288,33 @@ function selfTest() {
   }
   const cm = scanText("ornek.tsx", `// <m.div initial={{ scale: 0 }} />`, RULES);
   if (cm.length) { console.log("✗ yorum satırı taranıyor"); bad++; }
+  const glob = scanText("ornek.tsx", `<input accept="image/*" />\n<button className="cursor-not-allowed" />\n{/* not */}`, RULES);
+  if (!glob.length) { console.log("✗ image/* dizgesi yorum açıyor"); bad++; }
+  const baslik = scanText("ornek.tsx", `<button onClick={() => kapat()} aria-label="Kapat" title="Kapat" />\n<button\n  aria-label="Sil" title="Sil"\n/>\n<Section\n  title="Fatura" aria-label="Fatura"\n/>`, RULES.filter((r) => r.id === "title-tooltip"));
+  if (baslik.length !== 2) { console.log(`✗ title-tooltip: ok fonksiyonu ve çok satırlı etiket (2 beklenir, ${baslik.length} çıktı)`); bad++; }
+  for (const a of new Set(RULES.map((r) => r.aile))) if (!existsSync(refOf(a))) { console.log(`✗ ${a}: ${REF[a]}.md yok`); bad++; }
   console.log(bad ? `${bad} sorun` : `✓ ${RULES.length} kural: kötü örnek yakalanıyor, iyi örnek geçiyor, yorum taranmıyor`);
   process.exit(bad ? 1 : 0);
 }
 
 const args = process.argv.slice(2);
 if (args.includes("--self-test")) selfTest();
-const json = args.includes("--json");
-const check = args.includes("--check");
-const onlyIdx = args.indexOf("--only");
-const only = onlyIdx >= 0 ? new Set(args[onlyIdx + 1].split(",")) : null;
-const roots = args.filter((a, i) => !a.startsWith("--") && i !== onlyIdx + 1 || (onlyIdx < 0 && !a.startsWith("--")));
+// Yanlış yazılan bayrak, aile ya da yol "temiz" dönmez: hiçbir şey taranmamıştır.
+const stop = (msg) => { console.error(msg); process.exit(2); };
+let json = false, check = false, only = null;
+const roots = [];
+for (let i = 0; i < args.length; i++) {
+  const a = args[i];
+  if (a === "--json") json = true;
+  else if (a === "--check") check = true;
+  else if (a === "--only") {
+    only = new Set((args[++i] ?? "").split(",").filter(Boolean));
+    const unknown = [...only].filter((x) => !REF[x]);
+    if (!only.size || unknown.length) stop(`--only aile ister (${Object.keys(REF).join(", ")}); tanınmayan: ${unknown.join(", ") || "boş"}`);
+  } else if (a.startsWith("--")) stop(`Bilinmeyen bayrak: ${a}`);
+  else if (!existsSync(a)) stop(`Yol yok: ${a}`);
+  else roots.push(a);
+}
 const rules = RULES.filter((r) => !only || only.has(r.aile));
 
 const findings = [];
@@ -312,7 +344,7 @@ if (json) {
   for (const a of order) {
     const group = findings.filter((x) => x.aile === a);
     if (!group.length) continue;
-    console.log(`\n▸ ${a}  (reference/${a}.md)`);
+    console.log(`\n▸ ${a}  (reference/${REF[a]}.md)`);
     for (const x of group) {
       const loc = x.line ? `${x.file}:${x.line}` : x.file;
       console.log(`  ${x.sev} [${x.id}] ${loc}${x.snippet ? `  ${x.snippet}` : ""}\n      → ${x.fix}`);

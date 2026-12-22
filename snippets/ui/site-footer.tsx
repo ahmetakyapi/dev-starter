@@ -172,7 +172,7 @@ export function SiteFooter({
                   <ul role="list" aria-labelledby={id} className="mt-4 grid gap-1">
                     {col.links.map((link) => (
                       <li key={link.href + link.label}>
-                        <Anchor link={link} className="inline-flex min-h-9 items-center" />
+                        <Anchor link={link} className="inline-flex min-h-11 items-center pointer-fine:min-h-9" />
                       </li>
                     ))}
                   </ul>

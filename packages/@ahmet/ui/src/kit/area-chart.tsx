@@ -1,6 +1,6 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
 import { m, useInView, useReducedMotion } from "motion/react";
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "../utils";
 import { SERIES_BG, type Series } from "./chart-card";
 
@@ -70,6 +70,8 @@ type AreaSeries = {
   label: string;
   values: readonly number[];
   series?: Series;
+  /** Kıyas serisi (önceki dönem): dolgusuz, kesikli çizgi. Asıl seriyle karışmaz. */
+  dashed?: boolean;
 };
 
 const STROKE = ["stroke-chart-1", "stroke-chart-2", "stroke-chart-3", "stroke-chart-4", "stroke-chart-5", "stroke-chart-6"] as const;
@@ -164,8 +166,11 @@ export function AreaChart({
   const [live, setLive] = useState("");
 
   const full = new Intl.NumberFormat("tr-TR", valueFormat);
-  const compact = new Intl.NumberFormat("tr-TR", { ...valueFormat, notation: "compact", maximumFractionDigits: 1 });
-  const fmt = (v: number) => full.format(v) + (unit ? ` ${unit}` : "");
+  // Tarayıcı kısa biçimde "400 B" basıyor; bin mi milyar mı belli değil: "bin" yazılır.
+  const compactFormat = new Intl.NumberFormat("tr-TR", { ...valueFormat, notation: "compact", maximumFractionDigits: 1 });
+  const compact = { format: (v: number) => compactFormat.format(v).replace(/\sB$/, " bin") };
+  // Para simgesi başa ("₺1.200"), birim sona ("1.200 adet").
+  const fmt = (v: number) => (unit === "₺" ? `₺${full.format(v)}` : full.format(v) + (unit ? ` ${unit}` : ""));
 
   const n = labels.length;
   const max = Math.max(...series.flatMap((s) => s.values), 0);
@@ -259,7 +264,7 @@ export function AreaChart({
         {/* Y ekseni: değer gerçek konumunda, çizgisiz */}
         <div aria-hidden className={cn("relative w-9 shrink-0 text-micro text-muted tabular-nums", height)}>
           {ticks.map((t) => (
-            <span key={t} className="absolute right-0 translate-y-1/2" style={{ bottom: `${(t / top) * 100}%` }}>
+            <span key={t} className="absolute right-0 translate-y-1/2 whitespace-nowrap" style={{ bottom: `${(t / top) * 100}%` }}>
               {compact.format(t)}
             </span>
           ))}
@@ -317,18 +322,21 @@ export function AreaChart({
                 const pts = s.values.map((v, i) => [x(i), y(v)] as const);
                 return (
                   <g key={s.label} clipPath={`url(#${clip})`}>
-                    <m.path
-                      d={areaPath(pts, H)}
-                      className={FILL[tone]}
-                      initial={{ opacity: 0 }}
-                      animate={seen ? { opacity: 1 } : undefined}
-                      transition={draw(0.45 + si * 0.12)}
-                    />
+                    {s.dashed ? null : (
+                      <m.path
+                        d={areaPath(pts, H)}
+                        className={FILL[tone]}
+                        initial={{ opacity: 0 }}
+                        animate={seen ? { opacity: 1 } : undefined}
+                        transition={draw(0.45 + si * 0.12)}
+                      />
+                    )}
                     <path
                       d={monotonePath(pts)}
                       fill="none"
-                      strokeWidth={2}
-                      strokeLinecap="round"
+                      strokeWidth={s.dashed ? 1.5 : 2}
+                      strokeDasharray={s.dashed ? "5 5" : undefined}
+                      strokeLinecap={s.dashed ? "butt" : "round"}
                       strokeLinejoin="round"
                       vectorEffect="non-scaling-stroke"
                       className={STROKE[tone]}
@@ -340,8 +348,18 @@ export function AreaChart({
 
             {/* Bant çipleri çizginin ÜSTÜNDE (okunur kalsın), balonun altında. Kenara yakın çip içeri yaslanır. */}
             {marked.map((b) => {
-              const align = b.center < 14 ? "left-0" : b.center > 86 ? "right-0" : "-translate-x-1/2";
-              const at = b.center < 14 || b.center > 86 ? undefined : { left: `${b.center}%` };
+              // Telefonda çip grafiğin üçte birini kaplar: kenara yaslanma eşiği daha geniş, yoksa kartın dışına taşar.
+              const align =
+                b.center < 14
+                  ? "left-0"
+                  : b.center > 86
+                    ? "right-0"
+                    : cn(
+                        "left-(--at) -translate-x-1/2",
+                        b.center < 28 && "max-sm:left-0 max-sm:translate-x-0",
+                        b.center > 72 && "max-sm:right-0 max-sm:left-auto max-sm:translate-x-0",
+                      );
+              const at = { "--at": `${b.center}%` } as CSSProperties;
               const chip = "pointer-events-none absolute flex items-center gap-1.5 whitespace-nowrap rounded-md bg-overlay px-2 py-1 text-micro shadow-raised ring-1 ring-line";
               return (
                 <div key={`chip-${b.label}-${b.from}`} aria-hidden>
@@ -353,7 +371,8 @@ export function AreaChart({
                   {series[1] ? (
                     <span className={cn(chip, "bottom-1.5", align)} style={at}>
                       <span className={cn("size-1.5 rounded-full", SERIES_BG[(series[1].series ?? 2) - 1])} />
-                      <span className="text-muted">{series[1].label}</span>
+                      {/* Telefonda iki alt çip yan yana sığsın: adı lejant söylüyor, çipte nokta + değer kalır. */}
+                      <span className="text-muted max-sm:hidden">{series[1].label}</span>
                       <span className="font-semibold text-strong tabular-nums">{compact.format(b.totals[1] ?? 0)}</span>
                     </span>
                   ) : null}

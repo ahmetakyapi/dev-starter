@@ -793,6 +793,7 @@ export function MulkYonetimiPage() {
           description="Bina sensörlerini bağla, arızalar daha erken öngörülsün."
           step={step}
           total={4}
+          nextLabel="Sensör Bağla"
           onSkip={() => setStep(4)}
           onNext={() => setStep((s) => Math.min(4, s + 1))}
           className="mb-1"

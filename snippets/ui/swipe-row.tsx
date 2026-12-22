@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -13,6 +14,7 @@ import {
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
+  type Ref,
 } from "react";
 import { cn } from "@/lib/utils";
 
@@ -176,15 +178,20 @@ export function SwipeRow({
     trailingTray.current?.querySelector<HTMLButtonElement>("button")?.focus();
   }, [open]);
 
+  // `show` her çizimde yenilenir; dinleyici yalnız açık/kapalı değişince bağlanır.
+  const close = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => {
+    close.current = () => show("none");
+  });
+
   // Dışarı dokunmak açık satırı kapatır.
   useEffect(() => {
     if (open === "none") return;
     const onPointerDown = (event: globalThis.PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) show("none");
+      if (!root.current?.contains(event.target as Node)) close.current?.();
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
-    // `show` her çizimde yenilenir; dinleyici yalnız açık/kapalı değişince bağlanır.
   }, [open]);
 
   const trailingShown = open === "all" ? [...leadingActions, ...[...actions].reverse()] : [...actions].reverse();
@@ -212,6 +219,8 @@ export function SwipeRow({
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     const g = gesture.current;
     if (!g) return;
+    // Satırın dışında bırakılan fare tuşu haber vermez: basılı değilse sürükleme bitmiştir.
+    if (event.pointerType === "mouse" && event.buttons === 0) return onPointerEnd(event);
     const dx = event.clientX - g.x;
     const dy = event.clientY - g.y;
     if (!g.locked) {
@@ -253,8 +262,8 @@ export function SwipeRow({
     const g = gesture.current;
     gesture.current = null;
     if (!g?.locked) return;
-    // İptal (sistem hareketi) bırakış sayılmaz: hız yok, tam kaydırma yok.
-    const cancelled = event.type === "pointercancel";
+    // İptal (sistem hareketi, kaçan bırakış) bırakış sayılmaz: hız yok, tam kaydırma yok.
+    const cancelled = event.type !== "pointerup";
     if (cancelled) g.full = false;
     const velocity = cancelled ? 0 : velocityOf(g.samples, event.timeStamp);
     // Sürüklemenin ardından gelen tıklama yutulur; dokunmatikte tıklama hiç gelmeyebilir,
@@ -321,48 +330,6 @@ export function SwipeRow({
     transitionDuration: offset === null ? `${settleMs}ms` : undefined,
   } as CSSProperties;
 
-  const tray = (which: Side, items: readonly SwipeAction[], primary: SwipeAction | undefined) => {
-    // Kapalı tepsi: `inert` odağı ve tıklamayı keser; `aria-hidden` eski yardımcı teknolojiler için.
-    const closed = open === "none" || (which === "leading") !== (open === "leading");
-    return (
-    <div
-      ref={which === "trailing" ? trailingTray : undefined}
-      id={which === "trailing" ? trayId : undefined}
-      role="group"
-      aria-label={label ? `${label}: eylemler` : "Eylemler"}
-      inert={closed}
-      aria-hidden={closed || undefined}
-      className={cn("absolute inset-0 flex", which === "trailing" ? "justify-end" : "justify-start", side !== which && "invisible")}
-    >
-      {items.map((action) => {
-        const tone = TONES[action.tone ?? "neutral"];
-        const grow = full && side === which && action === primary;
-        if (full && side === which && !grow) return null;
-        return (
-          <button
-            key={action.key}
-            type="button"
-            onClick={() => run(action)}
-            className={cn(
-              "flex min-h-14 w-18 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-micro font-semibold text-strong outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus",
-              tone.bg,
-              grow && "w-auto flex-1",
-              grow && (which === "trailing" ? "items-end pr-6" : "items-start pl-6"),
-            )}
-          >
-            {action.icon ? (
-              <span aria-hidden className={cn("grid place-items-center [&_svg]:size-5", tone.icon)}>
-                {action.icon}
-              </span>
-            ) : null}
-            <span className="max-w-full truncate">{action.label}</span>
-          </button>
-        );
-      })}
-    </div>
-    );
-  };
-
   const Tag = list ? "li" : "div";
   return (
     <Tag
@@ -372,8 +339,21 @@ export function SwipeRow({
       onKeyDown={onKeyDown}
       className={cn("group/row relative isolate overflow-hidden bg-surface", className)}
     >
-      {leadingActions.length ? tray("leading", leadingActions, leadingActions[0]) : null}
-      {tray("trailing", trailingShown, actions[0])}
+      {leadingActions.length ? (
+        <SwipeTray which="leading" items={leadingActions} primary={leadingActions[0]} label={label} open={open} side={side} full={full} onRun={run} />
+      ) : null}
+      <SwipeTray
+        which="trailing"
+        id={trayId}
+        trayRef={trailingTray}
+        items={trailingShown}
+        primary={actions[0]}
+        label={label}
+        open={open}
+        side={side}
+        full={full}
+        onRun={run}
+      />
       <div
         ref={content}
         onPointerDown={onPointerDown}
@@ -410,6 +390,62 @@ export function SwipeRow({
         ) : null}
       </div>
     </Tag>
+  );
+}
+
+type SwipeTrayProps = {
+  which: Side;
+  items: readonly SwipeAction[];
+  primary: SwipeAction | undefined;
+  label?: string;
+  open: Mode;
+  side: Side;
+  full: boolean;
+  onRun: (action: SwipeAction) => void;
+  id?: string;
+  trayRef?: Ref<HTMLDivElement>;
+};
+
+/** Satırın altındaki eylem tepsisi. */
+function SwipeTray({ which, items, primary, label, open, side, full, onRun, id, trayRef }: SwipeTrayProps) {
+  // Kapalı tepsi: `inert` odağı ve tıklamayı keser; `aria-hidden` eski yardımcı teknolojiler için.
+  const closed = open === "none" || (which === "leading") !== (open === "leading");
+  return (
+    <div
+      ref={trayRef}
+      id={id}
+      role="group"
+      aria-label={label ? `${label}: eylemler` : "Eylemler"}
+      inert={closed}
+      aria-hidden={closed || undefined}
+      className={cn("absolute inset-0 flex", which === "trailing" ? "justify-end" : "justify-start", side !== which && "invisible")}
+    >
+      {items.map((action) => {
+        const tone = TONES[action.tone ?? "neutral"];
+        const grow = full && side === which && action === primary;
+        if (full && side === which && !grow) return null;
+        return (
+          <button
+            key={action.key}
+            type="button"
+            onClick={() => onRun(action)}
+            className={cn(
+              "flex min-h-14 w-18 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-micro font-semibold text-strong outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus",
+              tone.bg,
+              grow && "w-auto flex-1",
+              grow && (which === "trailing" ? "items-end pr-6" : "items-start pl-6"),
+            )}
+          >
+            {action.icon ? (
+              <span aria-hidden className={cn("grid place-items-center [&_svg]:size-5", tone.icon)}>
+                {action.icon}
+              </span>
+            ) : null}
+            <span className="max-w-full truncate">{action.label}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

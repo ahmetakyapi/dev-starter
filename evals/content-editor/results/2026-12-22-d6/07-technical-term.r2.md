@@ -1,0 +1,1 @@
+Hydration (React'in sunucudan gelen HTML'i tarayıcıda etkileşimli hale getirmesi) hata veriyordu, çünkü sunucu ile istemci farklı HTML üretiyordu. Sunucu tarihi UTC'ye, tarayıcı ise yerel saate göre biçimlendiriyordu. Tarih biçimlendirmesine `timeZone: 'Europe/Istanbul'` ekleyince düzeldi.

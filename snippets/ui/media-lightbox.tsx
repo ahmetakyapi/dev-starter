@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -46,6 +46,8 @@ export type LightboxItem = {
   poster?: string;
   /** Token'la çizilmiş sahne, canlı bileşen. */
   node?: ReactNode;
+  /** `node`un tasarım genişliği (px): kap darsa sahne sığacak kadar küçülür, genişse en çok 1,5 kat büyür; kesilmez. Verilmezse kendi boyunda durur. */
+  fit?: number;
 };
 
 /* Açan öğe: Safari (macOS) tıklanan butona odak VERMEZ; `activeElement`
@@ -93,10 +95,53 @@ const CSS = `
   .ui-ml[open]::backdrop, .ui-ml[open] .ui-ml-card, .ui-ml-media { animation: none; }
 }`;
 
+/* Sabit genişlikli sahne: genişliği kaba sığar, kaptan uzunsa kap dikeyde kayar (klavyeyle de). */
+const MAX_GROW = 1.5;
+function FitNode({ width, label, children }: { width: number; label: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [m, setM] = useState({ scale: 0, height: 0, scrolls: false });
+  useLayoutEffect(() => {
+    const b = box.current;
+    const i = inner.current;
+    if (!b || !i) return;
+    const measure = () => {
+      // Dar sahne en çok 1,5 kat büyür (büyütme gerçekten büyütsün) ama ekran payını aşmaz.
+      const grow = Math.max(1, Math.min(MAX_GROW, (window.innerHeight * 0.7) / Math.max(1, i.offsetHeight)));
+      const scale = Math.min(grow, b.clientWidth / width);
+      const height = i.offsetHeight * scale;
+      setM({ scale, height, scrolls: height > window.innerHeight * 0.7 + 1 });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(b);
+    ro.observe(i);
+    return () => ro.disconnect();
+  }, [width]);
+  return (
+    <div
+      ref={box}
+      {...(m.scrolls ? { role: "group", tabIndex: 0, "aria-label": label } : {})}
+      className="max-h-[70dvh] w-full overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset"
+    >
+      <div className="relative" style={{ height: m.height || undefined }}>
+        <div ref={inner} className="absolute top-0 left-1/2 origin-top" style={{ width, transform: `translateX(-50%) scale(${m.scale || 0.001})` }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 let lockCount = 0;
+// Sayfa zaten kilitliyse (panelin üstünde açılan katman) kilit alttakinindir:
+// kapanırken sökülürse o hâlâ açıkken arkadaki sayfa kaymaya başlar.
+let ownsLock = false;
 function lockScroll() {
   lockCount += 1;
   if (lockCount === 1) {
+    ownsLock = document.documentElement.style.overflow !== "hidden";
+    if (!ownsLock) return;
     const gap = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.overflow = "hidden";
     if (gap > 0) document.documentElement.style.paddingRight = `${gap}px`;
@@ -104,7 +149,7 @@ function lockScroll() {
 }
 function unlockScroll() {
   lockCount = Math.max(0, lockCount - 1);
-  if (lockCount === 0) {
+  if (lockCount === 0 && ownsLock) {
     document.documentElement.style.removeProperty("overflow");
     document.documentElement.style.removeProperty("padding-right");
   }
@@ -125,7 +170,7 @@ export function useLightbox(count: number) {
 }
 
 const BTN =
-  "inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors duration-200 enabled:hover:bg-surface enabled:hover:text-strong disabled:cursor-default disabled:opacity-40";
+  "inline-grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors duration-200 not-aria-disabled:hover:bg-surface not-aria-disabled:hover:text-strong aria-disabled:cursor-default aria-disabled:opacity-40";
 
 export function MediaLightbox({
   items,
@@ -164,6 +209,8 @@ export function MediaLightbox({
     if (!dialog || !open) return;
     opener.current = openerOf();
     if (!dialog.open) dialog.showModal();
+    // İlk odak diyaloğun kendisinde: oklar hemen çalışır, odak kayan sahneye bağlı kalmaz.
+    dialog.focus();
     lockScroll();
     return () => {
       dialog.close();
@@ -173,6 +220,12 @@ export function MediaLightbox({
     };
   }, [open]);
 
+  // Odak kayan sahnedeyken kare değişirse o öğe sökülür ve odak gövdeye düşerdi: oklar çalışmaz olurdu.
+  useEffect(() => {
+    const dialog = ref.current;
+    if (open && dialog?.open && !dialog.contains(document.activeElement)) dialog.focus();
+  }, [open, index]);
+
   return (
     <>
       <style href="ui-media-lightbox" precedence="default">
@@ -180,6 +233,7 @@ export function MediaLightbox({
       </style>
       <dialog
         ref={ref}
+        tabIndex={-1}
         aria-labelledby={titleId}
         onCancel={(e) => {
           e.preventDefault();
@@ -215,7 +269,7 @@ export function MediaLightbox({
           if (backdrop) onOpenChange(false);
         }}
         className={cn(
-          "ui-ml m-auto max-h-[calc(100dvh-2rem)] w-[min(calc(100%-2rem),64rem)] overflow-visible bg-transparent p-0 text-body backdrop:bg-scrim",
+          "ui-ml m-auto outline-none max-h-[calc(100dvh-2rem)] w-[min(calc(100%-2rem),64rem)] overflow-visible bg-transparent p-0 text-body backdrop:bg-scrim",
           className,
         )}
       >
@@ -223,7 +277,12 @@ export function MediaLightbox({
           <div className="ui-ml-card flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl border border-line bg-overlay shadow-modal">
             <div className="relative grid min-h-0 flex-1 place-items-center bg-surface p-3 sm:p-5">
               <div key={item.id} className="ui-ml-media grid max-h-[70dvh] w-full place-items-center overflow-hidden rounded-xl">
-                {item.node ? (
+                {/* Yalnız açıkken: kapalı diyalogda video iner, kapanınca sesi sürer. */}
+                {!open ? null : item.node && item.fit ? (
+                  <FitNode width={item.fit} label={item.title}>
+                    {item.node}
+                  </FitNode>
+                ) : item.node ? (
                   item.node
                 ) : item.kind === "video" && item.src ? (
                   <video
@@ -245,22 +304,24 @@ export function MediaLightbox({
                 ) : null}
               </div>
             </div>
-            <div className="flex items-center gap-2 border-t border-line-soft px-3 py-2 sm:px-4">
-              <div className="min-w-0 flex-1 px-1 py-1.5">
+            {/* Telefonda açıklama kendi satırında: denetimlerin yanında iki kelimeye kesilmesin. */}
+            <div className="flex flex-wrap items-center gap-x-2 border-t border-line-soft px-3 py-2 sm:flex-nowrap sm:px-4">
+              <div className="min-w-0 flex-1 basis-full px-1 py-1.5 sm:basis-0">
                 <h2 id={titleId} className="truncate text-base font-medium text-strong">
                   {item.title}
                 </h2>
                 {item.description ? <p className="mt-0.5 line-clamp-2 text-small text-muted">{item.description}</p> : null}
               </div>
+              {/* Uçta `disabled` değil `aria-disabled`: basılan buton odağı düşürmesin (`go` uçta zaten durur). */}
               {count > 1 ? (
                 <>
-                  <p aria-live="polite" className="shrink-0 px-1 text-small text-muted tabular-nums">
+                  <p aria-live="polite" className="mr-auto shrink-0 px-1 text-small text-muted tabular-nums sm:mr-0">
                     {index + 1} / {count}
                   </p>
-                  <button type="button" className={BTN} aria-label={prevLabel} disabled={!canPrev} onClick={() => go(-1)}>
+                  <button type="button" className={BTN} aria-label={prevLabel} aria-disabled={!canPrev} onClick={() => go(-1)}>
                     <ChevronLeft aria-hidden className="size-5" />
                   </button>
-                  <button type="button" className={BTN} aria-label={nextLabel} disabled={!canNext} onClick={() => go(1)}>
+                  <button type="button" className={BTN} aria-label={nextLabel} aria-disabled={!canNext} onClick={() => go(1)}>
                     <ChevronRight aria-hidden className="size-5" />
                   </button>
                 </>

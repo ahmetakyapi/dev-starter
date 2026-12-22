@@ -89,10 +89,10 @@ denetler. Kayıplı WebP'de kenar hafif yumuşar; hale denetimi PNG üzerinde ya
 ## 6. Klasör Düzeni
 
 ```text
-tasarim/ikonlar/ham/<ad>.png        ← modelin çıktısı, değişmez
-tasarim/ikonlar/ana/<ad>.png        ← 1024² ana kopya + .onizleme.png
-public/ikonlar/ikonlar.json         ← manifest (assets/icons.example.json kalıbı)
-public/ikonlar/<ad>@1x.png, @2x.png ← projeye giren
+design/icons/raw/<ad>.png        ← modelin çıktısı, değişmez
+design/icons/master/<ad>.png        ← 1024² ana kopya + .onizleme.png
+public/icons/icons.json         ← manifest (assets/icons.example.json kalıbı)
+public/icons/<ad>@1x.png, @2x.png ← projeye giren
 ```
 
 `ham/` ve `ana/` depoda tutulur ama `public/` dışında kalır: ziyaretçiye

@@ -110,7 +110,7 @@ export function FeedbackWidget({
   ratingLabels,
   messageLabel = "Mesajın",
   messagePlaceholder = "Neyi daha iyi yapabiliriz?",
-  submitLabel = "Gönder",
+  submitLabel = "Geri Bildirimi Gönder",
   submittingLabel = "Gönderiliyor",
   retryLabel = "Yeniden Dene",
   closeLabel = "Geri Bildirimi Kapat",
@@ -170,11 +170,19 @@ export function FeedbackWidget({
     if (open) {
       const first = panel.current?.querySelector<HTMLInputElement>("input[type=radio]:checked, input[type=radio]");
       (first ?? panel.current)?.focus();
-    } else if (wasOpen.current) {
+    } else if (wasOpen.current && (!document.activeElement || document.activeElement === document.body)) { // davranis-ok: odağın kapanan panelle kaybolup kaybolmadığı
+      // Panel kaldırılınca içindeki odak gövdeye düşer: o zaman hapa döner. Kullanıcı bu
+      // arada başka bir alana geçtiyse odağı ondan alınmaz.
       trigger.current?.focus();
     }
     wasOpen.current = open;
   }, [open]);
+
+  // `onOpenChange` kimliği değişse de teşekkür sayacı yeniden başlamasın.
+  const onOpenChangeRef = useRef(onOpenChange);
+  useEffect(() => {
+    onOpenChangeRef.current = onOpenChange;
+  }, [onOpenChange]);
 
   // Teşekkür kendiliğinden kapanır; taslak burada temizlenir.
   useEffect(() => {
@@ -184,10 +192,9 @@ export function FeedbackWidget({
       setRating(null);
       setMessage("");
       setOpen(false);
-      onOpenChange?.(false);
+      onOpenChangeRef.current?.(false);
     }, successDuration);
     return () => clearTimeout(timer);
-    // `onOpenChange` kimliği değişse de sayaç yeniden başlamasın.
   }, [status, successDuration]);
 
   function close() {

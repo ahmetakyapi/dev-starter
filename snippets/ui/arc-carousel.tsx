@@ -131,6 +131,11 @@ export function ArcCarousel({
         onPointerMove={(event) => {
           const start = drag.current;
           if (!start) return;
+          // Tuş dışarıda bırakıldıysa `pointerup` buraya gelmez: basılı olmayan fare sürüklemez.
+          if (event.pointerType === "mouse" && event.buttons === 0) {
+            drag.current = null;
+            return;
+          }
           const dx = event.clientX - start.x;
           // Hız (px/sn), bırakışta fiskeyi tanımak için; yumuşatılmış.
           const dt = event.timeStamp - start.t;
@@ -208,8 +213,9 @@ export function ArcCarousel({
           type="button"
           aria-label="Önceki"
           onClick={() => go(active - 1)}
-          disabled={active === 0}
-          className="grid size-11 place-items-center rounded-full bg-overlay text-strong shadow-raised ring-1 ring-line transition-colors hover:bg-surface disabled:opacity-40"
+          // `disabled` değil: uçta odak butonda kalır, klavye sayfanın başına düşmez (go sınırlar).
+          aria-disabled={active === 0 || undefined}
+          className="grid size-11 place-items-center rounded-full bg-overlay text-strong shadow-raised ring-1 ring-line transition-colors hover:bg-surface aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-overlay"
         >
           <ChevronLeft aria-hidden className="size-4" strokeWidth={2.25} />
         </button>
@@ -238,8 +244,8 @@ export function ArcCarousel({
           type="button"
           aria-label="Sonraki"
           onClick={() => go(active + 1)}
-          disabled={active === items.length - 1}
-          className="grid size-11 place-items-center rounded-full bg-overlay text-strong shadow-raised ring-1 ring-line transition-colors hover:bg-surface disabled:opacity-40"
+          aria-disabled={active === items.length - 1 || undefined}
+          className="grid size-11 place-items-center rounded-full bg-overlay text-strong shadow-raised ring-1 ring-line transition-colors hover:bg-surface aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-overlay"
         >
           <ChevronRight aria-hidden className="size-4" strokeWidth={2.25} />
         </button>

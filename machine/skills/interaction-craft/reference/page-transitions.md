@@ -11,7 +11,8 @@ menü ve üst çubuk yerinde durur; 100 ms'de hazır olmayan sayfa kaymaz, belir
 | Gezinme | Hareket | Süre |
 |---|---|---|
 | Listeden ayrıntıya | Eski sayfa 40 px sola gidip ilk %35'te söner, yenisi sağdan gelir | 280 ms `--ease-brand` |
-| Geri, üst düzeye çıkış | Aynısının aynası | 280 ms |
+| Üst düzeye çıkış (sayfadaki bağlantı) | Aynısının aynası | 280 ms |
+| Tarayıcı Geri'si, kaydırma hareketi | Animasyon yok; tarayıcının kendi hareketi | 0 |
 | Sekmeden sekmeye | Yalnız panel, 24 px, sekme sırasına göre sola/sağa | 240 ms |
 | İç içe ayar (telefon) | Yeni sayfa sağdan üstüne; alttaki %25 geri kayar, %96'ya kararır | 300 ms |
 | Menüden ilgisiz bölüme | Yerinde çapraz solma, yön yok | 150 ms |
@@ -34,12 +35,14 @@ menü ve üst çubuk yerinde durur; 100 ms'de hazır olmayan sayfa kaymaz, belir
 
 ## Kütüphane Ayarı
 
-Next 16'da React `<ViewTransition>`; tema düğmesi de `startViewTransition`
+Next 16'da React `<ViewTransition>`; yön `<Link transitionTypes={['nav-back']}>`
+ile verilir. Tarayıcı Geri'si ve `router.back()` geçiş tetiklemez, bunu
+taklit etmeye çalışma. Tema düğmesi de `startViewTransition`
 kullandığı için kök seçiciler çakışmasın (`guides/03` § 3: `theme-switching`
 sınıfı). Bağlantıda `prefetch` açık kalır; 100 ms bütçesi onunla tutar.
 
 ## Doğrula
 
-Geri, üst bağlantı ve sekmelerde yön doğru mu; yavaş ağda eski sayfa
+Üst bağlantı ve sekmelerde yön doğru mu; tarayıcı Geri'sinde kaydırma yeri korunuyor mu; yavaş ağda eski sayfa
 kaydırılabiliyor mu; bir saniyede dört sekmeye basınca sonuncusu mu kaldı;
 geçiş bitince DOM'da artık `view-transition-name` kaldı mı.

@@ -52,7 +52,7 @@ export function ExampleForm() {
       />
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <Button type="submit" aria-disabled={pending || undefined}>
-          {pending ? "Gönderiliyor" : "Gönder"}
+          {pending ? "Denetleniyor" : "Formu Denetle"}
         </Button>
         <p
           role="status"

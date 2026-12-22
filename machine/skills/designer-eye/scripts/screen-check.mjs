@@ -22,9 +22,12 @@ const DIGER = ["Adım Akışı", "Sıradaki Adım", "Görev Listesi", "Durum Çi
 const ALANLAR = ["Kim", "Tek İş", "Kalıp", "Birincil Eylem", "Sıradaki Adım", "Durumlar"];
 const DURUMLAR = ["boş", "yükleniyor", "hata", "bitti"];
 const low = (s) => s.toLocaleLowerCase("tr").trim();
-/** Ne olacağını söylemeyen etiketler. "Devam" ve "İleri" sıra belliyken doğrudur, `?` kalır. */
+/** Ne olacağını söylemeyen etiketler. Sıra etiketi künyede ✗; kodda `?`, çünkü duraklatmadan dönüş de "Devam"dır. */
 const BOS_ETIKET = new Set(["gönder", "tamam", "evet", "hayır", "onayla", "tıkla", "tıklayın", "buraya tıkla", "submit", "ok", "yes", "no", "click here", "başla"].map(low));
 const SIRA_ETIKET = new Set(["devam", "devam et", "ileri", "sonraki"].map(low));
+
+/** Köşeli ayraçta kalan şablon metni; bağlantı ve `/orders/[id]` rotası değildir. */
+const YER_TUTUCU = /(?<!\/)\[[^\]]+\](?!\()/;
 
 export function kunyeOku(md) {
   const out = [];
@@ -53,13 +56,15 @@ export function kunyeDenetle(ekranlar, dosya = "docs/SCREENS.md") {
     for (const a of ALANLAR) {
       const v = e.alan[a];
       if (!v) ekle("✗", "kunye-eksik", `"${a}" yazılmamış; karar koddan önce verilir.`);
-      else if (/^\[.*\]$/.test(v)) ekle("✗", "kunye-yer-tutucu", `"${a}" hâlâ şablon metni.`);
+      else if (YER_TUTUCU.test(v)) ekle("✗", "kunye-yer-tutucu", `"${a}" hâlâ şablon metni.`);
     }
-    const dolu = (a) => (e.alan[a] && !/^\[.*\]$/.test(e.alan[a]) ? e.alan[a] : null);
+    const dolu = (a) => (e.alan[a] && !YER_TUTUCU.test(e.alan[a]) ? e.alan[a] : null);
     const etiket = dolu("Birincil Eylem")?.match(/["“`]([^"”`]+)["”`]/)?.[1] ?? dolu("Birincil Eylem");
     if (etiket) {
       if (BOS_ETIKET.has(low(etiket))) ekle("✗", "kunye-genel-eylem", `"${etiket}" ne olacağını söylemiyor; işin adını yaz ("Adresi Kaydet").`);
       if (/["”`]\s*(,|ve|ya da|\+)\s*["“`]/.test(dolu("Birincil Eylem"))) ekle("✗", "kunye-iki-eylem", "İki birincil eylem var; birini seç, ötekini ikincil yap.");
+      const sira = [...dolu("Birincil Eylem").matchAll(/["“`]([^"”`]+)["”`]/g)].map((m) => m[1]).concat(etiket).find((x) => SIRA_ETIKET.has(low(x)));
+      if (sira) ekle("✗", "kunye-sira-eylemi", `"${sira}" nereye gidildiğini söylemiyor; sonraki adımın adını yaz ("Adrese Geç").`);
       e.etiket = etiket;
     }
     if (dolu("Kalıp") && ![...KALIPLAR, ...DIGER].some((k) => low(e.alan["Kalıp"]).includes(low(k))) && !/özel\s*:/i.test(e.alan["Kalıp"]))
@@ -83,11 +88,12 @@ export const KURALLAR = [
   { id: "gecersiz", sev: "?", re: metin("Geçersiz [^\"'`<]{2,24}|Invalid [^\"'`<]{2,24}"), fix: "Ne gerektiğini örnekle söyle: \"Tam adresi yaz: ad@firma.com\".", bad: `message: "Geçersiz e-posta"`, good: `message: "Tam adresi yaz: ad@firma.com"` },
 ];
 
-/** Dolgulu birincil: Button çeşidi, eylem token'ı ya da buton/bağlantı üzerindeki bg-primary. */
-const DOLGULU = /variant=(?:"(?:primary|brand)"|\{"(?:primary|brand)"\})|\bbg-(?:cta|signature)\b|<(?:button|a|Link)\b(?:=>|[^>])*?(?<![\w:-])bg-(?:primary|\(--primary\)|\[var\(--primary\)\])(?![\w/-])/g;
+/** Dolgulu birincil: çeşidi yazılmamış Button (varsayılan primary), Button çeşidi, eylem token'ı ya da buton/bağlantı üzerindeki bg-primary. */
+const DOLGULU = /<Button\b(?!(?:\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^>{])*?\bvariant=)|variant=(?:"(?:primary|brand)"|\{"(?:primary|brand)"\})|\bbg-(?:cta|signature)\b|<(?:button|a|Link)\b(?:=>|[^>])*?(?<![\w:-])bg-(?:primary|\(--primary\)|\[var\(--primary\)\])(?![\w/-])/g;
 
 const blank = (s) => s.replace(/[^\n]/g, " ");
-const yorumsuz = (s) => s.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/(^|\s)\/\/[^\n]*/g, (m, p) => p + blank(m.slice(p.length)));
+/** Dizgeler atlanır: `accept="image/*"` yorum açmaz. */
+const yorumsuz = (s) => s.replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/[^\n]*/gm, (m) => (/^\/[/*]/.test(m) ? blank(m) : m));
 
 export function kodDenetle(src, dosya = "x.tsx") {
   const ham = src.split("\n");
@@ -96,13 +102,15 @@ export function kodDenetle(src, dosya = "x.tsx") {
   const ekle = (sev, id, satir, msg) => {
     if (!/ekran-ok:\s*\S/.test(ham[satir - 1] ?? "") && !/ekran-ok:\s*\S/.test(ham[satir - 2] ?? "")) b.push({ sev, id, dosya, satir, msg });
   };
-  temiz.split("\n").forEach((l, i) => { for (const k of KURALLAR) if (k.re.test(l)) ekle(k.sev, k.id, i + 1, k.fix); });
+  // Bütün metinde aranır: Prettier etiketi ve metni ayrı satırlara böler.
+  for (const k of KURALLAR) for (const m of temiz.matchAll(new RegExp(k.re.source, `g${k.re.flags}`)))
+    ekle(k.sev, k.id, temiz.slice(0, m.index + m[0].match(/^["'`>]?\s*/)[0].length).split("\n").length, k.fix);
   // Etiket yalnız düz metinse okunur; içinde ifade olan düğme atlanır.
   for (const m of temiz.matchAll(/<(button|[A-Z]\w*(?:Button|Action)|Button)\b(?:=>|[^>])*>([^<>{}]*)<\/\1>/g)) {
     const t = low(m[2].replace(/\s+/g, " "));
     const satir = temiz.slice(0, m.index).split("\n").length;
     if (BOS_ETIKET.has(t)) ekle("✗", "genel-etiket", satir, `"${m[2].trim()}" ne olacağını söylemiyor; nesne + fiil yaz ("Daveti Gönder").`);
-    else if (SIRA_ETIKET.has(t)) ekle("?", "sira-etiketi", satir, `"${m[2].trim()}" yalnız adım akışında doğru; değilse işin adını yaz.`);
+    else if (SIRA_ETIKET.has(t)) ekle("?", "sira-etiketi", satir, `"${m[2].trim()}" nereye gidildiğini söylemiyor; adımın adını yaz ("Adrese Geç"). Duraklatmadan dönüşse \`ekran-ok: <neden>\`.`);
   }
   // Aynı return bloğunda ikinci dolgulu buton. Dallar ayrı return'dür, sayılmaz.
   let ofset = 0;
@@ -151,11 +159,20 @@ function selfTest() {
   t("ayrı dal", !ids(`if (a) return <Button variant="primary">Aç</Button>;\nreturn <Button variant="primary">Kapat</Button>`).length);
   t("susturma", !ids(`<p>{error.message}</p> {/* ekran-ok: geliştirici aracı */}`).length);
   t("yorum taranmaz", !ids(`// Emin misiniz? yazma`).length);
+  t("image/* yorum açmaz", ids(`<input accept="image/*" />\n<p>{error.message}</p>\n{/* not */}`).includes("ham-hata"));
+  t("bölünmüş satır", ids(`<p className="text-sm">\n  {error.message}\n</p>`).includes("ham-hata") && ids(`<p>\n  Bir hata oluştu\n</p>`).includes("bos-hata"));
+  t("çeşitsiz iki Button", ids(`return <><Button onClick={() => a()}>Kaydı Aç</Button><Button>Kaydı Yaz</Button></>`).includes("iki-birincil"));
+  t("ikincil Button sayılmaz", !ids(`return <><Button onClick={() => a()} variant="secondary">Kapat</Button><Button>Kaydı Yaz</Button></>`).length);
   t("iyi künye", kunyeDenetle(kunyeOku(IYI)).length === 0);
   const boz = (a, b) => kunyeDenetle(kunyeOku(IYI.replace(a, b))).map((x) => x.id);
   t("eksik alan", boz(/\*\*Kalıp.*\n/, "").includes("kunye-eksik"));
   t("yer tutucu", boz("sıradaki işi bitirmek", "[tek cümle]").includes("kunye-yer-tutucu"));
+  t("tırnaklı yer tutucu", boz("Nakli Başlat", "[İşin adı]").includes("kunye-yer-tutucu"));
+  t("durumda yer tutucu", boz("tarih sorulur", "[..]").includes("kunye-yer-tutucu"));
+  t("rota yer tutucu değil", !boz("yerine yeni kart gelir", "/moves/[id] açılır").length);
   t("genel eylem", boz("Nakli Başlat", "Tamam").includes("kunye-genel-eylem"));
+  t("sıra eylemi", boz("Nakli Başlat", "Devam").includes("kunye-sira-eylemi"));
+  t("ara adımda sıra eylemi", boz('"Nakli Başlat"', '"Nakli Başlat" (ara adımda "Devam")').includes("kunye-sira-eylemi"));
   t("iki eylem", boz('"Nakli Başlat"', '"Nakli Başlat" ve "Geç"').includes("kunye-iki-eylem"));
   t("bilinmeyen kalıp", boz("Sıradaki Adım + Görev Listesi", "Bento").includes("kunye-kalip"));
   t("eksik durum", boz(/ · bitti.*/, "").includes("kunye-durum"));

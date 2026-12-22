@@ -166,11 +166,13 @@ export function ActivityRings({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-small text-muted">{ring.label}</span>
                   <span className="block text-base font-semibold text-strong tabular-nums">
+                    {ring.unit === "₺" ? "₺" : ""}
                     {number.format(ring.value)}
                     <span className="font-medium text-muted">
                       {" "}
-                      / {number.format(ring.goal)}
-                      {ring.unit ? ` ${ring.unit}` : ""}
+                      / {ring.unit === "₺" ? "₺" : ""}
+                      {number.format(ring.goal)}
+                      {ring.unit && ring.unit !== "₺" ? ` ${ring.unit}` : ""}
                     </span>
                   </span>
                 </span>

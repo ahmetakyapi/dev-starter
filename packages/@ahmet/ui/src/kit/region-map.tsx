@@ -24,8 +24,8 @@ import { cn } from "../utils";
  * değer tabloda ve seçimde. İçine etkileşimli öğe koyma.
  *
  * Şematik SVG `aria-hidden` değil: `role="group"` + ad; ama okuyucu için
- * asıl veri `sr-only` tablodadır (bölge, değer). Etiketler (`label`) çizimde
- * metin olarak yazılır; kısa tut (en çok ~10 karakter).
+ * asıl veri `sr-only` tablodadır (bölge, değer). Etiketler (`label`) çizimin
+ * üstünde HTML metindir, telefonda da 11 px; sözcük başına en çok ~10 karakter.
  *
  * İŞARETLER (`markers`, 25 Kasım 2026): bölgenin içindeki noktalar (trafo
  * merkezi, şube, depo); durum tonuyla dolu daire, `danger` olan yavaşça
@@ -183,14 +183,6 @@ export function RegionMap({
                   onBlur={() => setHover((h) => (h === r.id ? null : h))}
                   className={cn("outline-none transition-[stroke-width] duration-150", interactive && "cursor-pointer focus-visible:[stroke-width:3.5] focus-visible:[stroke:var(--line-focus)]")}
                 />
-                <text x={r.at[0]} y={r.at[1]} textAnchor="middle" aria-hidden className="pointer-events-none fill-strong text-micro font-semibold select-none">
-                  {r.label}
-                </text>
-                {showValues ? (
-                  <text x={r.at[0]} y={r.at[1] + 13} textAnchor="middle" aria-hidden className="pointer-events-none fill-body text-micro tabular-nums select-none">
-                    {format(r.value)}
-                  </text>
-                ) : null}
               </g>
             );
           })}
@@ -211,6 +203,21 @@ export function RegionMap({
             </g>
           ) : null}
         </svg>
+
+        {/* Etiketler SVG'nin DIŞINDA: çizim telefonda küçülünce yazı 8 px'e inmesin.
+            Kutu en uzun sözcük kadar (`w-min`): "İç Anadolu" iki satıra iner, komşu bölgeye taşmaz. */}
+        <div aria-hidden className="@container pointer-events-none absolute inset-0">
+          {regions.map((r) => (
+            <span
+              key={r.id}
+              className="absolute grid w-min -translate-x-1/2 -translate-y-1/2 text-center text-micro leading-tight font-semibold text-strong select-none @md:text-small @2xl:text-base"
+              style={{ left: `${((r.at[0] - vx) / vw) * 100}%`, top: `${((r.at[1] - vy) / vh) * 100}%` }}
+            >
+              {r.label}
+              {showValues ? <span className="font-normal whitespace-nowrap text-body tabular-nums">{format(r.value)}</span> : null}
+            </span>
+          ))}
+        </div>
 
         {active ? (
           <div

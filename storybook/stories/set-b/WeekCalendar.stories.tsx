@@ -142,6 +142,44 @@ export const Mobile: Story = {
   },
 };
 
+const join = fn();
+
+export const MobileAction: Story = {
+  tags: ["!autodocs"],
+  name: "Telefonda Eylem",
+  globals: { viewport: { value: "mobile2", isRotated: false } },
+  args: {
+    variant: "card",
+    events: [{ id: "m1", title: "Haftalık Eşitleme", start: "2026-11-05T10:00", end: "2026-11-05T11:00", action: { label: "Görüşmeye Katıl", icon: <Video />, onClick: join } }],
+    onSelect: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const persembe = canvas.queryByRole("button", { name: /^5 Kasım Perşembe/ });
+    if (!persembe) return;
+    join.mockClear();
+    await userEvent.click(persembe);
+    await userEvent.click(canvas.getByRole("button", { name: /^Görüşmeye Katıl.*Haftalık Eşitleme$/ }));
+    await expect(join).toHaveBeenCalledTimes(1);
+    await expect(args.onSelect).not.toHaveBeenCalled();
+  },
+};
+
+export const EndsAtMidnight: Story = {
+  tags: ["!autodocs"],
+  name: "Gece Yarısında Biten",
+  args: {
+    startHour: 12,
+    endHour: 24,
+    events: [{ id: "g1", title: "Gece Bakımı", start: "2026-11-04T22:00", end: "2026-11-05T00:00", series: 2 }],
+  },
+  play: async ({ canvasElement }) => {
+    const block = within(within(canvasElement).getByRole("region")).getByText("Gece Bakımı").closest("li")!;
+    // 12 saatlik ızgarada iki saat.
+    await expect(parseFloat(block.style.height)).toBeCloseTo((2 / 12) * 100, 1);
+  },
+};
+
 export const AllVariants: Story = {
   name: "Bütün Varyantlar",
   render: () => (

@@ -112,7 +112,7 @@ export function FeatureTile({
     <div className={tone === "sky" ? "pt-5" : "px-6 pt-6 sm:px-7 sm:pt-7"}>
       <H className={cn("text-title font-medium", inverse ? "text-on-brand" : "text-strong")}>{heading}</H>
       {description ? (
-        <p className={cn("mt-2 max-w-md text-base", inverse ? "text-on-brand/75" : tone === "sky" ? "text-muted" : "text-body")}>{description}</p>
+        <p className={cn("mt-2 max-w-md text-base", inverse ? "text-on-brand/95" : tone === "sky" ? "text-muted" : "text-body")}>{description}</p>
       ) : null}
     </div>
   );

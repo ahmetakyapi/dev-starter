@@ -10,7 +10,7 @@
 > `~/dev-starter/guides/02-design-tokens.md`; kimlik ve palet: `guides/00-brand-identity.md`.
 
 > Bu kural Gate Agent tarafından her teslimatta otomatik olarak kontrol edilir.
-> İhlaller severity'ye göre işaretlenir ve auto-fix uygulanır.
+> İhlaller severity'ye göre raporlanır; Gate kod yazmaz, düzeltme uygulayıcının işidir.
 
 ---
 
@@ -18,7 +18,7 @@
 
 Gate Agent bu pattern'leri arar. Eşleşme = ihlal.
 
-### CRITICAL — Otomatik Düzelt
+### CRITICAL — Teslimden Önce Düzelir
 
 | Pattern | Açıklama | Doğru Kullanım |
 |---------|----------|----------------|
@@ -28,7 +28,7 @@ Gate Agent bu pattern'leri arar. Eşleşme = ihlal.
 | `font-size:\s*[0-9]` | Hardcoded font-size | Tailwind typography scale |
 | `font-weight:\s*[0-9]` | Hardcoded font-weight | Tailwind font-weight token |
 
-### HIGH — Otomatik Düzelt
+### HIGH — Teslimden Önce Düzelir
 
 | Pattern | Açıklama | Doğru Kullanım |
 |---------|----------|----------------|
@@ -271,16 +271,16 @@ Bu durumlarda ihlal sayılmaz:
 
 ---
 
-## Auto-Fix Stratejisi
+## Düzeltme Yolu
 
-Gate Agent ihlal bulduğunda:
+Gate ihlali bulguya bu karşılıkla yazar, uygulayan (FE ya da ana oturum) düzeltir:
 
 1. **Hex renk → Semantic token**: En yakın semantic token'ı eşleştir
 2. **bg-white → bg-surface / bg-page**: Rol token'ı koy; `dark:` eşi ekleme
 3. **Raw HTML → UI Component**: `<button` → `<Button`, `<input` → `<Input`
 4. **Inline pixel → Tailwind class**: `style={{ padding: '16px' }}` → `className="p-4"`
 
-Eşleştirme yapılamazsa, sorunu raporla ve developer'a bırak.
+Eşleşen token yoksa uydurma; bulguda bunu söyle, yeni token kararı ana oturumundur.
 
 ---
 

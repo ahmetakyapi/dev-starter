@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { useState } from "react";
+import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
 import { TimeField } from "@/components/ui/time-field";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
@@ -109,4 +110,73 @@ export const AllVariants: Story = {
       </Cell>
     </Gallery>
   ),
+};
+
+export const ScreenKeyboard: Story = {
+  tags: ["!autodocs"],
+  name: "Telefon Klavyesi",
+  args: { defaultValue: null },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const hour = canvas.getByRole<HTMLInputElement>("spinbutton", { name: "Saat" });
+    const minute = canvas.getByRole<HTMLInputElement>("spinbutton", { name: "Dakika" });
+    // Ekran klavyesi yalnız gerçek bir girişte açılır.
+    await expect(hour.tagName).toBe("INPUT");
+    await expect(hour).toHaveAttribute("inputmode", "numeric");
+    // Android: `keydown` rakamı söylemez, rakam `input` olayıyla gelir.
+    const type = async (field: HTMLInputElement, data: string, inputType = "insertText") => {
+      fireEvent.input(field, { target: { value: inputType === "insertText" ? field.value + data : "" }, data, inputType });
+      await new Promise((done) => requestAnimationFrame(done));
+    };
+    hour.focus();
+    await type(hour, "1");
+    await expect(hour).toHaveFocus();
+    await type(hour, "4");
+    await expect(hour).toHaveValue("14");
+    await expect(minute).toHaveFocus();
+    await type(minute, "3");
+    await type(minute, "5");
+    await expect(args.onValueChange).toHaveBeenLastCalledWith("14:35");
+    await type(minute, "", "deleteContentBackward");
+    await expect(minute).toHaveValue("");
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(null);
+    minute.blur();
+  },
+};
+
+function ClearableField() {
+  const [value, setValue] = useState<string | null>(null);
+  return (
+    <Frame width="sm">
+      <form className="grid gap-3">
+        <TimeField label="Randevu Saati" name="saat" value={value} onValueChange={setValue} />
+        <button type="button" onClick={() => setValue(null)} className="min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong">
+          Saati Temizle
+        </button>
+      </form>
+    </Frame>
+  );
+}
+
+export const ClearedFromOutside: Story = {
+  tags: ["!autodocs"],
+  name: "Dışarıdan Temizlenen",
+  render: () => <ClearableField />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const hour = canvas.getByRole("spinbutton", { name: "Saat" });
+    const minute = canvas.getByRole("spinbutton", { name: "Dakika" });
+    const hidden = canvasElement.querySelector<HTMLInputElement>('input[name="saat"]')!;
+    hour.focus();
+    await userEvent.keyboard("1015");
+    await expect(hidden.value).toBe("10:15");
+    // Alanın kendi yarım hali (null bildirir) silinmez.
+    await userEvent.keyboard("{Backspace}");
+    await expect(hour).toHaveAttribute("aria-valuetext", "10");
+    await userEvent.keyboard("15");
+    await userEvent.click(canvas.getByRole("button", { name: "Saati Temizle" }));
+    await expect(hidden.value).toBe("");
+    await expect(hour).toHaveAttribute("aria-valuetext", "Boş");
+    await expect(minute).toHaveAttribute("aria-valuetext", "Boş");
+  },
 };

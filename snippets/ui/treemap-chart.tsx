@@ -185,7 +185,8 @@ export function TreemapChart({
   }, []);
 
   const number = new Intl.NumberFormat("tr-TR", valueFormat);
-  const fmt = (v: number) => number.format(v) + (unit ? ` ${unit}` : "");
+  // Para simgesi başa ("₺209 bin"), birim sona ("38 GB").
+  const fmt = (v: number) => (unit === "₺" ? `₺${number.format(v)}` : number.format(v) + (unit ? ` ${unit}` : ""));
   const tiles = treemapTiles(items, minShare, otherLabel);
   const total = tiles.reduce((a, t) => a + t.value, 0);
   const share = (v: number) => {
@@ -228,6 +229,8 @@ export function TreemapChart({
           {tiles.map((tile, i) => {
             const r = rects[i];
             const showLabel = r.w >= 56 && r.h >= 30;
+            // Dar karoda nokta yerini ada bırakır: renk zaten zeminde, ad kesilmesin.
+            const showDot = r.w >= 84;
             const showValue = showLabel && r.h >= 52;
             const showShare = showValue && r.h >= 74 && r.w >= 72;
             const item = tile.series ? items.find((it) => it.label === tile.label) : undefined;
@@ -260,7 +263,7 @@ export function TreemapChart({
                   <span className="sr-only">{name}</span>
                   {showLabel ? (
                     <span aria-hidden className="flex min-w-0 items-center gap-1.5 text-small font-medium text-strong">
-                      {tile.series ? <span className={cn("size-2 shrink-0 rounded-[3px]", DOT[tile.series - 1])} /> : null}
+                      {tile.series && showDot ? <span className={cn("size-2 shrink-0 rounded-[3px]", DOT[tile.series - 1])} /> : null}
                       <span className="truncate">{tile.label}</span>
                     </span>
                   ) : null}

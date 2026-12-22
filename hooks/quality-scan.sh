@@ -292,7 +292,7 @@ if [ $ERRORS -gt 0 ]; then
   echo ""
   echo "❌ Quality scan FAILED — $ERRORS hata, $WARNINGS uyarı"
   echo "   Hataları düzeltin ya da ilgili dosyayı stage dışına alın"
-  echo "   (git restore --staged <dosya>). --no-verify bu hook'u ATLATMAZ."
+  echo "   (git reset -q -- <dosya>). --no-verify bu hook'u ATLATMAZ."
   exit 2
 fi
 

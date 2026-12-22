@@ -132,8 +132,11 @@ export function GenerationFrame({
       ) : null}
 
       {status === "done" && src ? (
-        // Anahtar adres: yeni görsel gelince açılış baştan oynar.
-        <img key={src} src={src} alt={alt} className="ui-gf-img absolute inset-0 size-full object-cover" />
+        // Anahtar adres: yeni görsel gelince açılış baştan oynar. `picture` içinde
+        // sade <img> (`shot-card` ile aynı): kit next/image'e bağlanmaz.
+        <picture key={src} className="contents">
+          <img src={src} alt={alt} className="ui-gf-img absolute inset-0 size-full object-cover" />
+        </picture>
       ) : null}
 
       {generating ? (

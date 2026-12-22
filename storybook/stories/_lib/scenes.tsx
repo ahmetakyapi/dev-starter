@@ -35,13 +35,16 @@ import { DigitRoll } from "@/components/ui/digit-roll";
 import { Sparkline } from "@/components/ui/sparkline";
 import { StatusIcon } from "@/components/ui/status-icon";
 import { cn } from "@/lib/utils";
+import { OPEN_TICKETS, TICKET_STUBS, TODAY, num, pct, periodStats } from "../showcase/_data";
 
 /**
  * Akış sahneleri: çalışma kartlarının (`shot-card fit`) içindeki ürün ekranları.
  * Ekran görüntüsü ya da video YOK: hepsi token'la ve katalog bileşenleriyle
  * çizilir, palet ve temayla döner. Sakin Akış ritmi: gri kuyu + beyaz karo,
  * 12-14 px tek boy metin (yalnız sayılar büyür), kayıt kimliği 2 px renkli
- * çizgi, durum ikon şekliyle, eylem koyu hap.
+ * çizgi, durum ikon şekliyle, eylem vurgu renginde hap.
+ * Her sahne `width` alır (tasarım genişliği): dar değerde yan paneller ve ikincil
+ * sütunlar düşer, yazı boyu aynı kalır.
  *
  * Her sahne bir "ekran kaydı" gibi oynar: görünümdeyken adım adım ilerler
  * (`useSceneLoop`), görünümden çıkınca durur, sona gelince başa sarar.
@@ -56,6 +59,14 @@ const subscribe = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 const AUTOMATED = typeof navigator !== "undefined" && navigator.webdriver === true;
+
+const subscribeNarrow = (cb: () => void) => {
+  const mq = window.matchMedia("(max-width: 639px)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+/** Telefon genişliği. Sahne küçültülmez, dar düzeni çizilir: metin 12 px altına inmesin. */
+export const useNarrow = () => useSyncExternalStore(subscribeNarrow, () => window.matchMedia("(max-width: 639px)").matches, () => false);
 
 /** Görünümdeyken `count` adım arasında `ms` aralıkla döner; azaltmada ve otomasyonda `still` adımda durur. */
 export function useSceneLoop(count: number, ms: number, still = count - 1) {
@@ -130,7 +141,7 @@ function SceneStyle() {
 /* ── 1. Talep süreci: kenar çubuğu + aşamalı liste + ayrıntı paneli ───── */
 
 const NAV: [typeof Home, string, number?][] = [
-  [Inbox, "Gelen Kutusu", 12],
+  [Inbox, "Gelen Kutusu", OPEN_TICKETS.length],
   [ListTodo, "Talepler"],
   [BookOpen, "Bilgi Bankası"],
   [FileText, "Formlar"],
@@ -151,15 +162,17 @@ const TASKS = [
   { id: "PS-3986", title: "İlk Gün Kurulum Oturumunu Planla", who: "Kerem Arıkan" },
 ];
 
-export function ProcessScene() {
+export function ProcessScene({ width = 1040 }: { width?: number }) {
+  const full = width >= 1000;
+  const narrow = width < 600;
   // 0: hiçbiri bitmedi … 6: hepsi bitti; 7-8: bekleme kareleri.
   const { ref, step } = useSceneLoop(9, 1100, 6);
   const done = Math.min(step, 6);
   return (
-    <div ref={ref} aria-hidden className="grid w-[1040px] grid-cols-[184px_minmax(0,1fr)_300px] overflow-hidden rounded-[14px] bg-page text-[13px] leading-5 text-body ring-1 ring-line">
+    <div ref={ref} aria-hidden style={{ width, gridTemplateColumns: full ? "184px minmax(0,1fr) 300px" : narrow ? "minmax(0,1fr)" : "184px minmax(0,1fr)" }} className="grid overflow-hidden rounded-[14px] bg-page text-[13px] leading-5 text-body ring-1 ring-line">
       <SceneStyle />
       {/* Kenar çubuğu */}
-      <aside className="flex flex-col gap-0.5 bg-surface p-2">
+      <aside className={cn("flex flex-col gap-0.5 bg-surface p-2", narrow && "hidden")}>
         <div className="flex items-center gap-1.5 px-1.5 py-1 text-strong">
           <span className="grid size-4 place-items-center rounded bg-strong text-[9px] font-medium text-page">P</span>
           Pusula <ChevronDown className="size-3 text-soft" />
@@ -176,21 +189,21 @@ export function ProcessScene() {
         {NAV.map(([Icon, label, n]) => (
           <span key={label} className={cn("flex items-center gap-1.5 rounded-md px-2 py-[3px]", label === "Süreçler" ? "bg-overlay text-strong shadow-raised" : "text-muted")}>
             <Icon className="size-3" /> {label}
-            {n && <span className="ml-auto rounded bg-primary-wash px-1 text-[11px] text-primary-ink">{n}</span>}
+            {n && <span className="ml-auto rounded bg-primary-wash px-1 text-[12px] text-primary-ink">{n}</span>}
           </span>
         ))}
         <div className="mt-auto grid gap-1 rounded-lg bg-overlay p-2 ring-1 ring-line-soft">
-          <span className="w-fit rounded bg-primary-wash px-1 text-[11px] text-primary-ink">Yeni</span>
+          <span className="w-fit rounded bg-primary-wash px-1 text-[12px] text-primary-ink">Yeni</span>
           <span className="text-[12px] leading-4 text-strong">Gezinme Kolaylaştı</span>
         </div>
       </aside>
 
       {/* Ana alan */}
-      <section className="flex min-w-0 flex-col gap-3 border-x border-line-soft px-4 py-3">
+      <section className={cn("flex min-w-0 flex-col gap-3 py-3", narrow ? "px-3" : "border-l border-line-soft px-4", full && "border-r")}>
         <div className="flex items-center gap-1.5 border-b border-line-soft pb-2 text-muted">
-          <ArrowLeft className="size-3" /> / <Workflow className="size-3" /> Süreçler <span className="rounded bg-surface px-1 text-[11px]">6</span> /
+          <ArrowLeft className="size-3" /> / <Workflow className="size-3" /> Süreçler <span className="rounded bg-surface px-1 text-[12px]">6</span> /
           <span className="truncate text-strong">İşe Alım: Ece Doğan</span>
-          <span className="ml-auto flex items-center gap-1 rounded-md px-1.5 ring-1 ring-line">
+          <span className={cn("ml-auto flex shrink-0 items-center gap-1 rounded-md px-1.5 ring-1 ring-line", narrow && "hidden")}>
             <Download className="size-3" /> Dışa Aktar
           </span>
         </div>
@@ -198,7 +211,7 @@ export function ProcessScene() {
           <Avatar name="Ece Doğan" size="md" />
           <div className="grid">
             <span className="flex items-center gap-1.5 text-[14px] text-strong">
-              Ece Doğan <span className="rounded bg-primary-wash px-1 text-[11px] text-primary-ink">Etkin</span>
+              Ece Doğan <span className="rounded bg-primary-wash px-1 text-[12px] text-primary-ink">Etkin</span>
             </span>
             <span className="text-muted">Kıdemli Yazılım Mühendisi</span>
           </div>
@@ -209,23 +222,23 @@ export function ProcessScene() {
             <span className="text-muted">Süreç</span> <span className="text-strong">Mühendislik İşe Alımı</span>
           </span>
           <span className="rounded-md px-1.5 py-0.5 ring-1 ring-line">
-            <span className="text-muted">Bitiş</span> <span className="text-strong">23 Nis 2026</span>
+            <span className="text-muted">Bitiş</span> <span className="text-strong">28 Eki 2026</span>
           </span>
           <span className="flex items-center gap-1.5 rounded-md px-1.5 py-0.5 ring-1 ring-line">
             <span className="text-strong tabular-nums">
-              <DigitRoll value={9 + done} />
+              <DigitRoll value={14 + done} />
             </span>
-            <span className="text-soft">/ 17</span>
+            <span className="text-soft">/ 23</span>
             <span className="h-1 w-14 overflow-hidden rounded-full bg-chart-track">
-              <span className="block h-full rounded-full bg-primary transition-[width] duration-500 ease-(--ease-brand)" style={{ width: `${((9 + done) / 17) * 100}%` }} />
+              <span className="block h-full rounded-full bg-primary transition-[width] duration-500 ease-(--ease-brand)" style={{ width: `${((14 + done) / 23) * 100}%` }} />
             </span>
           </span>
         </div>
         <dl className="grid grid-cols-3 divide-x divide-line-soft rounded-xl ring-1 ring-line">
           {[
-            ["Etkin Görev", 16 - done],
-            ["Tamamlanan", 10 + done],
-            ["Dikkat Bekleyen", 2],
+            [narrow ? "Etkin" : "Etkin Görev", 9 - done],
+            ["Tamamlanan", 14 + done],
+            [narrow ? "Bekleyen" : "Dikkat Bekleyen", 2],
           ].map(([label, value]) => (
             <div key={label} className="grid gap-0.5 px-3 py-2">
               <dt className="text-[12px] text-muted">{label}</dt>
@@ -235,7 +248,7 @@ export function ProcessScene() {
             </div>
           ))}
         </dl>
-        <div className="flex items-center gap-2 text-muted">
+        <div className={cn("flex items-center gap-2 text-muted", narrow && "hidden")}>
           <span className="flex items-center gap-1 rounded-md px-1.5 py-0.5 ring-1 ring-line">
             <Filter className="size-3" /> Filtre
           </span>
@@ -256,7 +269,7 @@ export function ProcessScene() {
             <li key={g.name} className="relative flex items-center gap-2 rounded-lg px-2 py-1 ring-1 ring-line">
               <Ring status="done" className="absolute -left-[22px] size-[15px] bg-page" />
               <ChevronRight className="size-3 text-soft" /> {g.name} <Count value={g.v} total={g.t} />
-              <span className="ml-auto flex items-center gap-0.5 text-soft">
+              <span className={cn("ml-auto flex items-center gap-0.5 text-soft", narrow && "hidden")}>
                 <Plus className="size-3" /> Görev Ekle
               </span>
             </li>
@@ -265,7 +278,7 @@ export function ProcessScene() {
             <Ring status={done === 6 ? "done" : "progress"} className="absolute top-1.5 -left-[22px] size-[15px] bg-page" />
             <div className="flex items-center gap-2 px-1">
               <ChevronDown className="size-3 text-soft" /> 5 Gün Önce <Count value={done} total={6} />
-              <span className="ml-auto flex items-center gap-0.5 text-soft">
+              <span className={cn("ml-auto flex items-center gap-0.5 text-soft", narrow && "hidden")}>
                 <Plus className="size-3" /> Görev Ekle
               </span>
             </div>
@@ -282,11 +295,15 @@ export function ProcessScene() {
                         </svg>
                       )}
                     </span>
-                    <Bars />
-                    <span className="text-[12px] text-soft tabular-nums">{task.id}</span>
+                    {!narrow && (
+                      <>
+                        <Bars />
+                        <span className="text-[12px] text-soft tabular-nums">{task.id}</span>
+                      </>
+                    )}
                     <Ring status={isDone ? "done" : active ? "progress" : "todo"} />
-                    <Avatar name={task.who} size="sm" className="size-4 text-[7px]" />
-                    <span className={cn("truncate", isDone ? "text-muted line-through decoration-line-strong" : "text-strong")}>{task.title}</span>
+                    {!narrow && <Avatar name={task.who} size="sm" className="size-4 text-[7px]" />}
+                    <span className={cn("truncate", isDone ? "text-body line-through decoration-line-strong" : "text-strong")}>{task.title}</span>
                   </li>
                 );
               })}
@@ -294,16 +311,16 @@ export function ProcessScene() {
           </li>
           <li className="relative flex items-center gap-2 rounded-lg px-2 py-1 ring-1 ring-line">
             <Ring status="todo" className="absolute -left-[22px] size-[15px] bg-page text-soft" />
-            <ChevronRight className="size-3 text-soft" /> İzin Günü <Count value={0} total={3} />
+            <ChevronRight className="size-3 text-soft" /> İlk Gün <Count value={0} total={3} />
           </li>
         </ol>
       </section>
 
       {/* Ayrıntı paneli */}
-      <aside className="flex flex-col gap-2.5 bg-surface/50 p-3">
+      <aside className={cn("flex flex-col gap-2.5 bg-surface/50 p-3", !full && "hidden")}>
         <div className="flex items-center justify-between gap-2">
           <span className="truncate text-strong">Yan Haklara Kayıt</span>
-          <span className={cn("rounded-full px-2 py-0.5 text-[12px] transition-colors duration-300", done >= 2 ? "bg-success-wash text-success" : "bg-strong text-page")}>
+          <span className={cn("rounded-full px-2 py-0.5 text-[12px] transition-colors duration-300", done >= 2 ? "bg-success-wash text-success" : "bg-primary text-on-primary")}>
             {done >= 2 ? "Bitti" : "Bitti Olarak İşaretle"}
           </span>
         </div>
@@ -312,10 +329,10 @@ export function ProcessScene() {
             ["Durum", <span key="d" className={done >= 2 ? "text-success" : "text-danger"}>{done >= 2 ? "Tamamlandı" : "5 Gün Gecikti"}</span>],
             ["Tür", <span key="t" className="flex items-center gap-1 text-strong"><ListTodo className="size-3" /> Talep</span>],
             ["Sahip", <span key="s" className="text-strong">BT Ekibi</span>],
-            ["Açılış", <span key="a" className="flex items-center gap-1 text-strong"><Calendar className="size-3" /> 11 Eki 2026</span>],
+            ["Açılış", <span key="a" className="flex items-center gap-1 text-strong"><Calendar className="size-3" /> 12 Eki 2026</span>],
             ["Talep", <span key="k" className="flex items-center gap-1 text-strong"><Hash className="size-3" /> PS-100</span>],
             ["Bekleyen", <span key="b" className="flex items-center gap-1 text-strong"><Ring status={done >= 4 ? "done" : "todo"} /> Dizüstü Siparişi</span>],
-            ["Açtığı", <span key="u" className="flex items-center gap-1 truncate text-strong">İlk Gün Kurulumu <span className="rounded bg-surface px-1 text-[11px] text-muted">Engelli</span></span>],
+            ["Açtığı", <span key="u" className="flex items-center gap-1 truncate text-strong">İlk Gün Kurulumu <span className="rounded bg-surface px-1 text-[12px] text-muted">Engelli</span></span>],
           ].map(([k, v]) => (
             <div key={k as string} className="contents">
               <dt className="text-muted">{k}</dt>
@@ -331,7 +348,7 @@ export function ProcessScene() {
             <span key={t} className="flex items-center gap-1.5">
               <span className={cn("size-3 rounded-[3px] ring-1", i < Math.max(0, done - 2) ? "bg-strong ring-strong" : "ring-line-strong")} />
               <span className="min-w-0 flex-1 truncate">{t}</span>
-              <span className="text-[11px] text-soft">{["23 Şub", "1 Mar", "5 Mar", "10 Mar"][i]}</span>
+              <span className="text-[12px] text-soft">{["4 Kas", "6 Kas", "10 Kas", "13 Kas"][i]}</span>
             </span>
           ))}
           <span className="flex items-center gap-1 text-soft">
@@ -351,7 +368,7 @@ export function ProcessScene() {
               <span key={row.text} className="scene-in flex items-center gap-2">
                 <Avatar name={row.who} size="sm" className="size-5 text-[8px]" />
                 <span className="min-w-0 flex-1 truncate">{row.text}</span>
-                <span className="text-[11px] text-soft">{row.at}</span>
+                <span className="text-[12px] text-soft">{row.at}</span>
               </span>
             ))}
           {done < 1 && <span className="text-soft">Henüz Hareket Yok</span>}
@@ -370,18 +387,19 @@ const PRESETS = [
 ];
 const PROMPTS = ["Bugünkü İadeleri Tek Yanıtta Topla", "Yalnız Acil Talepleri Göster", "Müşteri Yanıtlayınca Haber Ver"];
 
-export function RepliesScene() {
+export function RepliesScene({ width = 620 }: { width?: number }) {
+  const narrow = width < 400;
   // 0-2: çipler tek tek gelir; 3: anahtar açılır; 4-5: bekleme.
   const { ref, step } = useSceneLoop(6, 1000, 5);
   return (
-    <div ref={ref} aria-hidden className="grid w-[620px] gap-2 rounded-[20px] bg-surface p-2.5 text-[13px] leading-5 ring-1 ring-line-soft">
+    <div ref={ref} aria-hidden style={{ width }} className="grid gap-2 rounded-[20px] bg-surface p-2.5 text-[13px] leading-5 ring-1 ring-line-soft">
       <SceneStyle />
       <span className="px-1.5 pt-0.5 text-muted">Yanıt Şablonları</span>
       <div className="grid gap-2 rounded-[14px] bg-overlay p-2 shadow-raised ring-1 ring-line-soft">
-        <div className="grid grid-cols-3 gap-2">
+        <div className={cn("grid gap-2", !narrow && "grid-cols-3")}>
           {PRESETS.map((p, i) => (
-            <div key={p.name} className="grid gap-2 rounded-[10px] bg-surface p-3">
-              <span className="text-[20px] leading-6 text-strong tabular-nums">
+            <div key={p.name} className={cn("rounded-[10px] bg-surface p-2.5", narrow ? "grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-x-2 gap-y-0.5" : "grid content-start gap-2")}>
+              <span className={cn("text-[20px] leading-6 text-strong tabular-nums", narrow && "row-span-2")}>
                 {p.min} <span className="text-[13px] text-muted">dk</span>
               </span>
               <span className="flex items-center gap-1.5 text-strong">
@@ -389,10 +407,10 @@ export function RepliesScene() {
               </span>
               <span className="text-[12px] leading-4 text-muted">
                 {p.note}
-                <br />
-                Hafta İçi · 09-18
+                {narrow ? " · " : <br />}
+                {narrow ? "09-18" : "Hafta İçi · 09-18"}
               </span>
-              {i === 1 && (
+              {i === 1 && !narrow && (
                 <span className="mt-1 flex items-center gap-2 text-muted">
                   <Copy className="size-3.5" /> <MoreHorizontal className="size-3.5" />
                   <span className={cn("ml-auto flex h-4 w-7 items-center rounded-full p-0.5 transition-colors duration-300", step >= 3 ? "bg-strong" : "bg-line-strong")}>
@@ -430,16 +448,17 @@ const BODY = [
 ];
 const TODO = ["Açık iadeleri cuma akşamına kadar tamamlayın.", "Müşteriye söz verdiğiniz ödemeleri not alın.", "Sorun olursa @destek-ekibi'ne yazın."];
 
-export function BroadcastScene() {
+export function BroadcastScene({ width = 640 }: { width?: number }) {
+  const narrow = width < 500;
   // 0-5: paragraf ve maddeler sırayla belirir; 6: ipucu balonu; 7: bekleme.
   const { ref, step } = useSceneLoop(8, 900, 7);
   const shown = step + 1;
   return (
-    <div ref={ref} aria-hidden className="grid w-[640px] gap-4 rounded-[14px] bg-page px-10 pt-4 pb-6 text-[13px] leading-[22px] text-body ring-1 ring-line-soft">
+    <div ref={ref} aria-hidden style={{ width }} className={cn("grid gap-4 rounded-[14px] bg-page pt-4 pb-6 text-[13px]", narrow ? "px-4" : "px-10", "leading-[22px] text-body ring-1 ring-line-soft")}>
       <SceneStyle />
-      <div className="-mx-6 flex items-center gap-1.5 border-b border-line-soft pb-2.5 text-muted">
-        <ArrowLeft className="size-3.5" /> / <Megaphone className="size-3.5" /> Duyurular <span className="rounded bg-surface px-1 text-[12px]">6</span> /
-        <span className="text-strong">Planlı Bakım: Ödeme Altyapısı</span> <ChevronDown className="size-3" />
+      <div className={cn("flex min-w-0 items-center gap-1.5 border-b border-line-soft pb-2.5 text-muted", !narrow && "-mx-6")}>
+        <ArrowLeft className="size-3.5" /> / <Megaphone className="size-3.5 shrink-0" /> Duyurular <span className="rounded bg-surface px-1 text-[12px]">6</span> /
+        <span className="min-w-0 truncate text-strong">{narrow ? "Planlı Bakım" : "Planlı Bakım: Ödeme Altyapısı"}</span> <ChevronDown className="size-3 shrink-0" />
         <MoreHorizontal className="ml-auto size-3.5" />
       </div>
       <div className="grid gap-0.5">
@@ -453,7 +472,7 @@ export function BroadcastScene() {
           <span className="text-[12px] text-muted">Duyuru Gönderen</span>
         </span>
       </div>
-      <div className="grid min-h-[230px] content-start gap-3 pl-[42px]">
+      <div className={cn("grid content-start gap-3", narrow ? "min-h-[300px]" : "min-h-[230px] pl-[42px]")}>
         {BODY.map((p, i) => (i < shown ? <p key={p} className="scene-in">{p}</p> : null))}
         {shown > BODY.length && (
           <div className="scene-in grid gap-1">
@@ -464,12 +483,12 @@ export function BroadcastScene() {
           </div>
         )}
       </div>
-      <div className="relative flex items-center gap-3 pl-[42px] text-muted">
+      <div className={cn("relative mt-4 flex items-center gap-3 text-muted", !narrow && "pl-[42px]")}>
         <span className={cn("grid size-6 place-items-center rounded-md transition-colors duration-200", step >= 6 && "bg-surface text-strong")}>
           <Paperclip className="size-3.5" />
         </span>
         <Link2 className="size-3.5" />
-        {step >= 6 && <span className="scene-in absolute -top-8 left-6 rounded-md bg-strong px-2 py-1 text-[12px] text-page shadow-floating">Ek Ekle</span>}
+        {step >= 6 && <span className="scene-in absolute -top-8 -left-1 rounded-md bg-strong px-2 py-1 text-[12px] text-page shadow-floating">Ek Ekle</span>}
       </div>
     </div>
   );
@@ -477,21 +496,40 @@ export function BroadcastScene() {
 
 /* ── 4. Metrik sekmeleri → grafik ─────────────────────────────────────── */
 
-const MONTHS = ["Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas"];
+/* Sayılar uygulamanın verisinden: kahraman, vaka ve pano aynı sayıyı söyler. Eğri,
+   bugünden geriye 30 günlük altı dilim; dilim adı günlerinin çoğunun düştüğü ay. */
+const DAY = 86_400_000;
+const END = new Date(TODAY).setHours(24, 0, 0, 0);
+const WINDOWS = Array.from({ length: 6 }, (_, i) => {
+  const end = END - (5 - i) * 30 * DAY;
+  const list = TICKET_STUBS.filter((t) => t.date.getTime() >= end - 30 * DAY && t.date.getTime() < end);
+  const answered = list.flatMap((t) => (t.firstResponseMin === null ? [] : [t.firstResponseMin]));
+  const resolved = list.filter((t) => t.resolved);
+  return {
+    month: new Intl.DateTimeFormat("tr-TR", { month: "short" }).format(end - 15 * DAY),
+    total: list.length,
+    firstReply: Math.round(answered.reduce((a, n) => a + n, 0) / Math.max(1, answered.length)),
+    resolved: resolved.length,
+    satisfied: pct(resolved.filter((t) => t.satisfied).length, resolved.length, 0),
+  };
+});
+const MONTHS = WINDOWS.map((w) => w.month);
+const YEAR = periodStats("yil").quality;
+const URGENT = OPEN_TICKETS.filter((t) => t.priority === "Acil").length;
 const METRICS = [
-  { label: "Çözüm Süresi", value: "3,4 sa", goal: "Hedef 4 sa", series: [6.1, 5.4, 5.8, 4.9, 4.1, 3.4], verdict: "hedefin altında", tone: "text-success", bar: "bg-chart-1" },
-  { label: "İlk Yanıt", value: "12 dk", goal: "Hedef 15 dk", series: [22, 19, 18, 16, 14, 12], verdict: "her ay hızlanıyor", tone: "text-success", bar: "bg-chart-2" },
-  { label: "Memnuniyet", value: "%91", goal: "Hedef %90", series: [84, 86, 85, 88, 90, 91], verdict: "hedefi geçti", tone: "text-success", bar: "bg-chart-3" },
-  { label: "Açık Talep", value: "48", goal: "Hedef 40", series: [62, 58, 55, 57, 51, 48], verdict: "hedefin üstünde", tone: "text-warning", bar: "bg-chart-4" },
+  { label: "İlk Yanıt", value: `${periodStats("ay").quality.avgFirst} dk`, note: "Son 30 gün", chart: "Ortalama ilk yanıt (dk)", series: WINDOWS.map((w) => w.firstReply), verdict: "30 dakikalık hedefin içinde", tone: "text-success", bar: "bg-chart-1" },
+  { label: "Memnuniyet", value: `%${pct(YEAR.satisfied, YEAR.resolved, 0)}`, note: "Son 12 ay", chart: "Memnun kapanan talep (%)", series: WINDOWS.map((w) => w.satisfied), verdict: "beş talebin dördünden fazlası", tone: "text-success", bar: "bg-chart-2" },
+  { label: "Çözülen", value: num.format(YEAR.resolved), note: "Son 12 ay", chart: "Çözülen talep", series: WINDOWS.map((w) => w.resolved), verdict: `gelenin yüzde ${pct(YEAR.resolved, YEAR.total, 0)}'i`, tone: "text-success", bar: "bg-chart-3" },
+  { label: "Açık Talep", value: `${OPEN_TICKETS.length}`, note: "Şu an", chart: "Gelen talep", series: WINDOWS.map((w) => w.total), verdict: `${URGENT} tanesi acil`, tone: "text-warning", bar: "bg-chart-4" },
 ];
 
-export function MetricsScene() {
+export function MetricsScene({ width = 760 }: { width?: number }) {
   const { ref, step } = useSceneLoop(4, 2600, 0);
   const m = METRICS[step];
   return (
-    <div ref={ref} aria-hidden className="grid w-[760px] gap-3 rounded-[16px] bg-surface p-3 text-[12px] leading-[18px] ring-1 ring-line-soft">
+    <div ref={ref} aria-hidden style={{ width }} className="grid gap-3 rounded-[16px] bg-surface p-3 text-[12px] leading-[18px] ring-1 ring-line-soft">
       <SceneStyle />
-      <div className="grid grid-cols-4 gap-2">
+      <div className={cn("grid gap-2", width < 600 ? "grid-cols-2" : "grid-cols-4")}>
         {METRICS.map((x, i) => (
           <div key={x.label} className={cn("grid gap-1 rounded-[12px] p-2.5 transition-[background-color,box-shadow] duration-500 ease-(--ease-brand)", i === step ? "bg-overlay shadow-raised ring-1 ring-line-soft" : "bg-transparent")}>
             <span className="flex items-center gap-1.5 text-muted">
@@ -501,25 +539,25 @@ export function MetricsScene() {
               <span className="text-[18px] leading-6 text-strong tabular-nums">{x.value}</span>
               <Sparkline values={x.series} title={x.label} width={56} height={20} />
             </span>
-            <span className="text-[12px] text-soft">{x.goal}</span>
+            <span className="text-[12px] text-soft">{x.note}</span>
           </div>
         ))}
       </div>
       <div key={m.label} className="scene-in grid gap-2 rounded-[12px] bg-overlay p-4 shadow-raised ring-1 ring-line-soft">
         <p className="text-[15px] leading-6 text-strong">
-          {m.label} şu an <span className="tabular-nums">{m.value}</span>; <span className={cn("underline decoration-dotted underline-offset-4", m.tone)}>{m.verdict}</span>.
+          {m.label} <span className="tabular-nums">{m.value}</span>; <span className={cn("underline decoration-dotted underline-offset-4", m.tone)}>{m.verdict}</span>.
         </p>
-        <p className="text-[12px] text-muted">Saatlik toplanır · son güncelleme 5 dk önce</p>
-        <AreaChart title={`${m.label}: son altı ay`} labels={MONTHS} series={[{ label: m.label, values: m.series, series: 1 }]} height="h-40" />
+        <p className="text-[12px] text-muted">{m.chart} · son altı ay</p>
+        <AreaChart title={`${m.chart}: son altı ay`} labels={MONTHS} series={[{ label: m.chart, values: m.series, series: 1 }]} height="h-40" />
       </div>
     </div>
   );
 }
 
 /* Kart künyeleri: sahne + kartın başlığı ve açıklaması tek yerde. */
-export const SCENES: { id: string; title: string; description: string; meta: string[]; fit: number; ratio?: number; tone: "surface" | "page"; render: () => ReactNode }[] = [
-  { id: "surec", title: "İşe Alım Süreci", description: "Aşamalar sırayla kapanır; sayaçlar, ilerleme ve ayrıntı paneli birlikte güncellenir.", meta: ["Pusula", "Ürün"], fit: 1040, tone: "page", render: () => <ProcessScene /> },
-  { id: "sablon", title: "Yanıt Şablonları", description: "Önce hazır seçenek, sonra doğal dil: asistan önerileri aynı kuyuda.", meta: ["Pusula", "Yapay Zeka"], fit: 620, tone: "surface", render: () => <RepliesScene /> },
-  { id: "duyuru", title: "Müşteri Duyurusu", description: "Kanal ipucu, gönderen satırı ve sakin gövde; metin yazıldıkça akar.", meta: ["Pusula", "İçerik"], fit: 640, tone: "page", render: () => <BroadcastScene /> },
-  { id: "metrik", title: "Metrik Sekmeleri", description: "Başlık bir yargı cümlesi; sekme değişince grafik ve hüküm birlikte döner.", meta: ["Pusula", "Pano"], fit: 760, tone: "surface", render: () => <MetricsScene /> },
+export const SCENES: { id: string; title: string; description: string; meta: string[]; fit: number; ratio?: number; tone: "surface" | "page"; render: (width?: number) => ReactNode }[] = [
+  { id: "surec", title: "İşe Alım Süreci", description: "Aşamalar sırayla kapanır; sayaçlar, ilerleme ve ayrıntı paneli birlikte güncellenir.", meta: ["Pusula", "Ürün"], fit: 1040, tone: "page", render: (width) => <ProcessScene width={width} /> },
+  { id: "sablon", title: "Yanıt Şablonları", description: "Önce hazır seçenek, sonra doğal dil: asistan önerileri aynı kuyuda.", meta: ["Pusula", "Yapay Zeka"], fit: 620, tone: "surface", render: (width) => <RepliesScene width={width} /> },
+  { id: "duyuru", title: "Müşteri Duyurusu", description: "Kanal ipucu, gönderen satırı ve sakin gövde; metin yazıldıkça akar.", meta: ["Pusula", "İçerik"], fit: 640, tone: "page", render: (width) => <BroadcastScene width={width} /> },
+  { id: "metrik", title: "Metrik Sekmeleri", description: "Başlık bir yargı cümlesi; sekme değişince grafik ve hüküm birlikte döner.", meta: ["Pusula", "Pano"], fit: 760, tone: "surface", render: (width) => <MetricsScene width={width} /> },
 ];

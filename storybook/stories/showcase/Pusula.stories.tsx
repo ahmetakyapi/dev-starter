@@ -98,10 +98,12 @@ export const Overview: Story = {
 export const Dashboard: Story = {
   name: "Pano",
   parameters: {
-    docs: { description: { story: "İnce çizgiyle bölünmüş dört hücreli ölçü şeridi ve on iki grafik; dönem seçimi hepsini birlikte değiştirir. Sipariş ve dönüşüm birleşik grafikte, dönem hedefleri aktivite halkalarında. Yan yana kartlar eşit boyda, lejantlar dipte hizalı." } },
+    docs: { description: { story: "Üstte günün durumu: geciken siparişler, açık talepler ve sıradaki etkinlikler, dört hücreli dönem özeti. Grafikler ve ekip araçları altta “Ayrıntılar” sekmelerinde (Satış, Destek, Operasyon); dönem seçimi hepsini birlikte değiştirir. Yan yana kartlar eşit boyda, lejantlar dipte hizalı." } },
   },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
+    // "Talepleri Gör" gecikme etiketini açar: geciken her siparişin talebi o etikette olmalı.
+    for (const o of DELAYED) await expect(TICKETS.find((t) => t.orderId === o.id)?.tags).toContain("Gecikme");
     const yil = periodStats("yil");
     await userEvent.click(await canvas.findByRole("radio", { name: "Hafta" }));
     await waitFor(() => expect(canvas.getAllByText(/Son 7 Gün/).length).toBeGreaterThan(0));
@@ -109,6 +111,13 @@ export const Dashboard: Story = {
     await waitFor(() => expect(canvas.getAllByText(tl.format(yil.revenue)).length).toBeGreaterThanOrEqual(3));
     await userEvent.click(canvas.getByRole("radio", { name: "Ay" }));
     await waitFor(() => expect(canvas.getByRole("radio", { name: "Ay" })).toHaveAttribute("aria-checked", "true"));
+    // Ayrıntı sekmeleri ilk açılışta çizilir.
+    await userEvent.click(canvas.getByRole("tab", { name: "Destek" }));
+    await canvas.findByRole("heading", { name: "Talep Kanalları" });
+    await userEvent.click(canvas.getByRole("tab", { name: "Operasyon" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Ekim Hesabını Kapat" }));
+    await canvas.findByText("Ekim hesabı kapatıldı.");
+    await userEvent.click(canvas.getByRole("tab", { name: "Satış" }));
     await settle(globals);
   }),
 };
@@ -167,7 +176,7 @@ export const Tasks: Story = {
   name: "Görevler",
   args: { initialPage: "tasks" },
   parameters: {
-    docs: { description: { story: "Ekip panosu (kanban: fare, dokunma tutamağı ya da klavyeyle taşınır, Sürüyor kolonunda iş sınırı), kişinin bugünkü görev listesi ve yaklaşan son tarihler. Karta basınca (ya da Enter) ayrıntı paneli açılır: sorumlu, son tarih, etiketler; oradan sonraki kolona taşınır ya da tamamlanır. Kart kolon değiştirince sonuç bildirim olarak gelir." } },
+    docs: { description: { story: "Ekip panosu (kanban: fare, dokunma tutamağı ya da klavyeyle taşınır, Sürüyor kolonunda iş sınırı), kişinin yapılacaklar listesi ve yaklaşan son tarihler. Karta basınca (ya da Enter) ayrıntı paneli açılır: sorumlu, son tarih, etiketler; oradan sonraki kolona taşınır ya da tamamlanır. Kart kolon değiştirince sonuç bildirim olarak gelir." } },
   },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
@@ -186,7 +195,7 @@ export const Tasks: Story = {
     const second = BOARD[0].cards[1];
     await userEvent.click(within(board).getByRole("button", { name: new RegExp(`^${second.title}`) }));
     const detail = await canvas.findByRole("dialog", { name: second.title });
-    await userEvent.click(within(detail).getByRole("button", { name: "Tamamlandı" }));
+    await userEvent.click(within(detail).getByRole("button", { name: "İşi Tamamla" }));
     await waitFor(() => expect(detail).not.toBeVisible());
     await within(document.body).findByText("İş Tamamlandı");
     // Pano dışarıdan taşınınca yeniden kurulur: bölgeyi yeniden bul.
@@ -206,7 +215,7 @@ export const Calendar: Story = {
   name: "Takvim",
   args: { initialPage: "calendar" },
   parameters: {
-    docs: { description: { story: "Solda Bugün paneli (aralık seçen ay takvimi; Yapılacaklar son tarihe göre gruplu, gruba + ile iş eklenir; Etkinlikler ajandası), sağda kart görünümlü iş haftası: ikonlu kartlar, görüntülü görüşmede Katıl butonu, Son Tarih satırında ekip panosunun son tarihleri. Altta üç adımlı randevu akışı, onay diyaloğu, kısa bildirim ve bildirim merkezine kayıt." } },
+    docs: { description: { story: "Solda Bugün paneli (aralık seçen ay takvimi; Yapılacaklar son tarihe göre gruplu, gruba + ile iş eklenir; Etkinlikler ajandası), sağda kart görünümlü iş haftası: ikonlu kartlar, Son Tarih satırında ekip panosunun son tarihleri. Altta üç adımlı randevu akışı, onay diyaloğu, kısa bildirim ve bildirim merkezine kayıt." } },
   },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
@@ -214,9 +223,9 @@ export const Calendar: Story = {
     await userEvent.click(await canvas.findByRole("button", { name: "Planlanmamış grubuna iş ekle" }));
     await userEvent.type(canvas.getByRole("textbox", { name: "Planlanmamış: yeni iş" }), "Kargo firmasıyla sözleşmeyi yenile{Enter}");
     await expect(canvas.getByRole("checkbox", { name: "Kargo firmasıyla sözleşmeyi yenile" })).toBeInTheDocument();
-    await userEvent.click(await canvas.findByRole("button", { name: "Devam" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Zamanı Seç" }));
     await canvas.findByRole("listitem", { current: "step" });
-    await userEvent.click(canvas.getByRole("button", { name: "Devam" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Özete Geç" }));
     await userEvent.click(canvas.getByRole("button", { name: "Randevuyu Onayla" }));
     const dialog = await canvas.findByRole("dialog", { name: "Randevu Oluşturulsun mu?" });
     await userEvent.click(within(dialog).getByRole("button", { name: "Oluştur ve Davet Gönder" }));
@@ -237,7 +246,21 @@ export const Assistant: Story = {
     const canvas = within(canvasElement);
     const box = await canvas.findByRole("textbox");
     await userEvent.type(box, "Bu haftanın satış özetini çıkar{Enter}");
+    // Soru ve yanıt yazı kutusunun altında kalmaz: ikisi de görünür alanda.
+    const inView = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect();
+      expect(r.top).toBeGreaterThanOrEqual(0);
+      expect(r.bottom).toBeLessThanOrEqual(box.getBoundingClientRect().top);
+    };
+    await waitFor(() => inView(canvas.getByText("Bu haftanın satış özetini çıkar")), { timeout: 3000 });
     await canvas.findByText(/Son 7 günde/, undefined, { timeout: 4000 });
+    await waitFor(
+      () => {
+        inView(canvas.getByText("Bu haftanın satış özetini çıkar"));
+        inView(canvas.getByText(/Son 7 günde/));
+      },
+      { timeout: 3000 },
+    );
     await settle(globals);
   }),
 };
@@ -274,14 +297,14 @@ export const Notifications: Story = {
     docs: {
       description: {
         story:
-          "Sekmeli ve gün gün gruplu akış; satırda işin kendisi (Onayla, Teklifi Aç, Yanıtla, Yeniden Bağla), ⋯ menüsünde okunma, erteleme, sessize alma. Onaylanan satır yeşile döner, bildirim Geri Al butonlu. Sağda teslimat kanalları ve ertelenenler; Tercihler yan panelde olay × kanal tablosu (sütun başlığı bütün sütunu açar/kapar). Sayılar Pusula'nın verisinden. Zil kutusu ve kenar çubuğu rozeti aynı kaydı okur: burada okunan orada da okunmuş.",
+          "Sekmeli ve gün gün gruplu akış; satırda işin kendisi (İndirimi Onayla, Teklifi Aç, Yanıtla, Yeniden Bağla), ⋯ menüsünde okunma, erteleme, sessize alma. Onaylanan satır yeşile döner, bildirim Geri Al butonlu. Sağda teslimat kanalları ve ertelenenler; Tercihler yan panelde olay × kanal tablosu (sütun başlığı bütün sütunu açar/kapar). Sayılar Pusula'nın verisinden. Zil kutusu ve kenar çubuğu rozeti aynı kaydı okur: burada okunan orada da okunmuş.",
       },
     },
   },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
     await canvas.findByRole("heading", { level: 1, name: "Bildirimler" });
-    await userEvent.click(canvas.getByRole("button", { name: "Onayla" }));
+    await userEvent.click(canvas.getByRole("button", { name: "İndirimi Onayla" }));
     await within(canvas.getByRole("tabpanel")).findByText("Onaylandı");
     // Sonuç iki yerde: kısa bildirim balonu ve (tek kayıt olduğu için) akışın başı.
     await waitFor(async () => expect((await within(document.body).findAllByText(/İndirim Onaylandı/)).length).toBeGreaterThanOrEqual(2));
@@ -313,7 +336,7 @@ export const Settings: Story = {
   name: "Ayarlar",
   args: { initialPage: "settings" },
   parameters: {
-    docs: { description: { story: "Form girişlerinin hepsi bir ayar sayfasında; iki adımlı doğrulamada kod yazılınca onay; Hızlı Ayarlar penceresi." } },
+    docs: { description: { story: "Altı konu sekmesi (Hesap, Bildirimler, Çalışma Alanı, Kullanım, Entegrasyonlar, Yardım), her sekmede kendi bölüm menüsü; `?view=settings&tab=…` ve `#ayar-…` doğru sekmeyi açar. İki adımlı doğrulamada kod yazılınca onay; bildirim tercihleri ve kargo bağlantısı Bildirimler sayfasıyla aynı kayıttan; Hızlı Ayarlar penceresi." } },
   },
   play: testOnly(async ({ canvasElement, globals }) => {
     const canvas = within(canvasElement);
@@ -321,6 +344,13 @@ export const Settings: Story = {
     await userEvent.click(within(group).getAllByRole("textbox")[0]);
     await userEvent.keyboard("482913");
     await canvas.findByText("İki Adımlı Doğrulama Açık");
+    // Sekmeler: kargo anahtarının süresi dolmuş, Bildirimler'deki pencereyle yenilenir.
+    await userEvent.click(canvas.getByRole("tab", { name: "Entegrasyonlar" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Yeniden Bağla: Kargo Takip" }));
+    const conn = await canvas.findByRole("dialog", { name: "Kargo Bağlantısı" });
+    await userEvent.click(within(conn).getByRole("button", { name: "Yeniden Bağla" }));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Yeniden Bağla: Kargo Takip" })).not.toBeInTheDocument(), { timeout: 4000 });
+    await userEvent.click(canvas.getByRole("tab", { name: "Hesap" }));
     await settle(globals);
   }),
 };
@@ -399,7 +429,7 @@ export const Landing: Story = {
       story: { inline: false, height: "900px" },
       description: {
         story:
-          "Oturum açmamış ziyaretçinin sayfası, Sakin Akış dilinde: sakin menü, buğudan netleşen iki tonlu başlık, koyu hap eylem, geniş vitrinde kendi kendine oynayan gelen kutusu (asistan taslak yazar, insan gönderir), pencere şeridi + dock ile sayfada denenen demo, nasıl çalışır sekmeleri, özellikler, akan ekranlar, müşteri hikayeleri (örnek), süreç, kısayollar, hazır akışlar, kişiselleştirme önizlemesi (arka plan, bildirimler, yardımcı simge), rehberler, SSS ve sade kapanış.",
+          "Oturum açmamış ziyaretçinin sayfası, Sakin Akış dilinde: sakin menü, buğudan netleşen iki tonlu başlık, vurgu renginde tek eylem, geniş vitrinde kendi kendine oynayan gelen kutusu (asistan taslak yazar, insan gönderir), pencere şeridi + dock ile sayfada denenen demo, müşteri hikayeleri (örnek), nasıl çalışır sekmeleri, özellikler, hazır akışlar, kişiselleştirme önizlemesi (arka plan, bildirimler, yardımcı simge), kaynaklar, SSS ve sade kapanış.",
       },
     },
   },
@@ -429,7 +459,7 @@ export const Portfolio: Story = {
       story: { inline: false, height: "900px" },
       description: {
         story:
-          "Sakin Akış dilinin örnek sayfası (`design-directions.md` → `sakin-akis`): Pusula'nın tasarım liderinin kişisel sayfası. Profil açılışı (tazelik satırı, anlamına göre oynayan ikonlar, e-postayı kopyala), altı çizili müşteri listesi, sekmeler: Akış (Akış ↔ Masonry, süzgeç, karıştır; kaydırınca buğudan netleşen kartlar, büyütme, beğeni), Notlar, Vakalar (doğrulanabilir sayı + katkı takvimi), Lab (noktalı sahnede canlı bileşen). Süzgeç çubuğu aşağı kaydırınca saklanır; sol kenarda çizgi cetveli.",
+          "Sakin Akış dilinin örnek sayfası (`design-directions.md` → `sakin-akis`): Pusula'nın tasarım liderinin kişisel sayfası. Profil açılışı (tazelik satırı, anlamına göre oynayan ikonlar, e-postayı kopyala), altı çizili müşteri listesi, sekmeler: Akış (Akış ↔ Döşeme, süzgeç, karıştır; kaydırınca buğudan netleşen kartlar, büyütme, beğeni), Notlar, Vakalar (doğrulanabilir sayı + katkı takvimi), Lab (noktalı sahnede canlı bileşen). Süzgeç çubuğu aşağı kaydırınca saklanır; sol kenarda çizgi cetveli.",
       },
     },
   },

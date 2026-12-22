@@ -86,18 +86,18 @@ BREAKING CHANGE: /api/users now returns { data: User[] } instead of User[]
 
 ## Commit Gruplandırma
 
-Tek commit = tek mantıksal değişiklik.
+Tek commit = tek mantıksal değişiklik; bir özelliğin parçaları ayrı commit'lere bölünmez.
 
 **Doğru:**
 ```
-feat(auth): add login page with email/password form
-feat(auth): add server action for credential validation
-feat(auth): add protected route proxy
+feat(auth): add email login with protected routes
+
+- Add login page, credential validation and route proxy
 ```
 
 **Yanlış:**
 ```
-feat: add auth (login sayfası, validation, middleware, session, redirect hepsi tek commit'te)
+feat: add auth, update invoice colors, bump packages
 ```
 
 ---
@@ -127,8 +127,3 @@ This reverts commit abc1234.
 Reason: OAuth callback URL misconfiguration in production.
 ```
 
-### WIP (sadece feature branch'te)
-```
-wip: auth flow in progress
-```
-WIP commit'ler main'e merge edilmez — squash veya amend ile temizle.

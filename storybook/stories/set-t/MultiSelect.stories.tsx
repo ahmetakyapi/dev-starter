@@ -129,6 +129,8 @@ export const Overflow: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith(["eposta", "anlik", "telefon", "panel"]);
     const trigger = canvas.getByRole("button", { name: /Bildirim Kanalları/ });
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    // Odak kaybolmaz: silinenin yerine gelen çipe geçer.
+    await expect(canvas.getByRole("button", { name: "Anlık Bildirim seçimini kaldır" })).toHaveFocus();
 
     // Klavyeyle aç, uçtan sararak gez, hepsini temizle.
     trigger.focus();
@@ -154,11 +156,29 @@ export const WithError: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: /Hizmet Bölgeleri/ });
-    await expect(trigger).toHaveAttribute("aria-invalid", "true");
     await expect(trigger).toHaveAccessibleDescription("En az bir bölge seç.");
     await userEvent.click(trigger);
-    await userEvent.type(canvas.getByRole("combobox", { name: "Ara" }), "ankara");
+    const search = canvas.getByRole("combobox", { name: "Ara" });
+    await expect(search).toHaveAttribute("aria-invalid", "true");
+    await expect(search).toHaveAccessibleDescription("En az bir bölge seç.");
+    await userEvent.type(search, "ankara");
     await expect(canvas.getByText("Eşleşen seçenek yok")).toBeVisible();
     await expect(canvas.queryByRole("option")).not.toBeInTheDocument();
+  },
+};
+
+export const RemoveByKeyboard: Story = {
+  tags: ["!autodocs"],
+  name: "Klavyeyle Çip Kaldırma",
+  args: { defaultValue: ["kadikoy", "sisli"], hint: undefined },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    canvas.getByRole("button", { name: "Şişli seçimini kaldır" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("button", { name: "Kadıköy seçimini kaldır" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    const trigger = canvas.getByRole("button", { name: /Hizmet Bölgeleri/ });
+    await expect(trigger).toHaveFocus();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
   },
 };

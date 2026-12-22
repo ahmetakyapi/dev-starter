@@ -296,6 +296,7 @@ const SAMPLE_FORM = (kind: Form["kind"]): Partial<Form> => ({
   email: "deniz@ornek.com",
   kvkk: true,
   street: "Çınar Sk. No: 41",
+  seal: "MH-482915",
 });
 
 export function KayitPage({ params, go }: PageProps) {
@@ -367,6 +368,14 @@ export function KayitPage({ params, go }: PageProps) {
     notify({ title: "Abonelik Açıldı", body: `${rec.customer.id} · ${rec.customer.name}`, tone: "success" });
   }
 
+  /* Adım değişince yeni adımın başı görünsün: uzun adımın sonunda "İleri"ye basan telefon
+     kullanıcısı bir sonraki adımın ortasında kalıyordu. */
+  function revealStep() {
+    requestAnimationFrame(() => {
+      const top = document.getElementById("kayit-adim");
+      if (top && top.getBoundingClientRect().top < 64) top.scrollIntoView({ block: "start" });
+    });
+  }
   function next() {
     const found = validate(step, form);
     setErrors(found);
@@ -380,11 +389,13 @@ export function KayitPage({ params, go }: PageProps) {
       return;
     }
     setStep(step + 1);
+    revealStep();
     DRAFT = { form, step: step + 1 };
   }
   function back() {
     setErrors({});
     setStep(Math.max(0, step - 1));
+    revealStep();
     DRAFT = { form, step: Math.max(0, step - 1) };
   }
   function reset() {
@@ -690,7 +701,7 @@ export function KayitPage({ params, go }: PageProps) {
 
                 {step === 5 ? (
                   <div className="grid gap-4">
-                    <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2">
                       <Summary title="Abone" onEdit={() => setStep(0)} rows={[[form.kind === "bireysel" ? "Ad Soyad" : "Unvan", form.name], [idLabel(form), `${"•".repeat(Math.max(0, form.idNo.length - 3))}${form.idNo.slice(-3)}`], ["Ek Tesisat", form.addOnTenancy ? "Evet, mevcut aboneye" : "Hayır"]]} />
                       <Summary title="İletişim" onEdit={() => setStep(1)} rows={[["Telefon", fmtPhone(form.phone)], ["E-Posta", form.email], ["Bilgilendirme", [form.sms && "SMS", form.eInvoice && "E-fatura"].filter(Boolean).join(", ") || "Yok"]]} />
                       <Summary title="Tesisat" onEdit={() => setStep(2)} rows={[["Adres", `${form.street}, ${district}`], ["Bölge", region(regionId).name], ["Gerilim ve Güç", `${form.voltage} · ${form.power} kW`], ["Tarife", `${TARIFFS.find((t) => t.value === form.tariff)?.label} · ${form.zone === "tek-zamanli" ? "tek zamanlı" : "çok zamanlı"}`], ["Tedarikçi", form.free && freeEligible(form) ? supplier(form.supplierId).name : `${SUPPLIERS[0].name} (görevli)`]]} />

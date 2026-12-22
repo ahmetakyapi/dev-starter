@@ -26,7 +26,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { RouteProgress, startRouteProgress, stopRouteProgress } from "@/components/ui/route-progress";
 import { Skeleton, SkeletonCard } from "@/components/ui/skeleton";
 import { Toaster, toast } from "@/components/ui/toast";
-import { BOARD, ME, OPEN_TICKETS, PERIODS, customer, type BoardColumn, type Period } from "./_data";
+import { BOARD, ME, PERIODS, customer, type BoardColumn, type Period } from "./_data";
 import { AsistanPage } from "./_assistant";
 import { BildirimPage, SNOOZED_START, buildItems, toBell, type FeedItem } from "./_notifications";
 import { AyarlarPage } from "./_settings";
@@ -36,6 +36,7 @@ import { GorevlerPage } from "./_tasks";
 import { PanoPage } from "./_dashboard";
 import { RaporlarPage } from "./_reports";
 import { TakvimPage } from "./_calendar-view";
+import { useSharedState } from "./_state";
 import "./pusula.css";
 import { AppContext, PAGES, href, type Page, type Params, type Toast } from "./_ui";
 
@@ -56,15 +57,15 @@ const ICONS: Record<Page, ReactNode> = {
 /** Ekip panosunda bitmemiş kart sayısı: kenar çubuğu rozeti (canlı pano durumundan). */
 const openTasks = (board: readonly BoardColumn[]) => board.filter((c) => !c.done).reduce((n, c) => n + c.cards.length, 0);
 
-/** Gezinme; Bildirimler ve Görevler rozetleri canlı (tek kayıttan). */
-const navGroups = (unread: number, tasks: number): readonly ShellNavGroup[] => [
+/** Gezinme; Gelen Kutusu, Görevler ve Bildirimler rozetleri canlı (tek kayıttan). */
+const navGroups = (unread: number, tasks: number, waiting: number): readonly ShellNavGroup[] => [
   {
     label: "Genel",
     items: (["dashboard", "inbox", "tasks", "calendar", "assistant"] as const).map((id) => ({
       href: href(id),
       label: PAGES.find((p) => p.id === id)!.label,
       icon: ICONS[id],
-      badge: id === "inbox" ? OPEN_TICKETS.length : id === "tasks" ? tasks : undefined,
+      badge: id === "inbox" ? waiting || undefined : id === "tasks" ? tasks : undefined,
     })),
   },
   {
@@ -147,6 +148,8 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
   const [snoozed, setSnoozed] = useState<FeedItem[]>([SNOOZED_START]);
   const [signedIn, setSignedIn] = useState(!signedOut);
   const [board, setBoard] = useState<readonly BoardColumn[]>(BOARD);
+  const shared = useSharedState();
+  const waiting = useMemo(() => shared.tickets.filter((t) => t.status !== "Çözüldü"), [shared.tickets]);
   const routeRef = useRef(route);
   routeRef.current = route;
   const timer = useRef<number | null>(null);
@@ -227,11 +230,11 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
   const bell = useMemo(() => feed.map(toBell), [feed]);
   const unread = feed.filter((n) => !n.read).length;
   const taskCount = openTasks(board);
-  const nav = useMemo(() => navGroups(unread, taskCount), [unread, taskCount]);
+  const nav = useMemo(() => navGroups(unread, taskCount, waiting.length), [unread, taskCount, waiting.length]);
 
   const ctx = useMemo(
-    () => ({ page: route.page, params: route.params, navigate, period, setPeriod, notifications: bell, markRead, notify, feed, setFeed, snoozed, setSnoozed, board, setBoard }),
-    [route, navigate, period, bell, markRead, notify, feed, snoozed, board],
+    () => ({ ...shared, page: route.page, params: route.params, navigate, period, setPeriod, notifications: bell, markRead, notify, feed, setFeed, snoozed, setSnoozed, board, setBoard }),
+    [shared, route, navigate, period, bell, markRead, notify, feed, snoozed, board],
   );
 
   const commands: Command[] = useMemo(
@@ -249,7 +252,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
           window.setTimeout(() => document.getElementById("randevu")?.scrollIntoView({ block: "start" }), LOAD_MS + 50);
         },
       },
-      { id: "acik", label: "Açık Talepleri Göster", hint: `${OPEN_TICKETS.filter((t) => t.status === "Açık").length} talep`, group: "Eylemler", icon: <Inbox />, onSelect: () => navigate("inbox", { status: "open" }) },
+      { id: "acik", label: "Açık Talepleri Göster", hint: `${waiting.filter((t) => t.status === "Açık").length} talep`, group: "Eylemler", icon: <Inbox />, onSelect: () => navigate("inbox", { status: "open" }) },
       { id: "gecikme", label: "Geciken Siparişlerin Talepleri", group: "Eylemler", icon: <TriangleAlert />, keywords: ["kargo"], onSelect: () => navigate("inbox", { tag: "gecikme" }) },
       { id: "assistant", label: "Asistana Sor", group: "Eylemler", icon: <Sparkles />, keywords: ["yapay zeka", "sohbet"], onSelect: () => navigate("assistant") },
       { id: "disa", label: "Siparişleri Dışa Aktar", hint: "CSV", group: "Eylemler", icon: <Download />, onSelect: () => navigate("reports", { tab: "export" }) },
@@ -264,7 +267,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
           navigate("dashboard");
         },
       })),
-      ...OPEN_TICKETS.map((t) => ({
+      ...waiting.map((t) => ({
         id: t.id,
         label: `${t.id} · ${t.subject}`,
         hint: customer(t.customerId).name,
@@ -273,7 +276,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
         onSelect: () => navigate("inbox", { ticket: t.id }),
       })),
     ],
-    [navigate],
+    [navigate, waiting],
   );
 
   if (!signedIn) {

@@ -41,7 +41,7 @@ P6: Dev Readiness Check
    - Bilinen kısıtlar ne? (teknoloji, zaman, bütçe)
 3. Kararları kaydet
 
-**Çıktı**: `docs/brainstorming/decisions.md`
+**Çıktı**: `docs/ROUTEMAP.md` → Kararlar Logu
 
 ```markdown
 ## Kararlar
@@ -154,7 +154,7 @@ P6: Dev Readiness Check
 4. Yönetim paneli varsa: içerik düzenleyen her ekranın yanına canlı önizleme (`~/dev-starter/rules/live-preview.md`); önizleme rotası, `content_drafts` tablosu ve `data-edit` bölüm adları burada planlanır
 5. Paleti ve varsayılan temayı seç (`/kickoff` çıktısı ya da `~/dev-starter/guides/00-brand-identity.md`), token'ları tanımla (varsa `knowledge/themes/` referans al)
 
-**Çıktı**: `docs/SCREENS.md`
+**Çıktı**: `docs/SCREENS.md` (`templates/docs/SCREENS.template.md` kopyalanır; künye alanları orada)
 
 ```markdown
 # Screens — [Proje Adı]
@@ -167,14 +167,13 @@ P6: Dev Readiness Check
 
 ## Ekran Detayları
 
-### Landing (/)
-[Wireframe veya açıklama]
-- Hero section
-- Features grid
-- CTA
-
-### Dashboard (/dashboard)
-[Wireframe veya açıklama]
+### Siparişler (/orders)
+**Kim**: satış sorumlusu, gün boyu, masaüstünde
+**Tek İş**: bekleyen siparişi sonuçlandırmak
+**Kalıp**: Sade Liste Satırı + Onay Kartı
+**Birincil Eylem**: "Siparişi Onayla"
+**Sıradaki Adım**: onaylanan satır söner, sıradaki açılır
+**Durumlar**: boş: "Bekleyen sipariş yok" · yükleniyor: satır iskeleti · hata: satırda neden + "Yeniden Dene" · bitti: "Bekleyen siparişlerin hepsi sonuçlandı"
 
 ## Paylaşılan Bileşenler
 - Header (logo, nav, theme toggle)

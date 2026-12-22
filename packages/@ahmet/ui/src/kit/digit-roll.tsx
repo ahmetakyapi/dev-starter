@@ -1,6 +1,6 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
 import { animate, m, useMotionValue, useReducedMotion, useTransform } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils";
 
 /**
@@ -77,15 +77,14 @@ export function DigitRoll({ value, format, locale = "tr-TR", className }: DigitR
   const text = typeof value === "number" ? new Intl.NumberFormat(locale, format).format(value) : value;
   const chars = [...text];
 
-  // Önceki değer effect'te güncellenir; çizimde yalnız okunur (çocuk
-  // effect'leri bu çizimin yönünü görür).
-  const previous = useRef(magnitude(value));
+  // Yön, değerin ya da metnin değiştiği çizimde hesaplanır: çocuk effect'leri
+  // yeni rakamla yeni yönü birlikte görür. Yalnız biçim değiştiyse yön 0'dır.
   const now = magnitude(value);
-  const before = previous.current;
-  const direction: Direction = now === null || before === null || now === before ? 0 : now > before ? 1 : -1;
-  useEffect(() => {
-    previous.current = now;
-  }, [now]);
+  const [seen, setSeen] = useState<{ now: number | null; text: string; direction: Direction }>({ now, text, direction: 0 });
+  if (!Object.is(seen.now, now) || seen.text !== text) {
+    const before = seen.now;
+    setSeen({ now, text, direction: now === null || before === null || now === before ? 0 : now > before ? 1 : -1 });
+  }
 
   return (
     <span className={cn("inline-flex whitespace-nowrap tabular-nums", className)} style={{ lineHeight: LINE }}>
@@ -104,7 +103,7 @@ export function DigitRoll({ value, format, locale = "tr-TR", className }: DigitR
             <Digit
               key={`d${fromRight}`}
               digit={Number(char)}
-              direction={direction}
+              direction={seen.direction}
               delay={Math.min(fromRight * STAGGER, MAX_STAGGER)}
               reduce={reduce}
             />

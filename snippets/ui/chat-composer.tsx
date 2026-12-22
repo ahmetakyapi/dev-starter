@@ -229,8 +229,8 @@ export function ChatComposer({
         <button
           type="submit"
           disabled={!streaming && !canSend}
-          aria-label={streaming ? "Yanıtı Durdur" : "Gönder"}
-          title={streaming ? "Yanıtı Durdur" : "Gönder"}
+          aria-label={streaming ? "Yanıtı Durdur" : "Mesajı Gönder"}
+          title={streaming ? "Yanıtı Durdur" : "Mesajı Gönder"}
           className={cn(
             "relative inline-grid size-11 place-items-center rounded-full transition-[opacity,translate] active:translate-y-px pointer-fine:size-9 [&_svg]:size-[1.125rem]",
             streaming

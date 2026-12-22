@@ -22,7 +22,7 @@ Bu agent çalışmadan önce şunları oku:
 - `~/dev-starter/agents/AGENT_PROTOCOL.md` — doğrulama disiplini
 - `docs/ROUTEMAP.md` — sadece aktif story (varsa)
 
-**Context seviyesi**: TASK-SPECIFIC (`rules/context-curation.md`)
+**Context seviyesi**: FOCUSED (`rules/context-curation.md`)
 
 ## Kullandığı Skills
 

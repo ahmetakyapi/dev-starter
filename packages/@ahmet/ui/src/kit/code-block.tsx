@@ -160,7 +160,7 @@ export function CodeBlock({ code = "", tabs, title, persist, prompt = false, wra
                   onClick={() => select(label)}
                   onKeyDown={(event) => onKey(event, index)}
                   className={cn(
-                    "min-h-9 shrink-0 rounded-sm px-2.5 font-mono text-small transition-[background-color,color,box-shadow] duration-150",
+                    "min-h-11 min-w-11 shrink-0 rounded-sm px-2.5 pointer-fine:min-h-9 font-mono text-small transition-[background-color,color,box-shadow] duration-150",
                     selected ? "bg-overlay text-strong shadow-raised" : "text-muted hover:text-strong",
                   )}
                 >

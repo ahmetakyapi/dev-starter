@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bell, ChevronDown, Settings2, Shield, SlidersHorizontal, UserRound } from "lucide-react";
+import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { BannerAlert } from "@/components/ui/banner-alert";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ColorPicker } from "@/components/ui/color-picker";
 import { Dial } from "@/components/ui/dial";
 import { Divider } from "@/components/ui/divider";
+import { FileDiff, type DiffLine } from "@/components/ui/file-diff";
 import { HalftoneImage } from "@/components/ui/halftone-image";
 import { Input } from "@/components/ui/input";
 import { InputOTP } from "@/components/ui/input-otp";
@@ -25,16 +27,18 @@ import { TocNav } from "@/components/ui/toc-nav";
 import { SettingsDialog, SettingsRow, SettingsSection, type SettingsTab } from "@/components/ui/settings-dialog";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import { Tabs } from "@/components/ui/tabs";
 import { TagInput } from "@/components/ui/tag-input";
 import { Terminal } from "@/components/ui/terminal";
 import { Textarea } from "@/components/ui/textarea";
-import { ME, TAG_COLORS, TAG_SUGGESTIONS, TICKETS, WORKSPACE } from "./_data";
-import { HelpWell, IntegrationsWell } from "./_settings-extra";
+import { ME, PROMISE_DAYS, TAG_COLORS, TAG_SUGGESTIONS, TICKETS, WORKSPACE } from "./_data";
+import { HelpWell, IntegrationsWell, SystemStatusWell } from "./_settings-extra";
 import { ActivityWell } from "./_extra-l";
 import { SetupWell } from "./_extra-n";
 import { CarrierConnectWell } from "./_extra-x";
 import { WorkspaceWell } from "./_extra-p";
 import { UsageWell } from "./_extra-w";
+import { DEFAULT_MATRIX, type ChannelId } from "./_state";
 import { PageBar, Well, WellTitle, useApp } from "./_ui";
 
 const LANGS = [
@@ -48,51 +52,11 @@ const ZONES = [
   { value: "lon", label: "Londra (GMT+0)" },
 ];
 
-const QUICK: readonly SettingsTab[] = [
-  {
-    value: "genel",
-    label: "Genel",
-    icon: <SlidersHorizontal />,
-    content: (
-      <SettingsSection title="Bölge" description="Tarih, saat ve tutarlar bu ayarlara göre yazılır.">
-        <SettingsRow label="Dil" hint="Arayüz metinleri">
-          <Select label="Dil" hideLabel defaultValue="tr" items={LANGS} />
-        </SettingsRow>
-        <SettingsRow label="Saat Dilimi">
-          <Select label="Saat Dilimi" hideLabel defaultValue="ist" items={ZONES} />
-        </SettingsRow>
-      </SettingsSection>
-    ),
-  },
-  {
-    value: "bildirim",
-    label: "Bildirimler",
-    icon: <Bell />,
-    content: (
-      <SettingsSection title="Anında Bildirim" description="Bu cihazda geçerli.">
-        <Switch label="Acil Talep Geldiğinde" hint="Öncelik Acil olan her yeni talep." defaultChecked />
-        <Switch label="Sipariş Geciktiğinde" hint="Kargo teslim tarihini geçince." defaultChecked />
-        <Switch label="Asistan İşi Bitirdiğinde" hint="Uzun planlar tamamlanınca." />
-      </SettingsSection>
-    ),
-  },
-  {
-    value: "gizlilik",
-    label: "Gizlilik",
-    icon: <Shield />,
-    content: (
-      <SettingsSection title="Veri" description="Asistanın neyi gördüğünü belirler.">
-        <Switch label="Asistan Sipariş Tutarlarını Görsün" hint="Kapatırsan özetlerde tutar yerine adet yazılır." defaultChecked />
-        <Switch label="Sohbet Geçmişini Sakla" hint="Kapatırsan sohbetler 30 gün sonra silinir." defaultChecked />
-      </SettingsSection>
-    ),
-  },
-];
-
 const SHORTCUTS: readonly { keys: readonly string[]; label: string; spoken: string }[] = [
   { keys: ["⌘", "K"], label: "Komut paletini aç", spoken: "Command K" },
   { keys: ["⌘", "B"], label: "Kenar çubuğunu daralt", spoken: "Command B" },
   { keys: ["↑", "↓"], label: "Komut paletinde gezin", spoken: "Yukarı Aşağı" },
+  { keys: ["/"], label: "Gelen kutusunda ara", spoken: "Eğik Çizgi" },
   { keys: ["Esc"], label: "Açık pencereyi kapat", spoken: "Escape" },
   { keys: ["⇧", "↵"], label: "Asistanda yeni satır", spoken: "Shift Enter" },
 ];
@@ -111,6 +75,16 @@ const WEBHOOK_TABS = [
 ] as const;
 
 /** Webhook testinin dökümü: komut, bekleme, Pusula'nın gönderdiği olay ve alıcının yanıtı. */
+/** Yükün önceki sürümünden farkı; yeni hali yukarıdaki örnekle aynı. */
+const PAYLOAD_CHANGES: readonly DiffLine[] = [
+  { type: "ctx", text: "{" },
+  { type: "del", text: '  "olay": "yeni_talep",' },
+  { type: "del", text: '  "talep": 1186' },
+  { type: "add", text: '  "olay": "talep.acildi",' },
+  { type: "add", text: '  "talep": "PSL-1186"' },
+  { type: "ctx", text: "}" },
+];
+
 const WEBHOOK_TEST = [
   { kind: "command", text: `curl -X POST ${WEBHOOK_URL} -d '{"olay":"test"}'` },
   { kind: "comment", text: "Pusula imzalı bir deneme olayı gönderiyor" },
@@ -129,26 +103,36 @@ const PORTRAIT = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http
 <circle cx="120" cy="98" r="50" fill="url(#f)"/>
 </svg>`)}`;
 
-const SECTIONS = [
-  { id: "ayar-profil", label: "Profil" },
-  { id: "ayar-bildirim", label: "Bildirimler" },
-  { id: "ayar-gorunum", label: "Görünüm" },
-  { id: "ayar-satis", label: "Satış" },
-  { id: "ayar-guvenlik", label: "Güvenlik" },
-  { id: "ayar-kisayol", label: "Kısayollar" },
-  { id: "ayar-etiket", label: "Etiketler" },
-  { id: "ayar-alan", label: "Dosya Alanı" },
-  { id: "ayar-entegrasyon", label: "Entegrasyonlar" },
-  { id: "ayar-webhook", label: "Webhook" },
-  { id: "ayar-yardim", label: "Yardım" },
+/**
+ * Ayar sekmeleri. Her sekmenin kartları kendi bölüm menüsünde sayılır; menüde
+ * olmayan kart yoktur. `?view=settings&tab=…` sekmeyi, `#ayar-…` kartın
+ * sekmesini açar.
+ */
+const TABS = [
+  { value: "account", label: "Hesap", sections: [{ id: "ayar-profil", label: "Profil" }, { id: "ayar-gorunum", label: "Görünüm" }, { id: "ayar-imza", label: "İmza" }, { id: "ayar-guvenlik", label: "Güvenlik" }] },
+  { value: "notifications", label: "Bildirimler", sections: [{ id: "ayar-bildirim", label: "Olaylar" }, { id: "ayar-kanal", label: "Kanallar" }, { id: "ayar-ozet", label: "Günlük Özet" }] },
+  { value: "workspace", label: "Çalışma Alanı", sections: [{ id: "ayar-kurulum", label: "Kurulum" }, { id: "ayar-alanlar", label: "Alanlar" }, { id: "ayar-satis", label: "Satış" }, { id: "ayar-etiket", label: "Etiketler" }] },
+  { value: "usage", label: "Kullanım", sections: [{ id: "ayar-asistan-limit", label: "Asistan" }, { id: "ayar-alan", label: "Dosya Alanı" }, { id: "ayar-etkinlik", label: "Etkinlik" }] },
+  { value: "integrations", label: "Entegrasyonlar", sections: [{ id: "ayar-entegrasyon", label: "Uygulamalar" }, { id: "ayar-kargo", label: "Kargo Firması" }, { id: "ayar-webhook", label: "Webhook" }] },
+  { value: "help", label: "Yardım", sections: [{ id: "ayar-yardim", label: "Rehberler" }, { id: "ayar-durum", label: "Sistem Durumu" }, { id: "ayar-kisayol", label: "Kısayollar" }] },
+] as const;
+type SettingsTabId = (typeof TABS)[number]["value"];
+const tabOfHash = (hash: string) => TABS.find((t) => t.sections.some((s) => `#${s.id}` === hash))?.value;
+
+/** Ayarlar'da açılıp kapanan olaylar: Bildirimler → Tercihler tablosunun satırları. */
+const EVENTS = [
+  { id: "acil", label: "Acil Talepler", hint: "Öncelik Acil olan her yeni talep." },
+  { id: "gecikme", label: "Geciken Siparişler", hint: "Kargo teslim tarihini geçince." },
+  { id: "bahsedilme", label: "Senden Bahsedildiğinde", hint: "Yorumlarda ve notlarda." },
+  { id: "onay", label: "Onay İstekleri", hint: "İndirim ve iade onayları." },
+  { id: "ozet", label: "Haftalık Özet", hint: "Pazartesi 09.00." },
 ] as const;
 
 export function AyarlarPage() {
-  const { notify } = useApp();
+  const { notify, params, navigate, prefs, setPrefs } = useApp();
   const [quickOpen, setQuickOpen] = useState(false);
   const [signature, setSignature] = useState(`${ME.name}\n${ME.role} · ${WORKSPACE.name}\n0258 *** 41 07`);
   const [twoStep, setTwoStep] = useState(true);
-  const [digestAt, setDigestAt] = useState(8 * 60 + 30);
   const [handSign, setHandSign] = useState<SignatureValue>(null);
   const [verified, setVerified] = useState(false);
   const [otpError, setOtpError] = useState<string | undefined>();
@@ -156,27 +140,109 @@ export function AyarlarPage() {
   const [tagColor, setTagColor] = useState<string>(TAG_COLORS[0].value);
   const usedTags = new Set(TICKETS.flatMap((t) => t.tags));
 
-  return (
-    <div className="flex min-h-full flex-col">
-      <PageBar
-        title="Ayarlar"
-        crumb="Çalışma Alanı"
-        description={`${WORKSPACE.name} · ${WORKSPACE.plan} · Değişiklikler Anında Kaydedilir`}
-        actions={
-          // Tetikleyici Pusula'nın başlık butonu (öteki sayfalarla aynı boy); pencere kontrollü.
-          <>
-            <Button variant="secondary" size="sm" aria-haspopup="dialog" onClick={() => setQuickOpen(true)}>
-              <Settings2 aria-hidden />
-              Hızlı Ayarlar
-            </Button>
-            <SettingsDialog tabs={QUICK} open={quickOpen} onOpenChange={setQuickOpen} title="Hızlı Ayarlar" description="Bu cihazdaki Pusula tercihleri." />
-          </>
-        }
-      />
+  const [lang, setLang] = useState("tr");
+  const [zone, setZone] = useState("ist");
 
-      <TocNav label="Ayar Bölümleri" sections={SECTIONS} className="px-4 pt-4 sm:px-6" />
+  // Sekme adreste: önce `tab`, yoksa `#ayar-…` kartının sekmesi, o da yoksa ilk sekme.
+  const [hashTab, setHashTab] = useState<SettingsTabId | undefined>(() => (typeof window === "undefined" ? undefined : tabOfHash(window.location.hash)));
+  const tab: SettingsTabId = TABS.find((t) => t.value === params.tab)?.value ?? hashTab ?? "account";
+  // Açılan sekme bir daha sökülmez (yazılan alan kaybolmasın); açılmayan hiç çizilmez.
+  const [opened, setOpened] = useState<readonly SettingsTabId[]>([tab]);
+  if (!opened.includes(tab)) setOpened([...opened, tab]);
+  useEffect(() => {
+    const follow = () => {
+      const next = tabOfHash(window.location.hash);
+      if (!next) return;
+      setHashTab(next);
+      navigate("settings", { tab: next });
+      // Panel çizildikten sonra kartın başına in.
+      window.setTimeout(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" }), 60);
+    };
+    // Adres sekmeyi açıkça söylüyorsa eski `#` onu ezmez.
+    if (!params.tab) follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+    // Yalnız açılışta ve adres değişince: `navigate` sabit, sekme tıklaması bu yoldan geçmez.
+  }, []);
 
-      <div className="grid grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-2">
+  // Telefonda sekme şeridi kayar; bağlantıyla açılan sekme şeridin görünen yerine gelir.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const active = tabsRef.current?.querySelector<HTMLElement>("[role=tab][aria-selected=true]");
+    const strip = active?.closest<HTMLElement>("[role=tablist]");
+    if (!active || !strip) return;
+    const a = active.getBoundingClientRect();
+    const s = strip.getBoundingClientRect();
+    strip.scrollLeft += a.left - s.left - (s.width - a.width) / 2;
+  }, [tab]);
+
+  const eventSwitch = (id: string, label: string, hint: string) => (
+    <Switch
+      key={id}
+      label={label}
+      hint={hint}
+      checked={(prefs.matrix[id] ?? []).length > 0}
+      onChange={(e) => {
+        const on = e.target.checked;
+        setPrefs((p) => ({ ...p, matrix: { ...p.matrix, [id]: on ? DEFAULT_MATRIX[id] : [] } }));
+      }}
+    />
+  );
+  const channelBox = (id: ChannelId, label: string, hint: string) => (
+    <Checkbox
+      label={label}
+      hint={hint}
+      checked={prefs.channels[id]}
+      onChange={(e) => {
+        const on = e.target.checked;
+        setPrefs((p) => ({ ...p, channels: { ...p.channels, [id]: on } }));
+      }}
+    />
+  );
+
+  // Hızlı Ayarlar aynı kayıtları gösterir: burada değişen sayfada da değişir.
+  const quick: readonly SettingsTab[] = [
+    {
+      value: "genel",
+      label: "Genel",
+      icon: <SlidersHorizontal />,
+      content: (
+        <SettingsSection title="Bölge" description="Tarih, saat ve tutarlar bu ayarlara göre yazılır.">
+          <SettingsRow label="Dil" hint="Arayüz metinleri">
+            <Select label="Dil" hideLabel value={lang} onValueChange={(v) => v && setLang(v)} items={LANGS} />
+          </SettingsRow>
+          <SettingsRow label="Saat Dilimi">
+            <Select label="Saat Dilimi" hideLabel value={zone} onValueChange={(v) => v && setZone(v)} items={ZONES} />
+          </SettingsRow>
+        </SettingsSection>
+      ),
+    },
+    {
+      value: "bildirim",
+      label: "Bildirimler",
+      icon: <Bell />,
+      content: (
+        <SettingsSection title="Olaylar" description="Bildirimler sayfasındaki tercihlerle aynı kayıt.">
+          {EVENTS.slice(0, 3).map((e) => eventSwitch(e.id, e.label, e.hint))}
+        </SettingsSection>
+      ),
+    },
+    {
+      value: "gizlilik",
+      label: "Gizlilik",
+      icon: <Shield />,
+      content: (
+        <SettingsSection title="Veri" description="Asistanın neyi gördüğünü belirler.">
+          <Switch label="Asistan Sipariş Tutarlarını Görsün" hint="Kapatırsan özetlerde tutar yerine adet yazılır." defaultChecked />
+          <Switch label="Sohbet Geçmişini Sakla" hint="Kapatırsan sohbetler 30 gün sonra silinir." defaultChecked />
+        </SettingsSection>
+      ),
+    },
+  ];
+
+  const panels: Record<SettingsTabId, ReactNode> = {
+    account: (
+      <>
         <Well labelledBy="ayar-profil">
           <WellTitle id="ayar-profil" hint="Yanıtlarının altında müşteriye görünür.">
             Profil
@@ -184,7 +250,7 @@ export function AyarlarPage() {
           <div className="grid grid-cols-1 gap-4">
             <div className="flex items-center gap-4">
               <div className="size-20 shrink-0 overflow-hidden rounded-full bg-overlay shadow-raised">
-                <HalftoneImage src={PORTRAIT} alt={`${ME.name} profil fotoğrafı, yarım ton önizleme`} cell={6} className="size-full text-primary" />
+                <HalftoneImage src={PORTRAIT} alt={`${ME.name} profil fotoğrafı, yarım ton önizleme`} cell={3} className="size-full text-primary" />
               </div>
               <div className="min-w-0">
                 <p className="text-small font-medium text-strong">Profil Fotoğrafı</p>
@@ -201,11 +267,11 @@ export function AyarlarPage() {
               hint="Müşteriye giden yanıtlar bu adresten çıkar."
             />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Select label="Dil" defaultValue="tr" items={LANGS} />
-              <Select label="Saat Dilimi" defaultValue="ist" items={ZONES} />
+              <Select label="Dil" value={lang} onValueChange={(v) => v && setLang(v)} items={LANGS} />
+              <Select label="Saat Dilimi" value={zone} onValueChange={(v) => v && setZone(v)} items={ZONES} />
             </div>
             <Textarea
-              label="E-posta İmzası"
+              label="E-Posta İmzası"
               value={signature}
               onChange={(e) => setSignature(e.target.value)}
               maxLength={160}
@@ -216,32 +282,9 @@ export function AyarlarPage() {
           <Divider label="Mesai Dışı" align="start" tone="soft" className="my-3" />
           <div className="grid grid-cols-1 divide-y divide-line-soft">
             <Switch label="Otomatik Yanıt" hint="18.00–09.00 arası gelen taleplere sabah dönüleceği yazılır." defaultChecked />
-            <Switch label="Acil Talepte Beni Ara" hint="Mesai dışında yalnızca Acil öncelikte." />
           </div>
         </Well>
-
-        <Well labelledBy="ayar-bildirim">
-          <WellTitle id="ayar-bildirim" hint="Ne zaman ve nereden haber verelim?">
-            Bildirim Tercihleri
-          </WellTitle>
-          <div className="grid grid-cols-1 divide-y divide-line-soft">
-            <Switch label="Acil Talepler" hint="Öncelik Acil olan her yeni talep." defaultChecked />
-            <Switch label="Geciken Siparişler" hint="Kargo teslim tarihini geçince." defaultChecked />
-            <Switch label="Haftalık Özet" hint="Pazartesi 09.00, ekibin tamamına." />
-          </div>
-          <Divider label="Kanallar" align="start" tone="soft" className="my-3" />
-          <div className="grid grid-cols-1">
-            <Checkbox label="Uygulama İçi" hint="Üst çubuktaki zil." defaultChecked />
-            <Checkbox label="E-Posta" hint={ME.email} defaultChecked />
-            <Checkbox label="SMS" hint="Yalnızca acil talepler için." />
-          </div>
-          <Divider label="Ses" align="start" tone="soft" className="my-3" />
-          <div className="flex flex-wrap items-center gap-5">
-            <Dial label="Bildirim Sesi" min={0} max={100} step={5} defaultValue={60} unit="%" size={112} />
-            <p className="max-w-56 text-small text-muted">Uygulama içi bildirimin bu cihazdaki sesi; sıfırda bildirim sessiz gelir.</p>
-          </div>
-        </Well>
-
+        <div className="grid grid-cols-1 gap-4">
         <Well labelledBy="ayar-gorunum">
           <WellTitle id="ayar-gorunum" hint="Seçim bu tarayıcıda saklanır.">
             Görünüm
@@ -254,6 +297,7 @@ export function AyarlarPage() {
             <RadioGroup
               name="yogunluk"
               legend="Tablo Yoğunluğu"
+              orientation="horizontal"
               defaultValue="rahat"
               options={[
                 { value: "rahat", label: "Rahat", hint: "Sayfada 8 talep" },
@@ -262,25 +306,22 @@ export function AyarlarPage() {
             />
           </div>
         </Well>
-
-        <Well labelledBy="ayar-satis">
-          <WellTitle id="ayar-satis" hint="Teklif ve sipariş formlarında uygulanır.">
-            Satış Kuralları
+        <Well labelledBy="ayar-imza">
+          <WellTitle id="ayar-imza" hint="Teslim tutanaklarının altına basılır; çizerek ya da adını yazarak.">
+            Teslim Tutanağı İmzası
           </WellTitle>
-          <div className="grid grid-cols-1 gap-6">
-            <Slider label="Temsilcinin Verebileceği En Yüksek İndirim" defaultValue={0.12} min={0} max={0.3} step={0.01} format={{ style: "percent" }} marks={[0, 0.1, 0.2, 0.3]} showMarkLabels />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <NumberField label="En Az Sipariş" defaultValue={2500} min={0} step={250} format={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }} hint="Altında sipariş açılamaz." />
-              <NumberField label="Teslim Süresi" defaultValue={4} min={1} max={21} hint="İş günü; aşınca sipariş Gecikti olur." />
-            </div>
-          </div>
+          <SignaturePad label="İmzan" name="imza" height={196} onValueChange={setHandSign} />
+          <p className="mt-2 text-small text-muted" aria-live="polite">
+            {handSign === null ? "Henüz imza yok." : handSign.kind === "drawn" ? "Çizilen imza tutanaklara eklenecek." : `“${handSign.name}” adıyla imzalanacak.`}
+          </p>
         </Well>
-
-        <Well labelledBy="ayar-guvenlik">
+        </div>
+        <Well labelledBy="ayar-guvenlik" className="lg:col-span-2">
           <WellTitle id="ayar-guvenlik" hint="Hesaba yeni bir cihazdan girerken SMS kodu sorulur.">
             Güvenlik
           </WellTitle>
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 content-start gap-4">
             <Switch
               label="İki Adımlı Doğrulama"
               hint="0532 *** ** 47 numarasına kod gönderilir."
@@ -295,9 +336,11 @@ export function AyarlarPage() {
               verified ? (
                 <BannerAlert tone="success" title="İki Adımlı Doğrulama Açık" description="Yeni cihazlarda giriş yaparken SMS kodu sorulacak." announce />
               ) : (
-                <div className="grid grid-cols-1 gap-3 rounded-lg bg-surface p-4 ring-1 ring-inset ring-line-soft">
+                <div className="grid grid-cols-1 gap-3 rounded-lg bg-surface p-3 ring-1 ring-inset ring-line-soft sm:p-4">
                   <InputOTP
                     label="Doğrulama Kodu"
+                    // Telefonda hane 44 px; altısı 390 px ekrana sığar.
+                    className="max-sm:[&_[role=group]]:gap-1 max-sm:[&_input]:w-11"
                     hint="Telefonuna gelen 6 haneli kodu yaz."
                     error={otpError}
                     onValueChange={() => setOtpError(undefined)}
@@ -314,30 +357,73 @@ export function AyarlarPage() {
               )
             ) : null}
             <p className="text-small text-muted">Ekipte {WORKSPACE.seats.used} kişiden 4'ü iki adımlı doğrulamayı açtı.</p>
-            {/* Form yok: örnek uygulamada şifre gönderilmez (tarayıcının şifre kaydetme sorusu açılmasın, _login.tsx). */}
-            <PasswordField label="Yeni Şifre" name="new-password" />
+          </div>
+          <div className="grid grid-cols-1 content-start gap-4">
+            {/* Hesap şifresi yok (giriş bağlantıyla); alan yalnız indirilen dosyayı korur ve gönderilmez. */}
+            <PasswordField label="Dışa Aktarma Parolası" name="export-password" />
+            <p className="text-small text-muted">İndirilen müşteri listeleri bu parolayla açılır. Giriş parolasızdır.</p>
+          </div>
           </div>
         </Well>
-
-        <section aria-labelledby="ayar-kisayol" className="flex h-full flex-col rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line sm:p-5">
-          <WellTitle id="ayar-kisayol" hint="Mac'te ⌘, Windows ve Linux'ta Ctrl.">
-            Klavye Kısayolları
+      </>
+    ),
+    notifications: (
+      <>
+        <Well labelledBy="ayar-bildirim">
+          <WellTitle id="ayar-bildirim" hint="Hangi olaylarda haber verelim? Olay başına kanal, Bildirimler sayfasındaki Tercihler'de.">
+            Olaylar
           </WellTitle>
-          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-1">
-            {SHORTCUTS.map((s) => (
-              <li key={s.label} className="flex items-center justify-between gap-3 border-b border-line-soft py-2.5 text-base text-body">
-                {s.label}
-                {s.keys.length > 1 ? <KbdCombo keys={s.keys} label={s.spoken} /> : <Kbd label={s.spoken}>{s.keys[0]}</Kbd>}
-              </li>
-            ))}
-          </ul>
-        </section>
-
+          <div className="grid grid-cols-1 divide-y divide-line-soft">
+            {EVENTS.map((e) => eventSwitch(e.id, e.label, e.hint))}
+            <Switch label="Acil Talepte Beni Ara" hint="Yalnızca mesai dışında, Acil öncelikte." />
+          </div>
+        </Well>
+        <Well labelledBy="ayar-kanal">
+          <WellTitle id="ayar-kanal" hint="Bildirimler hangi yoldan gelsin?">
+            Kanallar
+          </WellTitle>
+          <div className="grid grid-cols-1">
+            {channelBox("app", "Uygulama İçi", "Üst çubuktaki zil.")}
+            {channelBox("mail", "E-Posta", ME.email)}
+            {channelBox("sms", "SMS", "Acil talep ve yanıt süresi uyarıları.")}
+          </div>
+          <Divider label="Ses" align="start" tone="soft" className="my-3" />
+          <div className="flex flex-wrap items-center gap-5">
+            <Dial label="Bildirim Sesi" min={0} max={100} step={5} defaultValue={60} unit="%" size={112} />
+            <p className="max-w-56 text-small text-muted">Uygulama içi bildirimin bu cihazdaki sesi; sıfırda bildirim sessiz gelir.</p>
+          </div>
+        </Well>
+        <Well labelledBy="ayar-ozet" className="lg:col-span-2">
+          <WellTitle id="ayar-ozet" hint={`Her sabah ${formatClock(prefs.digestAt)}'da gelen kutusu ve geciken siparişlerin özeti e-postayla gelir.`}>
+            Günlük Özet Saati
+          </WellTitle>
+          <div className="grid flex-1 grid-cols-1 content-center rounded-xl bg-surface px-4 pt-5 pb-4 ring-1 ring-inset ring-line-soft">
+            <TimeScrubber label="Günlük Özet Saati" value={prefs.digestAt} onValueChange={(digestAt) => setPrefs((p) => ({ ...p, digestAt }))} hint="Hafta İçi Her Gün" />
+          </div>
+        </Well>
+      </>
+    ),
+    workspace: (
+      <>
+        <SetupWell />
+        <WorkspaceWell />
+        <Well labelledBy="ayar-satis" className="lg:col-span-2">
+          <WellTitle id="ayar-satis" hint="Teklif ve sipariş formlarında uygulanır.">
+            Satış Kuralları
+          </WellTitle>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-2">
+            <Slider label="Temsilcinin Verebileceği En Yüksek İndirim" defaultValue={0.12} min={0} max={0.3} step={0.01} format={{ style: "percent" }} marks={[0, 0.1, 0.2, 0.3]} showMarkLabels />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <NumberField label="En Az Sipariş" defaultValue={2500} min={0} step={250} format={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }} hint="Altında sipariş açılamaz." />
+              <NumberField label="Teslim Süresi" defaultValue={PROMISE_DAYS} min={1} max={21} hint="Gün; aşınca sipariş Gecikti olur." />
+            </div>
+          </div>
+        </Well>
         <Well labelledBy="ayar-etiket" className="lg:col-span-2">
           <WellTitle id="ayar-etiket" hint={`Gelen kutusunda ${usedTags.size} etiket kullanılıyor.`}>
             Talep Etiketleri
           </WellTitle>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-5 md:grid-cols-[minmax(0,1fr)_16rem]">
             <TagInput
               label="Hızlı Etiketler"
               value={tags}
@@ -348,7 +434,7 @@ export function AyarlarPage() {
             />
             {/* Sakin Akış: renk seçici (ton şeridi + hazır renkler) gerektiğinde açılır; kapalıyken
                 yalnız seçili renk ve ad. Gökkuşağı şerit sayfanın vurgu tavanını aşıyordu. */}
-            <details className="group self-start rounded-lg bg-surface ring-1 ring-inset ring-line-soft open:p-3 md:row-span-2 md:w-64">
+            <details className="group self-start rounded-lg bg-surface ring-1 ring-inset ring-line-soft open:p-3 md:mt-6">
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2.5 rounded-lg px-3 text-small font-medium text-strong group-open:mb-2 group-open:min-h-0 group-open:px-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus [&::-webkit-details-marker]:hidden">
                 {/* token-ok: nokta rengi kullanıcının seçtiği etiket rengi (veri) */}
                 <span aria-hidden className="size-4 shrink-0 rounded-full ring-1 ring-line" style={{ backgroundColor: tagColor }} />
@@ -357,11 +443,11 @@ export function AyarlarPage() {
               </summary>
               <ColorPicker label="Etiket Rengi" value={tagColor} onValueChange={setTagColor} presets={TAG_COLORS} />
             </details>
-            <section aria-labelledby="ayar-etiket-kullanim" className="grid content-start gap-2">
+            <section aria-labelledby="ayar-etiket-kullanim" className="grid content-start gap-2 md:col-span-2">
               <h3 id="ayar-etiket-kullanim" className="text-small font-semibold text-strong">
                 Son 8 Günde Kullanım
               </h3>
-              <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
                 {tags.map((tag) => {
                   const count = TICKETS.filter((t) => t.tags.includes(tag)).length;
                   return (
@@ -377,34 +463,17 @@ export function AyarlarPage() {
             </section>
           </div>
         </Well>
-
-        <Well labelledBy="ayar-ozet">
-          <WellTitle id="ayar-ozet" hint={`Her sabah ${formatClock(digestAt)}'da gelen kutusu ve geciken siparişlerin özeti e-postayla gelir.`}>
-            Günlük Özet Saati
-          </WellTitle>
-          <div className="rounded-xl bg-surface px-4 pt-5 pb-4 ring-1 ring-inset ring-line-soft">
-            <TimeScrubber label="Günlük Özet Saati" value={digestAt} onValueChange={setDigestAt} hint="Hafta İçi Her Gün" />
-          </div>
-        </Well>
-
-        <Well labelledBy="ayar-imza">
-          <WellTitle id="ayar-imza" hint="Teslim tutanaklarının altına basılır; çizerek ya da adını yazarak.">
-            Teslim Tutanağı İmzası
-          </WellTitle>
-          <SignaturePad label="İmzan" name="imza" onValueChange={setHandSign} />
-          <p className="text-small text-muted" aria-live="polite">
-            {handSign === null ? "Henüz imza yok." : handSign.kind === "drawn" ? "Çizilen imza tutanaklara eklenecek." : `“${handSign.name}” adıyla imzalanacak.`}
-          </p>
-        </Well>
-
+      </>
+    ),
+    usage: (
+      <>
         <UsageWell />
-
         <Well labelledBy="ayar-alan" className="lg:col-span-2">
           <WellTitle id="ayar-alan" hint={`${WORKSPACE.plan}: ${WORKSPACE.storage.totalGb} GB. Lejanttaki bir kalemin üzerine gel, payı öne çıksın.`}>
             Dosya Alanı
           </WellTitle>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl bg-surface p-5 ring-1 ring-inset ring-line-soft">
+            <div className="flex flex-col gap-5 rounded-xl bg-surface p-5 ring-1 ring-inset ring-line-soft">
               <SegmentedMeter
                 size="lg"
                 label="Kullanılan Alan"
@@ -412,6 +481,12 @@ export function AyarlarPage() {
                 segments={WORKSPACE.storage.parts}
                 format={(n) => `${n.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} GB`}
               />
+              <p className="mt-auto flex items-baseline justify-between gap-3 border-t border-line-soft pt-4 text-base text-body">
+                Boş Alan
+                <span className="font-medium text-strong tabular-nums">
+                  {(WORKSPACE.storage.totalGb - WORKSPACE.storage.usedGb).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} GB
+                </span>
+              </p>
             </div>
             {/* Kategoriye göre: her kalem kendi tik ölçeğinde, plan alanına (10 GB) oranla; renk bölümlü ölçerdekiyle aynı. */}
             <section aria-labelledby="ayar-alan-kalem" className="grid content-start gap-4 rounded-xl p-5 ring-1 ring-inset ring-line-soft">
@@ -433,23 +508,83 @@ export function AyarlarPage() {
             </section>
           </div>
         </Well>
-
+        <ActivityWell />
+      </>
+    ),
+    integrations: (
+      <>
         <IntegrationsWell />
-
+        <CarrierConnectWell />
         <Well labelledBy="ayar-webhook" className="lg:col-span-2">
           <WellTitle id="ayar-webhook" hint="Yeni talep açılınca Pusula bu adrese POST atar; imza başlıkta.">
             Webhook ile Bağla
           </WellTitle>
-          <CodeBlock tabs={WEBHOOK_TABS} persist="pusula-webhook" aria-label="Webhook örneği" />
-          <Terminal title="Bağlantı Testi" lines={WEBHOOK_TEST} copyable={false} />
+          <div className="grid grid-cols-1 gap-4">
+            <CodeBlock tabs={WEBHOOK_TABS} persist="pusula-webhook" aria-label="Webhook örneği" />
+            <Terminal title="Bağlantı Testi" lines={WEBHOOK_TEST} copyable={false} />
+            <Accordion>
+              <AccordionItem title={<span className="text-base font-medium">Son Yük Değişikliği</span>}>
+                <FileDiff path="talep.json" lines={PAYLOAD_CHANGES} />
+              </AccordionItem>
+            </Accordion>
+          </div>
         </Well>
-
-        <ActivityWell />
-        <SetupWell />
-        <CarrierConnectWell />
-        <WorkspaceWell />
-
+      </>
+    ),
+    help: (
+      <>
         <HelpWell />
+        <SystemStatusWell />
+        <Well labelledBy="ayar-kisayol">
+          <WellTitle id="ayar-kisayol" hint="Mac'te ⌘, Windows ve Linux'ta Ctrl.">
+            Klavye Kısayolları
+          </WellTitle>
+          <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            {SHORTCUTS.map((s) => (
+              <li key={s.label} className="flex min-h-11 items-center justify-between gap-3 border-t border-line-soft py-2 text-base text-body">
+                {s.label}
+                {s.keys.length > 1 ? <KbdCombo keys={s.keys} label={s.spoken} /> : <Kbd label={s.spoken}>{s.keys[0]}</Kbd>}
+              </li>
+            ))}
+          </ul>
+        </Well>
+      </>
+    ),
+  };
+
+  return (
+    <div className="flex min-h-full flex-col">
+      <PageBar
+        title="Ayarlar"
+        crumb={TABS.find((t) => t.value === tab)?.label}
+        description={`${WORKSPACE.name} · ${WORKSPACE.plan} · Değişiklikler Anında Kaydedilir`}
+        actions={
+          // Tetikleyici Pusula'nın başlık butonu (öteki sayfalarla aynı boy); pencere kontrollü.
+          <>
+            <Button variant="secondary" size="sm" aria-haspopup="dialog" onClick={() => setQuickOpen(true)}>
+              <Settings2 aria-hidden />
+              Hızlı Ayarlar
+            </Button>
+            <SettingsDialog tabs={quick} open={quickOpen} onOpenChange={setQuickOpen} title="Hızlı Ayarlar" description="Sık değişen tercihler tek yerde." />
+          </>
+        }
+      />
+      <div ref={tabsRef} className="p-4 sm:p-6">
+        <Tabs
+          aria-label="Ayar Konuları"
+          value={tab}
+          onValueChange={(next) => navigate("settings", { tab: next })}
+          items={TABS.map((t) => ({
+            value: t.value,
+            label: t.label,
+            panel: opened.includes(t.value) ? (
+              <div className="grid grid-cols-1 gap-4">
+                <TocNav label={`${t.label} Bölümleri`} sections={t.sections} />
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{panels[t.value]}</div>
+              </div>
+            ) : null,
+          }))}
+        />
       </div>
     </div>
   );

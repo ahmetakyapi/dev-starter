@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect } from "storybook/test";
 import { HandCallout } from "@/components/ui/hand-callout";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { hydrateReduced } from "../_lib/hydrate";
 
 const meta = {
   title: "Bileşenler/Başlık ve Metin/El Yazısı Not",
@@ -52,4 +54,17 @@ export const AsButton: Story = {
       <HandCallout onClick={() => {}}>Demoyu Aç</HandCallout>
     </Frame>
   ),
+};
+
+export const HydratedReducedMotion: Story = {
+  tags: ["!autodocs"],
+  name: "Sunucuda Çizilen, Hareket Azaltmada",
+  play: async ({ canvasElement }) => {
+    const { page, errors, cleanup } = await hydrateReduced(canvasElement, <HandCallout>buradan başla</HandCallout>);
+    const [line, head] = [...page.querySelectorAll("path")];
+    await expect(parseFloat(getComputedStyle(line!).strokeDashoffset)).toBe(0);
+    await expect(getComputedStyle(head!).opacity).toBe("1");
+    await expect(errors).toEqual([]);
+    cleanup();
+  },
 };

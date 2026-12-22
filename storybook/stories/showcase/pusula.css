@@ -18,7 +18,8 @@
 
 [data-product="pusula"] {
   --chart-1: var(--primary);
-  --chart-2: color-mix(in oklab, var(--primary) 38%, var(--page-bg));
+  /* Kart üstünde 3:1 (ölçüldü: 3,1); %38 iken önceki dönem çizgisi 1,7:1 ile kayboluyordu. */
+  --chart-2: color-mix(in oklab, var(--primary) 76%, var(--page-bg));
   --chart-3: color-mix(in oklab, var(--text-strong) 34%, var(--page-bg));
   --chart-4: #f59e0b;
   --chart-5: #14b8a6;
@@ -52,7 +53,7 @@
      4,13, gövde #a1a1a1 4,07 ölçüldü. Soluk #ababad → 4,66, gövde #bcbcbe →
      5,6; ikisi arasında hala bir ton fark var. */
   --text-body: #bcbcbe;
-  --chart-2: color-mix(in oklab, var(--primary) 45%, var(--page-bg));
+  --chart-2: color-mix(in oklab, var(--primary) 62%, var(--page-bg));
   --chart-3: color-mix(in oklab, var(--text-strong) 42%, var(--page-bg));
   --chart-4: #fbbf24;
   --chart-5: #2dd4bf;
@@ -110,7 +111,8 @@
    1. Gri kuyu + beyaz karo: içerik zemini çok açık gri (açık tema), kartlar beyaz.
    2. Kart: gölge yok, kıl halka, 16 px köşe. Kuyu içindeki seçim karoları (rounded-md/sm)
       ve gri kuyular kendi dillerini korur.
-   3. Birincil eylem koyu hap; palet rengi yalnız bilgi taşıdığı yerde (grafik, durum, odak).
+   3. Birincil eylem vurgu renginde hap (22 Aralık 2026: siyah buton iki kez reddedildi); başka
+      yerde palet rengi yalnız bilgi taşır (grafik, durum, odak).
    4. Gri zeminde soluk metin ve durum yıkamaları 4,5:1'in üstünde (iki tema).
    5. Sayfa girişi: 480 ms, 2 px buğu, 6 px kayma; hareket azaltmada yalnız solma. */
 :root:not([data-theme="dark"]) .pusula-shell #icerik {
@@ -126,13 +128,13 @@
 }
 [data-product="pusula"] .pusula-shell #icerik :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-surface { border-radius: 1.25rem; }
 [data-product="pusula"] :is(.pusula-shell #icerik, .pusula-giris) :is(.bg-cta, .bg-primary.shadow-cta) {
-  background: var(--text-strong);
-  color: var(--page-bg);
+  background: var(--primary);
+  color: var(--on-primary);
   box-shadow: none;
   border-radius: 999px;
   padding-inline: 1rem;
 }
-[data-product="pusula"] :is(.pusula-shell #icerik, .pusula-giris) :is(.bg-cta, .bg-primary.shadow-cta):hover { filter: none; background: color-mix(in oklab, var(--text-strong) 84%, var(--page-bg)); }
+[data-product="pusula"] :is(.pusula-shell #icerik, .pusula-giris) :is(.bg-cta, .bg-primary.shadow-cta):hover { filter: none; background: var(--primary-hover); }
 [data-product="pusula"] .pusula-shell #icerik > div > header :is(a, button).rounded-md:not(.bg-primary) { border-radius: 999px; }
 /* Sayfa kökü: div.flex > PageBar (header) + gövde. Gövde her sayfa açılışında buğudan gelir. */
 .pusula-shell #icerik > div > header ~ * { animation: pusula-enter 480ms cubic-bezier(.22,1,.36,1) 80ms both; }

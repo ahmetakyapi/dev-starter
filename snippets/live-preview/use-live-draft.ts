@@ -95,12 +95,18 @@ export function useLiveDraft(key: string, fields: Record<string, string | null>,
     return () => window.clearTimeout(timer);
   }, [snapshot, pushed, key, session, save, preview]);
 
-  /** Kayıt yayına girdi: önizleme yayındaki hale döner. (React Compiler kendisi ezberler.) */
-  const markSaved = () => {
-    setSaved(latest.current.snapshot);
+  /**
+   * Kayıt yayına girdi: önizleme yayındaki hale döner. `sent`: kaydın GÖNDERİLDİĞİ andaki
+   * `snapshot`; istek sürerken yazılan metin yayında sayılmasın. Verilmezse bu `markSaved`ın
+   * çizimindeki hal (gönderen işleyici içinden çağrılıyorsa aynısı). (React Compiler ezberler.)
+   */
+  const markSaved = (sent: string = snapshot) => {
+    setSaved(sent);
+    // Kaydet eylemi sunucudaki taslağı da sildi (`clearDraft`): sonradan yazılan metin yeniden gitsin.
+    setPushed(sent);
     preview.current?.refresh();
   };
 
   const status: PreviewStatus = failed === snapshot ? "invalid" : snapshot !== pushed ? "saving" : snapshot !== saved ? "draft" : "live";
-  return { session, preview, status, markSaved };
+  return { session, preview, status, snapshot, markSaved };
 }

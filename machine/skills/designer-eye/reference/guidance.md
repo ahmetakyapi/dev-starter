@@ -21,7 +21,8 @@ değiştirilebildiğini söyle.
 - Ekranda bir tane, en üstte, listedekinden belirgin büyük.
 - Üç parça: fiille başlayan ad ("Elektriği Üzerine Al"), neden şimdi ("Taşınmadan
   en az 3 gün önce gerekir"), tahmini süre. Neden ve süre biliniyorsa yazılır, uydurulmaz.
-- Buton işin adını taşır: "Başvuruyu Aç". "Devam", "İleri" yalnız sıra belliyken.
+- Buton işin adını taşır: "Başvuruyu Aç". Adım akışında ara buton gideceği adımı söyler:
+  "Adrese Geç", "Ödemeye Geç"; son buton işi bitirir. "Devam", "İleri", "Sonraki" yazılmaz.
 - Bitince kart yerinde değişir: kısa onay, sonra yeni sıradaki adım. Kullanıcı
   listeye dönüp aramaz.
 - Sıra zorunlu değilse kullanıcı listeden başka işe geçebilir; atlanan iş kaybolmaz,

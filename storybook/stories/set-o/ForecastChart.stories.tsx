@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { ForecastChart } from "@/components/ui/forecast-chart";
 import { LeverCard } from "@/components/ui/lever-card";
+import { hydrateReduced } from "../_lib/hydrate";
 
 const LABELS = ["Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 const ACTUAL = [32.8, 33.5, 34.4, 35.1, 34.9, 35.2, null, null, null];
@@ -104,4 +105,20 @@ export const Empty: Story = {
       <ForecastChart title="Boş Seri" labels={["Nis", "May", "Haz"]} actual={[null, null, null]} current={[null, null, null]} format={pct} />
     </div>
   ),
+};
+
+export const HydratedReducedMotion: Story = {
+  tags: ["!autodocs"],
+  name: "Sunucuda Çizilen, Hareket Azaltmada",
+  play: async ({ canvasElement }) => {
+    const { page, errors, cleanup } = await hydrateReduced(
+      canvasElement,
+      <ForecastChart title="Sunucudan Gelen" labels={LABELS} actual={ACTUAL} current={CURRENT} format={pct} />,
+    );
+    await expect(errors).toEqual([]);
+    const dots = [...page.querySelectorAll<HTMLElement>("span.size-2\\.5")];
+    await expect(dots).toHaveLength(9);
+    for (const dot of dots) await expect(getComputedStyle(dot.parentElement!).opacity).toBe("1");
+    cleanup();
+  },
 };

@@ -133,6 +133,12 @@ if (!caseDir || !outputFile) {
   console.error('kullanim: node scripts/eval-check.mjs <eval-dizini> <ornek-dizini> <cikti-dosyasi>')
   process.exit(2)
 }
+// Kisa ad ("03-ui-labels") verilince ornegin kendi kurallari hic yuklenmez ve
+// cevap bos yere "gecti" gorunurdu; yanlis yol bir sonuc degil, hatadir.
+if (!fs.existsSync(path.join(caseDir, 'input.md'))) {
+  console.error(`ornek bulunamadi: ${caseDir}/input.md (tam yol ver: evals/<ad>/cases/<ornek>)`)
+  process.exit(2)
+}
 const output = fs.readFileSync(outputFile, 'utf8')
 const failures = answerMode
   ? evaluateAnswer(caseDir, output)

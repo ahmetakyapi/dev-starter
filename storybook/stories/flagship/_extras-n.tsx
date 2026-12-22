@@ -55,7 +55,7 @@ function RoastLevers() {
   const [on, setOn] = useState<Record<string, boolean>>({ a: true });
   const set = (k: string) => (c: boolean) => setOn((p) => ({ ...p, [k]: c }));
   return (
-    <LeverGrid label="Kavurma Kolları">
+    <LeverGrid label="Kavurma Kolları" className="sm:grid-cols-3 xl:grid-cols-3">
       <LeverCard title="Hafta Sonu Kavurmayı Artır" effect="+%6 Ciro" effectNote="tahmini" progress={0.7} progressLabel="Etki Güveni" checked={!!on.a} onCheckedChange={set("a")} icon={<Coffee />} description="Cumartesi ikinci parti." />
       <LeverCard title="Kargo Eşiğini Düşür" effect="+%3 Sipariş" effectNote="tahmini" progress={0.45} progressLabel="Etki Güveni" checked={!!on.b} onCheckedChange={set("b")} icon={<Truck />} description="Eşik 400 ₺ yerine 350 ₺." />
       <LeverCard title="Yeni Kafe Ortaklığı" effect="+%9 Ciro" effectNote="tahmini" progress={0.25} progressLabel="Etki Güveni" checked={!!on.c} onCheckedChange={set("c")} icon={<Store />} description="Karşıyaka için görüşme." />
@@ -63,90 +63,111 @@ function RoastLevers() {
   );
 }
 
-export function SecimN() {
+export function OptionCardsCell() {
   return (
-    <>
-      <Cell file="option-cards" name="Seçenek Kartları" note="Tek seçimli büyük kartlar: Önerilen rozeti, kilitli seçenekte gerekçe." span={3} align="stretch">
-        <ShipOptions />
-      </Cell>
-      <Cell file="choice-chips" name="Seçim Hapları" note="Çoklu seçim, üst sınır ve sayaç; sınıra gelince kalanlar pasifleşir." span={3} align="stretch">
-        <CafeChips />
-      </Cell>
-      <Cell file="lever-card" name="Kol Kartı" note="Açınca tahmine eklenen varsayım: etki ve güven çubuğu yan yana." span={6} align="stretch">
-        <RoastLevers />
-      </Cell>
-    </>
+    <Cell file="option-cards" name="Seçenek Kartları" note="Tek seçimli büyük kartlar: Önerilen rozeti, kilitli seçenekte gerekçe." align="stretch" span={3}>
+      <ShipOptions />
+    </Cell>
+  );
+}
+
+export function ChoiceChipsCell() {
+  return (
+    <Cell file="choice-chips" name="Seçim Hapları" note="Çoklu seçim, üst sınır ve sayaç; sınıra gelince kalanlar pasifleşir." align="stretch" span={3}>
+      <CafeChips />
+    </Cell>
+  );
+}
+
+export function LeverCardCell() {
+  return (
+    <Cell file="lever-card" name="Kol Kartı" note="Açınca tahmine eklenen varsayım: etki ve güven çubuğu yan yana." align="stretch" span={6}>
+      <RoastLevers />
+    </Cell>
   );
 }
 
 /* ── Veri ───────────────────────────────────────────────────────────────── */
-export function VeriN() {
+export function ValueDiffCell() {
   return (
-    <>
-      <Cell file="value-diff" name="Değer Farkı" note="Eski ve yeni değer alt alta; değişen parçalar vurgulu." span={3} align="stretch">
-        <ValueDiff
-          rows={[
-            { label: "Yürürlükteki Fiyat", groups: ["250", "gr", "Çekirdek", "180 ₺"], tone: "neutral" },
-            { label: "Yeni Fiyat", groups: ["250", "gr", "Çekirdek", "195 ₺"], tone: "good", note: "Çekirdek maliyeti arttı." },
-          ]}
-        />
-      </Cell>
-      <Cell file="factor-list" name="Etken Listesi" note="Bir önerinin ya da önceliğin nedenleri: ağırlıklı satırlar ve ipucu." span={3} align="stretch">
-        <FactorList
-          title="Neden Öncelikli"
-          severity="high"
-          factors={[
-            { label: "Hafta Kavurması", value: `${num.format(ROAST_TOTAL)} kg` },
-            { label: "Ciro Hedefi", value: `%${Math.round((OCTOBER_GOALS[0].value / OCTOBER_GOALS[0].goal) * 100)}`, hint: "Hedefin altında", tone: "warning" },
-            { label: "Bekleyen Sipariş", value: "14", hint: "Ortalama 2 gün" },
-          ]}
-        />
-      </Cell>
-    </>
+    <Cell file="value-diff" name="Değer Farkı" note="Eski ve yeni değer alt alta; değişen parçalar vurgulu." align="stretch" span={3}>
+      <ValueDiff
+        rows={[
+          { label: "Yürürlükteki Fiyat", groups: ["250", "gr", "Çekirdek", "₺180"], tone: "neutral" },
+          { label: "Yeni Fiyat", groups: ["250", "gr", "Çekirdek", "₺195"], tone: "good", note: "Çekirdek maliyeti arttı." },
+        ]}
+      />
+    </Cell>
+  );
+}
+
+export function FactorListCell() {
+  return (
+    <Cell file="factor-list" name="Etken Listesi" note="Bir önerinin ya da önceliğin nedenleri: ağırlıklı satırlar ve ipucu." align="stretch" span={3}>
+      <FactorList
+        className="mx-auto max-w-none"
+        title="Neden Öncelikli"
+        severity="high"
+        factors={[
+          { label: "Hafta Kavurması", value: `${num.format(ROAST_TOTAL)} kg` },
+          { label: "Ciro Hedefi", value: `%${Math.round((OCTOBER_GOALS[0].value / OCTOBER_GOALS[0].goal) * 100)}`, hint: "Hedefin üstünde" },
+          { label: "Bekleyen Sipariş", value: "14", hint: "Ortalama 2 gün" },
+        ]}
+      />
+    </Cell>
   );
 }
 
 /* ── Geri bildirim ──────────────────────────────────────────────────────── */
-export function GeriN() {
+export function InsightCalloutCell() {
   return (
-    <>
-      <Cell file="insight-callout" name="İçgörü Notu" note="Verinin yanında tek öneri: etiket, başlık, gerekçe ve eylem." span={3} align="stretch">
-        <InsightCallout
-          title="Cumartesi Kavurmayı Öne Al"
-          label="Öneri"
-          icon={Sparkles}
-          actions={<Button size="sm">Planla</Button>}
-        >
-          Web siparişlerinin çoğu hafta sonu geliyor; ikinci parti stok boşluğunu kapatır.
-        </InsightCallout>
-      </Cell>
-      <Cell file="policy-checks" name="Ön Kontroller" note="Onaydan önce kural denetimi: geçti, uyarı ya da kaldı." span={3} align="stretch">
-        <PolicyChecks
-          title="Ön Kontroller"
-          checks={[
-            { id: "a", label: "İndirim sınırı içinde", state: "pass" },
-            { id: "b", label: "Yönetici onayı gerekli", detail: "Aboneliklerde tek onay yetmiyor.", state: "warn" },
-            { id: "c", label: "Kafe seçimi", detail: "En az bir kafe seç.", state: "fail" },
-          ]}
-        />
-      </Cell>
-      <Cell file="impact-bar" name="Kota Etkisi" note="Mevcut + eklenecek miktar, sınıra karşı; aşımda uyarı rengi." span={6} size="sm">
-        <ImpactBar label="Aylık Kavurma Kapasitesi" current={ROAST_TOTAL * 3} added={ROAST_TOTAL} limit={ROAST_TOTAL * 5} format={(v) => `${num.format(v)} kg`} />
-      </Cell>
-    </>
+    <Cell file="insight-callout" name="İçgörü Notu" note="Verinin yanında tek öneri: etiket, başlık, gerekçe ve eylem." align="stretch" span={3}>
+      <InsightCallout
+        title="Cumartesi Kavurmayı Öne Al"
+        label="Öneri"
+        icon={Sparkles}
+        actions={<Button size="sm">Kavurmayı Planla</Button>}
+      >
+        Web siparişlerinin çoğu hafta sonu geliyor; ikinci parti stok boşluğunu kapatır.
+      </InsightCallout>
+    </Cell>
+  );
+}
+
+export function PolicyChecksCell() {
+  return (
+    <Cell file="policy-checks" name="Ön Kontroller" note="Onaydan önce kural denetimi: geçti, uyarı ya da kaldı." align="stretch" span={3}>
+      <PolicyChecks
+        title="Ön Kontroller"
+        checks={[
+          { id: "a", label: "İndirim sınırı içinde", state: "pass" },
+          { id: "b", label: "Yönetici onayı gerekli", detail: "Aboneliklerde tek onay yetmiyor.", state: "warn" },
+          { id: "c", label: "Kafe seçimi", detail: "En az bir kafe seç.", state: "fail" },
+        ]}
+      />
+    </Cell>
+  );
+}
+
+export function ImpactBarCell() {
+  return (
+    <Cell file="impact-bar" name="Kota Etkisi" note="Mevcut + eklenecek miktar, sınıra karşı; aşımda uyarı rengi." span={3} size="sm">
+      <ImpactBar className="mx-auto max-w-none" label="Aylık Kavurma Kapasitesi" current={ROAST_TOTAL * 3} added={ROAST_TOTAL} limit={ROAST_TOTAL * 5} format={(v) => `${num.format(v)} kg`} />
+    </Cell>
   );
 }
 
 /* ── Gezinme ────────────────────────────────────────────────────────────── */
-export function GezinmeN() {
+export function SetupCardCell() {
   const [step, setStep] = useState(2);
   return (
-    <Cell file="setup-card" name="Kurulum Kartı" note="Adım sayacı, atla ve ilerle; bitince tamamlandı metni." span={3} align="stretch">
+    <Cell file="setup-card" name="Kurulum Kartı" note="Adım sayacı, atla ve ilerle; bitince tamamlandı metni." align="stretch" span={3}>
       <SetupCard
         title="Kafeni Bağla"
         description="Sipariş akışı için bir kafe seç."
         step={step}
         total={4}
+        nextLabel="Kafe Seç"
         onSkip={() => setStep((s) => Math.min(s + 1, 5))}
         onNext={() => setStep((s) => Math.min(s + 1, 5))}
         doneText="Kurulum tamam."

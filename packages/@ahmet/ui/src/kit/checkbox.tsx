@@ -65,6 +65,8 @@ export function Checkbox({ label, hint, className, disabled, ...props }: Checkbo
           'peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-[0.3125rem] border border-line-strong bg-overlay shadow-raised transition-[background-color,border-color]',
           'checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary',
           'enabled:hover:border-primary-soft disabled:cursor-default',
+          // Etiketsiz kutu (tablo, liste seçimi) dokunmatikte 44 px alan tutar; çizim aynı kalır.
+          !label && "before:absolute before:-inset-[0.8125rem] before:content-[''] pointer-fine:before:hidden",
           !label && className,
         )}
         {...props}

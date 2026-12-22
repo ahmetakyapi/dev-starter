@@ -140,7 +140,7 @@ export function ArizaPage({ params, go }: PageProps) {
 
   const regionId = params.region && REGIONS.some((r) => r.id === params.region) ? params.region : null;
   const shown = regionId ? open.filter((o) => o.regionId === regionId) : open;
-  const recentFixed = list.filter((o) => o.kind === "plansiz" && o.status === "cozuldu").slice(0, 4);
+  const recentFixed = list.filter((o) => o.kind === "plansiz" && o.status === "cozuldu").slice(0, 6);
   const openAffected = open.reduce((s, o) => s + o.affected, 0);
   const openSensitive = open.reduce((s, o) => s + affectedSensitive(o), 0);
 
@@ -198,11 +198,11 @@ export function ArizaPage({ params, go }: PageProps) {
               {shown.length <= 2 && recentFixed.length ? (
                 <div className="border-t border-line-soft p-4 sm:p-5">
                   <p className="mb-2 text-small font-medium text-strong">Son Giderilen Kesintiler</p>
-                  <ul role="list" className="grid gap-2 text-small">
+                  <ul role="list" className="grid gap-2 text-small pointer-coarse:gap-3">
                     {recentFixed.map((o) => (
-                      <li key={o.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <li key={o.id} className="relative flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 pointer-coarse:min-h-11">
                         <span className="min-w-0">
-                          <a href={href("outages", { id: o.id })} className="kz-mono font-medium text-strong hover:underline">{o.id}</a>
+                          <a href={href("outages", { id: o.id })} className="kz-mono font-medium text-strong after:absolute after:inset-0 after:content-[''] hover:underline">{o.id}</a>
                           <span className="ml-2 text-body">{substation(o.substationId).name} · {o.cause}</span>
                         </span>
                         <span className="text-muted tabular-nums">{fmtNum(o.affected)} abone · {fmtDur(outageMin(o))}</span>
@@ -343,11 +343,11 @@ export function ArizaPage({ params, go }: PageProps) {
             detail: `${substation(c.transformer.substationId).name} bölgesinden gelen çağrıların hiçbiri bir arızaya bağlı değil.`,
             action: (
               <>
-                <a href={href("calls")} className="text-small font-medium text-strong underline-offset-2 hover:underline">Çağrıları Gör</a>
+                <a href={href("calls")} className="inline-flex min-h-11 items-center text-small font-medium text-strong underline-offset-2 hover:underline pointer-fine:min-h-0">Çağrıları Gör</a>
                 {canOps ? (
                   <Button
                     size="sm"
-                    variant="primary"
+                    variant="secondary"
                     onClick={() => {
                       const o = createOutageFromCalls(c.transformerId);
                       if (o) {

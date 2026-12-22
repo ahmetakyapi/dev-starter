@@ -28,11 +28,14 @@ import {
   periodStats,
   customer,
   num,
+  order,
   tl,
+  outcomeOf,
   tlCompact,
   type PeriodStats,
   type Ticket,
 } from "./_data";
+import { DEFAULT_MATRIX } from "./_state";
 import { CARD, Well, WellTitle, useApp } from "./_ui";
 
 /**
@@ -72,18 +75,21 @@ export function PanoOneriCard({ s, className }: { s: PeriodStats; className?: st
 
 /* ── Pano: sipariş hedefine etki ──────────────────────────────────────── */
 
-/** Yoldaki ve hazırlanan siparişler teslim edilirse dönem hedefinin ne kadarına ulaşılır. */
+/**
+ * Dönem cirosunun ne kadarı henüz teslim edilmedi. Taban "Dönem Hedefleri"
+ * ile aynı: bütün siparişler (iade dahil). Geciken sipariş de yoldadır;
+ * ayrı sayılınca iki kart aynı hedef için %91 ve %86 yazıyordu (22 Aralık 2026).
+ */
 export function OrderImpactCard({ s, className }: { s: PeriodStats; className?: string }) {
-  const delivered = s.orders.filter((o) => o.status === "Teslim Edildi").reduce((a, o) => a + o.total, 0);
-  const waiting = s.orders.filter((o) => o.status === "Yolda" || o.status === "Hazırlanıyor").reduce((a, o) => a + o.total, 0);
+  const waiting = s.orders.filter((o) => outcomeOf(o.status) === "Yolda").reduce((a, o) => a + o.total, 0);
   const goal = Math.round(MONTHLY_TARGET * TARGET_SCALE[s.period]);
-  const after = Math.round(((delivered + waiting) / goal) * 100);
+  const after = Math.round((s.revenue / goal) * 100);
   return (
-    <ChartCard className={cn(CARD, className)} id="pano-hedef-etki" label="Yoldaki Siparişlerin Hedefe Etkisi" value={`%${num.format(after)} olur`}>
+    <ChartCard className={cn(CARD, className)} id="pano-hedef-etki" label="Yoldaki Siparişlerin Hedefe Etkisi" value={tl.format(waiting)}>
       <div className="grid gap-4 px-3 pb-3">
-        <ImpactBar label="Dönem Ciro Hedefi" current={delivered} added={waiting} limit={goal} format={(n) => tlCompact.format(n)} />
+        <ImpactBar label="Dönem Ciro Hedefi" current={s.revenue - waiting} added={waiting} limit={goal} goal format={(n) => `₺${num.format(Math.round(n / 1000))} bin`} />
         <p className="text-small text-muted">
-          Teslim edilen {tl.format(delivered)}; yolda ya da hazırlanan {tl.format(waiting)} da teslim olursa hedefin %{num.format(after)} kadarı tamamlanır.
+          Henüz teslim edilmeyen siparişlerin tutarı. Hepsi teslim edilince dönem cirosu {tl.format(s.revenue)} olur, hedefin %{num.format(after)} kadarı.
         </p>
       </div>
     </ChartCard>
@@ -106,6 +112,8 @@ export function TicketPriorityFactors({ t }: { t: Ticket }) {
       title="Neden Öncelikli"
       severity={SEVERITY[t.priority] ?? "medium"}
       headingLevel={3}
+      // Çekmecedeki öteki bölümlerle aynı genişlik.
+      className="max-w-none"
       factors={[
         { label: "Öncelik", value: t.priority, tone: t.priority === "Acil" ? "danger" : t.priority === "Yüksek" ? "warning" : "neutral" },
         { label: "Bekleme", value: age === 0 ? "Bugün geldi" : `${num.format(age)} gündür açık`, tone: age >= 3 ? "warning" : "neutral" },
@@ -120,6 +128,9 @@ export function TicketPriorityFactors({ t }: { t: Ticket }) {
 
 export type CloseOutcome = "cozuldu" | "beklemede" | "ustlen";
 
+/** Onay butonu seçilen sonucun adını taşır. */
+const OUTCOME_ACTION: Record<CloseOutcome, string> = { cozuldu: "Talebi Kapat", beklemede: "Beklemeye Al", ustlen: "Talebi Üstlen" };
+
 export function CloseTicketDialog({
   t,
   open,
@@ -133,10 +144,26 @@ export function CloseTicketDialog({
   onConfirm: (outcome: CloseOutcome, notify: boolean) => void;
   mine: boolean;
 }) {
-  const [outcome, setOutcome] = useState<CloseOutcome>("cozuldu");
+  // Seçim yapılmadıysa öneri geçerli; öneri talebin durumundan çıkar, sabit değil.
+  const [outcome, setOutcome] = useState<CloseOutcome | null>(null);
   const [notify, setNotify] = useState(true);
   const unanswered = t.firstResponseMin === null;
-  const effective: CloseOutcome = unanswered && outcome === "cozuldu" ? "beklemede" : mine && outcome === "ustlen" ? "beklemede" : outcome;
+  const linked = t.orderId ? order(t.orderId) : undefined;
+  const lateOrder = linked?.status === "Gecikti" ? linked.id : undefined;
+  const waiting = t.status === "Beklemede";
+  const locks: Partial<Record<CloseOutcome, string>> = {
+    ...(unanswered ? { cozuldu: "Müşteriye henüz yanıt verilmedi; önce yanıtla." } : {}),
+    ...(waiting ? { beklemede: "Talep zaten beklemede." } : {}),
+    ...(mine ? { ustlen: "Talep zaten sende." } : {}),
+  };
+  // Yanıtsız ya da siparişi hala yolda kalan talep kapatılmaz: önce beklemeye alınır.
+  const ranked: readonly CloseOutcome[] = unanswered || lateOrder ? ["beklemede", "ustlen", "cozuldu"] : ["cozuldu", "beklemede", "ustlen"];
+  const suggested = ranked.find((o) => !locks[o]) ?? "beklemede";
+  const effective = outcome && !locks[outcome] ? outcome : suggested;
+  const extras = (value: CloseOutcome) => {
+    const reason = locks[value];
+    return { badge: value === suggested && !reason ? "Önerilen" : undefined, locked: reason ? { reason } : undefined };
+  };
   return (
     <Dialog
       open={open}
@@ -155,7 +182,7 @@ export function CloseTicketDialog({
               onOpenChange(false);
             }}
           >
-            Uygula
+            {OUTCOME_ACTION[effective]}
           </Button>
         </>
       }
@@ -166,9 +193,9 @@ export function CloseTicketDialog({
           value={effective}
           onValueChange={(v) => setOutcome(v as CloseOutcome)}
           options={[
-            { value: "cozuldu", title: "Çözüldü Olarak Kapat", description: "Müşteri bilgilendirilir, talep kapanır.", badge: unanswered ? undefined : "Önerilen", locked: unanswered ? { reason: "Müşteriye henüz yanıt verilmedi; önce yanıtla." } : undefined },
-            { value: "beklemede", title: "Beklemeye Al", description: "Müşteriden ya da kargodan haber bekleniyor; talep açık kalır." },
-            { value: "ustlen", title: "Üstlen ve Açık Tut", description: "Talep sana atanır, durum değişmez.", locked: mine ? { reason: "Talep zaten sende." } : undefined },
+            { value: "cozuldu", title: "Çözüldü Olarak Kapat", description: lateOrder ? `${lateOrder} henüz teslim edilmedi; kapatırsan talep bekleyenlerden çıkar.` : "Talep kapanır, bekleyenler listesinden çıkar.", ...extras("cozuldu") },
+            { value: "beklemede", title: "Beklemeye Al", description: "Müşteriden ya da kargodan haber bekleniyor; talep listede kalır.", ...extras("beklemede") },
+            { value: "ustlen", title: "Üstlen ve Açık Tut", description: "Talep sana atanır, durum değişmez.", ...extras("ustlen") },
           ]}
         />
         <Switch label="Müşteriyi bilgilendir" hint="Seçtiğin sonuç müşteriye e-postayla gider" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
@@ -190,9 +217,11 @@ export function PriceListWell() {
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="grid content-start gap-4">
           <ValueDiff
+            // Kod değil ad: eş aralıklı yazı burada yanlış ses verir.
+            className="[&_.font-mono]:font-sans"
             rows={[
-              { label: "Yürürlükteki Liste", groups: ["KIS", "2025", "R3", "%10"], tone: "neutral", note: "Bayi indirimi %10" },
-              { label: "Taslak Liste", groups: ["KIS", "2026", "R1", "%12"], tone: "good", note: "Bayi indirimi %12, ekip kararına bağlı" },
+              { label: "Yürürlükteki Liste", groups: ["Kış 2025-26", "Bayi indirimi %10"], tone: "neutral", note: "Bugün bütün bayilere uygulanıyor" },
+              { label: "Taslak Liste", groups: ["Kış 2026-27", "Bayi indirimi %12"], tone: "good", note: "İndirim oranı ekip kararına bağlı" },
             ]}
           />
           <ChoiceChips
@@ -219,6 +248,9 @@ export function PriceListWell() {
 /* ── Raporlar: gelir tahmini ve senaryo ───────────────────────────────── */
 
 const MONTHS = new Intl.DateTimeFormat("tr-TR", { month: "short" });
+const MONTH_YEAR = new Intl.DateTimeFormat("tr-TR", { month: "long", year: "numeric" });
+/** Grafikte gösterilen tamamlanmış ay sayısı; ardından üç ay tahmin gelir. */
+const ACTUAL_MONTHS = 9;
 
 /** Son on iki ayın cirosundan üç aylık tahmin; kaldıraçlar ek etkiyi açıp kapatır. */
 export function RevenueScenarioWell({ className }: { className?: string }) {
@@ -227,7 +259,9 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
   const [late, setLate] = useState(false);
   const [web, setWeb] = useState(false);
 
-  const actual = year.revenueSeries.slice(-9);
+  // Değer ve ay etiketi aynı dilimden: "Yıl" penceresi son on iki TAM ay, yani son nokta Ekim.
+  const actual = year.revenueSeries.slice(-ACTUAL_MONTHS);
+  const firstMonth = year.window.buckets.slice(-ACTUAL_MONTHS)[0].start;
   const last = actual.at(-1) ?? 0;
   const trend = actual.length > 3 ? (actual.at(-1)! - actual[0]) / (actual.length - 1) : 0;
   const path = [1, 2, 3].map((i) => Math.max(0, Math.round(last + trend * i)));
@@ -243,15 +277,17 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
   const extra = (phone ? levers.phone : 0) + (late ? levers.late : 0) + (web ? levers.web : 0);
   const anyOn = phone || late || web;
 
-  const base = new Date(TODAY.getFullYear(), TODAY.getMonth() - 8, 1);
-  const labels = Array.from({ length: 12 }, (_, i) => MONTHS.format(new Date(base.getFullYear(), base.getMonth() + i, 1)));
-  const blank: (number | null)[] = Array(9).fill(null);
+  const monthAt = (i: number) => new Date(firstMonth.getFullYear(), firstMonth.getMonth() + i, 1);
+  const labels = Array.from({ length: ACTUAL_MONTHS + path.length }, (_, i) => MONTHS.format(monthAt(i)));
+  const blank: (number | null)[] = Array(ACTUAL_MONTHS).fill(null);
   const currentLine = [...actual.map((_, i) => (i === actual.length - 1 ? actual[i] : null)), ...path];
   const withLine = [...actual.map((_, i) => (i === actual.length - 1 ? actual[i] : null)), ...path.map((v) => v + extra)];
   const high = [...blank, ...path.map((v, i) => Math.round(v * (1.06 + i * 0.02)))];
   const low = [...blank, ...path.map((v, i) => Math.round(v * (0.94 - i * 0.02)))];
   const target = Math.round(MONTHLY_TARGET);
   const finalNow = path[2];
+  // Kaldıracın çubuğu bugünkü açığa göre: tahmin hedefi geçince fark eksiye düşüyor, üç çubuk da %100 görünüyordu.
+  const gap = Math.max(1, target - last);
   const finalWith = finalNow + extra;
   const fmt = (v: number) => tlCompact.format(v);
 
@@ -263,10 +299,11 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
         </h3>
         <p className="mt-1 flex flex-wrap items-baseline gap-2">
           <span className="text-heading font-semibold tracking-tight text-strong tabular-nums">{fmt(anyOn ? finalWith : finalNow)}</span>
-          <span className="text-small text-muted">{labels[11]} ayı tahmini{anyOn ? `, ${fmt(extra)} ek etkiyle` : ""}</span>
+          <span className="text-small text-muted">{MONTH_YEAR.format(monthAt(labels.length - 1))} tahmini{anyOn ? `, ${fmt(extra)} ek etkiyle` : ""}</span>
         </p>
       </header>
-      <div className="px-3">
+      {/* Tek veri çizgisi soluk seriyle 3:1'in altında kalıyordu: burada ikinci seri de ana seri renginde. */}
+      <div className="px-3 [--chart-2:var(--chart-1)]">
         <ForecastChart
           title="Aylık Ciro Tahmini"
           labels={labels}
@@ -276,7 +313,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
           range={{ low, high }}
           target={{ value: target, label: "Aylık Hedef" }}
           format={fmt}
-          actualUntil={8}
+          actualUntil={ACTUAL_MONTHS - 1}
         />
       </div>
       <div className="px-3 pb-3">
@@ -285,7 +322,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
             title="Geciken Siparişleri Teslim Et"
             effect={`+${fmt(levers.late)}`}
             effectNote="aylık, üç aya yayılır"
-            progress={Math.min(1, levers.late / Math.max(1, target - finalNow))}
+            progress={Math.min(1, levers.late / gap)}
             checked={late}
             onCheckedChange={setLate}
             description="Gecikmiş siparişlerin toplamı üç ayda tahsil edilir."
@@ -294,7 +331,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
             title="Telefon Sepetini %5 Büyüt"
             effect={`+${fmt(levers.phone)}`}
             effectNote="aylık"
-            progress={Math.min(1, levers.phone / Math.max(1, target - finalNow))}
+            progress={Math.min(1, levers.phone / gap)}
             checked={phone}
             onCheckedChange={setPhone}
             description="Varsayım: telefon siparişlerinde ortalama tutar %5 artar."
@@ -303,7 +340,7 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
             title="Web Dönüşümünü %4 Artır"
             effect={`+${fmt(levers.web)}`}
             effectNote="aylık"
-            progress={Math.min(1, levers.web / Math.max(1, target - finalNow))}
+            progress={Math.min(1, levers.web / gap)}
             checked={web}
             onCheckedChange={setWeb}
             description="Varsayım: web mağaza cirosu %4 büyür."
@@ -317,23 +354,30 @@ export function RevenueScenarioWell({ className }: { className?: string }) {
 /* ── Ayarlar: hesap kurulumu ──────────────────────────────────────────── */
 
 const SETUP_STEPS = [
-  { title: "Ekibi Davet Et", description: "Dört kişiyi daha ekleyince talepler otomatik dağılır." },
-  { title: "Kargo Takibini Bağla", description: "Sipariş durumu taleplerin yanında görünür." },
-  { title: "Yanıt Hedefini Belirle", description: "İlk yanıt süresi hedefin panoda izlenir." },
-  { title: "Bildirimleri Seç", description: "Hangi olaylarda haber alacağını seç." },
+  { title: "Ekibi Davet Et", action: "Davet Gönder", description: "Ekip arkadaşların katılınca talepler otomatik dağılır." },
+  { title: "Kargo Takibini Bağla", action: "Kargoyu Bağla", description: "Sipariş durumu taleplerin yanında görünür." },
+  { title: "Yanıt Hedefini Belirle", action: "Hedefi Belirle", description: "İlk yanıt süresi hedefin panoda izlenir." },
+  { title: "Bildirimleri Seç", action: "Konuları Seç", description: "Hangi olaylarda haber alacağını seç." },
 ] as const;
 
+/** Kurulumdaki konular Bildirimler → Tercihler satırlarının kendisi: burada açılan orada da açılır. */
 const NOTICE_TOPICS = [
-  { value: "talep", label: "Yeni Talep" },
+  { value: "acil", label: "Acil Talep" },
   { value: "gecikme", label: "Geciken Sipariş" },
   { value: "sla", label: "Süre Aşımı" },
-  { value: "ozet", label: "Günlük Özet" },
-  { value: "karar", label: "Ekip Kararı" },
+  { value: "onay", label: "Onay İsteği" },
+  { value: "ozet", label: "Haftalık Özet" },
 ] as const;
 
 export function SetupWell() {
   const [step, setStep] = useState(2);
-  const [topics, setTopics] = useState<string[]>(["talep", "sla"]);
+  const { prefs, setPrefs } = useApp();
+  const topics = NOTICE_TOPICS.map((t) => t.value).filter((id) => (prefs.matrix[id] ?? []).length > 0);
+  const setTopics = (next: string[]) =>
+    setPrefs((p) => ({
+      ...p,
+      matrix: { ...p.matrix, ...Object.fromEntries(NOTICE_TOPICS.map(({ value: id }) => [id, !next.includes(id) ? [] : p.matrix[id]?.length ? p.matrix[id] : DEFAULT_MATRIX[id]])) },
+    }));
   const current = SETUP_STEPS[Math.min(step, SETUP_STEPS.length - 1)];
   return (
     <Well labelledBy="ayar-kurulum" className="lg:col-span-2">
@@ -346,10 +390,11 @@ export function SetupWell() {
           description={step >= SETUP_STEPS.length ? undefined : current.description}
           step={step}
           total={SETUP_STEPS.length}
+          nextLabel={current.action}
           onSkip={() => setStep((n) => Math.min(n + 1, SETUP_STEPS.length))}
           onNext={() => setStep((n) => Math.min(n + 1, SETUP_STEPS.length))}
         />
-        <ChoiceChips legend="Bildirim Konuları" options={NOTICE_TOPICS.map((t) => ({ value: t.value, label: t.label }))} value={topics} onValueChange={setTopics} max={4} />
+        <ChoiceChips legend="Bildirim Konuları" options={NOTICE_TOPICS.map((t) => ({ value: t.value, label: t.label }))} value={topics} onValueChange={setTopics} className="content-start" />
       </div>
     </Well>
   );

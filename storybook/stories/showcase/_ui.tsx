@@ -6,6 +6,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { NotificationCenter, type NotificationItem } from "@/components/ui/notification-center";
 import type { BoardColumn, Period } from "./_data";
 import type { FeedItem } from "./_notifications";
+import type { SharedState } from "./_state";
 import { cn } from "@/lib/utils";
 
 /**
@@ -62,7 +63,7 @@ export type Toast = {
   undo?: () => void;
 };
 
-type AppState = {
+type AppState = SharedState & {
   page: Page;
   params: Params;
   navigate: (page: Page, params?: Record<string, string | undefined>) => void;
@@ -109,7 +110,7 @@ export const SECTION_OF: Record<Page, string> = {
  *      verinin güncellendiği an ve zil. Kullanıcı nerede olduğunu her sayfada aynı
  *      yerden okur.
  *   2. Başlık bloğu: büyük ad, bir satır bağlam, sağda sayfanın eylemleri.
- *      Birincil eylem varsa tek `Button` (Sakin Akış: pusula.css onu koyu hapa çevirir); diğerleri
+ *      Birincil eylem varsa tek `Button` (Sakin Akış: pusula.css onu vurgu renginde hapa çevirir); diğerleri
  *      `secondary`. Koyu mürekkep hap (eski `INK`) kaldırıldı: Pano mavi,
  *      Takvim siyah butonla iki farklı "birincil" dili konuşuyordu.
  */
@@ -136,11 +137,11 @@ export function PageBar({
     <header className="border-b border-line-soft bg-page">
       <div className="flex min-h-13 items-center gap-3 border-b border-line-soft px-4 sm:px-6">
         <Breadcrumb items={items} className="min-w-0 flex-1" />
-        {/* Verinin tarihi, "canlı" iddiası değil: örnek veri 2 Kasım 10.24'te
+        {/* Verinin tarihi, "canlı" iddiası değil: örnek veri 2 Kasım 10.40'te
             donmuş bir kesit. Sürekli yanıp sönen nokta olmayan bir akışı vaat ederdi. */}
         <span className="hidden items-center gap-1.5 text-small text-muted md:inline-flex">
           <span aria-hidden className="size-1.5 rounded-full bg-success" />
-          Güncellendi · 2 Kas, 10:24
+          Güncellendi · 2 Kas, 10.40
         </span>
         <NotificationCenter items={notifications} onMarkRead={markRead} />
       </div>

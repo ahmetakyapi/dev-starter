@@ -195,7 +195,7 @@ export function KitGallery() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Panel title="EmptyStateX">
-          <EmptyStateX title="Bu süzgeçle fatura yok" hint="Süzgeçleri gevşetmeyi dene." />
+          <EmptyStateX title="Bu Süzgeçle Fatura Yok" hint="Süzgeçleri gevşetmeyi dene." />
         </Panel>
         <Panel title="ErrorState">
           <ErrorState onRetry={() => {}} />

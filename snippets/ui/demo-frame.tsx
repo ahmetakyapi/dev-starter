@@ -79,7 +79,7 @@ export function DemoFrame({
   // figcaption adı tarayıcıların hepsinde figure'a geçmiyor: bağı açıkça kur.
   const captionId = useId();
   const more =
-    "mt-3 inline-flex min-h-8 items-center rounded-full px-3 text-small text-strong ring-1 ring-line transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus";
+    "mt-3 inline-flex min-h-11 pointer-fine:min-h-8 items-center rounded-full px-3 text-small text-strong ring-1 ring-line transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus";
   return (
     <figure aria-labelledby={captionId} className={cn("m-0", className)}>
       <style href="ui-demo-frame" precedence="default">

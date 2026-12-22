@@ -118,7 +118,7 @@ npm run typecheck  # SONRA
 ```
 
 Kodda sorun olduğu için değil, tipler henüz üretilmediği için. `acilis-zili`
-CLAUDE.md'sinde kayıtlı. Build almadan tip üretmek için `npx next typegen`.
+CLAUDE.md'sinde kayıtlı. Build almadan tip üretmek için `SKIP_ENV_VALIDATION=1 npx next typegen`.
 
 ### Next 16 — diğer değişiklikler
 
@@ -172,7 +172,7 @@ devam ettiği için sorun geç fark edilir (`mistakes.md` #28).
 CSS'e girmez.** Yeni bir utility yazdıysan çalıştığını varsayma:
 
 ```bash
-npm run build && grep -o '\.senin-sinifin{[^}]*}' .next/static/css/*.css
+npm run build && grep -rhoE '\.senin-sinifin\{[^}]*\}' .next/static --include='*.css'
 ```
 
 `onepiece-hub`da `.link-glow` tam da böyle ölü duruyordu — tanımlıydı,
@@ -228,6 +228,8 @@ Paralel route → app/@modal/
 - `useSearchParams` → Suspense boundary içinde
 - Kabul kriterinde olmayan davranış eklenmez (sekmeler arası eşitleme, kısayol, ek prop):
   yararlı görünüyorsa kodlama, teslimde `istek:` satırına yaz. Hata, bekleme ve boş durum ek sayılmaz
+- Başlık öğesinde (`h1`-`h6`, `CardTitle`, `DialogTitle`) duran her metin Title Case'dir, boş durumun ve
+  hatanın başlığı da ("Kayıtlı Adres Yok"). Altındaki açıklama cümle düzenindedir
 - İki durumlu tek buton tek etiket taşır: etiket sabit, durum `aria-pressed`te. Ekranda okunan
   her sözcük erişilebilir adda da geçer. İki seçenek yan yana görünecekse iki ayrı denetimdir
   (`radiogroup`); tek buton iki parçalı seçici gibi çizilmez
@@ -272,7 +274,7 @@ Gate'e göndermeden önce **çalıştır**, sonuçları teslim mesajına yaz.
 ```bash
 npm run build      # Next 16 ise ÖNCE bu — tipleri üretir
 npx tsc --noEmit ; echo "exit=$?"
-npm run lint
+npm run lint && npm test
 ```
 
 Etkileşimli bir parça (menü, form, buton durumu, liste, tablo, bildirim,
@@ -301,7 +303,7 @@ FE TESLİM
   story:    [id]
   dosyalar: [değişen/eklenen dosya listesi]
   kabul:    [kriter → karşılandı | karşılanmadı (neden)]
-  kanıt:    [npm run build → exit N · tsc --noEmit → exit N · npm run lint → exit N · slop-scan → sonuç]
+  kanıt:    [npm run build → exit N · tsc --noEmit → exit N · npm run lint → exit N · npm test → exit N · slop-scan → sonuç]
   sınır durumlar: [test edilmesi gereken edge case'ler]
   istek:    [kapsam dışı kalıp gereken şey — varsa]
   özet:     [üç satır]

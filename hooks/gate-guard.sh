@@ -2,7 +2,8 @@
 # Gate Guard — commit öncesi Gate Agent geçişini kontrol eder
 # PreToolUse:Bash hook olarak çalışır
 #
-# Aktif story (IN_PROGRESS | IN_REVIEW) Gate'den geçmemişse commit'i bloklar.
+# Aktif story (IN_PROGRESS | IN_REVIEW) ya da bu commit'te DONE'a çekilen story
+# Gate'den geçmemişse commit'i bloklar.
 # Gate kolonunu başlıktan bulur (knowledge/mistakes.md #99: konumdan okumak
 # resmi şablonda Assign kolonuna düşüyordu). Yalnızca doküman değiştiren
 # commit'ler Gate istemez (rules/dev-cycle.md → Pipeline Kısayolları).
@@ -39,6 +40,8 @@ ACTIVE=$(routemap_active_stories "$ROUTEMAP" 2>/dev/null) || {
   echo "⚠️  ROUTEMAP ayrıştırılamadı — Gate kontrolü atlandı." >&2
   exit 0
 }
+CLOSING=$(routemap_closing_stories "$ROUTEMAP" 2>/dev/null) || CLOSING=""
+ACTIVE=$(printf '%s\n%s\n' "$ACTIVE" "$CLOSING" | sed '/^$/d')
 [ -z "$ACTIVE" ] && exit 0
 
 # Yalnız doküman değişen commit Gate istemez (dev-cycle.md: docs → Pass 1-2).
@@ -64,7 +67,7 @@ FAILED_ROWS=$(echo "$ACTIVE" | awk -F'\t' '$3 != "PASSED" && $3 != "PASSED_WITH_
 if [ -n "$FAILED_ROWS" ]; then
   {
     echo "❌ GATE GUARD: Commit bloklandı!"
-    echo "   Gate'den geçmemiş aktif story var ($ROUTEMAP):"
+    echo "   Gate'den geçmemiş story var ($ROUTEMAP):"
     echo "$FAILED_ROWS" | awk -F'\t' '{ printf "   - %s  durum=%s  gate=%s\n", $1, $2, ($3 == "" ? "—" : $3) }'
     echo ""
     echo "   Yol: /gate çalıştır → sonuç ROUTEMAP'teki Gate kolonuna işlenir →"
@@ -77,16 +80,24 @@ fi
 # iz yeniden hesaplanır (lib/gate-hash.sh; docs/ hariç). Farklıysa Gate'ten
 # sonra kod değişmiştir → yeniden /gate. İz satırı olmayan eski rapor geçer
 # (geriye uyum). Okuma hatası fail-open; karar yalnız iki iz de varken verilir.
+# İki durumda iz sorulmaz: docs/ dışında fark yoksa (kod Gate'le önceki commit'te
+# geçmiş, story şimdi kapanıyor) ve birleştirmede başka dalda kapanan story'de
+# (iz o dalın farkına ait; Gate kolonu yukarıda yine denetlendi).
 GATE_DIR="$(dirname "$ROUTEMAP")/gate"
 CURRENT=""
-while IFS=$'\t' read -r SID _ _; do
+EMPTY_HASH=$(git hash-object --stdin </dev/null 2>/dev/null) || true
+MERGING=""
+GIT_DIR_PATH=$(git rev-parse --git-dir 2>/dev/null) || GIT_DIR_PATH=""
+if [ -n "$GIT_DIR_PATH" ] && { [ -f "$GIT_DIR_PATH/MERGE_HEAD" ] || [ -f "$GIT_DIR_PATH/SQUASH_MSG" ]; }; then MERGING=1; fi
+while IFS=$'\t' read -r SID STATE _; do
   [ -n "$SID" ] || continue
+  if [ -n "$MERGING" ] && [ "$STATE" = DONE ]; then continue; fi
   REPORT="$GATE_DIR/$SID.md"
   [ -f "$REPORT" ] || continue
   WANT=$(grep -m1 -E '^Kapsam: [0-9a-f]{40}' "$REPORT" 2>/dev/null | awk '{print $2}') || true
   [ -n "$WANT" ] || continue
   [ -n "$CURRENT" ] || CURRENT=$(gate_hash 2>/dev/null) || true
-  [ -n "$CURRENT" ] || break
+  if [ -z "$CURRENT" ] || [ "$CURRENT" = "$EMPTY_HASH" ]; then break; fi
   if [ "$WANT" != "$CURRENT" ]; then
     {
       echo "❌ GATE GUARD: Commit bloklandı — Gate'ten sonra kod değişti."

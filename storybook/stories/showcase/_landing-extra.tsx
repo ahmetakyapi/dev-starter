@@ -1,22 +1,23 @@
 "use client";
 
-import { CalendarDays, Inbox, Link2, ListChecks, Pencil, Reply, Sparkles, Users } from "lucide-react";
+import { CalendarDays, Inbox, Link2, Pencil, Reply, Sparkles, Users } from "lucide-react";
+import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
-import { CornerLabel } from "@/components/ui/corner-label";
+import { CaseStudyCard, FannedShots } from "@/components/ui/case-study-card";
+import { DeviceFrame } from "@/components/ui/device-frame";
 import { BentoGrid, FeatureTile } from "@/components/ui/feature-tile";
-import { FocusStack } from "@/components/ui/focus-stack";
-import { LikeButton } from "@/components/ui/like-button";
-import { ScrollFocus } from "@/components/ui/scroll-focus";
-import { ShotCard } from "@/components/ui/shot-card";
+import { Kbd } from "@/components/ui/kbd";
+import { MarkAnnotate } from "@/components/ui/mark-annotate";
 import { StatStrip } from "@/components/ui/stat-strip";
+import { StatusIcon } from "@/components/ui/status-icon";
 import { StepRail } from "@/components/ui/step-rail";
 import { StoryCard, StoryGrid } from "@/components/ui/story-card";
 import { ToneText } from "@/components/ui/tone-text";
 import { TrustLine } from "@/components/ui/trust-line";
-import { MetricsScene, RepliesScene } from "../_lib/scenes";
-import { CUSTOMERS, EVENTS, OPEN_TICKETS, TICKET_STUBS, TEAM, customer, num, periodStats, shortDate } from "./_data";
+import { DELAYED, EVENTS, OPEN_TICKETS, PRODUCT, TEAM, WORKSPACE, clock, customer, num, pct, periodStats, shortDate } from "./_data";
+import { PhoneInbox, PhoneOrders } from "./_landing-stage";
 
 /**
  * Pusula tanıtım sayfasının bölümleri, Sakin Akış dilinde (27 Kasım 2026;
@@ -25,6 +26,8 @@ import { CUSTOMERS, EVENTS, OPEN_TICKETS, TICKET_STUBS, TEAM, customer, num, per
  * renk yalnız bilgi taşır, başlıklar Title Case ve virgülsüz. Rakamlar elle
  * yazılmaz, Pusula verisinden türetilir (guides/08 → veri dürüstlüğü);
  * müşteri sözleri örnek veridir ve "ÖRNEK" künyelidir.
+ * 22 Aralık 2026: vaka, sayı şeridi ve sözler tek "kanıt" bölümünde;
+ * kısayollar özelliklerin, kurulum adımları kapanışın içinde.
  */
 
 export const SECTION = "mx-auto max-w-6xl px-4 pb-28 sm:px-6";
@@ -32,15 +35,69 @@ export const H2 = "font-display text-heading font-semibold tracking-[-0.03em] te
 export const TRUST = ["Kart gerekmez", "2 dakikada kurulum", "Verini istediğin an dışa aktar"];
 const TILE = "rounded-xl bg-overlay p-3 ring-1 ring-line-soft";
 
-/** Özellikler: dört sakin karo (gri kuyu), içinde beyaz karoda gerçek Pusula verisi. */
+/** Kanıt: tek müşteri vakası, onun kendi sayıları ve ekipten iki söz (ÖRNEK). Sayılar Pusula verisinden türer. */
+const YEAR = periodStats("yil").quality;
+export const MONTH = periodStats("ay").quality;
+
+export function ProofSection() {
+  const [support, operations] = [TEAM[1], TEAM[4]];
+  return (
+    <section id="tanitim-hikaye" aria-labelledby="tanitim-hikaye-baslik" className={`${SECTION} scroll-mt-24`}>
+      <Reveal className="max-w-2xl">
+        <ToneText as="h2" className={H2}>
+          <span id="tanitim-hikaye-baslik">
+            Altı Kişilik Ekip <ToneText.Soft>Tek Gelen Kutusu</ToneText.Soft>
+          </span>
+        </ToneText>
+      </Reveal>
+      <Reveal delay={0.08} className="mt-8 grid gap-3 sm:gap-4">
+        <CaseStudyCard
+          sample
+          as="h3"
+          className="rounded-[1.75rem]"
+          icon={<span className="grid place-items-center bg-primary-wash text-title font-semibold text-primary-ink">L</span>}
+          name={WORKSPACE.name}
+          result={`Talepler Ortalama ${MONTH.avgFirst} Dakikada Yanıtlanıyor`}
+          description={`${WORKSPACE.city}'de otel ve mağazalara ev tekstili satan ekip, e-posta, telefon ve sohbetten gelen talepleri ${PRODUCT.name}'da tek kutuya topladı.`}
+          action={
+            <StatStrip
+              numberClassName="font-medium"
+              className="w-full border-t border-line-soft pt-8 [&>div:first-child]:pl-0 max-sm:grid-cols-3 max-sm:[&>div]:px-1 max-sm:[&_dd]:text-title max-sm:[&_dt]:text-small"
+              items={[
+                { value: num.format(YEAR.resolved), label: "çözülen talep, son 12 ay" },
+                { value: `${MONTH.avgFirst} dk`, label: "ortalama ilk yanıt, son 30 gün" },
+                { value: `%${pct(YEAR.satisfied, YEAR.resolved, 0)}`, label: "memnun kapanan talep" },
+              ]}
+            />
+          }
+          media={
+            <FannedShots>
+              <DeviceFrame size={210}>
+                <PhoneInbox />
+              </DeviceFrame>
+              <DeviceFrame size={210}>
+                <PhoneOrders />
+              </DeviceFrame>
+            </FannedShots>
+          }
+        />
+        <StoryGrid>
+          <StoryCard sample tone="plain" className="min-h-56" logo="Destek" quote="Talepler artık kaybolmuyor; her yanıtın bir sahibi ve bir saati var." author={{ name: support.name, role: support.role, avatar: <Avatar name={support.name} size="sm" /> }} />
+          <StoryCard sample tone="plain" className="min-h-56" logo="Teslimat" quote="Teslimat ve görüşme aynı takvimde; birbirimizi aramıyoruz." author={{ name: operations.name, role: operations.role, avatar: <Avatar name={operations.name} size="sm" /> }} />
+        </StoryGrid>
+      </Reveal>
+    </section>
+  );
+}
+
+/** Özellikler: dört sakin karo (gri kuyu), içinde beyaz karoda gerçek Pusula verisi; altında üç kısayol. */
 export function FeaturesSection() {
-  const tickets = OPEN_TICKETS.slice(0, 2);
+  const tickets = OPEN_TICKETS.slice(0, 3);
   const events = EVENTS.slice(0, 3);
   return (
     <section id="tanitim-ozellik" aria-labelledby="tanitim-ozellik-baslik" className={`${SECTION} scroll-mt-24`}>
       <Reveal className="max-w-2xl">
-        <CornerLabel>Özellikler</CornerLabel>
-        <ToneText as="h2" className={`mt-4 ${H2}`}>
+        <ToneText as="h2" className={H2}>
           <span id="tanitim-ozellik-baslik">
             Bütün İş <ToneText.Soft>Tek Şeritte Toplanır</ToneText.Soft>
           </span>
@@ -52,15 +109,15 @@ export function FeaturesSection() {
             tone="light"
             mediaAlign="center"
             title="Gelen Kutusu"
-            description="Talepler önceliğe ve müşteriye göre sıralanır; yanıt süresi her satırda görünür."
+            description="Talepler önceliğe göre sıralanır; müşterisi her satırda görünür."
             media={
-              <ul className={`grid gap-2 ${TILE}`}>
+              <ul className={`grid w-full gap-2.5 ${TILE}`}>
                 {tickets.map((t) => (
-                  <li key={t.id} className="flex items-center gap-2">
+                  <li key={t.id} className="flex items-center gap-2.5">
                     <Inbox aria-hidden className="size-4 shrink-0 text-muted" />
                     <span className="min-w-0">
                       <span className="block truncate text-small font-medium text-strong">{t.subject}</span>
-                      <span className="block text-micro text-muted">
+                      <span className="block truncate text-micro text-muted">
                         {t.id} · {customer(t.customerId).name}
                       </span>
                     </span>
@@ -75,184 +132,105 @@ export function FeaturesSection() {
             title="Takvim"
             description="Teslimat, görüşme ve numune aynı ajandada; çakışanlar yan yana durur."
             media={
-              <div className={`grid gap-1.5 ${TILE}`}>
+              <ul className={`grid w-full gap-3 ${TILE}`}>
                 {events.map((e, i) => (
-                  <p key={e.id} className="flex items-center gap-2 truncate text-small text-strong">
-                    <span aria-hidden className={`h-3.5 w-0.5 shrink-0 rounded-full ${["bg-chart-1", "bg-chart-4", "bg-chart-2"][i]}`} />
-                    <span className="text-muted tabular-nums">{shortDate.format(e.date)}</span> {e.title}
-                  </p>
+                  <li key={e.id} className="grid grid-cols-[auto_3.5rem_minmax(0,1fr)_auto] items-center gap-2.5 text-small text-strong">
+                    <span aria-hidden className={`h-4 w-0.5 rounded-full ${["bg-chart-1", "bg-chart-4", "bg-chart-2"][i]}`} />
+                    <span className="text-muted tabular-nums">{shortDate.format(e.date)}</span>
+                    <span className="truncate font-medium">{e.title}</span>
+                    <span className="text-muted tabular-nums">{clock.format(e.date)}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             }
           />
           <FeatureTile
             tone="light"
             mediaAlign="center"
             title="Görevler"
-            description="Ekip panosu, kişisel liste ve son tarihler aynı kaynaktan okunur."
+            description="Talepten doğan iş, sahibi ve son tarihiyle listeye düşer."
             media={
-              <p className={`flex items-center gap-2 text-small font-medium text-strong ${TILE}`}>
-                <ListChecks aria-hidden className="size-4 text-muted" />
-                Sürüyor kolonu en fazla 4 iş alır
-              </p>
+              <ul className={`grid w-full gap-3 ${TILE}`}>
+                {FEATURE_TASKS.map((t) => (
+                  <li key={t.title} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 text-small text-strong">
+                    <StatusIcon status={t.status} size={14} />
+                    <span className="truncate font-medium">{t.title}</span>
+                    <span className="text-muted">{t.owner}</span>
+                  </li>
+                ))}
+              </ul>
             }
           />
           <FeatureTile
             tone="light"
             mediaAlign="center"
             title="Asistan"
-            description="Geciken siparişler için müşteri e-postasını taslak olarak yazar; göndermeden önce sen okursun."
+            description="Geciken sipariş için müşteriye yanıt taslağı yazar; göndermeden önce sen okursun."
             media={
-              <div className={`flex items-center gap-2 ${TILE}`}>
-                <Sparkles aria-hidden className="size-4 text-primary-ink" />
-                <p className="text-small text-body">Taslak hazır: Atlas Konaklama, 2 gün gecikme</p>
+              <div className={`grid w-full gap-1.5 ${TILE}`}>
+                <p className="flex items-center gap-2 text-small font-medium text-strong">
+                  <Sparkles aria-hidden className="size-4 shrink-0 text-primary-ink" />
+                  <span className="truncate">Taslak Hazır: {customer(DELAYED[0].customerId).name}</span>
+                </p>
+                <p className="text-small text-body">Merhaba, gecikme için özür dileriz. Koliniz bugün yola çıkıyor.</p>
               </div>
             }
           />
         </BentoGrid>
       </Reveal>
-    </section>
-  );
-}
 
-/** Akan ekranlar: kendi kendine oynayan iki ürün ekranı, kaydırınca buğudan netleşir. */
-export function ScreensSection() {
-  return (
-    <section aria-labelledby="tanitim-ekran-baslik" className={SECTION}>
-      <Reveal className="max-w-2xl">
-        <CornerLabel>Ekranlar</CornerLabel>
-        <ToneText as="h2" className={`mt-4 ${H2}`}>
-          <span id="tanitim-ekran-baslik">
-            Asistan Önerir <ToneText.Soft>Karar Sende Kalır</ToneText.Soft>
-          </span>
-        </ToneText>
+      <div id="tanitim-kisayol" className="scroll-mt-24">
+      <Reveal className="mt-3 grid gap-5 rounded-2xl bg-surface p-6 ring-1 ring-line-soft sm:mt-4 sm:p-7 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-12">
+        <h3 className="text-title font-medium text-strong">
+          Fareye <MarkAnnotate type="underline">Uzanmadan</MarkAnnotate>
+        </h3>
+        <ul className="grid gap-4 sm:grid-cols-3">
+          {SHORTCUTS.map((k) => (
+            <li key={k.label} className="flex items-center gap-3">
+              <span className="flex shrink-0 gap-1">
+                {k.keys.map((key) => (
+                  <Kbd key={key} aria-hidden>
+                    {key}
+                  </Kbd>
+                ))}
+              </span>
+              <span className="text-base text-body">
+                <span className="sr-only">{k.label}: </span>
+                {k.text}
+              </span>
+            </li>
+          ))}
+        </ul>
       </Reveal>
-      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 [&>*]:h-full">
-        <ScrollFocus>
-          <ShotCard title="Yanıt Şablonları" description="Önce hazır seçenek, sonra doğal dil; asistan önerileri aynı kuyuda." meta={["Gelen Kutusu", "Yapay Zeka"]} titleAs="h3" fit={620} tone="surface" actions={<LikeButton count={31} />}>
-            <RepliesScene />
-          </ShotCard>
-        </ScrollFocus>
-        <ScrollFocus>
-          <ShotCard title="Metrik Sekmeleri" description="Başlık bir yargı cümlesi; sekme değişince grafik ve hüküm birlikte döner." meta={["Raporlar", "Pano"]} titleAs="h3" fit={760} tone="surface" actions={<LikeButton count={22} />}>
-            <MetricsScene />
-          </ShotCard>
-        </ScrollFocus>
       </div>
     </section>
   );
 }
 
-/** Müşteri hikayeleri: örnek veri, "ÖRNEK" künyeli; rakam Pusula verisinden. Fotoğraf zemini yok. */
-export function StoriesSection() {
-  // Dört sakin alıntı kartı (ÖRNEK); sayı kartı yok: çözülen talep sayısı Süreç şeridinde, veriden.
-  const [a, b, c, d] = CUSTOMERS;
-  const person = (name: string) => ({ name, avatar: <Avatar name={name} size="sm" /> });
-  return (
-    <section aria-labelledby="tanitim-hikaye-baslik" className={SECTION}>
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <ToneText as="h2" className={H2}>
-          Ekipler Pusula'yı <ToneText.Soft>Nasıl Kullanıyor</ToneText.Soft>
-        </ToneText>
-        <span id="tanitim-hikaye-baslik" className="sr-only">
-          Müşteri hikayeleri (örnek)
-        </span>
-      </Reveal>
-      <Reveal delay={0.08} className="mt-8">
-        <StoryGrid>
-          <StoryCard sample tone="plain" logo={a.name} quote="Talepler artık kaybolmuyor; her yanıtın bir sahibi ve bir saati var." author={person(a.contact)} href="#tanitim-demo" />
-          <StoryCard sample tone="plain" logo={b.name} quote="Teslimat ve görüşme aynı takvimde olunca telefonla sormamıza gerek kalmadı." author={{ name: b.contact, role: b.name }} href="#tanitim-demo" />
-          <StoryCard sample tone="plain" logo={c.name} quote="Kış listesini panoda sürükleyerek planladık." author={{ name: c.contact, role: c.name }} href="#tanitim-demo" />
-          <StoryCard sample tone="plain" logo={d.name} quote="Asistanın taslağını okuyup göndermek, sıfırdan yazmaktan hızlı; son sözü yine biz söylüyoruz." author={{ name: d.contact, role: d.name }} href="#tanitim-demo" />
-        </StoryGrid>
-      </Reveal>
-    </section>
-  );
-}
+const FEATURE_TASKS = [
+  { title: "Atlas teklif tablosu", owner: TEAM[2].name, status: "progress" },
+  { title: "Lavanta kartelası", owner: TEAM[3].name, status: "todo" },
+  { title: "Kış fiyat listesi", owner: TEAM[2].name, status: "todo" },
+] as const;
 
-/** Süreç: açık gri kuyuda adım rayı ve türetilmiş sayı şeridi (koyu bant yerine). */
-export function ProcessSection() {
-  const year = periodStats("yil");
-  return (
-    <section aria-labelledby="tanitim-surec-baslik" className={SECTION}>
-      <div className="rounded-[1.75rem] bg-surface px-6 py-12 sm:px-12 sm:py-16">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <Reveal>
-            <CornerLabel>Süreç</CornerLabel>
-            <h2 id="tanitim-surec-baslik" className={`mt-4 text-balance ${H2}`}>
-              Beş Adımda İlk Yanıta
-            </h2>
-            <p className="mt-3 max-w-md text-read text-body">Kurulum bir öğleden sonra sürer; ekip ilk gün gelen kutusuna girer.</p>
-          </Reveal>
-          <StepRail
-            tone="light"
-            current={2}
-            aria-label="Pusula kurulum adımları"
-            steps={[
-              { icon: <Pencil />, title: "Kaydol", description: "Çalışma alanını aç." },
-              { icon: <Link2 />, title: "Kanalları Bağla", description: "E-posta, telefon ve web formu." },
-              { icon: <Reply />, title: "İlk Talebi Yanıtla", description: "Şablonlardan başla." },
-              { icon: <CalendarDays />, title: "Takvime İşle", description: "Teslimat ve görüşmeler." },
-              { icon: <Users />, title: "Ekibi Ekle", description: "Rol ver, kuyruğu paylaş." },
-            ]}
-          />
-        </div>
-        <StatStrip
-          numberClassName="font-medium"
-          className="mt-12"
-          items={[
-            { value: num.format(TICKET_STUBS.length), label: "talep kaydı" },
-            { value: num.format(CUSTOMERS.length), label: "müşteri" },
-            { value: num.format(year.quality.resolved), label: "çözülen talep, son 12 ay" },
-            { value: num.format(TEAM.length), label: "ekip üyesi" },
-          ]}
-        />
-      </div>
-    </section>
-  );
-}
-
-/** Odak yığını: açık talepler sırayla öne gelir. */
-export function FocusSection() {
-  const items = OPEN_TICKETS.slice(0, 7).map((t) => ({
-    id: t.id,
-    icon: <Inbox aria-hidden />,
-    title: t.subject,
-    subtitle: `${customer(t.customerId).name} · ${t.id}`,
-  }));
-  return (
-    <section aria-labelledby="tanitim-odak-baslik" className={`${SECTION} grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center`}>
-      <Reveal>
-        <CornerLabel>Gelen Kutusu</CornerLabel>
-        <ToneText as="h2" className={`mt-4 ${H2}`}>
-          <span id="tanitim-odak-baslik">
-            Sıradaki Talep <ToneText.Soft>Hep Odakta</ToneText.Soft>
-          </span>
-        </ToneText>
-        <p className="mt-3 max-w-md text-read text-body">Açık talepler sırayla öne gelir; üzerine gelince döngü durur, ok tuşlarıyla sen gezersin.</p>
-      </Reveal>
-      <Reveal delay={0.08}>
-        <div className="rounded-[1.75rem] bg-surface p-4">
-          <FocusStack label="Açık talepler" items={items} itemHeight={76} className="mx-auto w-full max-w-md" />
-        </div>
-      </Reveal>
-    </section>
-  );
-}
+const SHORTCUTS = [
+  { keys: ["⌘", "K"], label: "Command K", text: "Talep ya da müşteri ara" },
+  { keys: ["⌥", "→"], label: "Option sağ ok", text: "Sonraki pencere" },
+  { keys: ["⌘", "Z"], label: "Command Z", text: "Son işlemi geri al" },
+];
 
 /** Sık sorulanlar: kuyu içinde akordeon; Ctrl+F kapalı yanıtı da bulur. */
 export function FaqSection() {
   const faq: [string, string][] = [
-    ["Kurulum Ne Kadar Sürer", "E-posta ve web formunu bağlamak birkaç dakika; ekip ilk gün gelen kutusuna girer."],
+    ["Kurulum Ne Kadar Sürer", "E-posta ve web formunu bağlamak birkaç dakika sürer; ekip aynı gün gelen kutusuna girer."],
     ["Verim Kimde Kalır", "Talepler ve müşteriler senin hesabında; istediğin an CSV ya da JSON olarak dışa aktarırsın."],
     ["Asistan Benim Yerime Gönderir mi", "Hayır. Asistan taslak yazar ve önerir; gönderme ve onay kararı her zaman insanda."],
-    ["Ekip Büyüyünce Ne Olur", "Rol ve kuyruk paylaşımı ekip üyesi başına; sınırlı plan yok, kullandığın kadar."],
+    ["Ekip Büyüyünce Ne Olur", "Yeni kişiyi eklersin, rolünü ve kuyruğunu seçersin; ücret kişi başınadır."],
   ];
   return (
     <section id="tanitim-sss" aria-labelledby="tanitim-sss-baslik" className={`${SECTION} grid scroll-mt-24 gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
       <Reveal>
-        <CornerLabel>Sık Sorulanlar</CornerLabel>
-        <h2 id="tanitim-sss-baslik" className={`mt-4 ${H2}`}>
+        <h2 id="tanitim-sss-baslik" className={H2}>
           Aklındaki Sorular
         </h2>
       </Reveal>
@@ -267,24 +245,32 @@ export function FaqSection() {
   );
 }
 
-/** Kapanış: sade gri kuyu, iki tonlu başlık, tek koyu eylem (renk zemini yok). */
-export function ClosingSection({ onSignIn }: { onSignIn: () => void }) {
+/** Kapanış: solda söz ve sayfanın tek eylemi, sağda eylemden sonra ne olacağı (beş kurulum adımı). */
+export function ClosingSection({ action }: { action: ReactNode }) {
   return (
     <section aria-labelledby="tanitim-kapanis-baslik" className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-      <Reveal className="grid justify-items-center gap-6 rounded-[1.75rem] bg-surface px-6 py-16 text-center sm:py-24">
-        <ToneText as="h2" className="max-w-[18ch] font-display text-display font-semibold tracking-[-0.04em] text-balance text-strong sm:text-hero">
-          <span id="tanitim-kapanis-baslik">
-            İlk Talebi <ToneText.Soft>Bugün Yanıtla</ToneText.Soft>
-          </span>
-        </ToneText>
-        <button
-          type="button"
-          onClick={onSignIn}
-          className="inline-flex min-h-12 items-center rounded-full bg-strong px-7 text-base font-medium text-page transition-[translate,scale] duration-200 hover:-translate-y-px active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page motion-reduce:hover:translate-y-0"
-        >
-          Ücretsiz Dene
-        </button>
-        <TrustLine items={TRUST} className="text-body" />
+      <Reveal className="grid gap-12 rounded-[1.75rem] bg-surface px-6 py-12 ring-1 ring-line-soft sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
+        <div className="grid justify-items-start gap-6">
+          <ToneText as="h2" className="font-display text-display font-semibold tracking-[-0.04em] text-balance text-strong sm:text-hero">
+            <span id="tanitim-kapanis-baslik">
+              İlk Talebi <ToneText.Soft>Bugün Yanıtla</ToneText.Soft>
+            </span>
+          </ToneText>
+          <p className="max-w-md text-lead text-body">Çalışma alanını aç, kanalını bağla; ilk yanıtı hazır bir şablonla yaz.</p>
+          {action}
+          <TrustLine items={TRUST} align="start" className="max-w-none text-base text-body" />
+        </div>
+        <StepRail
+          tone="light"
+          aria-label="Pusula kurulum adımları"
+          steps={[
+            { icon: <Pencil />, title: "Kaydol", description: "Çalışma alanını aç." },
+            { icon: <Link2 />, title: "Kanalları Bağla", description: "E-posta, telefon ve web formu." },
+            { icon: <Reply />, title: "İlk Talebi Yanıtla", description: "Şablonlardan başla." },
+            { icon: <CalendarDays />, title: "Takvime İşle", description: "Teslimat ve görüşmeler." },
+            { icon: <Users />, title: "Ekibi Ekle", description: "Rol ver, kuyruğu paylaş." },
+          ]}
+        />
       </Reveal>
     </section>
   );

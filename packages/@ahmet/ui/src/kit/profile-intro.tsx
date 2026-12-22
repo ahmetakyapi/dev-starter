@@ -102,7 +102,10 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) {
   .ui-pi-step, .ui-pi-send { animation: none !important; }
   .ui-pi-tip { transition: opacity 120ms ease; translate: -50% 0; }
-}`;
+}
+/* E-posta ipucu en uzunu ve satırın sonunda: dar ekranda sağ kenara yaslanır, taşmaz. */
+@media (max-width: 640px) { .ui-pi-tip-end { left: auto; right: 0; translate: 0 4px; }
+  .ui-pi-icon:is(:hover, :focus-visible, [data-copied]) .ui-pi-tip-end { translate: 0 0; } }`;
 
 const ICON_HIT =
   "ui-pi-icon group relative inline-grid size-11 place-items-center rounded-full text-muted transition-colors hover:text-strong focus-visible:text-strong focus-visible:outline-none before:absolute before:inset-1.5 before:rounded-full before:transition-colors hover:before:bg-surface focus-visible:before:ring-2 focus-visible:before:ring-line-focus";
@@ -159,7 +162,7 @@ export function ProfileIntro({
   const copyName = copyLabel ?? (email ? `E-postayı kopyala: ${email}` : "");
   const tipText = status === "copied" ? copiedLabel : status === "error" ? "Kopyalanamadı" : copyName;
   const ctaClass =
-    "inline-flex min-h-8 items-center rounded-full bg-strong px-3.5 text-small font-medium text-page transition-[scale,opacity] hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page";
+    "inline-flex min-h-8 items-center rounded-full pointer-coarse:min-h-11 bg-strong px-3.5 text-small font-medium text-page transition-[scale,opacity] hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page";
 
   return (
     <header className={cn("mx-auto w-full max-w-[34rem] text-left", className)}>
@@ -227,7 +230,7 @@ export function ProfileIntro({
               <span className="relative">
                 <Send aria-hidden size={16} strokeWidth={1.8} className="ui-pi-send" />
               </span>
-              <span aria-hidden className={TIP}>
+              <span aria-hidden className={cn(TIP, "ui-pi-tip-end")}>
                 {tipText}
               </span>
             </button>

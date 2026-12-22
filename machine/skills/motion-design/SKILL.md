@@ -113,6 +113,9 @@ Select ONE archetype per project. Apply consistently.
 > dev-starter projelerinde `sakin-akis` yönü seçildiyse süreler `~/dev-starter/guides/04-motion.md` §16
 > "Sakin Akış Hareket Tablosu"ndan alınır (içerik girişi 480 ms + 80, y 6, blur 2; kayan gösterge 560 ms;
 > kaydırmaya bağlı netleşme; sahne döngüsü yalnız görünümdeyken). Aşağıdaki tablo genel kural.
+>
+> **Arayüz bileşeninde (buton, katman, liste, sayfa geçişi) sayı `interaction-craft`tan gelir.** Bu
+> skill'in süreleri, ezilme/taşma tarifi ve "üç hareket katmanı" kuralı sahne ve anlatı hareketi içindir.
 
 | Element Type | Duration | Rationale |
 |-------------|----------|-----------|
@@ -268,7 +271,7 @@ Select ONE archetype per project. Apply consistently.
 1. **Never linear for spatial movement** — always use easing curves (linear only for spinners, progress bars)
 2. **Never opacity-only** for important state changes — combine with position or scale
 3. **Never exceed 1/3 screen** without intermediate keyframe
-4. **Always three motion layers** — primary + secondary + ambient
+4. **Always three motion layers** in scenes — primary + secondary + ambient (UI components: only what changed moves)
 
 ### HIGH — strongly follow
 1. Match duration to element type (see tables)

@@ -121,7 +121,7 @@ girişi denemek için `AUTH_SECRET` yine gerekir (yoksa Auth.js `MissingSecret`)
 ```ts
 // lib/env.ts (özet)
 const server = z.object({
-  DATABASE_URL: z.string().url().optional(),
+  DATABASE_URL: z.url().optional(),
   AUTH_SECRET: z.string().min(32).optional(),
   CRON_SECRET: z.string().min(16).optional(),
 });
@@ -162,7 +162,7 @@ yaz; ayrıntısı [07-data-auth-security.md](07-data-auth-security.md).
 
 ```bash
 vercel link          # projeyi bağla
-vercel env pull      # (isteğe bağlı) üretim env'ini yerele çek
+vercel env pull      # (isteğe bağlı) Development env'ini çeker, .env.local'in ÜZERİNE yazar
 git push origin main # ilk deploy
 ```
 
@@ -192,7 +192,7 @@ build ayarları ve bölge sorunları en ucuz o anda çözülür. Kontrol:
 tiplerini `.next/types` altında üretir ve o klasör gitignore'dadır. Temiz bir
 kopyada typecheck önce koşarsa onlarca "Cannot find name 'PageProps'" hatası
 verir; kod sağlamdır, tipler henüz yoktur (Açılış Zili). Alternatif:
-`npx next typegen`.
+`SKIP_ENV_VALIDATION=1 npx next typegen`.
 
 ---
 

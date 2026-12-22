@@ -125,6 +125,22 @@ export function PhaseChecklist({
   const id = useId();
   const playing = autoplay && !reduce && !paused && visible;
 
+  /** Kullanıcının bitirdiği iş: butonu kaybolur, çizimden sonra odak sıradaki işe geçer. */
+  const pressed = useRef<string | null>(null);
+  useEffect(() => {
+    const done = pressed.current;
+    if (done === null || !root.current) return;
+    pressed.current = null;
+    const order = state.flatMap((g) => g.items.map((i) => i.id));
+    const buttons = [...root.current.querySelectorAll<HTMLElement>("[data-complete]")].filter((b) => !b.closest("[inert]"));
+    const next = buttons.find((b) => order.indexOf(b.dataset.complete ?? "") > order.indexOf(done)) ?? buttons[0];
+    // Hazır iş kalmadıysa (ya da onu sunucu açacaksa) işin aşama başlığı.
+    const group = state.find((g) => g.items.some((i) => i.id === done));
+    const heading = [...root.current.querySelectorAll<HTMLElement>("[data-phase]")].find((b) => b.dataset.phase === group?.id);
+    // Aşama açılırken kaydırma, katlanan kutunun içini kaydırırdı.
+    (next ?? heading)?.focus({ preventScroll: true });
+  });
+
   function complete(itemId: string) {
     const group = state.find((g) => g.items.some((i) => i.id === itemId));
     const item = group?.items.find((i) => i.id === itemId);
@@ -211,6 +227,7 @@ export function PhaseChecklist({
             <div className="min-w-0">
               <button
                 type="button"
+                data-phase={group.id}
                 aria-expanded={open}
                 aria-controls={bodyId}
                 onClick={() => setToggled((t) => ({ ...t, [group.id]: !open }))}
@@ -227,7 +244,10 @@ export function PhaseChecklist({
                 <div className="overflow-hidden">
                   <ul role="list" className="mt-1 mb-2 grid overflow-hidden rounded-xl bg-overlay ring-1 ring-line">
                     {group.items.map((item) => (
-                      <Row key={item.id} item={item} onComplete={() => complete(item.id)} completeLabel={completeLabel} />
+                      <Row key={item.id} item={item} onComplete={() => {
+                          pressed.current = item.id;
+                          complete(item.id);
+                        }} completeLabel={completeLabel} />
                     ))}
                   </ul>
                 </div>
@@ -285,6 +305,9 @@ function Row({ item, onComplete, completeLabel }: { item: PhaseItem; onComplete:
         {item.state === "ready" ? (
           <button
             type="button"
+            data-complete={item.id}
+            // Basılı tutulan Enter, odak sıradaki işe geçtikçe hepsini tamamlamasın.
+            onKeyDown={(event) => event.repeat && event.key === "Enter" && event.preventDefault()}
             onClick={onComplete}
             aria-label={`${completeLabel}: ${item.title}`}
             className="inline-flex h-6 items-center rounded-full bg-strong px-2.5 text-micro text-page transition-transform duration-150 active:scale-[0.97] pointer-coarse:h-11"

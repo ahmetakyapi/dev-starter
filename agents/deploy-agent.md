@@ -27,9 +27,9 @@ Bu agent çalışmadan önce şunları oku:
 
 **Onay sınırı.** Şu dört komut kullanıcının AÇIK onayı olmadan çalıştırılmaz;
 hazırlığı bitir, komutu raporda "onay bekliyor" diye döndür:
-`vercel --prod` (ve `vercel deploy --prod`), `npm publish`, üretim
-`DATABASE_URL`iyle `npm run db:migrate`, `git push --force`. Proje ayarları
-ilk ve son ikisi için ayrıca izin sorar (`permissions.ask`).
+`vercel --prod` (ve `vercel deploy --prod`), `npm publish`, `git push --force`,
+üretim `DATABASE_URL`iyle `npm run db:migrate`. Proje ayarları ilk üçü için ayrıca
+izin sorar (`permissions.ask`); migration'ı hiçbir ayar durdurmaz, onayı sen beklersin.
 
 `/deploy` ve `/release` komutlarını sen çağıramazsın (kullanıcı tetikler,
 `disable-model-invocation`); onlar seni çağırır. Aynı adımlar aşağıda.
@@ -56,17 +56,16 @@ Bu agent kayıtlı subagent'tır: iş ona **Görev Tanımı** ile gelir (`AGENT_
 ### 1. Pre-Build
 
 ```bash
-# Bağımlılıklar güncel mi?
-npm install
+# Kilitteki bağımlılıklar kurulu mu?
+npm ci
 
-# Type hatası var mı?
-npx tsc --noEmit
-
-# Lint temiz mi?
-npm run lint
-
-# Build geçiyor mu?
+# Build geçiyor mu? (önce: Next 16 tipleri burada üretilir)
 npm run build
+
+# Type, lint ve test temiz mi?
+npx tsc --noEmit
+npm run lint
+npm test
 ```
 
 ### 2. Environment Variables

@@ -8,7 +8,6 @@ import {
   CalendarPlus,
   Check,
   CircleCheck,
-  Compass,
   HardDrive,
   Mail,
   MailOpen,
@@ -20,14 +19,11 @@ import {
   Smartphone,
   Sparkles,
   TriangleAlert,
-  Truck,
 } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
-import { ChannelMatrix, type MatrixValue } from "@/components/ui/channel-matrix";
-import { ConnectionHero } from "@/components/ui/connection-hero";
-import { Dialog } from "@/components/ui/dialog";
+import { ChannelMatrix } from "@/components/ui/channel-matrix";
 import { dissolveOut } from "@/components/ui/dissolve";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Select } from "@/components/ui/select";
@@ -37,11 +33,14 @@ import { Tabs } from "@/components/ui/tabs";
 import type { NotificationItem } from "@/components/ui/notification-center";
 import { cn } from "@/lib/utils";
 import { DELAYED, OPEN_TICKETS, TICKETS, WORKSPACE, customer, member, num, periodStats, tl } from "./_data";
+import { formatClock } from "@/components/ui/time-scrubber";
+import { CarrierDialog } from "./_carrier";
+import { DEFAULT_MATRIX, type ChannelId, type NotificationPrefs } from "./_state";
 import { IconTile, PageBar, useApp } from "./_ui";
 
 /**
  * Bildirimler (Axon referans turu, 2026-11): sekmeli ve gün gün gruplu akış;
- * satırda işin kendisi (Onayla, Yanıtla, Yeniden Bağla), ⋯ menüsünde
+ * satırda işin kendisi (İndirimi Onayla, Yanıtla, Yeniden Bağla), ⋯ menüsünde
  * okunma, erteleme ve sessize alma. Sağda teslimat kanalları ve ertelenenler;
  * Tercihler yan panelde olay × kanal tablosu. Bütün sayılar Pusula'nın
  * verisinden: geciken sipariş, dosya alanı, haftalık ciro, indirim sınırı.
@@ -98,6 +97,22 @@ export function buildItems(now = Date.now()): Item[] {
       read: false,
     },
     {
+      id: "b4",
+      // Talep 09.47'de geldi, ilk yanıt 18 dk sonra; düzeltme ondan sonra (eskiden "1 sa önce": şikayetten önceydi).
+      at: ago(15),
+      kind: "bilgi",
+      day: "bugun",
+      actor: member(invoice.assignee).name,
+      label: `${member(invoice.assignee).name} düzeltilmiş proformayı yükledi`,
+      title: (
+        <>
+          <b className="font-medium">{member(invoice.assignee).name}</b> düzeltilmiş proformayı <Mono>{invoice.id}</Mono> talebine yükledi
+        </>
+      ),
+      meta: `Gelen Kutusu · ${customer(invoice.customerId).name} · 15 dk önce`,
+      read: true,
+    },
+    {
       id: "b2",
       at: ago(25),
       kind: "bahsedilme",
@@ -106,7 +121,7 @@ export function buildItems(now = Date.now()): Item[] {
       label: `Can Demir senden bahsetti: ${late.id}`,
       title: (
         <>
-          <b className="font-medium">Can Demir</b> senden bahsetti: “@Ahmet {customer(late.customerId).name}’nın kargosu hala aktarmada, müşteriyi sen arar mısın?”
+          <b className="font-medium">Can Demir</b> senden bahsetti: “@Deniz {customer(late.customerId).name}’nın kargosu hala aktarmada, müşteriyi sen arar mısın?”
         </>
       ),
       meta: `Gelen Kutusu · ${late.id} · 25 dk önce`,
@@ -129,22 +144,6 @@ export function buildItems(now = Date.now()): Item[] {
       read: false,
     },
     {
-      id: "b4",
-      // Talep 09.47'de geldi, ilk yanıt 18 dk sonra; düzeltme ondan sonra (eskiden "1 sa önce": şikayetten önceydi).
-      at: ago(15),
-      kind: "bilgi",
-      day: "bugun",
-      actor: member(invoice.assignee).name,
-      label: `${member(invoice.assignee).name} düzeltilmiş proformayı yükledi`,
-      title: (
-        <>
-          <b className="font-medium">{member(invoice.assignee).name}</b> düzeltilmiş proformayı <Mono>{invoice.id}</Mono> talebine yükledi
-        </>
-      ),
-      meta: `Gelen Kutusu · ${customer(invoice.customerId).name} · 15 dk önce`,
-      read: true,
-    },
-    {
       id: "b5",
       at: ago(100),
       kind: "sistem",
@@ -157,7 +156,7 @@ export function buildItems(now = Date.now()): Item[] {
           Haftalık özet: son 7 günde <b className="font-medium">{num.format(week.orderCount)} sipariş</b> ve <b className="font-medium">{tl.format(week.revenue)}</b> ciro
         </>
       ),
-      meta: "Özet · Pazartesi 09.00",
+      meta: "Özet · Bugün 09.00",
       read: true,
     },
     {
@@ -182,7 +181,7 @@ export function buildItems(now = Date.now()): Item[] {
       kind: "sistem",
       day: "dun",
       icon: <HardDrive />,
-      tone: "warning",
+      tone: "neutral",
       label: `Dosya alanının %${storagePct}'i dolu`,
       title: (
         <>
@@ -212,6 +211,7 @@ const TABS: readonly { value: "tum" | Kind; label: string; match: (i: Item) => b
   { value: "tum", label: "Tümü", match: () => true },
   { value: "bahsedilme", label: "Bahsedenler", match: (i) => i.kind === "bahsedilme" },
   { value: "onay", label: "Onaylar", match: (i) => i.kind === "onay" },
+  { value: "bilgi", label: "Ekip", match: (i) => i.kind === "bilgi" },
   { value: "sistem", label: "Sistem", match: (i) => i.kind === "sistem" },
 ];
 
@@ -223,7 +223,7 @@ const CHANNELS = [
 
 const EVENTS = [
   { id: "acil", label: "Acil Talep", hint: "Öncelik Acil olan yeni talep" },
-  { id: "bahsedilme", label: "Senden Bahsedildiğinde", hint: "@ahmet yorumlarda ve notlarda" },
+  { id: "bahsedilme", label: "Senden Bahsedildiğinde", hint: "@deniz yorumlarda ve notlarda" },
   { id: "onay", label: "Onay İstekleri", hint: "İndirim ve iade onayları" },
   { id: "gecikme", label: "Geciken Sipariş", hint: "Kargo teslim tarihini geçince" },
   { id: "sla", label: "Yanıt Süresi Doluyor", hint: "İlk yanıt hedefine 10 dakika kala" },
@@ -232,25 +232,14 @@ const EVENTS = [
   { id: "guvenlik", label: "Güvenlik", hint: "Yeni cihazdan giriş; kapatılamaz", locked: true },
 ] as const;
 
-const DEFAULTS: MatrixValue = {
-  acil: ["app", "mail", "sms"],
-  bahsedilme: ["app", "mail"],
-  onay: ["app", "mail"],
-  gecikme: ["app", "mail"],
-  sla: ["app", "sms"],
-  baglanti: ["app", "mail"],
-  ozet: ["mail"],
-  guvenlik: ["app", "mail"],
-};
-
 const QUIET = [
   { value: "kapali", label: "Kapalı" },
   { value: "20-08", label: "20.00 – 08.00" },
   { value: "22-08", label: "22.00 – 08.00" },
 ];
-const DIGEST = [
+const digestItems = (at: number) => [
   { value: "aninda", label: "Anında" },
-  { value: "gunluk", label: "Günlük 08.30" },
+  { value: "gunluk", label: `Günlük ${formatClock(at)}` },
   { value: "haftalik", label: "Haftalık, Pazartesi" },
 ];
 
@@ -260,14 +249,17 @@ export function toBell(item: Item): NotificationItem {
 }
 
 export function BildirimPage() {
-  const { navigate, notify, feed: items, setFeed: setItems, snoozed, setSnoozed } = useApp();
+  const { navigate, notify, feed: items, setFeed: setItems, snoozed, setSnoozed, prefs: saved, setPrefs: setSaved } = useApp();
   const [tab, setTab] = useState<string>("tum");
   const [prefsOpen, setPrefsOpen] = useState(false);
   // Kaydedilen tercih ve paneldeki taslak ayrı: Vazgeç ya da kapatma taslağı atar, yalnız Kaydet uygular.
-  type Prefs = { matrix: MatrixValue; quiet: string | null; digest: string | null };
-  const [saved, setSaved] = useState<Prefs>({ matrix: DEFAULTS, quiet: "20-08", digest: "gunluk" });
-  const [draft, setDraft] = useState<Prefs>(saved);
-  const { quiet, digest } = saved;
+  // Kaydedilen tercih uygulama durumunda: Ayarlar da aynı kaydı gösterir.
+  const [draft, setDraft] = useState<NotificationPrefs>(saved);
+  const { quiet, digest, channels, digestAt } = saved;
+  const openChannels = new Intl.ListFormat("tr", { type: "conjunction" }).format(
+    [channels.app && "Uygulama İçi", channels.mail && "E-Posta", channels.sms && "SMS"].filter((c): c is string => Boolean(c)),
+  );
+  const setChannel = (id: ChannelId) => (on: boolean) => setSaved((p) => ({ ...p, channels: { ...p.channels, [id]: on } }));
   const openPrefs = () => {
     setDraft(saved);
     setPrefsOpen(true);
@@ -286,22 +278,8 @@ export function BildirimPage() {
       undo: () => patch(item.id, { done: undefined, read: false }),
     });
   };
-  // Yeniden bağlama penceresi: önce ne bağlandığını ve hangi izinleri aldığını gösterir, sonra bağlar.
-  const [connect, setConnect] = useState<{ item: Item; status: "idle" | "connecting" | "connected" } | null>(null);
-  const reconnect = (item: Item) => setConnect({ item, status: "idle" });
-  const runConnect = () => {
-    if (!connect) return;
-    const item = connect.item;
-    setConnect({ item, status: "connecting" });
-    window.setTimeout(() => {
-      setConnect({ item, status: "connected" });
-      window.setTimeout(() => {
-        setConnect(null);
-        patch(item.id, { done: "Bağlandı", read: true });
-        notify({ tone: "success", title: "Kargo Bağlantısı Yenilendi", body: `${num.format(DELAYED.length)} siparişin takibi yeniden başladı.` });
-      }, 700);
-    }, 1200);
-  };
+  // Yeniden bağlama penceresi Ayarlar ile ortak (`_carrier.tsx`).
+  const [connectOpen, setConnectOpen] = useState(false);
   const snooze = (item: Item, when: string) => {
     setItems((list) => list.filter((i) => i.id !== item.id));
     setSnoozed((list) => [{ ...item, meta: when }, ...list]);
@@ -329,7 +307,7 @@ export function BildirimPage() {
         <>
           <Button size="sm" onClick={() => approve(item)}>
             <Check aria-hidden />
-            Onayla
+            İndirimi Onayla
           </Button>
           <Button size="sm" variant="secondary" onClick={() => navigate("inbox", { ticket: quote.id })}>
             Teklifi Aç
@@ -347,7 +325,7 @@ export function BildirimPage() {
     }
     if (item.id === "b3") {
       return (
-        <Button size="sm" variant="secondary" onClick={() => reconnect(item)}>
+        <Button size="sm" variant="secondary" onClick={() => setConnectOpen(true)}>
           <Plug aria-hidden />
           Yeniden Bağla
         </Button>
@@ -436,7 +414,7 @@ export function BildirimPage() {
     <div className="flex min-h-full flex-col">
       <PageBar
         title="Bildirimler"
-        description={`${num.format(unread)} Okunmamış · Uygulama İçi, E-Posta ve SMS`}
+        description={`${num.format(unread)} Okunmamış · ${openChannels || "Bütün Kanallar Kapalı"}`}
         actions={
           <>
             <Button variant="secondary" size="sm" disabled={!unread} onClick={() => setItems((list) => list.map((i) => ({ ...i, read: true })))}>
@@ -470,8 +448,8 @@ export function BildirimPage() {
           />
         </section>
 
-        {/* Sağ sütun yapışkan: uzun akış kayarken altı boş kalmaz; Özet sayıları akıştaki bildirimlerden. */}
-        <div className="flex flex-col gap-4 [&>*:last-child]:flex-1">
+        {/* Sağ sütun akışla aynı boyda: kalan pay Teslimat satırlarına dağılır, boş kuyu kalmaz; Özet sayıları akıştaki bildirimlerden. */}
+        <div className="flex flex-col gap-4">
           <section aria-labelledby="bildirim-ozet" className="rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line">
             <h2 id="bildirim-ozet" className="text-base font-semibold text-strong">
               Özet
@@ -489,7 +467,7 @@ export function BildirimPage() {
                       type="button"
                       onClick={() => setTab(t.value)}
                       aria-pressed={tab === t.value}
-                      className="flex min-h-11 w-full items-center gap-3 rounded-lg px-2 text-start text-small transition-colors hover:bg-surface pointer-fine:min-h-9"
+                      className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center gap-3 rounded-lg px-2 text-start text-small transition-colors hover:bg-surface"
                     >
                       <span className="min-w-0 flex-1 truncate text-strong">{t.label}</span>
                       {open ? <span className="text-muted tabular-nums">{num.format(open)} yeni</span> : null}
@@ -501,16 +479,16 @@ export function BildirimPage() {
             </ul>
           </section>
 
-          <section aria-labelledby="bildirim-teslim" className="rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line">
+          <section aria-labelledby="bildirim-teslim" className="flex flex-1 flex-col rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line">
             <h2 id="bildirim-teslim" className="text-base font-semibold text-strong">
               Teslimat
             </h2>
             <p className="mt-0.5 text-small text-muted">Bildirimler nereye gitsin</p>
-            <div className="mt-3 divide-y divide-line-soft">
-              <Channel icon={<Bell />} label="Uygulama İçi" hint="Her şey" defaultChecked />
-              <Channel icon={<Mail />} label="E-Posta" hint={digest === "aninda" ? "Anında" : digest === "haftalik" ? "Haftalık özet, Pazartesi" : "Günlük özet 08.30"} defaultChecked />
-              <Channel icon={<Smartphone />} label="SMS" hint="Yalnız acil talepler" defaultChecked />
-              <Channel icon={<Moon />} label="Sessiz Saatler" hint={quiet === "kapali" ? "Kapalı" : `${QUIET.find((q) => q.value === quiet)?.label} · yalnız acil`} defaultChecked={quiet !== "kapali"} />
+            <div className="mt-3 flex flex-1 flex-col divide-y divide-line-soft [&>*]:flex-1">
+              <Channel icon={<Bell />} label="Uygulama İçi" hint="Her şey" checked={channels.app} onCheckedChange={setChannel("app")} />
+              <Channel icon={<Mail />} label="E-Posta" hint={digest === "aninda" ? "Anında" : digest === "haftalik" ? "Haftalık özet, Pazartesi" : `Günlük özet ${formatClock(digestAt)}`} checked={channels.mail} onCheckedChange={setChannel("mail")} />
+              <Channel icon={<Smartphone />} label="SMS" hint="Acil talep ve yanıt süresi" checked={channels.sms} onCheckedChange={setChannel("sms")} />
+              <Channel icon={<Moon />} label="Sessiz Saatler" hint={quiet === "kapali" ? "Kapalı" : `${QUIET.find((q) => q.value === quiet)?.label} · yalnız acil`} checked={quiet !== "kapali"} onCheckedChange={(on) => setSaved((p) => ({ ...p, quiet: on ? "20-08" : "kapali" }))} />
             </div>
           </section>
 
@@ -524,17 +502,17 @@ export function BildirimPage() {
             {snoozed.length ? (
               <ul className="mt-3 grid gap-1">
                 {snoozed.map((s) => (
-                  <li key={s.id} className="flex items-center gap-2.5 rounded-lg px-1 py-1.5">
+                  <li key={s.id} className="flex items-center gap-2.5 rounded-lg bg-surface px-3 py-2 ring-1 ring-inset ring-line-soft">
                     <AlarmClock aria-hidden className="size-4 shrink-0 text-muted" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-small text-strong">{s.label}</span>
+                      <span className="block text-small text-pretty text-strong">{s.label}</span>
                       <span className="block text-micro text-muted">{s.meta}</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => unsnooze(s.id)}
                       aria-label={`${s.label}: ertelemeyi geri al`}
-                      className="inline-flex min-h-11 shrink-0 items-center rounded-md px-2 text-small pointer-fine:min-h-7 font-medium text-primary-ink transition-colors hover:bg-primary-wash"
+                      className="-mr-2 inline-flex min-h-11 shrink-0 items-center rounded-md px-2 text-small pointer-fine:min-h-9 font-medium text-primary-ink transition-colors hover:bg-primary-wash"
                     >
                       Geri Al
                     </button>
@@ -546,54 +524,7 @@ export function BildirimPage() {
         </div>
       </div>
 
-      <Dialog
-        open={Boolean(connect)}
-        onOpenChange={(next) => !next && connect?.status === "idle" && setConnect(null)}
-        title="Kargo Bağlantısı"
-        description="Pusula Kargo Entegrasyonu · anahtarın süresi bugün 10.00’da doldu."
-        footer={
-          <>
-            <Button variant="secondary" disabled={connect?.status !== "idle"} onClick={() => setConnect(null)}>
-              Vazgeç
-            </Button>
-            <Button disabled={connect?.status !== "idle"} onClick={runConnect}>
-              <Plug aria-hidden />
-              {connect?.status === "connecting" ? "Bağlanıyor…" : connect?.status === "connected" ? "Bağlandı" : "Yeniden Bağla"}
-            </Button>
-          </>
-        }
-      >
-        <div className="grid gap-4">
-          <ConnectionHero
-            from={{ label: "Pusula", icon: <Compass /> }}
-            to={{ label: "Kargo", icon: <Truck /> }}
-            status={connect?.status ?? "idle"}
-          />
-          <p aria-live="polite" className="sr-only">
-            {connect?.status === "connecting" ? "Bağlanıyor" : connect?.status === "connected" ? "Bağlandı" : ""}
-          </p>
-          <div className="grid gap-4 rounded-xl p-4 ring-1 ring-line">
-            <div>
-              <h3 className="text-base font-semibold text-strong">Hakkında</h3>
-              <p className="mt-1 text-base text-body">
-                Yoldaki ve geciken siparişlerin kargo durumunu 15 dakikada bir çeker; söz verilen tarih geçince talebi gecikme etiketiyle açar. Şu an {num.format(DELAYED.length)} siparişin takibi bekliyor.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-base font-semibold text-strong">İzinler</h3>
-              <ul aria-label="İzinler" className="mt-2 flex flex-wrap gap-1.5">
-                {["Kargo Takibi", "Sipariş Durumu", "Teslim Bildirimi", "Yalnız Okuma"].map((p) => (
-                  <li key={p}>
-                    <Badge shape="rounded" variant="outline">
-                      {p}
-                    </Badge>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </Dialog>
+      <CarrierDialog open={connectOpen} onOpenChange={setConnectOpen} />
 
       <Sheet
         open={prefsOpen}
@@ -604,7 +535,7 @@ export function BildirimPage() {
         title="Bildirim Tercihleri"
         description="Yalnız senin için; çalışma alanı varsayılanını yöneticiler belirler."
         footerStart={
-          <Button variant="ghost" className="text-primary-ink" onClick={() => setDraft((d) => ({ ...d, matrix: DEFAULTS }))}>
+          <Button variant="ghost" className="text-primary-ink" onClick={() => setDraft((d) => ({ ...d, matrix: DEFAULT_MATRIX }))}>
             Varsayılanlara Dön
           </Button>
         }
@@ -629,7 +560,7 @@ export function BildirimPage() {
           <ChannelMatrix caption="Olaylara Göre Bildirim Kanalları" channels={CHANNELS} rows={EVENTS} value={draft.matrix} onValueChange={(matrix) => setDraft((d) => ({ ...d, matrix }))} />
           <div className="grid gap-4 sm:grid-cols-2">
             <Select label="Sessiz Saatler" items={QUIET} value={draft.quiet} onValueChange={(v) => setDraft((d) => ({ ...d, quiet: v }))} />
-            <Select label="E-Posta Özeti" items={DIGEST} value={draft.digest} onValueChange={(v) => setDraft((d) => ({ ...d, digest: v }))} />
+            <Select label="E-Posta Özeti" items={digestItems(draft.digestAt)} value={draft.digest} onValueChange={(v) => setDraft((d) => ({ ...d, digest: v }))} />
           </div>
           <Switch label="Acil talepler sessiz saatlerde de gelir" hint="İlk yanıt hedefine 10 dakikadan az kalan Acil talepler SMS’le gelir." defaultChecked />
         </div>
@@ -673,11 +604,11 @@ function Row({ item, actions, children }: { item: Item; actions: ReactNode; chil
   );
 }
 
-function Channel({ icon, label, hint, defaultChecked }: { icon: ReactNode; label: string; hint: string; defaultChecked?: boolean }) {
+function Channel({ icon, label, hint, checked, onCheckedChange }: { icon: ReactNode; label: string; hint: string; checked: boolean; onCheckedChange: (on: boolean) => void }) {
   return (
     <div className="flex items-center gap-3">
       <IconTile tone="neutral">{icon}</IconTile>
-      <Switch label={label} hint={hint} defaultChecked={defaultChecked} className="min-w-0 flex-1" />
+      <Switch label={label} hint={hint} checked={checked} onChange={(event) => onCheckedChange(event.target.checked)} className="min-w-0 flex-1" />
     </div>
   );
 }

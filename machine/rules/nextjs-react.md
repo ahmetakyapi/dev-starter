@@ -22,7 +22,7 @@ paths:
 - `'use client'` — sadece gerçekten gerektiğinde; default Server Component
 - Server Component'lere motion/useState koyma; `"use client"` modülden sabit export etme (sunucuda referansa döner)
 - `params`, `searchParams`, `cookies()`, `headers()` her zaman `await`
-- Temiz kopyada önce `npm run build` (ya da `npx next typegen`), sonra typecheck — `PageProps` tipleri oradan
+- Temiz kopyada önce `npm run build` (ya da `SKIP_ENV_VALIDATION=1 npx next typegen`), sonra typecheck — `PageProps` tipleri oradan
 - Segmentte `loading.tsx` yok (soft 404); yavaş parça kendi `<Suspense>`inde
 - `suppressHydrationWarning` — `<html>`de; `mounted` guard yalnız next-themes kullanan eski projelerde
 - Three.js ve canvas bileşenleri: `dynamic(() => import(...), { ssr: false })`

@@ -63,7 +63,7 @@ placeholder="blur">`.
   (kaynak `assets/use-delayed-flag.ts`; 19 Ara 2026). Kullananlar:
   `route-progress`, `search-field` (300 / 500), `auth-card`,
   `feedback-widget`, `approval-card` (buton içi 100 / 500).
-  `stateful-button` bilerek dokunulmadı (etiket kararı açık, karar 3).
+  `stateful-button` bilerek dokunulmadı (etiket kararı: `states.md` → Karar).
 - `skeleton`: ekran boyunca TEK parıltı (sabit ek + kökte `@property`
   ile tek saat; 19 Ara 2026). Eksik: çubuk boyları sabit rem, `1lh` değil;
   içeriğe geçiş tek karede. `snippets/skeleton.tsx` hâlâ `animate-pulse`.
@@ -74,11 +74,8 @@ placeholder="blur">`.
   2026). Eksik: sonsuz kayan döngü yerine sürünen belirli dolgu; eski
   sayfanın sönmesi ve `aria-busy`.
 - `progress`: geri gidebiliyor; yay yok; bitince kapanmıyor.
-- `like-button`: pop `fill both` ile 1.04'te kalıyor olabilir; geri alma
-  görsel olarak sessiz.
+- `like-button`: geri alma görsel olarak sessiz.
 - `infinite-scroll` örneği: anında spinner, ayrılmış yükseklik yok.
-- `gloss-tile.tsx`: `content-visibility: auto` var, `contain-intrinsic-size`
-  yok (kaydırmada zıplama riski).
 
 ## Karar (Ahmet'in)
 

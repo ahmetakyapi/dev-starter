@@ -8,13 +8,13 @@ paths:
 
 # Enforcement Hook'ları
 
-> Aynı tablo `agents/AGENT_PROTOCOL.md` → Enforcement Hook'ları'nda da var.
+> Özeti `agents/AGENT_PROTOCOL.md` → Enforcement Hook'ları'nda; ayrıntı burada.
 
 Kurallar kağıt üstünde kalmaz — bash hook'ları ile fiziksel olarak uygulanır:
 
 | Hook | Tetik | Ne Yapar |
 |------|-------|----------|
-| `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (rapordaki `Kapsam:` izi, `hooks/lib/gate-hash.sh`) bloklar; kolon başlıktan bulunur, docs-only muaf — #99 |
+| `hooks/gate-guard.sh` | PreToolUse:Bash (git commit) | Aktif ya da bu commit'te DONE'a çekilen story Gate PASSED değilse ya da Gate'ten sonra kod değiştiyse (rapordaki `Kapsam:` izi, `hooks/lib/gate-hash.sh`) bloklar; kolon başlıktan bulunur, docs-only muaf — #99 |
 | `hooks/quality-scan.sh` | PreToolUse:Bash (git commit) | Sır (AWS/PEM/JWT/URL + Anthropic/GitHub/npm/Resend/Stripe/Slack önekleri), `.env` (iç içe dahil), debug kodu, yeni eklenen susturma yorumu (`eslint-disable`, `@ts-ignore`, `@ts-expect-error`: bloklar), kilit, agentic cast; TDD'siz fix, format dışı mesaj, test zayıflatma uyarıları |
 | `hooks/routemap-sync.sh` | PostToolUse:Edit/Write | ROUTEMAP tazelik + DONE ⇒ Gate PASSED değişmezi |
 | `hooks/session-brief.sh` | SessionStart | ROUTEMAP özeti + sıradaki iş önerisi bağlama basılır; dev-starter'da işlenmemiş öneri varsa ya da son haftalık turdan 7+ gün geçip iş biriktiyse tek satır: ilk işten önce turu koş ve önerileri uygula (`DEV_STARTER_REMINDERS=0` kapatır) |

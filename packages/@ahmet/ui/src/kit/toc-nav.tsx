@@ -21,6 +21,9 @@ import { cn } from "../utils";
  * başlığa odak verir (`tabIndex={-1}` yoksa eklenir): klavye kullanıcısı
  * bölümün başından devam eder. Adres `#id` ile güncellenir, geri tuşu çalışır.
  *
+ * ZEMİN OPAK: hap içeriğin ÜSTÜNDE kayar. Saydam zeminde (%72) alttan geçen
+ * satır menü yazısına biniyordu; seçili bölüm bu yüzden tonla ayrılır, saydamlıkla değil.
+ *
  *   <TocNav label="Bu Sayfada" sections={[{ id: "ayar-profil", label: "Profil" }, …]} />
  */
 
@@ -108,7 +111,7 @@ export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", classN
       <style href="ui-toc-nav" precedence="default">
         {CSS}
       </style>
-      <div className="glass relative mx-auto w-fit max-w-full overflow-hidden rounded-xl shadow-floating">
+      <div className="relative mx-auto w-fit max-w-full overflow-hidden rounded-xl bg-overlay shadow-floating ring-1 ring-line">
         <ul ref={list} className="flex gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]">
           {sections.map((s, i) => {
             const on = s.id === active;
@@ -120,7 +123,7 @@ export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", classN
                   onClick={(event) => go(event, s.id)}
                   className={cn(
                     "inline-flex min-h-11 items-center pointer-fine:min-h-9 gap-1.5 rounded-lg px-3 text-small font-medium whitespace-nowrap transition-[background-color,color,box-shadow] duration-200",
-                    on ? "bg-overlay text-strong shadow-raised" : "text-muted hover:text-strong",
+                    on ? "bg-surface-raised text-strong" : "text-muted hover:text-strong",
                   )}
                 >
                   <span aria-hidden className="font-mono text-micro text-muted tabular-nums">

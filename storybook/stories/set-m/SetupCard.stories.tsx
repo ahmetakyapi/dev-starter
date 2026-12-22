@@ -18,6 +18,7 @@ function Demo() {
           description="Bina sensörlerini bağla, arızaları erken görelim."
           step={step}
           total={4}
+          nextLabel="Sensörleri Bağla"
           onSkip={() => setSkipped(true)}
           onNext={() => setStep((s) => Math.min(s + 1, 4))}
         />
@@ -35,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kenar çubuğunun dibinde kullanıcıyı kurulumu bitirmeye çağıran küçük kart: başlık, tek cümle, ilerleme halkası (3 / 4), \"Atla\" ve \"Sonraki\". Halka `role=\"progressbar\"` ve \"Adım 3, toplam 4\" okur; sayı da yazılı, çember tek işaret değil. Bitince kısa \"hazır\" metni verir, atlamak kartı çağıranın ağacından kaldırır. 15-17 rem genişlik için ölçüldü. Fixora kenar çubuğundan.",
+          "Kenar çubuğunun dibinde kullanıcıyı kurulumu bitirmeye çağıran küçük kart: başlık, tek cümle, ilerleme halkası (3 / 4), \"Atla\" ve sıradaki işin adı (\"Sensörleri Bağla\"). Halka `role=\"progressbar\"` ve \"Adım 3, toplam 4\" okur; sayı da yazılı, çember tek işaret değil. Bitince kısa \"hazır\" metni verir, atlamak kartı çağıranın ağacından kaldırır. 15-17 rem genişlik için ölçüldü. Fixora kenar çubuğundan.",
       },
     },
   },
@@ -51,7 +52,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("progressbar", { name: "Kurulum ilerlemesi" })).toHaveAttribute("aria-valuetext", "Adım 3, toplam 4");
-    await userEvent.click(canvas.getByRole("button", { name: "Sonraki" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Sensörleri Bağla" }));
     await expect(canvas.getByText("Kurulum tamamlandı")).toBeInTheDocument();
   },
 };

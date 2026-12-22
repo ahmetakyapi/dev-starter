@@ -103,6 +103,17 @@ routemap_active_stories() {
   routemap_story_rows "$1" | awk -F'\t' '$2 == "IN_PROGRESS" || $2 == "IN_REVIEW"'
 }
 
+# Bu commit'te kapanan story'ler: HEAD'de DONE değil, çalışma ağacında DONE.
+# /story DONE'ı aynı commit'e yazdırır; yalnız "aktif"e bakmak o commit'te Gate
+# denetimini kapatıyordu. ROUTEMAP HEAD'de yoksa (ilk commit, içe aktarma) boş döner.
+routemap_closing_stories() {
+  local old
+  old=$(git show "HEAD:./$1" 2>/dev/null) || return 0
+  # NR == FNR değil: HEAD'de hiç story yoksa ilk girdi boştur, ikinci dosya ilki sanılır.
+  awk -F'\t' 'eski { if ($2 == "DONE") done[$1] = 1; next } $2 == "DONE" && !($1 in done)' \
+    eski=1 <(routemap_story_rows <(printf '%s\n' "$old")) eski=0 <(routemap_story_rows "$1")
+}
+
 # Tutarsızlık: DONE ama Gate PASSED/PASSED_WITH_WARNINGS değil.
 # rules/routemap-discipline.md: "Gate PASSED olmadan story DONE yapılamaz."
 routemap_done_without_gate() {

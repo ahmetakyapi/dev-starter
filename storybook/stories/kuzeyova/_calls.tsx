@@ -235,7 +235,7 @@ export function CagriPage({ params, go }: PageProps) {
             title: `Olası Ortak Arıza: ${c.transformer.name} Trafosunda ${c.count} Çağrı`,
             detail: "Kayıt açılınca çağrılar arızaya bağlanır ve onarım iş emri oluşur.",
             action: canCall ? (
-              <Button size="sm" variant="primary" onClick={() => { const o = createOutageFromCalls(c.transformerId); if (o) { notify({ title: "Arıza Kaydı Açıldı", body: `${o.id} · ${c.count} çağrı bağlandı`, tone: "success" }); go("outages", { id: o.id }); } }}>
+              <Button size="sm" variant="secondary" onClick={() => { const o = createOutageFromCalls(c.transformerId); if (o) { notify({ title: "Arıza Kaydı Açıldı", body: `${o.id} · ${c.count} çağrı bağlandı`, tone: "success" }); go("outages", { id: o.id }); } }}>
                 Arızaya Çevir
               </Button>
             ) : undefined,

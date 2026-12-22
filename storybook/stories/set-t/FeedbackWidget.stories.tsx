@@ -47,7 +47,7 @@ export const Default: Story = {
     await waitFor(() => expect(within(scale).getByRole("radio", { name: "Çok Kötü" })).toHaveFocus());
 
     // Boşken gönderilmez.
-    const send = within(dialog).getByRole("button", { name: "Gönder" });
+    const send = within(dialog).getByRole("button", { name: "Geri Bildirimi Gönder" });
     await expect(send).toBeDisabled();
 
     // Radyo grubu: ok tuşu sonraki kademeye geçer.
@@ -88,7 +88,7 @@ export const ErrorAndRetry: Story = {
     const dialog = canvas.getByRole("dialog", { name: "Görüşünü Paylaş" });
     await expect(within(dialog).getAllByRole("radio")).toHaveLength(3);
     await userEvent.click(within(dialog).getByRole("radio", { name: "Kötü" }));
-    await userEvent.click(within(dialog).getByRole("button", { name: "Gönder" }));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Geri Bildirimi Gönder" }));
 
     // Hata: yazılan durur, buton "Yeniden Dene" olur.
     await waitFor(() => expect(within(dialog).getByRole("alert")).toHaveTextContent("Gönderilemedi"));
@@ -129,5 +129,33 @@ export const FixedCorner: Story = {
     await expect(canvas.getByRole("textbox", { name: "Mesajın" })).toHaveValue("Taslak");
     await userEvent.click(canvas.getByRole("button", { name: "Geri Bildirimi Kapat" }));
     await expect(canvas.queryByRole("dialog")).not.toBeInTheDocument();
+  },
+};
+
+export const FocusStaysWithUser: Story = {
+  tags: ["!autodocs"],
+  name: "Kapanırken Odağı Çalmaz",
+  args: { successDuration: 400, onSubmit: fn(() => wait(20)) },
+  render: (args) => (
+    <div className="grid min-h-96 content-start gap-4">
+      <label className="grid gap-1 text-small text-strong">
+        Müşteri Adı
+        <input className="min-h-11 rounded-md border border-line-strong bg-surface-sunken px-3 text-base text-strong" />
+      </label>
+      <FeedbackWidget {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Bildirim" }));
+    await userEvent.click(canvas.getByRole("radio", { name: "İyi" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Bildirimi Gönder" }));
+    await canvas.findByText("Teşekkürler");
+    const other = canvas.getByRole("textbox", { name: "Müşteri Adı" });
+    await userEvent.click(other);
+    await userEvent.keyboard("mer");
+    await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument(), { timeout: 3000 });
+    await userEvent.keyboard("haba");
+    await expect(other).toHaveValue("merhaba");
   },
 };

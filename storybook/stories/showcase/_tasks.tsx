@@ -11,6 +11,7 @@ import { MorphIcon } from "@/components/ui/morph-icon";
 import { QuickPoll } from "@/components/ui/quick-poll";
 import { Sheet } from "@/components/ui/sheet";
 import { TaskList } from "@/components/ui/task-list";
+import { cn } from "@/lib/utils";
 import { ME, MY_TASKS, TODAY, dayKey, num, shortDate } from "./_data";
 import { LaunchPath } from "./_tasks-extra";
 import { TaskViewsWell } from "./_extra-l";
@@ -33,6 +34,9 @@ function upcoming(columns: readonly KanbanColumn[]) {
     .filter((x) => x.card.due)
     .sort((a, b) => a.card.due!.localeCompare(b.card.due!));
 }
+
+/** Durum dolgu değil metin mürekkebi: "Bugün" ve öncelik renkli hap olmaz, yalnız yazısı renklidir. */
+const QUIET_STATUS = "[&_span.bg-warning-wash]:bg-transparent [&_span.bg-danger-wash]:bg-transparent [&_span.min-w-18]:bg-transparent";
 
 export function GorevlerPage() {
   // Pano durumu uygulamada: kenar çubuğundaki "Görevler" rozeti ve başlık aynı sayıyı okur.
@@ -79,7 +83,7 @@ export function GorevlerPage() {
       <PageBar title="Görevler" description={`${num.format(open)} Açık İş · ${num.format(dueToday)} İşin Son Tarihi Geldi`} />
       <div className="grid grid-cols-1 gap-6 p-4 sm:p-6">
         {tip ? (
-          <div className="flex items-start gap-3 rounded-xl bg-surface p-4">
+          <div className="flex items-start gap-3 rounded-xl bg-surface p-4 pointer-coarse:hidden">
             <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-lg bg-overlay text-strong shadow-raised [&_svg]:size-4">
               <Keyboard strokeWidth={1.75} />
             </span>
@@ -93,7 +97,9 @@ export function GorevlerPage() {
 
         <section aria-labelledby="gorev-pano" className="grid grid-cols-1 gap-3">
           <SectionTitle id="gorev-pano" title="Ekip Panosu" note="Sürüyor kolonu en fazla 4 iş alır" />
-          <KanbanBoard key={boardKey} label="Ekip İşleri" defaultColumns={columns} onChange={onChange} onCardOpen={(c) => setOpenId(c.id)} today={TODAY_KEY} />
+          <div className={QUIET_STATUS}>
+            <KanbanBoard key={boardKey} label="Ekip İşleri" defaultColumns={columns} onChange={onChange} onCardOpen={(c) => setOpenId(c.id)} today={TODAY_KEY} />
+          </div>
         </section>
 
         <LaunchPath />
@@ -103,13 +109,13 @@ export function GorevlerPage() {
         <PriceListWell />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <TaskList title={`${ME.name.split(" ")[0]} · Bugün`} defaultTasks={MY_TASKS} today={TODAY_KEY} className="h-full p-3" />
+          <TaskList title={`${ME.name.split(" ")[0]} · Yapılacaklar`} defaultTasks={MY_TASKS} today={TODAY_KEY} className={cn("h-full p-3", QUIET_STATUS)} />
 
           <Well labelledBy="gorev-yakin">
             <WellTitle id="gorev-yakin" hint="Panodaki bitmemiş işler, son tarihe göre.">
               Yaklaşan Son Tarihler
             </WellTitle>
-            <ol id="gorev-yakin-liste" className="grid grid-cols-1 gap-1.5">
+            <ol id="gorev-yakin-liste" className="grid flex-1 lg:auto-rows-fr grid-cols-1 gap-1.5">
               {due
                 .slice(0, allUpcoming ? due.length : UPCOMING_LIMIT)
                 .map(({ card, column }) => {
@@ -119,18 +125,18 @@ export function GorevlerPage() {
                       <button
                         type="button"
                         onClick={() => setOpenId(card.id)}
-                        className="flex w-full items-center gap-3 rounded-lg bg-surface px-3 py-2.5 text-start ring-1 ring-inset ring-line-soft transition-colors duration-150 hover:bg-surface-raised"
+                        className="flex h-full w-full items-center gap-3 rounded-lg bg-surface px-3 py-2.5 text-start ring-1 ring-inset ring-line-soft transition-colors duration-150 hover:bg-surface-raised"
                       >
                       {card.assignee ? <Avatar name={card.assignee.name} size="sm" /> : null}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-base font-medium text-strong">{card.title}</span>
+                        <span className="block text-base font-medium text-pretty text-strong">{card.title}</span>
                         <span className="block truncate text-small text-muted">
                           {card.assignee?.name} · {column}
                         </span>
                       </span>
-                      <Badge tone={late ? "danger" : card.due === TODAY_KEY ? "warning" : "neutral"} className="shrink-0">
+                      <span className={cn("shrink-0 text-small font-medium tabular-nums", late ? "text-danger" : card.due === TODAY_KEY ? "text-warning" : "text-muted")}>
                         {late ? `Gecikti · ${shortDate.format(parse(card.due!))}` : card.due === TODAY_KEY ? "Bugün" : shortDate.format(parse(card.due!))}
-                      </Badge>
+                      </span>
                       </button>
                     </li>
                   );
@@ -161,7 +167,7 @@ export function GorevlerPage() {
                 question="Kış sezonu fiyat listesinde bayi indirimi kaç olsun?"
                 meta="Mert Aksoy soruyor · Kış sezonu fiyat listesi taslağı · 6 Kas'a kadar"
                 options={[
-                  { id: "8", label: "%8 · geçen yılla aynı" },
+                  { id: "8", label: "%8 · marjı korumak için" },
                   { id: "10", label: "%10 · hacim artışı için" },
                   { id: "12", label: "%12 · satış kuralının sınırı" },
                 ]}
@@ -182,7 +188,6 @@ export function GorevlerPage() {
         icon={<ListTodo />}
         title={openAt?.card.title ?? ""}
         description={openAt ? `${openAt.col.title} kolonunda · Ekip Panosu` : undefined}
-        status={openAt ? <Badge tone={openAt.col.done ? "success" : "neutral"}>{openAt.col.title}</Badge> : undefined}
         footerStart={
           openAt && nextCol && !nextCol.done ? (
             <Button variant="ghost" className="text-primary-ink" onClick={() => moveTo(openAt.card, nextCol.id)}>
@@ -192,24 +197,18 @@ export function GorevlerPage() {
           ) : undefined
         }
         footer={
-          openAt ? (
-            <>
-              <Button variant="secondary" onClick={() => setOpenId(null)}>
-                Kapat
-              </Button>
-              {!openAt.col.done ? (
-                <Button
-                  onClick={() => {
-                    const done = columns.find((c) => c.done);
-                    if (done) moveTo(openAt.card, done.id);
-                    setOpenId(null);
-                  }}
-                >
-                  <CheckCircle2 aria-hidden />
-                  Tamamlandı
-                </Button>
-              ) : null}
-            </>
+          // Kapatma sağ üstteki çarpıda: alt çubukta yalnız işe dair iki eylem.
+          openAt && !openAt.col.done ? (
+            <Button
+              onClick={() => {
+                const done = columns.find((c) => c.done);
+                if (done) moveTo(openAt.card, done.id);
+                setOpenId(null);
+              }}
+            >
+              <CheckCircle2 aria-hidden />
+              İşi Tamamla
+            </Button>
           ) : undefined
         }
       >
@@ -230,8 +229,8 @@ export function GorevlerPage() {
             <dd className="flex items-center gap-2 text-strong">
               <CalendarDays aria-hidden className="size-4 text-muted" />
               {openAt.card.due ? shortDate.format(parse(openAt.card.due)) : "Yok"}
-              {openAt.card.due && !openAt.col.done && openAt.card.due < TODAY_KEY ? <Badge tone="danger">Gecikti</Badge> : null}
-              {openAt.card.due === TODAY_KEY && !openAt.col.done ? <Badge tone="warning">Bugün</Badge> : null}
+              {openAt.card.due && !openAt.col.done && openAt.card.due < TODAY_KEY ? <span className="font-medium text-danger">Gecikti</span> : null}
+              {openAt.card.due === TODAY_KEY && !openAt.col.done ? <span className="font-medium text-warning">Bugün</span> : null}
             </dd>
             <dt className="text-muted">Etiketler</dt>
             <dd className="flex flex-wrap gap-1.5">
@@ -270,14 +269,14 @@ function DecisionContext({ columns, vote, counts }: { columns: readonly KanbanCo
       ) : (
         <p className="text-small text-muted">Kart panodan kaldırılmış.</p>
       )}
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 border-t border-line-soft pt-3 text-small">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 border-t border-line-soft pt-3 lg:gap-y-3 lg:pt-4 text-small">
         <dt className="text-muted">Oy</dt>
         <dd className="text-strong tabular-nums">
           {num.format(total)} kişi{vote ? " · senin oyun dahil" : ""}
         </dd>
         <dt className="text-muted">Önde</dt>
         <dd className="text-strong tabular-nums">
-          {lead ? `${POLL_LABEL[lead[0]] ?? lead[0]} · ${num.format(lead[1])} oy` : "Henüz oy yok"}
+          {!vote ? "Oy verince görünür" : lead ? `${POLL_LABEL[lead[0]] ?? lead[0]} · ${num.format(lead[1])} oy` : "Henüz oy yok"}
         </dd>
         <dt className="text-muted">Kural</dt>
         <dd className="text-strong">Satış indirimi en çok %12</dd>

@@ -129,7 +129,7 @@ export function CaseStudyCard({
           <div className="flex items-start justify-between gap-4">
             {icon ? <div className="size-16 shrink-0 overflow-hidden rounded-2xl shadow-raised [&>*]:size-full">{icon}</div> : <span />}
             {sample ? (
-              <span className="rounded-full bg-warning-wash px-3 py-1 text-base font-medium text-warning">ÖRNEK</span>
+              <span className="rounded-full bg-overlay px-3 py-1 text-base font-medium text-warning ring-1 ring-warning/30">ÖRNEK</span>
             ) : null}
           </div>
         ) : null}

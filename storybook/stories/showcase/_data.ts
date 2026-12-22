@@ -30,17 +30,20 @@ const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDat
 export const daysBetween = (a: Date, b: Date) => Math.round((startOfDay(b).getTime() - startOfDay(a).getTime()) / DAY_MS);
 
 export const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
-export const tlCompact = new Intl.NumberFormat("tr-TR", {
-  style: "currency",
-  currency: "TRY",
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
+/**
+ * Kısa tutar: "₺447,6 bin", "₺1,2 milyon". Para biçimi (`style: "currency"`)
+ * `compactDisplay: "long"`u yok sayıp "₺447,6 B" yazıyor ve B milyar diye
+ * okunuyor; bu yüzden sayı ayrı kısaltılır, ₺ başa eklenir (22 Aralık 2026).
+ */
+const compactNumber = new Intl.NumberFormat("tr-TR", { notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
+export const tlCompact = { format: (n: number) => `${n < 0 ? "−" : ""}₺${compactNumber.format(Math.abs(n))}` };
 export const num = new Intl.NumberFormat("tr-TR");
 export const shortDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
 export const longDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
 export const monthShort = new Intl.DateTimeFormat("tr-TR", { month: "short" });
-export const clock = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
+const clockFormat = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
+/** Ekranda okunan saat: Türkçede noktayla, "11.30". Makine değeri gereken yerde kullanma. */
+export const clock = { format: (d: Date) => clockFormat.format(d).replace(":", ".") };
 export const dateTime = (d: Date) => `${shortDate.format(d)}, ${clock.format(d)}`;
 export const pct = (part: number, whole: number, digits = 1) =>
   whole ? Math.round((part / whole) * 100 * 10 ** digits) / 10 ** digits : 0;
@@ -227,10 +230,13 @@ export const outcomeOf = (status: OrderStatus): (typeof OUTCOMES)[number] =>
 
 export type Traffic = { visits: number; views: number; carts: number };
 
+/** Ziyaret ve sepet yalnız web mağazada ölçülür; telefon ve bayi siparişi huniye girmez. */
+const isWeb = (o: Order) => o.channel === "Web Mağaza";
+
 function generateTraffic(): Map<string, Traffic> {
   const rand = seeded(7310);
   const byDay = new Map<string, number>();
-  for (const o of ORDERS) byDay.set(dayKey(o.date), (byDay.get(dayKey(o.date)) ?? 0) + 1);
+  for (const o of ORDERS.filter(isWeb)) byDay.set(dayKey(o.date), (byDay.get(dayKey(o.date)) ?? 0) + 1);
   const out = new Map<string, Traffic>();
   for (let back = HISTORY_DAYS - 1; back >= 0; back--) {
     const key = dayKey(addDays(TODAY, -back));
@@ -311,7 +317,7 @@ const DRAFTS: readonly Draft[] = [
   { back: 1, at: "11:44", subject: "Teslim edilen kolide eksik ürün var", customerId: "nehir", channel: "Telefon", priority: "Normal", status: "Beklemede", assignee: "zeynep", firstResponseMin: 9, tags: ["İade", "Ürün"], messages: 5, order: "teslim", preview: ({ order }) => `${order?.id ?? "Son sipariş"} teslim edildi ama ${order ? shortfall(order) : "kolide eksik ürün var"}. Eksiği ne zaman gönderirsiniz?` },
   { back: 2, at: "16:35", subject: "Bayi fiyat listesi güncellemesi", customerId: "ege", channel: "E-Posta", priority: "Normal", status: "Çözüldü", assignee: "mert", firstResponseMin: 33, tags: ["Fiyat"], messages: 3, satisfied: true, preview: "2027 fiyat listesini PDF olarak paylaşabilir misiniz?" },
   { back: 2, at: "10:10", subject: "Havlu dokuma sıklığı hakkında soru", customerId: "cinar", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 1, tags: ["Ürün"], messages: 4, satisfied: true, preview: "500 gr/m² ile 600 gr/m² arasındaki fark kurumada ne kadar?" },
-  { back: 3, at: "13:25", subject: "Siparişin teslim adresi değişecek", customerId: 2, channel: "Telefon", priority: "Yüksek", status: "Beklemede", assignee: "can", firstResponseMin: 4, tags: ["Kargo"], messages: 3, order: 2, preview: ({ customer: c, order }) => `${order?.id ?? "Sipariş"} için teslim adresi değişti: depomuz yerine ${c.district} şubemize, ${c.street}, ${c.city}. Kargoya iletir misiniz?` },
+  { back: 3, at: "13:25", subject: "Siparişin teslim adresi değişecek", customerId: 2, channel: "Telefon", priority: "Yüksek", status: "Beklemede", assignee: "can", firstResponseMin: 4, tags: ["Kargo", "Gecikme"], messages: 3, order: 2, preview: ({ customer: c, order }) => `${order?.id ?? "Sipariş"} için teslim adresi değişti: depomuz yerine ${c.district} şubemize, ${c.street}, ${c.city}. Kargoya iletir misiniz?` },
   { back: 3, at: "09:58", subject: "Fatura adresi yanlış görünüyor", customerId: "kuzey", channel: "Web Formu", priority: "Normal", status: "Çözüldü", assignee: "burak", firstResponseMin: 27, tags: ["Fatura"], messages: 2, satisfied: true, preview: "Faturada eski vergi dairesi yazıyor, Karadeniz VD olmalı." },
   { back: 4, at: "18:05", subject: "Hafta sonu teslimat seçeneği var mı?", customerId: "defne", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "ahmet", firstResponseMin: 1, tags: ["Kargo"], messages: 3, satisfied: true, preview: "Cumartesi resepsiyon açık, teslimat o gün yapılabilir mi?" },
   { back: 4, at: "14:12", subject: "Masa örtüsünde leke var", customerId: "cinar", channel: "E-Posta", priority: "Normal", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 22, tags: ["İade", "Ürün"], messages: 5, satisfied: false, preview: "40 örtünün 6'sında aynı yerde sarı leke var; fotoğrafları ekledim." },
@@ -404,6 +410,37 @@ export const TICKET_STUBS: readonly TicketStub[] = [...generateStubs(), ...TICKE
 export const ticket = (id: string) => TICKETS.find((t) => t.id === id);
 export const OPEN_TICKETS = TICKETS.filter((t) => t.status !== "Çözüldü");
 
+/* --- Gecikme ve yanıt taslakları ----------------------------------------- */
+
+/** Teslim sözü: sipariş verildikten sonra kaç gün. */
+export const PROMISE_DAYS = 4;
+
+/**
+ * Gecikmenin TEK hesabı: söz verilen gün ve onu kaç gün geçtiği. Pano,
+ * Asistan ve Gelen Kutusu bunu okur. Siparişin YAŞI gecikme değildir: aynı
+ * sipariş bir kartta "+4", ötekinde "8 gün" görünüyordu (22 Aralık 2026).
+ */
+export function delayOf(o: Order) {
+  const promised = addDays(o.date, PROMISE_DAYS);
+  return { promised, days: Math.max(0, daysBetween(promised, TODAY)) };
+}
+
+/**
+ * Asistanın yanıt taslağı, tek kaynak: Asistan ekranındaki e-posta ile Gelen
+ * Kutusu'ndaki taslak aynı metindir. Bağlı sipariş geciktiyse gecikme
+ * bilgisi, değilse konunun durumu yazılır.
+ */
+export function replyDraft(t: Pick<Ticket, "customerId" | "orderId" | "subject" | "firstResponseMin">): string {
+  const hello = `Merhaba ${customer(t.customerId).contact.split(" ")[0]},`;
+  const late = DELAYED.find((o) => o.id === t.orderId);
+  if (late) {
+    return `${hello}\n\n${late.id} numaralı siparişiniz ${delayOf(late).days} gün gecikti, özür dileriz. Koliniz kargonun aktarma merkezinde bekliyor; yarın dağıtıma çıkmasını istedik.${/adres/i.test(t.subject) ? " Yeni teslim adresinizi de ilettik." : ""} Yola çıkınca takip bağlantısını size göndereceğiz.\n\nİyi günler,\n${WORKSPACE.name}`;
+  }
+  return t.firstResponseMin === null
+    ? `${hello} “${t.subject}” konulu talebinizi aldık. Bugün inceleyip size dönüş yapacağız.`
+    : `${hello} “${t.subject}” konulu talebiniz üzerinde çalışıyoruz. Sonucu bu yazışmadan bildireceğiz.`;
+}
+
 /** Bir talebin olay akışı: oluşturma, atama, ilk yanıt, durum. */
 export function ticketEvents(t: Ticket) {
   const plus = (min: number) => new Date(t.date.getTime() + min * 60_000);
@@ -484,6 +521,7 @@ export function periodStats(period: Period) {
   const prev = periodWindow(period, 1);
   const orders = ORDERS.filter((o) => inside(o.date, w));
   const prevOrders = ORDERS.filter((o) => inside(o.date, prev));
+  const webOrders = orders.filter(isWeb);
   const tickets = TICKET_STUBS.filter((t) => inside(t.date, w));
   const prevTickets = TICKET_STUBS.filter((t) => inside(t.date, prev));
   const revenue = orders.reduce((s, o) => s + o.total, 0);
@@ -561,8 +599,10 @@ export function periodStats(period: Period) {
       const list = orders.filter((o) => inside(o.date, b));
       return list.length ? list.reduce((s, o) => s + o.total, 0) / list.length : 0;
     }),
-    funnel: { ...traffic(w), orders: orders.length },
-    prevFunnel: { ...traffic(prev), orders: prevOrders.length },
+    funnel: { ...traffic(w), orders: webOrders.length },
+    prevFunnel: { ...traffic(prev), orders: prevOrders.filter(isWeb).length },
+    /** Dilim başına web mağaza siparişi: dönüşüm grafiğinin sütunları, huninin son basamağıyla aynı toplam. */
+    webOrderSeries: bucketCount(w, webOrders),
     byCustomer: CUSTOMERS.map((c) => ({ customer: c, revenue: byCustomer.get(c.id) ?? 0, orders: countByCustomer.get(c.id) ?? 0 }))
       .filter((r) => r.orders > 0)
       .sort((a, b) => b.revenue - a.revenue),
@@ -577,8 +617,7 @@ export type PeriodStats = ReturnType<typeof periodStats>;
 
 export const RADAR_AXES = ["İlk Yanıt", "Yanıtlanan", "Çözülen", "Memnuniyet", "Canlı Sohbet", "SLA Uyumu"] as const;
 
-/** Isı haritası: dönem uzadıkça daha çok hafta. Değer: günlük sipariş sayısı. */
-export const HEATMAP_WEEKS: Record<Period, number> = { hafta: 12, ay: 26, yil: 52 };
+/** Isı haritası: günlük sipariş sayısı. */
 export function orderDays(weeks: number) {
   const counts = sumBy(ORDERS, (o) => dayKey(o.date), () => 1);
   return Array.from({ length: weeks * 7 }, (_, i) => {
@@ -628,12 +667,12 @@ const ev = (id: string, d: number, at: string, minutes: number, rest: Omit<Calen
 };
 
 export const EVENTS: readonly CalendarEvent[] = [
-  ev("e1", 2, "11:30", 30, { title: "Haftalık Destek Toplantısı", kind: "İç Toplantı", owner: "ahmet", place: "Toplantı Odası" }),
+  ev("e1", 2, "11:30", 45, { title: "Haftalık Destek Toplantısı", kind: "İç Toplantı", owner: "ahmet", place: "Toplantı Odası" }),
   ev("e2", 2, "14:00", 45, { title: "Toplu Yenileme Teklifi Görüşmesi", customerId: "atlas", kind: "Görüşme", owner: "mert", place: "Görüntülü Görüşme" }),
   ev("e3", 3, "10:00", 60, { title: "Açılış Öncesi Teslimat", customerId: DELAYED[0]?.customerId ?? "cinar", kind: "Teslimat", owner: "can", place: "Müşteri Adresi" }),
-  ev("e4", 4, "15:30", 30, { title: "Peştemal Kartelası Sunumu", customerId: "lavanta", kind: "Numune", owner: "selin", place: "Görüntülü Görüşme" }),
+  ev("e4", 4, "15:30", 45, { title: "Peştemal Kartelası Sunumu", customerId: "lavanta", kind: "Numune", owner: "selin", place: "Görüntülü Görüşme" }),
   ev("e5", 5, "09:30", 45, { title: "Eksik Ürün Teslimatı", customerId: "nehir", kind: "Teslimat", owner: "can", place: "Müşteri Adresi" }),
-  ev("e6", 6, "13:00", 60, { title: "Kış Sezonu Fiyat Listesi Gözden Geçirme", kind: "İç Toplantı", owner: "mert", place: "Toplantı Odası" }),
+  ev("e6", 6, "13:00", 60, { title: "Kış Fiyat Listesi Gözden Geçirme", kind: "İç Toplantı", owner: "mert", place: "Toplantı Odası" }),
   ev("e7", 10, "11:00", 45, { title: "Bayi Yıllık Değerlendirme", customerId: "ege", kind: "Görüşme", owner: "mert", place: "Muğla Mağazası" }),
   ev("e8", 12, "14:30", 30, { title: "Fatura Mutabakatı", customerId: "defne", kind: "Görüşme", owner: "burak", place: "Telefon" }),
   ev("e9", 17, "10:30", 60, { title: "Yeni Sezon Numune Teslimi", customerId: "mavi", kind: "Numune", owner: "selin", place: "İzmir Showroom" }),
@@ -675,15 +714,15 @@ export const BOARD: readonly BoardColumn[] = [
     title: "Sürüyor",
     limit: 4,
     cards: [
-      card("g5", `${delayedName(0)} gecikmesi için kargoyu ara`, "Operasyon", "can", "2026-11-02", "Gecikme"),
+      card("g5", `${delayedName(0)} kargosunu ara`, "Operasyon", "can", "2026-11-02", "Gecikme"),
       card("g6", "Defne Otel düzeltilmiş proforması", "Muhasebe", "burak", "2026-11-03", "Fatura"),
-      card("g7", "Web mağaza 3D ödeme hatası", "Destek", "zeynep", "2026-11-03", "Ödeme"),
+      card("g7", "Web mağaza 3D ödeme hatası", "Destek", "zeynep", "2026-11-05", "Ödeme"),
     ],
   },
   {
     id: "musteride",
     title: "Müşteride",
-    cards: [card("g8", `${delayedName(2)} yeni teslim adresi onayı`, "Destek", "can", "2026-11-03", "Kargo")],
+    cards: [card("g8", `${delayedName(2)} adres onayı`, "Destek", "can", "2026-11-03", "Kargo")],
   },
   {
     id: "bitti",
@@ -698,7 +737,7 @@ export const BOARD: readonly BoardColumn[] = [
 
 export type MyTask = { id: string; title: string; done: boolean; priority?: "high" | "medium" | "low"; due?: string; subtasks?: readonly { id: string; title: string; done: boolean }[] };
 
-/** Ahmet'in (Destek Lideri) bugünkü listesi. */
+/** Deniz'in (Destek Lideri) bugünkü listesi. */
 export const MY_TASKS: readonly MyTask[] = [
   { id: "b1", title: `${delayedName(0)} ile açılış öncesi teslimatı teyit et`, done: false, priority: "high", due: "2026-11-02" },
   {

@@ -1,269 +1,227 @@
 "use client";
 
-import { Bell, CalendarCheck, FileText, Inbox, ListChecks, Mail, MessageCircle, PackageX, Repeat, Truck } from "lucide-react";
+import { BookOpen, CalendarDays, Inbox, ListChecks, Mail, MessageCircle, PackageX, Repeat, ShoppingBag, Truck, UserPlus } from "lucide-react";
+import { useState } from "react";
+import { ArcCarousel } from "@/components/ui/arc-carousel";
 import { CardFan } from "@/components/ui/card-fan";
-import { DeviceFrame, DeviceRow } from "@/components/ui/device-frame";
 import { DocExtract } from "@/components/ui/doc-extract";
+import { EclipseHorizon } from "@/components/ui/eclipse-horizon";
 import { EdgeBlur } from "@/components/ui/edge-blur";
 import { FolderCard } from "@/components/ui/folder-card";
-import { FrameRails, RuledCell, RuledRow } from "@/components/ui/frame-rails";
-import { GlossArc, GlossTile } from "@/components/ui/gloss-tile";
 import { OfferCard } from "@/components/ui/offer-card";
 import { PromptBar } from "@/components/ui/prompt-bar";
 import { QueryDemo } from "@/components/ui/query-demo";
+import { Tabs } from "@/components/ui/tabs";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { WorkflowTrace } from "@/components/ui/workflow-trace";
-import { PRODUCT, WORKSPACE } from "./_data";
-import { H2 } from "./_landing-extra";
+import { CUSTOMERS, EVENTS, OPEN_TICKETS, PRODUCT, customer, member } from "./_data";
+import { H2, SECTION } from "./_landing-extra";
 
 /**
- * Tanıtım sayfası: Manzara turu bölümleri (28 Kasım 2026). Üç bölüm:
- *   1. "Pusula'yı Dene": cetvel çizgili çerçevede sorgu şeridi + çizgili
- *      entegrasyon satırı (ürünün API'si sayfada denenir).
- *   2. "Hazır Akışlar": niyet çubuğu + kenarları buğulu şablon kartları;
- *      yanında yelpaze özet.
- *   3. "Arka Planda": çayır panelinde iş akışı izi, belge çıkarma ve iş
- *      klasörleri; altında "Cepte Pusula" telefon üçlüsü.
- * Sayfada manzara zemini en çok iki yerde (çayır paneli, telefon sahnesi).
- * Veriler Lidya Tekstil kurgusu, ÖRNEK.
+ * Tanıtım sayfasının otomasyon yarısı (22 Aralık 2026'da toplandı):
+ *   1. "Sen Uyurken Akış Yürür": gece ufkunun önünde iş akışı izi, belge
+ *      çıkarma ve iş klasörleri. Sayfadaki tek koyu bant.
+ *   2. "Hazır Akışlar": şablon kartları, ekibe göre akışlar, anlatarak
+ *      kurma ve API; dördü aynı soruyu ("akışı nasıl kurarım?") yanıtladığı
+ *      için sekmelerde.
+ * Kart görsellerinin üstünde `bg-scrim` perdesi: ad açık sahnede de okunur.
+ * Adlar Pusula verisinden (ÖRNEK).
  */
 
+/** Sekmelerdeki iki form da sayfanın eylem rengini taşır: bir yerde siyah, bir yerde mavi buton olmaz. */
+const ACCENT_SUBMIT = "[&_button[type=submit]]:bg-primary [&_button[type=submit]]:text-on-primary";
+
 const TEMPLATES = [
-  { title: "İade Akışı", tag: "Destek", rating: 4.8, meta: "12 Adım", price: "5 dk", scene: "lagoon" },
-  { title: "Fatura Onayı", tag: "Muhasebe", rating: 4.6, meta: "8 Adım", price: "3 dk", scene: "dunes" },
-  { title: "Yeni Otel Müşterisi", tag: "Satış", rating: 4.9, meta: "10 Adım", price: "4 dk", scene: "valley" },
-  { title: "Haftalık Özet", tag: "Yönetim", rating: 4.7, meta: "5 Adım", price: "2 dk", scene: "summit" },
+  { title: "İade Akışı", tag: "Destek", meta: "12 Adım", price: "5 dk", scene: "lagoon" },
+  { title: "Fatura Onayı", tag: "Muhasebe", meta: "8 Adım", price: "3 dk", scene: "dunes" },
+  { title: "Yeni Otel Müşterisi", tag: "Satış", meta: "10 Adım", price: "4 dk", scene: "valley" },
+  { title: "Haftalık Özet", tag: "Yönetim", meta: "5 Adım", price: "2 dk", scene: "summit" },
 ] as const;
 
-function TrySection() {
-  return (
-    <section aria-labelledby="tanitim-dene-baslik" className="pb-28">
-      <FrameRails top bottom marks width="max-w-6xl">
-        <div className="grid justify-items-center gap-4 px-4 py-14 text-center sm:px-8 sm:py-20">
-          <h2 id="tanitim-dene-baslik" className={H2}>
-            {PRODUCT.name}&apos;yı Burada Dene
-          </h2>
-          <p className="max-w-xl text-lead text-muted">Bir ekip seç, bir soru seç; isteğin nasıl gittiğini ve ne döndüğünü gör.</p>
-          <QueryDemo
-            className="mt-6 w-full max-w-4xl min-w-0 text-left"
-            fields={{ label: "Ekip", placeholder: "Ör. Destek", defaultValue: "Destek" }}
-            presetsLabel="Hazır Bir Soru"
-            presets={[
-              { value: "geciken iade", label: "Geciken İade" },
-              { value: "bekleyen teklif", label: "Bekleyen Teklif" },
-              { value: "kargo hasarı", label: "Kargo Hasarı" },
-            ]}
-            request={{ method: "GET", path: "/api/v1/talepler", params: [{ key: "q", value: "{preset}" }, { key: "ekip", value: "{input}" }, { key: "adet", value: "3" }] }}
-            results={[
-              { title: "#1042 · Otel Mavi Koy", detail: "İade bekliyor · 2 gün", value: "0,94" },
-              { title: "#1038 · Pamuk Butik", detail: "İade onaylandı · dün", value: "0,87" },
-              { title: "#1021 · Kale Otel", detail: "Kısmi iade · geçen hafta", value: "0,70" },
-            ]}
-          />
-        </div>
-      </FrameRails>
-      <FrameRails bottom marks width="max-w-6xl">
-        <RuledRow label={`${WORKSPACE.name} Bunlarla Çalışıyor`} edges="none">
-          <RuledCell icon={<Mail aria-hidden />}>E-posta</RuledCell>
-          <RuledCell icon={<Truck aria-hidden />}>Kargoya</RuledCell>
-          <RuledCell icon={<FileText aria-hidden />}>Defter</RuledCell>
-          <RuledCell icon={<MessageCircle aria-hidden />}>Sohbet</RuledCell>
-        </RuledRow>
-      </FrameRails>
-    </section>
-  );
-}
+/** Kavisli galerideki akışlar; kapakları sade ikon karoları. */
+const FLOWS = [
+  { id: "destek", title: "Destek Kuyruğu", meta: "Öncelik · Süre · Devir", icon: Inbox },
+  { id: "satis", title: "Satış Takibi", meta: "Teklif · Sipariş · Hatırlatma", icon: ShoppingBag },
+  { id: "etkinlik", title: "Etkinlik Planı", meta: "Takvim · Kayıt · Görev", icon: CalendarDays },
+  { id: "iade", title: "İade ve Değişim", meta: "Talep · Onay · Kargo", icon: Repeat },
+  { id: "isealim", title: "İşe Alım", meta: "Başvuru · Görüşme · Teklif", icon: UserPlus },
+  { id: "tedarik", title: "Tedarik", meta: "Sipariş · Teslim · Fatura", icon: Truck },
+  { id: "icerik", title: "İçerik Takvimi", meta: "Taslak · Onay · Yayın", icon: BookOpen },
+] as const;
 
-function TemplatesSection() {
+export function NightSection() {
+  const late = OPEN_TICKETS[0];
+  const [first, second] = CUSTOMERS;
   return (
-    <section aria-labelledby="tanitim-akislar-baslik" className="pb-28">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-        <div>
-          <h2 id="tanitim-akislar-baslik" className={H2}>
-            Anlat, Akışı O Kursun
-          </h2>
-          <p className="mt-3 max-w-lg text-lead text-muted">Ne olmasını istediğini yaz; {PRODUCT.name} adımları kurar, sen yalnız onaylarsın.</p>
-          <PromptBar
-            className="mt-7 max-w-xl"
-            placeholder="Ör. iade taleplerini muhasebeye yönlendir"
-            submitLabel="Akışı Kur"
-            scopes={[
-              { value: "e-posta", label: "E-posta", icon: <Mail aria-hidden /> },
-              { value: "form", label: "Form", icon: <ListChecks aria-hidden /> },
-              { value: "sohbet", label: "Sohbet", icon: <MessageCircle aria-hidden /> },
+    <div className="pb-28">
+      <EclipseHorizon rim="low" className="min-h-0" contentClassName="max-w-6xl px-4 pt-20 pb-10 sm:px-6 sm:pt-28 sm:pb-10">
+        <h2 className="font-display text-display font-semibold tracking-[-0.035em] text-balance sm:text-hero">Sen Uyurken Akış Yürür</h2>
+        <p className="mx-auto mt-4 max-w-lg text-lead text-pretty">Gecikmeyi görür, faturayı okur, taslağı hazırlar. Sabah yalnız onaylarsın.</p>
+        <div className="mt-12 grid w-full gap-4 text-left text-strong lg:grid-cols-2">
+          <WorkflowTrace
+            title="Teslimat Gecikmesi Algılandı"
+            subtitle={`${late.id} · ${customer(late.customerId).name}`}
+            icon={<PackageX aria-hidden className="size-4" />}
+            steps={[
+              { title: "Sorun Algılandı", detail: "Kargo kaydı dört gündür değişmedi", time: "02.14", tone: "danger" },
+              { title: "Asistan İnceledi", detail: "Sipariş, stok ve kargo okundu", time: "02.14", tone: "primary" },
+              { title: "Taslak Yazıldı", detail: "Müşteriye özür ve yeni teslim günü", time: "02.15", tone: "primary" },
+              { title: "Gün Önerildi", detail: "Yeni teslimat takvime taslak düştü", time: "02.15", tone: "success" },
             ]}
-            defaultScopes={["e-posta"]}
-            onSubmit={() => {}}
+            result={{ title: "Onayını Bekliyor", detail: "Sabah ilk sırada görünür", time: "1 dk" }}
+            animate
+            className="h-full"
           />
-        </div>
-        <CardFan
-          className="max-md:hidden"
-          label="Üç alan: talepler, görevler, raporlar"
-          cards={[
-            { title: "Talepler", meta: "38 Açık", tone: "chart-1" },
-            { title: "Görevler", meta: "12 Bugün", tone: "chart-4" },
-            { title: "Raporlar", meta: "Haftalık", badge: "Yeni", tone: "chart-2" },
-          ]}
-        />
-      </div>
-      <EdgeBlur scrollable label="Hazır akış şablonları" className="mt-10" inset="max(1rem, calc((100% - 72rem) / 2))" listClassName="gap-4 pb-4" itemClassName="w-60 shrink-0 sm:w-64">
-        {TEMPLATES.map((t) => (
-          <OfferCard
-            key={t.title}
-            title={t.title}
-            tag={t.tag}
-            headingLevel={3}
-            media={<Wallpaper scene={t.scene} className="size-full" />}
-            rating={{ value: t.rating }}
-            meta={[t.meta]}
-            price={t.price}
-            priceUnit="kurulum"
-            action={{ label: "Şablonu Aç", onClick: () => {} }}
-          />
-        ))}
-      </EdgeBlur>
-    </section>
-  );
-}
-
-function BackgroundSection() {
-  return (
-    <section aria-labelledby="tanitim-arka-baslik" className="mx-auto grid max-w-6xl gap-10 px-4 pb-28 sm:px-6">
-      <div className="max-w-2xl">
-        <h2 id="tanitim-arka-baslik" className={H2}>
-          Sen Uyurken Akış Yürür
-        </h2>
-        <p className="mt-3 text-lead text-muted">Gecikmeyi görür, müşteriye haber verir, faturayı okur; sen sabah sonucu görürsün.</p>
-      </div>
-      <div className="relative isolate overflow-hidden rounded-xl">
-        <Wallpaper scene="meadow" className="absolute inset-0 -z-10" />
-        <div className="grid gap-4 p-3 sm:p-8 md:grid-cols-2 lg:p-12">
-          <div className="rounded-xl bg-on-brand/25 p-1.5 ring-1 ring-on-brand/35 backdrop-blur-md ring-inset">
-            <WorkflowTrace
-              title="Teslimat Gecikmesi Algılandı"
-              subtitle="Talep #1042 · 2 dk önce"
-              icon={<PackageX aria-hidden className="size-4" />}
-              steps={[
-                { title: "Sorun Algılandı", detail: "Otel Mavi Koy gecikmeyi bildirdi", time: "09.42", tone: "danger" },
-                { title: "Asistan İnceledi", detail: "Sipariş, stok ve kargo okundu", time: "09.42", tone: "primary" },
-                { title: "Kargo Güncellendi", detail: "Denizli deposundan yeniden çıkış", time: "09.43", tone: "success" },
+          <div className="grid content-between gap-6 rounded-xl bg-overlay p-4 ring-1 ring-line-soft sm:p-5">
+            <DocExtract
+              title="Tedarikçi Faturası"
+              fields={[
+                { label: "Tedarikçi", value: "Buldan Dokuma" },
+                { label: "Fatura No", value: "BD-2026-0388" },
+                { label: "Tutar", value: "₺64.250" },
               ]}
-              result={{ title: "Çözüldü", detail: "Bütün kayıtlar eşitlendi", time: "2 dk" }}
               animate
-              className="h-full"
             />
-          </div>
-          <div className="grid content-between gap-4 rounded-xl bg-on-brand/25 p-1.5 ring-1 ring-on-brand/35 backdrop-blur-md ring-inset">
-            <div className="rounded-lg bg-overlay p-4 shadow-raised">
-              <DocExtract
-                title="Tedarikçi Faturası"
-                fields={[
-                  { label: "Tedarikçi", value: "Buldan Dokuma" },
-                  { label: "Fatura No", value: "BD-2026-0388" },
-                  { label: "Tutar", value: "₺64.250,00" },
-                ]}
-                animate
-              />
-            </div>
-            <div className="flex flex-wrap items-end justify-center gap-6 px-2 pt-4 pb-2">
-              <FolderCard title="Otel Mavi Koy" subtitle="Selin Başaran" status="İade" tone="chart-1" papers={3} decorative className="w-40" />
-              <FolderCard title="Kale Otel" subtitle="Kerem Arıkan" status="Teklif" tone="chart-4" papers={2} decorative className="w-40 max-sm:hidden" />
+            <div className="grid grid-cols-2 gap-4 border-t border-line-soft pt-6 sm:px-6">
+              <FolderCard title={first.name} subtitle={member("mert").name.split(" ")[0]} status="Teklif" tone="chart-1" papers={3} decorative className="w-full max-w-44 justify-self-center" />
+              <FolderCard title={second.name} subtitle={member("burak").name.split(" ")[0]} status="Fatura" tone="chart-5" papers={2} decorative className="w-full max-w-44 justify-self-center" />
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </EclipseHorizon>
+    </div>
   );
 }
 
-function MobileSection() {
+function TemplatesPanel() {
   return (
-    <section aria-labelledby="tanitim-cep-baslik" className="pb-28">
-      <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-xl px-4 pt-14 sm:px-6">
-        <Wallpaper scene="mesh" className="absolute inset-0 -z-10" />
-        <h2 id="tanitim-cep-baslik" className="text-center font-display text-heading font-semibold tracking-[-0.03em] text-on-brand sm:text-display">
-          Cepte {PRODUCT.name}
-        </h2>
-        <p className="mx-auto mt-3 max-w-md text-center text-lead text-on-brand/80">Bildirim gelir, tek dokunuşla onaylarsın.</p>
-        <div className="relative mx-auto mt-6 h-24 max-w-xl overflow-hidden max-sm:hidden">
-          <GlossArc
-            className="absolute inset-x-0 top-4"
-            tiles={[
-              { icon: Inbox, tone: "chart-1" },
-              { icon: CalendarCheck, tone: "chart-2" },
-              { icon: Truck, tone: "chart-3" },
-              { icon: Repeat, tone: "chart-4" },
-              { icon: MessageCircle, tone: "chart-5" },
-              { icon: Bell, tone: "chart-6" },
-            ]}
-            radius={420}
-            arc={60}
-            size="md"
-            drift
-          />
-        </div>
-        <div className="mt-10 h-[22rem] overflow-hidden sm:h-[26rem]">
-          <DeviceRow label="Pusula mobil: gelen kutusu, ana ekran, kısayollar">
-            <DeviceFrame size={210} tone="dark">
-              <div inert className="grid gap-2 px-3 pt-2 text-left">
-                <p className="text-small font-medium">Gelen Kutusu</p>
-                {["Otel Mavi Koy", "Pamuk Butik", "Kale Otel"].map((n) => (
-                  <p key={n} className="truncate rounded-md bg-page/10 px-2.5 py-2 text-micro">{n}</p>
-                ))}
-              </div>
-            </DeviceFrame>
-            <DeviceFrame size={240}>
-              <div inert className="grid gap-2 px-3 pt-2 text-left">
-                <p className="text-small font-semibold text-strong">Günaydın Aylin</p>
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-lg bg-surface p-2.5">
-                    <p className="text-micro text-muted">Açık</p>
-                    <p className="text-title font-semibold text-strong tabular-nums">38</p>
-                  </div>
-                  <div className="rounded-lg bg-surface p-2.5">
-                    <p className="text-micro text-muted">Bugün</p>
-                    <p className="text-title font-semibold text-strong tabular-nums">12</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 rounded-lg bg-surface p-2.5">
-                  <GlossTile icon={Bell} tone="warning" size="sm" />
-                  <p className="text-micro text-body">İade onayı bekliyor</p>
-                </div>
-              </div>
-            </DeviceFrame>
-            <DeviceFrame size={210} tone="dark">
-              <div inert className="grid gap-3 px-3 pt-3 text-left">
-                <p className="text-small font-medium">Kısayollar</p>
-                <div className="grid grid-cols-3 justify-items-center gap-3">
-                  {(
-                    [
-                      [Inbox, "chart-1"],
-                      [CalendarCheck, "chart-2"],
-                      [Truck, "chart-3"],
-                      [Repeat, "chart-4"],
-                      [MessageCircle, "chart-5"],
-                      [Bell, "chart-6"],
-                    ] as const
-                  ).map(([Icon, tone]) => (
-                    <GlossTile key={tone} icon={Icon} tone={tone} size="sm" />
-                  ))}
-                </div>
-              </div>
-            </DeviceFrame>
-          </DeviceRow>
-        </div>
-      </div>
-    </section>
+    <EdgeBlur scrollable label="Hazır akış şablonları" listClassName="gap-4 pb-1 lg:w-full" itemClassName="w-64 shrink-0 lg:w-auto lg:min-w-0 lg:flex-1">
+      {TEMPLATES.map((t) => (
+        <OfferCard
+          key={t.title}
+          title={t.title}
+          tag={t.tag}
+          headingLevel={3}
+          media={
+            <div className="relative">
+              <Wallpaper scene={t.scene} className="absolute inset-0 size-full" />
+              <div className="absolute inset-0 bg-scrim" />
+            </div>
+          }
+          meta={[t.meta]}
+          price={t.price}
+          priceUnit="kurulum"
+        />
+      ))}
+    </EdgeBlur>
   );
 }
 
-export function ManzaraSections() {
+function TeamsPanel() {
   return (
-    <>
-      <TrySection />
-      <TemplatesSection />
-      <BackgroundSection />
-      <MobileSection />
-    </>
+    <ArcCarousel
+      label="Ekibine göre akışlar"
+      visible={2}
+      items={FLOWS.map((flow) => {
+        const Icon = flow.icon;
+        return {
+          id: flow.id,
+          title: flow.title,
+          meta: flow.meta,
+          media: (
+            <span className="flex size-full flex-col justify-between bg-overlay p-3 text-start ring-1 ring-line ring-inset md:p-4">
+              <span className="grid size-10 place-items-center rounded-xl bg-primary-wash text-primary-ink md:size-12">
+                <Icon aria-hidden className="size-5 md:size-6" strokeWidth={1.75} />
+              </span>
+              <span aria-hidden className="text-base leading-tight font-medium text-strong md:text-read">
+                {flow.title}
+              </span>
+            </span>
+          ),
+        };
+      })}
+    />
+  );
+}
+
+function DescribePanel() {
+  const [asked, setAsked] = useState("");
+  return (
+    <div className="grid grid-cols-1 gap-8 rounded-[1.75rem] bg-surface p-5 ring-1 ring-line-soft md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10">
+      <div className="min-w-0">
+        <h3 className="text-title font-medium text-strong">Sen Anlat Akış Kurulsun</h3>
+        <p className="mt-2 max-w-lg text-read text-body">Ne olmasını istediğini yaz; {PRODUCT.name} adımları kurar, sen yalnız onaylarsın.</p>
+        <PromptBar
+          className={`mt-6 w-full max-w-xl items-start ${ACCENT_SUBMIT}`}
+          placeholder="Ör. iadeleri yönlendir"
+          submitLabel="Akışı Kur"
+          scopes={[
+            { value: "e-posta", label: "E-Posta", icon: <Mail aria-hidden /> },
+            { value: "form", label: "Form", icon: <ListChecks aria-hidden /> },
+            { value: "sohbet", label: "Sohbet", icon: <MessageCircle aria-hidden /> },
+          ]}
+          defaultScopes={["e-posta"]}
+          onSubmit={({ text }) => setAsked(text)}
+        />
+        <p role="status" className="mt-4 min-h-6 text-base text-body">
+          {asked ? `"${asked}" için üç adım hazır: yakala, yönlendir, haber ver.` : ""}
+        </p>
+      </div>
+      <CardFan
+        // Kartlar açık durur: örtülen kartın adı ve künyesi kesilmesin.
+        className="max-lg:hidden [--open-r:10]! [--open-x:0.62]! [--rest-r:7]! [--rest-x:0.62]!"
+        label="Üç alan: talepler, takvim, raporlar"
+        cards={[
+          { title: "Talepler", meta: `${OPEN_TICKETS.length} Açık`, tone: "chart-1" },
+          { title: "Takvim", meta: `${EVENTS.length} Kayıt`, tone: "chart-5" },
+          { title: "Raporlar", meta: "Haftalık", tone: "chart-6" },
+        ]}
+      />
+    </div>
+  );
+}
+
+function ApiPanel() {
+  const status = ["Gecikme bildirildi", "Fatura düzeltiliyor", "Teklif bekliyor"];
+  return (
+    <div className="grid justify-items-center gap-6 rounded-[1.75rem] bg-surface p-5 ring-1 ring-line-soft md:p-10">
+      <div className="text-center">
+        <h3 className="text-title font-medium text-strong">Kendi Sisteminden Sor</h3>
+        <p className="mt-2 max-w-xl text-read text-body">Bir ekip ve bir soru seç; isteğin nasıl gittiğini ve ne döndüğünü gör.</p>
+      </div>
+      <QueryDemo
+        className={`w-full max-w-4xl min-w-0 text-left ${ACCENT_SUBMIT}`}
+        fields={{ label: "Ekip", placeholder: "Ör. Destek", defaultValue: "Destek" }}
+        presetsLabel="Hazır Bir Soru"
+        presets={[
+          { value: "acik talep", label: "Açık Talep" },
+          { value: "bekleyen teklif", label: "Bekleyen Teklif" },
+          { value: "geciken kargo", label: "Geciken Kargo" },
+        ]}
+        request={{ method: "GET", path: "/api/v1/talepler", params: [{ key: "q", value: "{preset}" }, { key: "ekip", value: "{input}" }, { key: "adet", value: "3" }] }}
+        results={OPEN_TICKETS.slice(0, 3).map((t, i) => ({ title: `${t.id} · ${customer(t.customerId).name}`, detail: status[i], value: ["0,94", "0,87", "0,70"][i] }))}
+      />
+    </div>
+  );
+}
+
+export function FlowsSection() {
+  return (
+    <section id="tanitim-akis" aria-labelledby="tanitim-akis-baslik" className={`${SECTION} scroll-mt-24`}>
+      <h2 id="tanitim-akis-baslik" className={H2}>
+        Ekibine Uyan Akışla Başla
+      </h2>
+      <p className="mt-3 max-w-lg text-read text-body">Her akış kendi etiketleri, kuralları ve panosuyla gelir; ilk gün değiştirebilirsin.</p>
+      <Tabs
+        aria-label="Akış kurma yolları"
+        className="mt-8"
+        items={[
+          { value: "sablon", label: "Şablonlar", panel: <TemplatesPanel /> },
+          { value: "ekip", label: "Ekibine Göre", panel: <TeamsPanel /> },
+          { value: "anlat", label: "Anlat", panel: <DescribePanel /> },
+          { value: "api", label: "API", panel: <ApiPanel /> },
+        ]}
+      />
+    </section>
   );
 }

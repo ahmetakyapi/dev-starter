@@ -3,7 +3,7 @@
 // Hiçbir dosyayı değiştirmez, ağa çıkmaz, bağımlılığı yok (Node 22+).
 //
 //   node ~/dev-starter/machine/skills/store-review/scripts/scan.mjs [proje-dizini]
-//   node .../tara.mjs <dizin> --json        # makine okunur çıktı
+//   node .../scan.mjs <dizin> --json        # makine okunur çıktı
 //
 // Çıkış kodu: ENGEL varsa 1, yoksa 0. Bulgu türleri:
 //   ENGEL — büyük olasılıkla ret ya da yükleme hatası; göndermeden önce kapanır

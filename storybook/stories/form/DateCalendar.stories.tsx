@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { DateCalendar, type DateRange } from "@/components/ui/date-calendar";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { hydrateReduced } from "../_lib/hydrate";
 import { settle } from "./_a11y";
 import { NOV, dayLabel, isSunday } from "./_data";
 
@@ -157,4 +158,75 @@ export const AllVariants: Story = {
       </Cell>
     </Gallery>
   ),
+};
+
+function PresetDemo() {
+  const [value, setValue] = useState<Date | null>(new Date(2026, 11, 10));
+  return (
+    <Frame width="sm">
+      <Card>
+        <button type="button" onClick={() => setValue(new Date(2027, 2, 5))} className="mb-2 min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong">
+          5 Mart 2027
+        </button>
+        <DateCalendar label="Teslim Günü" value={value} onValueChange={setValue} />
+      </Card>
+    </Frame>
+  );
+}
+
+export const ChangedFromOutside: Story = {
+  tags: ["!autodocs"],
+  name: "Dışarıdan Değişen Tarih",
+  render: () => <PresetDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const preset = canvas.getByRole("button", { name: "5 Mart 2027" });
+    await userEvent.click(preset);
+    await expect(canvas.getByRole("grid", { name: "Teslim Günü, Mart 2027" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: dayLabel.format(new Date(2027, 2, 5)) }).closest("td")).toHaveAttribute("aria-selected", "true");
+    await expect(preset).toHaveFocus();
+    // Ay gezmek seçimi değiştirmez ve geri zıplamaz.
+    await userEvent.click(canvas.getByRole("button", { name: "Sonraki Ay" }));
+    await expect(canvas.getByRole("grid", { name: "Teslim Günü, Nisan 2027" })).toBeInTheDocument();
+  },
+};
+
+/** Seçilen günü haftanın pazartesisine çeken hafta seçici. */
+function WeekDemo() {
+  const [value, setValue] = useState<Date | null>(new Date(2026, 11, 16));
+  return (
+    <Card>
+      <DateCalendar
+        label="Hafta"
+        value={value}
+        onValueChange={(d) => setValue(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)))}
+      />
+    </Card>
+  );
+}
+
+export const RoundedByParent: Story = {
+  tags: ["!autodocs"],
+  name: "Haftaya Yuvarlanan Seçim",
+  render: () => <WeekDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const clicked = canvas.getByRole("button", { name: dayLabel.format(new Date(2026, 11, 3)) });
+    await userEvent.click(clicked);
+    // Üst bileşen 30 Kasım yazar: gün aralık görünümünde durur, ay atlamaz, odak kaybolmaz.
+    await expect(canvas.getByRole("grid", { name: "Hafta, Aralık 2026" })).toBeInTheDocument();
+    await expect(clicked).toHaveFocus();
+  },
+};
+
+export const BuiltInAnotherMonth: Story = {
+  tags: ["!autodocs"],
+  name: "Başka Ayda Derlenen Sayfa",
+  play: async ({ canvasElement }) => {
+    const { page, errors, cleanup } = await hydrateReduced(canvasElement, <DateCalendar label="Statik" />, new Date(2020, 11, 15));
+    await expect(errors).toEqual([]);
+    const now = new Intl.DateTimeFormat("tr-TR", { month: "long", year: "numeric" }).format(new Date());
+    await expect(within(page).getByRole("grid", { name: `Statik, ${now}` })).toBeVisible();
+    cleanup();
+  },
 };

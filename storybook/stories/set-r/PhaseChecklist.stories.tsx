@@ -85,3 +85,23 @@ export const Autoplay: Story = {
     await expect(canvas.getByRole("button", { name: "Oynat" })).toHaveAttribute("aria-pressed", "true");
   },
 };
+
+const ALMOST: PhaseGroup[] = [
+  { id: "a", title: "Kurulum", items: [{ id: "a1", title: "Alan adını bağla", state: "ready" }] },
+  { id: "b", title: "Yayın", items: [{ id: "b1", title: "Siteyi yayına al", state: "locked" }] },
+];
+
+export const KeyboardFocus: Story = {
+  tags: ["!autodocs"],
+  name: "Klavyede Odak Sıradaki İşe",
+  args: { groups: ALMOST },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    canvas.getByRole("button", { name: "Tamamla: Alan adını bağla" }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("button", { name: "Tamamla: Siteyi yayına al" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    // Hazır iş kalmadı: odak biten işin aşama başlığında.
+    await expect(canvas.getByRole("button", { name: /^Yayın/ })).toHaveFocus();
+  },
+};

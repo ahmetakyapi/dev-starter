@@ -114,6 +114,11 @@
    Başlıktaki sıralama oku metnin SAĞINDA (sayı sütununda tersine dönmez); hücre içindeki
    sağa/ortaya dizimler sola çekilir. Katmansız kural: Tailwind katmanlarını ezer. */
 [data-product="kuzeyova"] table :is(th, td) { text-align: start; padding-inline: 0.625rem; }
+/* Isı haritası tablo dokusunda ama veri tablosu değil: hücre boşluğu kareyi 2 px çizgiye indiriyordu. */
+[data-product="kuzeyova"] table.kz-heat td { padding: 0; }
+[data-product="kuzeyova"] table.kz-heat th { padding-inline: 0; }
+/* Yetki matrisi: kutu kendi sütun başlığının altında ortada durur (tek hiza kuralı onu sola çekiyordu). */
+[data-product="kuzeyova"] .kz-center table :is(th, td):not(:first-child) { text-align: center; }
 /* Düz metin hücresi (tür, atanan) iki satıra kırılmaz; uzun metin taşıyan hücre kendi kırpmasını yapar. */
 [data-product="kuzeyova"] table tbody :is(td, th) { white-space: nowrap; }
 [data-product="kuzeyova"] table thead th > a { flex-direction: row; }
@@ -135,7 +140,7 @@
    1. Gri kuyu + beyaz karo: içerik zemini çok açık gri (açık tema), kartlar beyaz.
    2. Kart: gölge yok, kıl halka (line-soft), 16 px köşe. Kuyu içindeki seçim karoları
       (segmented, sekme) kendi gölgesini korur: kural yalnız sayfa kartlarına (bg-overlay + ring).
-   3. Birincil eylem koyu hap: vurgu rengi yalnız bilgi taşıdığı yerde kalır.
+   3. Birincil eylem vurgu renginde hap; başka yerde vurgu yalnız bilgi taşır.
    4. Sayfa girişi: 480 ms, 2 px buğu, 6 px kayma; hareket azaltmada yalnız solma. */
 :root[data-theme="dark"] .kz-shell #icerik {
   /* Koyu temada kuyu üstündeki soluk metin 4,02:1'de kalıyordu; kart içi kuyuda (iki basamak açık zemin) da 4,5:1 için %70. */
@@ -158,15 +163,15 @@
   border-radius: 1rem;
 }
 [data-product="kuzeyova"] #icerik :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-surface { border-radius: 1.25rem; }
-/* Birincil eylem koyu hap (palet rengi yalnız bilgi taşıdığı yerde: grafik, durum, odak). */
+/* Birincil eylem vurgu renginde hap (22 Aralık 2026: siyah buton reddedildi). */
 [data-product="kuzeyova"] #icerik :is(.bg-cta, .bg-primary.shadow-cta) {
-  background: var(--text-strong);
-  color: var(--page-bg);
+  background: var(--primary);
+  color: var(--on-primary);
   box-shadow: none;
   border-radius: 999px;
   padding-inline: 1rem;
 }
-[data-product="kuzeyova"] #icerik :is(.bg-cta, .bg-primary.shadow-cta):hover { filter: none; background: color-mix(in oklab, var(--text-strong) 84%, var(--page-bg)); }
+[data-product="kuzeyova"] #icerik :is(.bg-cta, .bg-primary.shadow-cta):hover { filter: none; background: var(--primary-hover); }
 /* İkincil eylemler de hap: başlık satırındaki çerçeveli butonlar aynı ritimde. */
 [data-product="kuzeyova"] #icerik header :is(a, button).rounded-md:not(.bg-primary) { border-radius: 999px; }
 .kz-enter { animation: kz-enter 480ms cubic-bezier(.22,1,.36,1) 80ms both; }

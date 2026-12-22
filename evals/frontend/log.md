@@ -6,6 +6,8 @@ Her satır bir ölçüm. Koşu çıktıları `results/<tarih>/`.
 |---|---|---|---|
 | 2026-12-22 | 5/5 | 23/25 | 5 örnek, taban |
 | 2026-12-22 | 8/8 | 25/25 + saklı 5/5 (üç okumada da aynı) | `d2`: iki kural eklendi; `05` üç koşu, ötekiler tek |
+| 2026-12-22 | 6/6 | 24/25 + saklı 5/5 (üç okumada da aynı) | `d3`: denetim turundan sonra yeniden; `02`de boş durum başlıkları Title Case değil |
+| 2026-12-22 | 8/8 | 25/25 + saklı 5/5; bütün koşular 40/40 (üç okumada da aynı) | `d4`: başlık öğesindeki her metin Title Case; `02` üç koşu |
 
 1 işçi koşusu, 1 hakem okuması (farklı model); `runsPerCase: 3` tam koşu değil, taban ölçümü. Saklı örnek koşulmadı.
 

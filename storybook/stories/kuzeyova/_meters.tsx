@@ -345,12 +345,11 @@ function MeterList({ params, go }: PageProps) {
       key: "customer",
       header: "Abone",
       render: ({ m, c }) => (
-        <span className="grid">
+        <span className="grid" title={c.district}>
           <a href={href("customers", { id: c.id })} className="font-medium text-body hover:text-strong hover:underline">
             {c.name}
           </a>
-          <span className="text-small text-muted">{c.district}</span>
-          <span className="sr-only">{m.id}, tesisat {c.installation}</span>
+          <span className="sr-only">{c.district}, {m.id}, tesisat {c.installation}</span>
         </span>
       ),
     },
@@ -362,11 +361,14 @@ function MeterList({ params, go }: PageProps) {
         const reasons = all.filter((r) => r.toLocaleLowerCase("tr") !== METER_STATUS_LABEL[m.status].toLocaleLowerCase("tr"));
         return reasons.length ? (
           <span className="grid gap-1">
-            {reasons.slice(0, 2).map((r) => (
-              <span key={r} className="text-small text-body">
-                {r}
+            {/* Tek satırlı tabloda ikinci neden bir harfe kırpılıyordu ("M"): sayısı görünür, metni ipucunda. */}
+            <span className="text-small text-body">{reasons[0]}</span>
+            {reasons.length > 1 ? (
+              <span className="kz-keep text-small text-muted" title={reasons.slice(1).join(", ")}>
+                <span aria-hidden>+{reasons.length - 1}</span>
+                <span className="sr-only">, {reasons.slice(1).join(", ")}</span>
               </span>
-            ))}
+            ) : null}
           </span>
         ) : (
           <span className="text-small text-muted">{all.length ? <><span aria-hidden>—</span><span className="sr-only">Durum sütununda belirtildi</span></> : "Sorun yok"}</span>

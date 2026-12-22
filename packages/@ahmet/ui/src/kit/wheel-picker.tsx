@@ -101,6 +101,13 @@ function nearest(options: readonly WheelOption[], index: number) {
   return down - i <= i - up ? down : up;
 }
 
+const rowHeight = (el: HTMLElement) => (el.firstElementChild as HTMLElement | null)?.offsetHeight || 44;
+const scrolledIndex = (el: HTMLElement) => Math.round(el.scrollTop / rowHeight(el));
+
+function scrollToIndex(el: HTMLElement, index: number, instant = false) {
+  el.scrollTo({ top: index * rowHeight(el), behavior: instant || prefersReduced() ? "auto" : "smooth" });
+}
+
 // `isolate` + `-z-10`: bant kuyunun zemininin üstünde, satırların ve ayırıcının altında.
 const WELL = "isolate rounded-xl bg-surface";
 const BAND = "pointer-events-none absolute inset-x-1.5 top-1/2 -z-10 h-11 -translate-y-1/2 rounded-lg bg-overlay shadow-raised";
@@ -148,13 +155,6 @@ export function WheelPicker({
     latest.current = { selected, options, onValueChange, controlled: value !== undefined };
   });
 
-  const rowHeight = () => (scroller.current?.firstElementChild as HTMLElement | null)?.offsetHeight || 44;
-  const scrolledIndex = () => Math.round((scroller.current?.scrollTop ?? 0) / rowHeight());
-
-  function scrollToIndex(index: number, instant = false) {
-    scroller.current?.scrollTo({ top: index * rowHeight(), behavior: instant || prefersReduced() ? "auto" : "smooth" });
-  }
-
   function commit(index: number) {
     const option = latest.current.options[index];
     if (!option || option.disabled || index === latest.current.selected) return;
@@ -165,7 +165,8 @@ export function WheelPicker({
   // İlk yerleşim animasyonsuz; sonraki değer değişiklikleri (klavye, dışarıdan) kayarak.
   const placed = useRef(false);
   useLayoutEffect(() => {
-    if (scrolledIndex() !== selected) scrollToIndex(selected, !placed.current);
+    const el = scroller.current;
+    if (el && scrolledIndex(el) !== selected) scrollToIndex(el, selected, !placed.current);
     placed.current = true;
     // Yalnız seçim ve liste boyu değişince.
   }, [selected, options.length]);
@@ -179,22 +180,22 @@ export function WheelPicker({
 
     const settle = () => {
       if (drag.current) return;
-      const at = scrolledIndex();
+      const at = scrolledIndex(el);
       const target = nearest(latest.current.options, at);
       if (target < 0) return;
-      if (target !== at) scrollToIndex(target);
+      if (target !== at) scrollToIndex(el, target);
       commit(target);
       // Kontrollü kullanımda üst bileşen değeri kabul etmediyse eski satıra dön.
       timer = setTimeout(() => {
-        if (!drag.current && scrolledIndex() === target && latest.current.selected !== target) {
-          scrollToIndex(latest.current.selected);
+        if (!drag.current && scrolledIndex(el) === target && latest.current.selected !== target) {
+          scrollToIndex(el, latest.current.selected);
         }
       }, SETTLE_MS);
     };
 
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => setCentered(scrolledIndex()));
+      frame = requestAnimationFrame(() => setCentered(scrolledIndex(el)));
       clearTimeout(timer);
       timer = setTimeout(settle, SETTLE_MS);
     };
@@ -212,7 +213,7 @@ export function WheelPicker({
     if (index < 0) return;
     commit(index);
     // Kontrollü ve reddedilen değerde de görsel geri bildirim: önce git, `settle` geri alır.
-    scrollToIndex(index);
+    if (scroller.current) scrollToIndex(scroller.current, index);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -246,6 +247,8 @@ export function WheelPicker({
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
     const d = drag.current;
     if (!d) return;
+    // Sütunun dışında bırakılan tuş haber vermez: basılı değilse sürükleme bitmiştir.
+    if (event.buttons === 0) return onPointerEnd();
     const dy = event.clientY - d.y;
     if (!d.moved) {
       if (Math.abs(dy) < DRAG_SLOP_PX) return;
@@ -265,11 +268,16 @@ export function WheelPicker({
     if (!d) return;
     drag.current = null;
     if (!d.moved) return;
+    // Bırakışın ardından gelen tıklama yutulur; hiç gelmezse bayrak sonrakini yutmasın.
     suppressClick.current = true;
+    setTimeout(() => {
+      suppressClick.current = false;
+    }, 0);
     setDragging(false);
-    const target = nearest(options, scrolledIndex());
-    if (target < 0) return;
-    scrollToIndex(target);
+    const el = scroller.current;
+    const target = el ? nearest(options, scrolledIndex(el)) : -1;
+    if (!el || target < 0) return;
+    scrollToIndex(el, target);
     commit(target);
   }
 

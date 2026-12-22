@@ -44,8 +44,10 @@ export const Default: Story = {
     await expect(canvas.getByRole("region", { name: "Ece Doğan'a Muhasebe klasörüne erişim verilsin mi?" })).toBeInTheDocument();
     await expect(canvas.getByRole("list", { name: "Etkilenenler" })).toHaveTextContent("Ece Doğan");
     await userEvent.type(canvas.getByLabelText("Not"), "Ay sonu kapanışı için.");
-    await userEvent.click(canvas.getByRole("button", { name: "Onayla" }));
+    canvas.getByRole("button", { name: "Onayla" }).focus();
+    await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("status")).toHaveTextContent("Onaylandı");
+    await expect(canvas.getByRole("status")).toContainElement(document.activeElement as HTMLElement);
     await expect(canvas.getByText("Ay sonu kapanışı için.")).toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: "Reddet" })).not.toBeInTheDocument();
   },
@@ -66,6 +68,8 @@ export const Refund: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Reddet" }));
     await expect(canvas.getByRole("button", { name: /Onayla/ })).toBeDisabled();
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Reddedildi"), { timeout: 3000 });
+    // Basılan buton çekilince odak sonuç metnine geçer, sayfanın başına düşmez.
+    await waitFor(() => expect(canvas.getByRole("status")).toContainElement(document.activeElement as HTMLElement));
   },
 };
 
@@ -78,6 +82,7 @@ export const Failure: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Onayla" }));
     await expect(await canvas.findByRole("alert")).toHaveTextContent("Karar gönderilemedi");
     await expect(canvas.getByRole("button", { name: "Onayla" })).toBeEnabled();
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Onayla" })).toHaveFocus());
   },
 };
 
@@ -99,5 +104,6 @@ export const Strip: Story = {
     await expect(canvas.getByText("Selin Başaran onayını bekliyor")).toBeInTheDocument();
     await userEvent.click(canvas.getAllByRole("button", { name: "Reddet" })[0]!);
     await expect(canvas.getAllByRole("status")[0]).toHaveTextContent("Reddedildi");
+    await expect(canvas.getAllByRole("status")[0]).toContainElement(document.activeElement as HTMLElement);
   },
 };

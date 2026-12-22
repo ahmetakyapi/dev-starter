@@ -13,7 +13,9 @@
 #
 # Kullanım: bash scripts/test-hooks.sh
 
-set -uo pipefail
+# `pipefail` YOK: ölçülen, hook'un kendi çıkış kodu. Hook girdiyi okumadan çıkınca payload'ı
+# yazan taraf SIGPIPE (141) alır; pipefail onu hook'un sonucu sanıyordu (yük altında 169/1500).
+set -u
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOOKS="$REPO_ROOT/hooks"
@@ -151,6 +153,65 @@ echo "export const a = 9" > app.ts
 payload "git add -A && git commit -m 'feat: x'" | bash "$HOOKS/gate-guard.sh" >/dev/null 2>&1
 CODE=$?
 [ $CODE -eq 0 ] && ok "izsiz eski rapor → geriye uyum, geçer" || no "izsiz rapor geçmeli" 0 "$CODE"
+
+# (g) /story DONE'ı aynı commit'e yazar: kapanan story de denetlenir
+durum() { printf '| ID | Story | Durum | Gate |\n|----|-------|-------|------|\n| S-01 | Login | %s | %s |\n' "$1" "$2" > docs/ROUTEMAP.md; }
+gate_kodu() { payload "git add -A && git commit -m 'feat: x'" | bash "$HOOKS/gate-guard.sh" >/dev/null 2>&1; echo $?; }
+durum IN_REVIEW PASSED
+git add docs/ROUTEMAP.md && git commit -qm "docs: routemap"
+echo "export const a = 10" > app.ts
+{ echo "PASSED"; echo "Kapsam: $(bash "$HOOKS/lib/gate-hash.sh")"; } > docs/gate/S-01.md
+durum DONE PASSED
+CODE=$(gate_kodu)
+[ "$CODE" = 0 ] && ok "aynı commit'te DONE, iz aynı → geçer" || no "kapanan story geçmeli" 0 "$CODE"
+echo "export const a = 11" > app.ts
+CODE=$(gate_kodu)
+[ "$CODE" = 2 ] && ok "aynı commit'te DONE, Gate'ten sonra kod değişti → bloklar" || no "kapanan story bloklanmalı" 2 "$CODE"
+durum DONE —
+CODE=$(gate_kodu)
+[ "$CODE" = 2 ] && ok "Gate'siz DONE commit'i → bloklar" || no "Gate'siz DONE bloklanmalı" 2 "$CODE"
+durum DONE PASSED
+git add docs/ROUTEMAP.md && git commit -qm "docs: done"
+CODE=$(gate_kodu)
+[ "$CODE" = 0 ] && ok "önceden kapanmış story sonraki işi bloklamaz" || no "eski DONE bloklamamalı" 0 "$CODE"
+
+# (h) Kod önce commit'lendi, story sonra yalnız ROUTEMAP'te kapanıyor: denetlenecek kod farkı yok
+durum IN_REVIEW PASSED
+git add -A && git commit -qm "feat: kod"
+durum DONE PASSED
+payload "git add docs/ROUTEMAP.md && git commit -m 'docs: S-01 done'" | bash "$HOOKS/gate-guard.sh" >/dev/null 2>&1
+CODE=$?
+[ $CODE -eq 0 ] && ok "yalnız docs farkıyla DONE → eski iz bloklamaz" || no "docs farkı geçmeli" 0 "$CODE"
+
+# (i) HEAD'deki ROUTEMAP'te hiç story yokken Gate'siz DONE
+printf '| ID | Story | Durum | Gate |\n|----|-------|-------|------|\n' > docs/ROUTEMAP.md
+git add -A && git commit -qm "docs: bos tablo"
+echo "export const a = 12" > app.ts
+durum DONE —
+CODE=$(gate_kodu)
+[ "$CODE" = 2 ] && ok "boş tablodan Gate'siz DONE → bloklar" || no "boş tablodan DONE bloklanmalı" 2 "$CODE"
+
+# (j) Başka dalda kapanan story çatışmalı birleştirmede yeniden iz istemez; Gate kolonu yine okunur
+durum TODO —
+git add -A && git commit -qm "docs: todo"
+ANA=$(git branch --show-current)
+git checkout -qb dal
+echo "export const a = 20" > app.ts
+{ echo "PASSED"; echo "Kapsam: $(bash "$HOOKS/lib/gate-hash.sh")"; } > docs/gate/S-01.md
+durum DONE PASSED
+git add -A && git commit -qm "feat: dal"
+git checkout -q "$ANA"
+echo "export const a = 30" > app.ts
+git add -A && git commit -qm "feat: ana"
+git merge dal >/dev/null 2>&1
+echo "export const a = 50" > app.ts
+git add -A
+payload "git commit --no-edit" | bash "$HOOKS/gate-guard.sh" >/dev/null 2>&1
+CODE=$?
+[ $CODE -eq 0 ] && ok "çatışmalı birleştirme → dalda kapanan story bloklamaz" || no "birleştirme geçmeli" 0 "$CODE"
+durum DONE —
+CODE=$(gate_kodu)
+[ "$CODE" = 2 ] && ok "birleştirmede Gate'siz DONE → bloklar" || no "birleştirmede Gate'siz DONE bloklanmalı" 2 "$CODE"
 cd "$SANDBOX" || exit 1
 
 echo

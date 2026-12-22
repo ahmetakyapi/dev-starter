@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { MessageSquarePlus } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CircleCheck, MessageSquarePlus } from "lucide-react";
+import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { AgentPlan } from "@/components/ui/agent-plan";
-import { Badge } from "@/components/ui/badge";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { ChatComposer } from "@/components/ui/chat-composer";
 import { ChatThread, type ChatMessage } from "@/components/ui/chat-thread";
-import { CompareSlider } from "@/components/ui/compare-slider";
+import { Citations, CitationList, Cite } from "@/components/ui/citations";
 import { Reasoning } from "@/components/ui/reasoning";
 import { StreamText } from "@/components/ui/stream-text";
 import { TextShimmer } from "@/components/ui/text-shimmer";
@@ -20,12 +20,14 @@ import {
   OPEN_TICKETS,
   PLAN_STEPS,
   PRIORITIES,
+  PROMISE_DAYS,
   SUGGESTIONS,
   TICKETS,
   customer,
-  daysBetween,
+  delayOf,
   num,
   periodStats,
+  replyDraft,
   shortDate,
   tl,
   TODAY,
@@ -43,11 +45,14 @@ function answer(text: string): string {
   if (q.includes("satış") || q.includes("ciro")) {
     const s = periodStats("hafta");
     const top = s.byCustomer[0];
-    return `Son 7 günde ${num.format(s.orderCount)} sipariş ve ${tl.format(s.revenue)} ciro var; önceki haftaya göre %${(s.revenueChange ?? 0).toLocaleString("tr-TR")}. En çok alan ${top.customer.name} (${tl.format(top.revenue)}). Ayrıntı Pano'da, aynı dönemle.`;
+    const diff = s.revenueChange ?? 0;
+    const trend = diff === 0 ? "önceki haftayla aynı" : `önceki haftaya göre %${Math.abs(diff).toLocaleString("tr-TR")} ${diff > 0 ? "arttı" : "azaldı"}`;
+    return `Son 7 günde ${num.format(s.orderCount)} sipariş geldi. Ciro ${tl.format(s.revenue)}, ${trend}. En çok alan ${top.customer.name} (${tl.format(top.revenue)}). Ayrıntı Pano'da, aynı dönemle.`;
   }
   if (q.includes("talep") || q.includes("öncelik")) {
     const parts = PRIORITIES.map((p) => `${OPEN_TICKETS.filter((t) => t.priority === p).length} ${p.toLocaleLowerCase("tr-TR")}`);
-    return `${num.format(OPEN_TICKETS.length)} talep yanıt bekliyor: ${parts.join(", ")}. İlk sıraya ${OPEN_TICKETS[0].id} (“${OPEN_TICKETS[0].subject}”) koydum.`;
+    const ours = OPEN_TICKETS.filter((t) => t.status === "Açık").length;
+    return `${num.format(OPEN_TICKETS.length)} talep çözülmedi; ${ours} tanesi bizde, ${OPEN_TICKETS.length - ours} tanesi müşteride. Önceliğe göre ${parts.join(", ")}. İlk sıraya ${OPEN_TICKETS[0].id} (“${OPEN_TICKETS[0].subject}”) koydum.`;
   }
   if (q.includes("teklif") || q.includes("atlas")) {
     return "Atlas Konaklama'nın son 12 aydaki ortalama siparişi üzerinden 420 oda için havlu ve nevresim tablosunu çıkarıyorum; Mert'in taslağına ekleyeceğim.";
@@ -55,32 +60,16 @@ function answer(text: string): string {
   return "Not aldım. Taslakları onayladıktan sonra bunu da yaparım.";
 }
 
-/** İlk taslak: hazır şablon ile asistanın siparişe göre yazdığı metin. */
-function DraftCompare() {
-  const order = DELAYED[0];
-  const c = customer(order.customerId);
-  const days = daysBetween(order.date, TODAY);
-  const mail = (tone: "template" | "assistant") => (
-    <div className={tone === "template" ? "bg-surface-sunken p-4 pt-12" : "bg-overlay p-4 pt-12"}>
-      <p className="text-small text-muted">Kime: {c.contact}</p>
-      <p className="mt-2 text-base text-strong">
-        {tone === "template"
-          ? "Sayın müşterimiz, siparişiniz kargoya verilmiştir. Gecikme için özür dileriz. İyi günler."
-          : `Merhaba ${c.contact.split(" ")[0]}, ${order.id} numaralı siparişiniz aktarma merkezinde ${days} gündür bekliyor. Kargo firmasıyla görüştük, yarın dağıtıma çıkacak; takip bağlantısını akşam ileteceğim.`}
-      </p>
-    </div>
-  );
-  return (
-    <CompareSlider
-      label="İlk taslak, şablon ve asistan"
-      beforeLabel="Şablon"
-      afterLabel="Asistan"
-      defaultValue={42}
-      before={mail("template")}
-      after={mail("assistant")}
-    />
-  );
-}
+/** Taslaklar: her geciken sipariş, bağlı talebi ve Gelen Kutusu'ndakiyle aynı metin. */
+const MAILS = DELAYED.flatMap((o) => {
+  const t = TICKETS.find((x) => x.orderId === o.id);
+  return t ? [{ o, t, c: customer(o.customerId), body: replyDraft(t) }] : [];
+});
+
+const POLICY = [
+  { title: "Teslimat Süreleri", url: "https://yardim.example.com/teslimat", quote: `Siparişler ${PROMISE_DAYS} gün içinde teslim edilir.` },
+  { title: "Gecikme Bildirimi", url: "https://yardim.example.com/gecikme", quote: "Söz verilen gün geçince müşteriye e-postayla haber verilir." },
+];
 
 /** Metni sözcük sözcük büyütür: gerçek akıştaki gibi parça parça gelir, bitince durur. */
 function useStreamed(full: string, wordsPerTick = 2, tickMs = 70) {
@@ -94,33 +83,67 @@ function useStreamed(full: string, wordsPerTick = 2, tickMs = 70) {
   return { text: words.slice(0, count).join(" "), streaming: count < words.length };
 }
 
-const DRAFTS_INTRO = `${DELAYED.length} geciken sipariş için taslaklar hazır. Her biri müşterinin açık talebine yanıt olarak eklendi; gönderilmeden önce onayını bekliyor.`;
+const DRAFTS_INTRO = `${MAILS.length} geciken sipariş için e-postalar hazır. Her biri müşterinin açık talebine yanıt olarak eklendi; sen onaylamadan gönderilmez.`;
 
-/** Gönderim aracı: model e-postayı kendisi göndermez, onay kullanıcıda (rules/agentic-ui.md). */
+/**
+ * Gönderim onayı: model e-postayı kendisi göndermez, onay kullanıcıda
+ * (rules/agentic-ui.md). Onaylanan şey görünür: kime, hangi konuda, tam
+ * metin. İşlev adı ve ham girdi burada yer almaz (22 Aralık 2026).
+ */
 function SendApproval() {
   const [state, setState] = useState<"pending" | "sent" | "rejected">("pending");
-  if (state === "rejected") {
-    return <p className="text-small text-muted">Gönderim iptal edildi; taslaklar Gelen Kutusunda duruyor.</p>;
-  }
   return (
-    <ToolCall
-      name="email.send"
-      label="Bilgi E-postalarını Gönder"
-      status={state === "sent" ? "success" : "pending"}
-      durationMs={state === "sent" ? 900 : undefined}
-      input={{ alici: DELAYED.map((o) => customer(o.customerId).contact), adet: DELAYED.length }}
-      output={state === "sent" ? `${DELAYED.length} e-posta gönderildi, bağlı taleplere yanıt olarak eklendi.` : undefined}
-      actions={
-        <>
-          <Button variant="secondary" size="sm" onClick={() => setState("rejected")}>
-            Reddet
-          </Button>
-          <Button size="sm" onClick={() => setState("sent")}>
-            Onayla ve Gönder
-          </Button>
-        </>
-      }
-    />
+    <section aria-labelledby="asistan-onay" className="overflow-hidden rounded-xl bg-overlay ring-1 ring-line">
+      <div className="px-4 pt-4 pb-3">
+        <h2 id="asistan-onay" className="text-read font-semibold text-strong">
+          Gönderilecek E-postalar
+        </h2>
+        <p className="mt-0.5 text-small text-muted">Satıra bas, müşteriye gidecek metnin tamamını oku.</p>
+      </div>
+      <Accordion className="border-b-0 px-4">
+        {MAILS.map(({ o, t, c, body }, i) => (
+          <AccordionItem
+            key={o.id}
+            defaultOpen={i === 0}
+            title={
+              <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                <span className="grid min-w-0">
+                  <span className="text-base font-medium text-strong">{c.contact}</span>
+                  <span className="text-small font-normal text-muted">
+                    {c.name} · {o.id}
+                  </span>
+                </span>
+                <span className="text-small font-medium whitespace-nowrap text-body tabular-nums">{delayOf(o).days} gün gecikti</span>
+              </span>
+            }
+          >
+            <p className="text-small text-muted">
+              Konu: <span className="text-strong">Ynt: {t.subject}</span>
+            </p>
+            <p className="mt-2 rounded-lg bg-surface p-3 text-base whitespace-pre-line text-body">{body}</p>
+          </AccordionItem>
+        ))}
+      </Accordion>
+      <div role="status" className="border-t border-line-soft px-4 py-3">
+        {state === "pending" ? (
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="secondary" size="sm" onClick={() => setState("rejected")}>
+              Gönderimi İptal Et
+            </Button>
+            <Button size="sm" onClick={() => setState("sent")}>
+              {MAILS.length} E-postayı Gönder
+            </Button>
+          </div>
+        ) : state === "sent" ? (
+          <p className="flex items-center gap-2 text-base text-strong">
+            <CircleCheck aria-hidden className="size-4 shrink-0 text-success" />
+            {MAILS.length} e-posta gönderildi, taleplere yanıt olarak eklendi.
+          </p>
+        ) : (
+          <p className="text-base text-body">Gönderim iptal edildi; taslaklar Gelen Kutusu&apos;nda duruyor.</p>
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -129,70 +152,116 @@ function Drafts() {
   return (
     <div className="grid grid-cols-1 gap-3">
       <StreamText text={intro.text} streaming={intro.streaming} effect="fade" />
-      <ul className="grid grid-cols-1 gap-1.5">
-        {DELAYED.map((o) => {
-          const c = customer(o.customerId);
-          const t = TICKETS.find((x) => x.orderId === o.id);
-          return (
-            <li key={o.id} className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-surface px-3 py-2 ring-1 ring-inset ring-line-soft">
-              <span className="font-medium text-strong">{c.contact}</span>
-              <span className="text-small text-muted">
-                {c.name} · {o.id} · {tl.format(o.total)}
-              </span>
-              <Badge tone="danger" className="ml-auto">
-                {daysBetween(o.date, TODAY)} Gün
-              </Badge>
-              {t ? <span className="sr-only">Bağlı talep {t.id}</span> : null}
-            </li>
-          );
-        })}
-      </ul>
-      <DraftCompare />
+      <Citations sources={POLICY}>
+        <p className="text-base">
+          Gecikmeyi {PROMISE_DAYS} günlük teslim sözünün bittiği günden saydım
+          <Cite n={1} />. Söz verilen gün geçince müşteriye haber veriyoruz
+          <Cite n={2} />.
+        </p>
+        <CitationList />
+      </Citations>
       <SendApproval />
-      <a href={href("inbox", { tag: "gecikme" })} className="justify-self-start font-medium text-primary-ink underline underline-offset-4">
+      <a href={href("inbox", { tag: "gecikme" })} className="inline-flex min-h-11 items-center justify-self-start text-base font-medium text-primary-ink underline underline-offset-4">
         Taslakları Gelen Kutusunda Aç
       </a>
     </div>
   );
 }
 
-const THOUGHT = `${num.format(OPEN_TICKETS.length)} açık talebin bir kısmı kargo sorusu; önce bunları siparişlerle eşleştirmeliyim. Teslim tarihi geçen ${DELAYED.length} sipariş var, en eskisi ${DELAYED[0].id}. Her müşteriye aynı şablonu göndermek yerine siparişin nerede beklediğini yazarsam ikinci bir talep açılmaz.`;
+const THOUGHT = `${num.format(OPEN_TICKETS.length)} açık talebin bir kısmı kargo sorusu; önce bunları siparişlerle eşleştirmeliyim. Teslim tarihi geçen ${DELAYED.length} sipariş var, en eskisi ${DELAYED[0].id}. Hazır şablonu göndermek yerine kolinin nerede beklediğini yazarsam ikinci bir talep açılmaz.`;
 
-/** Planın adımlarına bağlı araç çağrıları: model ne yaptığını gösterir. */
+/** Planın adımlarına bağlı araç çağrıları: nereye baktı, ne buldu. Kullanıcının diliyle; işlev adı ve JSON yok. */
 function PlanTools({ planIndex }: { planIndex: number }) {
   const status = (step: number): ToolCallStatus => (planIndex > step ? "success" : "running");
   return (
     <div className="grid grid-cols-1 gap-2">
       <ToolCall
-        name="tickets.list"
+        className="[&_code]:font-sans"
+        name="Gelen Kutusu"
         label="Açık Talepler"
         status={status(0)}
         durationMs={640}
-        input={{ durum: "açık" }}
-        output={{ talep: OPEN_TICKETS.length }}
+        input="Çözülmemiş talepler"
+        output={`${OPEN_TICKETS.length} talep bulundu.`}
       />
       {planIndex >= 2 ? (
         <ToolCall
-          name="shipping.track"
+        className="[&_code]:font-sans"
+          name="Kargo Firması"
           label="Kargo Takibi"
           status={status(2)}
           durationMs={1180}
-          input={{ siparis: DELAYED.map((o) => o.id) }}
-          output={{ gecikmede: DELAYED.length }}
+          input={DELAYED.map((o) => o.id).join(", ")}
+          output={`${DELAYED.length} gönderi aktarma merkezinde bekliyor.`}
         />
       ) : null}
       {planIndex >= 4 ? (
         <ToolCall
-          name="email.draft"
+        className="[&_code]:font-sans"
+          name="E-posta"
           label="E-posta Taslakları"
           status={status(4)}
           durationMs={2310}
-          input={{ siparis: DELAYED.map((o) => o.id), ton: "bilgilendirme" }}
-          output={{ taslak: DELAYED.length }}
+          input={DELAYED.map((o) => o.id).join(", ")}
+          output={`${DELAYED.length} taslak yazıldı, gönderilmedi.`}
         />
       ) : null}
     </div>
   );
+}
+
+/**
+ * Sohbeti sonda tutar. Soru gönderilince sona iner; plan ilerler ya da yanıt
+ * uzarsa yazı kutusunun altında kalmasın diye izler. Kullanıcı yukarı
+ * kaydırınca bırakır, sona dönünce yeniden izler. Masaüstünde içerik karosu,
+ * telefonda belge kayar.
+ */
+function useFollowEnd() {
+  const ref = useRef<HTMLDivElement>(null);
+  const following = useRef(false);
+
+  const scroller = useCallback(() => {
+    for (let el = ref.current?.parentElement ?? null; el && el !== document.body; el = el.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight) return el;
+    }
+    return document.scrollingElement as HTMLElement;
+  }, []);
+
+  const toEnd = useCallback(() => {
+    const el = scroller();
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ top: el.scrollHeight, behavior: calm ? "auto" : "smooth" });
+  }, [scroller]);
+
+  useEffect(() => {
+    const thread = ref.current;
+    if (!thread) return;
+    let last = 0;
+    // Yakalama evresi: kaydırma olayı köpürmez, hangi kabın kaydığı genişliğe göre değişir.
+    const onScroll = () => {
+      const el = scroller();
+      const top = el.scrollTop;
+      if (top < last - 2) following.current = false;
+      else if (el.scrollHeight - top - el.clientHeight < 80) following.current = true;
+      last = top;
+    };
+    const grow = new ResizeObserver(() => {
+      if (following.current) toEnd();
+    });
+    grow.observe(thread);
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      grow.disconnect();
+      document.removeEventListener("scroll", onScroll, { capture: true });
+    };
+  }, [scroller, toEnd]);
+
+  const follow = useCallback(() => {
+    following.current = true;
+    requestAnimationFrame(toEnd);
+  }, [toEnd]);
+
+  return { ref, follow };
 }
 
 export function AsistanPage() {
@@ -203,6 +272,7 @@ export function AsistanPage() {
   const [model, setModel] = useState<string>(ASSISTANT_MODELS[0]);
   const timer = useRef<number | null>(null);
   const files = useAttachments();
+  const thread = useFollowEnd();
 
   // Plan canlı bir ajan gibi kendiliğinden ilerler, sonda durur.
   useEffect(() => {
@@ -229,7 +299,7 @@ export function AsistanPage() {
           content: (
             <div className="grid grid-cols-1 gap-3">
               <p>
-                Yanıt bekleyen {num.format(OPEN_TICKETS.length)} talebe ve son 8 günün siparişlerine bakıyorum. Kargo durumu teslim tarihini geçenleri
+                Çözülmemiş {num.format(OPEN_TICKETS.length)} talebe ve son 8 günün siparişlerine bakıyorum. Kargo durumu teslim tarihini geçenleri
                 ayırıp her müşteri için kısa bir bilgi e-postası yazacağım.
               </p>
               <Reasoning streaming={!done}>{THOUGHT}</Reasoning>
@@ -250,6 +320,7 @@ export function AsistanPage() {
     setExtra((list) => [...list, { id: `u-${list.length}`, role: "user", content: text }]);
     files.clear();
     setThinking(true);
+    thread.follow();
     timer.current = window.setTimeout(() => {
       // Görsel istendiyse yanıt üretim çerçevesiyle gelir.
       const image = /görsel|resim|kapak/i.test(text);
@@ -259,7 +330,7 @@ export function AsistanPage() {
   }
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col bg-inherit">
       <PageBar
         title="Asistan"
         description={fresh ? "Yeni Sohbet" : `Geciken Siparişler · Bugün ${shortDate.format(TODAY)}`}
@@ -290,8 +361,8 @@ export function AsistanPage() {
         }
       />
       {fresh && extra.length === 0 ? <AgentHubPanel /> : null}
-      <div className="flex min-h-[40rem] flex-1 flex-col">
-        <div className="flex-1">
+      <div className="flex min-h-[40rem] flex-1 flex-col bg-inherit">
+        <div ref={thread.ref} className="flex-1">
           <ChatThread
             messages={fresh && extra.length === 0 ? [] : [...base, ...extra]}
             thinking={thinking}
@@ -305,7 +376,8 @@ export function AsistanPage() {
             className="mx-auto h-full max-w-3xl"
           />
         </div>
-        <div className="sticky bottom-0 mx-auto w-full max-w-3xl px-3 pb-3 sm:px-4 sm:pb-4">
+        {/* Zemin sayfanınki: akan metin kutunun kenarından görünmesin; üstte kısa solma. */}
+        <div className="sticky bottom-0 z-10 mx-auto w-full max-w-3xl bg-inherit px-3 pb-3 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-inherit before:[mask-image:linear-gradient(to_top,black,transparent)] sm:px-4 sm:pb-4">
           <ChatComposer
             look="halo"
             onSend={send}

@@ -13,6 +13,9 @@ kullanıcının göreceği yoldan dener.
 ```bash
 npm ci
 cp .env.example .env.local   # yalnız test değerleri; gerçek anahtar ağ sırrı olarak gelir
+# Üretim derlemesi bu değerler olmadan durur
+sed -i.bak -e 's|^NEXT_PUBLIC_SITE_URL=$|NEXT_PUBLIC_SITE_URL=http://localhost:3100|' \
+  -e "s|^AUTH_SECRET=\$|AUTH_SECRET=$(openssl rand -base64 32)|" .env.local && rm -f .env.local.bak
 npm run build && npm run start -- -p 3100 &   # ya da: npm run dev -- -p 3100
 bash scripts/check.sh
 ```

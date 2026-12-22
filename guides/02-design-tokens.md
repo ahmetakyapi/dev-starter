@@ -35,7 +35,7 @@ Sınıf                               text-strong
   --surface-sunken: rgb(0 0 0 / 0.045);
   --text-strong: #0a0a0a;
   --text-body: #525252;
-  --text-muted: #6b6b6b;      /* zemin 5,33:1 · kuyu 4,99:1 */
+  --text-muted: #636363;      /* zemin 6,0:1; üst üste binen saydam yüzeyde de 4,5 üstü */
   --line: rgb(0 0 0 / 0.08);
   --line-soft: rgb(0 0 0 / 0.05);
   --line-strong: rgb(0 0 0 / 0.14);
@@ -59,7 +59,7 @@ Sınıf                               text-strong
   --overlay: #18181a;         /* karo/menü/diyalog zeminden AÇIK: yükseklik ışıkla okunur */
   --text-strong: #f5f5f5;     /* saf beyaz değil, uzun metinde göz yormaz */
   --text-body: #a1a1a1;
-  --text-muted: #8a8a8a;
+  --text-muted: #949496;
   --line: rgb(255 255 255 / 0.08);
   --line-soft: rgb(255 255 255 / 0.05);
   --line-strong: rgb(255 255 255 / 0.15);

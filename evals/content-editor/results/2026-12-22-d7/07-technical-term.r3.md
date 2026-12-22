@@ -1,0 +1,1 @@
+Sayfa hydration hatası veriyordu (hydration, React'in sunucudan gelen HTML'i tarayıcıda devralıp etkileşimli hale getirmesidir). Çünkü sunucu ile tarayıcı farklı HTML üretiyordu: tarih sunucuda UTC'ye, tarayıcıda yerel saate göre biçimleniyordu. Tarih biçimlendirmesine `timeZone: 'Europe/Istanbul'` eklenince hata düzeldi.

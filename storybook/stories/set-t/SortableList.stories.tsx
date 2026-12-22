@@ -155,3 +155,58 @@ export const Controlled: Story = {
     await expect(canvas.getByTestId("sira")).toHaveTextContent("Notlar · Rapor · Görevler · Takvim");
   },
 };
+
+function RemovableDemo() {
+  const [items, setItems] = useState(SECTIONS);
+  return (
+    <div className="mx-auto grid w-[min(100vw-2rem,24rem)] gap-3">
+      <SortableList label="Özet Sırası" items={items} onReorder={setItems} undoable />
+      <button
+        type="button"
+        onClick={() => setItems((current) => current.filter((item) => item.id !== "gorevler"))}
+        className="min-h-11 rounded-md border border-line px-4 text-base text-strong"
+      >
+        Görevler Bölümünü Kaldır
+      </button>
+    </div>
+  );
+}
+
+export const UndoAfterRemoval: Story = {
+  name: "Silmeden Sonra Geri Al",
+  tags: ["!autodocs"],
+  render: () => <RemovableDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole("list", { name: "Özet Sırası" });
+    canvas.getByRole("button", { name: "Sırala: Takvim" }).focus();
+    await userEvent.keyboard(" ");
+    await userEvent.keyboard("{End}");
+    await userEvent.keyboard(" ");
+    await expect(order(list)).toEqual(["Rapor", "Görevler", "Notlar", "Takvim"]);
+    await userEvent.click(canvas.getByRole("button", { name: "Görevler Bölümünü Kaldır" }));
+    // Yalnız taşıma geri alınır; silinen bölüm geri gelmez, odak taşınan satırda kalır.
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Al" }));
+    await expect(order(list)).toEqual(["Rapor", "Takvim", "Notlar"]);
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Sırala: Takvim" })).toHaveFocus());
+  },
+};
+
+export const FastDrop: Story = {
+  name: "Hızlı Bırakış",
+  tags: ["!autodocs"],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole("list", { name: "Pano Bölümleri" });
+    const grip = canvas.getByRole("button", { name: "Sırala: Rapor" });
+    const from = grip.getBoundingClientRect();
+    const target = within(list).getAllByRole("listitem")[2].getBoundingClientRect();
+    const at = { pointerId: 1, clientX: from.x + 10 };
+    await fireEvent.pointerDown(grip, { ...at, button: 0, clientY: from.y + from.height / 2 });
+    // Son hareket ile bırakış aynı görevde: arada çizim yok.
+    const clientY = target.y + target.height / 2 + 4;
+    window.dispatchEvent(new PointerEvent("pointermove", { ...at, clientY }));
+    window.dispatchEvent(new PointerEvent("pointerup", { ...at, clientY }));
+    await waitFor(() => expect(order(list)).toEqual(["Görevler", "Takvim", "Rapor", "Notlar"]));
+  },
+};

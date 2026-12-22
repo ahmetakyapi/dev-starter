@@ -62,10 +62,15 @@ const SCROLL_SHADOW = {
 } as const;
 
 let lockCount = 0;
+// Sayfa zaten kilitliyse (panelin üstünde açılan katman) kilit alttakinindir:
+// kapanırken sökülürse o hâlâ açıkken arkadaki sayfa kaymaya başlar.
+let ownsLock = false;
 
 function lockScroll() {
   lockCount += 1;
   if (lockCount === 1) {
+    ownsLock = document.documentElement.style.overflow !== "hidden";
+    if (!ownsLock) return;
     const gap = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.style.overflow = "hidden";
     // Kaydırma çubuğu kaybolunca sayfa yana kaymasın.
@@ -75,7 +80,7 @@ function lockScroll() {
 
 function unlockScroll() {
   lockCount = Math.max(0, lockCount - 1);
-  if (lockCount === 0) {
+  if (lockCount === 0 && ownsLock) {
     document.documentElement.style.removeProperty("overflow");
     document.documentElement.style.removeProperty("padding-right");
   }
@@ -173,6 +178,8 @@ export function Dialog({
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {
+        // İçerideki dosya seçicinin (İptal) ve iç içe diyaloğun `cancel` olayı da buraya gelir.
+        if (event.target !== event.currentTarget) return;
         // Escape: tarayıcının kendi kapatması yerine kontrollü durum.
         event.preventDefault();
         onOpenChange(false);
@@ -206,7 +213,7 @@ export function Dialog({
           ağacının dışında. Her açılışta sıfırlanması gereken bir form varsa
           ona `key` ver. */}
       <div className="flex max-h-[calc(100dvh-2rem)] flex-col">
-        <header className="flex items-start gap-4 px-5 pt-5 sm:px-6 sm:pt-6">
+        <header className={cn("flex items-start gap-4 px-5 pt-5 sm:px-6 sm:pt-6", !children && footer && "pb-5 sm:pb-6")}>
           <div className="min-w-0 flex-1">
             <h2 id={titleId} className="text-title font-semibold tracking-tight">
               {title}

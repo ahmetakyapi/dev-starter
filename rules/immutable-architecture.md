@@ -24,7 +24,7 @@
 - Her ortamda `drizzle-kit generate` + `drizzle-kit migrate`. `drizzle-kit push` kullanılmaz:
   migration dosyası bırakmadan şemayı değiştirir (ayarlarda deny)
 - Bir kez deploy edilmiş migration değiştirilmez: başka ortamda zaten uygulanmıştır
-- Her migration geri alınabilir olmalı (up + down)
+- Drizzle geri alma üretmez; veri silen ya da dönüştüren migration'ın ters SQL'i önceden yazılır
 - Schema değişikliği = yeni migration dosyası, mevcut dosya düzenlenmez
 
 ## 4. Serverless-Safe Database

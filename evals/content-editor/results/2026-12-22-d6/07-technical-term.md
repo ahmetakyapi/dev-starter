@@ -1,0 +1,1 @@
+Sunucu ile tarayıcı farklı HTML ürettiği için hydration (React'in sunucudan gelen HTML'i tarayıcıda devralıp etkileşimli hale getirmesi) hata veriyordu. Tarihi sunucu UTC'ye, tarayıcı ise yerel saate göre biçimliyordu. Biçimlendirmeye `timeZone: 'Europe/Istanbul'` ekleyince düzeldi.

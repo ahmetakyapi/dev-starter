@@ -16,6 +16,7 @@ adim() {
 
 [ -d node_modules ] || npm ci --no-audit --no-fund >/dev/null
 
+# Next projesinde önce tip üretimi: adim "tip üretimi" env SKIP_ENV_VALIDATION=1 npx next typegen
 adim "tip"   npm run typecheck
 adim "lint"  npm run lint
 adim "test"  npm test

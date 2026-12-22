@@ -57,19 +57,26 @@ Bu agent kayıtlı subagent'tır: iş ona **Görev Tanımı** ile gelir (`AGENT_
 ```ts
 // app/actions/user.ts
 'use server'
+import { eq } from 'drizzle-orm'
 import { z } from 'zod'
+import { auth } from '@/auth'
 import { db } from '@/lib/db'
+import { users } from '@/lib/schema'
 
-const schema = z.object({ name: z.string().min(2) })
+const schema = z.object({ name: z.string().trim().min(2, 'Adını en az iki harfle yaz.') })
+export type UpdateState = { status: 'idle' | 'saved' | 'error'; message?: string }
 
-export async function updateUser(formData: FormData) {
-  const result = schema.safeParse(Object.fromEntries(formData))
-  if (!result.success) throw new Error(result.error.message)
-  await db.update(users).set(result.data).where(...)
+export async function updateUser(_prev: UpdateState, formData: FormData): Promise<UpdateState> {
+  const session = await auth()                       // 1. yetki
+  if (!session?.user?.id) return { status: 'error', message: 'Oturumun kapanmış. Yeniden giriş yap.' }
+  const parsed = schema.safeParse(Object.fromEntries(formData))   // 2. doğrulama
+  if (!parsed.success) return { status: 'error', message: parsed.error.issues[0]?.message }
+  await db.update(users).set(parsed.data)
+    .where(eq(users.id, session.user.id))            // 3. sahiplik: id formdan değil oturumdan
+  return { status: 'saved' }
 }
 
-// Client'ta direkt kullanım — form action olarak
-// <form action={updateUser}>...</form>
+// Client: const [state, action, pending] = useActionState(updateUser, { status: 'idle' })
 ```
 
 ## Görev Kapsamı
@@ -86,13 +93,10 @@ export async function updateUser(formData: FormData) {
 ### Bağlantı (Serverless — Vercel)
 
 ```ts
-// lib/db.ts — DAIMA bu pattern kullan
-import { neon } from '@neondatabase/serverless'
-import { drizzle } from 'drizzle-orm/neon-http'
-import * as schema from './schema'
-
-const sql = neon(process.env.DATABASE_URL!)
-export const db = drizzle(sql, { schema })
+// Şablondaki lib/db.ts'i olduğu gibi kullan: sürücü neon-http, bağlantı ilk sorguda kurulur.
+// Modül yüklenirken `neon(process.env.DATABASE_URL!)` yazma: adres yokken veriye
+// dokunmayan sayfalar da düşer.
+import { db } from '@/lib/db'
 ```
 
 > `pg` veya `pg-pool` KULLANMA — Vercel serverless'da connection pool sorunu yaratır.
@@ -215,8 +219,9 @@ type Input = z.infer<typeof schema>
 ## Teslim Öncesi Doğrulama — Zorunlu
 
 ```bash
+npm run build ; echo "exit=$?"       # önce: tipleri üretir, eksik env burada görünür
 npx tsc --noEmit ; echo "exit=$?"
-npm run build 2>&1 | tail -20        # env eksikse burada patlar, ERKEN gör
+npm run lint && npm test
 npm run db:generate                   # şema değiştiyse — YENİ dosya üretmeli
 ```
 
@@ -242,7 +247,7 @@ BE TESLİM
   dosyalar:  [değişen/eklenen dosya listesi; migration dosyası ayrıca]
   sözleşme:  [uç ya da action → girdi şeması → dönüş → hata durumları]
   kabul:     [kriter → karşılandı | karşılanmadı (neden)]
-  kanıt:     [tsc --noEmit → exit N · npm run build → exit N · npm test → exit N · db:generate → yeni dosya adı]
+  kanıt:     [npm run build → exit N · tsc --noEmit → exit N · npm run lint → exit N · npm test → exit N · db:generate → yeni dosya adı]
   migration: [üretimde çalıştırılacak komut — KULLANICI ONAYIYLA: npm run db:migrate]
   özet:      [üç satır]
 ```

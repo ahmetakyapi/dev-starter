@@ -530,7 +530,7 @@ export function HamVeriPage({ params, go }: PageProps) {
           <Panel id="ham-isi" title="Haftalık Yük Deseni" note="Son 28 günün ortalama talebi (kW): saat × gün" className="xl:col-span-3">
             <div className="p-4 sm:p-5">
               <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label="Haftalık Yük Deseni Tablosu">
-                <table className="w-full min-w-[34rem] table-fixed border-separate border-spacing-0.5 text-micro">
+                <table className="kz-heat w-full min-w-[34rem] table-fixed border-separate border-spacing-0.5 text-micro">
                   <caption className="sr-only">Gün ve saate göre ortalama talep, kilovat</caption>
                   <colgroup>
                     <col className="w-9" />
@@ -661,8 +661,9 @@ export function HamVeriPage({ params, go }: PageProps) {
             </div>
           </Panel>
           <Panel id="ham-api" title="Programatik Erişim" note="Aynı sorguyu API ile al (kurgusal adres ve anahtar)">
-            <div className="p-4 sm:p-5">
+            <div className="h-full p-4 sm:p-5">
               <CodeBlock
+                className="h-full"
                 persist="kz-api"
                 aria-label="API Örneği"
                 tabs={[

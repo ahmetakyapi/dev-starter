@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { DigitRoll } from "@/components/ui/digit-roll";
 import { cn } from "@/lib/utils";
 
@@ -73,7 +73,7 @@ export function Dial({
   const [own, setOwn] = useState(defaultValue ?? min);
   const value = clamp(controlled ?? own, min, max);
   const drag = useRef<{ x: number; y: number; from: number } | null>(null);
-  const latest = useRef({ value, set: (_: number) => {} });
+  const latest = useRef<{ value: number; set: (next: number) => void } | null>(null);
 
   const snap = (v: number) => clamp(Math.round((v - min) / step) * step + min, min, max);
   function set(next: number) {
@@ -82,16 +82,19 @@ export function Dial({
     if (controlled === undefined) setOwn(v);
     onValueChange?.(v);
   }
-  latest.current = { value, set };
+  useLayoutEffect(() => {
+    latest.current = { value, set };
+  });
 
   // Tekerlek: yalnız odaktayken ve `passive: false` (React'in onWheel'i pasif, sayfayı durduramaz).
   useEffect(() => {
     const el = knob.current;
     if (!el) return;
     const onWheel = (event: WheelEvent) => {
-      if (document.activeElement !== el) return;
+      const now = latest.current;
+      if (!now || document.activeElement !== el) return;
       event.preventDefault();
-      latest.current.set(latest.current.value + (event.deltaY < 0 ? step : -step)); /* davranis-ok: tekerlek adımı, sürükleme bırakışı değil */
+      now.set(now.value + (event.deltaY < 0 ? step : -step)); /* davranis-ok: tekerlek adımı, sürükleme bırakışı değil */
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);

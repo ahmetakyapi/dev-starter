@@ -94,8 +94,8 @@ okumadan düzeltme: kasıtlıysa gerekçesini yaz ve bırak.
 ## Teslim Öncesi
 
 ```bash
-npm run typecheck && npm run lint && npm run build
-grep -o '\.senin-sinifin{[^}]*}' .next/static/css/*.css   # sınıf çıktıda var mı
+npm run build && npm run typecheck && npm run lint   # önce build: tipler orada üretilir
+grep -rhoE '\.senin-sinifin\{[^}]*\}' .next/static --include='*.css'   # sınıf çıktıda var mı
 ```
 
 CSS çıktısına bakmak iki kez gerçek hata yakaladı: kullanılmadığı için atılan

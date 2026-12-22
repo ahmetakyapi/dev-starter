@@ -97,16 +97,19 @@ export function DuotoneImage({
           <feComposite in="lit" in2="lo" operator="over" />
         </filter>
       </svg>
-      <img
-        src={src}
-        srcSet={srcSet}
-        sizes={sizes}
-        alt={alt}
-        loading={loading}
-        decoding="async"
-        className={cn("block size-full object-cover", imgClassName)}
-        style={{ filter: `url(#${id})` }}
-      />
+      {/* `picture` içinde sade <img> (`shot-card` ile aynı): kit next/image'e bağlanmaz. */}
+      <picture className="contents">
+        <img
+          src={src}
+          srcSet={srcSet}
+          sizes={sizes}
+          alt={alt}
+          loading={loading}
+          decoding="async"
+          className={cn("block size-full object-cover", imgClassName)}
+          style={{ filter: `url(#${id})` }}
+        />
+      </picture>
       {engrave ? (
         <div
           aria-hidden

@@ -262,6 +262,9 @@ export function Blocks() {
               ["Varsayılan Kafe", "Alsancak Demleme"],
               ["Bildirimler", "2 açık"],
               ["İki Adımlı Doğrulama", "Açık"],
+              ["Kavrulma Tarihini Pakete Bas", "Açık"],
+              ["Sıkı Düzen", "Kapalı"],
+              ["Hareketi Azalt", "Kapalı"],
             ].map(([k, v]) => (
               <li key={k} className="flex items-center justify-between gap-3 rounded-xl bg-overlay px-4 py-3 text-base shadow-raised">
                 <span className="text-body">{k}</span>

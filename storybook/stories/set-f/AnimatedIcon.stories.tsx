@@ -38,7 +38,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = { name: "Varsayılan" };
 
 const ROWS: { icon: typeof Bell; motion: IconMotion; label: string }[] = [
-  { icon: ArrowRight, motion: "nudge", label: "Devam Et" },
+  { icon: ArrowRight, motion: "nudge", label: "Adrese Geç" },
   { icon: Bell, motion: "ring", label: "Bildirimler" },
   { icon: RefreshCw, motion: "spin", label: "Yenile" },
   { icon: Heart, motion: "pop", label: "Beğen" },

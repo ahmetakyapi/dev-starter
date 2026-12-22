@@ -202,7 +202,8 @@ export function CommandPalette({
     const onKey = (event: globalThis.KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        if (open) close();
+        else setOpen(true);
       }
     };
     const onOpen = () => setOpen(true);
@@ -212,7 +213,7 @@ export function CommandPalette({
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_EVENT, onOpen);
     };
-  }, []);
+  }, [open, close]);
 
   useEffect(() => {
     const node = dialog.current;
@@ -385,20 +386,22 @@ export function CommandPalette({
                       <span className="block truncate text-base font-medium">{command.label}</span>
                       {command.hint ? <span className="block truncate text-small text-muted">{command.hint}</span> : null}
                     </span>
-                    {selected && command.secondary ? (
-                      <span aria-hidden className="hidden shrink-0 items-center gap-1.5 pointer-fine:flex">
-                        <span className="inline-flex h-6 items-center rounded-sm border border-line bg-overlay px-2 text-small font-medium text-strong">Aç</span>
+                    {command.secondary ? (
+                      // Dokunmada etkin satır ve ⌘↵ yok: hap her satırda, 44 px dokunma alanıyla.
+                      <span aria-hidden className={cn("flex shrink-0 items-center gap-1.5", !selected && "pointer-fine:hidden")}>
+                        <span className="hidden h-6 items-center rounded-sm border border-line bg-overlay px-2 text-small font-medium text-strong pointer-fine:inline-flex">Aç</span>
                         <span
                           onClick={(event) => {
                             event.stopPropagation();
                             run(command, true);
                           }}
-                          className="inline-flex h-6 items-center rounded-sm border border-line bg-overlay px-2 text-small font-medium text-body hover:text-strong"
+                          className="relative inline-flex h-8 items-center rounded-sm border border-line bg-overlay px-2.5 text-small font-medium text-body before:absolute before:-inset-x-1 before:-inset-y-1.75 hover:text-strong pointer-fine:h-6 pointer-fine:px-2 pointer-fine:before:hidden"
                         >
                           {command.secondary.label}
                         </span>
                       </span>
-                    ) : command.shortcut ? (
+                    ) : null}
+                    {selected && command.secondary ? null : command.shortcut ? (
                       <span aria-hidden className="hidden gap-1 pointer-fine:flex">
                         {command.shortcut.map((key) => (
                           <Kbd key={key}>{key}</Kbd>

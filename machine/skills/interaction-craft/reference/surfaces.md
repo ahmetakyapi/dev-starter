@@ -66,7 +66,7 @@ ve `inert` aynen çalışır.
 
 - `popover`, `dropdown-menu`, `hover-card`: ölçek .96 + kök doğru. Eksik:
   çıkış `--ease-brand` (ease-out) kullanıyor; proje kuralı ease-in (`exitOf`).
-- `tooltip`: ölçek .96 → .98 olmalı; çıkış girişle aynı 150 ms.
+- `tooltip`: ölçek .98; çıkış girişle aynı 150 ms.
   `TooltipProvider` uygulama kökünde değil (bkz. `intent.md`).
 - `dialog`, `sheet`: açılış ve kapanış aynı süre (200 / 300 ms). Açan
   artık `openerOf()`: odak varsa o, yoksa (Safari tıklanan butona odak

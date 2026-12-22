@@ -159,7 +159,7 @@ export function Carousel({
                   className={cn(
                     "h-2 w-6 rounded-full transition-[clip-path,background-color] duration-300 motion-reduce:transition-none",
                     current
-                      ? "bg-strong [clip-path:inset(0_0_round_999px)]"
+                      ? "bg-primary [clip-path:inset(0_0_round_999px)]"
                       : "bg-line-strong [clip-path:inset(0_8px_round_999px)] group-hover:bg-muted",
                   )}
                 />

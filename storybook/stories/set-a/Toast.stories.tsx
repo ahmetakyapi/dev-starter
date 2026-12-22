@@ -204,3 +204,23 @@ export const AllVariants: Story = {
     await expect(await body().findByText("Fatura gönderildi")).toBeInTheDocument();
   },
 };
+
+export const UpdateProgress: Story = {
+  tags: ["!autodocs"],
+  name: "İlerleme Güncellemesi",
+  // Kısa varsayılan süre: yükleniyor sayılmayan bildirim beklerken kapanırdı.
+  args: { timeout: 300 },
+  play: async () => {
+    const id = toast.loading("Dosya yükleniyor", { description: "rapor.pdf" });
+    await body().findByText("Dosya yükleniyor");
+    toast.update(id, "Dosya yükleniyor: %60");
+    await expect(await body().findByText("Dosya yükleniyor: %60")).toBeInTheDocument();
+    await wait(900);
+    await expect(body().getByText("Dosya yükleniyor: %60").closest("[data-type]")).toHaveAttribute("data-type", "loading");
+    await expect(body().getByText("rapor.pdf")).toBeInTheDocument();
+    // Tür verilince yeni durum: sonuç bildirimi okuma süresiyle kapanır.
+    toast.update(id, "Dosya yüklendi", { type: "success", timeout: 400 });
+    await expect((await body().findByText("Dosya yüklendi")).closest("[data-type]")).toHaveAttribute("data-type", "success");
+    await waitFor(() => expect(body().queryByText("Dosya yüklendi")).toBeNull(), { timeout: 3000 });
+  },
+};

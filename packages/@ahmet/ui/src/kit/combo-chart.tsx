@@ -93,7 +93,12 @@ export function ComboChart({
 
   const n = labels.length;
   const left = niceTicks(Math.max(...bars.values, 0));
-  const right = alignedTicks(Math.max(...line.values, 0), left.length - 1);
+  const lineMax = Math.max(...line.values, 0);
+  // %50 ile %100 arası bir oranın ekseni %100'de biter ("%150 tahsilat" olmaz). Yüzde 2, 4 ya da
+  // 5 parçaya düzgün bölünür; sol eksen gerekirse bir adım uzar ki ızgara ortak kalsın.
+  const share = line.format?.style === "percent" && lineMax > 0.5 && lineMax <= 1;
+  if (share) while (![2, 4, 5].includes(left.length - 1) && left.length < 6) left.push(left[left.length - 1] + left[1]);
+  const right = share && left.length <= 6 ? left.map((_, i) => i / (left.length - 1)) : alignedTicks(lineMax, left.length - 1);
   const leftTop = left.at(-1) || 1;
   const rightTop = right.at(-1) || 1;
   const cx = (i: number) => ((i + 0.5) / Math.max(n, 1)) * W;
@@ -167,8 +172,8 @@ export function ComboChart({
       <div className="flex gap-2">
         <div aria-hidden className={cn("relative w-9 shrink-0 text-micro text-muted tabular-nums", height)}>
           {left.map((t) => (
-            <span key={t} className="absolute right-0 translate-y-1/2" style={{ bottom: `${(t / leftTop) * 100}%` }}>
-              {barCompact.format(t)}
+            <span key={t} className="absolute right-0 translate-y-1/2 whitespace-nowrap" style={{ bottom: `${(t / leftTop) * 100}%` }}>
+              {barCompact.format(t).replace(/\sB$/, " bin")}
             </span>
           ))}
         </div>

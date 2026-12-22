@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Archive,
   CheckCheck,
@@ -87,12 +87,11 @@ import {
   TODAY,
   TICKETS,
   TICKET_CHANNELS,
-  clock,
   customer,
-  dateTime,
   member,
   num,
   order,
+  replyDraft,
   shortDate,
   starsOf,
   ticket,
@@ -102,6 +101,7 @@ import {
   type Ticket,
   type TicketStatus,
 } from "./_data";
+import { dotClock, dotDateTime } from "./_state";
 import { PageBar, fromSlug, href, useApp, type Params } from "./_ui";
 
 const PER_PAGE = 8;
@@ -114,7 +114,7 @@ const STATUS_TONE = { Açık: "primary", Beklemede: "warning", Çözüldü: "suc
 const STATUS_SHAPE = { Açık: "todo", Beklemede: "triage", Çözüldü: "done" } as const;
 function StatusLabel({ status }: { status: keyof typeof STATUS_SHAPE }) {
   return (
-    <span className="inline-flex items-center gap-1.5 text-small whitespace-nowrap text-strong">
+    <span className="inline-flex items-center gap-1.5 align-middle text-small whitespace-nowrap text-strong">
       <StatusIcon status={STATUS_SHAPE[status]} size={14} />
       {status}
     </span>
@@ -122,7 +122,7 @@ function StatusLabel({ status }: { status: keyof typeof STATUS_SHAPE }) {
 }
 function TicketPriority({ priority, className }: { priority: Ticket["priority"]; className?: string }) {
   const tone = priority === "Acil" ? "font-medium text-danger" : priority === "Yüksek" ? "text-warning" : "text-muted";
-  return <span className={cn("text-small whitespace-nowrap", tone, className)}>{priority}</span>;
+  return <span className={cn("inline-block align-middle text-small whitespace-nowrap", tone, className)}>{priority}</span>;
 }
 const PRIORITY_RANK: Record<Priority, number> = { Acil: 4, Yüksek: 3, Normal: 2, Düşük: 1 };
 const CHANNEL_ICON = { "E-Posta": <Mail />, Telefon: <Phone />, "Canlı Sohbet": <Radio />, "Web Formu": <Hash /> } as const;
@@ -186,9 +186,8 @@ function Count({ n }: { n: number }) {
 }
 
 export function GelenPage() {
-  const { params, navigate, notify } = useApp();
-  const [overrides, setOverrides] = useState<Record<string, Partial<Ticket>>>({});
-  const [archived, setArchived] = useState<readonly string[]>([]);
+  // Talepler uygulama durumunda: kapatılan talep kenar çubuğundaki sayıdan da düşer.
+  const { params, navigate, notify, tickets, patchTickets, archiveTickets, restoreTickets } = useApp();
   const [picked, setPicked] = useState<readonly string[]>([]);
   const [folder, setFolder] = useState<FolderId>(initialFolder(params));
   const [who, setWho] = useState<ComboboxItem | null>(null);
@@ -202,11 +201,6 @@ export function GelenPage() {
   const [showMessages, setShowMessages] = useState(false);
   const [when, setWhen] = useState<DateRangeValue>(ALL_TIME);
   const [filtersOpen, setFiltersOpen] = useState(false);
-
-  const tickets = useMemo(
-    () => TICKETS.filter((t) => !archived.includes(t.id)).map((t) => ({ ...t, ...overrides[t.id] }) as Ticket),
-    [overrides, archived],
-  );
 
   /** Konu, numara, müşteri ve yetkili adında; Türkçe harfler düzlenir ("cinar" → Çınar). */
   const matchesQuery = (t: Ticket) => matchesTr(`${t.id} ${t.subject} ${customer(t.customerId).name} ${customer(t.customerId).contact}`, query, { fold: true });
@@ -232,20 +226,20 @@ export function GelenPage() {
   };
 
   const setStatus = (t: Ticket, status: TicketStatus) => {
-    setOverrides((o) => ({ ...o, [t.id]: { ...o[t.id], status, resolved: status === "Çözüldü" } }));
+    patchTickets([t.id], { status, resolved: status === "Çözüldü" });
     notify({ tone: "success", title: `${t.id} → ${status}`, body: t.subject });
   };
   const assignToMe = (t: Ticket) => {
-    setOverrides((o) => ({ ...o, [t.id]: { ...o[t.id], assignee: ME.id } }));
+    patchTickets([t.id], { assignee: ME.id });
     notify({ tone: "info", title: `${t.id} Sana Atandı`, body: t.subject });
   };
   const archive = (t: Ticket) => {
-    setArchived((a) => [...a, t.id]);
+    archiveTickets([t.id]);
     notify({
       tone: "info",
       title: `${t.id} Arşivlendi`,
       body: "Arşivdeki talepler raporlarda sayılmaya devam eder.",
-      undo: () => setArchived((a) => a.filter((id) => id !== t.id)),
+      undo: () => restoreTickets([t.id]),
     });
     if (params.ticket === t.id) navigate("inbox", { ...params, ticket: undefined });
   };
@@ -254,19 +248,19 @@ export function GelenPage() {
 
   /* Toplu işlemler: seçim çubuğundan. Tek bildirim, tek geri alma. */
   const bulkAssign = () => {
-    setOverrides((o) => Object.fromEntries([...Object.entries(o), ...picked.map((id) => [id, { ...o[id], assignee: ME.id }])]));
+    patchTickets(picked, { assignee: ME.id });
     notify({ tone: "info", title: `${picked.length} Talep Sana Atandı` });
     setPicked([]);
   };
   const bulkResolve = () => {
-    setOverrides((o) => Object.fromEntries([...Object.entries(o), ...picked.map((id) => [id, { ...o[id], status: "Çözüldü" as TicketStatus, resolved: true }])]));
+    patchTickets(picked, { status: "Çözüldü", resolved: true });
     notify({ tone: "success", title: `${picked.length} Talep Çözüldü` });
     setPicked([]);
   };
   const bulkArchive = () => {
     const ids = picked;
-    setArchived((a) => [...a, ...ids]);
-    notify({ tone: "info", title: `${ids.length} Talep Arşivlendi`, body: "Arşivdeki talepler raporlarda sayılmaya devam eder.", undo: () => setArchived((a) => a.filter((id) => !ids.includes(id))) });
+    archiveTickets(ids);
+    notify({ tone: "info", title: `${ids.length} Talep Arşivlendi`, body: "Arşivdeki talepler raporlarda sayılmaya devam eder.", undo: () => restoreTickets(ids) });
     setPicked([]);
   };
 
@@ -361,7 +355,7 @@ export function GelenPage() {
                 role={m.role}
                 handle={m.email}
                 stats={[
-                  { label: "Açık Talep", value: tickets.filter((x) => x.assignee === m.id && x.status !== "Çözüldü").length },
+                  { label: "Bekleyen Talep", value: tickets.filter((x) => x.assignee === m.id && x.status !== "Çözüldü").length },
                   { label: "Son 8 Günde Çözülen", value: tickets.filter((x) => x.assignee === m.id && x.status === "Çözüldü").length },
                 ]}
                 meta="Ekip yükü Raporlar › Destek sekmesinde"
@@ -380,7 +374,7 @@ export function GelenPage() {
       numeric: true,
       sortable: true,
       sortValue: (t) => t.date.getTime(),
-      render: (t) => <time dateTime={t.date.toISOString()}>{dateTime(t.date)}</time>,
+      render: (t) => <time dateTime={t.date.toISOString()}>{dotDateTime(t.date)}</time>,
     },
   ];
 
@@ -512,7 +506,7 @@ export function GelenPage() {
     <div className="flex min-h-full flex-col">
       <PageBar
         title="Gelen Kutusu"
-        description={`${num.format(openCount + waitCount)} Talep Yanıt Bekliyor · ${num.format(openCount)} Açık, ${num.format(waitCount)} Beklemede`}
+        description={`${num.format(openCount + waitCount)} Bekleyen Talep · ${num.format(openCount)} Bizde, ${num.format(waitCount)} Müşteride`}
         actions={
           <>
             <Popover>
@@ -562,6 +556,8 @@ export function GelenPage() {
         <aside aria-label="Klasörler" className="hidden xl:block">
           <div className="h-full rounded-xl bg-overlay p-2 shadow-raised ring-1 ring-line">
             <TreeView
+              // Sayılar satırın sağ ucunda tek sütun: etiket satırı doldurur.
+              className="[&_[role=treeitem]>div>span:last-child]:flex-1"
               aria-label="Talep Klasörleri"
               nodes={tree}
               defaultExpanded={["tum", "etiketler"]}
@@ -578,8 +574,9 @@ export function GelenPage() {
         {/* Ingot turu: filtre çubuğu, tablo ve sayfalama TEK kartta; araç
             çubuğu kartın başı, sayfalama dibi (ince çizgilerle ayrılır). */}
         <div className="grid min-w-0 grid-cols-1 content-start overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line">
-          <div className="grid grid-cols-1 gap-3 border-b border-line-soft p-3 sm:p-4">
-            <div className="flex flex-wrap items-end gap-3">
+          {/* Telefonda iki satır tek akışa iner: arama üstte, "Filtreler" ile görünüm seçici yan yana. */}
+          <div className="grid grid-cols-1 gap-3 border-b border-line-soft p-3 max-md:flex max-md:flex-wrap max-md:items-center max-md:justify-between sm:p-4">
+            <div className="flex flex-wrap items-end gap-3 max-md:contents">
               <SearchField
                 label="Talep Ara"
                 showLabel
@@ -604,7 +601,8 @@ export function GelenPage() {
                 }}
                 placeholder="Müşteri ara"
                 emptyText="Bu adla müşteri yok."
-                className="w-full max-md:hidden sm:w-64"
+                // Arama alanıyla aynı boy (ince işaretçide 40 px): üç alanın üstü ve altı aynı hizada.
+                className="w-full max-md:hidden sm:w-64 pointer-fine:[&_[role=group]]:min-h-10 pointer-fine:[&_input]:min-h-9.5"
               />
               <Select
                 label="Klasör"
@@ -626,7 +624,7 @@ export function GelenPage() {
                   resetPage();
                 }}
                 today={TODAY}
-                className="max-md:hidden"
+                className="max-md:hidden pointer-fine:min-h-10"
               />
               <Button variant="secondary" size="sm" className="md:hidden" onClick={() => setFiltersOpen(true)}>
                 <SlidersHorizontal aria-hidden />
@@ -653,7 +651,7 @@ export function GelenPage() {
                 }}
               />
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 max-md:contents">
               <ChipGroup aria-label="Öncelik Filtresi" className="max-md:hidden">
                 {PRIORITIES.map((p) => (
                   <FilterChip
@@ -674,7 +672,11 @@ export function GelenPage() {
                   size="sm"
                   className="ml-auto"
                   value={view}
-                  onValueChange={setView}
+                  onValueChange={(next) => {
+                    setView(next);
+                    // Müşteri görünümünde seçim kutusu yok: görünmeyen seçim çubukta kalmasın.
+                    setPicked([]);
+                  }}
                   options={[
                     { value: "liste", label: "Liste" },
                     { value: "musteri", label: "Müşteriye Göre" },
@@ -682,7 +684,7 @@ export function GelenPage() {
                 />
             </div>
             {folder !== "tum" || who || query ? (
-              <ChipGroup aria-label="Etkin Filtreler">
+              <ChipGroup aria-label="Etkin Filtreler" className="max-md:w-full">
                 {folder !== "tum" ? (
                   <RemovableChip label={`Kaldır: ${folderLabel(folder)}`} onRemove={() => setFolder("tum")}>
                     {folderLabel(folder)}
@@ -740,7 +742,8 @@ export function GelenPage() {
               />
               {/* Telefonda tablo yerine kart listesi: altı sütun yana kaydırılmaz, bir bakışta okunur. */}
               <RecordList
-                className="md:hidden"
+                // Konu kesilmez: uzunsa ikinci satıra iner (en çok 41 harflik konu, 390 px'te iki satır).
+                className="md:hidden [&_li_button>span]:overflow-visible [&_li_button>span]:whitespace-normal"
                 label="Talepler"
                 items={visible.map((t) => {
                   const m = member(t.assignee);
@@ -752,7 +755,7 @@ export function GelenPage() {
                         <span className="font-mono text-micro">{t.id}</span> · {customer(t.customerId).name}
                       </>
                     ),
-                    value: <time dateTime={t.date.toISOString()} className="text-small font-medium text-body">{dateTime(t.date)}</time>,
+                    value: <time dateTime={t.date.toISOString()} className="text-small font-medium text-body">{dotDateTime(t.date)}</time>,
                     meta: (
                       <span className="inline-flex items-center gap-1.5 [&_svg]:size-3.5">
                         <span aria-hidden>{CHANNEL_ICON[t.channel]}</span>
@@ -809,9 +812,9 @@ export function GelenPage() {
                       <span className="font-medium text-strong">{g.c.name}</span>
                     </span>
                   ),
-                  durum: `${num.format(g.list.filter((t) => t.status !== "Çözüldü").length)} açık`,
+                  durum: g.list.some((t) => t.status !== "Çözüldü") ? `${num.format(g.list.filter((t) => t.status !== "Çözüldü").length)} bekleyen` : "Hepsi çözüldü",
                   adet: num.format(g.list.length),
-                  son: dateTime(g.list[0].date),
+                  son: dotDateTime(g.list[0].date),
                 },
                 children: g.list.map((t) => ({
                   id: t.id,
@@ -819,7 +822,7 @@ export function GelenPage() {
                     ad: `${t.id} · ${t.subject}`,
                     durum: <StatusLabel status={t.status} />,
                     adet: `${num.format(t.messages)} mesaj`,
-                    son: dateTime(t.date),
+                    son: dotDateTime(t.date),
                   },
                 })),
               }))}
@@ -833,7 +836,7 @@ export function GelenPage() {
           Bana Ata
         </SelectionAction>
         <SelectionAction icon={<CheckCheck />} onClick={bulkResolve}>
-          Çözüldü
+          Çözüldü İşaretle
         </SelectionAction>
         <SelectionAction tone="danger" icon={<Archive />} onClick={bulkArchive}>
           Arşivle
@@ -855,10 +858,13 @@ export function GelenPage() {
           ) : undefined
         }
         title={current?.subject ?? "Talep"}
-        description={current ? `${customer(current.customerId).name} · ${current.channel} · ${dateTime(current.date)}` : undefined}
+        description={current ? `${customer(current.customerId).name} · ${current.channel} · ${dotDateTime(current.date)}` : undefined}
         footerStart={
           current ? (
-            <HoldButton onConfirm={() => archive(current)} doneLabel="Arşivlendi" hint="Kazara arşivlenmesin diye basılı tut; bildirimden geri alınır." hideHint>
+            <HoldButton onConfirm={() => archive(current)} doneLabel="Arşivlendi" hint="Kazara arşivlenmesin diye basılı tut; bildirimden geri alınır." hideHint
+              // Pembe dolgu birincil eylemle yarışıyordu, koyu temada metni 4,17:1 kalıyordu: kart zemini + kıl çizgi.
+              className="[&>button]:bg-overlay [&>button]:ring-1 [&>button]:ring-line [&>button]:ring-inset"
+            >
               Basılı Tutarak Arşivle
             </HoldButton>
           ) : undefined
@@ -866,10 +872,12 @@ export function GelenPage() {
         footer={
           current ? (
             <>
-              <Button variant="secondary" disabled={current.assignee === ME.id} onClick={() => assignToMe(current)}>
-                <Icon icon={UserRoundCheck} />
-                Bana Ata
-              </Button>
+              {current.assignee !== ME.id ? (
+                <Button variant="secondary" onClick={() => assignToMe(current)}>
+                  <Icon icon={UserRoundCheck} />
+                  Bana Ata
+                </Button>
+              ) : null}
               <Button disabled={current.status === "Çözüldü"} aria-haspopup="dialog" onClick={() => setClosing(true)}>
                 Talebi Sonuçlandır
               </Button>
@@ -882,7 +890,7 @@ export function GelenPage() {
             key={current.id}
             t={current}
             onAssign={(assignee) => {
-              setOverrides((o) => ({ ...o, [current.id]: { ...o[current.id], assignee } }));
+              patchTickets([current.id], { assignee });
               notify({ tone: "info", title: `${current.id}, ${member(assignee).name.split(" ")[0]} Üstlendi`, body: current.subject });
             }}
           />
@@ -920,10 +928,10 @@ function teamReactions(t: Ticket): Reaction[] {
 
 const PEOPLE: readonly Person[] = TEAM.map((m) => ({ id: m.id, name: m.name, detail: m.role }));
 
-/** Yan panelin bölüm etiketi: büyük harf, geniş aralık, soluk (Auton referansı). */
+/** Yan panelin bölüm başlığı: "Neden Öncelikli" ve müşteri kartıyla aynı ton; büyük harf yok. */
 function PanelLabel({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h3 id={id} className="mb-2 text-micro font-semibold tracking-widest text-muted uppercase">
+    <h3 id={id} className="mb-2 text-read font-semibold text-strong">
       {children}
     </h3>
   );
@@ -968,16 +976,16 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
   const first = t.firstResponseMin;
 
   const genel = (
-    <div className="grid grid-cols-1 gap-6 pt-4">
+    <div className="grid grid-cols-1 gap-6">
       <div className="grid grid-cols-3 gap-2">
         <Metric
           label="İlk Yanıt"
-          value={first === null ? "—" : `${first} dk`}
+          value={first === null ? "Yok" : `${first} dk`}
           note={first === null ? "Henüz yanıtlanmadı" : first <= REPLY_TARGET_MIN ? "Hedef içinde" : "Hedefi aştı"}
           bar={first === null ? undefined : { pct: (first / REPLY_TARGET_MIN) * 100, tone: first <= REPLY_TARGET_MIN ? "success" : "danger" }}
         />
         <Metric label="Mesaj" value={num.format(t.messages)} note="Yazışmada" />
-        <Metric label="Geldi" value={clock.format(t.date)} note={shortDate.format(t.date)} />
+        <Metric label="Geldi" value={dotClock(t.date)} note={shortDate.format(t.date)} />
       </div>
 
       <figure className="rounded-xl p-4 ring-1 ring-line">
@@ -997,14 +1005,15 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
       {/* Sakin Akış: yapay zeka sohbet balonu değil iş akışının içinde. Asistan taslağı hazırlar,
           gönderme kararı insanda (rules/agentic-ui.md: model yetkilendirmez). Çözülen talepte yok. */}
       {t.status !== "Çözüldü" ? (
-        <section aria-labelledby="talep-taslak" className="grid gap-2">
+        <section aria-labelledby="talep-taslak" className="grid gap-2 [&>h3]:mb-0">
           <PanelLabel id="talep-taslak">Asistanın Yanıt Taslağı</PanelLabel>
-          <p className="rounded-xl bg-surface p-3 text-small text-body">
-            Merhaba {c.contact.split(" ")[0]}, talebinizi aldık; {t.subject.toLocaleLowerCase("tr-TR")} konusunu bugün inceleyip size dönüş yapacağız.
-          </p>
+          <p className="rounded-xl bg-surface p-3 text-small whitespace-pre-line text-body">{replyDraft(t)}</p>
           <ApprovalStrip
             person={{ name: "Pusula Asistanı" }}
-            text="Taslak onayını bekliyor"
+            text="Onaylayınca müşteriye gider"
+            approveLabel="Taslağı Onayla"
+            // Dar panelde metin kesilmez, butonlar alt satıra iner.
+            className="[&>span:first-child]:basis-52"
             onDecision={(d) => notify({ tone: d === "approved" ? "success" : "info", title: d === "approved" ? `${t.id} Yanıtı Gönderildi` : "Taslak Geri Çekildi", body: t.subject })}
           />
         </section>
@@ -1019,7 +1028,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
         <dl className="divide-y divide-line-soft rounded-xl ring-1 ring-line">
           <InfoRow label="Numara">
             <span className="font-mono text-small">{t.id}</span>
-            <CopyButton value={t.id} label="Talep Numarasını Kopyala" />
+            <CopyButton value={t.id} label="Talep Numarasını Kopyala" className="-mr-2.5" />
           </InfoRow>
           <InfoRow label="Öncelik">
             <TicketPriority priority={t.priority} />
@@ -1055,7 +1064,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
       </section>
 
       <section aria-labelledby="talep-bildirim">
-        <PanelLabel id="talep-bildirim">Bu Talep için Bildirimler</PanelLabel>
+        <PanelLabel id="talep-bildirim">Talep Bildirimleri</PanelLabel>
         <div className="divide-y divide-line-soft">
           <Switch label="Müşteri yanıtlayınca haber ver" hint="Uygulama içi zil ve e-posta" defaultChecked />
           <Switch
@@ -1071,13 +1080,13 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
   );
 
   const akis = (
-    <section aria-labelledby="talep-akis" className="grid grid-cols-1 gap-3 pt-4">
+    <section aria-labelledby="talep-akis" className="grid grid-cols-1 gap-1">
       <PanelLabel id="talep-akis">Olay Akışı</PanelLabel>
       <Timeline
         events={events.map((e) => ({
           id: e.id,
           at: e.at.toISOString(),
-          when: dateTime(e.at),
+          when: dotDateTime(e.at),
           title: e.title,
           description: e.description,
           tone: e.tone,

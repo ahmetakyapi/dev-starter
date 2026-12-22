@@ -84,21 +84,24 @@ export function MarkAnnotate({ children, type = "underline", tone = "primary", s
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const [box, setBox] = useState<{ w: number; h: number } | null>(null);
+  const [box, setBox] = useState<{ w: number; h: number; text: string } | null>(null);
   const drawn = show ?? inView;
 
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const measure = () => setBox({ w: el.offsetWidth, h: el.offsetHeight });
+    const measure = () => {
+      const next = { w: el.offsetWidth, h: el.offsetHeight, text: el.textContent ?? "" };
+      setBox((prev) => (prev && prev.w === next.w && prev.h === next.h && prev.text === next.text ? prev : next));
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+    // Aynı ende başka metin gelince boyut değişmez; titreklik yine metinle yenilenir.
+  }, [children]);
 
-  const text = ref.current?.textContent ?? "";
-  const seed = [...text].reduce((n, ch) => n + ch.charCodeAt(0), 7);
+  const seed = [...(box?.text ?? "")].reduce((n, ch) => n + ch.charCodeAt(0), 7);
   const d = box ? pathFor(type, box.w, box.h, seeded(seed)) : null;
   const highlight = type === "highlight";
   const width = highlight ? (box ? box.h * 0.78 : 0) : type === "underline" || type === "strike" ? 2.5 : 2;

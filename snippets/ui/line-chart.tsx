@@ -142,7 +142,9 @@ export function LineChart({
   const clip = `line-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const reduce = useReducedMotion();
   const frame = useRef<HTMLElement>(null);
-  const seen = useInView(frame, { once: true, amount: 0.3 }) || reduce === true;
+  // Hareket azaltma tercihi sunucuda bilinmez: işaretlemeyi değil yalnız animasyonu
+  // etkiler (`animate`); noktalar `motion-reduce:` sınıfıyla görünür, hidrasyon bozulmaz.
+  const seen = useInView(frame, { once: true, amount: 0.3 });
   const [active, setActive] = useState<number | null>(null);
   const [live, setLive] = useState("");
   const [hidden, setHidden] = useState<ReadonlySet<string>>(() => {
@@ -153,8 +155,10 @@ export function LineChart({
   });
 
   const full = new Intl.NumberFormat("tr-TR", valueFormat);
-  const compact = new Intl.NumberFormat("tr-TR", { ...valueFormat, notation: "compact", maximumFractionDigits: 1 });
-  const fmt = (v: number) => full.format(v) + (unit ? ` ${unit}` : "");
+  // Tarayıcı kısa biçimde "400 B" basıyor; bin mi milyar mı belli değil: "bin" yazılır.
+  const compactFormat = new Intl.NumberFormat("tr-TR", { ...valueFormat, notation: "compact", maximumFractionDigits: 1 });
+  const compact = { format: (v: number) => compactFormat.format(v).replace(/\sB$/, " bin") };
+  const fmt = (v: number) => (unit === "₺" ? `₺${full.format(v)}` : full.format(v) + (unit ? ` ${unit}` : ""));
 
   const tone = (s: LineSeries, i: number) => (s.series ?? (((i % 6) + 1) as Series)) - 1;
   const shown = series.map((s, i) => ({ s, i })).filter(({ s }) => !hidden.has(s.label));
@@ -252,9 +256,9 @@ export function LineChart({
       ) : null}
 
       <div className="flex gap-2">
-        <div aria-hidden className={cn("relative w-9 shrink-0 text-micro text-muted tabular-nums", height)}>
+        <div aria-hidden className={cn("relative w-11 shrink-0 text-micro text-muted tabular-nums", height)}>
           {ticks.map((t) => (
-            <span key={t} className="absolute right-0 translate-y-1/2" style={{ bottom: `${hPct(t)}%` }}>
+            <span key={t} className="absolute right-0 translate-y-1/2 whitespace-nowrap" style={{ bottom: `${hPct(t)}%` }}>
               {compact.format(t)}
             </span>
           ))}
@@ -282,7 +286,7 @@ export function LineChart({
                     height={H + 16}
                     style={{ originX: 0 }}
                     initial={{ scaleX: 0 }}
-                    animate={seen ? { scaleX: 1 } : undefined}
+                    animate={seen || reduce ? { scaleX: 1 } : undefined}
                     transition={{ duration: reduce ? 0 : 1.1, ease: EASE }}
                   />
                 </clipPath>
@@ -338,13 +342,16 @@ export function LineChart({
             </svg>
 
             {/* Veri noktası halkaları: HTML, esnemede yuvarlak kalsın */}
-            {markers && seen
+            {markers
               ? shown.map(({ s, i: si }) =>
                   s.values.map((v, i) => (
                     <span
                       key={`${s.label}-${i}`}
                       aria-hidden
-                      className="pointer-events-none absolute top-0 h-full w-0 transition-transform duration-300 ease-out motion-reduce:transition-none"
+                      className={cn(
+                        "pointer-events-none absolute top-0 h-full w-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                        !seen && "opacity-0 motion-reduce:opacity-100",
+                      )}
                       style={{ left: `${pct(i)}%`, transform: `translateY(${100 - hPct(v)}%)` }}
                     >
                       <span

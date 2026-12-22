@@ -38,7 +38,7 @@ E2E & Polish DONE
 - [ ] DATABASE_URL (production)
 - [ ] AUTH_SECRET (unique, production)
 - [ ] AUTH_URL (production domain, HTTPS — v5'te opsiyonel)
-- [ ] NEXT_PUBLIC_APP_URL (production)
+- [ ] NEXT_PUBLIC_SITE_URL (production)
 - [ ] 3. parti API key'ler (production)
 
 ### Database
@@ -149,7 +149,7 @@ BA Agent triage yapar
 2. **DB column silme/rename YASAK** — yeni column ekle, eskiyi deprecated işaretle
 3. **Component interface değişikliği YASAK** — yeni prop ekle, mevcut kaldırma
 4. **Her fix regression test ile gelir**
-5. **Her fix `knowledge/mistakes.md`'ye eklenir**
+5. **Yeni hata sınıfı `knowledge/mistakes.md` için taslak önerilir**
 
 ### Hotfix Akışı
 
@@ -159,12 +159,12 @@ Production bug
 1. Sorunu reproduce et
 2. Failing test yaz (bugfix-protocol.md)
 3. Minimum fix uygula
-4. Gate Agent (kısa: Pass 1,2,3,4)
+4. Gate Agent (kapsam yalnız fix'in diff'i; pass'ler aynı)
 5. Commit: fix(scope): description
 6. Deploy: kullanıcı onayıyla — `vercel --prod` ya da commit + push (main push'u deploy tetikliyorsa)
 7. Post-deploy verify
 8. ROUTEMAP: maintenance log güncelle
-9. mistakes.md güncelle
+9. Hata sınıfı yeniyse mistakes.md taslağı öner
 ```
 
 ### Proaktif Bakım

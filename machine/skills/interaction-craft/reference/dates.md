@@ -37,7 +37,7 @@ zıplamaz. Hafta pazartesi başlar. Ters seçim düzeltilir, Esc eskiye döner.
 ## Göreli Zaman
 
 "şimdi" < 45 sn, dakika < 45 dk, saat < 22 sa, sonra takvim günü ("dün"), bir
-hafta sonra tam tarih. `<time dateTime>` ve `title`da tam hâli. Etiket açık
+hafta sonra tam tarih. `<time dateTime>`; tam hâli Tooltip'te (yerli `title` klavyede ve dokunmada açılmaz). Etiket açık
 sayfada bayatlamaz: tek paylaşılan zamanlayıcı, sekme gizliyken durur.
 Sunucudaki `now` ile basılır; değilse hidrasyonda metin değişir.
 

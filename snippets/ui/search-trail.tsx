@@ -60,7 +60,16 @@ export type SearchStep = {
   status: "done" | "running" | "error";
 };
 
-const MARK = ["text-chart-1", "text-chart-2", "text-chart-3", "text-chart-4", "text-chart-5", "text-chart-6"] as const;
+// Renk zeminde soluk yıkama, harf `text-strong`: 11 px harf seri renginde AA tutmuyordu (2,15:1).
+// Yıkama `bg-overlay`in ÜSTÜNE katman olarak çizilir; üst üste binen karolar birbirini göstermez.
+const MARK = [
+  "from-chart-1/20 to-chart-1/20",
+  "from-chart-2/20 to-chart-2/20",
+  "from-chart-3/20 to-chart-3/20",
+  "from-chart-4/20 to-chart-4/20",
+  "from-chart-5/20 to-chart-5/20",
+  "from-chart-6/20 to-chart-6/20",
+] as const;
 
 function markOf(domain: string) {
   let h = 0;
@@ -80,7 +89,7 @@ function SiteMarks({ sources, max = 5 }: { sources: readonly SearchSource[]; max
         <span
           key={`${s.domain}-${i}`}
           className={cn(
-            "inline-grid size-5 place-items-center rounded-full bg-overlay text-micro font-semibold uppercase leading-none shadow-raised ring-1 ring-line",
+            "inline-grid size-5 place-items-center rounded-full bg-overlay bg-linear-to-b text-micro font-semibold uppercase leading-none text-strong shadow-raised ring-1 ring-line",
             markOf(s.domain),
           )}
         >
