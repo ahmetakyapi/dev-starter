@@ -1,0 +1,1 @@
+Aynı tarih sunucuda UTC'ye, tarayıcıda yerel saate göre biçimleniyordu. İki taraf farklı HTML üretince hydration hatası çıktı (hydration, React'in sunucudan gelen hazır HTML'i tarayıcıda devralıp etkileşimli hale getirmesi). Tarih biçimlendirmesine `timeZone: 'Europe/Istanbul'` ekleyince düzeldi.

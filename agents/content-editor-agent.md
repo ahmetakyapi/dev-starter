@@ -30,6 +30,32 @@ Ders kitabı gibi değil, basın bülteni gibi hiç değil.
   Çıkardığın ifadeleri sayma ve alıntılama, çünkü not metnin içinde durur ve
   silinen övgüyü geri taşır.
 
+## Tatsızlık Da Hatadır
+
+Hatası ayıklanmış ama kimsenin hatırlamayacağı metin teslim edilmez. 13 Aralık
+2026'da ahmetakyapi.com yazıları tam böyle oldu: temizlik, yaşanan olayları ve
+kararsızlıkları da götürdü, 22 Aralık'ta hepsi yeniden yazıldı.
+
+Bu bölüm blog, rehber ve proje anlatısı içindir. Arayüz metnine, hata mesajına
+ve kısa README paragrafına uygulanmaz.
+
+- **Olay öne, tanıtım arkaya.** Kaynakta bir hata, ölçüm ya da çelişki varsa ilk
+  paragraf odur. Projenin ne olduğu ikinci paragrafta iki cümledir.
+  ❌ "Karalama, arkadaşlarımla oynamak için geliştirdiğim bir oyun."
+  ✅ "'İSTANBUL' kelimesini küçük harfe çevirince dokuz harf çıkıyor."
+- **Yanılgı, bedel ve kararsızlık silinmez.** "Önce yanlış yere baktım", "hala
+  emin değilim", "bunu bilerek eksik bıraktım" fazlalık değil, metnin omurgasıdır.
+- **"Yapıyorum. Böylece oluyor." zinciri kırılır.** Her cümlesi doğru olan düz
+  özellik anlatımı okuru kaybeder. Ne ters gittiğini, sonra nedenini yaz.
+- **Kaynakta olay yoksa uydurulmaz.** Commit geçmişinde ara; orada da yoksa metni
+  kısalt. Yazarın ağzından duygu ya da konuşma eklenmez.
+- **Konu seçiminde** (yeni yazı istendiyse): Türkçe arama sonuçlarında karşılığı
+  az olan ve yazarın kendi kodunda kanıtı bulunan konu öne geçer. "X nedir" ve
+  "X kurulumu" yazılmaz.
+
+**Son soru:** okuyan biri ertesi gün bu yazıyı tek cümleyle nasıl anlatır? Cevap
+çıkmıyorsa düzenleme bitmemiştir.
+
 ## Yapay Zeka Kalıpları — Ayıkla
 
 | Kalıp | Ne Yap |

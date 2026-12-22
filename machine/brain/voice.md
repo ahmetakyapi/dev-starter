@@ -58,3 +58,5 @@ Biçim: `tarih — reddedilen — neden` (tek satır).
 - 2026-12-02 — Parkizane'de seyrek kullanılan kelimeler — "yaygın, kullanışlı
   kelimeler olsun".
 - 2026-12-06 — Kor Tegin, Kara Ebe — eski Türkçe ünvanlı adlar beğenilmedi.
+- 2026-12-22 — ahmetakyapi.com yazılarının 13 Aralık hali — "insan gibi yazsın,
+  içerik editöryel olarak çok daha iyi olsun".
