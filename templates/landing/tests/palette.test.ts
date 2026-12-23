@@ -95,6 +95,11 @@ for (const [name, palette] of [
   });
 }
 
+test("koyu temada bg-cta, bg-primary ile aynı ton ve metin", () => {
+  assert.equal(systemDark["--cta-face"], "linear-gradient(var(--primary), var(--primary))");
+  assert.equal(systemDark["--on-cta"], "var(--on-primary)");
+});
+
 test("signature: CTA degradesinin her durağı beyaz metinle AA", () => {
   const onBrand = parseColor(system["--on-brand"]);
   for (const stop of gradientStops(light["--cta-gradient"])) {

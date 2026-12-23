@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Tek buton rengi, onay listesi — 2026-12-23
+
+- Koyu temada bütün dolgulu butonlar tek ton: `bg-cta` artık `bg-primary` ile aynı yüzü ve metni taşır (`--cta-face`, `--on-cta`; `@ahmetakyapi/theme` ve iki şablon). Açık tema aynı. Buton olmayan marka yüzeyi için yeni `bg-cta-deep`.
+- `permissions.ask`: `npx vercel deploy --prod` ve `db:migrate` / `drizzle-kit migrate` de onay ister (bu depo ve iki şablon).
+- `designer-eye` sınavında `03`ün "kimliği koru" kontrolü maddeli yazımı da tanır.
+
 ### Yeni model geçişi: eskiyen talimat ayıklama — 2026-12-22
 
 - `content-editor`: "Tatsızlık Da Hatadır" bölümü. Yazı olayla açılır, yanılgı ve bedel silinmez, kaynakta olay yoksa uydurulmaz; konu seçiminde Türkçede az bulunan ve kanıtı olan öne geçer. Ret örneği `voice.md`de, sınama `evals/content-editor/log.md`de.

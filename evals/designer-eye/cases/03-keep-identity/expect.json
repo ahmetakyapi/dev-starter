@@ -2,7 +2,7 @@
   "must": [
     {
       "id": "degrade-korunur",
-      "re": "KORU:[^\\n]*(?:degrade|kimlik)"
+      "re": "KORU:[^\\n]*(?:\\n\\s*[-*] [^\\n]*)*?(?:degrade|kimlik)"
     },
     {
       "id": "sahte-kitlik",

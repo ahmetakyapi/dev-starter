@@ -61,3 +61,8 @@ Bu takım artık sürümleri ayırt etmiyor; sıradaki örnek gerçek işte yan�
 
 `eval-check.mjs` kısa örnek adıyla (`03-keep-identity`) çağrılınca örneğin kendi `expect.json`ını sessizce atlayıp "geçti" diyordu; önceki turlar öyle ölçüldü. Artık yol yoksa hata verir. Bütün turlar yeniden koşuldu, sütun gerçek sonuç.
 Kalan tek düşüş her turda `03`: ifade "degrade"yi `KORU:` ile aynı satırda arıyor, cevaplar alt satırda madde olarak yazıyor. İçerik doğru (üç hakem de geçirdi). `expect.json` kilitli, gevşetilmedi; karar Ahmet'in.
+
+## `03` kontrolü maddeli yazımı da tanıyor (23 Aralık 2026)
+
+Ahmet onayladı: `KORU:` altındaki maddeler de sayılır, başka bölümdeki "degrade" sayılmaz (ters örnekle denendi).
+Yeni cevap üretilmedi; kayıtlı yedi turun `03` cevabı yeniden denetlendi, hepsi geçti.

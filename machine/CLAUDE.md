@@ -149,7 +149,7 @@ kabul etti, ayrıca uyarma.
 (`/deploy`, deploy agent'ı, `AGENT_PROTOCOL.md` → Onay Noktaları) AÇIKÇA
 çalıştırılan geri alınması zor komutlar içindir: `vercel --prod`,
 `npm publish`, üretim veritabanında migration, `git push --force`. Bunlar her
-seferinde açık onay ister (migration dışında `permissions.ask` da sorar). "Commitle"nin
+seferinde açık onay ister (`permissions.ask` de sorar). "Commitle"nin
 getirdiği düz push o onayın kendisidir; kapsamı yalnız o commit'tir.
 
 Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` (yalnız amaçlanan dosyalar), `typecheck`, `build`.

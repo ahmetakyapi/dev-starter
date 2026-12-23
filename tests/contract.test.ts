@@ -269,7 +269,11 @@ describe('theme.css ↔ tokens.ts', () => {
     ]) {
       expect(THEME_CSS, name).toMatch(new RegExp(`@theme inline \\{[^}]*${name}:`))
     }
-    expect(THEME_CSS).toMatch(/@utility bg-cta \{\s*background-image: var\(--cta-gradient\)/)
+    expect(THEME_CSS).toMatch(/@utility bg-cta \{\s*background-image: var\(--cta-face\);\s*--on-brand: var\(--on-cta\)/)
+    expect(THEME_CSS).toMatch(/@utility bg-cta-deep \{\s*background-image: var\(--cta-gradient\)/)
+    // Koyu temada bütün dolgulu butonlar tek ton (Karar 2026-12-23).
+    expect(THEME_CSS).toContain('--cta-face: linear-gradient(var(--primary), var(--primary));')
+    expect(THEME_CSS).toContain('--on-cta: var(--on-primary);')
     expect(THEME_CSS).toContain('--text-hero--line-height:')
   })
 

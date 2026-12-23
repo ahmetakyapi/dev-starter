@@ -8,7 +8,7 @@ import { Check, Contact, Gem, ScanLine, Sparkles } from "lucide-react";
  */
 
 export function AppIcon({ children }: { children: ReactNode }) {
-  return <span className="grid size-full place-items-center bg-cta text-on-brand [&_svg]:size-8">{children}</span>;
+  return <span className="grid size-full place-items-center bg-cta-deep text-on-brand [&_svg]:size-8">{children}</span>;
 }
 
 export const ICONS = {

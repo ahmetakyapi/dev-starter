@@ -74,6 +74,8 @@ function paletteVars(p: PaletteName, theme: ThemeName): CSSProperties {
     "--display-gradient-tight": v.displayGradientTight,
     "--brand-gradient": v.brandGradient,
     "--cta-gradient": v.ctaGradient,
+    "--cta-face": theme === "dark" ? `linear-gradient(${v.primary}, ${v.primary})` : v.ctaGradient,
+    "--on-cta": theme === "dark" ? v.onPrimary : "#ffffff",
   } as CSSProperties;
 }
 

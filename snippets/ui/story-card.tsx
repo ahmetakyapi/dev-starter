@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  *             `text-on-brand`, AA örtü sayesinde, fotoğrafa bağlı değil.
  *  - `plain`  gri kuyu; logo solda üstte, ok butonu sağda üstte, alıntı
  *             ve kişi altta. En sakin karo, çoğunluk bu olmalı.
- *  - `stat`   `bg-cta` zemin (ya da `background`), büyük rakam + etiket;
+ *  - `stat`   `bg-cta-deep` zemin (ya da `background`), büyük rakam + etiket;
  *             rakam alıntının sonucudur ve KAYNAKLI olmalı.
  *
  * VERİ DÜRÜSTLÜĞÜ (`guides/08`): alıntı, kişi adı, unvan ve rakam gerçek
@@ -51,7 +51,7 @@ export type StoryCardProps = {
   author?: Author;
   /** `stat` tonunda büyük rakam: `{ value: "2×", label: "Haftalık içerik" }`. */
   stat?: { value: ReactNode; label: ReactNode };
-  /** `photo`/`stat` için zemin katmanı. `stat`ta yoksa `bg-cta`. */
+  /** `photo`/`stat` için zemin katmanı. `stat`ta yoksa `bg-cta-deep`. */
   background?: ReactNode;
   href?: string;
   /** Bağlantının adı. */
@@ -101,7 +101,7 @@ export function StoryCard({
     <article
       className={cn(
         "relative isolate flex h-full min-h-72 min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-2xl p-6 sm:p-7",
-        tone === "plain" ? "bg-surface edge-lit text-strong" : tone === "stat" && !background ? "bg-cta text-on-brand" : "bg-surface-solid text-on-brand",
+        tone === "plain" ? "bg-surface edge-lit text-strong" : tone === "stat" && !background ? "bg-cta-deep text-on-brand" : "bg-surface-solid text-on-brand",
         className,
       )}
     >

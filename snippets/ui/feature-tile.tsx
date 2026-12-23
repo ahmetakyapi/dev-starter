@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  *  - `light`  gri kuyu (`bg-surface`), metin koyu. Sayfa açıkken sakin karo.
  *  - `dark`   birincil renge çalan koyu yüzey; iki temada da koyu, metin
  *             `text-on-brand` (AA). Panoya ya da koda dayalı sahne için.
- *  - `brand`  `bg-cta` (marka degradesinin koyu yarısı, beyaz metin her
+ *  - `brand`  `bg-cta-deep` (marka degradesinin koyu yarısı, beyaz metin her
  *             noktada AA). Sayfada en çok bir ya da iki tane: vurgu karosu.
  *  - `sky`    metin karonun ALTINDA, sahne üstte açık gökyüzü degradesinde
  *             (birincil rengin beyazla karışımı). Üç sütunluk "özellikler"
@@ -56,7 +56,7 @@ const SURFACE: Record<Exclude<Tone, "sky">, string> = {
   light: "bg-surface edge-lit text-strong",
   // Düz renk yedeği önce, degrade üstüne: desteksiz yerde de koyu zemin.
   "dark": "bg-[color-mix(in_srgb,var(--primary)_10%,black)] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--primary)_16%,black),color-mix(in_srgb,var(--primary)_6%,black))] text-on-brand",
-  brand: "bg-cta text-on-brand",
+  brand: "bg-cta-deep text-on-brand",
 };
 
 const SKY_STAGE =

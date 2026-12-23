@@ -521,6 +521,13 @@ degrade disiplini (üç yer, tek aile), punto ölçeği, imza eğrisi.
 → `#ffffff` (koyu `#070d16` → `#0c0c0d`) olur. `@ahmetakyapi/ui` `Button`
 `primary` artık `bg-cta` (degrade) + `shadow-cta`; yeni `soft` varyantı.
 
+**Değişti (2026-12-23):** koyu temada `bg-cta` (koyu mavi, beyaz metin) ile
+`bg-primary` (parlak mavi, koyu metin) yan yana iki ayrı buton rengi veriyordu.
+Ahmet tek ton istedi: koyuda `bg-cta` artık `--primary` düz tonunu ve
+`--on-primary` metnini alır (`--cta-face`, `--on-cta`). Açık tema değişmedi.
+Buton olmayan geniş marka yüzeyleri (`feature-tile`, `story-card`, `book-cover`)
+`bg-cta-deep` ile koyu yarıda, beyaz metinle kalır.
+
 ## İşçilik Turu — Gölge Merdiveni, Işıklı Kenar, Kuyu (2026-11-03)
 
 **Karar:** ui.wensity.com'un derinlik dilinden ÖĞRENİLDİ, kodu alınmadı.

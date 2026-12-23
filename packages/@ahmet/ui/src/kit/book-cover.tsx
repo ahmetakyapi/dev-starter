@@ -13,7 +13,7 @@ import { cn } from "../utils";
  * yan durur, üzerine gelince ya da odakta 12°ye döner ve hafifçe büyür
  * (300 ms, `--ease-brand`).
  *
- * TONLAR token'dan: `primary` birincil eylem rengi (`bg-cta`, marka
+ * TONLAR token'dan: `primary` birincil eylem rengi (`bg-cta-deep`, marka
  * yüzeyi; degrade kuralının "birincil eylem" yeri değil, kitap marka
  * karosu sayılır), `ink` koyu mürekkep (`bg-strong text-page`), `paper`
  * beyaz karo. Kapak metni tonun ön plan rengiyle, her temada AA.
@@ -45,7 +45,7 @@ const CSS = `
 }`;
 
 const TONES = {
-  primary: { face: "bg-cta text-on-brand", back: "bg-primary-hover", meta: "text-on-brand" },
+  primary: { face: "bg-cta-deep text-on-brand", back: "bg-primary-hover", meta: "text-on-brand" },
   ink: { face: "bg-strong text-page", back: "bg-strong", meta: "text-page/70" },
   paper: { face: "bg-overlay text-strong edge-lit", back: "bg-surface-sunken", meta: "text-muted" },
 } as const;

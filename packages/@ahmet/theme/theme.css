@@ -143,6 +143,9 @@
   --shadow-overlay: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.04), 0 4px 8px -2px rgb(0 0 0 / 0.4), 0 16px 32px -8px rgb(0 0 0 / 0.55), 0 32px 64px -16px rgb(0 0 0 / 0.75);
   --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.45);
   --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 0.45);
+  /* Koyuda bütün dolgulu butonlar tek ton. */
+  --cta-face: linear-gradient(var(--primary), var(--primary));
+  --on-cta: var(--on-primary);
   --edge-light: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06) 35%, rgb(255 255 255 / 0.04));
   --chart-1: #56a66f;
   --chart-2: #337dc3;
@@ -174,6 +177,10 @@
   /* Degrade buton üstündeki metin her palette beyaz; CTA degradesi buna göre
      ailenin koyu yarısından seçilir (her durak test edilir). */
   --on-brand: #ffffff;
+  /* Birincil butonun yüzü ve metni: açıkta degrade, koyuda `bg-primary` ile AYNI düz ton.
+     Koyu temada iki ayrı mavi buton vardı (Karar 2026-12-23). */
+  --cta-face: var(--cta-gradient);
+  --on-cta: var(--on-brand);
 }
 
 /* ─── 2. Palet ─────────────────────────────────────────────────────────── */
@@ -614,6 +621,13 @@
 /* Birincil eylem zemini: aynı ailenin koyu yarısı, `text-on-brand` her
    durakta AA. Ekranda tek birincil eylem bunu taşır: `bg-cta text-on-brand`. */
 @utility bg-cta {
+  background-image: var(--cta-face);
+  --on-brand: var(--on-cta);
+}
+
+/* Buton OLMAYAN marka yüzeyi (kitap kapağı, istatistik kartı): iki temada da koyu yarı,
+   beyaz metin. Koyu temada büyük bir alan butonun parlak tonuna boyanmaz. */
+@utility bg-cta-deep {
   background-image: var(--cta-gradient);
 }
 

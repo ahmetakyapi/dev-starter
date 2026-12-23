@@ -369,6 +369,8 @@ Varsayılan: metin düz renktir. İstisna yalnızca kısa display metninde ve d�
   birincil eylem butonu (`bg-cta text-on-brand`) ve marka karosu
   (`bg-brand`). Veri gösteren paneller ve gövde metni degrade taşımaz
   (Açılış Zili ve Mimio kuralı).
+- Koyu temada `bg-cta` degrade değil, `bg-primary` ile aynı düz tondur: ekranda tek
+  buton rengi olur. Buton olmayan geniş marka yüzeyi `bg-cta-deep` alır.
 - Marka degradesinin açık ucu beyaz metinle AA'yı geçmez (signature
   1,95:1): karoya metin yazılmaz. CTA ayrı degrade, ailenin koyu yarısı ve
   yukarıdan aşağı TEK basamak (düz okunur; açık maviden laciverte inen parlak buton yok);
