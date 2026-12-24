@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir tutarın başından sonuna nasıl geldiği: her adım bir öncekinin bittiği yerden başlar. Satır satır iner, uzun adlar döndürülmeden sığar, telefonda aynı grafik kalır. Bitiş hesaplanır, ayrıca verilmez. Eksen sıfırdan başlar; `from` ile kırpılırsa altında yazar. Artış ve düşüş renkten başka işaret ve sözle de söylenir. Boşluk turu, 24 Aralık 2026.",
+          "Bir tutarın başından sonuna nasıl geldiği: her adım bir öncekinin bittiği yerden başlar. Geniş yerde kesikli çizgiyle bağlı sütunlar, dar yerde kartın bütün genişliğini kullanan satırlar; uzun adlar ikisinde de döndürülmez. Bitiş hesaplanır, ayrıca verilmez. Eksen sıfırdan başlar; `from` ile kırpılırsa altında yazar. Artış ve düşüş renkten başka işaret ve sözle de söylenir. Boşluk turu, 24 Aralık 2026.",
       },
     },
   },
@@ -29,7 +29,9 @@ const meta = {
   },
   render: (args) => (
     <Frame width="lg">
-      <WaterfallChart {...args} />
+      <div className="rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line-soft sm:p-5">
+        <WaterfallChart {...args} />
+      </div>
     </Frame>
   ),
 } satisfies Meta<typeof WaterfallChart>;
@@ -46,6 +48,17 @@ export const Default: Story = {
     // 412 + 64 + 38 − 21 − 40
     await expect(rows[5]).toHaveTextContent("453");
   },
+};
+
+export const Narrow: Story = {
+  name: "Dar Yerde Satır",
+  render: (args) => (
+    <Frame width="sm">
+      <div className="rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line-soft sm:p-5">
+        <WaterfallChart {...args} />
+      </div>
+    </Frame>
+  ),
 };
 
 export const CostBridge: Story = {

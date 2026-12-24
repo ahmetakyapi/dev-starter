@@ -503,12 +503,22 @@ var olanların nasıl bir araya geldiğini gösterir. Gerekçe `machine/skills/d
 | Satırda silme, iptal | `inline-confirm` | Geri alınabilen iş (sorma, "Geri Al" ver); uzun sonuç (`dialog`); yer yoksa `hold-button` |
 | Geçen aydan bu aya ne değişti | `waterfall-chart` | Birikmeyen kalemler (`bar-list`); zaman içindeki gidiş (`line-chart`) |
 | "Yüz siparişin kaçı iade?" | `waffle-chart` | Altıdan çok parça, yan yana birkaç bütün (`stacked-bar-chart`) |
+| Dört sayıdan hangisine baksam grafiği | `metric-tabs` | Grafiği olmayan sayılar (`stat-strip`); içerik sayıya bağlı değil (`tabs`) |
+| Ayrılan bütçeyi kim aştı | `budget-bars` | Tek kota (`meter`); bütçesi olmayan sıralama (`bar-list`) |
+| Hesabıma hangi cihazdan girilmiş | `session-list` | Kim ne yaptı dökümü (`audit-log`) |
+| Webhook ulaştı mı, yeniden gönder | `delivery-log` | Hizmet ayakta mı (`uptime-bar`) |
 | Müşteriye verilen API anahtarları | `api-key-list` | Uygulamanın kendi ortam değişkenleri; izin dökümü (`permission-list`) |
 
-Canlı örnek: Pusula → Görevler (karta basınca tartışma), Raporlar → Satış (köprü ve 100
-lira), Ayarlar → Profil, Satış Kuralları ve Entegrasyonlar. Aynı metni taşıyan görünmez
+Canlı örnek: Pusula → Görevler (karta basınca tartışma), Raporlar → Satış (göstergeler,
+köprü, 100 lira) ve Teslimat (kargo bütçesi), Ayarlar → Hesap, Satış Kuralları ve
+Entegrasyonlar. Aynı metni taşıyan görünmez
 katman (anma işareti) alanla aynı puntoda kalmalı: `globals.css` dokunmatikte alanı 16
 piksele çıkarır, katman da `pointer-coarse:` ile çıkar.
+
+Telefonda zayıf duran parçada bakılacak üç yer: 44 piksellik **görünen** yükseklik boşluk
+açıyor mu (dokunma alanını `before:` ile görünmez büyüt), grafik kartın genişliğinin
+yarısını etikete mi veriyor (dar yerde etiketi üste al: `@container`), yıkıcı ya da
+gönder butonu kendi satırını mı kaplıyor (kutunun içine al, ayrıntıya taşı).
 
 ## 5. Klavye Haritaları
 

@@ -1,5 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { useState, type ChangeEvent, type ReactNode } from "react";
 import { Input } from "./input";
 import { cn } from "../utils";
@@ -23,6 +23,7 @@ import { cn } from "../utils";
  * Tek ülkeye hizmet eden formda `countries={["TR"]}`: kod sabit metin olur.
  *
  * EKSİK NUMARA yazarken değil, alandan ÇIKINCA söylenir ("3 rakam eksik").
+ * Hane tamamlanınca sağda onay işareti belirir: "bitti mi" diye saymak gerekmez.
  *
  *   <PhoneField label="Cep Telefonu" onValueChange={(v) => setPhone(v.e164)} />
  */
@@ -157,13 +158,16 @@ export function PhoneField({
 
   const code = (
     <>
-      <span aria-hidden className="font-semibold text-strong">{country.code}</span>
-      <span aria-hidden className="tabular-nums">+{country.dial}</span>
+      <span aria-hidden className="rounded-sm bg-overlay px-1.5 py-0.5 text-micro font-semibold text-strong ring-1 ring-line">{country.code}</span>
+      <span aria-hidden className="tabular-nums text-body">+{country.dial}</span>
     </>
   );
 
   return (
     <>
+      <style href="ui-phone-field" precedence="default">
+        {"@keyframes ui-phone-done { from { opacity: 0; scale: .6; } }"}
+      </style>
       <Input
         label={label}
         type="tel"
@@ -180,14 +184,21 @@ export function PhoneField({
         onFocus={() => setLeft(false)}
         onBlur={() => setLeft(true)}
         className={className}
-        inputClassName="tabular-nums"
+        inputClassName="font-medium tabular-nums"
+        suffix={
+          digits && !missing ? (
+            <span aria-hidden className="grid size-5 place-items-center rounded-full bg-success-wash text-success motion-safe:animate-[ui-phone-done_240ms_var(--ease-brand)]">
+              <Check className="size-3.5" strokeWidth={3} />
+            </span>
+          ) : undefined
+        }
         prefix={
           allowed.length > 1 ? (
             // `Input` kutusu basışı alana çevirir; seçici kendi basışını kendine saklar.
             <span
               onPointerDown={(event) => event.stopPropagation()}
               className={cn(
-                "relative -ml-1.5 flex items-center gap-1.5 rounded-sm px-1.5 py-1 transition-colors",
+                "relative -ml-1.5 flex items-center gap-1.5 rounded-sm py-1 pr-3 pl-1.5 transition-colors after:absolute after:-inset-y-1 after:right-0 after:w-px after:bg-line-strong",
                 !disabled && "hover:bg-overlay has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-line-focus",
               )}
             >
@@ -211,7 +222,7 @@ export function PhoneField({
               </select>
             </span>
           ) : (
-            <span className="flex items-center gap-1.5">
+            <span className="relative flex items-center gap-1.5 pr-3 after:absolute after:-inset-y-1 after:right-0 after:w-px after:bg-line-strong">
               <span className="sr-only">{country.name}</span>
               {code}
             </span>

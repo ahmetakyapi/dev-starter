@@ -27,7 +27,9 @@ const meta = {
   },
   render: (args) => (
     <Frame>
-      <WaffleChart {...args} />
+      <div className="rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line-soft sm:p-5">
+        <WaffleChart {...args} />
+      </div>
     </Frame>
   ),
 } satisfies Meta<typeof WaffleChart>;

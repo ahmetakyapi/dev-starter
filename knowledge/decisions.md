@@ -2775,7 +2775,7 @@ adını taşır ("Çalışma Saatlerini Gir"), son adımınki sonucu ("Salonu Ya
 Buton ürünün yapamadığı işi de vaat etmez. `screen-check` bunu künyede hata,
 kodda gözden geçirilecek satır sayar.
 
-## Boşluk Turu — Eksik Kalan Sekiz Parça (2026-12-24)
+## Boşluk Turu — Eksik Kalan On İki Parça (2026-12-24)
 
 Ahmet bir React bileşen kütüphanesinin sitesini verdi ("eklenecek bileşen,
 detay, öğrenilecek şey varsa kapsamlı inceleyip ekle"; ad ve adres depoya
@@ -2800,3 +2800,13 @@ vardı, gerçek ürün ekranında eksikliği hissedilen sekizi sıfırdan yazıl
 
 **Seçilmeyen:** `references.md` → Değerlendirilip Alınmayanlar. Kaynağın "cümle
 düzeni başlık" kuralı da alınmadı: bizde başlık ve buton Title Case.
+
+**Değişti (2026-12-24, aynı gün):** Ahmet "mobilde zayıf, daha görsel ele al, siteyi
+daha iyi tara" dedi. Site 1440 ve 390 genişlikte gezildi, sekiz parça yeniden çizildi:
+
+- `waterfall-chart` artık iki düzenli: geniş kapta sütun, dar kapta etiketi üstte,
+  çubuğu tam genişlikte satır. "Yalnız satır" kararı telefonda çubuğu sıkıştırıyordu.
+- `api-key-list` satırı açılır: iptal ayrıntının içinde, her satırda kırmızı buton yok.
+- `comment-thread` tek yazma kutusu; `inline-confirm` zeminli buton.
+- Alanlar vitrinde gri kuyuda çıplak değil, kullanıldıkları kartın içinde durur.
+- Eklenen dört parça: `metric-tabs`, `budget-bars`, `session-list`, `delivery-log`.

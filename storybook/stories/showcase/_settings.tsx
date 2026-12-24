@@ -38,7 +38,7 @@ import { HelpWell, IntegrationsWell, SystemStatusWell } from "./_settings-extra"
 import { ActivityWell } from "./_extra-l";
 import { SetupWell } from "./_extra-n";
 import { CarrierConnectWell } from "./_extra-x";
-import { ApiKeysWell } from "./_extra-y";
+import { ApiKeysWell, SessionsWell, WebhookDeliveries } from "./_extra-y";
 import { WorkspaceWell } from "./_extra-p";
 import { UsageWell } from "./_extra-w";
 import { DEFAULT_MATRIX, TICKETS_PER_PAGE, type ChannelId, type TableDensity } from "./_state";
@@ -112,7 +112,7 @@ const PORTRAIT = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http
  * sekmesini açar.
  */
 const TABS = [
-  { value: "account", label: "Hesap", sections: [{ id: "ayar-profil", label: "Profil" }, { id: "ayar-gorunum", label: "Görünüm" }, { id: "ayar-imza", label: "İmza" }, { id: "ayar-guvenlik", label: "Güvenlik" }] },
+  { value: "account", label: "Hesap", sections: [{ id: "ayar-profil", label: "Profil" }, { id: "ayar-gorunum", label: "Görünüm" }, { id: "ayar-imza", label: "İmza" }, { id: "ayar-guvenlik", label: "Güvenlik" }, { id: "ayar-oturum", label: "Oturumlar" }] },
   { value: "notifications", label: "Bildirimler", sections: [{ id: "ayar-bildirim", label: "Olaylar" }, { id: "ayar-kanal", label: "Kanallar" }, { id: "ayar-ozet", label: "Günlük Özet" }] },
   { value: "workspace", label: "Çalışma Alanı", sections: [{ id: "ayar-kurulum", label: "Kurulum" }, { id: "ayar-alanlar", label: "Alanlar" }, { id: "ayar-satis", label: "Satış" }, { id: "ayar-etiket", label: "Etiketler" }] },
   { value: "usage", label: "Kullanım", sections: [{ id: "ayar-asistan-limit", label: "Asistan" }, { id: "ayar-alan", label: "Dosya Alanı" }, { id: "ayar-etkinlik", label: "Etkinlik" }] },
@@ -370,6 +370,7 @@ export function AyarlarPage() {
           </div>
           </div>
         </Well>
+        <SessionsWell />
       </>
     ),
     notifications: (
@@ -526,6 +527,7 @@ export function AyarlarPage() {
             Webhook ile Bağla
           </WellTitle>
           <div className="grid grid-cols-1 gap-4">
+            <WebhookDeliveries />
             <CodeBlock tabs={WEBHOOK_TABS} persist="pusula-webhook" aria-label="Webhook örneği" />
             <Terminal title="Bağlantı Testi" lines={WEBHOOK_TEST} copyable={false} />
             <Accordion>

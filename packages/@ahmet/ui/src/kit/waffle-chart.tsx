@@ -60,12 +60,15 @@ export function WaffleChart({ title, items, className }: { title: string; items:
 
   return (
     <div className={cn("@container w-full", className)}>
-      <div className="grid items-center gap-5 @sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
+      <style href="ui-waffle-chart" precedence="default">
+        {"@keyframes ui-waffle { from { opacity: 0; scale: .5; } }"}
+      </style>
+      <div className="grid items-center gap-5 @sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] @lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] @lg:gap-7">
         {/* Sütun sütun dolar: her parça yan yana dikey bir bant olur, sayması kolay. */}
         <div
           role="img"
           aria-label={total ? `${title}: ${items.map((item, i) => `${item.label} ${shareText(i)}`).join(", ")}` : `${title}: veri yok`}
-          className="mx-auto grid aspect-square w-full max-w-60 grid-flow-col grid-cols-10 grid-rows-10 gap-[3px]"
+          className="mx-auto grid aspect-square w-full max-w-80 grid-flow-col grid-cols-10 grid-rows-10 gap-1"
         >
           {Array.from({ length: CELLS }, (_, cell) => {
             const owner = owners[cell];
@@ -73,15 +76,16 @@ export function WaffleChart({ title, items, className }: { title: string; items:
               <span
                 key={cell}
                 className={cn(
-                  "rounded-[3px] transition-[background-color,opacity] duration-200 motion-reduce:transition-none",
+                  "rounded-sm transition-[background-color,opacity,scale] duration-200 motion-safe:animate-[ui-waffle_360ms_var(--ease-brand)_backwards] motion-reduce:transition-none",
                   owner === undefined ? "bg-chart-track" : seriesOf(owner),
-                  shown !== null && owner !== shown && "opacity-20",
+                  shown !== null && owner !== shown && "scale-[0.82] opacity-20",
                 )}
+                style={{ animationDelay: `${Math.floor(cell / 10) * 28}ms` }}
               />
             );
           })}
         </div>
-        <ul aria-label={`${title} dağılımı`} className="grid min-w-0 gap-0.5">
+        <ul aria-label={`${title} dağılımı`} className="grid min-w-0 divide-y divide-line-soft">
           {items.map((item, i) => (
             <li key={item.label}>
               <button
@@ -98,16 +102,16 @@ export function WaffleChart({ title, items, className }: { title: string; items:
                   setKept(null);
                 }}
                 className={cn(
-                  "flex min-h-11 w-full items-center gap-2.5 rounded-md px-2 text-left transition-colors hover:bg-surface-raised pointer-fine:min-h-9",
+                  "my-0.5 flex min-h-11 w-full items-center gap-3 rounded-md px-2 py-1 text-left transition-colors hover:bg-surface-raised pointer-fine:min-h-10",
                   kept === i && "bg-surface-raised",
                 )}
               >
-                <span aria-hidden className={cn("size-2.5 shrink-0 rounded-[3px]", seriesOf(i))} />
+                <span aria-hidden className={cn("size-3.5 shrink-0 rounded-sm", seriesOf(i))} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-base text-strong">{item.label}</span>
                   {item.note ? <span className="block text-small text-body">{item.note}</span> : null}
                 </span>
-                <span className="shrink-0 text-base font-semibold text-strong tabular-nums">{shareText(i)}</span>
+                <span className="shrink-0 text-read font-semibold text-strong tabular-nums">{shareText(i)}</span>
               </button>
             </li>
           ))}

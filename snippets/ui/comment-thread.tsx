@@ -1,8 +1,8 @@
 "use client";
 
-import { Check, CornerDownRight, X } from "lucide-react";
+import { ArrowUp, Check, CornerDownRight, X } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
-import { Avatar } from "@/components/ui/avatar";
+import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { MentionText, MentionTextarea, mentionedIds, type MentionPerson } from "@/components/ui/mention-textarea";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
@@ -18,11 +18,14 @@ import { cn } from "@/lib/utils";
  * telefonda satırı üç kelimeye indirir ve kimin kime yazdığını gizler.
  *
  * ÇÖZÜLDÜ bir anahtardır (`aria-pressed`, adı değişmez). Basılıyken yorumlar
- * gizlenmez, KALDIRILIR: görünmeyen bir "Yanıtla"ya klavyeyle düşülmez.
+ * gizlenmez, KALDIRILIR: görünmeyen bir "Yanıtla"ya klavyeyle düşülmez;
+ * yerinde konuşanlar ve son söz tek satırda kalır.
  * Yeni yorum yazmak için önce işaret kalkar; kapanmış konu kazara uzamaz.
  *
  * GÖNDERİM: `onSend` Promise dönerse buton bekler; düşerse yazılan metin
  * alanda kalır ve neden söylenir. Metin ancak başarıdan sonra silinir.
+ * Yazma alanı, "@" ve gönder TEK kutuda: telefonda klavye açıkken altta ayrı
+ * bir buton satırı yer tutmaz.
  * ⌘/Ctrl + Enter gönderir, yanıtlarken Escape yanıttan çıkar.
  *
  *   <CommentThread title="Ambalaj Etiketi" comments={c} people={team} resolved={r} onResolvedChange={setR} onSend={save} />
@@ -40,12 +43,14 @@ export type ThreadComment = {
   replies?: readonly ThreadComment[];
 };
 
+/* Görünen buton satır yüksekliğinde; dokunma alanı `before` ile 44 px. Yüksek
+   buton, telefonda her yorumun altında boş bir satır açıyordu. */
 const LINK =
-  "inline-flex min-h-11 items-center rounded-md px-2 text-small font-medium text-body transition-colors hover:bg-surface-raised hover:text-strong pointer-fine:min-h-7";
+  "relative inline-flex h-7 items-center rounded-md px-2 text-small font-semibold text-body transition-colors before:absolute before:-inset-y-2 before:inset-x-0 hover:bg-surface-raised hover:text-strong pointer-fine:before:hidden";
 
 function Entry({ comment, people, onReply, small }: { comment: ThreadComment; people: readonly MentionPerson[]; onReply: () => void; small?: boolean }) {
   return (
-    <article aria-label={`${comment.author.name}, ${comment.time}`} className="flex gap-3">
+    <article aria-label={`${comment.author.name}, ${comment.time}`} className={cn("flex", small ? "gap-2.5" : "gap-3")}>
       <Avatar name={comment.author.name} src={comment.author.src} size={small ? "sm" : "md"} />
       <div className="min-w-0 flex-1">
         <p className="flex flex-wrap items-baseline gap-x-2">
@@ -54,7 +59,7 @@ function Entry({ comment, people, onReply, small }: { comment: ThreadComment; pe
             {comment.time}
           </time>
         </p>
-        <p className="mt-0.5 text-base [overflow-wrap:anywhere] whitespace-pre-wrap text-body">
+        <p className="mt-0.5 text-base [overflow-wrap:anywhere] whitespace-pre-wrap text-strong">
           <MentionText people={people}>{comment.body}</MentionText>
         </p>
         <div className="mt-1 -ml-2 flex flex-wrap items-center gap-1">
@@ -89,6 +94,9 @@ export function CommentThread({ title, titleAs: Title = "h3", comments, people =
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
   const [said, setSaid] = useState("");
   const count = comments.reduce((sum, c) => sum + 1 + (c.replies?.length ?? 0), 0);
+  const all = comments.flatMap((c) => [c, ...(c.replies ?? [])]);
+  const voices = all.map((c) => c.author).filter((a, i, list) => list.findIndex((b) => b.name === a.name) === i);
+  const latest = all.at(-1);
   const ready = text.trim().length > 0 && state !== "busy";
 
   function answer(rootId: string, name: string) {
@@ -111,8 +119,8 @@ export function CommentThread({ title, titleAs: Title = "h3", comments, people =
   }
 
   return (
-    <section aria-labelledby={id} className={cn("min-w-0 rounded-xl bg-overlay p-4 shadow-raised", className)}>
-      <header className="flex flex-wrap items-center justify-between gap-2">
+    <section aria-labelledby={id} className={cn("min-w-0 rounded-xl bg-overlay shadow-raised ring-1 ring-line-soft", className)}>
+      <header className="flex items-center justify-between gap-3 border-b border-line-soft py-2.5 pr-2.5 pl-4">
         <div className="min-w-0">
           <Title id={id} className="text-base font-semibold text-strong">
             {title}
@@ -129,7 +137,7 @@ export function CommentThread({ title, titleAs: Title = "h3", comments, people =
               setSaid(resolved ? "Tartışma yeniden açıldı" : "Tartışma çözüldü olarak işaretlendi");
             }}
             className={cn(
-              "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-small font-medium ring-1 transition-[scale,background-color,color] duration-150 active:scale-[0.97] pointer-fine:min-h-8",
+              "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-small font-medium ring-1 transition-[scale,background-color,color] duration-150 active:scale-[0.97] pointer-fine:min-h-8",
               resolved ? "bg-success-wash text-success ring-transparent" : "bg-overlay text-body ring-line hover:text-strong",
             )}
           >
@@ -139,17 +147,33 @@ export function CommentThread({ title, titleAs: Title = "h3", comments, people =
         ) : null}
       </header>
 
-      {resolved ? null : (
+      {resolved ? (
+        latest ? (
+          <div className="flex items-center gap-3 px-4 py-3">
+            <AvatarGroup people={voices} size="sm" max={3} label="Konuşanlar" className="shrink-0 [&>*]:ring-overlay" />
+            <p className="min-w-0 truncate text-small text-body">
+              <span className="font-semibold text-strong">{latest.author.name}</span> {latest.body}
+            </p>
+          </div>
+        ) : null
+      ) : (
         <>
           {comments.length ? (
-            <ol className="mt-4 grid gap-4">
+            <ol className="grid gap-5 px-4 pt-4 pb-1">
               {comments.map((comment) => (
                 <li key={comment.id}>
                   <Entry comment={comment} people={people} onReply={() => answer(comment.id, comment.author.name)} />
                   {comment.replies?.length ? (
-                    <ol aria-label={`${comment.author.name} yorumuna yanıtlar`} className="mt-3 ml-4 grid gap-3 border-l border-line pl-4 sm:ml-5">
-                      {comment.replies.map((r) => (
-                        <li key={r.id}>
+                    <ol aria-label={`${comment.author.name} yorumuna yanıtlar`} className="ml-5">
+                      {comment.replies.map((r, i, list) => (
+                        // Dirsek: avatarın altından inen çizgi her yanıtın avatarına kıvrılır.
+                        <li
+                          key={r.id}
+                          className={cn(
+                            "relative pt-3 pl-8 before:absolute before:top-0 before:left-0 before:h-7 before:w-6 before:rounded-bl-lg before:border-b before:border-l before:border-line-strong",
+                            i < list.length - 1 && "after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-line-strong",
+                          )}
+                        >
                           <Entry small comment={r} people={people} onReply={() => answer(comment.id, r.author.name)} />
                         </li>
                       ))}
@@ -159,9 +183,9 @@ export function CommentThread({ title, titleAs: Title = "h3", comments, people =
               ))}
             </ol>
           ) : null}
-          <div ref={composer} className="mt-4 grid gap-2">
+          <div ref={composer} className="grid gap-2 p-3">
             {reply ? (
-              <p className="flex items-center gap-1.5 text-small text-body">
+              <p className="flex items-center gap-1.5 pl-1 text-small font-medium text-body">
                 <CornerDownRight aria-hidden className="size-4 text-muted" strokeWidth={2} />
                 <span className="min-w-0 truncate">{reply.name} yanıtlanıyor</span>
                 <button type="button" aria-label="Yanıttan Çık" onClick={() => setReply(null)} className="relative grid size-7 place-items-center rounded-md text-muted before:absolute before:-inset-2 hover:bg-surface-raised hover:text-strong pointer-fine:before:hidden">
@@ -180,20 +204,25 @@ export function CommentThread({ title, titleAs: Title = "h3", comments, people =
               }}
               onSubmit={send}
               onEscape={() => setReply(null)}
-              minRows={2}
-              placeholder={people.length ? "Yorum yaz, @ ile birini an" : "Yorum yaz"}
+              minRows={1}
+              placeholder={reply ? "Yanıtını yaz" : "Yorum yaz"}
               error={state === "failed" ? "Gönderilemedi. Yazdıkların duruyor, tekrar dene." : undefined}
+              footer={
+                <button
+                  type="button"
+                  aria-label={reply ? "Yanıtı Gönder" : "Yorumu Gönder"}
+                  aria-disabled={!ready || undefined}
+                  aria-busy={state === "busy" || undefined}
+                  onClick={send}
+                  className={cn(
+                    "grid size-11 shrink-0 place-items-center rounded-full transition-[scale,background-color,color] duration-150 pointer-fine:size-8",
+                    ready || state === "busy" ? "bg-cta text-on-brand active:scale-[0.94]" : "cursor-default bg-surface-raised text-muted",
+                  )}
+                >
+                  {state === "busy" ? <Spinner size="sm" tone="current" label={null} /> : <ArrowUp aria-hidden className="size-4.5" strokeWidth={2.25} />}
+                </button>
+              }
             />
-            <button
-              type="button"
-              aria-disabled={!ready || undefined}
-              aria-busy={state === "busy" || undefined}
-              onClick={send}
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 justify-self-end rounded-md bg-cta px-4 text-small font-semibold text-on-brand transition-[scale,opacity] duration-150 active:scale-[0.97] aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:active:scale-100 pointer-fine:min-h-9"
-            >
-              {state === "busy" ? <Spinner size="sm" tone="current" label={null} /> : null}
-              {reply ? "Yanıtı Gönder" : "Yorumu Gönder"}
-            </button>
           </div>
         </>
       )}

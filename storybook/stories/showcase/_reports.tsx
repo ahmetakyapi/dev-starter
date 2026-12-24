@@ -55,7 +55,7 @@ import {
   type PeriodStats,
 } from "./_data";
 import { RevenueScenarioWell } from "./_extra-n";
-import { RevenueBridge, ShareNote } from "./_extra-y";
+import { CarrierBudget, RevenueBridge, SalesMetrics, ShareNote } from "./_extra-y";
 import { CARD, downloadCsv, PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 type Row = { customer: Customer; orders: number; revenue: number };
@@ -246,6 +246,12 @@ function DeliveryPanel({ s }: { s: PeriodStats }) {
         )}
         {watch.length > 8 ? <p className="mt-auto px-3 pt-4 text-small text-muted">{num.format(watch.length)} siparişten ilk 8 tanesi.</p> : null}
       </Well>
+      <Well labelledBy="rapor-kargo-butce" className="lg:col-span-3">
+        <WellTitle id="rapor-kargo-butce" hint="Bu ayın gideri, ay başında ayrılanla.">
+          Kargo Bütçesi
+        </WellTitle>
+        <CarrierBudget />
+      </Well>
     </div>
   );
 }
@@ -381,6 +387,7 @@ export function RaporlarPage() {
 
   const satis = (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {showSkeleton ? null : <SalesMetrics s={s} className="lg:col-span-3" />}
       <Well labelledBy="rapor-musteri" className="min-w-0 max-sm:px-2 max-sm:[&>div:first-child]:px-2 lg:col-span-2">
         <WellTitle id="rapor-musteri" hint={showSkeleton ? s.window.caption : `${num.format(s.orderCount)} sipariş · ${s.window.caption} · KDV dahil`}>
           Müşteri Bazında Ciro

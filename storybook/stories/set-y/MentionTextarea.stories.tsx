@@ -28,7 +28,9 @@ const meta = {
     const [{ value }, set] = useLocalArgs({ value: args.value });
     return (
       <Frame>
+        <div className="grid gap-4 rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line-soft sm:p-5">
         <MentionTextarea {...args} value={value} onValueChange={(next, ids) => { set({ value: next }); args.onValueChange(next, ids); }} />
+        </div>
       </Frame>
     );
   },
@@ -49,6 +51,11 @@ export const Default: Story = {
     // Adın hemen arkasında Backspace adı bütün siler.
     await userEvent.type(field, "{Backspace}", { initialSelectionStart: 15, initialSelectionEnd: 15 });
     await expect(field).toHaveValue("Bak  gelsin");
+    // Telefonda "@" ikinci klavyede: buton aynı listeyi açar.
+    await userEvent.click(canvas.getByRole("button", { name: "Kişi An" }));
+    await expect(field).toHaveFocus();
+    await expect(canvas.getAllByRole("option")).toHaveLength(3);
+    await userEvent.keyboard("{Escape}");
     await userEvent.clear(field);
     await userEvent.type(field, "bilgi@d");
     await expect(canvas.queryByRole("listbox")).toBeNull();

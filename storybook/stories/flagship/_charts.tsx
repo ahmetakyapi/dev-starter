@@ -24,6 +24,8 @@ import { StageFlow } from "@/components/ui/stage-flow";
 import { ForecastChart } from "@/components/ui/forecast-chart";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { TreemapChart } from "@/components/ui/treemap-chart";
+import { BudgetBars } from "@/components/ui/budget-bars";
+import { MetricTabs } from "@/components/ui/metric-tabs";
 import { WaffleChart } from "@/components/ui/waffle-chart";
 import { WaterfallChart } from "@/components/ui/waterfall-chart";
 import { cn } from "@/lib/utils";
@@ -101,6 +103,11 @@ function FileTag({ file }: { file: string }) {
 }
 
 /** Pano hücresi: ChartCard hücreyi doldurur, yan yana kartlar eşit boy. */
+/* Gösterge sekmelerinin öteki üç çizgisi (Ciro `_data`dan); toplam 8.412 sipariş. */
+const ORDERS_NOW = [612, 748, 590, 577, 661, 688, 725, 712, 690, 718, 809, 882];
+const BASKET_NOW = [428, 425, 409, 409, 415, 420, 421, 416, 412, 419, 418, 410];
+const RETURNS_NOW = [2.6, 2.9, 2.5, 2.4, 2.2, 2.1, 2.0, 2.0, 1.9, 1.9, 1.8, 1.8];
+
 function Tile({ file, className, children }: { file: string; className?: string; children: ReactNode }) {
   return (
     <div id={`b-${file}`} className={cn("flex min-w-0 scroll-mt-24 flex-col *:flex-1", className)}>
@@ -420,6 +427,44 @@ export function Dashboard() {
       <Tile file="waffle-chart" className="lg:col-span-6">
         <ChartCard id="g-yuz-lira" label="Her 100 Liranın Kanalı · Son 12 Ay" value={fromK(REVENUE_TOTAL)} action={<FileTag file="waffle-chart" />}>
           <WaffleChart title="Cironun kanallara payı" items={CHANNEL_REVENUE.map((c) => ({ label: c.label, value: c.value, series: c.series, note: fromK(c.value) }))} />
+        </ChartCard>
+      </Tile>
+
+      <Tile file="metric-tabs" className="lg:col-span-7">
+        <MetricTabs
+          label="Mağaza Özeti"
+          changeLabel="önceki 12 aya göre"
+          items={[
+            { id: "ciro", label: "Ciro", value: fromK(REVENUE_TOTAL), change: REVENUE_CHANGE, trend: REVENUE_NOW },
+            { id: "siparis", label: "Sipariş", value: "8.412", change: 11.4, trend: ORDERS_NOW },
+            { id: "sepet", label: "Ortalama Sepet", value: "₺417", change: -1.8, trend: BASKET_NOW },
+            { id: "iade", label: "İade", value: "%2,1", change: -9.5, higherIsBetter: false, trend: RETURNS_NOW },
+          ]}
+        >
+          {(id) => {
+            const view = {
+              ciro: { title: "Aylık Ciro", unit: "bin ₺", values: REVENUE_NOW },
+              siparis: { title: "Aylık Sipariş", unit: "sipariş", values: ORDERS_NOW },
+              sepet: { title: "Aylık Ortalama Sepet", unit: "₺", values: BASKET_NOW },
+              iade: { title: "Aylık İade Oranı", unit: "%", values: RETURNS_NOW },
+            }[id as "ciro" | "siparis" | "sepet" | "iade"];
+            return <AreaChart key={id} title={view.title} labels={MONTHS} unit={view.unit} height="h-52 lg:h-80" series={[{ label: view.title, values: view.values, series: 2 }]} />;
+          }}
+        </MetricTabs>
+      </Tile>
+
+      <Tile file="budget-bars" className="lg:col-span-5">
+        <ChartCard id="g-butce" label="Ekim Gideri ve Bütçesi" value="₺186.900" action={<FileTag file="budget-bars" />}>
+          <BudgetBars
+            title="Kalem kalem bütçe"
+            total={false}
+            items={[
+              { label: "Kargo", spent: 48200, budget: 42000, note: "2 ek sefer" },
+              { label: "Yeşil Çekirdek", spent: 96400, budget: 110000 },
+              { label: "Ambalaj", spent: 23800, budget: 24000 },
+              { label: "Reklam", spent: 18500, budget: 26000 },
+            ]}
+          />
         </ChartCard>
       </Tile>
     </div>

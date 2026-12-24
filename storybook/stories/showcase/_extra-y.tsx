@@ -4,8 +4,13 @@ import { useState } from "react";
 import { ApiKeyList, type ApiKey } from "@/components/ui/api-key-list";
 import { ChartCard } from "@/components/ui/chart-card";
 import { CommentThread, type ThreadComment } from "@/components/ui/comment-thread";
+import { DeliveryLog, type Delivery } from "@/components/ui/delivery-log";
 import { InlineConfirm } from "@/components/ui/inline-confirm";
 import { MentionTextarea, type MentionPerson } from "@/components/ui/mention-textarea";
+import { MetricTabs } from "@/components/ui/metric-tabs";
+import { SessionList, type Session } from "@/components/ui/session-list";
+import { AreaChart } from "@/components/ui/area-chart";
+import { BudgetBars } from "@/components/ui/budget-bars";
 import { WaffleChart } from "@/components/ui/waffle-chart";
 import { WaterfallChart } from "@/components/ui/waterfall-chart";
 import { CHANNELS, CHANNEL_SERIES, ME, ORDERS, TEAM, tl, type PeriodStats } from "./_data";
@@ -18,7 +23,10 @@ import { sampleKey } from "../_lib/sampleKey";
  *     yerinde onayla silersin (`InlineConfirm`).
  *   - Raporlar: ciro köprüsü ve 100 liranın kanalı (`RevenueBridge`), rapor
  *     paylaşırken anmalı not (`ShareNote`).
- *   - Ayarlar: verilen API anahtarları (`ApiKeysWell`).
+ *   - Raporlar, Satış: dört gösterge, basılanın grafiği (`SalesMetrics`);
+ *     Teslimat: kargo firmalarının bütçesi (`CarrierBudget`).
+ *   - Ayarlar: verilen API anahtarları (`ApiKeysWell`), açık oturumlar
+ *     (`SessionsWell`), webhook teslimatı (`WebhookDeliveries`).
  * Sayılar `_data.ts` siparişlerinden; anahtarlar ÖRNEK.
  */
 
@@ -60,7 +68,7 @@ export function TaskComments({ cardId, title }: { cardId: string; title: string 
           time: "şimdi",
           body,
           extra: (
-            <InlineConfirm label="Yorumumu sil" question="Yorumun silinsin mi?" confirmLabel="Sil" doneLabel="Silindi" onConfirm={() => drop(id)}>
+            <InlineConfirm look="plain" label="Yorumumu sil" question="Yorumun silinsin mi?" confirmLabel="Sil" doneLabel="Silindi" onConfirm={() => drop(id)}>
               Sil
             </InlineConfirm>
           ),
@@ -104,8 +112,8 @@ export function RevenueBridge({ s }: { s: PeriodStats }) {
 }
 
 const KEYS: readonly ApiKey[] = [
-  { id: "a1", name: "Web Mağaza", prefix: "psl_canli", lastFour: "7KQ2", env: "live", scopes: ["Sipariş Oku", "Sipariş Yaz"], lastUsed: "2 dk önce", idleDays: 0, created: "Can, 4 Mart 2026" },
-  { id: "a2", name: "Muhasebe Aktarımı", prefix: "psl_canli", lastFour: "M4TD", env: "live", scopes: ["Fatura Oku"], lastUsed: "dün 18.20", idleDays: 1, created: "Burak, 12 Mayıs 2026" },
+  { id: "a1", name: "Web Mağaza", prefix: "psl_canli", lastFour: "7KQ2", env: "live", scopes: ["Sipariş Oku", "Sipariş Yaz"], lastUsed: "2 dk önce", idleDays: 0, created: "Can, 4 Mart 2026", requests: Array.from({ length: 30 }, (_, i) => 900 + ((i * 137) % 420) + i * 14) },
+  { id: "a2", name: "Muhasebe Aktarımı", prefix: "psl_canli", lastFour: "M4TD", env: "live", scopes: ["Fatura Oku"], lastUsed: "dün 18.20", idleDays: 1, created: "Burak, 12 Mayıs 2026", requests: Array.from({ length: 30 }, (_, i) => (i % 7 < 5 ? 60 + ((i * 31) % 40) : 4)) },
   { id: "a3", name: "Eski Rapor Aracı", prefix: "psl_deneme", lastFour: "91AB", env: "test", scopes: ["Sipariş Oku"], idleDays: 134, created: "Mert, 2 Ocak 2026" },
 ];
 
@@ -134,5 +142,107 @@ export function ApiKeysWell() {
       }}
     />
     </Well>
+  );
+}
+
+/** Dönemin dört göstergesi; basılanın çizgisi altta. Sayılar aynı sipariş listesinden. */
+export function SalesMetrics({ s, className }: { s: PeriodStats; className?: string }) {
+  const n = new Intl.NumberFormat("tr-TR");
+  const visits = s.funnel.visits;
+  // ₺ adda durur, eksende yalnız sayı: "₺100 bin" telefonda eksen payına sığmıyor.
+  const money: Intl.NumberFormatOptions = { compactDisplay: "long", maximumFractionDigits: 0 };
+  const views = {
+    ciro: { title: "Ciro (₺)", values: s.revenueSeries, format: money },
+    siparis: { title: "Sipariş", values: s.orderSeries, format: undefined },
+    sepet: { title: "Ortalama Sepet (₺)", values: s.basketSeries, format: money },
+    ziyaret: { title: "Mağaza Ziyareti", values: s.visitSeries, format: undefined },
+  } as const;
+  return (
+    <MetricTabs
+      label="Satış Göstergeleri"
+      className={className}
+      items={[
+        { id: "ciro", label: "Ciro", value: tl.format(s.revenue), change: s.revenueChange ?? undefined, trend: s.revenueSeries },
+        { id: "siparis", label: "Sipariş", value: n.format(s.orderCount), change: s.orderChange ?? undefined, trend: s.orderSeries },
+        { id: "sepet", label: "Ortalama Sepet", value: tl.format(Math.round(s.basket)), change: s.basketChange ?? undefined, trend: s.basketSeries },
+        { id: "ziyaret", label: "Mağaza Ziyareti", value: n.format(visits), change: s.prevFunnel.visits ? ((visits - s.prevFunnel.visits) / s.prevFunnel.visits) * 100 : 0, trend: s.visitSeries },
+      ]}
+    >
+      {(id) => {
+        const view = views[id as keyof typeof views];
+        return <AreaChart key={id} title={view.title} labels={s.window.buckets.map((b) => b.label)} valueFormat={view.format} series={[{ label: view.title, values: view.values, series: 2 }]} height="h-52 lg:h-64" />;
+      }}
+    </MetricTabs>
+  );
+}
+
+/** Kargo gideri firma firma; ay başında ayrılan bütçeyle. */
+export function CarrierBudget() {
+  return (
+    <BudgetBars
+      title="Kargo Bütçesi"
+      items={[
+        { label: "Hızlı Kargo", spent: 48200, budget: 42000, note: "2 ek sefer" },
+        { label: "Soğuk Zincir", spent: 31400, budget: 36000 },
+        { label: "Şehir İçi Kurye", spent: 12750, budget: 15000 },
+      ]}
+    />
+  );
+}
+
+const SESSIONS: readonly Session[] = [
+  { id: "o1", device: "MacBook Pro", kind: "computer", client: "Chrome", place: "İstanbul", lastSeen: "Şimdi açık", current: true },
+  { id: "o2", device: "iPhone", kind: "phone", client: "Pusula Uygulaması", place: "İstanbul", lastSeen: "18 dk önce" },
+  { id: "o3", device: "iPad", kind: "tablet", client: "Safari", place: "Bursa", lastSeen: "3 gün önce" },
+  { id: "o4", device: "Windows Bilgisayar", kind: "computer", client: "Edge", place: "Ankara", lastSeen: "dün 23.48", unusual: true },
+];
+
+export function SessionsWell() {
+  const [sessions, setSessions] = useState(SESSIONS);
+  return (
+    <Well labelledBy="ayar-oturum" className="lg:col-span-2">
+      <WellTitle id="ayar-oturum" hint="Hesabına girilmiş cihazlar. Tanımadığını hemen kapat.">
+        Oturumlar
+      </WellTitle>
+      <SessionList
+        title="Açık Cihazlar"
+        sessions={sessions}
+        onEnd={async (id) => {
+          await wait(350);
+          setSessions((all) => all.filter((x) => x.id !== id));
+        }}
+        onEndOthers={async () => {
+          await wait(350);
+          setSessions((all) => all.filter((x) => x.current));
+        }}
+      />
+    </Well>
+  );
+}
+
+const DELIVERIES: readonly Delivery[] = [
+  { id: "d1", status: 200, event: "talep.acildi", duration: "142 ms", time: "14.31" },
+  { id: "d2", status: 500, event: "talep.kapandi", duration: "3,1 sn", time: "14.08" },
+  { id: "d3", status: 200, event: "talep.atandi", duration: "118 ms", time: "13.52" },
+  { id: "d4", status: 200, event: "talep.acildi", duration: "131 ms", time: "13.40" },
+];
+const HOURS = Array.from({ length: 24 }, (_, i) => ({ ok: i < 7 ? 1 + (i % 3) : 9 + ((i * 7) % 13), failed: i === 11 ? 2 : i === 22 ? 1 : 0 }));
+
+/** Webhook teslimatı: son 24 saat ve son denemeler. */
+export function WebhookDeliveries() {
+  const { notify } = useApp();
+  const [list, setList] = useState(DELIVERIES);
+  return (
+    <DeliveryLog
+      title="Son 24 Saatin Teslimatı"
+      target="api.ornek.com/pusula"
+      hours={HOURS}
+      deliveries={list}
+      onRetry={async (id) => {
+        await wait(600);
+        setList((all) => all.map((d) => (d.id === id ? { ...d, status: 200, duration: "164 ms", time: "şimdi" } : d)));
+        notify({ tone: "success", title: "Olay Ulaştı", body: list.find((d) => d.id === id)?.event });
+      }}
+    />
   );
 }

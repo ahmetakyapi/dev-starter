@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Trash2 } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { InlineConfirm } from "@/components/ui/inline-confirm";
 import { Frame } from "../_lib/Frame";
@@ -16,11 +17,11 @@ const meta = {
       },
     },
   },
-  args: { children: "Projeyi Sil", question: "Kış Kataloğu silinsin mi?", confirmLabel: "Sil", doneLabel: "Silindi", onConfirm: fn() },
+  args: { children: "Projeyi Sil", icon: Trash2, question: "Kış Kataloğu silinsin mi?", confirmLabel: "Sil", doneLabel: "Silindi", onConfirm: fn() },
   render: (args) => (
     <Frame>
-      <div className="flex min-h-13 flex-wrap items-center justify-between gap-2 rounded-lg bg-overlay py-1 pr-1.5 pl-4 shadow-raised">
-        <span className="text-base text-strong">Kış Kataloğu</span>
+      <div className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-xl bg-overlay p-1.5 pl-4 shadow-raised ring-1 ring-line-soft">
+        <span className="text-base font-medium text-strong">Kış Kataloğu</span>
         <InlineConfirm {...args} />
       </div>
     </Frame>
@@ -63,5 +64,10 @@ export const Fails: Story = {
 
 export const Neutral: Story = {
   name: "Nötr",
-  args: { tone: "neutral", children: "Yayından Kaldır", question: "Sayfa yayından kalksın mı?", confirmLabel: "Kaldır", doneLabel: "Kaldırıldı" },
+  args: { tone: "neutral", icon: undefined, children: "Yayından Kaldır", question: "Sayfa yayından kalksın mı?", confirmLabel: "Kaldır", doneLabel: "Kaldırıldı" },
+};
+
+export const Plain: Story = {
+  name: "Sessiz, Zeminsiz",
+  args: { look: "plain", icon: undefined, children: "Sil", question: "Yorumun silinsin mi?" },
 };

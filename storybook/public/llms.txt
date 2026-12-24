@@ -1,6 +1,6 @@
 # dev-starter UI
 
-> 258 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
+> 262 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
 
 ## Nasıl Kullanılır
 
@@ -36,14 +36,14 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Kaydırarak Onayla](https://dev-starter-storybook.vercel.app/r/slide-confirm.json) `slide-confirm`: Tek seferlik, kazara dokunuşla tetiklenmemesi gereken onay (ödemeyi gönder, teslimatı onayla): tutamak sona sürüklenince onaylar, erken bırakılırsa yayla döner, iz dolarak ilerler; onaydan sonra kilitli
 - [Klavye Tuşu (Kbd)](https://dev-starter-storybook.vercel.app/r/kbd.json) `kbd`: Klavye tuşu, kısayol (sunucu bileşeni)
 - [Kopyala Butonu](https://dev-starter-storybook.vercel.app/r/copy-button.json) `copy-button`: Panoya kopyala
-- [Yerinde Onay](https://dev-starter-storybook.vercel.app/r/inline-confirm.json) `inline-confirm`: Satırda, araç çubuğunda yerinde onay: buton aynı yerde soruya döner ("Proje silinsin mi? Vazgeç / Sil"). Uzun açıklama ya da yazarak onay `confirm` diyaloğu, yer yoksa `hold-button`, geri alınabilen işte sorma
+- [Yerinde Onay](https://dev-starter-storybook.vercel.app/r/inline-confirm.json) `inline-confirm`: Satırda, araç çubuğunda yerinde onay: buton aynı yerde soruya döner ("Proje silinsin mi? Vazgeç / Sil"); telefonda iki buton satırı paylaşır, `look="plain"` sessiz yer için. Uzun açıklama ya da yazarak onay `confirm` diyaloğu, yer yoksa `hold-button`, geri alınabilen işte sorma
 
 ### Form
 
 - [Aç-Kapa Anahtarı (Switch)](https://dev-starter-storybook.vercel.app/r/switch.json) `switch`: Anında etki eden aç/kapa (sunucu bileşeni)
 - [Aç-Kapa Grubu (Toggle)](https://dev-starter-storybook.vercel.app/r/toggle-group.json) `toggle-group`: Basılı/basılı değil butonlar: biçim araç çubuğu, görünüm seçimi; tekli ya da çoklu, `well`/`ghost`
 - [Açılır Liste (Select)](https://dev-starter-storybook.vercel.app/r/select.json) `select`: 5-15 seçenek, dar yer
-- [Anmalı Metin Alanı](https://dev-starter-storybook.vercel.app/r/mention-textarea.json) `mention-textarea`: Metin içinde kişi anma: "@" imlecin altında öneri açar; değer düz metin, kimlikler ayrıca; `MentionText` kaydı aynı işaretle gösterir. Çevrede metin yoksa `combobox`
+- [Anmalı Metin Alanı](https://dev-starter-storybook.vercel.app/r/mention-textarea.json) `mention-textarea`: Metin içinde kişi anma: "@" ya da kutudaki buton imlecin altında öneri açar; `footer` gönder yuvası; değer düz metin, kimlikler ayrıca; `MentionText` kaydı aynı işaretle gösterir. Çevrede metin yoksa `combobox`
 - [Arama Alanı](https://dev-starter-storybook.vercel.app/r/search-field.json) `search-field`: Liste filtreleme, site araması: gecikmeli `onSearch`, yükleniyor, "/" ya da ⌘K; `normalizeTr`/`matchesTr`/`HighlightMatch`
 - [Aramalı Liste (Combobox)](https://dev-starter-storybook.vercel.app/r/combobox.json) `combobox`: Çok seçenek, aranır
 - [Bildirim Tercihleri](https://dev-starter-storybook.vercel.app/r/channel-matrix.json) `channel-matrix`: Olay × kanal tercih tablosu (bildirim, abonelik, izin); sütun başlığı bütün sütunu açar/kapar, kilitli satır
@@ -78,8 +78,8 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Tarih Seçici](https://dev-starter-storybook.vercel.app/r/date-picker.json) `date-picker`: Formda tarih alanı + açılır takvim
 - [Tekerlek Seçici](https://dev-starter-storybook.vercel.app/r/wheel-picker.json) `wheel-picker`: Telefon tarzı tekerlek: kısa, sıralı listeden tek değer (gün · ay · yıl, saat · dakika, kişi sayısı); `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçili; `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat `time-field`, hisle ayarlanan sürekli değer `dial`
 - [Tekli Seçim (Radio)](https://dev-starter-storybook.vercel.app/r/radio-group.json) `radio-group`: 2-6 görünür seçenek (sunucu bileşeni)
-- [Telefon Alanı](https://dev-starter-storybook.vercel.app/r/phone-field.json) `phone-field`: Telefon numarası: ülke kodu, yazdıkça gruplama, E.164 çıktı; baştaki 0 ve yapıştırılan +90 ayıklanır. Kısa kod ve dahili `input`
-- [Tutar Alanı](https://dev-starter-storybook.vercel.app/r/money-field.json) `money-field`: Para tutarı girişi: yazarken binlik ayraç, hazır tutarlar, ₺/€; dışarı sayı çıkar. Adet `number-field`, gösterim `money`
+- [Telefon Alanı](https://dev-starter-storybook.vercel.app/r/phone-field.json) `phone-field`: Telefon numarası: ülke kodu, yazdıkça gruplama, E.164 çıktı; baştaki 0 ve yapıştırılan +90 ayıklanır, hane tamamlanınca onay işareti. Kısa kod ve dahili `input`
+- [Tutar Alanı](https://dev-starter-storybook.vercel.app/r/money-field.json) `money-field`: Para tutarı girişi: yazarken binlik ayraç, eşit genişlikte hazır tutarlar, ₺/€; dışarı sayı çıkar; `size="lg"` ekranın tek işi tutarsa. Adet `number-field`, gösterim `money`
 
 ### Gezinme
 
@@ -143,10 +143,11 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 
 ### Veri ve Listeler
 
+- [Açık Oturumlar](https://dev-starter-storybook.vercel.app/r/session-list.json) `session-list`: Hesaba girilmiş cihazlar: bu cihaz üstte ve kapatılamaz, yeni konum rozetli, ötekiler yerinde kapanır. Kim ne yaptı `audit-log`
 - [Ağaç Görünümü](https://dev-starter-storybook.vercel.app/r/tree-view.json) `tree-view`: Klasör/kategori ağacı
 - [Ağaç Tablo](https://dev-starter-storybook.vercel.app/r/tree-table.json) `tree-table`: Açılır satırlı tablo
 - [Ajanda Listesi](https://dev-starter-storybook.vercel.app/r/schedule-list.json) `schedule-list`: Sıradakiler: saat + gün, renkli çubuk, başlık ve tek satır açıklama, sağda uygulama ikonları (sunucu bileşeni)
-- [API Anahtarları](https://dev-starter-storybook.vercel.app/r/api-key-list.json) `api-key-list`: Uygulamanın VERDİĞİ API anahtarları: ad, Canlı/Deneme rozeti, yetki, son kullanım, iptal; yeni anahtarın tamamı bir kez görünür, 90 gündür kullanılmayan uyarır
+- [API Anahtarları](https://dev-starter-storybook.vercel.app/r/api-key-list.json) `api-key-list`: Uygulamanın VERDİĞİ API anahtarları: ad, Canlı/Deneme rozeti, yetki çipleri; satır açılınca oluşturan, 30 günlük istek ve iptal. Yeni anahtarın tamamı bir kez görünür, 90 gündür kullanılmayan uyarır
 - [Aşamalı Kontrol Listesi](https://dev-starter-storybook.vercel.app/r/phase-checklist.json) `phase-checklist`: Bağımlılıkla açılan aşamalı işler (işe başlama, kurulum, süreç): düğüm çizelgesi, "1/3" sayaç, Kilitli ("↳ Bekliyor: X" / "Açılış: 28 Kas") → Hazır → Tamamlandı; biten aşama katlanır, sıradaki açılır; `autoplay` tanıtım
 - [Ayrıntı Paneli](https://dev-starter-storybook.vercel.app/r/detail-panel.json) `detail-panel`: Listenin yanında ana-ayrıntı yüzeyi: başlık (ikon, ad, alt satır, eylem) + başlıklı bölümler (`DetailSection`: sayaç, "Tümünü Gör"); içerik serbest (sunucu bileşeni)
 - [Bilgi Listesi (Key-Value)](https://dev-starter-storybook.vercel.app/r/key-value-list.json) `key-value-list`: Bir kaydın nötr alan listesi (kaynak, oluşturan, bakiye): etiket solda değer sağda, satır sonu eylem yuvası (kopyala, düzenle), değer tonu, `stacked` düzen dar yan panel için, `property` düzen kayıt sayfasının ikonlu özellik listesi (sunucu bileşeni)
@@ -173,9 +174,10 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Sayfalama](https://dev-starter-storybook.vercel.app/r/pagination.json) `pagination`: Adreste sayfa numarası (sunucu bileşeni)
 - [Sistem Durumu](https://dev-starter-storybook.vercel.app/r/status-list.json) `status-list`: Sistem durumu: bileşen listesi, türetilmiş genel durum, son olay satırı (sunucu bileşeni)
 - [Sürükle-Bırak Liste](https://dev-starter-storybook.vercel.app/r/sortable-list.json) `sortable-list`: Sırası kullanıcının kararı olan kısa liste (pano bölümleri, onay adımları, menü öğeleri): tutamaçtan sürükle, komşular yayla yer açar; kontrollü/kontrolsüz, `renderItem`, isteğe bağlı "Geri Al"
+- [Teslimat Kaydı](https://dev-starter-storybook.vercel.app/r/delivery-log.json) `delivery-log`: Webhook ve benzeri giden olaylar ulaştı mı: saatlik trafik, durum kodu, düşeni yeniden gönder. Hizmet ayakta mı `uptime-bar`
 - [Toplu İşlem Çubuğu](https://dev-starter-storybook.vercel.app/r/selection-bar.json) `selection-bar`: Satır seçilince alttan yükselen toplu işlem adası
 - [Veri Tablosu](https://dev-starter-storybook.vercel.app/r/data-table.json) `data-table`: Sıralanabilir tablo, karşılaştırma çubuğu; `grid` sütun çizgileri, `footer` künye satırı, `rowHeader` satır başlığı sütunu (yoğun kayıt listesi) (sunucu bileşeni)
-- [Yorum Dizisi](https://dev-starter-storybook.vercel.app/r/comment-thread.json) `comment-thread`: Bir şeye bağlı tartışma (görev, tasarım, sipariş satırı): tek kat yanıt, anma, "Çözüldü" deyince katlanır; `extra` yuvası (tepki, kendi yorumunu silme). Canlı konuşma `chat-thread`
+- [Yorum Dizisi](https://dev-starter-storybook.vercel.app/r/comment-thread.json) `comment-thread`: Bir şeye bağlı tartışma (görev, tasarım, sipariş satırı): tek kat yanıt, anma, "Çözüldü" deyince konuşanlar ve son söz kalır; yazma alanı, "@" ve gönder tek kutuda; `extra` yuvası (tepki, kendi yorumunu silme). Canlı konuşma `chat-thread`
 - [Zaman Çizelgesi](https://dev-starter-storybook.vercel.app/r/timeline.json) `timeline`: Tarihli olaylar (sunucu bileşeni)
 
 ### Yapay Zeka
@@ -286,10 +288,12 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Aşama Çubukları](https://dev-starter-storybook.vercel.app/r/stage-bars.json) `stage-bars`: Huni aşamaları, iz üstünde tek renkli hap çubuk (sunucu bileşeni)
 - [Birleşik Grafik](https://dev-starter-storybook.vercel.app/r/combo-chart.json) `combo-chart`: Birimi farklı iki ölçü: sütun hacmi (sol eksen) ve çizgi oranı (sağ eksen)
 - [Bölge Haritası](https://dev-starter-storybook.vercel.app/r/region-map.json) `region-map`: Bölgeye göre dağılım (kayıp, arıza yoğunluğu, şube cirosu) şematik SVG haritada: değer ölçeği ya da açık durum tonu, balon, seçilebilir bölge; gerçek coğrafya değil, çağıran poligonları verir
+- [Bütçe Çubukları](https://dev-starter-storybook.vercel.app/r/budget-bars.json) `budget-bars`: Harcanan ile ayrılan, kalem kalem: bütçeler tek dikey çizgide buluşur, geçen aşmıştır. Tek kota `meter`, bütçesiz sıralama `bar-list` (sunucu bileşeni)
 - [Çizgi Grafiği](https://dev-starter-storybook.vercel.app/r/line-chart.json) `line-chart`: Sıralı eksende 2-5 seriyi kıyaslamak; kesik tahmin, hedef çizgisi, lejant filtre
 - [Çubuk Listesi](https://dev-starter-storybook.vercel.app/r/bar-list.json) `bar-list`: Uzun adlı 3-10 kalem sıralaması, satır arkasında dolgu; isteğe bağlı sıra no, logo, ikinci ölçü (pay) ve işaretli değişim (ok + "artış/düşüş")
 - [Dağılım Grafiği (Scatter)](https://dev-starter-storybook.vercel.app/r/scatter-chart.json) `scatter-chart`: İki ölçünün ilişkisi; nokta boyu üçüncü ölçü (√ alan), renk kategori
 - [Gösterge Grafiği (Gauge)](https://dev-starter-storybook.vercel.app/r/gauge-chart.json) `gauge-chart`: Bütünün 2-4 parçası ya da tek doluluk (`max`); yarım daire, ortada büyük yüzde
+- [Gösterge Sekmeleri](https://dev-starter-storybook.vercel.app/r/metric-tabs.json) `metric-tabs`: 2-4 büyük sayı, altta basılanın grafiği; telefonda 2 × 2. Grafiksiz sayılar `stat-strip`, tek gösterge `chart-card`
 - [Grafik Kartı](https://dev-starter-storybook.vercel.app/r/chart-card.json) `chart-card`: Grafik kabı: etiket + değer + değişim + dönem; altta lejant karoları; `source`: kaynak/tazelik satırı ("Saatlik toplanır · 5 dk önce") (sunucu bileşeni)
 - [Halka Grafiği (Donut)](https://dev-starter-storybook.vercel.app/r/ring-chart.json) `ring-chart`: 2-5 kategorinin iç içe halkası, ortada değer (sunucu bileşeni)
 - [Huni Grafiği](https://dev-starter-storybook.vercel.app/r/funnel-chart.json) `funnel-chart`: Daralan aşamalar (`curve`/`step`), tek renk; sütunda ad + değer, altında adım dönüşümü, kayıp izi
@@ -299,7 +303,7 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Mum Grafiği (Candlestick)](https://dev-starter-storybook.vercel.app/r/candlestick-chart.json) `candlestick-chart`: Dönemin İÇİNDEKİ hareket de önemliyse (fiyat, kur, gün içi aralık): AYDK mumları, yükselen içi boş / düşen dolu; altta hacim şeridi, son kapanışta kesik çizgi + eksen etiketi, artı imleç, üstte tarih ve A-Y-D-K okuma satırı; eksen sıfırdan başlamaz (`priceTicks`). Yalnız gidişat için `line-chart`
 - [Radar Grafiği](https://dev-starter-storybook.vercel.app/r/radar-chart.json) `radar-chart`: 5-8 ölçütte 1-2 profil
 - [Sütun Grafiği](https://dev-starter-storybook.vercel.app/r/track-bar-chart.json) `track-bar-chart`: Sıralı tek seri (ay, gün), iz üstünde sütun; `threshold` ile hedef çizgisi, aşan sütun `warning` (sunucu bileşeni)
-- [Şelale Grafik (Waterfall)](https://dev-starter-storybook.vercel.app/r/waterfall-chart.json) `waterfall-chart`: Bir tutarın başından sonuna nasıl geldiği (gelir köprüsü, bütçe sapması): satır satır iner, bitiş hesaplanır, 3-8 adım. Birikmeyen kalemde `bar-list`
+- [Şelale Grafik (Waterfall)](https://dev-starter-storybook.vercel.app/r/waterfall-chart.json) `waterfall-chart`: Bir tutarın başından sonuna nasıl geldiği (gelir köprüsü, bütçe sapması): geniş yerde bağlı sütunlar, dar yerde tam genişlik satırlar; bitiş hesaplanır, 3-8 adım. Birikmeyen kalemde `bar-list`
 - [Tahmin Grafiği](https://dev-starter-storybook.vercel.app/r/forecast-chart.json) `forecast-chart`: Tek ölçünün geçmişi ve iki geleceği (marj, ciro, kapasite): gerçekleşen çizgi bugünden sonra "mevcut yol" ve "değişikliklerle yol"a ayrılır; olası aralık bandı, hedef çizgisi; Y ekseni sıfırdan başlamaz
 - [Yığılı Sütun Grafiği](https://dev-starter-storybook.vercel.app/r/stacked-bar-chart.json) `stacked-bar-chart`: Bir toplamın neyden oluştuğu: günün/ayın sütunu serilerin yığılı hali; vurgulu sütun doygun, balon "44/gün"
 - [Yüz Kare Grafiği (Waffle)](https://dev-starter-storybook.vercel.app/r/waffle-chart.json) `waffle-chart`: 2-6 parçalı tek bütün, 100 karede: küçük pay sayılarak görülür; kareler en büyük kalan yöntemiyle hep 100. Birkaç bütün yan yana `stacked-bar-chart`

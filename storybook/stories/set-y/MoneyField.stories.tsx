@@ -19,7 +19,9 @@ const meta = {
   args: { label: "Aylık Bütçe", max: 500000, presets: [10000, 25000, 50000], onValueChange: fn() },
   render: (args) => (
     <Frame width="sm">
-      <MoneyField {...args} />
+      <div className="grid gap-4 rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line-soft sm:p-5">
+        <MoneyField {...args} />
+      </div>
     </Frame>
   ),
 } satisfies Meta<typeof MoneyField>;
@@ -48,6 +50,11 @@ export const Default: Story = {
     await expect(preset).toHaveAttribute("aria-pressed", "true");
     await expect(field).toHaveValue("25.000");
   },
+};
+
+export const Large: Story = {
+  name: "Büyük, Ekranın Tek İşi",
+  args: { size: "lg", label: "Gönderilecek Tutar", defaultValue: 25000 },
 };
 
 export const Euro: Story = {

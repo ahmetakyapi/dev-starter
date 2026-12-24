@@ -12,9 +12,10 @@ import { cn } from "../utils";
  * zaman içindeki gidiş `line-chart.tsx`; tek bir işlemin kotaya etkisi
  * `impact-bar.tsx`. 8 adımdan fazlası okunmaz, küçükleri "Diğer"de topla.
  *
- * SATIR SATIR İNER: sütun yerine satır. "Fiyat Güncellemesi" gibi uzun
- * adlar döndürülmeden sığar ve telefonda aynı grafik kalır. Satırları ince
- * dikey çizgi bağlar: göz bir adımın bittiği yerden ötekine iner.
+ * İKİ DÜZEN, TEK VERİ (kap genişliğine göre): geniş yerde sütunlar kesikli
+ * çizgiyle basamak basamak bağlanır; dar yerde satıra döner, ad ve tutar
+ * üstte, çubuk altında kartın BÜTÜN genişliğini kullanır. Uzun adlar iki
+ * düzende de döndürülmez. Satırda soluk dolgu, o adımdan önce eldekidir.
  *
  * EKSEN DÜRÜST: varsayılan sıfırdan başlar. Toplam büyük, adımlar küçükse
  * `from` ekseni kırpar; o zaman grafik bunu altında YAZAR. Bitiş değeri
@@ -71,56 +72,89 @@ export function WaterfallChart({ title, start, steps, endLabel, valueFormat, pos
     { key: "end", label: endLabel, note: undefined, a: base, b: total, level: true, value: total },
   ];
 
+  const tone = (row: (typeof rows)[number], i: number) =>
+    row.level ? (i ? "bg-strong" : "bg-muted") : row.value === 0 ? "bg-line-strong" : row.value > 0 === positiveIsGood ? "bg-success" : "bg-danger";
+  const amount = (row: (typeof rows)[number]) => {
+    const up = row.value >= 0;
+    return (
+      <span className={cn("font-semibold tabular-nums", row.level || row.value === 0 ? "text-strong" : up === positiveIsGood ? "text-success" : "text-danger")}>
+        {row.level || row.value === 0 ? (
+          format.format(row.value)
+        ) : (
+          <Fragment>
+            <span className="sr-only">{up ? "artış" : "düşüş"} </span>
+            <span aria-hidden>{up ? "+" : "−"}</span>
+            {format.format(Math.abs(row.value))}
+          </Fragment>
+        )}
+      </span>
+    );
+  };
+  const move = (i: number) => ({ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : i * 0.07, ease: EASE });
+
   return (
-    <div className={cn("w-full", className)}>
-      <ol aria-label={title} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] gap-x-3 sm:gap-x-4">
+    <div className={cn("@container w-full", className)}>
+      <ol aria-label={title} className="grid gap-3.5 @lg:hidden">
         {rows.map((row, i) => {
-          const good = row.value > 0 === positiveIsGood;
           const left = at(Math.min(row.a, row.b));
-          const width = Math.max(Math.abs(at(row.b) - at(row.a)), 0.75);
-          const up = row.value >= 0;
-          const last = i === rows.length - 1;
+          const width = Math.max(Math.abs(at(row.b) - at(row.a)), 1.5);
           return (
-            <li key={row.key} className={cn("col-span-3 grid min-h-11 grid-cols-subgrid items-center", row.level && "font-semibold")}>
-              <span className="min-w-0 py-1.5">
-                <span className="block text-small text-strong sm:text-base">{row.label}</span>
-                {row.note ? <span className="block text-small font-normal text-body">{row.note}</span> : null}
-              </span>
-              <span aria-hidden className="relative block h-full">
-                {last ? null : <span className="absolute top-1/2 h-full w-px bg-line-strong" style={{ left: `${at(row.b)}%` }} />}
+            <li key={row.key} className={cn(i === rows.length - 1 && "border-t border-line pt-3.5")}>
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="min-w-0">
+                  <span className={cn("text-base text-strong", row.level && "font-semibold")}>{row.label}</span>
+                  {row.note ? <span className="ml-2 text-small text-body">{row.note}</span> : null}
+                </span>
+                <span className="shrink-0 text-base">{amount(row)}</span>
+              </div>
+              <span aria-hidden className="relative mt-1.5 block h-3 overflow-hidden rounded-full bg-chart-track">
+                {row.level ? null : <span className="absolute inset-y-0 left-0 bg-line-strong" style={{ width: `${left}%` }} />}
                 <m.span
-                  className={cn(
-                    "absolute top-1/2 h-6 rounded-sm",
-                    row.level ? "bg-muted" : row.value === 0 ? "bg-line-strong" : good ? "bg-success" : "bg-danger",
-                  )}
-                  style={{ left: `${left}%`, width: `${width}%`, originX: row.level || up ? 0 : 1, y: "-50%" }}
+                  className={cn("absolute inset-y-0", row.level && "rounded-r-full", tone(row, i))}
+                  style={{ left: `${Math.min(left, 100 - width)}%`, width: `${width}%`, originX: row.level || row.value >= 0 ? 0 : 1 }}
                   initial={reduce ? false : { scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : i * 0.07, ease: EASE }}
+                  transition={move(i)}
                 />
-              </span>
-              <span
-                className={cn(
-                  "text-right text-small tabular-nums sm:text-base",
-                  row.level || row.value === 0 ? "text-strong" : good ? "font-medium text-success" : "font-medium text-danger",
-                )}
-              >
-                {row.level || row.value === 0 ? (
-                  format.format(row.value)
-                ) : (
-                  <Fragment>
-                    <span className="sr-only">{up ? "artış" : "düşüş"} </span>
-                    <span aria-hidden>{up ? "+" : "−"}</span>
-                    {format.format(Math.abs(row.value))}
-                  </Fragment>
-                )}
               </span>
             </li>
           );
         })}
       </ol>
-      {low > 0 ? <p className="mt-2 text-small text-muted">Çubuklar {format.format(low)} değerinden başlar.</p> : null}
+
+      <ol aria-label={title} className="hidden grid-flow-col auto-cols-fr @lg:grid">
+        {rows.map((row, i) => {
+          const bottom = at(Math.min(row.a, row.b)) * 0.88;
+          const height = Math.max(Math.abs(at(row.b) - at(row.a)) * 0.88, 1);
+          return (
+            <li key={row.key} className="flex min-w-0 flex-col">
+              <span className="relative block h-56 border-b border-line-strong">
+                {i === rows.length - 1 ? null : (
+                  <span aria-hidden className="absolute right-[-18%] left-[82%] border-t border-dashed border-muted" style={{ bottom: `${at(row.b) * 0.88}%` }} />
+                )}
+                <m.span
+                  aria-hidden
+                  className={cn("absolute inset-x-[18%]", row.level ? "rounded-t-md" : "rounded-sm", tone(row, i))}
+                  style={{ bottom: `${bottom}%`, height: `${height}%`, originY: row.level || row.value >= 0 ? 1 : 0 }}
+                  initial={reduce ? false : { scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={move(i)}
+                />
+                <span className="absolute inset-x-0 mb-1.5 text-center text-small whitespace-nowrap" style={{ bottom: `${bottom + height}%` }}>
+                  {amount(row)}
+                </span>
+              </span>
+              <span className="px-1 pt-2 text-center">
+                <span className={cn("block text-small text-balance text-strong", row.level && "font-semibold")}>{row.label}</span>
+                {row.note ? <span className="block text-small text-body">{row.note}</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {low > 0 ? <p className="mt-3 text-small text-muted">Çubuklar {format.format(low)} değerinden başlar.</p> : null}
     </div>
   );
 }

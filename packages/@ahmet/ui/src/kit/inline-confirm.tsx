@@ -1,5 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { Check, RotateCcw } from "lucide-react";
+import { Check, RotateCcw, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { Spinner } from "./spinner";
 import { cn } from "../utils";
@@ -46,6 +46,10 @@ type InlineConfirmProps = {
   doneLabel?: string;
   failedLabel?: string;
   tone?: "danger" | "neutral";
+  /** `soft` zeminli buton; `plain` yalnız yazı (yorum altı gibi sessiz yer). */
+  look?: "soft" | "plain";
+  /** Tetik butonunun ikonu. */
+  icon?: LucideIcon;
   /** Tetik butonunun adı, metni satırı ayırt etmiyorsa. Görünen metinle BAŞLAR:
       "İptal Et: Üretim Sunucusu" ("iptal et" yetmez, İ küçülünce eşleşmez). */
   label?: string;
@@ -62,6 +66,8 @@ export function InlineConfirm({
   doneLabel = "Tamamlandı",
   failedLabel = "Olmadı, tekrar dene",
   tone = "danger",
+  look = "soft",
+  icon: Icon,
   label,
   disabled = false,
   className,
@@ -128,19 +134,19 @@ export function InlineConfirm({
           role="group"
           aria-label={question}
           onKeyDown={onKeyDown}
-          className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 motion-safe:animate-[ui-inline-confirm_200ms_var(--ease-brand)]"
+          className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-overlay p-1 shadow-raised ring-1 ring-line motion-safe:animate-[ui-inline-confirm_200ms_var(--ease-brand)]"
         >
-          <span className={cn("px-1.5 text-small font-medium", phase === "failed" ? "text-danger" : "text-strong")}>
+          <span className={cn("grow px-2 py-1 text-small font-semibold", phase === "failed" ? "text-danger" : "text-strong")}>
             {phase === "failed" ? failedLabel : question}
           </span>
-          {/* İki buton birlikte sarar: dar yerde "Sil" tek başına alta düşmez. */}
-          <span className="ml-auto inline-flex items-center gap-1.5">
+          {/* İki buton birlikte sarar ve satırı eşit doldurur: dar yerde "Sil" tek başına alta düşmez. */}
+          <span className="flex grow items-center gap-1 *:grow">
             <button
               ref={cancel}
               type="button"
               aria-disabled={phase === "busy" || undefined}
               onClick={() => (phase === "busy" ? undefined : close("idle"))}
-              className={cn(BTN, "text-body hover:bg-surface-raised hover:text-strong")}
+              className={cn(BTN, "bg-surface-raised text-strong hover:bg-surface-sunken")}
             >
               {cancelLabel}
             </button>
@@ -171,10 +177,19 @@ export function InlineConfirm({
           className={cn(
             BTN,
             "disabled:opacity-50",
-            phase === "done" ? "text-success" : danger ? "text-danger hover:bg-danger-wash" : "text-body hover:bg-surface-raised hover:text-strong",
+            phase === "done"
+              ? "bg-success-wash text-success"
+              : look === "plain"
+                ? danger
+                  ? "px-2 text-danger hover:bg-danger-wash"
+                  : "px-2 text-body hover:bg-surface-raised hover:text-strong"
+                : danger
+                  ? "bg-danger-wash text-danger hover:ring-1 hover:ring-danger/30"
+                  : "bg-surface-raised text-strong hover:bg-surface-sunken",
           )}
         >
           {phase === "done" ? <Check aria-hidden className="size-4" strokeWidth={2.5} /> : null}
+          {phase !== "done" && Icon ? <Icon aria-hidden className="size-4" strokeWidth={2} /> : null}
           {phase === "done" ? doneLabel : children}
         </button>
       )}

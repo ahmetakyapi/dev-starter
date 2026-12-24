@@ -176,7 +176,7 @@
       "name": "api-key-list",
       "type": "registry:ui",
       "title": "API Anahtarları",
-      "description": "Uygulamanın VERDİĞİ API anahtarları: ad, Canlı/Deneme rozeti, yetki, son kullanım, iptal; yeni anahtarın tamamı bir kez görünür, 90 gündür kullanılmayan uyarır",
+      "description": "Uygulamanın VERDİĞİ API anahtarları: ad, Canlı/Deneme rozeti, yetki çipleri; satır açılınca oluşturan, 30 günlük istek ve iptal. Yeni anahtarın tamamı bir kez görünür, 90 gündür kullanılmayan uyarır",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -735,6 +735,29 @@
       ]
     },
     {
+      "name": "budget-bars",
+      "type": "registry:ui",
+      "title": "Bütçe Çubukları",
+      "description": "Harcanan ile ayrılan, kalem kalem: bütçeler tek dikey çizgide buluşur, geçen aşmıştır. Tek kota `meter`, bütçesiz sıralama `bar-list`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "budget-bars",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/budget-bars.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "burst",
       "type": "registry:ui",
       "title": "Konfeti",
@@ -1271,7 +1294,7 @@
       "name": "comment-thread",
       "type": "registry:ui",
       "title": "Yorum Dizisi",
-      "description": "Bir şeye bağlı tartışma (görev, tasarım, sipariş satırı): tek kat yanıt, anma, \"Çözüldü\" deyince katlanır; `extra` yuvası (tepki, kendi yorumunu silme). Canlı konuşma `chat-thread`",
+      "description": "Bir şeye bağlı tartışma (görev, tasarım, sipariş satırı): tek kat yanıt, anma, \"Çözüldü\" deyince konuşanlar ve son söz kalır; yazma alanı, \"@\" ve gönder tek kutuda; `extra` yuvası (tepki, kendi yorumunu silme). Canlı konuşma `chat-thread`",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -1610,6 +1633,33 @@
       "files": [
         {
           "path": "snippets/ui/date-range-presets.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delivery-log",
+      "type": "registry:ui",
+      "title": "Teslimat Kaydı",
+      "description": "Webhook ve benzeri giden olaylar ulaştı mı: saatlik trafik, durum kodu, düşeni yeniden gönder. Hizmet ayakta mı `uptime-bar`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Veri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "delivery-log",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/delivery-log.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2787,7 +2837,7 @@
       "name": "inline-confirm",
       "type": "registry:ui",
       "title": "Yerinde Onay",
-      "description": "Satırda, araç çubuğunda yerinde onay: buton aynı yerde soruya döner (\"Proje silinsin mi? Vazgeç / Sil\"). Uzun açıklama ya da yazarak onay `confirm` diyaloğu, yer yoksa `hold-button`, geri alınabilen işte sorma",
+      "description": "Satırda, araç çubuğunda yerinde onay: buton aynı yerde soruya döner (\"Proje silinsin mi? Vazgeç / Sil\"); telefonda iki buton satırı paylaşır, `look=\"plain\"` sessiz yer için. Uzun açıklama ya da yazarak onay `confirm` diyaloğu, yer yoksa `hold-button`, geri alınabilen işte sorma",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -3251,7 +3301,10 @@
       "name": "mention-textarea",
       "type": "registry:ui",
       "title": "Anmalı Metin Alanı",
-      "description": "Metin içinde kişi anma: \"@\" imlecin altında öneri açar; değer düz metin, kimlikler ayrıca; `MentionText` kaydı aynı işaretle gösterir. Çevrede metin yoksa `combobox`",
+      "description": "Metin içinde kişi anma: \"@\" ya da kutudaki buton imlecin altında öneri açar; `footer` gönder yuvası; değer düz metin, kimlikler ayrıca; `MentionText` kaydı aynı işaretle gösterir. Çevrede metin yoksa `combobox`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
       ],
@@ -3320,6 +3373,33 @@
       ]
     },
     {
+      "name": "metric-tabs",
+      "type": "registry:ui",
+      "title": "Gösterge Sekmeleri",
+      "description": "2-4 büyük sayı, altta basılanın grafiği; telefonda 2 × 2. Grafiksiz sayılar `stat-strip`, tek gösterge `chart-card`",
+      "dependencies": [
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/sparkline.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "metric-tabs",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/metric-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "money",
       "type": "registry:ui",
       "title": "Para Tutarı",
@@ -3346,7 +3426,7 @@
       "name": "money-field",
       "type": "registry:ui",
       "title": "Tutar Alanı",
-      "description": "Para tutarı girişi: yazarken binlik ayraç, hazır tutarlar, ₺/€; dışarı sayı çıkar. Adet `number-field`, gösterim `money`",
+      "description": "Para tutarı girişi: yazarken binlik ayraç, eşit genişlikte hazır tutarlar, ₺/€; dışarı sayı çıkar; `size=\"lg\"` ekranın tek işi tutarsa. Adet `number-field`, gösterim `money`",
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/input.json",
         "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
@@ -3861,7 +3941,7 @@
       "name": "phone-field",
       "type": "registry:ui",
       "title": "Telefon Alanı",
-      "description": "Telefon numarası: ülke kodu, yazdıkça gruplama, E.164 çıktı; baştaki 0 ve yapıştırılan +90 ayıklanır. Kısa kod ve dahili `input`",
+      "description": "Telefon numarası: ülke kodu, yazdıkça gruplama, E.164 çıktı; baştaki 0 ve yapıştırılan +90 ayıklanır, hane tamamlanınca onay işareti. Kısa kod ve dahili `input`",
       "dependencies": [
         "lucide-react@^1.51.0"
       ],
@@ -4729,6 +4809,33 @@
       "files": [
         {
           "path": "snippets/ui/selection-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "session-list",
+      "type": "registry:ui",
+      "title": "Açık Oturumlar",
+      "description": "Hesaba girilmiş cihazlar: bu cihaz üstte ve kapatılamaz, yeni konum rozetli, ötekiler yerinde kapanır. Kim ne yaptı `audit-log`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/inline-confirm.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Veri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "session-list",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/session-list.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6526,7 +6633,7 @@
       "name": "waterfall-chart",
       "type": "registry:ui",
       "title": "Şelale Grafik (Waterfall)",
-      "description": "Bir tutarın başından sonuna nasıl geldiği (gelir köprüsü, bütçe sapması): satır satır iner, bitiş hesaplanır, 3-8 adım. Birikmeyen kalemde `bar-list`",
+      "description": "Bir tutarın başından sonuna nasıl geldiği (gelir köprüsü, bütçe sapması): geniş yerde bağlı sütunlar, dar yerde tam genişlik satırlar; bitiş hesaplanır, 3-8 adım. Birikmeyen kalemde `bar-list`",
       "dependencies": [
         "motion@^13.5.1"
       ],

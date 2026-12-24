@@ -19,7 +19,9 @@ const meta = {
   args: { label: "Cep Telefonu", hint: "Kurye bu numarayı arar.", onValueChange: fn() },
   render: (args) => (
     <Frame width="sm">
-      <PhoneField {...args} />
+      <div className="grid gap-4 rounded-xl bg-overlay p-4 shadow-raised ring-1 ring-line-soft sm:p-5">
+        <PhoneField {...args} />
+      </div>
     </Frame>
   ),
 } satisfies Meta<typeof PhoneField>;

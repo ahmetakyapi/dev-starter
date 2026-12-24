@@ -1,4 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
+import { AtSign } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../utils";
 
@@ -19,6 +20,9 @@ import { cn } from "../utils";
  * katman var, yalnız anılan adların zemini boyanır. Yazı, seçim ve imleç
  * tarayıcının kendi `textarea`sında kalır; imleç hesabı bozulmaz.
  *
+ * "@" BUTONU kutunun içinde: telefonda @ klavyenin ikinci sayfasındadır,
+ * dokunuş aynı listeyi açar. `footer` sağ köşeye eylem koyar (gönder).
+ *
  * KLAVYE: ↑ ↓ gezer, Enter ya da Tab seçer, Escape listeyi kapatıp metni
  * bırakır. Adın hemen arkasında Backspace adı bütün siler (yarım ad kalmaz).
  * ⌘/Ctrl + Enter `onSubmit`. Odak hep alanda; seçenek `aria-activedescendant`.
@@ -31,7 +35,7 @@ export type MentionPerson = {
   name: string;
   /** Adın yanında sönük ayrıntı: rol, ekip. Aynı adlı iki kişiyi ayırır. */
   hint?: string;
-  /** Avatar gibi küçük görsel (en çok 24 px). */
+  /** Avatar gibi küçük görsel (en çok 28 px); verilmezse baş harfler. */
   leading?: ReactNode;
 };
 
@@ -79,6 +83,7 @@ export function MentionText({ children, people }: { children: string; people: re
   );
 }
 
+const initials = (name: string) => name.split(" ").map((part) => part[0]).slice(0, 2).join("").toLocaleUpperCase("tr-TR");
 const lower = (text: string) => text.toLocaleLowerCase("tr-TR");
 const LINE = 22; // text-base satır yüksekliği, piksel (`textarea.tsx` ile aynı)
 const PAD = 22;
@@ -102,6 +107,8 @@ type MentionTextareaProps = {
   maxRows?: number;
   maxSuggestions?: number;
   listLabel?: string;
+  /** Kutunun sağ alt köşesi: gönder butonu. */
+  footer?: ReactNode;
   disabled?: boolean;
   className?: string;
 };
@@ -121,6 +128,7 @@ export function MentionTextarea({
   maxRows = 10,
   maxSuggestions = 5,
   listLabel = "Kişi Önerileri",
+  footer,
   disabled,
   className,
 }: MentionTextareaProps) {
@@ -165,6 +173,20 @@ export function MentionTextarea({
     setQuery(found ? { start: selectionStart - found[1].length - 1, text: found[1] } : null);
     setActive(0);
     update(next);
+  }
+
+  /** Butonla anma: imlecin yerine "@" koyar, liste açılır, odak alana döner. */
+  function mention() {
+    const node = field.current;
+    if (!node) return;
+    const { selectionStart, selectionEnd } = node;
+    const head = value.slice(0, selectionStart);
+    const gap = !head || /\s$/.test(head) ? "" : " ";
+    const start = head.length + gap.length;
+    node.focus();
+    update(`${head}${gap}@${value.slice(selectionEnd)}`, start + 1);
+    setQuery({ start, text: "" });
+    setActive(0);
   }
 
   function pick(person: MentionPerson) {
@@ -224,12 +246,19 @@ export function MentionTextarea({
       <label htmlFor={id} className={cn("text-small font-semibold text-strong", hideLabel && "sr-only")}>
         {label}
       </label>
+      <div
+        className={cn(
+          "rounded-lg border border-line-strong bg-surface-sunken shadow-well transition-colors hover:border-primary-soft has-[textarea:focus-visible]:border-line-focus has-[textarea:focus-visible]:shadow-focus has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-line-focus",
+          error && "border-danger",
+          disabled && "opacity-50",
+        )}
+      >
       <div className="relative">
         <div
           ref={mirror}
           aria-hidden
           // Dokunmatikte globals.css alanı 16 piksele çıkarır (iOS yakınlaştırmasın); katman aynı ölçüde kalmalı.
-          className={cn(TYPE, "pointer-coarse:text-[16px] pointer-events-none absolute inset-0 overflow-hidden rounded-md border border-transparent bg-surface-sunken text-transparent")}
+          className={cn(TYPE, "pointer-coarse:text-[16px] pointer-events-none absolute inset-0 overflow-hidden border border-transparent text-transparent")}
         >
           {splitMentions(value, people).map((piece, i) => {
             if (piece.person) {
@@ -275,9 +304,8 @@ export function MentionTextarea({
           style={height}
           className={cn(
             TYPE,
-            "relative block w-full resize-none rounded-md border border-line-strong bg-transparent text-strong shadow-well [field-sizing:content] [scrollbar-width:none]",
-            "transition-colors placeholder:text-muted hover:border-primary-soft focus-visible:border-line-focus focus-visible:shadow-focus focus-visible:outline-offset-0 disabled:opacity-50",
-            error && "border-danger",
+            "relative block w-full resize-none border border-transparent bg-transparent text-strong outline-none [field-sizing:content] [scrollbar-width:none]",
+            "placeholder:text-muted",
           )}
         />
         {open ? (
@@ -286,7 +314,7 @@ export function MentionTextarea({
             id={`${id}-list`}
             role="listbox"
             aria-label={listLabel}
-            className="absolute z-20 w-64 max-w-full rounded-xl border border-line bg-overlay p-1 shadow-modal"
+            className="absolute z-20 w-72 max-w-full rounded-xl border border-line bg-overlay p-1 shadow-modal"
           >
             {matches.map((person, i) => (
               <li
@@ -299,17 +327,36 @@ export function MentionTextarea({
                 onPointerDown={(event) => event.preventDefault()}
                 onClick={() => pick(person)}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 text-base pointer-fine:min-h-9",
+                  "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-lg px-2 text-base pointer-fine:min-h-10",
                   i === active ? "bg-surface-raised text-strong" : "text-body",
                 )}
               >
-                {person.leading}
+                {person.leading ?? (
+                  <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-wash text-micro font-semibold text-primary-ink">
+                    {initials(person.name)}
+                  </span>
+                )}
                 <span className="min-w-0 truncate font-medium text-strong">{person.name}</span>
                 {person.hint ? <span className="ml-auto shrink-0 text-small text-body">{person.hint}</span> : null}
               </li>
             ))}
           </ul>
         ) : null}
+      </div>
+        <div className="flex items-center justify-between gap-2 p-1 pt-0">
+          <button
+            type="button"
+            aria-label="Kişi An"
+            disabled={disabled}
+            // Basınca alan odağını (ve telefon klavyesini) bırakmaz.
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={mention}
+            className="grid size-11 place-items-center rounded-md text-body transition-colors enabled:hover:bg-overlay enabled:hover:text-strong pointer-fine:size-8"
+          >
+            <AtSign aria-hidden className="size-4.5" strokeWidth={2} />
+          </button>
+          {footer}
+        </div>
       </div>
       {error || hint ? (
         <p id={noteId} className={cn("text-small", error ? "text-danger" : "text-muted")}>

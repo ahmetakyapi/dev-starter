@@ -253,10 +253,12 @@ import {
 import {
   ApiKeyListCell,
   CommentThreadCell,
+  DeliveryLogCell,
   InlineConfirmCell,
   MentionTextareaCell,
   MoneyFieldCell,
   PhoneFieldCell,
+  SessionListCell,
 } from "./_extras-y";
 import { CellGrid } from "./_ui";
 
@@ -456,6 +458,8 @@ function VeriGroup() {
       <AuditLogCell />
       <CommentThreadCell />
       <ApiKeyListCell />
+      <SessionListCell />
+      <DeliveryLogCell />
     </CellGrid>
   );
 }

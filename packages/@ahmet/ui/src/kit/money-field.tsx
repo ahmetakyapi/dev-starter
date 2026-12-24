@@ -21,7 +21,9 @@ import { cn } from "../utils";
  * asıl denetleyen sunucudur.
  *
  * KLAVYE: ↑ ↓ bir `step`, Shift ile on `step`; sonuç sınır içinde kalır.
- * Hazır tutarlar (`presets`) `aria-pressed` taşıyan butonlardır.
+ * Hazır tutarlar (`presets`) `aria-pressed` taşıyan butonlardır; satırı eşit
+ * paylaşırlar, telefonda başparmak boyunda. `size="lg"` tutarı büyütür: ekranın
+ * tek işi o tutarı girmekse (havale, bütçe).
  *
  *   <MoneyField label="Aylık Bütçe" value={b} onValueChange={setB} max={500000} presets={[10000, 25000, 50000]} />
  */
@@ -168,10 +170,11 @@ export function MoneyField({
         onBlur={() => {
           if (shown.includes(",")) setText(plain(amount));
         }}
-        inputClassName="tabular-nums"
+        suffix={<span aria-hidden className="text-small">{currency}</span>}
+        inputClassName={cn("font-semibold tabular-nums", size === "lg" && "pointer-coarse:text-title! text-title tracking-[-0.02em]")}
       />
       {presets?.length ? (
-        <div role="group" aria-label={presetsLabel} className="flex flex-wrap gap-1.5">
+        <div role="group" aria-label={presetsLabel} className="grid grid-cols-[repeat(auto-fit,minmax(5rem,1fr))] gap-1.5">
           {presets.map((preset) => (
             <button
               key={preset}
@@ -180,8 +183,8 @@ export function MoneyField({
               aria-pressed={amount === preset}
               onClick={() => commit(plain(preset))}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-full px-3 text-small font-medium tabular-nums ring-1 transition-[scale,background-color,color] duration-150 active:scale-[0.97] disabled:opacity-50 pointer-fine:min-h-8",
-                amount === preset ? "bg-primary-wash text-primary-ink ring-primary-soft" : "bg-overlay text-body ring-line hover:text-strong",
+                "inline-flex min-h-11 items-center justify-center rounded-md px-2 text-small font-semibold tabular-nums ring-1 transition-[scale,background-color,color] duration-150 active:scale-[0.97] disabled:opacity-50 pointer-fine:min-h-9",
+                amount === preset ? "bg-primary-wash text-primary-ink ring-primary" : "bg-overlay text-body ring-line hover:text-strong hover:ring-line-strong",
               )}
             >
               {format(preset)}
