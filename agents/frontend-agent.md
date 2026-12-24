@@ -13,6 +13,7 @@ Bu agent çalışmadan önce şunları oku:
 - `~/dev-starter/rules/immutable-architecture.md` — mimari kurallar
 - `~/dev-starter/rules/design-tokens.md` — token enforcement
 - `~/dev-starter/rules/live-preview.md` — içerik/yazı tipi düzenleyen ekran varsa (kit: `snippets/live-preview/`)
+- `docs/DESIGN.md` → Ölçü Sınırları — görsel iş varsa: boy, yazı ve renk üst sınırları (varsa)
 - `docs/ROUTEMAP.md` — sadece aktif story (varsa)
 - Aktif story dosyası + `docs/ARCHITECTURE.md` (ilgili bölüm)
 - Mevcut projenin `CLAUDE.md` dosyası

@@ -29,12 +29,19 @@ Ekransız çalışır: tarayıcı adımları Playwright ile (`require('playwrigh
    kodunu ve ekranda çıkan metni yaz.
 2. Düşmesi gereken bir şeyi dene: geçersiz girdi, oturumsuz istek, başkasının
    kaydı. Beklenen ret gerçekten geliyor mu.
-3. Kanıtı rapora koy: komut çıktısı ya da ekran görüntüsünün yolu. "Çalışıyor
+3. Tarayıcı konsolunu dinle: Playwright'ta `page.on('console')` (`error`) ve
+   `page.on('pageerror')`, sayfa açılmadan önce bağlanır. Hidrasyon uyuşmazlığı
+   ekranda görünmez, yalnız burada çıkar. 2. adımda bilerek alınan ret sayılmaz.
+4. Sorun çıktıysa düzelt ve etkilenen akışı 1. adımdan yeniden dene; düzeltme
+   öncesi kanıt geçersizdir. Aynı sorun üçüncü denemede de sürüyorsa dur,
+   denenenleri rapora yaz.
+5. Kanıtı rapora koy: komut çıktısı ya da ekran görüntüsünün yolu. "Çalışıyor
    gibi" doğrulama değildir.
-4. Yalnız test verisi; canlı veritabanına yazan komut koşmaz.
+6. Yalnız test verisi; canlı veritabanına yazan komut koşmaz.
 
 ## Bitti
 
 - [ ] `scripts/check.sh` geçti (çıktının son satırı raporda).
 - [ ] Değişen akış bir kez başarılı, bir kez beklenen hatayla denendi.
+- [ ] Konsolda beklenmeyen hata 0; son düzeltmeden sonra akış yeniden denendi.
 - [ ] Görsel değişiklikte 390 ve 1440 görüntüsü alındı, yatay taşma 0.

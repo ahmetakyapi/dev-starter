@@ -63,6 +63,12 @@ biçimi, bileşenin parçaları. Yazı ailesi, renk, kart dili ve ton projeden g
 Referans yeni bir ürünün kimliği olarak verildiyse bu ayrım kalkar; o zaman yön
 olarak `DESIGN.md`ye yazılır.
 
+## Ölçü ve Renk Düzeltmesi
+
+Kodlamadan önce `docs/DESIGN.md` → Ölçü Sınırları okunur, maket o sayılarla
+çizilir. "Kocaman olmuş", "bir tık küçült", "çok renkli" gelince yeni sayı aynı
+turda tabloya yazılır ve aynı türden bütün öğelere uygulanır.
+
 ## Mevcut Projeye Dokunmadan Önce
 
 **Paleti oku, sayıyı sayma.** Rengin kasıtlı mı sızıntı mı olduğu kaç kez

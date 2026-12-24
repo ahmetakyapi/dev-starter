@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Konsol denetimi, ölçü sınırları, main öncesi inceleme — 2026-12-24
+
+- Şablonların `verify` skill'i: tarayıcı konsolundaki hatayı dinler; sorun düzelince akış baştan denenir, üçüncü denemede durup rapor yazar.
+- `DESIGN.template.md` → "Ölçü Sınırları": buton, satır, metin ve pencere için sayı ve üst sınır, tek vurgu rengi, onaylanan ekran görüntüsü. `uiux` rolü boy ve renk düzeltmesini önce bu tabloya yazar.
+- `rules/dev-cycle.md` ve şablon `REVIEW.md`: orta ve büyük işte main'den önce bir kez `/code-review medium`.
+
 ### Tek buton rengi, onay listesi — 2026-12-23
 
 - Koyu temada bütün dolgulu butonlar tek ton: `bg-cta` artık `bg-primary` ile aynı yüzü ve metni taşır (`--cta-face`, `--on-cta`; `@ahmetakyapi/theme` ve iki şablon). Açık tema aynı. Buton olmayan marka yüzeyi için yeni `bg-cta-deep`.

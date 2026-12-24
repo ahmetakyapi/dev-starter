@@ -172,7 +172,7 @@ git commit -m "feat(scope): description"
 ### 7. Review
 
 Kodu yazan ajan kendi işini onaylamaz: ORTA ve BÜYÜK işte inceleme taze
-bağlamlı bir oturuma (`/code-review` ya da yeni subagent) yalnız diff ve
+bağlamlı bir oturuma (main'den önce bir kez `/code-review medium` ya da yeni subagent) yalnız diff ve
 `REVIEW.md` verilerek yaptırılır; yazarın gerekçesi verilmez, yoksa aynı
 körlüğü devralır. `REVIEW.md` en çok beş kalem tutar.
 

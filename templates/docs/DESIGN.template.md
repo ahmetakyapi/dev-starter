@@ -166,6 +166,26 @@ background: [gradient_kodu];
 
 ## 4. Component Stylings
 
+### Ölçü Sınırları
+
+> Kodlamadan önce okunur. "Çok büyük", "bir tık küçült", "çok renkli" gibi bir
+> düzeltme gelince önce bu tablo, sonra kod değişir; aynı düzeltme ikinci kez
+> istenmez. Başlangıç değerleri ekosistemin varsayılanıdır, seçilen yön başka
+> bir ölçü veriyorsa o yazılır.
+
+| Öğe | Fareyle | Dokunmatikte | En çok |
+|-----|---------|--------------|--------|
+| Buton, input, filtre yüksekliği | 36 px | 44 px | [değer] |
+| Tablo ve liste satırı | 40 px | 44 px | [değer] |
+| Gövde metni | [14-16 px] | [değer] (input en az 16 px) | [değer] |
+| Sayfa başlığı | [değer] | [değer] | [değer] |
+| Pencere (popup) genişliği | [değer] | ekran genişliği | [değer] |
+
+- Renk: ekranda tek vurgu rengi, tek birincil buton; durum rengi yalnız durum
+  için, kayıt başına en çok bir rozet.
+- Onaylanan ekran: [görüntünün yolu, örn. `docs/img/approved-list.png`, tarih].
+  Yeni ekran bununla yan yana karşılaştırılır.
+
 ### Butonlar
 
 **Primary**
