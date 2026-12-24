@@ -78,3 +78,4 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-12-15 — Haftalık turda onay beklemek — iş verilince tur kendiliğinden koşsun, öneriler uygulansın, sonra işe dönülsün.
 - 2026-12-21 — Panel boyunca uzayan, açık maviden laciverte inen parlak "₺8.900 Onayla" butonu — buton düz ve sakin, doğal genişliğinde; tutar yanındaki metinde; karar butonlarında ikon olur, ikonsuz hali sığ durur.
 - 2026-12-22 — Panoda siyah "Talepleri Gör", satır sonunda dolu turuncu hap ve noktalı adım çubuğu — birincil buton vurgu renginde; durum sakin metin, aynı bilgi renkle üç kez söylenmez.
+- 2026-12-24 — ElevenForge'da her ekrana kart, degrade, ikon kutusu ve sayaç ekleyen "zengin" yenileme — görsel olarak çok karmaşık; ekranda tek iş, düz satır, ayrıntı pencerede.
