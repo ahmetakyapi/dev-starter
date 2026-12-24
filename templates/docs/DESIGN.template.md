@@ -170,12 +170,15 @@ background: [gradient_kodu];
 
 > Kodlamadan önce okunur. "Çok büyük", "bir tık küçült", "çok renkli" gibi bir
 > düzeltme gelince önce bu tablo, sonra kod değişir; aynı düzeltme ikinci kez
-> istenmez. Başlangıç değerleri ekosistemin varsayılanıdır, seçilen yön başka
-> bir ölçü veriyorsa o yazılır.
+> istenmez. Buton, input ve filtre sayıları hazır bileşenlerin gerçek boyudur;
+> sayı değişirse bileşenin boyu da (`BUTTON_SIZES` gibi) aynı turda değişir.
 
 | Öğe | Fareyle | Dokunmatikte | En çok |
 |-----|---------|--------------|--------|
-| Buton, input, filtre yüksekliği | 36 px | 44 px | [değer] |
+| Buton: `sm` / `md` (varsayılan) / `lg` | 36 / 44 / 48 px | 44 / 44 / 48 px | [değer] |
+| Şablonun form alanı (`Field`) | 44 px | 44 px | [değer] |
+| Kütüphane `Input`u: `sm` / `md` (varsayılan) / `lg` | 36 / 40 / 48 px | 44 / 44 / 48 px | [değer] |
+| Filtre hapı, seçim kutusu | 44 px | 44 px | [değer] |
 | Tablo ve liste satırı | 40 px | 44 px | [değer] |
 | Gövde metni | [14-16 px] | [değer] (input en az 16 px) | [değer] |
 | Sayfa başlığı | [değer] | [değer] | [değer] |

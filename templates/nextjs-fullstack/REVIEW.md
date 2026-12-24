@@ -1,6 +1,6 @@
 # İnceleme Talimatı
 
-<!-- Kısa kalır. Main'den önce: /code-review medium (küçük işte low). /code-review ve Code Review bunu varsayılan daldan okur.
+<!-- Kısa kalır. Orta ve büyük işte main'den önce: /code-review medium. /code-review ve Code Review bunu varsayılan daldan okur.
 /new-project sonrası ilk satırı projeye göre yeniden yaz. -->
 
 Bu depoda hatanın en kötü sonucu: bir kullanıcının başkasının verisini
