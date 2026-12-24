@@ -173,6 +173,34 @@
       ]
     },
     {
+      "name": "api-key-list",
+      "type": "registry:ui",
+      "title": "API Anahtarları",
+      "description": "Uygulamanın VERDİĞİ API anahtarları: ad, Canlı/Deneme rozeti, yetki, son kullanım, iptal; yeni anahtarın tamamı bir kez görünür, 90 gündür kullanılmayan uyarır",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/copy-button.json",
+        "https://dev-starter-storybook.vercel.app/r/inline-confirm.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Veri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "api-key-list",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/api-key-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:ui",
       "title": "Uygulama İskeleti (App Shell)",
@@ -1235,6 +1263,35 @@
       "files": [
         {
           "path": "snippets/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Yorum Dizisi",
+      "description": "Bir şeye bağlı tartışma (görev, tasarım, sipariş satırı): tek kat yanıt, anma, \"Çözüldü\" deyince katlanır; `extra` yuvası (tepki, kendi yorumunu silme). Canlı konuşma `chat-thread`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/avatar.json",
+        "https://dev-starter-storybook.vercel.app/r/mention-textarea.json",
+        "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Veri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "comment-thread",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/comment-thread.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2727,6 +2784,33 @@
       ]
     },
     {
+      "name": "inline-confirm",
+      "type": "registry:ui",
+      "title": "Yerinde Onay",
+      "description": "Satırda, araç çubuğunda yerinde onay: buton aynı yerde soruya döner (\"Proje silinsin mi? Vazgeç / Sil\"). Uzun açıklama ya da yazarak onay `confirm` diyaloğu, yer yoksa `hold-button`, geri alınabilen işte sorma",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/spinner.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Buton ve İkon"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "inline-confirm",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/inline-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Metin Kutusu (Input)",
@@ -3164,6 +3248,29 @@
       ]
     },
     {
+      "name": "mention-textarea",
+      "type": "registry:ui",
+      "title": "Anmalı Metin Alanı",
+      "description": "Metin içinde kişi anma: \"@\" imlecin altında öneri açar; değer düz metin, kimlikler ayrıca; `MentionText` kaydı aynı işaretle gösterir. Çevrede metin yoksa `combobox`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Form Girişleri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "mention-textarea",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/mention-textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "mesh-gradient",
       "type": "registry:ui",
       "title": "Hareketli Degrade",
@@ -3231,6 +3338,30 @@
       "files": [
         {
           "path": "snippets/ui/money.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "money-field",
+      "type": "registry:ui",
+      "title": "Tutar Alanı",
+      "description": "Para tutarı girişi: yazarken binlik ayraç, hazır tutarlar, ₺/€; dışarı sayı çıkar. Adet `number-field`, gösterim `money`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Form Girişleri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "money-field",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/money-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3722,6 +3853,33 @@
       "files": [
         {
           "path": "snippets/ui/phase-checklist.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-field",
+      "type": "registry:ui",
+      "title": "Telefon Alanı",
+      "description": "Telefon numarası: ülke kodu, yazdıkça gruplama, E.164 çıktı; baştaki 0 ve yapıştırılan +90 ayıklanır. Kısa kod ve dahili `input`",
+      "dependencies": [
+        "lucide-react@^1.51.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Form Girişleri"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "phone-field",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/phone-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6318,6 +6476,30 @@
       ]
     },
     {
+      "name": "waffle-chart",
+      "type": "registry:ui",
+      "title": "Yüz Kare Grafiği (Waffle)",
+      "description": "2-6 parçalı tek bütün, 100 karede: küçük pay sayılarak görülür; kareler en büyük kalan yöntemiyle hep 100. Birkaç bütün yan yana `stacked-bar-chart`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/chart-card.json",
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "waffle-chart",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/waffle-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "wallpaper",
       "type": "registry:ui",
       "title": "Duvar Kağıdı",
@@ -6336,6 +6518,32 @@
       "files": [
         {
           "path": "snippets/ui/wallpaper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "Şelale Grafik (Waterfall)",
+      "description": "Bir tutarın başından sonuna nasıl geldiği (gelir köprüsü, bütçe sapması): satır satır iner, bitiş hesaplanır, 3-8 adım. Birikmeyen kalemde `bar-list`",
+      "dependencies": [
+        "motion@^13.5.1"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": true,
+        "storyId": "waterfall-chart",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/waterfall-chart.tsx",
           "type": "registry:ui"
         }
       ]

@@ -250,6 +250,14 @@ import {
   StepFlowCell,
   SuccessBloomCell,
 } from "./_extras-x";
+import {
+  ApiKeyListCell,
+  CommentThreadCell,
+  InlineConfirmCell,
+  MentionTextareaCell,
+  MoneyFieldCell,
+  PhoneFieldCell,
+} from "./_extras-y";
 import { CellGrid } from "./_ui";
 
 /**
@@ -277,6 +285,7 @@ function TemelGroup() {
       <StatefulButtonCell />
       <SlideConfirmCell />
       <AnimatedIconCell />
+      <InlineConfirmCell />
       <LikeButtonCell />
       <MorphIconCell />
     </CellGrid>
@@ -326,6 +335,9 @@ function FormGroup() {
         <WheelPickerCell />
         <TimeScrubberCell />
         <DialCell />
+        <PhoneFieldCell />
+        <MoneyFieldCell />
+        <MentionTextareaCell />
       </CellGrid>
     </>
   );
@@ -442,6 +454,8 @@ function VeriGroup() {
       <StatusIconCell />
       <IntegrationCardCell />
       <AuditLogCell />
+      <CommentThreadCell />
+      <ApiKeyListCell />
     </CellGrid>
   );
 }

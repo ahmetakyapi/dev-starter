@@ -81,8 +81,10 @@ Kaynak: <örneğin geldiği site> · Galeri: <galeri adresi> · Yakalandı: <tar
 - Öğe envanteri: <hangi öğeler var, hangisi birincil>
 - Hiyerarşi: <göz önce nereye gidiyor, neden>
 - Kırılım: <1280 → 390 arasında ne değişiyor>
+- Ölçüler (kurmadan önce, sayıyla): <yazı boyları, aralıklar, içerik genişliği → bizdeki en yakın token/ölçek adımı>
 - Durumlar: <üzerine gelme, odak, açık menü, kaydırınca yapışma/küçülme>
-- Hareket fikri: <ne hareket ediyor> → <CSS ya da motion/react karşılığı>
+- Hareket: <ne, ne kadar yol, kaç ms, hangi eğri, gecikme> → <CSS ya da motion/react karşılığı>.
+  Kaydırınca oynayan hareket sayısı referanstakini aşmaz; referansta yoksa bizde de yok.
 
 ## Alınmayan (kimlik)
 Renk, yazı tipi, metin, logo, ikon seti, görsel, birebir ölçü, kod.
@@ -108,6 +110,10 @@ Renk, yazı tipi, metin, logo, ikon seti, görsel, birebir ölçü, kod.
 
 ## 5. Ölç
 
+- **İki tur yan yana:** kurulanı referansla aynı genişlikte (1280 ve 390) çek,
+  yan yana koy, ölçülebilir farkları yaz (boşluk, genişlik, satır sayısı, sıra;
+  "daha şık" fark değildir), en büyük üçünü düzelt. Sonra bir kez daha. Üçüncü
+  tur yok: kalan fark ya bilinçli kimlik farkıdır ya kullanıcıya sorulur.
 - `design-reviewer` subagent'ı: 390 ve 1280, iki tema, referansla yan yana.
   Sorular: yapı referans gibi okunuyor mu, kimlik projenin mi, referansın
   rengi ya da metni sızmış mı?

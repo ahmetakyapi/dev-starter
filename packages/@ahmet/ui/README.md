@@ -1,7 +1,7 @@
 # @ahmetakyapi/ui
 
 Türkçe, erişilebilir, token'lı React bileşen kiti: form, katman, veri,
-grafik, yapay zeka, hareket ve doku, tanıtım. 211 bileşen + `Surface`, `Button`,
+grafik, yapay zeka, hareket ve doku, tanıtım. 222 bileşen + `Surface`, `Button`,
 `Chip`, `CustomCursor` ve motion yardımcıları.
 
 Görsel katalog: <https://dev-starter-storybook.vercel.app>
@@ -34,7 +34,7 @@ import { cn, EASE, DUR } from "@ahmetakyapi/ui/core"; // sunucu bileşeninde de 
 
 ## Pakette Olmayanlar
 
-`next/link` ya da Base UI isteyen 32 bileşen (select, combobox, tooltip,
+`next/link` ya da Base UI isteyen 36 bileşen (select, combobox, tooltip,
 toast, data-table, app-shell…) pakette yok: paket Next'e ve headless
 kütüphaneye bağlanmasın diye. Onları kaynak olarak al:
 

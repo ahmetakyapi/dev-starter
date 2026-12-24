@@ -30,12 +30,15 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import { TagInput } from "@/components/ui/tag-input";
 import { Terminal } from "@/components/ui/terminal";
+import { MoneyField } from "@/components/ui/money-field";
+import { PhoneField } from "@/components/ui/phone-field";
 import { Textarea } from "@/components/ui/textarea";
 import { ME, PROMISE_DAYS, TAG_COLORS, TAG_SUGGESTIONS, TICKETS, WORKSPACE } from "./_data";
 import { HelpWell, IntegrationsWell, SystemStatusWell } from "./_settings-extra";
 import { ActivityWell } from "./_extra-l";
 import { SetupWell } from "./_extra-n";
 import { CarrierConnectWell } from "./_extra-x";
+import { ApiKeysWell } from "./_extra-y";
 import { WorkspaceWell } from "./_extra-p";
 import { UsageWell } from "./_extra-w";
 import { DEFAULT_MATRIX, TICKETS_PER_PAGE, type ChannelId, type TableDensity } from "./_state";
@@ -113,7 +116,7 @@ const TABS = [
   { value: "notifications", label: "Bildirimler", sections: [{ id: "ayar-bildirim", label: "Olaylar" }, { id: "ayar-kanal", label: "Kanallar" }, { id: "ayar-ozet", label: "Günlük Özet" }] },
   { value: "workspace", label: "Çalışma Alanı", sections: [{ id: "ayar-kurulum", label: "Kurulum" }, { id: "ayar-alanlar", label: "Alanlar" }, { id: "ayar-satis", label: "Satış" }, { id: "ayar-etiket", label: "Etiketler" }] },
   { value: "usage", label: "Kullanım", sections: [{ id: "ayar-asistan-limit", label: "Asistan" }, { id: "ayar-alan", label: "Dosya Alanı" }, { id: "ayar-etkinlik", label: "Etkinlik" }] },
-  { value: "integrations", label: "Entegrasyonlar", sections: [{ id: "ayar-entegrasyon", label: "Uygulamalar" }, { id: "ayar-kargo", label: "Kargo Firması" }, { id: "ayar-webhook", label: "Webhook" }] },
+  { value: "integrations", label: "Entegrasyonlar", sections: [{ id: "ayar-entegrasyon", label: "Uygulamalar" }, { id: "ayar-kargo", label: "Kargo Firması" }, { id: "ayar-anahtar", label: "API Anahtarları" }, { id: "ayar-webhook", label: "Webhook" }] },
   { value: "help", label: "Yardım", sections: [{ id: "ayar-yardim", label: "Rehberler" }, { id: "ayar-durum", label: "Sistem Durumu" }, { id: "ayar-kisayol", label: "Kısayollar" }] },
 ] as const;
 type SettingsTabId = (typeof TABS)[number]["value"];
@@ -258,6 +261,7 @@ export function AyarlarPage() {
               </div>
             </div>
             <Input label="Ad Soyad" leadingIcon={UserRound} defaultValue={ME.name} autoComplete="name" />
+            <PhoneField label="Cep Telefonu" defaultValue="+905550100012" hint="SMS bildirimi ve giriş kodu bu numaraya gelir." />
             <Input
               label="Yanıt Adresi"
               defaultValue={ME.email.split("@")[0]}
@@ -415,7 +419,7 @@ export function AyarlarPage() {
           <div className="grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-2">
             <Slider label="Temsilcinin Verebileceği En Yüksek İndirim" defaultValue={0.12} min={0} max={0.3} step={0.01} format={{ style: "percent" }} marks={[0, 0.1, 0.2, 0.3]} showMarkLabels />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <NumberField label="En Az Sipariş" defaultValue={2500} min={0} step={250} format={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }} hint="Altında sipariş açılamaz." />
+              <MoneyField label="En Az Sipariş" defaultValue={2500} step={250} presets={[1000, 2500, 5000]} hint="Altında sipariş açılamaz." />
               <NumberField label="Teslim Süresi" defaultValue={PROMISE_DAYS} min={1} max={21} hint="Gün; aşınca sipariş Gecikti olur." />
             </div>
           </div>
@@ -516,6 +520,7 @@ export function AyarlarPage() {
       <>
         <IntegrationsWell />
         <CarrierConnectWell />
+        <ApiKeysWell />
         <Well labelledBy="ayar-webhook" className="lg:col-span-2">
           <WellTitle id="ayar-webhook" hint="Yeni talep açılınca Pusula bu adrese POST atar; imza başlıkta.">
             Webhook ile Bağla

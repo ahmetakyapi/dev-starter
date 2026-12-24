@@ -86,6 +86,9 @@ REVENUE_NOW.forEach((month, i) => {
 });
 const CHANNEL_TOTALS = CHANNEL_MONTHLY.map((values) => sum(values));
 export const CHANNEL_REVENUE = CHANNELS.map((c, i) => ({ ...c, value: CHANNEL_TOTALS[i] }));
+/** Önceki 12 aydan bu yana kanal kanal değişim (şelale): toplamı REVENUE_NOW − REVENUE_BEFORE. */
+const CHANNEL_BEFORE = split(REVENUE_PREV, [34, 45, 21]);
+export const REVENUE_BRIDGE = CHANNELS.map((c, i) => ({ label: c.label, value: CHANNEL_TOTALS[i] - CHANNEL_BEFORE[i] }));
 
 /** Ürün grubu karışımı, kanal başına (satır = kanal, sütun = grup). */
 export const CATEGORIES = [
@@ -518,6 +521,14 @@ export const GROUP_OF: Record<string, GroupId> = {
   "feedback-widget": "durum",
   burst: "hareket",
   "step-flow": "hareket",
+  "phone-field": "form",
+  "money-field": "form",
+  "mention-textarea": "form",
+  "inline-confirm": "buton",
+  "comment-thread": "veri",
+  "api-key-list": "veri",
+  "waterfall-chart": "grafik",
+  "waffle-chart": "grafik",
   "success-bloom": "hareket",
   "candlestick-chart": "grafik",
   "treemap-chart": "grafik",

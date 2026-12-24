@@ -119,7 +119,7 @@ export function AnimatedIconCell() {
 
 export function MorphIconCell() {
   return (
-    <Cell file="morph-icon" name="Dönüşen İkon (Morph)" note="Aynı butonun iki hali arasında çizgiler yeniden dizilir." span={3} size="sm">
+    <Cell file="morph-icon" name="Dönüşen İkon (Morph)" note="Aynı butonun iki hali arasında çizgiler yeniden dizilir." span={2} size="sm">
       <div className="grid justify-items-center">
         <MenuToggle />
       </div>

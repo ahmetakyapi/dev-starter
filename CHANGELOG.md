@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Boşluk turu: sekiz yeni bileşen — 2026-12-24
+
+- Form: `phone-field` (E.164, imleci koruyan gruplama), `money-field` (binlik ayraç, hazır tutarlar), `mention-textarea` ("@" ile kişi).
+- `inline-confirm` (buton yerinde soruya döner), `comment-thread` (tek kat yanıt, "Çözüldü"), `api-key-list` (bir kez görünen anahtar, unutulan anahtar uyarısı).
+- Grafik: `waterfall-chart` (köprü), `waffle-chart` (100 kare). Hepsi Pusula'da ve "Her Şey Bir Arada"da; Storybook `set-y`.
+- `/reference`: ölçüler kurmadan önce sayıyla yazılır, bitince iki tur yan yana karşılaştırma.
+
 ### Konsol denetimi, ölçü sınırları, main öncesi inceleme — 2026-12-24
 
 - Şablonların `verify` skill'i: tarayıcı konsolundaki hatayı dinler; sorun düzelince akış baştan denenir, üçüncü denemede durup rapor yazar.

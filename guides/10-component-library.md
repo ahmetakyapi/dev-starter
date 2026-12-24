@@ -492,6 +492,24 @@ var olanların nasıl bir araya geldiğini gösterir. Gerekçe `machine/skills/d
 | Günlere yayılan iş: şimdi ne yapayım? | Sıradaki adım kartı (neden, süre, gereken, tek birincil buton) + `status-icon`lu görev listesi | Her gün aynı işi yapan kullanıcı; onu doğrudan işine aç |
 | Listedeki uzun iş | `step-flow`: ekran başına tek soru, göndermeden önce kontrol ekranı | İki alanlı kısa form (`sheet` yeter) |
 
+### Boşluk Turu: Eksik Kalan Parçalar (2026-12-24)
+
+| İhtiyaç | Bileşen | Ne zaman DEĞİL |
+|---|---|---|
+| Cep telefonu, iki adımlı giriş numarası | `phone-field` | Kısa kod, dahili hat (`input`) |
+| Fiyat, bütçe, havale tutarı girmek | `money-field` | Adet (`number-field`); göstermek (`money`) |
+| Metnin içinde birini anmak | `mention-textarea` | Yalnız kişi seçmek (`assignee-picker`, `combobox`) |
+| Göreve, tasarıma, satıra bağlı tartışma | `comment-thread` | Canlı konuşma (`chat-thread`); değişiklik geçmişi (`audit-log`) |
+| Satırda silme, iptal | `inline-confirm` | Geri alınabilen iş (sorma, "Geri Al" ver); uzun sonuç (`dialog`); yer yoksa `hold-button` |
+| Geçen aydan bu aya ne değişti | `waterfall-chart` | Birikmeyen kalemler (`bar-list`); zaman içindeki gidiş (`line-chart`) |
+| "Yüz siparişin kaçı iade?" | `waffle-chart` | Altıdan çok parça, yan yana birkaç bütün (`stacked-bar-chart`) |
+| Müşteriye verilen API anahtarları | `api-key-list` | Uygulamanın kendi ortam değişkenleri; izin dökümü (`permission-list`) |
+
+Canlı örnek: Pusula → Görevler (karta basınca tartışma), Raporlar → Satış (köprü ve 100
+lira), Ayarlar → Profil, Satış Kuralları ve Entegrasyonlar. Aynı metni taşıyan görünmez
+katman (anma işareti) alanla aynı puntoda kalmalı: `globals.css` dokunmatikte alanı 16
+piksele çıkarır, katman da `pointer-coarse:` ile çıkar.
+
 ## 5. Klavye Haritaları
 
 ### TreeView (`role="tree"`)

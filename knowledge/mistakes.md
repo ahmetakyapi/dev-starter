@@ -1919,6 +1919,10 @@ bağlantı içinde `DigitRoll`/`SlotText` görürse hata verir.
 içerikten kurulur (gizli metin + görsel kısım `aria-hidden`). Yerelde geçip CI'da düşen a11y testi
 "kararsız" diye geçiştirilmez: koşulu bul ve kaldır.
 
+**Ek (2026-12-24)**: Aynı kural Türkçe `İ`de de düşer: görünen "İptal Et", ad "… anahtarını iptal et".
+Küçültmede `İ` iki karaktere (`i` + nokta) döner, eşleşmez. `aria-label` görünen metinle birebir
+başlar: "İptal Et: Üretim Sunucusu".
+
 ## Açık Karo Projesinden (2026-12-05)
 
 ### 128. Boş Seçici Önizleme Hedeflemesini Tümden Öldürdü

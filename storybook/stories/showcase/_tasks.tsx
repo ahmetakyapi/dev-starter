@@ -17,6 +17,7 @@ import { ME, TODAY, dayKey, num, shortDate } from "./_data";
 import { LaunchPath } from "./_tasks-extra";
 import { TaskViewsWell } from "./_extra-l";
 import { PriceListWell } from "./_extra-n";
+import { TaskComments } from "./_extra-y";
 import { PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 const TODAY_KEY = dayKey(TODAY);
@@ -224,6 +225,7 @@ export function GorevlerPage() {
         }
       >
         {openAt ? (
+          <div className="grid gap-6">
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-6 gap-y-4 text-base">
             <dt className="text-muted">Sorumlu</dt>
             <dd className="flex min-w-0 items-center gap-2 text-strong">
@@ -248,6 +250,8 @@ export function GorevlerPage() {
               {openAt.card.tags?.length ? openAt.card.tags.map((t) => <Badge key={t.label}>{t.label}</Badge>) : <span className="text-muted">Yok</span>}
             </dd>
           </dl>
+          <TaskComments key={openAt.card.id} cardId={openAt.card.id} title="Tartışma" />
+          </div>
         ) : null}
       </Sheet>
     </div>

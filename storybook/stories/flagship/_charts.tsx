@@ -24,6 +24,8 @@ import { StageFlow } from "@/components/ui/stage-flow";
 import { ForecastChart } from "@/components/ui/forecast-chart";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { TreemapChart } from "@/components/ui/treemap-chart";
+import { WaffleChart } from "@/components/ui/waffle-chart";
+import { WaterfallChart } from "@/components/ui/waterfall-chart";
 import { cn } from "@/lib/utils";
 import { MAP_SHAPES, MAP_VIEWBOX } from "../kuzeyova/_map";
 import { href } from "../_lib/href";
@@ -46,8 +48,10 @@ import {
   PRICE_CATEGORIES,
   PRICE_SCORE,
   REVENUE_BEFORE,
+  REVENUE_BRIDGE,
   REVENUE_CHANGE,
   REVENUE_NOW,
+  REVENUE_PREV,
   REVENUE_TOTAL,
   ROAST_PREV,
   ROAST_TOTAL,
@@ -399,6 +403,23 @@ export function Dashboard() {
             className="w-full"
             items={CATEGORIES.map((c) => ({ label: c.label, value: sum(FLOWS.filter((f) => f.target === c.id).map((f) => f.value)) }))}
           />
+        </ChartCard>
+      </Tile>
+
+      <Tile file="waterfall-chart" className="lg:col-span-6">
+        <ChartCard id="g-kopru" label="Ciro Köprüsü · Kanal Kanal" value={fromK(REVENUE_TOTAL)} change={REVENUE_CHANGE} changeLabel="önceki 12 aya göre" action={<FileTag file="waterfall-chart" />}>
+          <WaterfallChart
+            title="Önceki 12 aydan son 12 aya ciro, bin ₺"
+            start={{ label: "Önceki 12 Ay", value: REVENUE_PREV }}
+            steps={REVENUE_BRIDGE}
+            endLabel="Son 12 Ay"
+          />
+        </ChartCard>
+      </Tile>
+
+      <Tile file="waffle-chart" className="lg:col-span-6">
+        <ChartCard id="g-yuz-lira" label="Her 100 Liranın Kanalı · Son 12 Ay" value={fromK(REVENUE_TOTAL)} action={<FileTag file="waffle-chart" />}>
+          <WaffleChart title="Cironun kanallara payı" items={CHANNEL_REVENUE.map((c) => ({ label: c.label, value: c.value, series: c.series, note: fromK(c.value) }))} />
         </ChartCard>
       </Tile>
     </div>

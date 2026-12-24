@@ -55,6 +55,7 @@ import {
   type PeriodStats,
 } from "./_data";
 import { RevenueScenarioWell } from "./_extra-n";
+import { RevenueBridge, ShareNote } from "./_extra-y";
 import { CARD, downloadCsv, PageBar, SectionTitle, Well, WellTitle, useApp } from "./_ui";
 
 type Row = { customer: Customer; orders: number; revenue: number };
@@ -472,6 +473,11 @@ export function RaporlarPage() {
           </>
         )}
       </div>
+      {showSkeleton ? null : (
+        <div className="grid grid-cols-1 gap-4 lg:col-span-3 lg:grid-cols-2">
+          <RevenueBridge s={s} />
+        </div>
+      )}
       <RevenueScenarioWell className="lg:col-span-3" />
     </div>
   );
@@ -720,6 +726,7 @@ export function RaporlarPage() {
                 </div>
               </article>
             </div>
+            <ShareNote />
             <SharePanel
               link={`https://lidya.pusula.app/r/${shared.id}?donem=${shared.period}`}
               access={[

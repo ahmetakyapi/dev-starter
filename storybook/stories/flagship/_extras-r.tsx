@@ -186,7 +186,7 @@ export function ScrollFocusCell() {
 
 export function LikeButtonCell() {
   return (
-    <Cell file="like-button" name="Beğeni" note="Kalp pop, yuvarlanan sayaç, iyimser güncelleme." span={3} align="hug" size="sm">
+    <Cell file="like-button" name="Beğeni" note="Kalp pop, yuvarlanan sayaç, iyimser güncelleme." span={2} align="hug" size="sm">
       <LikeButton count={219} />
     </Cell>
   );

@@ -2774,3 +2774,29 @@ yanındaki metindedir.
 adını taşır ("Çalışma Saatlerini Gir"), son adımınki sonucu ("Salonu Yayınla").
 Buton ürünün yapamadığı işi de vaat etmez. `screen-check` bunu künyede hata,
 kodda gözden geçirilecek satır sayar.
+
+## Boşluk Turu — Eksik Kalan Sekiz Parça (2026-12-24)
+
+Ahmet bir React bileşen kütüphanesinin sitesini verdi ("eklenecek bileşen,
+detay, öğrenilecek şey varsa kapsamlı inceleyip ekle"; ad ve adres depoya
+yazılmaz). 250 bileşenlik kataloğumuzla karşılaştırıldı; çoğunun karşılığı
+vardı, gerçek ürün ekranında eksikliği hissedilen sekizi sıfırdan yazıldı.
+
+**Seçilen:**
+
+- **`phone-field`, `money-field`:** biçimlenen alanda imleç hiç sona atlamaz.
+  Sınır ve eksik hane tuşu yutarak değil sözle söylenir.
+- **`mention-textarea` + `comment-thread`:** değer düz metin kalır, yanıt tek kat.
+- **`inline-confirm`:** onay merdivenine ara basamak: geri alınabiliyorsa sorma →
+  yerinde soru → `hold-button` (yer yoksa) → diyalog (sonuç uzunsa).
+  Odak onaya değil **Vazgeç**e gider (`interaction-craft/reference/focus.md`) ve
+  soru süreyle kendiliğinden kapanmaz: yavaş okuyanın elinden almaz.
+- **`waterfall-chart`:** sütun değil satır; uzun Türkçe adlar döndürülmeden sığar.
+  Toplam çubukları nötr gri: palette yeşil seri "artış" sanılıyordu.
+- **`waffle-chart`, `api-key-list`.** Anahtar listesi tam değeri hiç istemez,
+  yalnız son dört haneyi alır.
+- **`/reference`:** kurmadan önce ölçüler sayıyla yazılır, bitince aynı genişlikte
+  yan yana bakılıp en büyük üç fark iki tur düzeltilir.
+
+**Seçilmeyen:** `references.md` → Değerlendirilip Alınmayanlar. Kaynağın "cümle
+düzeni başlık" kuralı da alınmadı: bizde başlık ve buton Title Case.
