@@ -80,3 +80,5 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-12-22 — Panoda siyah "Talepleri Gör", satır sonunda dolu turuncu hap ve noktalı adım çubuğu — birincil buton vurgu renginde; durum sakin metin, aynı bilgi renkle üç kez söylenmez.
 - 2026-12-24 — Keşke Alsaydım'da genişletilmiş Archivo başlık, yeşil-camgöbeği lekeli koyu zemin ve yeşilin hem marka hem buton hem kazanç rengi olması — "fontlar yazılar çok kötü"; tek sakin aile, tek renk başlık, her rengin tek işi olsun.
 - 2026-12-24 — Keşke Alsaydım'da baştan sona kobalt ekranlar, içinde dolu turuncu alan ve mavi perde geçişi — "çok çok mavi", "çok karmaşık"; zemin nötr kalır, renk yalnız çizgi, alt çizgi ve asıl butonda, önce eksilt.
+- 2026-12-24 — Keşke Alsaydım'ın nötr, yalnız çizgi ve yazıdan kurulu hali — "bu da çok sade olmamış mı"; sakin çevre ister ama ortada ödüllük, ürüne özgü tek bir sahne de ister (`tek-sahne`).
+- 2026-12-24 — Aynı işte sisli, kum dokulu manzara — "bir tık buğulu, daha HD, net olsun"; buğu, sis ve yumuşak kenar yok, düz katman ve keskin çizgi.

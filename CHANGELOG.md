@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### İmza sahne turu — 2026-12-24
+
+- Yeni yön `tek-sahne`: baştan sona taşınan tek fikir, net çizim, sakin çevre.
+- `designer-eye`: `reference/signature-scene.md` (fikri bul, ele, kur, geri dönüşü oku) ve "Sade mi, Boş mu" adımı.
+- Yeni bileşen `data-landscape`: gerçek seriler arka arkaya sırt olur; saf SVG, sunucu bileşeni. Storybook `set-y`, Pusula ve "Her Şey Bir Arada".
+
 ### Boşluk turu: on iki yeni bileşen — 2026-12-24
 
 - Form: `phone-field` (E.164, imleci koruyan gruplama), `money-field` (binlik ayraç, hazır tutarlar), `mention-textarea` ("@" ile kişi).

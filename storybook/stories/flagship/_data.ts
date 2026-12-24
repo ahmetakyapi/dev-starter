@@ -529,6 +529,7 @@ export const GROUP_OF: Record<string, GroupId> = {
   "api-key-list": "veri",
   "waterfall-chart": "grafik",
   "waffle-chart": "grafik",
+  "data-landscape": "grafik",
   "metric-tabs": "grafik",
   "budget-bars": "grafik",
   "session-list": "veri",

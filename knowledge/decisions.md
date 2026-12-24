@@ -2810,3 +2810,17 @@ daha iyi tara" dedi. Site 1440 ve 390 genişlikte gezildi, sekiz parça yeniden 
 - `comment-thread` tek yazma kutusu; `inline-confirm` zeminli buton.
 - Alanlar vitrinde gri kuyuda çıplak değil, kullanıldıkları kartın içinde durur.
 - Eklenen dört parça: `metric-tabs`, `budget-bars`, `session-list`, `delivery-log`.
+
+## İmza Sahne Turu (24 Aralık 2026)
+
+Keşke Alsaydım bir günde üç kez döndü: kobalt ("çok mavi"), nötr ("çok sade"),
+manzara ("buğulu, net olsun"). Kalıplarımız düzeni ve davranışı anlatıyordu,
+sayfanın ortasına ne konacağını anlatmıyordu.
+
+**Seçilen:** `tek-sahne` yönü, `designer-eye/reference/signature-scene.md` (fikri
+bulma, eleme, netlik, geri dönüşü okuma) ve `data-landscape` bileşeni. Bileşen
+saf SVG: sunucuda çizilir, her yoğunlukta keskin kalır. Canlı dönüşüm ve kaydırmaya
+bağlı sahne projede WebGL ile yapıldı, kütüphaneye alınmadı (tek projede sınandı).
+
+**Seçilmeyen:** 32 beceriyi ayrı ayrı almak (`interaction-craft` ile çakışıyor);
+ürünle ilgisiz 3B sahne; yeni bir skill (tasarım kararı zaten `designer-eye`ın işi).

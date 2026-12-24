@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ApiKeyList, type ApiKey } from "@/components/ui/api-key-list";
 import { ChartCard } from "@/components/ui/chart-card";
 import { CommentThread, type ThreadComment } from "@/components/ui/comment-thread";
+import { DataLandscape } from "@/components/ui/data-landscape";
 import { DeliveryLog, type Delivery } from "@/components/ui/delivery-log";
 import { InlineConfirm } from "@/components/ui/inline-confirm";
 import { MentionTextarea, type MentionPerson } from "@/components/ui/mention-textarea";
@@ -21,7 +22,7 @@ import { sampleKey } from "../_lib/sampleKey";
  * Pusula: Boşluk Turu (24 Aralık 2026).
  *   - Görevler: açık kartın altında tartışma (`TaskComments`); kendi yorumunu
  *     yerinde onayla silersin (`InlineConfirm`).
- *   - Raporlar: ciro köprüsü ve 100 liranın kanalı (`RevenueBridge`), rapor
+ *   - Raporlar: biriken cironun manzarası, ciro köprüsü ve 100 liranın kanalı (`RevenueBridge`), rapor
  *     paylaşırken anmalı not (`ShareNote`).
  *   - Raporlar, Satış: dört gösterge, basılanın grafiği (`SalesMetrics`);
  *     Teslimat: kargo firmalarının bütçesi (`CarrierBudget`).
@@ -91,9 +92,30 @@ export function RevenueBridge({ s }: { s: PeriodStats }) {
   const before = ORDERS.filter((o) => o.date >= s.prevWindow.start && o.date < s.prevWindow.end);
   const by = (list: readonly { channel: string; total: number }[], channel: string) => list.filter((o) => o.channel === channel).reduce((sum, o) => sum + o.total, 0);
   // Adımlar toplamın yanında küçük: eksen kırpılır, grafik bunu altında yazar.
+  const DAY = 86_400_000;
+  /** Dönemin gün gün biriken cirosu: iki dönem aynı ölçekte yan yana. */
+  const pile = (list: readonly { date: Date; total: number }[], window: { start: Date; end: Date }) => {
+    const days = Math.max(2, Math.round((window.end.getTime() - window.start.getTime()) / DAY));
+    const steps = Math.min(days, 48);
+    return Array.from({ length: steps + 1 }, (_, i) => {
+      const until = window.start.getTime() + (i / steps) * (window.end.getTime() - window.start.getTime());
+      return list.reduce((sum, o) => (o.date.getTime() <= until ? sum + o.total : sum), 0);
+    });
+  };
   const from = Math.floor((Math.min(s.revenue, s.prevRevenue) * 0.7) / 50_000) * 50_000;
   return (
     <>
+      <DataLandscape
+        summary={`Bu dönem ${tl.format(s.revenue)}, önceki dönem ${tl.format(s.prevRevenue)} ciro birikti`}
+        className="h-120 rounded-xl ring-1 ring-line-soft lg:col-span-2"
+        sun={[0.86, 0.84]}
+        ridges={[
+          { id: "simdi", values: pile(s.orders, s.window), front: true, tone: 1, label: "Bu Dönem", value: tl.format(s.revenue) },
+          { id: "once", values: pile(before, s.prevWindow), front: true, tone: 4, label: "Önceki Dönem", value: tl.format(s.prevRevenue) },
+        ]}
+      >
+        <h3 className="max-w-md p-5 text-title font-semibold tracking-tight text-balance sm:p-7 sm:text-display">Ciro Nasıl Birikti</h3>
+      </DataLandscape>
       <ChartCard className={CARD} id="rapor-kopru" label="Ciro Köprüsü · Kanal Kanal" value={tl.format(s.revenue)} change={s.revenueChange}>
         <WaterfallChart
           title="Önceki dönemden bu döneme ciro"

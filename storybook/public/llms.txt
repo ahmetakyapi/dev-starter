@@ -1,6 +1,6 @@
 # dev-starter UI
 
-> 262 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
+> 263 kopyala-yapıştır React bileşeni (Next 16, React 19, Tailwind v4, motion/react). Paket değil kaynak: dosya projeye kopyalanır, renkler projenin token'larından gelir.
 
 ## Nasıl Kullanılır
 
@@ -305,6 +305,7 @@ Kurallar: sabit renk ve `dark:` yazılmaz, tema token sınıflarıyla döner; va
 - [Sütun Grafiği](https://dev-starter-storybook.vercel.app/r/track-bar-chart.json) `track-bar-chart`: Sıralı tek seri (ay, gün), iz üstünde sütun; `threshold` ile hedef çizgisi, aşan sütun `warning` (sunucu bileşeni)
 - [Şelale Grafik (Waterfall)](https://dev-starter-storybook.vercel.app/r/waterfall-chart.json) `waterfall-chart`: Bir tutarın başından sonuna nasıl geldiği (gelir köprüsü, bütçe sapması): geniş yerde bağlı sütunlar, dar yerde tam genişlik satırlar; bitiş hesaplanır, 3-8 adım. Birikmeyen kalemde `bar-list`
 - [Tahmin Grafiği](https://dev-starter-storybook.vercel.app/r/forecast-chart.json) `forecast-chart`: Tek ölçünün geçmişi ve iki geleceği (marj, ciro, kapasite): gerçekleşen çizgi bugünden sonra "mevcut yol" ve "değişikliklerle yol"a ayrılır; olası aralık bandı, hedef çizgisi; Y ekseni sıfırdan başlamaz
+- [Veri Manzarası](https://dev-starter-storybook.vercel.app/r/data-landscape.json) `data-landscape`: Sayfanın tek büyük sahnesi: gerçek seriler arka arkaya sırt olur, öndeki bir iki sırt konu, aralarındaki toprak fark; gökte başlık (`children`), ucunda değer etiketi. Kesin okuma `area-chart` (sunucu bileşeni)
 - [Yığılı Sütun Grafiği](https://dev-starter-storybook.vercel.app/r/stacked-bar-chart.json) `stacked-bar-chart`: Bir toplamın neyden oluştuğu: günün/ayın sütunu serilerin yığılı hali; vurgulu sütun doygun, balon "44/gün"
 - [Yüz Kare Grafiği (Waffle)](https://dev-starter-storybook.vercel.app/r/waffle-chart.json) `waffle-chart`: 2-6 parçalı tek bütün, 100 karede: küçük pay sayılarak görülür; kareler en büyük kalan yöntemiyle hep 100. Birkaç bütün yan yana `stacked-bar-chart`
 

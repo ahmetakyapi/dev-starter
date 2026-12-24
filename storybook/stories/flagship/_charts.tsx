@@ -26,6 +26,7 @@ import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { TreemapChart } from "@/components/ui/treemap-chart";
 import { BudgetBars } from "@/components/ui/budget-bars";
 import { MetricTabs } from "@/components/ui/metric-tabs";
+import { DataLandscape } from "@/components/ui/data-landscape";
 import { WaffleChart } from "@/components/ui/waffle-chart";
 import { WaterfallChart } from "@/components/ui/waterfall-chart";
 import { cn } from "@/lib/utils";
@@ -70,6 +71,9 @@ import {
   num,
   sum,
 } from "./_data";
+
+/** Birikimli toplam: her ay öncekilerin üstüne biner. */
+const runningTotal = (values: readonly number[]) => values.map((_, i) => values.slice(0, i + 1).reduce((total, value) => total + value, 0));
 
 /** Çiğ kahve endeksi, Ekim 2026 iş günleri (ÖRNEK). */
 const CANDLES = [
@@ -428,6 +432,24 @@ export function Dashboard() {
         <ChartCard id="g-yuz-lira" label="Her 100 Liranın Kanalı · Son 12 Ay" value={fromK(REVENUE_TOTAL)} action={<FileTag file="waffle-chart" />}>
           <WaffleChart title="Cironun kanallara payı" items={CHANNEL_REVENUE.map((c) => ({ label: c.label, value: c.value, series: c.series, note: fromK(c.value) }))} />
         </ChartCard>
+      </Tile>
+
+      <Tile file="data-landscape" className="lg:col-span-12">
+        <DataLandscape
+          summary={`Son 12 ayın birikimli cirosu ${fromK(REVENUE_TOTAL)}, önceki 12 ay ${fromK(REVENUE_PREV)}`}
+          className="min-h-120 rounded-xl ring-1 ring-line-soft"
+          sun={[0.88, 0.82]}
+          ridges={[
+            ...CHANNEL_MONTHLY.slice(0, 3).map((values, i) => ({ id: `kanal-${i}`, values })),
+            { id: "son", values: runningTotal(REVENUE_NOW), front: true, tone: 2, label: "Son 12 Ay", value: fromK(REVENUE_TOTAL) },
+            { id: "onceki", values: runningTotal(REVENUE_BEFORE), front: true, tone: 4, label: "Önceki 12 Ay", value: fromK(REVENUE_PREV) },
+          ]}
+        >
+          <div className="grid justify-items-start gap-3 p-5 sm:p-8">
+            <h3 className="max-w-md text-title font-semibold tracking-tight text-balance sm:text-display">Bir Yılda Biriken Ciro</h3>
+            <FileTag file="data-landscape" />
+          </div>
+        </DataLandscape>
       </Tile>
 
       <Tile file="metric-tabs" className="lg:col-span-7">

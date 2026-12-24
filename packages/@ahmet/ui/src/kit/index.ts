@@ -47,6 +47,7 @@ export * from "./context-meter";
 export * from "./copy-button";
 export * from "./corner-label";
 export * from "./corner-mascot";
+export * from "./data-landscape";
 export * from "./date-calendar";
 export * from "./delivery-log";
 export * from "./demo-frame";

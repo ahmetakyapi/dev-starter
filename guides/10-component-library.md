@@ -503,6 +503,7 @@ var olanların nasıl bir araya geldiğini gösterir. Gerekçe `machine/skills/d
 | Satırda silme, iptal | `inline-confirm` | Geri alınabilen iş (sorma, "Geri Al" ver); uzun sonuç (`dialog`); yer yoksa `hold-button` |
 | Geçen aydan bu aya ne değişti | `waterfall-chart` | Birikmeyen kalemler (`bar-list`); zaman içindeki gidiş (`line-chart`) |
 | "Yüz siparişin kaçı iade?" | `waffle-chart` | Altıdan çok parça, yan yana birkaç bütün (`stacked-bar-chart`) |
+| Kahramanda, panonun başında verinin kendisi tek büyük sahne olsun | `data-landscape` | Kesin değer okumak (`area-chart`); verisi olmayan süs; aynı ekranda ikinci kez |
 | Dört sayıdan hangisine baksam grafiği | `metric-tabs` | Grafiği olmayan sayılar (`stat-strip`); içerik sayıya bağlı değil (`tabs`) |
 | Ayrılan bütçeyi kim aştı | `budget-bars` | Tek kota (`meter`); bütçesi olmayan sıralama (`bar-list`) |
 | Hesabıma hangi cihazdan girilmiş | `session-list` | Kim ne yaptı dökümü (`audit-log`) |

@@ -289,6 +289,26 @@ Biçim, Hero, Kabuk, Kart, Popup, Grafik, Boş Durum, Hareket, Yasak) eksiksiz y
 - **Örnek:** Storybook → Örnek Sayfalar/Gece Stüdyosu (`sample-night-studio`); parçalar `eclipse-horizon`, `flank-showcase`, `case-study-card`, `stat-strip`, `marquee`, `tone-text`, `accordion`, `site-footer`.
 - **Yasak:** ikinci vurgu rengi ya da siyah/beyaz karışık asıl buton (bütün asıl eylemler aynı renkte); doğrulanamayan sayı ve uydurma müşteri yorumu (örnekse "ÖRNEK" künyesi); sahte geri sayım ve kıtlık ("Son 3 Yer"); her bölümde serif italik (yalnız ikinci satır ve alıntı); açık tema zorlaması (yön koyu; açık tema isteniyorsa başka yön); gradyan metin; neon parıltılı çerçeve; stok fotoğraf ekip resmi yerine.
 
+### `tek-sahne` — Tek Sahne ve İmza Fikir
+
+- **Etiket:** sektor=finans,yatirim,enerji,iklim,tarim,seyahat,spor,lojistik,tuketici · kitle=tuketici,genel,genc · yogunluk=dusuk,orta · ton=cesur,zarif,enerjik · tema=acik,koyu · tur=landing,uygulama
+- **Ne zaman:** Ürün tek cümlede anlatılabiliyor ve akılda kalması isteniyorsa. Ödüllü sitelerin ortak yanı: bölüm bölüm hüner değil, baştan sona taşınan BİR sahne. Sakin ekran "çok sade" bulunduysa buraya bak; çözüm renk ve kart eklemek değil, bir fikir bulmaktır.
+- **Fikir:** sahne ürünün kendi malzemesinden çıkar ve bir şey ÖLÇER (fiyat geçmişi → arazi, rota → kıvrılan yol, ses → ufuk çizgisi). "Bunu rakip sitesine koysam da durur mu?" Durursa süstür. Bulma yolu: `machine/skills/designer-eye/reference/signature-scene.md`.
+- **Palet:** nötr zemin; bütün renk sahnenin içinde ve oradan türer (gök, toprak, disk). Asıl buton tek renk. Aynı sahnenin gecesi koyu temadır: güneş ay olur, renk ters çevrilmez.
+- **Yazı:** tek grotesk; kahraman 56-104 px, sıkı aralık, iki satır. Geri kalan her yazı küçük ve sakin; boy farkı en az dört kat.
+- **Biçim:** kahraman tam ekran ve çerçevesiz; içerideki sahneler 2rem köşeli. Bölümler arası 8-12rem.
+- **Hero:** başlık sahnenin göğüne yazılır; form varsa cümlenin içindedir. `data-landscape`, veri yoksa `wallpaper` / `horizon-scene`.
+- **Kabuk:** sayfa başında saydam üst çubuk, kaydırınca zemin alır. Uygulama içi kabuk nötr kalır.
+- **Kart:** küçük sahne + altında ad ve tek sayı; ızgara hafif kademeli. Kutu içinde kutu yok.
+- **Popup:** nötr; sahne pencereye girmez.
+- **Grafik:** sahnenin kendisi grafiktir; cetvel, değer etiketi ve klavye çalışır. Yanına ikinci grafik konmaz.
+- **Boş Durum:** aynı sahne verisiz haliyle: düz ova, tek cümle, tek eylem.
+- **Hareket:** tek saat: veri değişince sahne ekrandaki halinden yenisine 1-1,2 sn'de döner. Bir bölüm kaydırmaya bağlanabilir (sahne okurla büyür). Boşta dönen döngü yok.
+- **Netlik:** buğu, sis, kum ve yumuşak kenar yok; derinlik düz tonlu katmandan gelir. Durunca kare ekranın kendi pikselinde çizilir. Sahnenin üstündeki rakam kendi zeminindedir.
+- **Nerede durur:** kahraman, pano başı, sonuç, giriş, 404. Liste, form, ayar ve tabloda YOK.
+- **Örnek:** Keşke Alsaydım (fiyatların arazisi); Storybook → Grafikler/Veri Manzarası.
+- **Yasak:** birden çok fikir; ürünle ilgisiz 3B nesne; sahneyi yarı saydam zemin yapıp üstüne kart dizmek; stok fotoğraf; tek marka renginin bütün ekranı kaplaması; hareket kapalıyken boş kalan sahne.
+
 ---
 
 ## Seçim Matrisi
@@ -317,7 +337,7 @@ cevapları kendisi çıkarır, üç adayı sıralar ve birini **Önerilen** diye
 yalnız üründen çıkmayan soruyu sorar. Kullanıcı "sen seç" derse önerilenle ilerlenir ve
 gerekçe `direction-reason`a yazılır. Tür ipuçları: oturumlu ve kayıt merkezli iş → `notr-masa`;
 günde yüzlerce satır taranıyor → `veri-yogun`; hizmet satan kurumsal tanıtım → `acik-karo`;
-kişisel ya da stüdyo işi → `sakin-akis`; ürün yapan ekip kendini satıyor (uygulama stüdyosu, yazılım ajansı) → `gece-studyo`. İpucu puanlamanın yerini tutmaz, onu açıklar.
+kişisel ya da stüdyo işi → `sakin-akis`; ürün yapan ekip kendini satıyor (uygulama stüdyosu, yazılım ajansı) → `gece-studyo`; tek cümlelik fikri olan ve akılda kalması istenen ürün → `tek-sahne`. İpucu puanlamanın yerini tutmaz, onu açıklar.
 
 **Site ve paneli birlikte olan proje:** yön siteye göre seçilir; panel aynı paleti taşır ama
 düzenini `notr-masa`dan alabilir (kabuk, yan panel, komut penceresi). `docs/DESIGN.md`de

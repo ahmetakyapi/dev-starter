@@ -1629,6 +1629,33 @@
       "palettes": false
     },
     {
+      "name": "data-landscape",
+      "title": "Veri Manzarası",
+      "category": "Grafik",
+      "description": "Sayfanın tek büyük sahnesi: gerçek seriler arka arkaya sırt olur, öndeki bir iki sırt konu, aralarındaki toprak fark; gökte başlık (`children`), ucunda değer etiketi. Kesin okuma `area-chart`",
+      "file": "snippets/ui/data-landscape.tsx",
+      "client": false,
+      "storyId": "data-landscape",
+      "exports": {
+        "values": [
+          "spreadEnds",
+          "DataLandscape"
+        ],
+        "types": [
+          "LandscapeRidge"
+        ]
+      },
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
       "name": "data-table",
       "title": "Veri Tablosu",
       "category": "Veri",

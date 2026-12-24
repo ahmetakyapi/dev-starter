@@ -155,6 +155,12 @@ gerekçesi varsa kalır; gerekçeyi yazamıyorsan çıkar:
 - dört sayılık istatistik şeridi, sayılar doğrulanamıyorken
 - her bölümün kaydırınca aynı biçimde aşağıdan gelmesi
 
+### Sade mi, Boş mu
+
+Tanıtım, pano başı, sonuç ve giriş ekranında kalıplar doğru ama akılda bir şey
+kalmıyorsa `reference/signature-scene.md`yi oku: ürünün kendi malzemesinden TEK
+sahne kurulur, çevresi sakin kalır. "Çok sade" sözünün cevabı kart ve renk değildir.
+
 ## 4. Eleştir — Kendi Ekran Görüntüne
 
 Kod bitince ekranı aç, 1440 ve 390'da, iki temada görüntüsünü al ve başka
@@ -197,6 +203,10 @@ bitiş durumları çizildi, iki genişlik ve iki temada gerçekten bakıldı.
 
 Her düzeltme tarihli tek satırla girer.
 
+- 2026-12-24: önce tek renge boğulan, sonra renksiz ve fikirsiz kalan sayfa; ikisi
+  de aynı eksik, ortada ürünün kendi fikri yok (`reference/signature-scene.md`).
+- 2026-12-24: sise ve kum dokusuna gömülen sahne "buğulu" bulundu; derinlik düz
+  katmandan gelir, kenar nettir.
 - 2026-12-21: panel boyunca uzayan, geçişli ve parlak "₺8.900 Onayla" butonu;
   öne çıkarmak için büyütme ve parlatma, çevresini sadeleştir.
 - 2026-12-18: telefon maketi içerik kadar uzatıldı, aynı gün geri alındı; bir

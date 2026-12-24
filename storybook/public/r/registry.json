@@ -1528,6 +1528,29 @@
       ]
     },
     {
+      "name": "data-landscape",
+      "type": "registry:ui",
+      "title": "Veri Manzarası",
+      "description": "Sayfanın tek büyük sahnesi: gerçek seriler arka arkaya sırt olur, öndeki bir iki sırt konu, aralarındaki toprak fark; gökte başlık (`children`), ucunda değer etiketi. Kesin okuma `area-chart`",
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+      ],
+      "categories": [
+        "Grafik"
+      ],
+      "meta": {
+        "client": false,
+        "storyId": "data-landscape",
+        "palettes": false
+      },
+      "files": [
+        {
+          "path": "snippets/ui/data-landscape.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:ui",
       "title": "Veri Tablosu",
