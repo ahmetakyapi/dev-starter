@@ -1,5 +1,9 @@
 # Görsel Hafıza: Keşke Alsaydım
 
+> **Değişti (24 Aralık 2026):** yazı, renk ve logo yenilendi; aşağıdaki palet ve Archivo
+> bölümleri eski sürümü anlatır. Güncel kaynak: projenin `frontend/src/index.css` dosyası ve
+> `CLAUDE.md` → Frontend rules.
+
 > **Kaynak:** `~/Desktop/Projects/keskealsaydim/frontend/src/index.css`,
 > `tailwind.config.js`, `components/ui/` — doğrulandı 2026-08-17 (uçtan uca revizyon sonrası)
 

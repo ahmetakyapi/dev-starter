@@ -20,6 +20,7 @@ yazılmaz. Satırlar eskiden yeniye dizilir; yeni kayıt EN ALTA eklenir.
 | — | Ramazan Vakitleri | — | mor + pembe (koyu) | — | — | Yön sistemi öncesi; `knowledge/themes/ramazan-vakitleri.md` |
 | 2026-11-28 | Açılış Zili | fintek-keskin | signature (mavi) | geri sayım + endeks destesi | ust-cubuk | Görsel Tur 3: mavi degrade kimlik korunarak yoğunluk azaltıldı (uzun liste katlanır, künye bir kez, sayı yerine ölçer/logo çizimi); `sakin-akis` ürün dili maketle denendi, sahibi "degrade ve logolar kalsın" dedi. `knowledge/themes/acilis-zili.md` § 10 |
 | 2026-12-05 | Taybot Gıda | acik-karo | marka (mavi + lacivert, açık) | ikon karoları + üç büyük kart | ust-cubuk | Gıda lojistiği tanıtım sitesi, franchise görüşmesine referans; beş maketten sahibi seçti. Yönün kaynağı bu proje |
+| 2026-12-24 | Keşke Alsaydım | fintek-keskin | kobalt + kehribar (nötr zemin) | canlı karşılaştırma | sol-menu | Zümrüt + cyan kimliğin yerine: yeşil/kırmızı yalnız kazanç/kayıp, kobalt "aldığın", kehribar "alsaydın". Google Sans (₺ ve `tnum` dosyadan ölçüldü). `knowledge/themes/keskealsaydim.md` eski kimliği anlatır |
 
 <!-- Yeni kayıt örneği (yorum satırı, sayılmaz):
 | 2026-12-01 | Proje Adı | veri-yogun | signature | live-data | sol-menu | tek cümle gerekçe |
