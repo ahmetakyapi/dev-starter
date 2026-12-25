@@ -4,7 +4,7 @@ import { m, useInView, useReducedMotion } from "motion/react";
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { cn } from "@/lib/utils";
 import { SERIES_BG, type Series } from "@/components/ui/chart-card";
-import { monotonePath, niceTicks, segments, tickPlan } from "@/components/ui/area-chart";
+import { isLone, monotonePath, niceTicks, segments, tickPlan } from "@/components/ui/area-chart";
 
 /**
  * Çizgi grafiği: sıralı bir eksende 2-5 seriyi KIYASLAMAK için (kanal başına
@@ -338,28 +338,30 @@ export function LineChart({
             </svg>
 
             {/* Veri noktası halkaları: HTML, esnemede yuvarlak kalsın */}
-            {markers
-              ? shown.map(({ s, i: si }) =>
-                  s.values.map((v, i) => v === null ? null : (
+            {shown.map(({ s, i: si }) =>
+              s.values.map((v, i) =>
+                // İşaret kapalıyken de tek kalan ölçüm nokta alır: çizgisi yoktur.
+                v === null || !(markers || isLone(s.values, i)) ? null : (
+                  <span
+                    key={`${s.label}-${i}`}
+                    aria-hidden
+                    data-lone={isLone(s.values, i) || undefined}
+                    className={cn(
+                      "pointer-events-none absolute top-0 h-full w-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
+                      !seen && "opacity-0 motion-reduce:opacity-100",
+                    )}
+                    style={{ left: `${pct(i)}%`, transform: `translateY(${100 - hPct(v)}%)` }}
+                  >
                     <span
-                      key={`${s.label}-${i}`}
-                      aria-hidden
                       className={cn(
-                        "pointer-events-none absolute top-0 h-full w-0 transition-transform duration-300 ease-out motion-reduce:transition-none",
-                        !seen && "opacity-0 motion-reduce:opacity-100",
+                        "absolute top-0 left-0 size-2 -translate-1/2 rounded-full border-2 bg-overlay",
+                        ["border-chart-1", "border-chart-2", "border-chart-3", "border-chart-4", "border-chart-5", "border-chart-6"][tone(s, si)],
                       )}
-                      style={{ left: `${pct(i)}%`, transform: `translateY(${100 - hPct(v)}%)` }}
-                    >
-                      <span
-                        className={cn(
-                          "absolute top-0 left-0 size-2 -translate-1/2 rounded-full border-2 bg-overlay",
-                          ["border-chart-1", "border-chart-2", "border-chart-3", "border-chart-4", "border-chart-5", "border-chart-6"][tone(s, si)],
-                        )}
-                      />
-                    </span>
-                  )),
-                )
-              : null}
+                    />
+                  </span>
+                ),
+              ),
+            )}
 
             {target ? (
               <span

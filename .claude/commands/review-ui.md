@@ -51,6 +51,13 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Liste satırında tek durum rozeti (istisna olan), gerekçe tek satır; üst üste
      rozet yığını satırı şişiriyor mu
 
+4a. **Eksiltme** (`~/dev-starter/guides/05-components.md` § 9)
+   - Aynı bilgi sayfada bir kez mi; aynı kavram bütün ekranlarda aynı adla mı?
+   - Rozet yalnız istisnada mı; alan açıklaması etiketi tekrarlıyor mu?
+   - Kullanıcının bir şey yapmadığı sayaç, zaman damgası, gösterge kutusu var mı?
+   - 1440 × 780'de asıl iş ilk ekranda mı; sekme ve süzgeç adreste mi?
+   - Diyalog üstüne diyalog açılıyor mu; seçili sekme kalınlaşıp komşuyu itiyor mu?
+
 4b. **Yönlendirme** (`~/dev-starter/machine/skills/designer-eye/SKILL.md`)
    - `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs` koş: ✗ bulguyu yaz, ? bulguya bağlamda bak
    - Ekranın tek işi bir cümleyle söylenebiliyor mu; ilk bakışta sıradaki adım belli mi?

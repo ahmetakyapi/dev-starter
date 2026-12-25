@@ -35,11 +35,12 @@ export const Default: Story = {
     const status = canvas.getByRole("status");
     await expect(status).toBeEmptyDOMElement();
     // Genişlik durumla değişmez: bütün yüzler aynı hücrede, en genişi boyu verir.
+    // Pay 0,05 px: tarayıcı genişliği 1/64 px adımla yuvarlar, tam eşitlik ara sıra düşüyordu.
     // (Hareket azaltma sıfırlaması görünürlüğe 1 ms geçiş verir: ad bir kare sonra oturur, waitFor bu yüzden.)
     const width = button.getBoundingClientRect().width;
 
     await userEvent.click(button);
-    await expect(button.getBoundingClientRect().width).toBe(width);
+    await expect(button.getBoundingClientRect().width).toBeCloseTo(width, 1);
     await expect(button).toHaveAttribute("aria-busy", "true");
     await waitFor(() => expect(button).toHaveAccessibleName("Kaydediliyor"));
     // Yüklenirken ikinci tıklama yutulur.
@@ -49,7 +50,7 @@ export const Default: Story = {
     await waitFor(() => expect(status).toHaveTextContent("Kaydedildi"));
     await expect(button).not.toHaveAttribute("aria-busy");
     await waitFor(() => expect(button).toHaveAccessibleName("Kaydedildi"));
-    await expect(button.getBoundingClientRect().width).toBe(width);
+    await expect(button.getBoundingClientRect().width).toBeCloseTo(width, 1);
     // Başarı yüzünde de tıklama yeni istek açmaz.
     await userEvent.click(button);
     await expect(args.onAction).toHaveBeenCalledTimes(1);
@@ -139,6 +140,6 @@ export const Fluid: Story = {
     const before = button.getBoundingClientRect().width;
     await userEvent.click(button);
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Sipariş Alındı"));
-    await expect(button.getBoundingClientRect().width).toBe(before);
+    await expect(button.getBoundingClientRect().width).toBeCloseTo(before, 1);
   },
 };

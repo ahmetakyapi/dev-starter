@@ -2810,3 +2810,25 @@ daha iyi tara" dedi. Site 1440 ve 390 genişlikte gezildi, sekiz parça yeniden 
 - `comment-thread` tek yazma kutusu; `inline-confirm` zeminli buton.
 - Alanlar vitrinde gri kuyuda çıplak değil, kullanıldıkları kartın içinde durur.
 - Eklenen dört parça: `metric-tabs`, `budget-bars`, `session-list`, `delivery-log`.
+
+---
+
+## Eksiltme Turu — Bitmeden Önce Ne Çıkar (2026-12-25)
+
+Ahmet bir "arayüzden yapay zeka izini sil" kural listesi verdi (ad ve adres depoya
+yazılmaz; lisansı belirsiz, metin alınmadı). Tek dosya, 40 kadar kısa kural. Yarısından
+çoğu bizde ölçülür halde vardı (tek kenarlı şerit, tek birincil buton, noktalı rozet,
+kart içinde kart, eylem adı taşıyan buton). Ayrı skill açılmadı: eksikler var olan yerlere girdi.
+
+**Seçilen:** `guides/05` § 9 (bilgi bir kez, rozet yalnız istisnada, açıklama ancak yazılacak
+şeyi değiştiriyorsa, ilk ekranda asıl iş, süzgeç adreste, kardeş ekranlar, silinenin arkası);
+seçimde ağırlık sabit, iç içe diyalog yok, tek iskelet (`interaction-craft`). "Tek kalan noktayı
+göster" kuralı bizde gerçek bir hata buldu: iki boşluk arasındaki ölçüm çizilmiyordu.
+
+**Seçilmeyen, çünkü kararımızla çelişiyor:**
+
+- Künye ve orta nokta ayracı yasağı: ikisi de kimliğimizde ölçüyle var (bölümde en çok iki künye).
+- Bütün degradelerin yasağı: marka degradesi üç yerde serbest (`rules/design-tokens.md`).
+- Grafikte düz çizgi ve köşeli işaret: eğrimiz monoton, verinin dışına taşmaz.
+- Açıklamayı ipucuna taşımak: telefonda ipucu açılmaz. Gereksizse silinir, gerekliyse görünür.
+- Üç taslak çizip seçtirmek: `designer-eye` tek öneri getirir, gerekçesini söyler.

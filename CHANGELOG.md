@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Eksiltme turu: ekrandan ne çıkar — 2026-12-25
+
+- `guides/05` § 9 "Eksiltme": bilgi bir kez, rozet yalnız istisnada, etiketi tekrarlayan açıklama yok, ilk ekranda asıl iş, süzgeç adreste. `/review-ui` 4a ve `designer-eye` aynı listeye bakar.
+- `interaction-craft`: seçili sekme kalınlaşmaz, diyalog üstüne diyalog açılmaz, bir beklemede tek iskelet.
+- `area-chart`, `line-chart`: iki boşluk arasında tek kalan ölçüm artık nokta olarak görünür (eskiden hiç çizilmiyordu). `insight-callout` varsayılan ikonu ampul.
+
 ### Boşluk turu: on iki yeni bileşen — 2026-12-24
 
 - Form: `phone-field` (E.164, imleci koruyan gruplama), `money-field` (binlik ayraç, hazır tutarlar), `mention-textarea` ("@" ile kişi).

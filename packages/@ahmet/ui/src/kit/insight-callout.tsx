@@ -1,5 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { CircleCheck, Sparkles, TriangleAlert, type LucideIcon } from "lucide-react";
+import { CircleCheck, Lightbulb, TriangleAlert, type LucideIcon } from "lucide-react";
 import { useId, type ElementType, type ReactNode } from "react";
 import { cn } from "../utils";
 
@@ -26,7 +26,8 @@ import { cn } from "../utils";
  * Önerinin kaynağı bir model ise etiketi çağıran dürüstçe yazar ("Model
  * önerisi"), kural motoruysa "Kural".
  *
- * İKON süstür (`aria-hidden`), `icon` ile değişir. Başlık `h3` varsayılan;
+ * İKON süstür (`aria-hidden`), `icon` ile değişir. Varsayılan ampul: parıltı ikonu
+ * "bunu yapay zeka yazdı" der, onu yalnız gerçekten öyleyse çağıran verir. Başlık `h3` varsayılan;
  * sayfanın başlık sırasına uysun diye `headingLevel` (2-6). Kutu `aside` ve
  * başlığıyla adlanır. Eylemler `actions` yuvasında (ikincil buton/bağlantı,
  * en çok iki).
@@ -42,7 +43,7 @@ import { cn } from "../utils";
  */
 
 const KINDS = {
-  insight: { icon: Sparkles, wash: "bg-primary-wash border-primary/15", ink: "text-primary-ink", label: "Öneri" },
+  insight: { icon: Lightbulb, wash: "bg-primary-wash border-primary/15", ink: "text-primary-ink", label: "Öneri" },
   warning: { icon: TriangleAlert, wash: "bg-warning-wash border-warning/20", ink: "text-warning", label: "Dikkat" },
   success: { icon: CircleCheck, wash: "bg-success-wash border-success/15", ink: "text-success", label: "Sonuç" },
 } as const satisfies Record<string, { icon: LucideIcon; wash: string; ink: string; label: string }>;

@@ -244,6 +244,9 @@ Veri gösteren her panelin dört hali vardır; tasarımda dördü de çizilir:
   ayakta kalır. Bu bir hata değil, beklenen davranış.
 - Hata mesajı cümledir, kullanıcının diliyle: "Fiyatlar şu an alınamıyor."
   Teknik gerekçe (HTTP kodu, sağlayıcı adı) loglanır, gösterilmez.
+- Boş durum yalnız kullanıcı orayı doldurabiliyorsa çizilir. Bu kayda hiç
+  uymayan bölüm (kargosu olmayan siparişte "Kargo") boş kutuyla değil, yok
+  olarak durur. İstisna: henüz açılmamış bir özelliği tanıtan boş ekran.
 
 ---
 
@@ -352,6 +355,31 @@ Portfolyo, Portal. Ölçüler kaynak analizinden, bileşen seçimi `guides/10` �
 - **Izgara:** bileşen kökü `grid` ise `grid-cols-1`; span'i ızgarayı bilen çağıran verir (mistakes #126).
 - **Title Case** başlık, alt başlık, etiket, buton ve sekmede; başlıkta virgül yok.
 
+## 9. Eksiltme: Bitmeden Önce Ne Çıkar (2026-12-25)
+
+Ekran çalışınca bir tur da silmek için bakılır. Her satır bir soru; cevabı "hayır"sa parça gider.
+
+- **Bu bilgi sayfada başka yerde yazıyor mu?** Bir olgu bir kez: tutar hem başlıkta hem kartta hem
+  tabloda durmaz. Aynı kavram her ekranda aynı adı taşır ("Talep" bir yerde "Kayıt" olmaz).
+- **Kullanıcı buna bakıp bir şey yapıyor mu?** Yapmıyorsa sayaç, "az önce güncellendi", pay çubuğu,
+  gösterge kutusu çıkar.
+- **Rozet bir istisnayı mı söylüyor?** Olağan durum ("Aktif", "Normal") rozet almaz; 40 satırın 38'inde
+  aynı rozet varsa o iki satır da görünmez olur.
+- **Alan açıklaması yazılacak şeyi değiştiriyor mu?** "E-posta adresinizi girin" etiketi tekrarlar, çıkar;
+  "Faturanın sağ üstünde yazar" kalır. Açıklama yalnız fareyle açılan ipucuna saklanmaz: telefonda yoktur.
+- **Kelime müşterinin mi, kodun mu?** "Sync job", "payload", tablo ve durum kodu adı arayüze sızmaz.
+- **İkon anlamı taşıyor mu?** Parıltı (`Sparkles`) yalnız yapay zekanın ürettiği şeyde; "yeni", "öneri",
+  "başla" için o işin ikonu. Eş aralıklı yazı yalnız kod, komut ve kimlikte; menü ve sayı gövde yazısıyla.
+- **İlk ekranda asıl iş var mı?** 14 inç dizüstünde tarayıcı içi kabaca 1440 × 780: başlık, süzgeç ve sayı
+  şeridi bunu doldurup listeyi aşağı itiyorsa üst kısım kısalır.
+
+Yerleşim ve akış tarafı:
+
+- Sekme, süzgeç ve arama adreste durur (`searchParams`): bağlantı paylaşılır, yenileyince ekran aynı kalır.
+- Düzeltme kardeş ekranlara da gider: liste satırını bir sayfada değiştiren, aynı satırı kullanan öteki
+  sayfaları da açıp bakar.
+- Arayüzden parça silinince arkası da silinir: sorgusu, prop'u, tipi, çeviri anahtarı, sınıfı.
+
 ---
 
 ## Kontrol Listesi
@@ -360,6 +388,7 @@ Portfolyo, Portal. Ölçüler kaynak analizinden, bileşen seçimi `guides/10` �
 - [ ] Her panelin `h2`si var
 - [ ] Ekranda tek `primary` buton
 - [ ] Dört veri durumu da çizildi
+- [ ] Eksiltme turu yapıldı (§ 9): bilgi bir kez, rozet yalnız istisnada, ilk ekranda asıl iş
 - [ ] Dokunma hedefleri ≥ 44 px, dokunmatik input ≥ 16 px
 - [ ] Tüm başlık ve butonlar Title Case, `capitalize` yok
 - [ ] Örnek içerik gerçekçi (ad, marka, sayı, tarih), dolgu sözcüğü ve yer tutucu yok

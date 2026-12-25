@@ -163,7 +163,9 @@ birinin işi gibi bak. Sırayla sor:
 1. **Üç saniye.** Görüntüye kısa bak: ne ekranı, ne yapmam isteniyor? İkisini
    söyleyemiyorsan hiyerarşi kurulmamış.
 2. **Çıkarma.** Bir öğeyi sil. Kullanıcı bir şey kaybetti mi? Kaybetmediyse
-   silinmiş kalsın. Her turda en az bir aday dene.
+   silinmiş kalsın. Her turda en az bir aday dene; önce tekrar eden bilgiye,
+   olağan durumun rozetine ve etiketi tekrarlayan açıklamaya bak
+   (`~/dev-starter/guides/05-components.md` § 9).
 3. **Gerçek içerik.** En uzun ad, boş liste, tek kayıt, 1.240 kayıt, geciken
    kayıt. Yalnız güzel veriyle duran ekran bitmemiştir.
 4. **Kapalı yol.** Hata alınca, yarıda çıkınca, yetkisi yokken nereye gidiyor?

@@ -31,6 +31,10 @@ yükleniyor durumu `states.md`.
 
 - **Sonuç alt sınırı bekler.** Spinner çıktıysa sonuç 500 ms dolmadan
   gösterilmez; yoksa gösterge bir an görünüp kaybolur.
+- **Bir bekleme, bir iskelet.** İskelet yerini başka bir iskelete bırakmaz
+  (sayfa iskeleti → kart iskeleti → içerik); iç içe bekleyen parçalar tek
+  sınırda toplanır. "Kayıt yok" yalnız cevap boş gelince yazılır, veri
+  beklenirken bir an bile görünmez.
 - **Aynı varlık için son istek kazanır.** Eski istek yeni başarıdan sonra
   hata verirse geri alma yapılmaz.
 - **İyimser güncelleme yok:** ödeme, geri alınamaz silme (yap ve geri al

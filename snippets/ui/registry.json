@@ -337,6 +337,7 @@
         "values": [
           "tickPlan",
           "segments",
+          "isLone",
           "monotonePath",
           "areaPath",
           "niceTicks",

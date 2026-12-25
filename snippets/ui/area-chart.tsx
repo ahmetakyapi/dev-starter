@@ -119,6 +119,13 @@ export function segments(values: readonly (number | null)[]): Point[][] {
   return out;
 }
 
+/**
+ * İki yanı boşluk olan ölçüm: çizgisi yok (tek noktalı yol SVG'de hiç çizilmez),
+ * işaret konmazsa ekranda kaybolur. Çizgi ve alan grafiği ona nokta basar.
+ */
+export const isLone = (values: readonly (number | null)[], i: number): boolean =>
+  typeof values[i] === "number" && typeof values[i - 1] !== "number" && typeof values[i + 1] !== "number";
+
 /** Monoton kübik eğri (d3 `curveMonotoneX` ile aynı teğetler). Saf; test edilebilir. */
 export function monotonePath(points: readonly Point[]): string {
   const n = points.length;
@@ -375,6 +382,23 @@ export function AreaChart({
                 );
               })}
             </svg>
+
+            {/* Tek kalan ölçüm: çizgi çizilemez, nokta basılır */}
+            {series.map((s, si) =>
+              s.values.map((v, i) =>
+                v !== null && isLone(s.values, i) ? (
+                  <span
+                    key={`${s.label}-${i}`}
+                    aria-hidden
+                    data-lone
+                    className={cn("pointer-events-none absolute top-0 h-full w-0 transition-opacity duration-300 motion-reduce:transition-none", !seen && "opacity-0 motion-reduce:opacity-100")}
+                    style={{ left: `${pct(i)}%`, transform: `translateY(${(1 - v / top) * 100}%)` }}
+                  >
+                    <span className={cn("absolute top-0 left-0 size-2 -translate-1/2 rounded-full", SERIES_BG[(s.series ?? ((si + 1) as Series)) - 1])} />
+                  </span>
+                ) : null,
+              ),
+            )}
 
             {/* Bant çipleri çizginin ÜSTÜNDE (okunur kalsın), balonun altında. Kenara yakın çip içeri yaslanır. */}
             {marked.map((b, bi) => {

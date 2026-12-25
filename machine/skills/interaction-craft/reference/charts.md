@@ -26,6 +26,8 @@ boşalıp yeniden çizilmez.**
 - Bileşene aralıkla değişen `key` verilmez; grafik sökülüp yeniden kurulur.
 - Çubuk ve alan sıfırdan başlar; eksen 1, 2, 2,5, 5 adımlarıyla, 3–6 değer. Yeni
   veri mevcut ölçeğe sığıyorsa ölçek değişmez.
+- Ölçülmeyen nokta `null`dır, çizgi orada kopar. İki boşluk arasında tek kalan
+  ölçüm nokta olarak çizilir: tek noktalı yol SVG'de hiç görünmez, veri kaybolur.
 - Renk seriye aittir, sıraya değil: biri gizlenince ötekiler boyanmaz.
 - Grafik tek Tab durağı, oklarla nokta nokta; aralık değişince bir cümle okunur
   ("Son 90 gün, ₺185.556, %31 artış"). Aynı sayılara tablo olarak ulaşılır.

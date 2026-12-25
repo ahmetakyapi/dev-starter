@@ -33,6 +33,9 @@ kaydığı mesafe + boyut farkının yarısı.
   kaydıysa yüzey eski yere değil yeni yere kapanır. Tetikleyici yoksa yerinde
   .96'ya küçülüp solar.
 - **Yarıda kesilen hareket o anki halinden geri döner** (`SKILL.md` § 2).
+- **Diyalog üstüne diyalog açılmaz.** İkinci soru gerekiyorsa aynı pencerede
+  adım olur, ayrıntı sayfaya ya da panele taşınır, silme yerinde sorulur
+  (`inline-confirm`). Menü, takvim ve seçim listesi diyalog sayılmaz.
 - **Katmanda yay aşımı yok.** Zıplayan menü oyuncak gibi durur.
 
 ## Odak ve Ekran Okuyucu

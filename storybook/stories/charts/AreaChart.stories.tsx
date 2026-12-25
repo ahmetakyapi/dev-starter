@@ -263,3 +263,22 @@ export const Gaps: Story = {
     await expect(line.match(/M/g)).toHaveLength(2);
   },
 };
+
+export const LonePoint: Story = {
+  name: "Tek Kalan Ölçüm",
+  parameters: { docs: { description: { story: "İki yanı boş olan ölçümün çizgisi olmaz (SVG tek noktalı yolu çizmez). Grafik onu nokta olarak basar; veri ekrandan düşmez." } } },
+  render: () => (
+    <ChartCard id="alan-tek" label="Saatlik Tüketim" value="17 saat ölçüldü">
+      <AreaChart
+        title="Saatlik Tüketim"
+        labels={SAATLER}
+        unit="kWh"
+        height="h-40"
+        series={[{ label: "Tüketim", values: SAATLER.map((_, i) => (i >= 9 && i <= 16 && i !== 13 ? null : 4 + (i % 7))), series: 1 }]}
+      />
+    </ChartCard>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("[data-lone]")).toHaveLength(1);
+  },
+};

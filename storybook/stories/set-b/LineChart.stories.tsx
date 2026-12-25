@@ -119,6 +119,27 @@ export const MarkersAndForecast: Story = {
   },
 };
 
+export const Gaps: Story = {
+  name: "Ölçülmeyen Aralık",
+  parameters: { docs: { description: { story: "`null` gelen yerde çizgi kopar. İki boşluk arasında tek kalan ölçüm (Haziran) nokta olarak çizilir." } } },
+  render: () => (
+    <Sahne width="lg">
+      <ChartCard id="cizgi-bosluk" label="Kanala Göre Yeni Kayıt" value="Organikte 4 ay eksik">
+        <LineChart
+          title="Kanala Göre Yeni Kayıt"
+          labels={AYLAR}
+          unit="kayıt"
+          height="h-56"
+          series={KANAL_KAYIT.slice(0, 2).map((s, si) => (si === 0 ? { ...s, values: s.values.map((v, i) => ([3, 4, 6, 7].includes(i) ? null : v)) } : s))}
+        />
+      </ChartCard>
+    </Sahne>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("[data-lone]")).toHaveLength(1);
+  },
+};
+
 export const StartHidden: Story = {
   name: "Başta Gizli Seriler",
   args: { defaultHidden: ["Reklam", "E-Posta"] },

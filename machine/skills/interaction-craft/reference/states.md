@@ -28,6 +28,10 @@ beklemesi `loading.md`.
   / error`) tek ızgara hücresinde üst üste koy (`[grid-area:1/1]`); en geniş
   yüz genişliği belirler, genişlik anime edilmez. Sabit etiketli butonda
   (etiket yerinde, spinner üstte) etiket opaklıkla gizlenir, `aria-busy`.
+- **Seçim kalınlaştırmaz.** Yan yana duran öğelerde (sekme, dilimli seçici, üst
+  menü) seçili olan ağırlık değiştirmez: kalın yazı geniştir, komşuları iter.
+  Seçimi zemin, renk ya da çizgi söyler. Ağırlık şartsa yeri önceden ayır
+  (aynı metnin kalın hali görünmez, aynı ızgara hücresinde).
 - **Etkin yüz görünür, ötekiler `invisible` + `aria-hidden`:** erişilebilir ad
   her an görünen yüzden gelir; durum `sr-only` `role="status"`ta okunur.
   Tek etiketi `visibility: hidden` ya da `display: none` ile gizleme, ad kaybolur.
