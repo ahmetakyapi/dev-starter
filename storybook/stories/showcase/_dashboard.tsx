@@ -95,7 +95,7 @@ export function PeriodControl({ size = "md" }: { size?: "sm" | "md" }) {
 }
 
 /**
- * Ölçü şeridi hücresi (Ingot turu): dört ölçü ayrı gri karolar yerine TEK
+ * Ölçü şeridi hücresi: dört ölçü ayrı gri karolar yerine TEK
  * kartın ince çizgiyle bölünmüş hücreleri. Göz dört sayıyı bir satır olarak
  * okur; karşılaştırma kolaylaşır. Altta kesik çizgiyle ayrılmış eğilim ve
  * dönemin kısa adı.
@@ -189,16 +189,18 @@ export function PanoPage() {
   ];
 
   const sales = (
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+    <div className="@container">
+    {/* The sidebar takes its share first: columns follow the room left. Dense: two narrow cards share a row, no holes. */}
+    <div className="grid grid-cols-1 gap-3 @2xl:grid-flow-dense @2xl:grid-cols-2 @5xl:grid-cols-3">
       <ChartCard
         id="pano-ciro"
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@2xl:col-span-2")}
         label="Ciro"
         value={tl.format(s.revenue)}
         change={s.revenueChange}
         changeLabel={w.prevLabel}
         action={
-          <InfoTip label="Ciro nasıl hesaplanır">
+          <InfoTip label="Ciro Nasıl Hesaplanır">
             Dönemdeki bütün siparişlerin KDV dahil toplamı. Müşteriye göre listenin toplamı da budur.
           </InfoTip>
         }
@@ -235,7 +237,7 @@ export function PanoPage() {
         footer={
           <ChartLegend
             columns={3}
-            className="grid-cols-3 px-1 pb-1 [&>div]:px-2"
+            className="grid-cols-3 px-1 pb-1 [&>div]:px-2 max-sm:grid-cols-2"
             items={s.channels.map((c) => ({ label: c.channel, value: c.orders, series: c.series }))}
           />
         }
@@ -245,7 +247,7 @@ export function PanoPage() {
 
       <ChartCard
         id="pano-akis"
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@2xl:col-span-2")}
         label="Kanaldan Sonuca Sipariş"
         value={num.format(s.orderCount)}
         change={s.orderChange}
@@ -290,7 +292,7 @@ export function PanoPage() {
 
       <ChartCard
         id="pano-ritim"
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@2xl:col-span-2")}
         label={`Günlük Sipariş · Son ${HEAT_WEEKS} Hafta`}
         value={num.format(heatTotal)}
       >
@@ -299,13 +301,13 @@ export function PanoPage() {
 
       <ChartCard
         id="pano-donusum"
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@2xl:col-span-2")}
         label="Web Mağaza Siparişi ve Dönüşüm"
         value={num.format(s.funnel.orders)}
         change={change(s.funnel.orders, s.prevFunnel.orders)}
         changeLabel={w.prevLabel}
         action={
-          <InfoTip label="Dönüşüm nasıl hesaplanır">
+          <InfoTip label="Dönüşüm Nasıl Hesaplanır">
             Web mağazadan gelen sipariş bölü ziyaret (30 günlük dönemde üçer gün). Telefon ve bayi siparişleri sayılmaz; dönemin toplamı Web Mağaza Hunisi'ndeki orandır.
           </InfoTip>
         }
@@ -325,7 +327,7 @@ export function PanoPage() {
         label="Dönem Hedefleri"
         value={`${goals.filter((g) => g.value >= g.goal).length} / ${goals.length} tuttu`}
         action={
-          <InfoTip label="Hedefler nereden gelir">
+          <InfoTip label="Hedefler Nereden Gelir">
             Ciro hedefi aylık {tl.format(MONTHLY_TARGET)}, döneme oranlanır. Taleplerin hepsi çözülmeli, yüzde {FIRST_REPLY_GOAL * 100}'i yarım saatte yanıtlanmalı.
           </InfoTip>
         }
@@ -333,18 +335,20 @@ export function PanoPage() {
         <ActivityRings title="Dönem Hedefleri" rings={goals} layout="stack" thickness={13} />
       </ChartCard>
 
-      <RegionCard s={s} className="lg:col-span-2" />
+      <RegionCard s={s} className="@2xl:col-span-2" />
       <div className="flex flex-col gap-3">
         <ProductShareCard s={s} className="flex-1" />
         <OrderImpactCard s={s} />
       </div>
     </div>
+    </div>
   );
 
   const support = (
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-6">
+    <div className="@container">
+    <div className="grid grid-cols-1 gap-3 @2xl:grid-flow-dense @2xl:grid-cols-2 @5xl:grid-cols-6">
       <ChartCard
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@5xl:col-span-2")}
         id="pano-talep-kanal"
         label="Talep Kanalları"
         value={num.format(s.ticketCount)}
@@ -359,7 +363,7 @@ export function PanoPage() {
       </ChartCard>
 
       <ChartCard
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@5xl:col-span-2")}
         id="pano-kalite"
         label="Destek Kalitesi"
         value={`${avgScore} puan`}
@@ -387,16 +391,16 @@ export function PanoPage() {
       </ChartCard>
 
       <ChartCard
-        className={cn(CARD, "lg:col-span-2")}
+        className={cn(CARD, "@5xl:col-span-2")}
         id="pano-gun"
         label="Haftanın Gününe Göre İlk Yanıt"
         value={`${WEEKDAY_NAMES[byWeekday.reduce((best, d, i) => (d.value > byWeekday[best].value ? i : best), 0)]} En Yavaş`}
       >
-        <TrackBarChart title="Haftanın Gününe Göre Ortalama İlk Yanıt Süresi (dakika)" data={byWeekday} series={1} height="h-44 lg:h-80" format={(v) => `${v} dk`} threshold={{ value: 30, label: "Hedef" }} />
+        <TrackBarChart title="Haftanın Gününe Göre Ortalama İlk Yanıt Süresi (Dakika)" data={byWeekday} series={1} height="h-44 lg:h-80" format={(v) => `${v} dk`} threshold={{ value: 30, label: "Hedef" }} />
       </ChartCard>
 
-      <TicketStackCard s={s} className="lg:col-span-4" />
-      <GoalTicksCard s={s} className="lg:col-span-2" />
+      <TicketStackCard s={s} className="@2xl:col-span-2 @5xl:col-span-4" />
+      <GoalTicksCard s={s} className="@5xl:col-span-2" />
 
       <ChartCard
         id="pano-asama"
@@ -417,6 +421,7 @@ export function PanoPage() {
         />
       </ChartCard>
       <PanoOneriCard s={s} className="lg:col-span-6" />
+    </div>
     </div>
   );
 

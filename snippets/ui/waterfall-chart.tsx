@@ -27,7 +27,16 @@ import { cn } from "@/lib/utils";
  * Giderde artış kötü haberdir: `positiveIsGood={false}`.
  * Bir `ol`; çubuklar `aria-hidden`, her satır "Yeni Müşteri, artış 64" okunur.
  *
- *   <WaterfallChart title="Aylık Gelir Köprüsü" start={{ label: "Kasım", value: 412 }} steps={[…]} endLabel="Aralık" />
+ *   <WaterfallChart
+ *     title="Aylık Gelir Köprüsü"
+ *     start={{ label: "Kasım", value: 412 }}
+ *     steps={[
+ *       { label: "Yeni Müşteri", value: 64 },
+ *       { label: "Yükseltme", value: 28 },
+ *       { label: "Kayıp", value: -31 },
+ *     ]}
+ *     endLabel="Aralık"
+ *   />
  */
 
 type Step = {

@@ -32,6 +32,25 @@ import { cn } from "../utils";
  * eğrisiyle döner.
  *
  * Etiketi düz metin olmayan öğelerde yazarak arama için `textValue` ver.
+ *
+ * Kullanım:
+ *
+ *   <TreeView
+ *     aria-label="Proje Dosyaları"
+ *     defaultExpanded={["app"]}
+ *     nodes={[
+ *       {
+ *         id: "app",
+ *         label: "app",
+ *         icon: <Folder />,
+ *         children: [
+ *           { id: "page", label: "page.tsx", icon: <FileCode /> },
+ *           { id: "layout", label: "layout.tsx", icon: <FileCode /> },
+ *         ],
+ *       },
+ *       { id: "readme", label: "README.md", icon: <FileText /> },
+ *     ]}
+ *   />
  */
 
 export type TreeNode = {

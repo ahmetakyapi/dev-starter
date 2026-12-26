@@ -10,25 +10,25 @@ const GROUPS: PhaseGroup[] = [
     id: "once",
     title: "İlk Günden Önce",
     items: [
-      { id: "laptop", title: "Dizüstü bilgisayarı gönder", kind: "form", state: "locked", assignee: who("Kerem Arıkan") },
-      { id: "bordro", title: "Bordro ve yan haklar kaydı", kind: "flow", state: "locked", waitingOn: { label: "Dizüstü bilgisayarı gönder" }, assignee: who("Selin Başaran") },
+      { id: "laptop", title: "Dizüstü Bilgisayarı Gönder", kind: "form", state: "locked", assignee: who("Kerem Arıkan") },
+      { id: "bordro", title: "Bordro ve Yan Haklar Kaydı", kind: "flow", state: "locked", waitingOn: { label: "Dizüstü bilgisayarı gönder" }, assignee: who("Selin Başaran") },
     ],
   },
   {
     id: "ilk-gun",
     title: "İlk Gün",
     items: [
-      { id: "rehber", title: "Rehberle tanış", kind: "scheduled", state: "locked", unlocksAt: "2026-11-28", assignee: who("Ece Doğan") },
-      { id: "kanallar", title: "Ekip kanallarına katıl", kind: "manual", state: "locked", waitingOn: { label: "Rehberle tanış" }, assignee: who("Onur Tekin") },
-      { id: "guvenlik", title: "Güvenlik ve BT ilkelerini imzala", kind: "flow", state: "locked", unlocksAt: "2026-11-28", assignee: who("Kerem Arıkan") },
+      { id: "rehber", title: "Rehberle Tanış", kind: "scheduled", state: "locked", unlocksAt: "2026-11-28", assignee: who("Ece Doğan") },
+      { id: "kanallar", title: "Ekip Kanallarına Katıl", kind: "manual", state: "locked", waitingOn: { label: "Rehberle tanış" }, assignee: who("Onur Tekin") },
+      { id: "guvenlik", title: "Güvenlik ve BT İlkelerini İmzala", kind: "flow", state: "locked", unlocksAt: "2026-11-28", assignee: who("Kerem Arıkan") },
     ],
   },
   {
     id: "ilk-hafta",
     title: "İlk Hafta",
     items: [
-      { id: "masraf", title: "Masraf profilini kur", kind: "manual", state: "locked", waitingOn: { label: "Bordro ve yan haklar kaydı" }, assignee: who("Selin Başaran") },
-      { id: "ilk-talep", title: "İlk talebi birlikte yanıtla", kind: "scheduled", state: "locked", unlocksAt: "2026-12-02", assignee: who("Ece Doğan") },
+      { id: "masraf", title: "Masraf Profilini Kur", kind: "manual", state: "locked", waitingOn: { label: "Bordro ve yan haklar kaydı" }, assignee: who("Selin Başaran") },
+      { id: "ilk-talep", title: "İlk Talebi Birlikte Yanıtla", kind: "scheduled", state: "locked", unlocksAt: "2026-12-02", assignee: who("Ece Doğan") },
     ],
   },
 ];
@@ -42,7 +42,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bağımlılıkla açılan işler: aşamalar düğüm çizelgesiyle bağlı, sayaç \"1/3\". İş Kilitli (\"↳ Bekliyor: X\" ya da açılış tarihi), Hazır (açık birincil zemin + Tamamla) ya da Tamamlandı. Tamamlanınca sıradaki iş Hazır olur, biten aşama katlanır ve sıradaki açılır; her değişim canlı bölgede okunur. `autoplay` tanıtım için kendiliğinden ilerler, Durdur butonuyla durur; hareket azaltmada kapalı. Sakin Akış turundan (yalnız davranış).",
+          "Bağımlılıkla açılan işler: aşamalar düğüm çizelgesiyle bağlı, sayaç \"1/3\". İş Kilitli (\"↳ Bekliyor: X\" ya da açılış tarihi), Hazır (açık birincil zemin + Tamamla) ya da Tamamlandı. Tamamlanınca sıradaki iş Hazır olur, biten aşama katlanır ve sıradaki açılır; her değişim canlı bölgede okunur. `autoplay` tanıtım için kendiliğinden ilerler, Durdur butonuyla durur; hareket azaltmada kapalı. Sakin Akış turu.",
       },
     },
   },
@@ -61,14 +61,14 @@ export const Default: Story = {
   name: "Varsayılan",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const first = canvas.getByRole("button", { name: "Tamamla: Dizüstü bilgisayarı gönder" });
+    const first = canvas.getByRole("button", { name: "Tamamla: Dizüstü Bilgisayarı Gönder" });
     await userEvent.click(first);
-    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Dizüstü bilgisayarı gönder tamamlandı, 1/2"));
-    await userEvent.click(canvas.getByRole("button", { name: "Tamamla: Bordro ve yan haklar kaydı" }));
+    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Dizüstü Bilgisayarı Gönder tamamlandı, 1/2"));
+    await userEvent.click(canvas.getByRole("button", { name: "Tamamla: Bordro ve Yan Haklar Kaydı" }));
     // Aşama bitti: katlanır, sıradaki aşama açılır ve ilk işi Hazır olur.
     await waitFor(() => expect(canvas.getByRole("button", { name: /İlk Günden Önce/ })).toHaveAttribute("aria-expanded", "false"));
     await expect(canvas.getByRole("button", { name: /^İlk Gün\b/ })).toHaveAttribute("aria-expanded", "true");
-    await expect(canvas.getByRole("button", { name: "Tamamla: Rehberle tanış" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Tamamla: Rehberle Tanış" })).toBeInTheDocument();
   },
 };
 
@@ -87,8 +87,8 @@ export const Autoplay: Story = {
 };
 
 const ALMOST: PhaseGroup[] = [
-  { id: "a", title: "Kurulum", items: [{ id: "a1", title: "Alan adını bağla", state: "ready" }] },
-  { id: "b", title: "Yayın", items: [{ id: "b1", title: "Siteyi yayına al", state: "locked" }] },
+  { id: "a", title: "Kurulum", items: [{ id: "a1", title: "Alan Adını Bağla", state: "ready" }] },
+  { id: "b", title: "Yayın", items: [{ id: "b1", title: "Siteyi Yayına Al", state: "locked" }] },
 ];
 
 export const KeyboardFocus: Story = {
@@ -97,9 +97,9 @@ export const KeyboardFocus: Story = {
   args: { groups: ALMOST },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    canvas.getByRole("button", { name: "Tamamla: Alan adını bağla" }).focus();
+    canvas.getByRole("button", { name: "Tamamla: Alan Adını Bağla" }).focus();
     await userEvent.keyboard("{Enter}");
-    await expect(canvas.getByRole("button", { name: "Tamamla: Siteyi yayına al" })).toHaveFocus();
+    await expect(canvas.getByRole("button", { name: "Tamamla: Siteyi Yayına Al" })).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     // Hazır iş kalmadı: odak biten işin aşama başlığında.
     await expect(canvas.getByRole("button", { name: /^Yayın/ })).toHaveFocus();

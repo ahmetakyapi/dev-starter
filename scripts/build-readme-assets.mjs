@@ -7,11 +7,15 @@
 //   node scripts/build-readme-assets.mjs          # yaz
 //   node scripts/build-readme-assets.mjs --check  # farklıysa çık(1)
 //
+// Aynı iki komut Markdown'daki `<!-- fact:ad -->` işaretli sayıları kaynaktan
+// doldurur ve belge bağlantılarını denetler (scripts/lib/repo-facts.mjs).
+//
 // Node 24 TypeScript'i tip silerek doğrudan yükler; ek araç gerekmez.
-import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { palettes, roles, motion } from '../packages/@ahmet/theme/tokens.ts'
+import { applyFacts, brokenLinks, catalogIds, collectFacts, documentFiles } from './lib/repo-facts.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, '.github', 'readme')
@@ -283,15 +287,14 @@ ${bars}`,
 // ("Kayıtlı Agent") satıra kırılıp rakamları aynı hizadan çıkarıyordu
 // (3 Ekim 2026). SVG'de hizayı biz kuruyoruz; rakamlar tek taban çizgisinde.
 // `source`: sayının sayıldığı yer, görselde künye olarak yazılır.
-async function countRepo() {
-  const list = async (dir, re) => (await readdir(join(ROOT, dir))).filter((f) => re.test(f)).length
-  const mistakes = (await readFile(join(ROOT, 'knowledge/mistakes.md'), 'utf8')).match(/^### \d+\./gm)?.length ?? 0
+function countRepo() {
+  const facts = collectFacts(ROOT)
   return [
-    { value: await list('guides', /^\d{2}-.*\.md$/), label: 'Rehber', source: 'guides/' },
-    { value: await list('snippets/ui', /\.tsx$/), label: 'Bileşen', source: 'snippets/ui/' },
-    { value: await list('.claude/agents', /\.md$/), label: 'Kayıtlı Agent', source: '.claude/agents/' },
-    { value: await list('.claude/commands', /\.md$/), label: 'Komut', source: '.claude/commands/' },
-    { value: mistakes, label: 'Kayıtlı Hata', source: 'knowledge/mistakes.md' },
+    { value: facts.guides, label: 'Rehber', source: 'guides/' },
+    { value: facts.components, label: 'Bileşen', source: 'snippets/ui/' },
+    { value: facts.agents, label: 'Kayıtlı Agent', source: '.claude/agents/' },
+    { value: facts.commands, label: 'Komut', source: '.claude/commands/' },
+    { value: facts.mistakes, label: 'Kayıtlı Hata', source: 'knowledge/mistakes.md' },
   ]
 }
 
@@ -321,7 +324,7 @@ ${frame(W, H, r, `<rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="${R
 `
 }
 
-const stats = await countRepo()
+const stats = countRepo()
 const files = {}
 for (const t of THEMES) {
   files[`banner-${t}.svg`] = banner(t)
@@ -345,8 +348,28 @@ for (const [name, svg] of Object.entries(files)) {
     console.log(`✓ ${name}`)
   }
 }
-if (CHECK && stale) {
-  console.error(`\n${stale} görsel bayat — npm run readme:assets çalıştırıp commit'le.`)
-  process.exit(1)
+
+// Markdown: numbers between fact markers are filled from source, links are checked.
+const facts = collectFacts(ROOT)
+const ids = catalogIds(ROOT)
+let failures = 0
+const fail = (file, message) => {
+  failures++
+  console.error(`✗ ${file}: ${message}`)
 }
-if (CHECK) console.log('✓ README görselleri token\'larla güncel')
+for (const file of documentFiles(ROOT)) {
+  const current = await readFile(join(ROOT, file), 'utf8')
+  const { text, drift, errors } = applyFacts(current, facts)
+  errors.forEach((message) => fail(file, message))
+  brokenLinks(ROOT, file, current, ids).forEach((message) => fail(file, message))
+  if (CHECK) drift.forEach((message) => fail(file, message))
+  else if (text !== current) {
+    await writeFile(join(ROOT, file), text)
+    console.log(`✓ ${file}`)
+  }
+}
+
+if (stale) console.error(`\n${stale} görsel bayat — npm run readme:assets çalıştırıp commit'le.`)
+if (failures) console.error(`\n${failures} belge hatası — sayılar için npm run readme:assets; bağlantıları elle düzelt.`)
+if (stale || failures) process.exit(1)
+if (CHECK) console.log('✓ README görselleri, belge sayıları ve bağlantılar güncel')

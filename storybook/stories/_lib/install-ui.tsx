@@ -211,7 +211,7 @@ export function HorizonBand({
         </span>
         <div className="min-w-0">
           {eyebrow ? <p className="font-mono text-small opacity-80">{eyebrow}</p> : null}
-          <h2 id={id} className="scroll-mt-6 text-heading font-semibold tracking-[-0.02em]">
+          <h2 id={id} className="scroll-mt-6 text-heading font-semibold tracking-[-0.02em] text-inherit">
             {title}
           </h2>
           {lead ? <p className="mt-2 max-w-[60ch] text-base opacity-90">{lead}</p> : null}

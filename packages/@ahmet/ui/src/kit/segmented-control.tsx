@@ -29,6 +29,24 @@ import { cn } from "../utils";
  *
  * Hareketi azaltan kullanıcıda gösterge kaymaz, yerinde belirir
  * (`MotionConfig reducedMotion="user"` düzen animasyonunu kapatır).
+ *
+ * Kullanım:
+ *
+ *   export function ViewSwitch() {
+ *     const [view, setView] = useState("liste");
+ *     return (
+ *       <SegmentedControl
+ *         aria-label="Görünüm"
+ *         value={view}
+ *         onValueChange={setView}
+ *         options={[
+ *           { value: "liste", label: "Liste" },
+ *           { value: "pano", label: "Pano" },
+ *           { value: "takvim", label: "Takvim" },
+ *         ]}
+ *       />
+ *     );
+ *   }
  */
 
 export type SegmentOption<T extends string> = { value: T; label: ReactNode; disabled?: boolean };

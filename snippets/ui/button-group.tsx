@@ -20,6 +20,13 @@ import { cn } from '@/lib/utils'
  * bileşende her buton kendi işini yapar; `aria-pressed` bağımsız aç-kapa.
  *
  * Odak halkası komşunun altında kalmasın diye odaklı buton öne alınır (`z-10`).
+ *
+ * Kullanım:
+ *
+ *   <ButtonGroup aria-label="Metin Biçimi" variant="well">
+ *     <Button variant="ghost" size="sm" aria-pressed="true">Kalın</Button>
+ *     <Button variant="ghost" size="sm" aria-pressed="false">İtalik</Button>
+ *   </ButtonGroup>
  */
 
 type ButtonGroupProps = ComponentProps<'div'> & {

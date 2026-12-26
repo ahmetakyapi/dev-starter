@@ -22,7 +22,7 @@ import { cn } from "../utils";
  * kalır, `aria-busy`); düşerse aynı yerde "Yeniden Dene" der, renk tek işaret
  * değildir. Sonuç `role="status"` ile duyurulur. Dar yerde soru alta sarar.
  *
- *   <InlineConfirm question="Proje silinsin mi?" confirmLabel="Sil" doneLabel="Silindi" onConfirm={() => remove(id)}>
+ *   <InlineConfirm question="Proje Silinsin mi?" confirmLabel="Sil" doneLabel="Silindi" onConfirm={async () => {}}>
  *     Projeyi Sil
  *   </InlineConfirm>
  */

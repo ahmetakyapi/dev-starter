@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "İmleci izleyen 3B eğim (varsayılan 6°, en çok 8°) ve imlecin altında gezen yumuşak parlama katmanı; imleç ayrılınca kart yayla düzleşir. Parlama `pointer-events-none` ve `aria-hidden`; içerik tıklanabilir kalır. Yalnız fare benzeri işaretçide ve hareket azaltma kapalıyken çalışır; aksi halde düz `div`. Uzun metinli ya da form içeren kartta kullanılmaz. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "İmleci izleyen 3B eğim (varsayılan 6°, en çok 8°) ve imlecin altında gezen yumuşak parlama katmanı; imleç ayrılınca kart yayla düzleşir. Parlama `pointer-events-none` ve `aria-hidden`; içerik tıklanabilir kalır. Yalnız fare benzeri işaretçide ve hareket azaltma kapalıyken çalışır; aksi halde düz `div`. Uzun metinli ya da form içeren kartta kullanılmaz. Canlı Karo turu.",
       },
     },
   },

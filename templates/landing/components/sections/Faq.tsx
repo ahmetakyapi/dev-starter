@@ -1,5 +1,4 @@
 import { ChevronDown } from "lucide-react";
-import { Reveal } from "@/components/motion/Reveal";
 import { buttonClass } from "@/components/ui/Button";
 import { faq } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
@@ -23,21 +22,19 @@ export function Faq() {
             {faq.contact.label}
           </a>
         </div>
-        <Reveal className="lg:col-span-7">
-          <div className="edge-lit divide-y divide-line rounded-2xl bg-surface px-5 sm:px-7">
-            {faq.items.map((item) => (
-              <details key={item.question} className="faq-item group">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-read font-semibold text-strong [&::-webkit-details-marker]:hidden">
-                  {item.question}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-overlay shadow-raised">
-                    <ChevronDown aria-hidden className="size-4 text-muted transition-transform duration-300 group-open:rotate-180" />
-                  </span>
-                </summary>
-                <p className="faq-answer -mt-1 max-w-xl pb-6 text-read text-soft">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </Reveal>
+        <div className="edge-lit divide-y divide-line self-start rounded-2xl bg-surface px-5 sm:px-7 lg:col-span-7">
+          {faq.items.map((item) => (
+            <details key={item.question} className="faq-item group">
+              <summary className="-mx-2 flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-2 py-5 text-read font-semibold text-strong focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-overlay shadow-raised">
+                  <ChevronDown aria-hidden className="size-4 text-muted transition-transform duration-300 group-open:rotate-180" />
+                </span>
+              </summary>
+              <p className="faq-answer max-w-xl pt-1.5 pb-6 text-read text-soft">{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

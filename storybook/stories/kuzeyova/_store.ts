@@ -479,7 +479,7 @@ function energizeApplication(a: Application) {
   addCustomer(c, m);
   setStockStatusBySerial(serial, "tahsisli", c.id);
   patchApplication(a.id, (x) => ({ ...x, stage: "tamam", stageSince: TODAY_KEY, note: `Abonelik açıldı: ${c.id}` }));
-  addHistory(c.id, { title: "Başvuruyla açıldı", description: a.id, tone: "success" });
+  addHistory(c.id, { title: "Başvuruyla Açıldı", description: a.id, tone: "success" });
   audit("Enerjilendirdi, abonelik açtı", a.id, undefined, `${c.id} · ${serial}`);
 }
 

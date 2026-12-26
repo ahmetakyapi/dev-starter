@@ -78,8 +78,8 @@ function weighted<T>(rand: () => number, items: readonly T[], weight: (item: T) 
 /* --- Ekip ve çalışma alanı ---------------------------------------------- */
 
 /** Ürün: Pusula. Onu kullanan şirket ayrı (eskiden ikisi de "Pusula"ydı; e-postalar
- *  `@pusula.app`, giriş "Pusula hesabıyla gir" diyordu, ürünle müşteri karışıyordu). */
-export const PRODUCT = { name: "Pusula", domain: "pusula.app" } as const;
+ *  `@pusula.example`, giriş "Pusula hesabıyla gir" diyordu, ürünle müşteri karışıyordu). */
+export const PRODUCT = { name: "Pusula", domain: "pusula.example" } as const;
 
 /** Pusula'yı kullanan şirket: Denizli'de otel ve mağazalara ev tekstili satan bir toptancı. */
 export const WORKSPACE = {
@@ -101,20 +101,20 @@ export const WORKSPACE = {
     ],
   },
   /** Şirketin e-posta alanı. */
-  domain: "lidyatekstil.com.tr",
+  domain: "lidyatekstil.example",
   /** Pusula'daki çalışma alanı adresi. */
-  appUrl: "https://lidya.pusula.app",
+  appUrl: "https://lidya.pusula.example",
 } as const;
 
 export type Member = { id: string; name: string; role: string; email: string };
 
 export const TEAM: readonly Member[] = [
-  { id: "ahmet", name: "Deniz Akın", role: "Destek Lideri", email: "deniz@lidyatekstil.com.tr" },
-  { id: "zeynep", name: "Zeynep Kaya", role: "Destek Uzmanı", email: "zeynep@lidyatekstil.com.tr" },
-  { id: "mert", name: "Mert Aksoy", role: "Satış Sorumlusu", email: "mert@lidyatekstil.com.tr" },
-  { id: "selin", name: "Selin Arslan", role: "Satış Temsilcisi", email: "selin@lidyatekstil.com.tr" },
-  { id: "can", name: "Can Demir", role: "Operasyon", email: "can@lidyatekstil.com.tr" },
-  { id: "burak", name: "Burak Öztürk", role: "Muhasebe", email: "burak@lidyatekstil.com.tr" },
+  { id: "ahmet", name: "Deniz Akın", role: "Destek Lideri", email: "deniz@lidyatekstil.example" },
+  { id: "zeynep", name: "Zeynep Kaya", role: "Destek Uzmanı", email: "zeynep@lidyatekstil.example" },
+  { id: "mert", name: "Mert Aksoy", role: "Satış Sorumlusu", email: "mert@lidyatekstil.example" },
+  { id: "selin", name: "Selin Arslan", role: "Satış Temsilcisi", email: "selin@lidyatekstil.example" },
+  { id: "can", name: "Can Demir", role: "Operasyon", email: "can@lidyatekstil.example" },
+  { id: "burak", name: "Burak Öztürk", role: "Muhasebe", email: "burak@lidyatekstil.example" },
 ];
 export const ME = TEAM[0];
 export const member = (id: string) => TEAM.find((m) => m.id === id) ?? TEAM[0];
@@ -257,7 +257,7 @@ export const TRAFFIC = generateTraffic();
 
 /* --- Talepler ------------------------------------------------------------ */
 
-export const TICKET_CHANNELS = ["E-Posta", "Telefon", "Canlı Sohbet", "Web Formu"] as const;
+export const TICKET_CHANNELS = ["E-posta", "Telefon", "Canlı Sohbet", "Web Formu"] as const;
 export type TicketChannel = (typeof TICKET_CHANNELS)[number];
 export type Priority = "Acil" | "Yüksek" | "Normal" | "Düşük";
 export type TicketStatus = "Açık" | "Beklemede" | "Çözüldü";
@@ -312,28 +312,28 @@ type Draft = {
 /* Gelen kutusunun son sekiz günü elle yazıldı; müşteri sayıysa geciken
    siparişin sahibi (siparişler üretildiği için adı burada bilinmez). */
 const DRAFTS: readonly Draft[] = [
-  { back: 0, at: "10:12", subject: "Siparişimiz hala teslim edilmedi", customerId: 0, channel: "Telefon", priority: "Acil", status: "Açık", assignee: "ahmet", firstResponseMin: 6, tags: ["Kargo", "Gecikme"], messages: 3, watchers: ["can", "mert"], order: 0, preview: "Kargo takip numarası 4 gündür aynı aktarma merkezinde görünüyor. Hafta sonu açılışımız var." },
-  { back: 0, at: "09:47", subject: "Proformada KDV iki kez eklenmiş", customerId: "defne", channel: "E-Posta", priority: "Yüksek", status: "Açık", assignee: "burak", firstResponseMin: 18, tags: ["Fatura"], messages: 2, watchers: ["ahmet"], order: "son", preview: ({ order }) => `${order?.id ?? "Sipariş"} proformasının toplamı onaydaki ${tl.format(order?.total ?? 0)} tutarından ${tl.format(kdvOf(order?.total ?? 0))} fazla; KDV iki kez eklenmiş. Düzeltilmiş proformayı bekliyoruz.` },
-  { back: 0, at: "09:05", subject: "Toplu yenileme için teklif rica ediyoruz", customerId: "atlas", channel: "E-Posta", priority: "Normal", status: "Açık", assignee: "mert", firstResponseMin: null, tags: ["Teklif"], messages: 1, preview: "Üç otelimizde 420 oda için havlu ve nevresim yenilemesi planlıyoruz; Aralık teslim mümkün mü?" },
-  { back: 0, at: "08:31", subject: "Web mağazada ödeme adımı hata veriyor", customerId: "mavi", channel: "Canlı Sohbet", priority: "Yüksek", status: "Açık", assignee: "zeynep", firstResponseMin: 2, tags: ["Web Mağaza", "Ödeme"], messages: 6, watchers: ["can"], preview: "Kartla ödemede '3D doğrulama tamamlanamadı' uyarısı çıkıyor, iki kez denedim." },
-  { back: 1, at: "17:20", subject: "Peştemal renk kartelası isteği", customerId: "lavanta", channel: "Web Formu", priority: "Düşük", status: "Beklemede", assignee: "selin", firstResponseMin: 41, tags: ["Numune"], messages: 2, preview: "Yeni spa katımız için toprak tonlarında peştemal arıyoruz, kartela gönderebilir misiniz?" },
-  { back: 1, at: "15:02", subject: "Kargo gecikmesi: açılış haftası", customerId: 1, channel: "E-Posta", priority: "Acil", status: "Açık", assignee: "can", firstResponseMin: 12, tags: ["Kargo", "Gecikme"], messages: 4, watchers: ["ahmet"], order: 1, preview: "Sipariş beş gündür yolda görünüyor. Teslim tarihi için net bir gün verebilir misiniz?" },
-  { back: 1, at: "11:44", subject: "Teslim edilen kolide eksik ürün var", customerId: "nehir", channel: "Telefon", priority: "Normal", status: "Beklemede", assignee: "zeynep", firstResponseMin: 9, tags: ["İade", "Ürün"], messages: 5, order: "teslim", preview: ({ order }) => `${order?.id ?? "Son sipariş"} teslim edildi ama ${order ? shortfall(order) : "kolide eksik ürün var"}. Eksiği ne zaman gönderirsiniz?` },
-  { back: 2, at: "16:35", subject: "Bayi fiyat listesi güncellemesi", customerId: "ege", channel: "E-Posta", priority: "Normal", status: "Çözüldü", assignee: "mert", firstResponseMin: 33, tags: ["Fiyat"], messages: 3, satisfied: true, preview: "2027 fiyat listesini PDF olarak paylaşabilir misiniz?" },
-  { back: 2, at: "10:10", subject: "Havlu dokuma sıklığı hakkında soru", customerId: "cinar", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 1, tags: ["Ürün"], messages: 4, satisfied: true, preview: "500 gr/m² ile 600 gr/m² arasındaki fark kurumada ne kadar?" },
-  { back: 3, at: "13:25", subject: "Siparişin teslim adresi değişecek", customerId: 2, channel: "Telefon", priority: "Yüksek", status: "Beklemede", assignee: "can", firstResponseMin: 4, tags: ["Kargo", "Gecikme"], messages: 3, order: 2, preview: ({ customer: c, order }) => `${order?.id ?? "Sipariş"} için teslim adresi değişti: depomuz yerine ${c.district} şubemize, ${c.street}, ${c.city}. Kargoya iletir misiniz?` },
-  { back: 3, at: "09:58", subject: "Fatura adresi yanlış görünüyor", customerId: "kuzey", channel: "Web Formu", priority: "Normal", status: "Çözüldü", assignee: "burak", firstResponseMin: 27, tags: ["Fatura"], messages: 2, satisfied: true, preview: "Faturada eski vergi dairesi yazıyor, Karadeniz VD olmalı." },
-  { back: 4, at: "18:05", subject: "Hafta sonu teslimat seçeneği var mı?", customerId: "defne", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "ahmet", firstResponseMin: 1, tags: ["Kargo"], messages: 3, satisfied: true, preview: "Cumartesi resepsiyon açık, teslimat o gün yapılabilir mi?" },
-  { back: 4, at: "14:12", subject: "Masa örtüsünde leke var", customerId: "cinar", channel: "E-Posta", priority: "Normal", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 22, tags: ["İade", "Ürün"], messages: 5, satisfied: false, preview: "40 örtünün 6'sında aynı yerde sarı leke var; fotoğrafları ekledim." },
-  { back: 4, at: "10:40", subject: "Bayi paneline giriş yapılamıyor", customerId: "ege", channel: "Telefon", priority: "Yüksek", status: "Çözüldü", assignee: "can", firstResponseMin: 3, tags: ["Hesap"], messages: 2, satisfied: true, preview: "Şifre sıfırlama e-postası gelmiyor." },
-  { back: 5, at: "16:50", subject: "Logo nakışı için fiyat", customerId: "atlas", channel: "E-Posta", priority: "Normal", status: "Çözüldü", assignee: "selin", firstResponseMin: 46, tags: ["Teklif"], messages: 4, satisfied: true, preview: "Bornozlara göğüs nakışı eklenirse adet başı ne kadar artar?" },
-  { back: 5, at: "11:15", subject: "Perde kumaşı numunesi ulaşmadı", customerId: "nehir", channel: "Web Formu", priority: "Düşük", status: "Çözüldü", assignee: "selin", firstResponseMin: 38, tags: ["Numune", "Kargo"], messages: 3, satisfied: true, preview: "Bir hafta önce istediğimiz numune hala gelmedi." },
-  { back: 5, at: "09:20", subject: "Havale bildirimi eşleşmedi", customerId: "mavi", channel: "E-Posta", priority: "Normal", status: "Çözüldü", assignee: "burak", firstResponseMin: 15, tags: ["Ödeme"], messages: 3, satisfied: true, preview: "Cuma günü yaptığımız havale siparişe yansımamış." },
-  { back: 6, at: "15:30", subject: "Yastık kılıfı stok sorusu", customerId: "lavanta", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 2, tags: ["Stok"], messages: 2, satisfied: true, preview: "Gri yastık kılıfından 200 adet stokta var mı?" },
-  { back: 6, at: "10:05", subject: "Toplu sipariş indirimi", customerId: "defne", channel: "Telefon", priority: "Normal", status: "Çözüldü", assignee: "mert", firstResponseMin: 5, tags: ["Teklif", "Fiyat"], messages: 3, satisfied: true, preview: "50.000 TL üzeri siparişte ek indirim uyguluyor musunuz?" },
-  { back: 7, at: "17:45", subject: "İade kargosu kodu çalışmıyor", customerId: "kuzey", channel: "Web Formu", priority: "Normal", status: "Çözüldü", assignee: "can", firstResponseMin: 52, tags: ["İade", "Kargo"], messages: 4, satisfied: false, preview: "Verdiğiniz anlaşmalı kargo kodu şubede geçersiz dendi." },
-  { back: 7, at: "12:30", subject: "Mutfak önlüğü beden tablosu", customerId: "cinar", channel: "E-Posta", priority: "Düşük", status: "Çözüldü", assignee: "selin", firstResponseMin: 31, tags: ["Ürün"], messages: 2, satisfied: true, preview: "Önlüklerin boy ölçülerini paylaşır mısınız?" },
-  { back: 7, at: "09:10", subject: "E-fatura yerine e-arşiv isteği", customerId: "mavi", channel: "E-Posta", priority: "Düşük", status: "Çözüldü", assignee: "burak", firstResponseMin: 24, tags: ["Fatura"], messages: 2, satisfied: true, preview: "Şirket türümüz değişti, faturaları e-arşiv olarak kesebilir misiniz?" },
+  { back: 0, at: "10:12", subject: "Siparişimiz Hâlâ Teslim Edilmedi", customerId: 0, channel: "Telefon", priority: "Acil", status: "Açık", assignee: "ahmet", firstResponseMin: 6, tags: ["Kargo", "Gecikme"], messages: 3, watchers: ["can", "mert"], order: 0, preview: "Kargo takip numarası 4 gündür aynı aktarma merkezinde görünüyor. Hafta sonu açılışımız var." },
+  { back: 0, at: "09:47", subject: "Proformada KDV İki Kez Eklenmiş", customerId: "defne", channel: "E-posta", priority: "Yüksek", status: "Açık", assignee: "burak", firstResponseMin: 18, tags: ["Fatura"], messages: 2, watchers: ["ahmet"], order: "son", preview: ({ order }) => `${order?.id ?? "Sipariş"} proformasının toplamı onaydaki ${tl.format(order?.total ?? 0)} tutarından ${tl.format(kdvOf(order?.total ?? 0))} fazla; KDV iki kez eklenmiş. Düzeltilmiş proformayı bekliyoruz.` },
+  { back: 0, at: "09:05", subject: "Toplu Yenileme için Teklif Rica Ediyoruz", customerId: "atlas", channel: "E-posta", priority: "Normal", status: "Açık", assignee: "mert", firstResponseMin: null, tags: ["Teklif"], messages: 1, preview: "Üç otelimizde 420 oda için havlu ve nevresim yenilemesi planlıyoruz; Aralık teslim mümkün mü?" },
+  { back: 0, at: "08:31", subject: "Web Mağazada Ödeme Adımı Hata Veriyor", customerId: "mavi", channel: "Canlı Sohbet", priority: "Yüksek", status: "Açık", assignee: "zeynep", firstResponseMin: 2, tags: ["Web Mağaza", "Ödeme"], messages: 6, watchers: ["can"], preview: "Kartla ödemede '3D doğrulama tamamlanamadı' uyarısı çıkıyor, iki kez denedim." },
+  { back: 1, at: "17:20", subject: "Peştemal Renk Kartelası İsteği", customerId: "lavanta", channel: "Web Formu", priority: "Düşük", status: "Beklemede", assignee: "selin", firstResponseMin: 41, tags: ["Numune"], messages: 2, preview: "Yeni spa katımız için toprak tonlarında peştemal arıyoruz, kartela gönderebilir misiniz?" },
+  { back: 1, at: "15:02", subject: "Kargo Gecikmesi: Açılış Haftası", customerId: 1, channel: "E-posta", priority: "Acil", status: "Açık", assignee: "can", firstResponseMin: 12, tags: ["Kargo", "Gecikme"], messages: 4, watchers: ["ahmet"], order: 1, preview: "Sipariş beş gündür yolda görünüyor. Teslim tarihi için net bir gün verebilir misiniz?" },
+  { back: 1, at: "11:44", subject: "Teslim Edilen Kolide Eksik Ürün Var", customerId: "nehir", channel: "Telefon", priority: "Normal", status: "Beklemede", assignee: "zeynep", firstResponseMin: 9, tags: ["İade", "Ürün"], messages: 5, order: "teslim", preview: ({ order }) => `${order?.id ?? "Son sipariş"} teslim edildi ama ${order ? shortfall(order) : "kolide eksik ürün var"}. Eksiği ne zaman gönderirsiniz?` },
+  { back: 2, at: "16:35", subject: "Bayi Fiyat Listesi Güncellemesi", customerId: "ege", channel: "E-posta", priority: "Normal", status: "Çözüldü", assignee: "mert", firstResponseMin: 33, tags: ["Fiyat"], messages: 3, satisfied: true, preview: "2027 fiyat listesini PDF olarak paylaşabilir misiniz?" },
+  { back: 2, at: "10:10", subject: "Havlu Dokuma Sıklığı Hakkında Soru", customerId: "cinar", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 1, tags: ["Ürün"], messages: 4, satisfied: true, preview: "500 gr/m² ile 600 gr/m² arasındaki fark kurumada ne kadar?" },
+  { back: 3, at: "13:25", subject: "Siparişin Teslim Adresi Değişecek", customerId: 2, channel: "Telefon", priority: "Yüksek", status: "Beklemede", assignee: "can", firstResponseMin: 4, tags: ["Kargo", "Gecikme"], messages: 3, order: 2, preview: ({ customer: c, order }) => `${order?.id ?? "Sipariş"} için teslim adresi değişti: depomuz yerine ${c.district} şubemize, ${c.street}, ${c.city}. Kargoya iletir misiniz?` },
+  { back: 3, at: "09:58", subject: "Fatura Adresi Yanlış Görünüyor", customerId: "kuzey", channel: "Web Formu", priority: "Normal", status: "Çözüldü", assignee: "burak", firstResponseMin: 27, tags: ["Fatura"], messages: 2, satisfied: true, preview: "Faturada eski vergi dairesi yazıyor, Karadeniz VD olmalı." },
+  { back: 4, at: "18:05", subject: "Hafta Sonu Teslimat Seçeneği Var mı?", customerId: "defne", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "ahmet", firstResponseMin: 1, tags: ["Kargo"], messages: 3, satisfied: true, preview: "Cumartesi resepsiyon açık, teslimat o gün yapılabilir mi?" },
+  { back: 4, at: "14:12", subject: "Masa Örtüsünde Leke Var", customerId: "cinar", channel: "E-posta", priority: "Normal", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 22, tags: ["İade", "Ürün"], messages: 5, satisfied: false, preview: "40 örtünün 6'sında aynı yerde sarı leke var; fotoğrafları ekledim." },
+  { back: 4, at: "10:40", subject: "Bayi Paneline Giriş Yapılamıyor", customerId: "ege", channel: "Telefon", priority: "Yüksek", status: "Çözüldü", assignee: "can", firstResponseMin: 3, tags: ["Hesap"], messages: 2, satisfied: true, preview: "Şifre sıfırlama e-postası gelmiyor." },
+  { back: 5, at: "16:50", subject: "Logo Nakışı için Fiyat", customerId: "atlas", channel: "E-posta", priority: "Normal", status: "Çözüldü", assignee: "selin", firstResponseMin: 46, tags: ["Teklif"], messages: 4, satisfied: true, preview: "Bornozlara göğüs nakışı eklenirse adet başı ne kadar artar?" },
+  { back: 5, at: "11:15", subject: "Perde Kumaşı Numunesi Ulaşmadı", customerId: "nehir", channel: "Web Formu", priority: "Düşük", status: "Çözüldü", assignee: "selin", firstResponseMin: 38, tags: ["Numune", "Kargo"], messages: 3, satisfied: true, preview: "Bir hafta önce istediğimiz numune hâlâ gelmedi." },
+  { back: 5, at: "09:20", subject: "Havale Bildirimi Eşleşmedi", customerId: "mavi", channel: "E-posta", priority: "Normal", status: "Çözüldü", assignee: "burak", firstResponseMin: 15, tags: ["Ödeme"], messages: 3, satisfied: true, preview: "Cuma günü yaptığımız havale siparişe yansımamış." },
+  { back: 6, at: "15:30", subject: "Yastık Kılıfı Stok Sorusu", customerId: "lavanta", channel: "Canlı Sohbet", priority: "Düşük", status: "Çözüldü", assignee: "zeynep", firstResponseMin: 2, tags: ["Stok"], messages: 2, satisfied: true, preview: "Gri yastık kılıfından 200 adet stokta var mı?" },
+  { back: 6, at: "10:05", subject: "Toplu Sipariş İndirimi", customerId: "defne", channel: "Telefon", priority: "Normal", status: "Çözüldü", assignee: "mert", firstResponseMin: 5, tags: ["Teklif", "Fiyat"], messages: 3, satisfied: true, preview: "50.000 TL üzeri siparişte ek indirim uyguluyor musunuz?" },
+  { back: 7, at: "17:45", subject: "İade Kargosu Kodu Çalışmıyor", customerId: "kuzey", channel: "Web Formu", priority: "Normal", status: "Çözüldü", assignee: "can", firstResponseMin: 52, tags: ["İade", "Kargo"], messages: 4, satisfied: false, preview: "Verdiğiniz anlaşmalı kargo kodu şubede geçersiz dendi." },
+  { back: 7, at: "12:30", subject: "Mutfak Önlüğü Beden Tablosu", customerId: "cinar", channel: "E-posta", priority: "Düşük", status: "Çözüldü", assignee: "selin", firstResponseMin: 31, tags: ["Ürün"], messages: 2, satisfied: true, preview: "Önlüklerin boy ölçülerini paylaşır mısınız?" },
+  { back: 7, at: "09:10", subject: "E-fatura Yerine E-arşiv İsteği", customerId: "mavi", channel: "E-posta", priority: "Düşük", status: "Çözüldü", assignee: "burak", firstResponseMin: 24, tags: ["Fatura"], messages: 2, satisfied: true, preview: "Şirket türümüz değişti, faturaları e-arşiv olarak kesebilir misiniz?" },
 ];
 
 /** Fiyatlar KDV dahil (%20): toplamın içindeki KDV. */
@@ -358,7 +358,7 @@ function generateStubs(): TicketStub[] {
     const growth = 1 + ((HISTORY_DAYS - back) / HISTORY_DAYS) * 0.18;
     const count = Math.max(0, Math.round((weekend ? 1.2 : 3.3) * growth * (0.5 + rand())));
     for (let k = 0; k < count; k++) {
-      const channel = weighted(rand, TICKET_CHANNELS, (c) => ({ "E-Posta": 40, Telefon: 25, "Canlı Sohbet": 22, "Web Formu": 13 })[c]);
+      const channel = weighted(rand, TICKET_CHANNELS, (c) => ({ "E-posta": 40, Telefon: 25, "Canlı Sohbet": 22, "Web Formu": 13 })[c]);
       // Ekip zamanla hızlandı: ilk yanıt süresi geçmişe doğru uzar.
       const slow = 1 + (back / HISTORY_DAYS) * 0.6;
       const firstResponseMin = rand() < 0.03 ? null : Math.round((channel === "Canlı Sohbet" ? 2 : 8 + rand() * 40) * slow);
@@ -723,10 +723,10 @@ export const BOARD: readonly BoardColumn[] = [
     id: "yapilacak",
     title: "Yapılacak",
     cards: [
-      card("g1", "Atlas 420 oda teklif tablosu", "Satış", "mert", "2026-11-04", "Teklif"),
-      card("g2", "Lavanta için peştemal kartelası hazırla", "Satış", "selin", "2026-11-04", "Numune"),
-      card("g3", "Nehir Butik eksik ürün gönderimi", "Operasyon", "can", "2026-11-05", "İade"),
-      card("g4", "Kış sezonu fiyat listesi taslağı", "Satış", "mert", "2026-11-06"),
+      card("g1", "Atlas 420 Oda Teklif Tablosu", "Satış", "mert", "2026-11-04", "Teklif"),
+      card("g2", "Lavanta için Peştemal Kartelası Hazırla", "Satış", "selin", "2026-11-04", "Numune"),
+      card("g3", "Nehir Butik Eksik Ürün Gönderimi", "Operasyon", "can", "2026-11-05", "İade"),
+      card("g4", "Kış Sezonu Fiyat Listesi Taslağı", "Satış", "mert", "2026-11-06"),
     ],
   },
   {
@@ -734,23 +734,23 @@ export const BOARD: readonly BoardColumn[] = [
     title: "Sürüyor",
     limit: 4,
     cards: [
-      card("g5", `${delayedName(0)} kargosunu ara`, "Operasyon", "can", "2026-11-02", "Gecikme"),
-      card("g6", "Defne Otel düzeltilmiş proforması", "Muhasebe", "burak", "2026-11-03", "Fatura"),
-      card("g7", "Web mağaza 3D ödeme hatası", "Destek", "zeynep", "2026-11-05", "Ödeme"),
+      card("g5", `${delayedName(0)} Kargosunu Ara`, "Operasyon", "can", "2026-11-02", "Gecikme"),
+      card("g6", "Defne Otel Düzeltilmiş Proforması", "Muhasebe", "burak", "2026-11-03", "Fatura"),
+      card("g7", "Web Mağaza 3D Ödeme Hatası", "Destek", "zeynep", "2026-11-05", "Ödeme"),
     ],
   },
   {
     id: "musteride",
     title: "Müşteride",
-    cards: [card("g8", `${delayedName(2)} adres onayı`, "Destek", "can", "2026-11-03", "Kargo")],
+    cards: [card("g8", `${delayedName(2)} Adres Onayı`, "Destek", "can", "2026-11-03", "Kargo")],
   },
   {
     id: "bitti",
     title: "Bitti",
     done: true,
     cards: [
-      card("g9", "Ege Yaşam 2027 bayi fiyat listesi", "Satış", "mert", "2026-10-31"),
-      card("g10", "Kuzey Ev vergi dairesi düzeltmesi", "Muhasebe", "burak", "2026-10-30"),
+      card("g9", "Ege Yaşam 2027 Bayi Fiyat Listesi", "Satış", "mert", "2026-10-31"),
+      card("g10", "Kuzey Ev Vergi Dairesi Düzeltmesi", "Muhasebe", "burak", "2026-10-30"),
     ],
   },
 ];
@@ -759,22 +759,22 @@ export type MyTask = { id: string; title: string; done: boolean; priority?: "hig
 
 /** Deniz'in (Destek Lideri) bugünkü listesi. */
 export const MY_TASKS: readonly MyTask[] = [
-  { id: "b1", title: `${delayedName(0)} ile açılış öncesi teslimatı teyit et`, done: false, priority: "high", due: "2026-11-02" },
+  { id: "b1", title: `${delayedName(0)} ile Açılış Öncesi Teslimatı Teyit Et`, done: false, priority: "high", due: "2026-11-02" },
   {
     id: "b2",
-    title: "Haftalık destek toplantısını hazırla",
+    title: "Haftalık Destek Toplantısını Hazırla",
     done: false,
     priority: "medium",
     due: "2026-11-02",
     subtasks: [
-      { id: "b2a", title: "Geçen haftanın talep özetini çıkar", done: true },
-      { id: "b2b", title: "Geciken siparişleri listeye ekle", done: true },
-      { id: "b2c", title: "Gündemi ekibe gönder", done: false },
+      { id: "b2a", title: "Geçen Haftanın Talep Özetini Çıkar", done: true },
+      { id: "b2b", title: "Geciken Siparişleri Listeye Ekle", done: true },
+      { id: "b2c", title: "Gündemi Ekibe Gönder", done: false },
     ],
   },
-  { id: "b3", title: "Asistanın gecikme e-postası taslaklarını onayla", done: false, priority: "medium", due: "2026-11-03" },
-  { id: "b4", title: "Çözülen talepleri kapanış anketine aktar", done: true, priority: "low", due: "2026-11-02" },
-  { id: "b5", title: "Yeni destek uzmanı için hazır yanıtları güncelle", done: false, priority: "low", due: "2026-11-09" },
+  { id: "b3", title: "Asistanın Gecikme E-postası Taslaklarını Onayla", done: false, priority: "medium", due: "2026-11-03" },
+  { id: "b4", title: "Çözülen Talepleri Kapanış Anketine Aktar", done: true, priority: "low", due: "2026-11-02" },
+  { id: "b5", title: "Yeni Destek Uzmanı için Hazır Yanıtları Güncelle", done: false, priority: "low", due: "2026-11-09" },
 ];
 
 /* --- Bildirimler (göreli zaman: bileşen "3 dk önce" yazar) --------------- */
@@ -793,8 +793,8 @@ export const PLAN_STEPS = [
 ] as const;
 
 export const SUGGESTIONS = [
-  "Bu haftanın satış özetini çıkar",
-  "Açık talepleri önceliğe göre sırala",
+  "Bu Haftanın Satış Özetini Çıkar",
+  "Açık Talepleri Önceliğe Göre Sırala",
   "Atlas teklifi için fiyat tablosu hazırla",
   "Kargo e-postası için kapak görseli üret",
 ] as const;

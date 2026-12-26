@@ -57,9 +57,8 @@ export const Default: Story = {
       return;
     }
     const toggle = canvas.getByRole("button", { name: "Şeridi Durdur" });
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(toggle);
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(toggle).toHaveAccessibleName("Şeridi Sürdür");
     await expect(canvasElement.querySelector(".ui-marquee")).toHaveAttribute("data-paused");
   },
 };

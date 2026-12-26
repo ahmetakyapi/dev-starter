@@ -45,7 +45,7 @@ function split(total: number, weights: readonly number[]): number[] {
 
 /* --- Atölye ve ekip ------------------------------------------------------ */
 
-export const BRAND = { name: "Kıyı Kahve", city: "İzmir", domain: "kiyikahve.com.tr" } as const;
+export const BRAND = { name: "Kıyı Kahve", city: "İzmir", domain: "kiyikahve.example" } as const;
 
 export const TEAM = [
   { name: "Deniz Akın", role: "Kurucu" },

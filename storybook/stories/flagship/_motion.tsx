@@ -23,7 +23,7 @@ import { ThinkingOrb } from "@/components/ui/thinking-orb";
 import { ToolCall } from "@/components/ui/tool-call";
 import { Cell } from "./_ui";
 
-/* Hareket ve Doku + Yapay Zeka grupları (secki.dev turu, 2026-11-06). Her
+/* Hareket ve Doku + Yapay Zeka grupları (2026-11-06). Her
    kuyu kendi bileşeninin gerçek kullanımı; kahve dükkanı verisi diğer
    gruplarla ortak dilde. */
 

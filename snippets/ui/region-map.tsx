@@ -37,13 +37,21 @@ import { cn } from "@/lib/utils";
  * ton numuneleri (eskiden tonlu haritanın altında yanlış bir mavi ölçek
  * duruyordu). Zemin: viewBox içinde hafif nokta ızgarası (kartografik iz).
  *
- *   <RegionMap
- *     title="Bölgeye göre kayıp"
- *     regions={[{ id: "kiyi", label: "Kıyı", path: "M…Z", at: [120, 90], value: 7.4 }]}
- *     format={(v) => `%${v.toFixed(1).replace(".", ",")}`}
- *     selectedId={sel}
- *     onSelect={setSel}
- *   />
+ *   export function LossByRegion() {
+ *     const [selected, setSelected] = useState("kiyi");
+ *     return (
+ *       <RegionMap
+ *         title="Bölgeye Göre Kayıp"
+ *         regions={[
+ *           { id: "kiyi", label: "Kıyı", path: "M40 60H190V240H40Z", at: [115, 150], value: 7.4 },
+ *           { id: "ic", label: "İç Kesim", path: "M200 60H360V240H200Z", at: [280, 150], value: 3.1 },
+ *         ]}
+ *         format={(v) => `%${v.toFixed(1).replace(".", ",")}`}
+ *         selectedId={selected}
+ *         onSelect={setSelected}
+ *       />
+ *     );
+ *   }
  */
 
 export type MapRegion = {

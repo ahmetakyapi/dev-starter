@@ -3,9 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * İki tonlu başlık: cümlenin bir bölümü güçlü, öbür bölümü soluk. Okur önce
- * güçlü kısmı okur, soluk kısım bağlam olarak arkadan gelir (Synais'in
- * "Smarter *Financial* Management", Respan'ın "that **power modern products**"
- * başlıkları). Ağırlığı renk kontrastı taşır; font, boyut, satır aynı kalır.
+ * güçlü kısmı okur, soluk kısım bağlam olarak arkadan
+ * gelir. Ağırlığı renk kontrastı taşır; font, boyut, satır aynı kalır.
  * Hero ve bölüm başlığı, "hakkımızda" cümlesi, manifesto.
  *
  * Kural: soluk bölüm yalnız BÜYÜK metinde (≥ 24 px) kullan; küçük gövde
@@ -16,8 +15,8 @@ import { cn } from "@/lib/utils";
  *
  * Üç parça, hepsi isteğe bağlı:
  *   - `<ToneText.Soft>`: soluk bölüm. Dışında kalan metin güçlüdür.
- *   - `fade`: BÜTÜN başlık soldan sağa açılır (`"in"`: soluktan netliğe,
- *     Qbick kahramanı) ya da tersi (`"out"`). Degrade HER SATIRIN kendi
+ *   - `fade`: BÜTÜN başlık soldan sağa açılır (`"in"`: soluktan netliğe)
+ *     ya da tersi (`"out"`). Degrade HER SATIRIN kendi
  *     genişliğine bağlıdır (`box-decoration-break: clone`): kısa, sola yaslı
  *     ya da ortalı başlıkta da sağ uç tam net olur. En soluk nokta yazı
  *     renginin %58'i (büyük metin için AA üstü). Degradenin rengi

@@ -34,8 +34,17 @@ import { cn } from "@/lib/utils";
  * buton `bg-primary-wash text-primary-ink`. Basınca 0,96'ya çöker,
  * hareket azaltmada çökmez. Dokunmatikte 44 px, ince işaretçide 32/36.
  *
- *   <ToggleGroup aria-label="Metin Biçimi" multiple defaultValue={["bold"]}
- *     items={[{ value: "bold", label: "Kalın", icon: Bold, iconOnly: true, shortcut: ["⌘", "B"] }, …]} />
+ *   import { Bold, Italic, Underline } from "lucide-react";
+ *   <ToggleGroup
+ *     aria-label="Metin Biçimi"
+ *     multiple
+ *     defaultValue={["bold"]}
+ *     items={[
+ *       { value: "bold", label: "Kalın", icon: Bold, iconOnly: true, shortcut: ["⌘", "B"] },
+ *       { value: "italic", label: "İtalik", icon: Italic, iconOnly: true },
+ *       { value: "underline", label: "Altı Çizili", icon: Underline, iconOnly: true },
+ *     ]}
+ *   />
  */
 
 export type ToggleGroupItem<T extends string> = {

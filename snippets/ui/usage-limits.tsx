@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
  * ad ("5 Saatlik Limit", "Haftalık · Bütün Modeller"), ne zaman sıfırlanacağı
  * ("Sıfırlanma: 2 sa 46 dk sonra"), kullanım yüzdesi ve ince bir çubuk.
  * Üstte isteğe bağlı yuva (`children`): genellikle `context-meter` ya da
- * başka bir bütçe satırı. Kaynak: Ajan Panosu turu (yalnız davranış ve
- * yapı; kod, metin, görsel alınmadı).
+ * başka bir bütçe satırı. Ajan Panosu turu.
  *
  * NE ZAMAN: ajan ya da yapay zeka ürünlerinde planın SÜREYLE yenilenen
  * limitleri (saatlik, günlük, haftalık); kullanıcı "ne kadar kaldı, ne zaman
@@ -36,10 +35,13 @@ import { cn } from "@/lib/utils";
  * (`aria-valuetext` "%38, Sıfırlanma: 2 sa 46 dk sonra"). `href` verilirse
  * başlık satırı "Planı Gör" bağlantısı olur (44 px).
  *
- *   <UsageLimits plan="Pro" windows={[
- *     { label: "5 Saatlik Limit", used: 0.38, resetsAt: inTwoHours },
- *     { label: "Haftalık · Bütün Modeller", used: 0.03, resetsAt: nextTuesday },
- *   ]} />
+ *   <UsageLimits
+ *     plan="Pro"
+ *     windows={[
+ *       { label: "5 Saatlik Limit", used: 0.38, resetText: "2 sa 46 dk sonra" },
+ *       { label: "Haftalık · Bütün Modeller", used: 0.83, resetText: "Salı günü sıfırlanır" },
+ *     ]}
+ *   />
  */
 
 export type UsageWindow = {

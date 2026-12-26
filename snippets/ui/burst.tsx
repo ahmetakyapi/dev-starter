@@ -10,8 +10,11 @@ import { cn } from "@/lib/utils";
  *   await pay();
  *   burst({ origin: buttonRef.current });
  *
- *   // (b) sarmalayıcı: tıklanan noktadan küçük yıldız ve nokta serpintisi
- *   <ClickBurst><LikeButton … /></ClickBurst>
+ *   <ClickBurst>
+ *     <button type="button" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary">
+ *       Görevi Tamamla
+ *     </button>
+ *   </ClickBurst>
  *
  * KULLANIM SINIRI: yalnız GERÇEK başarı anı (ödeme tamamlandı, hedefe
  * ulaşıldı, son adım bitti, ilk kayıt oluşturuldu). Sayfa başına tek yer.
@@ -36,7 +39,7 @@ import { cn } from "@/lib/utils";
  * odak ve rol eklemez; klavyeyle tetiklenen tıklamada serpinti öğenin
  * ortasından çıkar.
  *
- * Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  */
 
 type Shape = "rect" | "dot" | "star";

@@ -45,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir senaryo kaldıracı: anahtar, büyük etki değeri ve hedef açığının kapanan payı. Kapalıyken etki nötr ve çubuk çizgili (\"henüz uygulanmadı\"), açıkken etki yeşil ve çubuk dolu: iki işaret, renk körlüğünde de ayrışır. Anahtarın adı başlık, açıklaması etki değeri; çubuk `role=\"meter\"`. Tahmin grafiğiyle (`ForecastChart`) birlikte kullanılır. Margin tahmin ekranından (yalnız yapı ve davranış; ÖRNEK veri).",
+          "Bir senaryo kaldıracı: anahtar, büyük etki değeri ve hedef açığının kapanan payı. Kapalıyken etki nötr ve çubuk çizgili (\"henüz uygulanmadı\"), açıkken etki yeşil ve çubuk dolu: iki işaret, renk körlüğünde de ayrışır. Anahtarın adı başlık, açıklaması etki değeri; çubuk `role=\"meter\"`. Tahmin grafiğiyle (`ForecastChart`) birlikte kullanılır. Veri ÖRNEK.",
       },
     },
   },

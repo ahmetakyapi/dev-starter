@@ -37,7 +37,7 @@ import { cn } from "@/lib/utils";
 import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId } from "./_p3-shared";
 
 /**
- * Şablon galerisi (Axon referansı: yapı ve davranış; ad, metin, ikon ve
+ * Şablon galerisi (ad, metin, ikon ve
  * sayılar kurgusal). Kart ızgarası + filtre/arama/sıralama + kartın ayrıntı
  * penceresi: adımlar, gereken bağlantılar, etki ölçüleri. Eksik bağlantı
  * "Bağla" ile bağlanınca özet ve "Şablonu Kullan" durumu güncellenir.
@@ -47,7 +47,7 @@ type StepKind = "trigger" | "ai" | "logic" | "action" | "human";
 
 const KIND: Record<StepKind, { label: string; icon: LucideIcon; tile: string }> = {
   trigger: { label: "Tetik", icon: Zap, tile: "bg-warning-wash text-warning" },
-  ai: { label: "Yapay zeka", icon: Sparkles, tile: "bg-primary-wash text-primary-ink" },
+  ai: { label: "Yapay Zeka", icon: Sparkles, tile: "bg-primary-wash text-primary-ink" },
   logic: { label: "Mantık", icon: GitBranch, tile: "bg-chart-2/22 text-strong" },
   action: { label: "Eylem", icon: Workflow, tile: "bg-success-wash text-success" },
   human: { label: "İnsan", icon: UserCheck, tile: "bg-chart-4/22 text-strong" },
@@ -76,7 +76,7 @@ type Template = {
 const TEMPLATES: readonly Template[] = [
   {
     id: "fatura-yakala",
-    title: "Faturayı Yakala, Muhasebeye İşle",
+    title: "Faturayı Yakalayıp Muhasebeye İşle",
     description: "Gelen kutusundaki fatura PDF'lerini siparişle eşleştirir, faturayı kaydeder; emin olmadığını bir insana bırakır.",
     summary: "Gelen kutusundaki fatura PDF'lerini okur, siparişlerle eşleştirir ve faturayı kaydeder. Emin olmadığı her şey için insan kontrolü ister.",
     category: "Finans",
@@ -87,14 +87,14 @@ const TEMPLATES: readonly Template[] = [
     savesHours: 11,
     rating: 4.8,
     reviews: 312,
-    tags: ["Finans", "Yapay zeka", "İnsan kontrolü"],
+    tags: ["Finans", "Yapay Zeka", "İnsan Kontrolü"],
     steps: [
-      { kind: "trigger", title: "PDF ekli e-posta gelir", detail: "Tetik · fatura@ornek.test · yalnız ekli iletiler" },
-      { kind: "ai", title: "Fatura alanlarını çıkar", detail: "Yapay zeka · firma, tutar, sipariş no, vade, kalemler" },
-      { kind: "logic", title: "Güven ≥ %92 ve sipariş bulundu mu?", detail: "Mantık · iki dal" },
-      { kind: "action", title: "Siparişi eşle ve faturayı kaydet", detail: "Eylem · üçlü eşleme, onay bekleyen olarak kaydeder" },
-      { kind: "human", title: "İstisnaları İnceleme Sırasına gönder", detail: "İnsan · 8 saat süre, sorumlu = ön muhasebe" },
-      { kind: "action", title: "Günlük özeti paylaş", detail: "Eylem · #finans-ops, 17:00" },
+      { kind: "trigger", title: "PDF Ekli E-posta Gelir", detail: "Tetik · fatura@ornek.example · yalnız ekli iletiler" },
+      { kind: "ai", title: "Fatura Alanlarını Çıkar", detail: "Yapay zeka · firma, tutar, sipariş no, vade, kalemler" },
+      { kind: "logic", title: "Güven ≥ %92 ve Sipariş Bulundu mu?", detail: "Mantık · iki dal" },
+      { kind: "action", title: "Siparişi Eşle ve Faturayı Kaydet", detail: "Eylem · üçlü eşleme, onay bekleyen olarak kaydeder" },
+      { kind: "human", title: "İstisnaları İnceleme Sırasına Gönder", detail: "İnsan · 8 saat süre, sorumlu = ön muhasebe" },
+      { kind: "action", title: "Günlük Özeti Paylaş", detail: "Eylem · #finans-ops, 17:00" },
     ],
   },
   {
@@ -112,10 +112,10 @@ const TEMPLATES: readonly Template[] = [
     reviews: 140,
     tags: ["Satış", "Zamanlanmış"],
     steps: [
-      { kind: "trigger", title: "Her sabah 08:00", detail: "Tetik · zamanlanmış" },
-      { kind: "logic", title: "Yenilemeye 60, 30 ya da 7 gün mü var?", detail: "Mantık · üç dal" },
-      { kind: "ai", title: "Hatırlatma taslağını yaz", detail: "Yapay zeka · sözleşme özetinden" },
-      { kind: "action", title: "Sahibe taslağı gönder", detail: "Eylem · e-posta" },
+      { kind: "trigger", title: "Her Sabah 08:00", detail: "Tetik · zamanlanmış" },
+      { kind: "logic", title: "Yenilemeye 60, 30 ya da 7 Gün mü Var?", detail: "Mantık · üç dal" },
+      { kind: "ai", title: "Hatırlatma Taslağını Yaz", detail: "Yapay zeka · sözleşme özetinden" },
+      { kind: "action", title: "Sahibe Taslağı Gönder", detail: "Eylem · e-posta" },
     ],
   },
   {
@@ -131,12 +131,12 @@ const TEMPLATES: readonly Template[] = [
     savesHours: 8,
     rating: 4.7,
     reviews: 260,
-    tags: ["Destek", "Yapay zeka"],
+    tags: ["Destek", "Yapay Zeka"],
     steps: [
-      { kind: "trigger", title: "Yeni talep açılır", detail: "Tetik · destek kuyruğu" },
-      { kind: "ai", title: "Konu ve aciliyeti belirle", detail: "Yapay zeka · etiket önerisi" },
+      { kind: "trigger", title: "Yeni Talep Açılır", detail: "Tetik · destek kuyruğu" },
+      { kind: "ai", title: "Konu ve Aciliyeti Belirle", detail: "Yapay zeka · etiket önerisi" },
       { kind: "logic", title: "Acil mi?", detail: "Mantık · iki dal" },
-      { kind: "action", title: "Nöbetçiye yaz", detail: "Eylem · sohbet kanalı" },
+      { kind: "action", title: "Nöbetçiye Yaz", detail: "Eylem · sohbet kanalı" },
     ],
   },
   {
@@ -154,15 +154,15 @@ const TEMPLATES: readonly Template[] = [
     reviews: 62,
     tags: ["Finans"],
     steps: [
-      { kind: "trigger", title: "Bordro dosyası yüklenir", detail: "Tetik · tablo" },
-      { kind: "action", title: "Banka hareketlerini çek", detail: "Eylem · son 3 gün" },
-      { kind: "logic", title: "Tutarlar eşleşiyor mu?", detail: "Mantık · iki dal" },
-      { kind: "human", title: "Farkları ön muhasebeye gönder", detail: "İnsan · gün sonu" },
+      { kind: "trigger", title: "Bordro Dosyası Yüklenir", detail: "Tetik · tablo" },
+      { kind: "action", title: "Banka Hareketlerini Çek", detail: "Eylem · son 3 gün" },
+      { kind: "logic", title: "Tutarlar Eşleşiyor mu?", detail: "Mantık · iki dal" },
+      { kind: "human", title: "Farkları Ön Muhasebeye Gönder", detail: "İnsan · gün sonu" },
     ],
   },
   {
     id: "iade-bildirim",
-    title: "İadeyi Muhasebeye Yansıt, Büyüklere Haber Ver",
+    title: "İadeyi Yansıt ve Büyükleri Haber Ver",
     description: "Mağaza iadelerini ödeme kaydına işler; büyük tutarlarda finansa haber verir.",
     summary: "İade olunca ödeme kaydını günceller ve belirlenen tutarın üstündekileri finans kanalına yazar.",
     category: "Operasyon",
@@ -175,10 +175,10 @@ const TEMPLATES: readonly Template[] = [
     reviews: 88,
     tags: ["Operasyon"],
     steps: [
-      { kind: "trigger", title: "İade oluşturulur", detail: "Tetik · site" },
-      { kind: "action", title: "Ödeme kaydını güncelle", detail: "Eylem · ödeme" },
-      { kind: "logic", title: "Tutar eşiği aştı mı?", detail: "Mantık · iki dal" },
-      { kind: "action", title: "Finans kanalına yaz", detail: "Eylem · sohbet" },
+      { kind: "trigger", title: "İade Oluşturulur", detail: "Tetik · site" },
+      { kind: "action", title: "Ödeme Kaydını Güncelle", detail: "Eylem · ödeme" },
+      { kind: "logic", title: "Tutar Eşiği Aştı mı?", detail: "Mantık · iki dal" },
+      { kind: "action", title: "Finans Kanalına Yaz", detail: "Eylem · sohbet" },
     ],
   },
   {
@@ -194,12 +194,12 @@ const TEMPLATES: readonly Template[] = [
     savesHours: 4,
     rating: 4.6,
     reviews: 101,
-    tags: ["BT", "Yapay zeka"],
+    tags: ["BT", "Yapay Zeka"],
     isNew: true,
     steps: [
-      { kind: "trigger", title: "Talep üst seviyeye çıkar", detail: "Tetik · destek" },
-      { kind: "ai", title: "Günlükten özet çıkar", detail: "Yapay zeka · hata özeti" },
-      { kind: "action", title: "Hata kaydı aç", detail: "Eylem · notlar" },
+      { kind: "trigger", title: "Talep Üst Seviyeye Çıkar", detail: "Tetik · destek" },
+      { kind: "ai", title: "Günlükten Özet Çıkar", detail: "Yapay zeka · hata özeti" },
+      { kind: "action", title: "Hata Kaydı Aç", detail: "Eylem · notlar" },
     ],
   },
   {
@@ -215,12 +215,12 @@ const TEMPLATES: readonly Template[] = [
     savesHours: 9,
     rating: 4.7,
     reviews: 119,
-    tags: ["Satış", "Yapay zeka"],
+    tags: ["Satış", "Yapay Zeka"],
     steps: [
-      { kind: "trigger", title: "Yeni kişi eklenir", detail: "Tetik · tablo" },
-      { kind: "ai", title: "Uygunluk ve niyeti puanla", detail: "Yapay zeka · 0-100" },
+      { kind: "trigger", title: "Yeni Kişi Eklenir", detail: "Tetik · tablo" },
+      { kind: "ai", title: "Uygunluk ve Niyeti Puanla", detail: "Yapay zeka · 0-100" },
       { kind: "logic", title: "Puan ≥ 70 mi?", detail: "Mantık · iki dal" },
-      { kind: "action", title: "Temsilciye ata ve haber ver", detail: "Eylem · e-posta" },
+      { kind: "action", title: "Temsilciye Ata ve Haber Ver", detail: "Eylem · e-posta" },
     ],
   },
   {
@@ -236,11 +236,11 @@ const TEMPLATES: readonly Template[] = [
     savesHours: 6,
     rating: 4.8,
     reviews: 205,
-    tags: ["Operasyon", "Yapay zeka"],
+    tags: ["Operasyon", "Yapay Zeka"],
     steps: [
-      { kind: "trigger", title: "Toplantı biter", detail: "Tetik · takvim" },
-      { kind: "ai", title: "Karar ve görevleri ayıkla", detail: "Yapay zeka · notlardan" },
-      { kind: "action", title: "Görevleri sahiplerine yaz", detail: "Eylem · notlar" },
+      { kind: "trigger", title: "Toplantı Biter", detail: "Tetik · takvim" },
+      { kind: "ai", title: "Karar ve Görevleri Ayıkla", detail: "Yapay zeka · notlardan" },
+      { kind: "action", title: "Görevleri Sahiplerine Yaz", detail: "Eylem · notlar" },
     ],
   },
   {
@@ -256,11 +256,11 @@ const TEMPLATES: readonly Template[] = [
     savesHours: 2,
     rating: 4.5,
     reviews: 77,
-    tags: ["BT", "İnsan kontrolü"],
+    tags: ["BT", "İnsan Kontrolü"],
     steps: [
-      { kind: "trigger", title: "Talep formu gönderilir", detail: "Tetik · tablo" },
-      { kind: "human", title: "Sorumlu onaylar", detail: "İnsan · 24 saat süre" },
-      { kind: "action", title: "Kararı kayda yaz", detail: "Eylem · tablo" },
+      { kind: "trigger", title: "Talep Formu Gönderilir", detail: "Tetik · tablo" },
+      { kind: "human", title: "Sorumlu Onaylar", detail: "İnsan · 24 saat süre" },
+      { kind: "action", title: "Kararı Kayda Yaz", detail: "Eylem · tablo" },
     ],
   },
 ];
@@ -269,8 +269,8 @@ const CATEGORIES = ["Hepsi", "Finans", "Destek", "Satış", "Operasyon", "BT"] a
 
 const SORTS = [
   { value: "used", label: "En Çok Kullanılan" },
-  { value: "fast", label: "En hızlı kurulum" },
-  { value: "rating", label: "En yüksek puan" },
+  { value: "fast", label: "En Hızlı Kurulum" },
+  { value: "rating", label: "En Yüksek Puan" },
 ] as const;
 
 const NAV: readonly ShellNavGroup[] = [
@@ -334,21 +334,21 @@ function Meta({ t }: { t: Template }) {
   );
 }
 
-/** Öne çıkan kart: üstte renkli bant, iki uygulama karosu ve ok. */
-function FeaturedCard({ t, onOpen }: { t: Template; onOpen: () => void }) {
+/** Öne çıkan kart: renkli bantta iki uygulama karosu ve ok. The week's pick is large (`lead`); the others are rows beside it. */
+function FeaturedCard({ t, lead, onOpen }: { t: Template; lead?: boolean; onOpen: () => void }) {
   return (
-    <article className="relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-overlay shadow-raised transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface">
-      <div aria-hidden className="flex h-24 items-center justify-center gap-3 bg-primary-wash">
-        <AppTile id={t.apps[0]} className="size-10" />
+    <article className={cn("relative flex min-w-0 overflow-hidden rounded-xl border border-line bg-overlay shadow-raised transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface", lead ? "flex-col @4xl:row-span-2" : "max-sm:flex-col")}>
+      <div aria-hidden className={cn("flex shrink-0 items-center justify-center gap-3 bg-primary-wash", lead ? "h-32 @4xl:h-auto @4xl:min-h-32 @4xl:flex-1" : "h-20 sm:h-auto sm:w-32 sm:gap-2")}>
+        <AppTile id={t.apps[0]} className={lead ? "size-14" : "size-9"} />
         <ArrowRight className="size-4 text-primary-ink" />
-        <AppTile id={t.apps[1]} className="size-10" />
+        <AppTile id={t.apps[1]} className={lead ? "size-14" : "size-9"} />
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="flex items-center gap-2 text-read font-semibold text-strong">
+      <div className={cn("flex min-w-0 flex-col gap-2 p-4", lead ? "@4xl:p-5" : "flex-1")}>
+        <h3 className={cn("flex items-center gap-2 font-semibold text-strong", lead ? "text-title" : "text-read")}>
           <button type="button" onClick={onOpen} className="text-left outline-none after:absolute after:inset-0">
             {t.title}
           </button>
-          {t.tags.includes("Yapay zeka") ? (
+          {t.tags.includes("Yapay Zeka") ? (
             <Badge tone="primary" className="shrink-0">
               Yapay Zeka
             </Badge>
@@ -357,7 +357,7 @@ function FeaturedCard({ t, onOpen }: { t: Template; onOpen: () => void }) {
         <p className="line-clamp-2 text-small leading-relaxed text-muted">{t.description}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <Meta t={t} />
-          <span className="text-small font-semibold text-primary-ink">Şablonu Kullan</span>
+          <span className="shrink-0 text-small font-semibold text-primary-ink">Şablonu Kullan</span>
         </div>
       </div>
     </article>
@@ -480,9 +480,9 @@ function TemplateDialog({
                 Etki
               </h3>
               <dl className="mt-1 divide-y divide-line-soft">
-                <Stat label="Kullanan ekip" value={nf.format(t.teams)} />
-                <Stat label="Ort. kurulum" value={`${t.setupMin} dk`} />
-                <Stat label="Haftalık kazanç" value={`~${t.savesHours} sa`} />
+                <Stat label="Kullanan Ekip" value={nf.format(t.teams)} />
+                <Stat label="Ort. Kurulum" value={`${t.setupMin} dk`} />
+                <Stat label="Haftalık Kazanç" value={`~${t.savesHours} sa`} />
                 <Stat
                   label="Puan"
                   value={
@@ -497,7 +497,7 @@ function TemplateDialog({
             <ul aria-label="Etiketler" className="mt-4 flex flex-wrap gap-1.5">
               {t.tags.map((tag) => (
                 <li key={tag}>
-                  <Badge tone={tag === "Yapay zeka" ? "primary" : tag === "İnsan kontrolü" ? "warning" : "neutral"}>{tag}</Badge>
+                  <Badge tone={tag === "Yapay Zeka" ? "primary" : tag === "İnsan Kontrolü" ? "warning" : "neutral"}>{tag}</Badge>
                 </li>
               ))}
             </ul>
@@ -567,10 +567,12 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
             Hepsini Gör ({TEMPLATES.length})
           </a>
         </div>
-        <div className="mt-3 grid gap-3 md:grid-cols-3">
-          {featured.map((t) => (
-            <FeaturedCard key={t.id} t={t} onOpen={() => setOpenId(t.id)} />
-          ))}
+        <div className="@container mt-3">
+          <div className="grid gap-3 @4xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            {featured.map((t, i) => (
+              <FeaturedCard key={t.id} t={t} lead={i === 0} onOpen={() => setOpenId(t.id)} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -588,8 +590,8 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
           </div>
           <div className="ml-auto flex w-full flex-wrap items-center gap-2 sm:w-auto">
             <SearchField
-              label="Şablon ara"
-              placeholder="Şablon ara"
+              label="Şablon Ara"
+              placeholder="Şablon Ara"
               value={query}
               onValueChange={setQuery}
               resultCount={list.length}

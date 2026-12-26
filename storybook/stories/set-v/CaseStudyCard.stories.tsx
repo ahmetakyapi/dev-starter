@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Uygulama ya da ürün portfolyosunda tek işin büyük kartı: simge, ürün adı, kalın sonuç cümlesi, kısa açıklama, kıl çizgilerle ayrılmış ölçüm satırı (puan beş yıldızla, `aria-label=\"5 üzerinden 4,6\"`), eylem; yanında `FannedShots` ile üst üste dizilmiş ekranlar. `reverse` görseli sola alır. Telefonda görsel üstte, ölçümler 2 × 2 ve çizgisiz. Doğrulanamayan sayı `sample` ile \"ÖRNEK\" künyesi taşır (guides/08). Sunucu bileşeni. Işıltı turundan (yalnız dil ve davranış).",
+          "Uygulama ya da ürün portfolyosunda tek işin büyük kartı: simge, ürün adı, kalın sonuç cümlesi, kısa açıklama, kıl çizgilerle ayrılmış ölçüm satırı (puan beş yıldızla, `aria-label=\"5 üzerinden 4,6\"`), eylem; yanında `FannedShots` ile üst üste dizilmiş ekranlar. `reverse` görseli sola alır. Telefonda görsel üstte, ölçümler 2 × 2 ve çizgisiz. Doğrulanamayan sayı `sample` ile \"ÖRNEK\" künyesi taşır (guides/08). Sunucu bileşeni. Işıltı turu.",
       },
     },
   },

@@ -4,15 +4,14 @@ import { cn } from "../utils";
 
 /**
  * Anahtar–değer listesi: bir kaydın alanları ("Kaynak: Facebook Reklamı",
- * "Oluşturan: Evan Howard · 14 Mart"), bir raporun satırları ("Çeyrekte
+ * "Oluşturan: Elif Soydan · 14 Mart"), bir raporun satırları ("Çeyrekte
  * Kapanan: 3"), bir dışa aktarım paketinin içeriği. Etiket solda, değer
  * sağda, saç çizgisiyle ayrılmış satırlar. Sunucu bileşeni.
  *
  * `factor-list.tsx` ile farkı: o bir kaydın NEDEN öne alındığını söyler
  * (önem sinyali başlıkta); bu NÖTR bir alan listesi. Ayrıca satırın
  * sonuna eylem yuvası (`action`: kopyala butonu, "Düzenle" bağlantısı) ve
- * değer tonları (başarı, uyarı, tehlike) var. Noticeline ve Brick
- * ekranlarından alındı (yapı).
+ * değer tonları (başarı, uyarı, tehlike) var.
  *
  * ETİKET UZUNSA değer alta iner (`stacked`): dar yan panelde ("Teslimat
  * Adresi" + üç satırlık adres) iki sütun değeri sıkıştırırdı. `layout`:

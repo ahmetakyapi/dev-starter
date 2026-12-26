@@ -30,7 +30,7 @@ import { cn } from "../utils";
  * kıpırdamaz. Kaydırma en çok `strength` piksel olduğu için tıklanan nokta
  * her an butonun içinde kalır.
  *
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  *   <Magnetic>
  *     <button type="button" className="min-h-11 rounded-md bg-cta px-5 text-on-brand shadow-cta">Hemen Başla</button>

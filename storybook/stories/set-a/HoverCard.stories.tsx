@@ -116,7 +116,7 @@ export const AllVariants: Story = {
           <ProfilePreview
             name="Zeynep Öztürk"
             role="Müşteri Başarısı"
-            handle="zeynep@ozdemir.com.tr"
+            handle="zeynep@ozdemir.example"
             bio="Kurumsal hesaplar ve yenileme görüşmeleri."
             badge={<span className="rounded-full bg-success-wash px-2 py-0.5 text-micro font-semibold text-success">Çevrimiçi</span>}
           />

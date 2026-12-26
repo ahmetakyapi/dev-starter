@@ -19,7 +19,7 @@ function Demo() {
   const [sel, setSel] = useState<string | null>(null);
   return (
     <div className="mx-auto max-w-xl p-6">
-      <RegionMap title="Bölgeye göre kayıp/kaçak" regions={regions} viewBox={MAP_VIEWBOX} format={pct} legend={["Düşük kayıp", "Yüksek kayıp"]} selectedId={sel} onSelect={setSel} />
+      <RegionMap title="Bölgeye Göre kayıp/kaçak" regions={regions} viewBox={MAP_VIEWBOX} format={pct} legend={["Düşük kayıp", "Yüksek kayıp"]} selectedId={sel} onSelect={setSel} />
       <p className="mt-3 text-small text-muted">Seçili: {sel ? NAMES[sel] : "yok"}</p>
     </div>
   );
@@ -38,7 +38,7 @@ const meta = {
       },
     },
   },
-  args: { title: "Bölgeye göre kayıp/kaçak", regions, viewBox: MAP_VIEWBOX, format: pct },
+  args: { title: "Bölgeye Göre kayıp/kaçak", regions, viewBox: MAP_VIEWBOX, format: pct },
   render: () => <Demo />,
 } satisfies Meta<typeof RegionMap>;
 

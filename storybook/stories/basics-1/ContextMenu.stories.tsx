@@ -21,7 +21,7 @@ function FileCard() {
     <ContextMenu>
       <ContextMenuTrigger
         aria-label="Q3 raporu.pdf, seçenekler için sağ tıklayın"
-        className="block w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised outline-none select-none focus-visible:outline-2 focus-visible:outline-line-focus"
+        className="block w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised select-none focus-visible:outline-2 focus-visible:outline-line-focus"
       >
         <div className="grid aspect-[16/9] place-items-center rounded-lg bg-chart-2/15">
           <FileText aria-hidden className="size-8 text-primary-ink" strokeWidth={1.5} />

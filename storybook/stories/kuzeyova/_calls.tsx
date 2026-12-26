@@ -171,7 +171,7 @@ export function CagriPage({ params, go }: PageProps) {
           </ul>
           {filtered.length > limit ? (
             <div className="border-t border-line-soft p-3 text-center">
-              <Button size="sm" variant="ghost" onClick={() => setLimit((l) => l + 40)}>Daha Fazla Göster ({filtered.length - limit} çağrı)</Button>
+              <Button size="sm" variant="ghost" onClick={() => setLimit((l) => l + 40)}>Daha Fazla Göster ({filtered.length - limit} Çağrı)</Button>
             </div>
           ) : null}
         </>

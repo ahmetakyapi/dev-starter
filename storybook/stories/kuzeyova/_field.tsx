@@ -200,7 +200,7 @@ export function SahaPage({ go }: PageProps) {
       <Dialog
         open={closing}
         onOpenChange={setClosing}
-        title={`${route.regionName} turunu kapat`}
+        title={`${route.regionName} Turunu Kapat`}
         description="Kapanışta plan ile gerçek arasındaki fark denetim günlüğüne yazılır."
         footer={
           <>
@@ -370,7 +370,7 @@ function StopSheet({ stop, onClose, offline }: { stop: Meter | null; onClose: ()
                 {history.length > 1 ? (
                   <div className="grid content-end gap-1">
                     <span className="text-small text-muted">Son {history.length} Dönem</span>
-                    <Sparkline values={history.map((r) => r.usage.total)} title={`${stop.serial} son ${history.length} dönem tüketimi`} width={150} height={40} />
+                    <Sparkline values={history.map((r) => r.usage.total)} title={`${stop.serial} Son ${history.length} Dönem Tüketimi`} width={150} height={40} />
                   </div>
                 ) : null}
               </div>

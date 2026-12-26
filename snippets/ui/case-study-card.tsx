@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Sol sütunda uygulama simgesi, ürün adı, tek kalın sonuç cümlesi, kısa
  * açıklama, ince dikey çizgilerle ayrılmış ölçüm satırı (indirme, puan,
  * süre) ve eylem; sağ sütunda ekran görüntüleri (`FannedShots`). Işıltı
- * turu (10 Aralık 2026), yalnız dil ve davranış.
+ * turu (10 Aralık 2026).
  *
  * NE ZAMAN: "Yaptığımız İşler" bölümü; 2-4 kart alt alta, ikide bir
  * `reverse` ile yön değiştirerek. Her kart tek ürün.
@@ -36,11 +36,20 @@ import { cn } from "@/lib/utils";
  * Görsel süstür: `mediaLabel` yoksa `aria-hidden` + `inert`.
  *
  *   <CaseStudyCard
- *     icon={<AppIcon />} name="Kartlık" result="İlk Ayda 12.400 İndirme"
+ *     name="Kartlık"
+ *     result="İlk Ayda 12.400 İndirme"
  *     description="Kartvizitleri tek dokunuşla rehbere aktaran uygulama."
- *     metrics={[{ value: "12.400", label: "İndirme" }, { value: "4,6", stars: 4.6, label: "Mağaza Puanı" }]}
+ *     metrics={[
+ *       { value: "12.400", label: "İndirme" },
+ *       { value: "4,6", stars: 4.6, label: "Mağaza Puanı" },
+ *     ]}
  *     action={<a href="/isler/kartlik">Vakayı Oku</a>}
- *     media={<FannedShots><DeviceFrame>…</DeviceFrame><DeviceFrame>…</DeviceFrame></FannedShots>}
+ *     media={
+ *       <FannedShots>
+ *         <img src="/isler/kartlik-liste.png" alt="" />
+ *         <img src="/isler/kartlik-kart.png" alt="" />
+ *       </FannedShots>
+ *     }
  *     sample
  *   />
  */

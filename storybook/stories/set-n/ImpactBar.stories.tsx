@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir işlemin bir bütçeye ya da kotaya EKLEDİĞİNİ onaydan önce gösterir: harcanan (dolu), bu işlemin eklediği dilim (çizgili) ve kalan iz tek çubukta; sağda \"önce → sonra / limit · yüzde\". Ölçer ve Çentikli Çubuk bir durumu gösterir, bu ise önerilen değişikliğin sonucunu. Limit aşılırsa çizgili dilim `danger` olur, limit işaretçisi çıkar ve metin \"Limit aşılıyor\" der (renk tek işaret değil). Spendix toplu onay penceresinden (yalnız yapı). Örnek veri ÖRNEK'tir.",
+          "Bir işlemin bir bütçeye ya da kotaya EKLEDİĞİNİ onaydan önce gösterir: harcanan (dolu), bu işlemin eklediği dilim (çizgili) ve kalan iz tek çubukta; sağda \"önce → sonra / limit · yüzde\". Ölçer ve Çentikli Çubuk bir durumu gösterir, bu ise önerilen değişikliğin sonucunu. Limit aşılırsa çizgili dilim `danger` olur, limit işaretçisi çıkar ve metin \"Limit aşılıyor\" der (renk tek işaret değil). Örnek veri ÖRNEK'tir.",
       },
     },
   },

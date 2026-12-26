@@ -4,13 +4,13 @@ import { cn } from "../utils";
 
 /**
  * Bulanıktan netleşen başlık: sözcükler sırayla, buğudan çıkıp yerine oturur
- * (Ribbon'ın kahraman başlığı: 10 px bulanıklık, 36 px aşağıdan, 0'dan 1'e).
+ * (10 px bulanıklık, 36 px aşağıdan, 0'dan 1'e).
  * Sayfanın TEK kahraman başlığı için. Bölüm başlıklarında `Reveal` yeter;
  * her başlık buğudan çıkarsa sayfa sisli bir slayt gösterisine döner.
  *
  * EDİTORYAL VURGU: çocuklar arasındaki öğe (genelde `<em>`) bölünmez, tek
- * parça gelir. Serif başlıkta tek sözcüğü italik yapmak (Ribbon: "instead of
- * *shrinking* them") başlığın bütün kimliğini taşır; `editorial` font
+ * parça gelir. Serif başlıkta tek sözcüğü italik yapmak
+ * başlığın bütün kimliğini taşır; `editorial` font
  * presetiyle (Instrument Serif) birebir. Bir başlıkta EN ÇOK BİR vurgu.
  *
  *   <BlurIn as="h1" className="font-display text-hero text-strong">

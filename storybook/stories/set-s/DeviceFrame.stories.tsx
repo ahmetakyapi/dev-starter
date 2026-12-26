@@ -16,12 +16,12 @@ function FinanceHome() {
       </div>
       <div className="rounded-lg bg-surface p-3 text-strong">
         <StatGrid className="grid-cols-1 sm:grid-cols-1"><Stat label="Net Varlık" value="₺128.443" change={2.4} changeLabel="Geçen Aya Göre" /></StatGrid>
-        <Sparkline values={[96, 101, 99, 108, 112, 109, 118, 124, 128]} title="Son dokuz ay net varlık" width={200} height={36} className="mt-2 w-full" />
+        <Sparkline values={[96, 101, 99, 108, 112, 109, 118, 124, 128]} title="Son Dokuz Ay Net Varlık" width={200} height={36} className="mt-2 w-full" />
       </div>
       <div className="rounded-lg bg-surface p-3 text-strong">
         <p className="text-small font-medium text-muted">Kasım Harcaması</p>
         <RingChart
-          title="Kategoriye göre kasım harcaması"
+          title="Kategoriye Göre Kasım Harcaması"
           className="mt-1 max-w-36"
           rings={[
             { label: "Kira", value: 18500, series: 2 },
@@ -64,7 +64,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Token'la çizilmiş telefon maketi: ince çerçeve halkası ve kenar parlaması, durum çubuğu (saat, sinyal, kablosuz, pil), dinamik ada, kaydırılmayan içerik yuvası ve ev çubuğu. Oran 9 / 19.5 sabit, iç ölçüler `cqw` ile ölçeklenir. `tone=\"dark\"` ters ekran, `tilt` hafif 3B eğim (ince işaretçide üzerine gelince düzleşir). `DeviceRow` 2-3 telefonu dizer, telefonda yalnız ortadaki görünür. Çerçeve katmanları `aria-hidden`; `label` ile `figure`. Sunucu bileşeni. Manzara turundan (yalnız davranış ve yapı).",
+          "Token'la çizilmiş telefon maketi: ince çerçeve halkası ve kenar parlaması, durum çubuğu (saat, sinyal, kablosuz, pil), dinamik ada, kaydırılmayan içerik yuvası ve ev çubuğu. Oran 9 / 19.5 sabit, iç ölçüler `cqw` ile ölçeklenir. `tone=\"dark\"` ters ekran, `tilt` hafif 3B eğim (ince işaretçide üzerine gelince düzleşir). `DeviceRow` 2-3 telefonu dizer, telefonda yalnız ortadaki görünür. Çerçeve katmanları `aria-hidden`; `label` ile `figure`. Sunucu bileşeni. Manzara turu.",
       },
     },
   },

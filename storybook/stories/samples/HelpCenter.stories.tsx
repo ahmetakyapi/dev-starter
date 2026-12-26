@@ -37,9 +37,9 @@ export const Search: Story = {
   name: "Arama Süzer",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const box = await canvas.findByRole("searchbox", { name: "Yardım ara" });
+    const box = await canvas.findByRole("searchbox", { name: "Yardım Ara" });
     await userEvent.type(box, "dkim");
-    await waitFor(() => expect(canvas.getByRole("heading", { level: 2, name: "1 sonuç" })).toBeInTheDocument());
+    await waitFor(() => expect(canvas.getByRole("heading", { level: 2, name: "1 Sonuç" })).toBeInTheDocument());
     // Arama sürerken kategori kartları gizlenir.
     await expect(canvas.queryByRole("link", { name: "Başlarken" })).toBeNull();
   },

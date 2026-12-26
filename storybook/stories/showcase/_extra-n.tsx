@@ -41,8 +41,7 @@ import { DEFAULT_MATRIX } from "./_state";
 import { CARD, Well, WellTitle, useApp } from "./_ui";
 
 /**
- * Üçüncü görsel turunun Pusula yerleşimleri (Spendix, Fixora, Noticeline,
- * Clearbill ve margin ekranları): her bileşen gerçek bir ihtiyaca bağlı.
+ * Üçüncü görsel turunun Pusula yerleşimleri: her bileşen gerçek bir ihtiyaca bağlı.
  * Sayılar `_data.ts`ten türer; tahmin ve kaldıraç etkileri varsayım yazılı.
  */
 
@@ -176,7 +175,7 @@ export function CloseTicketDialog({
     ...(waiting ? { beklemede: "Talep zaten beklemede." } : {}),
     ...(mine ? { ustlen: "Talep zaten sende." } : {}),
   };
-  // Yanıtsız ya da siparişi hala yolda kalan talep kapatılmaz: önce beklemeye alınır.
+  // Yanıtsız ya da siparişi hâlâ yolda kalan talep kapatılmaz: önce beklemeye alınır.
   const ranked: readonly CloseOutcome[] = unanswered || lateOrder ? ["beklemede", "ustlen", "cozuldu"] : ["cozuldu", "beklemede", "ustlen"];
   // Yanıt müşteride ya da sipariş yoldaysa kapatmayı önermeyiz: seçim kullanıcının.
   const best = ranked.find((o) => !locks[o]);
@@ -222,7 +221,7 @@ export function CloseTicketDialog({
             { value: "ustlen", title: "Üstlen ve Açık Tut", description: "Talep sana atanır, durum değişmez.", ...extras("ustlen") },
           ]}
         />
-        <Switch label="Müşteriyi bilgilendir" hint="Seçtiğin sonuç müşteriye e-postayla gider" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+        <Switch label="Müşteriyi Bilgilendir" hint="Seçtiğin sonuç müşteriye e-postayla gider" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
       </div>
     </Dialog>
   );
@@ -259,8 +258,8 @@ export function PriceListWell() {
           title="Ön Kontroller"
           headingLevel={3}
           checks={[
-            { id: "sinir", label: "İndirim sınırı içinde", detail: "%12, satış kuralının sınırı", state: "pass" },
-            { id: "onay", label: "Yönetici onayı gerekli", detail: "6 Kasım'a kadar", state: "warn" },
+            { id: "sinir", label: "İndirim Sınırı İçinde", detail: "%12, satış kuralının sınırı", state: "pass" },
+            { id: "onay", label: "Yönetici Onayı Gerekli", detail: "6 Kasım'a kadar", state: "warn" },
             { id: "kanal", label: channels.length ? "Kanallar seçildi" : "Kanal seçilmedi", detail: channels.length ? channels.join(", ") : "En az bir kanal seç", state: channels.length ? "pass" : "fail" },
           ]}
         />

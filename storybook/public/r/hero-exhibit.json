@@ -1,0 +1,74 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-exhibit",
+  "type": "registry:block",
+  "title": "Proje Paftası",
+  "description": "Vurgulu dev başlık, künye sayıları ve kâğıt dokulu çizim penceresi. Mimarlık ve tasarım araçları için.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.51.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/app-window.json",
+    "https://dev-starter-storybook.vercel.app/r/art-mat.json",
+    "https://dev-starter-storybook.vercel.app/r/head-mark.json",
+    "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/hero-exhibit.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { ExhibitHero as ExhibitHeroBase } from \"@/components/blocks/hero-exhibit/hero-exhibit\";\n\nexport function ExhibitHero(props: Partial<ComponentProps<typeof ExhibitHeroBase>>) {\n  return (\n    <BlockRoot>\n      <ExhibitHeroBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-exhibit.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_hero-exhibit.tsx",
+      "content": "\"use client\";\n\nimport { ArrowRight, Box, Globe2, Layers3, MapPinned, PencilRuler, Ruler, Users } from \"lucide-react\";\nimport type { ReactNode } from \"react\";\nimport { AppWindow } from \"@/components/ui/app-window\";\nimport { ArtMat } from \"@/components/ui/art-mat\";\nimport { HeadMark } from \"@/components/ui/head-mark\";\nimport { cn } from \"@/lib/ds-utils\";\nimport { CTA_BTN, GHOST_BTN, Nav } from \"@/components/blocks/hero-exhibit/exhibit-shared\";\n\n/** Plan çizimi: ızgara üstünde odalar; ürün penceresinin içi. Süs, metni okunur. */\nfunction PlanCanvas() {\n  const rooms = [\n    { x: 6, y: 10, w: 34, h: 38, label: \"Mutfak\", area: \"32 m²\" },\n    { x: 40, y: 10, w: 26, h: 38, label: \"Toplantı\", area: \"18 m²\" },\n    { x: 66, y: 10, w: 28, h: 62, label: \"Açık Ofis\", area: \"54 m²\" },\n    { x: 6, y: 48, w: 60, h: 24, label: \"Giriş\", area: \"49 m²\" },\n  ];\n  return (\n    <div className=\"grid content-start justify-items-start gap-2 rounded-(--ds-radius-lg) bg-surface p-2\">\n      <span className=\"rounded-(--ds-radius-md) bg-overlay px-2 py-1 text-small text-strong shadow-raised\">Zemin Kat</span>\n      <div className=\"relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]\">\n      <svg aria-hidden className=\"absolute inset-0 size-full\" viewBox=\"0 0 100 80\" preserveAspectRatio=\"none\">\n        <defs>\n          <pattern id=\"sergi-plan-grid\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\">\n            <path d=\"M4 0H0V4\" fill=\"none\" className=\"stroke-line\" strokeWidth=\"0.15\" />\n          </pattern>\n        </defs>\n        <rect width=\"100\" height=\"80\" fill=\"url(#sergi-plan-grid)\" />\n        {rooms.map((r) => (\n          <rect key={r.label} x={r.x} y={r.y} width={r.w} height={r.h} fill=\"none\" className=\"stroke-strong\" strokeWidth=\"0.9\" vectorEffect=\"non-scaling-stroke\" />\n        ))}\n        <rect x=\"6\" y=\"10\" width=\"88\" height=\"62\" fill=\"none\" className=\"stroke-primary\" strokeWidth=\"1.5\" vectorEffect=\"non-scaling-stroke\" />\n      </svg>\n      {rooms.map((r) => (\n        <span key={r.label} className=\"absolute font-mono text-micro text-muted\" style={{ left: `${r.x + 2}%`, top: `${(r.y / 80) * 100 + 4}%` }}>\n          <span className=\"block\">{r.label}</span>\n          <span className=\"block whitespace-nowrap\">{r.area}</span>\n        </span>\n      ))}\n      </div>\n    </div>\n  );\n}\n\nfunction Tool({ icon, active }: { icon: ReactNode; active?: boolean }) {\n  return (\n    <span aria-hidden className={cn(\"grid size-8 place-items-center rounded-(--ds-radius-md) [&_svg]:size-4\", active ? \"bg-strong text-page\" : \"text-muted\")}>\n      {icon}\n    </span>\n  );\n}\n\n/* Sergi */\n\nexport function ExhibitHero() {\n  return (\n    <section className=\"relative isolate overflow-x-clip\">\n      <div className=\"relative mx-auto max-w-6xl px-6\">\n        <span aria-hidden className=\"pointer-events-none absolute inset-y-0 left-2 hidden border-l border-dashed border-line-strong lg:block\" />\n        <span aria-hidden className=\"pointer-events-none absolute inset-y-0 right-2 hidden border-r border-dashed border-line-strong lg:block\" />\n        <Nav brand=\"Taslak\" links={[\"Ürün\", \"Çözümler\", \"Fiyat\", \"Kaynaklar\"]} cta=\"Giriş Yap\" />\n        <div className=\"grid gap-12 pt-14 pb-14 lg:pt-20\">\n          <h1 className=\"max-w-[16ch] font-display text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.06em] text-strong\">\n            <HeadMark variant=\"highlight\" icon={<MapPinned />}>\n              Arsadan\n            </HeadMark>{\" \"}\n            <span className=\"text-[color-mix(in_srgb,currentColor_52%,transparent)]\">Sunuma Hazır Projeye</span>\n          </h1>\n          <div className=\"grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end\">\n            <div className=\"grid gap-6\">\n              <div className=\"grid max-w-[52ch] gap-2\">\n                <p className=\"text-title font-medium text-strong\">Mimarlar için Tasarım ve Çizim Yazılımı</p>\n                <p className=\"text-lead text-pretty text-body\">Bir plan, bir arsa ya da kısa bir tarifle başla. Elinde düzenlenebilir bir model olur; bir kez değiştir, plan, kesit ve görünüşler güncellensin.</p>\n              </div>\n              <div className=\"flex flex-wrap gap-3\">\n                <a href=\"#fiyat\" className={CTA_BTN}>\n                  Ücretsiz Dene\n                </a>\n                <a href=\"#ozellikler\" className={GHOST_BTN}>\n                  Nasıl Çalışır\n                </a>\n              </div>\n              <p className=\"text-small text-muted\">7 gün ücretsiz, istediğin an bırak. Sayılar örnektir.</p>\n            </div>\n            <dl className=\"grid grid-cols-3 gap-6 lg:justify-self-end\">\n              {[\n                [<Globe2 key=\"g\" />, \"43\", \"Ülke\"],\n                [<Box key=\"b\" />, \"118 Bin\", \"Proje\"],\n                [<Users key=\"u\" />, \"8.214\", \"Mimar\"],\n              ].map(([icon, value, label]) => (\n                <div key={label as string} className=\"grid gap-2\">\n                  <span aria-hidden className=\"text-muted [&_svg]:size-5 [&_svg]:stroke-[1.5]\">{icon}</span>\n                  <dt className=\"order-3 font-mono text-small tracking-[0.12em] text-muted\">{(label as string).toLocaleUpperCase(\"tr-TR\")}</dt>\n                  <dd className=\"order-2 font-mono text-read text-strong tabular-nums\">{value}</dd>\n                </div>\n              ))}\n            </dl>\n          </div>\n        </div>\n      </div>\n      <div className=\"mx-auto max-w-7xl px-3 sm:px-6\">\n        <ArtMat variant=\"grid\" edge=\"torn\" crop pad=\"lg\" className=\"h-[26rem] sm:h-[34rem]\" contentClassName=\"max-w-5xl\">\n          <AppWindow title=\"Taslak · Kat Planı\" icon={<PencilRuler className=\"size-3.5\" />} focused>\n            <div className=\"@container\">\n            <div className=\"grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 p-3 @max-[18rem]:grid-cols-1 sm:grid-cols-[13rem_2.5rem_minmax(0,1fr)]\">\n              <div className=\"hidden content-start gap-3 rounded-(--ds-radius-lg) bg-surface p-3 sm:grid\">\n                <p className=\"text-small font-medium text-strong\">Yapı</p>\n                <div className=\"grid grid-cols-2 gap-2 text-small\">\n                  <span className=\"rounded-(--ds-radius-md) bg-overlay px-2 py-1.5 tabular-nums shadow-raised\">27,07 m</span>\n                  <span className=\"rounded-(--ds-radius-md) bg-overlay px-2 py-1.5 tabular-nums shadow-raised\">31,57 m</span>\n                </div>\n                <p className=\"mt-2 text-small font-medium text-strong\">Kesitler</p>\n                {[\"Kesit A-A\", \"Kesit C-C\", \"Görünüş 01\"].map((s) => (\n                  <span key={s} className=\"rounded-(--ds-radius-md) bg-overlay px-2 py-1.5 text-small shadow-raised\">{s}</span>\n                ))}\n              </div>\n              <div className=\"grid content-start gap-1 rounded-(--ds-radius-lg) bg-surface p-1 @max-[18rem]:grid-flow-col @max-[18rem]:justify-start\">\n                <Tool icon={<ArrowRight />} active />\n                <Tool icon={<MapPinned />} />\n                <Tool icon={<Ruler />} />\n                <Tool icon={<Layers3 />} />\n              </div>\n              <PlanCanvas />\n            </div>\n            </div>\n          </AppWindow>\n        </ArtMat>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-exhibit/hero-exhibit.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_exhibit-shared.tsx",
+      "content": "import { Sparkles } from \"lucide-react\";\nimport { cn } from \"@/lib/ds-utils\";\nimport { PhoneMenu } from \"@/components/blocks/hero-exhibit/phone-menu\";\n\nexport const CTA_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none transition-[translate] hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\nexport const GHOST_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full bg-surface px-5 text-base font-medium text-strong ring-1 ring-inset ring-line outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\n\nexport function Nav({ brand, links, cta, center = false }: { brand: string; links: string[]; cta: string; center?: boolean }) {\n  return (\n    <header className=\"flex items-center justify-between gap-6 py-6\">\n      <a href=\"#ozellikler\" className=\"flex items-center gap-2 text-read font-bold tracking-tight text-strong outline-none focus-visible:ring-2 focus-visible:ring-line-focus\">\n        <span aria-hidden className=\"grid size-7 place-items-center rounded-(--ds-radius-md) bg-strong text-page\">\n          <Sparkles className=\"size-4\" />\n        </span>\n        {brand}\n      </a>\n      <nav aria-label=\"Ana Menü\" className={cn(\"hidden gap-7 text-base text-body md:flex\", center && \"absolute left-1/2 -translate-x-1/2\")}>\n        {links.map((l) => (\n          <a key={l} href=\"#ozellikler\" className=\"outline-none hover:text-strong focus-visible:ring-2 focus-visible:ring-line-focus\">\n            {l}\n          </a>\n        ))}\n      </nav>\n      <div className=\"flex items-center gap-2\">\n        <a href=\"#fiyat\" className=\"inline-flex min-h-11 items-center text-base font-medium text-strong outline-none hover:underline focus-visible:ring-2 focus-visible:ring-line-focus\">\n          {cta}\n        </a>\n        <PhoneMenu links={links.map((label) => ({ label, href: \"#ozellikler\" }))} className=\"-mr-3 md:hidden\" />\n      </div>\n    </header>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-exhibit/exhibit-shared.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_phone-menu.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Menu } from \"lucide-react\";\nimport { DropdownMenu, DropdownMenuContent, DropdownMenuLinkItem, DropdownMenuTrigger } from \"@/components/ui/dropdown-menu\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/**\n * Site links behind one button on narrow screens, for headers whose inline links are hidden there.\n * The list is mounted next to the button, so it follows a page that is locked to one theme.\n */\nexport function PhoneMenu({ links, className }: { links: readonly { label: string; href: string }[]; className?: string }) {\n  const [host, setHost] = useState<HTMLDivElement | null>(null);\n  return (\n    <div ref={setHost} className={cn(\"shrink-0\", className)}>\n      <DropdownMenu>\n        <DropdownMenuTrigger\n          aria-label=\"Menüyü Aç\"\n          className=\"grid size-11 place-items-center rounded-(--ds-radius-lg) text-strong hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus\"\n        >\n          <Menu aria-hidden className=\"size-5\" strokeWidth={1.75} />\n        </DropdownMenuTrigger>\n        <DropdownMenuContent align=\"end\" container={host} className=\"min-w-52\">\n          {links.map((link) => (\n            <DropdownMenuLinkItem key={link.label} href={link.href}>\n              {link.label}\n            </DropdownMenuLinkItem>\n          ))}\n        </DropdownMenuContent>\n      </DropdownMenu>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-exhibit/phone-menu.tsx"
+    }
+  ],
+  "categories": [
+    "hero"
+  ],
+  "meta": {
+    "storyId": "sample-heroes--exhibit",
+    "example": "hero-exhibit",
+    "usage": "import { ExhibitHero } from \"@/components/blocks/hero-exhibit\";\n\n<ExhibitHero />",
+    "npm": [
+      "@base-ui/react",
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/hero-exhibit.tsx",
+      "components/blocks/hero-exhibit/hero-exhibit.tsx",
+      "components/blocks/hero-exhibit/exhibit-shared.tsx",
+      "components/blocks/hero-exhibit/phone-menu.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/app-window.tsx",
+      "components/ui/art-mat.tsx",
+      "components/ui/head-mark.tsx",
+      "components/ui/dropdown-menu.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

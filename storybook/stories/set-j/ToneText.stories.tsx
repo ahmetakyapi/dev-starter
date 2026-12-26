@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Cümlenin bir bölümü güçlü, öbürü soluk: okur önce güçlü kısmı okur, soluk kısım bağlam olarak arkadan gelir. `ToneText.Soft` soluk bölümü, `fade` bütün başlığı soldan sağa açar (renk `currentColor`, sabit renk yok; kırpma desteklenmezse düz renk), `<em>` serif display fontuyla tek italik vurgu. Soluk bölüm yalnız büyük metinde; küçük metinde kontrast AA altına iner. Metin bölünmez: ekran okuyucu başlığı tek cümle okur. Synais, Qbick ve Respan referans turundan.",
+          "Cümlenin bir bölümü güçlü, öbürü soluk: okur önce güçlü kısmı okur, soluk kısım bağlam olarak arkadan gelir. `ToneText.Soft` soluk bölümü, `fade` bütün başlığı soldan sağa açar (renk `currentColor`, sabit renk yok; kırpma desteklenmezse düz renk), `<em>` serif display fontuyla tek italik vurgu. Soluk bölüm yalnız büyük metinde; küçük metinde kontrast AA altına iner. Metin bölünmez: ekran okuyucu başlığı tek cümle okur.",
       },
     },
   },

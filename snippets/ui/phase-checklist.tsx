@@ -34,10 +34,23 @@ import { cn } from "@/lib/utils";
  * tamamlama canlı bölgede ("Ekip daveti tamamlandı, 2/3"). Katlanma CSS
  * ızgara geçişi; hareket azaltmada anında.
  *
- * Kaynak: Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod
- * alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili).
  *
- *   <PhaseChecklist label="İşe Başlama" groups={GROUPS} onComplete={save} />
+ *   <PhaseChecklist
+ *     label="İşe Başlama"
+ *     groups={[
+ *       {
+ *         id: "evrak",
+ *         title: "Evraklar",
+ *         items: [
+ *           { id: "sozlesme", title: "Sözleşmeyi İmzala", state: "done", kind: "form" },
+ *           { id: "banka", title: "Banka Bilgilerini Gir", state: "ready", kind: "form" },
+ *           { id: "egitim", title: "Güvenlik Eğitimi", state: "locked", kind: "scheduled" },
+ *         ],
+ *       },
+ *     ]}
+ *     onComplete={() => {}}
+ *   />
  */
 
 export type PhaseKind = "form" | "flow" | "scheduled" | "manual";

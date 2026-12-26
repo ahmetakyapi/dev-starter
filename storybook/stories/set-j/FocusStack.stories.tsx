@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dikey listede aynı anda biri odakta: ortadaki büyük ve net, uzaklaştıkça küçülür, solar, bulanıklaşır. Kendiliğinden döner (en az 4 öğe); üzerine gelince, odaktayken ya da bir ok tuşuna basınca durur, hareketi azaltanda hiç dönmez. ↑ ↓ Home End gezer, görünen komşuya tıklamak onu odağa getirir. Dönüş ekran okuyucuya bildirilmez; görünmeyen öğeler `aria-hidden`. Forge kahramanı referans turundan.",
+          "Dikey listede aynı anda biri odakta: ortadaki büyük ve net, uzaklaştıkça küçülür, solar, bulanıklaşır. Kendiliğinden döner (en az 4 öğe); üzerine gelince, odaktayken ya da bir ok tuşuna basınca durur, hareketi azaltanda hiç dönmez. ↑ ↓ Home End gezer, görünen komşuya tıklamak onu odağa getirir. Dönüş ekran okuyucuya bildirilmez; görünmeyen öğeler `aria-hidden`.",
       },
     },
   },

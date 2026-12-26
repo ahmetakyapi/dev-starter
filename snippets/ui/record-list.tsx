@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  * (fiyat listesi, rapor) telefonda da tablo kalır; orada `data-table`ın
  * yapışkan ilk sütunu doğru çözüm.
  *
- * Yöntem Assetora turundan (2026-11; davranış, kod değil): üç kat bilgi
+ * Üç kat bilgi
  * (ne · ne zaman ve hangi durumda · kim), saç çizgisiyle ayrılmış satırlar,
  * tutar sağda `tabular-nums`.
  *
@@ -27,11 +27,13 @@ import { cn } from "@/lib/utils";
  * "Atanan: Ahmet" diye okunur; avatar süstür.
  *
  * Örnek:
- *   <RecordList label="Talepler" items={rows.map((t) => ({
- *     id: t.id, title: t.subject, subtitle: `${t.id} · ${t.customer}`,
- *     value: dateTime(t.date), status: <Badge dot>{t.status}</Badge>,
- *     people: [{ role: "Atanan", name: t.owner }], onSelect: () => open(t.id),
- *   }))} />
+ *   <RecordList
+ *     label="Talepler"
+ *     items={[
+ *       { id: "TLP-214", title: "Fatura Adresi Güncellenecek", subtitle: "TLP-214 · Elif Yıldız", value: "12 Ara", status: <span className="text-small text-muted">Açık</span>, people: [{ role: "Atanan", name: "Mert Kaya" }], href: "/talepler/214" },
+ *       { id: "TLP-209", title: "Raporu Yeniden Gönder", subtitle: "TLP-209 · Deniz Aydın", value: "10 Ara", status: <span className="text-small text-muted">Beklemede</span>, people: [{ role: "Atanan", name: "Derin Aksoy" }], href: "/talepler/209" },
+ *     ]}
+ *   />
  */
 
 export type RecordPerson = { role: string; name: string; avatar?: ReactNode };
@@ -76,7 +78,7 @@ export function RecordList({ items, label, className }: RecordListProps) {
           <li key={item.id} className="relative flex gap-3 px-4 py-4 transition-colors duration-150 hover:bg-surface">
             {item.leading ? <div className="shrink-0">{item.leading}</div> : null}
             <div className="grid min-w-0 flex-1 grid-cols-1 gap-2">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-3 max-[22.5rem]:flex-wrap max-[22.5rem]:gap-y-0.5">
                 <div className="min-w-0">
                   {item.href ? (
                     <a href={item.href} className={cn("block min-w-0", stretch)}>
@@ -93,11 +95,11 @@ export function RecordList({ items, label, className }: RecordListProps) {
                 {item.value ? <div className="shrink-0 text-base font-semibold text-strong tabular-nums">{item.value}</div> : null}
               </div>
               {/* Alt satır tam eni kullanır: değer sütununun yanında "Perakende satış · 2,…" kalıyordu. */}
-              {item.subtitle ? <p className="-mt-1.5 truncate text-small text-muted">{item.subtitle}</p> : null}
+              {item.subtitle ? <p className="-mt-1.5 line-clamp-2 text-small text-muted">{item.subtitle}</p> : null}
               {item.meta || item.status ? (
                 // İki sütun: durum HER satırda sağda aynı sütunda kalır; uzun meta
                 // alta kaydırıp rozeti sola itmesin (check:align, 26 Kasım 2026).
-                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 max-[22.5rem]:grid-cols-1 max-[22.5rem]:[&>div]:justify-start">
                   {item.meta ? <p className="line-clamp-2 text-small text-muted tabular-nums">{item.meta}</p> : <span />}
                   {item.status ? <div className="flex items-center justify-end gap-1.5">{item.status}</div> : null}
                 </div>

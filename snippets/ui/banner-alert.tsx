@@ -28,6 +28,22 @@ import { cn } from "@/lib/utils";
  *
  * Sunucu bileşeni. Kuyu (`bg-surface`) içinde ya da sayfa zemininde durur;
  * kendisi kart değil, içine kart konmaz.
+ *
+ * Kullanım:
+ *
+ *   export function PaymentWarning() {
+ *     const [open, setOpen] = useState(true);
+ *     if (!open) return null;
+ *     return (
+ *       <BannerAlert
+ *         tone="warning"
+ *         title="Kartının süresi bu ay doluyor"
+ *         description="Ödemelerin aksamaması için yeni kartını ekle."
+ *         actions={<a href="/odeme" className="text-sm font-medium text-strong underline">Kartı Güncelle</a>}
+ *         onDismiss={() => setOpen(false)}
+ *       />
+ *     );
+ *   }
  */
 
 const TONES = {

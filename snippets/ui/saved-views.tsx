@@ -31,13 +31,30 @@ import { cn } from "@/lib/utils";
  * Kaydet alanı açılınca odak alana gider, kapanınca butona döner.
  * İçine etkileşimli öğe koyma: bileşen yalnız buton ve alan taşır.
  *
- *   <SavedViews
- *     views={[{ id: "hepsi", label: "Hepsi", builtin: true }, { id: "v1", label: "Bugün Aranacaklar", count: 14 }]}
- *     value={view}
- *     onValueChange={setView}
- *     onSave={(name) => addView(name)}
- *     onDelete={removeView}
- *   />
+ *   import type { SavedView } from "@/components/ui/saved-views";
+ *
+ *   export function TicketViews() {
+ *     const [views, setViews] = useState<SavedView[]>([
+ *       { id: "hepsi", label: "Hepsi", builtin: true },
+ *       { id: "bugun", label: "Bugün Aranacaklar", count: 14 },
+ *     ]);
+ *     const [view, setView] = useState("hepsi");
+ *     return (
+ *       <SavedViews
+ *         views={views}
+ *         value={view}
+ *         onValueChange={setView}
+ *         onSave={(name) => {
+ *           setViews((list) => [...list, { id: name, label: name }]);
+ *           setView(name);
+ *         }}
+ *         onDelete={(id) => {
+ *           setViews((list) => list.filter((v) => v.id !== id));
+ *           setView("hepsi");
+ *         }}
+ *       />
+ *     );
+ *   }
  */
 
 export type SavedView = {
@@ -116,7 +133,7 @@ export function SavedViews({
                   onDelete?.(view.id);
                   requestAnimationFrame(() => saveRef.current?.focus());
                 }}
-                className="grid min-h-11 w-11 pointer-fine:w-9 cursor-pointer place-items-center rounded-r-full border border-l-0 border-line bg-overlay text-muted shadow-raised outline-none hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-line-focus pointer-fine:min-h-8"
+                className="grid min-h-11 w-11 pointer-fine:w-9 cursor-pointer place-items-center rounded-r-full border border-l-0 border-line bg-overlay text-muted shadow-raised hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-line-focus pointer-fine:min-h-8"
               >
                 <X aria-hidden className="size-3.5" strokeWidth={2.5} />
               </button>
@@ -174,7 +191,7 @@ export function SavedViews({
             ref={saveRef}
             type="button"
             onClick={() => setAdding(true)}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-dashed border-line-strong px-3 text-base font-medium text-muted outline-none hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-line-focus pointer-fine:min-h-8"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-dashed border-line-strong px-3 text-base font-medium text-muted hover:text-strong focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-line-focus pointer-fine:min-h-8"
           >
             <Plus aria-hidden className="size-3.5" strokeWidth={2.5} />
             {saveLabel}

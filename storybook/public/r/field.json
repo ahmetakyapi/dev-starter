@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "components/ui/Field.tsx",
+  "description": "dev-starter landing şablonundan: components/ui/Field.tsx",
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+  ],
+  "css": {
+    ":root": {
+      "--ds-radius-md": "0.75rem"
+    }
+  },
+  "files": [
+    {
+      "path": "templates/landing/components/ui/ds-field.tsx",
+      "content": "import { useId, type ComponentProps, type ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\ntype FieldProps = Omit<ComponentProps<\"input\">, \"id\"> & {\n  label: ReactNode;\n  /** Sunucu eyleminden dönen alan hatası (`useActionState` durumu). */\n  error?: string;\n  /** Cümle düzeninde yardım metni. */\n  hint?: ReactNode;\n};\n\n/**\n * Etiket + giriş + hata. Hata ve yardım metni `aria-describedby` ile girişe\n * bağlıdır; ekran okuyucu alana gelince ikisini de okur.\n *\n * Doğrulama sunucuda (`lib/validation.ts`); tarayıcı doğrulaması yalnızca\n * ilk savunma. Kullanım örneği: nextjs-fullstack şablonundaki\n * `components/ExampleForm.tsx`.\n *\n *   <Field label=\"E-posta\" name=\"email\" type=\"email\" autoComplete=\"email\" hint=\"Fatura bu adrese gider.\" required />\n */\nexport function Field({ label, error, hint, className, name, ...props }: FieldProps) {\n  const id = useId();\n  const hintId = `${id}-hint`;\n  const errorId = `${id}-error`;\n  // Hata varken yardım metni gizlenir; describedby yalnızca ekrandakini gösterir.\n  const describedBy = error ? errorId : hint ? hintId : undefined;\n\n  return (\n    <div className={cn(\"grid content-start gap-1.5\", className)}>\n      <label htmlFor={id} className=\"text-small font-semibold text-strong\">\n        {label}\n      </label>\n      <input\n        id={id}\n        name={name}\n        aria-invalid={error ? true : undefined}\n        aria-describedby={describedBy}\n        className={cn(\n          \"min-h-11 rounded-(--ds-radius-md) border border-line-strong bg-surface-sunken shadow-well px-3 text-base text-strong transition-[color,background-color,border-color,box-shadow] placeholder:text-muted hover:border-primary-soft focus-visible:border-line-focus focus-visible:shadow-focus focus-visible:outline-offset-0\",\n          error && \"border-danger\",\n        )}\n        {...props}\n      />\n      {hint && !error ? (\n        <p id={hintId} className=\"text-small text-muted\">\n          {hint}\n        </p>\n      ) : null}\n      {error ? (\n        <p id={errorId} className=\"text-small text-danger\">\n          {error}\n        </p>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

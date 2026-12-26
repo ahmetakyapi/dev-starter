@@ -7,7 +7,7 @@ import { cn } from "../utils";
  * içinde birkaç beyaz kağıt, önde yarı saydam renkli cam kapak; kapağın
  * üstünde başlık, sol altta alt metin (kişi, ekip), sağ altta durum hapı.
  * Portfolyo ızgarası, "Projeler" bölümü, müşteri ya da dosya vitrini.
- * Manzara turu (28 Kasım 2026), yalnız davranış ve yapı.
+ * Manzara turu (28 Kasım 2026).
  *
  * NE ZAMAN DEĞİL: veri tablosu, sık güncellenen liste, çok satırlı künye.
  * Klasör bir nesne; içinde okunacak metin yok, yalnız başlık ve iki künye.

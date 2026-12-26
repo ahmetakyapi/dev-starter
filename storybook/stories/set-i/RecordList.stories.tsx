@@ -61,7 +61,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tablonun telefondaki hali: her satır üç katlı bir kart (ne · ne zaman ve hangi durumda · kim). `data-table` geniş ekranda kalır, bu liste dar ekranda onun yerine geçer (`max-md:hidden` / `md:hidden`). Ana eylem başlık; kartın tamamı ona genişletilmiş tıklama alanı, ekran okuyucu satır başına tek eylem duyar. Sunucu bileşeni. Assetora turundan (davranış alındı, kod değil). Pusula: Gelen Kutusu telefonda.",
+          "Tablonun telefondaki hali: her satır üç katlı bir kart (ne · ne zaman ve hangi durumda · kim). `data-table` geniş ekranda kalır, bu liste dar ekranda onun yerine geçer (`max-md:hidden` / `md:hidden`). Ana eylem başlık; kartın tamamı ona genişletilmiş tıklama alanı, ekran okuyucu satır başına tek eylem duyar. Sunucu bileşeni. Pusula: Gelen Kutusu telefonda.",
       },
     },
   },

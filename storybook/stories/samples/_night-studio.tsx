@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import {
   ArrowRight,
@@ -14,7 +16,6 @@ import {
   Map,
   Music,
   PenTool,
-  Rocket,
   ScanLine,
   ShieldCheck,
   Smartphone,
@@ -25,6 +26,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
+import { Avatar } from "@/components/ui/avatar";
 import { CaseStudyCard, FannedShots } from "@/components/ui/case-study-card";
 import { DeviceFrame } from "@/components/ui/device-frame";
 import { EclipseHorizon } from "@/components/ui/eclipse-horizon";
@@ -33,9 +35,11 @@ import { IsoGrid } from "@/components/ui/iso-grid";
 import { Marquee } from "@/components/ui/marquee";
 import { ShowcaseCard, ShowcasePanel, ShowcaseStrip } from "@/components/ui/showcase-strip";
 import { SiteFooter } from "@/components/ui/site-footer";
+import { Sparkline } from "@/components/ui/sparkline";
 import { StatStrip } from "@/components/ui/stat-strip";
 import { TrustLine } from "@/components/ui/trust-line";
 import { cn } from "@/lib/utils";
+import { PhoneMenu } from "./_phone-menu";
 
 /**
  * Gece Stüdyosu (Işıltı turu, 10 Aralık 2026): ürün yapan bir ekibin koyu
@@ -46,7 +50,7 @@ import { cn } from "@/lib/utils";
  * kişiler kurgusal.
  */
 
-const BRAND = { name: "Kıvılcım", domain: "kivilcim.studio" } as const;
+const BRAND = { name: "Kıvılcım", domain: "kivilcim.example" } as const;
 const SERIF = { fontFamily: "var(--font-serif-face), serif" } as const;
 const WRAP = "mx-auto w-full max-w-[76rem] px-5 sm:px-8";
 const SECTION = `${WRAP} py-20 sm:py-28`;
@@ -80,11 +84,13 @@ function TwoLine({ id, first, second, eyebrow, lead }: { id: string; first: Reac
 
 /* ── Kabuk ─────────────────────────────────────────────────────────────── */
 
+const NAV = ["Nasıl Çalışır", "Hizmetler", "İşler", "SSS"] as const;
+
 export function StudioHeader() {
   return (
     <>
       <a href="#teklif" className="block bg-cta px-4 py-2.5 text-center text-base font-medium text-on-brand">
-        Lansman Desteği: 31 Aralık'a kadar imzalanan projelerde ilk ayın reklam bütçesi bizden <ArrowRight aria-hidden className="inline size-4" />
+        Lansman Desteği: 31 Aralık'a kadar imzalanan projelerde 100.000 ₺'ye kadar reklam bütçesi&nbsp;bizden <ArrowRight aria-hidden className="inline size-4" />
       </a>
       <header className="border-b border-line-soft">
         <nav aria-label="Ana Menü" className={cn(WRAP, "flex min-h-18 items-center justify-between gap-6 py-3")}>
@@ -93,7 +99,7 @@ export function StudioHeader() {
             {BRAND.name}
           </span>
           <ul role="list" className="hidden items-center gap-7 text-base text-body lg:flex">
-            {["Nasıl Çalışır", "Hizmetler", "İşler", "SSS"].map((item) => (
+            {NAV.map((item) => (
               <li key={item}>
                 <a href={`#${item}`} className="hover:text-strong">
                   {item}
@@ -101,9 +107,12 @@ export function StudioHeader() {
               </li>
             ))}
           </ul>
-          <a href="#gorusme" className={cn(CTA, "max-sm:hidden")}>
-            Görüşme Planla <ArrowUpRight aria-hidden className="size-4" />
-          </a>
+          <div className="flex items-center gap-2">
+            <a href="#gorusme" className={cn(CTA, "whitespace-nowrap max-sm:px-4 max-[22.5rem]:hidden")}>
+              Görüşme Planla <ArrowUpRight aria-hidden className="size-4 max-sm:hidden" />
+            </a>
+            <PhoneMenu links={[...NAV.map((label) => ({ label, href: `#${label}` })), { label: "Görüşme Planla", href: "#gorusme" }]} className="-mr-3 lg:hidden" />
+          </div>
         </nav>
       </header>
     </>
@@ -142,7 +151,7 @@ export function StudioHero() {
         <p className="flex items-center justify-center gap-2 text-base text-body">
           Bu ekiple yayımlanan uygulamalardan birkaçı <Sample />
         </p>
-        <Marquee label="Yayımlanan uygulamalar" duration={36} className="mt-6">
+        <Marquee label="Yayımlanan Uygulamalar" duration={36} className="mt-6">
           {APPS.map((app) => (
             <span key={app.name} className="grid size-16 place-items-center rounded-2xl bg-surface text-strong ring-1 ring-line-soft [&_svg]:size-7" title={app.name}>
               {app.icon}
@@ -159,7 +168,7 @@ export function StudioHero() {
 
 const STEPS = [
   { title: "Tanımla ve Doğrula", text: "Fikri, kitleyi, ana değeri ve ilk sürümün kapsamını ilk ekran çizilmeden netleştiririz." },
-  { title: "Tasarla ve Kur", text: "Doğrulanan kapsamı cilalı ekranlara, ölçeklenen akışlara ve iOS ile Android'de yayına hazır koda çeviririz." },
+  { title: "Tasarla ve Kur", text: "Doğrulanan kapsamı ekranlara döker, kullanıcı arttıkça aksamayan bir iOS ve Android uygulaması olarak kurarız." },
   { title: "Yayımla ve Büyüt", text: "Mağaza başvurusunu, ilk geri bildirimi ve sonraki büyüme adımlarını birlikte planlarız." },
 ] as const;
 
@@ -168,16 +177,16 @@ export function StudioOffer() {
     <section id="teklif" aria-labelledby="gs-teklif" className={SECTION}>
       <TwoLine
         id="gs-teklif"
-        eyebrow="Sınırlı Teklif · 31 Aralık'a Kadar"
+        eyebrow="Sınırlı Teklif · 31 Aralık 2026'ya Kadar"
         first="İlk Ayın Reklamı"
-        second="bizden olsun."
-        lead="31 Aralık'a kadar imzalanan projelerde geliştirme bedelinin %10'u kadar lansman bütçesini biz karşılıyoruz."
+        second="Bizden Olsun"
+        lead="31 Aralık 2026'ya kadar imzalanan projelerde geliştirme bedelinin %10'u kadar lansman bütçesini biz karşılıyoruz."
       />
       <dl className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
         {[
-          { value: "%10", label: "geliştirme bedelinden" },
+          { value: "%10", label: "geliştirme bedeline göre reklam desteği" },
           { value: "100.000 ₺", label: "en yüksek destek" },
-          { value: "31 Aralık", label: "son imza günü" },
+          { value: "31 Aralık 2026", label: "son imza günü" },
         ].map((item) => (
           <div key={item.label} className={cn(CARD, "flex flex-col-reverse items-center gap-2 px-6 py-8 text-center shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_28%,transparent),0_0_48px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]")}>
             <dt className="text-base text-body">{item.label}</dt>
@@ -185,6 +194,9 @@ export function StudioOffer() {
           </div>
         ))}
       </dl>
+      <p className="mt-6 text-center">
+        <Sample />
+      </p>
     </section>
   );
 }
@@ -192,21 +204,19 @@ export function StudioOffer() {
 export function StudioProcess() {
   return (
     <section id="Nasıl Çalışır" aria-labelledby="gs-surec" className={SECTION}>
-      <TwoLine id="gs-surec" eyebrow="Nasıl Çalışır" first="Dağınıklığı Atla" second="netlikle yayına çık." lead="Dağınık fikirden cilalı yayına götüren net bir sprint süreci." />
-      <ol className="mt-14 grid gap-6 md:grid-cols-3">
+      <TwoLine id="gs-surec" eyebrow="Nasıl Çalışır" first="Karmaşayı Bırak" second="Planla ve Yayına Çık" lead="Fikirden mağazaya üç adımda ilerleyen, kısa ve net bir çalışma düzeni." />
+      {/* One ruled list read top to bottom: the steps follow each other, three equal cards did not say so. */}
+      <ol className="mx-auto mt-14 max-w-4xl border-b border-line">
         {STEPS.map((step, index) => (
-          <li key={step.title} className={cn(CARD, "relative px-6 pt-12 pb-7")}>
-            <span aria-hidden className="absolute -top-4 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full bg-page text-base font-medium text-strong ring-1 ring-line">
+          <li key={step.title} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-t border-line py-8 md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.3fr)] md:py-10">
+            <span aria-hidden className="text-display leading-none text-primary-ink italic" style={SERIF}>
               {index + 1}
             </span>
-            <div aria-hidden className="mb-8 grid h-32 place-items-center rounded-2xl bg-surface-sunken text-muted [&_svg]:size-10">
-              {[<Target key="t" />, <PenTool key="p" />, <Rocket key="r" />][index]}
-            </div>
-            <h3 className="text-lead font-medium text-strong">
+            <h3 className="text-title font-medium text-strong">
               <span className="sr-only">Adım {index + 1}: </span>
               {step.title}
             </h3>
-            <p className="mt-2 text-base text-body">{step.text}</p>
+            <p className="text-read text-pretty text-body max-md:col-start-2">{step.text}</p>
           </li>
         ))}
       </ol>
@@ -236,10 +246,10 @@ export function StudioQuote() {
       <div className={cn(CARD, "mx-auto mt-14 max-w-5xl py-8")}>
         <StatStrip
           items={[
-            { value: "45+", label: "Desteklenen kurucu" },
-            { value: "12 M ₺", label: "Etkilenen gelir" },
-            { value: "5 gün", label: "Ortalama sprint" },
-            { value: "112", label: "Yayımlanan uygulama" },
+            { value: "45+", label: "Desteklenen Kurucu" },
+            { value: "12 M ₺", label: "Katkı Sağlanan Gelir" },
+            { value: "5 gün", label: "Ortalama Sprint" },
+            { value: "112", label: "Yayımlanan Uygulama" },
           ]}
         />
         <p className="mt-6 text-center">
@@ -267,7 +277,7 @@ function HomeScreen() {
 export function StudioServices() {
   return (
     <section id="Hizmetler" aria-labelledby="gs-hizmet" className={SECTION}>
-      <TwoLine id="gs-hizmet" eyebrow="Hizmetler" first="Uygulamana Gereken Her Şey" second="fikirden yayına kadar." />
+      <TwoLine id="gs-hizmet" eyebrow="Hizmetler" first="Uygulamana Gereken Her Şey" second="Fikirden Yayına Kadar" />
       <FlankShowcase
         className="mt-14"
         glow
@@ -283,10 +293,10 @@ export function StudioServices() {
               Ana değeri, kullanıcı yolculuğunu, özellik önceliğini ve yayın yol haritasını tanımlarız.
             </FlankCard>
             <FlankCard icon={<PenTool />} title="Mobil Tasarım">
-              Sade, keskin ve dönüşüme odaklı premium ekranlar tasarlarız.
+              Kullanıcının ne yapacağını ilk bakışta anladığı ekranlar tasarlarız.
             </FlankCard>
             <FlankCard icon={<Braces />} title="iOS ve Android">
-              Büyümeye dayanıklı, yayına hazır uygulamalar kurarız.
+              Kullanıcı arttıkça aksamayan, yayına hazır uygulamalar kurarız.
             </FlankCard>
           </>
         }
@@ -310,34 +320,118 @@ export function StudioServices() {
 
 /* ── İşler ─────────────────────────────────────────────────────────────── */
 
-function Screen({ title, rows = 3 }: { title: string; rows?: number }) {
+function Screen({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="grid gap-3 p-4 pt-10">
+    <div className="flex min-h-full flex-col gap-2.5 px-3 pt-2 pb-6">
       <p className="text-base font-semibold text-strong">{title}</p>
-      <div className="h-24 rounded-xl bg-primary-wash" />
-      {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="flex items-center gap-2">
-          <span className="size-8 rounded-lg bg-surface" />
-          <span className="h-2.5 flex-1 rounded-full bg-surface" />
-        </div>
-      ))}
+      {children}
     </div>
   );
 }
+
+function ListRow({ lead, title, sub, trail }: { lead: ReactNode; title: string; sub: string; trail?: ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      {lead}
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-small font-medium text-strong">{title}</p>
+        <p className="truncate text-micro text-muted">{sub}</p>
+      </div>
+      {trail ? <span className="shrink-0 text-small font-medium text-strong tabular-nums">{trail}</span> : null}
+    </div>
+  );
+}
+
+const TILE = "grid size-8 shrink-0 place-items-center rounded-lg bg-surface text-primary-ink [&_svg]:size-4";
+
+/* Card collector: a grid of cards, a scanner, a value chart. */
+const COLLECTION = (
+  <Screen title="Koleksiyonum">
+    <p className="text-micro text-muted">128 kart · 3 yeni</p>
+    <div className="grid grid-cols-2 gap-2">
+      {["Kaleci 1998", "Forvet 2004", "Kaptan 2011", "Çaylak 2023"].map((card) => (
+        <div key={card} className="rounded-lg bg-surface p-1.5">
+          <div className="grid aspect-[3/4] place-items-center rounded-md bg-primary-wash text-primary-ink">
+            <Star aria-hidden className="size-5" />
+          </div>
+          <p className="mt-1 truncate text-micro text-strong">{card}</p>
+        </div>
+      ))}
+    </div>
+  </Screen>
+);
+
+const SCANNER = (
+  <Screen title="Kart Tara">
+    <div className="grid h-52 place-items-center rounded-xl bg-surface-sunken p-5">
+      <div className="grid size-full place-items-center rounded-lg border-2 border-dashed border-primary text-primary-ink">
+        <ScanLine aria-hidden className="size-8" />
+      </div>
+    </div>
+    <p className="text-center text-small text-muted">Kartı çerçevenin içine tut.</p>
+    <span className="mx-auto mt-auto grid size-12 place-items-center rounded-full bg-cta text-on-brand">
+      <Camera aria-hidden className="size-5" />
+    </span>
+  </Screen>
+);
+
+const VALUE = (
+  <Screen title="Koleksiyon Değeri">
+    <p className="text-title font-semibold text-strong tabular-nums">48.250 ₺</p>
+    <Sparkline values={[12, 14, 13, 18, 21, 20, 27]} title="Koleksiyon Değeri Eğrisi" width={180} height={56} className="w-full" />
+    <ListRow lead={<span className={TILE}><Star /></span>} title="Kaptan 2011" sub="Nadir" trail="9.400 ₺" />
+    <ListRow lead={<span className={TILE}><Star /></span>} title="Forvet 2004" sub="İmzalı" trail="6.150 ₺" />
+    <ListRow lead={<span className={TILE}><Star /></span>} title="Kaleci 1998" sub="İyi Durumda" trail="2.800 ₺" />
+  </Screen>
+);
+
+/* Expat community: a feed, listings, a chat. */
+const FEED = (
+  <Screen title="Akış">
+    {[
+      { name: "Elif Kaya", place: "Berlin", text: "Oturum randevusu için hangi belgeler istendi?" },
+      { name: "Can Demir", place: "Londra", text: "Cumartesi kahvaltısına iki kişilik yer var." },
+    ].map((post) => (
+      <div key={post.name} className="rounded-xl bg-surface p-2.5">
+        <ListRow lead={<Avatar name={post.name} size="sm" />} title={post.name} sub={post.place} />
+        <p className="mt-2 text-small text-body">{post.text}</p>
+      </div>
+    ))}
+  </Screen>
+);
+
+const LISTINGS = (
+  <Screen title="İlanlar">
+    <ListRow lead={<span className={TILE}><Store /></span>} title="Kiralık Oda" sub="Kreuzberg" trail="620 €" />
+    <ListRow lead={<span className={TILE}><Braces /></span>} title="Yazılım Stajı" sub="Uzaktan" />
+    <ListRow lead={<span className={TILE}><Music /></span>} title="Saz Dersi" sub="Hafta Sonu" trail="25 €" />
+    <ListRow lead={<span className={TILE}><Leaf /></span>} title="Ev Yemeği" sub="Neukölln" trail="12 €" />
+    <span className="mt-auto rounded-lg bg-cta py-2 text-center text-small font-medium text-on-brand">İlan Ver</span>
+  </Screen>
+);
+
+const CHAT = (
+  <Screen title="Berlin Sohbet Odası">
+    <p className="w-4/5 rounded-xl bg-surface p-2.5 text-small text-body">Konsolosluk yarın açık mı?</p>
+    <p className="ml-auto w-4/5 rounded-xl bg-cta p-2.5 text-small text-on-brand">Açık, ama randevuyla.</p>
+    <p className="w-4/5 rounded-xl bg-surface p-2.5 text-small text-body">Teşekkürler, hemen alıyorum.</p>
+    <span className="mt-auto rounded-full px-3 py-2 text-small text-muted ring-1 ring-line">Mesaj Yaz</span>
+  </Screen>
+);
 
 const WORKS = [
   {
     icon: <ScanLine />,
     name: "Kartlık",
-    result: "Aylık 900 Bin ₺ Yinelenen Gelir",
-    description: "Spor kartlarını tarayıp tanıyan, değerini izleyen ve koleksiyonu düzenleyen uygulamayı sıfırdan tasarlayıp kurduk; büyümede hala birlikteyiz.",
+    result: "Ayda 900 Bin ₺ Abonelik Geliri",
+    description: "Spor kartlarını tarayıp tanıyan, değerini izleyen ve koleksiyonu düzenleyen uygulamayı sıfırdan tasarlayıp kurduk; büyümede hâlâ birlikteyiz.",
     metrics: [
       { stars: 4.6, value: "4,6", caption: "App Store" },
       { stars: 4.0, value: "4,0", caption: "Google Play" },
       { label: "Yaş", value: "4+" },
-      { label: "Değerlendirme", value: "10 B+" },
+      { label: "Değerlendirme", value: "10 bin+" },
     ],
-    screens: ["Koleksiyonum", "Tara", "Değer"],
+    screens: [COLLECTION, SCANNER, VALUE],
   },
   {
     icon: <Globe />,
@@ -349,14 +443,14 @@ const WORKS = [
       { label: "Yaş", value: "4+" },
       { label: "Değerlendirme", value: "138" },
     ],
-    screens: ["Akış", "İlanlar", "Sohbet"],
+    screens: [FEED, LISTINGS, CHAT],
   },
 ] as const;
 
 export function StudioWorks() {
   return (
     <section id="İşler" aria-labelledby="gs-isler" className={SECTION}>
-      <TwoLine id="gs-isler" eyebrow="Seçilmiş İşler" first="Söz Değil" second="kanıt." lead="Farklı pazarlarda kurucularla tasarladığımız, kurduğumuz ve büyüttüğümüz ürünlerden bir seçki." />
+      <TwoLine id="gs-isler" eyebrow="Seçilmiş İşler" first="Yaptıklarımız" second="Sözümüzün Kanıtı" lead="Farklı pazarlarda kurucularla tasarladığımız, kurduğumuz ve büyüttüğümüz ürünlerden bir seçki." />
       <div className="mt-14 grid gap-6">
         {WORKS.map((work, index) => (
           <CaseStudyCard
@@ -375,9 +469,9 @@ export function StudioWorks() {
             }
             media={
               <FannedShots label={`${work.name} ekranları`}>
-                {work.screens.map((s) => (
-                  <DeviceFrame key={s} size={210} tone="light">
-                    <Screen title={s} />
+                {work.screens.map((screen, i) => (
+                  <DeviceFrame key={i} size={210} tone="light">
+                    {screen}
                   </DeviceFrame>
                 ))}
               </FannedShots>
@@ -394,10 +488,10 @@ export function StudioWorks() {
 export function StudioConnect() {
   return (
     <section aria-labelledby="gs-bag" className={SECTION}>
-      <TwoLine id="gs-bag" eyebrow="Entegrasyonlar" first="Mağazadan Ödemeye" second="hepsi bağlı gelir." lead="Mağaza, ödeme, analitik ve bildirim servisleri ilk sürümde kurulu ve test edilmiş olur." />
+      <TwoLine id="gs-bag" eyebrow="Entegrasyonlar" first="Mağazadan Ödemeye" second="Hepsi Bağlı Gelir" lead="Mağaza, ödeme, analitik ve bildirim servisleri ilk sürümde kurulu ve test edilmiş olur." />
       <IsoGrid
         className="mt-10"
-        label="Uygulamanın bağlandığı servisler"
+        label="Uygulamanın Bağlandığı Servisler"
         columns={6}
         rows={5}
         flow
@@ -422,8 +516,8 @@ export function StudioConnect() {
 export function StudioInside() {
   return (
     <section aria-labelledby="gs-ic" className={SECTION}>
-      <TwoLine id="gs-ic" eyebrow="Uygulamanın İçinden" first="Kazandıran Ekranlar" second="ilk günden hazır." />
-      <ShowcaseStrip label="Hazır gelen ekranlar" className="mt-14">
+      <TwoLine id="gs-ic" eyebrow="Uygulamanın İçinden" first="Kazandıran Ekranlar" second="İlk Günden Hazır" />
+      <ShowcaseStrip label="Hazır Gelen Ekranlar" className="mt-14">
         <ShowcasePanel background="bg-sheen-ember" caption="Ödeme Duvarı">
           <ShowcaseCard>
             <p className="text-small text-muted">Yıllık Plan</p>
@@ -445,7 +539,7 @@ export function StudioInside() {
         <ShowcasePanel background="bg-sheen-dawn" ink="dark" caption="Bildirim">
           <ShowcaseCard>
             <p className="flex items-center gap-2 text-base font-medium text-strong">
-              <Bell aria-hidden className="size-4 text-primary-ink" /> Serin 7 Gün Oldu
+              <Bell aria-hidden className="size-4 text-primary-ink" /> 7 Günlük Seri
             </p>
             <p className="mt-1 text-base text-body">Bugünkü dersi kaçırma.</p>
           </ShowcaseCard>
@@ -465,16 +559,16 @@ export function StudioInside() {
 /* ── SSS, kapanış, alt bilgi ───────────────────────────────────────────── */
 
 const FAQ = [
-  ["Lansman desteği nedir?", "31 Aralık'a kadar imzalanan projelerde geliştirme bedelinin %10'u kadar ilk ay reklam bütçesini biz karşılarız; üst sınır 100.000 ₺."],
-  ["Küçük bir ilk sürüm de yapıyor musunuz?", "Evet. Çoğu proje tek bir ana akışı olan, iki-üç haftada yayımlanan bir sürümle başlar."],
-  ["Var olan uygulamayı iyileştirebilir misiniz?", "Tasarım denetimi, ödeme duvarı ve karşılama akışı gibi tek bir alandan başlayabiliriz."],
-  ["Yayından sonra ne oluyor?", "Ürün iyileştirmesi, yeni özellik, büyüme deneyleri ve mağaza dönüşümü için birlikte çalışmaya devam ederiz."],
+  ["Lansman Desteği Nedir?", "31 Aralık'a kadar imzalanan projelerde geliştirme bedelinin %10'u kadar ilk ay reklam bütçesini biz karşılarız; üst sınır 100.000 ₺."],
+  ["Küçük Bir İlk Sürüm de Yapıyor musunuz?", "Evet. Çoğu proje tek bir ana akışı olan, iki-üç haftada yayımlanan bir sürümle başlar."],
+  ["Var Olan Uygulamayı İyileştirebilir misiniz?", "Tasarım denetimi, ödeme duvarı ve karşılama akışı gibi tek bir alandan başlayabiliriz."],
+  ["Yayından Sonra Ne Oluyor?", "Ürün iyileştirmesi, yeni özellik, büyüme deneyleri ve mağaza dönüşümü için birlikte çalışmaya devam ederiz."],
 ] as const;
 
 export function StudioFaq() {
   return (
     <section id="SSS" aria-labelledby="gs-sss" className={cn(SECTION, "max-w-3xl")}>
-      <TwoLine id="gs-sss" eyebrow="Sık Sorulan Sorular" first="Merak Edilenler" second="cevaplarıyla." />
+      <TwoLine id="gs-sss" eyebrow="Sık Sorulan Sorular" first="Merak Edilenler" second="Cevaplarıyla" />
       <Accordion variant="well" className="mt-12">
         {FAQ.map(([q, a], i) => (
           <AccordionItem key={q} title={q} exclusive="gs-sss" defaultOpen={i === 0}>
@@ -492,17 +586,17 @@ export function StudioClosing() {
       <section id="gorusme" aria-labelledby="gs-kapanis" className={cn(SECTION, "text-center")}>
         <Sparkles aria-hidden className="mx-auto size-10 text-primary-ink" />
         <h2 id="gs-kapanis" className="mx-auto mt-6 max-w-3xl text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.04em] text-strong text-balance">
-          Aklında Bir Uygulama mı Var
+          Aklında Bir Uygulama mı Var?
           <br />
           <em className="font-normal italic" style={SERIF}>
-            büyümeye hazır ürüne çevirelim.
+            Onu Yayına Hazır Bir Ürüne&nbsp;Çevirelim
           </em>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lead text-body">Kısa bir tanışma görüşmesinde fikrini nasıl şekillendirip yayımlayacağımızı konuşalım.</p>
         <a href="#takvim" className={cn(CTA, "mt-8")}>
           Görüşme Planla <ArrowUpRight aria-hidden className="size-4" />
         </a>
-        <TrustLine className="mt-4" icon={null} items={["Hızlı sprintler", "Kıdemli ekip", "Büyümeye odaklı yayın"]} />
+        <TrustLine className="mt-4" icon={null} items={["5 günlük sprintler", "Tek ekip", "Yayından sonra da destek"]} />
       </section>
       <SiteFooter
         idPrefix="gs-ft"
@@ -512,7 +606,7 @@ export function StudioClosing() {
             {BRAND.name}
           </span>
         }
-        tagline="Mobil tasarım, geliştirme, yayın ve büyüme üzerine kurucu notları; ayda bir e-posta."
+        tagline="Mobil uygulama tasarlar, geliştirir, yayımlar ve büyütürüz."
         columns={[
           { title: BRAND.name, links: ["Nasıl Çalışır", "Hizmetler", "İşler"].map((label) => ({ label, href: `#${label}` })) },
           { title: "Bilgi", links: ["SSS", "Hakkımızda", "İletişim"].map((label) => ({ label, href: `#${label}` })) },
@@ -520,5 +614,33 @@ export function StudioClosing() {
         legal={`© 2026 ${BRAND.name} Stüdyo`}
       />
     </>
+  );
+}
+
+/* The page is dark in every project theme, so the browser chrome around it
+   (overscroll, scrollbars) has to follow: `Canvas` resolves through color-scheme. */
+const DARK_ROOT = ":root:has([data-studio-page]), :root:has([data-studio-page]) body { color-scheme: dark; background-color: Canvas; }";
+
+/** The whole page. Dark and iris on purpose: the direction lives in the dark theme. */
+export function StudioPage() {
+  return (
+    <div data-studio-page data-ds-theme="dark" data-ds-palette="iris" className="min-h-dvh bg-page text-body">
+      <style href="studio-dark-root" precedence="default">
+        {DARK_ROOT}
+      </style>
+      <StudioHeader />
+      <main>
+        <StudioHero />
+        <StudioOffer />
+        <StudioProcess />
+        <StudioQuote />
+        <StudioServices />
+        <StudioWorks />
+        <StudioInside />
+        <StudioConnect />
+        <StudioFaq />
+        <StudioClosing />
+      </main>
+    </div>
   );
 }

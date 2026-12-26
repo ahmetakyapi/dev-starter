@@ -19,7 +19,21 @@ import { cn } from "../utils";
  * düzeyi gösterilmez, şehir yeter.
  * Oturumu kapatan Server Action oturumun sahibini kendisi doğrular.
  *
- *   <SessionList sessions={list} onEnd={end} onEndOthers={endOthers} />
+ *   import type { Session } from "./session-list";
+ *
+ *   export function Sessions() {
+ *     const [sessions, setSessions] = useState<Session[]>([
+ *       { id: "1", device: "Dizüstü Bilgisayar", kind: "computer", client: "Tarayıcı", place: "İstanbul", lastSeen: "Şimdi etkin", current: true },
+ *       { id: "2", device: "Telefon", kind: "phone", client: "Mobil Uygulama", place: "İzmir", lastSeen: "2 gün önce", unusual: true },
+ *     ]);
+ *     return (
+ *       <SessionList
+ *         sessions={sessions}
+ *         onEnd={(id) => setSessions((list) => list.filter((s) => s.id !== id))}
+ *         onEndOthers={() => setSessions((list) => list.filter((s) => s.current))}
+ *       />
+ *     );
+ *   }
  */
 
 const ICON = { computer: Laptop, phone: Smartphone, tablet: Tablet } as const;
@@ -70,7 +84,7 @@ export function SessionList({ title = "Açık Oturumlar", titleAs: Title = "h3",
           <p className="text-small text-body">{others ? `Bu cihaz ve ${others} başka oturum` : "Yalnız bu cihazda açık"}</p>
         </div>
         {onEndOthers && others > 1 ? (
-          <InlineConfirm tone="neutral" icon={LogOut} question={`${others} oturum kapansın mı?`} confirmLabel="Kapat" doneLabel="Kapatıldı" onConfirm={() => end(onEndOthers, "Öteki oturumlar kapatıldı")}>
+          <InlineConfirm tone="neutral" icon={LogOut} question={`${others} Oturum Kapansın mı?`} confirmLabel="Kapat" doneLabel="Kapatıldı" onConfirm={() => end(onEndOthers, "Öteki oturumlar kapatıldı")}>
             Ötekileri Kapat
           </InlineConfirm>
         ) : null}
@@ -111,7 +125,7 @@ export function SessionList({ title = "Açık Oturumlar", titleAs: Title = "h3",
                   className="ml-auto"
                   tone="neutral"
                   label={`Kapat: ${session.device}, ${session.place}`}
-                  question="Oturum kapansın mı?"
+                  question="Oturum Kapansın mı?"
                   confirmLabel="Kapat"
                   doneLabel="Kapatıldı"
                   onConfirm={() => end(() => onEnd(session.id), `${session.device} oturumu kapatıldı`)}

@@ -28,7 +28,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Birbirini dışlayan birkaç yoldan biri; her yolun sonucu kartın içinde yazılı. Gerçek radyo grubu: `fieldset` + `legend`, ok tuşları tarayıcıdan. Kilitli seçenek gizlenmez, neden zorunlu ve hem kartta hem `aria-describedby` ile okunur; ok tuşları onu atlar. Önerilen rozetli seçeneği önceden seçmek çağıranın işi. Kısa etiketler için `radio-group`, çok seçenek için `select`. Clearbill çözüm ekranından.",
+          "Birbirini dışlayan birkaç yoldan biri; her yolun sonucu kartın içinde yazılı. Gerçek radyo grubu: `fieldset` + `legend`, ok tuşları tarayıcıdan. Kilitli seçenek gizlenmez, neden zorunlu ve hem kartta hem `aria-describedby` ile okunur; ok tuşları onu atlar. Önerilen rozetli seçeneği önceden seçmek çağıranın işi. Kısa etiketler için `radio-group`, çok seçenek için `select`.",
       },
     },
   },

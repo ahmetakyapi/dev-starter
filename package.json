@@ -33,6 +33,7 @@
     "verify:registry": "node scripts/build-ui-registry.mjs --check",
     "kit:ui": "node scripts/build-ui-package.mjs",
     "verify:kit": "node scripts/build-ui-package.mjs --check",
+    "verify:usages": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-usages.mjs",
     "verify:coverage": "node scripts/verify-story-coverage.mjs",
     "ci:local": "bash scripts/ci-local.sh"
   },

@@ -8,10 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Kurallı şifre alanı: yeni şifre belirlerken (kayıt, şifre sıfırlama,
  * ayarlar) kullanıcı hangi kuralı karşıladığını yazdıkça görür; karşılanan
- * her kural güç çubuğuna bir dilim ekler. scrolltide.co'nun "Turtle
- * Password" bileşeninden öğrenildi (kod alınmadı): orada her kural bir
- * kaplumbağanın kabuğunu büyütüyor; buradaki karşılığı sakin bir liste ve
- * dilimli çubuk. Ders aynı: kural sonradan hata olarak değil, baştan ilerleme
+ * her kural güç çubuğuna bir dilim ekler. Kural sonradan hata olarak değil, baştan ilerleme
  * olarak gösterilir.
  *
  * NE ZAMAN: `autoComplete="new-password"` olan her alan.
@@ -33,7 +30,17 @@ import { cn } from "@/lib/utils";
  * (`aria-live="polite"`) yalnız karşılanan kural sayısı DEĞİŞİNCE güncellenir.
  * Yapıştırma serbest (şifre yöneticisi).
  *
- *   <PasswordField label="Yeni Şifre" name="password" onValidChange={setOk} />
+ *   export function NewPasswordForm() {
+ *     const [valid, setValid] = useState(false);
+ *     return (
+ *       <form className="grid max-w-sm gap-4">
+ *         <PasswordField label="Yeni Şifre" name="password" onValidChange={setValid} />
+ *         <button type="submit" disabled={!valid} className="min-h-11 rounded-lg bg-primary px-4 text-small font-medium text-on-primary disabled:opacity-50">
+ *           Şifreyi Kaydet
+ *         </button>
+ *       </form>
+ *     );
+ *   }
  */
 
 export type PasswordRule = { id: string; label: string; test: (value: string) => boolean };

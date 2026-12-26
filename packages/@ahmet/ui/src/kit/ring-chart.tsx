@@ -17,6 +17,16 @@ import { cn } from "../utils";
  * Renk `--chart-*` token'ından (`stroke-chart-N`); sıra lejantla aynı
  * olmalı, lejant için `ChartLegend` (chart-card.tsx). Erişilebilirlik:
  * `role="img"` + `title`; değerlerin metni lejantta.
+ *
+ *   <RingChart
+ *     title="Tarayıcıya Göre Ziyaretçi"
+ *     rings={[
+ *       { label: "Chrome", value: 4200, series: 1 },
+ *       { label: "Safari", value: 2800, series: 2 },
+ *       { label: "Firefox", value: 1300, series: 3 },
+ *       { label: "Edge", value: 900, series: 4 },
+ *     ]}
+ *   />
  */
 
 const STROKE = ["stroke-chart-1", "stroke-chart-2", "stroke-chart-3", "stroke-chart-4", "stroke-chart-5", "stroke-chart-6"] as const;

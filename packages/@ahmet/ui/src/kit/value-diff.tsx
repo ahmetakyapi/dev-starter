@@ -6,8 +6,7 @@ import { cn } from "../utils";
  * Değer karşılaştırması: aynı kimliğin iki kaynaktaki yazılışı alt alta, FARKLI
  * grup vurgulu. Fatura üzerindeki vergi numarası ile doğrulanmış tedarikçi
  * kaydı, sözleşme no ile sistem kaydı, IBAN ile bankadaki hali: "bu iki değer
- * neden tutmuyor?" sorusunun cevabı göz hizasında çıkar. Clearbill istisna
- * ekranının kanıt bloğundan alındı (yapı; kod, metin, görsel alınmadı).
+ * neden tutmuyor?" sorusunun cevabı göz hizasında çıkar.
  *
  * NE ZAMAN: değer uzun ve parçalara bölünebiliyorsa (numara, kod, IBAN, seri
  * no). Düz metin farkı (cümle, adres) için bu değil; orada satır satır fark

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-numbers-quote",
+  "type": "registry:block",
+  "title": "Sayılar ve Görüş",
+  "description": "Üç ölçüm ve tek müşteri sözü yan yana.",
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/avatar.json",
+    "https://dev-starter-storybook.vercel.app/r/stat-strip.json",
+    "https://dev-starter-storybook.vercel.app/r/story-card.json",
+    "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/section-numbers-quote.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { NumbersAndQuote as NumbersAndQuoteBase } from \"@/components/blocks/section-numbers-quote/section-numbers-quote\";\n\nexport function NumbersAndQuote(props: Partial<ComponentProps<typeof NumbersAndQuoteBase>>) {\n  return (\n    <BlockRoot>\n      <NumbersAndQuoteBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-numbers-quote.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_section-numbers-quote.tsx",
+      "content": "\"use client\";\n\nimport { Avatar } from \"@/components/ui/avatar\";\nimport { StatStrip } from \"@/components/ui/stat-strip\";\nimport { StoryCard } from \"@/components/ui/story-card\";\nimport { ToneText } from \"@/components/ui/tone-text\";\n\n/* 4 — Sayılar ve görüş ---------------------------------------------------- */\n\nexport function NumbersAndQuote() {\n  return (\n    <section className=\"@container mx-auto max-w-6xl px-6 py-14\">\n      {/* Two equal columns that share the top and bottom lines: heading + numbers, quote. */}\n      <div className=\"grid grid-cols-1 gap-10 @3xl:grid-cols-2\">\n        <div className=\"flex flex-col justify-between gap-10\">\n          <ToneText as=\"h2\" className=\"text-display font-medium\">\n            Paranın Nereye <ToneText.Soft>Gittiğini</ToneText.Soft> Görenler\n          </ToneText>\n          <StatStrip\n            divided={false}\n            numberClassName=\"font-sans whitespace-nowrap\"\n            className=\"!grid-cols-2 gap-x-4 gap-y-8 [&>div]:items-start [&>div]:border-t [&>div]:border-line [&>div]:px-0 [&>div]:pt-4 [&>div]:text-left\"\n            items={[\n              { value: \"%98,6\", label: \"İşlem Başarı Oranı\" },\n              { value: \"₺11.840\", label: \"Ortalama Tasarruf\" },\n              { value: \"%81\", label: \"Birikimi Artan Kullanıcı\" },\n              { value: \"47.320\", label: \"Dünya Genelinde Kullanıcı\" },\n            ]}\n          />\n        </div>\n        <StoryCard\n          tone=\"plain\"\n          sample\n          logo={<span className=\"text-title font-bold\">Kumbaram</span>}\n          quote=\"Her kuruşun nereye gittiğini görüyorum. Ay sonunda bütçem artık sürpriz çıkarmıyor.\"\n          author={{ name: \"Nil Aras\", role: \"Kullanıcı\", avatar: <Avatar name=\"Nil Aras\" size=\"md\" /> }}\n          className=\"[&_blockquote_p]:text-title\"\n        />\n      </div>\n      <p className=\"mt-6 text-small text-muted\">Bu sayılar örnektir; yayına çıkmadan önce kaynaklı gerçek sayılarla değiştir.</p>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-numbers-quote/section-numbers-quote.tsx"
+    }
+  ],
+  "categories": [
+    "section"
+  ],
+  "meta": {
+    "storyId": "sample-sections--numbers-and-quote-story",
+    "example": "section-numbers-quote",
+    "usage": "import { NumbersAndQuote } from \"@/components/blocks/section-numbers-quote\";\n\n<NumbersAndQuote />",
+    "npm": [
+      "@base-ui/react",
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/section-numbers-quote.tsx",
+      "components/blocks/section-numbers-quote/section-numbers-quote.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/stat-strip.tsx",
+      "components/ui/story-card.tsx",
+      "components/ui/tone-text.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

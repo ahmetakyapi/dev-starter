@@ -5,10 +5,9 @@ import { cn } from "../utils";
 /**
  * Hareketli renk zemini: dört yumuşak, bulanık leke kahramanın, kapanış
  * bölümünün ya da tanıtım kartının ARKASINDA çok yavaş süzülür. Sayfaya ışık
- * ve derinlik verir; içerik değil, zemindir. scrolltide.co'nun "Motion behind
- * everything" rafından öğrenildi (kod alınmadı): onlar WebGL shader'ı ve MP4
- * veriyor, biz aynı duyguyu CSS ile, paletin kendi renkleriyle kuruyoruz
- * (shader reddi: `knowledge/references.md` → secki.dev satırı).
+ * ve derinlik verir; içerik değil, zemindir. WebGL shader'ı ya da video
+ * yerine CSS ile, paletin kendi renkleriyle kurulur (shader reddi:
+ * `knowledge/references.md`).
  *
  * NE ZAMAN: kahraman ve kapanış eylemi (`FinalCta`), boş durumun arkası,
  * tanıtım kartının kapak alanı. Sayfa başına BİR tane.

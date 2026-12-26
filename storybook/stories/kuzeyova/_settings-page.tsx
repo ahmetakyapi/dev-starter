@@ -435,7 +435,7 @@ function IntegrationsSection({ connected, setConnected }: { connected: Readonly<
     <div className="grid gap-5">
       <Panel id="ay-entegrasyon" title="Entegrasyonlar" note={`${Object.values(connected).filter(Boolean).length} bağlı, ${Object.values(connected).filter((v) => !v).length} bağlanabilir`}>
         <div className="p-3 sm:p-4">
-          <IntegrationGrid className="lg:grid-cols-2 [&>:last-child:nth-child(odd)]:sm:col-span-2">
+          <IntegrationGrid className="lg:grid-cols-2 [&>:last-child:nth-child(odd)]:col-span-full">
             {INTEGRATIONS.map((i) => (
               <IntegrationCard
                 key={i.id}
@@ -448,8 +448,8 @@ function IntegrationsSection({ connected, setConnected }: { connected: Readonly<
                 setup={i.setup}
                 syncing={syncing[i.id] ?? true}
                 onToggle={(next) => { setSyncing({ ...syncing, [i.id]: next }); notify({ title: `${i.name}: eşitleme ${next ? "açıldı" : "durduruldu"}`, tone: "info" }); }}
-                onConnect={() => { setConnected({ ...connected, [i.id]: true }); setSyncing({ ...syncing, [i.id]: true }); notify({ title: `${i.name} bağlandı`, body: "İlk eşitleme birkaç dakika sürebilir", tone: "success" }); }}
-                action={connected[i.id] ? <Button size="sm" variant="ghost" onClick={() => { setConnected({ ...connected, [i.id]: false }); notify({ title: `${i.name} bağlantısı kesildi`, body: "Mevcut veri korunur, yeni veri akmaz", tone: "info" }); }}>Bağlantıyı Kes</Button> : undefined}
+                onConnect={() => { setConnected({ ...connected, [i.id]: true }); setSyncing({ ...syncing, [i.id]: true }); notify({ title: `${i.name} Bağlandı`, body: "İlk eşitleme birkaç dakika sürebilir", tone: "success" }); }}
+                action={connected[i.id] ? <Button size="sm" variant="ghost" onClick={() => { setConnected({ ...connected, [i.id]: false }); notify({ title: `${i.name} Bağlantısı Kesildi`, body: "Mevcut veri korunur, yeni veri akmaz", tone: "info" }); }}>Bağlantıyı Kes</Button> : undefined}
               />
             ))}
           </IntegrationGrid>

@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Etiket değişir ama genişlik değişmez: dört yüz aynı ızgara hücresinde üst üste durur, en genişi boyu belirler. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Etiket değişir ama genişlik değişmez: dört yüz aynı ızgara hücresinde üst üste durur, en genişi boyu belirler. Canlı Karo turu.",
       },
     },
   },
@@ -37,6 +37,8 @@ export const Default: Story = {
     // Genişlik durumla değişmez: bütün yüzler aynı hücrede, en genişi boyu verir.
     // Pay 0,05 px: tarayıcı genişliği 1/64 px adımla yuvarlar, tam eşitlik ara sıra düşüyordu.
     // (Hareket azaltma sıfırlaması görünürlüğe 1 ms geçiş verir: ad bir kare sonra oturur, waitFor bu yüzden.)
+    // Measure with the web font in place: the fallback face is about 1 px narrower.
+    await canvasElement.ownerDocument.fonts.ready;
     const width = button.getBoundingClientRect().width;
 
     await userEvent.click(button);

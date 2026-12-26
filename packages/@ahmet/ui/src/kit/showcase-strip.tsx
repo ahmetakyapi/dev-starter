@@ -1,5 +1,5 @@
 // ÜRETİLDİ: scripts/build-ui-package.mjs — elle düzenleme, kaynak snippets/ui/
-import { Children, type CSSProperties, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { cn } from "../utils";
 
 /**
@@ -7,7 +7,7 @@ import { cn } from "../utils";
  * zemini atmosferik bir degrade ya da fotoğraf, ortasında havada duran
  * küçük bir ürün parçası (ödeme kartı, bakiye kutusu, alıntı kartı, kart
  * yüzü). "Ürün şu işleri yapıyor"u dört sessiz sahneyle gösterir.
- * Işıltı turu (10 Aralık 2026), yalnız dil ve davranış.
+ * Işıltı turu (10 Aralık 2026).
  *
  * NE ZAMAN: tanıtım sayfasında kahramanın hemen altında, bir kez. NE ZAMAN
  * DEĞİL: özellik listesi (metin taşıyan karolar için `feature-tile`),
@@ -54,7 +54,6 @@ export type ShowcaseStripProps = {
 };
 
 export function ShowcaseStrip({ label, children, className }: ShowcaseStripProps) {
-  const count = Math.max(1, Children.count(children));
   return (
     <div
       role="region"
@@ -67,8 +66,7 @@ export function ShowcaseStrip({ label, children, className }: ShowcaseStripProps
       </style>
       <ul
         role="list"
-        className="flex gap-3 md:grid md:[grid-template-columns:var(--showcase-cols)] md:gap-4"
-        style={{ "--showcase-cols": `repeat(${count}, minmax(0, 1fr))` } as CSSProperties}
+        className="flex gap-3 md:grid md:auto-cols-fr md:grid-flow-col md:gap-4"
       >
         {children}
       </ul>

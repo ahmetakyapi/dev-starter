@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, CARD, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 
 /**
- * Bina yönetimi örneği (Fixora referansı: yapı ve davranış; ad, metin, rakam
+ * Bina yönetimi örneği (ad, metin, rakam
  * ve ikonlar kurgusal, ÖRNEK VERİ). İki görünüm kenar çubuğundan seçilir
  * (Mülkler, Satıcılar): sol tabloda satıra basınca sağda ayrıntı paneli açılır;
  * "Mülk Ekle" penceresi seçilen bina sistemlerine göre başlangıç planını
@@ -167,7 +167,7 @@ function HealthBar({ value }: { value: number | null }) {
   return (
     <span className="flex items-center gap-2.5">
       <span className="w-7 font-medium text-strong tabular-nums">{value}</span>
-      <span aria-hidden className="h-1.5 w-20 overflow-hidden rounded-full bg-chart-track">
+      <span aria-hidden className="h-1.5 w-9 overflow-hidden sm:w-20 rounded-full bg-chart-track">
         <span className={cn("block h-full rounded-full", value < 65 ? "bg-danger" : value < 80 ? "bg-warning" : "bg-success")} style={{ width: `${value}%` }} />
       </span>
     </span>
@@ -358,7 +358,7 @@ function PropertyDetail({ p }: { p: Property }) {
               label="Öneri"
               headingLevel={3}
               actions={
-                <Button variant="secondary" size="sm" onClick={() => toast.success("Servis planlandı", { description: `${p.name}: tarih seçimi için yönetici bilgilendirildi.` })}>
+                <Button variant="secondary" size="sm" onClick={() => toast.success("Servis Planlandı", { description: `${p.name}: tarih seçimi için yönetici bilgilendirildi.` })}>
                   Servis Planla
                 </Button>
               }
@@ -436,7 +436,7 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
         title="Mülkler"
         description={`${all.length} mülk · ${units.toLocaleString("tr-TR")} birim · ${counts.risk} mülk bu hafta dikkat istiyor`}
         badge={<SampleStamp />}
-        actions={
+        primary={
           <Button variant="brand" onClick={() => { onAdd(); openAdd(); }}>
             <Plus aria-hidden /> Mülk Ekle
           </Button>
@@ -481,16 +481,16 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
             </div>
           </div>
           <div role="region" aria-label="Mülk Tablosu" tabIndex={0} className="flex-1 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
-            <table className="w-full min-w-[44rem] border-collapse text-base">
+            <table className="w-full border-collapse text-base md:min-w-[44rem]">
               <caption className="sr-only">Mülkler: sağlık skoru, açık iş emri ve maliyet</caption>
               <thead>
                 <tr className="border-b border-line-soft text-start text-small font-medium text-muted">
                   <th scope="col" className="px-4 py-2.5 text-start font-medium">Mülk</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">Birim</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">Birim</th>
                   <th scope="col" className="px-3 py-2.5 text-start font-medium">Sağlık</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">Açık İş Emri</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">Maliyet (30 Gün)</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Durum</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">Açık İş Emri</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">Maliyet (30 Gün)</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium max-md:hidden">Durum</th>
                 </tr>
               </thead>
               <tbody>
@@ -511,19 +511,22 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
                           </span>
                           <span className="min-w-0">
                             <span className="block truncate font-medium text-strong">{p.name}</span>
-                            <span className="block truncate text-small text-muted">
+                            <span className="block text-small text-muted md:truncate">
                               {p.address}, {p.district}
+                            </span>
+                            <span className="block text-small text-muted md:hidden">
+                              {p.units} birim · {p.orders} iş emri · {p.cost ? tl(p.cost) : "maliyet yok"} · {st.label}
                             </span>
                           </span>
                         </button>
                       </th>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{p.units}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{p.units}</td>
                       <td className="px-3 py-2.5">
                         <HealthBar value={p.health} />
                       </td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{p.orders}</td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{p.cost ? tl(p.cost) : "—"}</td>
-                      <td className="px-4 py-2.5">
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{p.orders}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{p.cost ? tl(p.cost) : "—"}</td>
+                      <td className="px-4 py-2.5 max-md:hidden">
                         <StatusText tone={st.tone}>{st.label}</StatusText>
                       </td>
                     </tr>
@@ -589,10 +592,10 @@ function VendorDetail({ v }: { v: Vendor }) {
           headingLevel={3}
           actions={
             <>
-              <Button variant="secondary" size="sm" onClick={() => toast.success("Teklif istendi", { description: "Satıcıdan kalem kalem teklif bekleniyor." })}>
+              <Button variant="secondary" size="sm" onClick={() => toast.success("Teklif İstendi", { description: "Satıcıdan kalem kalem teklif bekleniyor." })}>
                 Teklif İste
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => toast("Faturalar açıldı (örnek)")}>
+              <Button variant="ghost" size="sm" onClick={() => toast("Faturalar Açıldı (Örnek)")}>
                 Faturaları Gör
               </Button>
             </>
@@ -657,7 +660,7 @@ function Vendors() {
         description={`${VENDORS.length} aktif satıcı · ${new Set(VENDORS.map((v) => v.trade)).size} meslek grubu`}
         badge={<SampleStamp />}
         actions={
-          <Button variant="brand" onClick={() => toast("Satıcı ekleme formu bu örnekte kapalı")}>
+          <Button variant="brand" onClick={() => toast("Satıcı Ekleme Formu Bu Örnekte Kapalı")}>
             <HardHat aria-hidden /> Satıcı Ekle
           </Button>
         }
@@ -697,17 +700,17 @@ function Vendors() {
             />
           </div>
           <div role="region" aria-label="Satıcı Tablosu" tabIndex={0} className="flex-1 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
-            <table className="w-full min-w-[46rem] border-collapse text-base">
+            <table className="w-full border-collapse text-base md:min-w-[44rem]">
               <caption className="sr-only">Satıcılar: iş sayısı, yanıt süresi, puan, harcama ve sigorta durumu</caption>
               <thead>
                 <tr className="border-b border-line-soft text-small font-medium text-muted">
                   <th scope="col" className="px-4 py-2.5 text-start font-medium">Satıcı</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">İş</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">Ort. Yanıt</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">Zamanında</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">İş</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">Ort. Yanıt</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">Zamanında</th>
                   <th scope="col" className="px-3 py-2.5 text-end font-medium">Puan</th>
-                  <th scope="col" className="px-3 py-2.5 text-end font-medium">Harcama (30 Gün)</th>
-                  <th scope="col" className="px-4 py-2.5 text-start font-medium">Sigorta</th>
+                  <th scope="col" className="px-3 py-2.5 text-end font-medium max-md:hidden">Harcama (30 Gün)</th>
+                  <th scope="col" className="px-4 py-2.5 text-start font-medium max-md:hidden">Sigorta</th>
                 </tr>
               </thead>
               <tbody>
@@ -726,20 +729,23 @@ function Vendors() {
                           <span className="min-w-0">
                             <span className="block truncate font-medium text-strong">{v.name}</span>
                             <span className="block truncate text-small text-muted">{v.trade}</span>
+                            <span className="block text-small text-muted md:hidden">
+                              {v.jobs} iş · {v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa yanıt · %{v.onTime} zamanında · {tl(v.spend)} · {v.insurance.label}
+                            </span>
                           </span>
                         </button>
                       </th>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{v.jobs}</td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa</td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">%{v.onTime}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{v.jobs}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">%{v.onTime}</td>
                       <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">
                         <span className="inline-flex items-center gap-1">
                           <Star aria-hidden className="size-3.5 fill-warning text-warning" />
                           {v.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">{tl(v.spend)}</td>
-                      <td className="px-4 py-2.5">
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{tl(v.spend)}</td>
+                      <td className="px-4 py-2.5 max-md:hidden">
                         <StatusText tone={v.insurance.tone}>{v.insurance.label}</StatusText>
                       </td>
                     </tr>
@@ -760,8 +766,8 @@ function Vendors() {
 
 /* ── Sayfa ────────────────────────────────────────────────────────────── */
 
-export function MulkYonetimiPage() {
-  const [view, setView] = useState<View>("mulkler");
+export function MulkYonetimiPage({ initialView = "mulkler" }: { initialView?: View }) {
+  const [view, setView] = useState<View>(initialView);
   const [added, setAdded] = useState<readonly Property[]>([]);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(3);
@@ -805,7 +811,7 @@ export function MulkYonetimiPage() {
         onAdd={(p) => {
           setAdded((a) => [p, ...a]);
           setView("mulkler");
-          toast.success(`${p.name} eklendi`, { description: "Başlangıç bakım planı oluşturuldu." });
+          toast.success(`${p.name} Eklendi`, { description: "Başlangıç bakım planı oluşturuldu." });
         }}
       />
       <Toaster />

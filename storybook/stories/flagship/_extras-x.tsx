@@ -54,8 +54,8 @@ function BloomCopy() {
     <div ref={box} className="mx-auto grid w-full max-w-md gap-3 rounded-xl bg-overlay p-4 shadow-raised">
       <p className="text-small text-muted">Toptan sipariş bağlantın hazır</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <span className="grow text-base font-medium text-strong">kiyikahve.ornek/toptan</span>
-        <CopyButton value="https://kiyikahve.ornek/toptan" tone="primary" copiedFill resetAfter={2000} onCopied={(button) => celebrate(button)}>
+        <span className="grow text-base font-medium text-strong">kiyikahve.example/toptan</span>
+        <CopyButton value="https://kiyikahve.example/toptan" tone="primary" copiedFill resetAfter={2000} onCopied={(button) => celebrate(button)}>
           Bağlantıyı Kopyala
         </CopyButton>
       </div>

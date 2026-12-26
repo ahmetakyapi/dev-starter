@@ -7,8 +7,7 @@ import { cn } from "../utils";
  * Saydamlık, bulanıklık, kayma ve hafif büyüklük kaydırma konumuna
  * bağlıdır; okur durursa geçiş de durur, geri kaydırırsa geri sararılır.
  * `Reveal` bir kez açılır ve biter; bu ise okurun eline bağlı bir
- * "odaklanma" hissidir. Sakin Akış turu (kişisel portfolyo dili); yalnız
- * davranış, kod alınmadı.
+ * "odaklanma" hissidir. Sakin Akış turu (kişisel portfolyo dili).
  *
  * NE ZAMAN: portfolyo akışında art arda gelen büyük medya kartları,
  * vaka sayfasında bölüm başlıkları (`variant="title"`), uzun tanıtımda
@@ -34,8 +33,14 @@ import { cn } from "../utils";
  * ERİŞİLEBİLİRLİK: içerik DOM'da hep tam; yalnız görsel geçiş. Saydamlık
  * metnin okunurluğunu bir an düşürür; bu yüzden gövde metnine verme.
  *
- *   <ScrollFocus><ShotCard … /></ScrollFocus>
- *   <ScrollFocus variant="title" as="h2" className="text-title">Vaka</ScrollFocus>
+ *   <div className="grid gap-4">
+ *     <ScrollFocus variant="title" as="h2" className="text-title text-strong">
+ *       Vaka Çalışması
+ *     </ScrollFocus>
+ *     <ScrollFocus>
+ *       <div className="grid h-64 place-items-center rounded-xl border border-line bg-surface-raised text-muted">Ürün Görseli</div>
+ *     </ScrollFocus>
+ *   </div>
  */
 
 const CSS = `

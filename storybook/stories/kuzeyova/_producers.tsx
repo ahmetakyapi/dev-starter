@@ -185,7 +185,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
         description={`${p.installedKw} kW GES · tesisat ${c.installation} · ${meter?.serial ?? ""}`}
         actions={
           <>
-            <Button variant="ghost" size="sm" onClick={() => go("producers")}><ArrowLeft aria-hidden /> Listeye Dön</Button>
+            <Button variant="ghost" size="sm" className="max-lg:hidden" onClick={() => go("producers")}><ArrowLeft aria-hidden /> Listeye Dön</Button>
             {nextLabel ? (
               <Button
                 variant="primary"
@@ -213,7 +213,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
             { label: `${monthShort(last.period)} Çekiş (1.8.0)`, value: fmtKwh(last.consumed), foot: periodLabel(last.period) },
             { label: `${monthShort(last.period)} Veriş (2.8.0)`, value: fmtKwh(last.exported), foot: p.status === "devrede" ? "Şebekeye verilen" : "Devreye alınınca" },
             { label: "Net Pozisyon", value: fmtKwh(Math.abs(last.net)), foot: last.net <= 0 ? "Üretici lehine (alacak doğar)" : "Şebekeden net çekiş" },
-            { label: `Son ${read.length} Ay Veriş / Çekiş`, value: totalCon ? fmtPct((totalExp / totalCon) * 100, 0) : "-", foot: `${fmtKwh(totalExp)} / ${fmtKwh(totalCon)}` },
+            { label: `Son ${read.length} Ay Veriş / Çekiş`, value: totalCon ? fmtPct((totalExp / totalCon) * 100, 0) : "—", foot: `${fmtKwh(totalExp)} / ${fmtKwh(totalCon)}` },
           ]}
         />
 
@@ -271,7 +271,7 @@ function ProducerDetail({ p, go }: { p: Producer; go: PageProps["go"] }) {
 
         <ChartCard id="ur-aylik" className={CARD} label="Aylık Çekiş ve Veriş" value={`${fmtKwh(totalExp)} verildi`} change={null} changeLabel={`son ${read.length} ay`}>
           <ComboChart
-            title="Aylık Çekiş (sütun) ve Veriş Oranı (çizgi)"
+            title="Aylık Çekiş (Sütun) ve Veriş Oranı (Çizgi)"
             labels={read.map((r) => monthShort(r.period))}
             bars={{ label: "Çekiş (1.8.0)", values: read.map((r) => r.consumed), series: 1, unit: "kWh", format: { maximumFractionDigits: 0 } }}
             line={{ label: "Veriş / Çekiş", values: read.map((r) => r.ratio), series: 5, format: { style: "percent", maximumFractionDigits: 0 } }}

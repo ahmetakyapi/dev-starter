@@ -25,7 +25,13 @@ import { cn } from "../utils";
  *
  * Hareketi azaltan kullanıcıda büyüme yok: pencere yerinde solarak gelir.
  *
- *   <ExpandableCard title="Kıyı Harmanı" summary="Orta kavrulma, 1 kg" media={<img … />}>Uzun açıklama…</ExpandableCard>
+ *   <ExpandableCard
+ *     title="Kıyı Harmanı"
+ *     summary="Orta kavrulma, 1 kg"
+ *     media={<img src="/urunler/kiyi-harmani.jpg" alt="" className="size-full object-cover" />}
+ *   >
+ *     <p>Kakao ve kuru meyve notaları. Filtre ve espresso için uygundur.</p>
+ *   </ExpandableCard>
  */
 
 type ExpandableCardProps = {

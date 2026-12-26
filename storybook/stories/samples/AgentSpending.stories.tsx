@@ -29,6 +29,16 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Günaydın/ })).toBeInTheDocument();
     await expect(canvas.getByText(/bu ay ₺84\.420 harcandı/)).toBeInTheDocument();
+  },
+};
+
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Günaydın/ })).toBeInTheDocument();
+    await expect(canvas.getByText(/bu ay ₺84\.420 harcandı/)).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("radio", { name: "Bugün" }));
     await expect(canvas.getByText(/Bugün 18 ajan çalıştı/)).toBeInTheDocument();
   },

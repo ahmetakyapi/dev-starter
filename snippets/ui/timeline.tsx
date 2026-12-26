@@ -18,6 +18,16 @@ import { cn } from "@/lib/utils";
  * dar ekranda satır kırılmaz.
  *
  * Nokta rengi bir ton ipucu; olayın ne olduğunu başlık söyler.
+ *
+ * Kullanım:
+ *
+ *   <Timeline
+ *     events={[
+ *       { id: "1", at: "2026-12-01T09:00", when: "1 Aralık", title: "Talep Açıldı", tone: "primary" },
+ *       { id: "2", at: "2026-12-02T14:30", when: "2 Aralık", title: "Teklif Gönderildi", description: "Yanıt üç gün içinde bekleniyor." },
+ *       { id: "3", at: "2026-12-05T11:00", when: "5 Aralık", title: "Teklif Onaylandı", tone: "success" },
+ *     ]}
+ *   />
  */
 
 export type TimelineEvent = {

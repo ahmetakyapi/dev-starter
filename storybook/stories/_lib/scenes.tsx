@@ -533,7 +533,7 @@ export function MetricsScene({ width = 760 }: { width?: number }) {
   const { ref, step } = useSceneLoop(4, 2600, 0);
   const m = METRICS[step];
   return (
-    <div ref={ref} aria-hidden style={{ width }} className="grid gap-3 rounded-[16px] bg-surface p-3 text-[12px] leading-[18px] ring-1 ring-line-soft">
+    <div ref={ref} aria-hidden inert style={{ width }} className="grid gap-3 rounded-[16px] bg-surface p-3 text-[12px] leading-[18px] ring-1 ring-line-soft">
       <SceneStyle />
       <div className={cn("grid gap-2", width < 600 ? "grid-cols-2" : "grid-cols-4")}>
         {METRICS.map((x, i) => (
@@ -554,7 +554,7 @@ export function MetricsScene({ width = 760 }: { width?: number }) {
           {m.label} <span className="tabular-nums">{m.value}</span>; <span className={cn("underline decoration-dotted underline-offset-4", m.tone)}>{m.verdict}</span>.
         </p>
         <p className="text-[12px] text-muted">{m.chart} · son altı ay</p>
-        <AreaChart title={`${m.chart}: son altı ay`} labels={MONTHS} series={[{ label: m.chart, values: m.series, series: 1 }]} height="h-40" />
+        <AreaChart title={`${m.chart}: Son Altı Ay`} labels={MONTHS} series={[{ label: m.chart, values: m.series, series: 1 }]} height="h-40" />
       </div>
     </div>
   );

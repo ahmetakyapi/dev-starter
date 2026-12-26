@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Müşteri hikayesi karosu: logo, alıntı, kim söylediği ya da tek büyük sonuç rakamı. `photo` zemin yuvasını koyu örtüyle kaplar (metin fotoğrafa değil örtüye göre AA), `plain` sakin gri kuyu, `stat` büyük rakam. `href` karonun tamamını TEK bağlantı yapar, içinde ikinci bağlantı yok. Sahte söz, logo ve doğrulanamayan çarpan yazılmaz (`guides/08`); örnek veri `sample` ile \"ÖRNEK\" künyeli. Socialscale müşteri bölümünün yapısından.",
+          "Müşteri hikayesi karosu: logo, alıntı, kim söylediği ya da tek büyük sonuç rakamı. `photo` zemin yuvasını koyu örtüyle kaplar (metin fotoğrafa değil örtüye göre AA), `plain` sakin gri kuyu, `stat` büyük rakam. `href` karonun tamamını TEK bağlantı yapar, içinde ikinci bağlantı yok. Sahte söz, logo ve doğrulanamayan çarpan yazılmaz (`guides/08`); örnek veri `sample` ile \"ÖRNEK\" künyeli.",
       },
     },
   },

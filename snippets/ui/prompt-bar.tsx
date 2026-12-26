@@ -32,14 +32,14 @@ import { cn } from "@/lib/utils";
  * `aria-pressed` toggle butonları, `role="group"` + ad; ikonlar
  * `aria-hidden`. Yay süs (`aria-hidden`). Dokunmatik hedefler ≥ 44 piksel.
  *
- * Manzara turundan (tanıtım sitesi kahraman çubuğu; yalnız davranış ve yapı).
+ * Manzara turu.
  *
  *   <PromptBar
+ *     action="/planla"
  *     placeholder="Nereye gitmek istersin?"
  *     select={{ label: "Misafir", options: [{ value: "1", label: "1 Misafir" }, { value: "2", label: "2 Misafir" }], defaultValue: "2" }}
- *     scopes={[{ value: "otel", label: "Oteller", icon: <BedDouble /> }, { value: "ucus", label: "Uçuşlar" }]}
+ *     scopes={[{ value: "otel", label: "Oteller", icon: <BedDouble /> }, { value: "ucus", label: "Uçuşlar", icon: <Plane /> }]}
  *     defaultScopes={["otel"]}
- *     onSubmit={({ text, scopes, select }) => plan(text, scopes, select)}
  *   />
  */
 

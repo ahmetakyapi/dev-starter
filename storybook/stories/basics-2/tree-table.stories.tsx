@@ -42,7 +42,7 @@ const meta = {
       },
     },
   },
-  args: { caption: "Bütçe", columns: COLUMNS, rows: ROWS, defaultExpanded: ["pazarlama"], minWidth: "24rem" },
+  args: { caption: "Bütçe", columns: COLUMNS, rows: ROWS, defaultExpanded: ["pazarlama"] },
   argTypes: { columns: { control: false }, rows: { control: false } },
   decorators: [
     (Story, { parameters }) =>
@@ -81,10 +81,10 @@ export const AllVariants: Story = {
   parameters: { bare: true },
   render: () => (
     <Gallery cols={2}>
-      <Cell label="Kapalı" className="place-items-stretch">
+      <Cell label="Kapalı" className="place-items-stretch max-sm:p-3">
         <TreeTable caption="Bütçe, kapalı" columns={COLUMNS} rows={ROWS} />
       </Cell>
-      <Cell label="Bir Kalem Açık" className="place-items-stretch">
+      <Cell label="Bir Kalem Açık" className="place-items-stretch max-sm:p-3">
         <TreeTable caption="Bütçe, bir kalem açık" columns={COLUMNS} rows={ROWS} defaultExpanded={["altyapi"]} />
       </Cell>
     </Gallery>

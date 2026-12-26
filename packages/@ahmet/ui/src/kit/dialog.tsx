@@ -37,6 +37,30 @@ import { cn } from "../utils";
  * Yerel kapanış da duruma yansır (`<form method="dialog">`, tarayıcının
  * zorla kapatması): yoksa `open` açık kalır, kaydırma kilidi çözülmez ve
  * diyalog bir daha açılmaz.
+ *
+ * Kullanım:
+ *
+ *   export function DeleteRecord() {
+ *     const [open, setOpen] = useState(false);
+ *     return (
+ *       <>
+ *         <Button variant="secondary" onClick={() => setOpen(true)}>Kaydı Sil</Button>
+ *         <Dialog
+ *           open={open}
+ *           onOpenChange={setOpen}
+ *           title="Kayıt Silinsin mi?"
+ *           description="Bu işlem geri alınamaz."
+ *           size="sm"
+ *           footer={
+ *             <>
+ *               <Button variant="ghost" onClick={() => setOpen(false)}>Vazgeç</Button>
+ *               <Button onClick={() => setOpen(false)}>Sil</Button>
+ *             </>
+ *           }
+ *         />
+ *       </>
+ *     );
+ *   }
  */
 
 /**

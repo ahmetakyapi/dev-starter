@@ -2,10 +2,11 @@
 // pick-direction.mjs davranis testi: puanlama, son-5 dislamasi, kayit ayristirma.
 // Kullanim: node scripts/test-pick-direction.mjs   (npm run verify:direction)
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCatalog, parseLog, recentDirections, score } from "./pick-direction.mjs";
+import { parseCatalog, parseLog, recentDirections, score, normalizeAnswers } from "./pick-direction.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dirs = parseCatalog(readFileSync(join(root, "knowledge/design-directions.md"), "utf8"));
@@ -33,5 +34,33 @@ t("son 5 yon dislanir, '—' sayilmaz", () => {
   const mk = (d) => ({ direction: d });
   const rows = ["—", "a", "b", "c", "d", "e", "f"].map(mk);
   assert.deepEqual(recentDirections(rows), ["b", "c", "d", "e", "f"]);
+});
+t("es adlar katalog degerine cevrilir", () => {
+  assert.deepEqual(normalizeAnswers(dirs, { tema: ["light", "dark"], tur: ["app"] }), { tema: ["acik", "koyu"], tur: ["uygulama"] });
+});
+t("bilinmeyen deger izinli listeyle reddedilir", () => {
+  assert.throws(() => normalizeAnswers(dirs, { sektor: ["zzz"] }), /--sector: bilinmeyen deger 'zzz'\. Izinli: .*enerji/);
+});
+const cli = (...args) => spawnSync(process.execPath, [join(root, "scripts/pick-direction.mjs"), ...args], { encoding: "utf8" });
+t("CLI bilinmeyen degerde 2 ile cikar ve aday basmaz", () => {
+  const r = cli("--sector", "zzz", "--theme", "light", "--kind", "app");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Izinli/);
+  assert.equal(r.stdout, "");
+});
+t("CLI es adlarla aday dondurur", () => {
+  const r = cli("--theme", "dark", "--kind", "app", "--json");
+  assert.equal(r.status, 0);
+  assert.equal(JSON.parse(r.stdout).candidates.length, 3);
+});
+t("CLI puan alan aday yoksa soyler ve 1 ile cikar", () => {
+  // Every direction tagged with this sector is in the recent log window.
+  const recent = recentDirections(parseLog(readFileSync(join(root, "knowledge/direction-log.md"), "utf8")));
+  const sector = dirs.flatMap((d) => d.tags.sektor).find((s) => dirs.every((d) => !d.tags.sektor.includes(s) || recent.includes(d.id)));
+  assert.ok(sector, "no sector is exclusive to recently used directions");
+  const r = cli("--sector", sector);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /Eslesme yok/);
+  assert.equal(JSON.parse(cli("--sector", sector, "--json").stdout).matched, false);
 });
 console.log(`  ── ${n} pick-direction testi gecti`);

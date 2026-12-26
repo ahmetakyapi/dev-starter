@@ -10,6 +10,7 @@ import {
   StudioHero,
   StudioInside,
   StudioOffer,
+  StudioPage,
   StudioProcess,
   StudioQuote,
   StudioServices,
@@ -48,19 +49,7 @@ export const FullPage: Story = {
   name: "Bütün Sayfa",
   render: () => (
     <Page>
-      <StudioHeader />
-      <main>
-        <StudioHero />
-        <StudioOffer />
-        <StudioProcess />
-        <StudioQuote />
-        <StudioServices />
-        <StudioWorks />
-        <StudioInside />
-        <StudioConnect />
-        <StudioFaq />
-        <StudioClosing />
-      </main>
+      <StudioPage />
     </Page>
   ),
   play: async ({ canvasElement }) => {

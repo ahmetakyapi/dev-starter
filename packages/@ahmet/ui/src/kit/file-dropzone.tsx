@@ -41,6 +41,17 @@ import { cn } from "../utils";
  *
  * Reddedilen dosyalar sessizce düşmez: nedeniyle listelenir ve canlı bölge
  * okur.
+ *
+ * Kullanım:
+ *
+ *   <FileDropzone
+ *     label="Fatura Yükle"
+ *     hint="PDF ya da görsel, en fazla 5 MB."
+ *     accept={["application/pdf", "image/png", "image/jpeg"]}
+ *     maxBytes={5 * 1024 * 1024}
+ *     multiple
+ *     name="faturalar"
+ *   />
  */
 
 /** Varsayılan izin listesi: yaygın görseller ve PDF. SVG bilerek YOK. */

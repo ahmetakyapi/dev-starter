@@ -7,7 +7,7 @@ import { cn } from "../utils";
  * Parlak ikon karosu: yumuşak köşeli (squircle), hafif 3B duran renkli karo;
  * ortada beyaz lucide ikonu. Özellik kartının başında ikon, entegrasyon ya
  * da uygulama işareti, kahramanın yanında süs şeridi (`GlossArc`). Manzara
- * turu (28 Kasım 2026), yalnız davranış ve yapı.
+ * turu (28 Kasım 2026).
  *
  * NE ZAMAN DEĞİL: her başlığın üstünde (slop: "her başlıkta ikon karesi"),
  * buton yerine (karo tıklanmaz), anlamı yalnız renkle taşıyan durum
@@ -33,8 +33,17 @@ import { cn } from "../utils";
  * (`chart-1`, `chart-5`) düşük kontrastlıdır: süs için kabul, anlam
  * taşıyorsa koyu bir ton seç.
  *
- *   <GlossTile icon={Wallet} tone="chart-2" size="lg" />
- *   <GlossArc tiles={[{ icon: Wallet, tone: "primary" }, { icon: PiggyBank, tone: "chart-6" }]} count={7} radius={320} drift />
+ *   import { PiggyBank, Wallet } from "lucide-react";
+ *
+ *   <GlossArc
+ *     tiles={[
+ *       { icon: Wallet, tone: "primary" },
+ *       { icon: PiggyBank, tone: "chart-6" },
+ *     ]}
+ *     count={7}
+ *     radius={320}
+ *     drift
+ *   />
  */
 
 const TONES = {

@@ -18,9 +18,8 @@ import { cn } from "@/lib/utils";
  * Dönem karşılaştırmalı bir pano ("Hafta / Ay / Yıl") için
  * `segmented-control.tsx`: orada seçenek az ve hep görünür.
  *
- * Yöntem Assetora turundan (2026-11; davranış, kod değil). Onlarda hazır
- * menü ve takvim iki ayrı butondu; burada tek tetikleyici, çünkü ikisi
- * aynı değeri değiştiriyor ve iki buton "hangisi geçerli?" sorusu açıyordu.
+ * Hazır menü ile takvim iki ayrı buton değil, tek tetikleyici: ikisi
+ * aynı değeri değiştiriyor ve iki buton "hangisi geçerli?" sorusu açardı.
  *
  * Değer `{ kind: "preset", id }` ya da `{ kind: "custom", start, end }`.
  * Filtreleme için `rangeOf(value, presets, today)` başlangıç ve bitişi verir
@@ -33,8 +32,24 @@ import { cn } from "@/lib/utils";
  * klavye davranışını taşır; bitiş günü seçilince değer uygulanır.
  *
  * Örnek:
- *   <DateRangePresets label="Geldi" presets={[{ id: "7", label: "Son 7 Gün", days: 7 },
- *     { id: "tum", label: "Tümü", days: null }]} value={v} onValueChange={setV} today={TODAY} />
+ *   import type { DateRangeValue } from "@/components/ui/date-range-presets";
+ *
+ *   export function ArrivalFilter() {
+ *     const [value, setValue] = useState<DateRangeValue>({ kind: "preset", id: "7" });
+ *     return (
+ *       <DateRangePresets
+ *         label="Geldi"
+ *         presets={[
+ *           { id: "7", label: "Son 7 Gün", days: 7 },
+ *           { id: "30", label: "Son 30 Gün", days: 30 },
+ *           { id: "all", label: "Tümü", days: null },
+ *         ]}
+ *         value={value}
+ *         onValueChange={setValue}
+ *         today={new Date()}
+ *       />
+ *     );
+ *   }
  */
 
 export type RangePreset = {
@@ -120,7 +135,7 @@ export function DateRangePresets({
       >
         <CalendarDays aria-hidden className="text-muted" strokeWidth={1.75} />
         <span className="text-muted">{label}</span>
-        <span className="font-medium tabular-nums">{shown}</span>
+        <span className="font-medium whitespace-nowrap tabular-nums">{shown}</span>
         <ChevronDown aria-hidden className="text-muted" strokeWidth={1.75} />
       </PopoverTrigger>
       <PopoverContent align="start" className="w-[min(21rem,var(--available-width))] p-2">

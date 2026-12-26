@@ -36,32 +36,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Interactive: Story = {
-  name: "Etkileşimli",
+  name: "Varsayılan",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Her Görüşme için Tek Bağlantı" })).toBeInTheDocument();
-
-    await userEvent.click(canvas.getByRole("button", { name: "Google ile Devam Et" }));
-    await expect(await canvas.findByRole("heading", { level: 1, name: "Bağlantını Seç" }, { timeout: 3000 })).toBeInTheDocument();
-    await waitFor(() => expect(canvasElement.querySelector("[data-step-announce]")).toHaveTextContent("Adım 2 / 8"));
-    await waitFor(() => expect(canvas.getByRole("heading", { level: 1, name: "Bağlantını Seç" })).toHaveFocus());
-
-    // Yazdıkça önizleme ve "Uygun" rozeti değişir; birincil buton ancak o zaman çalışır.
-    const field = canvas.getByLabelText("Bağlantı Adresi");
-    await userEvent.type(field, "Ayşe Demir");
-    await expect(field).toHaveValue("ayse-demir");
-    const preview = within(canvas.getByRole("complementary", { name: "Önizleme" }));
-    await waitFor(() => expect(preview.getByText("ayse-demir")).toBeInTheDocument());
-    await expect(canvas.getByText("Uygun")).toBeInTheDocument();
-
-    await userEvent.click(canvas.getByRole("button", { name: "Bağlantımı Al" }));
-    await expect(await canvas.findByRole("heading", { level: 1, name: "Takvimini Bağla" }, { timeout: 3000 })).toBeInTheDocument();
-    await waitFor(() => expect(canvas.getByRole("heading", { level: 1, name: "Takvimini Bağla" })).toHaveFocus());
-
-    // Geri: önceki adım yazılanı korur.
-    await userEvent.click(canvas.getByRole("button", { name: "Geri" }));
-    await expect(await canvas.findByRole("heading", { level: 1, name: "Bağlantını Seç" }, { timeout: 3000 })).toBeInTheDocument();
-    await expect(canvas.getByLabelText("Bağlantı Adresi")).toHaveValue("ayse-demir");
     await settle();
   },
 };
@@ -126,6 +104,37 @@ export const Hours: Story = {
     const before = preview.getByText(/Açık Saat$/).textContent;
     await userEvent.click(canvas.getByRole("radio", { name: "1 Saat" }));
     await waitFor(() => expect(preview.getByText(/Açık Saat$/).textContent).not.toBe(before));
+    await settle();
+  },
+};
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Her Görüşme için Tek Bağlantı" })).toBeInTheDocument();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Google ile Devam Et" }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Bağlantını Seç" }, { timeout: 3000 })).toBeInTheDocument();
+    await waitFor(() => expect(canvasElement.querySelector("[data-step-announce]")).toHaveTextContent("Adım 2 / 8"));
+    await waitFor(() => expect(canvas.getByRole("heading", { level: 1, name: "Bağlantını Seç" })).toHaveFocus());
+
+    // Yazdıkça önizleme ve "Uygun" rozeti değişir; birincil buton ancak o zaman çalışır.
+    const field = canvas.getByLabelText("Bağlantı Adresi");
+    await userEvent.type(field, "Ayşe Demir");
+    await expect(field).toHaveValue("ayse-demir");
+    const preview = within(canvas.getByRole("complementary", { name: "Önizleme" }));
+    await waitFor(() => expect(preview.getByText("ayse-demir")).toBeInTheDocument());
+    await expect(canvas.getByText("Uygun")).toBeInTheDocument();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Bağlantımı Al" }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Takvimini Bağla" }, { timeout: 3000 })).toBeInTheDocument();
+    await waitFor(() => expect(canvas.getByRole("heading", { level: 1, name: "Takvimini Bağla" })).toHaveFocus());
+
+    // Geri: önceki adım yazılanı korur.
+    await userEvent.click(canvas.getByRole("button", { name: "Geri" }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Bağlantını Seç" }, { timeout: 3000 })).toBeInTheDocument();
+    await expect(canvas.getByLabelText("Bağlantı Adresi")).toHaveValue("ayse-demir");
     await settle();
   },
 };

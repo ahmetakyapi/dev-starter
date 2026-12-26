@@ -67,7 +67,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "İki kullanım: `burst(options?)` herhangi bir işleyiciden çağrılır ve bir noktadan ya da öğeden konfeti atar; `<ClickBurst>` sarmaladığı öğeye tıklanan noktadan küçük yıldız ve nokta serper. Tek `canvas` yalnız parçalar düşerken DOM'da durur. Renkler token'lardan okunur (`--color-chart-*`, `--color-primary`). Hareket azaltmada hiç çizmez; tuval `aria-hidden` ve işaretçi olaylarını yutmaz. Yalnız gerçek başarı anında ve sayfa başına tek yerde. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "İki kullanım: `burst(options?)` herhangi bir işleyiciden çağrılır ve bir noktadan ya da öğeden konfeti atar; `<ClickBurst>` sarmaladığı öğeye tıklanan noktadan küçük yıldız ve nokta serper. Tek `canvas` yalnız parçalar düşerken DOM'da durur. Renkler token'lardan okunur (`--color-chart-*`, `--color-primary`). Hareket azaltmada hiç çizmez; tuval `aria-hidden` ve işaretçi olaylarını yutmaz. Yalnız gerçek başarı anında ve sayfa başına tek yerde. Canlı Karo turu.",
       },
     },
   },

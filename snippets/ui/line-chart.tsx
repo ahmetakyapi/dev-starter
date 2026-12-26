@@ -37,6 +37,17 @@ import { isLone, monotonePath, niceTicks, segments, tickPlan } from "@/component
  * Etkileşim: fare, dokunma (`touch-pan-y`) ve klavye (odaklan, ← → Home
  * End, Escape). Balon yalnız GÖRÜNEN serileri değere göre sıralı listeler;
  * klavyeyle seçilen nokta canlı bölgede okunur.
+ *
+ *   <LineChart
+ *     title="Kanala Göre Yeni Kayıt"
+ *     unit="kayıt"
+ *     labels={["Oca", "Şub", "Mar", "Nis", "May", "Haz"]}
+ *     series={[
+ *       { label: "Organik", values: [1240, 1310, 1420, 1380, 1560, 1690], series: 1 },
+ *       { label: "Reklam", values: [860, 940, 1120, 990, 1180, 1320], series: 2 },
+ *       { label: "Referans", values: [420, 450, 510, 560, 590, 640], series: 3 },
+ *     ]}
+ *   />
  */
 
 export type LineSeries = {

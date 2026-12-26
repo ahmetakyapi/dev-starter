@@ -8,11 +8,6 @@ import { cn } from "../utils";
  * kısa açıklama. Tanıtım sayfasının "nasıl çalışır", "neden biz",
  * "özellikler" bölümlerini aynı sesle açar.
  *
- * Referans turu 25 Kasım 2026: Synaps ("HOW IT WORKS ------", iki tonlu
- * "Start with / what you already have."), Finance ve Veridical ("Why you
- * should / choose us", sağda açıklama), Grain (iki satırlı sakin başlık).
- * Yalnız yapı; metin ve renk alınmadı.
- *
  * NEDEN İKİ SATIR: güçlü satır iddia, soluk satır bağlam. Okur önce güçlü
  * satırı okur; soluk satır cümleyi tamamlar ama göz çekmez. Başlıkta virgül
  * yok (design-directions temel kural 5); iki fikir iki satırdır.
@@ -28,6 +23,16 @@ import { cn } from "../utils";
  *
  * Soluk satır metnin %55'i: yalnız büyük puntoda (≥ 24 px) okunur kalır.
  * Sunucu bileşeni; hareket yok (çağıran `Reveal` ile sarabilir).
+ *
+ * Kullanım:
+ *
+ *   <SectionHeading
+ *     eyebrow="Nasıl Çalışır"
+ *     title="Üç Adımda Yayında"
+ *     soft="Kurulum Gerekmez"
+ *     description="Alan adını bağla, şablonu seç, yayınla."
+ *     layout="center"
+ *   />
  */
 
 export interface SectionHeadingProps {

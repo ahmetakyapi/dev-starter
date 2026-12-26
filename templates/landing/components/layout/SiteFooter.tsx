@@ -29,14 +29,15 @@ export function SiteFooter() {
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
           {groups.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
+            // On phones an odd last group would sit alone in the second row: it takes the row, links side by side.
+            <nav key={group.title} aria-label={group.title} className="group/links max-sm:last:odd:col-span-2">
               <h2 className="text-small font-semibold text-strong">{group.title}</h2>
-              <ul className="mt-3">
+              <ul className="mt-3 max-sm:group-odd/links:group-last/links:flex max-sm:group-odd/links:group-last/links:flex-wrap max-sm:group-odd/links:group-last/links:gap-x-6">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="inline-flex min-h-10 items-center text-base text-body transition-colors hover:text-strong pointer-fine:min-h-8"
+                      className="inline-flex min-h-11 items-center text-base text-body transition-colors hover:text-strong pointer-fine:min-h-8"
                     >
                       {link.label}
                     </a>

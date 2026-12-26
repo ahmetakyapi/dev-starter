@@ -41,11 +41,11 @@ export function DelayCard() {
   ];
 
   return (
-    <section aria-labelledby="pano-gecikme" data-tour="gecikme" className="edge-lit overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line">
+    <section aria-labelledby="pano-gecikme" data-tour="gecikme" className="edge-lit @container overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line">
       <div className="flex flex-col">
-        {/* Özet üstte tek bant (lg'de solda başlık ve sayılar, sağda eylemler), liste altta tam genişlik: satırlar içerik boyunda, boş gerilme yok. */}
-        <div className="flex flex-col gap-6 border-b border-line-soft bg-surface p-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="min-w-0 lg:max-w-2xl">
+        {/* Özet üstte tek bant (kart genişse solda başlık ve sayılar, sağda eylemler), liste altta tam genişlik: satırlar içerik boyunda, boş gerilme yok. */}
+        <div className="flex flex-col gap-6 border-b border-line-soft bg-surface p-5 @4xl:flex-row @4xl:items-end @4xl:justify-between">
+          <div className="min-w-0 @4xl:max-w-2xl">
             <h2 id="pano-gecikme" className="text-title font-semibold tracking-tight text-strong">
               Teslim Tarihi Geçen Siparişler
             </h2>
@@ -54,9 +54,9 @@ export function DelayCard() {
               <span className="text-display font-semibold tracking-tight text-strong tabular-nums">{rows.length}</span>
               <span className="text-title font-semibold text-strong">sipariş</span>
             </p>
-            <dl className="mt-3 divide-y divide-line-soft border-y border-line-soft text-base lg:flex lg:gap-8 lg:divide-y-0 lg:border-0">
+            <dl className="mt-3 divide-y divide-line-soft border-y border-line-soft text-base @lg:flex @lg:gap-8 @lg:divide-y-0 @lg:border-0">
               {facts.slice(1).map((f) => (
-                <div key={f.label} className="flex items-center justify-between gap-3 py-2 lg:justify-start lg:py-0">
+                <div key={f.label} className="flex items-center justify-between gap-3 py-2 whitespace-nowrap @lg:justify-start @lg:py-0">
                   <dt className="text-muted first-letter:uppercase">{f.label}</dt>
                   <dd className="font-semibold text-strong tabular-nums">{f.value}</dd>
                 </div>
@@ -64,7 +64,7 @@ export function DelayCard() {
             </dl>
             <p className="mt-4 text-base text-body">Hepsi kargo aktarma merkezinde bekliyor; satıra basınca talebi açılır.</p>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:flex-none lg:flex-row-reverse">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center @4xl:flex-none @4xl:flex-row-reverse">
             <a href={href("inbox", { tag: "gecikme" })} className={buttonClass({ variant: "primary" })}>
               Talepleri Gör
               <ArrowRight aria-hidden />
@@ -76,7 +76,7 @@ export function DelayCard() {
           </div>
         </div>
 
-        <ol aria-label="Geciken siparişler" className="grid grid-cols-1 divide-y divide-line-soft">
+        <ol aria-label="Geciken Siparişler" className="grid grid-cols-1 divide-y divide-line-soft">
           {rows.map(({ o, c, late, promised, ticket }) => (
             <li key={o.id}>
               <a
@@ -99,7 +99,7 @@ export function DelayCard() {
                 </span>
                 <ChevronRight
                   aria-hidden
-                  className="size-4 shrink-0 text-muted transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                  className="size-4 shrink-0 text-muted @max-xs:hidden transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                 />
               </a>
             </li>

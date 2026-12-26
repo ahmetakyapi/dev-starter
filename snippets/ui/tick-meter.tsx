@@ -26,8 +26,10 @@ import { cn } from "@/lib/utils";
  *
  * Sunucu bileşeni, SVG yok. `role="meter"`; ad `label` ile verilir (görünmez).
  *
- *   <TickMeter label="Biten Görev" value={31} max={50} text="%62" valueText="31 / 50 görev, %62" />
- *   <TickMeter label="iOS Ödeme" value={9} max={6} planned={2} text="9 / 6g" />
+ *   <div className="grid gap-4">
+ *     <TickMeter label="Biten Görev" value={31} max={50} text="%62" valueText="31 / 50 görev, %62" />
+ *     <TickMeter label="Ödeme Ekranı" value={9} max={6} planned={2} text="9 / 6 gün" />
+ *   </div>
  */
 
 export type TickMeterProps = {
@@ -84,7 +86,7 @@ export function TickMeter({
   ];
 
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
+    <div className={cn("flex flex-wrap items-center gap-x-2.5 gap-y-1.5", className)}>
       <div
         role="meter"
         aria-label={label}
@@ -95,7 +97,9 @@ export function TickMeter({
           valueText ??
           `${val} / ${cap}${over > 0 ? `, ${over} fazla` : ""}${marker !== undefined && Number.isFinite(marker) ? `, eşik %${Math.round(Math.min(Math.max(marker, 0), 1) * 100)}` : ""}`
         }
-        className={cn("relative flex min-w-0 flex-1 items-stretch gap-[2px]", size === "md" ? "h-4" : "h-3")}
+        className={cn("relative flex max-w-full min-w-0 flex-1 items-stretch", total > 40 ? "gap-px" : "gap-[2px]", size === "md" ? "h-4" : "h-3")}
+        // Narrow card: the text moves below instead of being printed over the ticks.
+        style={{ flexBasis: `min(100%, ${total * (total > 40 ? 2 : 3)}px)` }}
       >
         {cells.map((kind, i) => (
           <span

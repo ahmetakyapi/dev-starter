@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Sarmalayıcı: içindeki öğe imlece doğru birkaç piksel çekilir (`strength`, varsayılan 6), imleç ayrılınca yayla döner. Yalnız `transform` değişir, düzen kaymaz. Yalnız fare benzeri işaretçide ve hareket azaltma kapalıyken çalışır; dokunmatikte ve hareketi azaltanda düz `span` çizilir. Sayfanın tek asıl eylem butonunda kullanılır, birden çok öğeye konmaz. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Sarmalayıcı: içindeki öğe imlece doğru birkaç piksel çekilir (`strength`, varsayılan 6), imleç ayrılınca yayla döner. Yalnız `transform` değişir, düzen kaymaz. Yalnız fare benzeri işaretçide ve hareket azaltma kapalıyken çalışır; dokunmatikte ve hareketi azaltanda düz `span` çizilir. Sayfanın tek asıl eylem butonunda kullanılır, birden çok öğeye konmaz. Canlı Karo turu.",
       },
     },
   },

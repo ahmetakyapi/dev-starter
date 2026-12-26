@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tutamaçtan sürüklenerek yeniden dizilen kısa liste: sürüklenen satır imleci izler, ötekiler yayla yer açar. Klavyede tutamaç odaktayken Boşluk tutar, Yukarı/Aşağı taşır, Boşluk bırakır, Esc eski sıraya döndürür; her adım canlı bölgede okunur. Kontrollü (`items`) ya da kontrolsüz (`defaultItems`); `onReorder` bırakınca bir kez çağrılır. Kolonlar arası taşıma için `kanban-board`. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Tutamaçtan sürüklenerek yeniden dizilen kısa liste: sürüklenen satır imleci izler, ötekiler yayla yer açar. Klavyede tutamaç odaktayken Boşluk tutar, Yukarı/Aşağı taşır, Boşluk bırakır, Esc eski sıraya döndürür; her adım canlı bölgede okunur. Kontrollü (`items`) ya da kontrolsüz (`defaultItems`); `onReorder` bırakınca bir kez çağrılır. Kolonlar arası taşıma için `kanban-board`. Canlı Karo turu.",
       },
     },
   },

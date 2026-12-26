@@ -23,6 +23,7 @@
         ],
         "types": []
       },
+      "usage": "<Accordion variant=\"well\">\n  <AccordionItem title=\"Faturamı Ne Zaman Alırım?\" exclusive=\"sss\" defaultOpen>\n    Faturalar her ayın ilk iş günü kayıtlı e-posta adresine gönderilir.\n  </AccordionItem>\n  <AccordionItem title=\"Planımı Sonradan Değiştirebilir miyim?\" exclusive=\"sss\">\n    Evet. Yeni plan hemen başlar, fark bir sonraki faturaya yansır.\n  </AccordionItem>\n  <AccordionItem title=\"Verilerimi Dışa Aktarabilir miyim?\" exclusive=\"sss\">\n    Ayarlar sayfasından tüm kayıtlarını CSV olarak indirebilirsin.\n  </AccordionItem>\n</Accordion>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -50,6 +51,7 @@
           "ActiveFilter"
         ]
       },
+      "usage": "export function InvoiceFilters() {\n  const [filters, setFilters] = useState([\n    { id: \"status\", label: \"Durum\", value: \"Geciken\" },\n    { id: \"city\", label: \"Şehir\", value: \"İzmir\" },\n  ]);\n  return (\n    <ActiveFilters\n      filters={filters}\n      onRemove={(id) => setFilters((list) => list.filter((filter) => filter.id !== id))}\n      onClear={() => setFilters([])}\n      summary=\"37 fatura\"\n    />\n  );\n}",
       "registryDependencies": [
         "chip"
       ],
@@ -79,6 +81,7 @@
           "ActivityRing"
         ]
       },
+      "usage": "<ActivityRings\n  title=\"Bugünkü Hedefler\"\n  rings={[\n    { label: \"Hareket\", value: 480, goal: 600, unit: \"kcal\", series: 1 },\n    { label: \"Egzersiz\", value: 42, goal: 30, unit: \"dk\", series: 2 },\n    { label: \"Ayakta\", value: 9, goal: 12, unit: \"saat\", series: 3 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -108,6 +111,7 @@
           "PlanStep"
         ]
       },
+      "usage": "<AgentPlan\n  title=\"Aylık Raporu Hazırlama\"\n  activeIndex={1}\n  steps={[\n    { id: \"read\", title: \"Satış kayıtlarını oku\", detail: \"1.284 satır\" },\n    { id: \"compare\", title: \"Geçen ayla karşılaştır\" },\n    { id: \"write\", title: \"Özet metnini yaz\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -135,6 +139,7 @@
           "IconMotion"
         ]
       },
+      "usage": "import { Bell } from \"lucide-react\";\n\n<button type=\"button\" className=\"group inline-flex items-center gap-2 text-sm font-medium text-strong\">\n  <AnimatedIcon icon={Bell} motion=\"ring\" />\n  Bildirimler\n</button>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -160,6 +165,7 @@
         ],
         "types": []
       },
+      "usage": "<DismissibleAnnouncement href=\"/yenilikler\" tag=\"Yeni\" storageKey=\"duyuru:raporlar-2026-12\">\n  Raporlar artık PDF olarak indirilebiliyor\n</DismissibleAnnouncement>",
       "registryDependencies": [
         "close-button"
       ],
@@ -189,6 +195,7 @@
           "ApiKey"
         ]
       },
+      "usage": "export function ApiKeys() {\n  const [keys, setKeys] = useState([\n    { id: \"1\", name: \"Web Sitesi\", prefix: \"sk_live_\", lastFour: \"8f2a\", env: \"live\" as const, lastUsed: \"2 saat önce\", created: \"12 Eki 2026\" },\n    { id: \"2\", name: \"Deneme Ortamı\", prefix: \"sk_test_\", lastFour: \"41cd\", env: \"test\" as const, idleDays: 120, created: \"3 Mar 2026\" },\n  ]);\n  return <ApiKeyList keys={keys} onRevoke={(id) => setKeys((list) => list.filter((key) => key.id !== id))} />;\n}",
       "registryDependencies": [
         "copy-button",
         "inline-confirm"
@@ -222,6 +229,7 @@
           "ShellDensity"
         ]
       },
+      "usage": "import { House, Inbox } from \"lucide-react\";\n<AppShell\n  brand={{ name: \"Pusula\", href: \"/\", logo: <span>P</span> }}\n  current=\"/pano\"\n  user={{ name: \"Elif Yıldız\", detail: \"Yönetici\" }}\n  groups={[{ label: \"Çalışma Alanı\", items: [\n    { href: \"/pano\", label: \"Pano\", icon: <House /> },\n    { href: \"/gelen\", label: \"Gelen Kutusu\", icon: <Inbox />, badge: 4 },\n  ] }]}\n>\n  <h1 className=\"p-6 text-heading font-semibold text-strong\">Pano</h1>\n</AppShell>",
       "registryDependencies": [
         "avatar",
         "command-palette",
@@ -254,6 +262,7 @@
         ],
         "types": []
       },
+      "usage": "<AppWindow title=\"Notlar\" icon={<NotebookPen />} focused className=\"w-56\">\n  <div className=\"p-3 text-small text-soft\">Pazartesi toplantısı…</div>\n</AppWindow>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -283,6 +292,7 @@
           "ApprovalPerson"
         ]
       },
+      "usage": "<ApprovalCard\n  icon={<FolderLock />}\n  title=\"Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?\"\n  description=\"Ece klasördeki 214 faturayı görebilecek ve yeni dosya yükleyebilecek.\"\n  people={[{ name: \"Ece Doğan\" }]}\n  onDecision={async () => {}}\n/>",
       "registryDependencies": [
         "spinner",
         "use-delayed-flag"
@@ -301,7 +311,7 @@
       "name": "arc-carousel",
       "title": "Kavisli Galeri",
       "category": "Tanıtım",
-      "description": "Portfolyo, ekip, koleksiyon: kartlar çember yayına dizilir, ortadaki öne çıkar; altında ad, künye, bağlantı (scrolltide.co)",
+      "description": "Portfolyo, ekip, koleksiyon: kartlar çember yayına dizilir, ortadaki öne çıkar; altında ad, künye, bağlantı",
       "file": "snippets/ui/arc-carousel.tsx",
       "client": true,
       "storyId": "arc-carousel",
@@ -313,6 +323,7 @@
           "ArcItem"
         ]
       },
+      "usage": "<ArcCarousel\n  label=\"Seçilmiş İşler\"\n  items={[\n    { id: \"atlas\", title: \"Atlas Paneli\", meta: \"2026\", href: \"/isler/atlas\", media: <img src=\"/isler/atlas.jpg\" alt=\"\" className=\"size-full object-cover\" /> },\n    { id: \"liman\", title: \"Liman Mağazası\", meta: \"2025\", href: \"/isler/liman\", media: <img src=\"/isler/liman.jpg\" alt=\"\" className=\"size-full object-cover\" /> },\n    { id: \"kiyi\", title: \"Kıyı Dergisi\", meta: \"2025\", href: \"/isler/kiyi\", media: <img src=\"/isler/kiyi.jpg\" alt=\"\" className=\"size-full object-cover\" /> },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -347,6 +358,7 @@
           "ChartBand"
         ]
       },
+      "usage": "<AreaChart\n  title=\"Aylık Yeni Kayıt\"\n  unit=\"kayıt\"\n  labels={[\"Oca\", \"Şub\", \"Mar\", \"Nis\", \"May\", \"Haz\"]}\n  series={[\n    { label: \"Bu Yıl\", values: [820, 932, 1101, 1034, 1290, 1430], series: 1 },\n    { label: \"Geçen Yıl\", values: [620, 710, 790, 880, 910, 1020], series: 2 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -378,6 +390,7 @@
           "ArtMatProps"
         ]
       },
+      "usage": "<ArtMat variant=\"strata\" edge=\"torn\" crop>\n  <AppWindow title=\"Pano\">…</AppWindow>\n</ArtMat>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -407,6 +420,7 @@
           "AssistantId"
         ]
       },
+      "usage": "<AskAiRow subject=\"Kıyı Kahve\" url=\"https://kiyikahve.example\" assistants={[\"chatgpt\", \"claude\", \"perplexity\"]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -433,6 +447,7 @@
           "Person"
         ]
       },
+      "usage": "export function WatcherPicker() {\n  const [ids, setIds] = useState([\"elif\"]);\n  return (\n    <AssigneePicker\n      label=\"İzleyenler\"\n      people={[\n        { id: \"elif\", name: \"Elif Kaya\", detail: \"Tasarım\" },\n        { id: \"mert\", name: \"Mert Demir\", detail: \"Yazılım\" },\n        { id: \"zeynep\", name: \"Zeynep Arslan\", detail: \"Satış\" },\n      ]}\n      value={ids}\n      onValueChange={setIds}\n    />\n  );\n}",
       "registryDependencies": [
         "avatar",
         "popover"
@@ -464,6 +479,7 @@
           "AttachmentItem"
         ]
       },
+      "usage": "export function MessageAttachments() {\n  const [items, setItems] = useState([\n    { id: \"1\", name: \"kapak.png\", kind: \"image\" as const, previewUrl: \"/ekler/kapak.png\" },\n    { id: \"2\", name: \"rapor.pdf\", kind: \"file\" as const, progress: 42 },\n  ]);\n  return <AttachmentTray items={items} onRemove={(id) => setItems((list) => list.filter((item) => item.id !== id))} />;\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -493,6 +509,7 @@
           "AttentionItem"
         ]
       },
+      "usage": "<AttentionList\n  title=\"Dikkat Gerekenler\"\n  items={[\n    { id: \"1\", title: \"Boya\", subject: \"Ada Yılmaz\", tone: \"danger\", detail: \"Gecikti · vade 27 Eki · %75 tamam\" },\n    { id: \"2\", title: \"Kapı Montajı\", tone: \"warning\", detail: \"Geçersiz tarih · 5 Kas – 12 Eki\",\n      action: <a href=\"/projeler/2/tarih\">Tarihleri düzelt</a> },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -520,6 +537,7 @@
           "AuditEntry"
         ]
       },
+      "usage": "<AuditLog\n  label=\"Denetim Günlüğü\"\n  entries={[\n    { id: \"1\", at: \"2026-11-21T10:40:00+03:00\", when: \"21 Kas 10:40\", actor: \"Aylin Yıldırım\", action: \"Tarife güncelledi\", target: \"Konut Tarifesi\", before: \"₺3,12\", after: \"₺3,28\" },\n    { id: \"2\", at: \"2026-11-21T09:15:00+03:00\", when: \"21 Kas 09:15\", actor: \"Can Öztürk\", action: \"Kullanıcı davet etti\", target: \"deniz@ornek.com\" },\n    { id: \"3\", at: \"2026-11-20T17:02:00+03:00\", when: \"20 Kas 17:02\", actor: \"Mert Demir\", action: \"Faturayı silmeyi denedi\", target: \"FTR-1042\", denied: true },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -548,6 +566,7 @@
           "AuthProvider"
         ]
       },
+      "usage": "<AuthCard\n  action={async (_, data) => ({ email: String(data.get(\"email\")), error: \"E-posta ya da şifre hatalı.\" })}\n  forgotHref=\"/sifre\"\n/>",
       "registryDependencies": [
         "spinner",
         "use-delayed-flag"
@@ -577,6 +596,7 @@
         ],
         "types": []
       },
+      "usage": "<AvatarGroup\n  max={3}\n  people={[{ name: \"Elif Kaya\" }, { name: \"Mert Demir\" }, { name: \"Zeynep Arslan\" }, { name: \"Can Öztürk\" }]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -602,6 +622,7 @@
         ],
         "types": []
       },
+      "usage": "<div className=\"flex flex-wrap gap-2\">\n  <Badge tone=\"success\" dot>Tamamlandı</Badge>\n  <Badge tone=\"warning\" dot>Bekliyor</Badge>\n  <Badge tone=\"danger\" dot>Gecikti</Badge>\n  <Badge variant=\"outline\">Taslak</Badge>\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -626,6 +647,7 @@
         ],
         "types": []
       },
+      "usage": "export function PaymentWarning() {\n  const [open, setOpen] = useState(true);\n  if (!open) return null;\n  return (\n    <BannerAlert\n      tone=\"warning\"\n      title=\"Kartının süresi bu ay doluyor\"\n      description=\"Ödemelerin aksamaması için yeni kartını ekle.\"\n      actions={<a href=\"/odeme\" className=\"text-sm font-medium text-strong underline\">Kartı Güncelle</a>}\n      onDismiss={() => setOpen(false)}\n    />\n  );\n}",
       "registryDependencies": [
         "close-button"
       ],
@@ -653,6 +675,7 @@
         ],
         "types": []
       },
+      "usage": "<BarList\n  title=\"En Çok Satan Ürünler\"\n  columns={[\"Ürün\", \"Adet\"]}\n  items={[\n    { label: \"Kablosuz Kulaklık\", value: 1240 },\n    { label: \"Mekanik Klavye\", value: 980 },\n    { label: \"Dizüstü Standı\", value: 760 },\n    { label: \"USB-C Bağlantı İstasyonu\", value: 540 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -681,6 +704,7 @@
         ],
         "types": []
       },
+      "usage": "<BlurIn as=\"h1\" className=\"font-display text-hero text-strong\">\n  Pencereleri <em>küçültmeden</em> kaydır.\n</BlurIn>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -705,6 +729,7 @@
         ],
         "types": []
       },
+      "usage": "<BookCover title=\"Tasarım Token'ları\" subtitle=\"İki katmanlı mimari\" author=\"dev-starter\" href=\"/rehber/02\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -729,6 +754,7 @@
         ],
         "types": []
       },
+      "usage": "<BorderBeam className=\"rounded-xl bg-overlay p-5 shadow-raised\" aria-busy=\"true\">\n  <p className=\"text-sm text-strong\">Yanıt yazılıyor</p>\n</BorderBeam>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -755,6 +781,7 @@
           "Crumb"
         ]
       },
+      "usage": "<Breadcrumb\n  items={[\n    { label: \"Projeler\", href: \"/projeler\" },\n    { label: \"Web Sitesi\", href: \"/projeler/web-sitesi\" },\n    { label: \"Ayarlar\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -782,6 +809,7 @@
           "BudgetItem"
         ]
       },
+      "usage": "<BudgetBars title=\"Aralık Bütçesi\" items={[{ label: \"Kargo\", spent: 48200, budget: 42000 }]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -809,6 +837,7 @@
           "BurstOptions"
         ]
       },
+      "usage": "<ClickBurst>\n  <button type=\"button\" className=\"rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary\">\n    Görevi Tamamla\n  </button>\n</ClickBurst>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -833,6 +862,7 @@
         ],
         "types": []
       },
+      "usage": "<ButtonGroup aria-label=\"Metin Biçimi\" variant=\"well\">\n  <Button variant=\"ghost\" size=\"sm\" aria-pressed=\"true\">Kalın</Button>\n  <Button variant=\"ghost\" size=\"sm\" aria-pressed=\"false\">İtalik</Button>\n</ButtonGroup>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -860,6 +890,7 @@
           "Candle"
         ]
       },
+      "usage": "<CandlestickChart\n  title=\"Karo Endeksi Günlük\"\n  unit=\"₺\"\n  data={[\n    { date: \"2026-11-16\", open: 102.4, high: 104.1, low: 101.8, close: 103.6, volume: 12400 },\n    { date: \"2026-11-17\", open: 103.6, high: 105.2, low: 103.0, close: 104.8, volume: 15100 },\n    { date: \"2026-11-18\", open: 104.8, high: 105.0, low: 102.2, close: 102.9, volume: 18300 },\n    { date: \"2026-11-19\", open: 102.9, high: 103.9, low: 102.1, close: 103.4, volume: 9800 },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -888,6 +919,7 @@
           "CardFanProps"
         ]
       },
+      "usage": "<CardFan\n  label=\"Dört Koleksiyon\"\n  cards={[\n    { title: \"Okuma\", meta: \"12 Kayıt\", badge: \"Yeni\", tone: \"chart-1\" },\n    { title: \"Tasarım\", meta: \"8 Kayıt\", tone: \"chart-2\" },\n    { title: \"Yazılım\", meta: \"24 Kayıt\", tone: \"chart-3\" },\n    { title: \"Gezi\", meta: \"5 Kayıt\", tone: \"chart-4\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -912,6 +944,7 @@
         ],
         "types": []
       },
+      "usage": "<Carousel\n  label=\"Müşteri Yorumları\"\n  slides={[\n    <p key=\"a\" className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Kurulum on dakika sürdü.</p>,\n    <p key=\"b\" className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Raporları artık elle hazırlamıyoruz.</p>,\n    <p key=\"c\" className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Ekibin tamamı ilk günden kullandı.</p>,\n    <p key=\"d\" className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Destek aynı gün yanıt verdi.</p>,\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -942,6 +975,7 @@
           "CaseStudyCardProps"
         ]
       },
+      "usage": "<CaseStudyCard\n  name=\"Kartlık\"\n  result=\"İlk Ayda 12.400 İndirme\"\n  description=\"Kartvizitleri tek dokunuşla rehbere aktaran uygulama.\"\n  metrics={[\n    { value: \"12.400\", label: \"İndirme\" },\n    { value: \"4,6\", stars: 4.6, label: \"Mağaza Puanı\" },\n  ]}\n  action={<a href=\"/isler/kartlik\">Vakayı Oku</a>}\n  media={\n    <FannedShots>\n      <img src=\"/isler/kartlik-liste.png\" alt=\"\" />\n      <img src=\"/isler/kartlik-kart.png\" alt=\"\" />\n    </FannedShots>\n  }\n  sample\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -970,6 +1004,7 @@
           "CategoryTone"
         ]
       },
+      "usage": "<CategoryGrid><CategoryCard href=\"/yardim/baslangic\" title=\"Başlangıç\" description=\"…\" meta=\"12 makale\" icon={<Rocket />} tone=\"chart-3\" /></CategoryGrid>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -999,6 +1034,7 @@
           "MatrixValue"
         ]
       },
+      "usage": "export function NotificationSettings() {\n  const [value, setValue] = useState({ urgent: [\"app\", \"mail\"], weekly: [\"mail\"] } as Readonly<Record<string, readonly string[]>>);\n  return (\n    <ChannelMatrix\n      caption=\"Bildirim Tercihleri\"\n      channels={[{ id: \"app\", label: \"Uygulama İçi\" }, { id: \"mail\", label: \"E-posta\" }]}\n      rows={[\n        { id: \"urgent\", label: \"Acil Talep\", hint: \"Öncelik Acil\" },\n        { id: \"weekly\", label: \"Haftalık Özet\" },\n      ]}\n      value={value}\n      onValueChange={setValue}\n    />\n  );\n}",
       "registryDependencies": [
         "checkbox"
       ],
@@ -1029,6 +1065,7 @@
           "Series"
         ]
       },
+      "usage": "<ChartCard\n  label=\"Bu Yıl Kazanılan\"\n  value=\"₺7.462\"\n  change={14.8}\n  changeLabel=\"geçen yıla göre\"\n  footer={<ChartLegend items={[{ label: \"Mağaza\", value: 4200, series: 1 }, { label: \"İnternet\", value: 3262, series: 2 }]} />}\n>\n  <p className=\"px-1 text-small text-muted\">Grafiğini buraya koy.</p>\n</ChartCard>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1053,6 +1090,7 @@
         ],
         "types": []
       },
+      "usage": "export function Composer() {\n  const [model, setModel] = useState(\"Hızlı\");\n  return (\n    <ChatComposer\n      model={model}\n      models={[\"Hızlı\", \"Dengeli\", \"Derin\"]}\n      onModelChange={setModel}\n      onSend={() => {}}\n      onAttach={() => {}}\n      onVoice={() => {}}\n    />\n  );\n}",
       "registryDependencies": [
         "border-beam",
         "dropdown-menu"
@@ -1086,6 +1124,7 @@
           "ChatMessage"
         ]
       },
+      "usage": "<ChatThread\n  messages={[\n    { id: \"1\", role: \"user\", content: \"Ekim satışlarını özetler misin?\" },\n    { id: \"2\", role: \"assistant\", content: \"Ekimde 312 sipariş geldi, ciro eylüle göre %8 arttı.\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1112,6 +1151,7 @@
         ],
         "types": []
       },
+      "usage": "<Checkbox label=\"Haftalık Özet Gönder\" hint=\"Her pazartesi e-posta ile gelir.\" defaultChecked />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1138,6 +1178,7 @@
         ],
         "types": []
       },
+      "usage": "export function OrderFilters() {\n  const [week, setWeek] = useState(false);\n  const [city, setCity] = useState(true);\n  return (\n    <ChipGroup aria-label=\"Sipariş Filtresi\">\n      <FilterChip selected={week} count={24} onClick={() => setWeek((on) => !on)}>Bu Hafta</FilterChip>\n      {city ? <RemovableChip label=\"İstanbul\" onRemove={() => setCity(false)}>İstanbul</RemovableChip> : null}\n    </ChipGroup>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1165,6 +1206,7 @@
           "Choice"
         ]
       },
+      "usage": "export function HeatingPicker() {\n  const [selected, setSelected] = useState([\"gas\"]);\n  return (\n    <ChoiceChips\n      legend=\"Bina Sistemleri\"\n      options={[\n        { value: \"gas\", label: \"Gazlı Isıtma\" },\n        { value: \"solar\", label: \"Güneş Paneli\" },\n        { value: \"pump\", label: \"Isı Pompası\" },\n      ]}\n      value={selected}\n      onValueChange={setSelected}\n      max={2}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1195,6 +1237,7 @@
           "CitationSource"
         ]
       },
+      "usage": "<Citations\n  sources={[\n    { title: \"Teslimat Koşulları\", url: \"https://ornek.com/teslimat\", quote: \"Siparişler iki iş günü içinde kargoya verilir.\" },\n    { title: \"İade Politikası\", url: \"https://ornek.com/iade\" },\n  ]}\n>\n  <p>Kargo süresi iki iş günüdür <Cite n={1} />, iade süresi on dört gündür <Cite n={2} />.</p>\n  <CitationList />\n</Citations>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1222,6 +1265,7 @@
         ],
         "types": []
       },
+      "usage": "export function NoticeCard() {\n  const [open, setOpen] = useState(true);\n  if (!open) return null;\n  return (\n    <div className=\"flex items-start gap-4 rounded-xl bg-surface p-4\">\n      <p className=\"flex-1 text-sm text-strong\">Yeni rapor ekranı yayında.</p>\n      <CloseButton aria-label=\"Duyuruyu Kapat\" onClick={() => setOpen(false)} />\n    </div>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1250,6 +1294,7 @@
           "CodeTab"
         ]
       },
+      "usage": "<CodeBlock title=\"app/globals.css\" code={`@import \"tailwindcss\";\\n\\n@theme {\\n  --radius-card: 1rem;\\n}`} />",
       "registryDependencies": [
         "copy-button"
       ],
@@ -1277,6 +1322,7 @@
         ],
         "types": []
       },
+      "usage": "<ColorPicker\n  label=\"Etiket Rengi\"\n  name=\"renk\"\n  defaultValue=\"#3b82f6\"\n  presets={[\n    { value: \"#3b82f6\", label: \"Gök Mavisi\" },\n    { value: \"#10b981\", label: \"Zümrüt\" },\n    { value: \"#f59e0b\", label: \"Kehribar\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1302,6 +1348,7 @@
         ],
         "types": []
       },
+      "usage": "<ComboChart\n  title=\"Aylık Ciro ve Dönüşüm Oranı\"\n  labels={[\"Oca\", \"Şub\", \"Mar\", \"Nis\", \"May\", \"Haz\"]}\n  bars={{ label: \"Ciro\", values: [412000, 468000, 531000, 498000, 574000, 621000], series: 1, format: { style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 } }}\n  line={{ label: \"Dönüşüm Oranı\", values: [0.021, 0.023, 0.026, 0.024, 0.027, 0.029], series: 3, format: { style: \"percent\", maximumFractionDigits: 1 } }}\n/>",
       "registryDependencies": [
         "chart-card",
         "area-chart"
@@ -1332,6 +1379,7 @@
           "ComboboxItem"
         ]
       },
+      "usage": "<Combobox\n  label=\"Şehir\"\n  name=\"sehir\"\n  items={[\n    { value: \"ankara\", label: \"Ankara\" },\n    { value: \"izmir\", label: \"İzmir\" },\n    { value: \"bursa\", label: \"Bursa\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1362,6 +1410,7 @@
           "CommandFilter"
         ]
       },
+      "usage": "import { openCommandPalette } from \"@/components/ui/command-palette\";\n\nexport function AppCommands() {\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => openCommandPalette()}>Komut Paletini Aç</Button>\n      <CommandPalette\n        commands={[\n          { id: \"pano\", label: \"Pano\", group: \"Gezinme\", shortcut: [\"G\", \"P\"], onSelect: () => location.assign(\"/pano\") },\n          { id: \"rapor\", label: \"Yeni Rapor Oluştur\", group: \"Eylemler\", onSelect: () => location.assign(\"/rapor\") },\n          { id: \"ayarlar\", label: \"Hesap Ayarları\", group: \"Tercihler\", onSelect: () => location.assign(\"/ayarlar\") },\n        ]}\n      />\n    </>\n  );\n}",
       "registryDependencies": [
         "kbd"
       ],
@@ -1391,6 +1440,7 @@
           "ThreadComment"
         ]
       },
+      "usage": "export function LabelDiscussion() {\n  const [resolved, setResolved] = useState(false);\n  return (\n    <CommentThread\n      title=\"Ambalaj Etiketi\"\n      people={[{ id: \"elif\", name: \"Elif Kaya\" }, { id: \"mert\", name: \"Mert Demir\" }]}\n      comments={[\n        { id: \"1\", author: { name: \"Elif Kaya\" }, time: \"2 saat önce\", body: \"Yazı boyutu küçük kalmış, bir punto büyütelim mi?\" },\n        { id: \"2\", author: { name: \"Mert Demir\" }, time: \"35 dk önce\", body: \"Yeni hali akşama hazır olur.\" },\n      ]}\n      resolved={resolved}\n      onResolvedChange={setResolved}\n      onSend={async () => {}}\n    />\n  );\n}",
       "registryDependencies": [
         "avatar",
         "mention-textarea",
@@ -1421,6 +1471,7 @@
         ],
         "types": []
       },
+      "usage": "<CompareSlider\n  before={<img src=\"/mutfak-once.jpg\" alt=\"Yenileme öncesi mutfak\" className=\"size-full object-cover\" />}\n  after={<img src=\"/mutfak-sonra.jpg\" alt=\"Yenileme sonrası mutfak\" className=\"size-full object-cover\" />}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1446,6 +1497,7 @@
         ],
         "types": []
       },
+      "usage": "<ConnectionHero from={{ label: \"Pusula\", icon: <Compass /> }} to={{ label: \"Kargo\", icon: <Truck /> }} status=\"connecting\" />",
       "registryDependencies": [
         "mesh-gradient"
       ],
@@ -1475,6 +1527,7 @@
           "ContactItem"
         ]
       },
+      "usage": "<ContactList\n  title=\"İletişim\"\n  items={[\n    { kind: \"phone\", label: \"İş\", value: \"(606) 555-0103\" },\n    { kind: \"email\", label: \"Kişisel\", value: \"ada@ornek.example\" },\n    { kind: \"address\", label: \"Fatura\", value: \"Atatürk Cad. 12, Çankaya, Ankara\" },\n  ]}\n/>",
       "registryDependencies": [
         "copy-button"
       ],
@@ -1511,6 +1564,7 @@
         ],
         "types": []
       },
+      "usage": "<ContextMenu>\n  <ContextMenuTrigger className=\"rounded-xl …\">Q3 raporu.pdf</ContextMenuTrigger>\n  <ContextMenuContent>\n    <ContextMenuItem icon={<Eye />} shortcut={[\"⌘\", \"O\"]}>Aç</ContextMenuItem>\n    <ContextMenuSub label=\"Taşı\" icon={<FolderInput />}>…</ContextMenuSub>\n    <ContextMenuSeparator />\n    <ContextMenuGroup><ContextMenuItem tone=\"danger\">Sil</ContextMenuItem></ContextMenuGroup>\n  </ContextMenuContent>\n</ContextMenu>",
       "registryDependencies": [
         "kbd"
       ],
@@ -1541,6 +1595,7 @@
           "ContextPart"
         ]
       },
+      "usage": "<ContextMeter\n  max={200000}\n  onCompact={() => {}}\n  parts={[\n    { label: \"Sistem\", tokens: 4200 },\n    { label: \"Mesajlar\", tokens: 61800 },\n    { label: \"Araç Sonuçları\", tokens: 38400 },\n    { label: \"Dosyalar\", tokens: 19600 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -1568,6 +1623,7 @@
         ],
         "types": []
       },
+      "usage": "<CopyButton value=\"https://ornek.com/davet/7k2m\" copiedLabel=\"Bağlantı Kopyalandı\">\n  Davet Bağlantısını Kopyala\n</CopyButton>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1593,6 +1649,7 @@
         ],
         "types": []
       },
+      "usage": "<CornerLabel>Birleşik Zeka Katmanı</CornerLabel>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1617,6 +1674,7 @@
         ],
         "types": []
       },
+      "usage": "<CornerMascot messages={[\"Merhaba!\", \"Fiyatlar aşağıda.\", \"Demoyu denedin mi?\"]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1650,6 +1708,7 @@
           "Column"
         ]
       },
+      "usage": "<DataTable\n  caption=\"Son Siparişler\"\n  rowKey={(row) => row.id}\n  columns={[\n    { key: \"id\", header: \"Sipariş\" },\n    { key: \"customer\", header: \"Müşteri\" },\n    { key: \"total\", header: \"Tutar\", numeric: true, render: (row) => `₺${row.total.toLocaleString(\"tr-TR\")}` },\n  ]}\n  rows={[\n    { id: \"SP-1042\", customer: \"Elif Yıldız\", total: 12480 },\n    { id: \"SP-1041\", customer: \"Mert Aksoy\", total: 3250 },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1678,6 +1737,7 @@
           "DateCalendarProps"
         ]
       },
+      "usage": "export function DayPicker() {\n  const [day, setDay] = useState<Date | null>(null);\n  return <DateCalendar label=\"Randevu Günü\" value={day} onValueChange={setDay} />;\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -1705,6 +1765,7 @@
         ],
         "types": []
       },
+      "usage": "<DatePicker mode=\"range\" label=\"Konaklama Tarihleri\" placeholder=\"Giriş ve çıkış\" name=\"konaklama\" />",
       "registryDependencies": [
         "date-calendar",
         "popover"
@@ -1740,6 +1801,7 @@
           "DateRangeValue"
         ]
       },
+      "usage": "import type { DateRangeValue } from \"@/components/ui/date-range-presets\";\n\nexport function ArrivalFilter() {\n  const [value, setValue] = useState<DateRangeValue>({ kind: \"preset\", id: \"7\" });\n  return (\n    <DateRangePresets\n      label=\"Geldi\"\n      presets={[\n        { id: \"7\", label: \"Son 7 Gün\", days: 7 },\n        { id: \"30\", label: \"Son 30 Gün\", days: 30 },\n        { id: \"all\", label: \"Tümü\", days: null },\n      ]}\n      value={value}\n      onValueChange={setValue}\n      today={new Date()}\n    />\n  );\n}",
       "registryDependencies": [
         "date-calendar",
         "popover"
@@ -1773,6 +1835,7 @@
           "Delivery"
         ]
       },
+      "usage": "<DeliveryLog\n  title=\"Sipariş Webhook'u\"\n  target=\"api.ornek.example/siparis\"\n  hours={[{ ok: 42, failed: 0 }, { ok: 38, failed: 2 }, { ok: 51, failed: 0 }, { ok: 47, failed: 1 }]}\n  deliveries={[\n    { id: \"1\", status: 200, event: \"siparis.olusturuldu\", duration: \"142 ms\", time: \"14:32\" },\n    { id: \"2\", status: 500, event: \"siparis.odendi\", duration: \"3,1 sn\", time: \"14:10\" },\n  ]}\n  onRetry={async () => {}}\n/>",
       "registryDependencies": [
         "spinner"
       ],
@@ -1800,6 +1863,7 @@
         ],
         "types": []
       },
+      "usage": "export function SlidingChoice() {\n  const [view, setView] = useState(\"list\");\n  return (\n    <DemoFrame title=\"Kayan Seçim.\" description=\"Seçim yeni yerine kayar, sıçramaz.\" href=\"/lab/segmented\">\n      <SegmentedControl\n        aria-label=\"Görünüm\"\n        options={[{ value: \"list\", label: \"Liste\" }, { value: \"grid\", label: \"Izgara\" }]}\n        value={view}\n        onValueChange={setView}\n      />\n    </DemoFrame>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1825,6 +1889,7 @@
         ],
         "types": []
       },
+      "usage": "<DetailPanel icon={<Building2 />} title=\"Çınar Apartmanı\" subtitle=\"Atatürk Cad. 14, Çankaya\">\n  <DetailSection title=\"Açık İş Emirleri\" count={2} action={<a href=\"/is-emirleri\">Tümünü Gör</a>}>\n    <ul className=\"space-y-2 text-sm text-strong\">\n      <li>Asansör bakımı</li>\n      <li>Otopark aydınlatması</li>\n    </ul>\n  </DetailSection>\n</DetailPanel>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1853,6 +1918,7 @@
           "DeviceRowProps"
         ]
       },
+      "usage": "<DeviceFrame label=\"Kişisel finans uygulaması, ana ekran\" tilt>\n  <div className=\"p-4\">…</div>\n</DeviceFrame>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1878,6 +1944,7 @@
         ],
         "types": []
       },
+      "usage": "<Dial label=\"Sıcaklık\" min={16} max={30} defaultValue={22} unit=\"°C\" />",
       "registryDependencies": [
         "digit-roll"
       ],
@@ -1905,6 +1972,7 @@
         ],
         "types": []
       },
+      "usage": "export function DeleteRecord() {\n  const [open, setOpen] = useState(false);\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>Kaydı Sil</Button>\n      <Dialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Kayıt Silinsin mi?\"\n        description=\"Bu işlem geri alınamaz.\"\n        size=\"sm\"\n        footer={\n          <>\n            <Button variant=\"ghost\" onClick={() => setOpen(false)}>Vazgeç</Button>\n            <Button onClick={() => setOpen(false)}>Sil</Button>\n          </>\n        }\n      />\n    </>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1930,6 +1998,7 @@
         ],
         "types": []
       },
+      "usage": "export function SeatCounter() {\n  const [seats, setSeats] = useState(12);\n  return (\n    <div className=\"flex items-center gap-3 text-2xl font-semibold text-strong\">\n      <DigitRoll value={seats} />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setSeats((n) => n + 1)}>Koltuk Ekle</Button>\n    </div>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -1956,6 +2025,7 @@
         ],
         "types": []
       },
+      "usage": "export function RemovableRow() {\n  const [ref, dissolve] = useDissolve<HTMLLIElement>();\n  const [shown, setShown] = useState(true);\n  return (\n    <ul>\n      {shown ? (\n        <li ref={ref} className=\"flex items-center justify-between gap-3 text-sm text-strong\">\n          Haftalık Özet\n          <Button variant=\"ghost\" size=\"sm\" onClick={async () => { await dissolve(); setShown(false); }}>Kaldır</Button>\n        </li>\n      ) : null}\n    </ul>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [],
       "npm": {},
@@ -1975,6 +2045,7 @@
         ],
         "types": []
       },
+      "usage": "<div className=\"space-y-3 text-center text-sm text-strong\">\n  <p>Tek Kullanımlık Bağlantı ile Gir</p>\n  <Divider label=\"ya da\" />\n  <p>E-posta ile Gir</p>\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2003,6 +2074,7 @@
           "DocExtractProps"
         ]
       },
+      "usage": "<DocExtract\n  title=\"Fatura Pdf\"\n  fields={[\n    { label: \"Tedarikçi\", value: \"Yörük Ambalaj Ltd.\" },\n    { label: \"Tutar\", value: \"18.420,00 ₺\" },\n  ]}\n  status={{ label: \"Hazır\", tone: \"success\" }}\n  animate\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2030,6 +2102,7 @@
           "DockItem"
         ]
       },
+      "usage": "<Dock items={[{ id: \"notlar\", label: \"Notlar\", icon: <img src=\"/i/notlar.png\" alt=\"\" />, active: true }]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2054,6 +2127,7 @@
         ],
         "types": []
       },
+      "usage": "<DockingNav\n  brand={<a href=\"/\" className=\"font-bold text-strong\">Pusula</a>}\n  links={[{ href: \"#fiyat\", label: \"Fiyat\" }, { href: \"#sss\", label: \"SSS\" }]}\n  action={<a href=\"/indir\" className=\"… bg-cta text-on-brand\">İndir</a>}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -2071,7 +2145,7 @@
       "name": "drift-columns",
       "title": "Süzülen Sütunlar",
       "category": "Tanıtım",
-      "description": "Galeri/portfolyo kahramanında zıt yönde sonsuz süzülen görsel sütunları (offscreen.wtf)",
+      "description": "Galeri/portfolyo kahramanında zıt yönde sonsuz süzülen görsel sütunları",
       "file": "snippets/ui/drift-columns.tsx",
       "client": false,
       "storyId": "drift-columns",
@@ -2081,6 +2155,7 @@
         ],
         "types": []
       },
+      "usage": "<DriftColumns columns={3} className=\"h-[38rem]\">\n  <img src=\"/duvar/deniz.jpg\" alt=\"Deniz\" className=\"rounded-lg\" />\n  <img src=\"/duvar/orman.jpg\" alt=\"Orman\" className=\"rounded-lg\" />\n  <img src=\"/duvar/col.jpg\" alt=\"Çöl\" className=\"rounded-lg\" />\n  <img src=\"/duvar/dag.jpg\" alt=\"Dağ\" className=\"rounded-lg\" />\n  <img src=\"/duvar/sehir.jpg\" alt=\"Şehir\" className=\"rounded-lg\" />\n  <img src=\"/duvar/gol.jpg\" alt=\"Göl\" className=\"rounded-lg\" />\n</DriftColumns>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2115,6 +2190,7 @@
         ],
         "types": []
       },
+      "usage": "<DropdownMenu>\n  <DropdownMenuTrigger render={<Button variant=\"secondary\" />}>Eylemler</DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem icon={<Pencil />} onClick={() => {}}>Düzenle</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem tone=\"danger\" onClick={() => {}}>Sil</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2143,6 +2219,7 @@
           "DuotoneTone"
         ]
       },
+      "usage": "<DuotoneImage src=\"/kopru.jpg\" alt=\"Sisli vadide taş köprü\" tone=\"cream\" engrave className=\"aspect-[16/7] w-full\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2169,6 +2246,7 @@
           "EclipseHorizonProps"
         ]
       },
+      "usage": "<EclipseHorizon tone=\"primary\" rim=\"low\">\n  <p className=\"rounded-full px-4 py-1.5 text-base ring-1 ring-current/25\">Mobil Uygulama Stüdyosu</p>\n  <h1 className=\"mt-6 text-hero font-semibold tracking-tight\">Fikrin Cebe Sığsın</h1>\n  <p className=\"mt-5 max-w-xl text-lead opacity-85\">Tasarımdan mağazaya tek ekip.</p>\n</EclipseHorizon>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2193,6 +2271,7 @@
         ],
         "types": []
       },
+      "usage": "<EdgeBlur scrollable label=\"Öne Çıkan Konaklamalar\" itemClassName=\"w-72\">\n  <div className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Sahil Evi, Kaş</div>\n  <div className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Bağ Odası, Urla</div>\n  <div className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Taş Konak, Alaçatı</div>\n  <div className=\"rounded-xl bg-surface p-6 text-sm text-strong\">Orman Kulübesi, Bolu</div>\n</EdgeBlur>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2205,7 +2284,7 @@
     },
     {
       "name": "empty-state",
-      "title": "Sahneli Boş Durum",
+      "title": "Boş Durum",
       "category": "Form ve Gezinme",
       "description": "Boş durum: ikon / sahne / satır",
       "file": "snippets/ui/empty-state.tsx",
@@ -2217,6 +2296,7 @@
         ],
         "types": []
       },
+      "usage": "<EmptyState\n  title=\"Henüz Kayıt Yok\"\n  hint=\"İlk kaydı eklediğinde burada listelenecek.\"\n  icon={<Inbox />}\n  action={<Button variant=\"secondary\">Kayıt Ekle</Button>}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2241,6 +2321,7 @@
         ],
         "types": []
       },
+      "usage": "<ExpandableCard\n  title=\"Kıyı Harmanı\"\n  summary=\"Orta kavrulma, 1 kg\"\n  media={<img src=\"/urunler/kiyi-harmani.jpg\" alt=\"\" className=\"size-full object-cover\" />}\n>\n  <p>Kakao ve kuru meyve notaları. Filtre ve espresso için uygundur.</p>\n</ExpandableCard>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -2271,6 +2352,7 @@
           "Factor"
         ]
       },
+      "usage": "<FactorList\n  title=\"Neden Önce\" severity=\"critical\"\n  factors={[\n    { label: \"Fatura Değeri\", value: \"AED 48.500\" },\n    { label: \"Ödeme Süresi\", value: \"2 gün içinde\", tone: \"danger\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2297,6 +2379,7 @@
           "FeatureItem"
         ]
       },
+      "usage": "<FeatureList\n  items={[\n    { id: \"sync\", title: \"Anında Eşitleme\", description: \"Değişiklikler ekibin ekranına saniyeler içinde düşer.\", icon: <RefreshCw />, color: 1 },\n    { id: \"roles\", title: \"Rol Bazlı Yetki\", description: \"Kim neyi görecek, sen belirlersin.\", icon: <ShieldCheck />, color: 2 },\n    { id: \"export\", title: \"Dışa Aktarma\", description: \"Raporları CSV ya da PDF olarak indir.\", icon: <Download />, color: 3 },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2325,6 +2408,7 @@
           "FeatureTileProps"
         ]
       },
+      "usage": "<BentoGrid>\n  <FeatureTile tone=\"brand\" title=\"Otomatik İş Akışları\" description=\"…\" media={<GlassFrame>…</GlassFrame>} />\n  <FeatureTile tone=\"dark\" title=\"Panel\" description=\"…\" />\n</BentoGrid>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2352,6 +2436,7 @@
           "FeedbackData"
         ]
       },
+      "usage": "<FeedbackWidget onSubmit={async () => {}} />",
       "registryDependencies": [
         "spinner",
         "use-delayed-flag"
@@ -2386,6 +2471,7 @@
           "DiffLine"
         ]
       },
+      "usage": "<FileDiff\n  path=\"lib/fiyat.ts\"\n  lines={[\n    { type: \"ctx\", text: \"export function total(price: number) {\", oldStart: 1, newStart: 1 },\n    { type: \"del\", text: \"  return price * 1.18;\" },\n    { type: \"add\", text: \"  return price * 1.2;\" },\n    { type: \"ctx\", text: \"}\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2413,6 +2499,7 @@
           "RejectedFile"
         ]
       },
+      "usage": "<FileDropzone\n  label=\"Fatura Yükle\"\n  hint=\"PDF ya da görsel, en fazla 5 MB.\"\n  accept={[\"application/pdf\", \"image/png\", \"image/jpeg\"]}\n  maxBytes={5 * 1024 * 1024}\n  multiple\n  name=\"faturalar\"\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2442,6 +2529,7 @@
           "FilterValue"
         ]
       },
+      "usage": "export function RequestFilters() {\n  const [open, setOpen] = useState(false);\n  const [filters, setFilters] = useState<Readonly<Record<string, readonly string[]>>>({});\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>Filtrele</Button>\n      <FilterSheet\n        open={open}\n        onOpenChange={setOpen}\n        groups={[\n          { id: \"status\", label: \"Durum\", multiple: true, options: [{ value: \"open\", label: \"Açık\", count: 14 }, { value: \"done\", label: \"Tamamlanan\", count: 23 }] },\n          { id: \"sort\", label: \"Sıralama\", options: [{ value: \"new\", label: \"En Yeni\" }, { value: \"old\", label: \"En Eski\" }] },\n        ]}\n        value={filters}\n        onValueChange={setFilters}\n        resultCount={37}\n        resultLabel={(n) => `${n} Talebi Göster`}\n        onClear={() => setFilters({})}\n      />\n    </>\n  );\n}",
       "registryDependencies": [
         "sheet"
       ],
@@ -2473,6 +2561,7 @@
           "FlankCardProps"
         ]
       },
+      "usage": "<FlankShowcase\n  label=\"Uygulamanın Özellikleri\"\n  media={<DeviceFrame size={260}>…</DeviceFrame>}\n  left={<><FlankCard icon={<Bell />} title=\"Akıllı Hatırlatma\">Ödeme günü yaklaşınca haber verir.</FlankCard>…</>}\n  right={<>…</>}\n  glow\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2498,6 +2587,7 @@
         ],
         "types": []
       },
+      "usage": "<FloatCards className=\"min-h-[34rem]\">\n  <FloatCard at={{ left: \"-3%\", top: \"14%\" }} rotate={-5} className=\"w-64\">…</FloatCard>\n  <div className=\"relative z-10 mx-auto max-w-2xl text-center\">…başlık…</div>\n</FloatCards>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2524,6 +2614,7 @@
           "FocusItem"
         ]
       },
+      "usage": "<FocusStack\n  label=\"Ajanlar\"\n  items={[\n    { id: \"sales\", icon: <Sparkles />, title: \"Satış Ajanı\", subtitle: \"Aday araştırma ve ilk mesaj\" },\n    { id: \"support\", icon: <MessageCircle />, title: \"Destek Ajanı\", subtitle: \"Talepleri sınıflar ve yanıtlar\" },\n    { id: \"report\", icon: <ChartColumn />, title: \"Rapor Ajanı\", subtitle: \"Haftalık özeti hazırlar\" },\n    { id: \"plan\", icon: <CalendarDays />, title: \"Plan Ajanı\", subtitle: \"Toplantıları takvime yerleştirir\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2552,6 +2643,7 @@
           "FolderCardProps"
         ]
       },
+      "usage": "<FolderCard title=\"Marka Kitabı\" subtitle=\"Deniz Aydın\" status=\"Taslak\" tone=\"chart-2\" href=\"/projeler/marka-kitabi\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2578,6 +2670,7 @@
           "ForecastValues"
         ]
       },
+      "usage": "<ForecastChart\n  title=\"Marj Görünümü\"\n  labels={[\"Tem\", \"Ağu\", \"Eyl\", \"Eki\", \"Kas\", \"Ara\"]}\n  actual={[34.4, 35.1, 34.9, 35.2, null, null]}\n  current={[null, null, null, 35.2, 35.6, 36.1]}\n  range={{ low: [null, null, null, 35.2, 34.8, 34.9], high: [null, null, null, 35.2, 36.4, 37.3] }}\n  target={{ value: 38, label: \"Hedef\" }}\n  format={(v) => `%${v.toFixed(1).replace(\".\", \",\")}`}\n/>",
       "registryDependencies": [
         "area-chart"
       ],
@@ -2607,6 +2700,7 @@
         ],
         "types": []
       },
+      "usage": "<FrameRails top bottom marks>\n  <RuledRow label=\"Öne Çıkanlar\">\n    <RuledCell icon={<Zap />}>Hızlı Kurulum</RuledCell>\n    <RuledCell icon={<ShieldCheck />}>Güvenli Ödeme</RuledCell>\n    <RuledCell icon={<Download />} href=\"/disa-aktar\">Dışa Aktarma</RuledCell>\n  </RuledRow>\n</FrameRails>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2631,6 +2725,7 @@
         ],
         "types": []
       },
+      "usage": "<FramedHero\n  background={<div className=\"size-full bg-primary\" />}\n  nav={<a href=\"/\" className=\"text-sm font-medium\">Atölye</a>}\n  strip={<p className=\"text-base\">Kurulum yok, kart yok, ilk proje ücretsiz.</p>}\n  height=\"content\"\n>\n  <h1 className=\"text-hero font-semibold\">Fikrini Bugün Yayına Al</h1>\n  <p className=\"text-lead\">Taslaktan canlı siteye tek bir akışta geç.</p>\n</FramedHero>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2657,6 +2752,7 @@
         ],
         "types": []
       },
+      "usage": "<FunnelChart\n  title=\"Ödeme Hunisi\"\n  stages={[\n    { label: \"Sepet\", value: 1920 },\n    { label: \"Adres\", value: 1240 },\n    { label: \"Ödeme\", value: 830 },\n    { label: \"Onay\", value: 610 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -2686,6 +2782,7 @@
         ],
         "types": []
       },
+      "usage": "<GaugeChart\n  title=\"Kanala Göre Destek Bileti\"\n  parts={[\n    { label: \"E-posta\", value: 470, series: 1 },\n    { label: \"Sohbet\", value: 380, series: 2 },\n    { label: \"Telefon\", value: 150, series: 3 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -2713,6 +2810,7 @@
         ],
         "types": []
       },
+      "usage": "<GenerationFrame\n  status=\"done\"\n  src=\"/gorseller/bisiklet.jpg\"\n  alt=\"Sahilde eski bir bisiklet\"\n  ratio=\"4/5\"\n/>",
       "registryDependencies": [
         "text-shimmer"
       ],
@@ -2742,6 +2840,7 @@
         ],
         "types": []
       },
+      "usage": "<p>Şu an <GlideLink href=\"https://ornek.example\">Örnek Stüdyo</GlideLink>'da tasarım lideriyim.</p>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2773,6 +2872,7 @@
           "GlossArcProps"
         ]
       },
+      "usage": "import { PiggyBank, Wallet } from \"lucide-react\";\n\n<GlossArc\n  tiles={[\n    { icon: Wallet, tone: \"primary\" },\n    { icon: PiggyBank, tone: \"chart-6\" },\n  ]}\n  count={7}\n  radius={320}\n  drift\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2798,6 +2898,7 @@
         ],
         "types": []
       },
+      "usage": "<HalftoneImage src=\"/ekip.jpg\" alt=\"Ekip ofiste\" mode=\"dots\" cell={8} className=\"aspect-[4/3] w-full text-primary\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2823,6 +2924,7 @@
         ],
         "types": []
       },
+      "usage": "<HandCallout direction=\"down-right\">Buradan başla</HandCallout>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2850,6 +2952,7 @@
           "HeadMarkProps"
         ]
       },
+      "usage": "<h1 className=\"text-3xl font-semibold text-strong\">\n  Fikirden <HeadMark icon={<Globe />} /> Siteye\n</h1>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2875,6 +2978,7 @@
         ],
         "types": []
       },
+      "usage": "const data = Array.from({ length: 182 }, (_, i) => ({\n  date: new Date(Date.UTC(2026, 4, 4 + i)).toISOString().slice(0, 10),\n  value: (i * 7) % 11,\n}));\n<Heatmap title=\"Günlük Sipariş\" unit=\"sipariş\" data={data} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2900,6 +3004,7 @@
         ],
         "types": []
       },
+      "usage": "<HoldButton onConfirm={() => {}} doneLabel=\"Arşivlendi\">\n  Basılı Tutarak Arşivle\n</HoldButton>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2925,6 +3030,7 @@
         ],
         "types": []
       },
+      "usage": "<HorizonScene\n  frame={<img src=\"/urun/pano.png\" alt=\"Pano ekranı\" className=\"w-full rounded-xl\" />}\n  scene={<div className=\"size-full bg-surface-raised\" />}\n>\n  <h1 className=\"text-3xl font-semibold text-strong\">Ekibin Tek Panoda</h1>\n</HorizonScene>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -2950,6 +3056,7 @@
         ],
         "types": []
       },
+      "usage": "<HoverCard href=\"/ekip/ayse-kaya\" trigger=\"Ayşe Kaya\">\n  <ProfilePreview name=\"Ayşe Kaya\" role=\"Ürün Tasarımcısı\" handle=\"@aysekaya\"\n    stats={[{ label: \"Proje\", value: 12 }, { label: \"İnceleme\", value: 248 }]} />\n</HoverCard>",
       "registryDependencies": [
         "avatar"
       ],
@@ -2980,6 +3087,7 @@
           "IconSize"
         ]
       },
+      "usage": "import { Bell } from \"lucide-react\";\n<Icon icon={Bell} size=\"md\" className=\"text-strong\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3005,6 +3113,7 @@
         ],
         "types": []
       },
+      "usage": "import { Settings } from \"lucide-react\";\n<IconButton icon={Settings} aria-label=\"Ayarları Aç\" variant=\"secondary\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3030,6 +3139,7 @@
         ],
         "types": []
       },
+      "usage": "<ImpactBar label=\"Pazarlama\" current={1900} added={480} limit={6000} format={(n) => \"$\" + n.toLocaleString(\"tr-TR\")} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3054,6 +3164,7 @@
         ],
         "types": []
       },
+      "usage": "<InlineConfirm question=\"Proje Silinsin mi?\" confirmLabel=\"Sil\" doneLabel=\"Silindi\" onConfirm={async () => {}}>\n  Projeyi Sil\n</InlineConfirm>",
       "registryDependencies": [
         "spinner"
       ],
@@ -3081,6 +3192,7 @@
         ],
         "types": []
       },
+      "usage": "import { Globe } from \"lucide-react\";\n\n<div className=\"space-y-4\">\n  <Input label=\"Tutar\" prefix=\"₺\" inputMode=\"decimal\" placeholder=\"0,00\" />\n  <Input label=\"Alan Adı\" suffix=\".com\" leadingIcon={Globe} clearable />\n  <Input label=\"Şifre\" type=\"password\" autoComplete=\"current-password\" />\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3106,6 +3218,7 @@
         ],
         "types": []
       },
+      "usage": "<InputOTP label=\"Doğrulama Kodu\" hint=\"Telefonuna gelen 6 haneli kod.\" onComplete={() => {}} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3133,6 +3246,7 @@
           "InsightKind"
         ]
       },
+      "usage": "<InsightCallout title=\"Kazan Dairesi Arızası Yaklaşıyor\" label=\"Öneri\"\n  actions={<Button variant=\"secondary\" size=\"sm\">Servis Planla</Button>}>\n  Kazanın 21 gün içinde arızalanması olası. 30 Ekim'den önce bakım yaptırmak\n  tahmini ₺6.400'lik acil onarımı önler.\n</InsightCallout>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3159,6 +3273,7 @@
         ],
         "types": []
       },
+      "usage": "export function Integrations() {\n  const [syncing, setSyncing] = useState(true);\n  return (\n    <IntegrationGrid>\n      <IntegrationCard\n        name=\"Takvim\"\n        category=\"Planlama\"\n        description=\"Toplantıları görev listene ekler.\"\n        icon={<CalendarDays />}\n        connected\n        lastSync=\"Son eşitleme 5 dk önce\"\n        syncing={syncing}\n        onToggle={setSyncing}\n      />\n      <IntegrationCard\n        name=\"Depo\"\n        category=\"Dosyalar\"\n        description=\"Ekleri tek klasörde toplar.\"\n        icon={<HardDrive />}\n        onConnect={() => {}}\n      />\n    </IntegrationGrid>\n  );\n}",
       "registryDependencies": [
         "badge",
         "switch"
@@ -3194,6 +3309,7 @@
           "IsoTileProps"
         ]
       },
+      "usage": "<IsoGrid\n  hub={{ icon: <Send />, label: \"Gönderim Merkezi\" }}\n  tiles={[{ id: \"posta\", icon: <Mail />, x: 0, y: 1, label: \"E-posta\" }, { id: \"sms\", icon: <MessageSquare />, x: 5, y: 0, label: \"SMS\", tone: \"accent\" }]}\n  badges={[{ label: \"Gönderildi\", x: 82, y: 22 }]}\n  flow\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3223,6 +3339,7 @@
           "KanbanColumn"
         ]
       },
+      "usage": "<KanbanBoard\n  label=\"Sprint panosu\"\n  today=\"2026-11-04\"\n  defaultColumns={[\n    { id: \"todo\", title: \"Yapılacak\", cards: [{ id: \"1\", title: \"Fatura E-postasına PDF Eki\", due: \"2026-11-06\", assignee: { name: \"Elif Yıldız\" } }] },\n    { id: \"doing\", title: \"Sürüyor\", limit: 3, cards: [{ id: \"2\", title: \"Arama Sonuçlarını Hızlandır\", tags: [{ label: \"Altyapı\", tone: \"chart-2\" }] }] },\n    { id: \"done\", title: \"Bitti\", done: true, cards: [{ id: \"3\", title: \"Giriş Ekranı Yenilendi\" }] },\n  ]}\n/>",
       "registryDependencies": [
         "avatar",
         "badge"
@@ -3254,6 +3371,7 @@
         ],
         "types": []
       },
+      "usage": "<KbdCombo keys={[\"Ctrl\", \"K\"]} label=\"Control ve K\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3280,6 +3398,7 @@
           "KeyValueItem"
         ]
       },
+      "usage": "<KeyValueList\n  title=\"Hesap\"\n  items={[\n    { label: \"Kaynak\", value: \"Facebook Reklamı\" },\n    { label: \"Sipariş No\", value: \"INV-3105\", mono: true, action: <CopyButton value=\"INV-3105\" /> },\n    { label: \"Bakiye\", value: \"6.432,00 ₺\", tone: \"danger\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3305,6 +3424,7 @@
         ],
         "types": []
       },
+      "usage": "export function MarginLevers() {\n  const [on, setOn] = useState(true);\n  return (\n    <LeverGrid label=\"Marj Kaldıraçları\">\n      <LeverCard\n        title=\"Emek Maliyetini Tahminde Tut\"\n        effect=\"+1,5 puan\"\n        effectNote=\"aylık 27,6 bin ₺\"\n        progress={0.62}\n        checked={on}\n        onCheckedChange={setOn}\n        description=\"Montaj 7,8 saatte biter, acil işler teklife sadık kalır.\"\n        icon={<Clock />}\n      />\n    </LeverGrid>\n  );\n}",
       "registryDependencies": [
         "switch"
       ],
@@ -3331,6 +3451,7 @@
         ],
         "types": []
       },
+      "usage": "<LikeButton count={220} onToggle={(liked) => fetch(`/api/begen?l=${liked}`, { method: \"POST\" })} />",
       "registryDependencies": [
         "digit-roll"
       ],
@@ -3362,6 +3483,7 @@
           "LineSeries"
         ]
       },
+      "usage": "<LineChart\n  title=\"Kanala Göre Yeni Kayıt\"\n  unit=\"kayıt\"\n  labels={[\"Oca\", \"Şub\", \"Mar\", \"Nis\", \"May\", \"Haz\"]}\n  series={[\n    { label: \"Organik\", values: [1240, 1310, 1420, 1380, 1560, 1690], series: 1 },\n    { label: \"Reklam\", values: [860, 940, 1120, 990, 1180, 1320], series: 2 },\n    { label: \"Referans\", values: [420, 450, 510, 560, 590, 640], series: 3 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card",
         "area-chart"
@@ -3392,6 +3514,7 @@
         ],
         "types": []
       },
+      "usage": "<LiquidGlassLink href=\"/indir\" tone=\"media\" className=\"h-12 px-7\">\n  <Download aria-hidden className=\"size-4\" /> Mac için İndir\n</LiquidGlassLink>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3416,6 +3539,7 @@
         ],
         "types": []
       },
+      "usage": "<LoadingMark label=\"Rapor Hazırlanıyor\" showLabel />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3440,6 +3564,7 @@
         ],
         "types": []
       },
+      "usage": "<Magnetic>\n  <button type=\"button\" className=\"min-h-11 rounded-md bg-cta px-5 text-on-brand shadow-cta\">Hemen Başla</button>\n</Magnetic>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3467,6 +3592,7 @@
           "AnnotateType"
         ]
       },
+      "usage": "<MarkAnnotate type=\"underline\">üç komutta</MarkAnnotate>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3492,6 +3618,7 @@
         ],
         "types": []
       },
+      "usage": "<Marquee label=\"Desteklenen Biçimler\">\n  <span className=\"text-lg font-medium text-muted\">CSV</span>\n  <span className=\"text-lg font-medium text-muted\">PDF</span>\n  <span className=\"text-lg font-medium text-muted\">XLSX</span>\n  <span className=\"text-lg font-medium text-muted\">JSON</span>\n</Marquee>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3520,6 +3647,7 @@
           "LightboxItem"
         ]
       },
+      "usage": "export function Gallery() {\n  const items = [\n    { id: \"1\", title: \"Sahil\", src: \"/galeri/sahil.jpg\", alt: \"Gün batımında sahil\" },\n    { id: \"2\", title: \"Orman\", src: \"/galeri/orman.jpg\", alt: \"Sisli orman yolu\" },\n  ];\n  const box = useLightbox(items.length);\n  return (\n    <>\n      <div className=\"flex gap-2\">\n        {items.map((item, index) => (\n          <button key={item.id} type=\"button\" onClick={() => box.show(index)}>\n            <img src={item.src} alt={item.alt} className=\"size-24 rounded-lg object-cover\" />\n          </button>\n        ))}\n      </div>\n      <MediaLightbox items={items} {...box.props} />\n    </>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3551,6 +3679,7 @@
           "MentionPerson"
         ]
       },
+      "usage": "export function CommentBox() {\n  const [text, setText] = useState(\"\");\n  return (\n    <MentionTextarea\n      label=\"Yorum\"\n      placeholder=\"Birini anmak için @ yaz\"\n      people={[{ id: \"elif\", name: \"Elif Kaya\" }, { id: \"mert\", name: \"Mert Demir\" }]}\n      value={text}\n      onValueChange={setText}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3566,7 +3695,7 @@
       "name": "mesh-gradient",
       "title": "Hareketli Degrade",
       "category": "Tanıtım",
-      "description": "Kahraman ve kapanış eyleminin arkasında yavaş süzülen renk zemini; `primary`/`neutral` ton, `soft`/`vivid` yoğunluk, `grain` ya da `halftone` doku, `scrim` örtü (scrolltide.co)",
+      "description": "Kahraman ve kapanış eyleminin arkasında yavaş süzülen renk zemini; `primary`/`neutral` ton, `soft`/`vivid` yoğunluk, `grain` ya da `halftone` doku, `scrim` örtü",
       "file": "snippets/ui/mesh-gradient.tsx",
       "client": true,
       "storyId": "mesh-gradient",
@@ -3576,6 +3705,7 @@
         ],
         "types": []
       },
+      "usage": "<MeshGradient className=\"rounded-2xl px-6 py-24\" texture=\"grain\" scrim>\n  <h2 className=\"text-display font-bold text-strong\">Hemen Başla</h2>\n</MeshGradient>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3603,6 +3733,7 @@
           "MeterSegment"
         ]
       },
+      "usage": "<Meter label=\"Depolama\" value={78} valueText=\"7,8 GB / 10 GB\" hint=\"Eski ekleri silerek yer açabilirsin.\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3630,6 +3761,7 @@
           "Metric"
         ]
       },
+      "usage": "<MetricTabs\n  label=\"Mağaza Özeti\"\n  items={[\n    { id: \"revenue\", label: \"Ciro\", value: \"₺1,4 milyon\", change: 5.2, trend: [8, 9, 11, 10, 13] },\n    { id: \"returns\", label: \"İade\", value: \"%3,1\", change: -0.4, higherIsBetter: false, trend: [5, 4, 4, 3, 3] },\n  ]}\n>\n  {(id) => <p className=\"text-sm text-muted\">{id === \"revenue\" ? \"Ciro son beş haftada yükseliyor.\" : \"İade oranı geriliyor.\"}</p>}\n</MetricTabs>",
       "registryDependencies": [
         "sparkline"
       ],
@@ -3657,6 +3789,7 @@
         ],
         "types": []
       },
+      "usage": "<div className=\"flex gap-4 text-2xl font-semibold\">\n  <Money value={54590} currency=\"TRY\" />\n  <Money value={8352} currency=\"USD\" tone=\"danger\" locale=\"en-US\" />\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3681,6 +3814,7 @@
         ],
         "types": []
       },
+      "usage": "export function BudgetField() {\n  const [budget, setBudget] = useState<number | null>(25000);\n  return (\n    <MoneyField label=\"Aylık Bütçe\" value={budget} onValueChange={setBudget} max={500000} presets={[10000, 25000, 50000]} />\n  );\n}",
       "registryDependencies": [
         "input"
       ],
@@ -3710,6 +3844,7 @@
           "MorphShape"
         ]
       },
+      "usage": "export function MenuToggle() {\n  const [open, setOpen] = useState(false);\n  return (\n    <button type=\"button\" aria-expanded={open} aria-label={open ? \"Menüyü Kapat\" : \"Menüyü Aç\"} onClick={() => setOpen(!open)}>\n      <MorphIcon icon={open ? \"close\" : \"menu\"} />\n    </button>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -3726,7 +3861,7 @@
       "name": "morph-nav",
       "title": "Dönüşen Menü",
       "category": "Tanıtım",
-      "description": "Zengin alt menülü tanıtım sitesi menüsü: tek kabuk paneller arasında esner, içerik buğulanarak geçer, vurgu karosu kayar; `MorphNavGrid` hazır panel (scrolltide.co)",
+      "description": "Zengin alt menülü tanıtım sitesi menüsü: tek kabuk paneller arasında esner, içerik buğulanarak geçer, vurgu karosu kayar; `MorphNavGrid` hazır panel",
       "file": "snippets/ui/morph-nav.tsx",
       "client": true,
       "storyId": "morph-nav",
@@ -3739,6 +3874,7 @@
           "MorphNavItem"
         ]
       },
+      "usage": "import { ChartColumn, Inbox } from \"lucide-react\";\n\n<MorphNav\n  brand={<a href=\"/\">Akış</a>}\n  items={[\n    {\n      label: \"Ürün\",\n      content: (\n        <MorphNavGrid\n          links={[\n            { href: \"/gelen-kutusu\", title: \"Gelen Kutusu\", description: \"Tüm bildirimler tek listede.\", icon: Inbox },\n            { href: \"/raporlar\", title: \"Raporlar\", description: \"Haftalık özet ve grafikler.\", icon: ChartColumn },\n          ]}\n        />\n      ),\n    },\n    { label: \"Fiyat\", href: \"/fiyat\" },\n  ]}\n  action={<a href=\"/kayit\" className=\"rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary\">Başla</a>}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3767,6 +3903,7 @@
           "MultiSelectOption"
         ]
       },
+      "usage": "<MultiSelect\n  label=\"Hizmet Bölgeleri\"\n  name=\"bolge\"\n  defaultValue={[\"kadikoy\"]}\n  options={[\n    { value: \"kadikoy\", label: \"Kadıköy\", group: \"Anadolu Yakası\" },\n    { value: \"uskudar\", label: \"Üsküdar\", group: \"Anadolu Yakası\" },\n    { value: \"besiktas\", label: \"Beşiktaş\", group: \"Avrupa Yakası\" },\n    { value: \"sisli\", label: \"Şişli\", group: \"Avrupa Yakası\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3795,6 +3932,7 @@
         ],
         "types": []
       },
+      "usage": "<NoteList label=\"Notlar\">\n  <NoteCard author={{ name: \"Derin Aksoy\", handle: \"derinaksoy\" }} time=\"2026-11-26T09:00\" likes={14}>\n    {\"Sekmeler kayınca daha yumuşak hissettiriyor.\\n\\nBir şeyi oynat, gerisi takip etsin.\"}\n  </NoteCard>\n  <NoteCard author={{ name: \"Mert Kaya\" }} time=\"2026-11-24T18:30\" likes={6} replies={2} onReply={() => {}}>\n    Boş durum metnini tek cümleye indirdim, ekran çok daha sakin oldu.\n  </NoteCard>\n</NoteList>",
       "registryDependencies": [
         "avatar",
         "like-button"
@@ -3827,6 +3965,7 @@
           "Notice"
         ]
       },
+      "usage": "<NoticeDeck label=\"Duyurular\" items={[{ id: \"v3\", eyebrow: \"Yeni sürüm\", title: \"3.1 Yayında\", action: <a href=\"/surum\">Notlar</a> }]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3855,6 +3994,7 @@
           "NotificationItem"
         ]
       },
+      "usage": "export function Inbox() {\n  const [items, setItems] = useState([\n    { id: \"1\", actor: \"Elif Yıldız\", title: \"Elif Yıldız Q3 Raporuna Yorum Yaptı\", at: \"2026-11-30T14:20:00\", read: false },\n    { id: \"2\", title: \"Dışa Aktarma Hazır\", body: \"Ekim müşteri listesi indirilebilir.\", at: \"2026-11-28T09:00:00\", read: true },\n  ]);\n  return (\n    <NotificationCenter\n      items={items}\n      onMarkRead={(ids) => setItems((list) => list.map((n) => (ids.includes(n.id) ? { ...n, read: true } : n)))}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3881,6 +4021,7 @@
         ],
         "types": []
       },
+      "usage": "<NumberField label=\"Kişi Sayısı\" defaultValue={2} min={1} max={12} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3908,6 +4049,7 @@
         ],
         "types": []
       },
+      "usage": "<OfferCard\n  media={<Wallpaper scene=\"lagoon\" className=\"size-full\" />}\n  tag=\"Otel\" title=\"Kıyı Evleri\" rating={{ value: 4.8, reviews: 674 }} meta={[\"Türkiye\"]}\n  price=\"₺2.400'den\" priceUnit=\"/ gece\" action={{ label: \"İncele\", href: \"/konaklama/kiyi-evleri\" }}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3935,6 +4077,7 @@
           "OptionCard"
         ]
       },
+      "usage": "<OptionCards\n  legend=\"Nasıl Çözmek İstiyorsun?\"\n  name=\"cozum\"\n  defaultValue=\"iste\"\n  options={[\n    { value: \"iste\", title: \"Tedarikçiden Düzeltme İste\", description: \"Hazır mesaj ve güvenli bağlantı gider.\", badge: \"Önerilen\" },\n    { value: \"burada\", title: \"Burada Düzelt\", description: \"Düzeltip yeniden gönder.\", locked: { reason: \"Mevcut değil: yalnız tedarikçi değiştirebilir.\" } },\n    { value: \"reddet\", title: \"Faturayı Reddet\", description: \"Tedarikçi yeni fatura keser.\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3965,6 +4108,7 @@
           "OrbCarouselProps"
         ]
       },
+      "usage": "<OrbCarousel\n  label=\"Ses Seçimi\"\n  value=\"deniz\"\n  items={[\n    { id: \"deniz\", label: \"Deniz\" },\n    { id: \"ada\", label: \"Ada\", variant: \"globe\" },\n    { id: \"ruzgar\", label: \"Rüzgar\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -3991,6 +4135,7 @@
         ],
         "types": []
       },
+      "usage": "<Pagination page={3} pageCount={12} hrefFor={(page) => `?sayfa=${page}`} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4018,6 +4163,7 @@
           "PaletteOption"
         ]
       },
+      "usage": "<PaletteSwitcher initialPalette=\"signature\" initialTheme={null} />",
       "registryDependencies": [],
       "templateFiles": [
         "app/palettes.css",
@@ -4036,7 +4182,7 @@
       "name": "password-field",
       "title": "Şifre Alanı",
       "category": "Form Girişleri",
-      "description": "Yeni şifre (kayıt, sıfırlama, ayarlar): yazdıkça kural listesi ve dilimli güç çubuğu; `rules` ile özelleşir (scrolltide.co)",
+      "description": "Yeni şifre (kayıt, sıfırlama, ayarlar): yazdıkça kural listesi ve dilimli güç çubuğu; `rules` ile özelleşir",
       "file": "snippets/ui/password-field.tsx",
       "client": true,
       "storyId": "password-field",
@@ -4049,6 +4195,7 @@
           "PasswordRule"
         ]
       },
+      "usage": "export function NewPasswordForm() {\n  const [valid, setValid] = useState(false);\n  return (\n    <form className=\"grid max-w-sm gap-4\">\n      <PasswordField label=\"Yeni Şifre\" name=\"password\" onValidChange={setValid} />\n      <button type=\"submit\" disabled={!valid} className=\"min-h-11 rounded-lg bg-primary px-4 text-small font-medium text-on-primary disabled:opacity-50\">\n        Şifreyi Kaydet\n      </button>\n    </form>\n  );\n}",
       "registryDependencies": [
         "input"
       ],
@@ -4080,6 +4227,7 @@
           "PathEnd"
         ]
       },
+      "usage": "<PathGraph\n  label=\"Sürüm Yolu\"\n  start={{ title: \"Bugün\", meta: \"20 Kas\" }}\n  columns={[{ id: \"yap\", label: \"Yap\", nodes: [{ id: \"a\", title: \"Ödeme Servisi\", meta: \"2g · 25 Kas\", critical: true, after: [] }] }]}\n  goal={{ title: \"Çıkış\", meta: \"8 Ara\", after: [\"a\"] }}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4113,6 +4261,7 @@
           "PatternCategory"
         ]
       },
+      "usage": "<section className=\"relative isolate\">\n  <PatternBackground pattern=\"grid\" fade=\"top\" glow=\"glow-top\" />\n  …\n</section>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4139,6 +4288,7 @@
           "Permission"
         ]
       },
+      "usage": "<PermissionList title=\"Kargo Şunları Yapabilecek\" items={[{ id: \"r\", text: \"Siparişleri okur\", access: \"read\" }]} footnote=\"OAuth ile güvenli\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4169,6 +4319,7 @@
           "PhaseGroup"
         ]
       },
+      "usage": "<PhaseChecklist\n  label=\"İşe Başlama\"\n  groups={[\n    {\n      id: \"evrak\",\n      title: \"Evraklar\",\n      items: [\n        { id: \"sozlesme\", title: \"Sözleşmeyi İmzala\", state: \"done\", kind: \"form\" },\n        { id: \"banka\", title: \"Banka Bilgilerini Gir\", state: \"ready\", kind: \"form\" },\n        { id: \"egitim\", title: \"Güvenlik Eğitimi\", state: \"locked\", kind: \"scheduled\" },\n      ],\n    },\n  ]}\n  onComplete={() => {}}\n/>",
       "registryDependencies": [
         "digit-roll",
         "status-icon"
@@ -4201,6 +4352,7 @@
           "PhoneValue"
         ]
       },
+      "usage": "<PhoneField label=\"Cep Telefonu\" name=\"phone\" hint=\"Doğrulama kodu bu numaraya gider.\" />",
       "registryDependencies": [
         "input"
       ],
@@ -4230,6 +4382,7 @@
           "PixelPattern"
         ]
       },
+      "usage": "<PixelLoader pattern=\"spiral\" grid={5} label=\"Görsel üretiliyor\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4257,6 +4410,7 @@
           "PolicyCheck"
         ]
       },
+      "usage": "<PolicyChecks title=\"Politika Kontrolleri\" checks={[\n  { id: \"butce\", label: \"Pazarlama bütçesi içinde\", detail: \"₺3.860 kalıyor\", state: \"pass\" },\n  { id: \"kopya\", label: \"Mevcut aracı kopyalıyor\", detail: \"1 koltuk kayıtlı\", state: \"warn\" },\n]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4285,6 +4439,7 @@
         ],
         "types": []
       },
+      "usage": "<Popover>\n  <PopoverTrigger className=\"min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong\">Filtre</PopoverTrigger>\n  <PopoverContent title=\"Filtreler\">\n    <label className=\"flex min-h-11 items-center gap-2 text-small text-strong\">\n      <input type=\"checkbox\" defaultChecked />\n      Yalnız açık kayıtlar\n    </label>\n  </PopoverContent>\n</Popover>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4312,6 +4467,7 @@
           "TourStep"
         ]
       },
+      "usage": "export function DashboardTour() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div className=\"grid justify-items-start gap-3\">\n      <button type=\"button\" onClick={() => setOpen(true)} className=\"min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong\">\n        Turu Başlat\n      </button>\n      <p data-tour=\"ozet\" className=\"text-strong\">Bu ay 42 kayıt açıldı.</p>\n      <p data-tour=\"rapor\" className=\"text-strong\">Haftalık rapor her pazartesi hazırlanır.</p>\n      <ProductTour\n        open={open}\n        onOpenChange={setOpen}\n        steps={[\n          { target: \"ozet\", title: \"Özet\", body: \"Ayın sayıları burada görünür.\" },\n          { target: \"rapor\", title: \"Rapor\", body: \"Raporun hazırlanma gününü buradan takip et.\" },\n        ]}\n      />\n    </div>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4339,6 +4495,7 @@
           "ProfileLink"
         ]
       },
+      "usage": "import { CodeXml } from \"lucide-react\";\n<ProfileIntro\n  name=\"Deniz Aydın\"\n  updated=\"2026-11-22\"\n  cta={{ label: \"Görüşme Planla\", href: \"/iletisim\" }}\n  links={[{ label: \"Kod Deposu\", href: \"https://example.com/deniz\", icon: CodeXml, motion: \"spin\" }]}\n  email=\"deniz@ornek.example\"\n>\n  <p>İstanbul'da doğdum; ürün tasarımı yapıyorum.</p>\n</ProfileIntro>",
       "registryDependencies": [
         "animated-icon"
       ],
@@ -4366,6 +4523,7 @@
         ],
         "types": []
       },
+      "usage": "<Progress label=\"Dosya Yükleniyor\" value={64} hint=\"3 dosyadan 2 tanesi hazır.\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4397,6 +4555,7 @@
           "PromptSubmit"
         ]
       },
+      "usage": "<PromptBar\n  action=\"/planla\"\n  placeholder=\"Nereye gitmek istersin?\"\n  select={{ label: \"Misafir\", options: [{ value: \"1\", label: \"1 Misafir\" }, { value: \"2\", label: \"2 Misafir\" }], defaultValue: \"2\" }}\n  scopes={[{ value: \"otel\", label: \"Oteller\", icon: <BedDouble /> }, { value: \"ucus\", label: \"Uçuşlar\", icon: <Plane /> }]}\n  defaultScopes={[\"otel\"]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4427,6 +4586,7 @@
           "QueryResult"
         ]
       },
+      "usage": "<QueryDemo\n  fields={{ label: \"Şehir\", placeholder: \"Bir şehir yaz\", defaultValue: \"İzmir\" }}\n  presets={[{ value: \"puan\", label: \"En Yüksek Puan\" }, { value: \"fiyat\", label: \"En Uygun\" }]}\n  request={{ method: \"GET\", path: \"/v1/oteller\", params: [{ key: \"sehir\", value: \"{input}\" }, { key: \"sira\", value: \"{preset}\" }] }}\n  results={[{ title: \"Kıyı Evleri\", detail: \"Urla, İzmir\", value: \"4,8\" }]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -4456,6 +4616,7 @@
           "PollOption"
         ]
       },
+      "usage": "export function ReplyPoll() {\n  const [mine, setMine] = useState<string | null>(null);\n  return (\n    <QuickPoll\n      question=\"Hangi Yanıt Şablonu?\"\n      options={[{ id: \"kisa\", label: \"Kısa\" }, { id: \"ayrintili\", label: \"Ayrıntılı\" }]}\n      counts={{ kisa: 2, ayrintili: 1 }}\n      value={mine}\n      onValueChange={setMine}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4482,6 +4643,7 @@
         ],
         "types": []
       },
+      "usage": "<RadarChart\n  title=\"Destek Ekibi Profili\"\n  unit=\"puan\"\n  axes={[\"Hız\", \"Çözüm\", \"Üslup\", \"Bilgi\", \"Takip\", \"Kayıt\"]}\n  series={[\n    { label: \"Gündüz Ekibi\", values: [82, 74, 90, 68, 77, 85], series: 2 },\n    { label: \"Gece Ekibi\", values: [66, 81, 72, 79, 58, 70], series: 4 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -4511,6 +4673,7 @@
           "RadioOption"
         ]
       },
+      "usage": "<RadioGroup\n  name=\"teslimat\"\n  legend=\"Teslimat Yöntemi\"\n  defaultValue=\"kargo\"\n  options={[\n    { value: \"kargo\", label: \"Kargo\", hint: \"2 ile 3 iş günü\" },\n    { value: \"kurye\", label: \"Kurye\", hint: \"Aynı gün\" },\n    { value: \"magaza\", label: \"Mağazadan Teslim\", disabled: true },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4536,6 +4699,7 @@
         ],
         "types": []
       },
+      "usage": "<div className=\"grid gap-4\">\n  <Rating value={4.6} count={1284} showValue />\n  <RatingInput label=\"Puanın\" name=\"puan\" labels={[\"Çok Kötü\", \"Kötü\", \"Orta\", \"İyi\", \"Mükemmel\"]} />\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4565,6 +4729,7 @@
           "Reaction"
         ]
       },
+      "usage": "<Reactions label=\"Ekip tepkileri\" defaultValue={[{ kind: \"begen\", count: 2, mine: true }]} />",
       "registryDependencies": [
         "popover"
       ],
@@ -4593,6 +4758,7 @@
         ],
         "types": []
       },
+      "usage": "<Reasoning streaming={false} durationSec={6}>\n  Önce faturanın tarihini siparişle karşılaştırdım. İkisi uyuşmadığı için tutarı ayrıca kontrol ettim.\n</Reasoning>",
       "registryDependencies": [
         "text-shimmer"
       ],
@@ -4623,6 +4789,7 @@
           "RecordItem"
         ]
       },
+      "usage": "<RecordList\n  label=\"Talepler\"\n  items={[\n    { id: \"TLP-214\", title: \"Fatura Adresi Güncellenecek\", subtitle: \"TLP-214 · Elif Yıldız\", value: \"12 Ara\", status: <span className=\"text-small text-muted\">Açık</span>, people: [{ role: \"Atanan\", name: \"Mert Kaya\" }], href: \"/talepler/214\" },\n    { id: \"TLP-209\", title: \"Raporu Yeniden Gönder\", subtitle: \"TLP-209 · Deniz Aydın\", value: \"10 Ara\", status: <span className=\"text-small text-muted\">Beklemede</span>, people: [{ role: \"Atanan\", name: \"Derin Aksoy\" }], href: \"/talepler/209\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4650,6 +4817,7 @@
           "MapMarker"
         ]
       },
+      "usage": "export function LossByRegion() {\n  const [selected, setSelected] = useState(\"kiyi\");\n  return (\n    <RegionMap\n      title=\"Bölgeye Göre Kayıp\"\n      regions={[\n        { id: \"kiyi\", label: \"Kıyı\", path: \"M40 60H190V240H40Z\", at: [115, 150], value: 7.4 },\n        { id: \"ic\", label: \"İç Kesim\", path: \"M200 60H360V240H200Z\", at: [280, 150], value: 3.1 },\n      ]}\n      format={(v) => `%${v.toFixed(1).replace(\".\", \",\")}`}\n      selectedId={selected}\n      onSelect={setSelected}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4676,6 +4844,7 @@
           "Requirement"
         ]
       },
+      "usage": "export function Integrations() {\n  const [connected, setConnected] = useState(false);\n  return (\n    <RequirementList\n      items={[\n        { id: \"takvim\", name: \"Takvim\", icon: <Calendar />, status: \"connected\" },\n        { id: \"sohbet\", name: \"Sohbet\", icon: <MessageSquare />, status: connected ? \"connected\" : \"missing\" },\n      ]}\n      onConnect={() => setConnected(true)}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4701,6 +4870,7 @@
         ],
         "types": []
       },
+      "usage": "<RingChart\n  title=\"Tarayıcıya Göre Ziyaretçi\"\n  rings={[\n    { label: \"Chrome\", value: 4200, series: 1 },\n    { label: \"Safari\", value: 2800, series: 2 },\n    { label: \"Firefox\", value: 1300, series: 3 },\n    { label: \"Edge\", value: 900, series: 4 },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4728,6 +4898,7 @@
         ],
         "types": []
       },
+      "usage": "<Suspense fallback={null}><RouteProgress /></Suspense>",
       "registryDependencies": [
         "use-delayed-flag"
       ],
@@ -4756,6 +4927,7 @@
           "RulerSection"
         ]
       },
+      "usage": "<RulerToc\n  sections={[\n    { id: \"giris\", label: \"Hoş Geldin\" },\n    { id: \"isler\", label: \"İşler\" },\n    { id: \"iletisim\", label: \"İletişim\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4782,6 +4954,7 @@
         ],
         "types": []
       },
+      "usage": "<SankeyChart\n  title=\"Kaynağa Göre Sipariş\"\n  unit=\"ziyaretçi\"\n  sources={[{ id: \"arama\", label: \"Arama\", series: 1 }, { id: \"sosyal\", label: \"Sosyal\", series: 2 }]}\n  targets={[{ id: \"siparis\", label: \"Sipariş\" }, { id: \"sepet\", label: \"Sepet\" }]}\n  links={[\n    { source: \"arama\", target: \"siparis\", value: 420 },\n    { source: \"arama\", target: \"sepet\", value: 260 },\n    { source: \"sosyal\", target: \"siparis\", value: 180 },\n    { source: \"sosyal\", target: \"sepet\", value: 310 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -4811,6 +4984,7 @@
           "SavedView"
         ]
       },
+      "usage": "import type { SavedView } from \"@/components/ui/saved-views\";\n\nexport function TicketViews() {\n  const [views, setViews] = useState<SavedView[]>([\n    { id: \"hepsi\", label: \"Hepsi\", builtin: true },\n    { id: \"bugun\", label: \"Bugün Aranacaklar\", count: 14 },\n  ]);\n  const [view, setView] = useState(\"hepsi\");\n  return (\n    <SavedViews\n      views={views}\n      value={view}\n      onValueChange={setView}\n      onSave={(name) => {\n        setViews((list) => [...list, { id: name, label: name }]);\n        setView(name);\n      }}\n      onDelete={(id) => {\n        setViews((list) => list.filter((v) => v.id !== id));\n        setView(\"hepsi\");\n      }}\n    />\n  );\n}",
       "registryDependencies": [
         "chip"
       ],
@@ -4841,6 +5015,7 @@
           "ScatterPoint"
         ]
       },
+      "usage": "<ScatterChart\n  title=\"Kampanya Harcaması ve Yeni Kayıt\"\n  x={{ label: \"Harcama\", unit: \"bin ₺\" }}\n  y={{ label: \"Yeni Kayıt\", unit: \"kayıt\" }}\n  size={{ label: \"Tıklama\" }}\n  categories={[{ key: \"arama\", label: \"Arama Ağı\", series: 1 }, { key: \"sosyal\", label: \"Sosyal Medya\", series: 2 }]}\n  points={[\n    { label: \"Marka Araması\", x: 18, y: 640, size: 21400, category: \"arama\" },\n    { label: \"Ücretsiz Deneme\", x: 55, y: 980, size: 36200, category: \"arama\" },\n    { label: \"Kış İndirimi\", x: 24, y: 310, size: 17800, category: \"sosyal\" },\n    { label: \"Video Tanıtımı\", x: 40, y: 520, size: 26500, category: \"sosyal\" },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card",
         "line-chart"
@@ -4871,6 +5046,7 @@
           "ScheduleItem"
         ]
       },
+      "usage": "<ScheduleList items={[{ id: \"a\", at: \"2026-11-19T08:00\", time: \"08:00\",\n  day: \"Per 19\", title: \"Haftalık Özet\", detail: \"#ürün kanalına yazar\", color: 3 }]} />",
       "registryDependencies": [
         "chart-card"
       ],
@@ -4897,6 +5073,7 @@
         ],
         "types": []
       },
+      "usage": "<ScrambleText text=\"Bağlantı kuruldu\" className=\"font-mono\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4922,6 +5099,7 @@
         ],
         "types": []
       },
+      "usage": "<div className=\"grid gap-4\">\n  <ScrollFocus variant=\"title\" as=\"h2\" className=\"text-title text-strong\">\n    Vaka Çalışması\n  </ScrollFocus>\n  <ScrollFocus>\n    <div className=\"grid h-64 place-items-center rounded-xl border border-line bg-surface-raised text-muted\">Ürün Görseli</div>\n  </ScrollFocus>\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4947,6 +5125,7 @@
         ],
         "types": []
       },
+      "usage": "<ScrollHideBar edge=\"bottom\">\n  <nav aria-label=\"Sayfa İşlemleri\" className=\"flex gap-4 rounded-xl border border-line bg-surface-raised px-4 py-2 text-small text-strong\">\n    <a href=\"#ozet\" className=\"flex min-h-11 items-center\">Özet</a>\n    <a href=\"#iletisim\" className=\"flex min-h-11 items-center\">İletişim</a>\n  </nav>\n</ScrollHideBar>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -4975,6 +5154,7 @@
         ],
         "types": []
       },
+      "usage": "export function CustomerSearch() {\n  const [query, setQuery] = useState(\"\");\n  const customers = [\"Elif Yıldız\", \"Deniz Aydın\", \"Mert Kaya\"];\n  const rows = customers.filter((name) => matchesTr(name, query));\n  return (\n    <div className=\"grid max-w-sm gap-2\">\n      <SearchField label=\"Müşteri Ara\" shortcut=\"/\" resultCount={rows.length} onSearch={setQuery} />\n      <ul className=\"text-small text-muted\">\n        {rows.map((name) => (\n          <li key={name}>{name}</li>\n        ))}\n      </ul>\n    </div>\n  );\n}",
       "registryDependencies": [
         "kbd",
         "spinner",
@@ -5007,6 +5187,7 @@
           "SearchStep"
         ]
       },
+      "usage": "<SearchTrail\n  status=\"done\"\n  elapsed={8}\n  steps={[\n    { id: \"1\", query: \"ekipler bileşen kütüphanesine ne öder\", where: \"Web\", count: 5, status: \"done\", sources: [{ title: \"Fiyat Rehberi\", domain: \"ornek.example\" }] },\n    { id: \"2\", query: \"tasarım sistemi fiyatlandırma\", where: \"Forum\", count: 3, status: \"done\" },\n  ]}\n/>",
       "registryDependencies": [
         "text-shimmer"
       ],
@@ -5037,6 +5218,7 @@
           "SectionHeadingProps"
         ]
       },
+      "usage": "<SectionHeading\n  eyebrow=\"Nasıl Çalışır\"\n  title=\"Üç Adımda Yayında\"\n  soft=\"Kurulum Gerekmez\"\n  description=\"Alan adını bağla, şablonu seç, yayınla.\"\n  layout=\"center\"\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5063,6 +5245,7 @@
           "SegmentOption"
         ]
       },
+      "usage": "export function ViewSwitch() {\n  const [view, setView] = useState(\"liste\");\n  return (\n    <SegmentedControl\n      aria-label=\"Görünüm\"\n      value={view}\n      onValueChange={setView}\n      options={[\n        { value: \"liste\", label: \"Liste\" },\n        { value: \"pano\", label: \"Pano\" },\n        { value: \"takvim\", label: \"Takvim\" },\n      ]}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -5091,6 +5274,7 @@
           "SelectItem"
         ]
       },
+      "usage": "<Select\n  label=\"Ekip\"\n  name=\"ekip\"\n  placeholder=\"Ekip Seç\"\n  items={[\n    { value: \"tasarim\", label: \"Tasarım\" },\n    { value: \"urun\", label: \"Ürün\" },\n    { value: \"destek\", label: \"Destek\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5118,6 +5302,7 @@
         ],
         "types": []
       },
+      "usage": "export function TicketSelection() {\n  const [ids, setIds] = useState([\"TLP-214\", \"TLP-209\"]);\n  return (\n    <SelectionBar count={ids.length} noun=\"talep\" onClear={() => setIds([])}>\n      <SelectionAction icon={<Check />} onClick={() => setIds([])}>\n        Çözüldü\n      </SelectionAction>\n      <SelectionAction tone=\"danger\" icon={<Archive />} onClick={() => setIds([])}>\n        Arşivle\n      </SelectionAction>\n    </SelectionBar>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5146,6 +5331,7 @@
           "Session"
         ]
       },
+      "usage": "import type { Session } from \"@/components/ui/session-list\";\n\nexport function Sessions() {\n  const [sessions, setSessions] = useState<Session[]>([\n    { id: \"1\", device: \"Dizüstü Bilgisayar\", kind: \"computer\", client: \"Tarayıcı\", place: \"İstanbul\", lastSeen: \"Şimdi etkin\", current: true },\n    { id: \"2\", device: \"Telefon\", kind: \"phone\", client: \"Mobil Uygulama\", place: \"İzmir\", lastSeen: \"2 gün önce\", unusual: true },\n  ]);\n  return (\n    <SessionList\n      sessions={sessions}\n      onEnd={(id) => setSessions((list) => list.filter((s) => s.id !== id))}\n      onEndOthers={() => setSessions((list) => list.filter((s) => s.current))}\n    />\n  );\n}",
       "registryDependencies": [
         "inline-confirm"
       ],
@@ -5177,6 +5363,7 @@
           "SettingsTab"
         ]
       },
+      "usage": "<SettingsDialog\n  description=\"Hesabını ve bildirimlerini yönet.\"\n  tabs={[\n    {\n      value: \"genel\",\n      label: \"Genel\",\n      content: (\n        <SettingsSection title=\"Profil\">\n          <SettingsRow label=\"Görünen Ad\" hint=\"Yorumlarda görünür.\">\n            <input defaultValue=\"Elif Yıldız\" aria-label=\"Görünen Ad\" className=\"min-h-11 rounded-lg border border-line bg-surface px-3 text-small text-strong\" />\n          </SettingsRow>\n        </SettingsSection>\n      ),\n    },\n    {\n      value: \"bildirim\",\n      label: \"Bildirimler\",\n      content: (\n        <SettingsSection title=\"E-posta\">\n          <Switch label=\"Haftalık Özet\" hint=\"Her pazartesi e-posta ile gelir.\" defaultChecked />\n        </SettingsSection>\n      ),\n    },\n  ]}\n/>",
       "registryDependencies": [
         "dialog"
       ],
@@ -5204,6 +5391,7 @@
         ],
         "types": []
       },
+      "usage": "export function SetupProgress() {\n  const [step, setStep] = useState(2);\n  return (\n    <SetupCard\n      title=\"Kurulumu Bitir\"\n      description=\"Bina sensörlerini bağla, arızaları erken görelim.\"\n      step={step}\n      total={4}\n      onSkip={() => setStep(4)}\n      onNext={() => setStep((s) => Math.min(s + 1, 4))}\n    />\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5231,6 +5419,7 @@
           "ShareAccess"
         ]
       },
+      "usage": "export function ReportSharing() {\n  const [team, setTeam] = useState(true);\n  const [anyone, setAnyone] = useState(false);\n  return (\n    <SharePanel\n      link=\"https://pusula.example/r/r1\"\n      access={[\n        { id: \"ekip\", label: \"Ürün Ekibi\", tag: \"Ekip\", people: [\"Elif Yıldız\", \"Mert Kaya\"], checked: team, onCheckedChange: setTeam },\n        { id: \"herkes\", label: \"Bağlantıyı Bilen Herkes\", checked: anyone, onCheckedChange: setAnyone },\n      ]}\n    />\n  );\n}",
       "registryDependencies": [
         "copy-button",
         "switch"
@@ -5259,6 +5448,7 @@
         ],
         "types": []
       },
+      "usage": "export function InviteSheet() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div>\n      <button type=\"button\" onClick={() => setOpen(true)} className=\"min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong\">\n        Kişi Davet Et\n      </button>\n      <Sheet\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Kişi Davet Et\"\n        description=\"Davet bağlantısı e-posta ile gider.\"\n        footer={\n          <button type=\"button\" onClick={() => setOpen(false)} className=\"min-h-11 rounded-lg bg-primary px-4 text-small font-medium text-on-primary\">\n            Daveti Gönder\n          </button>\n        }\n      >\n        <input type=\"email\" aria-label=\"E-posta\" placeholder=\"ad@ornek.example\" className=\"min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-small text-strong\" />\n      </Sheet>\n    </div>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5286,6 +5476,7 @@
           "ShotMedia"
         ]
       },
+      "usage": "<ShotCard\n  title=\"Rezervasyon Bağlantıları\"\n  description=\"Üç süreli toplantı bağlantısı.\"\n  meta={[\"2026\", \"Ürün tasarımı\"]}\n  onOpen={() => {}}\n>\n  <div className=\"grid h-full place-items-center text-small text-muted\">Ürün Görseli</div>\n</ShotCard>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5318,6 +5509,7 @@
           "ShotGridState"
         ]
       },
+      "usage": "import type { ShotFilter } from \"@/components/ui/shot-grid\";\n\nexport function Portfolio() {\n  const works = [\n    { id: \"rezervasyon\", title: \"Rezervasyon Bağlantıları\", ratio: 1.2, tags: { tur: \"web\" } },\n    { id: \"rapor\", title: \"Haftalık Rapor\", ratio: 0.9, tags: { tur: \"mobil\" } },\n    { id: \"davet\", title: \"Ekip Daveti\", ratio: 1.4, tags: { tur: \"web\" } },\n  ];\n  const filters: ShotFilter[] = [{ key: \"tur\", label: \"Tür\", options: [{ value: \"web\", label: \"Web\" }, { value: \"mobil\", label: \"Mobil\" }] }];\n  const grid = useShotGrid({ items: works, filters });\n  return (\n    <div className=\"grid gap-4\">\n      <ShotGridToolbar grid={grid} />\n      <ShotGrid\n        grid={grid}\n        renderItem={(work) => (\n          <ShotCard title={work.title} ratio={work.ratio}>\n            <div className=\"h-full bg-surface-sunken\" />\n          </ShotCard>\n        )}\n      />\n    </div>\n  );\n}",
       "registryDependencies": [
         "scroll-hide-bar"
       ],
@@ -5350,6 +5542,7 @@
           "ShowcasePanelProps"
         ]
       },
+      "usage": "<ShowcaseStrip label=\"Ürün Sahneleri\">\n  <ShowcasePanel background=\"bg-sheen-ember\" caption=\"Tek Dokunuşla Ödeme\">\n    <ShowcaseCard>…</ShowcaseCard>\n  </ShowcasePanel>\n</ShowcaseStrip>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5377,6 +5570,7 @@
           "SignalHubProps"
         ]
       },
+      "usage": "<SignalHub\n  label=\"Yayın Hattı Durumu\"\n  mark={<Rocket />}\n  done={[\"Tasarım\", \"Metin\"]}\n  nodes={[\n    { id: \"test\", name: \"Testler\", status: \"Çalışıyor\", progress: 0.6, detail: \"48 testten 29 tanesi geçti.\" },\n    { id: \"derleme\", name: \"Derleme\", status: \"Hazır\", progress: 1, detail: \"Son derleme 3 dakika sürdü.\" },\n    { id: \"yayin\", name: \"Yayın\", status: \"Sırada\", progress: 0, detail: \"Testler bitince başlar.\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5405,6 +5599,7 @@
           "SignatureValue"
         ]
       },
+      "usage": "<SignaturePad label=\"Teslim Alan İmzası\" name=\"imza\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5434,6 +5629,7 @@
           "FooterSocial"
         ]
       },
+      "usage": "<SiteFooter\n  brand={<span className=\"font-display text-title text-strong\">Kıyı Kahve</span>}\n  tagline=\"Ege kıyısında küçük partilerle kavrulan kahve.\"\n  social={[{ label: \"E-posta\", href: \"mailto:merhaba@ornek.example\", icon: <AtSign /> }]}\n  columns={[{ title: \"Ürün\", links: [{ label: \"Abonelik\", href: \"/abonelik\" }, { label: \"Çekirdekler\", href: \"/cekirdekler\" }] }]}\n  legal=\"© 2026 Kıyı Kahve\"\n  credit=\"İzmir'de yapıldı\"\n  scene={<Wallpaper scene=\"valley\" />}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5461,6 +5657,7 @@
         ],
         "types": []
       },
+      "usage": "<section aria-busy=\"true\"> … <SkeletonCard /> … </section>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5485,6 +5682,7 @@
         ],
         "types": []
       },
+      "usage": "<SlideConfirm label=\"Ödemek için Kaydır\" confirmedLabel=\"Ödeme Gönderildi\" onConfirm={() => {}} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -5512,6 +5710,7 @@
         ],
         "types": []
       },
+      "usage": "<Slider label=\"Fiyat Aralığı\" defaultValue={[1500, 4500]} min={0} max={10000}\n  step={250} format={{ style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 }}\n  thumbLabels={[\"En Düşük Fiyat\", \"En Yüksek Fiyat\"]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5537,6 +5736,7 @@
         ],
         "types": []
       },
+      "usage": "export function SaveButton() {\n  const [saved, setSaved] = useState(false);\n  return (\n    <button type=\"button\" onClick={() => setSaved((v) => !v)} className=\"min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong\">\n      <SlotText text={saved ? \"Kaydedildi\" : \"Kaydet\"} />\n    </button>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -5567,6 +5767,7 @@
           "SortableMove"
         ]
       },
+      "usage": "<SortableList\n  label=\"Pano Bölümleri\"\n  defaultItems={[\n    { id: \"ozet\", label: \"Özet\" },\n    { id: \"gelir\", label: \"Gelir\" },\n    { id: \"talepler\", label: \"Talepler\" },\n  ]}\n  undoable\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -5594,6 +5795,7 @@
         ],
         "types": []
       },
+      "usage": "<Sparkline title=\"Son 8 haftada açılan talep sayısı\" values={[12, 18, 15, 22, 19, 27, 24, 31]} tone=\"auto\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5618,6 +5820,7 @@
         ],
         "types": []
       },
+      "usage": "<Spinner label=\"Rapor hazırlanıyor\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5644,6 +5847,7 @@
           "SplitItem"
         ]
       },
+      "usage": "<SplitButton onClick={() => {}} items={[{ label: \"Excel (.xlsx)\", onSelect: () => {} }]}>\n  CSV Olarak İndir\n</SplitButton>",
       "registryDependencies": [
         "dropdown-menu"
       ],
@@ -5675,6 +5879,7 @@
           "SpotArtName"
         ]
       },
+      "usage": "<SpotArt name=\"upload\" draw title=\"Dosya yükleme çizimi\" className=\"w-64\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5703,6 +5908,7 @@
           "StackedPoint"
         ]
       },
+      "usage": "<StackedBarChart title=\"Gün Başına Kredi\" series={[{ name: \"Destek\", color: 4 }]}\n  data={[{ label: \"Pzt\", values: [40] }]} highlight={0} unit=\"/gün\" />",
       "registryDependencies": [
         "chart-card"
       ],
@@ -5729,6 +5935,7 @@
         ],
         "types": []
       },
+      "usage": "<StageBars\n  title=\"Kayıt Hunisi\"\n  stages={[\n    { label: \"Ziyaret\", value: 1180 },\n    { label: \"Kayıt\", value: 790 },\n    { label: \"Aktif\", value: 420 },\n    { label: \"Ücretli\", value: 160 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -5757,6 +5964,7 @@
           "FlowStage"
         ]
       },
+      "usage": "<StageFlow\n  title=\"Başvuru Hunisi\"\n  stages={[\n    { label: \"Başvuru\", value: 480 },\n    { label: \"Ön Görüşme\", value: 190 },\n    { label: \"Teklif\", value: 64, note: \"Ortalama 9 gün\" },\n    { label: \"İşe Başlama\", value: 41 },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5781,6 +5989,7 @@
         ],
         "types": []
       },
+      "usage": "<Stamp tone=\"success\" label=\"Teklif Onaylandı\" date=\"27 Eylül 2026\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5807,6 +6016,7 @@
         ],
         "types": []
       },
+      "usage": "<StatGrid>\n  <Stat label=\"Aylık Gelir\" value=\"482.300\" unit=\"TL\" change={8.4} changeLabel=\"geçen aya göre\" />\n  <Stat label=\"Açık Talep\" value={27} change={-12} positiveIsGood={false} />\n  <Stat label=\"Yanıt Süresi\" value=\"3,2\" unit=\"saat\" note=\"Hedef 4 saatin altında.\" />\n</StatGrid>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5834,6 +6044,7 @@
           "StripItem"
         ]
       },
+      "usage": "<StatStrip\n  divided\n  items={[\n    { value: \"%99\", label: \"İşlem Başarı Oranı\" },\n    { value: \"1.200\", label: \"Aktif Ekip\" },\n    { value: \"4 dk\", label: \"Ortalama Kurulum\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5860,6 +6071,7 @@
           "StatefulButtonStatus"
         ]
       },
+      "usage": "<StatefulButton onAction={async () => {}} successLabel=\"Kaydedildi\">\n  Kaydet\n</StatefulButton>",
       "registryDependencies": [
         "spinner"
       ],
@@ -5894,6 +6106,7 @@
           "StatusTone"
         ]
       },
+      "usage": "import type { Status } from \"@/components/ui/status-icon\";\n\nexport function TaskStatus() {\n  const [status, setStatus] = useState<Status>(\"progress\");\n  return (\n    <div className=\"flex items-center gap-3\">\n      <StatusIcon status=\"blocked\" label=\"Durum: Engel Var\" />\n      <StatusPicker value={status} onValueChange={setStatus} />\n    </div>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -5922,6 +6135,7 @@
           "StatusItem"
         ]
       },
+      "usage": "<StatusList title=\"Sistem Durumu\" items={[{ id: \"g\", label: \"Gönderim\", status: \"operational\" }]} incident=\"Son olay 3 Ara · 18 dakikada çözüldü\" />",
       "registryDependencies": [
         "badge"
       ],
@@ -5959,6 +6173,7 @@
         ],
         "types": []
       },
+      "usage": "export function AccountSetup() {\n  const [step, setStep] = useState(0);\n  return (\n    <StepFlow step={step} total={2} onStepChange={setStep} label=\"Hesap Kurulumu\">\n      <StepLayout\n        brand={<span className=\"text-base font-semibold text-strong\">Hesap Kurulumu</span>}\n        bar={\n          step === 0 ? (\n            <StepAction to={1}>Ekibini Davet Et</StepAction>\n          ) : (\n            <>\n              <StepBack />\n              <StepAction arrow={false} onClick={() => setStep(0)}>Kurulumu Bitir</StepAction>\n            </>\n          )\n        }\n      >\n        <StepHeading>{step === 0 ? \"Deponu Adlandır\" : \"Ekibini Davet Et\"}</StepHeading>\n        <StepItem order={1}>\n          <p className=\"text-base text-muted\">{step === 0 ? \"Siparişler bu adla etiketlenir.\" : \"Davet bağlantısı e-posta ile gider.\"}</p>\n        </StepItem>\n      </StepLayout>\n    </StepFlow>\n  );\n}",
       "registryDependencies": [
         "spinner",
         "use-delayed-flag"
@@ -5991,6 +6206,7 @@
           "RailStep"
         ]
       },
+      "usage": "<StepRail\n  current={1}\n  steps={[\n    { icon: <Pencil />, title: \"Kaydol\", description: \"Hesabını birkaç dakikada aç.\" },\n    { icon: <Users />, title: \"Ekibini Ekle\", description: \"Davet bağlantısını paylaş.\" },\n    { icon: <Rocket />, title: \"Yayınla\", description: \"İlk projeni yayına al.\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6018,6 +6234,7 @@
           "StepTabsProps"
         ]
       },
+      "usage": "<StepTabs\n  label=\"Nasıl Çalışır\"\n  defaultValue=\"sec\"\n  steps={[\n    { id: \"ciz\", title: \"Çiz ya da Anlat\", description: \"Bir taslak yükle ya da ne istediğini yaz.\", panel: <p>Taslağını buraya bırak.</p> },\n    { id: \"sec\", title: \"Alanı Seç\", description: \"Haritada yerini işaretle.\", panel: <p>Sınırları haritada belirle.</p> },\n    { id: \"uret\", title: \"Yapıyı Üret\", description: \"İlk sürüm saniyeler içinde hazır.\", panel: <p>Her parçası düzenlenebilir.</p> },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6046,6 +6263,7 @@
           "Step"
         ]
       },
+      "usage": "<Stepper\n  aria-label=\"Sipariş Adımları\"\n  current={1}\n  steps={[\n    { label: \"Sepet\" },\n    { label: \"Teslimat\", description: \"Adres ve kargo\" },\n    { label: \"Ödeme\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6074,6 +6292,7 @@
           "StoryCardProps"
         ]
       },
+      "usage": "<StoryGrid>\n  <StoryCard\n    tone=\"photo\"\n    background={<Wallpaper scene=\"dunes\" />}\n    logo=\"Kıyı Kahve\"\n    quote=\"Siparişleri artık tek ekrandan takip ediyoruz.\"\n    href=\"/hikayeler/kiyi-kahve\"\n  />\n  <StoryCard\n    tone=\"plain\"\n    logo=\"Pusula Atölye\"\n    quote=\"Haftalık rapor bir saat yerine beş dakika sürüyor.\"\n    author={{ name: \"Elif Yıldız\", role: \"Operasyon Sorumlusu\" }}\n    href=\"/hikayeler/pusula-atolye\"\n  />\n</StoryGrid>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6099,6 +6318,7 @@
         ],
         "types": []
       },
+      "usage": "<StreamText text=\"Raporu hazırladım. Ekim ayında açılan talepler geçen aya göre azaldı.\" streaming={false} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6126,6 +6346,7 @@
           "BloomOptions"
         ]
       },
+      "usage": "export function FinishSetup() {\n  const pageRef = useRef<HTMLDivElement>(null);\n  const celebrate = useSuccessBloom(pageRef);\n  return (\n    <div ref={pageRef} className=\"rounded-xl border border-line bg-surface p-6\">\n      <button type=\"button\" onClick={(event) => celebrate(event.currentTarget)} className=\"min-h-11 rounded-lg bg-primary px-4 text-small font-medium text-on-primary\">\n        Kurulumu Bitir\n      </button>\n    </div>\n  );\n}",
       "registryDependencies": [
         "burst"
       ],
@@ -6159,6 +6380,7 @@
           "PalettePosterProps"
         ]
       },
+      "usage": "<PalettePoster background=\"bg-sheen-ember\" ink=\"light\" inkTop=\"dark\" eyebrow=\"Sıcak · Gece\" index=\"01 / 05\" title={<>Kor<br />Akşamı</>} colors={[{ value: \"#…\", name: \"Şeftali\" }]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6186,6 +6408,7 @@
           "SwipeAction"
         ]
       },
+      "usage": "export function MailList() {\n  const [rows, setRows] = useState([\"Kira Sözleşmesi\", \"Haftalık Özet\"]);\n  const remove = (title: string) => setRows((list) => list.filter((r) => r !== title));\n  return (\n    <SwipeList label=\"Gelen Kutusu\">\n      {rows.map((title) => (\n        <SwipeRow\n          key={title}\n          label={title}\n          fullSwipe\n          actions={[\n            { key: \"arsiv\", label: \"Arşivle\", icon: <Archive />, onAction: () => remove(title) },\n            { key: \"sil\", label: \"Sil\", icon: <Trash2 />, tone: \"danger\", onAction: () => remove(title) },\n          ]}\n        >\n          <p className=\"p-4 text-small text-strong\">{title}</p>\n        </SwipeRow>\n      ))}\n    </SwipeList>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6211,6 +6434,7 @@
         ],
         "types": []
       },
+      "usage": "<Switch label=\"Haftalık Özet\" hint=\"Her pazartesi e-posta ile gelir.\" name=\"ozet\" defaultChecked />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6239,6 +6463,7 @@
           "TabLink"
         ]
       },
+      "usage": "<Tabs\n  aria-label=\"Hesap Ayarları\"\n  defaultValue=\"profil\"\n  items={[\n    { value: \"profil\", label: \"Profil\", panel: <p className=\"text-small text-body\">Adın ve fotoğrafın ekibine görünür.</p> },\n    { value: \"uyeler\", label: \"Üyeler\", count: 4, panel: <p className=\"text-small text-body\">4 kişi bu çalışma alanında.</p> },\n    { value: \"fatura\", label: \"Fatura\", panel: <p className=\"text-small text-body\">Son fatura 1 Aralık tarihli.</p> },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -6265,6 +6490,7 @@
         ],
         "types": []
       },
+      "usage": "<TagInput label=\"Beceriler\" suggestions={[\"Figma\", \"React\", \"Kullanıcı Araştırması\"]}\n  defaultValue={[\"Figma\"]} name=\"beceri\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/motion.ts",
@@ -6298,6 +6524,7 @@
           "Task"
         ]
       },
+      "usage": "<TaskList\n  title=\"Bu Haftanın İşleri\"\n  today=\"2026-11-04\"\n  defaultTasks={[\n    { id: \"1\", title: \"Sprint sunumunu hazırla\", done: false, priority: \"high\", due: \"2026-11-05\" },\n    { id: \"2\", title: \"Yayın notlarını yaz\", done: false, subtasks: [{ id: \"a\", title: \"Taslak\", done: true }, { id: \"b\", title: \"Gözden geçirme\", done: false }] },\n    { id: \"3\", title: \"Müşteri görüşmesini planla\", done: true },\n  ]}\n/>",
       "registryDependencies": [
         "checkbox"
       ],
@@ -6328,6 +6555,7 @@
           "TerminalLine"
         ]
       },
+      "usage": "<Terminal title=\"kurulum\" lines={[{ kind: \"command\", text: \"npm i @ahmetakyapi/ui\" }, { kind: \"output\", text: \"eklendi 3 paket\", tone: \"success\" }]} />",
       "registryDependencies": [
         "copy-button"
       ],
@@ -6356,6 +6584,7 @@
         ],
         "types": []
       },
+      "usage": "<TextShimmer live>Asistan yanıt yazıyor…</TextShimmer>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6380,6 +6609,7 @@
         ],
         "types": []
       },
+      "usage": "<Textarea label=\"Teslimat Notu\" maxLength={280} minRows={3}\n  hint=\"Kapı kodu, kat, zil adı gibi kurye için bilgiler.\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6406,6 +6636,7 @@
           "OrbState"
         ]
       },
+      "usage": "<ThinkingOrb state=\"thinking\" size={96} label=\"Asistan düşünüyor\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6432,6 +6663,7 @@
           "TickMeterProps"
         ]
       },
+      "usage": "<div className=\"grid gap-4\">\n  <TickMeter label=\"Biten Görev\" value={31} max={50} text=\"%62\" valueText=\"31 / 50 görev, %62\" />\n  <TickMeter label=\"Ödeme Ekranı\" value={9} max={6} planned={2} text=\"9 / 6 gün\" />\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6456,6 +6688,7 @@
         ],
         "types": []
       },
+      "usage": "<TickRuler\n  label=\"Toplantı Saati\"\n  min={480}\n  max={1200}\n  step={15}\n  majorEvery={4}\n  defaultValue={585}\n  format={(v) => `${String(Math.floor(v / 60)).padStart(2, \"0\")}.${String(v % 60).padStart(2, \"0\")}`}\n/>",
       "registryDependencies": [
         "digit-roll"
       ],
@@ -6483,6 +6716,7 @@
         ],
         "types": []
       },
+      "usage": "<TiltCard className=\"rounded-xl bg-overlay p-6 shadow-raised\">\n  <h3 className=\"text-strong\">Ekip Planı</h3>\n  <p className=\"text-body\">Aylık ₺490, on kullanıcıya kadar.</p>\n</TiltCard>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6508,6 +6742,7 @@
         ],
         "types": []
       },
+      "usage": "<TimeField label=\"Randevu Saati\" defaultValue=\"14:30\" minuteStep={5} name=\"saat\" />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6534,6 +6769,7 @@
         ],
         "types": []
       },
+      "usage": "export function SummaryTime() {\n  const [minutes, setMinutes] = useState(570);\n  return <TimeScrubber label=\"Günlük Özet Saati\" value={minutes} onValueChange={setMinutes} />;\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6560,6 +6796,7 @@
           "TimelineEvent"
         ]
       },
+      "usage": "<Timeline\n  events={[\n    { id: \"1\", at: \"2026-12-01T09:00\", when: \"1 Aralık\", title: \"Talep Açıldı\", tone: \"primary\" },\n    { id: \"2\", at: \"2026-12-02T14:30\", when: \"2 Aralık\", title: \"Teklif Gönderildi\", description: \"Yanıt üç gün içinde bekleniyor.\" },\n    { id: \"3\", at: \"2026-12-05T11:00\", when: \"5 Aralık\", title: \"Teklif Onaylandı\", tone: \"success\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6588,6 +6825,7 @@
           "ToastOptions"
         ]
       },
+      "usage": "import { toast } from \"@/components/ui/toast\";\n\nexport function ToastDemo() {\n  return (\n    <div className=\"flex flex-wrap gap-3\">\n      <Toaster />\n      <button type=\"button\" onClick={() => toast.success(\"Taslak Kaydedildi\")} className=\"min-h-11 rounded-lg border border-line px-4 text-small text-strong\">\n        Kaydet\n      </button>\n      <button type=\"button\" onClick={() => toast.error(\"Ödeme Alınamadı\", { description: \"Kart limiti yetersiz.\" })} className=\"min-h-11 rounded-lg border border-line px-4 text-small text-strong\">\n        Ödeme Yap\n      </button>\n      <button type=\"button\" onClick={() => toast.undo(\"3 dosya silindi\", () => toast.success(\"Dosyalar geri alındı\"))} className=\"min-h-11 rounded-lg border border-line px-4 text-small text-strong\">\n        Dosyaları Sil\n      </button>\n    </div>\n  );\n}",
       "registryDependencies": [
         "spinner"
       ],
@@ -6618,6 +6856,7 @@
           "TocSection"
         ]
       },
+      "usage": "<TocNav\n  label=\"Bu Sayfada\"\n  sections={[\n    { id: \"ayar-profil\", label: \"Profil\" },\n    { id: \"ayar-bildirim\", label: \"Bildirimler\" },\n    { id: \"ayar-fatura\", label: \"Fatura\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6644,6 +6883,7 @@
           "ToggleGroupItem"
         ]
       },
+      "usage": "import { Bold, Italic, Underline } from \"lucide-react\";\n<ToggleGroup\n  aria-label=\"Metin Biçimi\"\n  multiple\n  defaultValue={[\"bold\"]}\n  items={[\n    { value: \"bold\", label: \"Kalın\", icon: Bold, iconOnly: true, shortcut: [\"⌘\", \"B\"] },\n    { value: \"italic\", label: \"İtalik\", icon: Italic, iconOnly: true },\n    { value: \"underline\", label: \"Altı Çizili\", icon: Underline, iconOnly: true },\n  ]}\n/>",
       "registryDependencies": [
         "kbd",
         "tooltip"
@@ -6673,6 +6913,7 @@
         ],
         "types": []
       },
+      "usage": "<div className=\"grid gap-6\">\n  <ToneText as=\"h1\" className=\"text-display\">\n    Daha Akıllı <ToneText.Soft>Finans Yönetimi</ToneText.Soft>\n  </ToneText>\n  <ToneText as=\"h2\" fade=\"in\" className=\"text-title\">\n    Modern İşletmeler için Enerji Zekası\n  </ToneText>\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6699,6 +6940,7 @@
           "ToolCallStatus"
         ]
       },
+      "usage": "<ToolCall name=\"calendar.search\" label=\"Takvim Araması\" status=\"success\" durationMs={840} input={{ gün: \"perşembe\" }} output=\"3 boş aralık\" />",
       "registryDependencies": [
         "border-beam",
         "text-shimmer"
@@ -6732,6 +6974,7 @@
           "PolicyGroup"
         ]
       },
+      "usage": "import type { PolicyGroup } from \"@/components/ui/tool-policy-list\";\n\nexport function ToolPermissions() {\n  const groups: PolicyGroup[] = [\n    { id: \"okuma\", label: \"Okuma Araçları\", kind: \"read\", tools: [{ id: \"ara\", name: \"Kayıt Ara\", description: \"Müşteri kayıtlarını listeler.\" }] },\n    { id: \"yazma\", label: \"Yazma Araçları\", kind: \"write\", tools: [{ id: \"sil\", name: \"Kayıt Sil\", description: \"Kaydı kalıcı olarak siler.\" }] },\n  ];\n  const [policy, setPolicy] = useState(() => defaultToolPolicies(groups));\n  return <ToolPolicyList groups={groups} value={policy} onValueChange={setPolicy} />;\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6759,6 +7002,7 @@
         ],
         "types": []
       },
+      "usage": "import { Settings } from \"lucide-react\";\n<div className=\"flex items-center gap-4\">\n  <Tooltip label=\"Ayarları Aç\">\n    <IconButton icon={Settings} aria-label=\"Ayarları Aç\" showTitle={false} />\n  </Tooltip>\n  <InfoTip label=\"F/K Nedir\">Fiyatın hisse başına kara oranı.</InfoTip>\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6785,6 +7029,7 @@
         ],
         "types": []
       },
+      "usage": "<TrackBarChart\n  title=\"Aylık Kazanç\"\n  ticks={[0, 5000, 10000]}\n  format={(value) => `₺${value.toLocaleString(\"tr-TR\")}`}\n  data={[\n    { label: \"Oca\", value: 4200 },\n    { label: \"Şub\", value: 5100 },\n    { label: \"Mar\", value: 6800 },\n    { label: \"Nis\", value: 5900 },\n    { label: \"May\", value: 7462 },\n    { label: \"Haz\", value: 3900 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -6814,6 +7059,7 @@
           "TreeTableRow"
         ]
       },
+      "usage": "<TreeTable\n  caption=\"Departman Bütçesi\"\n  defaultExpanded={[\"urun\"]}\n  columns={[\n    { key: \"ad\", header: \"Kalem\" },\n    { key: \"tutar\", header: \"Tutar\", numeric: true },\n  ]}\n  rows={[\n    {\n      id: \"urun\",\n      cells: { ad: \"Ürün\", tutar: \"420.000 TL\" },\n      children: [\n        { id: \"tasarim\", cells: { ad: \"Tasarım\", tutar: \"180.000 TL\" } },\n        { id: \"arastirma\", cells: { ad: \"Araştırma\", tutar: \"240.000 TL\" } },\n      ],\n    },\n    { id: \"destek\", cells: { ad: \"Destek\", tutar: \"95.000 TL\" } },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6841,6 +7087,7 @@
           "TreeNode"
         ]
       },
+      "usage": "<TreeView\n  aria-label=\"Proje Dosyaları\"\n  defaultExpanded={[\"app\"]}\n  nodes={[\n    {\n      id: \"app\",\n      label: \"app\",\n      icon: <Folder />,\n      children: [\n        { id: \"page\", label: \"page.tsx\", icon: <FileCode /> },\n        { id: \"layout\", label: \"layout.tsx\", icon: <FileCode /> },\n      ],\n    },\n    { id: \"readme\", label: \"README.md\", icon: <FileText /> },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6871,6 +7118,7 @@
           "TreemapRect"
         ]
       },
+      "usage": "<TreemapChart title=\"Depolama Dağılımı\" unit=\"GB\" items={[\n  { label: \"Görseller\", value: 38.4 }, { label: \"Videolar\", value: 31 },\n]} />",
       "registryDependencies": [
         "chart-card"
       ],
@@ -6897,6 +7145,7 @@
         ],
         "types": []
       },
+      "usage": "<TrustLine items={[\"Apple onaylı\", \"İmzalı\", \"Gatekeeper'dan temiz açılır\"]} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6923,6 +7172,7 @@
         ],
         "types": []
       },
+      "usage": "<TypePoster word=\"Kıyı\" caption=\"Yeni Yazı Tipi · 2026\" handle=\"@kiyi.example\" stretch=\"wide\" background={<Wallpaper scene=\"lagoon\" />} />",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6953,6 +7203,7 @@
           "UptimeDay"
         ]
       },
+      "usage": "<UptimeBar\n  name=\"Ödeme API\"\n  legend\n  days={[\n    { date: \"2026-12-21\", status: \"up\" },\n    { date: \"2026-12-22\", status: \"down\", downtimeMin: 18, note: \"Ödeme yanıtları gecikti.\" },\n    { date: \"2026-12-23\", status: \"maintenance\" },\n    { date: \"2026-12-24\", status: \"up\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -6979,6 +7230,7 @@
           "UsageWindow"
         ]
       },
+      "usage": "<UsageLimits\n  plan=\"Pro\"\n  windows={[\n    { label: \"5 Saatlik Limit\", used: 0.38, resetText: \"2 sa 46 dk sonra\" },\n    { label: \"Haftalık · Bütün Modeller\", used: 0.83, resetText: \"Salı günü sıfırlanır\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7004,6 +7256,7 @@
         ],
         "types": []
       },
+      "usage": "export function SaveButton() {\n  const [busy, setBusy] = useState(false);\n  const spinning = useDelayedFlag(busy, 100, 500);\n  const save = () => {\n    setBusy(true);\n    setTimeout(() => setBusy(false), 1200);\n  };\n  return (\n    <button type=\"button\" aria-busy={busy} disabled={busy} onClick={save} className=\"min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong\">\n      {spinning ? \"Kaydediliyor\" : \"Kaydet\"}\n    </button>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [],
       "npm": {},
@@ -7025,6 +7278,7 @@
           "DiffRow"
         ]
       },
+      "usage": "<ValueDiff\n  rows={[\n    { label: \"Faturada Yazan\", groups: [\"100\", \"3847\", \"2560\", \"0003\"], tone: \"bad\", note: \"Tedarikçi faturaya elle yazmış\" },\n    { label: \"Doğrulanmış Kayıt\", groups: [\"100\", \"3847\", \"2650\", \"0003\"], tone: \"good\", note: \"Vergi sicilinden 3 Mart'ta doğrulandı\" },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7051,6 +7305,7 @@
         ],
         "types": []
       },
+      "usage": "export function VoiceComposer() {\n  const [recording, setRecording] = useState(false);\n  const [playing, setPlaying] = useState(false);\n  return (\n    <div className=\"grid max-w-sm gap-3\">\n      <VoiceNotePlayer\n        peaks={[0.2, 0.6, 0.9, 0.5, 0.7, 0.3, 0.6, 0.2]}\n        durationSec={42}\n        playing={playing}\n        onToggle={() => setPlaying((v) => !v)}\n      />\n      <VoiceNote\n        recording={recording}\n        levels={[0.2, 0.5, 0.8, 0.4, 0.6, 0.3]}\n        onStart={() => setRecording(true)}\n        onCancel={() => setRecording(false)}\n        onSend={() => setRecording(false)}\n      />\n    </div>\n  );\n}",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7077,6 +7332,7 @@
         ],
         "types": []
       },
+      "usage": "<WaffleChart\n  title=\"Sipariş Kaynağı\"\n  items={[\n    { label: \"Site\", value: 640 },\n    { label: \"Mobil Uygulama\", value: 280 },\n    { label: \"Mağaza\", value: 120 },\n  ]}\n/>",
       "registryDependencies": [
         "chart-card"
       ],
@@ -7108,6 +7364,7 @@
           "WallpaperScene"
         ]
       },
+      "usage": "<div className=\"relative aspect-[16/10] overflow-hidden rounded-2xl\">\n  <Wallpaper scene=\"lagoon\" className=\"absolute inset-0\" />\n</div>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7132,6 +7389,7 @@
         ],
         "types": []
       },
+      "usage": "<WaterfallChart\n  title=\"Aylık Gelir Köprüsü\"\n  start={{ label: \"Kasım\", value: 412 }}\n  steps={[\n    { label: \"Yeni Müşteri\", value: 64 },\n    { label: \"Yükseltme\", value: 28 },\n    { label: \"Kayıp\", value: -31 },\n  ]}\n  endLabel=\"Aralık\"\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7161,6 +7419,7 @@
           "CalendarEvent"
         ]
       },
+      "usage": "<WeekCalendar\n  week=\"2026-12-21\"\n  weekdaysOnly\n  events={[\n    { id: \"1\", title: \"Haftalık Planlama\", start: \"2026-12-21T09:30\", end: \"2026-12-21T10:30\", location: \"Toplantı Odası\" },\n    { id: \"2\", title: \"Tasarım İncelemesi\", start: \"2026-12-23T14:00\", end: \"2026-12-23T15:00\", series: 2 },\n    { id: \"3\", title: \"Müşteri Görüşmesi\", start: \"2026-12-24T11:00\", end: \"2026-12-24T12:00\", series: 3, attendees: [\"Elif Yıldız\", \"Mert Kaya\"] },\n  ]}\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7189,6 +7448,7 @@
           "WheelOption"
         ]
       },
+      "usage": "<WheelPickerGroup label=\"Randevu Saati\">\n  <WheelPicker label=\"Saat\" defaultValue=\"14\" options={[\"09\", \"10\", \"11\", \"14\", \"15\", \"16\"].map((v) => ({ value: v, label: v }))} />\n  <span aria-hidden>:</span>\n  <WheelPicker label=\"Dakika\" defaultValue=\"30\" options={[\"00\", \"15\", \"30\", \"45\"].map((v) => ({ value: v, label: v }))} />\n</WheelPickerGroup>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7218,6 +7478,7 @@
           "WorkflowTraceProps"
         ]
       },
+      "usage": "<WorkflowTrace\n  title=\"Sipariş Gecikmesi Algılandı\"\n  subtitle=\"Sipariş #34532 · 2 dk önce\"\n  steps={[\n    { title: \"Gecikme Tespit Edildi\", detail: \"Kargo 2 gündür aynı aktarma merkezinde\", time: \"09.42\", tone: \"danger\" },\n    { title: \"Müşteriye Bilgi Verildi\", time: \"09.43\", tone: \"primary\" },\n  ]}\n  result={{ title: \"Çözüldü\", detail: \"Bütün sistemler eşitlendi\", time: \"09.47\" }}\n  animate\n/>",
       "registryDependencies": [],
       "templateFiles": [
         "lib/utils.ts"
@@ -7246,6 +7507,7 @@
           "Workspace"
         ]
       },
+      "usage": "export function TeamSwitcher() {\n  const [current, setCurrent] = useState(\"atolye\");\n  return (\n    <WorkspaceSwitcher\n      value={current}\n      onValueChange={setCurrent}\n      workspaces={[\n        { id: \"atolye\", name: \"Pusula Atölye\", subtitle: \"Cari Hesaplar\" },\n        { id: \"kuzey\", name: \"Kuzeyova\", subtitle: \"Yönetici\" },\n      ]}\n      footer={<DropdownMenuItem icon={<Plus />}>Yeni Çalışma Alanı</DropdownMenuItem>}\n    />\n  );\n}",
       "registryDependencies": [
         "dropdown-menu"
       ],
@@ -7254,6 +7516,148 @@
       ],
       "npm": {
         "@base-ui/react": "1.8.0",
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.51.0",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    }
+  ],
+  "templateItems": [
+    {
+      "name": "button",
+      "installedAs": "ds-button",
+      "title": "Button",
+      "category": "Temel",
+      "description": "Birincil, ikincil, sessiz ve tehlikeli eylemler; bağlantı görünümü için ButtonLink.",
+      "file": "templates/landing/components/ui/Button.tsx",
+      "client": false,
+      "storyId": "button",
+      "exports": {
+        "values": [
+          "BUTTON_VARIANTS",
+          "BUTTON_SIZES",
+          "buttonClass",
+          "Button",
+          "ButtonLink"
+        ],
+        "types": [
+          "ButtonVariant",
+          "ButtonSize"
+        ]
+      },
+      "usage": "<div className=\"flex flex-wrap gap-3\">\n  <Button type=\"submit\">Kaydet</Button>\n  <Button variant=\"secondary\">Vazgeç</Button>\n  <ButtonLink href=\"/ayarlar\" variant=\"ghost\">Ayarlara Dön</ButtonLink>\n</div>",
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/ds-utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "field",
+      "installedAs": "ds-field",
+      "title": "Field",
+      "category": "Temel",
+      "description": "Etiket, giriş, yardım ve hata metni birbirine bağlı form alanı.",
+      "file": "templates/landing/components/ui/Field.tsx",
+      "client": false,
+      "storyId": "field",
+      "exports": {
+        "values": [
+          "Field"
+        ],
+        "types": []
+      },
+      "usage": "<Field label=\"E-posta\" name=\"email\" type=\"email\" autoComplete=\"email\" hint=\"Fatura bu adrese gider.\" required />",
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/ds-utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "page-header",
+      "installedAs": "ds-page-header",
+      "title": "PageHeader",
+      "category": "Temel",
+      "description": "Uygulama sayfasının tek başlığı: künye, açıklama ve sağda tek eylem.",
+      "file": "templates/landing/components/ui/PageHeader.tsx",
+      "client": false,
+      "storyId": "page-header",
+      "exports": {
+        "values": [
+          "PageHeader"
+        ],
+        "types": []
+      },
+      "usage": "<PageHeader title=\"Faturalar\" description=\"Bu ay kesilen ve bekleyen bütün faturalar.\" />",
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/ds-utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "panel",
+      "installedAs": "ds-panel",
+      "title": "Panel",
+      "category": "Temel",
+      "description": "Sayfanın temel yüzeyi ve başlık satırı.",
+      "file": "templates/landing/components/ui/Panel.tsx",
+      "client": false,
+      "storyId": "panel",
+      "exports": {
+        "values": [
+          "Panel",
+          "PanelHeader"
+        ],
+        "types": []
+      },
+      "usage": "<Panel>\n  <PanelHeader title=\"Son Ödemeler\" meta=\"Son otuz gün\" />\n  <p className=\"text-base text-body\">Bu dönemde üç ödeme alındı.</p>\n</Panel>",
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/ds-utils.ts"
+      ],
+      "npm": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.0"
+      },
+      "palettes": false
+    },
+    {
+      "name": "theme-toggle",
+      "installedAs": "ds-theme-toggle",
+      "title": "ThemeToggle",
+      "category": "Temel",
+      "description": "Açık ve koyu tema arasında geçiş; tercih çerezde kalır.",
+      "file": "templates/landing/components/ui/ThemeToggle.tsx",
+      "client": true,
+      "storyId": "theme-toggle",
+      "exports": {
+        "values": [
+          "ThemeToggle"
+        ],
+        "types": []
+      },
+      "usage": "<ThemeToggle initialTheme=\"light\" />",
+      "registryDependencies": [],
+      "templateFiles": [
+        "lib/ds-theme.ts",
+        "lib/ds-utils.ts"
+      ],
+      "npm": {
         "clsx": "^2.1.1",
         "lucide-react": "^1.51.0",
         "tailwind-merge": "^3.7.0"

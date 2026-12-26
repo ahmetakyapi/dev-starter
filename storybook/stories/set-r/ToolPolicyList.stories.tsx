@@ -46,7 +46,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ajanın her aracı için kalıcı izin düzeyi: İzin Ver, Sor (her çağrıda insan onayı), Otomatik (onaysız). Okuyan ve yazan/silen araçlar ayrı gruplarda; grup başlığı hepsini birden ayarlar. Güvenli başlangıç `defaultToolPolicies`: okuyan İzin Ver, yazan Sor. Yazan araçta Otomatik seçilince uyarı satırı çıkar. Politika sunucuda saklanır ve orada uygulanır (`rules/agentic-ui.md` § 2). Sakin Akış turundan (yalnız davranış).",
+          "Ajanın her aracı için kalıcı izin düzeyi: İzin Ver, Sor (her çağrıda insan onayı), Otomatik (onaysız). Okuyan ve yazan/silen araçlar ayrı gruplarda; grup başlığı hepsini birden ayarlar. Güvenli başlangıç `defaultToolPolicies`: okuyan İzin Ver, yazan Sor. Yazan araçta Otomatik seçilince uyarı satırı çıkar. Politika sunucuda saklanır ve orada uygulanır (`rules/agentic-ui.md` § 2). Sakin Akış turu.",
       },
     },
   },

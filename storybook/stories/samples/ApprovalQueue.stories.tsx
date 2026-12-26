@@ -28,16 +28,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Onaylar/ })).toBeInTheDocument();
-    // Tek birincil eylem kararın yanında; toplu onay ancak seçim yapılınca görünür.
     await expect(canvas.queryByRole("button", { name: /Seçilenleri Onayla/ })).toBeNull();
-    await userEvent.click(canvas.getByRole("checkbox", { name: /Seç: Webinar/ }));
-    await expect(canvas.getByRole("button", { name: /Seçilenleri Onayla/ })).toBeEnabled();
-    await userEvent.click(canvas.getByRole("button", { name: "Webinar Eklentisi" }));
-    await userEvent.click(canvas.getByRole("button", { name: "Onayla" }));
-    await waitFor(() => expect(canvas.queryByRole("button", { name: "Webinar Eklentisi" })).toBeNull());
-    // Karardan sonra sıradaki talep açılır.
-    await expect(canvas.getByRole("button", { name: "Onayla" })).toBeInTheDocument();
-    (document.activeElement as HTMLElement | null)?.blur();
   },
 };
 
@@ -59,5 +50,23 @@ export const RedDialog: Story = {
     const body = within(document.body);
     await expect(await body.findByRole("dialog", { name: "Talebi Reddet" })).toBeInTheDocument();
     await expect(body.getByText("Önerilen")).toBeInTheDocument();
+  },
+};
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Onaylar/ })).toBeInTheDocument();
+    // Tek birincil eylem kararın yanında; toplu onay ancak seçim yapılınca görünür.
+    await expect(canvas.queryByRole("button", { name: /Seçilenleri Onayla/ })).toBeNull();
+    await userEvent.click(canvas.getByRole("checkbox", { name: /Seç: Webinar/ }));
+    await expect(canvas.getByRole("button", { name: /Seçilenleri Onayla/ })).toBeEnabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Webinar Eklentisi" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Onayla" }));
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Webinar Eklentisi" })).toBeNull());
+    // Karardan sonra sıradaki talep açılır.
+    await expect(canvas.getByRole("button", { name: "Onayla" })).toBeInTheDocument();
+    (document.activeElement as HTMLElement | null)?.blur();
   },
 };

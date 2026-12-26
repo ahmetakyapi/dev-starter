@@ -30,6 +30,19 @@ import { cn } from "@/lib/utils";
  * okundu bilgisi sunucuya yazılır, bileşen yalnızca söyler.
  *
  * Boş durum: ikon + tek cümle, buton yok (yapılacak bir şey yok).
+ *
+ *   export function Inbox() {
+ *     const [items, setItems] = useState([
+ *       { id: "1", actor: "Elif Yıldız", title: "Elif Yıldız Q3 Raporuna Yorum Yaptı", at: "2026-11-30T14:20:00", read: false },
+ *       { id: "2", title: "Dışa Aktarma Hazır", body: "Ekim müşteri listesi indirilebilir.", at: "2026-11-28T09:00:00", read: true },
+ *     ]);
+ *     return (
+ *       <NotificationCenter
+ *         items={items}
+ *         onMarkRead={(ids) => setItems((list) => list.map((n) => (ids.includes(n.id) ? { ...n, read: true } : n)))}
+ *       />
+ *     );
+ *   }
  */
 
 export type NotificationItem = {

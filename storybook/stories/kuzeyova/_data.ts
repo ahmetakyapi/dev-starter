@@ -809,8 +809,8 @@ export type Outage = {
   cause: string;
   crew: string;
 };
-const CAUSES_U = ["Kablo arızası", "Trafo aşırı yüklenme", "Fırtına, hat kopması", "Kuş teması", "Ağaç dalı teması", "Hatalı üçüncü kişi müdahalesi", "Izgara parçası arızası"];
-const CAUSES_P = ["Hat bakımı", "Trafo değişimi", "Yeni şebeke bağlantısı", "Direk değişimi"];
+const CAUSES_U = ["Kablo Arızası", "Trafo Aşırı Yüklenme", "Fırtına, Hat Kopması", "Kuş Teması", "Ağaç Dalı Teması", "Hatalı Üçüncü Kişi Müdahalesi", "Izgara Parçası Arızası"];
+const CAUSES_P = ["Hat Bakımı", "Trafo Değişimi", "Yeni Şebeke Bağlantısı", "Direk Değişimi"];
 const CREWS = ["Ekip A (Merkez)", "Ekip B (Kıyı)", "Ekip C (Vadi)", "Ekip D (Ova)", "Ekip E (Yayla)", "Ekip F (Sanayi)"];
 
 const TR_METERS = new Map<string, number>();
@@ -1023,9 +1023,9 @@ export const SYSTEMS: readonly { id: string; label: string; status: "operational
 
 /** Bildirim akışı için tohum (zil). */
 export const NOTICES = [
-  { id: "n1", title: `${OPEN_OUTAGES.length} açık arıza kaydı var`, body: "Ekipler sahada", at: new Date(2026, 10, 21, 9, 52), icon: "zap" as const },
-  { id: "n2", title: `${FLAGGED_READINGS.filter((r) => r.period === CURRENT_PERIOD).length} şüpheli okuma onay bekliyor`, body: "Okumalar → Şüpheli", at: new Date(2026, 10, 21, 8, 30), icon: "gauge" as const },
-  { id: "n3", title: "GSM ağ geçidinde yavaşlık", body: "Yayla bölgesi sayaçları geç raporluyor", at: new Date(2026, 10, 20, 17, 5), icon: "radio" as const },
+  { id: "n1", title: `${OPEN_OUTAGES.length} Açık Arıza Kaydı Var`, body: "Ekipler sahada", at: new Date(2026, 10, 21, 9, 52), icon: "zap" as const },
+  { id: "n2", title: `${FLAGGED_READINGS.filter((r) => r.period === CURRENT_PERIOD).length} Şüpheli Okuma Onay Bekliyor`, body: "Okumalar → Şüpheli", at: new Date(2026, 10, 21, 8, 30), icon: "gauge" as const },
+  { id: "n3", title: "GSM Ağ Geçidinde Yavaşlık", body: "Yayla bölgesi sayaçları geç raporluyor", at: new Date(2026, 10, 20, 17, 5), icon: "radio" as const },
 ];
 
 /** Tahsilat oranı bir dönem için (vadesi gelmiş faturalar), 0-100. */

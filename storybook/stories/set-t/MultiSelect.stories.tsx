@@ -18,7 +18,7 @@ const DISTRICTS: MultiSelectOption[] = [
 ];
 
 const CHANNELS: MultiSelectOption[] = [
-  { value: "eposta", label: "E-Posta" },
+  { value: "eposta", label: "E-posta" },
   { value: "sms", label: "SMS" },
   { value: "anlik", label: "Anlık Bildirim" },
   { value: "telefon", label: "Telefon Araması" },
@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kapalı listeden aranabilir çoklu seçim: tetikleyicide kaldırılabilir çipler (fazlası `+N`), panelde arama, gruplu ve onay işaretli satırlar, `Tümünü Temizle`. Arama `role=\"combobox\"`, liste `aria-multiselectable` listbox; ok tuşları gezer, Enter seçer ya da kaldırır, boş aramada Backspace son seçimi siler, Escape kapatır. Headless kütüphane yok. Serbest giriş için `tag-input`, tek seçim için `combobox`. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Kapalı listeden aranabilir çoklu seçim: tetikleyicide kaldırılabilir çipler (fazlası `+N`), panelde arama, gruplu ve onay işaretli satırlar, `Tümünü Temizle`. Arama `role=\"combobox\"`, liste `aria-multiselectable` listbox; ok tuşları gezer, Enter seçer ya da kaldırır, boş aramada Backspace son seçimi siler, Escape kapatır. Headless kütüphane yok. Serbest giriş için `tag-input`, tek seçim için `combobox`. Canlı Karo turu.",
       },
       story: { height: "460px" },
     },

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * işareti. Altında `RuledRow`: hücreleri kıl çizgiyle bölünmüş yatay şerit
  * (logo / entegrasyon satırı: "Kullandığın Araçlarla Çalışır" + eşit
  * hücreler + "Bütün Entegrasyonlar"). Tanıtım ve ürün sayfasının iskeleti.
- * Manzara turundan (2026-11-28, yalnız davranış ve yapı).
+ * Manzara turu (2026-11-28).
  *
  * NE ZAMAN DEĞİL: uygulama ekranı, form, veri paneli (çizgiler okumayı
  * böler). Bölüm arkasına desen için `pattern-bg`; tek ayırıcı için

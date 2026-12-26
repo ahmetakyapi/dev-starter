@@ -193,7 +193,7 @@ function EditRow({ icon, title, hint, editor }: { icon: ReactNode; title: string
       ) : (
         <span className="min-w-0 flex-1">
           <span className="block truncate text-base font-medium text-strong">{title}</span>
-          <span className="block truncate text-small text-muted">{hint}</span>
+          <span className="block text-small text-muted">{hint}</span>
         </span>
       )}
       <button type="button" onClick={() => setEditing((v) => !v)} className={cn(GHOST, "-mr-1 px-2.5")}>
@@ -212,7 +212,7 @@ function ShareRow({ icon: Icon, title, hint, action, done }: { icon: LucideIcon;
       </span>
       <span className="min-w-0">
         <span className="block truncate text-base font-medium text-strong">{title}</span>
-        <span className="block truncate text-small text-muted">{hint}</span>
+        <span className="block text-small text-muted">{hint}</span>
       </span>
       <button type="button" aria-pressed={on} onClick={() => setOn((v) => !v)} className={cn(SMALL, "min-w-24", on && "text-success")}>
         {on ? <Check aria-hidden className="size-4" strokeWidth={2.5} /> : null}
@@ -228,9 +228,9 @@ function LearnList({ tick, provider }: { tick: number; provider: Provider }) {
   const reduced = useReducedMotion() ?? false;
   const providerName = PROVIDERS.find((p) => p.value === provider)?.name ?? "Takvim";
   const items = [
-    { title: `${providerName} bağlandı`, hint: OWNER.email },
-    { title: `${BUSY_HOURS} dolu saat bulundu`, hint: "Sayfanda zaten kapalı" },
-    { title: "Genelde 09.00–17.00 çalışıyorsun", hint: "Son 30 güne göre" },
+    { title: `${providerName} Bağlandı`, hint: OWNER.email },
+    { title: `${BUSY_HOURS} Dolu Saat Bulundu`, hint: "Sayfanda zaten kapalı" },
+    { title: "Genelde 09.00–17.00 Çalışıyorsun", hint: "Son 30 güne göre" },
     { title: tick >= 5 ? "Cuma okundu" : "Cuma okunuyor", hint: tick >= 5 ? "Hafta hazır" : "Birkaç saniye" },
   ];
   const visible = Math.min(items.length, tick >= 4 ? 4 : tick);
@@ -241,7 +241,7 @@ function LearnList({ tick, provider }: { tick: number; provider: Provider }) {
         return (
           <m.li
             key={i}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4, filter: "blur(4px)" }}
+            initial={reduced ? false : { opacity: 0, y: 4, filter: "blur(4px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
             transition={{ duration: reduced ? 0.15 : 0.32, ease: EASE }}
             className="flex items-start gap-3"
@@ -277,8 +277,8 @@ const NAV = ["Ana Sayfa", "Görüşmeler", "Saatler", "Ayarlar"] as const;
 
 function HomeNav({ tab, onTab }: { tab: string; onTab: (t: string) => void }) {
   return (
-    <nav aria-label="Uğrak" className="max-w-full overflow-x-auto [scrollbar-width:none]">
-      <ul className="flex gap-0.5">
+    <nav aria-label="Uğrak" className="max-w-full">
+      <ul className="flex flex-wrap gap-0.5">
         {NAV.map((item) => (
           <li key={item}>
             <button
@@ -314,7 +314,7 @@ function TodoRow({ title, hint, action, initiallyDone = false }: { title: string
       </span>
       <span className="min-w-0">
         <span className={cn("block truncate text-base font-medium", done ? "text-muted line-through decoration-line-strong" : "text-strong")}>{title}</span>
-        <span className="block truncate text-small text-muted">{hint}</span>
+        <span className="block text-small text-muted">{hint}</span>
       </span>
       {done ? (
         <span className="min-w-20 text-right text-base text-muted">Bitti</span>
@@ -343,6 +343,9 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
   const [s, setS] = useState<FlowState>(() => ({ ...INITIAL, ...initial }));
   const [tab, setTab] = useState<string>(NAV[0]);
   const [prepared, setPrepared] = useState(false);
+  /** Where the profile on the next step came from: a sign-in service or a typed address. */
+  const [source, setSource] = useState<{ label: string; email: string }>({ label: "Google Hesabından Dolduruldu", email: OWNER.email });
+  const [emailError, setEmailError] = useState<string>();
   const root = useRef<HTMLDivElement>(null);
   const celebrate = useSuccessBloom(root);
   const set = <K extends keyof FlowState>(key: K, value: FlowState[K]) => setS((prev) => ({ ...prev, [key]: value }));
@@ -424,23 +427,31 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
         <>
           <StepHeading description="Kurulum yaklaşık iki dakika sürer.">Her Görüşme için Tek Bağlantı</StepHeading>
           <div className="mt-8 grid gap-2.5">
-            <StepAction to={1} task={pause} arrow={false} order={1} className="w-full">
+            <StepAction
+              to={1}
+              task={() => {
+                setSource({ label: "Google Hesabından Dolduruldu", email: OWNER.email });
+                return pause();
+              }}
+              arrow={false}
+              order={1}
+              className="w-full"
+            >
               Google ile Devam Et
             </StepAction>
-            <Secondary to={1} order={2}>
+            <Secondary to={1} order={2} onGo={() => setSource({ label: "Outlook Hesabından Dolduruldu", email: OWNER.email })}>
               Outlook ile Devam Et
             </Secondary>
-            <Secondary to={1} order={2}>
+            <Secondary to={1} order={2} onGo={() => setSource({ label: "Apple Hesabından Dolduruldu", email: OWNER.email })}>
               Apple ile Devam Et
             </Secondary>
           </div>
           <StepItem order={3} className="mt-8">
-            <div className="flex items-end gap-2">
-              <Input label="Ya da E-posta Adresinle" type="email" placeholder="ad@sirket.com" leadingIcon={Mail} autoComplete="email" className="flex-1" />
-              <Secondary to={1} order={3} inline>
-                Bağlantı Gönder
-              </Secondary>
-            </div>
+            <EmailSignIn
+              error={emailError}
+              onError={setEmailError}
+              onGo={(email) => setSource({ label: "Bilgilerini Kontrol Et", email })}
+            />
             <p className="mt-4 text-small text-muted">Devam ederek kullanım koşullarını ve gizlilik politikasını kabul edersin.</p>
           </StepItem>
         </>
@@ -499,12 +510,12 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
             ))}
           </StepItem>
           <StepItem order={3} className="mt-8">
-            <p className={SECTION_LABEL}>Google Hesabından Dolduruldu</p>
+            <p className={SECTION_LABEL}>{source.label}</p>
             <ul className="mt-2 rounded-xl ring-1 ring-line-soft">
               <EditRow
                 icon={<Avatar name={s.name || OWNER.name} size="sm" />}
                 title={s.name || OWNER.name}
-                hint={OWNER.email}
+                hint={source.email}
                 editor={() => <Input label="Ad" hideLabel size="sm" value={s.name} onChange={(e) => set("name", e.target.value)} autoFocus />}
               />
               <EditRow
@@ -517,7 +528,7 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
                 hint="Şu an 10.24"
                 editor={() => (
                   <select
-                    aria-label="Saat dilimi"
+                    aria-label="Saat Dilimi"
                     value={s.zone}
                     onChange={(e) => set("zone", e.target.value)}
                     className="h-9 w-full rounded-md border border-line bg-surface-sunken px-2 text-base text-strong"
@@ -575,7 +586,7 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
         <>
           <StepBack />
           <div className="flex items-center gap-1">
-            <Secondary to={4} order={5} ghost className="max-sm:hidden">
+            <Secondary to={4} order={5} ghost className="whitespace-nowrap max-sm:hidden">
               Saatleri Elle Gir
             </Secondary>
             <StepAction to={3} task={pause}>
@@ -827,7 +838,7 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
                   <Avatar name={GUEST.name} size="sm" />
                   <span className="min-w-0">
                     <span className="block truncate text-base font-medium text-strong">{GUEST.first} ile Tanışma</span>
-                    <span className="block truncate text-small text-muted">
+                    <span className="block text-small text-muted">
                       Salı 12 Ocak, {booked} – {endOf(booked, minutes)}
                     </span>
                   </span>
@@ -870,7 +881,7 @@ export function RandevuFlow({ autoplay = false, initialStep = 0, initial }: Rand
       bar = (
         <>
           <p className="min-w-0 truncate text-base text-muted">
-            {BRAND.domain}/<span className="text-strong">{slug}</span>
+            <span className="max-sm:hidden">{BRAND.domain}/</span><span className="text-strong">{slug}</span>
           </p>
           <span data-copy-link="" className="contents">
             <CopyButton value={url} tone="primary" copiedFill resetAfter={2000} onCopied={(button) => celebrate(button)}>
@@ -898,6 +909,36 @@ function Clock4() {
   return <Clock aria-hidden className="size-4" strokeWidth={1.75} />;
 }
 
+/** Sign in with an address: the step changes only when the address can receive a link. */
+function EmailSignIn({ error, onError, onGo }: { error?: string; onError: (error?: string) => void; onGo: (email: string) => void }) {
+  const { goTo, busy } = useStepFlow();
+  return (
+    <form
+      noValidate
+      className="grid grid-cols-1 items-start gap-2 min-[22.5rem]:grid-cols-[minmax(0,1fr)_auto]"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (busy) return;
+        const field = event.currentTarget.querySelector("input")!;
+        const email = field.value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          onError("Adresi ad@sirket.example biçiminde yaz.");
+          field.focus();
+          return;
+        }
+        onError(undefined);
+        onGo(email);
+        void goTo(1);
+      }}
+    >
+      <Input label="Ya da E-posta Adresinle" name="email" type="email" placeholder="ad@sirket.example" leadingIcon={Mail} autoComplete="email" error={error} />
+      <button type="submit" aria-disabled={busy || undefined} className={cn(NEUTRAL, "min-[22.5rem]:mt-6")}>
+        Bağlantı Gönder
+      </button>
+    </form>
+  );
+}
+
 /** İkincil eylem: aynı adıma gider ama beklemesiz; birincil renk taşımaz. */
 function Secondary({
   to,
@@ -905,10 +946,12 @@ function Secondary({
   ghost = false,
   inline = false,
   className,
+  onGo,
   children,
 }: {
   to: number;
   order: number;
+  onGo?: () => void;
   ghost?: boolean;
   inline?: boolean;
   className?: string;
@@ -916,7 +959,10 @@ function Secondary({
 }) {
   const { goTo, busy } = useStepFlow();
   const button = (
-    <button type="button" aria-disabled={busy || undefined} onClick={() => void goTo(to)} className={cn(ghost ? GHOST : NEUTRAL, !inline && !ghost && "w-full", className)}>
+    <button type="button" aria-disabled={busy || undefined} onClick={() => {
+        onGo?.();
+        void goTo(to);
+      }} className={cn(ghost ? GHOST : NEUTRAL, !inline && !ghost && "w-full", className)}>
       {children}
     </button>
   );

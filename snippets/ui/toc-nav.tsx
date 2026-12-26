@@ -25,7 +25,14 @@ import { cn } from "@/lib/utils";
  * ZEMİN OPAK: hap içeriğin ÜSTÜNDE kayar. Saydam zeminde (%72) alttan geçen
  * satır menü yazısına biniyordu; seçili bölüm bu yüzden tonla ayrılır, saydamlıkla değil.
  *
- *   <TocNav label="Bu Sayfada" sections={[{ id: "ayar-profil", label: "Profil" }, …]} />
+ *   <TocNav
+ *     label="Bu Sayfada"
+ *     sections={[
+ *       { id: "ayar-profil", label: "Profil" },
+ *       { id: "ayar-bildirim", label: "Bildirimler" },
+ *       { id: "ayar-fatura", label: "Fatura" },
+ *     ]}
+ *   />
  */
 
 export type TocSection = { id: string; label: string };
@@ -66,7 +73,7 @@ export function TocNav({ sections, label = "Bu Sayfada", top = "0.75rem", number
             setActive(pinned.current);
             return;
           }
-          // Kaydırma hala yolda: aradan geçen bölümler etkin olmasın.
+          // Kaydırma hâlâ yolda: aradan geçen bölümler etkin olmasın.
           if (!reached.current) return;
           pinned.current = null;
         }

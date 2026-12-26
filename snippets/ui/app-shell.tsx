@@ -51,6 +51,19 @@ import { cn } from "@/lib/utils";
  * fonksiyon verilirse daralma durumunu alır. Grup `collapsible` ise başlığı
  * bir açılır butondur (`aria-expanded`); etkin sayfanın grubu kapatılsa da
  * etkin satır görünür kalır, kullanıcı nerede olduğunu kaybetmez.
+ *
+ *   import { House, Inbox } from "lucide-react";
+ *   <AppShell
+ *     brand={{ name: "Pusula", href: "/", logo: <span>P</span> }}
+ *     current="/pano"
+ *     user={{ name: "Elif Yıldız", detail: "Yönetici" }}
+ *     groups={[{ label: "Çalışma Alanı", items: [
+ *       { href: "/pano", label: "Pano", icon: <House /> },
+ *       { href: "/gelen", label: "Gelen Kutusu", icon: <Inbox />, badge: 4 },
+ *     ] }]}
+ *   >
+ *     <h1 className="p-6 text-heading font-semibold text-strong">Pano</h1>
+ *   </AppShell>
  */
 
 /** Varsayılan çerez/anahtar adı (`storageKey`). */
@@ -354,7 +367,7 @@ export function AppShell({
         <Content
           id={Content === "main" ? "icerik" : undefined}
           className={cn(
-            "min-h-0 flex-1 bg-overlay lg:overflow-y-auto lg:overscroll-contain lg:ring-1 lg:ring-line",
+            "relative min-h-0 flex-1 bg-overlay lg:overflow-y-auto lg:overscroll-contain lg:ring-1 lg:ring-line",
             compact ? "lg:rounded-lg" : "lg:rounded-xl lg:shadow-raised",
           )}
         >

@@ -10,8 +10,7 @@ import { cn } from "@/lib/utils";
  * yapıldı", altında ince bir raya dizilmiş sorgular: her satırda sorgu,
  * nerede arandığı (çip: "Web", "Forum", "Belgeler"), sonuç sayısı ve o
  * aramanın açtığı kaynakların üst üste binen site işaretleri. Süren satırın
- * sorgusu parıldar, altta "Çalışıyor 7,6 sn" sayar. Kaynak: Ajan Panosu turu
- * (yalnız davranış ve yapı; kod, metin, görsel alınmadı).
+ * sorgusu parıldar, altta "Çalışıyor 7,6 sn" sayar. Ajan Panosu turu.
  *
  * NE ZAMAN: araştırma yapan ajan, "kaynaklarını göster" isteyen kullanıcı,
  * yanıtın arkasındaki aramaları denetlemek. Yanıt yazılırken üstte açık,
@@ -37,11 +36,14 @@ import { cn } from "@/lib/utils";
  * (ince imleçte 32). Hareketi azaltan kullanıcıda parıltı düz metindir
  * (`text-shimmer`).
  *
- *   <SearchTrail status="running" startedAt={t0} steps={[
- *     { id: "1", query: "ekipler bileşen kütüphanesine ne öder", where: "Web",
- *       count: 5, status: "done", sources: [{ title: "Fiyat Rehberi", domain: "ornek.dev" }] },
- *     { id: "2", query: "tasarım sistemi fiyatlandırma", where: "Forum", status: "running" },
- *   ]} />
+ *   <SearchTrail
+ *     status="done"
+ *     elapsed={8}
+ *     steps={[
+ *       { id: "1", query: "ekipler bileşen kütüphanesine ne öder", where: "Web", count: 5, status: "done", sources: [{ title: "Fiyat Rehberi", domain: "ornek.example" }] },
+ *       { id: "2", query: "tasarım sistemi fiyatlandırma", where: "Forum", count: 3, status: "done" },
+ *     ]}
+ *   />
  */
 
 export type SearchSource = { title: string; domain: string; href?: string };

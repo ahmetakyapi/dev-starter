@@ -19,7 +19,7 @@ const meta = {
   },
   args: {
     title: "Sipariş Webhook'u",
-    target: "api.ornek.com/olaylar",
+    target: "api.ornek.example/olaylar",
     hours: Array.from({ length: 24 }, (_, i) => ({ ok: i < 7 ? 1 + (i % 3) : 9 + ((i * 7) % 13), failed: i === 11 ? 2 : i === 22 ? 1 : 0 })),
     deliveries: [
       { id: "d1", status: 200, event: "siparis.olustu", duration: "142 ms", time: "14.31" },

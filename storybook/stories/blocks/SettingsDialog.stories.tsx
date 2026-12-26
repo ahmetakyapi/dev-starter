@@ -42,7 +42,7 @@ const meta = {
   args: {
     tabs: SETTINGS_TABS,
     title: "Ayarlar",
-    description: "Pusula hesabının tercihleri.",
+    description: "Yörünge hesabının tercihleri.",
     defaultTab: "genel",
   },
   argTypes: {
@@ -55,8 +55,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Open: Story = {
-  name: "Açık",
+export const Open: Story = { name: "Açık" };
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  tags: ["!autodocs"],
   play: async ({ canvasElement }) => {
     const dialog = await within(canvasElement).findByRole("dialog");
     const tabs = within(dialog);

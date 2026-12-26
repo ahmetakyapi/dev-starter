@@ -27,6 +27,13 @@ import { cn } from '@/lib/utils'
  * `alt=""` doğru; ad yalnızca avatarda ise `alt={ad}`. Grupta adlar
  * görünmediği için grubun kendisi adlanır (`role="group"` + "Ayşe, Mert ve
  * 3 kişi daha"), tek tek avatarlar susar.
+ *
+ * Kullanım:
+ *
+ *   <AvatarGroup
+ *     max={3}
+ *     people={[{ name: "Elif Kaya" }, { name: "Mert Demir" }, { name: "Zeynep Arslan" }, { name: "Can Öztürk" }]}
+ *   />
  */
 
 const SIZES = {

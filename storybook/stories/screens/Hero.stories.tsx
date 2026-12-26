@@ -1,8 +1,40 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Hero } from "@/components/heroes";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { HERO_VARIANTS } from "@/lib/content";
 import { DEFAULT_THEME } from "@/lib/theme";
+import { HERO_CATALOG, type HeroCatalogEntry } from "../examples/hero-copy";
+
+/**
+ * The template header names the site from constants. The story shows the
+ * hero's sample product instead: brand and sign-up label are swapped in place.
+ */
+function ProductHeader({ entry }: { entry?: HeroCatalogEntry }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!entry) return;
+    const brand = ref.current?.querySelector(".header-start > span:last-child");
+    if (brand) brand.textContent = entry.brand;
+    const signUp = ref.current?.querySelector(".header-end > a");
+    if (signUp && entry.copy.primary) signUp.textContent = entry.copy.primary.label;
+  }, [entry]);
+  // `contents`: the sticky header keeps the page as its containing block.
+  return (
+    <div ref={ref} className="contents">
+      <SiteHeader initialTheme={DEFAULT_THEME} />
+    </div>
+  );
+}
+
+function Screen({ children, entry }: { children: ReactNode; entry?: HeroCatalogEntry }) {
+  return (
+    <div className="min-h-dvh bg-page text-body">
+      <ProductHeader key={entry?.brand} entry={entry} />
+      <main id="icerik">{children}</main>
+    </div>
+  );
+}
 
 const meta = {
   title: "Ekranlar/Açılış Üst Bölümleri",
@@ -21,14 +53,14 @@ const meta = {
   args: { variant: "showcase" },
   argTypes: { variant: { control: "select", options: HERO_VARIANTS } },
   // Üst bilgiyle: kahramanın zemini başlığın altına uzanır (-4rem), sayfadaki gibi görünsün.
-  render: (args) => (
-    <div className="min-h-dvh bg-page text-body">
-      <SiteHeader initialTheme={DEFAULT_THEME} ctaVariant={args.variant === "calm" || args.variant === "framed" || args.variant === "gallery" ? "calm" : "primary"} />
-      <main id="icerik">
-        <Hero {...args} />
-      </main>
-    </div>
-  ),
+  render: ({ variant }) => {
+    const entry = HERO_CATALOG[variant] as HeroCatalogEntry | undefined;
+    return (
+      <Screen entry={entry}>
+        <Hero variant={variant} copy={entry?.copy} scene={entry?.scene} />
+      </Screen>
+    );
+  },
 } satisfies Meta<typeof Hero>;
 
 export default meta;

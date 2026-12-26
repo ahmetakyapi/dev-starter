@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ürün bileşenlerinin durumu. Genel durum başlıkta, bileşenlerden türer (hepsi çalışıyorsa \"Tüm sistemler çalışıyor\", değilse en kötü durumun sayısı). Durum renk + metin: Çalışıyor, Yavaş, Kesinti, Bakımda. Statik metin, canlı bölge değil. MailPulse yardım merkezinden (yapı).",
+          "Ürün bileşenlerinin durumu. Genel durum başlıkta, bileşenlerden türer (hepsi çalışıyorsa \"Tüm sistemler çalışıyor\", değilse en kötü durumun sayısı). Durum renk + metin: Çalışıyor, Yavaş, Kesinti, Bakımda. Statik metin, canlı bölge değil.",
       },
     },
   },

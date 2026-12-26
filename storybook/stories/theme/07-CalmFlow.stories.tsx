@@ -194,7 +194,7 @@ function RitimSayfasi() {
             <caption className="sr-only">Sakin Akış hareket tablosu</caption>
             <thead className="bg-surface text-small text-muted">
               <tr>
-                {["Sınıf", "Süre", "Eğri", "Ne İçin", "Örnek"].map((h) => (
+                {["Sınıf", "Süre", "Eğri", "Ne için", "Örnek"].map((h) => (
                   <th key={h} scope="col" className="px-4 py-2.5 font-medium">
                     {h}
                   </th>

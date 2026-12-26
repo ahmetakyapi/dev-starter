@@ -31,6 +31,18 @@ import { cn } from '@/lib/utils'
  * türer, iki sekme listesi yan yana durabilir. `TabLinks`te karo bir
  * gezinmeden ötekine kaymaz (sayfa yeniden çizilir), yerinde belirir.
  * Hareketi azaltan kullanıcıda karo kaymaz (`MotionConfig reducedMotion`).
+ *
+ * Kullanım:
+ *
+ *   <Tabs
+ *     aria-label="Hesap Ayarları"
+ *     defaultValue="profil"
+ *     items={[
+ *       { value: "profil", label: "Profil", panel: <p className="text-small text-body">Adın ve fotoğrafın ekibine görünür.</p> },
+ *       { value: "uyeler", label: "Üyeler", count: 4, panel: <p className="text-small text-body">4 kişi bu çalışma alanında.</p> },
+ *       { value: "fatura", label: "Fatura", panel: <p className="text-small text-body">Son fatura 1 Aralık tarihli.</p> },
+ *     ]}
+ *   />
  */
 
 /** `count`: etiketin yanında sönük sayaç ("Tümü 48", "Riskli 3"). Etiketle aynı

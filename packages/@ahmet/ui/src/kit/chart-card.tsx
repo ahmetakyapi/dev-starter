@@ -17,6 +17,16 @@ import { cn } from "../utils";
  *
  * `ChartLegend` bir `dl`: ekran okuyucu "Safari, 200" çiftini eşleşmiş okur.
  * Seri sırası grafikteki sırayla aynı olmalı; `series` 1-6 arası.
+ *
+ *   <ChartCard
+ *     label="Bu Yıl Kazanılan"
+ *     value="₺7.462"
+ *     change={14.8}
+ *     changeLabel="geçen yıla göre"
+ *     footer={<ChartLegend items={[{ label: "Mağaza", value: 4200, series: 1 }, { label: "İnternet", value: 3262, series: 2 }]} />}
+ *   >
+ *     <p className="px-1 text-small text-muted">Grafiğini buraya koy.</p>
+ *   </ChartCard>
  */
 
 export const SERIES_BG = ["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-chart-6"] as const;
@@ -55,8 +65,8 @@ export function ChartCard({ label, value, change, changeLabel = "önceki döneme
     // flex-col + lejant `mt-auto`: ızgarada yan yana kartlar satır boyuna uzar
     // (grid stretch), lejant karoları her kartta dipte aynı hizada durur.
     <section aria-labelledby={id} className={cn("flex flex-col rounded-xl bg-surface p-2", className)}>
-      <header className="flex items-start justify-between gap-3 px-3 pt-3 pb-1">
-        <div className="min-w-0">
+      <header className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-3 pt-3 pb-1">
+        <div className="min-w-0 flex-1 basis-32">
           <Title id={id} className="text-small font-medium text-muted">
             {label}
           </Title>
@@ -95,7 +105,8 @@ export function ChartLegend({ items, columns = 2, className }: { items: readonly
   return (
     <dl className={cn("grid gap-1.5", columns === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2", className)}>
       {items.map((item, i) => (
-        <div key={i} className="rounded-lg bg-overlay px-3 py-2.5 shadow-raised">
+        // A lone last tile takes the whole row instead of leaving a hole beside it.
+        <div key={i} className={cn("rounded-lg bg-overlay px-3 py-2.5 shadow-raised", columns === 3 ? "max-sm:last:odd:col-span-2" : "last:odd:col-span-2")}>
           <dt className="flex items-center gap-1.5 text-small text-muted">
             <span aria-hidden className={cn("size-2.5 shrink-0 rounded-[3px]", SERIES_BG[item.series - 1])} />
             <span className="truncate">{item.label}</span>

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * kart aynı genişlikte, sırayla okunur) ve MASONRY (2-3 sütun, her kart
  * kendi oranında, sıradaki kart en kısa sütuna). Üstüne süzgeç
  * (proje, tür, iş) ve "Karıştır". Sakin Akış turu (kişisel portfolyo
- * dili); yalnız davranış, kod alınmadı.
+ * dili).
  *
  * NE ZAMAN: portfolyo akışı, ekran kaydı arşivi, ilham panosu; 8+ kart
  * ve en az bir anlamlı süzgeç ekseni.
@@ -21,9 +21,30 @@ import { cn } from "@/lib/utils";
  * `ShotGridToolbar` süzgeç + görünüm + karıştır çubuğudur. Ayrı oldukları
  * için çubuk `ScrollHideBar` içine konabilir:
  *
- *   const grid = useShotGrid({ items: WORKS, filters: FILTERS });
- *   <ShotGrid grid={grid} renderItem={(w) => <ShotCard … ratio={w.ratio} />} />
- *   <ScrollHideBar><ShotGridToolbar grid={grid} /></ScrollHideBar>
+ *   import type { ShotFilter } from "@/components/ui/shot-grid";
+ *
+ *   export function Portfolio() {
+ *     const works = [
+ *       { id: "rezervasyon", title: "Rezervasyon Bağlantıları", ratio: 1.2, tags: { tur: "web" } },
+ *       { id: "rapor", title: "Haftalık Rapor", ratio: 0.9, tags: { tur: "mobil" } },
+ *       { id: "davet", title: "Ekip Daveti", ratio: 1.4, tags: { tur: "web" } },
+ *     ];
+ *     const filters: ShotFilter[] = [{ key: "tur", label: "Tür", options: [{ value: "web", label: "Web" }, { value: "mobil", label: "Mobil" }] }];
+ *     const grid = useShotGrid({ items: works, filters });
+ *     return (
+ *       <div className="grid gap-4">
+ *         <ShotGridToolbar grid={grid} />
+ *         <ShotGrid
+ *           grid={grid}
+ *           renderItem={(work) => (
+ *             <ShotCard title={work.title} ratio={work.ratio}>
+ *               <div className="h-full bg-surface-sunken" />
+ *             </ShotCard>
+ *           )}
+ *         />
+ *       </div>
+ *     );
+ *   }
  *
  * DÜZEN: masonry sütun sayısı kabın genişliğinden (ResizeObserver;
  * < 640 px 1, < 1024 px 2, üstü `columns`). Kart yüksekliği oranından

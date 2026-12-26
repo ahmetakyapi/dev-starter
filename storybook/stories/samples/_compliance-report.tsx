@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 
 /**
- * Kira uyum raporları (Noticeline referansı: yapı ve davranış; ad, metin,
+ * Kira uyum raporları (ad, metin,
  * rakam kurgusal, ÖRNEK VERİ). Dönem seçici tüm bölümleri değiştirir:
  * bildirim türlerine göre zamanında oranı, aylık ödeme hızı, kamu kaydındaki
  * boşluklar ve dışa aktarma paketi. Özet rakamlar satır verisinden türetilir.
@@ -92,7 +92,7 @@ const NAV: readonly ShellNavGroup[] = [
 function Cell({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
     <div className="min-w-0 p-4 sm:p-5">
-      <p className="truncate text-small font-medium text-muted">{label}</p>
+      <p className="text-small font-medium text-muted">{label}</p>
       <div className="mt-1 text-title font-semibold tracking-tight text-strong tabular-nums">{children}</div>
       {hint ? <p className="mt-0.5 text-small text-muted">{hint}</p> : null}
     </div>
@@ -135,7 +135,7 @@ export function UyumRaporlariPage() {
           aria-label="Bildirim Özetini İndir"
           onClick={() => {
             download("bildirim-ozeti.csv", ["Bildirim Türü", "Zamanında", "Toplam"], d.rows.map((r) => [r.label, r.ok, r.total]));
-            toast.success("Bildirim özeti indirildi");
+            toast.success("Bildirim Özeti İndirildi");
           }}
         >
           <Download aria-hidden /> İndir
@@ -154,7 +154,7 @@ export function UyumRaporlariPage() {
           aria-label="Ödeme Hızını İndir"
           onClick={() => {
             download("odeme-hizi.csv", ["Ay", "Ortalama Gün"], d.pay.map((v, i) => [MONTHS[i], v]));
-            toast.success("Ödeme hızı indirildi");
+            toast.success("Ödeme Hızı İndirildi");
           }}
         >
           <Download aria-hidden /> İndir
@@ -184,6 +184,27 @@ export function UyumRaporlariPage() {
             badge={<SampleStamp />}
             actions={<DateRangePresets label="Dönem" presets={PRESETS} value={range} onValueChange={setRange} today={TODAY} />}
           />
+          {notice ? (
+            <NoticeDeck
+                className="w-full"
+                label="Bildirim Uyarısı"
+                interval={0}
+                onDismiss={() => setNotice(false)}
+                items={[
+                  {
+                    id: "cuma",
+                    eyebrow: "Süre",
+                    title: "Bildirim Cuma Günü Doluyor",
+                    body: "Kira artış bildirimi için yasal süre Cuma 17:00'de bitiyor.",
+                    action: (
+                      <button type="button" className="inline-flex min-h-11 items-center font-medium text-primary-ink underline-offset-2 hover:underline pointer-fine:min-h-6" onClick={() => toast("Bildirim Taslağı Açıldı (Örnek)")}>
+                        Bildirimi Aç
+                      </button>
+                    ),
+                  },
+                ]}
+              />
+          ) : null}
           <MetricStrip>
             <Cell label="Zamanında Bildirimler">
               %{pctOn}
@@ -191,7 +212,7 @@ export function UyumRaporlariPage() {
             </Cell>
             <Cell label="Ödeme Süresi" hint="Son ay ortalaması">{dayText(last)}</Cell>
             <Cell label="Zamanında Puanlama" hint={`${d.scored[0]} / ${d.scored[1]} kiracı`}>%{scoredPct}</Cell>
-            <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hala açık`}>{d.gaps.closed}</Cell>
+            <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hâlâ açık`}>{d.gaps.closed}</Cell>
           </MetricStrip>
           <div className="grid min-w-0 gap-5 lg:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
@@ -202,7 +223,7 @@ export function UyumRaporlariPage() {
                     return (
                       <li key={r.label} className="grid gap-1.5">
                         <div className="flex items-baseline justify-between gap-3 text-base">
-                          <span className="min-w-0 truncate text-strong">{r.label}</span>
+                          <span className="min-w-0 text-strong">{r.label}</span>
                           <span className={cn("shrink-0 font-medium tabular-nums", p < 0.9 ? "text-warning" : "text-strong")}>
                             {r.ok}/{r.total}
                             {p < 0.9 ? <span className="sr-only">, eşiğin altında</span> : null}
@@ -238,7 +259,7 @@ export function UyumRaporlariPage() {
                     </div>
                   ))}
                 </dl>
-                <InsightCallout title={`${open} Açık Boşluğun Tek Nedeni Var: Eksik Sözleşme Tescili`} label="Neden" kind="warning" headingLevel={3} actions={<Button variant="secondary" size="sm" onClick={() => toast("Tescil listesi açıldı (örnek)")}>Listeyi Aç</Button>}>
+                <InsightCallout title={`${open} Açık Boşluğun Tek Nedeni Var: Eksik Sözleşme Tescili`} label="Neden" kind="warning" headingLevel={3} actions={<Button variant="secondary" size="sm" onClick={() => toast("Tescil Listesi Açıldı (Örnek)")}>Listeyi Aç</Button>}>
                   Boşlukların hepsi kamu kaydına işlenmemiş sözleşme yenilemeleri. Üç tescili tamamlamak açık boşluk sayısını yarıya indirir.
                 </InsightCallout>
               </Panel>
@@ -249,28 +270,6 @@ export function UyumRaporlariPage() {
           </div>
         </Page>
       </Shell>
-      {notice ? (
-        <div className="fixed bottom-4 left-4 z-30 lg:left-[17rem]">
-          <NoticeDeck
-            label="Bildirim Uyarısı"
-            interval={0}
-            onDismiss={() => setNotice(false)}
-            items={[
-              {
-                id: "cuma",
-                eyebrow: "Süre",
-                title: "Bildirim Cuma Günü Doluyor",
-                body: "Kira artış bildirimi için yasal süre Cuma 17:00'de bitiyor.",
-                action: (
-                  <button type="button" className="font-medium text-primary-ink underline-offset-2 hover:underline" onClick={() => toast("Bildirim taslağı açıldı (örnek)")}>
-                    Bildirimi Aç
-                  </button>
-                ),
-              },
-            ]}
-          />
-        </div>
-      ) : null}
       <Toaster />
     </>
   );

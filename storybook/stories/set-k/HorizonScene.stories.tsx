@@ -16,7 +16,7 @@ const meta = {
       story: { inline: false, height: "620px" },
       description: {
         component:
-          "Kahraman bölümünde ürün çerçevesi arkada kısmen görünür, önüne manzara biner ve aşağı doğru sayfa zeminine solar. Solma sabit renge değil `mask-image`e bağlı: sayfa zemini ne ise (açık, koyu, palet) o görünür. `peek` çerçevenin görünen payını, `fade` solma uzunluğunu ayarlar. Çerçeve ve manzara süstür (`aria-hidden`). StatiQ referans turundan (yalnız yapı; manzara token'lı `Wallpaper`).",
+          "Kahraman bölümünde ürün çerçevesi arkada kısmen görünür, önüne manzara biner ve aşağı doğru sayfa zeminine solar. Solma sabit renge değil `mask-image`e bağlı: sayfa zemini ne ise (açık, koyu, palet) o görünür. `peek` çerçevenin görünen payını, `fade` solma uzunluğunu ayarlar. Çerçeve ve manzara süstür (`aria-hidden`). Manzara token'lı `Wallpaper`.",
       },
     },
   },

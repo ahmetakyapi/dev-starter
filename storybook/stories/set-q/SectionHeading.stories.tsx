@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Mono büyük harf künye + uzayan kesik çizgi, altında iki tonlu başlık (güçlü iddia, soluk bağlam), isteğe bağlı yanda açıklama. `layout`: `stack`, `split` (açıklama sağda), `center`. Künye sayfada en çok iki bölümde; Türkçe büyük harf `tr-TR` ile. Synaps, Finance ve Veridical referans turundan (yalnız yapı).",
+          "Mono büyük harf künye + uzayan kesik çizgi, altında iki tonlu başlık (güçlü iddia, soluk bağlam), isteğe bağlı yanda açıklama. `layout`: `stack`, `split` (açıklama sağda), `center`. Künye sayfada en çok iki bölümde; Türkçe büyük harf `tr-TR` ile.",
       },
     },
   },

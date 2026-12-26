@@ -41,7 +41,7 @@ export function ExampleForm() {
     >
       <Field label="Ad" name="name" autoComplete="name" defaultValue={values.name} error={errors.name} />
       <Field
-        label="E-Posta"
+        label="E-posta"
         name="email"
         type="email"
         autoComplete="email"

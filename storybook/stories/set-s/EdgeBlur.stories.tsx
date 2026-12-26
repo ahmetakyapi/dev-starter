@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yatay kayan şeridin iki kenarında kademeli buğu: kenara yaklaştıkça artan `backdrop-filter` katmanları (maske dilimli) ve hafif zemin solması. `scrollable` çocukları kendi listesine koyar, kenarları kaydırma konumuna göre IntersectionObserver ile ayrı ayrı gösterir. Desteksiz tarayıcıda ve saydamlığı azaltan kullanıcıda yalnız solma. Manzara turundan (yalnız davranış ve yapı).",
+          "Yatay kayan şeridin iki kenarında kademeli buğu: kenara yaklaştıkça artan `backdrop-filter` katmanları (maske dilimli) ve hafif zemin solması. `scrollable` çocukları kendi listesine koyar, kenarları kaydırma konumuna göre IntersectionObserver ile ayrı ayrı gösterir. Desteksiz tarayıcıda ve saydamlığı azaltan kullanıcıda yalnız solma. Manzara turu.",
       },
     },
   },

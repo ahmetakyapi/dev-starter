@@ -8,7 +8,7 @@ import { cn } from "../utils";
 /**
  * Yuvaya oturan menü: sayfanın başında üstten boşluklu, tam yuvarlak beyaz
  * bir hap; kaydırınca yukarı kayıp ekranın üst kenarına YAPIŞIR, üst köşeleri
- * düzleşir, alt köşeler yuvarlak kalır ve gölgesi derinleşir (Ribbon). Cam
+ * düzleşir, alt köşeler yuvarlak kalır ve gölgesi derinleşir. Cam
  * değil, opak: arkasından geçen fotoğraf ya da koyu demo okunurluğu bozmaz.
  *
  * Şablondaki `SiteHeader`dan farkı: o sayfanın başında zeminle bir, kaydırınca
@@ -25,7 +25,7 @@ import { cn } from "../utils";
  * ve odağı butona döndürür; panelden Tab ile çıkınca kapanır.
  *
  *   <DockingNav
- *     brand={<a href="/" className="font-bold text-strong">Ribbon</a>}
+ *     brand={<a href="/" className="font-bold text-strong">Pusula</a>}
  *     links={[{ href: "#fiyat", label: "Fiyat" }, { href: "#sss", label: "SSS" }]}
  *     action={<a href="/indir" className="… bg-cta text-on-brand">İndir</a>}
  *   />

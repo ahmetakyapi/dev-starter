@@ -25,7 +25,12 @@ import { cn } from "../utils";
  * paylaşırlar, telefonda başparmak boyunda. `size="lg"` tutarı büyütür: ekranın
  * tek işi o tutarı girmekse (havale, bütçe).
  *
- *   <MoneyField label="Aylık Bütçe" value={b} onValueChange={setB} max={500000} presets={[10000, 25000, 50000]} />
+ *   export function BudgetField() {
+ *     const [budget, setBudget] = useState<number | null>(25000);
+ *     return (
+ *       <MoneyField label="Aylık Bütçe" value={budget} onValueChange={setBudget} max={500000} presets={[10000, 25000, 50000]} />
+ *     );
+ *   }
  */
 
 const digitsAnd = (text: string) => text.replace(/[^\d,]/g, "").length;

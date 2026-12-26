@@ -7,7 +7,7 @@ import { SERIES_BG, type Series } from "./chart-card";
  * Sıradakiler listesi: yaklaşan işlerin (otomasyon çalışması, toplantı,
  * yayın) zaman sırasıyla dikey dökümü. Solda saat ve gün, ortada ince renkli
  * çubuk, sağda başlık ile tek satır açıklama, en sağda uygulama ikonları.
- * baobun.studio panosunun "Coming up" bloğu; kod alınmadı. Sunucu bileşeni.
+ * Sunucu bileşeni.
  *
  * NE ZAMAN DEĞİL: geçmiş olay akışı `timeline`; saat ızgarasında çakışmalar
  * `week-calendar`. Bu bileşen yalnız "sırada ne var"ı söyler, düzenleme yok.
@@ -19,7 +19,7 @@ import { SERIES_BG, type Series } from "./chart-card";
  * bağlantıdır ve ikonlar `aria-hidden` kalır.
  *
  *   <ScheduleList items={[{ id: "a", at: "2026-11-19T08:00", time: "08:00",
- *     day: "Per 19", title: "Haftalık özet", detail: "#ürün kanalına yazar", color: 3 }]} />
+ *     day: "Per 19", title: "Haftalık Özet", detail: "#ürün kanalına yazar", color: 3 }]} />
  */
 
 export type ScheduleItem = {
@@ -52,7 +52,7 @@ export function ScheduleList({ items, label, className }: { items: readonly Sche
             <span aria-hidden className={cn("w-0.5 self-stretch rounded-full", item.color ? SERIES_BG[item.color - 1] : "bg-line-strong")} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-base font-medium text-strong">{item.title}</span>
-              {item.detail ? <span className="block truncate text-small text-muted">{item.detail}</span> : null}
+              {item.detail ? <span className="line-clamp-2 text-small text-muted">{item.detail}</span> : null}
             </span>
             {item.apps ? (
               <span aria-hidden className="flex shrink-0 items-center gap-1 [&_svg]:size-5">

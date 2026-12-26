@@ -68,7 +68,7 @@ export function TaskComments({ cardId, title }: { cardId: string; title: string 
           time: "şimdi",
           body,
           extra: (
-            <InlineConfirm look="plain" label="Yorumumu sil" question="Yorumun silinsin mi?" confirmLabel="Sil" doneLabel="Silindi" onConfirm={() => drop(id)}>
+            <InlineConfirm look="plain" label="Yorumumu Sil" question="Yorumun Silinsin mi?" confirmLabel="Sil" doneLabel="Silindi" onConfirm={() => drop(id)}>
               Sil
             </InlineConfirm>
           ),
@@ -96,7 +96,7 @@ export function RevenueBridge({ s }: { s: PeriodStats }) {
     <>
       <ChartCard className={CARD} id="rapor-kopru" label="Ciro Köprüsü · Kanal Kanal" value={tl.format(s.revenue)} change={s.revenueChange}>
         <WaterfallChart
-          title="Önceki dönemden bu döneme ciro"
+          title="Önceki Dönemden Bu Döneme Ciro"
           valueFormat={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }}
           start={{ label: "Önceki Dönem", value: s.prevRevenue }}
           steps={CHANNELS.map((channel) => ({ label: channel, value: by(s.orders, channel) - by(before, channel) }))}
@@ -105,7 +105,7 @@ export function RevenueBridge({ s }: { s: PeriodStats }) {
         />
       </ChartCard>
       <ChartCard className={CARD} id="rapor-yuzlira" label="Her 100 Liranın Kanalı" value={`${s.orderCount} sipariş`}>
-        <WaffleChart title="Cironun kanallara payı" items={CHANNELS.map((channel) => ({ label: channel, value: by(s.orders, channel), series: CHANNEL_SERIES[channel], note: tl.format(by(s.orders, channel)) }))} />
+        <WaffleChart title="Cironun Kanallara Payı" items={CHANNELS.map((channel) => ({ label: channel, value: by(s.orders, channel), series: CHANNEL_SERIES[channel], note: tl.format(by(s.orders, channel)) }))} />
       </ChartCard>
     </>
   );
@@ -235,7 +235,7 @@ export function WebhookDeliveries() {
   return (
     <DeliveryLog
       title="Son 24 Saatin Teslimatı"
-      target="api.ornek.com/pusula"
+      target="api.ornek.example/pusula"
       hours={HOURS}
       deliveries={list}
       onRetry={async (id) => {

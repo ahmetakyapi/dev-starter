@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Sıvı cam: arkasındaki görüntüyü hafifçe büken, kenarı ışık kıran cam hap.
- * Fotoğraflı ya da çizimli kahramanın üstündeki TEK birincil eylem (Ribbon'ın
- * gökyüzü kahramanındaki "İndir" butonu) ve görsel zeminli kapanış çağrısı.
+ * Fotoğraflı ya da çizimli kahramanın üstündeki TEK birincil eylem (ör.
+ * gökyüzü zeminindeki "İndir" butonu) ve görsel zeminli kapanış çağrısı.
  * Düz zeminde (`bg-page`) kullanma: bükülecek bir şey yoksa sadece bulanık,
  * gri bir hap kalır; orada `bg-cta` doğru butondur.
  *
@@ -57,7 +57,7 @@ a.ui-glass:active, button.ui-glass:active { transform: scale(0.97); }
 type GlassOwnProps = {
   /** `auto`: kenar metin rengiyle döner. `media`: fotoğraf üstü, koyu kenar ve beyaz metin. */
   tone?: "auto" | "media";
-  /** Bükülme gücü (piksel kayması). 40 sakin, 70 Ribbon'daki kadar belirgin, 100 üstü dalgalı. */
+  /** Bükülme gücü (piksel kayması). 40 sakin, 70 belirgin, 100 üstü dalgalı. */
   strength?: number;
   /** Buğu yarıçapı, piksel. */
   blur?: number;

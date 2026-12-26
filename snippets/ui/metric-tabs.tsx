@@ -21,8 +21,14 @@ import { cn } from "@/lib/utils";
  * KLAVYE: gerçek `tablist`. ← → ve Home / End gezer, seçim odağı izler.
  * `higherIsBetter: false` iade ve yanıt süresi gibi göstergelerde rengi çevirir.
  *
- *   <MetricTabs label="Mağaza Özeti" items={[{ id: "ciro", label: "Ciro", value: "₺1,4 milyon", change: 5.2, trend }]}>
- *     {(id) => <AreaChart {...charts[id]} />}
+ *   <MetricTabs
+ *     label="Mağaza Özeti"
+ *     items={[
+ *       { id: "revenue", label: "Ciro", value: "₺1,4 milyon", change: 5.2, trend: [8, 9, 11, 10, 13] },
+ *       { id: "returns", label: "İade", value: "%3,1", change: -0.4, higherIsBetter: false, trend: [5, 4, 4, 3, 3] },
+ *     ]}
+ *   >
+ *     {(id) => <p className="text-sm text-muted">{id === "revenue" ? "Ciro son beş haftada yükseliyor." : "İade oranı geriliyor."}</p>}
  *   </MetricTabs>
  */
 

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-quote-wall",
+  "type": "registry:block",
+  "title": "Görüş Duvarı",
+  "description": "Farklı uzunlukta kısa görüşler sütunlara dengeli dağılır.",
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/avatar.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/section-quote-wall.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { QuoteWall as QuoteWallBase } from \"@/components/blocks/section-quote-wall/quote-wall\";\n\nexport function QuoteWall(props: Partial<ComponentProps<typeof QuoteWallBase>>) {\n  return (\n    <BlockRoot>\n      <QuoteWallBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-quote-wall.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_quote-wall.tsx",
+      "content": "\"use client\";\n\nimport { useState, useSyncExternalStore } from \"react\";\nimport { Avatar } from \"@/components/ui/avatar\";\nimport { Button } from \"@/components/ui/ds-button\";\n\n/**\n * Quote wall: cards keep their own height, columns are filled by text length\n * and the last card of each column stretches so the wall ends on one line.\n * The column count follows the viewport in script (not CSS columns) so the\n * reading order stays the visual order. People, companies and words are made up.\n */\n\nexport type Quote = { id: string; text: string; name: string; role: string; photo?: string };\n\nconst QUOTES: readonly Quote[] = [\n  { id: \"1\", name: \"Derya Aksoy\", role: \"Kuaför, Makas Atölyesi\", text: \"Telefonu saçın ortasında açmak zorunda kalmıyorum. Müşteri boş saati kendisi görüyor, ben akşam listeye bakıyorum.\" },\n  { id: \"2\", name: \"Onur Şahin\", role: \"Diş Hekimi\", text: \"Hatırlatma mesajı gittiğinden beri boş koltuk azaldı.\" },\n  { id: \"3\", name: \"Elif Yıldırım\", role: \"Pilates Eğitmeni\", text: \"Grup derslerinde kontenjan dolunca yedek listesi kendiliğinden işliyor. Biri iptal ettiğinde sıradaki kişiye haber gidiyor ve ben araya girmiyorum. Eskiden bunu bir deftere yazıyordum, çoğu zaman da unutuyordum.\" },\n  { id: \"4\", name: \"Kerem Doğan\", role: \"Veteriner\", text: \"Aşı tarihleri takvime kendiliğinden düşüyor. Sahibine ne zaman yazacağımı düşünmüyorum.\" },\n  { id: \"5\", name: \"Zeynep Arslan\", role: \"Psikolog\", text: \"Danışanlarım iptali gece de yapabiliyor, sabah güncel listeyle başlıyorum. Süslü değil sade bir şey arıyordum, bu öyle.\" },\n  { id: \"6\", name: \"Burak Çelik\", role: \"Oto Servisi Sahibi\", text: \"Liftin hangi saatte dolu olduğunu herkes aynı ekrandan görüyor.\" },\n  { id: \"7\", name: \"Selin Kaya\", role: \"Güzellik Salonu Yöneticisi\", text: \"Üç çalışanın takvimi tek sayfada. Yeni başlayan arkadaşa anlatmak on dakika sürdü, ilk gününde randevu aldı.\" },\n  { id: \"8\", name: \"Mert Özkan\", role: \"Fotoğrafçı\", text: \"Kapora bağlantısı eklenince son dakika vazgeçenler belirgin biçimde azaldı. Parayı konuşmak zorunda kalmamak da rahatlattı.\" },\n  { id: \"9\", name: \"Ayşe Nur Karahanoğlu Büyükdemir\", role: \"Özel Ders Koordinatörü, Kuzey Yakası Eğitim Danışmanlığı\", text: \"Veliler ders saatini kendileri değiştiriyor, öğretmenin onayı bana bildirim olarak geliyor.\" },\n  { id: \"10\", name: \"Tolga Aydın\", role: \"Berber\", text: \"Sırada bekleyen kalmadı.\" },\n  { id: \"11\", name: \"Gizem Polat\", role: \"Fizyoterapist\", text: \"Seans paketinden kaç hak kaldığını hem ben hem hasta görüyoruz. Ay sonunda hesap tartışması yaşamıyoruz.\" },\n];\n\n/** Cards shown before \"Daha Fazla Göster\", by column count. */\nconst FIRST = { 1: 5, 2: 8, 3: 9 } as const;\ntype Columns = keyof typeof FIRST;\nconst QUERIES = [\"(min-width: 64rem)\", \"(min-width: 48rem)\"] as const;\n\nfunction subscribe(change: () => void) {\n  const lists = QUERIES.map((query) => window.matchMedia(query));\n  lists.forEach((list) => list.addEventListener(\"change\", change));\n  return () => lists.forEach((list) => list.removeEventListener(\"change\", change));\n}\nconst columnsNow = (): Columns => (window.matchMedia(QUERIES[0]).matches ? 3 : window.matchMedia(QUERIES[1]).matches ? 2 : 1);\n\n/** Put each quote into the currently shortest column; 120 stands for the author row. */\nfunction distribute(quotes: readonly Quote[], columns: number) {\n  const out: Quote[][] = Array.from({ length: columns }, () => []);\n  const height = new Array<number>(columns).fill(0);\n  for (const quote of quotes) {\n    const at = height.indexOf(Math.min(...height));\n    out[at].push(quote);\n    height[at] += quote.text.length + 120;\n  }\n  return out;\n}\n\nfunction Card({ quote }: { quote: Quote }) {\n  return (\n    <figure className=\"flex flex-col justify-between gap-5 rounded-(--ds-radius-xl) bg-surface p-5 md:p-6 md:last:flex-1\">\n      <blockquote className=\"text-read text-strong\">{quote.text}</blockquote>\n      <figcaption className=\"flex items-center gap-3\">\n        <Avatar name={quote.name} src={quote.photo} size=\"md\" />\n        <span className=\"min-w-0\">\n          <span className=\"block text-base font-medium break-words text-strong\">{quote.name}</span>\n          <span className=\"block text-small break-words text-muted\">{quote.role}</span>\n        </span>\n      </figcaption>\n    </figure>\n  );\n}\n\nexport function QuoteWall({ quotes = QUOTES }: { quotes?: readonly Quote[] }) {\n  const columns = useSyncExternalStore(subscribe, columnsNow, () => 1 as Columns);\n  const [all, setAll] = useState(false);\n  const [started, setStarted] = useState(false);\n  // Fewer than three quotes do not make a wall: they stand alone, centred.\n  const wall = quotes.length >= 3;\n  const visible = all ? quotes : quotes.slice(0, FIRST[columns]);\n  const rest = quotes.length - visible.length;\n\n  return (\n    <section aria-labelledby=\"quotes-title\" className=\"mx-auto w-full max-w-6xl px-4 py-12 md:px-6 md:py-20\">\n      <h2 id=\"quotes-title\" className=\"max-w-2xl text-display font-medium text-balance\">\n        Saatli Kullananlar Ne Diyor\n      </h2>\n      <p className=\"mt-2 text-small text-muted\">Örnek içerik: görüşler, kişiler ve işletmeler kurgusaldır.</p>\n\n      {quotes.length === 0 ? (\n        <p className=\"py-16 text-center text-base text-muted\">Henüz görüş eklenmedi.</p>\n      ) : (\n        <div className={wall ? \"mt-8 flex gap-4\" : quotes.length === 2 ? \"mt-8 grid gap-4 md:grid-cols-2\" : \"mt-8 grid gap-4\"}>\n          {wall ? (\n            distribute(visible, Math.min(columns, visible.length)).map((column, index) => (\n              <div key={index} className=\"flex min-w-0 flex-1 flex-col gap-4\">\n                {column.map((quote) => (\n                  <Card key={quote.id} quote={quote} />\n                ))}\n              </div>\n            ))\n          ) : (\n            quotes.map((quote) => <Card key={quote.id} quote={quote} />)\n          )}\n        </div>\n      )}\n\n      {rest > 0 ? (\n        <div className=\"mt-6 flex justify-center\">\n          <Button variant=\"secondary\" onClick={() => setAll(true)}>\n            Daha Fazla Göster\n          </Button>\n        </div>\n      ) : null}\n      <p role=\"status\" className=\"sr-only\">\n        {all ? `${quotes.length} görüşün tamamı gösteriliyor` : \"\"}\n      </p>\n\n      <div className=\"mt-12 flex flex-col items-start gap-4 border-t border-line pt-8 md:flex-row md:items-center md:justify-between\">\n        <p className=\"text-lead text-strong\">İlk Randevu Sayfanı Bugün Aç</p>\n        <div className=\"flex flex-wrap items-center gap-3\">\n          <p role=\"status\" className=\"text-small text-muted\">\n            {started ? \"Kurulum için e-posta adresini sıradaki adımda soracağız.\" : \"\"}\n          </p>\n          <Button size=\"lg\" onClick={() => setStarted(true)}>\n            Ücretsiz Dene\n          </Button>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-quote-wall/quote-wall.tsx"
+    }
+  ],
+  "categories": [
+    "section"
+  ],
+  "meta": {
+    "storyId": "sample-quote-wall--default",
+    "example": "section-quote-wall",
+    "usage": "import { QuoteWall } from \"@/components/blocks/section-quote-wall\";\n\n<QuoteWall />",
+    "npm": [
+      "@base-ui/react",
+      "clsx",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/section-quote-wall.tsx",
+      "components/blocks/section-quote-wall/quote-wall.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/avatar.tsx",
+      "components/ui/ds-button.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

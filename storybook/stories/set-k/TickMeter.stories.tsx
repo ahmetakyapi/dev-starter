@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Birimi sayılabilen işin gidişatı: her çentik bir gün ya da görev. Dolu çentikler birincil renk, tahmini AŞAN kısım `danger` çentik olarak uzar, tahmine girmemiş planlanan iş çizgili çentik olur, istenirse bir eşik işaretçisi çubuğun üstünden geçer. Doluluk için Ölçer; bu bir işin ilerleyişi ve aşımı. Aşım yalnız renkle değil, görünen metin ve `aria-valuetext` ile söylenir. Plotline panosu referans turundan (yalnız yapı). Örnek veri ÖRNEK'tir.",
+          "Birimi sayılabilen işin gidişatı: her çentik bir gün ya da görev. Dolu çentikler birincil renk, tahmini AŞAN kısım `danger` çentik olarak uzar, tahmine girmemiş planlanan iş çizgili çentik olur, istenirse bir eşik işaretçisi çubuğun üstünden geçer. Doluluk için Ölçer; bu bir işin ilerleyişi ve aşımı. Aşım yalnız renkle değil, görünen metin ve `aria-valuetext` ile söylenir. Örnek veri ÖRNEK'tir.",
       },
     },
   },

@@ -14,7 +14,7 @@ function Demo() {
       <h2 className="text-title font-semibold text-strong">Panoyu Paylaş</h2>
       <p className="mt-1 mb-5 text-base text-muted">Ekiple ya da bağlantıyla.</p>
       <SharePanel
-        link="https://lidya.pusula.app/p/pano?donem=ay"
+        link="https://lidya.pusula.example/p/pano?donem=ay"
         access={[
           { id: "ekip", label: "Lidya Tekstil Ekibi", tag: "Ekip", people: TEAM, checked: team, onCheckedChange: setTeam },
           { id: "herkes", label: "Bağlantıya sahip herkes", tag: "Herkese Açık", icon: <Globe />, checked: link, onCheckedChange: setLink },
@@ -37,7 +37,7 @@ const meta = {
       },
     },
   },
-  args: { link: "https://lidya.pusula.app/p/pano", access: [] },
+  args: { link: "https://lidya.pusula.example/p/pano", access: [] },
   render: () => <Demo />,
 } satisfies Meta<typeof SharePanel>;
 

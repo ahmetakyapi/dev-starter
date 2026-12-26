@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-process",
+  "type": "registry:block",
+  "title": "Süreç",
+  "description": "Numaralı adımlar yan yana. Hizmet ve teslim sürecini anlatırken.",
+  "dependencies": [
+    "lucide-react@^1.51.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/step-rail.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/section-process.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { Process as ProcessBase } from \"@/components/blocks/section-process/section-process\";\n\nexport function Process(props: Partial<ComponentProps<typeof ProcessBase>>) {\n  return (\n    <BlockRoot>\n      <ProcessBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-process.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_section-process.tsx",
+      "content": "\"use client\";\n\nimport { BarChart3, CreditCard, Link2, PenLine, Search } from \"lucide-react\";\nimport { StepRail } from \"@/components/ui/step-rail\";\n\n/* 3 — Süreç --------------------------------------------------------------- */\n\n/* A deliberate dark band: ink-coloured in the light theme, a slightly raised\n   surface in the dark theme. `light-dark()` follows the theme's color-scheme.\n   The inner wrapper remaps the two roles `StepRail tone=\"dark\"` paints with, so\n   \"page\" is the light ink and \"strong\" is the band in both themes. */\nexport function Process() {\n  return (\n    <section className=\"@container bg-[var(--band)] [--band-ink:light-dark(var(--page-bg),var(--text-strong))] [--band:light-dark(var(--text-strong),var(--surface-solid))]\">\n      <div className=\"mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 py-20 text-page [--page-bg:var(--band-ink)] [--text-strong:var(--band)] @3xl:grid-cols-2 @3xl:items-center\">\n        <div>\n          <h2 className=\"max-w-md text-display font-medium text-balance text-page\">Paranın Hesabını Tek Yerden Tut</h2>\n          <p className=\"mt-4 max-w-md text-lead text-page/70\">Hesaplarını bağla, harcamanı gör, ödemeni yap. Hepsi aynı ekranda dursun.</p>\n        </div>\n        <StepRail\n          tone=\"dark\"\n          current={2}\n          steps={[\n            { icon: <PenLine />, title: \"Kaydol\", description: \"Hesabını dakikalar içinde aç.\" },\n            { icon: <Link2 />, title: \"Hesapları Bağla\", description: \"Banka ve kart hesaplarını güvenle ekle.\" },\n            { icon: <Search />, title: \"Harcamanı Gör\", description: \"Neye ne gittiğini tek tabloda gör.\" },\n            { icon: <CreditCard />, title: \"Para Gönder\", description: \"Ödemeni yap, gelen parayı aynı yerden gör.\" },\n            { icon: <BarChart3 />, title: \"Birikime Başla\", description: \"Hedef koy, ay sonunda farkı gör.\" },\n          ]}\n        />\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-process/section-process.tsx"
+    }
+  ],
+  "categories": [
+    "section"
+  ],
+  "meta": {
+    "storyId": "sample-sections--process",
+    "example": "section-process",
+    "usage": "import { Process } from \"@/components/blocks/section-process\";\n\n<Process />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/section-process.tsx",
+      "components/blocks/section-process/section-process.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/step-rail.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

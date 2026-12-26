@@ -24,7 +24,7 @@ kontrolleri commit'ten önce ELLE çalıştır.
 - **Ad**: dosya, klasör, rota ve kod adları İngilizce; ekrandaki metin Türkçe.
 - **Ekran** kurmadan önce `docs/SCREENS.md`ye künyesi yazılır (kim, tek iş, kalıp,
   birincil eylem, sıradaki adım, durumlar); sonra `node
-  ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check`.
+  ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --changed --check`.
 - **Hareket** `motion/react` ve `m.*` (kökte `LazyMotion`); `framer-motion`
   yok. Yalnız `transform`/`opacity`; hareketi azaltan kullanıcıya saygı.
 - **Arayüz metni Türkçe**, başlık ve butonda Title Case; `capitalize` ya da

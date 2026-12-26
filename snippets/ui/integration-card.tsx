@@ -8,8 +8,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Entegrasyon kartı: bağlanabilir bir uygulamanın ızgaradaki karosu
- * (muhasebe, kargo, takvim, mesajlaşma). MailPulse'un entegrasyonlar
- * sayfasındaki kart yapısından alındı (yalnız yapı; kod, ad, logo yok).
+ * (muhasebe, kargo, takvim, mesajlaşma).
  *
  * İKİ HAL, TEK SORU ("bağlı mı?"):
  *   Bağlı     → sağ üstte yeşil noktalı "Bağlı" hapı; altta son eşitleme
@@ -28,16 +27,37 @@ import { cn } from "@/lib/utils";
  * göreli zaman sunucu ile istemcide farklı çıkar, biçimi çağıran verir.
  *
  * Erişilebilirlik: anahtarın adı "<uygulama>: eşitleme" (görünmez etiket);
- * bağla butonunun adı varsayılan etiketle "<uygulama> uygulamasını bağla",
+ * bağla butonunun adı varsayılan etiketle "<uygulama> Uygulamasını Bağla",
  * özel `connectLabel` ile "<etiket>: <uygulama>" (görünen metin adın içinde
  * kalır, WCAG 2.5.3); durum hapında metin. Anahtar `onToggle` verilirse
  * KONTROLLÜ (`syncing` doğruluk kaynağı), verilmezse `syncing` yalnız
  * başlangıç değeridir ve anahtar kendi durumunu tutar. `headingLevel`:
  * kart başlığı düzeyi (varsayılan 3).
  *
- *   <IntegrationGrid>
- *     <IntegrationCard name="Kargo" category="Lojistik" description="…" icon={<Truck />} connected lastSync="4 dk önce eşitlendi" syncing onToggle={setSync} />
- *   </IntegrationGrid>
+ *   export function Integrations() {
+ *     const [syncing, setSyncing] = useState(true);
+ *     return (
+ *       <IntegrationGrid>
+ *         <IntegrationCard
+ *           name="Takvim"
+ *           category="Planlama"
+ *           description="Toplantıları görev listene ekler."
+ *           icon={<CalendarDays />}
+ *           connected
+ *           lastSync="Son eşitleme 5 dk önce"
+ *           syncing={syncing}
+ *           onToggle={setSyncing}
+ *         />
+ *         <IntegrationCard
+ *           name="Depo"
+ *           category="Dosyalar"
+ *           description="Ekleri tek klasörde toplar."
+ *           icon={<HardDrive />}
+ *           onConnect={() => {}}
+ *         />
+ *       </IntegrationGrid>
+ *     );
+ *   }
  */
 
 type IntegrationCardProps = {
@@ -102,7 +122,7 @@ export function IntegrationCard({
             <button
               type="button"
               onClick={onConnect}
-              aria-label={connectLabel === "Bağla" ? `${name} uygulamasını bağla` : `${connectLabel}: ${name}`}
+              aria-label={connectLabel === "Bağla" ? `${name} Uygulamasını Bağla` : `${connectLabel}: ${name}`}
               className="inline-flex h-11 items-center rounded-md border border-line-strong bg-overlay px-3 text-small font-semibold text-strong shadow-raised transition-colors hover:bg-surface sm:h-9"
             >
               {connectLabel}
@@ -141,7 +161,7 @@ export function IntegrationCard({
   );
 }
 
-/** Üç sütun, tablette iki, telefonda bir. */
+/** En çok üç sütun; kap daraldıkça iki, sonra bir. Sütun en az 16rem. */
 export function IntegrationGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}>{children}</div>;
+  return <div className={cn("grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(16rem,calc((100%_-_1.5rem)/3))),1fr))] gap-3", className)}>{children}</div>;
 }

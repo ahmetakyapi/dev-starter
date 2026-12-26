@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir talebin onaydan ÖNCE geçtiği otomatik denetimler: her satır tek durum (geçti, uyarı, başarısız) ve sağda kısa gerekçe. Durum rengin yanında ikon şekliyle (onay, üçgen, çarpı) ve ekran okuyucuya \"Geçti:\", \"Uyarı:\", \"Başarısız:\" öneğiyle söylenir. Özet satırı kontrollerden türer (\"2 / 3 kontrol temiz · 1 uyarı\"). Spendix onay kuyruğundan (yalnız yapı). Örnek veri ÖRNEK'tir.",
+          "Bir talebin onaydan ÖNCE geçtiği otomatik denetimler: her satır tek durum (geçti, uyarı, başarısız) ve sağda kısa gerekçe. Durum rengin yanında ikon şekliyle (onay, üçgen, çarpı) ve ekran okuyucuya \"Geçti:\", \"Uyarı:\", \"Başarısız:\" öneğiyle söylenir. Özet satırı kontrollerden türer (\"2 / 3 kontrol temiz · 1 uyarı\"). Örnek veri ÖRNEK'tir.",
       },
     },
   },

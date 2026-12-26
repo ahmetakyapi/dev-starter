@@ -38,6 +38,10 @@ import { cn } from "@/lib/utils";
  * noktanın adı `aria-label`da; seçili halka renk değil KALINLIK farkıyla
  * okunur. Palet geçişi tarayıcı destekliyorsa kısa çapraz solmayla
  * (View Transition), hareketi azaltan kullanıcıda anında.
+ *
+ * Kullanım:
+ *
+ *   <PaletteSwitcher initialPalette="signature" initialTheme={null} />
  */
 
 export type PaletteOption = { id: string; label: string };
@@ -138,7 +142,7 @@ export function PaletteSwitcher({
   return (
     <div
       className={cn(
-        "flex max-w-[min(100%,calc(100vw-2rem))] items-center gap-1 rounded-full border border-line bg-overlay p-1 shadow-floating",
+        "flex max-w-[min(100%,calc(100vw-2rem))] min-w-0 items-center gap-1 rounded-full border border-line bg-overlay p-1 shadow-floating",
         floating && "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2",
         className,
       )}

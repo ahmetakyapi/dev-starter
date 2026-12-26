@@ -5,7 +5,7 @@ import { ChannelMatrix, type MatrixValue } from "@/components/ui/channel-matrix"
 
 const CHANNELS = [
   { id: "app", label: "Uygulama İçi" },
-  { id: "mail", label: "E-Posta" },
+  { id: "mail", label: "E-posta" },
   { id: "sms", label: "SMS" },
 ];
 const ROWS = [
@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Satırlar olay, sütunlar teslimat kanalı; her kesişim bir onay kutusu. Sütun başlığındaki kutu sütunun tamamını açar/kapar ve üç durumludur (hepsi / bir kısmı / hiçbiri). Kilitli satır değişmez, nedeni ipucunda yazılır. Gerçek tablo: ekran okuyucu başlıkları okur, her kutu \"Olay, Kanal\" adını taşır. Axon referans turundan. Pusula: Bildirimler → Tercihler.",
+          "Satırlar olay, sütunlar teslimat kanalı; her kesişim bir onay kutusu. Sütun başlığındaki kutu sütunun tamamını açar/kapar ve üç durumludur (hepsi / bir kısmı / hiçbiri). Kilitli satır değişmez, nedeni ipucunda yazılır. Gerçek tablo: ekran okuyucu başlıkları okur, her kutu \"Olay, Kanal\" adını taşır. Pusula: Bildirimler → Tercihler.",
       },
     },
   },

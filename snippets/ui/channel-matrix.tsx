@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Kanal tablosu: satırlar olay ("Acil talep", "Bahsedilme"), sütunlar
- * teslimat kanalı ("Uygulama İçi", "E-Posta", "SMS"); her kesişim bir onay
+ * teslimat kanalı ("Uygulama İçi", "E-posta", "SMS"); her kesişim bir onay
  * kutusu. Bildirim tercihleri, abonelik ve izin matrisleri için.
  *
  * NE ZAMAN: aynı olay listesi birden çok kanala ya da role dağılıyorsa ve
@@ -17,18 +17,29 @@ import { cn } from "@/lib/utils";
  * Sütun başlığındaki kutu o sütunun TAMAMINI açar/kapar ve üç durumlu
  * (hepsi / bir kısmı / hiçbiri; `indeterminate`). Kilitli satır (`locked`)
  * değiştirilemez: zorunlu güvenlik bildirimi gibi; nedeni `hint`te yazılır.
- * Yöntem Axon/Auton referans turundan (2026-11; davranış, kod değil).
  *
  * Erişilebilirlik: gerçek `<table>` (`caption`, `th scope`); her kutunun
- * adı "Olay, Kanal" ("Acil Talep, E-Posta") — ekran okuyucu tablo
+ * adı "Olay, Kanal" ("Acil Talep, E-posta") — ekran okuyucu tablo
  * gezintisinde başlığı da okur, ama kutu tek başına odaklanınca da anlamlı.
  * Dar ekranda tablo yatay kayar, olay sütunu yapışkan (opak `surface-solid`:
  * yarı saydam `surface` yapışkan hücrede iki kat binip koyulaşıyordu).
  *
  * Örnek:
- *   <ChannelMatrix caption="Bildirim Tercihleri" channels={[{ id: "app", label: "Uygulama İçi" }]}
- *     rows={[{ id: "acil", label: "Acil Talep", hint: "Öncelik Acil" }]}
- *     value={{ acil: ["app"] }} onValueChange={setValue} />
+ *   export function NotificationSettings() {
+ *     const [value, setValue] = useState({ urgent: ["app", "mail"], weekly: ["mail"] } as Readonly<Record<string, readonly string[]>>);
+ *     return (
+ *       <ChannelMatrix
+ *         caption="Bildirim Tercihleri"
+ *         channels={[{ id: "app", label: "Uygulama İçi" }, { id: "mail", label: "E-posta" }]}
+ *         rows={[
+ *           { id: "urgent", label: "Acil Talep", hint: "Öncelik Acil" },
+ *           { id: "weekly", label: "Haftalık Özet" },
+ *         ]}
+ *         value={value}
+ *         onValueChange={setValue}
+ *       />
+ *     );
+ *   }
  */
 
 export type MatrixChannel = { id: string; label: string };

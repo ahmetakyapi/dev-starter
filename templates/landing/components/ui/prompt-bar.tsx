@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
  * `aria-pressed` toggle butonları, `role="group"` + ad; ikonlar
  * `aria-hidden`. Yay süs (`aria-hidden`). Dokunmatik hedefler ≥ 44 piksel.
  *
- * Manzara turundan (tanıtım sitesi kahraman çubuğu; yalnız davranış ve yapı).
+ * Manzara turu.
  *
  *   <PromptBar
  *     placeholder="Nereye gitmek istersin?"

@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "3-5 renkli kart üst üste eğik dizili; üzerine gelince (ince işaretçi) ya da odakta yelpaze açılır, gelinen kart öne çıkar. Bölüm başlığının yanında süs ya da özet. `interactive` ile kartlar buton olur: tek sekme durağı, ← / → ve Home / End ile gezinti, `onSelect`. Hareketi azaltanda açık ve durağan. Telefonda kart 7rem, taşmaz. Manzara turundan (yalnız davranış ve yapı).",
+          "3-5 renkli kart üst üste eğik dizili; üzerine gelince (ince işaretçi) ya da odakta yelpaze açılır, gelinen kart öne çıkar. Bölüm başlığının yanında süs ya da özet. `interactive` ile kartlar buton olur: tek sekme durağı, ← / → ve Home / End ile gezinti, `onSelect`. Hareketi azaltanda açık ve durağan. Telefonda kart 7rem, taşmaz. Manzara turu.",
       },
     },
   },

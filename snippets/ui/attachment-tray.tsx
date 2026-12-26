@@ -12,8 +12,7 @@ import { cn } from "@/lib/utils";
  * altında kısaltılmış ad. Yüklenirken karonun çevresinde saat yönünde bir
  * halka çizilir ve köşede yüzde sayar; %100'de yüzde buğulanarak kaybolur,
  * aynı köşede kaldır butonu belirir. Karolar sırayla iner, kaldırılınca
- * küçülerek çıkar. Kaynak: Ajan Panosu turu (yalnız davranış ve yapı; kod,
- * metin, görsel alınmadı).
+ * küçülerek çıkar. Ajan Panosu turu.
  *
  * NE ZAMAN: sohbet ve ajan yazma alanı (`chat-composer` → `attachments`
  * yuvası), yorum kutusu, destek talebi; mesajla birlikte giden birkaç dosya.
@@ -33,10 +32,13 @@ import { cn } from "@/lib/utils";
  * bitince ya da hata olunca `role="status"` bölgesi bir kez okur. Hareketi
  * azaltan kullanıcıda giriş ve çıkış yalnız solmadır, halka anında dolar.
  *
- *   <AttachmentTray onRemove={kaldir} items={[
- *     { id: "1", name: "kapak.png", kind: "image", previewUrl: url },
- *     { id: "2", name: "rapor.pdf", kind: "file", progress: 42 },
- *   ]} />
+ *   export function MessageAttachments() {
+ *     const [items, setItems] = useState([
+ *       { id: "1", name: "kapak.png", kind: "image" as const, previewUrl: "/ekler/kapak.png" },
+ *       { id: "2", name: "rapor.pdf", kind: "file" as const, progress: 42 },
+ *     ]);
+ *     return <AttachmentTray items={items} onRemove={(id) => setItems((list) => list.filter((item) => item.id !== id))} />;
+ *   }
  */
 
 export type AttachmentItem = {

@@ -7,7 +7,7 @@ import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const ITEMS = [
   { label: "Kaynak", value: "Facebook Reklamı" },
-  { label: "Oluşturan", value: "Evan Howard · 14 Mart 2021" },
+  { label: "Oluşturan", value: "Elif Soydan · 14 Mart 2021" },
   { label: "Sipariş No", value: "INV-3105", mono: true, action: <CopyButton value="INV-3105" label="Sipariş numarasını kopyala" /> },
   { label: "Bakiye", value: "6.432,00 ₺", tone: "danger" as const, hint: "17 gün gecikmiş" },
 ];
@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir kaydın alanları: etiket solda, değer sağda, saç çizgili satırlar. `factor-list`ten farkı nötr olması (önem sinyali yok) ve satır sonu eylem yuvası (kopyala, düzenle) ile değer tonları. Dar yan panelde `layout=\"stacked\"` etiketi üste alır. `dl > div > dt + dd`. Noticeline ve Brick ekranlarından (yalnız yapı).",
+          "Bir kaydın alanları: etiket solda, değer sağda, saç çizgili satırlar. `factor-list`ten farkı nötr olması (önem sinyali yok) ve satır sonu eylem yuvası (kopyala, düzenle) ile değer tonları. Dar yan panelde `layout=\"stacked\"` etiketi üste alır. `dl > div > dt + dd`.",
       },
     },
   },

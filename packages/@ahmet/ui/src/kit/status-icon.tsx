@@ -31,11 +31,19 @@ import { cn } from "../utils";
  * Seçicinin tetikleyicisi "Durum: Sürüyor" diye okunur, liste `listbox`,
  * öğeler `option` + `aria-selected`, etkin öğe `aria-activedescendant`.
  *
- * Kaynak: Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod
- * alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili).
  *
- *   <StatusIcon status="blocked" label="Durum: Engel Var" />
- *   <StatusPicker value={status} onValueChange={setStatus} />
+ *   import type { Status } from "./status-icon";
+ *
+ *   export function TaskStatus() {
+ *     const [status, setStatus] = useState<Status>("progress");
+ *     return (
+ *       <div className="flex items-center gap-3">
+ *         <StatusIcon status="blocked" label="Durum: Engel Var" />
+ *         <StatusPicker value={status} onValueChange={setStatus} />
+ *       </div>
+ *     );
+ *   }
  */
 
 export const STATUSES = ["triage", "todo", "progress", "blocked", "done", "cancelled"] as const;

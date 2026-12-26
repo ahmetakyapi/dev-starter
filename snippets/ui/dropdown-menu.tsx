@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils";
  *   <DropdownMenu>
  *     <DropdownMenuTrigger render={<Button variant="secondary" />}>Eylemler</DropdownMenuTrigger>
  *     <DropdownMenuContent>
- *       <DropdownMenuItem icon={<Pencil />} onClick={edit}>Düzenle</DropdownMenuItem>
+ *       <DropdownMenuItem icon={<Pencil />} onClick={() => {}}>Düzenle</DropdownMenuItem>
  *       <DropdownMenuSeparator />
- *       <DropdownMenuItem tone="danger" onClick={remove}>Sil</DropdownMenuItem>
+ *       <DropdownMenuItem tone="danger" onClick={() => {}}>Sil</DropdownMenuItem>
  *     </DropdownMenuContent>
  *   </DropdownMenu>
  *
@@ -52,11 +52,13 @@ type ContentProps = Omit<ComponentProps<typeof Base.Popup>, "className"> & {
   side?: "top" | "bottom" | "left" | "right";
   align?: "start" | "center" | "end";
   className?: string;
+  /** Where the list is mounted. Give an element inside a section that carries its own theme, so the list takes that theme. */
+  container?: ComponentProps<typeof Base.Portal>["container"];
 };
 
-export function DropdownMenuContent({ side = "bottom", align = "start", className, ...props }: ContentProps) {
+export function DropdownMenuContent({ side = "bottom", align = "start", className, container, ...props }: ContentProps) {
   return (
-    <Base.Portal>
+    <Base.Portal container={container}>
       <Base.Positioner side={side} align={align} sideOffset={6} collisionPadding={8} className="z-50 outline-none">
         <Base.Popup className={cn(SURFACE, className)} {...props} />
       </Base.Positioner>

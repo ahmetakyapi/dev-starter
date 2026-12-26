@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * (ortada beyaz çekirdek, yanlara doğru ton rengine döner), altında siyah
  * gezegen gövdesi, üstünde yükselen yumuşak bir atmosfer ışıması. İçerik
  * (künye, başlık, açıklama, eylem) kenarın üstünde ortalanır. Işıltı turu
- * (10 Aralık 2026), yalnız dil ve davranış.
+ * (10 Aralık 2026).
  *
  * NE ZAMAN: uygulama stüdyosu, mobil ürün ya da lansman sayfasının ilk
  * ekranı; "gece, derinlik, bir şey doğuyor" duygusu isteyen tek kahraman.

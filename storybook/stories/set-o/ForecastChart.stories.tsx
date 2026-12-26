@@ -46,7 +46,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Gerçekleşen çizgi bugünden sonra ikiye ayrılır: mevcut yol (içi boş nokta, kesik) ve değişikliklerle yol (yeşil, dolu); arkada olası aralık bandı, hedef çizgisi ölçüt. Y ekseni sıfırdan başlamaz. `withChanges` verilmezse yeşil yol çizilmez: kaldıraç anahtarlarına bağlanır. `LineChart` aynı eksendeki serileri kıyaslar, bu bileşen tek ölçünün iki geleceğini ve belirsizliğini çizer. Fare, dokunma ve klavye (← → Home End); asıl veri `sr-only` tabloda. Margin tahmin ekranından (yalnız yapı ve davranış; ÖRNEK veri).",
+          "Gerçekleşen çizgi bugünden sonra ikiye ayrılır: mevcut yol (içi boş nokta, kesik) ve değişikliklerle yol (yeşil, dolu); arkada olası aralık bandı, hedef çizgisi ölçüt. Y ekseni sıfırdan başlamaz. `withChanges` verilmezse yeşil yol çizilmez: kaldıraç anahtarlarına bağlanır. `LineChart` aynı eksendeki serileri kıyaslar, bu bileşen tek ölçünün iki geleceğini ve belirsizliğini çizer. Fare, dokunma ve klavye (← → Home End); asıl veri `sr-only` tabloda. Veri ÖRNEK.",
       },
     },
   },

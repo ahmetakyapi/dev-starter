@@ -7,8 +7,7 @@ import { cn } from "../utils";
  * Özellik karosu: bir yeteneği başlık + tek cümle + altta kırpılan sahneyle
  * anlatır. "Derinlemesine yetenekler", "Performans için tasarlandı" gibi
  * bento bölümlerinin parçası; dört karo `BentoGrid`de 2/3 + 3/2 asimetrik
- * oturur. Referans: Socialscale, Respan ve Axon tanıtım bölümlerinin karo
- * dili (yalnız yapı ve oran; kod, metin ve görsel alınmadı).
+ * oturur.
  *
  * `tone`:
  *  - `light`  gri kuyu (`bg-surface`), metin koyu. Sayfa açıkken sakin karo.
@@ -158,18 +157,19 @@ export function GlassFrame({ children, className }: { children: ReactNode; class
 
 /**
  * Dört karolu asimetrik ızgara: üst sıra 2fr / 3fr, alt sıra 3fr / 2fr.
- * Telefonda tek sütun, sırayla. Dörtten fazla karo aynı ritmi sürdürür.
+ * Dar kapta tek sütun, sırayla; kırılma pencereye değil kaba bakar. Dörtten fazla karo aynı ritmi sürdürür.
  */
 export function BentoGrid({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={cn(
-        "grid gap-3 sm:gap-4 md:grid-cols-5",
-        "md:[&>*]:col-span-2 md:[&>:nth-child(4n+2)]:col-span-3 md:[&>:nth-child(4n+3)]:col-span-3",
-        className,
-      )}
-    >
-      {children}
+    <div className={cn("@container", className)}>
+      <div
+        className={cn(
+          "grid gap-3 @2xl:grid-cols-5 @2xl:gap-4",
+          "@2xl:[&>*]:col-span-2 @2xl:[&>:nth-child(4n+2)]:col-span-3 @2xl:[&>:nth-child(4n+3)]:col-span-3",
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }

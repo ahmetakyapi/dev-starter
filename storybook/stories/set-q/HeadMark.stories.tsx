@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Büyük başlığın içinde bir kelimeye eşlik eden işaret: `tile` (satır boyunda çizgi ikonlu kare), `highlight` (açılışta çekilen fosforlu kalem şeridi), `dotted` (varlık adının noktalı alt çizgisi). Başlık başına en çok bir işaret; ikon `aria-hidden`, başlık işaretsiz de tam okunur. Synaps, Lasso ve Lindy referans turundan (yalnız yapı).",
+          "Büyük başlığın içinde bir kelimeye eşlik eden işaret: `tile` (satır boyunda çizgi ikonlu kare), `highlight` (açılışta çekilen fosforlu kalem şeridi), `dotted` (varlık adının noktalı alt çizgisi). Başlık başına en çok bir işaret; ikon `aria-hidden`, başlık işaretsiz de tam okunur.",
       },
     },
   },

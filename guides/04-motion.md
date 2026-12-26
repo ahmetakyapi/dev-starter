@@ -566,7 +566,7 @@ Yön `sakin-akis` seçildiyse (`knowledge/design-directions.md`) süreler bu tab
 
 Hareket azaltmada: göstergeler zıplar, içerik yalnız 200 ms solar, döngüler son anlamlı karede
 durur, kaydırmaya bağlı efekt kapalı. Logo ve başlık gibi oyuncak etkileşimler işlevli olmalı
-(Kapak: logoya tıklamak paleti değiştirir); işlevsiz süs frekans kapısını (§ 15) geçmez.
+(Tanıtım: logoya tıklamak paleti değiştirir); işlevsiz süs frekans kapısını (§ 15) geçmez.
 
 ## 17. Davranış Zanaatı (2026-12-19)
 

@@ -43,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "AYDK mum grafiği: yükselen mum içi boş, düşen mum dolu (yalnız renge dayanmaz); altında hacim şeridi, son kapanışta kesik çizgi ve eksende etiketi, artı imleç ve üstte tarih / A-Y-D-K okuma satırı. Odaklanıp ok tuşlarıyla mum mum gezilir; özet ve bütün veri `sr-only` tabloda. Örnek veri uydurmadır. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "AYDK mum grafiği: yükselen mum içi boş, düşen mum dolu (yalnız renge dayanmaz); altında hacim şeridi, son kapanışta kesik çizgi ve eksende etiketi, artı imleç ve üstte tarih / A-Y-D-K okuma satırı. Odaklanıp ok tuşlarıyla mum mum gezilir; özet ve bütün veri `sr-only` tabloda. Örnek veri uydurmadır. Canlı Karo turu.",
       },
     },
   },

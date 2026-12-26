@@ -142,7 +142,7 @@ export const Gaps: Story = {
 
 export const StartHidden: Story = {
   name: "Başta Gizli Seriler",
-  args: { defaultHidden: ["Reklam", "E-Posta"] },
+  args: { defaultHidden: ["Reklam", "E-posta"] },
 };
 
 export const FewData: Story = {

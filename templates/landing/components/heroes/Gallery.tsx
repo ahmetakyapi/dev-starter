@@ -3,7 +3,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { FrameRails } from "@/components/ui/frame-rails";
 import { QueryDemo } from "@/components/ui/query-demo";
 import { Wallpaper } from "@/components/ui/wallpaper";
-import { hero, heroScenes, SAMPLE_NOTE } from "@/lib/content";
+import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
 
 /**
  * gallery: müze kapısı. Cetvel çizgili çerçevede (`FrameRails`) ortalı dev
@@ -23,8 +23,9 @@ import { hero, heroScenes, SAMPLE_NOTE } from "@/lib/content";
  * Başlık (LCP) düz metin, ilk karede görünür; serif yüz yüklenmezse display
  * yüzüne düşer. Demo verisi ÖRNEK (`heroScenes.gallery.sample`).
  */
-export function GalleryHero() {
-  const g = heroScenes.gallery;
+export function GalleryHero({ copy, scene }: HeroProps<HeroScene<"gallery">>) {
+  const c = { ...hero, ...copy };
+  const g = scene ?? heroScenes.gallery;
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[46%] min-h-60">
@@ -40,24 +41,24 @@ export function GalleryHero() {
       <FrameRails top marks width="max-w-6xl">
         <div className="grid justify-items-center px-4 pt-16 pb-24 text-center sm:px-8 sm:pt-24 sm:pb-32">
           <h1 className="hero-serif hero-serif-xl max-w-5xl text-balance text-strong">
-            {hero.title.map((line) => (
+            {c.title.map((line) => (
               <span key={line.text} className="block">
                 {line.text}
               </span>
             ))}
           </h1>
-          <p className="mt-7 max-w-2xl text-lead text-body text-pretty">{hero.description}</p>
-          <a href={hero.primary.href} className={buttonClass({ variant: "calm", size: "lg", className: "mt-9 rounded-lg" })}>
-            {hero.primary.label}
+          <p className="mt-7 max-w-2xl text-lead text-body text-pretty">{c.description}</p>
+          <a href={c.primary.href} className={buttonClass({ variant: "primary", size: "lg", className: "mt-9" })}>
+            {c.primary.label}
             <ArrowRight aria-hidden />
           </a>
           <QueryDemo
-            className="mt-14 w-full max-w-4xl min-w-0 text-left"
+            // Telefonda çipler ve istek satırı sarılır: hiçbiri kırpılmaz.
+            className="mt-14 w-full max-w-4xl min-w-0 text-left max-md:[&_.ui-qd-chips]:flex-wrap max-sm:[&_[aria-live]]:[overflow-wrap:anywhere] max-sm:[&_[aria-live]]:whitespace-normal"
             fields={g.input}
             presetsLabel={g.presetsLabel}
             presets={g.presets}
             request={g.request}
-            results={g.results}
             runLabel={g.runLabel}
             sample={SAMPLE_NOTE}
           />

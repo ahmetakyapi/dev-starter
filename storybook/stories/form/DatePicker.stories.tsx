@@ -29,8 +29,20 @@ const meta = {
     disabled: false,
   },
   argTypes: {
-    defaultValue: { control: "date" },
-    defaultMonth: { control: "date" },
+    // The two modes are a union type, which the documentation tool cannot read: the table is written here.
+    mode: { control: false, description: "Tek gün ya da tarih aralığı. Verilmezse tek gün.", table: { type: { summary: '"single" | "range"' } } },
+    value: { control: false, description: "Seçim dışarıda tutuluyorsa. Aralıkta `{ start, end }`.", table: { type: { summary: "Date | null · DateRange | null" } } },
+    defaultValue: { control: "date", description: "Seçim bileşende tutuluyorsa ilk değer.", table: { type: { summary: "Date | null · DateRange | null" } } },
+    onValueChange: { control: false, description: "Gün seçilince çağrılır; aralıkta her iki tıkta.", table: { type: { summary: "(value: Date | DateRange) => void" } } },
+    min: { control: false, description: "Bundan önceki günler seçilemez.", table: { type: { summary: "Date" } } },
+    max: { control: false, description: "Bundan sonraki günler seçilemez.", table: { type: { summary: "Date" } } },
+    isDateDisabled: { control: false, description: "Tek tek kapalı günler: hafta sonu, dolu gün.", table: { type: { summary: "(date: Date) => boolean" } } },
+    defaultMonth: { control: "date", description: "İlk görünen ay; verilmezse seçim ya da bugün.", table: { type: { summary: "Date" } } },
+    hint: { control: false, description: "Alanın altındaki yardım metni.", table: { type: { summary: "ReactNode" } } },
+    error: { control: false, description: "Hata metni; verilince alan kırmızı çerçeve alır.", table: { type: { summary: "string" } } },
+    placeholder: { control: false, description: "Seçim yokken görünen metin.", table: { type: { summary: "string" } } },
+    name: { control: false, description: "Form alanı adı; gönderilen değer 2026-12-26 biçiminde.", table: { type: { summary: "string" } } },
+    className: { control: false, description: "Kapsayıcının sınıfı.", table: { type: { summary: "string" } } },
   },
   render: (args) => (
     <Frame width="sm">
@@ -57,6 +69,8 @@ export const Default: Story = {
 
 export const SingleDayOpen: Story = {
   name: "Tek Gün, Açık",
+  // Opened by its test: on the docs page it would be the closed field a second time.
+  tags: ["!autodocs"],
   parameters: { layout: "padded" },
   render: (args) => (
     <Frame width="sm" className="min-h-[34rem]">

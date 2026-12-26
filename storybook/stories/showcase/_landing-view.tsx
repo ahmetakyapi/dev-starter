@@ -2,7 +2,6 @@
 
 import { Bell, CalendarDays, Inbox, Palette } from "lucide-react";
 import { useState } from "react";
-import { Reveal } from "@/components/motion/Reveal";
 import { AppWindow } from "@/components/ui/app-window";
 import { ArtMat } from "@/components/ui/art-mat";
 import { CornerMascot } from "@/components/ui/corner-mascot";
@@ -51,14 +50,14 @@ export function GorunumSection() {
 
   return (
     <section id="tanitim-gorunum" aria-labelledby="tanitim-gorunum-baslik" className="mx-auto grid max-w-6xl scroll-mt-24 grid-cols-1 gap-10 px-4 pb-28 sm:px-6">
-      <Reveal className="max-w-2xl">
+      <div className="max-w-2xl">
         <ToneText as="h2" className="font-display text-heading font-semibold tracking-[-0.03em] text-strong sm:text-display">
           <span id="tanitim-gorunum-baslik">
             Masaüstün <ToneText.Soft>Senin Gibi Dursun</ToneText.Soft>
           </span>
         </ToneText>
         <p className="mt-3 max-w-md text-read text-body">Arka planı seç; pencere, bildirimler ve yardımcı simge önizlemede hemen değişir.</p>
-      </Reveal>
+      </div>
 
       <div className="grid grid-cols-1 gap-4">
         {/* Seçenekler önizlemenin üstünde tek sıra (telefonda ve tablette 5'li iki sıra): on seçenek yetim bırakmaz. */}
@@ -140,7 +139,7 @@ export function GorunumSection() {
               {applied ? "Arka Plan Uygulandı" : "Arka Planı Uygula"}
             </LiquidGlassButton>
           </div>
-          {helper && <CornerMascot className="absolute right-4 bottom-4" label="Yardımcı simgeye merhaba de" messages={["Merhaba!", `Bugün ${OPEN_TICKETS.filter((t) => t.priority === "Acil").length} talep acil.`, "Kısayollar için ⌘K."]} />}
+          {helper && <CornerMascot className="absolute right-4 bottom-4" label="Yardımcı Simgeye Merhaba de" messages={["Merhaba!", `Bugün ${OPEN_TICKETS.filter((t) => t.priority === "Acil").length} talep acil.`, "Kısayollar için ⌘K."]} />}
           <span role="status" className="sr-only">
             {applied ? `${label} arka plan olarak uygulandı` : ""}
           </span>

@@ -48,12 +48,12 @@ import { cn } from "../utils";
  * sütunların hepsini keser. Araya `<span aria-hidden>:</span>` konabilir.
  *
  *   <WheelPickerGroup label="Randevu Saati">
- *     <WheelPicker label="Saat" options={HOURS} defaultValue="14" />
+ *     <WheelPicker label="Saat" defaultValue="14" options={["09", "10", "11", "14", "15", "16"].map((v) => ({ value: v, label: v }))} />
  *     <span aria-hidden>:</span>
- *     <WheelPicker label="Dakika" options={MINUTES} defaultValue="30" />
+ *     <WheelPicker label="Dakika" defaultValue="30" options={["00", "15", "30", "45"].map((v) => ({ value: v, label: v }))} />
  *   </WheelPickerGroup>
  *
- * Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  */
 
 export type WheelOption = { value: string; label: string; disabled?: boolean };

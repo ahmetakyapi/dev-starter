@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
  * (karışıksa "Karışık" gösterir). `defaultToolPolicies(groups)` güvenli
  * başlangıcı üretir: okuyan araçlar İzin Ver, yazan araçlar Sor.
  *
- * Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili).
  *
  * NE ZAMAN: ajan ayarları, beceri/iş akışı düzenleyicisi, entegrasyon
  * ayrıntısı. NE ZAMAN DEĞİL: bağlanmadan önce okunacak izin dökümü
@@ -35,8 +35,16 @@ import { cn } from "@/lib/utils";
  * adı "<araç> izni"); grup `section` + başlık, liste `ul role="list"`; uyarı
  * metinle söylenir, renk tek işaret değil. Kontrollü API.
  *
- *   const [policy, setPolicy] = useState(() => defaultToolPolicies(GROUPS));
- *   <ToolPolicyList groups={GROUPS} value={policy} onValueChange={setPolicy} />
+ *   import type { PolicyGroup } from "@/components/ui/tool-policy-list";
+ *
+ *   export function ToolPermissions() {
+ *     const groups: PolicyGroup[] = [
+ *       { id: "okuma", label: "Okuma Araçları", kind: "read", tools: [{ id: "ara", name: "Kayıt Ara", description: "Müşteri kayıtlarını listeler." }] },
+ *       { id: "yazma", label: "Yazma Araçları", kind: "write", tools: [{ id: "sil", name: "Kayıt Sil", description: "Kaydı kalıcı olarak siler." }] },
+ *     ];
+ *     const [policy, setPolicy] = useState(() => defaultToolPolicies(groups));
+ *     return <ToolPolicyList groups={groups} value={policy} onValueChange={setPolicy} />;
+ *   }
  */
 
 export type ToolPolicy = "allow" | "ask" | "auto";

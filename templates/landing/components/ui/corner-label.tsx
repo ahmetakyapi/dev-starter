@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Köşe ayraçlı etiket: mono, büyük harfli kısa metin; dört köşesinde "vizör"
- * ayraçları (Sightline kahramanı: "UNIFIED INTELLIGENCE LAYER"). Başlığın
+ * ayraçları. Başlığın
  * hemen üstünde eyebrow olarak: ürün kategorisi, sürüm, bölüm adı.
  * Hap şeklindeki rozetin teknik, ölçü aleti gibi karşılığı; yoğun uygulama
  * ekranında değil, görsel zeminli tanıtım sayfasında kullan.
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  * Ayraçlar süstür (`aria-hidden`), yazı bölünmez; `tone="media"` görsel
  * üstünde açık yazı ve yarı saydam zemin.
  *
- *   <CornerLabel>Birleşik Zekâ Katmanı</CornerLabel>
+ *   <CornerLabel>Birleşik Zeka Katmanı</CornerLabel>
  */
 
 type CornerLabelProps = {

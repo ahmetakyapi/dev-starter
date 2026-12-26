@@ -26,6 +26,17 @@ import { cn } from "../utils";
  *
  * Dokunmatikte çip satırı 44 piksel yükseklik, farede 32. Sunucu bileşeni:
  * `onClick` istemci bir üstten gelir.
+ *
+ *   export function OrderFilters() {
+ *     const [week, setWeek] = useState(false);
+ *     const [city, setCity] = useState(true);
+ *     return (
+ *       <ChipGroup aria-label="Sipariş Filtresi">
+ *         <FilterChip selected={week} count={24} onClick={() => setWeek((on) => !on)}>Bu Hafta</FilterChip>
+ *         {city ? <RemovableChip label="İstanbul" onRemove={() => setCity(false)}>İstanbul</RemovableChip> : null}
+ *       </ChipGroup>
+ *     );
+ *   }
  */
 
 type FilterChipProps = Omit<ComponentProps<"button">, "aria-pressed"> & {

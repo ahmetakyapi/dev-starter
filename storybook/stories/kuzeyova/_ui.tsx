@@ -147,7 +147,7 @@ export function GlobalSearchField({ className }: { className?: string }) {
 }
 
 /**
- * Sayfa başlığı, iki katlı (Pusula/Ingot): üst çubukta ekmek kırıntısı (sol), genel
+ * Sayfa başlığı, iki katlı (Pusula ile aynı): üst çubukta ekmek kırıntısı (sol), genel
  * arama (orta) ve durum + zil (sağ); altında büyük ad, bir satır bağlam, sağda sayfanın
  * eylemleri. Kırıntının son halkası (ayrıntı) `crumb` verilmezse yönlendirmedeki
  * `id`'den depodan çözülür: "Aboneler › Arslan Mobilya". Telefonda üst çubuk
@@ -168,9 +168,10 @@ export function PageHead({ title, description, actions, crumb, greeting }: { tit
   return (
     <header className="border-b border-line-soft bg-page">
       {/* Telefonda tek başlık: üst çubuk (menü, marka, zil, arama) kabuğun kendisinde; bu satır yalnız masaüstünde. */}
-      <div className="grid min-h-13 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border-b border-line-soft px-4 max-lg:hidden sm:px-6">
-        <Breadcrumb items={items} className="min-w-0 overflow-hidden whitespace-nowrap [&_ol]:flex-nowrap" />
-        <GlobalSearchField className="w-72 xl:w-[26rem]" />
+      {/* Below 2xl the crumbs take the free room: a centred search would cut the name of the current screen. */}
+      <div className="grid min-h-13 grid-cols-[minmax(0,1fr)_auto_auto] items-center 2xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4 border-b border-line-soft px-4 max-lg:hidden sm:px-6">
+        <Breadcrumb items={items} iconOnly className="min-w-0 overflow-hidden whitespace-nowrap [&_ol]:flex-nowrap" />
+        <GlobalSearchField className="w-52 xl:w-72 2xl:w-[26rem]" />
         <div className="flex min-w-0 items-center justify-end gap-3">
           <DemoBadge />
           <span className="hidden items-center gap-1.5 whitespace-nowrap text-small text-muted 2xl:inline-flex">
@@ -238,7 +239,7 @@ export function IconTile({ children, tone = "primary", className }: { children: 
 }
 
 /**
- * Ölçü şeridi: TEK kartta kıl çizgiyle bölünmüş hücreler (Ingot). Sütun sayısı
+ * Ölçü şeridi: TEK kartta kıl çizgiyle bölünmüş hücreler. Sütun sayısı
  * çocuk sayısından türer (en çok 6; dar ekranda 2): üç hücre altı sütunluk bir
  * şeridin yarısına yığılmaz. Çizgiler hücrelerin iç sağ/alt kenarıdır, iç kap
  * 1 piksel taşırılıp kırpılır: eksik satır ya da son sütunda artık çizgi kalmaz.
@@ -275,7 +276,7 @@ export function SampleNote(_props: { className?: string }) {
 /** Demo olduğunu bir kez, gezinti çubuğunda söyler. */
 export function DemoBadge() {
   return (
-    <Badge tone="neutral" title="Bütün şirket, abone ve tutarlar kurgusaldır; KVKK gereği kimlik alanları maskelidir.">
+    <Badge tone="neutral" title="Bütün Şirket, Abone ve Tutarlar Kurgusaldır; KVKK Gereği Kimlik Alanları Maskelidir.">
       Demo · Kurgusal Veri
     </Badge>
   );

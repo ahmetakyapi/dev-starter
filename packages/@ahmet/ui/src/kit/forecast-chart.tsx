@@ -37,11 +37,10 @@ import { monotonePath } from "./area-chart";
  *
  *   <ForecastChart
  *     title="Marj Görünümü"
- *     labels={["Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]}
- *     actual={[32.8, 33.5, 34.4, 35.1, 34.9, 35.2, null, null, null]}
- *     current={[null, null, null, null, null, 35.2, 35.6, 35.9, 36.1]}
- *     withChanges={on ? [null, null, null, null, null, 35.2, 36.8, 37.2, 37.6] : undefined}
- *     range={{ low: [...], high: [...] }}
+ *     labels={["Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]}
+ *     actual={[34.4, 35.1, 34.9, 35.2, null, null]}
+ *     current={[null, null, null, 35.2, 35.6, 36.1]}
+ *     range={{ low: [null, null, null, 35.2, 34.8, 34.9], high: [null, null, null, 35.2, 36.4, 37.3] }}
  *     target={{ value: 38, label: "Hedef" }}
  *     format={(v) => `%${v.toFixed(1).replace(".", ",")}`}
  *   />

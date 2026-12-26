@@ -6,14 +6,15 @@
 > buraya taşındı; kök `CLAUDE.md` kısa haritayı ve bu dosyanın adresini taşır
 > (`knowledge/decisions.md` → "Bağlam Dosyaları"). Bu dosya otomatik
 > yüklenmez: dizin yapısı, faz akışı ya da komut örneği gerektiğinde oku.
-> Sayılar eskiyebilir; güncel sayı için kaynağa sor (`ls`, `npm run readme:assets`).
+> Ağaçta sayı yazılmaz (kod bloğunda üretilemez); güncel sayı için kaynağa
+> bak (`ls`) ya da kök README'deki üretilen sayaçlara.
 
 ## Ekosistem Yapısı
 
 ```text
 dev-starter/
-├── guides/                    → Projeye başlarken: sırayla okunan 12 rehber + README
-│   ├── 00-brand-identity.md   → Kimlik değişmezleri + palet seçimi (signature/verdant/ember/iris)
+├── guides/                    → Projeye başlarken: sırayla okunan rehberler + README
+│   ├── 00-brand-identity.md   → Kimlik değişmezleri + palet seçimi (`packages/@ahmet/theme/tokens.ts`)
 │   ├── 01-kickoff.md          → İlk gün / ilk hafta (/kickoff → /new-project → Neon → Vercel → CI)
 │   ├── 02-design-tokens.md    → İki katmanlı token, punto ölçeği, twMerge, kontrast, degrade istisnası
 │   ├── 03-theming.md          → data-theme + çerez, ThemeToggle + view transition, zemin, glass
@@ -33,7 +34,7 @@ dev-starter/
 │   ├── README.md              → Yeni makine kurulumu, taşınmayanlar, skill listesi
 │   ├── bootstrap.sh           → Komut/agent/kural/skill symlink'leri + Read(~/dev-starter/**) izni + taste-skill
 │   └── skills/                → Depoda taşınan skill'ler
-│       ├── motion-design/     → UI hareketi: zamanlama, easing, koreografi (LottieFiles, MIT)
+│       ├── motion-design/     → Sahne hareketi: giriş sırası, easing, koreografi (bileşen süreleri interaction-craft'ta) (LottieFiles, MIT)
 │       ├── interaction-craft/  → Kullanımda görünen kalite: katman, durum, niyet, sürükleme, liste, metin, bekleme, bildirim, tablo, odak, sayfa geçişi, panel, grafik, tarih, biçim, uyum + behavior-scan.mjs
 │       ├── designer-eye/    → Ürün tasarımcısı gibi çalış: beş satırlık okuma, kalıplar, adım adım yönlendirme, öz eleştiri + calm-palette.mjs
 │       ├── miniature-icons/     → 3B nesne ikonu seti: stil çapası, istem şablonu, zemin silme + eşit ağırlık (cut-icons.mjs), manifest denetimi (check-icons.mjs), hareket
@@ -42,17 +43,19 @@ dev-starter/
 │                                (MP4 filmler: cinecode, bootstrap sabit commit'le kurar)
 │       ├── reference-to-game/ → Referanstan oynanabilir oyun: stil kilidi, sözleşmeler, r2g CLI (gokayfem, MIT)
 │       ├── game-dev/          → Oyun kurma: araştırma, kararlar, his, araç fiziği, veri, Vercel, Capacitor mağaza iskeleti
+│       ├── setup-audit/       → Depoyu uzun, gözetimsiz oturuma hazırlar: deny listesi, check.sh, Stop hook'u, REVIEW.md
+│       ├── market-signals/    → Yapay zeka ile işlem sinyali: model okur ve puanlar, kod boyutlar ve emir verir
 │       ├── ci-failure/        → Kırmızı CI / Vercel koşusu: günlük, sınıf, kalıcı önlem
 │       └── store-review/ → App Store gönderim kapısı: salt okunur tarayıcı (scan.mjs), ret kurtarma, 4.3 analizi
 │
 ├── packages/@ahmet/
 │   ├── theme/      → Tailwind v4 theme.css (sistem + palet + @theme inline köprüsü) + tokens.ts aynası
-│   └── ui/         → 226 bileşenlik kit (snippets/ui'dan üretilir) + Surface, Button, Chip, CustomCursor + hooks + motion varyantları (m.*)
+│   └── ui/         → bileşen kiti (snippets/ui'dan üretilir) + Surface, Button, Chip, CustomCursor + hooks + motion varyantları (m.*)
 │
 ├── knowledge/
-│   ├── themes/                → 7 projenin görsel hafızası (DESIGN.md 9 bölüm)
+│   ├── themes/                → projelerin görsel hafızası (DESIGN.md 9 bölüm)
 │   ├── decisions.md           → Kararlar; değişenler "Değişti (2026-10-03)" başlığıyla
-│   ├── mistakes.md            → 119 kayıt, başında makine-okunur indeks (#58–73 agentic, #74–98 Next 16 / v4 / motion / figür, #99 ekosistem altyapısı, #100–101 VPS / env / yayın, #102–106 denetim, #107–114 Geo Tour, #115–119 Nimbstia tasarım)
+│   ├── mistakes.md            → Yaşanan hatalar, başında makine-okunur indeks
 │   ├── patterns.md            → Test edilmiş desenler + Agentic UI
 │   ├── tech-radar.md          → İhtiyaç → varsayılan seçim (strategist okur)
 │   ├── design-references.md   → Bölüm → ücretsiz referans galerisi (navbar, CTA, footer, 404, bento) — /reference okur
@@ -63,7 +66,7 @@ dev-starter/
 │
 ├── evals/                     → Ajan sınavları: eval.json · task · grader · cases/ · holdout/ (/eval, scripts/eval-check.mjs)
 │
-├── agents/                    → 12 rol tanımı + AGENT_PROTOCOL.md
+├── agents/                    → Rol tanımları + AGENT_PROTOCOL.md
 │   ├── AGENT_PROTOCOL.md      → Haberleşme, orkestrasyon (Görev Tanımı), context curation, hook'lar
 │   ├── strategist-agent.md    → Fikirden plana, yol haritası, teknoloji kararı
 │   ├── business-analyst-agent.md → Planlama, onay, orkestrasyon, ROUTEMAP
@@ -78,7 +81,7 @@ dev-starter/
 │   ├── gate-agent.md          → 6+1 adımlı kalite denetimi (rapor: docs/gate/)
 │   └── deploy-agent.md        → Vercel deployment ve yayın
 │
-├── rules/                     → 10 kural dosyası (tablo: kök CLAUDE.md → Kurallar)
+├── rules/                     → Kural dosyaları (tablo: kök CLAUDE.md → Kurallar)
 ├── phases/                    → planning (P1→P6), development (dalga planı), e2e-polish (E0→E5), release-maintenance
 │
 ├── hooks/
@@ -91,40 +94,45 @@ dev-starter/
 │   └── lib/routemap.sh        → ROUTEMAP tablo ayrıştırıcı — kolon ada göre (#99)
 │
 ├── scripts/
-│   ├── health-check.sh        → Ekosistem bütünlüğü (15 kategori, 130+ kontrol)
+│   ├── health-check.sh        → Ekosistem bütünlüğü
 │   ├── audit-project.sh       → Canlı projeyi ekosistem standartlarıyla denetler
-│   ├── slop-scan.sh           → AI slop taraması (24 kalıp, her projede; `slop-ok` ile gerekçeli susturma)
+│   ├── slop-scan.sh           → AI slop taraması (her projede; `slop-ok` ile gerekçeli susturma)
+│   ├── scan-casing.mjs        → Title Case taraması (buton, başlık, sekme)
+│   ├── scan-names.mjs         → Dosya, klasör ve rota adı İngilizce mi
+│   ├── responsive-scan.mjs    → Çalışan siteyi genişlik × tema matrisinde ölçer
+│   ├── pick-direction.mjs     → Son yönleri dışlayıp üç tasarım yönü adayı verir
 │   ├── test-slop-scan.sh      → slop-scan davranış testi (kirli/temiz fixture)
-│   ├── test-hooks.sh          → Hook davranış testleri (111, fixture'lar resmi şablon düzeninde)
+│   ├── test-hooks.sh          → Hook davranış testleri (fixture'lar resmi şablon düzeninde)
 │   ├── verify-lockfile.mjs    → Kilit npm ci ile senkron mu (çevrimdışı)
 │   ├── verify-package-exports.mjs → Manifestin vaat ettiği giriş noktaları
 │   ├── verify-agentic.mjs     → Agentic snippet/şablon derleniyor mu (opt-in)
 │   ├── add-ui.mjs             → snippets/ui bileşenini bağımlılıklarıyla projeye kurar (--list, --dry-run, --install)
+│   ├── build-readme-assets.mjs → README görselleri, belgelerdeki işaretli sayılar, bağlantı denetimi (--check: verify:readme)
 │   ├── build-ui-registry.mjs  → snippets/ui/registry.json + shadcn kaydı storybook/public/r (--check: verify:registry)
-│   ├── build-ui-package.mjs   → snippets/ui → @ahmetakyapi/ui kiti (226 bileşen, next/Base UI'sız; --check: verify:kit)
+│   ├── build-ui-package.mjs   → snippets/ui → @ahmetakyapi/ui kiti (next/Base UI'sız; --check: verify:kit)
 │   ├── add-figure-kit.mjs     → anatomy figür kitini bir projeye kurar (components/iso)
 │   └── verify-anatomy.mjs     → Figür kiti iki şablonda build/tip/lint/test temiz mi (opt-in)
 │
-├── tests/contract.test.ts     → Paket sözleşmesi (palet kontrastı WCAG formülüyle)
+├── tests/                     → Paket sözleşmesi (palet kontrastı), bileşen ekleme, örnek kaydı, README sayıları
 │
 ├── docs/ECOSYSTEM.md          → Bu harita (kök CLAUDE.md'den taşındı, otomatik yüklenmez)
 │
 ├── .claude/
 │   ├── settings.json          → Hook entegrasyonu (commit hook'ları `if` filtreli) + .env Read yasağı
 │   ├── rules/                 → Yol kapsamlı proje kuralları (hooks, verification, packages, orchestration)
-│   ├── commands/              → 23 komut — bootstrap ile ~/.claude/commands'a symlink
-│   ├── agents/                → 9 subagent wrapper'ı — ~/.claude/agents'a symlink
+│   ├── commands/              → Slash komutları — bootstrap ile ~/.claude/commands'a symlink
+│   ├── agents/                → Subagent wrapper'ları — ~/.claude/agents'a symlink
 │   └── skills/clone-website/  → Ölçümlü site klonlama + scripts/ (capture, styles, download-assets, visual-diff)
 │
 ├── templates/
 │   ├── nextjs-fullstack/      → Next 16 + Drizzle/Neon + next-auth v5 + proxy.ts + tema + bileşenler + /feed (AI akışı)
-│   ├── landing/               → Board dili: showcase hero (canlı pano) + 7 düzen, demolu özellikler, kaydırma sahnesi, SEO
-│   ├── agentic-chat/          → AG-UI overlay, 7 senaryo, anahtarsız, testli
-│   └── docs/                  → KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS
+│   ├── landing/               → Board dili: showcase hero (canlı pano) + diğer hero düzenleri, demolu özellikler, kaydırma sahnesi, SEO
+│   ├── agentic-chat/          → AG-UI overlay, senaryolar, anahtarsız, testli
+│   └── docs/                  → KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS, STORY
 │
-├── storybook/                 → Görsel katalog (Storybook 10, kendi kilidi): 1231 hikaye — Kapak, Tema, Bileşenler,
-│                                Grafikler, Bloklar, Ekranlar, Desenler, Pusula + Tanıtım (kapsam 141/141); kabuk tema ve paleti izler
-├── snippets/                  → 22 hazır parça + ui/ kütüphanesi (262 bileşen + vitrin/) + fonts/ + live-preview/ + game/
+├── storybook/                 → Görsel katalog (Storybook 10, kendi kilidi): Başla, Örnekler, Kütüphane, Arşiv;
+│                                kabuk tema ve paleti izler (storybook/README.md)
+├── snippets/                  → Hazır parçalar + ui/ kütüphanesi (+ vitrin/) + fonts/ + live-preview/ + game/
 │   ├── reveal · theme-toggle · rolling-number · animated-number · scroll-progress
 │   ├── tr-text (testli) · phrases → Türkçe başlık: anlam öbekleriyle satır kırma, punto sığdırma
 │   ├── tab-underline · use-scroll-lock · modal · drawer · confirm · toast · form
@@ -155,7 +163,7 @@ Fikir → pazar araştırması, yön seçenekleri, palet ve teknoloji kararları
 
 | Adım | Ne Yapar | Çıktı |
 |------|----------|-------|
-| P1 | Discovery & Brainstorm | decisions.md |
+| P1 | Discovery & Brainstorm | ROUTEMAP → Kararlar Logu |
 | P2 | Product Definition | PRODUCT.md |
 | P3 | Architecture Design | ARCHITECTURE.md |
 | P4 | Screen Design | SCREENS.md |
@@ -169,7 +177,7 @@ dalga planıyla dağıtım (Görev Tanımı), Gate döngüsü ve eskalasyon. Tek
 story'nin iç akışı `rules/dev-cycle.md`:
 
 ```text
-Plan → Validate → Develop → Self-Check → Gate → Commit → Review → Compound
+Plan → Validate → Develop → Self-Check → Gate → Review → Commit → Compound
 ```
 
 ### E2E & Polish (`phases/e2e-polish.md`)

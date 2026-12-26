@@ -249,12 +249,12 @@ function SeciliPalet() {
               items={[
                 {
                   value: "eposta",
-                  label: "E-Posta",
+                  label: "E-posta",
                   panel: (
                     <div className="mt-4 rounded-xl bg-overlay px-4 py-2 shadow-raised">
                       <Switch label="Haftalık Özet" hint="Her pazartesi 09.00'da" defaultChecked />
                       <Switch label="Yeni Yorum" hint="Birisi kaydına yorum yazınca" />
-                      <Checkbox label="Pazarlama E-Postalarını da Al" defaultChecked />
+                      <Checkbox label="Pazarlama E-postalarını da Al" defaultChecked />
                     </div>
                   ),
                 },

@@ -20,10 +20,13 @@ import { cn } from "@/lib/utils";
  * TIKLAYINCA açılır (uzun basma değil), Escape ve dış tıklama kapatır,
  * ekran okuyucu butonun ardından içeriği okur.
  *
- *   <Tooltip label="Ayarları Aç">
- *     <IconButton icon={Settings} aria-label="Ayarları Aç" showTitle={false} />
- *   </Tooltip>
- *   <InfoTip label="F/K Nedir">Fiyatın hisse başına kara oranı.</InfoTip>
+ *   import { Settings } from "lucide-react";
+ *   <div className="flex items-center gap-4">
+ *     <Tooltip label="Ayarları Aç">
+ *       <IconButton icon={Settings} aria-label="Ayarları Aç" showTitle={false} />
+ *     </Tooltip>
+ *     <InfoTip label="F/K Nedir">Fiyatın hisse başına kara oranı.</InfoTip>
+ *   </div>
  *
  * GÖRÜNÜŞ ("board" dili, 2026-11): beyaz karo + ince çizgisi + `shadow-modal`.
  * Tek satırlık etiket `rounded-lg` (24 piksellik `xl` otuz piksel yüksek bir

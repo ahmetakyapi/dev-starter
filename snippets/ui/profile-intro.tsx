@@ -33,14 +33,15 @@ import { cn } from "@/lib/utils";
  * söylenir. Dokunma hedefi ≥ 44 px (görsel 32). Hover yalnız ince işaretçide;
  * hareket azaltmada açılış ve ikon hareketi yok.
  *
- * Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili).
  *
+ *   import { CodeXml } from "lucide-react";
  *   <ProfileIntro
  *     name="Deniz Aydın"
  *     updated="2026-11-22"
  *     cta={{ label: "Görüşme Planla", href: "/iletisim" }}
- *     links={[{ label: "Kod Deposu", href: "…", icon: CodeXml, motion: "spin" }]}
- *     email="deniz@ornek.com"
+ *     links={[{ label: "Kod Deposu", href: "https://example.com/deniz", icon: CodeXml, motion: "spin" }]}
+ *     email="deniz@ornek.example"
  *   >
  *     <p>İstanbul'da doğdum; ürün tasarımı yapıyorum.</p>
  *   </ProfileIntro>
@@ -109,7 +110,7 @@ const CSS = `
   .ui-pi-icon:is(:hover, :focus-visible, [data-copied]) .ui-pi-tip-end { translate: 0 0; } }`;
 
 const ICON_HIT =
-  "ui-pi-icon group relative inline-grid size-11 place-items-center rounded-full text-muted transition-colors hover:text-strong focus-visible:text-strong focus-visible:outline-none before:absolute before:inset-1.5 before:rounded-full before:transition-colors hover:before:bg-surface focus-visible:before:ring-2 focus-visible:before:ring-line-focus";
+  "ui-pi-icon group relative inline-grid size-11 max-[22.5rem]:w-9 place-items-center rounded-full text-muted transition-colors hover:text-strong focus-visible:text-strong focus-visible:outline-none before:absolute before:inset-1.5 before:rounded-full before:transition-colors hover:before:bg-surface focus-visible:before:ring-2 focus-visible:before:ring-line-focus";
 const TIP = "ui-pi-tip z-10 rounded-md bg-strong px-2 py-1 text-micro font-medium text-page shadow-floating";
 
 function initials(name: string) {
@@ -160,7 +161,7 @@ export function ProfileIntro({
     timer.current = setTimeout(() => setStatus("idle"), 1600);
   }
 
-  const copyName = copyLabel ?? (email ? `E-postayı kopyala: ${email}` : "");
+  const copyName = copyLabel ?? (email ? `E-postayı Kopyala: ${email}` : "");
   const tipText = status === "copied" ? copiedLabel : status === "error" ? "Kopyalanamadı" : copyName;
   const ctaClass =
     "inline-flex min-h-8 items-center rounded-full pointer-coarse:min-h-11 bg-strong px-3.5 text-small font-medium text-page transition-[scale,opacity] hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-page";
@@ -189,11 +190,11 @@ export function ProfileIntro({
         <div className="ui-pi-step mt-3 -ml-0.5 flex flex-wrap items-center gap-x-0.5" style={step(2)}>
           {cta &&
             (cta.href ? (
-              <a href={cta.href} target={cta.target} onClick={cta.onClick} className={cn(ctaClass, "mr-2")}>
+              <a href={cta.href} target={cta.target} onClick={cta.onClick} className={cn(ctaClass, "mr-2 max-[22.5rem]:mr-0")}>
                 {cta.label}
               </a>
             ) : (
-              <button type="button" onClick={cta.onClick} className={cn(ctaClass, "mr-2")}>
+              <button type="button" onClick={cta.onClick} className={cn(ctaClass, "mr-2 max-[22.5rem]:mr-0")}>
                 {cta.label}
               </button>
             ))}

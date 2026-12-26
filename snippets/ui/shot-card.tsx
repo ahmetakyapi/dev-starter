@@ -8,8 +8,7 @@ import { cn } from "@/lib/utils";
  * Çalışma kartı (portfolyo akışı): büyük yuvarlak gri kuyunun ortasında
  * bir sahne — görsel, sessiz döngü video ya da token'la çizilmiş gerçek
  * bileşen sahnesi — altında başlık, tek cümle açıklama ve künye (yıl,
- * rol). Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod
- * alınmadı.
+ * rol). Sakin Akış turu (kişisel portfolyo dili).
  *
  * NE ZAMAN: portfolyo / vaka akışı, "son işler" vitrini, sürüm notunda
  * ekran kaydı, tasarım sisteminin "canlı örnekler" sayfası.
@@ -40,9 +39,13 @@ import { cn } from "@/lib/utils";
  * görselin `alt`ı zorunlu (süs ise ""), videonun `label`ı `aria-label`
  * olur. Oynat/Duraklat butonu yalnız video otomatik oynamadığında görünür.
  *
- *   <ShotCard title="Rezervasyon Bağlantıları" description="Üç süreli toplantı bağlantısı."
- *     meta={["2026", "Ürün tasarımı"]} onOpen={() => open(0)}>
- *     <BookingScene />
+ *   <ShotCard
+ *     title="Rezervasyon Bağlantıları"
+ *     description="Üç süreli toplantı bağlantısı."
+ *     meta={["2026", "Ürün tasarımı"]}
+ *     onOpen={() => {}}
+ *   >
+ *     <div className="grid h-full place-items-center text-small text-muted">Ürün Görseli</div>
  *   </ShotCard>
  */
 

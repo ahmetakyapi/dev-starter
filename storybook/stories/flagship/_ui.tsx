@@ -128,7 +128,7 @@ export function GroupHead({ id, title, count, note }: { id: string; title: strin
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-5">
       <h3 id={id} className="flex items-baseline gap-3 text-heading font-medium tracking-[-0.02em] text-strong">
         {title}
-        <span className="font-mono text-small font-normal text-muted tabular-nums">{count} bileşen</span>
+        <span className="font-mono text-small font-normal text-muted tabular-nums">{count} Bileşen</span>
       </h3>
       <p className="max-w-md text-base text-body">{note}</p>
     </div>

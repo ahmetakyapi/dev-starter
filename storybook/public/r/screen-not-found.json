@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen-not-found",
+  "type": "registry:block",
+  "title": "404 Sayfası",
+  "description": "Kısa açıklama ve geri dönüş yolu.",
+  "dependencies": [
+    "lucide-react@^1.51.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/screen-not-found.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport NotFoundBase from \"@/components/blocks/screen-not-found/not-found\";\n\nexport function NotFound(props: Partial<ComponentProps<typeof NotFoundBase>>) {\n  return (\n    <BlockRoot>\n      <NotFoundBase {...props} />\n    </BlockRoot>\n  );\n}\n\nexport default NotFound;\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-not-found.tsx"
+    },
+    {
+      "path": "templates/landing/app/not-found.tsx",
+      "content": "import type { Metadata } from \"next\";\nimport { CornerDownLeft, Link2Off, SearchX, Type } from \"lucide-react\";\nimport { ButtonLink } from \"@/components/ui/ds-button\";\n\nexport const metadata: Metadata = { title: \"Sayfa Bulunamadı\" };\n\nconst TIPS = [\n  { icon: Type, text: \"Adresi elle yazdıysan harfleri bir kez daha kontrol et.\" },\n  { icon: Link2Off, text: \"Eski bir bağlantıdan geldiysen sayfa taşınmış olabilir.\" },\n  { icon: CornerDownLeft, text: \"Ana sayfadan aradığın yere iki adımda ulaşırsın.\" },\n] as const;\n\n/**\n * 404. Geniş ekranda küçük bir kart boş bir sayfada kaybolmasın diye sayfanın\n * kendisi: üstte hafif marka ışığı, büyük başlık, tek eylem ve ne yapılabileceğini\n * söyleyen üç kısa satır (2026-12-17, katalog incelemesi: \"sistem sayfaları çok boş\").\n */\nexport default function NotFound() {\n  return (\n    <main id=\"icerik\" className=\"relative isolate grid min-h-dvh place-items-center overflow-hidden px-6 py-20\">\n      <div aria-hidden className=\"absolute inset-x-0 top-0 -z-10 h-2/3 bg-linear-to-b from-primary-wash to-transparent\" />\n      <div className=\"w-full max-w-2xl text-center\">\n        <span className=\"mx-auto inline-flex size-12 items-center justify-center rounded-(--ds-radius-2xl) bg-overlay text-primary-ink shadow-raised [&_svg]:size-6\">\n          <SearchX aria-hidden />\n        </span>\n        <p className=\"mt-6 font-mono text-small tracking-wide text-muted\">Hata 404</p>\n        <h1 className=\"mt-2 text-hero font-bold text-balance text-strong\">Sayfa Bulunamadı</h1>\n        <p className=\"mx-auto mt-4 max-w-md text-lead text-pretty text-soft\">\n          Aradığın adres taşınmış ya da hiç var olmamış olabilir.\n        </p>\n        <div className=\"mt-8 flex justify-center\">\n          <ButtonLink href=\"/\" variant=\"primary\">\n            Ana Sayfaya Dön\n          </ButtonLink>\n        </div>\n        <ul className=\"mx-auto mt-14 grid max-w-xl gap-3 border-t border-line pt-8 text-left sm:grid-cols-3\">\n          {TIPS.map(({ icon: Icon, text }) => (\n            <li key={text} className=\"flex gap-3 text-small text-soft sm:flex-col sm:gap-2\">\n              <Icon aria-hidden className=\"size-4 shrink-0 translate-y-0.5 text-muted\" />\n              {text}\n            </li>\n          ))}\n        </ul>\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-not-found/not-found.tsx"
+    }
+  ],
+  "categories": [
+    "screen"
+  ],
+  "meta": {
+    "storyId": "system-pages--not-found-page",
+    "example": "screen-not-found",
+    "usage": "import { NotFound } from \"@/components/blocks/screen-not-found\";\n\n<NotFound />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/screen-not-found.tsx",
+      "components/blocks/screen-not-found/not-found.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/ds-button.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

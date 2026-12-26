@@ -82,8 +82,8 @@ export function TestimonialPicker({ items, label }: { items: readonly Testimonia
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
               className={cn(
-                "flex min-h-16 items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-[background-color,box-shadow,opacity] duration-200",
-                selected ? "bg-overlay shadow-raised" : "opacity-70 hover:bg-surface hover:opacity-100",
+                "flex min-h-16 items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-[background-color,box-shadow] duration-200",
+                selected ? "bg-overlay shadow-raised" : "hover:bg-surface",
               )}
             >
               <span aria-hidden className={cn("grid size-10 shrink-0 place-items-center rounded-full text-small font-semibold text-chart-ink", chartBg(index + 2))}>
@@ -91,7 +91,7 @@ export function TestimonialPicker({ items, label }: { items: readonly Testimonia
               </span>
               <span className="min-w-0">
                 <span className="block text-base font-semibold text-strong">{person.name}</span>
-                <span className="block truncate text-small text-muted">{person.role}</span>
+                <span className="block text-small text-pretty text-muted">{person.role}</span>
               </span>
             </button>
           );

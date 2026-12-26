@@ -9,7 +9,7 @@
  */
 
 export const SITE_NAME = "Sıravan";
-export const SITE_DESCRIPTION = "Ekibin dağınık işlerini tek akışta toplayan, sakin ve hızlı iş takibi.";
+export const SITE_DESCRIPTION = "E-posta, form ve sohbetten gelen her iş bir listede; sahibi ve tarihi belli.";
 
 export const OPEN_GRAPH = { type: "website", siteName: SITE_NAME, locale: "tr_TR" } as const;
 

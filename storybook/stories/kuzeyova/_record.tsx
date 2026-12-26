@@ -291,7 +291,7 @@ const SAMPLE_FORM = (kind: Form["kind"]): Partial<Form> => ({
   name: kind === "bireysel" ? "Deniz Aksoy" : "Aksoy Mühendislik Ltd. Şti.",
   idNo: sampleId(kind),
   phone: "05321234567",
-  email: "deniz@ornek.com",
+  email: "deniz@ornek.example",
   kvkk: true,
   street: "Çınar Sk. No: 41",
   seal: "MH-482915",
@@ -523,7 +523,7 @@ export function KayitPage({ params, go }: PageProps) {
                   <>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Input label="Cep Telefonu" name="phone" inputMode="tel" placeholder="05XX XXX XX XX" value={form.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} />
-                      <Input label="E-Posta" name="email" type="email" placeholder="ad@ornek.com" value={form.email} onChange={(e) => set("email", e.target.value)} error={errors.email} />
+                      <Input label="E-posta" name="email" type="email" placeholder="ad@ornek.example" value={form.email} onChange={(e) => set("email", e.target.value)} error={errors.email} />
                     </div>
                     <div className="grid gap-1 rounded-xl bg-surface p-3">
                       <Switch label="SMS ile Bilgilendirme" hint="Fatura, kesinti ve okuma günü mesajları." checked={form.sms} onChange={(e) => set("sms", e.target.checked)} />
@@ -682,7 +682,7 @@ export function KayitPage({ params, go }: PageProps) {
                       onChange={(v) => set("notifyVia", v as Form["notifyVia"])}
                       options={[
                         { value: "sms", label: "SMS", hint: "Bağlantı ile" },
-                        { value: "email", label: "E-Posta", hint: "E-fatura, PDF ek" },
+                        { value: "email", label: "E-posta", hint: "E-fatura, PDF ek" },
                         { value: "basili", label: "Basılı", hint: "Posta ile" },
                       ]}
                     />
@@ -700,7 +700,7 @@ export function KayitPage({ params, go }: PageProps) {
                   <div className="grid gap-4">
                     <div className="grid gap-3 sm:grid-cols-2 sm:[&>:last-child:nth-child(odd)]:col-span-2">
                       <Summary title="Abone" onEdit={() => setStep(0)} rows={[[form.kind === "bireysel" ? "Ad Soyad" : "Unvan", form.name], [idLabel(form), `${"•".repeat(Math.max(0, form.idNo.length - 3))}${form.idNo.slice(-3)}`], ["Ek Tesisat", form.addOnTenancy ? "Evet, mevcut aboneye" : "Hayır"]]} />
-                      <Summary title="İletişim" onEdit={() => setStep(1)} rows={[["Telefon", fmtPhone(form.phone)], ["E-Posta", form.email], ["Bilgilendirme", form.sms ? "SMS" : "Yok"]]} />
+                      <Summary title="İletişim" onEdit={() => setStep(1)} rows={[["Telefon", fmtPhone(form.phone)], ["E-posta", form.email], ["Bilgilendirme", form.sms ? "SMS" : "Yok"]]} />
                       <Summary title="Tesisat" onEdit={() => setStep(2)} rows={[["Adres", `${form.street}, ${district}`], ["Bölge", region(regionId).name], ["Gerilim ve Güç", `${form.voltage} · ${form.power} kW`], ["Tarife", `${TARIFFS.find((t) => t.value === form.tariff)?.label} · ${form.zone === "tek-zamanli" ? "tek zamanlı" : "çok zamanlı"}`], ["Tedarikçi", form.free && freeEligible(form) ? supplier(form.supplierId).name : `${SUPPLIERS[0].name} (görevli)`]]} />
                       <Summary title="Sayaç" onEdit={() => setStep(3)} rows={[["Sayaç", form.meterMode === "pool" ? (stock.find((m) => m.id === form.poolId)?.serial ?? "—") : form.serial.toUpperCase()], ["Çarpan", fmtNum(multiplierOf(form))], ["İlk Endeks", form.zone === "cok-zamanli" ? `${form.idx1} / ${form.idx2} / ${form.idx3} kWh` : `${form.idx1} kWh`], ["Mühür", form.seal]]} />
                       <Summary title="Ödeme" onEdit={() => setStep(4)} rows={[["Otomatik Ödeme", form.autoPay ? `Açık · ${form.iban.replace(/\s/g, "").slice(0, 4)} •••• ${form.iban.replace(/\s/g, "").slice(-4)}` : "Kapalı"], ["Tebliğ", { sms: "SMS", email: "E-posta", basili: "Basılı" }[form.notifyVia]], ["Teminat", fmtTl(guarantee(form))]]} />

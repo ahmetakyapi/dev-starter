@@ -16,7 +16,7 @@ function PalettePreview() {
           <Orbit className="size-5" strokeWidth={2} />
         </span>
         <div className="min-w-0">
-          <p className="text-base font-semibold text-strong">Pusula Çalışma Alanı</p>
+          <p className="text-base font-semibold text-strong">Yörünge Çalışma Alanı</p>
           <p className="text-small text-muted">Palet değişince yalnız eylemler ve vurgular renk değiştirir.</p>
         </div>
       </div>

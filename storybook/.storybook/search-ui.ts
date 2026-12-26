@@ -1,6 +1,22 @@
 import type { API } from "storybook/manager-api";
+import { openGallery, viewParams } from "./open-example";
+import { pushRecent, readRecents } from "./recents";
+import { storyIndex } from "./story-index";
 import { SEARCH_ALIASES } from "./search-aliases";
-import { buildDocs, fold, search, suggest, type Doc, type IndexEntry, type RegistryItem } from "./search-core";
+import {
+  SECTION_TITLES,
+  buildCatalog,
+  closest,
+  fold,
+  groupResults,
+  search,
+  sectionOf,
+  type Doc,
+  type IndexEntry,
+  type RegistryItem,
+  type SectionKey,
+} from "./search-core";
+import { DRAWER_CLOSE, DRAWER_OPEN } from "./shell";
 
 /**
  * Katalog araması (⌘K, "/" ya da kenar çubuğundaki "Ara" kutusu). Storybook'un
@@ -10,10 +26,9 @@ import { buildDocs, fold, search, suggest, type Doc, type IndexEntry, type Regis
  * kalmasın (yalnız `api.navigate`).
  */
 
-const RECENT_KEY = "ds-search-recent";
-/** Boş aramada "sık aranan" kısayollar: en çok sorulan bileşenler ve sayfalar. */
-const POPULAR = ["combobox", "app-shell", "dialog", "data-table", "toast", "date-picker", "command-palette", "chat-composer"];
-
+/** Starting points of an empty search: the most asked components and a few examples. */
+const POPULAR = ["combobox", "app-shell", "dialog", "data-table", "toast", "date-picker"];
+const FEATURED = ["hero-showcase", "section-pricing", "screen-login", "screen-support-dashboard"];
 const ICONS = {
   search:
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -51,35 +66,38 @@ function highlight(text: string, query: string): string {
   return open ? out + "</mark>" : out;
 }
 
-type Recent = { path: string; name: string };
-const readRecent = (): Recent[] => {
-  try {
-    return JSON.parse(localStorage.getItem(RECENT_KEY) ?? "[]") as Recent[];
-  } catch {
-    return [];
-  }
+/** "Bölümler · Fiyat": phones have room for the last part only (manager-head.html). */
+const whereHtml = (where: string) => {
+  const cut = where.lastIndexOf(" · ");
+  return cut < 0 ? esc(where) : `<span class="ds-search__parent">${esc(where.slice(0, cut))} · </span>${esc(where.slice(cut + 3))}`;
 };
-const pushRecent = (doc: Doc) => {
-  const list = [{ path: doc.path, name: doc.name }, ...readRecent().filter((r) => r.path !== doc.path)].slice(0, 5);
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(list));
-  } catch {
-    /* depolama kapalı */
-  }
-};
+
+const sameAddress = (a: { path: string; example?: string }, b: { path: string; example?: string }) =>
+  a.path === b.path && a.example === b.example;
+
+/** Thumbnails follow the catalog theme; the files sit in `public/thumbs/`. */
+const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+const thumb = (id: string) =>
+  `<span class="ds-search__thumb"><img alt="" loading="lazy" decoding="async" data-thumb="${esc(id)}" src="./thumbs/${esc(id)}-${theme()}.webp" /></span>`;
 
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 export function mountSearch(api: API) {
   let docs: Doc[] = [];
+  let loaded = false;
+  const build = (entries: IndexEntry[], registry: RegistryItem[]) => {
+    docs = buildCatalog(entries, registry, SEARCH_ALIASES);
+    loaded = true;
+  };
   const ready = Promise.all([
-    fetch("./index.json").then((r) => r.json() as Promise<{ entries: Record<string, IndexEntry> }>),
-    fetch("./r/registry.json")
+    storyIndex<IndexEntry>(),
+    fetch("./components.json")
       .then((r) => r.json() as Promise<{ items: RegistryItem[] }>)
       .catch(() => ({ items: [] as RegistryItem[] })),
-  ]).then(([index, reg]) => {
-    docs = buildDocs(Object.values(index.entries), reg.items, SEARCH_ALIASES);
-  });
+  ])
+    .then(([index, reg]) => build(Object.values(index.entries), reg.items))
+    // Without the index the examples and galleries are still searchable.
+    .catch(() => build([], []));
 
   /* ---- Kenar çubuğundaki tetik: Storybook'un arama kutusunun yerinde ---- */
   const trigger = document.createElement("button");
@@ -103,11 +121,15 @@ export function mountSearch(api: API) {
     <div class="ds-search__panel" role="dialog" aria-modal="true" aria-label="Katalogda Ara">
       <div class="ds-search__field">
         ${ICONS.search}
-        <input type="text" role="combobox" aria-expanded="true" aria-controls="ds-search-list" aria-autocomplete="list"
-          autocomplete="off" spellcheck="false" placeholder="Bileşen, sayfa ya da örnek ara (Türkçe ya da İngilizce)" />
-        <button type="button" class="ds-search__esc" data-close aria-label="Aramayı Kapat">Esc</button>
+        <input type="text" role="combobox" aria-label="Katalogda Ara" aria-expanded="true" aria-controls="ds-search-list" aria-autocomplete="list"
+          autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Bileşen ya da örnek ara" />
+        <button type="button" class="ds-search__esc" data-close aria-label="Kapat (Esc)"><span class="ds-touch">Kapat</span><span class="ds-keys">Esc</span></button>
       </div>
-      <div class="ds-search__body" id="ds-search-list" role="listbox" aria-label="Sonuçlar"></div>
+      <div class="ds-search__body">
+        <div class="ds-search__empty" hidden></div>
+        <div class="ds-search__list" id="ds-search-list" role="listbox" aria-label="Sonuçlar"></div>
+        <p class="ds-search__tip" hidden>İpucu: İngilizce ad da olur (<em>modal</em>, <em>sidebar</em>, <em>pricing</em>); harf hatası affedilir.</p>
+      </div>
       <div class="ds-search__foot" aria-hidden="true">
         <span><kbd>↑</kbd><kbd>↓</kbd> Gez</span><span><kbd>↵</kbd> Aç</span><span><kbd>Esc</kbd> Kapat</span>
         <span class="ds-search__count"></span>
@@ -116,102 +138,178 @@ export function mountSearch(api: API) {
     </div>`;
   document.body.append(root);
   const input = root.querySelector("input") as HTMLInputElement;
+  const escButton = root.querySelector(".ds-search__esc") as HTMLButtonElement;
   const body = root.querySelector(".ds-search__body") as HTMLElement;
+  const list = root.querySelector(".ds-search__list") as HTMLElement;
+  const empty = root.querySelector(".ds-search__empty") as HTMLElement;
+  const tip = root.querySelector(".ds-search__tip") as HTMLElement;
   const count = root.querySelector(".ds-search__count") as HTMLElement;
   const live = root.querySelector(".ds-search__live") as HTMLElement;
 
-  let shown: Doc[] = [];
+  /** One row of the listbox: a place to open, or "show all" of a group. */
+  type Row = { doc: Doc } | { more: SectionKey };
+  let rows: Row[] = [];
   let active = 0;
   let lastFocus: HTMLElement | null = null;
+  const expanded = new Set<SectionKey>();
 
-  const row = (doc: Doc, i: number, q: string, icon?: string) => {
-    const kind = icon ?? (doc.variantOf ? ICONS.example : doc.kind === "component" ? ICONS.component : ICONS.page);
-    const where = doc.variantOf ? `${doc.variantOf} sayfasında örnek` : doc.group.join(" · ");
-    const code = doc.code && !doc.variantOf ? `<code>${esc(doc.code)}</code>` : "";
-    const desc = doc.desc && q ? `<span class="ds-search__desc">${esc(doc.desc.replace(/`/g, ""))}</span>` : "";
-    return `<div class="ds-search__opt" role="option" id="ds-opt-${i}" data-i="${i}" aria-selected="${i === active}">
-      <span class="ds-search__icon">${kind}</span>
-      <span class="ds-search__text"><span class="ds-search__name">${highlight(doc.name, q)}</span>${desc}</span>
-      <span class="ds-search__meta"><span class="ds-search__where">${esc(where)}</span>${code}</span>
-    </div>`;
+  const option = (row: Row, inner: string, extra = "") => {
+    const i = rows.push(row) - 1;
+    return `<div class="ds-search__opt${extra}" role="option" id="ds-opt-${i}" data-i="${i}" aria-selected="${i === active}">${inner}</div>`;
   };
+
+  /** `labelKind` says what a row is when its group heading does not. */
+  const docRow = (doc: Doc, q: string, labelKind: boolean, icon?: string) => {
+    const media = doc.example
+      ? thumb(doc.example)
+      : doc.kind === "component" && doc.code
+      ? thumb(`c/${doc.code}`)
+      : `<span class="ds-search__icon">${icon ?? (doc.variantOf ? ICONS.example : doc.kind === "component" ? ICONS.component : ICONS.page)}</span>`;
+    let where = doc.group.join(" · ");
+    if (doc.variantOf) where = `${doc.variantOf} sayfasında örnek`;
+    else if (doc.kind === "gallery") where = "Galeri";
+    else if (doc.example) where = labelKind ? doc.group.join(" · ") : doc.group[doc.group.length - 1];
+    else if (labelKind) where = doc.group.join(" · ") || SECTION_TITLES[sectionOf(doc)];
+    const code = doc.code && !doc.variantOf ? `<code>${esc(doc.code)}</code>` : "";
+    const desc = doc.desc && (q || doc.example) ? `<span class="ds-search__desc">${esc(doc.desc.replace(/`|\*\*/g, ""))}</span>` : "";
+    return option(
+      { doc },
+      `${media}<span class="ds-search__text"><span class="ds-search__name">${highlight(doc.name, q)}</span>${desc}</span>
+      <span class="ds-search__meta"><span class="ds-search__where">${whereHtml(where)}</span>${code}</span>`,
+    );
+  };
+
+  const group = (key: string, title: string, inner: string) =>
+    inner
+      ? `<div role="group" aria-labelledby="ds-group-${key}"><div class="ds-search__head" role="presentation" id="ds-group-${key}">${title}</div>${inner}</div>`
+      : "";
+
+  const galleries = () => docs.filter((d) => d.kind === "gallery");
 
   const render = () => {
     const q = input.value.trim();
+    rows = [];
     let html = "";
-    shown = [];
-    if (!q) {
-      const recent = readRecent()
-        .map((r) => docs.find((d) => d.path === r.path))
-        .filter((d): d is Doc => !!d);
-      if (recent.length) {
-        html += `<div class="ds-search__head" role="presentation">Son Açılanlar</div>`;
-        for (const d of recent) html += row(d, shown.push(d) - 1, "", ICONS.recent);
-      }
-      const popular = POPULAR.map((c) => docs.find((d) => d.code === c && !d.variantOf)).filter((d): d is Doc => !!d && !recent.includes(d));
-      if (popular.length) {
-        html += `<div class="ds-search__head" role="presentation">Sık Arananlar</div>`;
-        for (const d of popular) html += row(d, shown.push(d) - 1, "");
-      }
-      html += `<p class="ds-search__tip">İpucu: İngilizce ad da olur (<em>modal</em>, <em>sidebar</em>, <em>combo</em>); harf hatası affedilir.</p>`;
-      count.textContent = "";
+    let message = "";
+    let announce = "";
+    if (!loaded) {
+      message = "<span>Katalog yükleniyor…</span>";
+    } else if (!q) {
+      const recent = readRecents()
+        .map((r) => docs.find((d) => sameAddress(r, d)))
+        .filter((d): d is Doc => !!d)
+        .slice(0, 4);
+      html += group("recent", "Son Açılanlar", recent.map((d) => docRow(d, "", true, ICONS.recent)).join(""));
+      const fresh = (d: Doc | undefined): d is Doc => !!d && !recent.includes(d);
+      const featured = FEATURED.map((id) => docs.find((d) => d.example === id)).filter(fresh);
+      html += group("start", "Örneklerden Başla", featured.map((d) => docRow(d, "", true)).join(""));
+      html += group("galleries", "Galeriler", galleries().filter(fresh).map((d) => docRow(d, "", false)).join(""));
+      const popular = POPULAR.map((c) => docs.find((d) => d.code === c && !d.variantOf)).filter(fresh);
+      html += group("popular", "Sık Aranan Bileşenler", popular.map((d) => docRow(d, "", false)).join(""));
     } else {
       const results = search(docs, q);
-      const groups: [string, Doc[]][] = [
-        ["Bileşenler", results.filter((r) => r.doc.kind === "component").map((r) => r.doc)],
-        ["Sayfalar ve Ekranlar", results.filter((r) => r.doc.kind === "page" && !r.doc.variantOf).map((r) => r.doc)],
-        ["Örnekler", results.filter((r) => r.doc.variantOf).map((r) => r.doc).slice(0, 8)],
-      ];
-      // Grup sırası en iyi sonuca göre: aranan şey bir sayfaysa sayfalar üstte.
-      const best = results[0]?.doc;
-      if (best && best.kind === "page" && !best.variantOf) groups.unshift(groups.splice(1, 1)[0]);
-      for (const [title, list] of groups) {
-        if (!list.length) continue;
-        html += `<div class="ds-search__head" role="presentation">${title}</div>`;
-        for (const d of list) html += row(d, shown.push(d) - 1, q);
+      if (results.length) {
+        for (const section of groupResults(results, expanded)) {
+          let inner = section.docs.map((d) => docRow(d, q, section.key === "best")).join("");
+          if (section.hidden) {
+            inner += option(
+              { more: section.key },
+              `<span class="ds-search__name">Tümünü Göster</span><span class="ds-search__where">${section.hidden} sonuç daha</span>`,
+              " ds-search__more",
+            );
+          }
+          html += group(section.key, section.title, inner);
+        }
+        announce = `${results.length} sonuç`;
+      } else {
+        const near = closest(docs, q);
+        message = `<strong>“${esc(q)}” için sonuç yok</strong><span>${
+          near.length ? "Yazımı en yakın olanlar aşağıda." : "Türkçe ya da İngilizce başka bir adla dene ya da bir galeriye bak."
+        }</span>`;
+        html += group("near", "Bunu mu Demek İstedin?", near.map((d) => docRow(d, "", true)).join(""));
+        html += group("galleries", "Galeriler", galleries().map((d) => docRow(d, "", false)).join(""));
+        announce = near.length ? `Sonuç yok, ${near.length} öneri var` : "Sonuç yok";
       }
-      if (!shown.length) {
-        const s = suggest(docs, q);
-        html = `<div class="ds-search__empty"><strong>“${esc(q)}” için sonuç yok</strong>
-          ${s ? `<span>Şunu mu demek istedin:</span>` : ""}
-          <span>Türkçe ya da İngilizce adla, kısaltmayla dene: <em>tarih</em>, <em>date</em>, <em>table</em>.</span></div>`;
-        if (s) html = html.replace("<span>Şunu mu demek istedin:</span>", `<span>Şunu mu demek istedin:</span>${row(s, shown.push(s) - 1, "")}`);
-      }
-      count.textContent = shown.length ? `${shown.length} sonuç` : "";
-      live.textContent = shown.length ? `${shown.length} sonuç` : "Sonuç yok";
     }
-    body.innerHTML = html;
-    if (active >= shown.length) active = 0;
+    list.innerHTML = html;
+    empty.innerHTML = message;
+    empty.hidden = !message;
+    tip.hidden = !loaded || !!q;
+    count.textContent = q && loaded ? announce : "";
+    live.textContent = announce;
+    if (active >= rows.length) active = 0;
     mark();
   };
 
-  const mark = () => {
-    body.querySelectorAll<HTMLElement>(".ds-search__opt").forEach((el) => {
+  const mark = (scroll = true) => {
+    list.querySelectorAll<HTMLElement>(".ds-search__opt").forEach((el) => {
       const on = Number(el.dataset.i) === active;
       el.setAttribute("aria-selected", String(on));
-      if (on) el.scrollIntoView({ block: "nearest" });
+      // The first row brings its group heading (and any message) with it.
+      if (on && scroll) active === 0 ? (body.scrollTop = 0) : el.scrollIntoView({ block: "nearest" });
     });
-    if (shown.length) input.setAttribute("aria-activedescendant", `ds-opt-${active}`);
+    if (rows.length) input.setAttribute("aria-activedescendant", `ds-opt-${active}`);
     else input.removeAttribute("aria-activedescendant");
   };
 
-  const go = (doc: Doc | undefined) => {
-    if (!doc) return;
+  const choose = (row: Row | undefined) => {
+    if (!row) return;
+    if ("more" in row) {
+      // The first newly shown row takes the place of "show all".
+      expanded.add(row.more);
+      render();
+      input.focus();
+      return;
+    }
+    const { doc } = row;
     pushRecent(doc);
     close();
-    api.navigate(doc.path);
+    if (doc.example || doc.kind === "gallery") openGallery(api, doc.path.replace("/story/", ""), { example: doc.example });
+    else {
+      api.setQueryParams(viewParams());
+      api.navigate(doc.path);
+    }
   };
+
+  const reset = () => {
+    active = 0;
+    expanded.clear();
+    body.scrollTop = 0;
+    render();
+  };
+
+  /**
+   * On a phone the trigger sits in the navigation drawer, a modal that makes
+   * everything outside it inert, this dialog included. The drawer goes first.
+   */
+  function leaveDrawer() {
+    if (!document.getElementById("storybook-mobile-menu")) return;
+    document.querySelector<HTMLElement>(DRAWER_CLOSE)?.click();
+    lastFocus = document.querySelector<HTMLElement>(DRAWER_OPEN);
+    const free = () => {
+      root.inert = false;
+      root.removeAttribute("aria-hidden");
+    };
+    free();
+    // The modal marks its surroundings again while it animates out.
+    const watch = new MutationObserver(() => (root.inert || root.hasAttribute("aria-hidden")) && !root.hidden && (free(), input.focus()));
+    watch.observe(root, { attributes: true, attributeFilter: ["inert", "aria-hidden"] });
+    window.setTimeout(() => watch.disconnect(), 1500);
+  }
 
   function open() {
     if (!root.hidden) return;
     lastFocus = document.activeElement as HTMLElement | null;
+    // ⌘K inside the preview: the frame is what has focus here, the button that had it is one document down.
+    if (lastFocus instanceof HTMLIFrameElement) lastFocus = (lastFocus.contentDocument?.activeElement as HTMLElement | null) ?? lastFocus;
+    leaveDrawer();
     root.hidden = false;
     document.documentElement.classList.add("ds-search-open");
     input.value = "";
-    active = 0;
-    render();
+    reset();
     ready.then(render);
-    requestAnimationFrame(() => input.focus());
+    // At once: whatever is typed right after ⌘K belongs to the field.
+    input.focus();
   }
   function close() {
     if (root.hidden) return;
@@ -220,41 +318,63 @@ export function mountSearch(api: API) {
     lastFocus?.focus?.();
   }
 
-  input.addEventListener("input", () => {
-    active = 0;
-    render();
-  });
+  // A theme switch while the dialog is open swaps the thumbnails.
+  new MutationObserver(() => {
+    list.querySelectorAll<HTMLImageElement>("img[data-thumb]").forEach((img) => {
+      img.hidden = false;
+      img.src = `./thumbs/${img.dataset.thumb}-${theme()}.webp`;
+    });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  // A missing file leaves the fixed box empty. `error` does not bubble: capture it.
+  list.addEventListener("error", (e) => ((e.target as HTMLElement).hidden = true), true);
+
+  // A page still loading behind the dialog may call `focus()` in the preview frame: take it back.
+  root.addEventListener("focusout", () =>
+    window.setTimeout(() => {
+      if (!root.hidden && !root.contains(document.activeElement) && document.hasFocus()) input.focus();
+    }, 0),
+  );
+
+  input.addEventListener("input", reset);
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      if (!shown.length) return;
-      active = (active + (e.key === "ArrowDown" ? 1 : -1) + shown.length) % shown.length;
+      if (!rows.length) return;
+      active = (active + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
       mark();
     } else if (e.key === "Enter") {
       e.preventDefault();
-      go(shown[active]);
-    } else if (e.key === "Escape") {
+      choose(rows[active]);
+    }
+  });
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
       e.preventDefault();
+      e.stopPropagation();
       // İlk Esc yazıyı siler, ikincisi kapatır (yazdığını kaybetmeden vazgeçebilirsin).
       if (input.value) {
         input.value = "";
-        render();
+        input.focus();
+        reset();
       } else close();
     } else if (e.key === "Tab") {
-      // Pencere tek alanlı: odak dışarı kaçmaz.
+      // Focus stays inside: the field and the close button are the two stops.
       e.preventDefault();
+      (document.activeElement === input ? escButton : input).focus();
     }
   });
-  body.addEventListener("mousemove", (e) => {
+  list.addEventListener("mousemove", (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>(".ds-search__opt");
     if (el && Number(el.dataset.i) !== active) {
       active = Number(el.dataset.i);
-      mark();
+      mark(false);
     }
   });
-  body.addEventListener("click", (e) => {
+  // Clicking a row keeps the focus in the field.
+  list.addEventListener("mousedown", (e) => e.preventDefault());
+  list.addEventListener("click", (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>(".ds-search__opt");
-    if (el) go(shown[Number(el.dataset.i)]);
+    if (el) choose(rows[Number(el.dataset.i)]);
   });
   root.addEventListener("click", (e) => {
     if ((e.target as HTMLElement).closest("[data-close]")) close();

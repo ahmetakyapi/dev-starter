@@ -163,7 +163,7 @@ function Collections({ params, go }: PageProps) {
     { key: "date", header: "Tarih", render: (r) => dayLabel(r.date) },
     { key: "ch", header: "Kanal", render: (r) => <span>{CHANNEL_LABEL[r.channel]}{r.manual ? <span className="ml-1 text-micro text-muted">(elle)</span> : null}</span> },
     { key: "amt", header: "Tutar", numeric: true, render: (r) => <span className="kz-mono font-medium text-strong">{tl(r.amount)}</span> },
-    { key: "fee", header: "Gecikme Zammı", numeric: true, render: (r) => <span className={r.lateFee ? "kz-mono text-danger" : "kz-mono text-muted"}>{r.lateFee ? tl(r.lateFee) : "-"}</span> },
+    { key: "fee", header: "Gecikme Zammı", numeric: true, render: (r) => <span className={r.lateFee ? "kz-mono text-danger" : "kz-mono text-muted"}>{r.lateFee ? tl(r.lateFee) : "—"}</span> },
     { key: "recon", header: "Mutabakat", render: (r) => <ReconBadge status={r.recon} /> },
   ];
   const items: RecordItem[] = rows.map((p) => ({
@@ -203,15 +203,15 @@ function Collections({ params, go }: PageProps) {
           Fatura {invoiceFilter} ✕
         </Button>
       ) : undefined}>
-        <div className="grid grid-cols-2 gap-3 border-b border-line-soft p-4 sm:px-5 lg:grid-cols-5">
-          <SearchField className="col-span-2" label="Referans, fatura ya da abone ara" placeholder="Referans, fatura no, abone adı" value={q} onValueChange={(v) => { setQ(v); resetPage(); }} resultCount={filtered.length} shortcut="/" size="sm" />
+        <div className="grid grid-cols-2 gap-3 border-b border-line-soft p-4 *:min-w-0 max-md:*:last:col-span-2 max-[24rem]:*:col-span-2 sm:px-5 md:grid-cols-3 xl:grid-cols-5 [&_[role=combobox]]:min-w-0">
+          <SearchField className="col-span-2 md:col-span-3 xl:col-span-2" label="Referans, fatura ya da abone ara" placeholder="Referans, fatura no, abone adı" value={q} onValueChange={(v) => { setQ(v); resetPage(); }} resultCount={filtered.length} shortcut="/" size="sm" />
           <Select label="Kanal" hideLabel items={[{ value: "hepsi", label: "Bütün Kanallar" }, ...CHANNELS.map((c) => ({ value: c, label: CHANNEL_LABEL[c] }))]} value={channel} onValueChange={(v) => { setChannel(v ?? "hepsi"); resetPage(); }} />
           <Select label="Mutabakat" hideLabel items={[{ value: "hepsi", label: "Her Durum" }, ...(["mutabik", "bekliyor", "farkli"] as Reconciliation[]).map((r) => ({ value: r, label: RECON_LABEL[r] }))]} value={recon} onValueChange={(v) => { setRecon(v ?? "hepsi"); resetPage(); }} />
           <DateRangePresets label="Tarih" presets={RANGES} value={range} onValueChange={(v) => { setRange(v); resetPage(); }} today={TODAY} max={TODAY} size="sm" />
         </div>
         {filtered.length === 0 ? (
           <div className="p-4">
-            <EmptyState icon={<Wallet />} title="Eşleşen Tahsilat Yok" hint="Süzgeçleri gevşet ya da tarih aralığını genişletin." />
+            <EmptyState icon={<Wallet />} title="Eşleşen Tahsilat Yok" hint="Süzgeçleri gevşet ya da tarih aralığını genişlet." />
           </div>
         ) : (
           <>
@@ -518,7 +518,7 @@ function Plans() {
         </div>
       ),
     },
-    { key: "n", header: "Sonraki Taksit", render: (p) => (p.status === "devam" ? `${dayLabel(p.next)} · ${tl(planInstallment(p))}` : "-") },
+    { key: "n", header: "Sonraki Taksit", render: (p) => (p.status === "devam" ? `${dayLabel(p.next)} · ${tl(planInstallment(p))}` : "—") },
     { key: "s", header: "Durum", render: (p) => planBadge(p.status) },
     {
       key: "a",
@@ -724,8 +724,8 @@ function AutoPay({ params, go }: PageProps) {
     },
     { key: "b", header: "Banka", render: (r) => r.bank },
     { key: "s", header: "Talimat", render: (r) => autoBadge(r.state) },
-    { key: "l", header: "Son Çekim", render: (r) => (r.last ? dayLabel(r.last) : "-") },
-    { key: "a", header: "Tutar", numeric: true, render: (r) => <span className="kz-mono">{r.lastAmount ? tl(r.lastAmount) : "-"}</span> },
+    { key: "l", header: "Son Çekim", render: (r) => (r.last ? dayLabel(r.last) : "—") },
+    { key: "a", header: "Tutar", numeric: true, render: (r) => <span className="kz-mono">{r.lastAmount ? tl(r.lastAmount) : "—"}</span> },
     { key: "act", header: <span className="sr-only">İşlem</span>, render: act },
   ];
   const items: RecordItem[] = shown.map((r) => ({

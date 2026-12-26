@@ -25,14 +25,14 @@ export function CarrierConnectWell() {
   const [key, setKey] = useState("");
   const box = useRef<HTMLElement>(null);
   const celebrate = useSuccessBloom(box);
-  const hook = "https://pusula.ornek/kargo/7KQ2";
+  const hook = "https://pusula.example/kargo/7KQ2";
 
   return (
     <Well labelledBy="ayar-kargo" className="lg:col-span-2">
       <WellTitle id="ayar-kargo" hint="İkinci bir firmayla da gönderiyorsan onu da bağla; üç adım, bir dakika.">
         Kargo Firması Ekle
       </WellTitle>
-      <section ref={box} aria-label="Kargo kurulumu" className="rounded-xl bg-surface p-4 sm:p-5">
+      <section ref={box} aria-label="Kargo Kurulumu" className="rounded-xl bg-surface p-4 sm:p-5">
         <StepFlow step={step} total={3} onStepChange={setStep} label="Kargo Firması Kurulumu">
           <StepFrame>
             {step === 0 ? (

@@ -92,6 +92,18 @@ export const SharedPreference: Story = {
   },
 };
 
+export const SingleTab: Story = {
+  name: "Tek Komut",
+  args: { tabs: [{ label: "shadcn", code: "npx shadcn@latest add ds-button" }], persist: undefined },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("tablist")).toBeNull();
+    await expect(canvas.getByText("shadcn")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "shadcn Komutunu Kopyala" }));
+    await waitFor(() => expect(copied.at(-1)).toBe("npx shadcn@latest add ds-button"));
+  },
+};
+
 export const FileTitle: Story = {
   name: "Dosya Adıyla",
   args: { tabs: undefined, persist: undefined, title: "drizzle.config.ts", code: CONFIG },
@@ -130,7 +142,7 @@ export const AllVariants: Story = {
         <CodeBlock title="app/layout.tsx" code={'<html lang="tr" data-theme={theme} data-palette="signature" suppressHydrationWarning>'} className="w-full" />
       </Cell>
       <Cell label="Dosya · Satır Kırılır">
-        <CodeBlock title="next.config.ts" wrap code="Content-Security-Policy: default-src 'self'; img-src 'self' data: https://pusula.pusula.app; connect-src 'self' https://api.pusula.app" className="w-full" />
+        <CodeBlock title="next.config.ts" wrap code="Content-Security-Policy: default-src 'self'; img-src 'self' data: https://pusula.pusula.example; connect-src 'self' https://api.pusula.example" className="w-full" />
       </Cell>
     </Gallery>
   ),

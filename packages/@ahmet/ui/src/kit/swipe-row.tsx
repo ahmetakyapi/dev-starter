@@ -55,15 +55,29 @@ import { cn } from "../utils";
  * Hareketi azaltan kullanıcıda satır kaymaz, yerine atlar; parmağı izleme
  * (doğrudan manipülasyon) kalır.
  *
- *   <SwipeList label="Gelen Kutusu">
- *     <SwipeRow label="Kira Sözleşmesi" fullSwipe
- *       actions={[{ key: "sil", label: "Sil", icon: <Trash2 />, tone: "danger", onAction: remove },
- *                 { key: "arsiv", label: "Arşivle", icon: <Archive />, onAction: archive }]}>
- *       …satır içeriği…
- *     </SwipeRow>
- *   </SwipeList>
+ *   export function MailList() {
+ *     const [rows, setRows] = useState(["Kira Sözleşmesi", "Haftalık Özet"]);
+ *     const remove = (title: string) => setRows((list) => list.filter((r) => r !== title));
+ *     return (
+ *       <SwipeList label="Gelen Kutusu">
+ *         {rows.map((title) => (
+ *           <SwipeRow
+ *             key={title}
+ *             label={title}
+ *             fullSwipe
+ *             actions={[
+ *               { key: "arsiv", label: "Arşivle", icon: <Archive />, onAction: () => remove(title) },
+ *               { key: "sil", label: "Sil", icon: <Trash2 />, tone: "danger", onAction: () => remove(title) },
+ *             ]}
+ *           >
+ *             <p className="p-4 text-small text-strong">{title}</p>
+ *           </SwipeRow>
+ *         ))}
+ *       </SwipeList>
+ *     );
+ *   }
  *
- * Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  */
 
 type Tone = "neutral" | "primary" | "success" | "warning" | "danger";
@@ -382,7 +396,7 @@ export function SwipeRow({
               focusTray.current = true;
               show(leadingActions.length ? "all" : "trailing");
             }}
-            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted outline-none transition-[color,opacity] enabled:hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:cursor-default disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
+            className="grid w-11 shrink-0 cursor-pointer place-items-center self-stretch text-muted transition-[color,opacity] enabled:hover:text-strong focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-line-focus disabled:cursor-default disabled:opacity-40 pointer-fine:opacity-0 pointer-fine:group-focus-within/row:opacity-100 pointer-fine:group-hover/row:opacity-100 pointer-fine:aria-expanded:opacity-100"
           >
             <Ellipsis aria-hidden className="size-5" />
           </button>
@@ -429,7 +443,7 @@ function SwipeTray({ which, items, primary, label, open, side, full, onRun, id, 
             type="button"
             onClick={() => onRun(action)}
             className={cn(
-              "flex min-h-14 w-18 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-micro font-semibold text-strong outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus",
+              "flex min-h-14 w-18 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-micro font-semibold text-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus",
               tone.bg,
               grow && "w-auto flex-1",
               grow && (which === "trailing" ? "items-end pr-6" : "items-start pl-6"),

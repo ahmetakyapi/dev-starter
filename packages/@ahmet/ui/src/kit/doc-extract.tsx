@@ -9,8 +9,7 @@ import { cn } from "../utils";
  * tablo kutusu, kağıt zemin), sağda koyu çerçeveli "Çıkarılan Alanlar"
  * kartı (Tedarikçi, Fatura No, Tarih, Tutar…) ve dipte durum ("Hazır"),
  * aralarında dirsekli ince bağlantı çizgisi. Tanıtım sayfasında özellik
- * kartı ya da kahraman sahnesi. Manzara turundan (2026-11-28, yalnız
- * davranış ve yapı).
+ * kartı ya da kahraman sahnesi. Manzara turundan (2026-11-28).
  *
  * NE ZAMAN DEĞİL: gerçek bir kaydın alanlarını göstermek için
  * `key-value-list` (bu bir DEMO; belge iskeleti uydurma). Yükleme ve

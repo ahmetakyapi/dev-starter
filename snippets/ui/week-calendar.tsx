@@ -13,6 +13,9 @@ import { cn } from "@/lib/utils";
  * oluşturur; küme içinde her etkinlik boş ilk şeride yerleşir ve kümenin
  * şerit sayısı kadar daralır (`layoutDay`, saf, test edilebilir). Üst üste
  * bindirip saydamlaştırmak yerine yan yana: başlıkların hepsi okunur.
+ * Başlangıçlar en az yarım saat arayla ise bloklar yan yana değil basamaklı
+ * durur (`cascade`): dar gün kolonunda da her başlık okunur. Kart
+ * görünümünde iki kart yan yana kalır, üçüncüde basamaklanır.
  *
  * Blok rengi kategori (`--chart-N`) PASTEL YIKAMA (%22) ve yazı
  * `text-strong`: grafik rengi metin rengi olmaz (açık zeminde AA tutmaz).
@@ -24,12 +27,15 @@ import { cn } from "@/lib/utils";
  * (`useSyncExternalStore` sunucu anlık görüntüsü `null`), hidrasyon farkı
  * çıkmaz. Hikaye ve testte `now` ile sabitle.
  *
- * TELEFONDA (md altı) ızgara yerine GÜN GÜN LİSTE: yedi dar kolonda başlık
- * okunmaz. Üstte günler hap butonları (`aria-pressed`, gün adı + tarih +
+ * DAR KAPTA (telefon, yan panel; 42rem altı) ızgara yerine GÜN GÜN LİSTE:
+ * dar kolonda başlık okunmaz. Karar ekrana değil bileşenin kendi enine bakar. Üstte günler hap butonları (`aria-pressed`, gün adı + tarih +
  * etkinlik sayısı), altında seçili günün saat sıralı listesi. Varsayılan
  * gün bugün (haftadaysa), değilse haftanın ilk günü.
  *
- * KART GÖRÜNÜMÜ (`variant="card"`, 2026-11 referans turu): pastel blok
+ * PENCERE DIŞI: `startHour`–`endHour` aralığına hiç girmeyen etkinlik ince
+ * şeride ezilmez; ızgaranın altında gün gün "+2 etkinlik" diye sayılır.
+ *
+ * KART GÖRÜNÜMÜ (`variant="card"`): pastel blok
  * yerine sade gri kart; süre uzadıkça kart daha çok şey söyler: 30 dk
  * başlık + saat, sonra iki satır başlık, ikon, katılımcılar, eylem (eşikler
  * piksel yüksekliğe göre, `CardBlock`)
@@ -47,6 +53,18 @@ import { cn } from "@/lib/utils";
  * kısa blokta saat görünmese de `sr-only` olarak adda. Saat sütunu
  * `aria-hidden`. Gün adları ve tarihler `tr-TR`;
  * hafta pazartesi başlar.
+ *
+ * Kullanım:
+ *
+ *   <WeekCalendar
+ *     week="2026-12-21"
+ *     weekdaysOnly
+ *     events={[
+ *       { id: "1", title: "Haftalık Planlama", start: "2026-12-21T09:30", end: "2026-12-21T10:30", location: "Toplantı Odası" },
+ *       { id: "2", title: "Tasarım İncelemesi", start: "2026-12-23T14:00", end: "2026-12-23T15:00", series: 2 },
+ *       { id: "3", title: "Müşteri Görüşmesi", start: "2026-12-24T11:00", end: "2026-12-24T12:00", series: 3, attendees: ["Elif Yıldız", "Mert Kaya"] },
+ *     ]}
+ *   />
  */
 
 export type CalendarEvent = {
@@ -99,12 +117,15 @@ export function weekDays(anyDay: Date): Date[] {
 /** Bir günün etkinliklerini şeritlere yerleştirir: `lane` / `lanes` (küme genişliği). Saf. */
 export function layoutDay<T extends { start: string; end: string }>(events: readonly T[]) {
   const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end)); /* davranis-ok: saatler sabit genişlikli "HH:MM", sözlük sırası doğru */
-  const out: { event: T; lane: number; lanes: number }[] = [];
-  let cluster: { event: T; lane: number; lanes: number }[] = [];
+  const out: { event: T; lane: number; lanes: number; cascade: boolean }[] = [];
+  let cluster: { event: T; lane: number; lanes: number; cascade: boolean }[] = [];
   let laneEnds: string[] = [];
   let clusterEnd = "";
   const flush = () => {
-    for (const item of cluster) item.lanes = laneEnds.length;
+    // Side by side, a narrow day column leaves a few letters per block. If every start is at
+    // least half an hour after the previous one, step them: each title line stays visible.
+    const stepped = laneEnds.length > 1 && cluster.every((item, i) => i === 0 || Date.parse(item.event.start) - Date.parse(cluster[i - 1].event.start) >= 30 * 60_000);
+    for (const item of cluster) Object.assign(item, { lanes: laneEnds.length, cascade: stepped });
     out.push(...cluster);
     cluster = [];
     laneEnds = [];
@@ -114,7 +135,7 @@ export function layoutDay<T extends { start: string; end: string }>(events: read
     let lane = laneEnds.findIndex((end) => end <= event.start);
     if (lane < 0) lane = laneEnds.push(event.end) - 1;
     else laneEnds[lane] = event.end;
-    cluster.push({ event, lane, lanes: 1 });
+    cluster.push({ event, lane, lanes: 1, cascade: false });
     clusterEnd = cluster.length === 1 || event.end > clusterEnd ? event.end : clusterEnd;
   }
   flush();
@@ -184,6 +205,12 @@ export function WeekCalendar({
   const byDay = new Map(keys.map((k) => [k, [] as CalendarEvent[]]));
   const allByDay = new Map(keys.map((k) => [k, [] as CalendarEvent[]]));
   for (const e of events) (e.allDay ? allByDay : byDay).get(e.start.slice(0, 10))?.push(e);
+  // Events wholly outside the visible hours would collapse into unreadable strips: they are counted under the grid instead.
+  const outside = (e: CalendarEvent) => {
+    const end = ymd(new Date(e.end)) > e.start.slice(0, 10) ? 1440 : minutes(new Date(e.end));
+    return end <= startHour * 60 || minutes(new Date(e.start)) >= endHour * 60;
+  };
+  const hasOutside = [...byDay.values()].some((l) => l.some(outside));
   const hasAllDay = [...allByDay.values()].some((l) => l.length);
   // Sınıf adları tam yazılır (Tailwind dinamik birleştirmeyi taramaz).
   const gutter = card
@@ -202,10 +229,10 @@ export function WeekCalendar({
   const spoken = (e: CalendarEvent) => [range(e), e.title, e.location].filter(Boolean).join(", ");
 
   return (
-    <div className={cn("w-full", className)}>
-      {/* ---------- Telefon: gün gün liste ---------- */}
-      <div className="md:hidden">
-        <div role="group" aria-label="Gün seç" className="flex gap-0.5">
+    <div className={cn("@container w-full", className)}>
+      {/* ---------- Dar kap: gün gün liste ---------- */}
+      <div className="@2xl:hidden">
+        <div role="group" aria-label="Gün Seç" className="flex gap-0.5">
           {days.map((day, i) => {
             const key = keys[i];
             const on = key === selected;
@@ -298,8 +325,8 @@ export function WeekCalendar({
         })}
       </div>
 
-      {/* ---------- Geniş ekran: saat ızgarası ---------- */}
-      <div role="region" aria-label={label} className="max-md:hidden">
+      {/* ---------- Geniş kap: saat ızgarası ---------- */}
+      <div role="region" aria-label={label} className="hidden @2xl:block">
         <div className={cn("grid", gutter, card && "border-b border-line")}>
           {card ? (
             <span aria-hidden className="flex items-end justify-center pb-2.5">
@@ -376,7 +403,7 @@ export function WeekCalendar({
 
           {days.map((day, i) => {
             const key = keys[i];
-            const placed = layoutDay(byDay.get(key) ?? []);
+            const placed = layoutDay((byDay.get(key) ?? []).filter((e) => !outside(e)));
             const isToday = key === todayKey;
             const nowTop = now && isToday ? top(minutes(now)) : null;
             const nowVisible = now && isToday && minutes(now) >= startHour * 60 && minutes(now) <= endHour * 60;
@@ -389,7 +416,7 @@ export function WeekCalendar({
               >
                 <h3 id={`${uid}-g-${key}`} className="sr-only">
                   {dayLong.format(day)}
-                  {placed.length ? "" : ", etkinlik yok"}
+                  {(byDay.get(key) ?? []).length ? "" : ", etkinlik yok"}
                 </h3>
                 {/* Saat çizgileri */}
                 <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -400,7 +427,9 @@ export function WeekCalendar({
 
                 {placed.length ? (
                   <ol className="absolute inset-0">
-                    {placed.map(({ event: e, lane, lanes }) => {
+                    {placed.map(({ event: e, lane, lanes, cascade: stepped }) => {
+                      // A card keeps its people and action at the bottom; two cards stay side by side so neither is covered.
+                      const cascade = stepped && (!card || lanes > 2);
                       const s = minutes(new Date(e.start));
                       // Bitiş başka gündeyse (gece yarısı 00:00 dahil) blok günün sonuna kadar uzanır.
                       const en = ymd(new Date(e.end)) > key ? 1440 : minutes(new Date(e.end));
@@ -412,19 +441,21 @@ export function WeekCalendar({
                           style={{
                             top: `${top(s)}%`,
                             height: `${Math.max(top(en) - top(s), 2.5)}%`,
-                            left: `${(lane / lanes) * 100}%`,
-                            width: `${100 / lanes}%`,
+                            left: `${cascade ? lane * 14 : (lane / lanes) * 100}%`,
+                            width: `${cascade ? 100 - lane * 14 : 100 / lanes}%`,
                           }}
                         >
+                          {/* Stepped blocks overlap: an opaque base keeps the one below from showing through the wash. */}
+                          {cascade && !card ? <span aria-hidden className="absolute inset-x-0.5 inset-y-0 rounded-md bg-overlay shadow-raised ring-1 ring-line-soft" /> : null}
                           {card ? (
-                            <CardBlock event={e} height={((en - s) / 60) * hourHeight} narrow={lanes > 1} range={range(e)} spoken={spoken(e)} onSelect={onSelect} />
+                            <CardBlock event={e} height={((en - s) / 60) * hourHeight} narrow={lanes > 1 && !cascade} range={range(e)} spoken={spoken(e)} onSelect={onSelect} />
                           ) : (
                             <EventShell
                               event={e}
                               onSelect={onSelect}
                               spoken={spoken(e)}
                               className={cn(
-                                "flex size-full flex-col overflow-hidden rounded-md px-1.5 py-1 text-left ring-1 ring-overlay ring-inset",
+                                "relative flex size-full flex-col overflow-hidden rounded-md px-1.5 py-1 text-left ring-1 ring-overlay ring-inset",
                                 WASH[(e.series ?? 1) - 1],
                                 short && "justify-center py-0",
                               )}
@@ -453,6 +484,29 @@ export function WeekCalendar({
             );
           })}
         </div>
+
+        {hasOutside ? (
+          <div role="group" aria-label="Görünen Saatlerin Dışında" className={cn("grid border-t border-line", gutter)}>
+            <span aria-hidden className="py-1.5 pr-2 text-right text-micro text-muted">
+              Diğer
+            </span>
+            {days.map((day, i) => {
+              const list = (byDay.get(keys[i]) ?? []).filter(outside);
+              return (
+                <p key={keys[i]} className="min-w-0 border-l border-line-soft px-1.5 py-1.5 text-micro text-muted" title={list.map((e) => `${range(e)} ${e.title}`).join("\n") || undefined}>
+                  {list.length ? (
+                    <>
+                      <span aria-hidden>+{list.length} etkinlik</span>
+                      <span className="sr-only">
+                        {dayLong.format(day)}: {list.map((e) => `${range(e)} ${e.title}`).join(", ")}
+                      </span>
+                    </>
+                  ) : null}
+                </p>
+              );
+            })}
+          </div>
+        ) : null}
       </div>
     </div>
   );

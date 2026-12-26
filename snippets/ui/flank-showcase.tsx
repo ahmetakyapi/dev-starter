@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * (elde telefon, ürün çizimi, `DeviceFrame`), iki yanında üst üste dizilmiş
  * özellik kartları (tipik 3 + 3). Göz önce ortadaki ürünü görür, sonra
  * kartları iki yandan okur: "bu uygulama şunları yapar" bölümü. Işıltı
- * turu (10 Aralık 2026), yalnız dil ve davranış.
+ * turu (10 Aralık 2026).
  *
  * NE ZAMAN: tek ürünün 4-6 yeteneği, her biri bir başlık + iki üç satırlık
  * açıklama. Ortadaki görsel ürünün kendisi.

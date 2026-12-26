@@ -28,12 +28,16 @@ import { cn } from "../utils";
  * Denetimli ya da denetimsiz: `value` + `onValueChange` verilirse denetimli,
  * yoksa `defaultValue` ile içte durur. Dokunma hedefi kartın tamamı (≥ 64 px).
  *
- *   <OptionCards legend="Nasıl Çözmek İstiyorsun?" name="cozum" value={v} onValueChange={setV}
+ *   <OptionCards
+ *     legend="Nasıl Çözmek İstiyorsun?"
+ *     name="cozum"
+ *     defaultValue="iste"
  *     options={[
  *       { value: "iste", title: "Tedarikçiden Düzeltme İste", description: "Hazır mesaj ve güvenli bağlantı gider.", badge: "Önerilen" },
  *       { value: "burada", title: "Burada Düzelt", description: "Düzeltip yeniden gönder.", locked: { reason: "Mevcut değil: yalnız tedarikçi değiştirebilir." } },
  *       { value: "reddet", title: "Faturayı Reddet", description: "Tedarikçi yeni fatura keser." },
- *     ]} />
+ *     ]}
+ *   />
  */
 
 export type OptionCard = {

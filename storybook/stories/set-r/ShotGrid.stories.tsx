@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kartları iki düzende gösterir: Akış (tek sütun, aynı boy) ve Döşeme (2-3 sütun, her kart kendi oranında, sıradaki kart en kısa sütuna). Süzgeç (yerel `<select>`), görünüm ve Karıştır ayrı bir araç çubuğunda (`ShotGridToolbar`, `role=\"toolbar\"`, ← → gezinme) — `ScrollHideBar` içine konabilir. Değişimde akış 480 ms'de solarak gelir, sayfa yerinde kalır; sonuç sayısı canlı bölgede. Görünüm tercihi `localStorage`. Sakin Akış turundan (yalnız davranış).",
+          "Kartları iki düzende gösterir: Akış (tek sütun, aynı boy) ve Döşeme (2-3 sütun, her kart kendi oranında, sıradaki kart en kısa sütuna). Süzgeç (yerel `<select>`), görünüm ve Karıştır ayrı bir araç çubuğunda (`ShotGridToolbar`, `role=\"toolbar\"`, ← → gezinme) — `ScrollHideBar` içine konabilir. Değişimde akış 480 ms'de solarak gelir, sayfa yerinde kalır; sonuç sayısı canlı bölgede. Görünüm tercihi `localStorage`. Sakin Akış turu.",
       },
     },
   },

@@ -41,7 +41,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dosya değişikliği kartı: başlıkta yol ve `+3 −2` sayaçları, katlanabilir; satır numaralı birleşik görünüm, eklenen ve silinen satır zemini ile birlikte `+` / `−` işareti (yalnız renk değil). Değişmeyen uzun aralıklar “… 24 satır” diye katlanır ve açılır; satırlar akarken eklenebilir. Sözdizimi renklendirme yok (kapsam dışı). Tek değerin kıyası için `value-diff`. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Dosya değişikliği kartı: başlıkta yol ve `+3 −2` sayaçları, katlanabilir; satır numaralı birleşik görünüm, eklenen ve silinen satır zemini ile birlikte `+` / `−` işareti (yalnız renk değil). Değişmeyen uzun aralıklar “… 24 satır” diye katlanır ve açılır; satırlar akarken eklenebilir. Sözdizimi renklendirme yok (kapsam dışı). Tek değerin kıyası için `value-diff`. Canlı Karo turu.",
       },
     },
   },

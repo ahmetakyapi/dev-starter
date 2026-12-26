@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import "../showcase/pusula.css";
-import { AppWindow as AppWindowIcon, Archive, ArrowRight as ArrowRightIcon, BellRing, Blocks, GalleryVerticalEnd, Mountain, MousePointerClick, Shapes, Signpost, Sparkles, Table2, TextCursorInput, Type, WandSparkles, CodeXml, ChartColumn, Check, Compass, Grid3x3, Layers, LayoutGrid, Monitor, Palette, PanelsTopLeft, Rocket, Search, Zap, type LucideIcon } from "lucide-react";
+import { AppWindow as AppWindowIcon, Archive, ArrowRight as ArrowRightIcon, BellRing, Blocks, GalleryVerticalEnd, Mountain, MousePointerClick, Shapes, Signpost, Sparkles, Table2, TextCursorInput, Type, WandSparkles, CodeXml, ChartColumn, Check, Compass, Globe, Grid2x2, Grid3x3, Layers, LayoutGrid, Monitor, Palette, PanelsTopLeft, Presentation, Rocket, Rows3, Search, Zap, type LucideIcon } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useGlobals } from "storybook/preview-api";
 import { expect, fireEvent, waitFor, within } from "storybook/test";
-import { Reveal, RevealItem } from "@/components/motion/Reveal";
+import { RevealItem } from "@/components/motion/Reveal";
 import { AppWindow } from "@/components/ui/app-window";
 import { AreaChart } from "@/components/ui/area-chart";
 import { CategoryCard, CategoryGrid, type CategoryTone } from "@/components/ui/category-card";
@@ -16,7 +16,6 @@ import { Dial } from "@/components/ui/dial";
 import { AnimatedIcon } from "@/components/ui/animated-icon";
 import { ApprovalStrip } from "@/components/ui/approval-card";
 import { DigitRoll } from "@/components/ui/digit-roll";
-import { GlideLink } from "@/components/ui/glide-link";
 import { StatusIcon } from "@/components/ui/status-icon";
 import { LikeButton } from "@/components/ui/like-button";
 import { buttonClass } from "@/components/ui/Button";
@@ -42,9 +41,12 @@ import { ProcessScene, SCENES } from "../_lib/scenes";
 import { Hero } from "./_hero";
 import { COMPONENTS, firstOf, under } from "./_map";
 import { href as pageHref } from "../_lib/href";
+import { EXAMPLES, KINDS, type ExampleKind } from "../examples/catalog";
+import { Thumb } from "../examples/Gallery";
+import { COMPONENT_COUNT } from "../examples/Components";
 
 /**
- * Kapak: kataloğun ilk ekranı. Konusu kimlik: tek token mimarisi, on palet,
+ * Tanıtım: kataloğun ilk ekranı. Konusu kimlik: tek token mimarisi, on palet,
  * iki tema. Sahnedeki her parça gerçek snippet bileşeni ve gerçek veri
  * (palet değerleri tokens.ts'ten, kontrast WCAG formülüyle burada ölçülür,
  * sayılar kaynak dosyalardan sayılır); sahte ekran görüntüsü ve elle yazılmış
@@ -52,7 +54,7 @@ import { href as pageHref } from "../_lib/href";
  * anahtar Tema globalini değiştirir: tuval, sidebar ve belge birlikte döner.
  *
  * Hareket (guides/04-motion.md): giriş bir kez, okuma sırasıyla (künye →
- * başlık → metin → eylem → sahne); bölümler görünüme girince Reveal; palet
+ * başlık → metin → eylem → sahne); bölümler yerinde durur, yalnız kart ızgarası kademeli gelir; palet
  * değişimi yuvarlanan değerlerle (SlotText) ve yükselen karoyla okunur.
  * Hepsi transform + opacity, hareketi azaltan kullanıcıda durağan.
  */
@@ -234,6 +236,16 @@ const THEME_ORDER = ["Renkler", "Paletler", "Tipografi", "Yüzeyler", "Grafik Re
 type MapRow = { name: string; note: string; icon: LucideIcon; id: string; count?: string };
 const count = (n: number, unit: string) => `${n.toLocaleString("tr-TR")} ${unit}`;
 
+const KIND_ORDER = Object.keys(KINDS) as ExampleKind[];
+const KIND_ICONS: Record<ExampleKind, LucideIcon> = { hero: Presentation, landing: Globe, section: Rows3, screen: Monitor, project: Grid2x2 };
+const MAP_NOTES: Record<ExampleKind, string> = {
+  hero: "Sayfanın ilk ekranı, yan yana",
+  landing: "Baştan sona açılış sayfaları",
+  section: "Fiyat, özellik, yorum, alt bilgi",
+  screen: "Pano, liste, sohbet, ayarlar",
+  project: "Çok ekranlı uygulamalar",
+};
+
 function mapSections(): { label: string; rows: MapRow[] }[] {
   const pusula = under("Pusula")[0];
   return [
@@ -241,33 +253,33 @@ function mapSections(): { label: string; rows: MapRow[] }[] {
       label: "Başla",
       rows: [
         { name: "Başlangıç", note: "Manifesto, token'lar, kimlik kuralları", icon: Rocket, id: "start--overview" },
-        { name: "Her Şey Bir Arada", note: "Bütün kütüphane tek uzun sayfada", icon: PanelsTopLeft, id: "showcase--all-in-one", count: count(TOTAL, "bileşen") },
-        { name: "Grup Vitrinleri", note: "Her grup kendi sayfasında, örnekler yan yana", icon: LayoutGrid, id: "gallery--overview", count: count(COMPONENTS.find((c) => c.first.startsWith("gallery--"))?.stories ?? 0, "sayfa") },
-        { name: "Desenler", note: "Önizle, kopyala: token'lı zeminler", icon: Grid3x3, id: "pattern-library--overview", count: count(PATTERN_PRESETS.length, "zemin") },
+      ],
+    },
+    {
+      label: "Örnekler",
+      rows: [
+        ...KIND_ORDER.map((kind) => ({ name: KINDS[kind].title, note: MAP_NOTES[kind], icon: KIND_ICONS[kind], id: `${KINDS[kind].slug}--overview`, count: count(EXAMPLES.filter((e) => e.kind === kind).length, "örnek") })),
+        { name: "Pusula", note: "Aynı parçalarla kurulmuş uygulama", icon: Compass, id: "demo-app--overview", count: count(pusula?.stories ?? 0, "ekran") },
+        { name: "Portal", note: "İkinci uygulama: abone, sayaç, fatura", icon: Zap, id: "portal--dashboard", count: count(under("Portal")[0]?.stories ?? 0, "ekran") },
       ],
     },
     {
       label: "Kütüphane",
       rows: [
         { name: "Tema", note: "Renk, palet, tipografi, yüzey, hareket", icon: Palette, id: firstOf(["Tema"], THEME_ORDER) ?? "colors--overview", count: count(under("Tema").length, "sayfa") },
-        { name: "Bileşenler", note: "Temelden yapay zekaya, raf raf", icon: Blocks, id: firstOf(["Bileşenler"], COMPONENT_GROUPS) ?? "start--overview", count: count(COMPONENT_GROUPS.length, "grup") },
+        { name: "Bileşenler", note: "Temelden yapay zekaya, raf raf", icon: Blocks, id: "components--overview", count: count(COMPONENT_COUNT, "bileşen") },
         { name: "Grafikler", note: "Çizgi, alan, huni, ısı haritası, pano", icon: ChartColumn, id: firstOf(["Grafikler"]) ?? "start--overview", count: count(under("Grafikler").length, "grafik") },
         { name: "Bloklar", note: "Birden çok bileşenin hazır birleşimi", icon: Layers, id: firstOf(["Bloklar"]) ?? "start--overview", count: count(under("Bloklar").length, "blok") },
-      ],
-    },
-    {
-      label: "Uygulamada",
-      rows: [
-        { name: "Pusula", note: "Aynı parçalarla kurulmuş uygulama", icon: Compass, id: "demo-app--overview", count: count(pusula?.stories ?? 0, "ekran") },
-        { name: "Ekranlar", note: "Gelen kutusu, ayarlar, açılış, örnek paneller", icon: Monitor, id: "inbox-page--docs", count: count(under("Ekranlar").length, "ekran") },
-        { name: "Portal", note: "İkinci örnek uygulama: abone, sayaç, fatura", icon: Zap, id: "portal--dashboard", count: count(under("Portal")[0]?.stories ?? 0, "ekran") },
+        { name: "Her Şey Bir Arada", note: "Bütün kütüphane tek uzun sayfada", icon: PanelsTopLeft, id: "showcase--all-in-one", count: count(TOTAL, "bileşen") },
+        { name: "Grup Vitrinleri", note: "Her grup kendi sayfasında, örnekler yan yana", icon: LayoutGrid, id: "gallery--overview", count: count(COMPONENTS.find((c) => c.first.startsWith("gallery--"))?.stories ?? 0, "sayfa") },
+        { name: "Desenler", note: "Önizle, kopyala: token'lı zeminler", icon: Grid3x3, id: "pattern-library--overview", count: count(PATTERN_PRESETS.length, "zemin") },
         { name: "Arşiv", note: "Bileşen kapsamı ve referanslar", icon: Archive, id: "coverage--table" },
       ],
     },
   ];
 }
 
-const SECTION_TONE: Record<string, CategoryTone> = { Başla: "primary", Kütüphane: "chart-2", Uygulamada: "chart-3" };
+const SECTION_TONE: Record<string, CategoryTone> = { Başla: "primary", Kütüphane: "chart-2", Örnekler: "chart-3" };
 
 function CatalogMap() {
   const reduce = useReducedMotion();
@@ -394,7 +406,7 @@ function Showcase() {
         </m.div>
         <m.section {...tile(1)} aria-label="Ekip Oylaması Örneği" className="min-w-0 rounded-[1.25rem] bg-overlay p-4 shadow-raised sm:p-5 lg:col-span-5">
           <QuickPoll
-            question="Yeni sezonda hangi palet?"
+            question="Yeni Sezonda Hangi Palet?"
             meta="Tasarım ekibi · cumaya kadar"
             options={[
               { id: "signature", label: "Mavi" },
@@ -438,14 +450,14 @@ function Showcase() {
 function MapSection() {
   return (
     <section aria-labelledby="kapak-harita" className="grid gap-8">
-      <Reveal className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
         <div className="grid gap-2">
           <h2 id="kapak-harita" className="font-display text-display font-bold text-strong">
             Katalogda Ne Var
           </h2>
           <p className="max-w-[58ch] text-read text-body">Kenar çubuğunun üç bölümü ve on iki kapısı; sayılar hikaye dosyalarından sayılır.</p>
         </div>
-      </Reveal>
+      </div>
       <CatalogMap />
     </section>
   );
@@ -458,20 +470,20 @@ function PaletteChips({ palette, theme, onPick, onTheme }: { palette: PaletteNam
   const title = PALETTES.find((p) => p.value === palette)?.title ?? "Mavi";
   return (
     <section aria-labelledby="kapak-palet" className="grid gap-8">
-      <Reveal className="grid gap-2">
+      <div className="grid gap-2">
         <h2 id="kapak-palet" className="font-display text-display font-bold text-strong">
           Paleti Seç, Katalog Dönsün
         </h2>
         <p className="max-w-[58ch] text-read text-body">
           Numuneye bas: tuval, sidebar ve belge aynı anda o paletle çizilir. Araç çubuğundaki Palet ile aynı ayar.
         </p>
-      </Reveal>
+      </div>
       {/* İki eşit sütun, AYNI çerçeve ve AYNI boy: solda numune föyü, sağda on palet. Numuneler sütunun
           boyunu doldurur (eskiden sağ sütun föyün yarısında bitiyordu, "seçili" yazısı başlığın sağında
           havada kalıyordu; şimdi panelin kendi başlığında). */}
       <div className="grid gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-8">
       <Stage palette={palette} theme={theme} onTheme={onTheme} />
-      <Reveal className="flex h-full flex-col gap-3 rounded-[2rem] bg-surface p-3 edge-lit sm:p-4">
+      <div className="flex h-full flex-col gap-3 rounded-[2rem] bg-surface p-3 edge-lit sm:p-4">
         <div className="flex items-baseline justify-between gap-3 px-1 pt-1">
           <p className="text-base font-semibold text-strong">{PALETTES.length} Palet</p>
           <p className="text-small text-muted">
@@ -516,7 +528,7 @@ function PaletteChips({ palette, theme, onPick, onTheme }: { palette: PaletteNam
             );
           })}
         </div>
-      </Reveal>
+      </div>
       </div>
     </section>
   );
@@ -550,14 +562,14 @@ function ComponentGroups() {
   ];
   return (
     <section aria-labelledby="kapak-gruplar" className="grid gap-8">
-      <Reveal className="grid gap-2">
+      <div className="grid gap-2">
         <h2 id="kapak-gruplar" className="font-display text-display font-bold text-strong">
           Her Parça Kendi Rafında
         </h2>
         <p className="max-w-[58ch] text-read text-body">
           {shelves.length} raf, kenar çubuğundaki sırayla; sayı o raftaki sayfa. Karta bas: rafın ilk sayfası açılır.
         </p>
-      </Reveal>
+      </div>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {shelves.map((shelf, i) => {
           const list = under(...shelf.path);
@@ -601,7 +613,7 @@ function Install() {
   ];
   return (
     <section aria-labelledby="kapak-kur" className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-      <Reveal className="grid gap-6">
+      <div className="grid gap-6">
         <h2 id="kapak-kur" className="font-display text-display font-bold text-strong">
           İki Yoldan Projeye Ekle
         </h2>
@@ -616,9 +628,9 @@ function Install() {
             </li>
           ))}
         </ol>
-      </Reveal>
+      </div>
       {/* min-h: terminal yazdıkça uzar; yer baştan ayrılır ki altındaki künye satırı zıplamasın. */}
-      <Reveal delay={0.08} className="min-h-64 min-w-0">
+      <div className="min-h-64 min-w-0">
         <Terminal
           title="~/yeni-proje"
           lines={[
@@ -630,7 +642,7 @@ function Install() {
             { kind: "output", text: `+ @ahmetakyapi/ui@${uiPackage.version}`, tone: "success" },
           ]}
         />
-      </Reveal>
+      </div>
     </section>
   );
 }
@@ -656,7 +668,7 @@ function Frame({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: "Kapak",
+  title: "Tanıtım",
   id: "cover",
   parameters: { layout: "fullscreen", docs: { disable: true } },
 } satisfies Meta;
@@ -672,8 +684,10 @@ type Story = StoryObj<typeof meta>;
    buğudan netleşir. Sergi kahramanı "Sergi" hikayesinde duruyor (OG görseli
    oradan üretilir). Yön: knowledge/design-directions.md → sakin-akis. */
 
-/** Tazelik satırı: sürüm çıkarken (`/release`) güncellenir; uydurma tarih yazılmaz. */
-const UPDATED = "2026-11-27";
+/** Newest dated CHANGELOG entry, written at build time by `.storybook/main.ts`. */
+declare const __CATALOG_UPDATED__: string;
+const UPDATED = __CATALOG_UPDATED__;
+const UPDATED_LABEL = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(UPDATED));
 const REPO = "https://github.com/ahmetakyapi/dev-starter";
 
 function CalmShots() {
@@ -873,7 +887,7 @@ const HERO_CSS = `
 @keyframes kh-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .kh-in, .kh-float { animation: none; } }
 /* Akış kartları (ScrollFocus): tam netlik kartın üst kenarı görüş alanına %35 girince. Snippet'in
-   "entry" aralığı uzun kartta kartın dibi ekrana girene dek sürüyor, 280 px içerideki kart hala buğuluydu. */
+   "entry" aralığı uzun kartta kartın dibi ekrana girene dek sürüyor, 280 px içerideki kart hâlâ buğuluydu. */
 @supports (animation-timeline: view()) { .ui-sf.kh-sf { animation-range: cover 0% cover 35vh; } }
 
 /* Canlı logo: katmanlar düşerek birleşir; üzerine gelince imleci izleyerek eğilir, katmanlar ayrılır, parlama izler. */
@@ -977,6 +991,31 @@ function useCountIn(target: number) {
   return { ref, value: (n: number) => (still || seen ? n : 0), target };
 }
 
+/** One real example per kind; the picture is the same thumbnail the gallery shows. */
+const DOOR_EXAMPLE: Record<ExampleKind, string> = { hero: "hero-showcase", landing: "landing-support", section: "section-pricing", screen: "screen-support-dashboard", project: "project-portal" };
+
+function ExampleDoors({ theme }: { theme: ThemeName }) {
+  return (
+    <nav aria-label="Örnekler" className="mx-auto w-full max-w-6xl">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-6 lg:grid-cols-5">
+        {KIND_ORDER.map((kind, i) => (
+          <li key={kind} className={cn("max-lg:sm:col-span-2 max-lg:sm:nth-[n+4]:col-span-3", i === 0 && "max-sm:col-span-2")}>
+            <a href={to(`${KINDS[kind].slug}--overview`)} target="_top" className={cn("group grid gap-2.5 rounded-xl", FOCUS)}>
+              <span className="block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-200 group-hover:shadow-floating">
+                <Thumb example={EXAMPLES.find((e) => e.id === DOOR_EXAMPLE[kind])!} theme={theme} eager />
+              </span>
+              <span className="flex items-baseline justify-between gap-2 px-0.5">
+                <span className="truncate text-read font-semibold text-strong">{KINDS[kind].title}</span>
+                <span className="text-base text-muted tabular-nums">{EXAMPLES.filter((e) => e.kind === kind).length}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
   const order = PALETTES.map((p) => p.value as PaletteName);
   const nextPalette = () => onPick(order[(order.indexOf(palette) + 1) % order.length]);
@@ -1003,7 +1042,7 @@ function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; t
           <span className="tabular-nums">v{uiPackage.version}</span>
           <span aria-hidden>·</span>
           <span>
-            Güncellendi <time dateTime={UPDATED}>27 Kas 2026</time>
+            Güncellendi <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
           </span>
         </p>
         <h1 id="kapak-baslik" className="kh-in font-display text-[clamp(2.75rem,8vw,5.75rem)] leading-[1.02] font-semibold tracking-[-0.05em] text-balance text-strong" style={step(2)}>
@@ -1022,22 +1061,20 @@ function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; t
           görsel kopyalanmaz.
         </p>
         <div className="kh-in flex flex-wrap items-center justify-center gap-3" style={step(4)}>
-          {/* Birincil eylem Başlangıç'takiyle aynı: marka eylemi (bg-cta), hap biçim, büyük boy; ekranda tek. */}
-          <a href={to("showcase--all-in-one")} target="_top" className={buttonClass({ variant: "brand", size: "lg", className: cn("group rounded-full", FOCUS) })}>
-            Kataloğa Başla <AnimatedIcon icon={ArrowRightIcon} motion="nudge" size={18} />
+          {/* One primary action per screen: straight to the examples; the library is the second door. */}
+          <a href={to("heroes--overview")} target="_top" className={buttonClass({ variant: "brand", size: "lg", className: cn("group rounded-full", FOCUS) })}>
+            Örnekleri Gez <AnimatedIcon icon={ArrowRightIcon} motion="nudge" size={18} />
           </a>
-          <a href={to("demo-app--portfolio")} target="_top" className={buttonClass({ variant: "secondary", size: "lg", className: cn("rounded-full", FOCUS) })}>
-            Örnek Sayfalar
+          <a href={to("components--overview")} target="_top" className={buttonClass({ variant: "secondary", size: "lg", className: cn("rounded-full", FOCUS) })}>
+            Bileşenleri Gör
           </a>
           <a href={REPO} target="_blank" rel="noreferrer" aria-label="Kod Deposu (yeni sekmede açılır)" className={cn("group grid size-12 place-items-center rounded-full text-muted hover:bg-surface hover:text-strong", PRESS, FOCUS)}>
             <AnimatedIcon icon={CodeXml} motion="spin" size={20} />
           </a>
         </div>
-        <p className="kh-in text-base text-muted" style={step(5)}>
-          <GlideLink href={to("demo-app--overview")} target="_top">Pusula</GlideLink>, <GlideLink href={to("demo-app--landing")} target="_top">Tanıtım</GlideLink>,{" "}
-          <GlideLink href={to("demo-app--portfolio")} target="_top">Portfolyo</GlideLink> ve <GlideLink href={to("showcase--all-in-one")} target="_top">Her Şey Bir Arada</GlideLink>
-        </p>
       </div>
+
+      <ExampleDoors theme={theme} />
 
       <dl ref={count.ref} className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-line">
         {stats.map(([n, label]) => (
@@ -1077,7 +1114,7 @@ function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; 
       {/* Dar ekranda yüzen bölüm butonu kahraman geçilene dek ve aşağı kaydırırken gizli: içeriği örtmez. */}
       <RulerToc
         mobileAutoHide
-        label="Kapakta"
+        label="Bu Sayfada"
         sections={[
           { id: "kapak-giris", label: "Hoş Geldin" },
           { id: "kapak-sekmeler", label: "Katalog" },
@@ -1088,7 +1125,7 @@ function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; 
         <CalmHero palette={palette} theme={theme} onPick={onPick} onTheme={onTheme} />
         <section id="kapak-sekmeler" aria-label="Katalog" className="grid gap-8">
           <Tabs
-            aria-label="Kapak Bölümleri"
+            aria-label="Tanıtım Bölümleri"
             className="[&>[role=tablist]]:mx-auto"
             items={[
               { value: "akis", label: "Akış", panel: <div className="mx-auto max-w-5xl"><CalmShots /></div> },
@@ -1107,7 +1144,7 @@ function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; 
 }
 
 export const Overview: Story = {
-  name: "Kapak",
+  name: "Tanıtım",
   render: function Render() {
     const [globals, updateGlobals] = useGlobals();
     const palette = (String(globals.palette ?? "signature") in palettes ? String(globals.palette ?? "signature") : "signature") as PaletteName;
@@ -1118,7 +1155,7 @@ export const Overview: Story = {
   play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Tek Kimlik On Palet ve İki Tema");
-    await expect(canvas.getByRole("link", { name: "Kataloğa Başla" })).toHaveAttribute("target", "_top");
+    await expect(canvas.getByRole("link", { name: "Örnekleri Gez" })).toHaveAttribute("target", "_top");
     await fireEvent.click(canvas.getByRole("tab", { name: "Paletler" }));
     await expect(await canvas.findByRole("radio", { name: "Yeşil" })).toBeInTheDocument();
     await fireEvent.click(canvas.getByRole("tab", { name: "Harita" }));

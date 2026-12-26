@@ -155,7 +155,7 @@ function RolePanel({ group, theme }: { group: (typeof GROUPS)[number]; theme: Th
               <div className="min-w-0 flex-1">
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="text-base font-semibold text-strong">{row.name}</span>
-                  <Token>{row.cls}</Token>
+                  <Token className="wrap-anywhere">{row.cls}</Token>
                 </p>
                 <p className="mt-1 truncate font-mono text-micro text-muted">{value}</p>
                 {drift ? (
@@ -190,7 +190,7 @@ function TextLadder({ theme }: { theme: ThemeName }) {
   return (
     <ThemeScope theme={theme} className="rounded-2xl border border-line p-6 sm:p-8">
       <ThemeLabel theme={theme} />
-      <div className="mt-6 grid grid-cols-3 gap-4">
+      <div className="mt-6 grid gap-4 min-[22.5rem]:grid-cols-3">
         {steps.map((s) => {
           const r = ratioOn(roles[theme][s.key], roles[theme].pageBg) ?? 0;
           return (
@@ -227,7 +227,7 @@ function RenklerSayfasi() {
         }
       />
 
-      <div className="mt-12 grid gap-4 lg:grid-cols-2">
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
         <TextLadder theme="light" />
         <TextLadder theme="dark" />
       </div>
@@ -238,7 +238,7 @@ function RenklerSayfasi() {
 
       {GROUPS.map((group) => (
         <Section key={group.id} id={group.id} title={group.title} description={group.description}>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
             <RolePanel group={group} theme="light" />
             <RolePanel group={group} theme="dark" />
           </div>

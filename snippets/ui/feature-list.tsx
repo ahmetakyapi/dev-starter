@@ -7,14 +7,21 @@ import { cn } from "@/lib/utils";
  * YANINDA durur: görsel "ne", liste "neden" der. Kart yok, ikon karesi yok;
  * ikon rengi grafik dizisinden (1-6) gelir ve satırları gözle ayırır.
  *
- * Referans turu 25 Kasım 2026: Lasso ("Optimizers / Localization /
- * Personalization", renkli çizgi ikon, satır arası kıl çizgi). Yalnız yapı.
- *
  * KURAL: 3-5 satır. Her başlık bir yetenek adı (Title Case), açıklama
  * neyi mümkün kıldığını tek cümleyle söyler; sıfat yığını değil olgu.
  * `color` yalnız ikonu boyar (süs); anlam metinde. `headingLevel`
  * sayfanın başlık düzenine göre (varsayılan 3).
  * Sunucu bileşeni.
+ *
+ * Kullanım:
+ *
+ *   <FeatureList
+ *     items={[
+ *       { id: "sync", title: "Anında Eşitleme", description: "Değişiklikler ekibin ekranına saniyeler içinde düşer.", icon: <RefreshCw />, color: 1 },
+ *       { id: "roles", title: "Rol Bazlı Yetki", description: "Kim neyi görecek, sen belirlersin.", icon: <ShieldCheck />, color: 2 },
+ *       { id: "export", title: "Dışa Aktarma", description: "Raporları CSV ya da PDF olarak indir.", icon: <Download />, color: 3 },
+ *     ]}
+ *   />
  */
 
 export interface FeatureItem {

@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tanıtım sayfasında \"nasıl çalışır\" anlatımı: ikonlu yuvarlak karolar, kalın hap çizgi; tamamlanan kısım vurgu renginde dolu, kalan kısım iz. Kaydırdıkça çizgi parça parça dolar (CSS `animation-timeline`, JS yok; hareketi azaltanda doğrudan dolu). Form akışı için `Stepper`, süreci anlatmak için burası. Synais referans turundan (yalnız yapı).",
+          "Tanıtım sayfasında \"nasıl çalışır\" anlatımı: ikonlu yuvarlak karolar, kalın hap çizgi; tamamlanan kısım vurgu renginde dolu, kalan kısım iz. Kaydırdıkça çizgi parça parça dolar (CSS `animation-timeline`, JS yok; hareketi azaltanda doğrudan dolu). Form akışı için `Stepper`, süreci anlatmak için burası.",
       },
     },
   },

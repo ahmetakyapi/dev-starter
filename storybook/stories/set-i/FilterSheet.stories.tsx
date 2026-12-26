@@ -66,7 +66,7 @@ const meta = {
       story: { inline: false, height: "720px" },
       description: {
         component:
-          "Telefonda bütün filtre ve sıralama seçimleri alttan açılan tek yüzeyde; dipte Temizle ve SONUÇ SAYISINI söyleyen ana buton (\"3 İlanı Göster\"). Seçimler anında uygulanır, sayı gerçek; kullanıcı listeyi göremese de 0 sonuca düşmeden önce görür. Tekli grup radyo grubu (ok tuşları), çoklu grup `aria-pressed`; seçili çipte ✓ ve kalın kenar da var, renk tek işaret değil. `sheet.tsx` üstüne kurulu. Assetora turundan. Pusula: Gelen Kutusu telefonda.",
+          "Telefonda bütün filtre ve sıralama seçimleri alttan açılan tek yüzeyde; dipte Temizle ve SONUÇ SAYISINI söyleyen ana buton (\"3 İlanı Göster\"). Seçimler anında uygulanır, sayı gerçek; kullanıcı listeyi göremese de 0 sonuca düşmeden önce görür. Tekli grup radyo grubu (ok tuşları), çoklu grup `aria-pressed`; seçili çipte ✓ ve kalın kenar da var, renk tek işaret değil. `sheet.tsx` üstüne kurulu. Pusula: Gelen Kutusu telefonda.",
       },
     },
   },

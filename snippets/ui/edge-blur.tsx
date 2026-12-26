@@ -36,10 +36,13 @@ import { cn } from "@/lib/utils";
  * bilmez). Kendi kayan listesi olan bir şeridi (`OfferRow`) sarmalama: ilk ve
  * son kartın yarısı daima bulanık kalır; `scrollable` ile kartları doğrudan ver.
  *
- * Manzara turundan (tanıtım sitesi kart şeridi; yalnız davranış ve yapı).
+ * Manzara turu.
  *
- *   <EdgeBlur scrollable label="Öne çıkan konaklamalar" itemClassName="w-72">
- *     {offers.map((o) => <OfferCard key={o.id} {...o} />)}
+ *   <EdgeBlur scrollable label="Öne Çıkan Konaklamalar" itemClassName="w-72">
+ *     <div className="rounded-xl bg-surface p-6 text-sm text-strong">Sahil Evi, Kaş</div>
+ *     <div className="rounded-xl bg-surface p-6 text-sm text-strong">Bağ Odası, Urla</div>
+ *     <div className="rounded-xl bg-surface p-6 text-sm text-strong">Taş Konak, Alaçatı</div>
+ *     <div className="rounded-xl bg-surface p-6 text-sm text-strong">Orman Kulübesi, Bolu</div>
  *   </EdgeBlur>
  */
 

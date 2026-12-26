@@ -57,9 +57,9 @@ export const Default: Story = {
 export const WithIcon: Story = {
   name: "İkonlu",
   args: {
-    label: "E-Posta",
+    label: "E-posta",
     type: "email",
-    placeholder: "ad@sirket.com.tr",
+    placeholder: "ad@sirket.example",
     hint: "Sipariş özeti bu adrese gelir.",
     leadingIcon: Mail,
     autoComplete: "email",
@@ -72,7 +72,7 @@ export const PrefixSuffix: Story = {
     <Frame width="sm">
       <div className="grid gap-5">
         <Input label="Tutar (₺)" prefix="₺" inputMode="decimal" placeholder="0,00" defaultValue="1.250,00" inputClassName="tabular-nums" />
-        <Input label="Alan Adı" prefix="https://" suffix=".com.tr" placeholder="magaza-adi" defaultValue="ozdemir-zeytin" />
+        <Input label="Alan Adı" prefix="https://" suffix=".example" placeholder="magaza-adi" defaultValue="ozdemir-zeytin" />
         <Input label="Kargo Ağırlığı" suffix="kg" inputMode="decimal" defaultValue="2,4" hint="Kutunun kendisi dahil." />
       </div>
     </Frame>
@@ -152,7 +152,7 @@ export const ReadOnly: Story = {
     label: "Paylaşım Bağlantısı",
     leadingIcon: Link2,
     readOnly: true,
-    defaultValue: "pano.ornek.com.tr/r/k4w9-teklif",
+    defaultValue: "pano.ornek.example/r/k4w9-teklif",
     hint: "Seçip kopyalayabilirsin; bağlantıyı yalnız yönetici yeniler.",
   },
 };
@@ -179,13 +179,13 @@ export const AllVariants: Story = {
         <Input label="Şirket Adı" placeholder="Örn. Özdemir Zeytincilik" className="w-full" />
       </Cell>
       <Cell label="İkon + temizle">
-        <Input label="E-Posta" leadingIcon={Mail} defaultValue="ahmet@ozdemir.com.tr" clearable className="w-full" />
+        <Input label="E-posta" leadingIcon={Mail} defaultValue="ahmet@ozdemir.example" clearable className="w-full" />
       </Cell>
       <Cell label="Önek">
         <Input label="Tutar (₺)" prefix="₺" defaultValue="1.250,00" inputMode="decimal" className="w-full" />
       </Cell>
       <Cell label="Önek + sonek">
-        <Input label="Alan Adı" leadingIcon={Globe} suffix=".com.tr" defaultValue="ozdemir-zeytin" className="w-full" />
+        <Input label="Alan Adı" leadingIcon={Globe} suffix=".example" defaultValue="ozdemir-zeytin" className="w-full" />
       </Cell>
       <Cell label="Şifre">
         <Input label="Şifre" type="password" defaultValue="zeytin-2024!" className="w-full" />

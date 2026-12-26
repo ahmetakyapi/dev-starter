@@ -6,6 +6,7 @@
  * başlığı hikayeye göre kendisi günceller (sorun değil, ilk yük bu).
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { addressMap } from "../stories/examples/addresses.ts";
 
 const file = new URL("../storybook-static/index.html", import.meta.url);
 const html = readFileSync(file, "utf8");
@@ -25,12 +26,18 @@ for (const [id, entry] of Object.entries(entries)) {
   if (!(group in landing) || (entry.type === "docs" && !landing[group].endsWith("--docs"))) landing[group] = id;
 }
 const pretty = readFileSync(new URL("../.storybook/pretty-url.js", import.meta.url), "utf8");
-const headStart = `<base href="/" />\n<script>window.__SB_LANDING__=${JSON.stringify(landing)};\n${pretty}</script>\n`;
+const headStart = `<base href="/" />\n<script>window.__SB_LANDING__=${JSON.stringify(landing)};\nwindow.__DS_EXAMPLES__=${JSON.stringify(addressMap())};\n${pretty}</script>\n`;
 const withUrls = next.includes("window.__SB_LANDING__") ? next : next.replace(/<head>/i, (h) => `${h}\n${headStart}`);
 if (!withUrls.includes("window.__SB_LANDING__")) {
   console.error("✗ storybook-static/index.html içinde <head> bulunamadı (okunur adresler gömülemedi)");
   process.exit(1);
 }
-writeFileSync(file, withUrls);
+const outline = readFileSync(new URL("../.storybook/first-paint.html", import.meta.url), "utf8");
+const painted = withUrls.includes('class="ds-fp"') ? withUrls : withUrls.replace('<div id="root"></div>', () => `<div id="root">${outline}</div>`);
+if (!painted.includes('class="ds-fp"')) {
+  console.error('✗ storybook-static/index.html: <div id="root"></div> not found (first paint outline missing)');
+  process.exit(1);
+}
+writeFileSync(file, painted);
 console.log("✓ başlık: Dev Starter - Görsel Katalog");
 console.log(`✓ okunur adresler: ${Object.keys(landing).length} grup`);

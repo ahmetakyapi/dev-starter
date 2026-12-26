@@ -19,8 +19,7 @@ import { cn } from "@/lib/utils";
  * alınabilir; açılır menüdeki "Kimler görebilir: …" seçimi durumu gizler.
  * Hiçbir satır açık değilken bağlantı kopyalanabilir ama işe yaramaz: alan
  * bunu söyler ("Önce erişimi aç"), kopyala butonu kapanmaz (bağlantıyı
- * sonra açmak isteyen olabilir). Yöntem referans turundan (2026-11; dil ve
- * davranış, kod değil).
+ * sonra açmak isteyen olabilir).
  *
  * Erişilebilirlik: satırın tamamı anahtarın etiketi (`switch.tsx`): ada,
  * kitle etiketine ya da avatarlara tıklamak da değiştirir; ekran okuyucu
@@ -28,9 +27,19 @@ import { cn } from "@/lib/utils";
  * metin, kopyalama sonucu canlı bölgede (`copy-button`).
  *
  * Örnek:
- *   <SharePanel link="https://pusula.app/r/r1" access={[
- *     { id: "ekip", label: "Pusula Ekibi", tag: "Ekip", people: names, checked, onCheckedChange },
- *   ]} />
+ *   export function ReportSharing() {
+ *     const [team, setTeam] = useState(true);
+ *     const [anyone, setAnyone] = useState(false);
+ *     return (
+ *       <SharePanel
+ *         link="https://pusula.example/r/r1"
+ *         access={[
+ *           { id: "ekip", label: "Ürün Ekibi", tag: "Ekip", people: ["Elif Yıldız", "Mert Kaya"], checked: team, onCheckedChange: setTeam },
+ *           { id: "herkes", label: "Bağlantıyı Bilen Herkes", checked: anyone, onCheckedChange: setAnyone },
+ *         ]}
+ *       />
+ *     );
+ *   }
  */
 
 export type ShareAccess = {

@@ -146,7 +146,7 @@ function Bulunamadi({ id }: { id: string }) {
       <PageBody>
         <EmptyState
           icon={<Users />}
-          title={`${id} numaralı abone bulunamadı`}
+          title={`${id} Numaralı Abone Bulunamadı`}
           hint="Numara yanlış olabilir ya da kayıt arşive alınmıştır."
           action={
             <a className={buttonClass({ variant: "secondary" })} href={href("customers")}>
@@ -798,7 +798,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
         description={`${KIND_LABEL[c.kind]} aboneliği · ${c.voltage === "OG" ? "Orta" : "Alçak"} gerilim · ${region(c.regionId).name}, ${c.district}`}
         actions={
           <>
-            <a className={buttonClass({ variant: "ghost" })} href={href("customers")}>
+            <a className={buttonClass({ variant: "ghost", className: "max-lg:hidden" })} href={href("customers")}>
               <ArrowLeft /> Listeye Dön
             </a>
             {canEdit ? (
@@ -937,13 +937,13 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                       <Panel title="Aylık Tüketim" note="Son 12 dönem, kWh (çarpan dahil)" id="detay-tuketim">
                         <div className="grid gap-3 p-4 sm:p-5">
                           {anomaly ? (
-                            <Alert tone="warning" title={`${anomaly.label}: tüketim ortalamanın ${fmtPct(anomaly.dropPct, 0)} altında`}>
+                            <Alert tone="warning" title={`${anomaly.label}: Tüketim Ortalamanın ${fmtPct(anomaly.dropPct, 0)} Altında`}>
                               {anomaly.explanation}
                             </Alert>
                           ) : null}
                           {hasUsage ? (
                             <AreaChart
-                              title={`${c.name} aylık tüketim`}
+                              title={`${c.name} Aylık Tüketim`}
                               labels={PERIODS_12.map((p) => monthShort.format(parseDay(`${p}-01`)))}
                               series={[{ label: "Tüketim", values: usageByPeriod, series: 1 }]}
                               unit="kWh"
@@ -1312,7 +1312,7 @@ function ContactDialog({ open, onClose, customer: c }: { open: boolean; onClose:
     >
       <div className="grid gap-4">
         <Input label="Yeni Telefon" inputMode="tel" placeholder="05XX XXX XX XX" value={phone} onChange={(e) => setPhone(e.target.value)} error={phoneError} data-autofocus />
-        <Input label="Yeni E-Posta" type="email" placeholder="ad@ornek.com" value={email} onChange={(e) => setEmail(e.target.value)} error={emailError} />
+        <Input label="Yeni E-posta" type="email" placeholder="ad@ornek.example" value={email} onChange={(e) => setEmail(e.target.value)} error={emailError} />
         {touched && nothing ? <p role="alert" className="text-small text-danger">En az bir alan doldurulmalı.</p> : null}
       </div>
     </Dialog>
@@ -1515,10 +1515,10 @@ function WorkDialog({ open, onClose, customer: c, balance }: { open: boolean; on
             ) : null}
           </div>
         ) : balance > 0 ? (
-          <Alert tone="warning" title={`${tl(balance)} açık bakiye var`}>Borç kapanmadan bağlama için ödeme planı ya da ödeme kaydı beklenir.</Alert>
+          <Alert tone="warning" title={`${tl(balance)} Açık Bakiye Var`}>Borç kapanmadan bağlama için ödeme planı ya da ödeme kaydı beklenir.</Alert>
         ) : null}
         {denied.length ? <Alert tone="danger" title="Emir Verilemedi">{denied.join("; ")}.</Alert> : null}
-        <Checkbox label={kind === "kesme" ? "Tebligat süresi doldu ve borç hala açık." : "Bağlama nedeni doğrulandı."} checked={ack} onChange={(e) => setAck(e.target.checked)} />
+        <Checkbox label={kind === "kesme" ? "Tebligat süresi doldu ve borç hâlâ açık." : "Bağlama nedeni doğrulandı."} checked={ack} onChange={(e) => setAck(e.target.checked)} />
       </div>
     </Dialog>
   );
@@ -1567,9 +1567,9 @@ function WorkOrderBanner({ work: w, canAct }: { work: WorkOrderX; canAct: boolea
   return (
     <div role="status" className="flex flex-wrap items-center gap-3 rounded-xl bg-warning-wash px-4 py-3 text-base text-body ring-1 ring-warning/20">
       <CalendarClock aria-hidden className="size-5 shrink-0 text-warning" />
-      <p className="min-w-0 flex-1">
+      <p className="min-w-0 flex-1 basis-64">
         <strong className="font-semibold text-strong">{label} iş emri {w.id}: {WORK_STATUS_LABEL[w.status]}.</strong> Planlanan {dayLabel(dayKey(w.scheduled))}. Neden: {w.reason}.{" "}
-        <a href={href("workorders", { id: w.id })} className="font-medium text-primary-ink hover:underline">İş emrini aç</a>
+        <a href={href("workorders", { id: w.id })} className="font-medium text-primary-ink hover:underline">İş Emrini Aç</a>
       </p>
       {canAct ? (
         <>
@@ -1773,7 +1773,7 @@ function CloseDialog({ open, onClose, customer: c, balance, metersCount }: { ope
     >
       <div className="grid gap-4">
         {balance > 0 ? (
-          <Alert tone="danger" title={`${tl(balance)} açık bakiye var`}>Kapatmadan önce tahsil edilmeli ya da kapanış faturasına mahsup edilmelidir.</Alert>
+          <Alert tone="danger" title={`${tl(balance)} Açık Bakiye Var`}>Kapatmadan önce tahsil edilmeli ya da kapanış faturasına mahsup edilmelidir.</Alert>
         ) : (
           <p className="rounded-lg bg-success-wash p-3 text-base text-body">Açık bakiye yok.</p>
         )}

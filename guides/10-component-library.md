@@ -1,8 +1,8 @@
 # 10 — Bileşen Kütüphanesi
 
-Şablon yalnızca her projede gereken yedi parçayı taşır (Button, Panel,
-PageHeader, EmptyState, Skeleton, ThemeToggle, Field). Geri kalan her şey
-`snippets/ui/` altında: 36 bileşen, katalog ve bağımlılık tablosu
+İki şablonda ortak yedi temel parça var (Button, Panel, PageHeader, EmptyState,
+Skeleton, ThemeToggle, Field); `landing` ayrıca kullandığı kütüphane parçalarını
+taşır. Geri kalan her şey `snippets/ui/` altında: <!-- fact:components -->262<!-- /fact --> bileşen, katalog ve bağımlılık tablosu
 [snippets/ui/README.md](../snippets/ui/README.md)'de.
 
 ---
@@ -18,7 +18,7 @@ malıdır. Paket olarak yayımlanmaz, çünkü:
   `min-w-0`"). Kopyalanan dosya gerekçesini de taşır; paketin içinde
   okunmaz.
 - Bağımlılık yüzeyi küçük kalır: her dosya yalnızca `@/lib/utils` (`cn`),
-  gerekirse `@/lib/motion`, token sınıfları, `lucide-react` ve altı dosyada
+  gerekirse `@/lib/motion`, token sınıfları, `lucide-react` ve bazı dosyalarda
   `@base-ui/react` ister.
 
 **Sözleşme (her dosyada):** token sınıfı (hex, hazır palet, `dark:` yok),
@@ -276,7 +276,7 @@ kaldığı için erişilebilirlik açığı değil.
 - **PatternBackground**: kap `relative isolate`; hazır birleşimler `PATTERN_PRESETS`. Stil `@layer components`te: `className="fixed"` bütün sayfa zemini yapar.
 - **Dial ya da Slider**: kontrol panelinde yan yana birkaç ayar → kadran; formda tek aralık → `slider`; kesin sayı → `number-field`.
 - **ExpandableCard**: kartın kendisi büyür (`layoutId`, `domMax`); başka bir yerden açılan pencere için `dialog`.
-- **Paket mi kopya mı:** `@ahmetakyapi/ui` 108 bileşeni taşır (Next ve Base UI'sızlar). Kalanlar ve uyarlamak istediğin her şey `add-ui` ile kaynak olarak.
+- **Paket mi kopya mı:** `@ahmetakyapi/ui` <!-- fact:kit-components -->226<!-- /fact --> bileşeni taşır (Next ve Base UI'sızlar). Kalanlar ve uyarlamak istediğin her şey `add-ui` ile kaynak olarak.
 
 ### Ribbon Turu: Tanıtım (2026-11)
 
@@ -285,7 +285,7 @@ kaldığı için erişilebilirlik açığı değil.
 - **El notu ya da kalem vurgusu:** başka bir öğeyi okla göstereceksen `hand-callout`, metnin kendisini vurgulayacaksan `mark-annotate`. Font: `fonts.ts → handFont`.
 - **CornerMascot**: yalnız kişiliği olan tanıtım sayfasında, sayfada bir tane; uygulama, form ve ödeme ekranında yok.
 - **Offscreen turu:** maket ya da kahraman arkası için `wallpaper` (8 illüstrasyon sahnesi, `downloadWallpaper()` ile PNG; arayüz paletine uyan sahneyi seç); galeri kahramanında `drift-columns`; sürüm notu ve etkinlik için köşede `notice-deck` (hata/sonuç bildirimi `toast`ta kalır).
-- **Paket:** hepsi `@ahmetakyapi/ui` kitinde (97 bileşen).
+- **Paket:** hepsi `@ahmetakyapi/ui` kitinde.
 
 ### Scrolltide Turu (2026-11)
 
@@ -341,7 +341,7 @@ punto CSS değişkeniyle anında.
 | Entegrasyon ızgarası ve bağlantı penceresi | `integration-card`, `permission-list`, `requirement-list` | Ödeme/kimlik doğrulama akışının kendisi |
 | Yardım merkezi, sistem durumu | `category-card`, `status-list` | Canlı olay akışı (statik özet) |
 
-Canlı örnek: Storybook → Ekranlar → Örnek Sayfalar.
+Canlı örnek: Storybook → Hero, Landing ve Bölümler.
 
 ### Sakin Akış Turu: Portfolyo ve Akış (2026-11)
 
@@ -361,7 +361,7 @@ Tek sütunlu, gri tonlu kişisel/ekip sayfası dili (yön: `design-directions.md
 | Uzun akışta kenar çizgi cetveli içindekiler | `ruler-toc` | Belge sayfası (`toc-nav` başlık metniyle) |
 | Canlı deney vitrini (noktalı sahne + künye) | `demo-frame` | Ürün ekranı (`app-window`, `art-mat`) |
 
-Canlı örnek: Storybook → Ekranlar → Pusula → Portfolyo; Kapak.
+Canlı örnek: Storybook → Landing → Portfolyo; Pusula Tanıtımı.
 
 ### Manzara Turu: Sahnede Ürün (2026-11-28)
 
@@ -381,7 +381,7 @@ Canlı örnek: Storybook → Ekranlar → Pusula → Portfolyo; Kapak.
 | Bir işin adım adım izi + sonuç | `workflow-trace` | Uzun geçmiş (`timeline`, `audit-log`) |
 | Belgeden alana çıkarma anı | `doc-extract` | Gerçek belge görüntüleyici |
 
-Zemin: `wallpaper` → `valley`, `meadow`, `clouds`, `summit`. Canlı örnek: Storybook → Ekranlar → Pusula → Tanıtım
+Zemin: `wallpaper` → `valley`, `meadow`, `clouds`, `summit`. Canlı örnek: Storybook → Landing → Pusula Tanıtımı
 (Pusula'yı Dene, Anlat Akışı O Kursun, Sen Uyurken Akış Yürür, Cepte Pusula); Açılış Sayfası → Üst Bölüm Varyantları.
 
 ### Canlı Karo Turu: Dokunulan Denetimler (2026-12-05)
@@ -448,7 +448,7 @@ yüzeyler. Yön: `knowledge/design-directions.md` → `gece-studyo`; degrade ail
 Kurallar: bölüm başlığı iki satır, ikinci satır serif italik (`tone-text` `<em>`) ve
 yalnız bölüm başlığında; bütün asıl butonlar aynı vurgu renginde; teklif bandı gerçek
 tarih yazar, geri sayım koymaz; mağaza puanı ve indirme sayısı kaynaksızsa `sample`.
-Canlı örnek: Storybook → Ekranlar/Örnek Sayfalar/Gece Stüdyosu; Tema → Işıltı
+Canlı örnek: Storybook → Landing → Gece Stüdyosu; Tema → Işıltı
 Degradeleri; Her Şey Bir Arada → Tanıtım.
 
 ### Ajan Panosu Turu: Ajan Ekranının Parçaları (2026-12-15)
@@ -471,7 +471,7 @@ Her Şey Bir Arada → Yapay Zeka.
 ### Randevu Akışı Turu: Kurulum Ekranı ve Başarı Anı (2026-12-19)
 
 Sekiz adımlı bir kurulum akışının geçişleri ve başarı dalgası; canlı örnek Storybook →
-Ekranlar/Randevu Kurulumu (kurgusal "Uğrak").
+Uygulama Ekranları → Randevu Kurulumu (kurgusal "Uğrak").
 
 | İhtiyaç | Bileşen | Ne zaman DEĞİL |
 |---|---|---|
@@ -484,7 +484,7 @@ süre, mola). Dalga eylem başına bir kez; hareket azaltmada yalnız butonun ye
 
 ### Rehber Turu: Kullanıcıyı Yönlendiren Ekran (2026-12-21)
 
-Canlı örnek Storybook → Ekranlar/Taşınma Rehberi (kurgusal "Eşik"). Yeni bileşen yok;
+Canlı örnek Storybook → Uygulama Ekranları → Taşınma Rehberi (kurgusal "Eşik"). Yeni bileşen yok;
 var olanların nasıl bir araya geldiğini gösterir. Gerekçe `machine/skills/designer-eye/`.
 
 | İhtiyaç | Parça | Ne zaman DEĞİL |
@@ -613,8 +613,8 @@ node ~/dev-starter/scripts/add-ui.mjs . date-picker stage-bars --install
    atlanan `lib/motion.ts`te bileşenin istediği ad (`SPRING`) yoksa.
 
 Sonra: proje farklı rol adları kullanıyorsa (shadcn `bg-background` gibi)
-sınıfları çevir; `npm run typecheck && npm run lint`; görsel bir bileşense 390
-ve 1280 pikselde, iki temada aç. `/snippet ui/<ad>` aynı betiği kullanır.
+sınıfları çevir; `npm run typecheck && npm run lint`; görsel bir bileşense 390,
+834 ve 1440 pikselde, iki temada aç. `/snippet ui/<ad>` aynı betiği kullanır.
 
 **Dev-starter dışındaki projede (shadcn kaydı):** her bileşen shadcn
 registry-item olarak da yayında; `components.json`u olan herhangi bir Next

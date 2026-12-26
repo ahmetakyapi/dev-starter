@@ -29,11 +29,14 @@ import { cn } from "@/lib/utils";
  * adında söyler; kaynak ikonu `sourceLabel` ile adlanır. `NoteList` kartları
  * 8 px aralıkla dizer.
  *
- * Kaynak: Sakin Akış turu (kişisel portfolyo dili, Kasım 2026); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili, Kasım 2026).
  *
  *   <NoteList label="Notlar">
- *     <NoteCard author={{ name: "Derin Aksoy", handle: "derinaksoy" }} time="2026-11-26T09:00" now={NOW} likes={14}>
- *       {"sekmeler kayınca daha yumuşak hissettiriyor.\n\nbir şeyi oynat, gerisi takip etsin."}
+ *     <NoteCard author={{ name: "Derin Aksoy", handle: "derinaksoy" }} time="2026-11-26T09:00" likes={14}>
+ *       {"Sekmeler kayınca daha yumuşak hissettiriyor.\n\nBir şeyi oynat, gerisi takip etsin."}
+ *     </NoteCard>
+ *     <NoteCard author={{ name: "Mert Kaya" }} time="2026-11-24T18:30" likes={6} replies={2} onReply={() => {}}>
+ *       Boş durum metnini tek cümleye indirdim, ekran çok daha sakin oldu.
  *     </NoteCard>
  *   </NoteList>
  */

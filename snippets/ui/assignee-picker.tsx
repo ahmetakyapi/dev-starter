@@ -26,8 +26,21 @@ import { cn } from "@/lib/utils";
  *
  * Durum çağıranda (`value` + `onValueChange`); kalıcılık sunucu eylemiyle.
  *
- *   <AssigneePicker label="İzleyenler" people={team} value={ids} onValueChange={setIds} />
- *   <AssigneePicker label="Atanan" multiple={false} people={team} value={[owner]} onValueChange={([id]) => setOwner(id)} />
+ *   export function WatcherPicker() {
+ *     const [ids, setIds] = useState(["elif"]);
+ *     return (
+ *       <AssigneePicker
+ *         label="İzleyenler"
+ *         people={[
+ *           { id: "elif", name: "Elif Kaya", detail: "Tasarım" },
+ *           { id: "mert", name: "Mert Demir", detail: "Yazılım" },
+ *           { id: "zeynep", name: "Zeynep Arslan", detail: "Satış" },
+ *         ]}
+ *         value={ids}
+ *         onValueChange={setIds}
+ *       />
+ *     );
+ *   }
  */
 
 export type Person = { id: string; name: string; /** Rol ya da e-posta: listede adın altında. */ detail?: string };

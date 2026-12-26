@@ -27,8 +27,11 @@ import { cn } from "@/lib/utils";
  * olsun öğeler kenarda kaybolur. Maske rengi `currentColor`, token kuralına
  * takılmaz, çizilmez.
  *
- *   <Marquee label="Müşterilerimiz">
- *     {logos.map((logo) => <Logo key={logo.name} {...logo} />)}
+ *   <Marquee label="Desteklenen Biçimler">
+ *     <span className="text-lg font-medium text-muted">CSV</span>
+ *     <span className="text-lg font-medium text-muted">PDF</span>
+ *     <span className="text-lg font-medium text-muted">XLSX</span>
+ *     <span className="text-lg font-medium text-muted">JSON</span>
  *   </Marquee>
  */
 
@@ -39,6 +42,7 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) {
   .ui-marquee-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
   .ui-marquee-clone, .ui-marquee-control { display: none; }
+  .ui-marquee-track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; }
   .ui-marquee-mask { mask-image: none; -webkit-mask-image: none; }
 }`;
 
@@ -54,12 +58,14 @@ type MarqueeProps = {
   reverse?: boolean;
   /** Görünür durdurma butonu. Yalnız 5 saniyeden kısa şeritte kapat. */
   control?: boolean;
+  /** `media`: the strip lies on a photo or a dark scene, the button brings its own ground. */
+  tone?: "default" | "media";
   /** Öğeler arası boşluk (rem). */
   gap?: number;
   className?: string;
 };
 
-export function Marquee({ children, label, duration = 40, reverse = false, control = true, gap = 2.5, className }: MarqueeProps) {
+export function Marquee({ children, label, duration = 40, reverse = false, control = true, tone = "default", gap = 2.5, className }: MarqueeProps) {
   const [paused, setPaused] = useState(false);
   const id = useId();
   const items = Children.toArray(children);
@@ -87,7 +93,7 @@ export function Marquee({ children, label, duration = 40, reverse = false, contr
   );
 
   return (
-    <div className={cn("grid justify-items-center gap-3", className)}>
+    <div className={cn("grid min-w-0 grid-cols-1 justify-items-center gap-3", className)}>
       <style href="ui-marquee" precedence="default">
         {CSS}
       </style>
@@ -106,12 +112,14 @@ export function Marquee({ children, label, duration = 40, reverse = false, contr
         <button
           type="button"
           aria-controls={id}
-          aria-pressed={paused}
           onClick={() => setPaused((value) => !value)}
-          className="ui-marquee-control inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-small font-medium text-muted transition-colors hover:bg-surface-raised hover:text-strong pointer-fine:min-h-8"
+          className={cn(
+            "ui-marquee-control inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 text-small font-medium transition-colors pointer-fine:min-h-8",
+            tone === "media" ? "bg-scrim/50 text-on-brand hover:bg-scrim/70" : "text-muted hover:bg-surface-raised hover:text-strong",
+          )}
         >
           {paused ? <Play aria-hidden className="size-3.5" strokeWidth={2} /> : <Pause aria-hidden className="size-3.5" strokeWidth={2} />}
-          Şeridi Durdur
+          {paused ? "Şeridi Sürdür" : "Şeridi Durdur"}
         </button>
       ) : null}
     </div>

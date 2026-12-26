@@ -75,7 +75,7 @@ function PulseScene() {
       <span className="text-title leading-none font-medium text-strong tabular-nums">
         {REPLY.at(-1)} <span className="text-small text-muted">dk</span>
       </span>
-      <Sparkline values={REPLY} title="Son yedi hafta ortalama ilk yanıt" width={280} height={40} className="w-full" />
+      <Sparkline values={REPLY} title="Son Yedi Hafta Ortalama İlk Yanıt" width={280} height={40} className="w-full" />
     </div>
   );
 }
@@ -83,7 +83,7 @@ function PulseScene() {
 function SettingsScene() {
   return (
     <div className="grid w-full max-w-md gap-2 rounded-xl bg-overlay p-3 shadow-raised ring-1 ring-line">
-      {["Yeni talep bildirimi", "Haftalık özet e-postası", "Mesai dışı sessiz"].map((label, i) => (
+      {["Yeni Talep Bildirimi", "Haftalık Özet E-postası", "Mesai Dışı Sessiz"].map((label, i) => (
         <div key={label} className="rounded-md bg-surface px-2.5 py-1.5 text-small">
           <Switch label={label} defaultChecked={i !== 1} />
         </div>
@@ -131,8 +131,8 @@ const FILTERS = [
 ] as const;
 
 const LINKS = [
-  { label: "@denizaydin sosyal ağda", href: "https://ornek.com/denizaydin", icon: AtSign, motion: "bounce" as const },
-  { label: "Kod Deposu", href: "https://ornek.com/kod", icon: CodeXml, motion: "spin" as const },
+  { label: "@denizaydin Sosyal Ağda", href: "https://ornek.example/denizaydin", icon: AtSign, motion: "bounce" as const },
+  { label: "Kod Deposu", href: "https://ornek.example/kod", icon: CodeXml, motion: "spin" as const },
   { label: "Yazılar", href: "#notlar", icon: PenLine, motion: "wiggle" as const },
 ];
 
@@ -210,7 +210,7 @@ function Notes() {
         replies={14}
         reposts={6}
         media={
-          <NoteMedia label="Kenar çubuğu kayma kaydını oynat">
+          <NoteMedia label="Kenar Çubuğu Kayma Kaydını Oynat">
             <InboxScene />
           </NoteMedia>
         }
@@ -249,16 +249,16 @@ const ONBOARDING: PhaseGroup[] = [
     id: "once",
     title: "İlk Günden Önce",
     items: [
-      { id: "laptop", title: "Dizüstünü gönder", kind: "form", state: "ready" },
-      { id: "bordro", title: "Bordro ve yan haklar kaydı", kind: "flow", state: "locked", waitingOn: { label: "Dizüstünü gönder" } },
+      { id: "laptop", title: "Dizüstünü Gönder", kind: "form", state: "ready" },
+      { id: "bordro", title: "Bordro ve Yan Haklar Kaydı", kind: "flow", state: "locked", waitingOn: { label: "Dizüstünü Gönder" } },
     ],
   },
   {
     id: "ilk-gun",
     title: "İlk Gün",
     items: [
-      { id: "rehber", title: "Rehberle tanış", kind: "scheduled", state: "locked", unlocksAt: "2026-11-03" },
-      { id: "kanallar", title: "Ekip kanallarına katıl", kind: "manual", state: "locked", waitingOn: { label: "Rehberle tanış" } },
+      { id: "rehber", title: "Rehberle Tanış", kind: "scheduled", state: "locked", unlocksAt: "2026-11-03" },
+      { id: "kanallar", title: "Ekip Kanallarına Katıl", kind: "manual", state: "locked", waitingOn: { label: "Rehberle Tanış" } },
     ],
   },
 ];
@@ -288,9 +288,9 @@ function StatusLab() {
   const [status, setStatus] = useState<Status>("progress");
   return (
     <div className="flex w-full max-w-xs items-center justify-between gap-4 rounded-2xl bg-overlay p-3 pl-4 shadow-raised ring-1 ring-line">
-      <span className="truncate text-base font-medium text-strong">Atlas teklif tablosu</span>
+      <span className="truncate text-base font-medium text-strong">Atlas Teklif Tablosu</span>
       <span className="shrink-0">
-        <StatusPicker value={status} onValueChange={setStatus} label="Talep durumu" />
+        <StatusPicker value={status} onValueChange={setStatus} label="Talep Durumu" />
       </span>
     </div>
   );
@@ -302,7 +302,7 @@ function AgentLab() {
     <div className="grid w-full max-w-md gap-4">
       <ApprovalCard
         icon={<FolderLock />}
-        title="Ece Doğan'a Muhasebe klasörüne erişim verilsin mi?"
+        title="Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?"
         description={<p>Ece klasördeki faturaları görebilecek ve yeni dosya yükleyebilecek.</p>}
         people={[{ name: "Ece Doğan" }]}
         note={false}
@@ -342,7 +342,7 @@ function Lab() {
       </DemoFrame>
       <DemoFrame title="Sırayla Açılan İşler." description="Biten iş sıradakini açar, aşama bitince katlanır; tanıtımda kendiliğinden ilerler." size="lg">
         <div className="w-full max-w-md rounded-2xl bg-overlay p-3 shadow-raised ring-1 ring-line">
-          <PhaseChecklist label="Ece Doğan işe başlıyor" groups={ONBOARDING} autoplay />
+          <PhaseChecklist label="Ece Doğan İşe Başlıyor" groups={ONBOARDING} autoplay />
         </div>
       </DemoFrame>
       <DemoFrame title="Şekliyle Durum." description="Renk ikinci işaret; ikon şekli durumu söyler." size="sm">
@@ -372,9 +372,9 @@ export function PortfolyoPage() {
           <ProfileIntro
             name="Deniz Aydın"
             updated="2026-10-30"
-            cta={{ label: "Görüşme Planla", href: "mailto:deniz@ornek.com" }}
+            cta={{ label: "Görüşme Planla", href: "mailto:deniz@ornek.example" }}
             links={LINKS}
-            email="deniz@ornek.com"
+            email="deniz@ornek.example"
             avatar={<span className="grid size-full place-items-center bg-primary-wash text-title font-medium text-primary-ink">DA</span>}
           >
             <p>

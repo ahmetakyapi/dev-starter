@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yumuşak 3B ikon karosu: tonun `color-mix` türeviyle üstten açık alta koyu dolgu, üst yarıda parlama elipsi, iç gölge ve tonun renginde dış hale; ortada beyaz lucide ikonu. Boyut 32/44/56/72 piksel. `GlossArc` karoları bir yay boyunca, açısına göre döndürülmüş dizer; `drift` ile yavaşça döner (görünüm dışında çizilmez, hareketi azaltanda durur). Varsayılan süs; `label` ile `role=\"img\"`. Sunucu bileşeni. Manzara turundan (yalnız davranış ve yapı).",
+          "Yumuşak 3B ikon karosu: tonun `color-mix` türeviyle üstten açık alta koyu dolgu, üst yarıda parlama elipsi, iç gölge ve tonun renginde dış hale; ortada beyaz lucide ikonu. Boyut 32/44/56/72 piksel. `GlossArc` karoları bir yay boyunca, açısına göre döndürülmüş dizer; `drift` ile yavaşça döner (görünüm dışında çizilmez, hareketi azaltanda durur). Varsayılan süs; `label` ile `role=\"img\"`. Sunucu bileşeni. Manzara turu.",
       },
     },
   },

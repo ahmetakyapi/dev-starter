@@ -16,7 +16,7 @@ import { WALLPAPER_NAMES, WALLPAPER_SCENES, Wallpaper } from "@/components/ui/wa
 import { BRAND, CAFES, ORDERS, SUBSCRIBERS, num } from "./_data";
 import { Cell } from "./_ui";
 
-/* Tanıtım grubu (Ribbon ve offscreen.wtf turları, 2026-11-07): ziyaretçiye
+/* Tanıtım grubu (2026-11-07): ziyaretçiye
    dönük açılış sayfasının parçaları. Sabit konumlu üç bileşen (menü, maskot,
    deste) sayfayı kaplamasın diye kuyunun içinde gösterilir: menü `contain:paint`
    kabında (sabit konum kaba göre çözülür), maskot `absolute` ile. */
@@ -194,9 +194,9 @@ export function NoticeDeckCell() {
         label={`${BRAND.name} duyuruları`}
         className="mx-auto"
         items={[
-          { id: "hasat", eyebrow: "Yeni Hasat", title: "Etiyopya Sidamo geldi", body: "250 g paketler cuma günü kavrulacak." },
-          { id: "atolye", eyebrow: "Atölye", title: "Cumartesi 11.00'de V60 dersi" },
-          { id: "toptan", eyebrow: "Toptan", title: `${CAFES.length} kafe her hafta bizden alıyor` },
+          { id: "hasat", eyebrow: "Yeni Hasat", title: "Etiyopya Sidamo Geldi", body: "250 g paketler cuma günü kavrulacak." },
+          { id: "atolye", eyebrow: "Atölye", title: "Cumartesi 11.00'de V60 Dersi" },
+          { id: "toptan", eyebrow: "Toptan", title: `${CAFES.length} Kafe Her Hafta Bizden Alıyor` },
         ]}
       />
     </Cell>

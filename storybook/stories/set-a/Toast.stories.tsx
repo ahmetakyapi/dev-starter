@@ -9,29 +9,29 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const body = () => within(document.body);
 
 function fireAll() {
-  toast.info("Rapor hazırlanıyor", { description: "Hazır olunca e-posta da gelecek." });
-  toast.warning("Depolama %90 dolu", { description: "Eski yedekleri silmeyi düşün." });
-  toast.error("Ödeme alınamadı", { description: "Kart limiti yetersiz; başka kart dene." });
-  toast.success("Fatura gönderildi", { description: "FTR-2026-0148 · Özdemir Zeytincilik" });
+  toast.info("Rapor Hazırlanıyor", { description: "Hazır olunca e-posta da gelecek." });
+  toast.warning("Depolama %90 Dolu", { description: "Eski yedekleri silmeyi düşün." });
+  toast.error("Ödeme Alınamadı", { description: "Kart limiti yetersiz; başka kart dene." });
+  toast.success("Fatura Gönderildi", { description: "FTR-2026-0148 · Özdemir Zeytincilik" });
 }
 
 /** Tetikleyici butonlar: her biri bir tür. */
 function Triggers() {
   return (
     <div className="flex flex-wrap justify-center gap-2">
-      <Button variant="secondary" size="sm" onClick={() => toast.success("Taslak kaydedildi")}>
+      <Button variant="secondary" size="sm" onClick={() => toast.success("Taslak Kaydedildi")}>
         Başarı
       </Button>
-      <Button variant="secondary" size="sm" onClick={() => toast.error("Ödeme alınamadı", { description: "Kart limiti yetersiz; başka kart dene." })}>
+      <Button variant="secondary" size="sm" onClick={() => toast.error("Ödeme Alınamadı", { description: "Kart limiti yetersiz; başka kart dene." })}>
         Hata
       </Button>
-      <Button variant="secondary" size="sm" onClick={() => toast.warning("Oturum 5 dakika içinde kapanacak")}>
+      <Button variant="secondary" size="sm" onClick={() => toast.warning("Oturum 5 Dakika İçinde Kapanacak")}>
         Uyarı
       </Button>
-      <Button variant="secondary" size="sm" onClick={() => toast.info("Yeni sürüm yüklendi", { description: "Sayfayı yenileyince geçerli olur." })}>
+      <Button variant="secondary" size="sm" onClick={() => toast.info("Yeni Sürüm Yüklendi", { description: "Sayfayı yenileyince geçerli olur." })}>
         Bilgi
       </Button>
-      <Button variant="secondary" size="sm" onClick={() => toast.undo("3 dosya silindi", () => toast.info("Dosyalar geri yüklendi"))}>
+      <Button variant="secondary" size="sm" onClick={() => toast.undo("3 dosya silindi", () => toast.info("Dosyalar Geri Yüklendi"))}>
         Geri Al
       </Button>
       <Button
@@ -87,7 +87,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Başarı" }));
-    await expect(await body().findByText("Taslak kaydedildi")).toBeInTheDocument();
+    await expect(await body().findByText("Taslak Kaydedildi")).toBeInTheDocument();
     await expect(body().getByRole("region", { name: /Bildirimler/ })).toBeInTheDocument();
   },
 };
@@ -104,7 +104,7 @@ export const ErrorToast: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Hata" }));
     // Hata iki yerde: görünen karo ve Base UI'ın gizli `role="alert"` kopyası.
-    await expect((await body().findAllByText("Ödeme alınamadı")).length).toBeGreaterThan(0);
+    await expect((await body().findAllByText("Ödeme Alınamadı")).length).toBeGreaterThan(0);
     // Hata kendiliğinden kapanmaz; kapat butonu var. Base UI butonu yığın
     // kapalıyken ekran okuyucudan gizler (odak girince açılır), adla aranamaz.
     await expect(document.querySelector('[data-type="error"] button[aria-label="Bildirimi Kapat"]')).not.toBeNull();
@@ -123,7 +123,7 @@ export const Undo: Story = {
       .find((button) => !canvasElement.contains(button));
     await expect(undo).toBeTruthy();
     await userEvent.click(undo!);
-    await expect(await body().findByText("Dosyalar geri yüklendi")).toBeInTheDocument();
+    await expect(await body().findByText("Dosyalar Geri Yüklendi")).toBeInTheDocument();
   },
 };
 
@@ -142,7 +142,7 @@ export const Stacked: Story = {
   name: "Yığın ve Sayaç",
   play: async () => {
     fireAll();
-    toast.info("Yedek tamamlandı", { description: "Dün 23:00 · 1,2 GB" });
+    toast.info("Yedek Tamamlandı", { description: "Dün 23:00 · 1,2 GB" });
     await waitFor(() => expect(body().getByText("+2 bildirim daha")).toBeInTheDocument(), { timeout: 2000 });
   },
 };
@@ -152,11 +152,11 @@ export const Dedupe: Story = {
   name: "Tekrar Birleşir",
   play: async () => {
     // Aynı tür + aynı başlık üç kez: üç karo değil, tek karo + "×3".
-    toast.info("Bağlantı yeniden kuruldu");
-    toast.info("Bağlantı yeniden kuruldu");
-    toast.info("Bağlantı yeniden kuruldu");
+    toast.info("Bağlantı Yeniden Kuruldu");
+    toast.info("Bağlantı Yeniden Kuruldu");
+    toast.info("Bağlantı Yeniden Kuruldu");
     await waitFor(() => expect(document.querySelector("[data-toast-count]")?.textContent).toBe("×3 kez"));
-    await expect(body().getAllByText("Bağlantı yeniden kuruldu")).toHaveLength(1);
+    await expect(body().getAllByText("Bağlantı Yeniden Kuruldu")).toHaveLength(1);
   },
 };
 
@@ -201,7 +201,7 @@ export const AllVariants: Story = {
   ),
   play: async () => {
     fireAll();
-    await expect(await body().findByText("Fatura gönderildi")).toBeInTheDocument();
+    await expect(await body().findByText("Fatura Gönderildi")).toBeInTheDocument();
   },
 };
 

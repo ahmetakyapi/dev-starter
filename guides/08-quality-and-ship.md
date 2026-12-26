@@ -49,7 +49,7 @@ smoke script'i yakalar.
 ## 2. Smoke Script'i
 
 Açılış Zili'nin `scripts/smoke.mjs`i her projeye uyarlanır. Çalışan bir
-kopyaya headless Chrome ile gider, her rotayı iki genişlikte (390, 1280)
+kopyaya headless Chrome ile gider, her rotayı üç genişlikte (390, 834, 1440)
 açar ve dört şey sorar:
 
 | Kontrol | Neden |
@@ -61,7 +61,7 @@ açar ve dört şey sorar:
 
 ```js
 // özet
-for (const route of ROUTES) for (const width of [390, 1280]) {
+for (const route of ROUTES) for (const width of [390, 834, 1440]) {
   await page.setViewport({ width, height: 900 });
   const res = await page.goto(BASE_URL + route, { waitUntil: "networkidle0" });
   if (res.status() !== 200) fail(route, width, `HTTP ${res.status()}`);

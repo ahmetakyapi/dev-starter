@@ -1,8 +1,10 @@
-import { ArrowRight, ChevronRight, SendHorizontal, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, ChevronRight, SendHorizontal, ShieldCheck, Sparkles, Truck, type LucideIcon } from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { WorkflowTrace } from "@/components/ui/workflow-trace";
-import { hero, heroScenes, SAMPLE_NOTE } from "@/lib/content";
+import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
+
+const TRACE_ICONS: Record<string, LucideIcon> = { truck: Truck, shield: ShieldCheck };
 
 /**
  * flow: ortalı başlık, altında GÖRSEL PANEL (Çayır sahnesi + üst kenarda nokta
@@ -21,27 +23,29 @@ import { hero, heroScenes, SAMPLE_NOTE } from "@/lib/content";
  * izinde ve başlıkta. İz `section` + `ol`, sonuç `role="status"`. Veri ÖRNEK
  * (`heroScenes.flow.sample`), panelin köşesinde künye. Başlık (LCP) düz metin.
  */
-export function FlowHero() {
-  const { badge, trace, chat } = heroScenes.flow;
+export function FlowHero({ copy, scene }: HeroProps<HeroScene<"flow">>) {
+  const c = { ...hero, ...copy };
+  const { badge, icon, trace, chat } = scene ?? heroScenes.flow;
+  const TraceIcon = TRACE_ICONS[icon] ?? Truck;
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
       <div className="mx-auto grid max-w-4xl justify-items-center px-4 pt-14 text-center sm:px-6 sm:pt-20">
         <p className="inline-flex items-center gap-2 rounded-sm bg-overlay px-3 py-1.5 text-small text-body ring-1 ring-line ring-inset">
+          <TraceIcon aria-hidden className="size-3.5 text-muted" />
           {badge}
-          <span aria-hidden className="size-2.5 rounded-[3px] bg-surface ring-1 ring-line" />
         </p>
         <h1 className="mt-6 text-display font-medium text-balance text-strong sm:text-hero">
-          {hero.title.map((line) => line.text).join(" ")}
+          {c.title.map((line) => line.text).join(" ")}
         </h1>
-        <p className="mt-6 max-w-2xl text-lead text-body text-pretty">{hero.description}</p>
+        <p className="mt-6 max-w-2xl text-lead text-body text-pretty">{c.description}</p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href={hero.primary.href} className={buttonClass({ variant: "brand", size: "lg" })}>
-            {hero.primary.label}
+          <a href={c.primary.href} className={buttonClass({ variant: "brand", size: "lg" })}>
+            {c.primary.label}
             <ArrowRight aria-hidden />
           </a>
-          {hero.secondary ? (
-            <a href={hero.secondary.href} className={buttonClass({ variant: "ghost", size: "lg", className: "ring-1 ring-line ring-inset" })}>
-              {hero.secondary.label}
+          {c.secondary ? (
+            <a href={c.secondary.href} className={buttonClass({ variant: "ghost", size: "lg", className: "ring-1 ring-line ring-inset" })}>
+              {c.secondary.label}
               <ChevronRight aria-hidden />
             </a>
           ) : null}
@@ -61,7 +65,7 @@ export function FlowHero() {
                 title={trace.title}
                 subtitle={trace.subtitle}
                 label={trace.label}
-                icon={<Truck aria-hidden className="size-4" />}
+                icon={<TraceIcon aria-hidden className="size-4" />}
                 steps={trace.steps}
                 result={trace.result}
                 animate

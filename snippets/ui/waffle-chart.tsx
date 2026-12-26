@@ -22,7 +22,14 @@ import { cn } from "@/lib/utils";
  * öne çıkar, basınca öyle kalır (`aria-pressed`), Escape bırakır. Kareler tek
  * bir `role="img"`; adı bütün payları söyler. Renk değişimi CSS geçişi.
  *
- *   <WaffleChart title="Sipariş Kaynağı" items={[{ label: "Site", value: 640 }, …]} />
+ *   <WaffleChart
+ *     title="Sipariş Kaynağı"
+ *     items={[
+ *       { label: "Site", value: 640 },
+ *       { label: "Mobil Uygulama", value: 280 },
+ *       { label: "Mağaza", value: 120 },
+ *     ]}
+ *   />
  */
 
 const CELLS = 100;

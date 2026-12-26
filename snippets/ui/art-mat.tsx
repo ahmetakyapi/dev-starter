@@ -11,11 +11,7 @@ import { cn } from "@/lib/utils";
  * Arayüz temiz ve keskin, zemin elle yapılmış ve sıcak: ikisinin zıtlığı
  * ürünü "ekran görüntüsü" olmaktan çıkarıp sergilenen bir nesneye çevirir.
  *
- * Referans turu 25 Kasım 2026: Synaps (kareli mavi kağıt, yırtık kenar,
- * pencere altta kırpılır), Lasso (boya katmanlı çöl, yırtık çerçeve), Grain
- * (buğday tarlası bandı kaydırınca karta daralır), Veridical ve Finance
- * (kaya ve krem zemin üstünde pano). Yalnız YAPI alındı: renk, görsel, metin
- * ve kod alınmadı; doku SVG filtresiyle token renklerinden üretilir.
+ * Doku SVG filtresiyle token renklerinden üretilir.
  *
  * `variant`:
  *   - `strata`: yatay boya katmanları (çöl, tarla, ufuk). Fırça izi
@@ -30,7 +26,7 @@ import { cn } from "@/lib/utils";
  * `crop`: içerik zeminin altından taşar ve kırpılır (pencerenin alt kenarı
  *   görünmez; "devamı var" duygusu, sayfa bölümsüz akar).
  * `scrollInset`: zemin görünüme girerken kenarlara taşan bir banttan
- *   (ölçek 1 + `bleed`) yerine oturan bir karta daralır (Grain). Yalnız
+ *   (ölçek 1 + `bleed`) yerine oturan bir karta daralır. Yalnız
  *   `transform`; hareketi azaltan kullanıcıda durağan kart. Üst kabın
  *   `overflow-x: clip` olmalı (taşan bant yatay kaydırma açmasın).
  *

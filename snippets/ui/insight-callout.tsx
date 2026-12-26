@@ -6,8 +6,7 @@ import { cn } from "@/lib/utils";
  * Öneri kutusu: içeriğin İÇİNDE, ilgili kayda bağlı kısa bir değerlendirme ve
  * onu izleyen eylem ("Kazan dairesi 21 gün içinde arızalanabilir: Bakımı
  * 30 Ekim'den önce planla", "Bu fatura neden reddedildi", "Yedi açık boşluğun
- * ortak nedeni var"). Fixora, Clearbill, Noticeline ve Spendix ekranlarında
- * aynı kalıp: başlık, 2-3 cümle, bir ya da iki eylem.
+ * ortak nedeni var"). Kalıp: başlık, 2-3 cümle, bir ya da iki eylem.
  *
  * FARKI: `banner-alert` bir BÖLÜMÜN durumunu söyler (ödeme bilgisi eksik,
  * eşitleme başarısız) ve sayfanın üstünde durur. Bu kutu bir KAYDIN yanında

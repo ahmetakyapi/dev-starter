@@ -134,7 +134,7 @@ export const AllVariants: Story = {
       ))}
       <GrafikHucre label="Altı Aşama">
         <ChartCard id="huni-alti" label="Kayıt Hunisi" value={oran(KAYIT_HUNISI)} change={2.4}>
-          <FunnelChart title="Kayıt hunisi" stages={KAYIT_HUNISI} legend={false} />
+          <FunnelChart title="Kayıt Hunisi" stages={KAYIT_HUNISI} legend={false} />
         </ChartCard>
       </GrafikHucre>
       <GrafikHucre label="İki Aşama, Basamak">

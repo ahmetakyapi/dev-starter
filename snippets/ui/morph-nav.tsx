@@ -21,8 +21,7 @@ import { cn } from "@/lib/utils";
  * gelince altında TEK bir kabuk açılır ve başlıklar arasında gezerken aynı
  * kabuk yeni panelin boyuna esner, içerik buğulanarak yer değiştirir
  * (soldan sağa giderken sağdan gelir). Başlıkların arkasında tek bir vurgu
- * karosu kayar. scrolltide.co'nun "Morph Navbar" bileşeninden öğrenildi (kod
- * alınmadı); aynı fikir Stripe ve Vercel menülerinde.
+ * karosu kayar.
  *
  * NE ZAMAN: ürünü, kaynakları, çözümleri olan tanıtım sitesinde birden çok
  * zengin alt menü (ikon + açıklama + öne çıkan kart).
@@ -45,13 +44,25 @@ import { cn } from "@/lib/utils";
  * menüden çıkınca kapanır. Kapalı paneller `inert`. Telefonda menü butonu
  * bütün grupları alt alta açar (ince işaretçi yoksa hover hiç devrede değil).
  *
+ *   import { ChartColumn, Inbox } from "lucide-react";
+ *
  *   <MorphNav
  *     brand={<a href="/">Akış</a>}
  *     items={[
- *       { label: "Ürün", content: <MorphNavGrid links={[{ href: "/x", title: "Gelen Kutusu", description: "…", icon: Inbox }]} /> },
+ *       {
+ *         label: "Ürün",
+ *         content: (
+ *           <MorphNavGrid
+ *             links={[
+ *               { href: "/gelen-kutusu", title: "Gelen Kutusu", description: "Tüm bildirimler tek listede.", icon: Inbox },
+ *               { href: "/raporlar", title: "Raporlar", description: "Haftalık özet ve grafikler.", icon: ChartColumn },
+ *             ]}
+ *           />
+ *         ),
+ *       },
  *       { label: "Fiyat", href: "/fiyat" },
  *     ]}
- *     action={<a href="/kayit" className="… bg-cta text-on-brand">Başla</a>}
+ *     action={<a href="/kayit" className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary">Başla</a>}
  *   />
  */
 

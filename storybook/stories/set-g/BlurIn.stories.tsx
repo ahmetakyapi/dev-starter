@@ -29,7 +29,7 @@ const meta = {
       },
     },
   },
-  args: { children: "Pencereleri küçültmeden kaydır." },
+  args: { children: "Pencereleri Küçültmeden Kaydır" },
   render: () => (
     <Frame width="xl">
       <Replay>

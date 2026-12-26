@@ -1,81 +1,103 @@
-import { ArrowRight, BookOpen, MessageCircle, NotebookPen, Truck } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Landmark, MessageCircle, NotebookPen, Truck } from "lucide-react";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
+import { DataTable } from "@/components/ui/data-table";
 import { FrameRails, RuledCell, RuledRow } from "@/components/ui/frame-rails";
-import { Wallpaper } from "@/components/ui/wallpaper";
-import { hero, heroScenes } from "@/lib/content";
-import { HeroBoard } from "./HeroBoard";
+import { hero, heroScenes, type HeroProps, type HeroScene } from "@/lib/content";
 
 /** Araç hücrelerinin ikonu (içerikte ikon tutulmaz: düz veri kalır). */
 const TOOL_ICONS: Record<string, ReactNode> = {
   Defter: <BookOpen aria-hidden />,
-  Kargoya: <Truck aria-hidden />,
+  "Kargo Takibi": <Truck aria-hidden />,
   "Not Kutusu": <NotebookPen aria-hidden />,
   Sohbet: <MessageCircle aria-hidden />,
+  Muhasebe: <BookOpen aria-hidden />,
+  Banka: <Landmark aria-hidden />,
+  Takvim: <CalendarDays aria-hidden />,
 };
 
+/** Tools without their own icon take these in order. */
+const FALLBACK_ICONS: readonly ReactNode[] = Object.values(TOOL_ICONS);
+
 /**
- * framed: sayfa cetvel çizgileriyle çerçeveli (`FrameRails`), ilk ekran iki
- * hücreye bölünmüş: solda künye hapı + başlık + iki eylem, sağda sulu boya
- * vadide canlı pano (alt kenardan kırpılmış). Altında çizgili araç satırı
- * (`RuledRow`). Düzenli, mimari bir "ürün kataloğu" hissi; ürün ekranı
- * gösterilebiliyor ve sayfa sakin ama kurumsal görünmeli. Manzara turu.
+ * framed: sayfa cetvel çizgileriyle çerçeveli (`FrameRails`), ilk ekran bir
+ * ürün KATALOĞU: üstte künye, başlık ve eylemler; altında yeteneklerin tek
+ * çizgili tablosu (ne, ne yapar, hangi planda), en altta araç satırı
+ * (`RuledRow`). Ürün birden çok parçaysa ve okur karşılaştırarak karar
+ * veriyorsa; ekran görüntüsü gerekmez.
  *
  * NEDEN BÖYLE: çizgiler bir ızgara vaat eder; altındaki bölümler aynı
  * genişliği (`max-w-7xl`) kullanırsa raylar sayfa boyunca kesintisiz iner.
- * Pano manzaranın İÇİNDE ve kırpık: ekran görüntüsü değil, sergilenen bir
- * nesne; kırpık alt kenar "devamı aşağıda" der. Telefonda hücreler alt alta,
- * pano paneli alçalır; çizgi dili korunur.
- *
- * Pano süs (`HeroBoard` kendi `aria-label`ını taşır, ÖRNEK veri künyeli).
  * Başlık (LCP) düz metin, ilk karede görünür.
  */
-export function FramedHero() {
-  const { badge, toolsLabel, tools, more } = heroScenes.framed;
+export function FramedHero({ copy, scene }: HeroProps<HeroScene<"framed">>) {
+  const c = { ...hero, ...copy };
+  const { badge, caption, columns, rows, toolsLabel, tools, more } = scene ?? heroScenes.framed;
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate">
       <FrameRails top bottom marks width="max-w-7xl" className="mt-4 sm:mt-6">
-        <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div className="flex flex-col justify-center px-5 py-12 sm:px-10 sm:py-16 lg:py-20">
-            <p className="self-start rounded-md px-3 py-1 text-small text-primary-ink ring-1 ring-primary/30 ring-inset">{badge}</p>
-            <h1 className="mt-6 text-display font-medium text-balance text-strong sm:text-hero">
-              {hero.title.map((line) => (
+        <div className="flex flex-col gap-7 px-5 py-9 sm:px-10 sm:py-12 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <p className="inline-block rounded-md px-3 py-1 text-small text-primary-ink ring-1 ring-primary/30 ring-inset">{badge}</p>
+            <h1 className="mt-5 max-w-2xl text-display font-medium text-balance text-strong max-[22.5rem]:text-heading">
+              {c.title.map((line) => (
                 <span key={line.text} className="block">
                   {line.text}
                 </span>
               ))}
             </h1>
-            <p className="mt-6 max-w-md text-lead text-muted text-pretty">{hero.description}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={hero.primary.href} className={buttonClass({ variant: "calm", size: "lg" })}>
-                {hero.primary.label}
-                <ArrowRight aria-hidden />
+            <p className="mt-4 max-w-xl text-lead text-muted text-pretty">{c.description}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={c.primary.href} className={buttonClass({ variant: "primary", size: "lg" })}>
+              {c.primary.label}
+              <ArrowRight aria-hidden />
+            </a>
+            {c.secondary ? (
+              <a href={c.secondary.href} className={buttonClass({ variant: "ghost", size: "lg", className: "ring-1 ring-line ring-inset" })}>
+                {c.secondary.label}
               </a>
-              {hero.secondary ? (
-                <a href={hero.secondary.href} className={buttonClass({ variant: "ghost", size: "lg", className: "rounded-full ring-1 ring-line ring-inset" })}>
-                  {hero.secondary.label}
-                </a>
-              ) : null}
-            </div>
+            ) : null}
           </div>
-          <div className="relative isolate min-h-[26rem] overflow-hidden border-t border-line sm:min-h-[32rem] lg:min-h-[36rem] lg:border-t-0 lg:border-l">
-            <Wallpaper scene="valley" className="scene-dim absolute inset-0 -z-10" />
-            <div className="absolute inset-x-4 top-24 sm:inset-x-10 sm:top-32 lg:right-[-6rem] lg:left-12">
-              <div className="rounded-xl bg-overlay/70 p-1.5 shadow-floating ring-1 ring-line-soft backdrop-blur-md ring-inset">
-                <HeroBoard board={hero.board} />
-              </div>
-            </div>
-          </div>
+        </div>
+        <div className="border-t border-line px-2 sm:px-7">
+          <DataTable
+            caption={caption}
+            rows={rows}
+            rowKey={(row) => row.name}
+            on="page"
+            stickyFirst={false}
+            minWidth="0"
+            // Telefonda üç sütun sıkışır: "Ne Yapar" sütunu gizlenir, cümlesi adın altına iner.
+            className="max-sm:[&_tr>*:nth-child(2)]:hidden"
+            columns={[
+              {
+                key: "name",
+                header: columns.name,
+                render: (row) => (
+                  <>
+                    {row.name}
+                    <span className="mt-0.5 block text-small font-normal text-muted sm:hidden">{row.does}</span>
+                  </>
+                ),
+              },
+              { key: "does", header: columns.does },
+              { key: "plan", header: columns.plan },
+            ]}
+          />
         </div>
       </FrameRails>
       <FrameRails bottom marks width="max-w-7xl">
-        <RuledRow label={toolsLabel} edges="none">
-          {tools.map((tool) => (
-            <RuledCell key={tool} icon={TOOL_ICONS[tool]}>
+        <p className="px-5 py-3 text-small text-muted sm:px-10">{toolsLabel}</p>
+        <RuledRow edges="top">
+          {tools.map((tool, index) => (
+            <RuledCell key={tool} icon={TOOL_ICONS[tool] ?? FALLBACK_ICONS[index % FALLBACK_ICONS.length]}>
               {tool}
             </RuledCell>
           ))}
-          <RuledCell href={more.href}>{more.label}</RuledCell>
+          <RuledCell href={more.href}>
+            <span className="block text-center whitespace-normal">{more.label}</span>
+          </RuledCell>
         </RuledRow>
       </FrameRails>
     </section>

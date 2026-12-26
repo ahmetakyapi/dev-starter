@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://dev-starter-storybook.vercel.app/"><b>Canlı Katalog</b></a> ·
-  <a href="https://dev-starter-storybook.vercel.app/demo">Pusula Örnek Uygulaması</a> ·
+  <a href="https://dev-starter-storybook.vercel.app/demo-app">Pusula Örnek Uygulaması</a> ·
   <a href="https://dev-starter-storybook.vercel.app/showcase">Her Şey Bir Arada</a> ·
   <a href="snippets/ui/README.md">Bileşen Listesi</a> ·
   <a href="guides/">Rehberler</a> ·
@@ -47,7 +47,7 @@ node ~/dev-starter/scripts/add-ui.mjs . date-picker --dry-run   # önce ne kopya
 node ~/dev-starter/scripts/add-ui.mjs . date-picker --install   # bağımlılıklarıyla kur
 ```
 
-**2. Paket olarak kur** (211 bileşen tek pakette, güncellemeyi sürüm taşır):
+**2. Paket olarak kur** (<!-- fact:kit-components -->226<!-- /fact --> bileşen tek pakette, güncellemeyi sürüm taşır):
 
 ```bash
 npm install @ahmetakyapi/theme @ahmetakyapi/ui motion
@@ -71,7 +71,7 @@ bash ~/Desktop/Projects/dev-starter/machine/bootstrap.sh   # komutlar, agent'lar
 /kickoff ergoterapistler için seans takip uygulaması
 ```
 
-`strategist` agent'ı birkaç soru sorar, pazarı araştırır, 2-3 yön önerir ve
+`strategist` agent'ı pazarı araştırır, 2-3 yön önerir, yalnız yönü değiştiren kararı sorar ve
 `docs/KICKOFF.md` yazar; onaylayınca `/new-project` şablonu kurar, paleti uygular
 ve ilk doğrulamayı koşar.
 
@@ -79,26 +79,25 @@ ve ilk doğrulamayı koşar.
 
 ## Canlı Katalog
 
-Her bileşen, açık ve koyu temada, on palette, bütün durumlarıyla
-[dev-starter-storybook.vercel.app](https://dev-starter-storybook.vercel.app/) adresinde. Kenar çubuğu üç bölüm:
-**Başla** (Tanıtım, Başlangıç, Her Şey Bir Arada, Vitrin) · **Kütüphane** (Tema,
-Bileşenler, Grafikler, Bloklar, Desenler) · **Uygulamada** (Pusula, Ekranlar,
-Arşiv). Her hikayenin etkileşim testi, kontrast ve hizalama ölçümü her
-görsel değişiklikten sonra koşar.
+Her bileşen, açık ve koyu temada, <!-- fact:palettes -->10<!-- /fact --> palette, bütün durumlarıyla
+[dev-starter-storybook.vercel.app](https://dev-starter-storybook.vercel.app/) adresinde. Kenar çubuğu dört bölüm:
+**Başla** (Tanıtım, Başlangıç) · **Örnekler** (Hero, Landing, Bölümler, Uygulama
+Ekranları, Örnek Projeler) · **Kütüphane** (Tema, Bileşenler, Grafikler, Bloklar,
+Her Şey Bir Arada) · **Arşiv**. CI her push'ta hikayelerin etkileşim ve erişilebilirlik
+testlerini koşar; hizalama ölçümü elle: `storybook/` içinde `npm run check:align`.
 
 <table>
 <tr>
 <td width="68%" valign="top"><a href="https://dev-starter-storybook.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-landing-dark.webp"><img alt="Tanıtım sayfası: Tek Kimlik, On Palet başlığı, arama ve gerçek bileşenlerden kurulmuş vitrin" src=".github/readme/shots/catalog-landing-light.webp" width="100%"></picture></a><br><b>Tanıtım</b> · kataloğun vitrini ve haritası</td>
-<td width="32%" valign="top" rowspan="2"><a href="https://dev-starter-storybook.vercel.app/demo"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-mobile-dark.webp"><img alt="Pusula panosu telefonda" src=".github/readme/shots/catalog-pusula-mobile-light.webp" width="100%"></picture></a><br><b>Pusula, telefonda</b></td>
+<td width="32%" valign="top" rowspan="2"><a href="https://dev-starter-storybook.vercel.app/demo-app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-mobile-dark.webp"><img alt="Pusula panosu telefonda" src=".github/readme/shots/catalog-pusula-mobile-light.webp" width="100%"></picture></a><br><b>Pusula, telefonda</b></td>
 </tr>
 <tr>
-<td valign="top"><a href="https://dev-starter-storybook.vercel.app/demo"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-dark.webp"><img alt="Pusula panosu: teslim tarihi geçen siparişler, ölçü şeridi ve grafikler" src=".github/readme/shots/catalog-pusula-light.webp" width="100%"></picture></a><br><b>Pusula</b> · bütün bileşenler tek bir üründe: pano, gelen kutusu, görevler, takvim, asistan, raporlar</td>
+<td valign="top"><a href="https://dev-starter-storybook.vercel.app/demo-app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-dark.webp"><img alt="Pusula panosu: teslim tarihi geçen siparişler, ölçü şeridi ve grafikler" src=".github/readme/shots/catalog-pusula-light.webp" width="100%"></picture></a><br><b>Pusula</b> · bütün bileşenler tek bir üründe: pano, gelen kutusu, görevler, takvim, asistan, raporlar</td>
 </tr>
 </table>
 
-Kısa adresler: [`/demo`](https://dev-starter-storybook.vercel.app/demo) (Pusula) · [`/showcase`](https://dev-starter-storybook.vercel.app/showcase) ·
-[`/start`](https://dev-starter-storybook.vercel.app/start) · [`/colors`](https://dev-starter-storybook.vercel.app/colors) · [`/palettes`](https://dev-starter-storybook.vercel.app/palettes) ·
-[`/references`](https://dev-starter-storybook.vercel.app/references) · [`/portal`](https://dev-starter-storybook.vercel.app/portal) · bileşen sayfası `/<ad>` (ör. [`/date-picker`](https://dev-starter-storybook.vercel.app/date-picker)), içindeki bir örnek `/<ad>/<örnek>` (ör. [`/portal/customers`](https://dev-starter-storybook.vercel.app/portal/customers)). Eski `?path=` bağlantıları da açılır, okunur adrese döner.
+Kısa adresler: [`/demo-app`](https://dev-starter-storybook.vercel.app/demo-app) (Pusula) · [`/heroes`](https://dev-starter-storybook.vercel.app/heroes) · [`/landings`](https://dev-starter-storybook.vercel.app/landings) · [`/sections`](https://dev-starter-storybook.vercel.app/sections) · [`/screens`](https://dev-starter-storybook.vercel.app/screens) · [`/projects`](https://dev-starter-storybook.vercel.app/projects) · [`/showcase`](https://dev-starter-storybook.vercel.app/showcase) ·
+[`/start`](https://dev-starter-storybook.vercel.app/start) · [`/colors`](https://dev-starter-storybook.vercel.app/colors) · [`/palettes`](https://dev-starter-storybook.vercel.app/palettes) · [`/references`](https://dev-starter-storybook.vercel.app/references) · [`/portal`](https://dev-starter-storybook.vercel.app/portal) · bileşen sayfası `/<ad>` (ör. [`/date-picker`](https://dev-starter-storybook.vercel.app/date-picker)), içindeki bir örnek `/<ad>/<örnek>` (ör. [`/portal/customers`](https://dev-starter-storybook.vercel.app/portal/customers)). Eski `?path=` bağlantıları da açılır, okunur adrese döner.
 
 ---
 
@@ -133,7 +132,7 @@ hareket eğrisi, aynı bileşen davranışı. Değişen tek şey **palet**. Vars
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/palettes-dark.svg">
-  <img alt="On palet, açık ve koyu temada: her birinin marka karosu, başlık degradesi, rol renkleri ve butonu" src=".github/readme/palettes-light.svg" width="100%">
+  <img alt="Paletler, açık ve koyu temada: her birinin marka karosu, başlık degradesi, rol renkleri ve butonu" src=".github/readme/palettes-light.svg" width="100%">
 </picture>
 
 | Her Projede Aynı | Projeye Göre Seçilen |
@@ -166,7 +165,7 @@ gelir, ürün ekranları görünümdeyken bir ekran kaydı gibi kendi kendine oy
 | Yapay zeka | Sohbet balonu değil iş akışında: öneri çipleri, `approval-card`, `tool-policy-list` |
 | Vitrin | `shot-card fit`: gerçek bileşenlerle çizilmiş ürün ekranı kuyuya ölçeklenir, okunur kalır |
 
-Canlı örnekler: Kapak, Pusula → Portfolyo ve Portal. Kurallar ve ölçüler:
+Canlı örnekler: Tanıtım, Pusula → Portfolyo ve Portal. Kurallar ve ölçüler:
 [`knowledge/design-directions.md`](knowledge/design-directions.md) (`sakin-akis`),
 [`guides/05-components.md`](guides/05-components.md) § 8, [`guides/04-motion.md`](guides/04-motion.md) § 16.
 
@@ -213,18 +212,18 @@ sarmak çaldırmaz. Hazır fonksiyonlar `carryLeg`, `walkLeg`, `planAt` ve `cros
 
 | Şablon | Ne Zaman | İçinde |
 |---|---|---|
-| [`nextjs-fullstack`](templates/nextjs-fullstack) | Ürün, panel, kullanıcılı uygulama | Next 16 · Auth.js v5 + `proxy.ts` · Neon + Drizzle (tembel bağlantı) · zod env · güvenlik başlıkları · 8 test dosyası · CI |
-| [`landing`](templates/landing) | Tanıtım sayfası, portfolyo | Aynı sistem katmanı · 7 hero düzeni · içerik tek dosyada (`lib/content.ts`) · JSON-LD · OG |
+| [`nextjs-fullstack`](templates/nextjs-fullstack) | Ürün, panel, kullanıcılı uygulama | Next 16 · Auth.js v5 + `proxy.ts` · Neon + Drizzle (tembel bağlantı) · zod env · güvenlik başlıkları · testler · CI |
+| [`landing`](templates/landing) | Tanıtım sayfası, portfolyo | Aynı sistem katmanı · <!-- fact:heroes -->19<!-- /fact --> hero düzeni · içerik tek dosyada (`lib/content.ts`) · JSON-LD · OG |
 | [`agentic-chat`](templates/agentic-chat) | AI agent arayüzü (overlay) | AG-UI + CopilotKit, sabitlenmiş sürümler, senaryo testleri |
-| [`docs/`](templates/docs) | Her proje | KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN |
+| [`docs/`](templates/docs) | Her proje | KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN · STORY |
 
 İki uygulama şablonu da temiz kurulumdan `build`, `typecheck`, `lint` ve `test`
 ile doğrulanıyor.
 
 ### Hero Kataloğu
 
-Landing şablonunda on üç hero düzeni var (aşağıda yedisi); `lib/content.ts` içinde
-`hero.variant` tek satırla değiştirilir. Sakin Akış yönü için `calm`: ortalı iki tonlu başlık,
+Landing şablonunda <!-- fact:heroes -->19<!-- /fact --> hero düzeni var (<!-- fact:hero-list -->`showcase`, `editorial-split`, `statement`, `product-frame`, `live-data`, `bento`, `minimal`, `scroll-stage`, `atmosphere`, `floating`, `horizon`, `corner`, `calm`, `gallery`, `framed`, `prompt`, `vista`, `flow`, `devices`<!-- /fact -->; görseli
+aşağıda olanlar bir seçki); `lib/content.ts` içinde `hero.variant` tek satırla değiştirilir. Sakin Akış yönü için `calm`: ortalı iki tonlu başlık,
 koyu hap eylem, geniş kuyuda ürün ekranı. Görseller GitHub temana göre açık ya da koyu gelir.
 
 <table>
@@ -248,7 +247,7 @@ koyu hap eylem, geniş kuyuda ürün ekranı. Görseller GitHub temana göre aç
 ## Bileşenler
 
 Kopyala-yapıştır kütüphane: her dosya tek başına projeye eklenir, yalnızca token
-sınıflarına ve `cn()`'e dayanır, açık/koyu ve on palette doğru görünür.
+sınıflarına ve `cn()`'e dayanır, açık/koyu ve <!-- fact:palettes -->10<!-- /fact --> palette doğru görünür.
 `/snippet <ad>` uyarlayarak kopyalar.
 
 | Raf | Örnekler |
@@ -266,7 +265,7 @@ sınıflarına ve `cn()`'e dayanır, açık/koyu ve on palette doğru görünür
 | **Hareket, Tanıtım, Yapay Zeka** | `pattern-bg` · `dissolve` · `slot-text` · `mesh-gradient` · `liquid-glass` · `app-window` · `thinking-orb` · `stream-text` · `tool-call` |
 
 Tam liste, ne zaman hangisi ve bağımlılıklar: [`snippets/ui/README.md`](snippets/ui/README.md);
-hepsi canlı olarak [kataloğun Bileşenler rafında]({L}/).
+hepsi canlı olarak [kataloğun Bileşenler bölümünde](https://dev-starter-storybook.vercel.app/button).
 
 Menü, açılır pencere ve konumlandırma gibi erişilebilirliği zor parçalar
 [Base UI](https://base-ui.com) üzerinde, görünüm tamamen token'la. Ağaç ve
@@ -343,6 +342,7 @@ flowchart TB
 | `/roadmap [odak]` | Var olan projede sıradaki en değerli 5 işi, fırsatları ve dokunulmayacakları önerir |
 | `/new-project` | Şablon + palet + tema + belgeler + hook doğrulama |
 | `/plan` | Planlama aşamasını yürütür (P1→P6): belgeler + story'ler |
+| `/grill [plan\|story]` | Kodlamadan önce planı sorguya çeker: karar ağacı ve önerili sorular |
 | `/story [id]` | Story'yi baştan sona işler: alt agent'lara dağıtır → gate → commit |
 | `/gate [story]` | 6+1 adımlı kalite kontrolü; sonuç ROUTEMAP'e yazılır, geçerse commit'e izin verilir |
 | `/fix [tarif]` | Bug düzeltme akışı: önceliklendir → önce başarısız test → düzeltme → kayıt |
@@ -359,8 +359,10 @@ flowchart TB
 | `/agentic` | AI arayüzünde tool'ların nerede duracağı, kontrolün kimde olacağı |
 | `/deploy` | Vercel yayın listesi |
 | `/release` | Sürüm, changelog, etiket |
+| `/eval <ad>` | Skill ya da subagent'ı cevabı bilinen örneklerle sınar, puanlar |
+| `/new-game [ad]` | Mağazaya hazır web oyunu: araştırma, teknoloji kararları, iskelet, ilk sahne |
 
-`.claude/agents/` altındaki dokuz agent (`strategist`, `design-reviewer`,
+`.claude/agents/` altındaki <!-- fact:agents -->9<!-- /fact --> agent (`strategist`, `design-reviewer`,
 `content-editor`, `gate`, `deploy`, `frontend`, `backend`, `qa`, `researcher`)
 bootstrap ile `~/.claude/agents`'a symlink'lenir ve **her projede** kullanılabilir.
 İşi ana oturum yönetir: her agent'a standart bir görev tanımı verir, sonucu
@@ -377,7 +379,7 @@ Rol tanımlarının tek kaynağı [`agents/`](agents).
 | [`knowledge/patterns.md`](knowledge/patterns.md) | Projelerden toplanmış, test edilmiş desenler |
 | [`knowledge/decisions.md`](knowledge/decisions.md) | Ekosistem kararları ve neden değiştikleri |
 | [`knowledge/tech-radar.md`](knowledge/tech-radar.md) | İhtiyaç → teknoloji: kullan / dene / bekle |
-| [`knowledge/themes/`](knowledge/themes) | 7 projenin görsel hafızası |
+| [`knowledge/themes/`](knowledge/themes) | <!-- fact:themes -->8<!-- /fact --> projenin görsel hafızası |
 | [`knowledge/live-projects-audit.md`](knowledge/live-projects-audit.md) | Canlı projelerin denetimi |
 
 ---
@@ -391,7 +393,7 @@ Her push'ta CI şunları çalıştırır; biri başarısızsa merge yapılmaz.
 | `npm test` | Token sözleşmesi, palet × tema kontrastı (WCAG AA), `theme.css` ↔ `tokens.ts` eşitliği |
 | `lint` · `typecheck` · `build` | Paketler sıfır uyarıyla |
 | `verify:exports` · `verify:lock` | Paket giriş noktaları, kilit dosyası tutarlılığı |
-| `verify:readme` | Bu sayfadaki görseller token'larla güncel mi |
+| `verify:readme` | Görseller token'larla, belgelerdeki sayılar kaynakla güncel mi; göreli ve katalog bağlantıları açılıyor mu |
 | `verify:agentic` | Agentic snippet'ler sabitlenmiş sürümlerle derleniyor mu |
 | `verify:anatomy` | anatomy figür kiti iki şablonda build, tip, lint ve testten geçiyor mu |
 | `test-hooks.sh` | Commit hook'larının davranışı |
@@ -417,12 +419,12 @@ taşınmaz (tek istisna: subagent'ların rol dosyasını okuyabilmesi için `Rea
 
 ```text
 dev-starter/
-├── guides/            00-11 · projeye başlarken sırayla okunan rehberler
+├── guides/            projeye başlarken sırayla okunan rehberler
 ├── templates/
 │   ├── nextjs-fullstack/   Next 16 · Auth.js · Neon/Drizzle · CI
-│   ├── landing/            7 hero düzeni · içerik tek dosyada
+│   ├── landing/            hero düzenleri · içerik tek dosyada
 │   ├── agentic-chat/       AG-UI overlay
-│   └── docs/               KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN
+│   └── docs/               KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN · STORY
 ├── snippets/
 │   ├── ui/            kopyala-yapıştır bileşen kütüphanesi
 │   ├── fonts/         Türkçe glif kontrolünden geçmiş font eşleşmeleri
@@ -430,12 +432,12 @@ dev-starter/
 ├── packages/@ahmet/
 │   ├── theme/         theme.css (sistem + palet) · tokens.ts · index.css
 │   └── ui/            Surface · Button · motion varyantları · cn()
-├── agents/            12 agent rol tanımı + AGENT_PROTOCOL
+├── agents/            agent rol tanımları + AGENT_PROTOCOL
 ├── .claude/
 │   ├── agents/        strategist · design-reviewer · content-editor · gate · deploy · frontend · backend · qa · researcher
-│   └── commands/      22 komut
+│   └── commands/      slash komutları
 ├── knowledge/         mistakes · patterns · decisions · tech-radar · design-references · themes
-├── rules/             10 kural
+├── rules/             geliştirme kuralları
 ├── phases/            planlama · geliştirme · uçtan uca test ve son düzeltmeler · yayın ve bakım
 ├── hooks/             gate-guard · quality-scan · routemap-sync · session-brief
 ├── scripts/           health-check · audit-project · slop-scan · verify-* · build-readme-assets

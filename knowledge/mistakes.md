@@ -38,6 +38,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Katalog Telefon Taraması (2026-12-17) | 138 | storybook, taşma, grid, mobil, imleç-katmanı |
 | Zanaat Turu Kararları (2026-12-19) | 139 | server-component, onClick, şablon, ci-local, verify-anatomy |
 | Kapsamlı Denetim (2026-12-22) | 140 | eval, eval-check, sessiz geçiş, yol |
+| Katalog Turu (2026-12-25) | 141–145 | storybook, adres, eval, sızıntı, kopyalama, yayın derlemesi, blok hizası |
 
 ---
 
@@ -230,56 +231,19 @@ const EASE = [0.22, 1, 0.36, 1] as const  // readonly [0.22, 1, 0.36, 1]
 
 ## Mimio'dan Öğrenilenler (next-themes Alternatifleri)
 
+> Bu kategorinin Hata ve Çözüm gövdeleri `knowledge/archive/mistakes-mimio.md`de.
+
 ### 16. next-themes Olmadan FOUC Önleme
 
-> **2026-10-03:** Satır içi script yerine artık çerez + sunucuda `data-theme` (`guides/03-theming.md`); script yalnızca çerezi okuyamayan statik sitede gerekir.
-
-
-**Hata**: `next-themes` kullanmadan dark mode — sayfa ilk açılışta beyaz çakar
-
-**Çözüm**: `<head>` içine inline script ekle:
-
-```html
-<script dangerouslySetInnerHTML={{ __html:
-  `try{var t=localStorage.getItem('mimio-theme');
-   document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');
-  }catch(e){}`
-}} />
-```
-
-**Not**: Bu pattern `suppressHydrationWarning` yerine `data-theme` attribute kullanır. next-themes olmadan hydration mismatch olmaz.
+**Kural**: tema çerezden sunucuda basılır (`guides/03-theming.md`); satır içi script yalnız çerezi okuyamayan statik sitede.
 
 ### 17. Tailwind v4: `tailwind.config.ts` Yok
 
-> **2026-10-03:** Ekosistem varsayılanı artık v4. Token'lar iki katmanlı: ham rol değişkenleri `:root[data-theme]`, köprü `@theme inline` (inline olmadan değer derleme anında sabitlenir, tema değişince sınıf dönmez).
-
-
-**Hata**: v4 projesinde `tailwind.config.ts` oluşturmaya çalışmak
-
-**Fark**: Tailwind v4'te konfigürasyon `globals.css` içinde `@theme {}` bloğuyla yapılır
-
-```css
-@import "tailwindcss";
-@theme {
-  --color-primary: #6366f1;
-}
-```
-
-**Kullanım**: `bg-(--color-primary)` syntax'ı — `bg-indigo-500` değil
+**Kural**: ayar `globals.css` içinde; ham roller `:root[data-theme]`, köprü `@theme inline`.
 
 ### 18. `background-attachment: fixed` Mobilde Çalışmaz
 
-**Hata**: `background-attachment: fixed` iOS/Android'de scroll sırasında titreşir
-
-**Çözüm**: Mobil breakpoint'te `scroll`'a döndür:
-
-```css
-@media (max-width: 640px) {
-  body { background-attachment: scroll; }
-}
-```
-
-**Not**: DigyNotes ve Keskealsaydım da bu düzeltmeyi yapıyor.
+**Kural**: mobil genişlikte `background-attachment: scroll`; `fixed` kaydırırken titrer.
 
 ---
 
@@ -2156,5 +2120,80 @@ yazılınca bir kez de yanlış yol ve bozuk girdiyle koşulur.
 
 ---
 
-*Son güncelleme: 2026-12-22*
+### 141. Katalog Adresindeki `tab` Anahtarı Sayfayı Boşalttı
+
+**Hata**: Örnek sahnesi seçili sekmeyi adrese `?tab=code` diye yazdı. Tıklayınca
+çalışıyordu; aynı adres yeniden açılınca Storybook boş sayfa gösterdi.
+
+**Sebep**: `tab`, Storybook kabuğunun kendi anahtarı: o adda bir eklenti sekmesi
+arar, bulamazsa hiçbir şey çizmez. Deneme yalnız tıklayarak yapılmıştı.
+
+**Çözüm**: Anahtar `view` oldu. `examples.test.ts` kabuğun ayırdığı adları reddeder.
+
+**Kural**: Adreste saklanan her durum, o adresi yeni sekmede açarak denenir.
+Başka bir kabuğun içindeki sayfa, anahtar eklemeden önce kabuğunkilere bakar.
+
+---
+### 142. Skill Kuralının Örneği Sınav Sorusundan Alındı
+
+**Hata**: `interaction-craft`a eklenen kapsam kuralının "kötü" örneği, düşen sınav
+sorusunun ta kendisiydi. Puan 65'ten 69'a çıktı; artışın yarısı cevabı kurala
+yazmaktan geliyordu.
+
+**Sebep**: Kural, düşen soruya bakılarak yazıldı; en yakın örnek de oydu.
+
+**Çözüm**: Örnek sınavda olmayan bir durumla değişti, etkilenen sorular yeniden
+koşuldu; yalnız ikinci ölçüm kayda geçti.
+
+**Kural**: Sınavdan öğrenilen kural genel yazılır, örneği `cases/` ve `holdout/`
+dışından seçilir. Kuralı ekleyen, `evals/<ad>/`de aynı durumu arar.
+
+---
+
+### 143. Belgeden Kopyalanan Kod Projede Çalışmıyordu
+
+**Hata**: "Kodu Kopyala" yaklaşık 40 bileşende yalnız katalogda olan sarmalayıcıyı
+(`<Frame>`), UTC tarih metnini ya da küçültülmüş bileşen adını veriyor, `import`
+satırı hiç yazmıyordu.
+
+**Sebep**: Storybook hikayeyi çizildiği gibi basar. Düğmenin çalıştığı denendi,
+panodaki metin hiç okunmadı.
+
+**Çözüm**: `docs-source.ts` metni temizler, `import` ekler; olmazsa bileşenin baş
+yorumundaki örneğe (`usage`) düşer. Bütün belge sayfalarının ilk kodu betikle okundu.
+
+**İkinci tur**: "`import` satırıyla başlıyor" kanıt sayılmıştı; tip denetimine verilince
+262 kullanım örneğinin 167'si derlenmedi (eksik prop, eksik veri, tanımsız ad).
+**Üçüncü tur**: `shadcn init`li temiz projede derlenen tarih seçicinin köşesi 0 px, günleri ve soluk yazısı
+görünmezdi (yarıçap, `muted` adı, `LazyMotion`): `verify-install.mjs <bileşen>` kurar, açar, görüntü alır.
+
+**Kural**: Kopyalama düğmesi panodaki metinle denenir ve metin **derlenir**:
+`npm run verify:usages` (baş yorumdaki örnekler) ve `cd storybook && npm run check:copies`
+(sayfadan gerçekten kopyalanan metin). "Kopyalandı" yazısı ya da doğru görünen ilk satır
+kanıt değildir.
+
+---
+### 144. Yayın Derlemesinde Kenar Çubuğu Araçları Kayboldu
+
+**Hata**: Test eklentisi yayından çıkarılınca (ziyaretçi axe indirmesin diye)
+"Tümünü Daralt" ve "Menüyü Gizle" de yok oldu. Geliştirme sunucusunda yerindeydi.
+
+**Sebep**: Araçlar o eklentinin kutusuna yerleşiyordu; bağ kodda yazmıyordu.
+
+**Çözüm**: Kutu yoksa kenar çubuğu kendi yuvasını açar (`manager.ts` → `ownSlot`).
+
+**Kural**: Yalnız yayında farklı olan her ayar, yayın derlemesinin ekran
+görüntüsüyle öncekine karşılaştırılır.
+
+---
+
+*Son güncelleme: 2026-12-26*
 *Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*
+
+---
+### 145. `block` Verilen Hücrede İçerik 0 Piksele İndi
+
+**Hata**: Galeri hücresi `place-items-center`, hikaye `block` ekliyordu; güncel Chromium
+`justify-items`i blok kutunun çocuklarına da uygular, iskelet satırları 0 px genişledi.
+**Kural**: Izgara hizası ızgarada kalır: `display` değişince hizayı da sıfırla
+(`[&.block]:justify-items-stretch`). Görünmeyen içerik ekran görüntüsünde aranır, testte değil.

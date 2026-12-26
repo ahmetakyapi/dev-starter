@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir otomasyonun ya da ajanın tek iş üzerindeki izi: başlık satırı, mono künye, renkli noktalı dikey adımlar (renk tek işaret değil, adım metni anlamı taşır), sağda zaman ve en altta kıl halkalı sonuç kutusu. `animate` ile görünüme ilk girdiğinde adımlar sırayla belirir, en son sonuç gelir ve `role=\"status\"` bölgesinde duyurulur; hareketi azaltan kullanıcıda her şey baştan yerinde. Sürmekte olan plan için `agent-plan`, tarihli geçmiş için `timeline`. Manzara turundan (yalnız davranış ve yapı).",
+          "Bir otomasyonun ya da ajanın tek iş üzerindeki izi: başlık satırı, mono künye, renkli noktalı dikey adımlar (renk tek işaret değil, adım metni anlamı taşır), sağda zaman ve en altta kıl halkalı sonuç kutusu. `animate` ile görünüme ilk girdiğinde adımlar sırayla belirir, en son sonuç gelir ve `role=\"status\"` bölgesinde duyurulur; hareketi azaltan kullanıcıda her şey baştan yerinde. Sürmekte olan plan için `agent-plan`, tarihli geçmiş için `timeline`. Manzara turu.",
       },
     },
   },

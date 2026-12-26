@@ -12,7 +12,9 @@
 //
 // Bayraklar (hepsi istege bagli, virgulle birden cok deger): --sector --audience
 // --density --tone --theme --kind. Agirlik: sektor 3, kitle/yogunluk/ton 2,
-// tema/tur 1.
+// tema/tur 1. Degerler katalogdaki Etiket satirlarindan gelir; bilinmeyen deger
+// izinli listeyle reddedilir. Es adlar: light=acik, dark=koyu, app=uygulama.
+// Hicbir aday puan alamazsa "eslesme yok" der ve 1 ile cikar.
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -26,6 +28,28 @@ const WEIGHTS = { sektor: 3, kitle: 2, yogunluk: 2, ton: 2, tema: 1, tur: 1 };
 const FLAG_TO_KEY = { sector: "sektor", audience: "kitle", density: "yogunluk", tone: "ton", theme: "tema", kind: "tur" };
 
 const fold = (s) => s.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i").trim();
+
+const ALIASES = { tema: { light: "acik", dark: "koyu" }, tur: { app: "uygulama" } };
+
+export function allowedValues(dirs, key) {
+  return [...new Set(dirs.flatMap((d) => d.tags[key] ?? []))].sort();
+}
+
+// Maps aliases to catalog values and rejects anything the catalog does not know.
+export function normalizeAnswers(dirs, answers) {
+  const out = {};
+  for (const [key, values] of Object.entries(answers)) {
+    const allowed = allowedValues(dirs, key);
+    out[key] = [...new Set(values.map((v) => ALIASES[key]?.[v] ?? v))];
+    const unknown = out[key].filter((v) => !allowed.includes(v));
+    if (unknown.length) {
+      const flag = Object.keys(FLAG_TO_KEY).find((f) => FLAG_TO_KEY[f] === key);
+      const alias = Object.keys(ALIASES[key] ?? {});
+      throw new Error(`--${flag}: bilinmeyen deger '${unknown.join(", ")}'. Izinli: ${allowed.join(", ")}${alias.length ? ` (es ad: ${alias.join(", ")})` : ""}`);
+    }
+  }
+  return out;
+}
 
 export function parseCatalog(text) {
   const out = [];
@@ -163,25 +187,35 @@ if (isMain) {
     console.error("❌ En az bir cevap ver (--sector, --audience, --density, --tone, --theme, --kind) ya da --list.");
     process.exit(2);
   }
+  try {
+    opts.answers = normalizeAnswers(dirs, opts.answers);
+  } catch (e) {
+    console.error(`❌ ${e.message}`);
+    process.exit(2);
+  }
   const scored = dirs
     .map((d) => ({ d, ...score(d, opts.answers), recent: recent.includes(d.id) }))
     .sort((a, b) => b.total - a.total || a.d.id.localeCompare(b.d.id));
   const pool = opts.includeRecent ? scored : scored.filter((s) => !s.recent);
-  const picks = pool.slice(0, 3);
+  const matched = pool.some((s) => s.total > 0);
+  const picks = matched ? pool.slice(0, 3) : [];
   const excluded = scored.filter((s) => s.recent && s.total > 0 && !picks.includes(s));
   if (opts.json) {
     console.log(JSON.stringify({
       answers: opts.answers,
       recent,
+      matched,
       candidates: picks.map(({ d, total, why }) => ({ id: d.id, name: d.name, score: total, why, palette: d.palette, font: d.font, hero: d.hero, shell: d.shell, card: d.card, popup: d.popup, motion: d.motion, ban: d.ban })),
       excluded: excluded.map(({ d, total }) => ({ id: d.id, score: total })),
     }, null, 2));
   } else {
     console.log(`Son ${RECENT} kayittaki yonler (disarida): ${recent.join(", ") || "—"}\n`);
+    if (!matched) console.log("Eslesme yok: bu cevaplarla puan alan aday yok. Degerleri degistir ya da --list ile katalogu gor.");
     picks.forEach(({ d, total, why }, i) => {
       console.log(`${i + 1}. ${d.name} (${d.id}) — puan ${total}${why.length ? ` [${why.join("; ")}]` : ""}`);
       console.log(`   Hero:  ${d.hero}\n   Kabuk: ${d.shell}\n   Kart:  ${d.card}\n   Popup: ${d.popup}\n   Yasak: ${d.ban}\n`);
     });
     if (excluded.length) console.log(`Not: ${excluded.map((e) => `${e.d.id} (${e.total})`).join(", ")} son 5 projede kullanildigi icin elendi; ayni yone donmek icin yazili gerekce gerekir.`);
   }
+  if (!matched) process.exitCode = 1;
 }

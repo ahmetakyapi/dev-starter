@@ -47,7 +47,7 @@ export const States: Story = {
           name="email.send"
           label="Tedarikçiye E-posta"
           status="pending"
-          input={{ alıcı: "satis@kiyikahve.com.tr", konu: "Kasım siparişi: 40 kg Kıyı Harmanı" }}
+          input={{ alıcı: "satis@kiyikahve.example", konu: "Kasım siparişi: 40 kg Kıyı Harmanı" }}
           actions={
             <>
               <Button size="sm" variant="secondary">Reddet</Button>

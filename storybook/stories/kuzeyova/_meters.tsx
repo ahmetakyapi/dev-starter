@@ -429,7 +429,7 @@ function MeterList({ params, go }: PageProps) {
           <Metric icon={<WifiOff />} label="İletişim Yok" value={fmtNum(offline)} foot="Saha turuna ekle" to={{ page: "meters", params: { tab: "kesik" } }} />
           <Metric icon={<Wrench />} label="Arızalı / Şüpheli" value={fmtNum(faulty + suspect)} foot={`${faulty} arızalı · ${suspect} şüphe`} to={{ page: "meters", params: { tab: "bugun" } }} />
           <Metric icon={<Repeat />} label="Muayenesi Geçen" value={fmtNum(counts.muayene)} foot="Süresi dolan" to={{ page: "meters", params: { tab: "muayene" } }} />
-          <Metric icon={<ShieldAlert />} label="Kapak / Manyetik Alarm" value={fmtNum(counts.alarmli)} foot="Son 3 dönem" to={{ page: "meters", params: { tab: "alarmli" } }} />
+          <Metric icon={<ShieldAlert />} label="Müdahale Alarmı" value={fmtNum(counts.alarmli)} foot="Kapak ve manyetik, son 3 dönem" to={{ page: "meters", params: { tab: "alarmli" } }} />
         </MetricStrip>
 
         <Panel title="Sayaç Envanteri" note={`${fmtNum(sorted.length)} sonuç · ${SORTS.find((s) => s.value === ui.sort)?.label.toLowerCase()}`} id="sayac-liste">
@@ -750,7 +750,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
           <section aria-label="Tüketim ve Yük" className="grid gap-5 lg:grid-cols-2">
             <ChartCard label="Aylık Tüketim" value={fmtKwh(last.usage.total)} changeLabel={periodLabel(last.period)} id="tuketim-grafik" className="rounded-xl bg-overlay p-1.5 shadow-raised ring-1 ring-line">
               <AreaChart
-                title={`${m.serial} aylık tüketim`}
+                title={`${m.serial} Aylık Tüketim`}
                 labels={usagePeriods.map((r) => periodLabel(r.period).split(" ")[0].slice(0, 3))}
                 series={[{ label: "Tüketim", values: usagePeriods.map((r) => r.usage.total), series: 1 }]}
                 unit="kWh"
@@ -765,7 +765,7 @@ function MeterDetailBody({ m, go }: { m: Meter; go: PageProps["go"] }) {
               className="rounded-xl bg-overlay p-1.5 shadow-raised ring-1 ring-line"
               action={<SegmentedControl aria-label="Gün" size="sm" value={day} onValueChange={setDay} options={[{ value: "1", label: lost ? "Son Gün" : "Dün" }, { value: "2", label: "2 Gün" }, { value: "7", label: "7 Gün" }]} />}
             >
-              <AreaChart title={`${m.serial} ${dayLabel(profileDay)} saatlik talep`} labels={hourly.map((_, h) => String(h).padStart(2, "0"))} series={[{ label: "Talep", values: hourly, series: 3 }]} unit="kW" valueFormat={{ maximumFractionDigits: 2 }} height="h-44" />
+              <AreaChart title={`${m.serial} ${dayLabel(profileDay)} Saatlik Talep`} labels={hourly.map((_, h) => String(h).padStart(2, "0"))} series={[{ label: "Talep", values: hourly, series: 3 }]} unit="kW" valueFormat={{ maximumFractionDigits: 2 }} height="h-44" />
             </ChartCard>
           </section>
 

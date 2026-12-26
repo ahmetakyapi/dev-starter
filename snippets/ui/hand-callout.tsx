@@ -6,9 +6,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * El yazısıyla not ve çizilerek gelen ok: arayüzün bir noktasını kenardan
- * gösterir. Ribbon'ın canlı demosundaki "turn ribbon on" notu, menü
- * çubuğundaki küçük ikonu işaret eder; kimse aramadan bulur. Kullanım:
- * canlı demoda ilk dokunulacak yer, fiyat kartında "en çok seçilen",
+ * gösterir. Kullanım: canlı demoda ilk dokunulacak yer, fiyat kartında "en çok seçilen",
  * ekran görüntüsünde yeni özellik. Sayfada BİR, en çok iki tane.
  *
  * `mark-annotate`tan farkı: o metnin ÜSTÜNE çizer (altı çizgi, daire);
@@ -24,8 +22,12 @@ import { cn } from "@/lib/utils";
  *
  * ERİŞİLEBİLİRLİK: varsayılan süs (`aria-hidden`); söylediği şey sayfada
  * metin olarak da bulunmalı. `onClick` verilirse gerçek buton olur ve notun
- * kendisi adıdır (Ribbon'da not, demoyu açan butonun ikinci yoluydu).
+ * kendisi adıdır.
  * Hareketi azaltan kullanıcıda ok doğrudan çizili.
+ *
+ * Örnek:
+ *
+ *   <HandCallout direction="down-right">Buradan başla</HandCallout>
  */
 
 type Direction = "down-right" | "down-left" | "up-right" | "up-left";

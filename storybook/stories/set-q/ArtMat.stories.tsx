@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ürün arayüzünü dokulu bir \"tablo\" zemininin üstünde sergiler: boya katmanları (`strata`), kareli kağıt (`grid`) ya da sulu boya gök (`wash`). Kenar isteğe bağlı yırtık kağıt; `crop` pencerenin altını kırpar, `scrollInset` bandı görünüme girerken karta daraltır. Doku SVG filtresiyle token renklerinden üretilir (hex yok), palet ve temayla döner. Synaps, Lasso, Grain ve Veridical referans turundan (yalnız yapı).",
+          "Ürün arayüzünü dokulu bir \"tablo\" zemininin üstünde sergiler: boya katmanları (`strata`), kareli kağıt (`grid`) ya da sulu boya gök (`wash`). Kenar isteğe bağlı yırtık kağıt; `crop` pencerenin altını kırpar, `scrollInset` bandı görünüme girerken karta daraltır. Doku SVG filtresiyle token renklerinden üretilir (hex yok), palet ve temayla döner.",
       },
     },
   },

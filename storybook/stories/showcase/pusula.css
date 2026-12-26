@@ -1,5 +1,5 @@
 /*
- * Pusula'nın ürün kimliği (Ingot turu, 2026-11). Kataloğun genel token'ları
+ * Pusula'nın ürün kimliği (2026-11). Kataloğun genel token'ları
  * değişmez; yalnız Pusula'nın kökü (`[data-product="pusula"]`) altında:
  *
  * 1. GRAFİK PALETİ paletin kendi rengiyle kurulur. Önceki genel dizi (limon,
@@ -46,12 +46,12 @@
   --line-soft: rgb(255 255 255 / 0.065);
   /* Kart içi zemin açılınca genel soluk metin (#8a8a8a) 4,21:1'e düşüyordu
      (küçük metinde AA 4,5). #949496: karo 6,18 · kart 5,62 · kart içi 4,80;
-     gövde metninden (#a1a1a1) hala bir ton soluk. */
+     gövde metninden (#a1a1a1) hâlâ bir ton soluk. */
   --text-muted: #ababad;
   /* Değişti (2026-11-17, tasarım denetimi): kart içi panelin de üstündeki
      kabarık karoda (tarih hapı, depolama dökümü, ≈ rgb(62,62,64)) #949496
      4,13, gövde #a1a1a1 4,07 ölçüldü. Soluk #ababad → 4,66, gövde #bcbcbe →
-     5,6; ikisi arasında hala bir ton fark var. */
+     5,6; ikisi arasında hâlâ bir ton fark var. */
   --text-body: #bcbcbe;
   --chart-2: color-mix(in oklab, var(--primary) 62%, var(--page-bg));
   --chart-3: color-mix(in oklab, var(--text-strong) 42%, var(--page-bg));
@@ -135,7 +135,9 @@
   padding-inline: 1rem;
 }
 [data-product="pusula"] :is(.pusula-shell #icerik, .pusula-giris) :is(a, button):is(.bg-cta, .bg-primary.shadow-cta):hover { filter: none; background: var(--primary-hover); }
-[data-product="pusula"] .pusula-shell #icerik > div > header :is(a, button).rounded-md:not(.bg-primary) { border-radius: 999px; }
+/* One shape for every button of the product (matched by the base classes of Button,
+   StatefulButton and HoldButton), dialogs and sheets included: those render outside the shell. */
+:is([data-product="pusula"], :root:has([data-product="pusula"] .pusula-shell)) :is(a, button).rounded-md.font-semibold:is(.whitespace-nowrap, .touch-none) { border-radius: 999px; }
 /* Sayfa kökü: div.flex > PageBar (header) + gövde. Gövde her sayfa açılışında buğudan gelir. */
 .pusula-shell #icerik > div > header ~ * { animation: pusula-enter 480ms cubic-bezier(.22,1,.36,1) 80ms both; }
 @keyframes pusula-enter { from { opacity: 0; translate: 0 6px; filter: blur(2px); } }

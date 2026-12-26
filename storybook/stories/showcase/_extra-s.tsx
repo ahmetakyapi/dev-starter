@@ -95,7 +95,7 @@ export function NightSection() {
 
 function TemplatesPanel() {
   return (
-    <EdgeBlur scrollable label="Hazır akış şablonları" listClassName="gap-4 pb-1 lg:w-full" itemClassName="w-64 shrink-0 lg:w-auto lg:min-w-0 lg:flex-1">
+    <EdgeBlur scrollable label="Hazır Akış Şablonları" listClassName="gap-4 pb-1 lg:w-full" itemClassName="w-64 shrink-0 lg:w-auto lg:min-w-0 lg:flex-1">
       {TEMPLATES.map((t) => (
         <OfferCard
           key={t.title}
@@ -120,7 +120,7 @@ function TemplatesPanel() {
 function TeamsPanel() {
   return (
     <ArcCarousel
-      label="Ekibine göre akışlar"
+      label="Ekibine Göre Akışlar"
       visible={2}
       items={FLOWS.map((flow) => {
         const Icon = flow.icon;
@@ -156,7 +156,7 @@ function DescribePanel() {
           placeholder="Ör. iadeleri yönlendir"
           submitLabel="Akışı Kur"
           scopes={[
-            { value: "e-posta", label: "E-Posta", icon: <Mail aria-hidden /> },
+            { value: "e-posta", label: "E-posta", icon: <Mail aria-hidden /> },
             { value: "form", label: "Form", icon: <ListChecks aria-hidden /> },
             { value: "sohbet", label: "Sohbet", icon: <MessageCircle aria-hidden /> },
           ]}
@@ -170,7 +170,7 @@ function DescribePanel() {
       <CardFan
         // Kartlar açık durur: örtülen kartın adı ve künyesi kesilmesin.
         className="max-lg:hidden [--open-r:10]! [--open-x:0.62]! [--rest-r:7]! [--rest-x:0.62]!"
-        label="Üç alan: talepler, takvim, raporlar"
+        label="Üç Alan: Talepler, Takvim, Raporlar"
         cards={[
           { title: "Talepler", meta: `${OPEN_TICKETS.length} Açık`, tone: "chart-1" },
           { title: "Takvim", meta: `${EVENTS.length} Kayıt`, tone: "chart-5" },
@@ -213,7 +213,7 @@ export function FlowsSection() {
       </h2>
       <p className="mt-3 max-w-lg text-read text-body">Her akış kendi etiketleri, kuralları ve panosuyla gelir; ilk gün değiştirebilirsin.</p>
       <Tabs
-        aria-label="Akış kurma yolları"
+        aria-label="Akış Kurma Yolları"
         className="mt-8"
         items={[
           { value: "sablon", label: "Şablonlar", panel: <TemplatesPanel /> },

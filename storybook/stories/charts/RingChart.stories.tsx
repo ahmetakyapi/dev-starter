@@ -147,7 +147,7 @@ export const AllVariants: Story = {
         return (
           <GrafikHucre key={v.label} label={v.label}>
             <ChartCard id={`halka-${v.n}`} label={`Ziyaretçi · ${v.n} Kategori`} value={sayi(toplam(rings.map((r) => r.value)))}>
-              <RingChart title={`Tarayıcıya göre ziyaretçi, ${v.n} kategori`} rings={rings} thickness={v.thickness} gap={v.gap}>
+              <RingChart title={`Tarayıcıya Göre Ziyaretçi, ${v.n} Kategori`} rings={rings} thickness={v.thickness} gap={v.gap}>
                 <Orta rings={rings} />
               </RingChart>
             </ChartCard>

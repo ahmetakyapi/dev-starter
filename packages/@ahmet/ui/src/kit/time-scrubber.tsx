@@ -21,7 +21,10 @@ import { cn } from "../utils";
  * altında durur), bırakınca 200 ms ile oturur. Hareketi azaltanda geçiş
  * yok; konum yine anında güncellenir.
  *
- *   <TimeScrubber label="Günlük Özet Saati" value={570} onValueChange={setMinutes} />
+ *   export function SummaryTime() {
+ *     const [minutes, setMinutes] = useState(570);
+ *     return <TimeScrubber label="Günlük Özet Saati" value={minutes} onValueChange={setMinutes} />;
+ *   }
  */
 
 const PX = 14; // bir dilimin genişliği

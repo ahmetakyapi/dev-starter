@@ -23,6 +23,15 @@ import { cn } from '@/lib/utils'
  * yoğun tablolarda daha sessiz; `quiet` (Sakin Akış) şeffaf zemin + kıl halka,
  * renk yalnız metinde: tutar, sayaç, tür gibi bilgi hapları. `shape`: `pill` (varsayılan) ya da
  * `rounded` (8 piksel köşe; 24 piksel boyda 12 piksel zaten hap olurdu).
+ *
+ * Kullanım:
+ *
+ *   <div className="flex flex-wrap gap-2">
+ *     <Badge tone="success" dot>Tamamlandı</Badge>
+ *     <Badge tone="warning" dot>Bekliyor</Badge>
+ *     <Badge tone="danger" dot>Gecikti</Badge>
+ *     <Badge variant="outline">Taslak</Badge>
+ *   </div>
  */
 
 const TONES = {

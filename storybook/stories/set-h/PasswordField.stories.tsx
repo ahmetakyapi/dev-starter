@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yeni şifre belirlerken kurallar baştan ilerleme olarak görünür: karşılanan her kural listede işaretlenir ve dilimli çubuğa bir dilim ekler; güç sözcükle de yazılır (\"Zayıf / Orta / Güçlü\"). Varsayılan kurallar uzunluğu öne alır (12 karakter); `rules` ile değişir. Liste alanın `aria-describedby`ında; canlı bölge yalnız karşılanan kural sayısı değişince okunur. Giriş ekranında (`current-password`) kullanılmaz. scrolltide.co turundan.",
+          "Yeni şifre belirlerken kurallar baştan ilerleme olarak görünür: karşılanan her kural listede işaretlenir ve dilimli çubuğa bir dilim ekler; güç sözcükle de yazılır (\"Zayıf / Orta / Güçlü\"). Varsayılan kurallar uzunluğu öne alır (12 karakter); `rules` ile değişir. Liste alanın `aria-describedby`ında; canlı bölge yalnız karşılanan kural sayısı değişince okunur. Giriş ekranında (`current-password`) kullanılmaz.",
       },
     },
   },

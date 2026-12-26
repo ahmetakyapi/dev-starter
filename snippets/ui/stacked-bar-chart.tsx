@@ -8,7 +8,6 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  * Yığılı sütun grafiği: aynı günün (haftanın, ayın) toplamı ve neyden
  * oluştuğu. Her sütun birkaç serinin üst üste yığılmış hali; "Gün başına
  * kredi" gibi bir toplamın hangi otomasyondan geldiğini göstermek için.
- * baobun.studio panosunun ("Credits per day") davranışı; kod alınmadı.
  *
  * NE ZAMAN DEĞİL: tek seri `track-bar-chart`, iki dönemin kıyası
  * `area-chart`. Yığılı çubukta alttaki dışındaki seriler ortak tabanda
@@ -41,7 +40,7 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  * fonksiyon (`format`) geçirilemez; sunucu sayfasında varsayılan biçimi
  * kullan ya da biçimi içeren küçük bir istemci sarmalayıcı yaz.
  *
- *   <StackedBarChart title="Gün başına kredi" series={[{ name: "Destek", color: 4 }]}
+ *   <StackedBarChart title="Gün Başına Kredi" series={[{ name: "Destek", color: 4 }]}
  *     data={[{ label: "Pzt", values: [40] }]} highlight={0} unit="/gün" />
  */
 

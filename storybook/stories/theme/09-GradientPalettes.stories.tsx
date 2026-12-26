@@ -147,7 +147,7 @@ function DegradeSayfasi() {
               code={`<section className="${first.css} ${INK[first.ink]}">\n  <h1 className="text-hero">${first.title}</h1>\n</section>`}
             />
             <CodeBlock title="CSS" code={`.kapak {\n  background-image: var(${first.variable});\n}`} />
-            <CodeBlock title="JS (OG, canvas, e-posta)" code={`import { gradientPalettes } from "@ahmetakyapi/theme";\n\nconst { value, stops, ink } = gradientPalettes.${shown[0]?.[0] ?? ENTRIES[0][0]};`} />
+            <CodeBlock title="JS (OG, Canvas, E-posta)" code={`import { gradientPalettes } from "@ahmetakyapi/theme";\n\nconst { value, stops, ink } = gradientPalettes.${shown[0]?.[0] ?? ENTRIES[0][0]};`} />
           </div>
         </div>
       </Section>

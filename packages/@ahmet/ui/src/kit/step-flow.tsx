@@ -23,20 +23,38 @@ import { cn } from "../utils";
  * (ikincil solda, birincil sağda). Adım değişince bütün ekran birlikte
  * buğulanıp gider, yeni adımın parçaları yukarıdan aşağı sırayla buğudan
  * çıkar; başlık aynı yerde çapraz geçer. Randevu Akışı turu (19 Aralık
- * 2026), yalnız davranış ve ölçüler.
+ * 2026).
  *
  * KULLANIM:
  *
- *   <StepFlow step={step} total={8} onStepChange={setStep} label="Hesap Kurulumu">
- *     <StepLayout brand={<Marka />} preview={<Onizleme />} bar={<Cubuk />}>
- *       <StepHeading>Bağlantını Seç</StepHeading>
- *       <StepItem order={1}><p>…</p></StepItem>
- *     </StepLayout>
- *   </StepFlow>
+ *   export function AccountSetup() {
+ *     const [step, setStep] = useState(0);
+ *     return (
+ *       <StepFlow step={step} total={2} onStepChange={setStep} label="Hesap Kurulumu">
+ *         <StepLayout
+ *           brand={<span className="text-base font-semibold text-strong">Hesap Kurulumu</span>}
+ *           bar={
+ *             step === 0 ? (
+ *               <StepAction to={1}>Ekibini Davet Et</StepAction>
+ *             ) : (
+ *               <>
+ *                 <StepBack />
+ *                 <StepAction arrow={false} onClick={() => setStep(0)}>Kurulumu Bitir</StepAction>
+ *               </>
+ *             )
+ *           }
+ *         >
+ *           <StepHeading>{step === 0 ? "Deponu Adlandır" : "Ekibini Davet Et"}</StepHeading>
+ *           <StepItem order={1}>
+ *             <p className="text-base text-muted">{step === 0 ? "Siparişler bu adla etiketlenir." : "Davet bağlantısı e-posta ile gider."}</p>
+ *           </StepItem>
+ *         </StepLayout>
+ *       </StepFlow>
+ *     );
+ *   }
  *
- *   // çubukta: bekleyen iş varsa spinner, bitince bir sonraki adım
- *   <StepAction to={2} task={() => saveSlug(slug)}>Bağlantımı Al</StepAction>
- *   <StepBack />
+ * Çubukta bekleyen iş varsa `StepAction task={…}` ile verilir: iş sürerken
+ * spinner görünür, bitince bir sonraki adıma geçilir.
  *
  * `step` ve `onStepChange` çağıranındır (adresle ya da durumla sürülür).
  * `StepLayout`un üç bölgesi (içerik, önizleme, çubuk) ve başlık sağı ayrı
@@ -161,7 +179,7 @@ export function StepFlow({ step, total, onStepChange, label, announce = defaultA
   const [startStep] = useState(step);
   const [moved, setMoved] = useState(false);
   if (!moved && step !== startStep) setMoved(true);
-  const still = !moved && !animateFirst;
+  const still = !moved && (!animateFirst || reduced); // reduced motion: the first paint is never faded
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const spinning = useDelayedFlag(busy, SPIN_DELAY, SPIN_MIN);
@@ -544,7 +562,7 @@ export function StepLayout({ brand, aside, children, preview, previewLabel = "Ö
         className,
       )}
     >
-      <header className="flex min-h-16 min-w-0 items-center justify-between gap-4 px-5 pt-5 [grid-area:head] sm:px-10 lg:pt-7">
+      <header className="flex min-h-16 min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pt-5 [grid-area:head] sm:px-10 lg:pt-7">
         <div className="shrink-0">{brand}</div>
         {aside ? <StepFrame className="min-w-0 justify-items-end">{aside}</StepFrame> : null}
       </header>

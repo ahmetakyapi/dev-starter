@@ -27,7 +27,7 @@ const meta = {
       },
     },
   },
-  args: { word: "Kıyı", caption: "Yeni Yazı Tipi · 2026", handle: "@kiyi.studio", stretch: "wide", background: <Wallpaper scene="aurora" /> },
+  args: { word: "Kıyı", caption: "Yeni Yazı Tipi · 2026", handle: "@kiyi.example", stretch: "wide", background: <Wallpaper scene="aurora" /> },
   render: (args) => (
     <div style={POSTER_FONTS} className="mx-auto max-w-xl">
       <TypePoster {...args} className="aspect-[4/5] w-full" />
@@ -70,7 +70,7 @@ export const Variants: Story = {
           />
         </Cell>
         <Cell label='tone="page", arka plansız'>
-          <TypePoster word="Pusula" caption="Sürüm 3" handle="pusula.app" tone="page" stretch="wide" className="aspect-[4/5] w-full" />
+          <TypePoster word="Pusula" caption="Sürüm 3" handle="pusula.example" tone="page" stretch="wide" className="aspect-[4/5] w-full" />
         </Cell>
         <Cell label='tone="dark", açık zemin'>
           <TypePoster word="Ada" caption="Fırın · Bozcaada" handle="@adafirin" tone="dark" stretch="wide" background={<div className="bg-horizon-sunrise" />} className="aspect-[4/5] w-full" />

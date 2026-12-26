@@ -31,7 +31,7 @@ function GuidesPanel() {
   return (
     <div className={`${PANEL} grid gap-8 p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:p-10`}>
       <div>
-        <h3 className="text-title font-medium text-strong">Ekibin İlk Haftası İçin</h3>
+        <h3 className="text-title font-medium text-strong">Ekibin İlk Haftası için</h3>
         <p className="mt-2 max-w-md text-read text-body">Kurulumdan ilk yanıta iki kısa rehber; ekibe yeni katılan ilk gün ikisini okur.</p>
       </div>
       <div className="flex flex-wrap justify-center gap-6 sm:gap-10">
@@ -56,7 +56,7 @@ function ReleasePanel() {
           </div>
         }
         strip={
-          <ul role="list" aria-label="Sürüm 3 ile gelenler" className="grid gap-3 text-center text-base sm:grid-cols-3">
+          <ul role="list" aria-label="Sürüm 3 ile Gelenler" className="grid gap-3 text-center text-base sm:grid-cols-3">
             <li>Talep Başına Ortak Not</li>
             <li>Asistan Taslağında Kaynak</li>
             <li>Takvimde Vardiya Görünümü</li>
@@ -68,7 +68,7 @@ function ReleasePanel() {
       </FramedHero>
       <NoticeDeck
         className="w-full pb-3 pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:min-w-11"
-        label="Pusula duyuruları"
+        label="Pusula Duyuruları"
         items={[
           { id: "surum", eyebrow: "3.1", title: "Pencere Şeridi ve Kısayol Paleti", body: "Şeritte pencereler arasında klavyeyle gez." },
           { id: "canli", eyebrow: "Etkinlik", title: "6 Kasım Cuma 20.00'de Soru ve Cevap", body: "Yeni gelen kutusunu birlikte geziyoruz." },

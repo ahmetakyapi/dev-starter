@@ -12,16 +12,16 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yardım merkezi ve kaynak kütüphanesi konu karosu: yumuşak renkli ikon karosu, başlık, açıklama, \"12 makale →\". Kartın tamamı tek bağlantıdır (gerilmiş bağlantı); ekran okuyucu bağlantı adını \"Başlangıç\", açıklamasını \"12 makale\" diye okur. MailPulse yardım merkezinden (yapı).",
+          "Yardım merkezi ve kaynak kütüphanesi konu karosu: yumuşak renkli ikon karosu, başlık, açıklama, \"12 makale →\". Kartın tamamı tek bağlantıdır (gerilmiş bağlantı); ekran okuyucu bağlantı adını \"Başlangıç\", açıklamasını \"12 makale\" diye okur.",
       },
     },
   },
   args: { href: "#", title: "Başlangıç", description: "İlk kurulum", meta: "12 makale", icon: <Rocket />, tone: "chart-3" },
   render: () => (
-    <div className="mx-auto max-w-4xl p-6">
+    <div className="w-[min(100vw-2rem,56rem)]">
       <CategoryGrid>
         <CategoryCard href="#baslangic" title="Başlangıç" description="Çalışma alanını kur, ekibi ekle ve ilk talebi yanıtla." meta="12 makale" icon={<Rocket />} tone="chart-3" />
-        <CategoryCard href="#eposta" title="E-Posta ve Teslimat" description="Alan adı, doğrulama ve gelen kutusu eşleştirme." meta="18 makale" icon={<Mail />} tone="chart-2" />
+        <CategoryCard href="#eposta" title="E-posta ve Teslimat" description="Alan adı, doğrulama ve gelen kutusu eşleştirme." meta="18 makale" icon={<Mail />} tone="chart-2" />
         <CategoryCard href="#ekip" title="Ekip ve Yetkiler" description="Rol, davet ve erişim ayarları." meta="14 makale" icon={<Users />} tone="success" />
         <CategoryCard href="#odeme" title="Ödeme ve Faturalar" description="Planlar, faturalar ve vergi bilgileri." meta="11 makale" icon={<CreditCard />} tone="warning" />
         <CategoryCard href="#otomasyon" title="Otomasyonlar" description="Tetikleyici ve koşullarla tekrarlayan işleri devret." meta="9 makale" icon={<Zap />} tone="primary" />

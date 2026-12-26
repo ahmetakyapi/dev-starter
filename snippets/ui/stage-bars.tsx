@@ -28,6 +28,16 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  *
  * İkon dolgunun üstünde `text-chart-ink`: seri renkleri iki temada da açık
  * pastel, ikon ikisinde de koyu kalır.
+ *
+ *   <StageBars
+ *     title="Kayıt Hunisi"
+ *     stages={[
+ *       { label: "Ziyaret", value: 1180 },
+ *       { label: "Kayıt", value: 790 },
+ *       { label: "Aktif", value: 420 },
+ *       { label: "Ücretli", value: 160 },
+ *     ]}
+ *   />
  */
 
 type Stage = { label: ReactNode; value: number; icon?: ReactNode; note?: ReactNode };

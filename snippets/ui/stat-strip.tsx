@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * İstatistik şeridi: tanıtım sayfasında 3-4 büyük sayı, altında birer etiket,
- * aralarında ince dikey ayraç (Synais "500+ · 80% · $20B+"). Sunucu bileşeni,
+ * aralarında ince dikey ayraç. Sunucu bileşeni,
  * sayı düz metin (yuvarlanan sayı için `digit-roll`/`animated-number`).
  *
  * KURAL (guides/08 veri dürüstlüğü): doğrulanamayan sayı yazma. "Mutlu
@@ -20,7 +20,14 @@ import { cn } from "@/lib/utils";
  * `numberClassName`: sayının fontu (varsayılan display; serif vurgu için
  * projenin vurgu font sınıfını ver).
  *
- *   <StatStrip items={[{ value: "99%", label: "İşlem başarı oranı" }, …]} divided />
+ *   <StatStrip
+ *     divided
+ *     items={[
+ *       { value: "%99", label: "İşlem Başarı Oranı" },
+ *       { value: "1.200", label: "Aktif Ekip" },
+ *       { value: "4 dk", label: "Ortalama Kurulum" },
+ *     ]}
+ *   />
  */
 
 export type StripItem = { value: ReactNode; label: ReactNode };
@@ -47,12 +54,13 @@ export function StatStrip({
         <div
           key={index}
           className={cn(
-            "flex min-w-0 flex-col-reverse items-center gap-2 px-4 text-center",
+            // justify-end = top in a reversed column: the numbers share a line even if one label wraps.
+            "flex min-w-0 flex-col-reverse items-center justify-end gap-2 px-4 text-center",
             divided && index % perRow !== 0 && (dark ? "sm:border-l sm:border-page/25" : "sm:border-l sm:border-line"),
           )}
         >
           <dt className={cn("text-base text-balance", dark ? "text-page/70" : "text-soft")}>{item.label}</dt>
-          <dd className={cn("max-w-full text-display tracking-tight tabular-nums [overflow-wrap:anywhere]", numberClassName, dark ? "text-page" : "text-strong")}>
+          <dd className={cn("max-w-full text-heading tracking-tight [overflow-wrap:anywhere] sm:text-display", numberClassName, dark ? "text-page" : "text-strong")}>
             {item.value}
           </dd>
         </div>

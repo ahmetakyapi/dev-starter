@@ -16,6 +16,8 @@ type FieldProps = Omit<ComponentProps<"input">, "id"> & {
  * Doğrulama sunucuda (`lib/validation.ts`); tarayıcı doğrulaması yalnızca
  * ilk savunma. Kullanım örneği: nextjs-fullstack şablonundaki
  * `components/ExampleForm.tsx`.
+ *
+ *   <Field label="E-posta" name="email" type="email" autoComplete="email" hint="Fatura bu adrese gider." required />
  */
 export function Field({ label, error, hint, className, name, ...props }: FieldProps) {
   const id = useId();

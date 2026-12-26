@@ -38,13 +38,13 @@ export const Connect: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Entegrasyonlar" })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Kargo uygulamasını bağla" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Kargo Uygulamasını Bağla" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog");
     await expect(within(dialog).getByText("Sipariş ve alıcıları okur")).toBeInTheDocument();
-    await userEvent.click(within(dialog).getByRole("button", { name: "Kargo ile bağlan" }));
-    // Kart bağlı olur: "Kargo uygulamasını bağla" butonu kalkar, bildirim çıkar.
-    await waitFor(() => expect(canvas.queryByRole("button", { name: "Kargo uygulamasını bağla" })).toBeNull());
-    await expect(await within(canvasElement.ownerDocument.body).findByText("Kargo bağlandı")).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Kargo ile Bağlan" }));
+    // Kart bağlı olur: "Kargo Uygulamasını Bağla" butonu kalkar, bildirim çıkar.
+    await waitFor(() => expect(canvas.queryByRole("button", { name: "Kargo Uygulamasını Bağla" })).toBeNull());
+    await expect(await within(canvasElement.ownerDocument.body).findByText("Kargo Bağlandı")).toBeInTheDocument();
   },
 };
 
@@ -58,6 +58,6 @@ export const Detail: Story = {
     const panel = await body.findByRole("dialog");
     await expect(within(panel).getByRole("button", { name: /Bağlantıyı Kes/ })).toBeInTheDocument();
     await userEvent.click(within(panel).getByRole("tab", { name: "Olaylar" }));
-    await expect(within(panel).getByRole("switch", { name: /Yeni ücretli abone/ })).toBeChecked();
+    await expect(within(panel).getByRole("switch", { name: /Yeni Ücretli Abone/ })).toBeChecked();
   },
 };

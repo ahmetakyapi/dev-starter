@@ -140,10 +140,10 @@ export function ProfileIntroCell() {
         updated="2026-10-30"
         cta={{ label: "Görüşme Planla", href: "#gorusme" }}
         links={[
-          { label: "Sosyal Ağ", href: "https://ornek.com/ece", icon: AtSign, motion: "bounce" },
+          { label: "Sosyal Ağ", href: "https://ornek.example/ece", icon: AtSign, motion: "bounce" },
           { label: "Yazılar", href: "#yazilar", icon: PenLine, motion: "wiggle" },
         ]}
-        email="ece@ornek.com"
+        email="ece@ornek.example"
       >
         <p>{BRAND.city}&rsquo;de {BRAND.name}&rsquo;nin ürün ve marka tasarımını yapıyorum.</p>
       </ProfileIntro>
@@ -293,14 +293,14 @@ export function PhaseChecklistCell() {
             id: "hazirlik",
             title: "Hazırlık",
             items: [
-              { id: "makine", title: "Espresso makinesi", kind: "manual", state: "ready" },
-              { id: "stok", title: "İlk stok siparişi", kind: "form", state: "locked", waitingOn: { label: "Espresso makinesi" } },
+              { id: "makine", title: "Espresso Makinesi", kind: "manual", state: "ready" },
+              { id: "stok", title: "İlk Stok Siparişi", kind: "form", state: "locked", waitingOn: { label: "Espresso makinesi" } },
             ],
           },
           {
             id: "acilis",
             title: "Açılış",
-            items: [{ id: "tadim", title: "Açılış tadımı", kind: "scheduled", state: "locked", unlocksAt: "2026-12-05" }],
+            items: [{ id: "tadim", title: "Açılış Tadımı", kind: "scheduled", state: "locked", unlocksAt: "2026-12-05" }],
           },
         ]}
       />
@@ -333,7 +333,7 @@ export function ApprovalCardCell() {
       <div className="grid gap-3">
         <ApprovalCard
           icon={<PackageCheck />}
-          title={`${CAFES[0].label} şubesine 24 kg iade onaylansın mı?`}
+          title={`${CAFES[0].label} Şubesine 24 kg İade Onaylansın mı?`}
           description={<p>Tutar şubenin bakiyesine eklenecek; kargo firmasına iade kaydı açılacak.</p>}
           people={[{ name: "Selin Başaran" }]}
           note={false}

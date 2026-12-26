@@ -28,9 +28,11 @@ import { cn } from "../utils";
  *
  *   <AuditLog
  *     label="Denetim Günlüğü"
- *     entries={[{ id: "1", at: "2026-11-21T10:40:00+03:00", when: "21 Kas 10:40", actor: "Aylin Yıldırım",
- *       action: "Tarife güncelledi", target: "T-AG-KONUT", before: "₺3,12", after: "₺3,28" }]}
- *     toolbar={<ActiveFilters … />}
+ *     entries={[
+ *       { id: "1", at: "2026-11-21T10:40:00+03:00", when: "21 Kas 10:40", actor: "Aylin Yıldırım", action: "Tarife güncelledi", target: "Konut Tarifesi", before: "₺3,12", after: "₺3,28" },
+ *       { id: "2", at: "2026-11-21T09:15:00+03:00", when: "21 Kas 09:15", actor: "Can Öztürk", action: "Kullanıcı davet etti", target: "deniz@ornek.com" },
+ *       { id: "3", at: "2026-11-20T17:02:00+03:00", when: "20 Kas 17:02", actor: "Mert Demir", action: "Faturayı silmeyi denedi", target: "FTR-1042", denied: true },
+ *     ]}
  *   />
  */
 

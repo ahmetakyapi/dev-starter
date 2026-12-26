@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * değiştirdiği. Başlıkta dosya yolu ve `+12 −3` sayaçları; gövdede satır
  * numaralı BİRLEŞİK görünüm (eski ve yeni tek sütunda). Kart katlanır;
  * değişmeyen uzun aralıklar "… 24 satır" diye iner ve basınca açılır.
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  * NE ZAMAN: kod ajanının düzenlemesi, sürüm karşılaştırması, onay bekleyen
  * yapılandırma değişikliği. NE ZAMAN DEĞİL: tek bir değerin iki yazılışı
@@ -42,8 +42,15 @@ import { cn } from "@/lib/utils";
  * Katlanmış aralık bir buton: "24 değişmeyen satırı göster". Giriş
  * animasyonu yok; ok dönüşü hareket azaltmada anında.
  *
- *   <FileDiff path="lib/fiyat.ts" lines={parsePatch(yama)} />
- *   <FileDiff path="app/sepet/page.tsx" lines={satirlar} streaming={akiyor} collapseOnDone />
+ *   <FileDiff
+ *     path="lib/fiyat.ts"
+ *     lines={[
+ *       { type: "ctx", text: "export function total(price: number) {", oldStart: 1, newStart: 1 },
+ *       { type: "del", text: "  return price * 1.18;" },
+ *       { type: "add", text: "  return price * 1.2;" },
+ *       { type: "ctx", text: "}" },
+ *     ]}
+ *   />
  */
 
 export type DiffLine = {
@@ -152,7 +159,7 @@ export function FileDiff({
   lines: readonly DiffLine[];
   /** Dosyanın durumu; `modified` dışında başlıkta künye çıkar. */
   status?: "modified" | "added" | "deleted" | "renamed";
-  /** Satırlar hala geliyor. */
+  /** Satırlar hâlâ geliyor. */
   streaming?: boolean;
   /** Akış bitince kart kendiliğinden kapansın (kullanıcı dokunmadıysa). */
   collapseOnDone?: boolean;

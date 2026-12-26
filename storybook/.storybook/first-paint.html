@@ -1,0 +1,26 @@
+<!-- The catalog's outline, painted before Storybook's scripts arrive (on a slow phone that is
+     several seconds of blank page). scripts/seo-head.mjs puts it inside #root; Storybook's first
+     render replaces it. Sizes follow the real shell: bar 40 px, sidebar 300 / 84 px / none. -->
+<style>
+  .ds-fp { position: fixed; inset: 0; display: grid; grid-template: 40px 1fr / 300px 1fr; background: var(--ds-shell); font: 500 13px/1.4 "Inter", system-ui, sans-serif; color: var(--ds-muted); }
+  .ds-fp i { display: block; border-radius: 8px; background: var(--ds-line); }
+  .ds-fp__side { grid-row: 1 / 3; display: grid; align-content: start; gap: 14px; padding: 22px 20px; border-right: 1px solid var(--ds-line); overflow: hidden; }
+  .ds-fp__side i { height: 14px; }
+  .ds-fp__side i:first-child { width: 30px; height: 30px; }
+  .ds-fp__side i:nth-child(2) { height: 34px; margin-bottom: 12px; }
+  .ds-fp__side i:nth-child(3n) { width: 62%; }
+  .ds-fp__bar { background: var(--ds-fp-page); border-bottom: 1px solid var(--ds-line); }
+  .ds-fp__page { display: grid; align-content: start; gap: 24px; padding: 40px 32px; background: var(--ds-fp-page); overflow: hidden; }
+  .ds-fp__page > i { width: min(280px, 60%); height: 30px; }
+  .ds-fp__page > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .ds-fp__page > div i { aspect-ratio: 16 / 10; border-radius: 12px; }
+  :root { --ds-fp-page: #fff; }
+  :root[data-theme="dark"] { --ds-fp-page: #0c0c0d; }
+  @media (max-width: 1023px) { .ds-fp { grid-template-columns: 84px 1fr; } .ds-fp__side i { width: 44px !important; } .ds-fp__page > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 599px) { .ds-fp { grid-template-columns: minmax(0, 1fr); } .ds-fp__side { display: none; } .ds-fp__page { padding: 24px 16px; } .ds-fp__page > div { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="ds-fp" role="status">
+  <div class="ds-fp__side" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ds-fp__bar"></div>
+  <div class="ds-fp__page"><span>Katalog Açılıyor…</span><i aria-hidden="true"></i><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>

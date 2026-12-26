@@ -1,8 +1,11 @@
 import { createElement } from "react";
 import { addons, type API } from "storybook/manager-api";
 import { GLOBALS_UPDATED, SET_GLOBALS, STORY_PREPARED } from "storybook/internal/core-events";
-import { THEMES, lightTheme, paletteCss } from "./manager-theme";
+import { firstLook, rememberLook } from "./look";
+import { THEMES, paletteCss } from "./manager-theme";
 import { mountSearch } from "./search-ui";
+import { storyIndex } from "./story-index";
+import { DRAWER_CLOSE, DRAWER_OPEN, mountDrawerTop, mountLost, mountNames, mountRail, mountReady, mountRecents, mountSkipLink, mountTreeFocus } from "./shell";
 import { PALETTES } from "./palettes";
 import { palettes } from "../../packages/@ahmet/theme/tokens";
 
@@ -35,8 +38,14 @@ function renderLabel(item: Item) {
   );
 }
 
+/** `?globals=theme:dark;palette:violet` wins over the visitor's own choice. */
+const startLook = () => {
+  const inAddress = new URLSearchParams(location.search).get("globals")?.split(";").map((pair) => pair.split(":")) ?? [];
+  return { ...firstLook(), ...Object.fromEntries(inAddress) } as Record<string, string>;
+};
+
 addons.setConfig({
-  theme: lightTheme,
+  theme: THEMES[startLook().theme === "dark" ? "dark" : "light"],
   // showRoots kapalı: açıkken tek düzeyli başlıklar (Vitrin, Başlangıç) her
   // zaman bölüm başlıklarının ÜSTÜNE çıkıyor ve storySort sırası bozuluyordu.
   sidebar: { showRoots: false, renderLabel },
@@ -44,6 +53,8 @@ addons.setConfig({
   // edit moduna giriyoruz, çıkmak zor"): odak kenar çubuğundayken F/S/A/T/D'ye yanlışlıkla
   // basmak tam ekranı, kenar çubuğunu, paneli ve araç çubuğunu değiştiriyordu.
   enableShortcuts: false,
+  // The addon panel (props, events, accessibility) is opt-in: it took a third of every preview.
+  showPanel: false,
 });
 
 /* Düzen koruması: Storybook düzeni (tam ekran, gizli kenar çubuğu, gizli araç çubuğu)
@@ -105,6 +116,7 @@ addons.register("dev-starter/theme-sync", (api: API) => {
   document.head.appendChild(style);
 
   let current = "";
+  let chosen: string | undefined;
   const apply = (globals: Record<string, unknown> | undefined) => {
     const mode = globals?.theme === "dark" || globals?.theme === "Koyu" ? "dark" : "light";
     const palette = String(globals?.palette ?? "signature");
@@ -116,21 +128,33 @@ addons.register("dev-starter/theme-sync", (api: API) => {
       api.setOptions({ theme: THEMES[mode] });
     }
   };
-  apply(undefined);
-  api.on(SET_GLOBALS, ({ globals }: { globals: Record<string, unknown> }) => apply(globals));
-  api.on(GLOBALS_UPDATED, ({ globals }: { globals: Record<string, unknown> }) => apply(globals));
+  apply(startLook());
+  const pick = (globals: Record<string, unknown>) => `${globals.theme}/${globals.palette}`;
+  api.on(SET_GLOBALS, ({ globals }: { globals: Record<string, unknown> }) => {
+    chosen = pick(globals);
+    apply(globals);
+  });
+  api.on(GLOBALS_UPDATED, ({ globals, userGlobals = globals }: { globals: Record<string, unknown>; userGlobals?: Record<string, unknown> }) => {
+    apply(globals);
+    // Only a switch by the visitor is remembered: a story's own theme and a shared link are not a choice.
+    const now = pick(userGlobals);
+    if (chosen !== undefined && chosen !== now) rememberLook(userGlobals);
+    chosen = now;
+  });
 });
 
-/* Sayfa niteliğindeki hikayelerde (kapak, vitrin, örnek uygulama) eklenti
+/* Sayfa niteliğindeki hikayelerde (tanıtım, vitrin, örnek uygulama) eklenti
    paneli kapanır: kapak ilk ekranın üçte birini "This story has no controls"
    kutusuna veriyordu. Panel yalnız BİZ kapattıysak geri açılır; kullanıcı
    kendi kapattıysa bileşen sayfasına geçince kapalı kalır. */
-const PAGE_STORIES = /^(cover|showcase|demo-app|portal|start|pattern-library|references|landing|gallery)--/;
+const PAGE_STORIES = /^(cover|showcase|demo-app|portal|start|pattern-library|references|landing|gallery|heroes|landings|sections|screens|projects|coverage|components|colors|palettes|horizon-gradients|gradient-palettes|typography|surfaces|chart-colors|motion|calm-rhythm|sheen-gradients)--/;
 
 addons.register("dev-starter/page-stories", (api: API) => {
   let hiddenByUs = false;
   api.on(STORY_PREPARED, ({ id }: { id: string }) => {
     const page = PAGE_STORIES.test(id);
+    // These pages have no props: the button opened an empty panel (hidden in manager-head.html).
+    document.documentElement.toggleAttribute("data-ds-page", page);
     if (page && api.getIsPanelShown()) {
       api.togglePanel(false);
       hiddenByUs = true;
@@ -145,6 +169,19 @@ addons.register("dev-starter/page-stories", (api: API) => {
    yazınca Aramalı Liste çıkmıyordu). Yerine search-ui.ts: Türkçe/İngilizce ad, kod adı,
    eş anlam, örnek adı ve açıklamada arar, harf hatası affeder; ⌘K, Ctrl+K ya da "/". */
 addons.register("dev-starter/search", (api: API) => mountSearch(api));
+
+/* Shell pieces Storybook has no API for (shell.ts): Turkish control names, the narrow
+   tablet sidebar, "Son Bakılanlar" and the ready flag that pretty-url.js waits for. */
+addons.register("dev-starter/shell", (api: API) => {
+  mountReady(api);
+  mountLost(api);
+  mountNames();
+  mountRail(api);
+  mountTreeFocus();
+  mountSkipLink();
+  mountDrawerTop();
+  mountRecents(api);
+});
 
 /* Telefondaki alt çubuk etiketi: Storybook bütün ata yolunu "/" ile birleştiriyor
    ("Tanıtım/Tanıtım", "Bileşenler/Başlık ve Metin/Bölüm Başlığı/Varsayılan"). Kural:
@@ -161,16 +198,19 @@ addons.register("dev-starter/mobile-crumb", (api: API) => {
     if (!parent || parent.type !== "component") return story.name;
     const docs = (parent.children ?? []).filter((id) => id.endsWith("--docs")).length;
     const pages = (parent.children?.length ?? 0) - docs;
-    return pages <= 1 ? parent.name : `${parent.name}/${story.name}`;
+    return pages <= 1 || story.type === "docs" || story.name === parent.name ? parent.name : `${parent.name}/${story.name}`;
   };
   const apply = () => {
     const bar = document.querySelector(".sb-bar");
     if (!bar) return;
     const text = label();
     if (!text) return;
-    const btn = bar.querySelector<HTMLElement>('button[aria-label="Open navigation menu"]');
+    const btn = bar.querySelector<HTMLElement>(DRAWER_OPEN);
     const shown = btn?.querySelector("p, span:last-child");
     if (shown && shown.textContent !== text) shown.textContent = text;
+    // The name starts with what the button does and ends with the text on it.
+    const name = `Kataloğu Aç: ${text}`;
+    if (btn && btn.getAttribute("aria-label") !== name) btn.setAttribute("aria-label", name);
     const current = bar.querySelector('[aria-current="page"]');
     if (current && current.textContent !== text) current.textContent = text;
   };
@@ -199,7 +239,7 @@ addons.register("dev-starter/nav-tools", (api: API) => {
   };
   const close = () => {
     const mobile = document.getElementById("storybook-mobile-menu");
-    const closeBtn = mobile?.querySelector<HTMLButtonElement>('button[aria-label="Close menu"]');
+    const closeBtn = mobile?.querySelector<HTMLButtonElement>(DRAWER_CLOSE);
     if (closeBtn) closeBtn.click();
     else api.toggleNav(false);
   };
@@ -217,11 +257,21 @@ addons.register("dev-starter/nav-tools", (api: API) => {
         .forEach((toggle) => toggle.click());
     });
   };
+  // The published build has no testing addon, so no bottom slot either: bring our own.
+  const ownSlot = () => {
+    const region = document.getElementById("storybook-sidebar-region");
+    if (!region) return null;
+    const slot = document.createElement("div");
+    slot.id = "sidebar-bottom-wrapper";
+    slot.className = "ds-own-slot";
+    region.append(slot);
+    return slot;
+  };
   const place = () => {
     // Alt yuva: addon-vitest'in "Run tests" kutusunun yeri (içeriği CSS ile gizli). Telefon
     // çekmecesinde o yuva yok: araçlar çekmecenin dibine sabitlenir (`ds-navtools--drawer`).
     const drawer = document.getElementById("storybook-mobile-menu");
-    const menu = document.getElementById("sidebar-bottom-wrapper") ?? drawer;
+    const menu = document.getElementById("sidebar-bottom-wrapper") ?? drawer ?? ownSlot();
     if (!menu || menu.querySelector(".ds-navtools")) return;
     const bar = document.createElement("div");
     bar.className = menu === drawer ? "ds-navtools ds-navtools--drawer" : "ds-navtools";
@@ -282,13 +332,14 @@ type FilterItem = { id?: string; type?: string; title?: string; tags?: string[] 
 addons.register("dev-starter/one-page-per-component", (api: API) => {
   // İlk çizimde etiketle (autodocs) süz; index.json gelince "belgesi olan her başlık"la
   // (bazı hikayeler autodocs etiketini kendi `tags`iyle eziyor, belge sayfası yine var).
-  // Kapak'ın eski uzun sürümü (Sergi) ağaçta yok: kapakla aynı içerik, iki kopya kafa karıştırıyordu; adresi ve testi duruyor.
+  // Tanıtım'ın eski uzun sürümü (Sergi) ağaçta yok: kapakla aynı içerik, iki kopya kafa karıştırıyordu; adresi ve testi duruyor.
+  // "Ekranlar/…" stories are shown by the example galleries (Hero, Landing, Bölümler, Uygulama
+  // Ekranları): their addresses and tests stay, the tree does not list them twice.
   const keep = (docs?: Set<string>) => (item: FilterItem) =>
-    item.id !== "cover--exhibit" && (item.type !== "story" || item.title === "Pusula" || !(docs ? docs.has(item.title ?? "") : item.tags?.includes("autodocs")));
+    item.id !== "cover--exhibit" && !item.title?.startsWith("Ekranlar/") && (item.type !== "story" || item.title === "Pusula" || !(docs ? docs.has(item.title ?? "") : item.tags?.includes("autodocs")));
   api.experimental_setFilter("one-page", keep());
-  fetch("./index.json")
-    .then((r) => r.json())
-    .then((index: { entries: Record<string, FilterItem> }) => {
+  storyIndex<FilterItem>()
+    .then((index) => {
       const docs = new Set(Object.values(index.entries).filter((e) => e.type === "docs").map((e) => e.title ?? ""));
       api.experimental_setFilter("one-page", keep(docs));
     })
@@ -305,7 +356,8 @@ addons.register("dev-starter/toolbar-labels", () => {
   const key = (text: string) => {
     const s = document.createElement("span");
     s.className = "ds-tb-key";
-    s.textContent = text;
+    // The space keeps the visible text ("Tema Açık") equal to the accessible name.
+    s.textContent = `${text} `;
     return s;
   };
   const dot = (bg: string) => {
@@ -316,15 +368,14 @@ addons.register("dev-starter/toolbar-labels", () => {
     return s;
   };
   const decorate = () => {
-    const pal = document.querySelector<HTMLButtonElement>('button[aria-label^="Renk Paleti"]');
+    const pal = document.querySelector<HTMLButtonElement>('button[aria-label^="Renk "]');
     if (pal) {
-      const name = (pal.getAttribute("aria-label") ?? "").replace("Renk Paleti", "").trim();
+      const name = (pal.getAttribute("aria-label") ?? "").replace(/^Renk /, "").trim();
       const sig = `p:${name}`;
       if (pal.dataset.dsTb !== sig) {
         pal.querySelectorAll(".ds-tb-key, .ds-tb-swatch").forEach((n) => n.remove());
         pal.prepend(key("Renk"));
         pal.prepend(dot(SWATCH[name] ?? "currentColor"));
-        pal.classList.add("ds-tb");
         pal.dataset.dsTb = sig;
         pal.title = "Vurgu rengini değiştirir: butonlar, bağlantılar, seçili durumlar ve grafikler bu paletle boyanır";
       }
@@ -333,7 +384,6 @@ addons.register("dev-starter/toolbar-labels", () => {
     if (theme && theme.dataset.dsTb !== theme.getAttribute("aria-label")) {
       theme.querySelectorAll(".ds-tb-key").forEach((n) => n.remove());
       theme.querySelector("svg")?.after(key("Tema"));
-      theme.classList.add("ds-tb");
       theme.dataset.dsTb = theme.getAttribute("aria-label") ?? "";
       theme.title = "Açık ya da koyu zemin: bütün katalog ve önizleme birlikte döner";
     }

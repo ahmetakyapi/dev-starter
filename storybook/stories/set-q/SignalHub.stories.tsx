@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ortada ürünün işareti, ondan dirsekli çizgilerle bağlanan 2-3 çalışma kartı (ad, durum, parçalı ilerleme, alt satır) ve çevrede süzülen \"yapıldı\" çipleri. Yapay zeka ürününün arka planda ne yaptığını tek bakışta anlatır. Çizgiler görünüme girince bir kez çizilir; hareketi azaltan kullanıcıda durağan. Telefonda çipler kartların altında liste olur. Veridical ve Xenora referansından (yalnız yapı; veri ÖRNEK).",
+          "Ortada ürünün işareti, ondan dirsekli çizgilerle bağlanan 2-3 çalışma kartı (ad, durum, parçalı ilerleme, alt satır) ve çevrede süzülen \"yapıldı\" çipleri. Yapay zeka ürününün arka planda ne yaptığını tek bakışta anlatır. Çizgiler görünüme girince bir kez çizilir; hareketi azaltan kullanıcıda durağan. Telefonda çipler kartların altında liste olur. Veri ÖRNEK.",
       },
     },
   },

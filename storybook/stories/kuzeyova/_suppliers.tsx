@@ -179,7 +179,7 @@ function SupplierList({ rows, params, go }: { rows: SupplierRow[]; params: PageP
             <RecordList label="Tedarikçiler" items={items} />
           </div>
         </Panel>
-        <ChartCard id="ted-pay" className={CARD} label="Piyasa Payı" value={`${num.format(CUSTOMERS.length)} abone`} change={null} action={<Badge tone="neutral">Abone sayısı</Badge>}>
+        <ChartCard id="ted-pay" className={CARD} label="Piyasa Payı" value={`${num.format(CUSTOMERS.length)} abone`} change={null} action={<Badge tone="neutral">Abone Sayısı</Badge>}>
           <BarList title="Tedarikçilere Göre Abone Sayısı" columns={["Tedarikçi", "Abone"]} items={rows.map((r) => ({ label: SUPPLIER_SHORT[r.supplier.id], value: r.customers, href: href("suppliers", { id: r.supplier.id }) }))} series={1} />
         </ChartCard>
       </div>
@@ -772,7 +772,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-5">
           <ChartCard id="td-tuketim" className={`${CARD} xl:col-span-3`} label="Abonelerinin Tüketimi" value={fmtKwh(row.usage)} change={trend[3] ? Math.round(((trend[4] - trend[3]) / trend[3]) * 1000) / 10 : null} changeLabel="Eylüle göre" action={<Badge tone="neutral">Aylık, MWh</Badge>}>
-            <AreaChart title={`${s.name} abonelerinin aylık tüketimi`} labels={TREND_LABELS} series={[{ label: "Tüketim", values: trend, series: 1 }]} unit="MWh" valueFormat={{ maximumFractionDigits: 1 }} />
+            <AreaChart title={`${s.name} Abonelerinin Aylık Tüketimi`} labels={TREND_LABELS} series={[{ label: "Tüketim", values: trend, series: 1 }]} unit="MWh" valueFormat={{ maximumFractionDigits: 1 }} />
           </ChartCard>
 
           <Panel id="td-teminat" title="Teminat ve Borç Durumu" note="Dağıtım bedeli alacağının teminata oranı" className="xl:col-span-2">

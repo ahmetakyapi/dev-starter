@@ -28,6 +28,10 @@ import { cn } from "../utils"
  * Kutu 18 piksel ama dokunma hedefi etiketin tamamı (en az 44 piksel).
  * Etiketsiz kullanma; tablo satırı seçimi gibi görünür etiketin olmadığı
  * yerde `aria-label` ver.
+ *
+ * Kullanım:
+ *
+ *   <Checkbox label="Haftalık Özet Gönder" hint="Her pazartesi e-posta ile gelir." defaultChecked />
  */
 
 /* Örneklenmiş yay (stiffness 420, damping 26): %7,6 aşma, 460 ms'de oturur.

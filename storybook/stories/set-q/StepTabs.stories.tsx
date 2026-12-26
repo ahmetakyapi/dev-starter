@@ -29,7 +29,7 @@ const meta = {
       story: { inline: false, height: "760px" },
       description: {
         component:
-          "\"Nasıl çalışır\" için yatay adım şeridi: seçili adım tam renk, diğerleri soluk; altındaki sahne seçili adımı gösterir. WAI-ARIA tabs (←→ Home End). `autoPlay` ile kendiliğinden ilerler, yanında Durdur butonu (WCAG 2.2.2), üstüne gelince ve görünüm dışında durur; hareketi azaltan kullanıcıda ilerlemez. Synaps \"How it works\" referansından (yalnız yapı).",
+          "\"Nasıl çalışır\" için yatay adım şeridi: seçili adım tam renk, diğerleri soluk; altındaki sahne seçili adımı gösterir. WAI-ARIA tabs (←→ Home End). `autoPlay` ile kendiliğinden ilerler, yanında Durdur butonu (WCAG 2.2.2), üstüne gelince ve görünüm dışında durur; hareketi azaltan kullanıcıda ilerlemez.",
       },
     },
   },

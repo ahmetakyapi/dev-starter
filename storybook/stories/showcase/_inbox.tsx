@@ -124,7 +124,7 @@ function TicketPriority({ priority, className }: { priority: Ticket["priority"];
   return <span className={cn("inline-block align-middle text-small whitespace-nowrap", tone, className)}>{priority}</span>;
 }
 const PRIORITY_RANK: Record<Priority, number> = { Acil: 4, Yüksek: 3, Normal: 2, Düşük: 1 };
-const CHANNEL_ICON = { "E-Posta": <Mail />, Telefon: <Phone />, "Canlı Sohbet": <Radio />, "Web Formu": <Hash /> } as const;
+const CHANNEL_ICON = { "E-posta": <Mail />, Telefon: <Phone />, "Canlı Sohbet": <Radio />, "Web Formu": <Hash /> } as const;
 
 const TAGS = [...new Set(TICKETS.flatMap((t) => t.tags))].sort((a, b) => a.localeCompare(b, "tr-TR"));
 const CUSTOMER_ITEMS: ComboboxItem[] = CUSTOMERS.map((c) => ({ value: c.id, label: c.name }));
@@ -431,7 +431,7 @@ export function GelenPage() {
       width: "3rem",
       header: (
         <Checkbox
-          aria-label="Bu sayfadaki talepleri seç"
+          aria-label="Bu Sayfadaki Talepleri Seç"
           checked={pickedOnPage > 0 && pickedOnPage === pageIds.length}
           ref={(el) => {
             if (el) el.indeterminate = pickedOnPage > 0 && pickedOnPage < pageIds.length;
@@ -556,8 +556,8 @@ export function GelenPage() {
               </PopoverTrigger>
               <PopoverContent title="Görünümü Paylaş" description="Bağlantı açık filtreleri, aramayı ve sıralamayı taşır.">
                 <div className="flex items-center gap-2 rounded-md bg-surface py-1 pr-1 pl-3 text-small text-body">
-                  <span className="min-w-0 flex-1 truncate">lidya.pusula.app/{shareHref}</span>
-                  <CopyButton value={`https://lidya.pusula.app/${shareHref}`} label="Bağlantıyı Kopyala" />
+                  <span className="min-w-0 flex-1 truncate">lidya.pusula.example/{shareHref}</span>
+                  <CopyButton value={`https://lidya.pusula.example/${shareHref}`} label="Bağlantıyı Kopyala" />
                 </div>
               </PopoverContent>
             </Popover>
@@ -616,7 +616,7 @@ export function GelenPage() {
           </div>
         </aside>
 
-        {/* Ingot turu: filtre çubuğu, tablo ve sayfalama TEK kartta; araç
+        {/* Filtre çubuğu, tablo ve sayfalama TEK kartta; araç
             çubuğu kartın başı, sayfalama dibi (ince çizgilerle ayrılır). */}
         <div className="grid min-w-0 grid-cols-1 content-start overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line">
           {/* Telefonda iki satır tek akışa iner: arama üstte, "Filtreler" ile görünüm seçici yan yana. */}
@@ -996,7 +996,7 @@ function InfoRow({ label, children }: { label: string; children: ReactNode }) {
 /** Ölçü karosu: üç karo yan yana, gömük zemin; `bar` verilirse altında ilerleme çizgisi. */
 function Metric({ label, value, note, bar }: { label: string; value: ReactNode; note?: ReactNode; bar?: { pct: number; tone: "success" | "danger" } }) {
   return (
-    <div className="min-w-0 rounded-lg bg-surface p-3 ring-1 ring-inset ring-line-soft">
+    <div className="min-w-0 rounded-lg bg-surface p-3 ring-1 ring-inset ring-line-soft max-[22.5rem]:px-2">
       <p className="truncate text-small text-muted">{label}</p>
       <p className="mt-1 truncate text-title font-semibold tracking-tight text-strong tabular-nums">{value}</p>
       {bar ? (
@@ -1004,7 +1004,7 @@ function Metric({ label, value, note, bar }: { label: string; value: ReactNode; 
           <span className={cn("block h-full rounded-full", bar.tone === "success" ? "bg-success" : "bg-danger")} style={{ width: `${Math.max(6, Math.min(100, bar.pct))}%` }} />
         </span>
       ) : null}
-      {note ? <p className="mt-1.5 truncate text-small text-muted">{note}</p> : null}
+      {note ? <p className="mt-1.5 text-small text-pretty text-muted">{note}</p> : null}
     </div>
   );
 }
@@ -1051,7 +1051,7 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
           </span>
         </figcaption>
         <blockquote className="mt-3 text-base text-body">{t.preview}</blockquote>
-        <Reactions label="Ekip tepkileri" defaultValue={teamReactions(t)} className="mt-3" />
+        <Reactions label="Ekip Tepkileri" defaultValue={teamReactions(t)} className="mt-3" />
       </figure>
 
       {/* Sakin Akış: yapay zeka sohbet balonu değil iş akışının içinde. Asistan taslağı hazırlar,
@@ -1130,14 +1130,14 @@ function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => vo
       <section aria-labelledby="talep-bildirim">
         <PanelLabel id="talep-bildirim">Talep Bildirimleri</PanelLabel>
         <div className="divide-y divide-line-soft">
-          <Switch label="Müşteri yanıtlayınca haber ver" hint="Uygulama içi zil ve e-posta" defaultChecked />
+          <Switch label="Müşteri Yanıtlayınca Haber Ver" hint="Uygulama içi zil ve e-posta" defaultChecked />
           <Switch
-            label="Sipariş durumu değişince haber ver"
+            label="Sipariş Durumu Değişince Haber Ver"
             hint={o ? `${o.id} kargo takibinden` : "Bu talebe bağlı sipariş yok"}
             defaultChecked={Boolean(o)}
             disabled={!o}
           />
-          <Switch label="Yanıt süresi dolmadan uyar" hint={`İlk yanıt hedefi ${REPLY_TARGET_MIN} dakika; 10 dakika kala`} defaultChecked={first === null} />
+          <Switch label="Yanıt Süresi Dolmadan Uyar" hint={`İlk yanıt hedefi ${REPLY_TARGET_MIN} dakika; 10 dakika kala`} defaultChecked={first === null} />
         </div>
       </section>
     </div>

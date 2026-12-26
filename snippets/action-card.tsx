@@ -63,7 +63,7 @@ function parseToolResult(raw: string | undefined): MutationResult | undefined {
 
 /**
  * `undoBooking` bir sunucu eylemi olmali ve yetkiyi KENDISI kurmali: oturumdaki
- * kullanici bu rezervasyonun sahibi mi, rezervasyon hala iptal edilebilir mi.
+ * kullanici bu rezervasyonun sahibi mi, rezervasyon hâlâ iptal edilebilir mi.
  * Geri almayi idempotent yap (ikinci cagri ikinci iptal olmasin). Daha saglami:
  * sunucu tool'u sonucunda tek kullanimlik bir `undoToken` dondursun ve geri alma
  * onu atomik tuketsin — app/feed/actions.ts (nextjs-fullstack) bu deseni uygular.

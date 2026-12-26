@@ -6,8 +6,8 @@ import { cn } from "../utils";
 
 /**
  * Duyuru destesi: köşede üst üste duran birkaç küçük kart; öndeki belli
- * aralıkla arkaya kayar, sıradaki öne gelir, sayaç "2 / 3" der (offscreen.wtf'in
- * sol alttaki sponsor destesi). Arkadaki kartların kenarları görünür: tek
+ * aralıkla arkaya kayar, sıradaki öne gelir, sayaç "2 / 3" der.
+ * Arkadaki kartların kenarları görünür: tek
  * bir toast değil, "birkaç duyuru var" bilgisini yer kaplamadan verir.
  * Duyuru, sürüm notu, etkinlik, sponsor yeri. Hata ve sonuç bildirimi için
  * DEĞİL (onlar `toast`); kullanıcının işini kesmez, kapatılınca kapanır.
@@ -24,7 +24,7 @@ import { cn } from "../utils";
  * `aria-hidden`. Değişim canlı bölgeye BİLDİRİLMEZ (kendiliğinden dönen içerik
  * ekran okuyucuyu sürekli bölerdi); sayaç butonu elle geçişi sağlar.
  *
- *   <NoticeDeck label="Duyurular" items={[{ id: "v3", eyebrow: "Yeni sürüm", title: "3.1 yayında", action: <a href="/surum">Notlar</a> }]} />
+ *   <NoticeDeck label="Duyurular" items={[{ id: "v3", eyebrow: "Yeni sürüm", title: "3.1 Yayında", action: <a href="/surum">Notlar</a> }]} />
  */
 
 export type Notice = { id: string; eyebrow?: string; title: ReactNode; body?: ReactNode; action?: ReactNode };

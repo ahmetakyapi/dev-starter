@@ -19,6 +19,19 @@ import { cn } from '@/lib/utils'
  *
  * Kontrollü kullanım gerekiyorsa (`value` + `onChange`) bu dosyayı istemci
  * bileşeninde çağır; giriş prop'ları olduğu gibi geçer.
+ *
+ * Kullanım:
+ *
+ *   <RadioGroup
+ *     name="teslimat"
+ *     legend="Teslimat Yöntemi"
+ *     defaultValue="kargo"
+ *     options={[
+ *       { value: "kargo", label: "Kargo", hint: "2 ile 3 iş günü" },
+ *       { value: "kurye", label: "Kurye", hint: "Aynı gün" },
+ *       { value: "magaza", label: "Mağazadan Teslim", disabled: true },
+ *     ]}
+ *   />
  */
 
 /* Örneklenmiş yay (stiffness 420, damping 26); checkbox.tsx ve switch.tsx

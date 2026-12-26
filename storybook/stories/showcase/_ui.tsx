@@ -108,7 +108,7 @@ export const SECTION_OF: Record<Page, string> = {
 };
 
 /**
- * Sayfa başlığı, iki katlı (Ingot turu):
+ * Sayfa başlığı, iki katlı:
  *   1. Üst çubuk: ekmek kırıntısı (Pusula › grup › sayfa [› alt]), sağda
  *      verinin güncellendiği an ve zil. Kullanıcı nerede olduğunu her sayfada aynı
  *      yerden okur.
@@ -138,7 +138,8 @@ export function PageBar({
   ];
   return (
     <header className="border-b border-line-soft bg-page">
-      <div className="flex min-h-13 items-center gap-3 border-b border-line-soft px-4 sm:px-6">
+      {/* One bar on a phone: the shell carries the menu, the brand, the bell and search; this row is desktop only. */}
+      <div className="flex min-h-13 items-center gap-3 border-b border-line-soft px-4 max-lg:hidden sm:px-6">
         <Breadcrumb items={items} className="min-w-0 flex-1" />
         {/* Verinin tarihi, "canlı" iddiası değil: örnek veri 2 Kasım 10.40'te
             donmuş bir kesit. Sürekli yanıp sönen nokta olmayan bir akışı vaat ederdi. */}
@@ -148,6 +149,7 @@ export function PageBar({
         </span>
         <NotificationCenter items={notifications} onMarkRead={markRead} />
       </div>
+      {crumb ? <Breadcrumb items={items} className="px-4 pt-2 sm:px-6 lg:hidden" /> : null}
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3 px-4 pt-6 pb-5 sm:px-6">
         {/* En az 18rem: telefonda eylemler başlığı sıkıştırmaz, alt satıra iner. */}
         <div className="min-w-[min(100%,18rem)] flex-1">
@@ -201,7 +203,7 @@ export function SectionTitle({ id, title, note, className }: { id: string; title
   );
 }
 
-/** Ayar grupları, form kartları: beyaz kart + kıl halkası (eskiden gri kuyu; Ingot turu). */
+/** Ayar grupları, form kartları: beyaz kart + kıl halkası (eskiden gri kuyu). */
 export function Well({ children, className, labelledBy }: { children: ReactNode; className?: string; labelledBy?: string }) {
   return (
     <section aria-labelledby={labelledBy} className={cn("flex h-full flex-col rounded-2xl bg-overlay p-4 ring-1 ring-line-soft sm:p-5", className)}>

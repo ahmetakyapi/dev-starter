@@ -53,16 +53,16 @@ export const Default: Story = {
     await expect(live).toHaveTextContent("Yayın notlarını yaz eklendi");
     await expect(giris).toHaveValue("");
     // İşaretle: başlık etiket, tıklayınca kutu değişir
-    await userEvent.click(canvas.getByText("Sprint gözden geçirme sunumunu hazırla"));
-    await expect(canvas.getByRole("checkbox", { name: "Sprint gözden geçirme sunumunu hazırla" })).toBeChecked();
+    await userEvent.click(canvas.getByText("Sprint Gözden Geçirme Sunumunu Hazırla"));
+    await expect(canvas.getByRole("checkbox", { name: "Sprint Gözden Geçirme Sunumunu Hazırla" })).toBeChecked();
     await expect(live).toHaveTextContent("tamamlandı");
     // Alt görevleri aç
     const ac = canvas.getByRole("button", { name: "Alt görevler, 2 / 3 tamamlandı" });
     await userEvent.click(ac);
     await expect(ac).toHaveAttribute("aria-expanded", "true");
-    await userEvent.click(canvas.getByRole("checkbox", { name: "Kapak yazısını yaz" }));
+    await userEvent.click(canvas.getByRole("checkbox", { name: "Kapak Yazısını Yaz" }));
     // Son alt görev bitince üst görev de tamamlanır
-    await expect(canvas.getByRole("checkbox", { name: "Kuzey Lojistik teklifini gönder" })).toBeChecked();
+    await expect(canvas.getByRole("checkbox", { name: "Kuzey Lojistik Teklifini Gönder" })).toBeChecked();
     await expect(args.onChange).toHaveBeenCalled();
   },
 };
@@ -72,9 +72,9 @@ export const HideCompleted: Story = {
   args: { defaultHideCompleted: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.queryByText("Ekim faturalarını muhasebeye ilet")).not.toBeInTheDocument();
+    await expect(canvas.queryByText("Ekim Faturalarını Muhasebeye İlet")).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Tamamlananları Gizle" }));
-    await expect(canvas.getByText("Ekim faturalarını muhasebeye ilet")).toBeInTheDocument();
+    await expect(canvas.getByText("Ekim Faturalarını Muhasebeye İlet")).toBeInTheDocument();
   },
 };
 
@@ -97,16 +97,16 @@ export const LongTitles: Story = {
     defaultTasks: [
       {
         id: "u1",
-        title: "Kurumsal müşteriler için tek oturum açma yapılandırmasının adım adım belgesini hazırla ve destek ekibiyle gözden geçir",
+        title: "Kurumsal Müşteriler için Tek Oturum Açma Yapılandırmasının Adım Adım Belgesini Hazırla ve Destek Ekibiyle Gözden Geçir",
         done: false,
         priority: "high",
         due: "2026-10-30",
         subtasks: [
-          { id: "u1a", title: "Kimlik sağlayıcı ekran görüntülerini güncelle", done: true },
-          { id: "u1b", title: "Sık karşılaşılan hata kodlarının açıklamalarını ekle", done: false },
+          { id: "u1a", title: "Kimlik Sağlayıcı Ekran Görüntülerini Güncelle", done: true },
+          { id: "u1b", title: "Sık Karşılaşılan Hata Kodlarının Açıklamalarını Ekle", done: false },
         ],
       },
-      { id: "u2", title: "Çeyrek sonu raporundaki dönüşüm oranı tablosunu finans ekibinin yeni tanımına göre yeniden hesapla", done: true, priority: "medium", due: "2026-11-02" },
+      { id: "u2", title: "Çeyrek Sonu Raporundaki Dönüşüm Oranı Tablosunu Finans Ekibinin Yeni Tanımına Göre Yeniden Hesapla", done: true, priority: "medium", due: "2026-11-02" },
       ...GOREVLER.slice(0, 2),
     ],
   },
@@ -133,9 +133,9 @@ export const AllVariants: Story = {
           title="Alışveriş Öncesi Kontrol"
           today={BUGUN}
           defaultTasks={[
-            { id: "a1", title: "Ödeme sayfası metinlerini oku", done: true },
-            { id: "a2", title: "Kargo ücretini kontrol et", done: false },
-            { id: "a3", title: "İndirim kodunu dene", done: false },
+            { id: "a1", title: "Ödeme Sayfası Metinlerini Oku", done: true },
+            { id: "a2", title: "Kargo Ücretini Kontrol Et", done: false },
+            { id: "a3", title: "İndirim Kodunu Dene", done: false },
           ]}
         />
       </GrafikHucre>

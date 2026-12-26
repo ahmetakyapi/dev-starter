@@ -16,7 +16,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Listenin yanında duran ana-ayrıntı yüzeyi: başlık (ikon, ad, alt satır, eylem) ve başlıklı bölümler (`DetailSection`: sayaç + \"Tümünü Gör\"). İçerik serbest: `key-value-list`, `factor-list`, `insight-callout`, `bar-list` buraya konur. Kayıt seçili değilse `emptyText`. Fixora mülk ve satıcı ekranlarından (yalnız yapı). Örnek kayıtlar KURGUDUR.",
+          "Listenin yanında duran ana-ayrıntı yüzeyi: başlık (ikon, ad, alt satır, eylem) ve başlıklı bölümler (`DetailSection`: sayaç + \"Tümünü Gör\"). İçerik serbest: `key-value-list`, `factor-list`, `insight-callout`, `bar-list` buraya konur. Kayıt seçili değilse `emptyText`. Örnek kayıtlar KURGUDUR.",
       },
     },
   },

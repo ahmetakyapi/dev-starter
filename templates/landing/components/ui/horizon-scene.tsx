@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Ufuk sahnesi: kahraman bölümünde ürün çerçevesi arkada kısmen görünür,
- * önüne manzara (görsel katman) biner ve aşağı doğru sayfa zeminine solar
- * (StatiQ ana sayfasının yapısı). Başlık ve eylem üstte, çocuk olarak.
+ * önüne manzara (görsel katman) biner ve aşağı doğru sayfa zeminine solar.
+ * Başlık ve eylem üstte, çocuk olarak.
  * Ürün "manzaranın içinden doğuyor" gibi durur; çerçevenin alt kenarı hiç
  * görünmez, sayfa bölümsüz akar.
  *

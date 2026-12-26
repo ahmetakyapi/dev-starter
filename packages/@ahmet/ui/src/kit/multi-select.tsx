@@ -35,13 +35,22 @@ import { cn } from "../utils";
  * Çip kaldırma butonunun dokunma alanı görselden büyüktür. Formda her seçim
  * ayrı gizli giriş: sunucuda `formData.getAll(name)`.
  *
- *   <MultiSelect label="Hizmet Bölgeleri" name="bolge" defaultValue={["kadikoy"]}
- *     options={[{ value: "kadikoy", label: "Kadıköy", group: "Anadolu Yakası" }, …]} />
+ *   <MultiSelect
+ *     label="Hizmet Bölgeleri"
+ *     name="bolge"
+ *     defaultValue={["kadikoy"]}
+ *     options={[
+ *       { value: "kadikoy", label: "Kadıköy", group: "Anadolu Yakası" },
+ *       { value: "uskudar", label: "Üsküdar", group: "Anadolu Yakası" },
+ *       { value: "besiktas", label: "Beşiktaş", group: "Avrupa Yakası" },
+ *       { value: "sisli", label: "Şişli", group: "Avrupa Yakası" },
+ *     ]}
+ *   />
  *
  * SINIR: panel tetikleyicinin altına sabitlenir (çevirme ve taşıma yok);
  * `overflow: hidden` bir kabın dibinde kesilir.
  *
- * Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  */
 
 export type MultiSelectOption = { value: string; label: string; group?: string; disabled?: boolean };

@@ -9,7 +9,7 @@ import type { Series } from "@/components/ui/chart-card";
  * Bağlam ölçeri: sohbetin bağlam penceresinin ne kadarının dolduğu. Kapalıyken
  * küçük bir hap (halka + "%62"); basınca AYNI yüzey büyüyerek dökümü
  * gösterir: sistem, mesajlar, araç sonuçları, dosyalar ve kalan pay.
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  * NE ZAMAN: uzun süren sohbet ve ajan oturumlarında, kullanıcı "neden
  * unutmaya başladı / neden özetledi" sorusunu sormadan önce. NE ZAMAN
@@ -41,10 +41,16 @@ import type { Series } from "@/components/ui/chart-card";
  * `aria-expanded` + `aria-controls`; döküm `dl`. Buton 44 px. Esc kapatır
  * ve odak butonda kalır.
  *
- *   <ContextMeter max={200000} onCompact={ozetle} parts={[
- *     { label: "Sistem", tokens: 4200 }, { label: "Mesajlar", tokens: 61800 },
- *     { label: "Araç Sonuçları", tokens: 38400 }, { label: "Dosyalar", tokens: 19600 },
- *   ]} />
+ *   <ContextMeter
+ *     max={200000}
+ *     onCompact={() => {}}
+ *     parts={[
+ *       { label: "Sistem", tokens: 4200 },
+ *       { label: "Mesajlar", tokens: 61800 },
+ *       { label: "Araç Sonuçları", tokens: 38400 },
+ *       { label: "Dosyalar", tokens: 19600 },
+ *     ]}
+ *   />
  */
 
 export type ContextPart = {

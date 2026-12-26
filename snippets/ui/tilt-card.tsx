@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
  * kart eğilmez. Yüzeyi (`bg-overlay`, köşe, dolgu) `className` ile ver;
  * parlama köşeyi karttan devralır (`rounded-[inherit]`).
  *
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  *   <TiltCard className="rounded-xl bg-overlay p-6 shadow-raised">
  *     <h3 className="text-strong">Ekip Planı</h3>

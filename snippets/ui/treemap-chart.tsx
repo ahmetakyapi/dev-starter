@@ -7,7 +7,7 @@ import type { Series } from "@/components/ui/chart-card";
 /**
  * Karo haritası (treemap): bir bütünün kalemleri, alanı değeriyle ORANTILI
  * karolarda. Büyük kalem büyük karo; karoda ad, değer ve pay yüzdesi.
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  * NE ZAMAN: 6-20 kalemli bir dağılımda "en büyük parçalar hangileri, kuyruk
  * ne kadar" sorusu (depolama, bütçe kalemleri, kategori cirosu, portföy).
@@ -231,7 +231,8 @@ export function TreemapChart({
             const showLabel = r.w >= 56 && r.h >= 30;
             // Dar karoda nokta yerini ada bırakır: renk zaten zeminde, ad kesilmesin.
             const showDot = r.w >= 84;
-            const showValue = showLabel && r.h >= 52;
+            // A cut number is a wrong number ("4,1…"): it is written only where it fits (~7.4 px a digit).
+            const showValue = showLabel && r.h >= 52 && r.w >= 18 + fmt(tile.value).length * 7.4;
             const showShare = showValue && r.h >= 74 && r.w >= 72;
             const item = tile.series ? items.find((it) => it.label === tile.label) : undefined;
             const name =

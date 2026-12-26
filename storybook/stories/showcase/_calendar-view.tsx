@@ -153,7 +153,7 @@ export function TakvimPage() {
       />
 
       <div className="grid grid-cols-1 gap-4 p-4 sm:p-6">
-        {/* Referans turu (2026-11): solda "Bugün" paneli (ay takvimi, Yapılacaklar / Etkinlikler),
+        {/* Solda "Bugün" paneli (ay takvimi, Yapılacaklar / Etkinlikler),
             sağda ferah haftalık ızgara; ikisi tek kartta, aralarında saç çizgisi. */}
         <section aria-labelledby="takvim-hafta" className="grid grid-cols-1 overflow-hidden rounded-xl bg-overlay shadow-raised ring-1 ring-line xl:grid-cols-[18rem_minmax(0,1fr)]">
           <TodayPanel range={range} setRange={setRange} inRange={inRange} days={days} next={next} />

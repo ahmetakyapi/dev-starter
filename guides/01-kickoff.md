@@ -12,15 +12,17 @@ hep iki kat pahalıya geldi. Bu sayfa sırayla yürünür; her madde bir kutu.
 /kickoff "ergoterapistler için seans takip uygulaması"
 ```
 
-Kod yazmayan ilk adım. `strategist` agent'ı en fazla beş soru sorar, pazarı
-tarar, yön seçenekleri ve MVP planı çıkarır; sonuç `docs/KICKOFF.md` ve
+Kod yazmayan ilk adım. `strategist` agent'ı önce araştırır (benzer ürünler,
+kullanıcı şikayetleri, ekran kalıpları, teknik seçenekler; kaynağı açıp tarihini
+yazar), sonra kısa bulguyu, önerdiği yönü ve tek turda en çok dört soruyu (en çok ikisi karar)
+getirir (Onay 1: Yön). Yanıtla MVP planını yazar ve kapsamı tek soruyla onaya sunar (Onay 2); sonuç `docs/KICKOFF.md` ve
 taslak `docs/PRODUCT.md` olur. Teknoloji önerisi
 [../knowledge/tech-radar.md](../knowledge/tech-radar.md) dışına çıkıyorsa
 gerekçesiyle yazılır. **Palet ve varsayılan tema da
 burada seçilir** (ürün türü ve kullanım anına göre, bkz.
 [00-brand-identity.md](00-brand-identity.md) § 2). Plan onaylanınca
 `/new-project`e geçilir; şablon, palet ve tema KICKOFF.md'den gelir. Aşağıdaki ürün sorusu bu adımın
-çekirdeğidir: `/kickoff` kullanmasan da üç cümleyi yaz.
+çekirdeğidir: `/kickoff` kullanmasan da dört cümleyi yaz.
 
 **Neden önce strateji:** iskelet kurulduktan sonra yön değiştirmek, kurulan
 iskeletin bir kısmını çöpe atmak demektir. Var olan bir projede "sırada ne
@@ -84,14 +86,15 @@ ve hiç derlenmeyen Tailwind aylarca fark edilmedi).
 
 ```bash
 mkdir -p docs
-cp ~/dev-starter/templates/docs/PRODUCT.template.md  docs/PRODUCT.md
-cp ~/dev-starter/templates/docs/ROUTEMAP.template.md docs/ROUTEMAP.md
-cp ~/dev-starter/templates/docs/DESIGN.template.md   docs/DESIGN.md
+for ad in PRODUCT ROUTEMAP DESIGN; do
+  [ -f docs/$ad.md ] || cp ~/dev-starter/templates/docs/$ad.template.md docs/$ad.md
+done
 ```
 
-(`/kickoff` çalıştıysa `docs/KICKOFF.md` ve taslak `PRODUCT.md` zaten var.)
+Var olan belgenin üstüne yazılmaz: `/kickoff` çalıştıysa onaylanan taslak `PRODUCT.md` oradadır,
+şablon onu silerdi.
 
-- **PRODUCT.md** — yukarıdaki üç cümle + kapsam dışı listesi. Kapsam dışını
+- **PRODUCT.md** — yukarıdaki dört cümle + kapsam dışı listesi. Kapsam dışını
   yazmayan proje her hafta büyür.
 - **ROUTEMAP.md** — yalnızca DURUM: canlıda ne var, ne yarım, ne bilinçli
   olarak yapılmadı. Rota listesi README'de tutulur; Açılış Zili'nde iki ayrı
@@ -240,7 +243,7 @@ eklersen bu değişir.
 | `app/opengraph-image.tsx` | Tek OG şablonu, metin temadan |
 | `app/icon.svg`, `app/manifest.ts` | Sekme ikonu, PWA künyesi |
 
-✅ `title: { template: "%s · Proje", default: "Proje" }`
+✅ `title: { template: "Proje - %s", default: "Proje" }`
 ❌ Her sayfada elle `"Sayfa | Proje"` yazmak — biri mutlaka unutulur.
 
 ---
@@ -266,7 +269,7 @@ yeniden açmak demek:
 - [ ] Varsayılan tema **ve** öteki tema gözle kontrol edildi (03)
 - [ ] Token sözlüğü projeye göre düzenlendi, tek hardcoded renk yok (02)
 - [ ] `PageHeader` / `Panel` / `EmptyState` ilk ekranda kullanıldı (05)
-- [ ] Smoke script'i: rotalar × 390/1280, soft 404, konsol hatası, yatay taşma (08)
+- [ ] Smoke script'i: rotalar × 390/834/1440, soft 404, konsol hatası, yatay taşma (08)
 - [ ] CI yeşil ve **bilerek bir kez kırmızıya düşürüldü** (kontrolün gerçekten kontrol
       olduğunu ancak böyle bilirsin, `mistakes.md` #55)
 - [ ] `docs/ROUTEMAP.md` güncel

@@ -28,6 +28,10 @@ import { cn } from '@/lib/utils'
  *
  * Dokunma hedefi etiketin tamamı (en az 44 piksel yükseklik); rayın kendisi
  * küçük kalabilir.
+ *
+ * Kullanım:
+ *
+ *   <Switch label="Haftalık Özet" hint="Her pazartesi e-posta ile gelir." name="ozet" defaultChecked />
  */
 
 /* Örneklenmiş yay (stiffness 420, damping 26); checkbox.tsx ve

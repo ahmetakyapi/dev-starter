@@ -153,12 +153,12 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
         </section>
 
         <section id="tanitim-demo" aria-labelledby="tanitim-demo-baslik" className={`${SECTION} scroll-mt-24`}>
-          <Reveal className="max-w-2xl">
+          <div className="max-w-2xl">
             <h2 id="tanitim-demo-baslik" className={H2}>
               Bir Gün Tek Şeritte
             </h2>
             <p className="mt-3 text-read text-body">Alttaki raftan bir uygulama seç; penceresi şeritte öne gelir.</p>
-          </Reveal>
+          </div>
 
           <Reveal delay={0.08} className="relative">
             <div className="mt-8 rounded-[1.75rem] bg-surface p-3 ring-1 ring-line-soft sm:p-6">
@@ -188,7 +188,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
                 </AppWindow>
                 <AppWindow title="Görevler" icon={<ListChecks />} focused={focus === "gorevler"} className={windowClass("gorevler")}>
                   <ul className="grid gap-3 p-3.5 text-small font-medium text-strong">
-                    {["Atlas teklif tablosu", "Lavanta kartelası", "Kış fiyat listesi", "Eksik ürün gönderimi", "Bayi görüşmesi notları"].map((t, i) => (
+                    {["Atlas Teklif Tablosu", "Lavanta Kartelası", "Kış Fiyat Listesi", "Eksik Ürün Gönderimi", "Bayi Görüşmesi Notları"].map((t, i) => (
                       <li key={t} className="flex items-center gap-2">
                         <StatusIcon status={i === 0 ? "progress" : "todo"} size={14} /> <span className="truncate">{t}</span>
                       </li>
@@ -205,7 +205,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
               </WindowStrip>
               <div className="mt-6 flex justify-center pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:min-w-11">
                 <Dock
-                  label="Pusula uygulamaları"
+                  label="Pusula Uygulamaları"
                   onSelect={(id) => setFocus(id as WindowId)}
                   items={WINDOWS.map((w) => {
                     const Icon = w.icon;

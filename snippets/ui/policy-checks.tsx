@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
  * ("Bütçe içinde", "Onaylı satıcı", "Mevcut aracı kopyalıyor"). Her satır tek
  * durum (geçti, uyarı, başarısız) ve sağda kısa gerekçe. Onaylayan kişi
  * ayrıntı panelinde "neden güvenli ya da şüpheli" sorusunu satırlara bakarak
- * yanıtlar. Spendix onay kuyruğunun "Policy checks" bloğundan alındı (yapı;
- * kod, metin, görsel alınmadı).
+ * yanıtlar.
  *
  * `state`: `pass` onay işareti, `warn` üçgen, `fail` çarpı. Durum RENK TEK
  * İŞARET DEĞİL: üç ikonun şekli farklı ve her satırda ekran okuyucuya

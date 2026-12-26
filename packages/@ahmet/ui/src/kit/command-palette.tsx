@@ -45,6 +45,23 @@ import { cn } from "../utils";
  * Arama Türkçe küçük harfle karşılaştırır (`toLocaleLowerCase("tr-TR")`):
  * "İ" aranınca "i", "I" aranınca "ı" bulunur. `keywords` eş anlamlılar
  * içindir ("tema" → "görünüm").
+ *
+ *   import { openCommandPalette } from "./command-palette";
+ *
+ *   export function AppCommands() {
+ *     return (
+ *       <>
+ *         <Button variant="secondary" onClick={() => openCommandPalette()}>Komut Paletini Aç</Button>
+ *         <CommandPalette
+ *           commands={[
+ *             { id: "pano", label: "Pano", group: "Gezinme", shortcut: ["G", "P"], onSelect: () => location.assign("/pano") },
+ *             { id: "rapor", label: "Yeni Rapor Oluştur", group: "Eylemler", onSelect: () => location.assign("/rapor") },
+ *             { id: "ayarlar", label: "Hesap Ayarları", group: "Tercihler", onSelect: () => location.assign("/ayarlar") },
+ *           ]}
+ *         />
+ *       </>
+ *     );
+ *   }
  */
 
 export type Command = {
@@ -344,7 +361,7 @@ export function CommandPalette({
       {results.length === 0 ? (
         <p role="status" className="px-3 py-8 text-center text-base text-muted">{emptyText}</p>
       ) : null}
-      <div id={listId} role="listbox" aria-label={label} hidden={results.length === 0} className="max-h-[min(22rem,55dvh)] overflow-y-auto overscroll-contain p-1.5">
+      <div id={listId} role="listbox" aria-label={label} hidden={results.length === 0} className="@container max-h-[min(22rem,55dvh)] overflow-y-auto overscroll-contain p-1.5">
         {groups.map(([group, items]) => (
             <div key={group} role="group" aria-label={group}>
               <p aria-hidden className="px-2.5 pt-2.5 pb-1.5 text-micro font-medium text-muted">
@@ -362,7 +379,7 @@ export function CommandPalette({
                     onClick={() => run(command)}
                     onPointerMove={() => setActive(index)}
                     className={cn(
-                      "flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2.5 py-2 transition-colors duration-100 [&_svg]:size-4 [&_svg]:shrink-0",
+                      "flex min-h-11 cursor-pointer items-center gap-x-3 gap-y-2 rounded-md @max-md:pointer-coarse:flex-wrap px-2.5 py-2 transition-colors duration-100 [&_svg]:size-4 [&_svg]:shrink-0",
                       selected ? "bg-surface-raised text-strong" : "text-body",
                     )}
                   >
@@ -388,7 +405,15 @@ export function CommandPalette({
                     </span>
                     {command.secondary ? (
                       // Dokunmada etkin satır ve ⌘↵ yok: hap her satırda, 44 px dokunma alanıyla.
-                      <span aria-hidden className={cn("flex shrink-0 items-center gap-1.5", !selected && "pointer-fine:hidden")}>
+                      // Dar listede ad yerini korur: dokunmada hap adın altına iner, farede gizlenir (⌘↵ alt satırda yazar).
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "flex shrink-0 items-center gap-1.5 @max-md:pointer-fine:hidden @max-md:pointer-coarse:basis-full",
+                          numbered && command.icon ? "@max-md:pointer-coarse:ps-18" : command.icon ? "@max-md:pointer-coarse:ps-11" : numbered && "@max-md:pointer-coarse:ps-7",
+                          !selected && "pointer-fine:hidden",
+                        )}
+                      >
                         <span className="hidden h-6 items-center rounded-sm border border-line bg-overlay px-2 text-small font-medium text-strong pointer-fine:inline-flex">Aç</span>
                         <span
                           onClick={(event) => {
@@ -417,7 +442,7 @@ export function CommandPalette({
           ))}
       </div>
 
-      <p aria-hidden className="hidden items-center gap-4 border-t border-line-soft bg-surface px-4 py-2.5 text-small text-muted pointer-fine:flex">
+      <p aria-hidden className="hidden flex-wrap items-center gap-x-4 gap-y-2 border-t border-line-soft bg-surface px-4 py-2.5 text-small text-muted pointer-fine:flex">
         <span className="inline-flex items-center gap-1.5">
           Gezin <Kbd>↑</Kbd>
           <Kbd>↓</Kbd>

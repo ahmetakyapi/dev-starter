@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 
 /**
- * Marj tahmin ve senaryo ekranı (margin referansı: yapı ve davranış; ad,
+ * Marj tahmin ve senaryo ekranı (ad,
  * metin, rakam kurgusal, ÖRNEK VERİ). Dört kaldıraç anahtarı marjı, hedefe
  * farkı ve grafikteki yeşil yolu canlı değiştirir; sonuç "Senaryoyu Kaydet"
  * penceresiyle adlandırılıp kayıtlı senaryolar listesine eklenir.
@@ -115,7 +115,7 @@ export function TahminSenaryoPage() {
     }
     setSaved((s) => [{ id: `s${Date.now()}`, name: name.trim(), levers: [...on], margin: projected, period: periodLabel, compare, date: "Bugün" }, ...s]);
     setOpen(false);
-    toast.success("Senaryo kaydedildi", { description: compare ? "Her Pazartesi gerçekleşenle karşılaştırılacak." : name.trim() });
+    toast.success("Senaryo Kaydedildi", { description: compare ? "Her Pazartesi gerçekleşenle karşılaştırılacak." : name.trim() });
   }
 
   const items: RecordItem[] = saved.map((s) => ({
@@ -154,13 +154,15 @@ export function TahminSenaryoPage() {
                     { value: "q4", label: "Q4" },
                   ]}
                 />
-                <Button variant="secondary" onClick={() => toast("Paylaşım bağlantısı kopyalandı (örnek)")}>
+                <Button variant="secondary" onClick={() => toast("Paylaşım Bağlantısı Kopyalandı (Örnek)")}>
                   <Share2 aria-hidden /> Paylaş
                 </Button>
-                <Button variant="brand" onClick={openSave}>
-                  <Save aria-hidden /> Senaryoyu Kaydet
-                </Button>
               </>
+            }
+            primary={
+              <Button variant="brand" onClick={openSave}>
+                <Save aria-hidden /> Senaryoyu Kaydet
+              </Button>
             }
           />
           <MetricStrip>

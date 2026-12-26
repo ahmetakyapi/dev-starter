@@ -26,8 +26,26 @@ import { cn } from "../utils";
  * ve odak turu açan öğeye döner. Telefonda kart ekranın altına yaslanır.
  * Karartma tıklamayı yutar: tur sırasında sayfa kazara değişmez.
  *
- *   const [open, setOpen] = useState(false);
- *   <ProductTour open={open} onOpenChange={setOpen} steps={[{ target: "ozet", title: "Özet", body: "…" }]} />
+ *   export function DashboardTour() {
+ *     const [open, setOpen] = useState(false);
+ *     return (
+ *       <div className="grid justify-items-start gap-3">
+ *         <button type="button" onClick={() => setOpen(true)} className="min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong">
+ *           Turu Başlat
+ *         </button>
+ *         <p data-tour="ozet" className="text-strong">Bu ay 42 kayıt açıldı.</p>
+ *         <p data-tour="rapor" className="text-strong">Haftalık rapor her pazartesi hazırlanır.</p>
+ *         <ProductTour
+ *           open={open}
+ *           onOpenChange={setOpen}
+ *           steps={[
+ *             { target: "ozet", title: "Özet", body: "Ayın sayıları burada görünür." },
+ *             { target: "rapor", title: "Rapor", body: "Raporun hazırlanma gününü buradan takip et." },
+ *           ]}
+ *         />
+ *       </div>
+ *     );
+ *   }
  */
 
 export type TourStep = { target: string; title: string; body: string };

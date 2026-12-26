@@ -13,9 +13,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Kart vitrini (25 Kasım 2026): yapay zeka ve araştırma ürünlerinin tanıtım
- * kartları. Referans: "Bigger Picture / Frontier meets reality / Impact" telefon
- * kartları ve KODOR kart seti (oyuk ızgara + parlak küre, "Thinking…" kartı,
- * cam "Ask anything" kutusu, zirve kartı). Yalnız yapı; fotoğraf yerine
+ * kartları: oyuk ızgara ve parlak küre, düşünme kartı, cam soru kutusu, zirve kartı.
+ * Fotoğraf yerine
  * `art-mat` (smear, wash) ve `wallpaper`, 3D küre yerine `orb`. Markalar
  * kurgusal (Kuzey Lab, Aster), sayılar ÖRNEK.
  */
@@ -46,7 +45,7 @@ export function BigPictureCard() {
         <Brackets>
           <Orb variant="globe" size={150} />
         </Brackets>
-        <p className="max-w-[34ch] text-read text-muted">Önde gelen yapay zeka araştırmalarına ekibimiz ve ortaklarımızla birlikte katıl.</p>
+        <p className="max-w-[34ch] text-read text-muted">Ekibimizin ve ortaklarımızın yapay zeka araştırmalarını buradan takip et.</p>
         <a href="#fiyat" className={CTA_BTN}>
           Devamını Oku
         </a>
@@ -58,7 +57,7 @@ export function BigPictureCard() {
 
 /* 2 — Numaralı künye + küre şeridi: ortadaki net, yandakiler bulanık ve kesik. */
 const ORBS = [
-  { id: "a", label: "Görsel veri", colors: ["var(--primary)", "var(--accent-warm)", "var(--primary-soft)"] },
+  { id: "a", label: "Görsel Veri", colors: ["var(--primary)", "var(--accent-warm)", "var(--primary-soft)"] },
   { id: "b", label: "Model", colors: ["var(--text-muted)", "var(--primary-soft)", "var(--page-bg)", "var(--primary)"] },
   { id: "c", label: "Dünya", variant: "globe" as const },
   { id: "d", label: "Ses", colors: ["var(--primary-hover)", "var(--primary-soft)", "var(--text-muted)"] },
@@ -69,15 +68,15 @@ export function FrontierCard() {
   return (
     <article className={cn(CARD, "min-h-[38rem]")}>
       <div className="p-6">
-        <Eyebrow index="01" line="none" upper={false} className="font-sans text-base tracking-normal text-strong">
-          Sınır Gerçekle Buluşuyor
+        <Eyebrow line="none" upper={false} className="font-sans text-base tracking-normal text-strong">
+          Araştırma Sahaya İniyor
         </Eyebrow>
       </div>
-      <OrbCarousel label="Araştırma alanları" items={ORBS} value={value} onSelect={setValue} size={112} className="my-auto" />
+      <OrbCarousel label="Araştırma Alanları" items={ORBS} value={value} onSelect={setValue} size={112} className="my-auto" />
       <div className="grid gap-4 p-6">
-        <p className="text-read text-strong">Ekibimiz Kuzey Lab, Aster ve Pusula gibi şirketlerin kurulmasına yardım etti.</p>
-        <p className="text-base text-muted">Görsel veriyi anlamanın güçlü bir yolunu kuruyoruz; yapay zekanın neler yapabileceğine dair ortak bir görüşümüz var.</p>
-        <span className="w-fit rounded-md bg-primary-wash px-2.5 py-1 text-small font-medium text-primary-ink">Önde Gelen Kurumlar Güveniyor</span>
+        <p className="text-read text-strong">Ekibimiz Kuzey Lab, Aster ve Pusula'nın kuruluşunda yer aldı. Şirketler örnektir.</p>
+        <p className="text-base text-muted">Görsel veriyi daha iyi anlamanın yolunu arıyor, yapay zekanın neleri başarabileceğini birlikte deniyoruz.</p>
+        <span className="w-fit rounded-md bg-primary-wash px-2.5 py-1 text-small font-medium text-primary-ink">Fikirden Şirkete Birlikte</span>
       </div>
     </article>
   );
@@ -88,27 +87,28 @@ export function ImpactCard() {
   return (
     <article className={cn(CARD, "min-h-[38rem]")}>
       <div className="p-6">
-        <Eyebrow index="03" line="none" upper={false} className="font-sans text-base tracking-normal text-strong">
+        <Eyebrow line="none" upper={false} className="font-sans text-base tracking-normal text-strong">
           Etki
         </Eyebrow>
       </div>
       <div className="relative aspect-square w-full">
         <Wallpaper scene="alpine" className="absolute inset-0 size-full" />
       </div>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 p-6">
+      <div className="@container p-6">
+        <div className="grid gap-4 @xs:grid-cols-[minmax(0,1fr)_auto]">
         <div className="grid content-start gap-3">
           <p className="text-base text-strong">
-            <span className="text-muted">Güç kaynağı</span> KUZEY LAB
+            <span className="text-muted">Geliştiren</span> KUZEY LAB
           </p>
-          <a href="#fiyat" className={cn(CTA_BTN, "h-9 w-fit rounded-lg px-4 text-small")}>
-            Keşfet
+          <a href="#fiyat" className={cn(CTA_BTN, "h-9 w-fit rounded-lg px-4 text-small whitespace-nowrap")}>
+            Çalışmayı İncele
           </a>
         </div>
-        <dl className="grid gap-1.5 text-right">
+        <dl className="grid gap-1.5 @xs:text-right">
           {[
-            ["1,3 mr", "işlenen kare"],
-            ["12 mn", "etiket"],
-            ["1,5 sn", "ortalama yanıt"],
+            ["1,3 milyar kare", "işlenen"],
+            ["12 milyon etiket", "üretilen"],
+            ["1,5 sn yanıt", "ortalama"],
           ].map(([v, l]) => (
             <div key={l}>
               <dt className="sr-only">{l}</dt>
@@ -116,8 +116,9 @@ export function ImpactCard() {
             </div>
           ))}
         </dl>
+        </div>
       </div>
-      <p className="mt-auto px-6 pb-6 text-small text-muted">Gerçeklik için çalışıyoruz. Sayılar örnektir.</p>
+      <p className="mt-auto px-6 pb-6 text-small text-muted">Sahada ölçüp geliştiriyoruz. Sayılar örnektir.</p>
     </article>
   );
 }
@@ -142,7 +143,7 @@ export function NotchGridCard() {
       <div className="relative grid flex-1 grid-rows-[1fr_auto] p-8">
         <div className="grid content-center justify-items-start gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <p className="max-w-[24ch] text-title text-strong">
-            <span className="text-muted">Geleneksel toplu işleri iyileştirmek</span> 5 kata varan hız getirdi.
+            <span className="text-muted">Altyapıyı yeniledik,</span> bekleyen işler artık daha kısa sürede bitiyor.
           </p>
           <Orb size={128} shadow colors={["var(--danger)", "var(--accent-warm)", "var(--primary-soft)", "var(--primary-hover)"]} />
         </div>
@@ -161,7 +162,7 @@ export function NotchGridCard() {
 /* 5 — Düşünüyor kartı: koyu başlık, içinde beyaz iş kartı, altta düşünen küre ve parıltılı metin. */
 export function ThinkingCard() {
   return (
-    <article className={cn(CARD, "bg-[color-mix(in_srgb,var(--primary-hover)_55%,var(--text-strong))] p-1.5")}>
+    <article className={cn(CARD, "bg-cta p-1.5")}>
       <div className="grid gap-1 px-5 pt-4 pb-5">
         <p className="flex items-center gap-2 text-base font-medium text-on-brand">
           <Sparkles aria-hidden className="size-4" />
@@ -175,7 +176,7 @@ export function ThinkingCard() {
           Kuantum Optimizasyonu
         </p>
         <p className="flex items-center gap-2.5 text-read">
-          <ThinkingOrb state="thinking" size={26} label="Asistan düşünüyor" />
+          <ThinkingOrb state="thinking" size={26} label="Asistan Düşünüyor" />
           <TextShimmer className="text-muted">Düşünüyor…</TextShimmer>
         </p>
       </div>
@@ -186,15 +187,15 @@ export function ThinkingCard() {
 /* 6 — Cam soru kutusu: koyu, akışkan dokunun üstünde buzlu cam giriş. */
 export function AskCard() {
   return (
-    <article className={cn(CARD, "min-h-56 bg-strong")}>
+    <article className={cn(CARD, "min-h-56 bg-cta-deep")}>
       <ArtMat variant="smear" pad="lg" className="absolute inset-0 rounded-none opacity-80 sm:rounded-none" />
-      <span aria-hidden className="absolute inset-0 bg-[color-mix(in_srgb,var(--text-strong)_45%,transparent)]" />
+      <span aria-hidden className="absolute inset-0 bg-scrim" />
       <form className="relative m-auto flex w-[min(100%-2.5rem,22rem)] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--on-brand)_16%,transparent)] py-1.5 pr-1.5 pl-5 ring-1 ring-inset ring-[color-mix(in_srgb,var(--on-brand)_30%,transparent)] backdrop-blur-md" onSubmit={(e) => e.preventDefault()}>
         <label htmlFor="kart-sor" className="sr-only">
           Asistana sor
         </label>
         <input id="kart-sor" placeholder="Bir şey sor…" className="min-w-0 flex-1 bg-transparent text-read text-on-brand outline-none placeholder:text-[color-mix(in_srgb,var(--on-brand)_70%,transparent)]" />
-        <button type="submit" aria-label="Gönder" className="grid size-9 place-items-center rounded-full bg-on-brand text-strong outline-none focus-visible:ring-2 focus-visible:ring-line-focus">
+        <button type="submit" aria-label="Gönder" className="grid size-9 place-items-center rounded-full bg-on-brand text-primary outline-none focus-visible:ring-2 focus-visible:ring-line-focus">
           <ArrowUp aria-hidden className="size-4" />
         </button>
       </form>
@@ -217,7 +218,7 @@ export function SummitCard() {
         <Orb variant="globe" size={170} />
       </ArtMat>
       <p className="relative mt-auto p-5 text-small text-body [mask-image:linear-gradient(currentColor_55%,transparent)]">
-        2026 Zirvesi kuantum çağının başlangıcını işaret ediyor. Doğadaki ilk ışığın büyüleyici niteliklerinden ilham alarak marka görsellerini bu dönüşüm yolculuğunu simgeleyecek biçimde yeniden kurduk. Üretken bir tasarım dili yıl boyunca gelişti.
+        2026 Zirvesi bu yıl kuantum hesaplamaya ayrıldı. Görsel dili sabahın ilk ışığından aldık: soğuk maviden sıcak tonlara açılan geçişler salonlarda, ekranlarda ve davetiyelerde karşına çıkacak. Kayıtlar yakında açılıyor.
       </p>
     </article>
   );

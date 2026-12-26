@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yapay zekanın yapılandırılmamış belgeyi veriye çevirdiği an: solda soluk belge iskeleti, sağda koyu çerçeveli \"Çıkarılan Alanlar\" kartı, aralarında dirsekli ince çizgi. `animate` ile görünüme ilk girdiğinde belgede tarama çizgisi bir kez iner, eşleşen satır vurgulanır, alan değerleri sırayla belirir ve durum \"Okunuyor\"dan \"Hazır\"a döner. Belge iskeleti `aria-hidden`, alanlar `dl`. Telefonda alt alta. Gerçek kayıt için `key-value-list`. Manzara turundan (yalnız davranış ve yapı).",
+          "Yapay zekanın yapılandırılmamış belgeyi veriye çevirdiği an: solda soluk belge iskeleti, sağda koyu çerçeveli \"Çıkarılan Alanlar\" kartı, aralarında dirsekli ince çizgi. `animate` ile görünüme ilk girdiğinde belgede tarama çizgisi bir kez iner, eşleşen satır vurgulanır, alan değerleri sırayla belirir ve durum \"Okunuyor\"dan \"Hazır\"a döner. Belge iskeleti `aria-hidden`, alanlar `dl`. Telefonda alt alta. Gerçek kayıt için `key-value-list`. Manzara turu.",
       },
     },
   },

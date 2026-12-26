@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir listeden birden çok etiket seçen form alanı: seçili çip koyu dolgulu ve ✓'lı, `aria-pressed` butonlar `role=\"group\"` içinde. `FilterChip` bir listeyi süzer (hafif, sayaçlı); bu bileşen formun alanıdır, `legend`li ve isteğe `max` sınırlıdır. Sınır dolunca kalanlar kapanır ve neden yazılıdır. Fixora mülk ekleme formundan.",
+          "Bir listeden birden çok etiket seçen form alanı: seçili çip koyu dolgulu ve ✓'lı, `aria-pressed` butonlar `role=\"group\"` içinde. `FilterChip` bir listeyi süzer (hafif, sayaçlı); bu bileşen formun alanıdır, `legend`li ve isteğe `max` sınırlıdır. Sınır dolunca kalanlar kapanır ve neden yazılıdır.",
       },
     },
   },

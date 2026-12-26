@@ -29,6 +29,10 @@ import { cn } from "@/lib/utils";
  * BELİRSİZDE: kısa bir hap izin içinde soldan sağa kayar (1,4 sn, imza
  * eğrisi). Hareketi azaltan kullanıcıda kayma yok; hap ortada durur ve
  * yanında "Hazırlanıyor" yazar.
+ *
+ * Kullanım:
+ *
+ *   <Progress label="Dosya Yükleniyor" value={64} hint="3 dosyadan 2 tanesi hazır." />
  */
 
 const percent = new Intl.NumberFormat("tr-TR", { style: "percent", maximumFractionDigits: 0 });

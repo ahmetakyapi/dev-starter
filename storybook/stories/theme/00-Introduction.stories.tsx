@@ -274,7 +274,7 @@ const WAYS: Way[] = [
         t: "dev-starter Yoksa: Görev Metni",
         d: "Claude Code, Cursor ya da Copilot'a yapıştır. Her bileşenin belgesinde o bileşene özel, adım adım metin var.",
         title: "Ajan için Görev Metni",
-        code: `Bu Next.js (Tailwind v4) projesine dev-starter kütüphanesinden "date-picker" bileşenini ekle.\n1. npx shadcn@latest add ${REGISTRY}/date-picker.json (components.json yoksa önce npx shadcn@latest init)\n2. Token'lar yoksa: npm i @ahmetakyapi/theme ve globals.css'e @import "@ahmetakyapi/theme/theme.css";\n3. Var olan dosyanın üstüne yazma, hex renk yazma, token sınıfı kullan.\n4. Bileşeni şurada kullan: <BURAYI DOLDUR>. typecheck ve lint temiz geçsin.`,
+        code: `Bu Next.js (Tailwind v4) projesine dev-starter kütüphanesinden "date-picker" bileşenini ekle.\n1. npx shadcn@latest add ${REGISTRY}/date-picker.json (components.json yoksa önce npx shadcn@latest init)\n2. Token'lar yoksa bir kez: npx shadcn@latest add ${REGISTRY}/tokens.json\n3. Var olan dosyanın üstüne yazma, hex renk yazma, token sınıfı kullan.\n4. Bileşeni şurada kullan: <BURAYI DOLDUR>. typecheck ve lint temiz geçsin.`,
       },
     ],
   },
@@ -289,7 +289,7 @@ const WAYS: Way[] = [
     steps: [
       { t: "Bir Kez Hazırla", d: "Projede components.json yoksa.", title: "Terminal", code: "npx shadcn@latest init" },
       { t: "Bileşeni Ekle", d: "Adres her bileşenin Projeye Ekle bloğunda.", title: "Terminal", code: `npx shadcn@latest add ${REGISTRY}/date-picker.json` },
-      { t: "Bütün Liste", d: "Kayıt dizini: her bileşenin adı, türü ve dosyası.", title: "Kayıt", code: `${REGISTRY}/registry.json` },
+      { t: "Token'ları Ekle", d: "Bir kez: renkler, yazı tipleri ve hareket sağlayıcısı. Şablonla açılan projede hazır.", title: "Terminal", code: `npx shadcn@latest add ${REGISTRY}/tokens.json` },
     ],
   },
   {
@@ -516,8 +516,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Overview: Story = {
-  name: "Başlangıç",
+export const Overview: Story = { name: "Başlangıç" };
+
+/** Apart from the page itself: the click moves focus, and a visitor's page must open at its top. */
+export const PeriodSwitch: Story = {
+  name: "Dönem Seçimi",
+  tags: ["!autodocs", "!dev"],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const month = canvas.getByRole("radio", { name: "Ay" });

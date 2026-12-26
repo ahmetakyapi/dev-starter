@@ -23,12 +23,21 @@ import { cn } from "@/lib/utils";
  * zemin süs (CSS arka planı). "Devamı" `href` ile bağlantı, `onMore` ile
  * buton; adı `moreLabel` ("Devamı: Kayan Seçim" gibi bağlamlı ad verilebilir).
  *
- * Sakin Akış turu (kişisel portfolyo dili, Lab sekmesi); yalnız davranış,
- * kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili, Lab sekmesi).
  *
- *   <DemoFrame title="Kayan seçim." description="Seçim yeni yerine kayar, sıçramaz." href="/lab/segmented">
- *     <SegmentedControl … />
- *   </DemoFrame>
+ *   export function SlidingChoice() {
+ *     const [view, setView] = useState("list");
+ *     return (
+ *       <DemoFrame title="Kayan Seçim." description="Seçim yeni yerine kayar, sıçramaz." href="/lab/segmented">
+ *         <SegmentedControl
+ *           aria-label="Görünüm"
+ *           options={[{ value: "list", label: "Liste" }, { value: "grid", label: "Izgara" }]}
+ *           value={view}
+ *           onValueChange={setView}
+ *         />
+ *       </DemoFrame>
+ *     );
+ *   }
  */
 
 const CSS = `

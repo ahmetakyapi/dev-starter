@@ -29,6 +29,18 @@ import { cn } from "../utils";
  * `aria-live="polite"` bölgede duyurulur ("Adım 4 / 7 sürüyor: …"); bölge
  * hep DOM'da, yalnız metni değişir (yeni eklenen canlı bölge okunmaz).
  * Dönen halka hareketi azaltan kullanıcıda durur.
+ *
+ * Kullanım:
+ *
+ *   <AgentPlan
+ *     title="Aylık Raporu Hazırlama"
+ *     activeIndex={1}
+ *     steps={[
+ *       { id: "read", title: "Satış kayıtlarını oku", detail: "1.284 satır" },
+ *       { id: "compare", title: "Geçen ayla karşılaştır" },
+ *       { id: "write", title: "Özet metnini yaz" },
+ *     ]}
+ *   />
  */
 
 export type PlanStep = { id: string; title: ReactNode; detail?: ReactNode };

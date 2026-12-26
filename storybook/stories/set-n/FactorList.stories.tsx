@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir kaydın NEDEN öne alındığını ağırlıklı etkenlerle söyler: başlıkta genel önem (Düşük, Orta, Yüksek, Kritik; dört çubuklu sinyal), altında etiket solda, değer sağda satırları. İkon karosu yok; vurgu yalnız değerin rengi (`tone`). Önem rengin yanında metinle de yazılır ve ekran okuyucuya \"Önem: Kritik\" gider. Satırlar `dl > div > dt + dd`. Clearbill istisna ekranından (yalnız yapı). Örnek veri ÖRNEK'tir.",
+          "Bir kaydın NEDEN öne alındığını ağırlıklı etkenlerle söyler: başlıkta genel önem (Düşük, Orta, Yüksek, Kritik; dört çubuklu sinyal), altında etiket solda, değer sağda satırları. İkon karosu yok; vurgu yalnız değerin rengi (`tone`). Önem rengin yanında metinle de yazılır ve ekran okuyucuya \"Önem: Kritik\" gider. Satırlar `dl > div > dt + dd`. Örnek veri ÖRNEK'tir.",
       },
     },
   },

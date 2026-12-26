@@ -4,12 +4,12 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { STATUSES, STATUS_LABEL, StatusIcon, StatusPicker, type Status } from "@/components/ui/status-icon";
 
 const TICKETS: { id: string; title: string; status: Status }[] = [
-  { id: "PS-210", title: "Fatura adresi güncellenmiyor", status: "triage" },
-  { id: "PS-211", title: "Ekip daveti ulaşmadı", status: "todo" },
-  { id: "PS-212", title: "Ödeme iki kez çekildi", status: "progress" },
-  { id: "PS-213", title: "İade onayı muhasebede", status: "blocked" },
-  { id: "PS-214", title: "Kargo takip bağlantısı", status: "done" },
-  { id: "PS-215", title: "Yinelenen kayıt", status: "cancelled" },
+  { id: "PS-210", title: "Fatura Adresi Güncellenmiyor", status: "triage" },
+  { id: "PS-211", title: "Ekip Daveti Ulaşmadı", status: "todo" },
+  { id: "PS-212", title: "Ödeme İki Kez Çekildi", status: "progress" },
+  { id: "PS-213", title: "İade Onayı Muhasebede", status: "blocked" },
+  { id: "PS-214", title: "Kargo Takip Bağlantısı", status: "done" },
+  { id: "PS-215", title: "Yinelenen Kayıt", status: "cancelled" },
 ];
 
 function Picker() {
@@ -47,7 +47,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "İş ya da talep durumunu ŞEKİLLE söyleyen ikon: Ön İnceleme kesik daire, Yapılacak halka, Sürüyor yarım dolu, Engel Var duraklat, Tamamlandı tik, İptal çapraz. Renk ikinci işaret (renk körlüğüne dayanıklı). Durum değişince yay dolar, tik çizilir (280 ms; hareket azaltmada anında). `StatusPicker`: gri hap tetikleyici + klavyeyle gezilen liste. Sakin Akış turundan (yalnız davranış).",
+          "İş ya da talep durumunu ŞEKİLLE söyleyen ikon: Ön İnceleme kesik daire, Yapılacak halka, Sürüyor yarım dolu, Engel Var duraklat, Tamamlandı tik, İptal çapraz. Renk ikinci işaret (renk körlüğüne dayanıklı). Durum değişince yay dolar, tik çizilir (280 ms; hareket azaltmada anında). `StatusPicker`: gri hap tetikleyici + klavyeyle gezilen liste. Sakin Akış turu.",
       },
     },
   },

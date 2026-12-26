@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Gerekenler listesi: bir şablonun ya da akışın çalışması için bağlı olması
  * gereken uygulamalar. Her satır uygulama karosu, ad ve durum: bağlıysa
- * yeşil "Bağlı" hapı, değilse "Bağla" butonu. Axon'un şablon penceresindeki
- * "Requires" bloğunun davranışı; kod alınmadı.
+ * yeşil "Bağlı" hapı, değilse "Bağla" butonu.
  *
  * NE ZAMAN DEĞİL: tek bağlantının ayrıntısı ve kimlik doğrulama akışı
  * `connection-hero` penceresinde; kanal tercihleri `channel-matrix`.
@@ -18,11 +17,21 @@ import { cn } from "@/lib/utils";
  * okuyucu bir kez okur. Liste boşsa özet yazılmaz (sahte "hepsi bağlı"
  * olmaz). Durum rengi tek işaret değil: "Bağlı" yazısı ve onay işareti.
  * `onConnect(id)` bağlamayı başlatır; butonun adı uygulamayı söyler
- * ("Slack uygulamasını bağla"; görünen "Bağla" adın içinde). `headingLevel`:
+ * ("Slack Uygulamasını Bağla"; görünen "Bağla" adın içinde). `headingLevel`:
  * başlık düzeyi (varsayılan 3).
  *
- *   <RequirementList items={[{ id: "slack", name: "Slack", icon: <SlackMark />, status: "missing" }]}
- *     onConnect={(id) => startOAuth(id)} />
+ *   export function Integrations() {
+ *     const [connected, setConnected] = useState(false);
+ *     return (
+ *       <RequirementList
+ *         items={[
+ *           { id: "takvim", name: "Takvim", icon: <Calendar />, status: "connected" },
+ *           { id: "sohbet", name: "Sohbet", icon: <MessageSquare />, status: connected ? "connected" : "missing" },
+ *         ]}
+ *         onConnect={() => setConnected(true)}
+ *       />
+ *     );
+ *   }
  */
 
 export type Requirement = {
@@ -72,7 +81,7 @@ export function RequirementList({
             ) : (
               <button
                 type="button"
-                aria-label={`${item.name} uygulamasını bağla`}
+                aria-label={`${item.name} Uygulamasını Bağla`}
                 onClick={() => onConnect?.(item.id)}
                 className={cn(
                   "inline-flex min-h-11 items-center rounded-md border border-line-strong bg-overlay px-3.5 text-small font-medium text-strong shadow-raised",

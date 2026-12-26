@@ -1,8 +1,9 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { StorybookConfig } from "@storybook/nextjs-vite";
 import tailwindcss from "@tailwindcss/vite";
+import { iconNames } from "./icon-names";
 import { resolveAt } from "./resolve-at";
 import type { Plugin } from "vite";
 
@@ -58,6 +59,55 @@ function landingSiteStub(repoRoot: string, stub: string): Plugin {
   };
 }
 
+/**
+ * The cover and the showcase count stories by reading every story file as raw text,
+ * which shipped 1.9 MB of source to the first screen. They only parse three `meta` fields,
+ * the `export const X: Story` lines and the snippet imports, so ship just those.
+ * The flagship coverage badge reads its sibling files the same way.
+ */
+function storyOutlines(): Plugin {
+  return {
+    name: "dev-starter:story-outlines",
+    enforce: "pre",
+    load(id) {
+      if (!/(\.stories|\/stories\/flagship\/[^/]+)\.tsx\?raw$/.test(id)) return null;
+      const file = id.slice(0, id.indexOf("?"));
+      const text = readFileSync(file, "utf8");
+      // Of the `meta` object only its own `title`, `id`, `tags` and `component` lines are read.
+      const meta = text.match(/^const meta[\s\S]*?\n\}/m)?.[0] ?? "";
+      const fields = meta.match(/^  (?:title|id|tags|component):.*$/gm) ?? [];
+      const parts = [
+        ...(text.match(/^import\b[^;]*?from\s*["']@\/components\/ui\/[\w-]+["'];?/gm) ?? []),
+        ...(fields.length ? ["const meta = {", ...fields, "}"] : []),
+        ...(text.match(/^export const \w+\s*:\s*Story\b/gm) ?? []),
+      ];
+      this.addWatchFile(file);
+      return `export default ${JSON.stringify(parts.join("\n"))};`;
+    },
+  };
+}
+
+/**
+ * The prop tables showed `unknown` for every `readonly X[]`: the documentation parser does not
+ * know the `readonly` operator. It reads the same source without it; the types are gone from
+ * the output anyway, and equal length keeps the source map right.
+ */
+function readablePropTypes(repoRoot: string): Plugin {
+  const parts = [path.join(repoRoot, "snippets/ui"), path.join(repoRoot, "templates/landing/components/ui")];
+  return {
+    name: "dev-starter:readable-prop-types",
+    enforce: "pre",
+    transform(code, id) {
+      if (!id.endsWith(".tsx") || !parts.some((dir) => path.normalize(id).startsWith(dir + path.sep))) return null;
+      return { code: code.replace(/(?<=\?: |: |\| )readonly (?=[\w({["'])/g, " ".repeat(9)), map: null };
+    },
+  };
+}
+
+// Accessibility and component tests run while developing and in Vitest. In the published
+// build they ran on every visit and visitors paid for axe.
+const PUBLISHED = process.argv.includes("build");
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../..");
 
@@ -75,6 +125,13 @@ function vitestStories(): string[] {
   ];
 }
 
+/** Date of the newest dated entry in CHANGELOG.md; the cover shows it as "Güncellendi". */
+function lastUpdate(): string {
+  const dates = [...readFileSync(path.join(repoRoot, "CHANGELOG.md"), "utf8").matchAll(/^#{2,3} .*(\d{4}-\d{2}-\d{2})\s*$/gm)].map((m) => m[1]);
+  if (!dates.length) throw new Error("CHANGELOG.md has no dated entry");
+  return dates.sort().at(-1) as string;
+}
+
 const config: StorybookConfig = {
   framework: { name: "@storybook/nextjs-vite", options: {} },
   // SB_STORIES: yalnızca bir klasörü derlemek için (paralel çalışırken başkasının
@@ -84,7 +141,7 @@ const config: StorybookConfig = {
     : process.env.SB_STORIES
       ? [`../stories/${process.env.SB_STORIES}/**/*.mdx`, `../stories/${process.env.SB_STORIES}/**/*.stories.@(ts|tsx)`]
       : ["../stories/**/*.mdx", "../stories/**/*.stories.@(ts|tsx)"],
-  addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-vitest"],
+  addons: ["@storybook/addon-docs", ...(PUBLISHED ? [] : ["@storybook/addon-a11y", "@storybook/addon-vitest"])],
   // public/r: shadcn kaydı (scripts/build-ui-registry.mjs üretir) → /r/<ad>.json
   staticDirs: ["../public"],
   // Katalog kendi kapağıyla açılır: Storybook'un tanıtım kartları ve
@@ -94,9 +151,17 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     config.plugins = [
       serverShims(repoRoot),
+      readablePropTypes(repoRoot),
+      storyOutlines(),
       landingSiteStub(repoRoot, path.join(here, "stubs/landing-site.ts")),
       resolveAt(repoRoot), tailwindcss(), ...(config.plugins ?? [])];
-    config.define = { ...config.define, "process.cwd": '(() => "")' };
+    config.define = { ...config.define, "process.cwd": '(() => "")', __CATALOG_UPDATED__: JSON.stringify(lastUpdate()), __ICON_NAMES__: JSON.stringify(iconNames()) };
+    // Component names survive minifying: the docs print them ("<ChatComposer …>", not "<d …>").
+    const output = config.build?.rolldownOptions?.output;
+    config.build = {
+      ...config.build,
+      rolldownOptions: { ...config.build?.rolldownOptions, output: Array.isArray(output) ? output.map((o) => ({ ...o, keepNames: true })) : { ...output, keepNames: true } },
+    };
     // Depo kökündeki snippet ve şablon dosyaları storybook/ dışında: Vite'ın
     // dosya sunucusu onlara izin vermeli.
     config.server = { ...config.server, fs: { ...config.server?.fs, allow: [repoRoot] } };

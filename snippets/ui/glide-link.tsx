@@ -26,9 +26,9 @@ import { cn } from "@/lib/utils";
  * eklenir ve gizli "(yeni sekmede açılır)" okunur; `external={false}` ile kapat.
  * Odak halkası globals.css'teki `focus-visible`.
  *
- * Kaynak: Sakin Akış turu (kişisel portfolyo dili, Kasım 2026); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili, Kasım 2026).
  *
- *   <p>Şu an <GlideLink href="https://ornek.dev">Örnek Stüdyo</GlideLink>'da tasarım lideriyim.</p>
+ *   <p>Şu an <GlideLink href="https://ornek.example">Örnek Stüdyo</GlideLink>'da tasarım lideriyim.</p>
  *
  * next/link ile: sınıfı ve stili kendin ver (kit `next/*` taşımaz):
  *   <GlideLinkStyle /> <Link href="/yazilar" className={glideLinkClass}>Yazılar</Link>

@@ -10,6 +10,7 @@ import { useMotionPreference } from "@/hooks/useMotionPreference";
 import { useStory } from "@/hooks/useStory";
 import { SAMPLE_NOTE, type HeroBoard as HeroBoardData } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { BoardLead } from "./HeroBoardLead";
 
 /*
  * showcase hero'sunun canlı panosu: ürünün GERÇEK arayüz parçaları, ekran
@@ -79,6 +80,47 @@ function Layer({
 
 const percent = (value: number, base: number) => `%${Math.round((value / base) * 100)}`;
 
+function Funnel({ board }: { board: HeroBoardData }) {
+  const { funnel } = board;
+  const base = funnel.stages[0]?.value ?? 1;
+  return (
+    <>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-small text-muted">{funnel.title}</p>
+          <p className="mt-1 flex items-baseline gap-2">
+            <span className="text-heading font-semibold tracking-tight text-strong tabular-nums">
+              {percent(funnel.stages[funnel.stages.length - 1]?.value ?? 0, base)}
+            </span>
+            <span className="text-small text-muted">{funnel.rateLabel}</span>
+          </p>
+        </div>
+        <span className="flex h-9 shrink-0 items-center gap-1 rounded-md border border-line px-3 text-small whitespace-nowrap font-medium text-strong">
+          {board.range}
+          <ChevronDown className="size-3.5 text-muted" />
+        </span>
+      </div>
+      <ul className="mt-5 flex flex-1 flex-col justify-around gap-2.5 sm:mt-6 sm:gap-3">
+        {funnel.stages.map((stage, index) => (
+          <li key={stage.label} className="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_6rem]">
+            <span className="truncate text-small text-body sm:text-base">{stage.label}</span>
+            <span className="h-6 overflow-hidden rounded-md bg-chart-track sm:h-7">
+              <span
+                className={cn("bar-fill block h-full rounded-md", ["bg-primary", "bg-primary/80", "bg-primary/60", "bg-primary/45"][index % 4])}
+                style={{ width: `${(stage.value / base) * 100}%`, "--i": index } as CSSProperties}
+              />
+            </span>
+            <span className="flex items-baseline justify-end gap-2 tabular-nums">
+              <span className="text-base font-semibold text-strong">{stage.value.toLocaleString("tr-TR")}</span>
+              <span className="hidden w-9 text-right text-small text-muted sm:inline">{percent(stage.value, base)}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
 export function HeroBoard({ board }: { board: HeroBoardData }) {
   const fine = useFinePointer();
   const reduce = useMotionPreference();
@@ -86,8 +128,7 @@ export function HeroBoard({ board }: { board: HeroBoardData }) {
   const threadRef = useRef<HTMLDivElement>(null);
   const tick = useStory(threadRef, { interval: 1400, startDelay: 2200 });
 
-  const { funnel, closed, thread } = board;
-  const base = funnel.stages[0]?.value ?? 1;
+  const { closed, thread } = board;
   const weeklyMax = Math.max(...closed.weekly);
   const steps = thread.steps.length;
   // Dinlenme karesi: bütün adımlar tamam. Sonra yeni bir talep baştan yürür.
@@ -104,45 +145,14 @@ export function HeroBoard({ board }: { board: HeroBoardData }) {
           <span className="rounded-full border border-line bg-overlay px-2.5 py-0.5 text-micro font-medium text-muted">{SAMPLE_NOTE}</span>
         </div>
 
-        <div className="grid gap-2 sm:gap-3 @3xl:grid-cols-12">
-          <Layer pointer={pointer} depth={DEPTH.funnel} className="min-w-0 @3xl:col-span-7">
+        <div className="grid gap-2 sm:gap-3 @2xl:grid-cols-12">
+          <Layer pointer={pointer} depth={DEPTH.funnel} className="min-w-0 @2xl:col-span-7">
             <div className={cn("flex h-full flex-col p-4 sm:p-6", TILE)}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-small text-muted">{funnel.title}</p>
-                  <p className="mt-1 flex items-baseline gap-2">
-                    <span className="text-heading font-semibold tracking-tight text-strong tabular-nums">
-                      {percent(funnel.stages[funnel.stages.length - 1]?.value ?? 0, base)}
-                    </span>
-                    <span className="text-small text-muted">{funnel.rateLabel}</span>
-                  </p>
-                </div>
-                <span className="flex h-9 items-center gap-1 rounded-md border border-line px-3 text-small font-medium text-strong">
-                  {board.range}
-                  <ChevronDown className="size-3.5 text-muted" />
-                </span>
-              </div>
-              <ul className="mt-5 flex flex-1 flex-col justify-around gap-2.5 sm:mt-6 sm:gap-3">
-                {funnel.stages.map((stage, index) => (
-                  <li key={stage.label} className="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[5.5rem_minmax(0,1fr)_6rem]">
-                    <span className="truncate text-small text-body sm:text-base">{stage.label}</span>
-                    <span className="h-6 overflow-hidden rounded-md bg-chart-track sm:h-7">
-                      <span
-                        className={cn("bar-fill block h-full rounded-md", ["bg-primary", "bg-primary/80", "bg-primary/60", "bg-primary/45"][index % 4])}
-                        style={{ width: `${(stage.value / base) * 100}%`, "--i": index } as CSSProperties}
-                      />
-                    </span>
-                    <span className="flex items-baseline justify-end gap-2 tabular-nums">
-                      <span className="text-base font-semibold text-strong">{stage.value.toLocaleString("tr-TR")}</span>
-                      <span className="hidden w-9 text-right text-small text-muted sm:inline">{percent(stage.value, base)}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              {board.lead ? <BoardLead lead={board.lead} days={closed.days} /> : <Funnel board={board} />}
             </div>
           </Layer>
 
-          <div className="grid min-w-0 gap-2 sm:gap-3 @lg:grid-cols-2 @3xl:col-span-5 @3xl:grid-cols-1">
+          <div className="grid min-w-0 gap-2 sm:gap-3 @lg:grid-cols-2 @2xl:col-span-5 @2xl:grid-cols-1">
             <Layer pointer={pointer} depth={DEPTH.closed} className="min-w-0">
               <div className={cn("h-full p-4 sm:p-5", TILE)}>
                 <p className="text-small text-muted">{closed.title}</p>

@@ -16,11 +16,35 @@
 - **Varsayılan tema:** [açık / koyu] — çünkü [an]
 - **Palet:** [signature / verdant / ember / iris / yeni] — çünkü [ürün karakteri]
 
+## Bulgu ve Öneri
+
+[en çok 10 satır bulgu, sonra önerilen yön; "yapma" da geçerli sonuç]
+
+## Varsayımlar
+
+- [sorulmadan araştırmadan ya da fikirden çıkarılanlar]
+
+## Onaylar
+
+| Onay | Karar | Tarih |
+|---|---|---|
+| Yön | | |
+| Kapsam | | |
+| İlk ana ekran | geliştirmede | |
+
 ## Piyasa
 
 | Ürün | Kime | Fiyat | En Çok Övülen | En Çok Şikayet | Kaynak |
 |---|---|---|---|---|---|
 | | | | | | |
+
+**Şikayet temaları:** [tema, kaç örnekte gördün, [K#]]
+
+**Ekran desenleri** (her ana ekran türü için en az 3 örnek):
+
+| Ekran türü | Örnek | Ölçü ve yerleşim | Davranış | Kaynak |
+|---|---|---|---|---|
+| | | | | |
 
 **Boşluklar:**
 1. [rakiplerin iyi yapmadığı şey]
@@ -101,3 +125,11 @@ Katalog: `~/dev-starter/knowledge/design-directions.md` · Son beş projenin yö
 ## Açık Sorular
 
 - …
+
+## Kaynaklar
+
+Yalnız açılıp okunan sayfalar.
+
+| No | Adres | Yayın | Erişim |
+|---|---|---|---|
+| K1 | | [YYYY-AA-GG ya da tarihsiz] | [YYYY-AA-GG] |

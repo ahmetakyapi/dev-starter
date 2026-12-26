@@ -418,8 +418,8 @@ export default function Vitrin() {
               <PopoverTrigger render={<Button variant="secondary" />}>Paylaş</PopoverTrigger>
               <PopoverContent title="Bağlantıyı Paylaş" description="Bağlantıya sahip olan herkes raporu görür.">
                 <div className="flex items-center gap-2 rounded-md bg-surface px-3 py-2 text-small text-body">
-                  <span className="min-w-0 flex-1 truncate">rapor.ornek.com.tr/q3</span>
-                  <CopyButton value="https://rapor.ornek.com.tr/q3" />
+                  <span className="min-w-0 flex-1 truncate">rapor.ornek.example/q3</span>
+                  <CopyButton value="https://rapor.ornek.example/q3" />
                 </div>
               </PopoverContent>
             </Popover>

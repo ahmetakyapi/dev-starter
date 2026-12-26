@@ -7,8 +7,7 @@ import { cn } from "../utils";
 /**
  * İletişim listesi: bir kişinin ya da firmanın telefon, e-posta, adres ve
  * web adresleri; her satırda TÜR ETİKETİ ("İş", "Kişisel", "Fatura") ve
- * KOPYALA butonu. Müşteri kartı, tedarikçi profili, iş yeri detayı. Brick
- * ve Zain müşteri ekranlarındaki "Contact" bloğundan alındı (yapı).
+ * KOPYALA butonu. Müşteri kartı, tedarikçi profili, iş yeri detayı.
  *
  * DÖRT TÜR, tek yapı: `phone` (tel: bağlantısı), `email` (mailto:),
  * `address` (düz metin; `href` verilirse harita bağlantısı), `web`
@@ -32,7 +31,7 @@ import { cn } from "../utils";
  *     title="İletişim"
  *     items={[
  *       { kind: "phone", label: "İş", value: "(606) 555-0103" },
- *       { kind: "email", label: "Kişisel", value: "ada@ornek.com" },
+ *       { kind: "email", label: "Kişisel", value: "ada@ornek.example" },
  *       { kind: "address", label: "Fatura", value: "Atatürk Cad. 12, Çankaya, Ankara" },
  *     ]}
  *   />

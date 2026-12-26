@@ -51,7 +51,7 @@ const meta = {
           value={sayi(args.max ?? toplam(shown.map((p) => p.value)))}
           change={4.1}
           action={<Donem />}
-          footer={<ChartLegend columns={shown.length >= 3 ? 3 : 2} className="px-1 pb-1" items={shown.map((p) => ({ ...p }))} />}
+          footer={<ChartLegend columns={shown.length === 3 ? 3 : 2} className="px-1 pb-1" items={shown.map((p) => ({ ...p }))} />}
         >
           <GaugeChart {...args} parts={shown} />
         </ChartCard>
@@ -68,7 +68,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     // Ad bütün parçaları sayar: renk tek bilgi kaynağı değil
     const img = within(canvasElement).getByRole("img", { name: /Kanala Göre Destek Bileti/ });
-    await expect(img).toHaveAccessibleName(/Canlı Destek %47, E-Posta %38, Telefon %15/);
+    await expect(img).toHaveAccessibleName(/Canlı Destek %47, E-posta %38, Telefon %15/);
   },
 };
 

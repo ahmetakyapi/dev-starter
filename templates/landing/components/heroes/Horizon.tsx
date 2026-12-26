@@ -1,6 +1,6 @@
 import { HorizonScene } from "@/components/ui/horizon-scene";
 import { Wallpaper } from "@/components/ui/wallpaper";
-import { hero } from "@/lib/content";
+import { hero, type HeroProps } from "@/lib/content";
 import { HeroBoard } from "./HeroBoard";
 import { HeroActions, HeroEyebrow, HeroTitle } from "./shared";
 
@@ -15,11 +15,17 @@ import { HeroActions, HeroEyebrow, HeroTitle } from "./shared";
  * Pano ve manzara süs katmanı (`aria-hidden`); bilgi başlıkta ve altındaki
  * bölümlerde. Başlık (LCP) ilk karede görünür (`HeroTitle`).
  */
-export function HorizonHero() {
+export function HorizonHero({ copy }: HeroProps) {
+  const c = { ...hero, ...copy };
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate">
       <HorizonScene
-        frame={<HeroBoard board={hero.board} />}
+        // Telefonda pano huni karosunda biter: manzara okunan metnin üstünden geçmez.
+        frame={
+          <div className="max-md:max-h-[18rem] max-md:overflow-hidden">
+            <HeroBoard board={c.board} />
+          </div>
+        }
         scene={
           <div className="horizon-ground size-full">
             <Wallpaper scene="paper" className="size-full" />
@@ -27,10 +33,10 @@ export function HorizonHero() {
         }
         peek="lg"
       >
-        <HeroEyebrow>{hero.eyebrow}</HeroEyebrow>
-        <HeroTitle lines={hero.title} className="text-display sm:text-hero" />
-        <p className="mx-auto mt-6 max-w-xl text-lead text-soft">{hero.description}</p>
-        <HeroActions primary={hero.primary} secondary={hero.secondary} className="mt-8 justify-center" />
+        <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
+        <HeroTitle lines={c.title} className="text-display sm:text-hero" />
+        <p className="mx-auto mt-6 max-w-xl text-lead text-soft">{c.description}</p>
+        <HeroActions primary={c.primary} secondary={c.secondary} className="mt-8 justify-center" />
       </HorizonScene>
     </section>
   );

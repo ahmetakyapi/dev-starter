@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
  * `OfferRow`: kartları yatay kayan sıraya dizer; `EdgeBlur` ile sarılabilir,
  * ona bağımlı değildir.
  *
- * Manzara turundan (tanıtım sitesi konaklama kartları; yalnız davranış ve yapı).
+ * Manzara turu.
  *
  *   <OfferCard
  *     media={<Wallpaper scene="lagoon" className="size-full" />}

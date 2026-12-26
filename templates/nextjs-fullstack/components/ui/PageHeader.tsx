@@ -14,7 +14,12 @@ type PageHeaderProps = {
   className?: string;
 };
 
-/** Sayfa başlığı: sayfanın tek h1'i. Sırası her ekranda aynı. Hiyerarşi tonla (500 ağırlık, Sakin Akış); büyük iddia başlığı kahramanın işi. */
+/**
+ * Sayfa başlığı: sayfanın tek h1'i. Sırası her ekranda aynı. Hiyerarşi tonla
+ * (500 ağırlık, Sakin Akış); büyük iddia başlığı kahramanın işi.
+ *
+ *   <PageHeader title="Faturalar" description="Bu ay kesilen ve bekleyen bütün faturalar." />
+ */
 export function PageHeader({ eyebrow, title, description, action, ink = false, className }: PageHeaderProps) {
   return (
     <header className={cn("flex flex-wrap items-end justify-between gap-x-6 gap-y-4", className)}>

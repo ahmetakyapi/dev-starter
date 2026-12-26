@@ -37,7 +37,7 @@ import { StatusList, type StatusItem } from "@/components/ui/status-list";
 import { PageHead, SampleNote, SampleShell } from "./_p3-shared";
 
 /**
- * Yardım merkezi (MailPulse referansı: yapı ve davranış; ürün, makale ve
+ * Yardım merkezi (ürün, makale ve
  * sayılar kurgusal, ÖRNEK VERİ). Arama kutusu (`/` kısayolu) makaleleri
  * yazdıkça süzer, "Popüler" çipleri aramayı doldurur; kategori kartları,
  * popüler makaleler, iletişim yolları ve sistem durumu.
@@ -60,22 +60,22 @@ const CATEGORIES: readonly {
 ];
 
 const ARTICLES: readonly { id: string; title: string; category: string; minutes: number }[] = [
-  { id: "dkim", title: "Alan adın için DKIM ve SPF kur", category: "Gönderim ve Ulaşma", minutes: 4 },
-  { id: "ice", title: "Okurları başka bir hizmetten içe aktar", category: "Aboneler ve İçe Aktarma", minutes: 3 },
-  { id: "odeme", title: "Ödeme hizmetini bağla ve fiyat belirle", category: "Ödemeler ve Hak Ediş", minutes: 5 },
-  { id: "acilma", title: "Bazı posta uygulamalarında açılma oranı neden düşük görünür?", category: "Gönderim ve Ulaşma", minutes: 6 },
-  { id: "paywall", title: "Bir sayıya ücretli duvar ekle", category: "Ödemeler ve Hak Ediş", minutes: 2 },
-  { id: "karsilama", title: "Karşılama dizisi kur", category: "Otomasyonlar", minutes: 5 },
-  { id: "alan", title: "Özel alan adını yayınına bağla", category: "Başlarken", minutes: 4 },
-  { id: "segment", title: "Okurları davranışa göre segmentlere ayır", category: "Aboneler ve İçe Aktarma", minutes: 4 },
-  { id: "fatura", title: "Faturalarını indir ve ekip koltuğu ekle", category: "Hesap ve Faturalama", minutes: 3 },
+  { id: "dkim", title: "Alan Adın için DKIM ve SPF Kur", category: "Gönderim ve Ulaşma", minutes: 4 },
+  { id: "ice", title: "Okurları Başka Bir Hizmetten İçe Aktar", category: "Aboneler ve İçe Aktarma", minutes: 3 },
+  { id: "odeme", title: "Ödeme Hizmetini Bağla ve Fiyat Belirle", category: "Ödemeler ve Hak Ediş", minutes: 5 },
+  { id: "acilma", title: "Bazı Posta Uygulamalarında Açılma Oranı Neden Düşük Görünür?", category: "Gönderim ve Ulaşma", minutes: 6 },
+  { id: "paywall", title: "Bir Sayıya Ücretli Duvar Ekle", category: "Ödemeler ve Hak Ediş", minutes: 2 },
+  { id: "karsilama", title: "Karşılama Dizisi Kur", category: "Otomasyonlar", minutes: 5 },
+  { id: "alan", title: "Özel Alan Adını Yayınına Bağla", category: "Başlarken", minutes: 4 },
+  { id: "segment", title: "Okurları Davranışa Göre Segmentlere Ayır", category: "Aboneler ve İçe Aktarma", minutes: 4 },
+  { id: "fatura", title: "Faturalarını İndir ve Ekip Koltuğu Ekle", category: "Hesap ve Faturalama", minutes: 3 },
 ];
 
 const POPULAR = ["Okurları İçe Aktar", "DKIM Kurulumu", "Ödeme", "Ücretli Duvar", "Özel Alan Adı"] as const;
 
 const STATUS: readonly StatusItem[] = [
   { id: "gonder", label: "Gönderim", status: "operational" },
-  { id: "site", label: "Site ve formlar", status: "operational" },
+  { id: "site", label: "Site ve Formlar", status: "operational" },
   { id: "api", label: "API", status: "operational" },
   { id: "odeme", label: "Ödemeler", status: "operational" },
 ];
@@ -178,7 +178,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
         </h2>
         <div className="mx-auto mt-4 max-w-xl">
           <SearchField
-            label="Yardım ara"
+            label="Yardım Ara"
             placeholder="Yanıt ara, örneğin özel alan adı"
             value={query}
             onValueChange={setQuery}
@@ -221,7 +221,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
         <section aria-labelledby="yardim-makaleler">
           <div className="flex items-baseline justify-between gap-3">
             <h2 id="yardim-makaleler" className="text-read font-semibold text-strong">
-              {searching ? `${articles.length} sonuç` : "Popüler Makaleler"}
+              {searching ? `${articles.length} Sonuç` : "Popüler Makaleler"}
             </h2>
             {searching ? (
               <button type="button" onClick={() => setQuery("")} className="text-small font-medium text-primary-ink underline-offset-4 hover:underline">
@@ -260,9 +260,9 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
             </p>
           )}
           {searching ? (
-            <div className="mt-6 grid gap-3 rounded-xl bg-surface p-4 sm:grid-cols-[1fr_auto] sm:items-center" aria-label="Aradığını bulamadın mı">
+            <div className="mt-6 grid gap-3 rounded-xl bg-surface p-4 sm:grid-cols-[1fr_auto] sm:items-center" aria-label="Aradığını Bulamadın mı">
               <div className="min-w-0">
-                <p className="text-base font-medium text-strong">Aradığını bulamadın mı?</p>
+                <p className="text-base font-medium text-strong">Aradığını Bulamadın mı?</p>
                 <p className="text-small text-muted">
                   {related ? (
                     <>
@@ -281,14 +281,14 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
           ) : null}
         </section>
 
-        <aside className="grid content-start gap-6" aria-label="İletişim ve durum">
+        <aside className="grid content-start gap-6" aria-label="İletişim ve Durum">
           <section aria-labelledby="yardim-iletisim" id="iletisim">
             <h2 id="yardim-iletisim" className="text-read font-semibold text-strong">
               Bize Ulaş
             </h2>
             <ul className="mt-1">
               <ContactRow icon={MessageCircle} title="Canlı Sohbet" detail="Genelde 2 sa içinde yanıt" trailing={<Badge tone="success" dot>Çevrimiçi</Badge>} />
-              <ContactRow icon={Mail} title="E-Posta Desteği" detail="destek@ornek.test" />
+              <ContactRow icon={Mail} title="E-posta Desteği" detail="destek@ornek.example" />
               <ContactRow icon={CalendarClock} title="Görüşme Planla" detail="Pro plan · 30 dk" />
             </ul>
           </section>

@@ -6,17 +6,25 @@ import { burst } from "./burst";
  * Başarı dalgası: butonun ortasından yumuşak yeşil bir halka ekranı aşacak
  * kadar genişler, geçtiği yerde içerik kısa süre sıvı gibi bükülür, küçük
  * yeşil noktalar dağılır, sayfanın kenarlarında hafif yeşil ton söner.
- * Randevu Akışı turu (19 Aralık 2026), yalnız davranış ve ölçüler.
+ * Randevu Akışı turu (19 Aralık 2026).
  *
  * KULLANIM:
  *
- *   // bir işleyiciden: kaynak öğe, isteğe bağlı bükülecek kap
- *   await copyLink();
- *   bloom({ origin: event.currentTarget, ripple: pageRef.current });
+ *   export function FinishSetup() {
+ *     const pageRef = useRef<HTMLDivElement>(null);
+ *     const celebrate = useSuccessBloom(pageRef);
+ *     return (
+ *       <div ref={pageRef} className="rounded-xl border border-line bg-surface p-6">
+ *         <button type="button" onClick={(event) => celebrate(event.currentTarget)} className="min-h-11 rounded-lg bg-primary px-4 text-small font-medium text-on-primary">
+ *           Kurulumu Bitir
+ *         </button>
+ *       </div>
+ *     );
+ *   }
  *
- *   // kancayla: bükülecek kap ref'ten okunur
- *   const celebrate = useSuccessBloom(pageRef);
- *   <CopyButton tone="primary" copiedFill onCopied={(button) => celebrate(button)} … />
+ * Kanca olmadan, bir işleyiciden:
+ * `bloom({ origin: event.currentTarget, ripple: pageRef.current })`.
+ * `CopyButton` ile: `onCopied={(button) => celebrate(button)}`.
  *
  * KULLANIM SINIRI: yalnız GERÇEK başarı anı ve eylem başına bir kez:
  * bağlantı ilk kez kopyalandı, ilk rezervasyon geldi, kurulum bitti. Her

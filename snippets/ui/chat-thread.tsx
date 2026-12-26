@@ -28,6 +28,13 @@ import { cn } from "@/lib/utils";
  *
  * Boş durum: ortada başlık + açıklama + öneri hapları. Hap metni olduğu
  * gibi `onSuggestion`a gider (çoğunlukla doğrudan gönderilir).
+ *
+ *   <ChatThread
+ *     messages={[
+ *       { id: "1", role: "user", content: "Ekim satışlarını özetler misin?" },
+ *       { id: "2", role: "assistant", content: "Ekimde 312 sipariş geldi, ciro eylüle göre %8 arttı." },
+ *     ]}
+ *   />
  */
 
 export type ChatMessage = { id: string; role: "user" | "assistant"; content: ReactNode };

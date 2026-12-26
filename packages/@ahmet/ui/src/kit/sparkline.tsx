@@ -15,6 +15,10 @@ import { cn } from "../utils";
  * yargı gibi okunur.
  *
  * `vector-effect: non-scaling-stroke`: kutu esnese de çizgi kalınlığı sabit.
+ *
+ * Kullanım:
+ *
+ *   <Sparkline title="Son 8 haftada açılan talep sayısı" values={[12, 18, 15, 22, 19, 27, 24, 31]} tone="auto" />
  */
 
 type SparklineProps = {

@@ -20,9 +20,14 @@ import { cn } from "@/lib/utils";
  * ("Menüyü Aç" / "Menüyü Kapat"). Hareketi azaltan kullanıcıda yerinde
  * değişir.
  *
- *   <button aria-expanded={open} aria-label={open ? "Menüyü Kapat" : "Menüyü Aç"}>
- *     <MorphIcon icon={open ? "close" : "menu"} />
- *   </button>
+ *   export function MenuToggle() {
+ *     const [open, setOpen] = useState(false);
+ *     return (
+ *       <button type="button" aria-expanded={open} aria-label={open ? "Menüyü Kapat" : "Menüyü Aç"} onClick={() => setOpen(!open)}>
+ *         <MorphIcon icon={open ? "close" : "menu"} />
+ *       </button>
+ *     );
+ *   }
  */
 
 type Line = readonly [x1: number, y1: number, x2: number, y2: number];

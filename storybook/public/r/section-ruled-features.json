@@ -1,0 +1,63 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-ruled-features",
+  "type": "registry:block",
+  "title": "Çizgili Özellikler",
+  "description": "Kartsız, ince çizgilerle ayrılan özellik listesi; metni çok olan ürünler için.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json",
+    "https://dev-starter-storybook.vercel.app/r/checkbox.json",
+    "https://dev-starter-storybook.vercel.app/r/digit-roll.json",
+    "https://dev-starter-storybook.vercel.app/r/sortable-list.json",
+    "https://dev-starter-storybook.vercel.app/r/status-icon.json",
+    "https://dev-starter-storybook.vercel.app/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/section-ruled-features.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { RuledFeatures as RuledFeaturesBase } from \"@/components/blocks/section-ruled-features/ruled-features\";\n\nexport function RuledFeatures(props: Partial<ComponentProps<typeof RuledFeaturesBase>>) {\n  return (\n    <BlockRoot>\n      <RuledFeaturesBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-ruled-features.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_ruled-features.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { Button } from \"@/components/ui/ds-button\";\nimport { Checkbox } from \"@/components/ui/checkbox\";\nimport { DigitRoll } from \"@/components/ui/digit-roll\";\nimport { SortableList, type SortableItem } from \"@/components/ui/sortable-list\";\nimport { StatusPicker, type Status } from \"@/components/ui/status-icon\";\nimport { Switch } from \"@/components/ui/switch\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/**\n * Feature section without cards: cells are separated only by 1px rules and by\n * proportion (2:1, then 1:1). Every cell holds a small scene that works, built\n * from catalogue components. Customers and prices are made up (repair service).\n */\n\nfunction Cell({ title, text, wide = false, children }: { title: string; text: string; wide?: boolean; children: ReactNode }) {\n  return (\n    <div className=\"flex min-w-0 flex-col gap-8 px-4 py-8 md:px-8 md:py-10 lg:min-h-[32rem]\">\n      <div className=\"flex flex-1 flex-col justify-center\">\n        <div className={cn(\"mx-auto w-full\", wide ? \"max-w-xl\" : \"max-w-md\")}>{children}</div>\n      </div>\n      <div>\n        <h3 className=\"text-title font-medium\">{title}</h3>\n        <p className=\"mt-1 max-w-md text-base text-muted\">{text}</p>\n      </div>\n    </div>\n  );\n}\n\nconst JOBS: readonly { id: string; time: string; customer: string; job: string; status: Status }[] = [\n  { id: \"a\", time: \"09:00\", customer: \"Nihan Erdem\", job: \"Kombi yıllık bakımı\", status: \"done\" },\n  { id: \"b\", time: \"10:30\", customer: \"Çınar Apartmanı\", job: \"Asansör boşluğunda su kaçağı\", status: \"progress\" },\n  { id: \"c\", time: \"13:00\", customer: \"Umut Kurt\", job: \"Klima montajı\", status: \"todo\" },\n  { id: \"d\", time: \"15:30\", customer: \"Ada Fırını\", job: \"Fırın bacası temizliği\", status: \"todo\" },\n  { id: \"e\", time: \"17:00\", customer: \"Sevgi Tan\", job: \"Radyatör vanası değişimi\", status: \"blocked\" },\n];\n\nfunction JobBoard() {\n  const [status, setStatus] = useState<Record<string, Status>>(() => Object.fromEntries(JOBS.map((j) => [j.id, j.status])));\n  const done = JOBS.filter((j) => status[j.id] === \"done\").length;\n  return (\n    <div>\n      <p className=\"mb-2 text-small text-muted\" aria-live=\"polite\">\n        Bugün <span className=\"font-semibold text-strong tabular-nums\">{done}</span> / {JOBS.length} iş tamamlandı\n      </p>\n      <ul>\n        {JOBS.map((job) => (\n          <li key={job.id} className=\"flex items-center gap-3 py-2\">\n            <StatusPicker label={`Durum, ${job.customer}`} value={status[job.id]} onValueChange={(next) => setStatus((s) => ({ ...s, [job.id]: next }))} />\n            <span className=\"min-w-0 flex-1\">\n              <span className=\"block truncate text-base font-medium text-strong\">{job.customer}</span>\n              <span className=\"block truncate text-small text-muted\">{job.job}</span>\n            </span>\n            <time className=\"text-small text-muted\">{job.time}</time>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n\nfunction Notices() {\n  const [onWay, setOnWay] = useState(true);\n  const [survey, setSurvey] = useState(false);\n  return (\n    <div>\n      <Switch label=\"Yola Çıkınca Haber Ver\" checked={onWay} onChange={(e) => setOnWay(e.currentTarget.checked)} />\n      <Switch label=\"İş Bitince Puan İste\" checked={survey} onChange={(e) => setSurvey(e.currentTarget.checked)} />\n      <div aria-live=\"polite\" className=\"mt-5 grid min-h-36 content-start gap-2\">\n        {onWay ? <p className=\"w-fit max-w-[18rem] rounded-(--ds-radius-xl) rounded-bl-(--ds-radius-sm) bg-surface-raised px-4 py-2.5 text-base text-strong\">Ustamız yola çıktı. Tahmini varış 10:25.</p> : null}\n        {survey ? <p className=\"w-fit max-w-[18rem] rounded-(--ds-radius-xl) rounded-bl-(--ds-radius-sm) bg-surface-raised px-4 py-2.5 text-base text-strong\">İşimiz bitti. Bizi puanlar mısın?</p> : null}\n        {!onWay && !survey ? <p className=\"text-small text-muted\">Müşteriye mesaj gitmeyecek.</p> : null}\n      </div>\n    </div>\n  );\n}\n\nconst PARTS = [\n  { id: \"visit\", label: \"Servis Ücreti\", price: 600 },\n  { id: \"valve\", label: \"Termostatik Vana\", price: 850 },\n  { id: \"labor\", label: \"Bir Saat İşçilik\", price: 750 },\n  { id: \"flush\", label: \"Tesisat Yıkama\", price: 1400 },\n];\nconst lira = new Intl.NumberFormat(\"tr-TR\", { style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 });\n\nfunction QuoteBuilder() {\n  const [picked, setPicked] = useState<readonly string[]>([\"visit\", \"valve\"]);\n  const total = PARTS.filter((p) => picked.includes(p.id)).reduce((sum, p) => sum + p.price, 0);\n  return (\n    <div>\n      <div className=\"grid\">\n        {PARTS.map((part) => (\n          <Checkbox\n            key={part.id}\n            label={part.label}\n            hint={lira.format(part.price)}\n            checked={picked.includes(part.id)}\n            onChange={(e) => {\n              const on = e.currentTarget.checked;\n              setPicked((list) => (on ? [...list, part.id] : list.filter((id) => id !== part.id)));\n            }}\n          />\n        ))}\n      </div>\n      <p className=\"mt-4 flex items-baseline justify-between border-t border-line pt-3\" aria-live=\"polite\">\n        <span className=\"text-base text-muted\">Teklif Toplamı</span>\n        <DigitRoll value={total} format={{ style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 }} className=\"text-heading font-medium text-strong\" />\n      </p>\n    </div>\n  );\n}\n\nconst STOPS: readonly SortableItem[] = [\n  { id: \"1\", label: \"Bostanlı, Nihan Erdem\" },\n  { id: \"2\", label: \"Karşıyaka, Çınar Apartmanı\" },\n  { id: \"3\", label: \"Alsancak, Ada Fırını\" },\n  { id: \"4\", label: \"Göztepe, Umut Kurt\" },\n];\n\nexport function RuledFeatures() {\n  const [started, setStarted] = useState(false);\n  return (\n    <section aria-labelledby=\"ruled-title\" className=\"mx-auto w-full max-w-7xl py-12 md:px-6 md:py-20\">\n      <div className=\"flex flex-col items-start gap-5 px-4 pb-8 md:px-0 lg:flex-row lg:items-end lg:justify-between\">\n        <h2 id=\"ruled-title\" className=\"max-w-2xl text-display font-medium text-balance\">\n          Ustanın Günü Tek Ekranda Akar\n        </h2>\n        <div className=\"flex flex-wrap items-center gap-3\">\n          <Button size=\"lg\" onClick={() => setStarted(true)}>\n            Ücretsiz Dene\n          </Button>\n          <p role=\"status\" className=\"text-small text-muted\">\n            {started ? \"Deneme hesabın için sıradaki adıma geçiyoruz.\" : \"Usta Defteri, küçük servis ekipleri için.\"}\n          </p>\n        </div>\n      </div>\n\n      <div className=\"border-y border-line md:border-x\">\n        <div className=\"grid divide-y divide-line lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:divide-x lg:divide-y-0\">\n          <Cell wide title=\"İşin Durumu Tek Dokunuşla Değişir\" text=\"Ekip sahadan günceller, ofis aynı anda görür.\">\n            <JobBoard />\n          </Cell>\n          <Cell title=\"Müşteri Aramadan Bilir\" text=\"Hangi mesajın gideceğine sen karar verirsin.\">\n            <Notices />\n          </Cell>\n        </div>\n        <div className=\"grid divide-y divide-line border-t border-line md:grid-cols-2 md:divide-x md:divide-y-0\">\n          <Cell title=\"Teklif Kapıda Çıkar\" text=\"Parçayı işaretle, tutar hazır olsun.\">\n            <QuoteBuilder />\n          </Cell>\n          <Cell title=\"Yarının Rotasını Sen Sırala\" text=\"Durakları sürükle ya da klavyeyle taşı.\">\n            <SortableList label=\"Yarının Durakları\" defaultItems={STOPS} undoable />\n          </Cell>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-ruled-features/ruled-features.tsx"
+    }
+  ],
+  "categories": [
+    "section"
+  ],
+  "meta": {
+    "storyId": "sample-ruled-features--default",
+    "example": "section-ruled-features",
+    "usage": "import { RuledFeatures } from \"@/components/blocks/section-ruled-features\";\n\n<RuledFeatures />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/section-ruled-features.tsx",
+      "components/blocks/section-ruled-features/ruled-features.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/ds-button.tsx",
+      "components/ui/checkbox.tsx",
+      "components/ui/digit-roll.tsx",
+      "components/ui/sortable-list.tsx",
+      "components/ui/status-icon.tsx",
+      "components/ui/switch.tsx",
+      "lib/ds-utils.ts",
+      "lib/motion.ts"
+    ]
+  }
+}

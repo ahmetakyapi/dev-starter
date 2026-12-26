@@ -32,6 +32,12 @@ import { cn } from "../utils";
  * Etkileşim ve erişilebilirlik: fare/dokunma ile balon; ızgaraya odaklanıp
  * oklarla gün gün gezilir (← → hafta, ↑ ↓ gün), seçilen gün canlı bölgede
  * okunur. Aylık toplamlar `sr-only` tabloda.
+ *
+ *   const data = Array.from({ length: 182 }, (_, i) => ({
+ *     date: new Date(Date.UTC(2026, 4, 4 + i)).toISOString().slice(0, 10),
+ *     value: (i * 7) % 11,
+ *   }));
+ *   <Heatmap title="Günlük Sipariş" unit="sipariş" data={data} />
  */
 
 type Day = { date: string; value: number };
@@ -122,8 +128,33 @@ export function Heatmap({
   // Açılışta en yeni haftayı göster (telefonda geçmiş solda, kaydırılarak).
   useEffect(() => {
     const el = scroller.current;
-    if (el) el.scrollLeft = el.scrollWidth;
-  }, []);
+    if (!el) return;
+    el.scrollLeft = el.scrollWidth;
+
+    // A month label cut by the left edge of the scroller would read as half a word ("az").
+    // Slide it to the edge when it fits before the next month, otherwise drop that one label.
+    const pin = () => {
+      const edge = el.getBoundingClientRect().left;
+      const labels = [...el.querySelectorAll<HTMLElement>("[data-month]")];
+      for (const label of labels) label.style.translate = label.style.visibility = "";
+      const boxes = labels.map((label) => label.getBoundingClientRect());
+      boxes.forEach((box, i) => {
+        const next = boxes[i + 1]?.left ?? Infinity;
+        if (box.left >= edge || next <= edge) return;
+        if (next - edge >= box.width + 1) labels[i].style.translate = `${edge - box.left}px 0`;
+        else labels[i].style.visibility = "hidden";
+      });
+    };
+    pin();
+    el.addEventListener("scroll", pin, { passive: true });
+    const resize = new ResizeObserver(pin);
+    resize.observe(el);
+    void document.fonts?.ready.then(pin);
+    return () => {
+      el.removeEventListener("scroll", pin);
+      resize.disconnect();
+    };
+  }, [weeks]);
 
   function place(index: number) {
     const target = scroller.current?.querySelector<HTMLElement>(`[data-i="${index}"]`);
@@ -264,7 +295,7 @@ function Week({
   return (
     <>
       <span className="relative min-w-0">
-        {label ? <span className="absolute bottom-1 left-0 text-micro leading-none whitespace-nowrap text-muted">{label}</span> : null}
+        {label ? <span data-month="" className="absolute bottom-1 left-0 text-micro leading-none whitespace-nowrap text-muted">{label}</span> : null}
       </span>
       {Array.from({ length: 7 }, (_, row) => {
         const i = col * 7 + row;

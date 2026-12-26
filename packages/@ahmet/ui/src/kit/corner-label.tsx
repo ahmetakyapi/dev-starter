@@ -4,7 +4,7 @@ import { cn } from "../utils";
 
 /**
  * Köşe ayraçlı etiket: mono, büyük harfli kısa metin; dört köşesinde "vizör"
- * ayraçları (Sightline kahramanı: "UNIFIED INTELLIGENCE LAYER"). Başlığın
+ * ayraçları. Başlığın
  * hemen üstünde eyebrow olarak: ürün kategorisi, sürüm, bölüm adı.
  * Hap şeklindeki rozetin teknik, ölçü aleti gibi karşılığı; yoğun uygulama
  * ekranında değil, görsel zeminli tanıtım sayfasında kullan.

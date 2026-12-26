@@ -1,4 +1,5 @@
-import type { HeroVariant } from "@/lib/content";
+import type { ComponentType } from "react";
+import type { HeroProps, HeroVariant } from "@/lib/content";
 import { AtmosphereHero } from "./Atmosphere";
 import { BentoHero } from "./Bento";
 import { CalmHero } from "./Calm";
@@ -23,28 +24,28 @@ import { VistaHero } from "./Vista";
  * Hero kataloğu. Seçim `lib/content.ts` → `hero.variant`, tek satır.
  *
  * Ne zaman hangisi:
- *  - showcase         VARSAYILAN. Ürünün arayüzü gösterilebiliyorsa: iki tonlu sakin başlık + altında alta solan canlı pano
- *                     (`HeroBoard`, gerçek bileşen; iki kenar notu). Panonun verisi `hero.board`, ÖRNEK veri künyeli.
+ *  - showcase         VARSAYILAN. Ürünün arayüzü gösterilebiliyorsa: iki tonlu sakin başlık, altında ürünün üç
+ *                     görünümü arasında geçen sekmeler (tezgâh yerinde değişir). Veri `hero.board`, ÖRNEK künyeli.
  *  - editorial-split  Gösterecek gerçek bir ürün ekranı ya da fotoğraf varsa; varsayılan güvenli seçim.
  *  - statement        Mesajın kendisi yeterince güçlüyse (lansman, manifesto); görsel gerekmez.
  *  - product-frame    Ürünün arayüzü satışı yapıyorsa; geniş bir ekran görüntüsü şart.
- *  - live-data        Ürün ölçülebilir bir sonuç vaat ediyorsa ve sayıların gerçek kaynağı varsa.
+ *  - live-data        Kahraman rakamın kendisi: tek dev sayı ve haftalık seyri. Sayıların gerçek kaynağı varsa.
  *  - bento            Tek cümleye sığmayan, eşit ağırlıkta 3-5 güçlü yön varsa (sayfada ikinci bir bento açma).
- *  - minimal          İçerik ağırlıklı sayfalar (belge, blog, değişiklik günlüğü); hero geri çekilmeli.
- *  - scroll-stage     Hikaye üç adımda anlatılabiliyorsa ve okuyucunun yavaşlaması isteniyorsa.
+ *  - minimal          İçerik sayfaları (belge, blog, değişiklik günlüğü): solda kısa giriş, sağda en yeni kayıtlar.
+ *  - scroll-stage     Hikaye üç adımda anlatılabiliyorsa: ilk ekranda sahne kurulu, kaydırdıkça adım değişir.
  *  - atmosphere       Marka havası ürün ekranından önde: tam genişlik görsel zemin, solan başlık (güven şeridi hemen altındaki Logos bölümünde).
- *  - floating         "Bu ürün çok şey yapıyor" duygusu: başlık çevresinde süzülen ürün kartları (telefonda yok).
+ *  - floating         "Bu ürün çok şey yapıyor" duygusu: başlık çevresinde süzülen ürün kartları (`xl` altında yatay şerit).
  *  - horizon          Ürün panosu manzaradan doğar ve sayfa zeminine solar; ürün gösterilebiliyor ama ekran görüntüsü sıkıcıysa.
- *  - corner           Editoryal, koyu tam ekran sahne: köşe etiketi + sol altta dev başlık; mesaj kısa ve iddialıysa.
- *  - calm             Sakin Akış yönü (`sakin-akis`): ortalı iki tonlu başlık (degrade yok), koyu hap eylem, geniş gri kuyuda
- *                     canlı pano. Kişi/ekip sayfası, kütüphane kapağı, sakin ürün; gösteriş istenmiyorsa.
+ *  - corner           Yazı öncülüğünde kapak: koyu sahne, sol altta dev başlık, sağda dar içindekiler sütunu.
+ *  - calm             Sakin Akış yönü (`sakin-akis`): sola hizalı iki tonlu başlık ve altında tek talebin üç duraklı yolu.
+ *                     Kişi/ekip sayfası, kütüphane kapağı, sakin ürün; pano ve gösteriş istenmiyorsa.
  *
  * Manzara turu (2026-11-28, `sergi` yönünün ekleri): ürün bir manzaranın içinde sergilenir;
  * sahne verisi `lib/content.ts` → `heroScenes`. Sayfada en çok iki manzara zemini.
  *  - gallery          API / geliştirici aracı: serif dev başlık, iki yanda yarım ton sanat, çizgili çerçeve ve
  *                     ilk ekranda denenen sorgu şeridi (`query-demo`). "Nasıl çağrılır" ilk ekranda cevaplanıyorsa.
- *  - framed           Kurumsal ama sakin ürün kataloğu: cetvel çizgili ızgara, solda metin, sağda sulu boya vadide
- *                     kırpık pano, altında çizgili araç satırı (`frame-rails`).
+ *  - framed           Kurumsal ürün kataloğu: cetvel çizgili çerçevede başlık ve tek yetenek tablosu (ne, ne yapar,
+ *                     hangi plan), altında araç satırı (`frame-rails`, `data-table`).
  *  - prompt           Girdisi doğal dil olan ürün (planlayıcı, otomasyon kurucu, arama): niyet çubuğu + kenarları
  *                     buğulu hazır şablon kartları (`prompt-bar`, `edge-blur`, `offer-card`).
  *  - vista            Marka havası önde, mesaj iki cümle: tam ekran zirve manzarası, dev serif başlık, iki köşede
@@ -76,9 +77,10 @@ const HEROES = {
   vista: VistaHero,
   flow: FlowHero,
   devices: DevicesHero,
-} as const satisfies Record<HeroVariant, () => React.JSX.Element>;
+} as const satisfies Record<HeroVariant, ComponentType<never>>;
 
-export function Hero({ variant }: { variant: HeroVariant }) {
-  const Selected = HEROES[variant];
-  return <Selected />;
+export function Hero({ variant, ...props }: { variant: HeroVariant } & HeroProps<unknown>) {
+  // Each variant types its own `scene`; the caller pairs it with the variant.
+  const Selected = HEROES[variant] as ComponentType<HeroProps<unknown>>;
+  return <Selected {...props} />;
 }

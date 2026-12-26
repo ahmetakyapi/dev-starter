@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * alt kenarlı yuvarlak karolar ve hepsinin kesik çizgiyle bağlandığı TEK
  * merkez karo. "Seni birçok yere bağlıyoruz" diyen kahramanın sağında ya da
  * altında süs sahnesi: entegrasyon, dağıtım kanalı, gönderim noktası.
- * Işıltı turu (10 Aralık 2026), yalnız dil ve davranış.
+ * Işıltı turu (10 Aralık 2026).
  *
  * NE ZAMAN: tanıtım sayfasında bir kez, ürünün "merkez" olduğunu anlatan
  * bölümde. NE ZAMAN DEĞİL: gerçek bağlantı durumunu göstermek için (karolar

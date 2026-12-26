@@ -26,7 +26,7 @@ const STEPS = [
   { title: "Takip Et", detail: "Sahibi ve günü belli" },
 ];
 const CHANNELS = [
-  { label: "E-Posta", icon: Mail },
+  { label: "E-posta", icon: Mail },
   { label: "Telefon", icon: Phone },
   { label: "Canlı Sohbet", icon: MessageSquare },
   { label: "Web Formu", icon: NotebookPen },
@@ -60,7 +60,7 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
       <main id="icerik" className="flex min-h-dvh min-w-0 flex-col px-4 pt-4 pb-8 sm:px-8">
         {/* Sitenin menüsü giriş ekranında da: ürünü tanımayan ziyaretçi buradan tanıtıma döner. */}
         <MorphNav
-          label="Site menüsü"
+          label="Site Menüsü"
           brand={
             <span className="flex items-center gap-2 text-read font-bold tracking-tight text-strong">
               <span aria-hidden className="pusula-ink inline-grid size-7 place-items-center rounded-lg">
@@ -98,8 +98,8 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
           ]}
         />
 
-        <div className="grid flex-1 content-start justify-items-center py-8 sm:py-10 sm:pt-[max(2.5rem,calc((100dvh-46rem)/2))]">
-          <div className="grid w-full max-w-sm gap-6">
+        <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start justify-items-center py-8 sm:py-10 sm:pt-[max(2.5rem,calc((100dvh-46rem)/2))]">
+          <div className="grid w-full max-w-sm grid-cols-[minmax(0,1fr)] gap-6">
             <header className="grid gap-1.5">
               <h1 className="font-display text-heading font-bold tracking-tight text-strong">Tekrar Hoş Geldin</h1>
               <p className="text-base text-body">{WORKSPACE.name} çalışma alanına gir, kaldığın yerden sür.</p>
@@ -137,7 +137,7 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
               method="link"
               action={sendLink}
               initialState={linkSent ? { sentTo: ME.email, email: ME.email } : undefined}
-              title="E-Postayla Gir"
+              title="E-postayla Gir"
               description="Şifre yok: adresine tek kullanımlık giriş bağlantısı gelir."
               submitLabel="Giriş Bağlantısı Gönder"
               pendingLabel="Gönderiliyor"
@@ -167,7 +167,7 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
             </h2>
             <p className="max-w-[44ch] text-read text-body">Gelen her istek sahibini, gününü ve yanıtını aynı yerde bulur; en acil olan en üstte durur.</p>
           </div>
-          <ul aria-label="Örnek talepler" className="grid gap-2">
+          <ul aria-label="Örnek Talepler" className="grid gap-2">
             {EXAMPLES.map((e) => (
               <li key={e.title} className="flex items-center gap-3 rounded-xl bg-overlay px-4 py-3 ring-1 ring-line-soft">
                 <e.icon aria-hidden className="size-5 shrink-0 text-muted" strokeWidth={1.75} />
@@ -196,7 +196,7 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
           <h2 id="giris-kanallar" className="text-small text-muted">
             Bağlayabildiğin Kanallar
           </h2>
-          <Marquee label="Bağlanan kanallar" duration={36}>
+          <Marquee label="Bağlanan Kanallar" duration={36}>
             {CHANNELS.map((c) => (
               <span key={c.label} className="inline-flex items-center gap-2 text-base font-medium text-strong">
                 <c.icon aria-hidden className="size-4 text-muted" />

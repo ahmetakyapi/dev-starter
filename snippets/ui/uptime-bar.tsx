@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * bir çubuk. Üstte hizmetin adı ve "%99,98 Çalışma" özeti; çubuğun üstüne
  * gelince ya da oklarla gezince o günün tarihi, durumu ve kesinti süresi.
  * Durum sayfası, entegrasyon ayarı ve yönetim panosunun "sistem sağlığı"
- * satırı için. Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * satırı için. Canlı Karo turu.
  *
  * NE ZAMAN DEĞİL: tek anlık durum için `status-icon.tsx` / `badge.tsx`;
  * sürekli bir ölçünün (yanıt süresi) gidişi için `sparkline.tsx` ya da
@@ -34,7 +34,16 @@ import { cn } from "@/lib/utils";
  * gün, %99,98 çalışma, 2 kesinti"); kesinti ve bakım günleri ayrıca
  * `sr-only` listede. Balon `aria-hidden`. Giriş animasyonu yok.
  *
- *   <UptimeBar name="Ödeme API" days={gunler} />
+ *   <UptimeBar
+ *     name="Ödeme API"
+ *     legend
+ *     days={[
+ *       { date: "2026-12-21", status: "up" },
+ *       { date: "2026-12-22", status: "down", downtimeMin: 18, note: "Ödeme yanıtları gecikti." },
+ *       { date: "2026-12-23", status: "maintenance" },
+ *       { date: "2026-12-24", status: "up" },
+ *     ]}
+ *   />
  */
 
 export type UptimeStatus = "up" | "down" | "maintenance" | "none";

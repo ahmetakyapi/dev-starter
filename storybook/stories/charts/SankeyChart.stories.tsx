@@ -111,7 +111,7 @@ export const ZeroFlow: Story = {
     title: "Bilet Yönlendirme",
     unit: "bilet",
     sources: [
-      { id: "eposta", label: "E-Posta", series: 3 },
+      { id: "eposta", label: "E-posta", series: 3 },
       { id: "canli", label: "Canlı Destek", series: 2 },
       { id: "telefon", label: "Telefon", series: 1 },
     ],
@@ -180,7 +180,7 @@ export const AllVariants: Story = {
         return (
           <GrafikHucre key={v.label} label={v.label}>
             <ChartCard id={`sk-v${i}`} label={`Kaynağa Göre Sipariş · ${v.label}`} value={sayi(toplam(l.map((x) => x.value)))}>
-              <SankeyChart title={`Kaynak akışı ${i + 1}`} sources={s} targets={t} links={l} height={v.h} />
+              <SankeyChart title={`Kaynak Akışı ${i + 1}`} sources={s} targets={t} links={l} height={v.h} />
             </ChartCard>
           </GrafikHucre>
         );

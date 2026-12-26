@@ -124,7 +124,7 @@ function buildAttention(): Attention[] {
     rows.push({
       id: o.id,
       kind: "ariza",
-      what: `Açık arıza · ${o.cause}`,
+      what: `Açık Arıza · ${o.cause}`,
       who: `${o.substationId} trafo merkezi`,
       detail: `${num.format(o.affected)} abone etkileniyor`,
       to: { page: "outages", params: { id: o.id } },
@@ -208,8 +208,8 @@ function Brief({ go, tip }: { go: PageProps["go"]; tip: ReactNode }) {
                 {fmtNum(i.count)}
               </span>
               <span className="grid min-w-0 flex-1">
-                <span className="truncate text-base font-medium text-strong">{i.label}</span>
-                <span className="truncate text-small text-muted">
+                <span className="text-base font-medium text-strong">{i.label}</span>
+                <span className="text-small text-muted">
                   <span className={cn("font-medium", TONE_INK[i.tone])}>
                     <span aria-hidden className={cn("mr-1.5 inline-block size-1.5 -translate-y-px rounded-full", TONE_DOT[i.tone])} />
                     {TONE_WORD[i.tone]}
@@ -270,7 +270,7 @@ function Spotlight({ metric, go }: { metric: MetricProps; go: PageProps["go"] })
   const risky = aging.at(-1);
   // Tek tırmanış: taze borç sakin, yaşlandıkça uyarıdan kırmızıya (renk yaş anlamı taşır, kategori değil).
   const tones = ["bg-chart-3", "bg-warning", "bg-danger/60", "bg-danger"];
-  const bucketLabel = (l: string) => l.replace("Daha eski", "90+ gün");
+  const bucketLabel = (l: string) => l.replace("Daha eski", "90+ Gün");
   return (
     <section aria-labelledby="pano-spot" className="grid content-between gap-5 rounded-xl bg-overlay p-5 shadow-raised ring-1 ring-line sm:p-6">
       <div className="grid gap-3">
@@ -310,14 +310,14 @@ function Spotlight({ metric, go }: { metric: MetricProps; go: PageProps["go"] })
         ) : null}
       </div>
       {isDebt ? (
-        <div className="grid gap-3">
+        <div className="@container grid gap-3">
           {/* Yaşlandırma: tek çubukta pay, altında dört hücre. */}
           <span aria-hidden className="flex h-2.5 gap-0.5 overflow-hidden rounded-full">
             {aging.map((b, i) => (
               <span key={b.id} className={cn("h-full first:rounded-s-full last:rounded-e-full", tones[i])} style={{ width: `${Math.max(2, (b.value / total) * 100)}%` }} />
             ))}
           </span>
-          <ul role="list" aria-label="Alacak yaşlandırması" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <ul role="list" aria-label="Alacak yaşlandırması" className="grid grid-cols-2 gap-2 @md:grid-cols-4">
             {aging.map((b, i) => (
               <li key={b.id} className={cn("grid gap-0.5 rounded-lg px-3 py-2.5", i === 3 ? "bg-danger-wash" : "bg-surface")}>
                 <span className="flex items-center gap-1.5 text-small text-muted">
@@ -564,7 +564,7 @@ export function PanoPage({ go, params }: PageProps) {
             changeLabel={prevLabel}
           >
             <ComboChart
-              title="Aylık Tahakkuk (sütun TL) ve Tahsilat Oranı (çizgi %)"
+              title="Aylık Tahakkuk (Sütun TL) ve Tahsilat Oranı (Çizgi %)"
               labels={monthLabels}
               bars={{ label: "Tahakkuk", values: billedBars, series: 1, unit: "₺", format: { notation: "compact", maximumFractionDigits: 1 } }}
               line={{ label: "Tahsilat Oranı", values: rateLine, series: 2, format: { style: "percent", maximumFractionDigits: 1 } }}
@@ -665,24 +665,24 @@ function RegionRanking({ rows, trendPeriods }: { rows: readonly LossRow[]; trend
           <div key={c.k} className="grid min-w-0 gap-0.5 px-3 py-2.5">
             <dt className="truncate text-micro text-muted">{c.k}</dt>
             <dd className="truncate text-base font-semibold text-strong tabular-nums">{c.v}</dd>
-            <dd className="truncate text-micro text-muted">{c.f}</dd>
+            <dd className="text-micro text-pretty text-muted">{c.f}</dd>
           </div>
         ))}
       </dl>
 
-      <ol aria-label="Bölgeye Göre Kayıp ve Kaçak Oranı" className="grid flex-1 auto-rows-fr divide-y divide-line-soft">
+      <ol aria-label="Bölgeye Göre Kayıp ve Kaçak Oranı" className="@container grid flex-1 auto-rows-fr divide-y divide-line-soft">
         {sorted.map((r, i) => {
           const over = r.lossPct > r.target;
           const g = gap(r);
           return (
-            <li key={r.region.id} className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1.5 py-2 sm:grid-cols-[1.5rem_minmax(0,6.75rem)_minmax(0,1fr)_4.25rem_5.25rem]">
+            <li key={r.region.id} className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1.5 py-2 @lg:grid-cols-[1.5rem_minmax(0,6.75rem)_minmax(0,1fr)_4.25rem_5.25rem]">
               <span aria-hidden className={cn("grid size-6 place-items-center rounded-full text-micro font-semibold tabular-nums", over ? "bg-danger-wash text-danger" : "bg-surface text-muted")}>{i + 1}</span>
               <div className="grid min-w-0 gap-0.5">
                 <span className="truncate text-base font-medium text-strong">{r.region.name}</span>
                 <span className={cn("text-micro font-medium", over ? "text-danger" : "text-success")}>{over ? "Hedef Üstü" : "Hedefte"}</span>
               </div>
-              {/* Telefonda çubuk ikinci satırda, ad ve oranın altında tam genişlik. */}
-              <div className="grid min-w-0 gap-1.5 max-sm:col-span-2 max-sm:col-start-2 max-sm:row-start-2">
+              {/* Dar kapta çubuk ikinci satırda, ad ve oranın altında tam genişlik. */}
+              <div className="grid min-w-0 gap-1.5 @max-lg:col-span-2 @max-lg:col-start-2 @max-lg:row-start-2">
                 <div aria-hidden className="relative h-2.5 rounded-full bg-surface">
                   <span className={cn("absolute inset-y-0 left-0 rounded-full", over ? "bg-danger" : "bg-primary")} style={{ width: `${(r.lossPct / scale) * 100}%` }} />
                   <span className="absolute -inset-y-1 w-0.5 rounded-full bg-strong" style={{ left: `${(r.target / scale) * 100}%` }} />
@@ -698,8 +698,8 @@ function RegionRanking({ rows, trendPeriods }: { rows: readonly LossRow[]; trend
                   {fmtDec(g)} puan
                 </span>
               </div>
-              <div className="hidden sm:block">
-                <Sparkline values={trend(r.region.id)} title={`${r.region.name}, son ${trendPeriods.length} dönem kayıp oranı`} width={84} height={32} tone={over ? "primary" : "muted"} />
+              <div className="hidden @lg:block">
+                <Sparkline values={trend(r.region.id)} title={`${r.region.name}, Son ${trendPeriods.length} Dönem Kayıp Oranı`} width={84} height={32} tone={over ? "primary" : "muted"} />
               </div>
               <span className="sr-only">{`${r.region.name}: kayıp ${fmtPct(r.lossPct)}, hedef ${fmtPct(r.target)}, ${over ? "hedefin üstünde" : "hedefte"}.`}</span>
             </li>

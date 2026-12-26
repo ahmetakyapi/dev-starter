@@ -214,7 +214,7 @@ export function ArizaPage({ params, go }: PageProps) {
           </div>
           <Panel id="ariza-gunluk" title="Günlük Yeni Arıza" note="Her gün başlayan plansız kesinti sayısı.">
             <div className="grid gap-3 p-4 sm:p-5">
-              <StepCountChart data={dailyStarted(list, 30).map((v, i) => ({ label: new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(addDays(TODAY, i - 29)), value: v }))} title="Son 30 günde başlayan arıza sayısı" unit=" arıza" />
+              <StepCountChart data={dailyStarted(list, 30).map((v, i) => ({ label: new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(addDays(TODAY, i - 29)), value: v }))} title="Son 30 Günde Başlayan Arıza Sayısı" unit=" arıza" />
               <UnitLegend items={[{ label: "Yeni Arıza", series: 1, value: `30 günde ${dailyStarted(list, 30).reduce((a, b) => a + b, 0)}` }]} />
             </div>
           </Panel>
@@ -491,7 +491,7 @@ function OutageDetail({ o, patch, go, canOps, onSms, onClose }: { o: Outage; pat
         description={`${o.cause} · ${substation(o.substationId).name}, ${region(o.regionId).name}`}
         actions={
           <>
-            <Button variant="secondary" size="sm" onClick={() => go("outages", { tab: planned ? "planli" : isOpen ? "acik" : "gecmis" })}>
+            <Button variant="secondary" size="sm" className="max-lg:hidden" onClick={() => go("outages", { tab: planned ? "planli" : isOpen ? "acik" : "gecmis" })}>
               <ArrowLeft aria-hidden /> Listeye Dön
             </Button>
             {isOpen && canOps ? (

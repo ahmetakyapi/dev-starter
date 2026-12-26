@@ -72,9 +72,9 @@ const REPLIES = [
 ];
 
 const SUGGESTIONS = [
-  "Bu haftanın satış özetini çıkar",
-  "Açık talepleri önceliğe göre sırala",
-  "Toplantı notlarından görev listesi yap",
+  "Bu Haftanın Satış Özetini Çıkar",
+  "Açık Talepleri Önceliğe Göre Sırala",
+  "Toplantı Notlarından Görev Listesi Yap",
 ];
 
 /* --- Kartlar ------------------------------------------------------------- */
@@ -275,7 +275,7 @@ const SETTINGS: readonly SettingsTab[] = [
       <SettingsSection title="Bildirimler" description="Hangi olayda haber verelim?">
         <Switch label="Ajan İşi Bitirdiğinde" hint="Uzun süren planlar tamamlanınca." defaultChecked />
         <Switch label="Onay Beklendiğinde" hint="Ajan bir işlem için iznini istediğinde." defaultChecked />
-        <Switch label="Haftalık E-Posta Özeti" hint="Pazartesi sabahı, 09.00." />
+        <Switch label="Haftalık E-posta Özeti" hint="Pazartesi sabahı, 09.00." />
       </SettingsSection>
     ),
   },

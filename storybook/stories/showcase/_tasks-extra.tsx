@@ -6,7 +6,7 @@ import { EVENTS, member, shortDate } from "./_data";
 import { SectionTitle, useApp } from "./_ui";
 
 /**
- * Açılış teslimatına giden yol (Plotline turu): Atlas'ın otel açılışı teslimatına
+ * Açılış teslimatına giden yol: Atlas'ın otel açılışı teslimatına
  * (takvimdeki 24 Kasım etkinliği) yalnız Atlas'ın kendi işleri bağlanır: teklif
  * görüşmesi (takvim) ve adres onayı, teklif tablosu, fiyat listesi (ekip panosu).
  * Pano kartları canlı durumdan okunur: Bitti'ye taşınan iş yoldan çıkar,

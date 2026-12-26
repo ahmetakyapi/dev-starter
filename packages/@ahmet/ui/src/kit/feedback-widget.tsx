@@ -40,9 +40,9 @@ import { cn } from "../utils";
  * alan payıyla. `inline` verilirse akış içinde çizilir (ayar sayfası, kart
  * altı, belge sonu).
  *
- *   <FeedbackWidget onSubmit={(data) => sendFeedback(data)} />
+ *   <FeedbackWidget onSubmit={async () => {}} />
  *
- * Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  */
 
 export type FeedbackData = { rating: number | null; message: string };
@@ -322,7 +322,7 @@ export function FeedbackWidget({
                     disabled={busy}
                     placeholder={messagePlaceholder}
                     onChange={(event) => setMessage(event.target.value)}
-                    className="min-h-20 w-full resize-none rounded-md border border-line-strong bg-surface-sunken px-3 py-2 text-base text-strong shadow-well outline-none transition-[border-color,box-shadow] placeholder:text-muted focus-visible:border-line-focus focus-visible:shadow-focus focus-visible:outline-2 focus-visible:outline-line-focus disabled:opacity-60"
+                    className="min-h-20 w-full resize-none rounded-md border border-line-strong bg-surface-sunken px-3 py-2 text-base text-strong shadow-well transition-[border-color,box-shadow] placeholder:text-muted focus-visible:border-line-focus focus-visible:shadow-focus focus-visible:outline-2 focus-visible:outline-line-focus disabled:opacity-60"
                   />
                 </div>
 

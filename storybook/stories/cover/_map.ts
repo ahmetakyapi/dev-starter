@@ -29,7 +29,13 @@ export const COMPONENTS: readonly CatalogComponent[] = Object.values(RAW)
     const id = meta?.match(/\bid:\s*"([^"]+)"/)?.[1];
     const exports = [...text.matchAll(/^export const (\w+)\s*:\s*Story\b/gm)].map((m) => m[1]);
     if (!title || !id || !exports.length) return [];
-    return [{ title, path: title.split("/"), first: storyId(id, exports[0]), stories: exports.length }];
+    return [{
+        title,
+        path: title.split("/"),
+        // A component opens on its docs page (all examples, code, install); a screen on its first story.
+        first: /\btags:.*"autodocs"/.test(meta!) ? `${id}--docs` : storyId(id, exports[0]),
+        stories: exports.length,
+      }];
   })
   .sort((a, b) => a.title.localeCompare(b.title, "tr-TR"));
 

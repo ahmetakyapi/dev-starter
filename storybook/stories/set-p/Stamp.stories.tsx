@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir kaydın KARAR anı: hafif eğik, çift çerçeveli kağıt damgası (Onaylandı, Reddedildi, Ödendi). Bilgi damganın metninde; eğim ve renk süs. Açılışta kısa bir \"vurma\" animasyonu (260 ms, tek sefer); hareketi azaltan kullanıcıda yok. Liste satırları için `badge`, damga tek kaydın ayrıntı ekranında. Brick proje kartından (yalnız yapı).",
+          "Bir kaydın KARAR anı: hafif eğik, çift çerçeveli kağıt damgası (Onaylandı, Reddedildi, Ödendi). Bilgi damganın metninde; eğim ve renk süs. Açılışta kısa bir \"vurma\" animasyonu (260 ms, tek sefer); hareketi azaltan kullanıcıda yok. Liste satırları için `badge`, damga tek kaydın ayrıntı ekranında.",
       },
     },
   },

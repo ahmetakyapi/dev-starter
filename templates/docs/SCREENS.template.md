@@ -14,6 +14,12 @@
 > Her ekran bir **künye** ile başlar; kod ondan sonra yazılır. Alan adları sabittir,
 > `screen-check.mjs` bunları okur (`~/dev-starter/machine/skills/designer-eye/SKILL.md` § 1).
 > Adres ve klasör adı İngilizce, ekran adı ve metin Türkçe.
+>
+> **Bileşenler** tablosu koddan önce doldurulur (designer-eye § 3): adlar
+> `snippets/ui/registry.json`daki adlardır ya da projedeki dosya yoludur;
+> karşılığı yoksa `YOK → yeni, gerekçe`. Katalogda olan yeniden yazılmaz.
+>
+> Aşağıdaki iki künye örnektir: ürünün ekranıyla doldur, olmayan ekranınkini sil.
 
 ### Tanıtım (/)
 **Kim**: [hangi kişi, hangi anda, hangi cihazda]
@@ -22,8 +28,12 @@
 **Birincil Eylem**: "[İşin adı, örn. Ücretsiz Dene]"
 **Sıradaki Adım**: [eylemden sonra kullanıcı nereye gelir, ne görür]
 **Durumlar**: boş: yok, sabit içerik · yükleniyor: yok, statik · hata: [form düşerse] · bitti: [kayıt sonrası]
-**Referans**: [bölüm başına kaynak + `docs/references/<bölüm>.md`; yoksa "yok"]
-**Bileşenler**: [kahraman, özellikler, son çağrı…]
+**Referans**: [bölüm başına ölçülen karar, `docs/references/<bölüm>.md`; yoksa "yok"]
+**Bileşenler**:
+
+| İş / Parça | Katalog Bileşeni | Neden (ve neden komşusu değil) | Durumlar |
+|---|---|---|---|
+| [kahraman, özellikler, son çağrı…] | [katalog adı] | [..] | [..] |
 
 ### Bugün (/dashboard)
 **Kim**: [..]
@@ -32,7 +42,11 @@
 **Birincil Eylem**: "[..]"
 **Sıradaki Adım**: [..]
 **Durumlar**: boş: [..] · yükleniyor: [..] · hata: [..] · bitti: [..]
-**Bileşenler**: [..]
+**Bileşenler**:
+
+| İş / Parça | Katalog Bileşeni | Neden (ve neden komşusu değil) | Durumlar |
+|---|---|---|---|
+| [parça] | [katalog adı ya da YOK → yeni, gerekçe] | [..] | [boş, yükleniyor, hata, dolu, devre dışı] |
 
 ## Paylaşılan Bileşenler
 

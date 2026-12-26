@@ -19,6 +19,10 @@ import { cn } from "@/lib/utils";
  * Dokunmatik ekranda klavye kısayolu anlamsız: kısayol ipuçlarını
  * `pointer-fine:` ya da `hidden sm:inline-flex` ile gizlemek çoğu zaman
  * doğru karar.
+ *
+ * Kullanım:
+ *
+ *   <KbdCombo keys={["Ctrl", "K"]} label="Control ve K" />
  */
 
 export function Kbd({ label, className, children, ...props }: ComponentProps<"kbd"> & { label?: string }) {

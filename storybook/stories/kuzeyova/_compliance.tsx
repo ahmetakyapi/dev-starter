@@ -252,7 +252,7 @@ function RolesTab() {
                 aria-pressed={on}
                 onClick={() => {
                   setViewAs(r.id === currentUser().role ? null : r.id);
-                  notify({ title: `${r.label} olarak görüntüleniyor`, body: r.hint, tone: "info" });
+                  notify({ title: `${r.label} Olarak Görüntüleniyor`, body: r.hint, tone: "info" });
                 }}
                 className={`min-h-16 rounded-lg p-3 text-left ring-1 transition-colors ${on ? "bg-primary-wash ring-primary/40" : "bg-surface ring-line hover:bg-surface-raised"}`}
               >

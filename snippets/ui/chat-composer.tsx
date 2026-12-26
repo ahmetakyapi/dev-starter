@@ -47,6 +47,20 @@ import { cn } from "@/lib/utils";
  *
  * `attachments` yuvası metin alanının ÜSTÜNDE: `attachment-tray` buraya
  * konur, ekler mesajla birlikte kutunun içinde görünür.
+ *
+ *   export function Composer() {
+ *     const [model, setModel] = useState("Hızlı");
+ *     return (
+ *       <ChatComposer
+ *         model={model}
+ *         models={["Hızlı", "Dengeli", "Derin"]}
+ *         onModelChange={setModel}
+ *         onSend={() => {}}
+ *         onAttach={() => {}}
+ *         onVoice={() => {}}
+ *       />
+ *     );
+ *   }
  */
 
 type ChatComposerProps = {
@@ -65,8 +79,8 @@ type ChatComposerProps = {
   /**
    * `card` (varsayılan): ince çizgili beyaz karo. `halo`: karo, vurgunun
    * yıkanmış renginde bir halenin içinde; odakta hale koyulaşır. Sohbetin
-   * BOŞ başlangıç ekranında, kutu sayfanın tek eylemiyken (x6sense turu,
-   * 2026-11; degrade kenar yerine düz ton: degrade disiplini).
+   * BOŞ başlangıç ekranında, kutu sayfanın tek eylemiyken (degrade kenar
+   * yerine düz ton: degrade disiplini).
    */
   look?: "card" | "halo";
   /** Ajan çalışıyor: çerçevede ışık. Verilmezse `status === "streaming"`. */

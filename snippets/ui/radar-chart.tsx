@@ -27,6 +27,16 @@ import type { Series } from "@/components/ui/chart-card";
  * biçimlenir, nesne büyütülmez: çubuğun sıfırdan yükselmesi gibi bir veri
  * hareketi). Hareketi azaltan kullanıcıda süre 0. Fareyle bir serinin
  * üstüne gelince diğeri geri çekilir (CSS `:has`).
+ *
+ *   <RadarChart
+ *     title="Destek Ekibi Profili"
+ *     unit="puan"
+ *     axes={["Hız", "Çözüm", "Üslup", "Bilgi", "Takip", "Kayıt"]}
+ *     series={[
+ *       { label: "Gündüz Ekibi", values: [82, 74, 90, 68, 77, 85], series: 2 },
+ *       { label: "Gece Ekibi", values: [66, 81, 72, 79, 58, 70], series: 4 },
+ *     ]}
+ *   />
  */
 
 type RadarSeries = { label: string; values: readonly number[]; series?: Series };

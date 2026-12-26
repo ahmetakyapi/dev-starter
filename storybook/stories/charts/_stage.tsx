@@ -26,6 +26,7 @@ export function GrafikHucre({ label, children, className }: { label: string; chi
 
 const DONEMLER = [
   { value: "7g", label: "Son 7 Gün" },
+  { value: "14g", label: "Son 14 Gün" },
   { value: "30g", label: "Son 30 Gün" },
   { value: "90g", label: "Son 90 Gün" },
   { value: "yil", label: "Bu Yıl" },

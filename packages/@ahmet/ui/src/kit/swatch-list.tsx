@@ -10,7 +10,7 @@ import { cn } from "../utils"
  * bulanık arkalı, bu yüzden degrade bir afişin üstünde de okunur. Tıklayınca
  * (ya da Enter) kod panoya kopyalanır, hap kısa süre "Kopyalandı" der.
  * `PalettePoster` aynı listeyi uzun bir palet afişine yerleştirir.
- * Işıltı turu (10 Aralık 2026), yalnız dil ve davranış.
+ * Işıltı turu (10 Aralık 2026).
  *
  * İSTİSNA (`color-picker` gibi): renk burada arayüzün rengi değil, gösterilen
  * VERİ. Hex yalnız `colors[].value` prop'u olarak gelir, dosyada sabit renk

@@ -26,6 +26,20 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  *
  * `format`: değer biçimi (ör. `(v) => "₺" + v.toLocaleString("tr-TR")`).
  * Sunucu bileşeni olduğu için fonksiyon prop'u serbest.
+ *
+ *   <TrackBarChart
+ *     title="Aylık Kazanç"
+ *     ticks={[0, 5000, 10000]}
+ *     format={(value) => `₺${value.toLocaleString("tr-TR")}`}
+ *     data={[
+ *       { label: "Oca", value: 4200 },
+ *       { label: "Şub", value: 5100 },
+ *       { label: "Mar", value: 6800 },
+ *       { label: "Nis", value: 5900 },
+ *       { label: "May", value: 7462 },
+ *       { label: "Haz", value: 3900 },
+ *     ]}
+ *   />
  */
 
 type Point = { label: string; value: number };

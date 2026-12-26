@@ -20,7 +20,9 @@ import { cn } from "@/lib/utils";
  * durağan çizilir, "etkin" bilgisi kaybolmaz. Ekran okuyucuya bir şey
  * söylemez; durum metni çağıranın (`aria-busy`, "Yazıyor…").
  *
- *   <BorderBeam className="rounded-xl bg-overlay p-5 shadow-raised" active={streaming}>…</BorderBeam>
+ *   <BorderBeam className="rounded-xl bg-overlay p-5 shadow-raised" aria-busy="true">
+ *     <p className="text-sm text-strong">Yanıt yazılıyor</p>
+ *   </BorderBeam>
  */
 
 const CSS = `

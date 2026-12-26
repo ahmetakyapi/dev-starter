@@ -11,8 +11,7 @@ import { cn } from "../utils";
  * ince bağlantı çizgisi, başlık + soluk açıklama, sağda mono zaman) ve en
  * altta kıl halkalı sonuç kutusu ("Çözüldü · Bütün sistemler eşitlendi").
  * Tanıtım sayfasının kahraman sahnesinde ya da özellik kartında "ürün bir
- * işi baştan sona böyle yürütür" demek için. Manzara turundan (2026-11-28,
- * yalnız davranış ve yapı).
+ * işi baştan sona böyle yürütür" demek için. Manzara turu (2026-11-28).
  *
  * NE ZAMAN DEĞİL: canlı bir ajanın sürmekte olan planı için `agent-plan`
  * (etkin adım, kalan adım sayısı); tarihli olay geçmişi için `timeline`

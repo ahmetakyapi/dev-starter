@@ -45,9 +45,9 @@ import { cn } from "../utils";
  * dönüş ve onaya oturma anında olur; dolgu görünür kalır (süs değil,
  * ilerlemenin kendisi).
  *
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
- *   <SlideConfirm key={order.id} label="Ödemek için Kaydır" confirmedLabel="Ödeme Gönderildi" onConfirm={() => pay(order)} />
+ *   <SlideConfirm label="Ödemek için Kaydır" confirmedLabel="Ödeme Gönderildi" onConfirm={() => {}} />
  */
 
 const CSS = `

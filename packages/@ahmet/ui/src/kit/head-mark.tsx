@@ -6,15 +6,13 @@ import { cn } from "../utils";
  * Başlık işareti: büyük başlığın İÇİNDE, bir kelimeye eşlik eden küçük
  * işaret. Üç biçim:
  *   - `tile`: kelimenin önünde, satır yüksekliğinde çizgi ikonlu kare
- *     ("From [▣] site to"). Ürünün nesnesini gösterir: site, ödeme, rapor.
+ *     ("Fikirden [▣] Siteye"). Ürünün nesnesini gösterir: site, ödeme, rapor.
  *   - `highlight`: kelimenin arkasında fosforlu kalem şeridi; açılışta
  *     soldan sağa çekilir (yalnız `transform`, CSS).
  *   - `dotted`: noktalı alt çizgi; kelime bir varlık adı (toplantı, kişi,
  *     proje), üstüne gelinince ayrıntı açılacağını ima eder.
  *
- * Referans turu 25 Kasım 2026: Synaps (yeşil vurgulu "site" + ikon karesi),
- * Lasso (başlık içinde çizim ve kart ikonu), Lindy (noktalı alt çizgili
- * "Design Sync"). Yalnız yapı; renkler paletten.
+ * Renkler paletten.
  *
  * KURAL: başlık başına EN ÇOK BİR işaret; iki işaret başlığı süs yığınına
  * çevirir. İkon `aria-hidden`: başlığın metni işaretsiz de tam okunur
@@ -22,6 +20,12 @@ import { cn } from "../utils";
  * `primary-soft` karışımı: metin rengi değişmez, kontrast korunur.
  * Hareketi azaltan kullanıcıda kalem şeridi baştan çizili.
  * Sunucu bileşeni.
+ *
+ * Kullanım:
+ *
+ *   <h1 className="text-3xl font-semibold text-strong">
+ *     Fikirden <HeadMark icon={<Globe />} /> Siteye
+ *   </h1>
  */
 
 const CSS = `

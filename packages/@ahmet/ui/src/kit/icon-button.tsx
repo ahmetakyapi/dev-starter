@@ -26,6 +26,9 @@ import { cn } from "../utils";
  *
  * Base UI tetikleyicisi olarak kullanılabilir (`render={<IconButton … />}`):
  * ref ve gelen bütün prop'lar butona yayılıyor (React 19, ref bir prop).
+ *
+ *   import { Settings } from "lucide-react";
+ *   <IconButton icon={Settings} aria-label="Ayarları Aç" variant="secondary" />
  */
 
 const VARIANTS = {

@@ -22,7 +22,14 @@ import { cn } from "@/lib/utils";
  * için `live` (`role="status"`). Hareketi azaltan kullanıcıda metin
  * yerinde değişir.
  *
- *   <SlotText text={saved ? "Kaydedildi" : "Kaydet"} />
+ *   export function SaveButton() {
+ *     const [saved, setSaved] = useState(false);
+ *     return (
+ *       <button type="button" onClick={() => setSaved((v) => !v)} className="min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong">
+ *         <SlotText text={saved ? "Kaydedildi" : "Kaydet"} />
+ *       </button>
+ *     );
+ *   }
  */
 
 const STEP = 0.025;
