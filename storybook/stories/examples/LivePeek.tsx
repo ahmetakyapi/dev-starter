@@ -118,6 +118,24 @@ export function useLivePeek(root: RefObject<HTMLElement | null>) {
   return { place, wake, sleep, stay };
 }
 
+type Grow = { top: number; right: number; bottom: number; left: number };
+const FLAT: Grow = { top: 0, right: 0, bottom: 0, left: 0 };
+const WINDOW = { width: 640, height: 400 };
+/** How far an open list or menu reaches past the cut of the card, in the example's own pixels. */
+function reach(doc: Document, cut: Cut, height: number): Grow {
+  const grow = { ...FLAT };
+  for (const layer of doc.querySelectorAll<HTMLElement>("[role=listbox], [role=menu], [role=dialog]")) {
+    const box = layer.getBoundingClientRect();
+    if (!box.width || !layer.checkVisibility({ visibilityProperty: true })) continue;
+    const EDGE = 12;
+    grow.top = Math.max(grow.top, Math.min(cut.y, cut.y - box.top + EDGE));
+    grow.left = Math.max(grow.left, Math.min(cut.x, cut.x - box.left + EDGE));
+    grow.bottom = Math.max(grow.bottom, Math.min(WINDOW.height, box.bottom + EDGE) - cut.y - height);
+    grow.right = Math.max(grow.right, Math.min(WINDOW.width, box.right + EDGE) - cut.x - cut.w);
+  }
+  return grow;
+}
+
 /** The preview itself. Mounted with the first card and kept, so the next card is there at once. */
 export function LivePeek({ place, theme, palette, onOpen, onLeave, onStay, children }: { place: Place | null; theme: string; palette: string; onOpen: (id: string) => void; onLeave: () => void; onStay: () => void; children?: ReactNode }) {
   const last = useRef<Place | null>(null);
@@ -133,6 +151,7 @@ export function LivePeek({ place, theme, palette, onOpen, onLeave, onStay, child
 
 function Peek({ at, awake, theme, palette, onOpen, onLeave, onStay, children }: { at: Place; awake: boolean; theme: string; palette: string; onOpen: (id: string) => void; onLeave: () => void; onStay: () => void; children?: ReactNode }) {
   const [clean, setClean] = useState("");
+  const [grow, setGrow] = useState(FLAT);
   /** The page's own focus: an example whose check focuses something must not take it away. */
   const held = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -168,6 +187,30 @@ function Peek({ at, awake, theme, palette, onOpen, onLeave, onStay, children }: 
   });
   const live = awake && shown === at.cut.story && clean === shown;
   const scale = at.width / at.cut.w;
+  // A list that opens past the card stays whole: the frame grows around it, the example does not move.
+  useEffect(() => {
+    const doc = frame.current?.contentDocument;
+    if (!live || !doc) return;
+    let next = 0;
+    const measure = () => {
+      cancelAnimationFrame(next);
+      next = requestAnimationFrame(() => {
+        const to = reach(doc, at.cut, at.height / scale);
+        setGrow((now) => (now.top === to.top && now.right === to.right && now.bottom === to.bottom && now.left === to.left ? now : to));
+      });
+    };
+    const watch = new MutationObserver(measure);
+    watch.observe(doc.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style", "hidden", "data-open", "data-closed", "aria-expanded"] });
+    // A list that scales in has its full size only at the end.
+    const ENDS = ["transitionend", "animationend"];
+    ENDS.forEach((name) => doc.addEventListener(name, measure));
+    return () => {
+      watch.disconnect();
+      ENDS.forEach((name) => doc.removeEventListener(name, measure));
+      cancelAnimationFrame(next);
+      setGrow(FLAT);
+    };
+  }, [live, at, scale, frame]);
   const open = useRef(() => onOpen(at.id));
   open.current = () => onOpen(at.id);
 
@@ -176,8 +219,12 @@ function Peek({ at, awake, theme, palette, onOpen, onLeave, onStay, children }: 
       onPointerEnter={onStay}
       onPointerLeave={onLeave}
       style={{ left: at.left, top: at.top, width: at.width, height: at.height }}
-      className={cn("absolute z-10 overflow-hidden rounded-xl bg-page shadow-floating ring-1 ring-line transition-opacity duration-150", live ? "opacity-100" : "pointer-events-none opacity-0")}
+      className={cn("absolute z-10 transition-opacity duration-150", live ? "opacity-100" : "pointer-events-none opacity-0")}
     >
+      <div
+        style={{ top: -grow.top * scale, right: -grow.right * scale, bottom: -grow.bottom * scale, left: -grow.left * scale }}
+        className="absolute overflow-hidden rounded-xl bg-page shadow-floating ring-1 ring-line"
+      >
       <iframe
         ref={frame}
         id={PEEK_FRAME}
@@ -192,10 +239,12 @@ function Peek({ at, awake, theme, palette, onOpen, onLeave, onStay, children }: 
             if (event.target instanceof (frame.current!.contentWindow as Window & typeof globalThis).Element && !event.target.closest(CONTROLS)) open.current();
           });
         }}
-        style={{ width: 640, height: 400, transform: `scale(${scale}) translate(${-at.cut.x}px, ${-at.cut.y}px)`, transformOrigin: "0 0" }}
+        style={{ ...WINDOW, transform: `scale(${scale}) translate(${grow.left - at.cut.x}px, ${grow.top - at.cut.y}px)`, transformOrigin: "0 0" }}
         className="block max-w-none border-0"
       />
-      <span aria-hidden className="pointer-events-none absolute top-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-overlay px-2 py-1 text-micro font-medium text-soft shadow-raised">
+      </div>
+      {/* On the edge of the card, where it covers nothing of the example. */}
+      <span aria-hidden className="pointer-events-none absolute bottom-0 left-3 translate-y-1/2 inline-flex items-center gap-1.5 rounded-full bg-overlay px-2 py-1 text-micro font-medium text-soft shadow-raised">
         <span className="size-1.5 rounded-full bg-success" /> Canlı{at.keys ? " · Boşluk: Dene, Esc: Dön" : null}
       </span>
       {children}

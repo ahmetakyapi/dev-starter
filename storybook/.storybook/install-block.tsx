@@ -197,6 +197,7 @@ function agentPrompt(item: Item) {
     "   Projede bu token'lar yoksa bir kez:",
     `   npx shadcn@latest add ${TOKENS_URL}`,
     "   Bu komut app/dev-starter.css dosyasını, yazı tiplerini (components/blocks/block-root.tsx) ve hareket sağlayıcısını getirir, globals.css'e @import satırını ekler.",
+    '   Koyu tema <html data-theme="dark"> ile açılır; class="dark" bu bileşenleri değiştirmez. Projede tema butonu varsa ikisini birlikte yaz.',
     "   Hex renk ya da Tailwind'in hazır paletini yazma; token sınıfı kullan.",
   ];
   let n = 3;
@@ -418,6 +419,9 @@ function CommandPanel({ item }: { item: Item }) {
       body: (
         <>
           <p>dev-starter şablonuyla açılan projede bu adım ve sonraki hazır. Başka projede tek komut: renkler, yazı tipleri ve hareket sağlayıcısı gelir, globals.css'e satırı kendisi ekler.</p>
+          <p>
+            Koyu tema <Code>{'<html data-theme="dark">'}</Code> ile açılır; <Code>class="dark"</Code> bu bileşenleri değiştirmez.
+          </p>
           <p className="text-small text-muted">Kendi rengin için <Code>app/dev-starter.css</Code> sonuna <Code>{":root:root { --primary: … }"}</Code> yaz.</p>
         </>
       ),
@@ -462,7 +466,11 @@ function ManualPanel({ item }: { item: Item }) {
     {
       icon: <Palette />,
       title: "Token'ları Bağla",
-      body: <p>Bir kez; şablonla açılan projede hazır.</p>,
+      body: (
+        <p>
+          Bir kez; şablonla açılan projede hazır. Koyu tema <Code>{'<html data-theme="dark">'}</Code> ile açılır.
+        </p>
+      ),
       aside: (
         <>
           <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" prompt />

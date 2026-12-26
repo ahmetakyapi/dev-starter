@@ -119,4 +119,8 @@ export const EXPECTED: readonly Expected[] = [
   { q: "oturum aç", all: ["example:screen-login"] },
   { q: "hero karanlık", any: ["example:hero-corner", "example:hero-atmosphere"] },
   { q: "dark hero", any: ["example:hero-corner", "example:hero-atmosphere"] },
+  { q: "akordeon", first: "code:accordion" },
+  { q: "drag and drop", any: ["code:sortable-list", "code:file-dropzone"] },
+  { q: "kayan yazı", any: ["code:marquee"] },
+  { q: "kırıntı", first: "code:breadcrumb" },
 ];

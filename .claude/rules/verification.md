@@ -229,6 +229,7 @@ yazı, küçük dokunma hedefi, ikiden çok dolgulu buton rengi, `GRI-TON`: renk
 zemininden gri tonda 2:1'in altında ayrılan buton; `DELIK`: çok sütunlu ızgarada son satırda
 tek kalan dar kart; `BOY-FARKI`: aynı satırda alt çizgisi 8 px'ten çok farklı iki kart ya da kart sütunu). `--grayscale` (`--shots` ile) her
 görüntünün gri tonlu eşini `-gri.png` olarak kaydeder (`guides/00` § 5). Playwright ister, ağ istemez.
-Görsel değişiklikten sonra yerelde, yayından sonra canlı adreste koşulur. Bulgu gözle
+Görsel değişiklikten sonra yerelde, yayından sonra canlı adreste koşulur. Kör tur ve toplu tarama
+canlı adreste KOŞULMAZ: katalogda bir sayfa 130-325 istek, ücretsiz planın aylık hakkı 1 milyon (26 Aralık 2026'da %75'i doldu). Bulgu gözle
 doğrulanır; öge ekran görüntüsündeki sabit çubuk ve açılmamış bölüm hata değildir
 (`mistakes.md` #131).

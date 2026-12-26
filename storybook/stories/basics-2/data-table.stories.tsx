@@ -75,8 +75,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The address does not change in the catalog: the header's link becomes state. @live OrderTable */
-function LiveSort({ rows, sort: first, ...args }: ComponentProps<typeof OrderTable>) {
+/** Sorts in the browser: the header's link becomes state. A server page reads `searchParams` instead. */
+function SortedInPlace({ rows, sort: first, ...args }: ComponentProps<typeof OrderTable>) {
   const [sort, setSort] = useState<SortState | undefined>(first ?? undefined);
   return (
     <div
@@ -95,7 +95,7 @@ function LiveSort({ rows, sort: first, ...args }: ComponentProps<typeof OrderTab
 
 export const Default: Story = {
   name: "Varsayılan",
-  render: (args) => <LiveSort {...args} />,
+  render: (args) => <SortedInPlace {...args} />,
 };
 
 /* Sıralama adreste; Storybook'ta adres değişmediği için tıklama burada

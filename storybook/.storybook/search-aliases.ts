@@ -54,8 +54,8 @@ const MANUAL_ALIASES: Record<string, string> = {
 
   // Gezinme
   tabs: "tab sekme",
-  accordion: "collapse collapsible faq sss katlanir",
-  breadcrumb: "breadcrumbs yol konum",
+  accordion: "akordeon akordiyon collapse collapsible faq sss katlanir",
+  breadcrumb: "breadcrumbs yol konum kirinti kirintisi ekmek",
   pagination: "pager sayfalama sayfa",
   stepper: "steps wizard sihirbaz adim",
   carousel: "slider slideshow galeri",
@@ -191,7 +191,7 @@ const PREVIOUS_NAMES: Record<string, string> = {
   "liquid-glass": "sivi cam",
   "magnetic": "miknatis",
   "mark-annotate": "elle isaretleme",
-  "marquee": "kayan serit",
+  "marquee": "kayan serit yazi bant ticker",
   "media-lightbox": "medya isikligi",
   "mesh-gradient": "hareketli renk zemini",
   "meter": "olcer",
@@ -303,7 +303,7 @@ export const SYNONYMS: readonly (readonly string[])[] = [
   ["dark", "karanlik", "koyu"],
   ["notifications", "notification", "bildirim", "bildirimler"],
   ["error", "hata"],
-  ["drag drop", "surukle birak"],
+  ["drag drop", "drag and drop", "dnd", "surukle birak"],
   ["traffic", "trafik"],
   ["report", "reports", "rapor", "raporu"],
   ["gantt", "gant", "gant cizelgesi", "gantt cizelgesi", "zaman cizelgesi"],

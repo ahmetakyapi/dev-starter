@@ -98,7 +98,7 @@ export function GorevlerPage() {
         ) : null}
 
         <section aria-labelledby="gorev-pano" className="grid grid-cols-1 gap-3">
-          <SectionTitle id="gorev-pano" title="Ekip Panosu" note="Sürüyor kolonu en fazla 4 iş alır" />
+          <SectionTitle id="gorev-pano" title="Ekip Panosu" note="Sürüyor kolonunda önerilen sınır 4 iş; aşınca kolon uyarır" />
           {/* Aynı işler iki biçimde: alt alta iki blok yerine tek yerde seçilir. */}
           <SegmentedControl<"board" | "list">
             aria-label="Pano Biçimi"

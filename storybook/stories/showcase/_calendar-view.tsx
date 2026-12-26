@@ -73,7 +73,10 @@ const timeProblem = (day: Date | null, time: string | null, minutes: number | nu
 };
 
 export function TakvimPage() {
-  const { notify, events, setEvents, board } = useApp();
+  const { notify, navigate, events, setEvents, board } = useApp();
+  const [openId, setOpenId] = useState<string | null>(null);
+  // Kept while the dialog closes, so its text does not vanish first.
+  const [detail, setDetail] = useState<CalendarEvent | null>(null);
   const [range, setRange] = useState<DateRange>(weekOf(TODAY));
   const [step, setStep] = useState(0);
   const [who, setWho] = useState<string | null>("atlas");
@@ -132,19 +135,31 @@ export function TakvimPage() {
   const ready0 = Boolean(who && kind && owner);
   const ready1 = Boolean(day && time && minutes) && !problem;
 
+  const remove = (event: CalendarEvent) => {
+    setEvents((list) => list.filter((e) => e.id !== event.id));
+    setOpenId(null);
+    notify({
+      tone: "info",
+      title: "Etkinlik İptal Edildi",
+      body: `${event.title} · ${longDate.format(event.date)}, ${timeOf(event.date)}`,
+      undo: () => setEvents((list) => [...list, event]),
+    });
+  };
+
   const create = () => {
     if (!day || !time || !who || !kind || !owner || !minutes) return;
     const [h, m] = time.split(":").map(Number);
     const date = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
     const title = `${kind}: ${customer(who).name}`;
+    const id = `yeni-${date.getTime()}-${events.length}`;
     setEvents((list) => [
       ...list,
-      { id: `yeni-${list.length}`, title, customerId: who, date, minutes, kind: kind as CalendarEvent["kind"], owner, place: "Görüntülü Görüşme" },
+      { id, title, customerId: who, date, minutes, kind: kind as CalendarEvent["kind"], owner, place: "Görüntülü Görüşme" },
     ]);
     setRange(weekOf(date));
     setConfirm(false);
     setStep(0);
-    notify({ tone: "success", title: "Randevu Oluşturuldu", body: `${title} · ${longDate.format(date)}, ${timeOf(date)}` });
+    notify({ tone: "success", title: "Randevu Oluşturuldu", body: `${title} · ${longDate.format(date)}, ${timeOf(date)}`, undo: () => setEvents((list) => list.filter((e) => e.id !== id)) });
   };
 
   return (
@@ -210,6 +225,13 @@ export function TakvimPage() {
               startHour={DAY_START}
               endHour={DAY_END}
               hourHeight={104}
+              onSelect={(picked) => {
+                const event = events.find((e) => e.id === picked.id);
+                // The all-day row holds the due dates of the team board: they open there.
+                if (!event) return navigate("tasks");
+                setDetail(event);
+                setOpenId(event.id);
+              }}
             />
           </div>
         </section>
@@ -276,6 +298,39 @@ export function TakvimPage() {
           </div>
         </Well>
       </div>
+
+      <Dialog
+        open={openId !== null}
+        onOpenChange={(open) => !open && setOpenId(null)}
+        size="sm"
+        title={detail?.title ?? "Etkinlik"}
+        description={detail ? `${longDate.format(detail.date)}, ${timeOf(detail.date)}–${timeOf(new Date(detail.date.getTime() + detail.minutes * 60_000))}` : undefined}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => detail && remove(detail)}>
+              Etkinliği İptal Et
+            </Button>
+            <Button data-autofocus onClick={() => setOpenId(null)}>
+              Tamam
+            </Button>
+          </>
+        }
+      >
+        {detail ? (
+          <dl className="grid gap-3 text-base">
+            {[
+              ["Yer", detail.place],
+              ["Sorumlu", member(detail.owner).name],
+              ...(detail.customerId ? [["Müşteri", `${customer(detail.customerId).name} · ${customer(detail.customerId).contact}`]] : []),
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-lg bg-surface px-3 py-2.5">
+                <dt className="text-small text-muted">{k}</dt>
+                <dd className="mt-0.5 font-medium text-strong">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+      </Dialog>
 
       <Dialog
         open={confirm}

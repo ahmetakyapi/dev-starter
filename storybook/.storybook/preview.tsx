@@ -53,6 +53,19 @@ if (typeof window !== "undefined" && window.frameElement?.id.startsWith("iframe-
   };
 }
 
+/* A native dialog lets Tab leave for the browser's own bar. In the catalog's frame the next stop is
+   the shell around it instead, and Escape no longer reaches the dialog: here Tab goes round. */
+if (typeof window !== "undefined" && window.parent !== window)
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || event.defaultPrevented) return;
+    const dialog = [...document.querySelectorAll<HTMLDialogElement>("dialog:modal")].pop();
+    const stops = [...(dialog?.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, summary, [tabindex]") ?? [])].filter((el) => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") && el.checkVisibility({ visibilityProperty: true }));
+    const last = event.shiftKey ? stops[0] : stops.at(-1);
+    if (!last || (document.activeElement !== last && !(event.shiftKey && document.activeElement === dialog))) return;
+    event.preventDefault();
+    (event.shiftKey ? stops.at(-1) : stops[0])?.focus();
+  });
+
 // Not in the story tests: they press links on purpose and count what is on the page.
 if (typeof window !== "undefined" && !IN_TEST_RUNNER) watchExampleLinks();
 

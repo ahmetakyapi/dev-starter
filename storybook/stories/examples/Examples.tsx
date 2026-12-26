@@ -16,7 +16,7 @@ function showCurrent(nav: HTMLElement | null) {
   if (nav && link) nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
 }
 
-export function Examples({ kind, theme, palette }: { kind: ExampleKind; theme: string; palette: string }) {
+export function Examples({ kind, theme, palette, onTheme }: { kind: ExampleKind; theme: string; palette: string; onTheme?: (theme: string) => void }) {
   const [query, update] = useQuery(`${theme}/${palette}`);
   const example = exampleById(query.example) ?? (query.example ? exampleByStory(query.example) : undefined);
   const open = example?.kind === kind ? example : undefined;
@@ -49,6 +49,7 @@ export function Examples({ kind, theme, palette }: { kind: ExampleKind; theme: s
         example={open}
         list={list}
         query={query}
+        onTheme={onTheme}
         theme={theme}
         palette={palette}
         onChange={change}

@@ -15,7 +15,9 @@ import { cn } from "@/lib/utils";
  * bindirip saydamlaştırmak yerine yan yana: başlıkların hepsi okunur.
  * Başlangıçlar en az yarım saat arayla ise bloklar yan yana değil basamaklı
  * durur (`cascade`): dar gün kolonunda da her başlık okunur. Kart
- * görünümünde iki kart yan yana kalır, üçüncüde basamaklanır.
+ * görünümünde iki kart yan yana kalır, üçüncüde basamaklanır. Üstüne binilen
+ * bloğun saati yarım kesilmez, gizlenir; üzerine gelince ya da odaklanınca
+ * blok öne çıkar ve saati görünür.
  *
  * Blok rengi kategori (`--chart-N`) PASTEL YIKAMA (%22) ve yazı
  * `text-strong`: grafik rengi metin rengi olmaz (açık zeminde AA tutmaz).
@@ -430,17 +432,20 @@ export function WeekCalendar({
 
                 {placed.length ? (
                   <ol className="absolute inset-0">
-                    {placed.map(({ event: e, lane, lanes, cascade: stepped }) => {
+                    {placed.map(({ event: e, lane, lanes, cascade: stepped }, i) => {
                       // A card keeps its people and action at the bottom; two cards stay side by side so neither is covered.
                       const cascade = stepped && (!card || lanes > 2);
                       const s = minutes(new Date(e.start));
                       // Bitiş başka gündeyse (gece yarısı 00:00 dahil) blok günün sonuna kadar uzanır.
                       const en = ymd(new Date(e.end)) > key ? 1440 : minutes(new Date(e.end));
                       const short = en - s < 45;
+                      // The next step starts before this block's second line ends: the time would be cut in half.
+                      const next = placed[i + 1]?.event;
+                      const covered = cascade && !card && !!next && next.start < e.end && Date.parse(next.start) - Date.parse(e.start) < 45 * 60_000;
                       return (
                         <li
                           key={e.id}
-                          className={cn("absolute", card ? "px-1 pb-1" : "px-0.5")}
+                          className={cn("absolute", card ? "px-1 pb-1" : "group/block min-h-5 px-0.5", cascade && !card && "hover:z-[1] focus-within:z-[1]")}
                           style={{
                             top: `${top(s)}%`,
                             height: `${Math.max(top(en) - top(s), 2.5)}%`,
@@ -467,8 +472,8 @@ export function WeekCalendar({
                                 <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", DOT[(e.series ?? 1) - 1])} />
                                 <span className="truncate text-micro font-semibold text-strong">{e.title}</span>
                               </span>
-                              <span className={cn("truncate text-micro text-strong tabular-nums", short && "sr-only")}>{range(e)}</span>
-                              {!short && e.location && en - s >= 75 ? <span className="truncate text-micro text-strong">{e.location}</span> : null}
+                              <span className={cn("truncate text-micro text-strong tabular-nums", short && "sr-only", covered && "opacity-0 group-focus-within/block:opacity-100 group-hover/block:opacity-100")}>{range(e)}</span>
+                              {!short && !covered && e.location && en - s >= 75 ? <span className="truncate text-micro text-strong">{e.location}</span> : null}
                             </EventShell>
                           )}
                         </li>

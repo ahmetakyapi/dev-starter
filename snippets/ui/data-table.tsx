@@ -129,20 +129,35 @@ const STYLES = `
     animation-timeline: scroll(self inline);
   }
 }
+.dt-sticky { background-color: var(--page-bg); background-image: var(--dt-tint) }
+@keyframes dt-stick {
+  from { background-color: transparent; background-image: none }
+  to { background-color: var(--page-bg); background-image: var(--dt-tint) }
+}
+@supports (animation-timeline: scroll()) {
+  .dt-sticky {
+    background: none;
+    animation: dt-stick linear both;
+    animation-timeline: scroll(inline);
+    animation-range: 0px 1px;
+  }
+}
 `;
 
 /* Yapışkan hücre opak olmak ZORUNDA, yoksa altından kayan sayılar görünür.
    Panel zemini yarı saydam bir ton (`--surface`); opak karşılığı sayfa
-   zemininin üstüne aynı tonu bir degrade katmanı olarak sermek. */
+   zemininin üstüne aynı tonu bir degrade katmanı olarak sermek.
+   The ground appears only after the first scrolled pixel (`dt-stick`): at rest nothing is under
+   the column, and an opaque block would show on any card whose tone is not exactly `on`. */
 const STICKY_BG = {
-  page: "bg-page",
-  surface: "bg-page bg-[linear-gradient(var(--surface),var(--surface))]",
+  page: "dt-sticky [--dt-tint:none]",
+  surface: "dt-sticky [--dt-tint:linear-gradient(var(--surface),var(--surface))]",
 } as const;
 
 /* Satır üzerine gelindiğinde yapışkan hücreye eklenen ton katmanı. */
 const STICKY_HOVER = {
-  page: "group-hover/row:bg-[linear-gradient(var(--surface),var(--surface))]",
-  surface: "group-hover/row:bg-[linear-gradient(var(--surface),var(--surface)),linear-gradient(var(--surface),var(--surface))]",
+  page: "group-hover/row:[--dt-tint:linear-gradient(var(--surface),var(--surface))]",
+  surface: "group-hover/row:[--dt-tint:linear-gradient(var(--surface),var(--surface)),linear-gradient(var(--surface),var(--surface))]",
 } as const;
 
 export function DataTable<Row>({

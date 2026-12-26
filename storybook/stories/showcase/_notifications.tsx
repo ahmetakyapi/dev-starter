@@ -266,6 +266,16 @@ export function BildirimPage() {
   };
 
   const unread = items.filter((i) => !i.read).length;
+  const readAll = () => {
+    const ids = new Set(items.filter((i) => !i.read).map((i) => i.id));
+    setItems((list) => list.map((i) => ({ ...i, read: true })));
+    notify({
+      tone: "info",
+      title: "Bildirimler Okundu Sayıldı",
+      body: `${num.format(ids.size)} bildirim okundu.`,
+      undo: () => setItems((list) => list.map((i) => (ids.has(i.id) ? { ...i, read: false } : i))),
+    });
+  };
   const patch = (id: string, change: Partial<Item>) => setItems((list) => list.map((i) => (i.id === id ? { ...i, ...change } : i)));
   const quote = OPEN_TICKETS.find((t) => t.customerId === "atlas" && t.tags.includes("Teklif")) ?? OPEN_TICKETS[0];
 
@@ -422,7 +432,7 @@ export function BildirimPage() {
         description={`${num.format(unread)} Okunmamış · ${openChannels || "Bütün Kanallar Kapalı"}`}
         actions={
           <>
-            <Button variant="secondary" size="sm" disabled={!unread} onClick={() => setItems((list) => list.map((i) => ({ ...i, read: true })))}>
+            <Button variant="secondary" size="sm" disabled={!unread} onClick={readAll}>
               <MailOpen aria-hidden />
               Tümünü Okundu Say
             </Button>

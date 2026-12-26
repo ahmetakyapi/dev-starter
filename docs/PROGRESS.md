@@ -7,36 +7,36 @@ olanıdır. Hakem işi yapmamıştır, başka modeldir, eski puanı görmez.
 
 ## Durum
 
-Tur 1-12 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
+Tur 1-13 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
 düzeltildi; puan düzeltmeden **önceki** hâlin puanıdır ve sonradan yükseltilmez. "—": o turda
 bakılmadı. Son ölçüm hepsinde 2026-12-26.
 
-| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 10 puan için eksik olan |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Karşılama sayfası | — | — | — | — | — | — | — | — | — | 8,5 | 8,5 | 8,5 | 9,5 | Yalnız cila; gerçek telefonda sahne |
-| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | 8 | 9 | — | 9 | — |
-| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 7 | 9 | Yalnız cila; 12. turda anlamsız öneri ve "indirim" düzeltildi |
-| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | 8 | 9 | — | 9 | Yalnız cila; telefonda geri tuşu artık menüyü kapatıyor |
-| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | 8 | 9 | 6,5 | 9 | Yalnız cila |
-| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | — | 7,5 | 5,5 | 9 | 12. turda bulunan eksik yazı tipi ve hareket satırı düzeltildi, yeniden bakılmadı |
-| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | 7,5 | 8,5 | 8 | 8 | 12. turun P1'i (Etkinlik'te "Biletini Seç" hiçbir şey yapmıyordu) düzeltildi, yeniden bakılmadı |
-| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 7,5 | 8,5 | 8,5 | 9,5 | Yalnız cila |
-| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 7,5 | 7,5 | 8,5 | 8 | 12. turda Pusula'da geri tuşu ve Başlangıç hunisi düzeltildi, yeniden bakılmadı |
-| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | 7,5 | 7,5 | 7 | 7,5 | 12. turun üç P2'si (kartlarda klavye, kesilen açıklama) düzeltildi, yeniden bakılmadı |
-| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | — | — | — | — | `check:tight` 876 görünümde 2 bilinçli bulgu (yalnız 320 px) |
-| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | — | — | — | — | Dar telefonda kesilen birkaç alt metin |
-| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | 7,5 | 7,5 | — | 9,5 | Yalnız cila; "Çam Yeşili" artık koyuda da ayrı bir renk |
-| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | — | — | — | — | Gerçek dokunma cihazında sürükleme |
-| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | 8 | 8 | — | 8 | Gerçek telefon; geri tuşu düzeltildi |
-| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | 8,5 | 9 | — | 9,5 | Gerçek tablet |
-| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | — | — | — | — | Yalnız cila |
-| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | — | — | — | 8,5 | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
-| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | — | — | — | — | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
-| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | — | — | — | — | Uçtan uca gerçek bir `/kickoff` koşusu |
-| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | — | — | — | — | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
-| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | — | — | — | — | Uçtan uca gerçek bir `/story` koşusu |
-| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — | — | — | — | — |
-| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | — | — | — | — | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
+| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 10 puan için eksik olan |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Karşılama sayfası | — | — | — | — | — | — | — | — | — | 8,5 | 8,5 | 8,5 | 9,5 | 9 | Yalnız cila; gerçek telefonda sahne |
+| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | 8 | 9 | — | 9 | 9 | — |
+| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 7 | 9 | 8 | 13. turda sonuçsuz kalan üç söz (akordeon, drag and drop, kayan yazı) eklendi, yeniden bakılmadı |
+| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | 8 | 9 | — | 9 | 9 | Yalnız cila; telefonda geri tuşu artık menüyü kapatıyor |
+| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | 8 | 9 | 6,5 | 9 | 7,5 | 13. turun P1'i (yatay telefonda önizleme 14 px) düzeltildi, yeniden bakılmadı |
+| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | — | 7,5 | 5,5 | 9 | 8 | 13. turda koyu temanın nasıl açılacağı kurulum adımına yazıldı, yeniden bakılmadı |
+| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | 7,5 | 8,5 | 8 | 8 | 8 | 13. turun iki P2'si (tablette taşan kart, eksiye düşen bakiye) düzeltildi, yeniden bakılmadı |
+| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 7,5 | 8,5 | 8,5 | 9,5 | 9 | Yalnız cila; 13. turda 21 bölümün 14'ü gezildi |
+| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 7,5 | 7,5 | 8,5 | 8 | 8 | 13. turda yalnız Pusula gezildi; iki P2'si düzeltildi, 34 ekran yeniden bakılmadı |
+| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | 7,5 | 7,5 | 7 | 7,5 | 8 | 13. turun üç P2'si (tablo sütunu, süzgeç örneği, takvim) düzeltildi, yeniden bakılmadı |
+| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | — | — | — | — | — | `check:tight` 876 görünümde 2 bilinçli bulgu (yalnız 320 px) |
+| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | — | — | — | — | — | Dar telefonda kesilen birkaç alt metin |
+| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | 7,5 | 7,5 | — | 9,5 | 9 | Yalnız cila; "Çam Yeşili" artık koyuda da ayrı bir renk |
+| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | — | — | — | — | — | Gerçek dokunma cihazında sürükleme |
+| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | 8 | 8 | — | 8 | 6,5 | Gerçek telefon; yatay tutuş 13. turda düzeltildi, yeniden bakılmadı |
+| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | 8,5 | 9 | — | 9,5 | 9 | Gerçek tablet |
+| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | — | — | — | — | — | Yalnız cila |
+| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | — | — | — | 8,5 | 9 | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
+| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | — | — | — | — | — | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
+| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | — | — | — | — | — | Uçtan uca gerçek bir `/kickoff` koşusu |
+| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | — | — | — | — | — | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
+| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | — | — | — | — | — | Uçtan uca gerçek bir `/story` koşusu |
+| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — | — | — | — | — | — |
+| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | — | — | — | — | — | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
 
 **Bitiş ölçütü karşılanmadı:** hiçbir alan 10 değil. 9. turda bir P0 (hero formu bütün katalog sayfasını
 götürüyordu) ve altı P1 çıktı, hepsi düzeltildi. 10. turda iki hakem de P0 ya da P1 bulmadı; on üç P2 düzeltildi.
@@ -45,6 +45,9 @@ götürüyordu) ve altı P1 çıktı, hepsi düzeltildi. 10. turda iki hakem de 
 12. turda P0 yok; dört hakemden biri tek P1 buldu (Etkinlik sayfasında "Biletini Seç"), yedi P2 çıktı. Hepsi
 düzeltildi, sayaç yine sıfırlandı. Sonra bütün örneklerde her butona iki kez basıldı: Gelen Kutusu'nda çift tıklama
 iki talebi birden kapatıyordu; pencere açan her buton da çift tıklanınca pencereyi hemen kapatıyordu. İkisi düzeltildi.
+13. turda P0 yok, iki P1 çıktı: yatay tutulan telefonda örnek önizlemesi 14 piksele iniyordu ve Başlangıç sayfasındaki
+"Kurulum" ziyaretçiyi katalogdan çıkarıyordu. İkisi ve P2'ler düzeltildi, sayaç yine sıfırlandı. Tur yarıda kesildi (aşağıda):
+34 uygulama ekranı ve Portal bu turda gezilmedi.
 
 ## Son Kanıt (2026-12-26)
 
@@ -68,8 +71,9 @@ projede uçtan uca `/kickoff` ve `/story`.
 
 ## Açık İş ve Sıradaki İlk Adım
 
-1. **İlk adım:** 13. kör tur, canlı adreste; önce Hero ve Landing, Bütün Bileşenler, Pusula. "Art arda iki tur"
-   ölçütü için 13 ve 14 temiz çıkmalı.
+1. **İlk adım:** 14. kör tur, **yerel derlemede** (`storybook-static`); önce uygulama ekranları, Portal ve
+   yatay telefon. "Art arda iki tur" ölçütü için 14 ve 15 temiz çıkmalı. Canlı adreste tur koşulmaz: katalogda
+   bir sayfa 130-325 istek üretir, 13. turda barındırma hesabı aylık istek hakkının %75'ine geldi.
 2. Yavaş ağda açılış: Google Fonts (250 KB) ve ilk önizleme parçası (400 KB) küçültülebilir mi?
 3. Gerçek telefonda sahne, çekmece ve sürükleme.
 4. Yavaş ağda belge sayfası açılır açılmaz "Kodu Kopyala"ya basılırsa Storybook'un "Transforming..." yazısı
@@ -90,6 +94,7 @@ Karar bekleyen: birden çok skill'i birlikte sınayan eval (çok model çağrıs
   boş ve dolu gönder" yazar.
 - 390 ve 1440 temizken 1024 bozuk olabilir (kenar çubuğu 256 px alır). Kural `guides/05` § 3'te.
 - `overflow-x: clip` taşmayı `scrollWidth`ten gizler; sağ kenarı aşan denetim tek tek ölçülür.
+- Hakemler canlı siteyi değil yerel derlemeyi gezer; canlıya yayından sonra yalnız kısa bir kontrol için bakılır.
 - Tek tık yetmez: her butona iki kez hızlı basınca ikinci basış, yeni gelen butona düşebilir.
 
 ## Tur 0 (2026-12-25)

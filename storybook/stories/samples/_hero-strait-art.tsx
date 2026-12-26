@@ -66,7 +66,7 @@ export function AwayShore({ className }: { className?: string }) {
       <g>
         <rect x="104" y="58" width="38" height="34" style={{ fill: WALL }} />
         <path d="M104 58Q123 26 142 58Z" style={{ fill: DOME }} />
-        <path d="M123 30V20M118 25H128" strokeWidth="2" style={{ stroke: STONE_DARK }} />
+        <path d="M123 43V31M118.5 35.5H127.5" strokeWidth="2" style={{ stroke: STONE_DARK }} />
         <path d="M117 92V78Q123 70 129 78V92Z" style={{ fill: DOME }} />
       </g>
       {[58, 68].map((x, i) => (

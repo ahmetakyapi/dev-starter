@@ -1,6 +1,7 @@
 import { OWN_PALETTE } from "./palettes";
 import type { ReactRenderer } from "@storybook/nextjs-vite";
 import type { ArgsStoryFn, PlayFunctionContext } from "storybook/internal/types";
+import { useGlobals } from "storybook/preview-api";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { EXAMPLES, KINDS, type ExampleKind } from "./catalog";
 import { Examples } from "./Examples";
@@ -8,9 +9,10 @@ import { addressWindow, QUERY_KEYS } from "./query";
 
 type Args = { kind: ExampleKind; theme: string; palette: string };
 
-const render: ArgsStoryFn<ReactRenderer, Args> = (args, { globals }) => (
-  <Examples {...args} theme={globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light"} palette={String(globals.palette ?? OWN_PALETTE)} />
-);
+const render: ArgsStoryFn<ReactRenderer, Args> = function Render(args, { globals }) {
+  const [, updateGlobals] = useGlobals();
+  return <Examples {...args} theme={globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light"} palette={String(globals.palette ?? OWN_PALETTE)} onTheme={(theme) => updateGlobals({ theme })} />;
+};
 
 /** Visitors open these pages with an address; only the test runner may walk through them. */
 const testing = () => addressWindow() === window && !new URLSearchParams(window.location.search).has("id") ;

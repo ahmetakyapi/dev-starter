@@ -97,13 +97,16 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
   );
   const found = useMemo(() => {
     if (!text.trim()) return COMPONENTS;
-    const hits = new Set(search([...docs.values()], text, COMPONENTS.length).map((r) => r.doc.path));
-    return COMPONENTS.filter((c) => hits.has(c.id));
+    // Best match first, so a name that was typed out stands before a note that only mentions it.
+    const rank = new Map(search([...docs.values()], text, COMPONENTS.length).map((r, i) => [r.doc.path, i]));
+    return COMPONENTS.filter((c) => rank.has(c.id)).sort((a, b) => rank.get(a.id)! - rank.get(b.id)!);
   }, [text, docs]);
   const shelf = SHELVES.includes(query.type ?? "") ? query.type : undefined;
   const shown = SHELVES.filter((s) => !shelf || s === shelf)
     .map((name) => ({ name, items: found.filter((c) => c.shelf === name) }))
-    .filter((s) => s.items.length);
+    .filter((s) => s.items.length)
+    // While searching, the shelf that holds the best match comes first.
+    .sort((a, b) => (text.trim() ? found.indexOf(a.items[0]) - found.indexOf(b.items[0]) : 0));
   const total = shown.reduce((n, s) => n + s.items.length, 0);
 
   return (
@@ -134,7 +137,7 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
         </div>
 
         {shown.map((group, g) => (
-          <section key={group.name} aria-labelledby={`shelf-${g}`} style={{ "--n": group.items.length } as CSSProperties} className="-mx-4 grid gap-4 px-4 pt-2 pb-1 [contain-intrinsic-size:auto_calc(var(--n)*6.5rem+3rem)] [content-visibility:auto] xl:[contain-intrinsic-size:auto_calc(var(--n)*4rem+3rem)]">
+          <section key={group.name} aria-labelledby={`shelf-${g}`} style={{ "--n": group.items.length } as CSSProperties} className="-mx-4 grid gap-4 px-4 pt-2 pb-2 [contain-intrinsic-size:auto_calc(var(--n)*6.5rem+3rem)] [content-visibility:auto] xl:[contain-intrinsic-size:auto_calc(var(--n)*4rem+3rem)]">
             <h2 id={`shelf-${g}`} className="text-title font-semibold text-strong">
               {group.name}
             </h2>

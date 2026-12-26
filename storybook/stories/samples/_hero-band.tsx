@@ -51,6 +51,7 @@ function Crossing() {
   const amount = AMOUNTS[step]!;
   const arrives = amount / RATE;
   const across = phase !== "ready";
+  const short = phase === "ready" && ledger.home < amount + FEE;
 
   function send() {
     setLedger((l) => ({ home: l.home - amount - FEE, away: l.away }));
@@ -62,7 +63,7 @@ function Crossing() {
     setPhase("arrived");
   }
 
-  const status = {
+  const status = short ? `Bakiye yetmiyor: ₺${n(ledger.home)} kaldı.${ledger.home < AMOUNTS[0]! + FEE ? "" : " Daha küçük bir tutar seç."}` : {
     ready: `Vapura yüklendi: ₺${n(amount)}, karşıda ${n(arrives)} € olur.`,
     sailing: "Vapur boğazda. Kur sabit kaldı.",
     arrived: `Yanaştı. Tedarikçine ${n(arrives)} € ulaştı.`,
@@ -129,10 +130,10 @@ function Crossing() {
             <button
               type="button"
               aria-disabled={phase === "sailing"}
-              onClick={() => (phase === "ready" ? send() : phase === "arrived" ? setPhase("ready") : undefined)}
+              onClick={() => (short ? setLedger({ home: HOME, away: AWAY }) : phase === "ready" ? send() : phase === "arrived" ? setPhase("ready") : undefined)}
               className={cn(CTA_BTN, "w-full justify-center lg:w-48", phase === "sailing" && "opacity-70")}
             >
-              {phase === "ready" ? "Karşıya Gönder" : phase === "sailing" ? "Yolda" : "Yeni Gönderim"}
+              {short ? "Örneği Sıfırla" : phase === "ready" ? "Karşıya Gönder" : phase === "sailing" ? "Yolda" : "Yeni Gönderim"}
             </button>
           </div>
         </div>

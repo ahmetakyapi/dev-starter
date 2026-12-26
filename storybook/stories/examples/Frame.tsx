@@ -29,10 +29,10 @@ const PATIENCE = 30_000;
  * The example in a real iframe whose width IS the device width, scaled down to
  * fit: media queries, `dvh` and sticky headers behave as on that device.
  */
-export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe, onShown }: { storyId: string; title: string; device: Device; theme: string; palette: string; onSwipe: (step: 1 | -1) => void; onShown?: (storyId: string) => void }) {
+export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe, onShown, onTheme }: { storyId: string; title: string; device: Device; theme: string; palette: string; onSwipe: (step: 1 | -1) => void; onShown?: (storyId: string) => void; onTheme?: (theme: string) => void }) {
   const well = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
-  const { frame, src, shown, failed, setFailed, connect, retry } = usePreview({ storyId, theme, palette, onShown });
+  const { frame, src, shown, failed, setFailed, connect, retry } = usePreview({ storyId, theme, palette, onShown, onTheme });
   const swipe = useRef(onSwipe);
   swipe.current = onSwipe;
 

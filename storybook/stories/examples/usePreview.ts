@@ -15,7 +15,7 @@ const src = (storyId: string, theme: string, palette: string) => `./iframe.html?
  * One preview document in an iframe, driven from outside. It is loaded once; changing the story,
  * theme or palette goes through the preview inside it, so stepping is quick and nothing flashes white.
  */
-export function usePreview({ storyId, theme, palette, onShown }: { storyId: string; theme: string; palette: string; onShown?: (storyId: string) => void }) {
+export function usePreview({ storyId, theme, palette, onShown, onTheme }: { storyId: string; theme: string; palette: string; onShown?: (storyId: string) => void; /** The visitor pressed the example's own theme button. */ onTheme?: (theme: string) => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [initial, setInitial] = useState(() => src(storyId, theme, palette));
   const [shown, setShown] = useState("");
@@ -25,6 +25,8 @@ export function usePreview({ storyId, theme, palette, onShown }: { storyId: stri
   const wanted = useRef(storyId);
   const told = useRef(onShown);
   told.current = onShown;
+  const themed = useRef(onTheme);
+  themed.current = onTheme;
 
   // The preview inside talks to its parent window, which is a preview too: its "globals updated"
   // (the look it was loaded with) undid a palette chosen here meanwhile. We use its channel directly.
@@ -73,6 +75,14 @@ export function usePreview({ storyId, theme, palette, onShown }: { storyId: stri
       if (newPhase === "completing") rendered(drawn);
     });
     for (const event of ["storyErrored", "storyThrewException", "storyMissing"]) channel.on(event, () => setFailed(true));
+    // The example's own theme button turns the catalog too, else the bar above says "Açık" over a dark
+    // example. Only after a real press: checks that run in an example press that button as well.
+    let pressed = 0;
+    win.addEventListener("click", (event) => event.isTrusted && (pressed = Date.now()), true);
+    new MutationObserver(() => {
+      const now = win.document.documentElement.dataset.theme;
+      if (now && Date.now() - pressed < 1000) themed.current?.(now);
+    }).observe(win.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     // ⌘K typed inside the example opens the catalog search, unless the example answers it itself:
     // added on the way down, this listener is the last one on the way up.
     win.addEventListener(

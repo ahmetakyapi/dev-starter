@@ -17,14 +17,14 @@ import { cn } from "@/lib/utils";
 
 const ICONS = { mail: Mail, form: ClipboardList, chat: MessageCircle };
 
-/** Loose places: `x`/`y` in the margins of the hero, `mx`/`my` inside the list on narrow screens. */
+/** Loose places: `x`/`y` in the margins of the hero; inside the list `mx`/`my` on a phone (one pile), `sx`/`sy` on a tablet (two rows). */
 const LOOSE = [
-  { x: "3%", y: "1rem", mx: "2%", my: "0.25rem", r: -7 },
-  { x: "81%", y: "3.5rem", mx: "40%", my: "3.5rem", r: 6 },
-  { x: "7%", y: "13rem", mx: "8%", my: "8rem", r: 5 },
-  { x: "77%", y: "16.5rem", mx: "36%", my: "11.5rem", r: -5 },
-  { x: "2%", y: "25.5rem", mx: "0%", my: "16rem", r: -4 },
-  { x: "83%", y: "28.5rem", mx: "30%", my: "19rem", r: 7 },
+  { x: "3%", y: "1rem", mx: "2%", my: "0.25rem", sx: "2%", sy: "1rem", r: -7 },
+  { x: "81%", y: "3.5rem", mx: "40%", my: "3.5rem", sx: "34%", sy: "2.75rem", r: 6 },
+  { x: "7%", y: "13rem", mx: "8%", my: "8rem", sx: "65%", sy: "1.25rem", r: 5 },
+  { x: "77%", y: "16.5rem", mx: "36%", my: "11.5rem", sx: "5%", sy: "8.25rem", r: -5 },
+  { x: "2%", y: "25.5rem", mx: "0%", my: "16rem", sx: "35%", sy: "10.75rem", r: -4 },
+  { x: "83%", y: "28.5rem", mx: "30%", my: "19rem", sx: "64%", sy: "8.5rem", r: 7 },
 ];
 
 const initials = (name: string) =>
@@ -45,11 +45,11 @@ function Slip({ item, index, last, loose, flying }: { item: IntakeItem; index: n
       animate={{ rotate: loose ? place.r : 0 }}
       transition={{ duration: 0.75, ease: EASE_MOVE, delay: index * 0.07 }}
       data-loose={loose || undefined}
-      style={{ "--x": place.x, "--y": place.y, "--mx": place.mx, "--my": place.my, borderTopLeftRadius: top, borderTopRightRadius: top, borderBottomLeftRadius: bottom, borderBottomRightRadius: bottom } as CSSProperties}
+      style={{ "--x": place.x, "--y": place.y, "--mx": place.mx, "--my": place.my, "--sx": place.sx, "--sy": place.sy, borderTopLeftRadius: top, borderTopRightRadius: top, borderBottomLeftRadius: bottom, borderBottomRightRadius: bottom } as CSSProperties}
       className={cn(
         "desk-slip z-10 flex items-center gap-3 bg-overlay",
         loose
-          ? "absolute top-(--my) left-(--mx) w-56 p-3 shadow-floating xl:top-(--y) xl:left-(--x)"
+          ? "absolute top-(--my) left-(--mx) w-56 p-3 shadow-floating sm:top-(--sy) sm:left-(--sx) xl:top-(--y) xl:left-(--x)"
           : "relative h-14 border-b border-line-soft px-3 last:border-b-0 sm:h-12 sm:px-4",
         // On a white page a slip in the air is only visible by its shadow.
         flying && !loose && "shadow-floating",

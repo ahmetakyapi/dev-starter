@@ -708,6 +708,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       town: {
         label: "Yarım adres",
         placeholder: "Ör. çınarlı sok",
+        start: "Sokak adının bir parçasını yaz, örneğin lale ya da istasyon.",
         empty: "Eşleşme yok. Sokak adının bir parçasını yaz, örneğin lale ya da istasyon.",
         match: "Eşleşme",
         map: "Örnek mahalle haritası, eşleşen sokaklar işaretli",
@@ -725,7 +726,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
           { name: "Lale Sokak", district: "Konak", code: "35290", from: [118, 188], to: [134, 392] },
           { name: "Laleli Sokak", district: "Bayraklı", code: "35530", from: [180, 366], to: [388, 380] },
           { name: "Lale Yolu", district: "Karşıyaka", code: "35630", from: [204, 180], to: [230, 270] },
-          { name: "Zeytin Sokak", district: "Bornova", code: "35050", from: [418, 250], to: [530, 244] },
+          { name: "Zeytin Sokak", district: "Bornova", code: "35050", from: [436, 212], to: [540, 206] },
         ],
       },
     },
@@ -751,7 +752,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       ],
       record: {
         sample: true,
-        hint: "Bir modül seç, sağdaki örneği kendin dene.",
+        hint: "Bir modül seç, örneği kendin dene.",
         person: "Ece Karataş",
         team: "Tasarım Ekibi",
         leave: {
