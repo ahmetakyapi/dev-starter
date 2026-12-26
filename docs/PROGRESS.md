@@ -74,7 +74,8 @@ projede uçtan uca `/kickoff` ve `/story`.
 
 ## Açık İş ve Sıradaki İlk Adım
 
-Buradan devam edilir. 13. ve 14. turun düzeltmeleri `claude/round-13-fixes` dalında commit'li; dal **push edilmedi**, PR yok.
+Buradan devam edilir. 13. ve 14. turun düzeltmeleri, `@ahmetakyapi/ui` 3.7.1 ve koyu temadaki yeni bakır rengi tek pakette
+`main`e gider (dal `claude/round-13-fixes`). 15. tur için `main`den yeni dal açılır.
 
 1. **İlk adım: 15. kör tur, yerel derlemede.** `cd storybook && npm run build`, sonra `storybook-static` klasörü
    `cleanUrls` ve `vercel.json` yönlendirmeleriyle bir yerel porttan sunulur. Dört taze hakem (eski puanı ve bu dosyayı görmez),
@@ -85,8 +86,7 @@ Buradan devam edilir. 13. ve 14. turun düzeltmeleri `claude/round-13-fixes` dal
 3. Sonra `npm run ci:local -- --build --tests`, push, **tek PR**, geçince birleştirme.
 4. Canlıda yalnız kısa bir kontrol: `/assets` dosyalarının saklama başlığı ve Başlangıç'taki "Kurulum". Canlı adreste tur
    koşulmaz: katalogda bir sayfa 130-325 istek üretir, 13. turda barındırma hesabı aylık istek hakkının %75'ine geldi.
-5. Onay bekleyen: `@ahmetakyapi/ui` yeni sürümü (`file-dropzone`, `week-calendar`, `liquid-glass`, `metric-tabs`,
-   `chat-thread`, `multi-select` düzeltmeleri). Karar bekleyen: "Bakır" paleti koyu temada sarıya yakın görünüyor.
+5. Onay bekleyen: `@ahmetakyapi/theme` yeni sürümü (koyu temada `ember` artık bakır). npm'deki 3.4.0 eski sarı tonu taşır.
 
 Daha sonra bakılacaklar:
 
