@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { storyNameFromExport, toId } from "storybook/internal/csf";
+import { storyNameFromExport, toId } from "./story-id";
 import { EXAMPLES, storiesOf } from "../stories/examples/catalog";
 import { SEARCH_ALIASES } from "./search-aliases";
 import { buildCatalog, buildDocs, closest, fold, groupResults, search, stems, suggest, type Doc, type IndexEntry, type RegistryItem } from "./search-core";
