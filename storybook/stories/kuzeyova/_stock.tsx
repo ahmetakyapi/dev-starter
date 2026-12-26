@@ -508,7 +508,7 @@ function CountDialog({ open, onClose, stock }: { open: boolean; onClose: () => v
             variant="primary"
             onClick={() => {
               const id = `SY-${String(countReports.get().length + 1).padStart(3, "0")}`;
-              countReports.set((l) => [{ id, at: "21 Kas, 10:40", by: "Ayşe Yıldırım", lines }, ...l]);
+              countReports.set((l) => [{ id, at: "21 Kas, 10.40", by: "Ayşe Yıldırım", lines }, ...l]);
               audit("Stok sayımı kaydetti", id, `${lines.reduce((s, l) => s + l.system, 0)} sayaç`, `${diff === 0 ? "fark yok" : `${diff > 0 ? "+" : ""}${diff} fark`}`);
               downloadCsv(`stok-sayim-${id}.csv`, [["Depo", "Sistem", "Sayılan", "Fark"], ...lines.map((l) => [l.depot, l.system, l.counted, l.counted - l.system])]);
               notify({ title: "Sayım Kaydedildi", body: diff === 0 ? "Fark yok." : `${Math.abs(diff)} sayaç ${diff > 0 ? "fazla" : "eksik"}; fark raporu indirildi.`, tone: diff === 0 ? "success" : "info" });

@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import Link from "next/link";
+import { useState, type ComponentProps } from "react";
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { AppShell } from "@/components/ui/app-shell";
 import { Stat, StatGrid } from "@/components/ui/stat";
 import { Cell, Gallery } from "../_lib/Frame";
 import { BRAND, ContentBar, NAV, ROUTES, ShellCommands, SignOutButton, USER } from "./_shared";
+import { testOnly } from "../_lib/testOnly";
 
 const ACTIVITY = [
   { who: "Planlama Asistanı", what: "Destek talepleri özetini bitirdi", when: "12 dk önce" },
@@ -48,6 +52,58 @@ function PanoContent({ compact = false }: { compact?: boolean }) {
   );
 }
 
+/**
+ * The shell with its places wired up: a sidebar link moves the current mark and
+ * the content, sign out closes the session and offers the way back.
+ */
+function LiveShell(props: ComponentProps<typeof AppShell>) {
+  const [current, setCurrent] = useState(props.current);
+  const [signedOut, setSignedOut] = useState(false);
+  const place = NAV.flatMap((group) => group.items).find((item) => item.href === current);
+  return (
+    <div
+      className="contents"
+      onClick={(event) => {
+        const link = (event.target as HTMLElement).closest("a[href]");
+        const href = link?.getAttribute("href");
+        if (!href || !Object.values<string>(ROUTES).includes(href)) return;
+        event.preventDefault();
+        setCurrent(href);
+        setSignedOut(false);
+      }}
+    >
+      <AppShell {...props} current={current} userAction={<SignOutButton onClick={() => setSignedOut(true)} />}>
+        {signedOut ? (
+          <div className="grid min-h-full place-items-center p-6">
+            <EmptyState
+              title="Oturum Kapatıldı"
+              hint="Kaldığın yer hesabında duruyor."
+              action={<Button onClick={() => setSignedOut(false)}>Yeniden Giriş Yap</Button>}
+            />
+          </div>
+        ) : current === ROUTES.pano ? (
+          props.children
+        ) : (
+          <div className="flex min-h-full flex-col">
+            <ContentBar title={place?.label ?? "Sayfa"} />
+            <div className="grid flex-1 place-items-center p-6">
+              <EmptyState
+                title={`${place?.label ?? "Sayfa"} Burada Açılır`}
+                hint="Bu hikaye iskeleti gösterir; içerik alanına kendi sayfanı koyarsın."
+                action={
+                  <Button variant="secondary" onClick={() => setCurrent(ROUTES.pano)}>
+                    Panoya Dön
+                  </Button>
+                }
+              />
+            </div>
+          </div>
+        )}
+      </AppShell>
+    </div>
+  );
+}
+
 const meta = {
   title: "Bloklar/Uygulama İskeleti (App Shell)",
   id: "app-shell",
@@ -81,6 +137,7 @@ const meta = {
     children: { control: false },
     current: { control: "select", options: Object.values(ROUTES) },
   },
+  render: (args) => <LiveShell {...args} />,
   decorators: [
     (Story) => (
       <>
@@ -101,11 +158,15 @@ function visible(el: Element | null): el is HTMLElement {
 
 export const Open: Story = {
   name: "Açık",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const current = canvas.queryAllByRole("link", { name: "Pano" }).find(visible);
     if (current) await expect(current).toHaveAttribute("aria-current", "page");
-  },
+    const signOut = canvas.queryAllByRole("button", { name: "Çıkış Yap" }).find(visible);
+    if (!signOut) return;
+    await userEvent.click(signOut);
+    await userEvent.click(await canvas.findByRole("button", { name: "Yeniden Giriş Yap" }));
+  }),
 };
 
 export const Collapsed: Story = {
@@ -175,14 +236,14 @@ export const AllVariants: Story = {
   render: (args) => (
     <Gallery cols={2}>
       <Cell label="Açık · Pano Etkin" className="block p-2">
-        <AppShell {...args} contentAs="div" className="h-[30rem] min-h-0 rounded-xl">
+        <LiveShell {...args} contentAs="div" className="h-[30rem] min-h-0 rounded-xl">
           <PanoContent compact />
-        </AppShell>
+        </LiveShell>
       </Cell>
       <Cell label="Daraltılmış · Gelen Kutusu Etkin" className="block p-2">
         {/* Sayfada iki kabuk olunca "Kenar Çubuğu" / "Ana Gezinme" yer işaretleri
             yinelenir; ikinci kopya yalnız görüntü olsun diye `inert`. */}
-        <div inert className="contents">
+        <div inert data-specimen className="contents">
           <AppShell {...args} current={ROUTES.gelen} defaultCollapsed contentAs="div" className="h-[30rem] min-h-0 rounded-xl">
             <PanoContent compact />
           </AppShell>

@@ -26,9 +26,29 @@ const meta = {
   args: { keys: KEYS, onRevoke: fn(), onCreate: fn(), onFreshDone: fn() },
   render: function Render(args) {
     const [keys, setKeys] = useState(args.keys);
+    const [fresh, setFresh] = useState(args.fresh);
     return (
       <Frame width="lg">
-        <ApiKeyList {...args} keys={keys} onRevoke={(id) => { args.onRevoke(id); setKeys((all) => all.filter((k) => k.id !== id)); }} />
+        <ApiKeyList
+          {...args}
+          keys={keys}
+          fresh={fresh}
+          onRevoke={(id) => {
+            args.onRevoke(id);
+            setKeys((all) => all.filter((k) => k.id !== id));
+          }}
+          onCreate={() => {
+            args.onCreate?.();
+            const n = keys.length + 1;
+            const name = `Yeni Anahtar ${n}`;
+            setFresh({ name, secret: sampleKey("ornek_canli", `${n}B7C`) });
+            setKeys((all) => [{ id: `k${n}-${all.length}`, name, prefix: "ornek_canli", lastFour: `${n}B7C`, env: "live", scopes: ["Sipariş Oku"], created: "Deniz, bugün" }, ...all]);
+          }}
+          onFreshDone={() => {
+            args.onFreshDone?.();
+            setFresh(null);
+          }}
+        />
       </Frame>
     );
   },
@@ -62,6 +82,8 @@ export const Open: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Üretim Sunucusu" }));
     await expect(within(canvasElement).getByText("Son 30 Günde İstek")).toBeVisible();
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Anahtar Oluştur" }));
+    await expect(within(canvasElement).getByText(/Anahtarı Hazır/)).toBeVisible();
   },
 };
 

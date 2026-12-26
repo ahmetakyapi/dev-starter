@@ -151,7 +151,8 @@ export function PlanComparison({
                   size="sm"
                   variant={plan.recommended ? "primary" : "secondary"}
                   aria-label={`${actionOf(plan)}: ${plan.name}`}
-                  onClick={() => setChosen(plan.id)}
+                  aria-pressed={chosen === plan.id}
+                  onClick={() => setChosen(chosen === plan.id ? null : plan.id)}
                   className="mt-auto max-md:w-full max-md:px-1 max-md:whitespace-normal"
                 >
                   {chosen === plan.id ? <Check aria-hidden /> : null}

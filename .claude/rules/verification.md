@@ -192,6 +192,17 @@ değişince koşulur, bulgu gözle doğrulanır. Çare çoğu zaman `@container`
 `npm run check:stage` (derlenmiş katalog, CI'da): örnek sahnesi 30 saniyeden uzun açık kalınca ve
 "sonraki"ye geçince önizlemenin yerinde durduğunu saati ileri alarak denetler.
 
+## Cevapsız Denetim ve Zemin Uyumu (Storybook)
+
+`cd storybook && npm run check:dead -- [url] [--only <id öneki,...>] [--shard 1/4]`: her hikayede
+görünen her düğmeye, sekmeye ve bağlantıya basar; metin, durum, adres, odak ya da kaydırma
+değişmezse listeler. Bulgu sorudur, hüküm değil: tek başına duran buton örneğinin işi yoktur.
+Bütün katalog uzun sürer; dört parça yan yana koşulur, ekran değişince yalnız `--only`.
+
+`npm run check:ground -- [url] [--only <ad>]`: hero'ları dört genişlik ve tema görünümünde çizer, yazının
+altındaki gerçek pikseli okuyup kontrastı, dolgunun zeminden ayrışmasını ve iki doygun rengin
+çatışmasını ölçer. Hero, palet ya da sahne resmi değişince koşulur.
+
 ## Duyarlılık Taraması
 
 ```bash

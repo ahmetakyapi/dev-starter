@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Dialog } from "@/components/ui/dialog";
+import { useState } from "react";
+import { CopyButton } from "@/components/ui/copy-button";
 import { fn } from "storybook/test";
 import { expect, userEvent, within } from "storybook/test";
 import { ShotCard } from "@/components/ui/shot-card";
@@ -27,13 +30,28 @@ const meta = {
     meta: WORKS[0].meta,
     onOpen: fn(),
   },
-  render: (args) => (
-    <Frame width="lg">
-      <ShotCard {...args}>
-        <Booking />
-      </ShotCard>
-    </Frame>
-  ),
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <Frame width="lg">
+        <ShotCard
+          {...args}
+          onOpen={
+            args.onOpen &&
+            (() => {
+              args.onOpen?.();
+              setOpen(true);
+            })
+          }
+        >
+          <Booking />
+        </ShotCard>
+        <Dialog open={open} onOpenChange={setOpen} title={args.title} description={args.description}>
+          <Booking />
+        </Dialog>
+      </Frame>
+    );
+  },
 } satisfies Meta<typeof ShotCard>;
 
 export default meta;
@@ -46,6 +64,7 @@ export const Default: Story = {
     await expect(canvas.getByRole("heading", { level: 2, name: "Rezervasyon Bağlantıları" })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Aç: Rezervasyon Bağlantıları" }));
     await expect(args.onOpen).toHaveBeenCalledTimes(1);
+    await userEvent.click(await canvas.findByRole("button", { name: "Kapat" }));
   },
 };
 
@@ -60,11 +79,7 @@ export const WithActions: Story = {
         description={WORKS[1].description}
         meta={WORKS[1].meta}
         ratio={4 / 3}
-        actions={
-          <button type="button" className="rounded-full px-2.5 py-1 text-small text-muted ring-1 ring-line hover:text-strong">
-            Paylaş
-          </button>
-        }
+        actions={<CopyButton value="https://ornek.example/isler/bilet-akisi">Paylaş</CopyButton>}
       >
         <Tickets />
       </ShotCard>
@@ -74,7 +89,7 @@ export const WithActions: Story = {
     const canvas = within(canvasElement);
     // onOpen yok: sahne buton değil, tek buton eylem yuvasındaki.
     await expect(canvas.queryByRole("button", { name: /^Aç:/ })).toBeNull();
-    await expect(canvas.getByRole("button", { name: "Paylaş" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: /Paylaş/ })).toBeInTheDocument();
   },
 };
 

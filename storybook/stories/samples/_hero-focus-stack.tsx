@@ -1,8 +1,7 @@
 "use client";
 
-import { BarChart3, CalendarClock, LifeBuoy, Mail, Search, Wallet } from "lucide-react";
+import { BarChart3, CalendarClock, LifeBuoy, Search, Wallet } from "lucide-react";
 import { FocusStack, type FocusItem } from "@/components/ui/focus-stack";
-import { MeshGradient } from "@/components/ui/mesh-gradient";
 import { ToneText } from "@/components/ui/tone-text";
 import { PRIMARY_BTN, SECOND_BTN } from "./_heroes-shared";
 
@@ -14,12 +13,12 @@ const AGENTS: readonly FocusItem[] = [
   { id: "fatura", icon: <Wallet />, title: "Fatura Ajanı", subtitle: "Gelen faturaları eşleştirir" },
   { id: "takvim", icon: <CalendarClock />, title: "Takvim Ajanı", subtitle: "Toplantı saatlerini bulur" },
   { id: "rapor", icon: <BarChart3 />, title: "Rapor Ajanı", subtitle: "Haftalık özeti hazırlar" },
-  { id: "posta", icon: <Mail />, title: "Posta Ajanı", subtitle: "Yanıt taslaklarını yazar" },
 ];
 
 export function FocusStackHero() {
+  // A clean page ground with one soft light behind the stack; the full mesh turned grey-blue in dark.
   return (
-    <MeshGradient tone="primary" intensity="soft" as="section" className="min-h-dvh">
+    <section className="min-h-dvh bg-page bg-[radial-gradient(44rem_34rem_at_78%_50%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_70%)]">
       <div className="mx-auto grid min-h-dvh max-w-6xl content-center items-center gap-10 px-6 py-16 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <ToneText as="h1" className="text-hero font-medium">
@@ -35,10 +34,12 @@ export function FocusStackHero() {
             </a>
           </div>
         </div>
-        <div className="mx-auto w-full max-w-md">
+        {/* Five items show one neighbour on each side. Neighbours dim a little and
+            never blur: ghosted, blurred cards read as a rendering fault. */}
+        <div className="mx-auto w-full max-w-md [&_.ui-focus-item]:![filter:none] [&_.ui-focus-item:not([aria-current]):not([aria-hidden])]:!opacity-85">
           <FocusStack label="Hazır Ajanlar" items={AGENTS} />
         </div>
       </div>
-    </MeshGradient>
+    </section>
   );
 }

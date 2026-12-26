@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, within } from "storybook/test";
 import { ContextMeter } from "@/components/ui/context-meter";
 import { UsageLimits } from "@/components/ui/usage-limits";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 
 // Sabit "şimdi": sıfırlanma metinleri her koşuda aynı çıksın.
 const NOW = new Date("2026-12-15T10:14:00+03:00").getTime();
@@ -55,12 +56,22 @@ export const NearLimit: Story = {
       { label: "Haftalık · Bütün Modeller", used: 1, resetsAt: NOW + 3 * 24 * HOUR },
     ],
   },
+  render: (args) => (
+    <>
+      <UsageLimits {...args} />
+      <Targets
+        className="mx-0 max-w-md px-0 sm:grid-cols-1"
+        items={[["plan", "Pro Planı", "Aylık ₺699. Bir üst plan 5 saatlik limiti beş katına çıkarır; geçiş anında uygulanır."]]}
+      />
+    </>
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Limite Yaklaşıldı")).toBeVisible();
     await expect(canvas.getByText("Limit Doldu")).toBeVisible();
     await expect(canvas.getByRole("meter", { name: "5 Saatlik Limit" })).toHaveAttribute("aria-valuetext", "%86, Limite Yaklaşıldı, Sıfırlanma: 40 dk sonra");
     await expect(canvas.getByRole("link", { name: /Planı Gör/ })).toHaveAttribute("href", "#plan");
+    await expectLinksLand(canvasElement);
   },
 };
 

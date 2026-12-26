@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, within } from "storybook/test";
 import { GlideLink } from "@/components/ui/glide-link";
 import { Frame } from "../_lib/Frame";
+import { Targets } from "../_lib/Targets";
 
 const meta = {
   title: "Bileşenler/Başlık ve Metin/Animasyonlu Bağlantı",
@@ -49,15 +50,29 @@ export const ClientList: Story = {
         <br />
         {["Kıyı Kahve", "Pusula", "Ada Lojistik", "Mavi Defter", "Nokta Sağlık"].map((name, i, all) => (
           <span key={name}>
-            <GlideLink href={`#${i}`}>{name}</GlideLink>
+            <GlideLink href={`#is-${i}`}>{name}</GlideLink>
             {i < all.length - 1 ? ", " : ""}
           </span>
         ))}
       </p>
+      <Targets
+        className="px-0 pb-0 sm:grid-cols-1"
+        items={[
+          ["is-0", "Kıyı Kahve", "Abonelik akışı ve sipariş takibi, 2025."],
+          ["is-1", "Pusula", "Destek panosunun sıfırdan tasarımı, 2024."],
+          ["is-2", "Ada Lojistik", "Sürücü uygulaması ve teslimat onayı, 2024."],
+          ["is-3", "Mavi Defter", "Ön muhasebe arayüzünün sadeleştirilmesi, 2023."],
+          ["is-4", "Nokta Sağlık", "Randevu ve hatırlatma akışı, 2023."],
+        ]}
+      />
     </Frame>
   ),
   play: async ({ canvasElement }) => {
     const link = within(canvasElement).getByRole("link", { name: "Pusula" });
+    // Every link of the list lands on a section of this page.
+    for (const a of within(canvasElement).getAllByRole("link")) {
+      await expect(canvasElement.querySelector(a.getAttribute("href")!)).not.toBeNull();
+    }
     await expect(link).not.toHaveAttribute("target");
   },
 };

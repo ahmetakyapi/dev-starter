@@ -1,8 +1,8 @@
 "use client";
 
+import { Dialog } from "@/components/ui/dialog";
 import { Bell, Bot, Palette, ShieldAlert, UserRound } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AppShell } from "@/components/ui/app-shell";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
@@ -15,7 +15,8 @@ import { Switch } from "@/components/ui/switch";
 import { DEFAULT_THEME, PALETTE } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { Screen } from "../../_lib/Frame";
-import { BRAND, ContentBar, MODELS, NAV, ROUTES, ShellCommands, SignOutButton, USER } from "../_shared";
+import { ContentBar, MODELS, ROUTES, USER } from "../_shared";
+import { ScreenShell } from "../_screen-shell";
 import { LANGUAGES, TIMEZONES } from "../settings-data";
 
 const SECTIONS = [
@@ -48,6 +49,17 @@ function Section({ id, title, description, children }: { id: string; title: stri
 export function SettingsScreen() {
   const [active, setActive] = useState<string>(SECTIONS[0].id);
   const scroller = useRef<HTMLDivElement>(null);
+  const [gone, setGone] = useState("");
+  const [photo, setPhoto] = useState("");
+  const [save, setSave] = useState<"idle" | "busy" | "done">("idle");
+  const [errors, setErrors] = useState<{ ad?: string; eposta?: string }>({});
+  const [mail, setMail] = useState<"idle" | "busy" | "done">("idle");
+  const [deleting, setDeleting] = useState(false);
+  const [confirm, setConfirm] = useState("");
+  const picker = useRef<HTMLInputElement>(null);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
+  const later = (run: () => void) => timers.current.push(window.setTimeout(run, 900));
 
   // The menu follows the page: the last section whose top passed the reading line, and the
   // last one of all at the end of the scroll (it may be too short to reach the line).
@@ -73,7 +85,7 @@ export function SettingsScreen() {
   }, []);
   return (
     <Screen>
-      <AppShell brand={BRAND} groups={NAV} current={ROUTES.ayarlar} user={USER} userAction={<SignOutButton />}>
+      <ScreenShell current={ROUTES.ayarlar} signedOut={gone} onSignedOut={setGone}>
         <div className="flex h-full flex-col">
           <ContentBar title="Ayarlar" meta="Değişiklikler Anında Uygulanır" />
           <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto">
@@ -108,20 +120,59 @@ export function SettingsScreen() {
 
               <div className="@container min-w-0">
                 <Section id="profil" title="Profil" description="Ekip arkadaşların ve ajanlar seni bu adla görür.">
-                  <form onSubmit={(event) => event.preventDefault()} className="grid gap-5">
+                  <form
+                    noValidate
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      if (save === "busy") return;
+                      const data = new FormData(event.currentTarget);
+                      const email = String(data.get("eposta")).trim();
+                      const found = {
+                        ad: String(data.get("ad")).trim() ? undefined : "Adını ve soyadını yaz.",
+                        eposta: /^\S+@\S+\.\S+$/.test(email) ? undefined : email ? "Geçerli bir e-posta yaz." : "E-posta adresini yaz.",
+                      };
+                      setErrors(found);
+                      if (found.ad || found.eposta) {
+                        setSave("idle");
+                        event.currentTarget.querySelector<HTMLInputElement>(found.ad ? "[name=ad]" : "[name=eposta]")?.focus();
+                        return;
+                      }
+                      setSave("busy");
+                      later(() => setSave("done"));
+                    }}
+                    onChange={(event) => {
+                      if (save === "done") setSave("idle");
+                      // The error goes as soon as its field is edited.
+                      const { name } = event.target as unknown as HTMLInputElement;
+                      if (name === "ad" || name === "eposta") setErrors((current) => ({ ...current, [name]: undefined }));
+                    }}
+                    className="grid gap-5"
+                  >
                     <div className="flex flex-wrap items-center gap-4">
-                      <Avatar name={USER.name} size="lg" />
+                      {photo ? <img src={photo} alt="Profil fotoğrafın" className="size-12 rounded-full object-cover" /> : <Avatar name={USER.name} size="lg" />}
                       <div className="flex flex-wrap gap-2">
-                        <Button variant="secondary" size="sm">
+                        <input
+                          ref={picker}
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          tabIndex={-1}
+                          aria-label="Profil Fotoğrafı"
+                          onChange={(event) => {
+                            const file = event.target.files?.[0];
+                            if (file) setPhoto(URL.createObjectURL(file));
+                          }}
+                        />
+                        <Button variant="secondary" size="sm" onClick={() => picker.current?.click()}>
                           Fotoğraf Yükle
                         </Button>
-                        <Button variant="ghost" size="sm">
+                        <Button variant="ghost" size="sm" disabled={!photo} onClick={() => setPhoto("")}>
                           Kaldır
                         </Button>
                       </div>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <Field label="Ad Soyad" name="ad" defaultValue={USER.name} autoComplete="name" />
+                      <Field label="Ad Soyad" name="ad" defaultValue={USER.name} autoComplete="name" required error={errors.ad} />
                       <Field label="Unvan" name="unvan" defaultValue="Destek Lideri" autoComplete="organization-title" />
                       <Field
                         label="E-posta"
@@ -129,13 +180,18 @@ export function SettingsScreen() {
                         type="email"
                         defaultValue="deniz@lidyatekstil.example"
                         autoComplete="email"
+                        required
+                        error={errors.eposta}
                         hint="Değiştirirsen yeni adrese doğrulama bağlantısı gider."
                         className="sm:col-span-2"
                       />
                     </div>
-                    <div className="flex justify-end">
-                      <Button type="submit" variant="brand">
-                        Profili Kaydet
+                    <div className="flex flex-wrap items-center justify-end gap-3">
+                      <p role="status" className="text-small text-strong">
+                        {save === "done" ? "Profilin kaydedildi." : ""}
+                      </p>
+                      <Button type="submit" variant="brand" aria-disabled={save === "busy"}>
+                        {save === "busy" ? "Kaydediliyor…" : "Profili Kaydet"}
                       </Button>
                     </div>
                   </form>
@@ -238,12 +294,27 @@ export function SettingsScreen() {
                 <Section id="hesap" title="Hesap" description="Geri alınamayan işlemler. Önce verini indirmeni öneririz.">
                   <div className="divide-y divide-line-soft">
                     <SettingsRow label="Verini İndir" hint="Sohbetler, raporlar ve ayarlar; ZIP olarak e-postana gelir.">
-                      <Button variant="secondary" size="sm">
-                        İndirme Bağlantısı İste
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        aria-disabled={mail !== "idle"}
+                        onClick={() => {
+                          setMail("busy");
+                          later(() => setMail("done"));
+                        }}
+                      >
+                        {mail === "busy" ? "Gönderiliyor…" : mail === "done" ? "Bağlantı E-postanda" : "İndirme Bağlantısı İste"}
                       </Button>
                     </SettingsRow>
                     <SettingsRow label="Hesabı Sil" hint="Çalışma alanından çıkarılırsın; sohbetlerin 30 gün sonra silinir.">
-                      <Button variant="danger" size="sm">
+                      <Button
+                        variant="danger"
+                        size="sm"
+                        onClick={() => {
+                          setConfirm("");
+                          setDeleting(true);
+                        }}
+                      >
                         Hesabı Sil
                       </Button>
                     </SettingsRow>
@@ -253,8 +324,33 @@ export function SettingsScreen() {
             </div>
           </div>
         </div>
-      </AppShell>
-      <ShellCommands />
+      </ScreenShell>
+      <Dialog
+        open={deleting}
+        onOpenChange={setDeleting}
+        size="sm"
+        title="Hesabı Silmek Üzeresin"
+        description="Çalışma alanından çıkarılırsın. Onaylamak için SİL yaz."
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setDeleting(false)}>
+              Vazgeç
+            </Button>
+            <Button
+              variant="danger"
+              disabled={confirm.trim().toLocaleUpperCase("tr-TR") !== "SİL"}
+              onClick={() => {
+                setDeleting(false);
+                setGone("Hesabın silinme sırasına alındı. 30 gün içinde giriş yaparsan geri gelir.");
+              }}
+            >
+              Hesabı Kalıcı Olarak Sil
+            </Button>
+          </>
+        }
+      >
+        <Field label="Onay Sözcüğü" name="onay" value={confirm} onChange={(event) => setConfirm(event.target.value)} autoComplete="off" />
+      </Dialog>
     </Screen>
   );
 }

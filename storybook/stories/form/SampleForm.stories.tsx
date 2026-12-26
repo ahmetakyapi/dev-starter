@@ -77,7 +77,12 @@ export const Interaction: Story = {
 
     await step("Gönder ve onayı gör", async () => {
       await userEvent.click(canvas.getByRole("button", { name: "Talebi Gönder" }));
-      await expect(await canvas.findByText("Rezervasyon Talebiniz Alındı")).toBeInTheDocument();
+      await expect(await canvas.findByText("Rezervasyon Talebin Alındı")).toBeInTheDocument();
+      // A sent request cannot be sent or "cleared" again; the next step is a new one.
+      await expect(canvas.queryByRole("button", { name: "Talebi Gönder" })).toBeNull();
+      await expect(canvas.queryByRole("button", { name: "Vazgeç" })).toBeNull();
+      await userEvent.click(canvas.getByRole("button", { name: "Yeni Talep" }));
+      await expect(canvas.getByRole("button", { name: "Talebi Gönder" })).toBeInTheDocument();
     });
   },
 };

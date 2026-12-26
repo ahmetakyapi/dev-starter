@@ -41,6 +41,10 @@ export const Period: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(await body.findByRole("radio", { name: "Son 90 Gün" }));
     await waitFor(() => expect(canvas.getByText("41/45")).toBeInTheDocument());
+
+    await userEvent.click(canvas.getByRole("button", { name: "Listeyi Aç" }));
+    await userEvent.click(await body.findByRole("button", { name: "Tuz Sokak 8, 5C için Tescil Et" }));
+    await waitFor(() => expect(canvas.getByText("6 boşluk hâlâ açık")).toBeInTheDocument());
   },
 };
 

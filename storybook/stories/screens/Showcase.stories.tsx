@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, within } from "storybook/test";
 import VitrinBlocks from "../../../snippets/ui/demos/blocks";
 import VitrinCharts from "../../../snippets/ui/demos/charts";
 import VitrinFeedback from "../../../snippets/ui/demos/feedback";
@@ -38,8 +39,32 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = { name: "Bütün Vitrinler" };
-export const CoreLibrary: Story = { name: "Temel Vitrini", render: () => <VitrinPolish /> };
+export const CoreLibrary: Story = {
+  name: "Temel Vitrini", render: () => <VitrinPolish />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Sonraki" }));
+    await expect(canvas.getByText(/2 – 8 Kasım|2–8 Kasım/)).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Sil" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Dosyayı Geri Getir" }));
+  },
+};
 export const FormInputs: Story = { name: "Form Vitrini", render: () => <VitrinForm /> };
-export const OverlaysAndFeedback: Story = { name: "Pencere ve Durum Vitrini", render: () => <VitrinFeedback /> };
+export const OverlaysAndFeedback: Story = {
+  name: "Pencere ve Durum Vitrini", render: () => <VitrinFeedback />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Yeniden Bağla" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Yeniden Dene" }, { timeout: 3000 }));
+    await expect(await canvas.findByText("Banka Yeniden Bağlandı", undefined, { timeout: 3000 })).toBeVisible();
+  },
+};
 export const Charts: Story = { name: "Grafik Vitrini", render: () => <VitrinCharts /> };
-export const Blocks: Story = { name: "Blok Vitrini", render: () => <VitrinBlocks /> };
+export const Blocks: Story = {
+  name: "Blok Vitrini", render: () => <VitrinBlocks />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Çıkış Yap" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Yeniden Giriş Yap" }));
+  },
+};

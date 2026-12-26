@@ -34,6 +34,7 @@ import { MoneyField } from "@/components/ui/money-field";
 import { PhoneField } from "@/components/ui/phone-field";
 import { Textarea } from "@/components/ui/textarea";
 import { ME, PROMISE_DAYS, TAG_COLORS, TAG_SUGGESTIONS, TICKETS, WORKSPACE } from "./_data";
+import { atTime } from "../samples/_turkish";
 import { HelpWell, IntegrationsWell, SystemStatusWell } from "./_settings-extra";
 import { ActivityWell } from "./_extra-l";
 import { SetupWell } from "./_extra-n";
@@ -144,6 +145,9 @@ export function AyarlarPage() {
   const usedTags = new Set(TICKETS.flatMap((t) => t.tags));
 
   const [lang, setLang] = useState("tr");
+  const [fullName, setFullName] = useState<string>(ME.name);
+  const [savedName, setSavedName] = useState<string>(ME.name);
+  const [nameError, setNameError] = useState<string>();
   const [zone, setZone] = useState("ist");
 
   // Sekme adreste: önce `tab`, yoksa `#ayar-…` kartının sekmesi, o da yoksa ilk sekme.
@@ -260,7 +264,21 @@ export function AyarlarPage() {
                 <p className="text-small text-muted">Yanıtlarının yanında paletin tonunda, noktalarla basılır.</p>
               </div>
             </div>
-            <Input label="Ad Soyad" leadingIcon={UserRound} defaultValue={ME.name} autoComplete="name" />
+            <Input
+              label="Ad Soyad"
+              leadingIcon={UserRound}
+              value={fullName}
+              onChange={(e) => {
+                setFullName(e.target.value);
+                setNameError(undefined);
+              }}
+              onBlur={() => {
+                if (fullName.trim()) setSavedName(fullName.trim());
+                else setNameError(`Adını ve soyadını yaz. Kayıtlı ad değişmedi: ${savedName}.`);
+              }}
+              error={nameError}
+              autoComplete="name"
+            />
             <PhoneField label="Cep Telefonu" defaultValue="+905550100012" hint="SMS bildirimi ve giriş kodu bu numaraya gelir." />
             <Input
               label="Yanıt Adresi"
@@ -400,7 +418,7 @@ export function AyarlarPage() {
           </div>
         </Well>
         <Well labelledBy="ayar-ozet" className="lg:col-span-2">
-          <WellTitle id="ayar-ozet" hint={`Her sabah ${formatClock(prefs.digestAt)}'da gelen kutusu ve geciken siparişlerin özeti e-postayla gelir.`}>
+          <WellTitle id="ayar-ozet" hint={`Her sabah ${atTime(formatClock(prefs.digestAt))} gelen kutusu ve geciken siparişlerin özeti e-postayla gelir.`}>
             Günlük Özet Saati
           </WellTitle>
           <div className="grid flex-1 grid-cols-1 content-center rounded-xl bg-surface px-4 pt-5 pb-4 ring-1 ring-inset ring-line-soft">

@@ -637,7 +637,7 @@ function InvoiceList({ params, go }: PageProps) {
             { label: "Bugün Aranacak", value: fmtNum(toCall.length), foot: "Aranmayan ya da sözünü tutmayan abone", to: { page: "invoices", params: { status: "kuyruk" } } },
             { label: "Vadesi Gelmemiş Açık", value: fmtTlCompact(openNotDue), foot: `Ödenen ${fmtTlCompact(paid)}` },
             { label: "İtirazlı Fatura", value: fmtNum(counts.itirazli), foot: "Tahsilat durur, kesme engellenir", to: { page: "invoices", params: { status: "itirazli" } } },
-            { label: "Taslak (Tahakkuk)", value: fmtNum(counts.taslak), foot: `${periodLabel(CURRENT_PERIOD)} okuması hazır`, to: { page: "invoices", params: { status: "taslak" } } },
+            { label: "Taslak (Tahakkuk)", value: fmtNum(counts.taslak), foot: `${periodLabel(CURRENT_PERIOD)} ${counts.taslak ? "okuması hazır" : "tahakkuku tamamlandı"}`, to: { page: "invoices", params: { status: "taslak" } } },
           ]}
         />
 

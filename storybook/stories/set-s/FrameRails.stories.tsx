@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BookOpen, CreditCard, Inbox, MessagesSquare, Truck } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { FrameRails, RuledCell, RuledRow } from "@/components/ui/frame-rails";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 
 function Tools() {
   return (
@@ -44,6 +45,10 @@ const meta = {
       <FrameRails bottom marks width={args.width}>
         <Tools />
       </FrameRails>
+      <Targets
+        className="sm:grid-cols-1"
+        items={[["entegrasyonlar", "Bütün Entegrasyonlar", "Kargoya, Defter, Not Kutusu, Sohbet ve Ödeme hazır. 18 araç daha programlama arayüzüyle bağlanır."]]}
+      />
     </div>
   ),
 } satisfies Meta<typeof FrameRails>;
@@ -59,6 +64,7 @@ export const Default: Story = {
     const tools = canvas.getByRole("list", { name: "Kullandığın Araçlarla Çalışır" });
     await expect(within(tools).getAllByRole("listitem")).toHaveLength(6);
     await expect(within(tools).getByRole("link", { name: "Bütün Entegrasyonlar" })).toHaveAttribute("href", "#entegrasyonlar");
+    await expectLinksLand(canvasElement);
   },
 };
 

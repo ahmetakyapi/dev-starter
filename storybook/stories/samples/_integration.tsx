@@ -22,8 +22,9 @@ import {
   Filter,
   GraduationCap,
   Mail,
+  Loader2,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
@@ -45,7 +46,10 @@ import { Sheet } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
 import { Toaster, toast } from "@/components/ui/toast";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId } from "./_p3-shared";
+import { NEWSLETTER_PLACES } from "./_p3-places";
 
 /**
  * Entegrasyonlar sayfası (ürün, uygulama
@@ -341,10 +345,13 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
             icon={<AppGlyph id={i.id} />}
             connected={s.connected}
             syncing={s.syncing}
-            lastSync={s.lastSync}
+            lastSync={s.syncing ? s.lastSync : "Eşitleme kapalı"}
             setup={i.setup}
             onConnect={() => setConnecting(i)}
-            onToggle={(next) => patch(i.id, { syncing: next })}
+            onToggle={(next) => {
+              patch(i.id, next ? { syncing: true, lastSync: "Az önce eşitlendi" } : { syncing: false });
+              toast(next ? `${i.name} Eşitlemesi Açıldı` : `${i.name} Eşitlemesi Duraklatıldı`);
+            }}
             menu={
               s.connected ? (
                 <DropdownMenu>
@@ -399,6 +406,10 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
 
   const empty = <p className="rounded-xl bg-surface p-6 text-center text-base text-muted">Eşleşen entegrasyon yok.</p>;
 
+  const [docsOpen, setDocsOpen] = useState(false);
+  const [requestOpen, setRequestOpen] = useState(false);
+  const [requests, setRequests] = useState<readonly string[]>([]);
+
   return (
     <SampleShell
       brand="Bültenci"
@@ -407,14 +418,23 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
       current="/entegrasyonlar"
       user={{ name: "Ayşe Demir", detail: "Sahip" }}
       crumbs={["Çalışma Alanı", "Entegrasyonlar"]}
+      views={NEWSLETTER_PLACES}
+      commands={[
+        { id: "api-docs", group: "İşlemler", label: "API Belgelerini Aç", onSelect: () => setDocsOpen(true) },
+        { id: "request", group: "İşlemler", label: "Entegrasyon İste", onSelect: () => setRequestOpen(true) },
+      ]}
     >
       <PageHead
         title="Entegrasyonlar"
         subtitle="Bültenci'yi zaten kullandığın araçlara bağla."
         actions={
           <>
-            <Button variant="secondary">API Belgeleri</Button>
-            <Button variant="brand">Entegrasyon İste</Button>
+            <Button variant="secondary" onClick={() => setDocsOpen(true)}>
+              API Belgeleri
+            </Button>
+            <Button variant="brand" onClick={() => setRequestOpen(true)}>
+              Entegrasyon İste
+            </Button>
           </>
         }
       />
@@ -435,7 +455,22 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
         {visible.length > 0 ? grid : empty}
       </section>
 
+      {requests.length ? (
+        <p role="status" className="mt-4 text-small text-muted">
+          İstediğin uygulamalar: {requests.join(", ")}. Eklendiğinde e-postayla haber veririz.
+        </p>
+      ) : null}
       <SampleNote className="mt-8" />
+
+      <ApiDocs open={docsOpen} onOpenChange={setDocsOpen} />
+      <RequestDialog
+        open={requestOpen}
+        onOpenChange={setRequestOpen}
+        onSent={(name) => {
+          setRequests((list) => [...list, name]);
+          toast.success("İstek Alındı", { description: `${name} listeye eklendi.` });
+        }}
+      />
 
       {/* Bağla penceresi */}
       <Dialog
@@ -515,7 +550,13 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
         title={detailItem?.name ?? ""}
         description={detailItem ? `Çalışma alanı · ${detailItem.category}` : undefined}
         icon={detailItem ? <AppGlyph id={detailItem.id} /> : undefined}
-        status={<Badge tone="success" dot>Bağlı</Badge>}
+        status={
+          detailItem && !stateOf(state, detailItem.id).syncing ? (
+            <Badge tone="neutral" dot>Duraklatıldı</Badge>
+          ) : (
+            <Badge tone="success" dot>Bağlı</Badge>
+          )
+        }
         footerStart={
           <Button
             variant="ghost"
@@ -548,6 +589,104 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
 
       <Toaster />
     </SampleShell>
+  );
+}
+
+const API_SAMPLE = `curl https://api.bultenci.example/v1/aboneler \\
+  -H "Authorization: Bearer $BULTENCI_ANAHTARI"`;
+
+function ApiDocs({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Sheet
+      open={open}
+      onOpenChange={(next) => {
+        setCopied(false);
+        onOpenChange(next);
+      }}
+      side="right"
+      size="lg"
+      title="API Belgeleri"
+      description="Aboneleri ve sayıları kendi kodundan yönet."
+      footer={
+        <Button
+          variant="brand"
+          onClick={() => {
+            void navigator.clipboard?.writeText(API_SAMPLE);
+            setCopied(true);
+          }}
+        >
+          {copied ? "Kopyalandı" : "Örneği Kopyala"}
+        </Button>
+      }
+    >
+      <div className="grid gap-4">
+        <pre className="overflow-x-auto rounded-lg bg-surface p-4 font-mono text-small text-strong">{API_SAMPLE}</pre>
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-base">
+          {[
+            ["GET /v1/aboneler", "Okur listesini sayfalı döndürür."],
+            ["POST /v1/aboneler", "Yeni okur ekler."],
+            ["GET /v1/sayilar", "Gönderilen sayılar ve açılma oranları."],
+          ].map(([path, text]) => (
+            <div key={path} className="contents">
+              <dt className="font-mono text-small text-strong">{path}</dt>
+              <dd className="text-muted">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Sheet>
+  );
+}
+
+function RequestDialog({ open, onOpenChange, onSent }: { open: boolean; onOpenChange: (open: boolean) => void; onSent: (name: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const change = (next: boolean) => {
+    if (!next) {
+      clearTimeout(timer.current);
+      setBusy(false);
+      setError("");
+    }
+    onOpenChange(next);
+  };
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={change}
+      size="sm"
+      title="Entegrasyon İste"
+      description="Hangi aracı bağlamak istediğini yaz; en çok istenenleri önce ekliyoruz."
+      footer={
+        <Button type="submit" form="integration-request" variant="brand" aria-disabled={busy}>
+          {busy ? <Loader2 aria-hidden className="animate-spin motion-reduce:hidden" /> : null}
+          {busy ? "Gönderiliyor" : "İsteği Gönder"}
+        </Button>
+      }
+    >
+      <form
+        id="integration-request"
+        noValidate
+        className="grid gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (busy) return;
+          const name = String(new FormData(event.currentTarget).get("app") ?? "").trim();
+          if (!name) return setError("Uygulamanın adını yaz.");
+          setError("");
+          setBusy(true);
+          timer.current = setTimeout(() => {
+            change(false);
+            onSent(name);
+          }, 900);
+        }}
+      >
+        <Input label="Uygulama Adı" name="app" error={error || undefined} />
+        <Textarea label="Ne İçin Kullanacaksın? (İsteğe Bağlı)" name="why" />
+      </form>
+    </Dialog>
   );
 }
 

@@ -81,6 +81,10 @@ Her hücrede topla:
   `border-*-width` değeri ≥ 2 px
 - Ölü bağlantı ve etkin sayfa: `a[href="#"]`, `a:not([href])`; menüde
   `aria-current="page"` taşıyan öğe var mı, görünür biçimde ayrışıyor mu
+- Cevapsız denetim: görünen her düğme, sekme, süzgeç ve menü satırına bas; metin, durum,
+  adres, odak ya da kaydırma değişmiyorsa bulgudur (maket parçası `inert` olmalı)
+- Sahne üstü renk: tam ekran resim ya da güçlü renkli zeminde birincil eylem nötr mü, yazı
+  zeminin en açık yerinde 4,5:1 tutuyor mu; açık ve koyu temada, iki ayrı palette ölç
 
 Ayrıca `prefers-reduced-motion: reduce` ile ana sayfayı bir kez aç: içerik
 görünür mü, opaklığı 0'da takılan öğe var mı.

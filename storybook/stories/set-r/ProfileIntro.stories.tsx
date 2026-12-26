@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { AtSign, CodeXml, PenLine } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { ProfileIntro } from "@/components/ui/profile-intro";
+import { Targets } from "../_lib/Targets";
+import { Button } from "@/components/ui/Button";
+import { Textarea } from "@/components/ui/textarea";
 
 const LINKS = [
   { label: "@denizaydin Sosyal Ağda", href: "https://ornek.example/denizaydin", icon: AtSign, motion: "bounce" as const },
@@ -37,6 +41,10 @@ const meta = {
         <p>Ürünleri ve siteleri hem tasarlıyor hem kuruyorum: bazen sıfırdan, bazen şirket büyümeye hazır olduğunda.</p>
         <p>Dokuz yılda kurucu tasarımcılıktan tasarım yöneticiliğine her rolde çalıştım.</p>
       </ProfileIntro>
+      <Targets
+        className="max-w-xl px-0 sm:grid-cols-1"
+        items={[["gorusme", "Görüşme Planla", "30 dakikalık tanışma görüşmesi. Salı ve perşembe 14.00 - 17.00 arası açık."]]}
+      />
     </div>
   ),
 } satisfies Meta<typeof ProfileIntro>;
@@ -71,9 +79,43 @@ export const CopyEmail: Story = {
 export const Minimal: Story = {
   name: "Yalnız Ad ve Eylem",
   args: { links: [], email: undefined, updated: undefined, cta: { label: "Yazı Gönder", onClick: () => {} } },
-  render: (args) => (
-    <div className="bg-page px-5 py-14">
-      <ProfileIntro {...args} />
-    </div>
-  ),
+  render: function Render(args) {
+    const [writing, setWriting] = useState(false);
+    const [sent, setSent] = useState(false);
+    return (
+      <div className="bg-page px-5 py-14">
+        <ProfileIntro {...args} cta={{ label: "Yazı Gönder", onClick: () => (setWriting(true), setSent(false)) }} />
+        <div className="mx-auto mt-6 max-w-xl">
+          {writing ? (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                setWriting(false);
+                setSent(true);
+              }}
+              className="grid gap-3"
+            >
+              <Textarea label="Yazın" name="yazi" required minRows={4} autoFocus />
+              <div className="flex gap-2">
+                <Button type="submit">Gönder</Button>
+                <Button variant="ghost" onClick={() => setWriting(false)}>
+                  Vazgeç
+                </Button>
+              </div>
+            </form>
+          ) : null}
+          <p role="status" className="text-base text-body">
+            {sent ? "Yazın ulaştı. Bir hafta içinde döneceğim." : ""}
+          </p>
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Yazı Gönder" }));
+    await userEvent.type(canvas.getByRole("textbox", { name: "Yazın" }), "Merhaba");
+    await userEvent.click(canvas.getByRole("button", { name: "Gönder" }));
+    await expect(canvas.getByText(/Yazın ulaştı/)).toBeVisible();
+  },
 };

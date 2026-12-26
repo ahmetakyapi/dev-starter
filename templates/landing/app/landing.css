@@ -164,6 +164,33 @@
     }
   }
 
+  /* Header on a full-bleed scene (`SiteHeader overScene`): until the page
+     scrolls it is transparent, its ink is light and its action neutral. The
+     roles are remapped locally, so every child follows without extra classes. */
+  .site-header[data-over-scene][data-scrolled="false"] {
+    background-image: linear-gradient(var(--scrim), transparent);
+    --text-strong: var(--on-brand);
+    --text-body: color-mix(in srgb, var(--on-brand) 90%, transparent);
+    --surface-raised: color-mix(in srgb, var(--on-brand) 14%, transparent);
+    --primary: var(--on-brand);
+    --primary-hover: color-mix(in srgb, var(--on-brand) 88%, transparent);
+    --on-primary: var(--chart-ink);
+    --line-focus: var(--on-brand);
+  }
+
+  /* The scene reaches under the header; the padding keeps its content in place. */
+  .site-header[data-over-scene] + main > .scene-hero:first-child {
+    --header-h: calc(4rem + env(safe-area-inset-top));
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: var(--header-h);
+  }
+
+  @media (width >= 48rem) {
+    .site-header[data-over-scene] + main > .scene-hero:first-child {
+      --header-h: calc(3.5rem + max(0.75rem, env(safe-area-inset-top)));
+    }
+  }
+
   /* ── Board tipografisi ──────────────────────────────────────────────────
      Büyük ve SIKI: hiyerarşiyi renk değil punto ve aralık kurar. Satır
      yüksekliği maskenin payıyla ölçüldü (1.0 altı Türkçe kuyruklara değer). */
@@ -404,8 +431,16 @@
   /* vista: örtü yalnız başlığın (sol üst) ve kartların (alt) olduğu yerde;
      ortadaki zirve ve güneş örtüsüz kalır. */
   .vista-scrim {
-    -webkit-mask-image: radial-gradient(70% 60% at 15% 20%, #000 20%, transparent 75%), linear-gradient(to top, #000, transparent 40%);
-    mask-image: radial-gradient(70% 60% at 15% 20%, #000 20%, transparent 75%), linear-gradient(to top, #000, transparent 40%);
+    -webkit-mask-image: radial-gradient(90% 75% at 8% 28%, #000 35%, transparent 80%), linear-gradient(to top, #000, transparent 45%);
+    mask-image: radial-gradient(90% 75% at 8% 28%, #000 35%, transparent 80%), linear-gradient(to top, #000, transparent 45%);
+  }
+
+  /* Narrow screens: the text runs across the whole width, so the veil does too. */
+  @media (width < 48rem) {
+    .vista-scrim {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
   }
 
   /* Görsel panelin üst kenarında nokta matrisi (veri hissi): yalnız alfa. */

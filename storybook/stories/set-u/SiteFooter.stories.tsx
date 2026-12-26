@@ -22,6 +22,11 @@ const meta = {
       },
     },
   },
+  render: (args) => (
+    <div className="bg-page">
+      <SiteFooter {...args} />
+    </div>
+  ),
   args: {
     brand: <Logo />,
     tagline: "Ege kıyısında, küçük partilerle kavrulan kahve. Her paket kavrulduğu günün tarihini taşır.",

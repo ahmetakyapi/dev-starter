@@ -135,7 +135,7 @@ export function GorunumSection() {
             </FloatCard>
           </FloatCards>
           <div className="absolute bottom-5 left-1/2 -translate-x-1/2">
-            <LiquidGlassButton onClick={() => setApplied(true)} className="bg-overlay px-5 text-base whitespace-nowrap">
+            <LiquidGlassButton aria-pressed={applied} onClick={() => setApplied(true)} className="bg-overlay px-5 text-base whitespace-nowrap">
               {applied ? "Arka Plan Uygulandı" : "Arka Planı Uygula"}
             </LiquidGlassButton>
           </div>

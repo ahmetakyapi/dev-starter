@@ -36,7 +36,10 @@ export function LiveDataHero({ copy, scene }: HeroProps<LiveDataScene>) {
               {c.trend.note}
             </p>
           </div>
-          <TrackBarChart title={c.trend.title} series={2} height="h-44 sm:h-52" data={closed.weekly.map((value, index) => ({ label: closed.days[index] ?? "", value }))} />
+          {/* One series: it takes the action's colour, so the hero stays one family in every palette. */}
+          <div className="min-w-0 [--chart-2:var(--primary)]">
+            <TrackBarChart title={c.trend.title} series={2} height="h-44 sm:h-52" data={closed.weekly.map((value, index) => ({ label: closed.days[index] ?? "", value }))} />
+          </div>
         </div>
 
         <HeroStats items={c.stats.items} className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6" figureClassName="text-title sm:text-heading" />

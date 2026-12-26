@@ -34,7 +34,8 @@ import { useContext, useEffect, useRef, useState, type KeyboardEvent, type React
 import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import registry from "../../snippets/ui/registry.json";
-import { HorizonBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
+import { SectionBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
+import { FavoriteButton } from "../stories/_lib/favorite-button";
 import { href as pageHref } from "../stories/_lib/href";
 import { withImports } from "./docs-source";
 import { PALETTES } from "./palettes";
@@ -302,16 +303,7 @@ function ManualFiles({ item }: { item: Item }) {
 const THEME_CSS = `/* app/globals.css */
 @import "tailwindcss";
 @import "@ahmetakyapi/theme/theme.css";   /* token'lar: bg-surface, text-strong, shadow-raised… */
-@import "@ahmetakyapi/theme/css";         /* isteğe bağlı: .surface, .glass, .display-ink */
-
-/* Bileşenlerin köşe yarıçapları */
-:root {
-  --ds-radius-sm: 0.5rem;
-  --ds-radius-md: 0.75rem;
-  --ds-radius-lg: 1rem;
-  --ds-radius-xl: 1.5rem;
-  --ds-radius-2xl: 2rem;
-}`;
+@import "@ahmetakyapi/theme/css";         /* isteğe bağlı: .surface, .glass, .display-ink */`;
 
 const MOTION_LAYOUT = `import { MotionProvider } from "@/components/motion/MotionProvider";
 
@@ -531,9 +523,8 @@ function GuideSection({ item }: { item: Item }) {
   return (
     <section aria-labelledby="kurulum" className="mt-6 mb-12 rounded-[1.75rem] bg-page text-body">
       <div className="rounded-[1.75rem] bg-surface p-2 sm:p-3">
-        <HorizonBand
+        <SectionBand
           id="kurulum"
-          horizon="midnight"
           icon={<Rocket />}
           eyebrow={`${item.category} · ${item.title}`}
           title="Kurulum ve Kullanım"
@@ -545,7 +536,7 @@ function GuideSection({ item }: { item: Item }) {
             ...(usesMotion(item) ? [{ icon: <Zap />, label: "Hareketli" }] : []),
           ]}
         />
-        <div className="-mt-10 px-2 pb-4 sm:px-5 sm:pb-6">
+        <div className="px-2 pb-4 sm:px-5 sm:pb-6">
           <PathPicker
             label="Kurulum Yolu"
             items={[
@@ -554,7 +545,6 @@ function GuideSection({ item }: { item: Item }) {
                 title: "Yapay Zeka",
                 description: "Ajan dosyaları yazar, yerine koyar.",
                 icon: <Bot />,
-                horizon: "dusk",
                 meta: "≈ 1 dk · Claude Code, Cursor",
                 badge: "Önerilen",
                 panel: <AgentPanel item={item} />,
@@ -564,7 +554,6 @@ function GuideSection({ item }: { item: Item }) {
                 title: "Komutla",
                 description: "Tek satır, bağımlılıklar dahil.",
                 icon: <Terminal />,
-                horizon: "deep-sea",
                 meta: "≈ 30 sn · shadcn, add-ui",
                 panel: <CommandPanel item={item} />,
               },
@@ -573,7 +562,6 @@ function GuideSection({ item }: { item: Item }) {
                 title: "Elle",
                 description: "Her dosyayı gör, kendin kopyala.",
                 icon: <Hand />,
-                horizon: "dune",
                 meta: `≈ 3 dk · ${fileCount} dosya`,
                 panel: <ManualPanel item={item} />,
               },
@@ -582,7 +570,7 @@ function GuideSection({ item }: { item: Item }) {
 
           <div className="mt-8 rounded-2xl bg-overlay p-4 shadow-raised sm:p-6">
             <div className="flex items-start gap-3">
-              <IconTile horizon="fjord">
+              <IconTile>
                 <CodeXml />
               </IconTile>
               <div className="min-w-0">
@@ -1323,10 +1311,24 @@ function DocsTabs() {
   );
 }
 
+/** The page name with its star. */
+function TitleRow() {
+  const { csfFile } = useOf("meta", ["meta"]);
+  const { id, title } = csfFile.meta;
+  return (
+    <div className="ds-docs-title">
+      <Title />
+      <Unstyled>
+        <FavoriteButton place={{ path: `/docs/${id}--docs`, name: title!.split("/").pop()! }} />
+      </Unstyled>
+    </div>
+  );
+}
+
 export function DocsPageWithInstall() {
   return (
     <>
-      <Title />
+      <TitleRow />
       <Subtitle />
       <Description />
       <DocsTabs />

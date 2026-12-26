@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { QueryDemo, type QueryRequest } from "@/components/ui/query-demo";
 
@@ -77,6 +78,23 @@ export const WithOnRun: Story = {
   tags: ["!autodocs"],
   name: "Kendi Çalıştırıcısıyla",
   args: { onRun: fn(), results: [] },
+  render: function Render(args) {
+    const [sent, setSent] = useState("");
+    return (
+      <div className="mx-auto grid w-full max-w-4xl gap-3">
+        <QueryDemo
+          {...args}
+          onRun={(request) => {
+            args.onRun?.(request);
+            setSent(`${request.method} ${request.path}`);
+          }}
+        />
+        <p role="status" className="min-h-5 font-mono text-small text-muted">
+          {sent ? `Kendi çalıştırıcın aldı: ${sent}` : ""}
+        </p>
+      </div>
+    );
+  },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Sorguyu Çalıştır" }));

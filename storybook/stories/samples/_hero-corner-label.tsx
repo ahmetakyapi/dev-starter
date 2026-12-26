@@ -6,7 +6,7 @@ import { DockingNav } from "@/components/ui/docking-nav";
 import { ToneText } from "@/components/ui/tone-text";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { cn } from "@/lib/utils";
-import { PRIMARY_BTN, Brand } from "./_heroes-shared";
+import { SCENE_BTN, Brand } from "./_heroes-shared";
 
 /* 4 — Köşe etiketi -------------------------------------------------------- */
 
@@ -14,7 +14,7 @@ export function CornerLabelHero() {
   return (
     <section className="relative isolate flex min-h-dvh flex-col justify-end overflow-hidden bg-strong">
       <Wallpaper scene="summit" className="absolute inset-0 -z-20" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-scrim/35" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-scrim" />
       <DockingNav
         brand={<Brand>Netiz</Brand>}
         links={[
@@ -22,7 +22,7 @@ export function CornerLabelHero() {
           { href: "#fiyat", label: "Fiyat" },
         ]}
         action={
-          <a href="#fiyat" className="inline-flex h-9 items-center rounded-full bg-cta px-4 text-small font-medium text-on-brand shadow-cta">
+          <a href="#fiyat" className="inline-flex h-9 items-center rounded-full bg-strong px-4 text-small font-medium text-page">
             Demo İste
           </a>
         }
@@ -34,8 +34,8 @@ export function CornerLabelHero() {
           <br />
           Kesinlikle Karar Ver.
         </ToneText>
-        <p className="mt-6 max-w-lg text-lead text-on-brand/85">Dağınık veriyi tek katmanda topla; ekip aynı sayıya bakıp aynı kararı versin.</p>
-        <a href="#fiyat" className={cn(PRIMARY_BTN, "mt-8")}>
+        <p className="mt-6 max-w-lg text-lead text-on-brand">Dağınık veriyi tek katmanda topla; ekip aynı sayıya bakıp aynı kararı versin.</p>
+        <a href="#fiyat" className={cn(SCENE_BTN, "mt-8")}>
           Demo İste
           <ArrowRight aria-hidden className="size-4" />
         </a>

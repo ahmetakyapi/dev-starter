@@ -1,9 +1,64 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, within } from "storybook/test";
+import { useState } from "react";
+import { expect, userEvent, within } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { Divider } from "@/components/ui/divider";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { useTask } from "../_lib/useTask";
 import { settle } from "./_a11y";
+import { testOnly } from "../_lib/testOnly";
+
+/** A sign-in card: the divider separates two ways in, and both work. */
+function SignIn() {
+  const { busy, run } = useTask();
+  const [step, setStep] = useState<"choose" | "email" | "google" | "sent">("choose");
+  const [email, setEmail] = useState("mert.aksoy@ozdemir.example");
+  if (step === "google" || step === "sent")
+    return (
+      <div className="grid justify-items-center gap-3 text-center">
+        <p role="status" className="text-base text-body">
+          {step === "google" ? "Google hesabınızla giriş yapıldı." : `Giriş bağlantısı ${email} adresine gönderildi.`}
+        </p>
+        <Button variant="ghost" onClick={() => setStep("choose")}>
+          Başka Yolla Giriş Yap
+        </Button>
+      </div>
+    );
+  return (
+    <div className="grid gap-4">
+      <Button variant="secondary" aria-busy={busy === "google" || undefined} aria-disabled={busy === "google" || undefined} onClick={() => run("google", () => setStep("google"))}>
+        {busy === "google" ? "Google Bekleniyor" : "Google ile Giriş Yap"}
+      </Button>
+      <Divider label="Ya da" />
+      {step === "email" ? (
+        <form
+          className="grid gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            run("email", () => setStep("sent"));
+          }}
+        >
+          <input
+            type="email"
+            required
+            autoFocus
+            aria-label="E-posta"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className="min-h-11 rounded-md border border-line-strong bg-surface-sunken px-3 text-base text-strong"
+          />
+          <Button type="submit" aria-busy={busy === "email" || undefined} aria-disabled={busy === "email" || undefined}>
+            {busy === "email" ? "Gönderiliyor" : "Giriş Bağlantısı Gönder"}
+          </Button>
+        </form>
+      ) : (
+        <Button variant="secondary" onClick={() => setStep("email")}>
+          E-postayla Devam Et
+        </Button>
+      )}
+    </div>
+  );
+}
 
 const meta = {
   title: "Bileşenler/Temel/Ayırıcı (Divider)",
@@ -46,6 +101,22 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Labeled: Story = {
+  name: "Etiketli",
+  render: () => (
+    <Frame width="sm">
+      <SignIn />
+    </Frame>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Ya da")).toBeVisible();
+    await expect(canvas.queryByRole("separator")).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Google ile Giriş Yap" }));
+    await expect(await canvas.findByText("Google hesabınızla giriş yapıldı.", undefined, { timeout: 3000 })).toBeVisible();
+  }),
+};
+
 export const Default: Story = {
   name: "Varsayılan",
 };
@@ -84,24 +155,6 @@ export const Vertical: Story = {
   play: async ({ canvasElement }) => {
     const [first] = within(canvasElement).getAllByRole("separator");
     await expect(first).toHaveAttribute("aria-orientation", "vertical");
-  },
-};
-
-export const Labeled: Story = {
-  name: "Etiketli",
-  render: () => (
-    <Frame width="sm">
-      <div className="grid gap-4">
-        <Button variant="secondary">Google ile Giriş Yap</Button>
-        <Divider label="Ya da" />
-        <Button variant="secondary">E-postayla Devam Et</Button>
-      </div>
-    </Frame>
-  ),
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByText("Ya da")).toBeVisible();
-    await expect(canvas.queryByRole("separator")).not.toBeInTheDocument();
   },
 };
 

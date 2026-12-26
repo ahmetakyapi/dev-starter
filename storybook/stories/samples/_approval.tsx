@@ -19,8 +19,8 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { type ShellNavGroup } from "@/components/ui/app-shell";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -29,6 +29,7 @@ import { ImpactBar } from "@/components/ui/impact-bar";
 import { Input } from "@/components/ui/input";
 import { KbdCombo } from "@/components/ui/kbd";
 import { OptionCards } from "@/components/ui/option-cards";
+import { fromYear, possessive } from "./_turkish";
 import { PolicyChecks, type PolicyCheck } from "@/components/ui/policy-checks";
 import { Select } from "@/components/ui/select";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -38,6 +39,9 @@ import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { Textarea } from "@/components/ui/textarea";
 import { Toaster, toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+
+import { APPROVAL_PLACES } from "./_approval-places";
+import { LiveShell, type SideView } from "./_live-shell";
 
 /**
  * Onay kuyruğu (ad, metin ve veri kurgusal):
@@ -109,7 +113,7 @@ const checksFor = (r: Request): PolicyCheck[] => {
   const remaining = b.limit - b.spent - r.amount;
   return [
     { id: "butce", label: `Bütçe içinde: ${r.team}`, detail: remaining >= 0 ? `${tl(remaining)} kalır` : `${tl(-remaining)} aşar`, state: remaining >= 0 ? "pass" : "fail" },
-    { id: "satici", label: r.newVendor ? "Yeni satıcı" : "Onaylı satıcı", detail: r.newVendor ? "İlk talep, 30 gün inceleme" : `${r.vendor} · ${r.approvedSince}'den beri`, state: r.newVendor ? "warn" : "pass" },
+    { id: "satici", label: r.newVendor ? "Yeni satıcı" : "Onaylı satıcı", detail: r.newVendor ? "İlk talep, 30 gün inceleme" : `${r.vendor} · ${fromYear(r.approvedSince)} beri`, state: r.newVendor ? "warn" : "pass" },
     { id: "kopya", label: r.duplicate ? "Kopya kayıt var" : "Çakışan kayıt yok", detail: r.duplicate ? "Kartta 1 koltuk kayıtlı" : "Başka kartta görünmüyor", state: r.duplicate ? "warn" : "pass" },
   ];
 };
@@ -119,7 +123,7 @@ const eventsFor = (r: Request): TimelineEvent[] => {
   const clean = checks.filter((c) => c.state === "pass").length;
   return [
     { id: "g", at: "2026-11-20T08:12", when: r.submitted, title: "Talep Gönderildi", description: `${r.requester} · teklif eklendi`, tone: "primary", icon: <Send /> },
-    { id: "k", at: "2026-11-20T08:12", when: r.submitted, title: "Otomatik Kontroller Tamamlandı", description: `${checks.length} kontrolden ${clean}'i temiz`, tone: clean === checks.length ? "success" : "warning", icon: <ShieldCheck /> },
+    { id: "k", at: "2026-11-20T08:12", when: r.submitted, title: "Otomatik Kontroller Tamamlandı", description: `${checks.length} kontrolden ${possessive(clean)} temiz`, tone: clean === checks.length ? "success" : "warning", icon: <ShieldCheck /> },
     { id: "b", at: "2026-11-21T10:40", when: "Şimdi", title: "Sende Bekliyor", description: `Finans adımı · ${r.waitHours} saattir bekliyor`, tone: "warning", icon: <Clock /> },
   ];
 };
@@ -135,6 +139,8 @@ export function FlatShell({
   groups,
   current,
   user,
+  views,
+  commands,
   children,
 }: {
   brand: string;
@@ -142,11 +148,15 @@ export function FlatShell({
   groups: readonly ShellNavGroup[];
   current: string;
   user: { name: string; detail: string };
+  views?: Readonly<Record<string, SideView>>;
+  commands?: ComponentProps<typeof LiveShell>["commands"];
   children: ReactNode;
 }) {
   return (
     <>
-      <AppShell
+      <LiveShell
+        views={views}
+        commands={commands}
         brand={{ name: brand, href: current, logo: <span aria-hidden className="inline-grid size-7 place-items-center rounded-lg bg-strong text-page [&_svg]:size-4">{logo}</span> }}
         groups={groups}
         current={current}
@@ -155,7 +165,7 @@ export function FlatShell({
         className={FLAT_SHELL}
       >
         {children}
-      </AppShell>
+      </LiveShell>
       <Toaster />
     </>
   );
@@ -165,24 +175,24 @@ const NAV: readonly ShellNavGroup[] = [
   {
     label: "Çalışma Alanı",
     items: [
-      { href: "#pano", label: "Pano", icon: <LayoutDashboard /> },
-      { href: "#yeni", label: "Yeni Talep", icon: <PlusCircle /> },
-      { href: "#inceleme", label: "İnceleme", icon: <FileSearch /> },
-      { href: "#kartlar", label: "Kartlar", icon: <CreditCard /> },
-      { href: "#onaylar", label: "Onaylar", icon: <BookCheck />, badge: undefined },
-      { href: "#abonelikler", label: "Abonelikler", icon: <Repeat /> },
-      { href: "#islemler", label: "İşlemler", icon: <Receipt /> },
+      { href: "/pano", label: "Pano", icon: <LayoutDashboard /> },
+      { href: "/yeni", label: "Yeni Talep", icon: <PlusCircle /> },
+      { href: "/inceleme", label: "İnceleme", icon: <FileSearch /> },
+      { href: "/kartlar", label: "Kartlar", icon: <CreditCard /> },
+      { href: "/onaylar", label: "Onaylar", icon: <BookCheck />, badge: undefined },
+      { href: "/abonelikler", label: "Abonelikler", icon: <Repeat /> },
+      { href: "/islemler", label: "İşlemler", icon: <Receipt /> },
     ],
   },
   {
     label: "Hesabım",
     items: [
-      { href: "#taleplerim", label: "Taleplerim", icon: <Send /> },
-      { href: "#kartim", label: "Kartım", icon: <Wallet /> },
-      { href: "#takim", label: "Takım Harcaması", icon: <Users /> },
+      { href: "/taleplerim", label: "Taleplerim", icon: <Send /> },
+      { href: "/kartim", label: "Kartım", icon: <Wallet /> },
+      { href: "/takim", label: "Takım Harcaması", icon: <Users /> },
     ],
   },
-  { items: [{ href: "#ayarlar", label: "Sistem Ayarları", icon: <Settings2 /> }] },
+  { items: [{ href: "/ayarlar", label: "Sistem Ayarları", icon: <Settings2 /> }] },
 ];
 
 /* ── Küçük parçalar ───────────────────────────────────────────────────── */
@@ -190,8 +200,8 @@ const NAV: readonly ShellNavGroup[] = [
 const CARD = "rounded-xl bg-overlay shadow-raised ring-1 ring-line";
 
 /** Bekleme süresi: sakin metin; renk yalnız süre aşıldığında gelir. */
-function WaitText({ hours }: { hours: number }) {
-  return hours >= OVER_HOURS ? (
+function WaitText({ hours, over = OVER_HOURS }: { hours: number; over?: number }) {
+  return hours >= over ? (
     <StatusText tone="danger">{hours} sa, gecikti</StatusText>
   ) : (
     <span className="text-small whitespace-nowrap text-muted">{hours} sa bekledi</span>
@@ -430,20 +440,22 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
   const [bulkOpen, setBulkOpen] = useState(false);
   const [delegateOpen, setDelegateOpen] = useState(false);
   const [delegation, setDelegation] = useState<Delegation | null>(null);
+  const [rules, setRules] = useState({ big: BIG_LIMIT, hours: OVER_HOURS });
+  const [rulesOpen, setRulesOpen] = useState(false);
 
   const visible = useMemo(() => {
-    const list = queue.filter((r) => (tab === "asan" ? r.waitHours >= OVER_HOURS : tab === "buyuk" ? r.amount > BIG_LIMIT : true));
+    const list = queue.filter((r) => (tab === "asan" ? r.waitHours >= rules.hours : tab === "buyuk" ? r.amount > rules.big : true));
     return [...list].sort((a, b) => (sort === "eski" ? b.waitHours - a.waitHours : sort === "yuksek" ? b.amount - a.amount : a.amount - b.amount));
   }, [queue, tab, sort]);
 
   const selected = queue.find((r) => r.id === selectedId) ?? visible[0] ?? null;
   const chosen = queue.filter((r) => checked.includes(r.id));
-  const overCount = queue.filter((r) => r.waitHours >= OVER_HOURS).length;
-  const bigCount = queue.filter((r) => r.amount > BIG_LIMIT).length;
+  const overCount = queue.filter((r) => r.waitHours >= rules.hours).length;
+  const bigCount = queue.filter((r) => r.amount > rules.big).length;
   const summary =
     queue.length === 0
       ? "Bekleyen talep yok, kuyruk temiz."
-      : `${queue.length} talep bekliyor${overCount ? `, ${overCount} tanesi 24 saati aştı` : ""}.`;
+      : `${queue.length} talep bekliyor${overCount ? `, ${overCount} tanesi ${rules.hours} saati aştı` : ""}.`;
 
   const resolve = useCallback((items: readonly Request[], title: string, description: string) => {
     const ids = new Set(items.map((i) => i.id));
@@ -489,7 +501,10 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
   const toggle = (id: string, on: boolean) => setChecked((c) => (on ? [...c, id] : c.filter((x) => x !== id)));
 
   return (
-    <FlatShell brand="Harcama Onayı" logo={<ShieldCheck />} groups={NAV} current="#onaylar" user={{ name: "Ethan Cole", detail: "Finans Adımı" }}>
+    <FlatShell brand="Harcama Onayı" logo={<ShieldCheck />} groups={NAV} current="/onaylar" user={{ name: "Ethan Cole", detail: "Finans Adımı" }} views={APPROVAL_PLACES} commands={[
+      { id: "rules", group: "İşlemler", label: "Onay Kurallarını Aç", icon: <SlidersHorizontal />, onSelect: () => setRulesOpen(true) },
+      { id: "delegate", group: "İşlemler", label: "Vekil Ata", icon: <UserRoundCog />, onSelect: () => setDelegateOpen(true) },
+    ]}>
       <div className="flex w-full min-w-0 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-7">
         <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-[min(100%,18rem)] flex-1">
@@ -517,7 +532,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
               <UserRoundCog aria-hidden />
               Vekil Ata
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => toast.info("Onay Kuralları Bu Örnekte Gösterilmiyor")}>
+            <Button variant="secondary" size="sm" onClick={() => setRulesOpen(true)}>
               <SlidersHorizontal aria-hidden />
               Onay Kuralları
             </Button>
@@ -540,7 +555,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                   options={[
                     { value: "tumu", label: `Tümü ${queue.length}` },
                     { value: "asan", label: `Süresi Aşan ${overCount}` },
-                    { value: "buyuk", label: `5.000 ₺ Üstü ${bigCount}` },
+                    { value: "buyuk", label: `${tl(rules.big)} Üstü ${bigCount}` },
                   ]}
                 />
                 <Select
@@ -598,7 +613,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                         </div>
                         <div className="shrink-0 text-end">
                           <p className="text-base font-semibold text-strong tabular-nums">{tl(r.amount)}</p>
-                          <WaitText hours={r.waitHours} />
+                          <WaitText hours={r.waitHours} over={rules.hours} />
                         </div>
                       </div>
                     </li>
@@ -621,7 +636,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                       {selected.id} · {selected.requester} · {selected.submitted}
                     </p>
                   </div>
-                  <WaitText hours={selected.waitHours} />
+                  <WaitText hours={selected.waitHours} over={rules.hours} />
                 </header>
                 <p className="flex items-baseline gap-2 text-heading font-semibold tracking-tight text-strong tabular-nums">
                   {tl(selected.amount)}
@@ -678,6 +693,37 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
           resolve([r], `${r.id} Reddedildi`, note);
         }}
       />
+      <Dialog
+        key={rulesOpen ? "rules-open" : "rules-closed"}
+        open={rulesOpen}
+        onOpenChange={setRulesOpen}
+        size="sm"
+        title="Onay Kuralları"
+        description="Kuyruktaki süzgeçler ve gecikme işareti bu sınırlardan hesaplanır."
+        footer={
+          <Button type="submit" form="approval-rules">
+            Kuralları Kaydet
+          </Button>
+        }
+      >
+        <form
+          id="approval-rules"
+          className="grid gap-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            const big = Number(data.get("big"));
+            const hours = Number(data.get("hours"));
+            if (!(big > 0 && hours > 0)) return;
+            setRules({ big, hours });
+            setRulesOpen(false);
+            toast.success("Kurallar Kaydedildi", { description: `${tl(big)} üstü büyük, ${hours} saati aşan gecikmiş sayılır.` });
+          }}
+        >
+          <Input label="Büyük Talep Sınırı (₺)" name="big" type="number" inputMode="numeric" min={1} required defaultValue={rules.big} />
+          <Input label="Gecikme Süresi (Saat)" name="hours" type="number" inputMode="numeric" min={1} required defaultValue={rules.hours} />
+        </form>
+      </Dialog>
       <DelegateDialog
         key={delegateOpen ? "open" : "closed"}
         open={delegateOpen}

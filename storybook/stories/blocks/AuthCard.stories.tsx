@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import Link from "next/link";
+import { useState, type ComponentProps } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { Button } from "@/components/ui/Button";
 import { AuthCard, type AuthState } from "@/components/ui/auth-card";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
@@ -20,7 +22,7 @@ function neverResolves(): Promise<AuthState> {
 }
 
 async function demoSocial() {
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  await new Promise((resolve) => setTimeout(resolve, 900));
 }
 
 const SIGN_IN_FOOTER = (
@@ -49,6 +51,38 @@ const SIGN_UP = {
   passwordAutoComplete: "new-password" as const,
   footer: SIGN_UP_FOOTER,
 };
+
+/** The card with a visible end to the provider path: who signed in, and the way back. @live AuthCard */
+function LiveAuthCard(props: ComponentProps<typeof AuthCard>) {
+  const [provider, setProvider] = useState<string | null>(null);
+  const social = props.socialAction;
+  return (
+    <div className="grid w-full gap-3">
+      <AuthCard
+        {...props}
+        socialAction={
+          social &&
+          (async (data: FormData) => {
+            const picked = data.get("provider") === "github" ? "GitHub" : "Google";
+            setProvider(null);
+            await social(data);
+            setProvider(picked);
+          })
+        }
+      />
+      <div role="status" className="grid justify-items-center gap-2 text-base text-body empty:hidden">
+        {provider ? (
+          <>
+            <p>{provider} hesabınla giriş yapıldı.</p>
+            <Button size="sm" variant="ghost" onClick={() => setProvider(null)}>
+              Başka Hesapla Gir
+            </Button>
+          </>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 
 const meta = {
   title: "Bloklar/Giriş Kartı",
@@ -82,7 +116,7 @@ const meta = {
   },
   render: (args) => (
     <Frame width="md" className="bg-page ring-1 ring-line">
-      <AuthCard {...args} />
+      <LiveAuthCard {...args} />
     </Frame>
   ),
 } satisfies Meta<typeof AuthCard>;
@@ -101,6 +135,8 @@ export const SignIn: Story = {
     await expect(password).toHaveAttribute("type", "text");
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(toggle);
+    await userEvent.click(canvas.getByRole("button", { name: /GitHub/ }));
+    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("GitHub hesabınla giriş yapıldı"), { timeout: 4000 });
   },
 };
 
@@ -203,10 +239,10 @@ export const AllVariants: Story = {
   render: (args) => (
     <Gallery cols={2}>
       <Cell label="Giriş · Sağlayıcılarla">
-        <AuthCard {...args} />
+        <LiveAuthCard {...args} />
       </Cell>
       <Cell label="Kayıt · Yeni Şifre">
-        <AuthCard {...args} {...SIGN_UP} />
+        <LiveAuthCard {...args} {...SIGN_UP} />
       </Cell>
       <Cell label="Yalnız E-posta">
         <AuthCard {...args} socialAction={undefined} title="E-postayla Gir" description={undefined} />

@@ -94,6 +94,8 @@ export function StackedBarChart({
   const move = (to: number) => {
     const next = (to + data.length) % data.length;
     setFocusIndex(next);
+    // The arrows take over from a resting pointer: the balloon follows the focused column.
+    setHover(null);
     refs.current[next]?.focus();
   };
 
@@ -201,12 +203,12 @@ export function StackedBarChart({
               })}
             </div>
           </div>
-          <div aria-hidden className="mt-2 flex justify-between gap-1.5 sm:gap-3">
+          <div aria-hidden className="@container mt-2 flex justify-between gap-1.5 sm:gap-3">
             {data.map((d, i) => (
               <span
                 key={i}
                 className={cn(
-                  "min-w-px flex-1 text-center text-micro whitespace-nowrap",
+                  "min-w-px flex-1 text-center text-micro leading-tight @max-sm:[word-spacing:100vw]", // Bars stand close: "Cum 13" takes two lines, every label alike
                   active === i ? "font-semibold text-strong" : "text-muted",
                 )}
               >

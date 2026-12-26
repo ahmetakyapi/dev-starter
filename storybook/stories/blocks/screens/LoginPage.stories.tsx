@@ -36,5 +36,7 @@ export const FailedSignIn: Story = {
     await userEvent.type(canvas.getByLabelText("Şifre"), "kisa");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Yap" }));
     await expect(await canvas.findByRole("alert")).toHaveTextContent("E-posta ya da şifre hatalı.");
+    await userEvent.click(canvas.getByRole("button", { name: /GitHub/ }));
+    await expect(await canvas.findByText(/GitHub hesabınla/, {}, { timeout: 3000 })).toBeInTheDocument();
   },
 };

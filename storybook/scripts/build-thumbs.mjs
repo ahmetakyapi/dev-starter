@@ -9,6 +9,9 @@
  * public/thumbs/c/<story id>-<theme>.webp (480 × 300), for "Bütün Bileşenler" and search. The
  * picture is cut around what is drawn: a lone button fills its card instead of being a dot in it.
  *
+ * The picks of the welcome page (catalog.ts → COVER_PICKS), 1440 × 900 →
+ * public/thumbs/l/<id>-<theme>.webp, so the picture lines up with the live desktop preview.
+ *
  * Run it after adding an example or changing how one looks. A running Storybook
  * (dev or a served build) is required:
  *   node scripts/build-thumbs.mjs [http://localhost:6006] [idPrefix]
@@ -20,18 +23,20 @@
 import { mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { EXAMPLES } from "../stories/examples/catalog.ts";
+import { COVER_PICKS, EXAMPLES } from "../stories/examples/catalog.ts";
 
 const base = (process.argv[2] ?? "http://localhost:6006").replace(/\/$/, "");
 const prefix = process.argv[3] ?? "";
 const out = new URL("../public/thumbs/", import.meta.url).pathname.replaceAll("%20", " ");
-mkdirSync(`${out}c`, { recursive: true });
+for (const dir of ["c", "l"]) mkdirSync(`${out}${dir}`, { recursive: true });
 
 const { entries } = await (await fetch(`${base}/index.json`)).json();
 const first = new Map();
 for (const e of Object.values(entries))
   if (e.type === "story" && /^(Bileşenler|Grafikler|Bloklar)\//.test(e.title) && !first.has(e.title)) first.set(e.title, { id: `c/${e.id.replace(/--.*$/, "")}`, storyId: e.id, kind: "component" });
-const all = [...EXAMPLES, ...first.values()];
+// The welcome page shows its picks at desktop size (`l/hero` etc. redraws only those).
+const large = COVER_PICKS.map((id) => ({ ...EXAMPLES.find((e) => e.id === id), id: `l/${id}`, kind: "cover" }));
+const all = [...EXAMPLES, ...large, ...first.values()];
 
 /** The 8:5 cut around what is drawn, never narrower than 300 px, inside the 640 × 400 window. */
 function cut([left, top, right, bottom]) {
@@ -47,10 +52,11 @@ const browser = await chromium.launch();
 
 async function worker() {
   const context = await browser.newContext({ viewport: { width: 1200, height: 750 }, reducedMotion: "reduce" });
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
   const zoomed = await browser.newContext({ viewport: { width: 640, height: 400 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
   for (let job = jobs.shift(); job; job = jobs.shift()) {
     const component = job.kind === "component";
-    const page = await (component ? zoomed : context).newPage();
+    const page = await (component ? zoomed : job.kind === "cover" ? desktop : context).newPage();
     try {
       await page.goto(`${base}/iframe.html?id=${job.storyId}&viewMode=story&globals=theme:${job.theme}`, { timeout: 45_000 });
       await page.waitForFunction(
@@ -61,6 +67,19 @@ async function worker() {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => undefined);
       await page.waitForTimeout(900);
+      // A small component stands in a grey well: the page takes the well's colour, otherwise the
+      // picture shows the well's edges as a band across the card.
+      if (component)
+        await page.evaluate(() => {
+          const well = document.querySelector("#storybook-root .bg-surface.edge-lit");
+          if (!well || well.getBoundingClientRect().width < innerWidth * 0.8) return;
+          // The well's colour is see-through: it goes on the page once, over the page's own ground.
+          const ground = getComputedStyle(well).backgroundColor;
+          const under = getComputedStyle(document.body).backgroundColor;
+          document.documentElement.style.background = `linear-gradient(${ground}, ${ground}), ${under}`;
+          document.body.style.background = "transparent";
+          Object.assign(well.style, { backgroundColor: "transparent", boxShadow: "none", backgroundImage: "none", borderColor: "transparent" });
+        });
       // A test that ran in the story leaves its focus ring behind.
       await page.evaluate(() => (document.activeElement?.blur?.(), window.scrollTo(0, 0)));
       const { height, background, box } = await page.evaluate(() => {
@@ -88,7 +107,7 @@ async function worker() {
         const top = Math.floor(space / 2);
         shot = await sharp(await sharp(shot).extract({ left: 0, top: 0, width: 1200, height }).toBuffer()).extend({ top, bottom: space - top, background }).toBuffer();
       }
-      await sharp(shot).resize(component ? 480 : 640).webp({ quality: component ? 70 : 78, effort: 5 }).toFile(`${out}${job.id}-${job.theme}.webp`);
+      await sharp(shot).resize(component ? 480 : job.kind === "cover" ? 1440 : 640).webp({ quality: component ? 70 : job.kind === "cover" ? 72 : 78, effort: 5 }).toFile(`${out}${job.id}-${job.theme}.webp`);
     } catch (error) {
       failed.push(`${job.id} (${job.theme}): ${String(error).split("\n")[0]}`);
     }
@@ -96,6 +115,7 @@ async function worker() {
   }
   await context.close();
   await zoomed.close();
+  await desktop.close();
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 await browser.close();

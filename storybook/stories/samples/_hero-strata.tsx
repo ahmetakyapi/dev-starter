@@ -8,12 +8,13 @@ import { BarList } from "@/components/ui/bar-list";
 import { HeadMark } from "@/components/ui/head-mark";
 import { StackedBarChart } from "@/components/ui/stacked-bar-chart";
 import { Nav } from "./_exhibit-shared";
+import { INK_FAMILY } from "./_heroes-shared";
 
 /* Boya Katmanı */
 
 export function StrataHero() {
   return (
-    <section className="relative isolate overflow-x-clip">
+    <section className="relative isolate overflow-x-clip" style={INK_FAMILY}>
       <div className="mx-auto max-w-6xl px-6">
         <Nav brand="Kement" links={["Platform", "Ödemeler", "Yönlendirme", "Fiyat"]} cta="Başla" center />
         <div className="mx-auto grid max-w-4xl justify-items-center gap-5 pt-16 pb-14 text-center">

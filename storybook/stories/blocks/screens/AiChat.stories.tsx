@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { AiChatScreen } from "./_ai-chat";
+import { testOnly } from "../../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Yapay Zeka Sohbeti",
@@ -47,11 +48,13 @@ export const Interactive: Story = {
 export const EmptyChat: Story = {
   name: "Boş Sohbet",
   args: { start: "empty" },
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { name: "Bugün Ne Yapalım?" })).toBeVisible();
     await expect(canvas.getByRole("list", { name: "Öneriler" })).toBeVisible();
-  },
+    await userEvent.click(canvas.getByRole("link", { name: "Raporlar" }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Raporlar" })).toBeInTheDocument();
+  }),
 };
 
 export const ReportReady: Story = { name: "Rapor Hazır", args: { start: "done" } };

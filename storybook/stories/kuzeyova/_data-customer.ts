@@ -116,7 +116,7 @@ export function useCustomerStore(): number {
   return useStoreVersion();
 }
 
-const stamp = () => ({ at: TODAY_KEY, when: "Bugün, 10:40" });
+const stamp = () => ({ at: TODAY_KEY, when: "Bugün, 10.40" });
 let seq = 1;
 
 export function patchCustomer(id: string, patch: CustomerPatch, event?: Omit<HistoryEvent, "id" | "at" | "when">) {
@@ -136,7 +136,7 @@ export function addHistory(id: string, event: Omit<HistoryEvent, "id" | "at" | "
 
 export function addNote(id: string, text: string) {
   const list = store.notes.get(id) ?? [];
-  store.notes.set(id, [{ id: `n-${seq++}`, author: "Aylin Yıldırım", when: "Bugün, 10:40", text }, ...list]);
+  store.notes.set(id, [{ id: `n-${seq++}`, author: "Aylin Yıldırım", when: "Bugün, 10.40", text }, ...list]);
   addHistory(id, { title: "Not Eklendi", description: text.length > 70 ? `${text.slice(0, 70)}…` : text, tone: "neutral" }, false);
   audit("Abone notu ekledi", id, undefined, text.length > 60 ? `${text.slice(0, 60)}…` : text);
   emit();
@@ -255,6 +255,8 @@ const usageAverages = (() => {
   }));
 })();
 export const averageUsage = (c: Customer): number => usageAverages.get(c.id) ?? c.baseKwh;
+/** False for a customer with no reading yet: lists must not print the estimate as if it were measured. */
+export const hasReadings = (c: Customer): boolean => usageAverages.has(c.id);
 
 export function filterCustomers(rows: readonly Customer[], query: ListQuery): Customer[] {
   const out = rows.filter((c) => {

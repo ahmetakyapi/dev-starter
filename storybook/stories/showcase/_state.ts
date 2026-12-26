@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import type { MatrixValue } from "@/components/ui/channel-matrix";
 import type { Task } from "@/components/ui/task-list";
 import { EVENTS, MY_TASKS, TICKETS, TODAY, clock, shortDate, type CalendarEvent, type Ticket } from "./_data";
@@ -50,6 +50,14 @@ const DEFAULT_PREFS: NotificationPrefs = {
 /** Kargo anahtarının süresi bugün 10.00'da doldu; yenilenene dek takip durur. */
 export type CarrierStatus = "expired" | "connected";
 
+/** Something that happened to a ticket in this session, appended to its seeded event flow. */
+export type TicketLog = { id: string; ticketId: string; title: string; tone: "primary" | "success" | "warning" };
+const STATUS_LOG: Record<Ticket["status"], Pick<TicketLog, "title" | "tone">> = {
+  Açık: { title: "Yeniden Açıldı", tone: "primary" },
+  Beklemede: { title: "Beklemeye Alındı", tone: "warning" },
+  Çözüldü: { title: "Çözüldü Olarak Kapatıldı", tone: "success" },
+};
+
 /** Tablo yoğunluğu: Ayarlar → Görünüm seçer, Gelen Kutusu uygular. */
 export type TableDensity = "comfortable" | "compact";
 export const TICKETS_PER_PAGE: Record<TableDensity, number> = { comfortable: 8, compact: 14 };
@@ -66,6 +74,8 @@ export function useSharedState() {
   /** Ekip Kararı anketindeki oy. */
   const [vote, setVote] = useState<string | null>(null);
   const [density, setDensity] = useState<TableDensity>("comfortable");
+  const [log, setLog] = useState<readonly TicketLog[]>([]);
+  const logSeq = useRef(0);
 
   const tickets = useMemo(
     () => TICKETS.filter((t) => !archived.includes(t.id)).map((t): Ticket => ({ ...t, ...overrides[t.id] })),
@@ -75,6 +85,13 @@ export function useSharedState() {
     (ids: readonly string[], change: Partial<Ticket>) => setOverrides((o) => ({ ...o, ...Object.fromEntries(ids.map((id) => [id, { ...o[id], ...change }])) })),
     [],
   );
+  /** Records the status change and returns its entry ids, so an undo removes only those. */
+  const logStatus = useCallback((ticketIds: readonly string[], status: Ticket["status"]) => {
+    const entries = ticketIds.map((ticketId) => ({ id: `log-${++logSeq.current}`, ticketId, ...STATUS_LOG[status] }));
+    setLog((l) => [...l, ...entries]);
+    return entries.map((e) => e.id);
+  }, []);
+  const unlog = useCallback((ids: readonly string[]) => setLog((l) => l.filter((e) => !ids.includes(e.id))), []);
   /** Yanıt gidince sıra müşteriye geçer; ilk yanıtsa süresi şu ana kadar geçen dakikadır. */
   const sendReplies = useCallback((list: readonly { ticket: Ticket; body: string }[]) => {
     setReplies((r) => ({ ...r, ...Object.fromEntries(list.map(({ ticket, body }) => [ticket.id, body])) }));
@@ -87,16 +104,17 @@ export function useSharedState() {
         ]),
       ),
     }));
-  }, []);
+    logStatus(list.map(({ ticket }) => ticket.id), "Beklemede");
+  }, [logStatus]);
   const archiveTickets = useCallback((ids: readonly string[]) => setArchived((a) => [...a, ...ids]), []);
   const restoreTickets = useCallback((ids: readonly string[]) => setArchived((a) => a.filter((id) => !ids.includes(id))), []);
 
   return useMemo(
     () => ({
-      tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies,
+      tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies, log, logStatus, unlog,
       prefs, setPrefs, carrier, setCarrier, events, setEvents, tasks, setTasks, density, setDensity, vote, setVote,
     }),
-    [tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies, prefs, carrier, events, tasks, density, vote],
+    [tickets, patchTickets, archiveTickets, restoreTickets, replies, sendReplies, log, logStatus, unlog, prefs, carrier, events, tasks, density, vote],
   );
 }
 

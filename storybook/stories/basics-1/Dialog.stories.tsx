@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { useLocalArgs } from "../_lib/useLocalArgs";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "@/components/ui/Button";
@@ -7,8 +7,70 @@ import { Field } from "@/components/ui/Field";
 import { Dialog } from "@/components/ui/dialog";
 import { settle } from "./_settle";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { useTask } from "../_lib/useTask";
+import { testOnly } from "../_lib/testOnly";
 
 const LONG_ROWS = Array.from({ length: 24 }, (_, i) => `Satır ${i + 1}: Sayaç okuma kaydı, saha ekibi dönüşü bekliyor`);
+
+/** The confirmation really deletes: the project card goes, the button waits while it works. */
+function DeleteProject(args: ComponentProps<typeof Dialog>) {
+  const [live, updateArgs] = useLocalArgs(args);
+  const [deleted, setDeleted] = useState(false);
+  const { busy, run } = useTask();
+  const setOpen = (open: boolean) => {
+    updateArgs({ open });
+    args.onOpenChange(open);
+  };
+  return (
+    <Frame width="sm" className="min-h-80">
+      <div className="grid justify-items-center gap-4">
+        {deleted ? (
+          <>
+            <p role="status" className="text-base text-body">
+              “Kasım Kampanyası” silindi.
+            </p>
+            <Button variant="secondary" onClick={() => setDeleted(false)}>
+              Örneği Sıfırla
+            </Button>
+          </>
+        ) : (
+          <>
+            <div className="w-full rounded-xl bg-overlay p-4 text-center shadow-raised">
+              <p className="text-read font-semibold text-strong">Kasım Kampanyası</p>
+              <p className="text-small text-muted">14 Rapor</p>
+            </div>
+            <Button variant="danger" onClick={() => setOpen(true)}>
+              Projeyi Sil
+            </Button>
+          </>
+        )}
+      </div>
+      <Dialog
+        {...live}
+        onOpenChange={setOpen}
+        footer={
+          <>
+            <Button variant="secondary" data-autofocus onClick={() => setOpen(false)}>
+              Vazgeç
+            </Button>
+            <Button
+              variant="danger"
+              aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined}
+              onClick={() =>
+                run("delete", () => {
+                  setDeleted(true);
+                  setOpen(false);
+                })
+              }
+            >
+              {busy ? "Siliniyor" : "Kalıcı Olarak Sil"}
+            </Button>
+          </>
+        }
+      />
+    </Frame>
+  );
+}
 
 const meta = {
   title: "Bileşenler/Menü ve Pencereler/Modal Pencere (Dialog)",
@@ -33,41 +95,25 @@ const meta = {
     dismissible: true,
   },
   render: function Render(args) {
-    const [live, updateArgs] = useLocalArgs(args);
-    const setOpen = (open: boolean) => {
-      updateArgs({ open });
-      args.onOpenChange(open);
-    };
-    return (
-      <Frame width="sm" className="min-h-80">
-        <div className="flex justify-center">
-          <Button variant="danger" onClick={() => setOpen(true)}>
-            Projeyi Sil
-          </Button>
-        </div>
-        <Dialog
-          {...live}
-          onOpenChange={setOpen}
-          footer={
-            <>
-              <Button variant="secondary" data-autofocus onClick={() => setOpen(false)}>
-                Vazgeç
-              </Button>
-              <Button variant="danger" onClick={() => setOpen(false)}>
-                Kalıcı Olarak Sil
-              </Button>
-            </>
-          }
-        />
-      </Frame>
-    );
+    return <DeleteProject {...args} />;
   },
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Varsayılan (Kapalı)" };
+export const Default: Story = {
+  name: "Varsayılan (Kapalı)",
+  play: testOnly(async ({ canvasElement, globals }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Projeyi Sil" }));
+    const dialog = await screen.findByRole("dialog", { name: "Projeyi Sil" });
+    await userEvent.click(within(dialog).getByRole("button", { name: "Kalıcı Olarak Sil" }));
+    await expect(await canvas.findByText("“Kasım Kampanyası” silindi.", undefined, { timeout: 3000 })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Örneği Sıfırla" }));
+    await settle(globals);
+  }),
+};
 
 export const OpensOnClick: Story = {
   name: "Tıklayınca Açılır",
@@ -106,9 +152,23 @@ export const Open: Story = {
 
 function InviteDialog({ initialOpen }: { initialOpen: boolean }) {
   const [open, setOpen] = useState(initialOpen);
+  const [sentTo, setSentTo] = useState("");
+  const [email, setEmail] = useState("");
+  const { busy, run } = useTask();
+  const send = () => {
+    const to = email.trim() || "mert.aksoy@ozdemir.example";
+    run("invite", () => {
+      setSentTo(to);
+      setOpen(false);
+      setEmail("");
+    });
+  };
   return (
-    <>
+    <div className="grid justify-items-center gap-3">
       <Button onClick={() => setOpen(true)}>Üye Davet Et</Button>
+      <p role="status" className="min-h-5 text-small text-muted">
+        {sentTo ? `Davet ${sentTo} adresine gönderildi.` : ""}
+      </p>
       <Dialog
         open={open}
         onOpenChange={setOpen}
@@ -121,16 +181,24 @@ function InviteDialog({ initialOpen }: { initialOpen: boolean }) {
             <Button variant="secondary" onClick={() => setOpen(false)}>
               Vazgeç
             </Button>
-            <Button onClick={() => setOpen(false)}>Davet Gönder</Button>
+            <Button aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined} onClick={send}>
+              {busy ? "Gönderiliyor" : "Davet Gönder"}
+            </Button>
           </>
         }
       >
-        <form className="grid gap-4" onSubmit={(event) => event.preventDefault()}>
-          <Field label="E-posta" name="email" type="email" placeholder="mert.aksoy@ozdemir.example" data-autofocus />
+        <form
+          className="grid gap-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            send();
+          }}
+        >
+          <Field label="E-posta" name="email" type="email" placeholder="mert.aksoy@ozdemir.example" value={email} onChange={(event) => setEmail(event.target.value)} data-autofocus />
           <Field label="Rol" name="rol" defaultValue="Düzenleyici" hint="Yönetici, Düzenleyici ya da Okuyucu." />
         </form>
       </Dialog>
-    </>
+    </div>
   );
 }
 
@@ -191,23 +259,55 @@ function SizedDialog({ size, title, body }: { size: "sm" | "md" | "lg"; title: s
   );
 }
 
+function LongRecords(args: ComponentProps<typeof Dialog>) {
+  const [open, setOpen] = useState(args.open);
+  const [saved, setSaved] = useState(false);
+  const { busy, run } = useTask();
+  return (
+    <Frame width="sm" className="min-h-80">
+      <div className="grid justify-items-center gap-3">
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          Okuma Kaydını Aç
+        </Button>
+        <p role="status" className="text-small text-muted">
+          {saved ? `${LONG_ROWS.length} satır kaydedildi.` : ""}
+        </p>
+      </div>
+      <Dialog
+        {...args}
+        open={open}
+        onOpenChange={setOpen}
+        footer={
+          <Button
+            aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined}
+            onClick={() =>
+              run("save", () => {
+                setSaved(true);
+                setOpen(false);
+              })
+            }
+          >
+            {busy ? "Kaydediliyor" : "Kaydet"}
+          </Button>
+        }
+      >
+        <ul className="grid gap-3 text-base text-body">
+          {LONG_ROWS.map((row) => (
+            <li key={row}>{row}</li>
+          ))}
+        </ul>
+      </Dialog>
+    </Frame>
+  );
+}
+
 /** Uzun içerik: gövde kendi içinde kayar, başlık ve eylemler sabit, taşan yönde ince gölge, arka sayfa kilitli. */
 export const LongContent: Story = {
   name: "Uzun İçerik (Gövde Kayar)",
   tags: ["!autodocs"],
   args: { open: true, size: "md", title: "Toplu Okuma Kaydı", description: "Kaydırırken başlık ve eylem çubuğu yerinde kalır." },
   render: function Render(args) {
-    return (
-      <Frame width="sm" className="min-h-80">
-        <Dialog {...args} footer={<Button>Kaydet</Button>}>
-          <ul className="grid gap-3 text-base text-body">
-            {LONG_ROWS.map((row) => (
-              <li key={row}>{row}</li>
-            ))}
-          </ul>
-        </Dialog>
-      </Frame>
-    );
+    return <LongRecords {...args} />;
   },
   play: async ({ globals }) => {
     const dialog = await screen.findByRole("dialog", { name: "Toplu Okuma Kaydı" });

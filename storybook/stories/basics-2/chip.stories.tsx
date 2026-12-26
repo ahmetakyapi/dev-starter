@@ -52,9 +52,9 @@ export const Default: Story = {
   },
 };
 
-export const Selected: Story = { name: "Seçili", args: { selected: true } };
+export const Selected: Story = { name: "Seçili", args: { selected: true }, render: Default.render };
 
-export const WithIcon: Story = { name: "İkonlu", args: { icon: <CalendarDays />, count: undefined } };
+export const WithIcon: Story = { name: "İkonlu", args: { icon: <CalendarDays />, count: undefined }, render: Default.render };
 
 export const Disabled: Story = { name: "Devre Dışı", args: { disabled: true } };
 
@@ -111,36 +111,38 @@ export const AllVariants: Story = {
   name: "Bütün Varyantlar",
   parameters: { bare: true },
   render: () => (
-    <Gallery cols={3}>
-      <Cell label="FilterChip: Boş, Seçili, Sayılı, İkonlu">
-        <ChipGroup aria-label="Filtre Örnekleri" className="justify-center">
-          <FilterChip selected={false}>Bugün</FilterChip>
-          <FilterChip selected>Bu Hafta</FilterChip>
-          <FilterChip selected={false} count={1240}>
-            Tümü
-          </FilterChip>
-          <FilterChip selected icon={<CalendarDays />}>
-            Ekim
-          </FilterChip>
-          <FilterChip selected={false} disabled>
-            Arşiv
-          </FilterChip>
-        </ChipGroup>
-      </Cell>
-      <Cell label="RemovableChip">
-        <ChipGroup aria-label="Kaldırılabilir Örnekler" className="justify-center">
-          <RemovableChip label="İstanbul">İstanbul</RemovableChip>
-          <RemovableChip label="Ankara" leading={<MapPin className="size-3.5" />}>
-            Ankara
-          </RemovableChip>
-          <RemovableChip label="Bursa" disabled>
-            Bursa
-          </RemovableChip>
-        </ChipGroup>
-      </Cell>
-      <Cell label="ChipGroup: Filtre Satırı">
-        <FilterDemo />
-      </Cell>
-    </Gallery>
+    <div data-specimen>
+      <Gallery cols={3}>
+        <Cell label="FilterChip: Boş, Seçili, Sayılı, İkonlu">
+          <ChipGroup aria-label="Filtre Örnekleri" className="justify-center">
+            <FilterChip selected={false}>Bugün</FilterChip>
+            <FilterChip selected>Bu Hafta</FilterChip>
+            <FilterChip selected={false} count={1240}>
+              Tümü
+            </FilterChip>
+            <FilterChip selected icon={<CalendarDays />}>
+              Ekim
+            </FilterChip>
+            <FilterChip selected={false} disabled>
+              Arşiv
+            </FilterChip>
+          </ChipGroup>
+        </Cell>
+        <Cell label="RemovableChip">
+          <ChipGroup aria-label="Kaldırılabilir Örnekler" className="justify-center">
+            <RemovableChip label="İstanbul">İstanbul</RemovableChip>
+            <RemovableChip label="Ankara" leading={<MapPin className="size-3.5" />}>
+              Ankara
+            </RemovableChip>
+            <RemovableChip label="Bursa" disabled>
+              Bursa
+            </RemovableChip>
+          </ChipGroup>
+        </Cell>
+        <Cell label="ChipGroup: Filtre Satırı">
+          <FilterDemo />
+        </Cell>
+      </Gallery>
+    </div>
   ),
 };

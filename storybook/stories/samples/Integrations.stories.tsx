@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { EntegrasyonlarPage } from "./_integration";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Entegrasyonlar",
@@ -25,11 +26,16 @@ type Story = StoryObj<typeof meta>;
 /** Varsayılan hikaye hiçbir durumu değiştirmez: açılışta bildirim yok, "Bağlı 5" hep aynı. */
 export const Grid: Story = {
   name: "Izgara",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Entegrasyonlar" })).toBeInTheDocument();
     await expect(canvas.getByRole("tab", { name: "Bağlı 5" })).toBeInTheDocument();
-  },
+    await userEvent.click(canvas.getByRole("button", { name: "Entegrasyon İste" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Entegrasyon İste" }));
+    await userEvent.type(dialog.getByRole("textbox", { name: "Uygulama Adı" }), "Harita");
+    await userEvent.click(dialog.getByRole("button", { name: "İsteği Gönder" }));
+    await expect(await canvas.findByText(/İstediğin uygulamalar: Harita/, {}, { timeout: 3000 })).toBeInTheDocument();
+  }),
 };
 
 export const Connect: Story = {
@@ -45,6 +51,12 @@ export const Connect: Story = {
     // Kart bağlı olur: "Kargo Uygulamasını Bağla" butonu kalkar, bildirim çıkar.
     await waitFor(() => expect(canvas.queryByRole("button", { name: "Kargo Uygulamasını Bağla" })).toBeNull());
     await expect(await within(canvasElement.ownerDocument.body).findByText("Kargo Bağlandı")).toBeInTheDocument();
+    // Badge, time line and message follow the sync switch.
+    const card = within(canvas.getByRole("heading", { name: "Kargo" }).closest("article")!);
+    await userEvent.click(card.getByRole("switch", { name: "Kargo: Eşitleme" }));
+    await expect(card.getByText("Duraklatıldı")).toBeInTheDocument();
+    await expect(card.getByText("Eşitleme kapalı")).toBeInTheDocument();
+    await expect(await within(canvasElement.ownerDocument.body).findByText("Kargo Eşitlemesi Duraklatıldı")).toBeInTheDocument();
   },
 };
 

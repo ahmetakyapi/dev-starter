@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { ReactNode } from "react";
-import { expect, within } from "storybook/test";
+import { expect, screen, userEvent, within } from "storybook/test";
 import { ThemeScope } from "../theme/_lib/scope";
 import {
   StudioClosing,
@@ -16,6 +16,7 @@ import {
   StudioServices,
   StudioWorks,
 } from "./_night-studio";
+import { testOnly } from "../_lib/testOnly";
 
 /** Sayfa her zaman koyu ve iris paletinde: yön koyu temada yaşar (`gece-studyo`). */
 const Page = ({ children }: { children: ReactNode }) => (
@@ -63,8 +64,11 @@ export const Hero: Story = {
   name: "Kahraman",
   render: () => (
     <Page>
-      <StudioHeader />
-      <StudioHero />
+      {/* An excerpt: its in-page links point at sections of the full page. */}
+      <div data-specimen>
+        <StudioHeader />
+        <StudioHero />
+      </div>
     </Page>
   ),
   parameters: { docs: { description: { story: "Duyuru bandı, koyu menü, gezegen ufku kahramanı ve yayımlanan uygulamaların ikon şeridi. `EclipseHorizon`, `Marquee`." } } },
@@ -91,6 +95,11 @@ export const Works: Story = {
     </Page>
   ),
   parameters: { docs: { description: { story: "Mağaza puanlı vaka kartları, yelpaze ekranlar; sayılar örnek. `CaseStudyCard`, `FannedShots`." } } },
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /Kartlık Uygulamasını İncele/ }));
+    await expect(await screen.findByRole("dialog", { name: "Kartlık" })).toBeInTheDocument();
+  }),
 };
 
 export const Inside: Story = {

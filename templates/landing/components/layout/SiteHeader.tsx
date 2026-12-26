@@ -24,7 +24,14 @@ import { cn } from "@/lib/utils";
  */
 const SCROLL_THRESHOLD = 8;
 
-export function SiteHeader({ initialTheme }: { initialTheme: Theme }) {
+export function SiteHeader({
+  initialTheme,
+  overScene = false,
+}: {
+  initialTheme: Theme;
+  /** The first section is a full-bleed scene: light ink on it until the page scrolls. */
+  overScene?: boolean;
+}) {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -53,11 +60,12 @@ export function SiteHeader({ initialTheme }: { initialTheme: Theme }) {
   return (
     <header
       data-scrolled={toned}
+      data-over-scene={overScene || undefined}
       className={cn(
         "site-header sticky top-0 z-30 pt-[env(safe-area-inset-top)] md:px-4 md:pt-[max(0.75rem,env(safe-area-inset-top))]",
         // Telefonda en üstte de opak: saydam üst katmanda iOS 26 Safari durum
         // çubuğunun altını bulanıklaştırıyor ("buğulu üst", mistakes.md #94).
-        toned ? "bg-overlay md:bg-transparent" : "bg-page md:bg-transparent",
+        toned ? "bg-overlay md:bg-transparent" : overScene ? "bg-transparent" : "bg-page md:bg-transparent",
       )}
     >
       <div className="header-bar relative mx-auto flex h-16 max-w-6xl items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4 px-4 sm:px-6 md:h-14 md:px-3">

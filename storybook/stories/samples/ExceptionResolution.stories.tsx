@@ -51,5 +51,8 @@ export const Interaction: Story = {
     await waitFor(() => expect(canvas.getAllByText("Düzeltme Bekleniyor").length).toBeGreaterThan(0));
     await userEvent.click(canvas.getByRole("button", { name: "Tedarikçi Yanıtını Simüle Et" }));
     await waitFor(() => expect(canvas.getAllByText("Çözüldü").length).toBeGreaterThan(0));
+
+    await userEvent.click(canvas.getByRole("button", { name: "İstisnalar" }));
+    await expect(await within(canvasElement.ownerDocument.body).findByText("Mükerrer Fatura Şüphesi")).toBeInTheDocument();
   },
 };

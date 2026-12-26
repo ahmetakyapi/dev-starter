@@ -61,10 +61,11 @@ export const NAV: readonly ShellNavGroup[] = [
 
 export const USER = { name: "Deniz Akın", detail: "Destek Ekibi" };
 
-export function SignOutButton() {
+export function SignOutButton({ onClick }: { onClick?: () => void }) {
   return (
     <button
       type="button"
+      onClick={onClick}
       aria-label="Çıkış Yap"
       title="Çıkış Yap"
       className="inline-grid size-10 place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong [&_svg]:size-4"

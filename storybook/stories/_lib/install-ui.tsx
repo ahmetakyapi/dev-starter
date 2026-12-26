@@ -12,8 +12,9 @@ import { cn } from "@/lib/utils";
  *                 geniş ekranda adımın kodu sağda, metin solda: iki kolon
  *                 içerikle dengelenir, boş kart kalmaz (30 Kasım 2026: üç
  *                 eşit kartta kod alta yaslanınca ortada boşluk kalıyordu).
- *   IconTile    · ufuk degradeli ikon karosu.
- *   HorizonBand · bölüm başı: ufuk zemini, ikon, başlık, künye çipleri.
+ *   IconTile    · ikon karosu: paletin açık tonu; `horizon` verilirse ufuk degradesi.
+ *   SectionBand · bölüm başı: ikon, başlık, künye satırı. Renk paletten gelir (2026-12-26):
+ *                 lacivert gece bandı on paletin sekizinde sayfaya yabancı duruyordu.
  */
 
 export type Horizon = "sunrise" | "midnight" | "faraday" | "dusk" | "fjord" | "lavender" | "dune" | "deep-sea";
@@ -33,13 +34,13 @@ export function horizonClass(h: Horizon) {
   return BG[h];
 }
 
-export function IconTile({ horizon, children, size = "md", className }: { horizon: Horizon; children: ReactNode; size?: "sm" | "md" | "lg"; className?: string }) {
+export function IconTile({ horizon, children, size = "md", className }: { horizon?: Horizon; children: ReactNode; size?: "sm" | "md" | "lg"; className?: string }) {
   return (
     <span
       aria-hidden
       className={cn(
-        "grid shrink-0 place-items-center shadow-raised ring-1 ring-line-soft [background-size:100%_260%] [background-position:0_8%]",
-        BG[horizon],
+        "grid shrink-0 place-items-center",
+        horizon ? cn("shadow-raised ring-1 ring-line-soft [background-size:100%_260%] [background-position:0_8%]", BG[horizon]) : "bg-primary-wash text-primary-ink",
         size === "sm" && "size-8 rounded-lg [&_svg]:size-4",
         size === "md" && "size-11 rounded-xl [&_svg]:size-5",
         size === "lg" && "size-14 rounded-2xl [&_svg]:size-6",
@@ -56,7 +57,6 @@ export type PathItem = {
   title: string;
   description: ReactNode;
   icon: ReactNode;
-  horizon: Horizon;
   meta?: string;
   badge?: string;
   panel: ReactNode;
@@ -108,10 +108,10 @@ export function PathPicker({ items, label, columns = 3 }: { items: PathItem[]; l
                 "group relative flex min-w-0 items-center gap-3 rounded-2xl p-3 pr-10 text-left transition-[background-color,box-shadow,translate] duration-200 sm:flex-col sm:items-start sm:p-4",
                 selected
                   ? "bg-overlay shadow-floating ring-2 ring-primary"
-                  : "bg-overlay/60 shadow-raised ring-1 ring-line-soft hover:-translate-y-0.5 hover:bg-overlay hover:shadow-floating",
+                  : "bg-overlay shadow-raised ring-1 ring-line-soft hover:-translate-y-0.5 hover:shadow-floating",
               )}
             >
-              <IconTile horizon={it.horizon}>{it.icon}</IconTile>
+              <IconTile>{it.icon}</IconTile>
               <span className="grid min-w-0 flex-1 gap-1">
                 <span className="text-base font-semibold text-strong">{it.title}</span>
                 <span className="text-small text-body">{it.description}</span>
@@ -185,42 +185,24 @@ export function Timeline({ steps, split = false }: { steps: TimelineStep[]; spli
   );
 }
 
-/** Bölüm başı: ufuk zemini üstünde ikon, başlık, açıklama ve künye çipleri. */
-export function HorizonBand({
-  id,
-  horizon,
-  icon,
-  eyebrow,
-  title,
-  lead,
-  chips,
-}: {
-  id?: string;
-  horizon: Horizon;
-  icon: ReactNode;
-  eyebrow?: ReactNode;
-  title: ReactNode;
-  lead?: ReactNode;
-  chips?: { icon: ReactNode; label: ReactNode }[];
-}) {
+/** Section head: the icon wears the palette, the rest is ink on the page's own ground. */
+export function SectionBand({ id, icon, eyebrow, title, lead, chips }: { id?: string; icon: ReactNode; eyebrow?: ReactNode; title: ReactNode; lead?: ReactNode; chips?: { icon: ReactNode; label: ReactNode }[] }) {
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl px-5 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20", BG[horizon])}>
+    <div className="px-3 pt-4 pb-6 sm:px-5 sm:pt-6">
       <div className="flex items-start gap-4">
-        <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-2xl bg-horizon-light/15 ring-1 ring-horizon-light/25 backdrop-blur-sm [&_svg]:size-6">
-          {icon}
-        </span>
+        <IconTile size="lg">{icon}</IconTile>
         <div className="min-w-0">
-          {eyebrow ? <p className="font-mono text-small opacity-80">{eyebrow}</p> : null}
-          <h2 id={id} className="scroll-mt-6 text-heading font-semibold tracking-[-0.02em] text-inherit">
+          {eyebrow ? <p className="font-mono text-small text-muted">{eyebrow}</p> : null}
+          <h2 id={id} className="scroll-mt-6 text-heading font-semibold tracking-[-0.02em] text-strong">
             {title}
           </h2>
-          {lead ? <p className="mt-2 max-w-[60ch] text-base opacity-90">{lead}</p> : null}
+          {lead ? <p className="mt-1 max-w-[60ch] text-base text-body">{lead}</p> : null}
         </div>
       </div>
       {chips?.length ? (
-        <ul className="mt-5 flex flex-wrap gap-2">
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-small font-medium text-body [&_svg]:size-4 [&_svg]:text-muted">
           {chips.map((c, i) => (
-            <li key={i} className="inline-flex items-center gap-1.5 rounded-full bg-horizon-light/15 px-3 py-1 text-small font-medium ring-1 ring-horizon-light/20 backdrop-blur-sm [&_svg]:size-3.5">
+            <li key={i} className="inline-flex items-center gap-1.5">
               {c.icon}
               {c.label}
             </li>

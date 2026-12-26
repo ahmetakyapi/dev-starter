@@ -36,14 +36,20 @@ import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import uiPackage from "../../../packages/@ahmet/ui/package.json";
 import { PALETTES } from "../../.storybook/palettes";
 import { KIT_COUNT, STORY_COUNT, TOTAL } from "../flagship/_coverage";
+import { settle } from "../basics-1/_settle";
 import { testOnly } from "../_lib/testOnly";
 import { ProcessScene, SCENES } from "../_lib/scenes";
 import { Hero } from "./_hero";
 import { COMPONENTS, firstOf, under } from "./_map";
 import { href as pageHref } from "../_lib/href";
 import { EXAMPLES, KINDS, type ExampleKind } from "../examples/catalog";
-import { Thumb } from "../examples/Gallery";
 import { COMPONENT_COUNT } from "../examples/Components";
+import { PaletteStrips } from "./_palettes";
+import { Playground } from "./_playground";
+import { pointOf, sweep } from "./_reveal";
+import { CoverStage } from "./_stage";
+import { StartWays } from "./_start";
+import { ExampleWall } from "./_wall";
 
 /**
  * Tanıtım: kataloğun ilk ekranı. Konusu kimlik: tek token mimarisi, on palet,
@@ -690,27 +696,6 @@ const UPDATED = __CATALOG_UPDATED__;
 const UPDATED_LABEL = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(UPDATED));
 const REPO = "https://github.com/ahmetakyapi/dev-starter";
 
-function CalmShots() {
-  // Sahneler kendi kendine oynayan ürün ekranları (stories/_lib/scenes.tsx): kuyuya ölçeklenir, kaydırdıkça buğudan netleşir.
-  // İşe alım ekranı kahramanın vitrininde: akış onu tekrar etmez.
-  const likes = [31, 18, 22];
-  return (
-    <div className="grid gap-12">
-      {SCENES.filter((s) => s.id !== "surec").map((s, i) => (
-        <ScrollFocus key={s.id} className="kh-sf">
-          <ShotCard title={s.title} description={s.description} meta={s.meta} titleAs="h3" fit={s.fit} ratio={s.ratio} tone={s.tone} actions={<LikeButton count={likes[i] ?? 9} />}>
-            {s.render()}
-          </ShotCard>
-        </ScrollFocus>
-      ))}
-    </div>
-  );
-}
-
-/* Harita (2026-12-17, sahibinin geri bildirimi: "kartlar çok daha görsel, ikonlu"):
-   düz satır listesi yerine renkli ikon karolu kartlar. On iki bileşen rafı
-   kenar çubuğundaki ikonlarıyla ayrı ızgarada: raf adı, kaç bileşen, ilk üç
-   parça. Kart rafın ilk sayfasını açar; sayılar hikaye dosyalarından. */
 const GROUP_ICONS: Record<(typeof COMPONENT_GROUPS)[number], LucideIcon> = {
   Temel: Shapes,
   Butonlar: MousePointerClick,
@@ -807,103 +792,13 @@ function CalmMap() {
   );
 }
 
-/* Paletler: Lab çerçevesinde on numune (yerel radyo, oklarla gezilir) + tema anahtarı. */
-function CalmPalettes({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
-  const current = PALETTES.find((p) => p.value === palette) ?? PALETTES[0];
-  const values = palettes[palette][theme];
-  return (
-    <div className="grid gap-12">
-      <DemoFrame title="On Palet ve İki Tema." description="Numuneye bas: tuval, kenar çubuğu ve belge aynı anda o paletle çizilir.">
-        <div className="grid w-full max-w-sm justify-items-center gap-5 rounded-2xl bg-overlay p-5 shadow-raised ring-1 ring-line">
-          <fieldset className="grid justify-items-center gap-3">
-            <legend className="sr-only">Palet</legend>
-            <div className="grid grid-cols-5 gap-2.5">
-              {PALETTES.map((p) => (
-                <label key={p.value} className="relative grid cursor-pointer place-items-center" title={p.title}>
-                  <input type="radio" name="kapak-palet" value={p.value} checked={p.value === palette} onChange={() => onPick(p.value as PaletteName)} aria-label={p.title} className="peer sr-only" />
-                  <span
-                    aria-hidden
-                    className="size-8 rounded-full ring-1 ring-line ring-offset-2 ring-offset-overlay transition-[scale,box-shadow] duration-200 peer-checked:ring-2 peer-checked:ring-strong peer-focus-visible:ring-2 peer-focus-visible:ring-line-focus hover:scale-105"
-                    style={{ backgroundColor: palettes[p.value as PaletteName][theme].primary }}
-                  />
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <p className="flex items-center gap-2 text-small">
-            <span className="text-strong">{current.title}</span>
-            <span className="font-mono text-soft">{values.primary}</span>
-          </p>
-          <div className="w-full rounded-lg bg-surface px-4 py-1">
-            <Switch label="Koyu Tema" checked={theme === "dark"} onChange={(e) => onTheme(e.currentTarget.checked ? "dark" : "light")} />
-          </div>
-        </div>
-      </DemoFrame>
-      <DemoFrame title="Rol Renkleri." description="Birincil, üstü ve yıkanmış ton paletle birlikte döner; değerler token dosyasından." size="sm">
-        <div className="flex flex-wrap justify-center gap-2">
-          <span className="rounded-full bg-primary px-3 py-1 text-small text-on-primary">Birincil</span>
-          <span className="rounded-full bg-primary-wash px-3 py-1 text-small text-primary-ink">Yıkanmış</span>
-          <span className="rounded-full bg-surface px-3 py-1 text-small text-strong ring-1 ring-line">Yüzey</span>
-        </div>
-      </DemoFrame>
-    </div>
-  );
-}
-
-/* Kurulum: terminal Lab çerçevesinde, künye iki yolu tek cümlede söyler. */
-function CalmInstall() {
-  return (
-    <DemoFrame title="İki Yoldan Projeye Ekle." description={`Kaynak olarak bağımlılıklarıyla ya da ${KIT_COUNT} bileşenlik paket olarak.`} size="lg">
-      <div className="w-full max-w-lg min-h-56">
-        <Terminal
-          title="~/yeni-proje"
-          lines={[
-            { kind: "comment", text: "kaynak olarak, bağımlılıklarıyla" },
-            { kind: "command", text: "node ~/dev-starter/scripts/add-ui.mjs . shot-card profile-intro" },
-            { kind: "output", text: "+ shot-card.tsx, profile-intro.tsx, animated-icon.tsx", tone: "success" },
-            { kind: "comment", text: "ya da paket olarak" },
-            { kind: "command", text: "npm i @ahmetakyapi/ui @ahmetakyapi/theme" },
-            { kind: "output", text: `+ @ahmetakyapi/ui@${uiPackage.version}`, tone: "success" },
-          ]}
-        />
-      </div>
-    </DemoFrame>
-  );
-}
-
-/* ── Büyük kahraman (27 Kasım 2026, sahibinin geri bildirimi: "bir kahraman
-   için çok sade, küçük ve ekran okunmuyor") ─────────────────────────────
-   Sakin dil korunur (nötr palet, tonla hiyerarşi, tek koyu eylem) ama ölçek
-   kahramanın: ortalı iki tonlu dev başlık, okunur gövde (lead), büyük eylem,
-   dosyalardan sayılan dört büyük sayı (görünüme girince yuvarlanır) ve
-   altında GENİŞ vitrin: kendi kendine oynayan ürün ekranı neredeyse gerçek
-   boyutunda, üstünde yüzen canlı parçalar (onay şeridi, durum bildirimi). */
-
+/* ── The opening (26 December 2026, the owner: "çok daha görsel ve interaktif, showcase") ──
+   The page shows the catalog by using it: a live stage that plays real examples, a wall of
+   every example, components to touch, ten palettes that repaint the page. Two words of the
+   title are controls themselves. Motion always carries a change the visitor made or can stop. */
 const HERO_CSS = `
 .kh-in { animation: kh-in 620ms var(--ease-brand) both; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes kh-in { from { opacity: 0; translate: 0 10px; filter: blur(4px); } }
-.kh-float { animation: kh-float 6s ease-in-out infinite; }
-.kh-float-b { animation-duration: 7.5s; animation-delay: -2s; }
-@keyframes kh-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
-@media (prefers-reduced-motion: reduce) { .kh-in, .kh-float { animation: none; } }
-/* Akış kartları (ScrollFocus): tam netlik kartın üst kenarı görüş alanına %35 girince. Snippet'in
-   "entry" aralığı uzun kartta kartın dibi ekrana girene dek sürüyor, 280 px içerideki kart hâlâ buğuluydu. */
-@supports (animation-timeline: view()) { .ui-sf.kh-sf { animation-range: cover 0% cover 35vh; } }
-
-/* Canlı logo: katmanlar düşerek birleşir; üzerine gelince imleci izleyerek eğilir, katmanlar ayrılır, parlama izler. */
-.kh-mark { perspective: 640px; display: inline-grid; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.kh-mark__tile { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 520ms var(--ease-brand); }
-.kh-mark:hover .kh-mark__tile { transition-duration: 120ms; }
-.kh-mark__glare { position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity 300ms;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 20%), color-mix(in oklab, var(--on-brand) 45%, transparent), transparent 55%); }
-.kh-mark:hover .kh-mark__glare { opacity: 1; }
-.kh-mark__halo { position: absolute; inset: -30%; border-radius: 50%; filter: blur(28px); opacity: .45; background: var(--brand); animation: kh-halo 5s ease-in-out infinite; z-index: -1; }
-@keyframes kh-halo { 0%, 100% { opacity: .28; scale: .92; } 50% { opacity: .5; scale: 1.05; } }
-.kh-l { transition: translate 420ms var(--ease-brand); animation: kh-drop 760ms var(--ease-brand) both; }
-.kh-l3 { animation-delay: 80ms; } .kh-l2 { animation-delay: 220ms; } .kh-l1 { animation-delay: 360ms; }
-@keyframes kh-drop { from { opacity: 0; translate: 0 -9px; } 60% { opacity: 1; } }
-.kh-mark:hover .kh-l1 { translate: 0 -2.4px; } .kh-mark:hover .kh-l3 { translate: 0 2.4px; }
-/* Başlık: "On Palet" on paletin tayfıyla akar, "İki Tema" yarı açık yarı koyu hap. İkisi de tıklanır. */
 @property --kh-split { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 .kh-spectrum { background: var(--kh-spec); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: kh-spec 14s linear infinite; }
@@ -917,150 +812,38 @@ const HERO_CSS = `
 .kh-hit { cursor: pointer; border-radius: .2em; transition: scale 200ms var(--ease-brand); }
 .kh-hit:hover { scale: 1.02; } .kh-hit:active { scale: .98; }
 .kh-hit:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .kh-mark__halo, .kh-l, .kh-spectrum, .kh-duo { animation: none; } .kh-mark__tile, .kh-l { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kh-in, .kh-spectrum, .kh-duo { animation: none; } }
 `;
 
-/**
- * Canlı logo (27 Kasım 2026, "çok daha interaktif, animasyonlu"): BrandMark'ın çizimi.
- * Açılışta üç katman düşerek birleşir; imleç üstündeyken karo imlece doğru eğilir,
- * parlama izler, katmanlar ayrılır; tıklayınca sıradaki palet ve katmanlar yeniden birleşir.
- * Süs ama işlevli: tıklama paleti değiştirir (aynı iş başlıktaki "On Palet"te de var).
- * Hareket azaltmada eğilme ve döngü yok, tıklama yine palet değiştirir.
- */
-function LiveMark({ onNext, className }: { onNext: () => void; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const [round, setRound] = useState(0);
-  const move = (e: React.PointerEvent) => {
-    const el = ref.current;
-    if (!el || reduce || e.pointerType !== "mouse") return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--rx", `${(-y * 22).toFixed(1)}deg`);
-    el.style.setProperty("--ry", `${(x * 22).toFixed(1)}deg`);
-    el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(0)}%`);
-    el.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(0)}%`);
-  };
-  const leave = () => {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty("--rx", "0deg");
-    el.style.setProperty("--ry", "0deg");
-  };
-  return (
-    <span
-      ref={ref}
-      aria-hidden
-      className={cn("kh-mark relative", className)}
-      onPointerMove={move}
-      onPointerLeave={leave}
-      onClick={() => {
-        onNext();
-        setRound((n) => n + 1);
-      }}
-    >
-      <span className="kh-mark__halo" />
-      <span className="kh-mark__tile relative inline-grid size-full place-items-center overflow-hidden rounded-[27%] bg-brand shadow-floating">
-        <span className="absolute inset-0 bg-linear-to-b from-on-brand/30 via-on-brand/0 to-strong/30" />
-        <span className="absolute inset-0 rounded-[inherit] ring-1 ring-on-brand/25 ring-inset" />
-        <span className="kh-mark__glare" />
-        <svg key={round} viewBox="0 0 32 32" className="relative size-[70%] overflow-visible text-on-brand drop-shadow-sm">
-          <path className="kh-l kh-l3" d="M6 20.8 16 25.9 26 20.8" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" opacity=".5" />
-          <path className="kh-l kh-l2" d="M6 16.2 16 21.3 26 16.2" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" opacity=".78" />
-          <path className="kh-l kh-l1" d="M16 6.5 26 11.6 16 16.7 6 11.6Z" fill="currentColor" />
-        </svg>
-      </span>
-    </span>
-  );
-}
+type LookProps = { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void };
 
-/** Görünüme girince 0'dan değere yuvarlanan sayı; azaltmada ve otomasyonda doğrudan değer. */
-function useCountIn(target: number) {
-  const ref = useRef<HTMLDListElement>(null);
-  const reduce = useReducedMotion();
-  const still = !!reduce || (typeof navigator !== "undefined" && navigator.webdriver === true);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || still) return;
-    const io = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [still]);
-  return { ref, value: (n: number) => (still || seen ? n : 0), target };
-}
-
-/** One real example per kind; the picture is the same thumbnail the gallery shows. */
-const DOOR_EXAMPLE: Record<ExampleKind, string> = { hero: "hero-showcase", landing: "landing-support", section: "section-pricing", screen: "screen-support-dashboard", project: "project-portal" };
-
-function ExampleDoors({ theme }: { theme: ThemeName }) {
-  return (
-    <nav aria-label="Örnekler" className="mx-auto w-full max-w-6xl">
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-6 lg:grid-cols-5">
-        {KIND_ORDER.map((kind, i) => (
-          <li key={kind} className={cn("max-lg:sm:col-span-2 max-lg:sm:nth-[n+4]:col-span-3", i === 0 && "max-sm:col-span-2")}>
-            <a href={to(`${KINDS[kind].slug}--overview`)} target="_top" className={cn("group grid gap-2.5 rounded-xl", FOCUS)}>
-              <span className="block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-200 group-hover:shadow-floating">
-                <Thumb example={EXAMPLES.find((e) => e.id === DOOR_EXAMPLE[kind])!} theme={theme} eager />
-              </span>
-              <span className="flex items-baseline justify-between gap-2 px-0.5">
-                <span className="truncate text-read font-semibold text-strong">{KINDS[kind].title}</span>
-                <span className="text-base text-muted tabular-nums">{EXAMPLES.filter((e) => e.kind === kind).length}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
+function Opening({ palette, theme, onPick, onTheme }: LookProps) {
   const order = PALETTES.map((p) => p.value as PaletteName);
-  const nextPalette = () => onPick(order[(order.indexOf(palette) + 1) % order.length]);
+  const after = order[(order.indexOf(palette) + 1) % order.length];
   const current = PALETTES.find((p) => p.value === palette)?.title ?? "Mavi";
   const spectrum = `linear-gradient(90deg, ${[...order, order[0]].map((p) => palettes[p][theme].primary).join(", ")})`;
-  const count = useCountIn(TOTAL);
   const step = (i: number) => ({ "--i": i }) as CSSProperties;
-  const stats: [number, string][] = [
-    [TOTAL, "bileşen"],
-    [STORY_COUNT, "hikaye"],
-    [PALETTES.length, "palet"],
-    [2, "tema"],
-  ];
   return (
-    <section id="kapak-giris" aria-labelledby="kapak-baslik" className="grid gap-16 pt-4 sm:gap-24 sm:pt-8">
-      <style href="kapak-hero-sakin" precedence="default">
+    <section id="kapak-giris" aria-labelledby="kapak-baslik" className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-3 sm:gap-12 sm:px-8">
+      <style href="kapak-acilis" precedence="default">
         {HERO_CSS}
       </style>
-      <div className="mx-auto grid max-w-4xl justify-items-center gap-8 text-center sm:gap-9">
-        <LiveMark onNext={nextPalette} className="kh-in size-20 sm:size-24" />
-        <p className="kh-in flex flex-wrap items-center justify-center gap-x-2 text-base text-muted" style={step(1)}>
-          <span className="font-medium text-strong">dev-starter</span>
-          <span aria-hidden>·</span>
-          <span className="tabular-nums">v{uiPackage.version}</span>
-          <span aria-hidden>·</span>
-          <span>
-            Güncellendi <time dateTime={UPDATED}>{UPDATED_LABEL}</time>
-          </span>
-        </p>
-        <h1 id="kapak-baslik" className="kh-in font-display text-[clamp(2.75rem,8vw,5.75rem)] leading-[1.02] font-semibold tracking-[-0.05em] text-balance text-strong" style={step(2)}>
+      <div className="mx-auto grid max-w-4xl justify-items-center gap-6 px-2 text-center">
+        <h1 id="kapak-baslik" className="kh-in font-display text-[clamp(2.75rem,7.4vw,5.5rem)] leading-[1.04] font-semibold tracking-[-0.05em] text-balance text-strong">
           Tek Kimlik{" "}
           <br className="max-sm:hidden" />
-          <button type="button" onClick={nextPalette} aria-label={`On Palet: ${current}, sıradakine geç`} className="kh-hit kh-spectrum" style={{ "--kh-spec": spectrum } as CSSProperties}>
+          <button type="button" onClick={(e) => sweep(pointOf(e), palettes[after][theme].primary, () => onPick(after))} aria-label={`On Palet: ${current}, sıradakine geç`} className="kh-hit kh-spectrum" style={{ "--kh-spec": spectrum } as CSSProperties}>
             On Palet
           </button>{" "}
           <span className="font-medium text-soft">ve</span>{" "}
-          <button type="button" onClick={() => onTheme(theme === "dark" ? "light" : "dark")} aria-label={`İki Tema: şu an ${theme === "dark" ? "koyu" : "açık"}, değiştir`} className="kh-hit kh-duo">
+          <button type="button" onClick={(e) => sweep(pointOf(e), palettes[palette][theme === "dark" ? "light" : "dark"].primary, () => onTheme(theme === "dark" ? "light" : "dark"))} aria-label={`İki Tema: şu an ${theme === "dark" ? "koyu" : "açık"}, değiştir`} className="kh-hit kh-duo">
             <span>İki Tema</span>
           </button>
         </h1>
-        <p className="kh-in max-w-[44ch] text-[clamp(1.0625rem,1.6vw,1.3125rem)] leading-[1.6] text-body text-pretty" style={step(3)}>
-          Yeni proje başlatmak, tema uygulamak ve yayına çıkmak için kişisel geliştirme ekosistemi. Her parça tek token mimarisinden; kod, metin ve
-          görsel kopyalanmaz.
+        <p className="kh-in max-w-[50ch] text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.55] text-pretty text-body" style={step(1)}>
+          Yeni projeye başlarken alıp kullandığım {EXAMPLES.length} ekran ve {COMPONENT_COUNT} parça. Aşağıdaki sahne canlı: başlıktaki renklere bas, hepsi birlikte dönsün.
         </p>
-        <div className="kh-in flex flex-wrap items-center justify-center gap-3" style={step(4)}>
+        <div className="kh-in flex flex-wrap items-center justify-center gap-3" style={step(2)}>
           {/* One primary action per screen: straight to the examples; the library is the second door. */}
           <a href={to("heroes--overview")} target="_top" className={buttonClass({ variant: "brand", size: "lg", className: cn("group rounded-full", FOCUS) })}>
             Örnekleri Gez <AnimatedIcon icon={ArrowRightIcon} motion="nudge" size={18} />
@@ -1068,74 +851,36 @@ function CalmHero({ palette, theme, onPick, onTheme }: { palette: PaletteName; t
           <a href={to("components--overview")} target="_top" className={buttonClass({ variant: "secondary", size: "lg", className: cn("rounded-full", FOCUS) })}>
             Bileşenleri Gör
           </a>
-          <a href={REPO} target="_blank" rel="noreferrer" aria-label="Kod Deposu (yeni sekmede açılır)" className={cn("group grid size-12 place-items-center rounded-full text-muted hover:bg-surface hover:text-strong", PRESS, FOCUS)}>
-            <AnimatedIcon icon={CodeXml} motion="spin" size={20} />
-          </a>
         </div>
       </div>
-
-      <ExampleDoors theme={theme} />
-
-      <dl ref={count.ref} className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-line">
-        {stats.map(([n, label]) => (
-          <div key={label} className="grid justify-items-center gap-1 px-4">
-            <dd className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-none font-semibold tracking-[-0.04em] text-strong tabular-nums">
-              <DigitRoll value={count.value(n)} />
-            </dd>
-            <dt className="text-base text-muted">{label}</dt>
-          </div>
-        ))}
-      </dl>
-
-      {/* Geniş vitrin: ürün ekranı neredeyse gerçek boyutunda; yüzen parçalar süs (kartın adı ne olduğunu söyler). */}
-      <div className="relative mx-auto w-full max-w-6xl">
-        <ShotCard title="İşe Alım Süreci" description="Aşamalar sırayla kapanır; sayaçlar, ilerleme ve ayrıntı paneli birlikte güncellenir." meta={["Pusula", "Ürün Ekranı"]} titleAs="h2" fit={1040} inset={0.04} tone="surface">
-          <ProcessScene />
-        </ShotCard>
-        {/* Yüzen parçalar sayfa genişliğini AŞMAZ: bildirim kuyunun üst kenarına oturur, onay şeridi
-            alt payda ortalı (sahnenin satırlarını örtmez).
-            Alt kenar künye satırının üstünden ölçülür; dar ekranda gizli (sahne zaten küçük). */}
-        <div aria-hidden inert className="pointer-events-none absolute inset-x-0 top-0 bottom-[4.75rem] hidden lg:block">
-          <div className="kh-float absolute -top-6 right-10 flex items-center gap-2 rounded-2xl bg-overlay px-4 py-3 text-base text-strong shadow-floating ring-1 ring-line">
-            <StatusIcon status="done" /> PS-3986 Tamamlandı
-          </div>
-          <div className="kh-float kh-float-b absolute bottom-2 left-1/2 w-[26rem] max-w-[calc(100%-3rem)] -translate-x-1/2 rounded-2xl bg-overlay p-1.5 shadow-floating ring-1 ring-line">
-            <ApprovalStrip person={{ name: "Selin Başaran" }} />
-          </div>
-        </div>
+      <div className="kh-in" style={step(3)}>
+        <CoverStage theme={theme} palette={palette} />
       </div>
     </section>
   );
 }
 
-function CalmCover({ palette, theme, onPick, onTheme }: { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void }) {
+function CalmCover(look: LookProps) {
   return (
     <div className="min-h-dvh overflow-x-clip bg-page text-body">
-      {/* Dar ekranda yüzen bölüm butonu kahraman geçilene dek ve aşağı kaydırırken gizli: içeriği örtmez. */}
-      <RulerToc
-        mobileAutoHide
-        label="Bu Sayfada"
-        sections={[
-          { id: "kapak-giris", label: "Hoş Geldin" },
-          { id: "kapak-sekmeler", label: "Katalog" },
-          { id: "kapak-kunye", label: "Künye" },
-        ]}
-      />
-      <main className="mx-auto grid max-w-6xl gap-20 px-5 pt-14 pb-12 sm:gap-28 sm:px-8 sm:pt-20">
-        <CalmHero palette={palette} theme={theme} onPick={onPick} onTheme={onTheme} />
-        <section id="kapak-sekmeler" aria-label="Katalog" className="grid gap-8">
+      <main className="grid grid-cols-[minmax(0,1fr)] gap-24 pt-10 pb-12 sm:gap-36 sm:pt-14">
+        <Opening {...look} />
+        <ExampleWall theme={look.theme} palette={look.palette} />
+        <Playground />
+        <PaletteStrips {...look} />
+        <section id="kapak-sekmeler" aria-labelledby="kapak-basla" className="mx-auto grid w-full max-w-6xl gap-8 px-5 sm:px-8">
+          <h2 id="kapak-basla" className="font-display text-[clamp(2rem,4.6vw,3.5rem)] leading-[1.04] font-semibold tracking-[-0.04em] text-balance text-strong">
+            Projene Al <span className="text-soft">Tek Komut Yeter</span>
+          </h2>
           <Tabs
             aria-label="Tanıtım Bölümleri"
-            className="[&>[role=tablist]]:mx-auto"
             items={[
-              { value: "akis", label: "Akış", panel: <div className="mx-auto max-w-5xl"><CalmShots /></div> },
-              { value: "harita", label: "Harita", panel: <div className="mx-auto max-w-5xl"><CalmMap /></div> },
-              { value: "paletler", label: "Paletler", panel: <div className="mx-auto max-w-3xl"><CalmPalettes palette={palette} theme={theme} onPick={onPick} onTheme={onTheme} /></div> },
-              { value: "kurulum", label: "Kurulum", panel: <div className="mx-auto max-w-3xl"><CalmInstall /></div> },
+              { value: "kurulum", label: "Kurulum", panel: <StartWays /> },
+              { value: "harita", label: "Harita", panel: <CalmMap /> },
             ]}
           />
         </section>
-        <div id="kapak-kunye" className="mx-auto w-full max-w-5xl">
+        <div id="kapak-kunye" className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <Colophon />
         </div>
       </main>
@@ -1156,10 +901,23 @@ export const Overview: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Tek Kimlik On Palet ve İki Tema");
     await expect(canvas.getByRole("link", { name: "Örnekleri Gez" })).toHaveAttribute("target", "_top");
-    await fireEvent.click(canvas.getByRole("tab", { name: "Paletler" }));
-    await expect(await canvas.findByRole("radio", { name: "Yeşil" })).toBeInTheDocument();
+    // The stage steps in place: the chosen example is the pressed one, and its link follows.
+    const pick = canvas.getByRole("button", { name: "Trafik Raporu" });
+    await fireEvent.click(pick);
+    await expect(pick).toHaveAttribute("aria-pressed", "true");
+    await expect(await canvas.findByRole("link", { name: "Örneği Aç: Trafik Raporu" })).toHaveAttribute("target", "_top");
+    // A kind chip rearranges the wall.
+    await fireEvent.click(canvas.getByRole("button", { name: /^Landing/ }));
+    await expect(await canvas.findByRole("link", { name: /Landing Örneğini Gör/ })).toBeInTheDocument();
+    await expect(canvas.getByRole("radio", { name: "Yeşil" })).toBeInTheDocument();
     await fireEvent.click(canvas.getByRole("tab", { name: "Harita" }));
     await expect(await canvas.findByRole("navigation", { name: "Katalog Haritası" })).toBeInTheDocument();
+    // The contrast check runs right after this: on a busy machine it read the old title half faded.
+    await waitFor(() => {
+      const titles = [...canvasElement.querySelectorAll("[data-stage-title]")];
+      expect(titles.map((title) => getComputedStyle(title).opacity)).toEqual(["1"]);
+    }, { timeout: 5000 });
+    await settle();
   }),
 };
 

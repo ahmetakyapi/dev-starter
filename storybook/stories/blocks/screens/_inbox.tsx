@@ -1,8 +1,8 @@
 "use client";
 
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Archive, ArrowLeft, Bot, CircleCheck, Clock, CreditCard, Sparkles, UserPlus } from "lucide-react";
-import { useState, useSyncExternalStore } from "react";
-import { AppShell } from "@/components/ui/app-shell";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +13,8 @@ import { Sheet } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { Screen } from "../../_lib/Frame";
-import { BRAND, ContentBar, NAV, ROUTES, ShellCommands, SignOutButton, USER } from "../_shared";
+import { ContentBar, ROUTES, NAV } from "../_shared";
+import { ScreenShell } from "../_screen-shell";
 
 /* --- Veri ---------------------------------------------------------------- */
 
@@ -202,16 +203,41 @@ function TicketRow({ ticket, selected, onSelect }: { ticket: Ticket; selected: b
 }
 
 /** `inSheet`: the sheet title already shows the ticket number. */
-function TicketDetail({ ticket, inSheet, onBack, onArchive }: { ticket: Ticket; inSheet?: boolean; onBack?: () => void; onArchive: () => void }) {
+type TicketAction = { kind: "assign"; to: string } | { kind: "defer" } | { kind: "delegate" } | { kind: "resolve" };
+
+const TEAM = ["Deniz Akın", "Mert Aksoy", "Zeynep Kaya"] as const;
+
+function TicketDetail({ ticket, inSheet, onBack, onArchive, onAction }: { ticket: Ticket; inSheet?: boolean; onBack?: () => void; onArchive: () => void; onAction: (action: TicketAction) => void }) {
   const [reply, setReply] = useState("");
+  const [short, setShort] = useState(false);
+  const [assignee, setAssignee] = useState("");
+  const [delegating, setDelegating] = useState<"idle" | "busy" | "done">("idle");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const suggestion = ticket.suggestion && short ? `${ticket.suggestion.split(". ")[0].replace(/\.$/, "")}.` : ticket.suggestion;
   return (
     <article aria-labelledby={`${ticket.id}-konu`} className="flex min-h-full flex-col">
       <div className="flex items-center gap-1 border-b border-line-soft px-3 py-2 sm:px-4">
         {onBack ? <IconButton icon={ArrowLeft} aria-label="Listeye Dön" size="sm" onClick={onBack} /> : null}
         {inSheet ? null : <span className="text-small font-medium text-muted tabular-nums">{ticket.id}</span>}
         <div className="ml-auto flex items-center gap-1">
-          <IconButton icon={UserPlus} aria-label="Ata" size="sm" />
-          <IconButton icon={Clock} aria-label="Ertele" size="sm" />
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<IconButton icon={UserPlus} aria-label="Ata" size="sm" />} />
+            <DropdownMenuContent align="end">
+              {TEAM.map((name) => (
+                <DropdownMenuItem
+                  key={name}
+                  onClick={() => {
+                    setAssignee(name);
+                    onAction({ kind: "assign", to: name });
+                  }}
+                >
+                  {name}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <IconButton icon={Clock} aria-label="Ertele" size="sm" onClick={() => onAction({ kind: "defer" })} />
           <IconButton icon={Archive} aria-label="Arşivle" size="sm" onClick={onArchive} />
         </div>
       </div>
@@ -226,7 +252,7 @@ function TicketDetail({ ticket, inSheet, onBack, onArchive }: { ticket: Ticket; 
               {PRIORITY[ticket.priority].label} Öncelik
             </Badge>
             <Badge variant="outline">{ticket.topic}</Badge>
-            {ticket.mine ? <Badge tone="primary">Sana Atandı</Badge> : null}
+            {assignee ? <Badge tone="primary">{assignee} Üstlendi</Badge> : ticket.mine ? <Badge tone="primary">Sana Atandı</Badge> : null}
           </div>
           <div className="flex items-center gap-3">
             <Avatar name={ticket.from} size="md" />
@@ -251,19 +277,25 @@ function TicketDetail({ ticket, inSheet, onBack, onArchive }: { ticket: Ticket; 
               <Sparkles aria-hidden strokeWidth={1.75} className="text-primary-ink" />
               Asistanın Yanıt Önerisi
             </h3>
-            <p className="mt-2 text-base text-body">{ticket.suggestion}</p>
+            <p className="mt-2 text-base text-body">{suggestion}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button variant="secondary" size="sm" onClick={() => setReply(ticket.suggestion ?? "")}>
+              <Button variant="secondary" size="sm" onClick={() => setReply(suggestion ?? "")}>
                 Yanıta Ekle
               </Button>
-              <Button variant="ghost" size="sm">
-                Daha Kısa Yaz
+              <Button variant="ghost" size="sm" onClick={() => setShort(!short)}>
+                {short ? "Uzun Hali" : "Daha Kısa Yaz"}
               </Button>
             </div>
           </section>
         ) : null}
 
-        <form onSubmit={(event) => event.preventDefault()} className="grid gap-3">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (reply.trim()) onAction({ kind: "resolve" });
+          }}
+          className="grid gap-3"
+        >
           <Textarea
             label={`${ticket.from.split(" ")[0]} için Yanıt`}
             value={reply}
@@ -272,7 +304,25 @@ function TicketDetail({ ticket, inSheet, onBack, onArchive }: { ticket: Ticket; 
             minRows={3}
           />
           <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="secondary">Ajana Devret</Button>
+            {delegating === "done" ? (
+              <p role="status" className="me-auto self-center text-small text-strong">
+                Ajan taslağı hazırladı; göndermeden önce oku.
+              </p>
+            ) : null}
+            <Button
+              variant="secondary"
+              aria-disabled={delegating === "busy"}
+              onClick={() => {
+                setDelegating("busy");
+                timer.current = window.setTimeout(() => {
+                  setDelegating("done");
+                  setReply(ticket.suggestion ?? `Merhaba ${ticket.from.split(" ")[0]}, talebini aldık. Kontrol edip bugün içinde dönüş yapacağız.`);
+                  onAction({ kind: "delegate" });
+                }, 900);
+              }}
+            >
+              {delegating === "busy" ? "Ajan Yazıyor…" : "Ajana Devret"}
+            </Button>
             <Button type="submit" variant="brand" disabled={!reply.trim()}>
               Yanıtla ve Çöz
             </Button>
@@ -307,6 +357,21 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
   const visible = tickets.filter((t) => (filter === "okunmamis" ? t.unread : filter === "bana" ? t.mine : true));
   const selected = tickets.find((t) => t.id === selectedId) ?? null;
 
+  const [notice, setNotice] = useState<{ text: string; before: readonly Ticket[] } | null>(null);
+
+  function act(id: string, action: TicketAction) {
+    if (action.kind === "delegate") return;
+    if (action.kind === "assign") {
+      setTickets((list) => list.map((t) => (t.id === id ? { ...t, mine: action.to === TEAM[0] } : t)));
+      return;
+    }
+    const rest = tickets.filter((t) => t.id !== id);
+    setNotice({ text: action.kind === "defer" ? `${id} yarın 09:00'a ertelendi.` : `${id} yanıtlandı ve çözüldü.`, before: tickets });
+    setTickets(rest);
+    setSelectedId(rest[0]?.id ?? null);
+    setSheetOpen(false);
+  }
+
   function select(id: string) {
     setSelectedId(id);
     setTickets((list) => list.map((t) => (t.id === id ? { ...t, unread: false } : t)));
@@ -315,6 +380,7 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
 
   function archive(id: string) {
     const rest = tickets.filter((t) => t.id !== id);
+    setNotice({ text: `${id} arşivlendi.`, before: tickets });
     setTickets(rest);
     setSelectedId(rest[0]?.id ?? null);
     setSheetOpen(false);
@@ -324,15 +390,12 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
 
   return (
     <Screen>
-      <AppShell
-        brand={BRAND}
+      <ScreenShell
         groups={NAV.map((group) => ({
           ...group,
           items: group.items.map((item) => (item.href === ROUTES.gelen ? { ...item, badge: unreadCount } : item)),
         }))}
         current={ROUTES.gelen}
-        user={USER}
-        userAction={<SignOutButton />}
         className="h-dvh min-h-0"
       >
         <div className="flex h-full flex-col">
@@ -343,6 +406,21 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
             />
           </ContentBar>
 
+          {notice ? (
+            <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft bg-primary-wash px-4 py-1">
+              <p className="text-base text-strong">{notice.text}</p>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setTickets(notice.before);
+                  setNotice(null);
+                }}
+              >
+                Geri Al
+              </Button>
+            </div>
+          ) : null}
           <div className="flex min-h-0 flex-1">
             <section
               aria-label="Talepler"
@@ -359,7 +437,7 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
             {wide ? (
               <div className="hidden min-w-0 flex-1 overflow-y-auto lg:block">
                 {selected ? (
-                  <TicketDetail key={selected.id} ticket={selected} onArchive={() => archive(selected.id)} />
+                  <TicketDetail key={selected.id} ticket={selected} onAction={(action) => act(selected.id, action)} onArchive={() => archive(selected.id)} />
                 ) : (
                   <p className="grid h-full place-items-center text-base text-muted">Bir talep seç.</p>
                 )}
@@ -367,14 +445,13 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
             ) : null}
           </div>
         </div>
-      </AppShell>
+      </ScreenShell>
 
       {!wide && selected ? (
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title={selected.id} className="max-h-[92dvh]">
-          <TicketDetail key={selected.id} ticket={selected} inSheet onArchive={() => archive(selected.id)} />
+          <TicketDetail key={selected.id} ticket={selected} inSheet onAction={(action) => act(selected.id, action)} onArchive={() => archive(selected.id)} />
         </Sheet>
       ) : null}
-      <ShellCommands />
     </Screen>
   );
 }

@@ -469,6 +469,8 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
         <AppShell
           brand={BRAND}
           groups={nav}
+          // Short rows on a mouse so more groups fit at 900 px; touch keeps 44 px.
+          density="compact"
           current={href(loadingPage ?? route.page)}
           user={{ name: currentUser().name, detail: session.viewAs ? `${ROLES.find((r) => r.id === session.viewAs)?.label} olarak görüntüleniyor` : ME.role }}
           userAction={

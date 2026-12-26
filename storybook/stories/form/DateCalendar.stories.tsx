@@ -1,17 +1,53 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { expect, userEvent, within } from "storybook/test";
+import { Button } from "@/components/ui/Button";
 import { DateCalendar, type DateRange } from "@/components/ui/date-calendar";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { hydrateReduced } from "../_lib/hydrate";
+import { useTask } from "../_lib/useTask";
 import { settle } from "./_a11y";
 import { NOV, dayLabel, isSunday } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const range = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
 
 /** Takvim kendi kartında durur: gri kuyu içinde beyaz karo. */
 function Card({ children }: { children: ReactNode }) {
   return <div className="w-full max-w-[22rem] rounded-lg bg-overlay p-3 shadow-raised">{children}</div>;
+}
+
+/** The day picked in the calendar is read out under it, and can be booked. */
+function Booking(props: ComponentProps<typeof DateCalendar>) {
+  const [day, setDay] = useState<Date | null>(props.mode === "range" ? null : ((props.defaultValue as Date | null | undefined) ?? null));
+  const [booked, setBooked] = useState<Date | null>(null);
+  const { busy, run } = useTask();
+  if (props.mode === "range")
+    return (
+      <Card>
+        <DateCalendar {...props} />
+      </Card>
+    );
+  const saved = day !== null && booked?.getTime() === day.getTime();
+  return (
+    <div className="grid justify-items-center gap-3">
+      <Card>
+        <DateCalendar
+          {...props}
+          onValueChange={(next) => {
+            setDay(next);
+            props.onValueChange?.(next);
+          }}
+        />
+      </Card>
+      <p role="status" className="text-center text-small text-muted">
+        {day ? (saved ? `${dayLabel.format(day)} için randevu alındı.` : dayLabel.format(day)) : "Bir gün seçin."}
+      </p>
+      <Button aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined} disabled={!day || saved} onClick={() => day && run("book", () => setBooked(day))}>
+        {busy ? "Kaydediliyor" : saved ? "Randevu Alındı" : "Randevu Al"}
+      </Button>
+    </div>
+  );
 }
 
 function RangeDemo() {
@@ -65,9 +101,7 @@ const meta = {
   },
   render: (args) => (
     <Frame width="sm">
-      <Card>
-        <DateCalendar {...args} />
-      </Card>
+      <Booking key={String(args.mode)} {...args} />
     </Frame>
   ),
 } satisfies Meta<typeof DateCalendar>;
@@ -77,7 +111,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: dayLabel.format(NOV(5)) }));
     await userEvent.keyboard("{ArrowRight}");
@@ -86,7 +120,9 @@ export const Default: Story = {
     await expect(canvas.getByRole("button", { name: dayLabel.format(NOV(13)) })).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("button", { name: dayLabel.format(NOV(13)) }).closest("td")).toHaveAttribute("aria-selected", "true");
-  },
+    await userEvent.click(canvas.getByRole("button", { name: "Randevu Al" }));
+    await expect(await canvas.findByText(`${dayLabel.format(NOV(13))} için randevu alındı.`, undefined, { timeout: 3000 })).toBeVisible();
+  }),
 };
 
 export const SingleDay: Story = {
@@ -176,7 +212,12 @@ function PresetDemo() {
   return (
     <Frame width="sm">
       <Card>
-        <button type="button" onClick={() => setValue(new Date(2027, 2, 5))} className="mb-2 min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong">
+        <button
+          type="button"
+          aria-pressed={value?.getTime() === new Date(2027, 2, 5).getTime()}
+          onClick={() => setValue(new Date(2027, 2, 5))}
+          className="mb-2 min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong aria-pressed:bg-primary-wash aria-pressed:text-primary-ink"
+        >
           5 Mart 2027
         </button>
         <DateCalendar label="Teslim Günü" value={value} onValueChange={setValue} />
@@ -205,7 +246,9 @@ export const ChangedFromOutside: Story = {
 /** Seçilen günü haftanın pazartesisine çeken hafta seçici. */
 function WeekDemo() {
   const [value, setValue] = useState<Date | null>(new Date(2026, 11, 16));
+  // A regression fixture: pressing another day of the chosen week is meant to change nothing.
   return (
+    <div data-specimen>
     <Card>
       <DateCalendar
         label="Hafta"
@@ -213,6 +256,7 @@ function WeekDemo() {
         onValueChange={(d) => setValue(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)))}
       />
     </Card>
+    </div>
   );
 }
 

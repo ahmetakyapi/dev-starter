@@ -138,10 +138,10 @@ export function ProfileIntroCell() {
         name="Ece Doğan"
         titleAs="h2"
         updated="2026-10-30"
-        cta={{ label: "Görüşme Planla", href: "#gorusme" }}
+        cta={{ label: "Görüşme Planla", href: "#b-profile-intro" }}
         links={[
           { label: "Sosyal Ağ", href: "https://ornek.example/ece", icon: AtSign, motion: "bounce" },
-          { label: "Yazılar", href: "#yazilar", icon: PenLine, motion: "wiggle" },
+          { label: "Yazılar", href: "#b-profile-intro", icon: PenLine, motion: "wiggle" },
         ]}
         email="ece@ornek.example"
       >
@@ -155,8 +155,8 @@ export function GlideLinkCell() {
   return (
     <Cell file="glide-link" name="Kayan Alt Çizgi" note="Logo duvarı yerine düz metin müşteri listesi; çizgi soldan süpürülür." span={3} align="stretch" size="sm">
       <p className="max-w-sm text-body text-strong">
-        Birlikte çalıştıklarım: <GlideLink href="#a">{CAFES[0].label}</GlideLink>, <GlideLink href="#b">{CAFES[1].label}</GlideLink>,{" "}
-        <GlideLink href="#c">{CAFES[2].label}</GlideLink>.
+        Birlikte çalıştıklarım: <GlideLink href="#b-glide-link">{CAFES[0].label}</GlideLink>, <GlideLink href="#b-glide-link">{CAFES[1].label}</GlideLink>,{" "}
+        <GlideLink href="#b-glide-link">{CAFES[2].label}</GlideLink>.
       </p>
     </Cell>
   );

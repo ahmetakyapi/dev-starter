@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ProductTour, type TourStep } from "@/components/ui/product-tour";
 import { Button } from "@/components/ui/Button";
+import { testOnly } from "../_lib/testOnly";
 
 const STEPS: TourStep[] = [
   { target: "arama", title: "Ara", body: "Talep, müşteri ya da sipariş numarasıyla ara." },
@@ -12,6 +13,7 @@ const STEPS: TourStep[] = [
 
 function Screen({ steps = STEPS, onFinish }: { steps?: readonly TourStep[]; onFinish?: () => void }) {
   const [open, setOpen] = useState(false);
+  const [added, setAdded] = useState(0);
   return (
     <div className="grid min-h-dvh content-start gap-6 p-6">
       <div className="flex items-center justify-between gap-3">
@@ -19,14 +21,17 @@ function Screen({ steps = STEPS, onFinish }: { steps?: readonly TourStep[]; onFi
         <Button onClick={() => setOpen(true)}>Turu Başlat</Button>
       </div>
       <div data-tour="ozet" className="grid gap-3 sm:grid-cols-3">
-        {["Açık Talep 8", "Bugün Çözülen 5", "Ortalama Yanıt 6 dk"].map((t) => (
+        {[`Açık Talep ${8 + added}`, "Bugün Çözülen 5", "Ortalama Yanıt 6 dk"].map((t) => (
           <div key={t} className="rounded-xl bg-overlay p-4 text-title font-semibold text-strong shadow-raised sm:p-5">
             {t}
           </div>
         ))}
       </div>
-      <div className="flex justify-end">
-        <Button data-tour="yeni" variant="secondary">
+      <div className="flex items-center justify-end gap-3">
+        <p role="status" className="min-w-0 text-small text-muted">
+          {added ? `Talep #${1042 + added} açıldı.` : ""}
+        </p>
+        <Button data-tour="yeni" variant="secondary" onClick={() => setAdded((n) => n + 1)}>
           Yeni Talep
         </Button>
       </div>
@@ -58,7 +63,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
     const start = canvas.getByRole("button", { name: "Turu Başlat" });
@@ -73,7 +78,9 @@ export const Default: Story = {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(page.queryByRole("dialog")).toBeNull());
     await expect(start).toHaveFocus();
-  },
+    await userEvent.click(canvas.getByRole("button", { name: "Yeni Talep" }));
+    await expect(canvas.getByText("Açık Talep 9")).toBeVisible();
+  }),
 };
 
 const WITH_MISSING: TourStep[] = [

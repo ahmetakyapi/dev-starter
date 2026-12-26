@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { MultiAgentChatScreen, STARTERS, REPLIES } from "./_multi-agent-chat";
 
 const meta = {
@@ -42,5 +42,8 @@ export const Interactive: Story = {
     // Mesaj solarak girer: önce DOM'da, sonra görünür.
     const reply = await within(log).findByText(REPLIES.pazarlama, {}, { timeout: 4000 });
     await waitFor(() => expect(reply).toBeVisible());
+    await userEvent.click(canvas.getByRole("button", { name: "Çıkış Yap" }));
+    const ask = within(await screen.findByRole("dialog", { name: "Çıkış Yapılsın mı?" }));
+    await userEvent.click(ask.getByRole("button", { name: "Vazgeç" }));
   },
 };

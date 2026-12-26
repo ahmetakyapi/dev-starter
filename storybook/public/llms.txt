@@ -352,9 +352,9 @@ Tasarım token'ları `app/dev-starter.css` olarak gelir; koyu tema `<html data-t
 
 ### Landing
 
-- [SaaS Açılış Sayfası](https://dev-starter-storybook.vercel.app/landings?example=landing-saas): Hero, logolar, özellikler, süreç, görüşler, fiyat, SSS ve kapanış. Yeni ürün için hazır iskelet. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-saas.json`
-- [Pusula Tanıtımı](https://dev-starter-storybook.vercel.app/landings?example=landing-support): Destek ürününün tanıtımı: canlı gelen kutusu sahnesi ve ayrıntılı ürün bölümleri. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-support.json`
 - [Tek Ürün Satış Sayfası](https://dev-starter-storybook.vercel.app/landings?example=landing-product): Galeri ve satın alma kutusu yan yana; tek bir fiziksel ürünü satıyorsan. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-product.json`
+- [Pusula Tanıtımı](https://dev-starter-storybook.vercel.app/landings?example=landing-support): Destek ürününün tanıtımı: canlı gelen kutusu sahnesi ve ayrıntılı ürün bölümleri. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-support.json`
+- [SaaS Açılış Sayfası](https://dev-starter-storybook.vercel.app/landings?example=landing-saas): Hero, logolar, özellikler, süreç, görüşler, fiyat, SSS ve kapanış. Yeni ürün için hazır iskelet. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-saas.json`
 - [Etkinlik Sayfası](https://dev-starter-storybook.vercel.app/landings?example=landing-event): Tarih, program ve kayıt; kontenjan ve canlı yayın durumlarıyla. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-event.json`
 - [Yazılar](https://dev-starter-storybook.vercel.app/landings?example=landing-blog): Öne çıkan tek yazı ve konuya göre süzülen sade liste. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-blog.json`
 - [Sürüm Notları](https://dev-starter-storybook.vercel.app/landings?example=landing-release-notes): Tarih sütunlu değişiklik akışı; tür süzgeci ve abonelikle. Kurulum: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/landing-release-notes.json`

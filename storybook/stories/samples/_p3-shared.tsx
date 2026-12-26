@@ -16,9 +16,11 @@ import {
   Webhook,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
-import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
+import type { ComponentProps, ReactNode } from "react";
+import { type ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
+
+import { LiveShell } from "./_live-shell";
 
 /**
  * Üç uygulama örnek sayfasının ortak parçaları (Şablon Galerisi, Entegrasyonlar,
@@ -82,6 +84,8 @@ export function SampleShell({
   current,
   user,
   crumbs,
+  views,
+  commands,
   children,
 }: {
   brand: string;
@@ -91,10 +95,15 @@ export function SampleShell({
   user: { name: string; detail: string };
   /** Üst çubuktaki yol: "Çalışma Alanı › Şablonlar". */
   crumbs: readonly string[];
+  /** The other places of the sidebar. */
+  views?: ComponentProps<typeof LiveShell>["views"];
+  commands?: ComponentProps<typeof LiveShell>["commands"];
   children: ReactNode;
 }) {
   return (
-    <AppShell
+    <LiveShell
+      views={views}
+      commands={commands}
       brand={{
         name: brand,
         href: current,
@@ -115,7 +124,7 @@ export function SampleShell({
         </nav>
         <div className="min-w-0 flex-1 px-4 py-6 sm:px-6">{children}</div>
       </div>
-    </AppShell>
+    </LiveShell>
   );
 }
 

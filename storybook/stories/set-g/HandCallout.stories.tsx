@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
+import { useState } from "react";
+import { expect, userEvent, within } from "storybook/test";
 import { HandCallout } from "@/components/ui/hand-callout";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { hydrateReduced } from "../_lib/hydrate";
@@ -49,11 +50,30 @@ export const Directions: Story = {
 
 export const AsButton: Story = {
   name: "Buton Olarak",
-  render: () => (
-    <Frame>
-      <HandCallout onClick={() => {}}>Demoyu Aç</HandCallout>
-    </Frame>
-  ),
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    return (
+      <Frame>
+        <div className="grid justify-items-center gap-4">
+          <HandCallout onClick={() => setOpen((value) => !value)}>{open ? "Demoyu Kapat" : "Demoyu Aç"}</HandCallout>
+          {open ? (
+            <div role="status" className="w-full max-w-sm">
+            <ol className="grid gap-2 rounded-xl bg-overlay p-4 text-base text-body shadow-raised">
+              <li>1. Müşteri listesini sürükleyip bırak.</li>
+              <li>2. Hatırlatma gününü seç.</li>
+              <li>3. İlk e-postayı önizle ve gönder.</li>
+            </ol>
+            </div>
+          ) : null}
+        </div>
+      </Frame>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Demoyu Aç" }));
+    await expect(canvas.getByRole("status")).toBeInTheDocument();
+  },
 };
 
 export const HydratedReducedMotion: Story = {

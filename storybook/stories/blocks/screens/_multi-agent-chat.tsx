@@ -3,14 +3,14 @@
 import { SquarePen } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AgentPlan } from "@/components/ui/agent-plan";
-import { AppShell } from "@/components/ui/app-shell";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
 import { ChatComposer } from "@/components/ui/chat-composer";
 import { ChatThread, type ChatMessage } from "@/components/ui/chat-thread";
 import { IconButton } from "@/components/ui/icon-button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Screen } from "../../_lib/Frame";
-import { BRAND, ContentBar, NAV, ROUTES, ShellCommands, SignOutButton, USER } from "../_shared";
+import { ContentBar, ROUTES } from "../_shared";
+import { ScreenShell, useAttachment } from "../_screen-shell";
 
 /* --- Ekip ---------------------------------------------------------------- */
 
@@ -170,14 +170,15 @@ export function MultiAgentChatScreen({ start }: MultiAgentChatScreenProps) {
   }
 
   const empty = messages.length === 0 && !busy;
+  const file = useAttachment();
 
   return (
     <Screen>
-      <AppShell brand={BRAND} groups={NAV} current={ROUTES.ekip} user={USER} userAction={<SignOutButton />} className="h-dvh min-h-0">
+      <ScreenShell current={ROUTES.ekip} className="h-dvh min-h-0">
         <div className="flex h-full flex-col">
           <ContentBar title={empty ? "Ajan Ekibi" : "Kasım Kampanyası"} meta={empty ? undefined : "3 ajan · Bugün 14:01"}>
             <AvatarGroup people={AGENTS} size="sm" label="Sohbetteki Ajanlar" className="mr-1 hidden sm:flex [&>*]:ring-overlay" />
-            <IconButton icon={SquarePen} aria-label="Yeni Sohbet" size="sm" onClick={() => {
+            <IconButton icon={SquarePen} aria-label="Yeni Sohbet" size="sm" disabled={empty} onClick={() => {
                 stop();
                 setMessages([]);
               }} />
@@ -208,6 +209,7 @@ export function MultiAgentChatScreen({ start }: MultiAgentChatScreenProps) {
                 size="sm"
               />
             </div>
+            {file.node}
             <ChatComposer
               onSend={send}
               onStop={stop}
@@ -215,12 +217,11 @@ export function MultiAgentChatScreen({ start }: MultiAgentChatScreenProps) {
               model="Fable 5"
               placeholder={recipient === "hepsi" ? "Ekibe bir hedef ya da soru yaz" : `${agentOf(recipient).name} ajanına yaz`}
               label="Ekibe Mesaj"
-              onAttach={() => undefined}
+              onAttach={file.attach}
             />
           </div>
         </div>
-      </AppShell>
-      <ShellCommands />
+      </ScreenShell>
     </Screen>
   );
 }

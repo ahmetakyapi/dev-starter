@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { FileDiff, parsePatch, type DiffLine } from "@/components/ui/file-diff";
@@ -86,11 +87,26 @@ export const FromPatch: Story = {
   args: {
     path: "lib/kargo.ts",
     lines: parsePatch(YAMA),
-    action: (
-      <button type="button" className="min-h-11 rounded-md px-2 text-small font-semibold text-body hover:text-strong">
-        Geri Al
-      </button>
-    ),
+  },
+  render: function Render(args) {
+    const [reverted, setReverted] = useState(false);
+    return reverted ? (
+      <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface p-4">
+        <p className="text-base text-body">{args.path} eski haline döndü.</p>
+        <Button size="sm" variant="secondary" onClick={() => setReverted(false)}>
+          Değişikliği Geri Getir
+        </Button>
+      </div>
+    ) : (
+      <FileDiff
+        {...args}
+        action={
+          <button type="button" onClick={() => setReverted(true)} className="min-h-11 rounded-md px-2 text-small font-semibold text-body hover:text-strong">
+            Geri Al
+          </button>
+        }
+      />
+    );
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -98,6 +114,8 @@ export const FromPatch: Story = {
     // Numaralar yama başlığından: ilk satır 12.
     await expect(canvas.getAllByRole("row")[1]).toHaveTextContent(/^1212/);
     await expect(canvas.getByRole("button", { name: "Geri Al" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Al" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent("eski haline döndü");
   },
 };
 

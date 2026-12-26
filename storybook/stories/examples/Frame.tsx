@@ -41,7 +41,7 @@ const PATIENCE = 30_000;
  * document is loaded once; changing the example, theme or palette goes through
  * the preview inside it, so stepping is quick and nothing flashes white.
  */
-export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe }: { storyId: string; title: string; device: Device; theme: string; palette: string; onSwipe: (step: 1 | -1) => void }) {
+export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe, onShown }: { storyId: string; title: string; device: Device; theme: string; palette: string; onSwipe: (step: 1 | -1) => void; onShown?: (storyId: string) => void }) {
   const well = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
@@ -53,12 +53,24 @@ export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe }:
   const wanted = useRef(storyId);
   const swipe = useRef(onSwipe);
   swipe.current = onSwipe;
+  const told = useRef(onShown);
+  told.current = onShown;
 
   useEffect(() => {
     const node = well.current!;
     const observer = new ResizeObserver(([entry]) => setBox({ width: entry.contentRect.width, height: entry.contentRect.height }));
     observer.observe(node);
     return () => observer.disconnect();
+  }, []);
+
+  // The preview inside talks to its parent window, which is a preview too: its "globals updated"
+  // (the look it was loaded with) undid a palette chosen here meanwhile. We use its channel directly.
+  useEffect(() => {
+    const mute = (event: MessageEvent) => {
+      if (frame.current && event.source === frame.current.contentWindow) event.stopImmediatePropagation();
+    };
+    window.addEventListener("message", mute, true);
+    return () => window.removeEventListener("message", mute, true);
   }, []);
 
   useEffect(() => {
@@ -95,6 +107,7 @@ export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe }:
         if (id !== wanted.current) void win.__STORYBOOK_PREVIEW__?.onSetCurrentStory({ storyId: wanted.current, viewMode: "story" });
         ready.current = true;
         setShown(String(id));
+        told.current?.(String(id));
         // Late is still fine: a slow connection draws after the message and takes it away.
         if (id === wanted.current) setFailed(false);
       };
@@ -126,12 +139,17 @@ export function DeviceFrame({ storyId, title, device, theme, palette, onSwipe }:
   // Desktop fills the well; phone and tablet keep the device height when it fits.
   const height = device === "desktop" || native ? box.height / scale : Math.min(spec.height, box.height / scale);
   const loading = waiting && !failed;
+  // Only a change of device is animated; a resized window follows at once. The duration of a
+  // running transition is fixed when it starts, so the next render may set it back.
+  const drawnAs = useRef(device);
+  const morph = drawnAs.current !== device;
+  drawnAs.current = device;
 
   return (
     <div ref={well} className="relative grid h-full min-h-0 min-w-0 place-items-start justify-items-center overflow-hidden">
       <div
-        className={cn("relative overflow-hidden bg-page", !native && "rounded-lg shadow-floating ring-1 ring-line")}
-        style={{ width: width * scale, height: height * scale }}
+        className={cn("relative overflow-hidden bg-page transition-[width,height] ease-brand motion-reduce:transition-none", !native && "rounded-lg shadow-floating ring-1 ring-line")}
+        style={{ width: width * scale, height: height * scale, transitionDuration: morph ? "480ms" : "0ms" }}
         aria-busy={loading}
       >
         {box.width ? (

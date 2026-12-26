@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { FramedHero } from "@/components/ui/framed-hero";
 import { Wallpaper } from "@/components/ui/wallpaper";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 
 function PillNav() {
   return (
@@ -13,7 +14,7 @@ function PillNav() {
     >
       <span className="mr-3 text-base font-semibold">Pusula</span>
       {["Ürün", "Fiyat", "Belgeler"].map((item) => (
-        <a key={item} href={`#${item}`} className="hidden min-h-9 items-center rounded-full px-3 text-base opacity-85 hover:opacity-100 sm:inline-flex">
+        <a key={item} href={`#${item === "Ürün" ? "urun" : item === "Fiyat" ? "fiyat" : "belgeler"}`} className="hidden min-h-9 items-center rounded-full px-3 text-base opacity-85 hover:opacity-100 sm:inline-flex">
           {item}
         </a>
       ))}
@@ -53,6 +54,25 @@ const meta = {
       },
     },
   },
+  render: (args) => (
+    <div className="bg-page">
+      <FramedHero {...args} />
+      <Targets
+        items={[
+          ...(args.nav
+            ? ([
+                ["urun", "Ürün", "Mağaza, kargo ve kasa kayıtları tek sipariş satırında birleşir."],
+                ["fiyat", "Fiyat", "Ayda 500 siparişe kadar ücretsiz. Sonrası aylık ₺749."],
+                ["belgeler", "Belgeler", "Kurulum rehberi, veri aktarımı ve programlama arayüzü."],
+                ["giris", "Giriş Yap", "Mağaza e-postanla gir; iki adımlı doğrulama açık."],
+              ] as const)
+            : []),
+          ["basla", "Ücretsiz Dene", "14 gün, kart istemeden. İlk mağaza bağlantısı yaklaşık beş dakika."],
+          ["demo", "Demo İzle", "Geciken bir paketin listenin başına çıkışını üç dakikada gör."],
+        ]}
+      />
+    </div>
+  ),
   args: {
     background: <div className="bg-horizon-midnight" />,
     nav: <PillNav />,
@@ -97,6 +117,9 @@ export const Default: Story = {
 export const Landscape: Story = {
   name: "Manzara Zemini",
   args: { background: <Wallpaper scene="summit" /> },
+  play: async ({ canvasElement }) => {
+    await expectLinksLand(canvasElement);
+  },
 };
 
 export const Light: Story = {

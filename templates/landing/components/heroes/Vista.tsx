@@ -24,7 +24,7 @@ export function VistaHero({ copy, scene }: HeroProps<HeroScene<"vista">>) {
   const c = { ...hero, ...copy };
   const { captions } = scene ?? heroScenes.vista;
   return (
-    <section id="ust" aria-label="Giriş" className="relative isolate overflow-hidden bg-strong">
+    <section id="ust" aria-label="Giriş" className="scene-hero relative isolate overflow-hidden bg-strong">
       <Wallpaper scene="summit" className="absolute inset-0 -z-10" />
       <div aria-hidden className="vista-scrim absolute inset-0 -z-10 bg-scrim" />
       <div className="mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl flex-col px-4 pt-20 pb-6 sm:px-6 sm:pt-28 sm:pb-10">
@@ -38,7 +38,7 @@ export function VistaHero({ copy, scene }: HeroProps<HeroScene<"vista">>) {
         <p className="mt-6 max-w-lg text-lead text-on-brand/85">{c.description}</p>
         <HeroActions primary={c.primary} secondary={null} tone="media" className="mt-8" />
 
-        <div className="mt-14 grid gap-3 md:mt-auto md:grid-cols-2 md:gap-6 md:pt-16">
+        <div className="mt-14 grid gap-3 md:mt-auto md:grid-cols-2 md:items-end md:gap-6 md:pt-16">
           {captions.map((caption, index) => (
             <div
               key={caption.text}

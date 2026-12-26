@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ProjeGorunumuPage } from "./_project";
 
 const meta = {
@@ -40,5 +40,9 @@ export const Interaction: Story = {
     // Yolu kır: sonraki öneriye geç.
     await userEvent.click(canvas.getByRole("button", { name: "Sonraki Öneri" }));
     await expect(canvas.getByText("Mine'nin İki Test Turunu İkiye Böl")).toBeInTheDocument();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Görevi Böl" }));
+    await waitFor(() => expect(canvas.getByText("Görev Bölündü")).toBeInTheDocument(), { timeout: 3000 });
+    await expect(canvas.getByText("Cmt 12 Ara")).toBeInTheDocument();
   },
 };

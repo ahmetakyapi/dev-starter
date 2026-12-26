@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowRight } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { EclipseHorizon } from "@/components/ui/eclipse-horizon";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 
 function HeroContent() {
   return (
@@ -37,6 +38,17 @@ const meta = {
       },
     },
   },
+  render: (args) => (
+    <div className="bg-page">
+      <EclipseHorizon {...args} />
+      <Targets
+        items={[
+          ["gorusme", "Görüşme Ayarla", "30 dakikalık tanışma: fikir, kapsam ve takvim. Salı ve perşembe açık."],
+          ["isler", "İşlerimizi Gör", "Kartlık, Cilt Defteri, Antika Göz: son üç yayın, üçü de altı hafta altında."],
+        ]}
+      />
+    </div>
+  ),
   args: { tone: "primary", rim: "low", stars: true, children: <HeroContent /> },
 } satisfies Meta<typeof EclipseHorizon>;
 
@@ -72,6 +84,7 @@ export const Neutral: Story = {
     const rim = canvasElement.querySelector(".ui-eclipse-planet")!.getBoundingClientRect();
     const heading = within(canvasElement).getByRole("heading", { level: 1 }).getBoundingClientRect();
     await expect(heading.bottom).toBeLessThan(rim.top);
+    await expectLinksLand(canvasElement);
   },
 };
 

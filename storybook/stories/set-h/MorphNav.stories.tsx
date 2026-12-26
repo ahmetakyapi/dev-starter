@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BookOpen, CalendarDays, Inbox, ListChecks, Newspaper, Sparkles } from "lucide-react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MorphNav, MorphNavGrid } from "@/components/ui/morph-nav";
+import { expectLinksLand, Targets } from "../_lib/Targets";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Gezinme/Dönüşen Menü",
@@ -58,6 +60,19 @@ const meta = {
   render: (args) => (
     <div className="min-h-[28rem] bg-page px-4 pt-6">
       <MorphNav {...args} />
+      <Targets
+        className="px-0 pt-80"
+        items={[
+          ["gelen", "Gelen Kutusu", "Bugün 14 yeni talep var; 3 tanesi yanıt bekliyor."],
+          ["gorev", "Görevler", "Talepten açılan 8 iş sürüyor, 2 tanesi bu hafta teslim."],
+          ["takvim", "Takvim", "Perşembe 14.00 müşteri görüşmesi, cuma sürüm günü."],
+          ["asistan", "Asistan", "Uzun yazışmayı üç satıra indirir, yanıt taslağı çıkarır."],
+          ["rehber", "Rehber", "Kurulumdan ilk yanıta altı adım, toplam on dakika."],
+          ["gunluk", "Günlük", "Sürüm 2.4: panolarda çoklu seçim ve toplu taşıma."],
+          ["surum", "Toplu Kurallar", "Seçtiğin taleplere etiket, sorumlu ve öncelik tek seferde yazılır."],
+          ["fiyat", "Fiyat", "Üç kişiye kadar ücretsiz. Sonrası kişi başı aylık ₺189."],
+        ]}
+      />
     </div>
   ),
 } satisfies Meta<typeof MorphNav>;
@@ -65,7 +80,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Üzerine Gel" };
+export const Default: Story = {
+  name: "Üzerine Gel",
+  play: testOnly(async ({ canvasElement }) => {
+    await expectLinksLand(canvasElement);
+  }),
+};
 
 export const MobileMenu: Story = {
   name: "Telefon Menüsü",

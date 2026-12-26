@@ -23,7 +23,7 @@
   // /landing-hero → /heroes · /landing-hero/calm → /heroes?example=hero-calm
   var X = window.__DS_EXAMPLES__ || { galleries: [], groups: {}, stories: {} };
   var GALLERIES = X.galleries || [];
-  var OWN_KEYS = ["example", "state", "device", "view", "type", "sector", "tone", "motion", "find"];
+  var OWN_KEYS = ["example", "state", "device", "view", "type", "sector", "tone", "motion", "find", "starred"];
   var nativeReplace = history.replaceState.bind(history);
   var nativePush = history.pushState.bind(history);
   // Storybook önizleme çerçevesinin adresini sayfanın YOLUNDAN üretir ("/portal/customers/iframe.html"

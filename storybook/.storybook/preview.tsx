@@ -1,8 +1,10 @@
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { watchExampleLinks } from "./example-links";
 import { firstLook } from "./look";
 import { PALETTES } from "./palettes";
 import { lazy, Suspense, type ComponentProps } from "react";
+import { IN_TEST_RUNNER } from "../stories/_lib/testOnly";
 import "./preview.css";
 
 
@@ -49,6 +51,9 @@ if (typeof window !== "undefined" && window.frameElement?.id.startsWith("iframe-
     host.scrollTo(x, y);
   };
 }
+
+// Not in the story tests: they press links on purpose and count what is on the page.
+if (typeof window !== "undefined" && !IN_TEST_RUNNER) watchExampleLinks();
 
 /* Bileşenler `m.*` kullanır: kökte LazyMotion şart (şablonun sağlayıcısı). */
 const withMotion: Decorator = (Story) => (

@@ -7,48 +7,51 @@ olanıdır. Hakem işi yapmamıştır, başka modeldir, eski puanı görmez.
 
 ## Durum
 
-Tur 1-8 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
+Tur 1-10 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
 düzeltildi; puan düzeltmeden **önceki** hâlin puanıdır ve sonradan yükseltilmez. "—": o turda
 bakılmadı. Son ölçüm hepsinde 2026-12-26.
 
-| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 için eksik olan |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | — |
-| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | Olmayan sözcükte ("qr kod") alakasız sonuç yerine öneri; telefonda bağlam etiketi kesiliyor |
-| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | Telefon çekmecesinde iki kapatma yolu yan yana |
-| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | Olmayan örnek adresi uyarısız galeriye düşüyor. 7. turdaki 4, kapatılan P0'dır |
-| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | Komutlar canlı adresi gösterir; yayından sonra bir kez daha denenir |
-| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | `framed` düzeninde 320'de başlık küçük, bağlantı ızgarasının son hücresi boş |
-| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 320'de maket kartlarının küçük satırları kesiliyor |
-| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 8. turun P1'i (dar telefonda kırpılan giriş ekranı) düzeltildi, kör turda yeniden bakılmadı |
-| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | Kart başlığı yazımı 8. turdan sonra eşitlendi |
-| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | `check:tight` 876 görünümde 2 bilinçli bulgu |
-| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | Dar telefonda kesilen birkaç alt metin |
-| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | Koyu tema 320 ve 834'te kör turda bakılmadı |
-| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | Gerçek dokunma cihazında sürükleme |
-| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | Gerçek telefon |
-| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | Gerçek tablet |
-| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | Yalnız cila |
-| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
-| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
-| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | Uçtan uca gerçek bir `/kickoff` koşusu |
-| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
-| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | Uçtan uca gerçek bir `/story` koşusu |
-| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — |
-| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
+| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 10 puan için eksik olan |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Karşılama sayfası | — | — | — | — | — | — | — | — | — | 8,5 | 8,5 | Yalnız cila; gerçek telefonda sahne |
+| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | 8 | 9 | — |
+| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | Olmayan sözcükte ("qr kod") alakasız sonuç yerine öneri; telefonda bağlam etiketi kesiliyor |
+| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | 8 | 9 | Telefon çekmecesinde iki kapatma yolu yan yana |
+| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | 8 | 9 | Olmayan örnek adresi uyarısız galeriye düşüyor. Küçük görseller yalnız Mavi paletle; galeri bunu söyler |
+| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | — | 7,5 | 10. turun bulgusu (kopyalanan kodda oynatma parçaları) düzeltildi, kör turda yeniden bakılmadı |
+| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | 7,5 | 8,5 | Yalnız cila; `check:ground` 92 görünümde 0 bulgu |
+| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 7,5 | 8,5 | 320'de maket kartlarının küçük satırları kesiliyor |
+| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 7,5 | 7,5 | 10. turun dokuz P2'si düzeltildi, kör turda yeniden bakılmadı |
+| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | 7,5 | 7,5 | 10. turun tablo ve ⌘K bulguları düzeltildi, kör turda yeniden bakılmadı |
+| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | — | — | `check:tight` 876 görünümde 2 bilinçli bulgu (yalnız 320 px) |
+| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | — | — | Dar telefonda kesilen birkaç alt metin |
+| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | 7,5 | 7,5 | "Yeşil" ve "Çam Yeşili" koyu temada aynı renk: palet kararı Ahmet'in |
+| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | — | — | Gerçek dokunma cihazında sürükleme |
+| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | 8 | 8 | Gerçek telefon |
+| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | 8,5 | 9 | Gerçek tablet |
+| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | — | — | Yalnız cila |
+| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | — | — | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
+| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | — | — | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
+| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | — | — | Uçtan uca gerçek bir `/kickoff` koşusu |
+| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | — | — | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
+| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | — | — | Uçtan uca gerçek bir `/story` koşusu |
+| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — | — | — |
+| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | — | — | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
 
-**Bitiş ölçütü karşılanmadı:** hiçbir alan 10 değil ve art arda iki önemli bulgusuz tur yok. 8. turda
-P0 çıkmadı; bir P1 ve altı P2 çıktı, hepsi düzeltildi.
+**Bitiş ölçütü karşılanmadı:** hiçbir alan 10 değil. 9. turda bir P0 (hero formu bütün katalog sayfasını
+götürüyordu) ve altı P1 çıktı, hepsi düzeltildi. 10. turda iki hakem de P0 ya da P1 bulmadı; on üç P2 düzeltildi.
+Önemli bulgusuz tur sayısı bir; ölçüt art arda iki.
 
 ## Son Kanıt (2026-12-26)
 
 | Ne | Komut | Sonuç |
 |---|---|---|
-| Hikaye testleri (play + axe) | `cd storybook && npm run test:stories` | 1315 test geçti |
+| Hikaye testleri (play + axe) | `cd storybook && npm run test:stories` | 1316 test geçti |
 | Kopyalanan kod | `npm run check:copies` | 873 örnek derlendi |
 | Örnekleri temiz projeye kurma | `node scripts/verify-install.mjs <id>` | bütün örnekler kuruldu, `next build` ve `tsc` geçti |
 | Örnek sahnesi | `npm run check:stage` | 6/6 |
-| Sıkışan yerleşim | `npm run check:tight` | 876 görünüm, 2 bilinçli bulgu |
+| Hero renkleri | `npm run check:ground` | 23 hero, 92 görünüm, Mavi ve Bakır palette 0 bulgu |
+| Sıkışan yerleşim | `npm run check:tight` | 876 görünüm, 2 bilinçli bulgu (yalnız 320 px) |
 | Title Case | `npm run check:casing` | 195 ekran, 0 |
 | Şablonlar | `npm run verify:anatomy` | iki şablon derlendi |
 | Skill ve agent sınavları | `/eval` | designer-eye 24/25, frontend 24/25, strategist 57 → 69/70, researcher 47 → 68/70, interaction-craft 67 = 67 |
@@ -60,8 +63,8 @@ projede uçtan uca `/kickoff` ve `/story`.
 
 ## Açık İş ve Sıradaki İlk Adım
 
-1. **İlk adım:** yayından sonra taze bir kör tur (katalog, tasarım, agentic). Yukarıda "yeniden
-   bakılmadı" yazan alanlar önce.
+1. **İlk adım:** 11. kör tur; önce uygulama ekranlarının işlevi, kopyalanan kod ve bileşen sayfaları.
+   Temiz çıkarsa "art arda iki tur" ölçütü dolar.
 2. Yavaş ağda açılış: Google Fonts (250 KB) ve ilk önizleme parçası (400 KB) küçültülebilir mi?
 3. Aramada hiç karşılığı olmayan sözcük için eşik: alakasız sonuç yerine öneri.
 4. Gerçek telefonda sahne, çekmece ve sürükleme.
@@ -70,6 +73,8 @@ projede uçtan uca `/kickoff` ve `/story`.
 
 - Hakem puanı yükselirken P0 gözden kaçabilir: sahnedeki zaman aşımı hatasını altı hakem görmedi, çünkü
   kimse bir örneğe yirmi saniye bakmadı. Zamana bağlı her şey saati ileri alan bir testle sınanır.
+- Tarama düğmeye basar ama form göndermez: hero'daki P0 ancak elle yazınca çıktı. Hakem brifinde "her formu
+  boş ve dolu gönder" yazar.
 - 390 ve 1440 temizken 1024 bozuk olabilir (kenar çubuğu 256 px alır). Kural `guides/05` § 3'te.
 - `overflow-x: clip` taşmayı `scrollWidth`ten gizler; sağ kenarı aşan denetim tek tek ölçülür.
 

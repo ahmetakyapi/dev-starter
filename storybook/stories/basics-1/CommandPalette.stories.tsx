@@ -119,3 +119,18 @@ export const ReopensClean: Story = {
     await settle(globals);
   },
 };
+
+export const ReopensAfterBrowserClose: Story = {
+  name: "Tarayıcı Kapatınca Yeniden Açılır",
+  tags: ["!autodocs"],
+  play: async ({ globals }) => {
+    openCommandPalette();
+    // Chromium closes a dialog without `cancel` on a second Escape; `close()` does the same.
+    (await screen.findByRole<HTMLDialogElement>("dialog")).close();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    openCommandPalette();
+    await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible());
+    await settle(globals);
+  },
+};

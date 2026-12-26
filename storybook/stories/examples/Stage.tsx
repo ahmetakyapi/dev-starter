@@ -5,6 +5,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Select } from "@/components/ui/select";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { FavoriteButton, placeOf } from "../_lib/favorite-button";
 import { KINDS, storiesOf, type Example } from "./catalog";
 import { CodePanel, InstallPanel, installCommand } from "./Install";
 import { DEVICES, DeviceFrame, useReveal, type Device } from "./Frame";
@@ -90,6 +91,7 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
           </h1>
           <p className="hidden line-clamp-2 text-base text-pretty text-muted sm:block">{example.summary}</p>
         </div>
+        <FavoriteButton place={placeOf(example)} />
         {several ? (
           <nav aria-label="Örnekler Arasında Geç" className="flex shrink-0 items-center">
             <Tooltip label="Önceki Örnek (←)" side="bottom">
@@ -143,6 +145,7 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
             ) : null}
           </>
         ) : null}
+        {tab === "preview" ? <CopyButton value={installCommand(example)} label="Komutu Kopyala" className="ml-auto bg-overlay shadow-raised sm:hidden" /> : null}
         <div className="ml-auto flex items-center gap-1 max-sm:hidden">
           <Tooltip label="Yeni Sekmede Aç" side="bottom">
             <a href={`./iframe.html?id=${storyId}&viewMode=story&globals=theme:${theme};palette:${palette}`} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="Yeni Sekmede Aç">

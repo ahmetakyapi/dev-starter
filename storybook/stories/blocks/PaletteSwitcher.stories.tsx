@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Check, Orbit } from "lucide-react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { CopyButton } from "@/components/ui/copy-button";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { DEFAULT_THEME, PALETTE } from "@/lib/theme";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /** Paletin dokunduğu yüzeyler: marka karosu, birincil eylem, yıkanmış vurgu, grafik serileri. */
 function PalettePreview() {
@@ -21,9 +23,7 @@ function PalettePreview() {
         </div>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <button type="button" className="inline-flex min-h-11 items-center gap-2 rounded-md bg-cta px-4 text-base font-semibold text-on-brand shadow-cta">
-          Raporu Paylaş
-        </button>
+        <CopyButton value="https://ornek.example/rapor/ekim">Raporu Paylaş</CopyButton>
         <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-primary-wash px-3 text-small font-semibold text-primary-ink [&_svg]:size-3.5">
           <Check aria-hidden strokeWidth={2.5} />
           Plan Tamamlandı
@@ -83,12 +83,12 @@ export const Floating: Story = {
       <PaletteSwitcher {...args} />
     </div>
   ),
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const group = within(canvasElement).getByRole("radiogroup", { name: "Renk Paleti" });
     await userEvent.click(within(group).getByRole("radio", { name: "Kırmızı" }));
     await waitFor(() => expect(document.documentElement.dataset.palette).toBe("ruby"));
     await expect(within(group).getByRole("radio", { name: "Kırmızı" })).toHaveAttribute("aria-checked", "true");
-  },
+  }),
 };
 
 export const Inline: Story = {

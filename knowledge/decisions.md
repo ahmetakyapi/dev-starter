@@ -2888,3 +2888,34 @@ göster" kuralı bizde gerçek bir hata buldu: iki boşluk arasındaki ölçüm 
 - Grafikte düz çizgi ve köşeli işaret: eğrimiz monoton, verinin dışına taşmaz.
 - Açıklamayı ipucuna taşımak: telefonda ipucu açılmaz. Gereksizse silinir, gerekliyse görünür.
 - Üç taslak çizip seçtirmek: `designer-eye` tek öneri getirir, gerekçesini söyler.
+
+---
+
+## Canlı Kapak, Favoriler ve Çalışan Örnekler (2026-12-26)
+
+Ahmet karşılama sayfasını durağan, bazı hero'ların rengini zeminiyle uyumsuz, örneklerin bir
+kısmını da işlevsiz buldu.
+
+**Seçilen:**
+
+- **Kapak ürünü anlatmaz, çalıştırır.** Sahnede örneklerin kendisi açılır; önce resmi görünür,
+  sonra canlısı gelir. Oyun alanındaki sekiz karo gerçek bileşendir. Otomatik geçiş durdurulabilir.
+- **Tema ve palet anında değişir, tıklanan yerden ince bir halka yayılır.** Önce yeni zemin rengi
+  sayfayı kaplıyordu; ilk kez bakan gözde yarım saniye boş siyah ekrandı, bırakıldı.
+- **Görünen her denetim çalışır.** Örnek ekranların menüsü sayfa açar, süzgeci süzer. Bunu
+  `check:dead` ölçer; tarama komut paletinde gerçek bir hata da buldu. Katalogda olmayan sayfaya
+  giden bağlantı susmaz: "Projende /fiyatlar sayfasını açar" notu çıkar.
+- **Örnek dinlenik halde açılır.** Hikayenin testi yalnız test koşucusunda oynar (`testOnly`);
+  ziyaretçi açık pencere ve doldurulmuş form değil, ekranın ilk halini görür.
+- **Sahne üstünde eylem nötr**, zemini renkli olanda zeminin mürekkebi. Bunu `check:ground` ölçer.
+- **Favoriler tarayıcıda durur** (`ds-favorites`), hesap yok. Kenar çubuğu, kart, sahne ve
+  arama aynı listeyi okur.
+
+**Seçilmeyen:**
+
+- View Transition ile tema geçişi: sayfada canlı örneğin çerçevesi varken Chromium sekmeyi
+  çökertti (ölçüldü).
+- Küçük görselleri on palette üretmek: 355 örnek × 2 tema × 10 palet. Başka palet seçiliyken
+  galeri bunu tek satırla söyler, açılan örnek seçilen paletle gelir.
+- Hero'ları marka rengine çekmek için sahneleri değiştirmek: sahnenin rengi o hero'nun kimliği.
+- Çalışmayan düğmeleri silmek: örnek fakirleşirdi; çoğuna işi verildi, maket olan `inert` oldu.

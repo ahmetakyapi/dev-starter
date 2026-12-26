@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { OnayKuyrugu } from "./_approval";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Onay Kuyruğu",
@@ -25,11 +26,21 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Onaylar/ })).toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: /Seçilenleri Onayla/ })).toBeNull();
-  },
+    // The other places are real pages, and the rules dialog drives the queue filter.
+    await userEvent.click(canvas.getByRole("link", { name: /Kartlar/ }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Kartlar" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("link", { name: /Onaylar/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Onay Kuralları" }));
+    const rules = within(await screen.findByRole("dialog", { name: "Onay Kuralları" }));
+    await userEvent.clear(rules.getByRole("spinbutton", { name: /Büyük Talep/ }));
+    await userEvent.type(rules.getByRole("spinbutton", { name: /Büyük Talep/ }), "10000");
+    await userEvent.click(rules.getByRole("button", { name: "Kuralları Kaydet" }));
+    await expect(await canvas.findByRole("radio", { name: /₺10\.000 Üstü/ })).toBeInTheDocument();
+  }),
 };
 
 export const SuresiAsan: Story = {

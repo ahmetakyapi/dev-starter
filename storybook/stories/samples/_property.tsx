@@ -1,7 +1,7 @@
 "use client";
 
 import { Building2, FileSpreadsheet, HardHat, Plus, Star, Users } from "lucide-react";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -16,13 +16,14 @@ import { InsightCallout } from "@/components/ui/insight-callout";
 import { Input } from "@/components/ui/input";
 import { NumberField } from "@/components/ui/number-field";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Sheet } from "@/components/ui/sheet";
 import { Select } from "@/components/ui/select";
 import { SetupCard } from "@/components/ui/setup-card";
 import { Toaster, toast } from "@/components/ui/toast";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
-import { BrandMark, CARD, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import { BrandMark, CARD, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell, usePending } from "./_dashboards";
 
 /**
  * Bina yönetimi örneği (ad, metin, rakam
@@ -213,10 +214,20 @@ function planText(systems: readonly string[]) {
   return `Başlangıçta ${list} ilk 60 gün içinde planlanır; bina sensörleri bağlanınca plan sağlık skoruna göre güncellenir.`;
 }
 
-function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange: (open: boolean) => void; onAdd: (p: Property) => void }) {
+/** Columns: Mülk Adı, Adres, Birim, Yapım Yılı. A header line is skipped. */
+function parseProperties(text: string): Property[] | null {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (/^mülk adı/i.test(lines[0] ?? "")) lines.shift();
+  const rows = lines.map((l) => l.split(/[;,]/).map((c) => c.trim().replace(/^"|"$/g, "")));
+  if (!rows.length || rows.some((r) => r.length < 4 || !r[0] || !r[1] || !(Number(r[2]) > 0) || !(Number(r[3]) > 1800))) return null;
+  return rows.map((r, i) => ({ id: `csv${Date.now()}-${i}`, name: r[0], address: r[1], district: DISTRICTS[0], units: Number(r[2]), health: null, orders: 0, cost: 0, built: Number(r[3]), type: TYPES[0] }));
+}
+
+function AddProperty({ open, onOpenChange, onAdd, onImport }: { open: boolean; onOpenChange: (open: boolean) => void; onAdd: (p: Property) => void; onImport: (list: readonly Property[]) => void }) {
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [errors, setErrors] = useState<{ name?: string; address?: string }>({});
-  const [csv, setCsv] = useState(false);
+  const [csvError, setCsvError] = useState(false);
+  const file = useRef<HTMLInputElement>(null);
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) => setDraft((d) => ({ ...d, [key]: value }));
 
   function close(next: boolean) {
@@ -224,7 +235,7 @@ function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChang
     if (!next) {
       setDraft(EMPTY);
       setErrors({});
-      setCsv(false);
+      setCsvError(false);
     }
   }
 
@@ -249,6 +260,15 @@ function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChang
     close(false);
   }
 
+  async function read(chosen: File | undefined) {
+    if (!chosen) return;
+    const list = parseProperties(await chosen.text());
+    if (file.current) file.current.value = "";
+    if (!list) return setCsvError(true);
+    onImport(list);
+    close(false);
+  }
+
   return (
     <Dialog
       open={open}
@@ -258,7 +278,7 @@ function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChang
       size="lg"
       footer={
         <>
-          <Button variant="ghost" className="mr-auto" onClick={() => setCsv(true)}>
+          <Button variant="ghost" className="mr-auto" onClick={() => file.current?.click()}>
             <FileSpreadsheet aria-hidden /> CSV'den İçe Aktar
           </Button>
           <Button variant="ghost" onClick={() => close(false)}>
@@ -286,11 +306,14 @@ function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChang
         <InsightCallout title="Başlangıç Planı" label="Öneri" headingLevel={3}>
           {planText(draft.systems)}
         </InsightCallout>
-        {csv ? (
-          <p role="status" className="text-small text-soft">
-            CSV içe aktarma bu örnekte kapalı. Beklenen sütunlar: Mülk Adı, Adres, Birim, Yapım Yılı.
+        <input ref={file} type="file" accept=".csv,text/csv" aria-label="CSV Dosyası" tabIndex={-1} className="sr-only" onChange={(e) => void read(e.target.files?.[0])} />
+        {csvError ? (
+          <p role="alert" className="text-small text-danger">
+            Dosya okunamadı. Her satırda Mülk Adı, Adres, Birim ve Yapım Yılı olmalı. Düzeltip yeniden seç.
           </p>
-        ) : null}
+        ) : (
+          <p className="text-small text-muted">CSV sütunları: Mülk Adı, Adres, Birim, Yapım Yılı.</p>
+        )}
       </div>
     </Dialog>
   );
@@ -298,7 +321,8 @@ function AddProperty({ open, onOpenChange, onAdd }: { open: boolean; onOpenChang
 
 /* ── Mülkler ──────────────────────────────────────────────────────────── */
 
-function PropertyDetail({ p }: { p: Property }) {
+function PropertyDetail({ p, planned, onPlan }: { p: Property; planned: boolean; onPlan: () => void }) {
+  const [busy, run] = usePending();
   const idx = Math.max(0, BASE.findIndex((b) => b.id === p.id));
   const status = healthOf(p);
   const insight = INSIGHTS[idx % INSIGHTS.length];
@@ -358,8 +382,18 @@ function PropertyDetail({ p }: { p: Property }) {
               label="Öneri"
               headingLevel={3}
               actions={
-                <Button variant="secondary" size="sm" onClick={() => toast.success("Servis Planlandı", { description: `${p.name}: tarih seçimi için yönetici bilgilendirildi.` })}>
-                  Servis Planla
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  aria-disabled={planned || busy !== null}
+                  onClick={() =>
+                    run(p.id, () => {
+                      onPlan();
+                      toast.success("Servis Planlandı", { description: `${p.name}: iş emri açıldı, yönetici tarih seçecek.` });
+                    })
+                  }
+                >
+                  {planned ? "Servis Planlandı" : busy === p.id ? "Planlanıyor" : "Servis Planla"}
                 </Button>
               }
             >
@@ -368,10 +402,11 @@ function PropertyDetail({ p }: { p: Property }) {
           )}
         </>
       )}
-      <DetailSection title="Açık İş Emirleri" count={p.orders}>
-        {p.orders === 0 ? (
+      <DetailSection title="Açık İş Emirleri" count={p.orders + (planned ? 1 : 0)}>
+        {planned ? <KeyValueList items={[{ label: "Önleyici Servis Ziyareti", value: <span className="text-small font-normal text-body">Planlandı</span> }]} /> : null}
+        {p.orders === 0 ? (planned ? null : (
           <p className="mt-2 text-small text-muted">Açık iş emri yok.</p>
-        ) : (
+        )) : (
           <KeyValueList
             items={ORDER_POOL.slice(0, Math.min(3, p.orders)).map((o, i) => ({
               label: o,
@@ -403,12 +438,13 @@ function PropertyDetail({ p }: { p: Property }) {
   );
 }
 
-function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onAdd: () => void; openAdd: () => void }) {
+function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: () => void }) {
   const [tab, setTab] = useState<"tumu" | Health>("tumu");
   const [district, setDistrict] = useState("hepsi");
   const [sort, setSort] = useState("health");
   const all = useMemo(() => [...added, ...BASE], [added]);
   const [selected, setSelected] = useState<string>(BASE[0].id);
+  const [planned, setPlanned] = useState<ReadonlySet<string>>(new Set());
 
   const counts = useMemo(() => {
     const c = { tumu: all.length, risk: 0, izleme: 0, saglikli: 0, yeni: 0 };
@@ -424,11 +460,12 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
 
   const units = all.reduce((s, p) => s + p.units, 0);
   const occupied = all.reduce((s, p) => s + Math.round(p.units * 0.94), 0);
-  const orders = all.reduce((s, p) => s + p.orders, 0);
+  const orders = all.reduce((s, p) => s + p.orders, 0) + planned.size;
   const cost = all.reduce((s, p) => s + p.cost, 0);
   const scored = all.filter((p) => p.health !== null);
   const avgHealth = Math.round(scored.reduce((s, p) => s + (p.health ?? 0), 0) / Math.max(1, scored.length));
-  const detail = all.find((p) => p.id === selected) ?? all[0];
+  // The panel follows the filtered list: never a record the table does not show.
+  const detail = rows.find((p) => p.id === selected) ?? rows[0];
 
   return (
     <Page>
@@ -437,7 +474,7 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
         description={`${all.length} mülk · ${units.toLocaleString("tr-TR")} birim · ${counts.risk} mülk bu hafta dikkat istiyor`}
         badge={<SampleStamp />}
         primary={
-          <Button variant="brand" onClick={() => { onAdd(); openAdd(); }}>
+          <Button variant="brand" onClick={openAdd}>
             <Plus aria-hidden /> Mülk Ekle
           </Button>
         }
@@ -496,7 +533,7 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
               <tbody>
                 {rows.map((p) => {
                   const st = STATUS[healthOf(p)];
-                  const on = p.id === selected;
+                  const on = p.id === detail?.id;
                   return (
                     <tr key={p.id} className={cn("border-b border-line-soft last:border-0", on && "bg-surface")}>
                       <th scope="row" className="px-4 py-2.5 text-start font-normal">
@@ -546,7 +583,7 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
             {rows.length} / {all.length} mülk gösteriliyor
           </p>
         </section>
-        {detail ? <PropertyDetail p={detail} /> : null}
+        {detail ? <PropertyDetail key={detail.id} p={detail} planned={planned.has(detail.id)} onPlan={() => setPlanned((s) => new Set(s).add(detail.id))} /> : null}
       </div>
     </Page>
   );
@@ -554,9 +591,20 @@ function Properties({ added, onAdd, openAdd }: { added: readonly Property[]; onA
 
 /* ── Satıcılar ────────────────────────────────────────────────────────── */
 
+const INVOICES = [
+  { id: "SI-2291", label: "Kompresör Onarımı", value: 4860 },
+  { id: "SI-2274", label: "Kompresör Onarımı", value: 4510 },
+  { id: "SI-2240", label: "Yıllık Bakım", value: 2310 },
+  { id: "SI-2203", label: "Termostat Değişimi", value: 1240 },
+];
+
 function VendorDetail({ v }: { v: Vendor }) {
+  const [busy, run] = usePending();
+  const [quoted, setQuoted] = useState(false);
+  const [invoices, setInvoices] = useState(false);
   const weeks = [0.7, 0.75, 0.72, 0.85, 0.8, 1.15, 1.3, 1.2].map((m, i) => ({ label: `H${i + 1}`, value: Math.round(v.resp * m * 10) / 10 }));
   const slow = v.resp > 4;
+  const fresh = v.jobs === 0;
   return (
     <Panel
       id="satici-ayrinti"
@@ -566,6 +614,12 @@ function VendorDetail({ v }: { v: Vendor }) {
       className="min-w-0"
       bodyClassName="grid gap-5"
     >
+      {fresh ? (
+        <InsightCallout title="Henüz İş Verilmedi" label="Kurulum" headingLevel={3}>
+          Sigorta belgesi gelince iş emri atayabilirsin; yanıt süresi ve puan ilk işten sonra oluşur.
+        </InsightCallout>
+      ) : (
+        <>
       <p className="flex items-center gap-1.5 text-base text-strong">
         <Star aria-hidden className="size-4 fill-warning text-warning" />
         <span className="font-semibold tabular-nums">{v.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}</span>
@@ -592,10 +646,20 @@ function VendorDetail({ v }: { v: Vendor }) {
           headingLevel={3}
           actions={
             <>
-              <Button variant="secondary" size="sm" onClick={() => toast.success("Teklif İstendi", { description: "Satıcıdan kalem kalem teklif bekleniyor." })}>
-                Teklif İste
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-disabled={quoted || busy !== null}
+                onClick={() =>
+                  run("quote", () => {
+                    setQuoted(true);
+                    toast.success("Teklif İstendi", { description: "Satıcıdan kalem kalem teklif bekleniyor." });
+                  })
+                }
+              >
+                {quoted ? "Teklif Bekleniyor" : busy ? "Gönderiliyor" : "Teklif İste"}
               </Button>
-              <Button variant="ghost" size="sm" onClick={() => toast("Faturalar Açıldı (Örnek)")}>
+              <Button variant="ghost" size="sm" onClick={() => setInvoices(true)}>
                 Faturaları Gör
               </Button>
             </>
@@ -616,6 +680,8 @@ function VendorDetail({ v }: { v: Vendor }) {
         <h3 className="text-base font-semibold text-strong">Son 8 Hafta Ort. Yanıt</h3>
         <TrackBarChart title="Haftalık Ortalama Yanıt" data={weeks} threshold={{ value: 4, label: "Hedef" }} format={(n) => `${n.toLocaleString("tr-TR")} sa`} height="h-32" className="mt-3" />
       </div>
+        </>
+      )}
       <DetailSection title="İletişim">
         <ContactList
           items={[
@@ -624,6 +690,7 @@ function VendorDetail({ v }: { v: Vendor }) {
           ]}
         />
       </DetailSection>
+      {fresh ? null : (
       <DetailSection title="Son İşler">
         <KeyValueList
           items={[
@@ -633,7 +700,49 @@ function VendorDetail({ v }: { v: Vendor }) {
           ].map(([t, st]) => ({ label: t, value: <span className="text-small font-normal text-body">{st}</span> }))}
         />
       </DetailSection>
+      )}
+      <Sheet open={invoices} onOpenChange={setInvoices} side="right" title="Faturalar" description={v.name}>
+        <KeyValueList items={INVOICES.map((i) => ({ label: `${i.label} · ${i.id}`, value: tl(i.value) }))} />
+      </Sheet>
     </Panel>
+  );
+}
+
+function NewVendor({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange: (open: boolean) => void; onAdd: (v: Vendor) => void }) {
+  const [name, setName] = useState("");
+  const [trade, setTrade] = useState("Tesisat");
+  const [error, setError] = useState<string>();
+
+  function submit() {
+    if (name.trim().length < 2) return setError("Satıcı adını yaz.");
+    onAdd({ id: `v${Date.now() % 100000}`, name: name.trim(), trade, jobs: 0, resp: 0, onTime: 0, rating: 0, spend: 0, insurance: { tone: "warning", label: "Belge Bekleniyor" }, preferred: false });
+    setName("");
+    setError(undefined);
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Satıcı Ekle"
+      description="Sigorta belgesi gelene kadar incelemede görünür."
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            İptal
+          </Button>
+          <Button variant="brand" onClick={submit}>
+            Satıcıyı Ekle
+          </Button>
+        </>
+      }
+    >
+      <div className="grid gap-4">
+        <Input label="Satıcı Adı" value={name} onChange={(e) => setName(e.target.value)} error={error} placeholder="Örnek: Deniz Boya" />
+        <Select label="Meslek Grubu" value={trade} onValueChange={(v) => v && setTrade(v)} items={["Tesisat", "Elektrik", "Asansör", "Çatı", "Temizlik", "Boya"].map((t) => ({ value: t, label: t }))} />
+      </div>
+    </Dialog>
   );
 }
 
@@ -641,35 +750,37 @@ function Vendors() {
   const [tab, setTab] = useState<"tumu" | "tercihli" | "inceleme">("tumu");
   const [sort, setSort] = useState("spend");
   const [selected, setSelected] = useState(VENDORS[0].id);
+  const [vendors, setVendors] = useState(VENDORS);
+  const [adding, setAdding] = useState(false);
   const review = (v: Vendor) => v.insurance.tone !== "success";
   const rows = useMemo(() => {
-    const f = VENDORS.filter((v) => (tab === "tumu" ? true : tab === "tercihli" ? v.preferred : review(v)));
+    const f = vendors.filter((v) => (tab === "tumu" ? true : tab === "tercihli" ? v.preferred : review(v)));
     const key = sort === "spend" ? (v: Vendor) => -v.spend : sort === "resp" ? (v: Vendor) => v.resp : (v: Vendor) => -v.rating;
     return [...f].sort((a, b) => key(a) - key(b));
-  }, [tab, sort]);
-  const totalJobs = VENDORS.reduce((s, v) => s + v.jobs, 0);
-  const avgResp = VENDORS.reduce((s, v) => s + v.resp * v.jobs, 0) / totalJobs;
-  const spend = VENDORS.reduce((s, v) => s + v.spend, 0);
-  const clean = VENDORS.filter((v) => !review(v)).length;
-  const detail = VENDORS.find((v) => v.id === selected) ?? VENDORS[0];
+  }, [vendors, tab, sort]);
+  const totalJobs = vendors.reduce((s, v) => s + v.jobs, 0);
+  const avgResp = vendors.reduce((s, v) => s + v.resp * v.jobs, 0) / totalJobs;
+  const spend = vendors.reduce((s, v) => s + v.spend, 0);
+  const clean = vendors.filter((v) => !review(v)).length;
+  const detail = vendors.find((v) => v.id === selected) ?? vendors[0];
 
   return (
     <Page>
       <PageHead
         title="Satıcılar"
-        description={`${VENDORS.length} aktif satıcı · ${new Set(VENDORS.map((v) => v.trade)).size} meslek grubu`}
+        description={`${vendors.length} aktif satıcı · ${new Set(vendors.map((v) => v.trade)).size} meslek grubu`}
         badge={<SampleStamp />}
         actions={
-          <Button variant="brand" onClick={() => toast("Satıcı Ekleme Formu Bu Örnekte Kapalı")}>
+          <Button variant="brand" onClick={() => setAdding(true)}>
             <HardHat aria-hidden /> Satıcı Ekle
           </Button>
         }
       />
       <MetricStrip>
-        <Cell label="Aktif Satıcı" value={VENDORS.length} hint={`${VENDORS.filter(review).length} incelemede`} />
+        <Cell label="Aktif Satıcı" value={vendors.length} hint={`${vendors.filter(review).length} incelemede`} />
         <Cell label="Ort. Yanıt" value={`${avgResp.toLocaleString("tr-TR", { maximumFractionDigits: 1 })} sa`} hint="İş sayısına göre ağırlıklı" />
         <Cell label="Satıcı Harcaması" value={tl(spend)} hint="Son 30 gün" />
-        <Cell label="Uyum" value={`%${Math.round((clean / VENDORS.length) * 100)}`} hint={`${VENDORS.length - clean} satıcıda sigorta sorunu`} />
+        <Cell label="Uyum" value={`%${Math.round((clean / vendors.length) * 100)}`} hint={`${vendors.length - clean} satıcıda sigorta sorunu`} />
       </MetricStrip>
       <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <section aria-labelledby="satici-liste" className={cn(CARD, "flex min-w-0 flex-col")}>
@@ -683,9 +794,9 @@ function Vendors() {
               value={tab}
               onValueChange={setTab}
               options={[
-                { value: "tumu", label: `Tümü ${VENDORS.length}` },
-                { value: "tercihli", label: `Tercihli ${VENDORS.filter((v) => v.preferred).length}` },
-                { value: "inceleme", label: `İncelemede ${VENDORS.filter(review).length}` },
+                { value: "tumu", label: `Tümü ${vendors.length}` },
+                { value: "tercihli", label: `Tercihli ${vendors.filter((v) => v.preferred).length}` },
+                { value: "inceleme", label: `İncelemede ${vendors.filter(review).length}` },
               ]}
             />
             <Select
@@ -730,18 +841,18 @@ function Vendors() {
                             <span className="block truncate font-medium text-strong">{v.name}</span>
                             <span className="block truncate text-small text-muted">{v.trade}</span>
                             <span className="block text-small text-muted md:hidden">
-                              {v.jobs} iş · {v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa yanıt · %{v.onTime} zamanında · {tl(v.spend)} · {v.insurance.label}
+                              {v.jobs ? `${v.jobs} iş · ${v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa yanıt · %${v.onTime} zamanında · ${tl(v.spend)}` : "Henüz iş yok"} · {v.insurance.label}
                             </span>
                           </span>
                         </button>
                       </th>
                       <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{v.jobs}</td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa</td>
-                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">%{v.onTime}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{v.jobs ? `${v.resp.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} sa` : "—"}</td>
+                      <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{v.jobs ? `%${v.onTime}` : "—"}</td>
                       <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums">
                         <span className="inline-flex items-center gap-1">
                           <Star aria-hidden className="size-3.5 fill-warning text-warning" />
-                          {v.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1 })}
+                          {v.jobs ? v.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1 }) : "Yeni"}
                         </span>
                       </td>
                       <td className="px-3 py-2.5 text-end whitespace-nowrap tabular-nums max-md:hidden">{tl(v.spend)}</td>
@@ -755,11 +866,21 @@ function Vendors() {
             </table>
           </div>
           <p className="border-t border-line-soft px-4 py-3 text-small text-muted">
-            {rows.length} / {VENDORS.length} satıcı gösteriliyor
+            {rows.length} / {vendors.length} satıcı gösteriliyor
           </p>
         </section>
-        <VendorDetail v={detail} />
+        <VendorDetail key={detail.id} v={detail} />
       </div>
+      <NewVendor
+        open={adding}
+        onOpenChange={setAdding}
+        onAdd={(v) => {
+          setVendors((list) => [...list, v]);
+          setTab("inceleme");
+          setSelected(v.id);
+          toast.success(`${v.name} Eklendi`, { description: "Sigorta belgesi bekleniyor." });
+        }}
+      />
     </Page>
   );
 }
@@ -786,12 +907,13 @@ export function MulkYonetimiPage({ initialView = "mulkler" }: { initialView?: Vi
   return (
     <div onClickCapture={onNavClick}>
       <Shell
+        commands={[{ id: "mulk", label: "Mülk Ekle", group: "İşlemler", icon: <Plus />, onSelect: () => setOpen(true) }]}
         brand={{ name: "Bina Yönetimi", href: "#mulkler", logo: <BrandMark><Building2 /></BrandMark> }}
         groups={NAV}
         current={`#${view}`}
         user={{ name: "Nizam", detail: "Portföy Yöneticisi" }}
       >
-        {view === "mulkler" ? <Properties added={added} onAdd={() => undefined} openAdd={() => setOpen(true)} /> : <Vendors />}
+        {view === "mulkler" ? <Properties added={added} openAdd={() => setOpen(true)} /> : <Vendors />}
       </Shell>
       <SidebarSlot>
         <SetupCard
@@ -808,6 +930,11 @@ export function MulkYonetimiPage({ initialView = "mulkler" }: { initialView?: Vi
       <AddProperty
         open={open}
         onOpenChange={setOpen}
+        onImport={(list) => {
+          setAdded((a) => [...list, ...a]);
+          setView("mulkler");
+          toast.success(`${list.length} Mülk İçe Aktarıldı`);
+        }}
         onAdd={(p) => {
           setAdded((a) => [p, ...a]);
           setView("mulkler");

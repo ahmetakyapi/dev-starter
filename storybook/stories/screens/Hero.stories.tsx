@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { Hero } from "@/components/heroes";
+import { Hero, isSceneHero } from "@/components/heroes";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { HERO_VARIANTS } from "@/lib/content";
 import { DEFAULT_THEME } from "@/lib/theme";
@@ -9,8 +9,9 @@ import { HERO_CATALOG, type HeroCatalogEntry } from "../examples/hero-copy";
 /**
  * The template header names the site from constants. The story shows the
  * hero's sample product instead: brand and sign-up label are swapped in place.
+ * The header and `main` are siblings, as on the page (the scene rule needs it).
  */
-function ProductHeader({ entry }: { entry?: HeroCatalogEntry }) {
+function Screen({ children, entry, overScene }: { children: ReactNode; entry?: HeroCatalogEntry; overScene: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (!entry) return;
@@ -19,18 +20,9 @@ function ProductHeader({ entry }: { entry?: HeroCatalogEntry }) {
     const signUp = ref.current?.querySelector(".header-end > a");
     if (signUp && entry.copy.primary) signUp.textContent = entry.copy.primary.label;
   }, [entry]);
-  // `contents`: the sticky header keeps the page as its containing block.
   return (
-    <div ref={ref} className="contents">
-      <SiteHeader initialTheme={DEFAULT_THEME} />
-    </div>
-  );
-}
-
-function Screen({ children, entry }: { children: ReactNode; entry?: HeroCatalogEntry }) {
-  return (
-    <div className="min-h-dvh bg-page text-body">
-      <ProductHeader key={entry?.brand} entry={entry} />
+    <div ref={ref} className="min-h-dvh bg-page text-body">
+      <SiteHeader key={entry?.brand} initialTheme={DEFAULT_THEME} overScene={overScene} />
       <main id="icerik">{children}</main>
     </div>
   );
@@ -56,7 +48,7 @@ const meta = {
   render: ({ variant }) => {
     const entry = HERO_CATALOG[variant] as HeroCatalogEntry | undefined;
     return (
-      <Screen entry={entry}>
+      <Screen entry={entry} overScene={isSceneHero(variant)}>
         <Hero variant={variant} copy={entry?.copy} scene={entry?.scene} />
       </Screen>
     );

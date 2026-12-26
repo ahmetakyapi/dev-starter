@@ -10,6 +10,7 @@ import { KeyValueList } from "@/components/ui/key-value-list";
 import { Money } from "@/components/ui/money";
 import { OptionCards } from "@/components/ui/option-cards";
 import { PhoneField } from "@/components/ui/phone-field";
+import { normalizeTr } from "@/components/ui/search-field";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StatefulButton } from "@/components/ui/stateful-button";
 import { TrustLine } from "@/components/ui/trust-line";
@@ -56,7 +57,9 @@ const CITIES =
   "Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın Batman Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari Hatay Iğdır Isparta İstanbul İzmir Kahramanmaraş Karabük Karaman Kars Kastamonu Kayseri Kırıkkale Kırklareli Kırşehir Kilis Kocaeli Konya Kütahya Malatya Manisa Mardin Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Siirt Sinop Sivas Şanlıurfa Şırnak Tekirdağ Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak".split(" ");
 
 const digits = (value: string) => value.replace(/\D/g, "");
-const sameCity = (value: string) => CITIES.find((city) => city.toLocaleLowerCase("tr-TR") === value.trim().toLocaleLowerCase("tr-TR"));
+/** The province's proper name for any casing, with or without Turkish letters ("mugla", "Izmir"). */
+const cityKey = (value: string) => normalizeTr(value.trim(), { fold: true });
+const sameCity = (value: string) => CITIES.find((city) => cityKey(city) === cityKey(value));
 
 function luhn(number: string) {
   let sum = 0;
@@ -126,7 +129,7 @@ const SHIPPING = [
 export type CheckoutPhase = "form" | "processing" | "declined" | "success";
 
 export function CheckoutPage({
-  lines = [cartLine("kehribar", 1)],
+  lines: initialLines = [cartLine("kehribar", 1)],
   initial,
   initialPhase = "form",
   showErrors = false,
@@ -142,6 +145,10 @@ export function CheckoutPage({
   calculating?: boolean;
   onBack?: () => void;
 }) {
+  const [lines, setLines] = useState(initialLines);
+  // Without a host page the sample carries its own product view to go back to.
+  const [browsing, setBrowsing] = useState(false);
+  const back = onBack ?? (() => setBrowsing(true));
   const [form, setForm] = useState<CheckoutForm>({ ...BLANK, ...initial });
   const [touched, setTouched] = useState<Partial<Record<keyof CheckoutForm, boolean>>>({});
   const [submitted, setSubmitted] = useState(showErrors);
@@ -219,20 +226,48 @@ export function CheckoutPage({
     <header className="border-b border-line-soft">
       <div className="mx-auto flex min-h-16 w-full max-w-[66rem] items-center justify-between gap-3 px-4 sm:px-6">
         <BrandMark />
-        {onBack ? (
-          <Button variant="ghost" onClick={onBack}>
+        {browsing ? null : (
+          <Button variant="ghost" onClick={back}>
             <ArrowLeft aria-hidden />
             <span className="max-[24rem]:sr-only">Alışverişe Dön</span>
           </Button>
-        ) : (
-          <a href="#alisveris" className="inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-base font-semibold text-body hover:text-strong">
-            <ArrowLeft aria-hidden className="size-4" />
-            <span className="max-[24rem]:sr-only">Alışverişe Dön</span>
-          </a>
         )}
       </div>
     </header>
   );
+
+  if (browsing) {
+    return (
+      <div className="min-h-dvh bg-page text-body">
+        {header}
+        <main className="mx-auto grid max-w-3xl items-center gap-6 px-4 py-10 sm:grid-cols-2">
+          <div className="rounded-xl bg-surface p-4">
+            <LampArt color="kehribar" light={false} />
+          </div>
+          <div>
+            <h1 className="text-heading font-semibold text-strong">Kavis Masa Lambası</h1>
+            <p className="mt-2 text-read">Kehribar gövde, kısılabilir sıcak ışık. 2 yıl garanti.</p>
+            <p className="mt-4 text-title font-semibold text-strong">{lira(cartLine("kehribar", 1).price)}</p>
+            <Button
+              size="lg"
+              className="mt-5 max-sm:w-full"
+              onClick={() => {
+                if (phase === "success" || lines.length === 0) {
+                  setLines([cartLine("kehribar", 1)]);
+                  setPhase("form");
+                  setSubmitted(false);
+                  setForm((current) => ({ ...current, card: "", expiry: "", cvc: "" }));
+                }
+                setBrowsing(false);
+              }}
+            >
+              {lines.length && phase !== "success" ? "Ödemeye Dön" : "Sepete Ekle"}
+            </Button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   if (lines.length === 0) {
     return (
@@ -246,7 +281,7 @@ export function CheckoutPage({
             title="Sepetin Boş"
             hint="Ödeme adımına geçmek için sepete bir ürün ekle."
             action={
-              <Button size="lg" className="mt-5" onClick={onBack}>
+              <Button size="lg" className="mt-5" onClick={back}>
                 Lambayı İncele
               </Button>
             }
@@ -276,14 +311,14 @@ export function CheckoutPage({
                 items={[
                   { label: "Sipariş Numarası", value: "KA-20418", mono: true },
                   { label: "Teslimat", value: `${picked.name}, ${picked.time}` },
-                  { label: "Adres", value: `${form.address}, ${form.district} / ${form.city}` },
+                  { label: "Adres", value: `${form.address}, ${form.district} / ${city ?? form.city}` },
                   { label: "Kart", value: `•••• ${digits(form.card).slice(-4)}` },
                   { label: "Ödenen Tutar", value: <Money value={total} /> },
                 ]}
               />
             </div>
           </div>
-          <Button size="lg" className="mt-6 max-sm:w-full" onClick={onBack}>
+          <Button size="lg" className="mt-6 max-sm:w-full" onClick={back}>
             Alışverişe Dön
           </Button>
         </main>
@@ -375,7 +410,16 @@ export function CheckoutPage({
               <Input label="Ad Soyad" autoComplete="name" {...field("fullName")} />
               <Input label="Açık Adres" autoComplete="street-address" {...field("address")} />
               <div className="grid grid-cols-2 items-start gap-4 sm:grid-cols-[1fr_1fr_8rem]">
-                <Input label="İl" autoComplete="address-level1" list="checkout-cities" {...field("city")} />
+                <Input
+                  label="İl"
+                  autoComplete="address-level1"
+                  list="checkout-cities"
+                  {...field("city")}
+                  onBlur={() => {
+                    setTouched((current) => ({ ...current, city: true }));
+                    if (city) set("city", city);
+                  }}
+                />
                 <Input label="İlçe" autoComplete="address-level2" {...field("district")} />
                 <Input className="max-sm:col-span-2" label="Posta Kodu" autoComplete="postal-code" inputMode="numeric" maxLength={5} {...field("zip")} onChange={(event) => set("zip", digits(event.target.value).slice(0, 5))} />
               </div>
@@ -422,7 +466,7 @@ export function CheckoutPage({
               Kartından çekilecek: <strong className="font-semibold text-strong tabular-nums">{lira(total)}</strong>
               {fee === null ? " + kargo" : ""}
             </p>
-            <StatefulButton type="submit" status={processing ? "loading" : "idle"} loadingLabel="Ödeme Alınıyor" className="min-h-12 px-6 max-sm:w-full">
+            <StatefulButton type="submit" status={processing ? "loading" : "idle"} aria-disabled={shippingState === "calculating" || undefined} loadingLabel="Ödeme Alınıyor" className="min-h-12 px-6 max-sm:w-full">
               Siparişi Tamamla
             </StatefulButton>
           </div>

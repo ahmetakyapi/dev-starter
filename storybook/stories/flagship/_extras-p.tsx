@@ -68,7 +68,7 @@ export function AttentionListCell() {
         title="Bugün Bakılacaklar"
         items={[
           { id: "a", title: "Cumartesi Kavurması", subject: CAFES[0].label, tone: "danger", detail: "Stok bitti · 2 gün" },
-          { id: "b", title: "Abonelik Yenileme", tone: "warning", icon: <CalendarX aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />, detail: "Geçersiz tarih · 5 Kas", action: <a href="#abonelik">Tarihi Düzelt</a> },
+          { id: "b", title: "Abonelik Yenileme", tone: "warning", icon: <CalendarX aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />, detail: "Geçersiz tarih · 5 Kas", action: <a href="#b-attention-list">Tarihi Düzelt</a> },
         ]}
       />
     </Cell>
@@ -79,7 +79,7 @@ export function DetailPanelCell() {
   return (
     <Cell file="detail-panel" name="Ayrıntı Paneli" note="Listenin yanında seçili kaydın özeti: başlık ve başlıklı bölümler." align="stretch" span={3}>
       <DetailPanel icon={<Building2 />} title={CAFES[0].label} subtitle="Toptan müşteri · İzmir" className="shadow-none ring-1 ring-line">
-        <DetailSection title="Açık Sipariş" count={num.format(3)} action={<a href="#siparis">Tümünü Gör</a>}>
+        <DetailSection title="Açık Sipariş" count={num.format(3)} action={<a href="#b-detail-panel">Tümünü Gör</a>}>
           <KeyValueList items={[{ label: "Haftalık Kavurma", value: `${num.format(ROAST_TOTAL / 10)} kg` }]} />
         </DetailSection>
       </DetailPanel>

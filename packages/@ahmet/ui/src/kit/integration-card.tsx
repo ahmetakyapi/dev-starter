@@ -114,8 +114,8 @@ export function IntegrationCard({
         </div>
         <div className="flex shrink-0 items-center gap-1">
           {connected ? (
-            <Badge tone="success" dot>
-              Bağlı
+            <Badge tone={onToggle && !syncing ? "neutral" : "success"} dot>
+              {onToggle && !syncing ? "Duraklatıldı" : "Bağlı"}
             </Badge>
           ) : (
             <button
@@ -143,7 +143,12 @@ export function IntegrationCard({
             </span>
             <Switch
               placement="start"
-              label={<span className="sr-only">{name}: eşitleme</span>}
+              label={
+                <>
+                  <span className="sr-only">{name}: </span>
+                  <span>Eşitleme</span>
+                </>
+              }
               {...(onToggle ? { checked: syncing } : { defaultChecked: syncing })}
               onChange={(event) => onToggle?.(event.currentTarget.checked)}
               className="min-h-11 shrink-0 py-0"

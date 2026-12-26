@@ -777,7 +777,7 @@ function SupplierDetail({ row, go }: { row: SupplierRow; go: PageProps["go"] }) 
 
           <Panel id="td-teminat" title="Teminat ve Borç Durumu" note="Dağıtım bedeli alacağının teminata oranı" className="xl:col-span-2">
             <div className="grid gap-4 p-4 sm:p-5">
-              <TickMeter label="Teminat Kullanımı" value={Math.min(usedPct, 100)} max={100} text={`%${usedPct}`} valueText={`Teminatın yüzde ${usedPct}'i kullanılıyor`} marker={0.8} />
+              <TickMeter label="Teminat Kullanımı" value={Math.min(usedPct, 100)} max={100} text={`%${usedPct}`} valueText={`Teminat kullanımı yüzde ${usedPct}`} marker={0.8} />
               <dl className="grid grid-cols-2 gap-3 text-small">
                 <div className="rounded-lg bg-surface p-3"><dt className="text-muted">Açık Alacak</dt><dd className="mt-1 text-read font-semibold text-strong">{tlShort(row.receivable)}</dd></div>
                 <div className="rounded-lg bg-surface p-3"><dt className="text-muted">Teminat</dt><dd className="mt-1 text-read font-semibold text-strong">{tlShort(row.collateral)}</dd></div>

@@ -1,12 +1,13 @@
 import type { API } from "storybook/manager-api";
 import { DOCS_PREPARED, STORY_MISSING, STORY_PREPARED } from "storybook/internal/core-events";
 import { exampleById, KINDS } from "../stories/examples/catalog";
+import { isFavorite, onFavorites, placeKey, readFavorites, toggleFavorite, type Place } from "./favorites";
 import { openExample } from "./open-example";
 import { pushRecent, readRecents, RECENTS_EVENT } from "./recents";
 
 /**
  * Catalog shell pieces Storybook has no API for: Turkish names for the controls
- * we keep, the narrow sidebar on tablets and the "Son Bakılanlar" list.
+ * we keep, the narrow sidebar on tablets, "Favoriler" and "Son Bakılanlar".
  * Plain DOM next to Storybook's own; each piece puts itself back after a redraw.
  */
 
@@ -55,7 +56,7 @@ export function mountNames() {
   document.documentElement.lang = "tr";
   onRedraw(
     () => {
-      document.querySelectorAll<HTMLElement>("[aria-label], a[href^='#'], #storybook-explorer-tree-heading").forEach((el) => {
+      document.querySelectorAll<HTMLElement>("[aria-label], a[href^='#'], #storybook-explorer-tree-heading, [role='tooltip'] > div").forEach((el) => {
         const label = el.getAttribute("aria-label");
         if (label && NAMES[label]) el.setAttribute("aria-label", NAMES[label]);
         const text = el.childElementCount === 0 ? el.textContent?.trim() : undefined;
@@ -223,15 +224,15 @@ export function mountTreeFocus() {
 
 type StoryData = { id: string; title?: string; name?: string; type?: string };
 
-export function mountRecents(api: API) {
-  const box = document.createElement("section");
-  box.className = "ds-recents";
-  box.setAttribute("aria-labelledby", "ds-recents-title");
+export function mountPlaces(api: API) {
+  const box = document.createElement("div");
+  box.className = "ds-places";
+  let showAll = false;
 
   const go = (path: string, example?: string) => (example ? openExample(api, example) : api.navigate(path));
 
-  // The list grows above the tree. While someone is using the sidebar that would push the row
-  // under the pointer or the focus away, so the new list waits until they leave.
+  // The lists grow above the tree. While someone is using the sidebar that would push the row
+  // under the pointer or the focus away, so a visit made elsewhere waits until they leave.
   let waiting = false;
   const inUse = () => {
     const bar = box.closest("#storybook-sidebar-region, #storybook-mobile-menu");
@@ -241,31 +242,79 @@ export function mountRecents(api: API) {
   document.addEventListener("pointerout", flush);
   document.addEventListener("focusout", flush);
 
-  const render = () => {
-    waiting = inUse();
+  const row = (item: Place, starred: boolean) => {
+    const li = document.createElement("li");
+    li.className = "ds-place";
+    // The icon rules of the tree match on this id (scripts/sidebar-icons.mjs).
+    li.dataset.itemId = item.path.split("/").pop();
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "ds-place__open";
+    open.title = item.name;
+    const name = document.createElement("span");
+    name.textContent = item.name;
+    open.append(name);
+    if (placeKey(item) === currentKey(api)) open.setAttribute("aria-current", "page");
+    open.addEventListener("click", () => go(item.path, item.example));
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "ds-place__star";
+    star.title = starred ? "Favorilerden Çıkar" : "Favorilere Ekle";
+    star.setAttribute("aria-label", `Favorilere Ekle: ${item.name}`);
+    star.setAttribute("aria-pressed", String(starred));
+    star.innerHTML = STAR;
+    star.addEventListener("click", () => {
+      toggleFavorite(item);
+      // The row has moved to the other list: the focus goes with it.
+      const moved = [...box.querySelectorAll<HTMLElement>(".ds-place__star")].find((el) => el.getAttribute("aria-label") === star.getAttribute("aria-label"));
+      (moved ?? box.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
+    });
+    li.append(open, star);
+    return li;
+  };
+
+  const section = (id: string, title: string, rows: HTMLElement[], after?: HTMLElement) => {
+    const el = document.createElement("section");
+    el.setAttribute("aria-labelledby", id);
+    const h = document.createElement("h2");
+    h.id = id;
+    h.textContent = title;
+    const ul = document.createElement("ul");
+    ul.append(...rows);
+    el.append(h, ul);
+    if (after) el.append(after);
+    return el;
+  };
+
+  const render = (now = false) => {
+    waiting = !now && inUse();
     if (waiting) return;
     const here = currentKey(api);
-    const list = readRecents()
-      .filter((item) => key(item) !== here)
+    const favorites = readFavorites();
+    const recent = readRecents()
+      .filter((item) => placeKey(item) !== here && !isFavorite(item, favorites))
       .slice(0, 3);
-    box.hidden = list.length === 0;
+    box.hidden = !favorites.length && !recent.length;
     box.replaceChildren();
-    if (!list.length) return;
-    const title = document.createElement("h2");
-    title.id = "ds-recents-title";
-    title.textContent = "Son Bakılanlar";
-    const ul = document.createElement("ul");
-    for (const item of list) {
-      const li = document.createElement("li");
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = item.name;
-      b.title = item.name;
-      b.addEventListener("click", () => go(item.path, item.example));
-      li.append(b);
-      ul.append(li);
+    if (favorites.length) {
+      const long = favorites.length > FAVORITES_SHOWN + 1;
+      const shown = long && !showAll ? favorites.slice(0, FAVORITES_SHOWN) : favorites;
+      let more: HTMLButtonElement | undefined;
+      if (long) {
+        more = document.createElement("button");
+        more.type = "button";
+        more.className = "ds-places__more";
+        more.textContent = showAll ? "Daha Az Göster" : `${favorites.length - FAVORITES_SHOWN} Tane Daha`;
+        more.setAttribute("aria-expanded", String(showAll));
+        more.addEventListener("click", () => {
+          showAll = !showAll;
+          render(true);
+          box.querySelector<HTMLElement>(".ds-places__more")?.focus({ preventScroll: true });
+        });
+      }
+      box.append(section("ds-favorites-title", "Favoriler", shown.map((item) => row(item, true)), more));
     }
-    box.append(title, ul);
+    if (recent.length) box.append(section("ds-recents-title", "Son Bakılanlar", recent.map((item) => row(item, false))));
   };
 
   const place = () => {
@@ -273,13 +322,16 @@ export function mountRecents(api: API) {
     if (tree && tree.previousElementSibling !== box) tree.before(box);
   };
 
+  /** Pages with their own row in the menu just below: listed again they would only push it down. */
+  const isFixed = (id: string) => /^(cover|start|components)--/.test(id) || Object.values(KINDS).some((kind) => id === `${kind.slug}--overview`);
+
   /** Every page the visitor stops at, not only the ones opened from search. */
   const remember = () => {
     const story = api.getCurrentStoryData() as unknown as StoryData | undefined;
     if (!story?.title) return;
     const example = exampleById(new URLSearchParams(location.search).get("example"));
     if (example) pushRecent({ path: `/story/${KINDS[example.kind].slug}--overview`, name: example.name, example: example.id });
-    else if (!story.id.startsWith("cover--")) {
+    else if (!isFixed(story.id)) {
       const page = story.title.split("/").pop()!;
       const own = story.type === "docs" || !story.name || story.name === page || story.name === "Varsayılan";
       pushRecent({ path: `/${story.type === "docs" ? "docs" : "story"}/${story.id}`, name: own ? page : `${page}, ${story.name}` });
@@ -290,16 +342,21 @@ export function mountRecents(api: API) {
   onRedraw(place);
   for (const opened of [STORY_PREPARED, DOCS_PREPARED]) api.on(opened, () => setTimeout(remember, 400));
   window.addEventListener("ds:query", () => setTimeout(remember, 50));
-  window.addEventListener(RECENTS_EVENT, render);
+  window.addEventListener(RECENTS_EVENT, () => render());
+  // A star is a direct request, from here or from the page: shown at once.
+  onFavorites(() => render(true));
   render();
 }
 
-const key = (item: { path: string; example?: string }) => `${item.path}?${item.example ?? ""}`;
+const FAVORITES_SHOWN = 5;
+const STAR =
+  '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>';
+
 function currentKey(api: API) {
   const story = api.getCurrentStoryData() as unknown as StoryData | undefined;
   if (!story) return "";
-  const example = new URLSearchParams(location.search).get("example") ?? "";
-  return key({ path: `/${story.type === "docs" ? "docs" : "story"}/${story.id}`, example });
+  const example = new URLSearchParams(location.search).get("example") ?? undefined;
+  return placeKey({ path: `/${story.type === "docs" ? "docs" : "story"}/${story.id}`, example });
 }
 
 /* ---- Readiness, for .storybook/pretty-url.js ------------------------------ */

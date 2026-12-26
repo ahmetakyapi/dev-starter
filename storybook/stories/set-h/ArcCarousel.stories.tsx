@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, userEvent, within } from "storybook/test";
 import { ArcCarousel } from "@/components/ui/arc-carousel";
 import { WALLPAPER_NAMES, WALLPAPER_SCENES, Wallpaper } from "@/components/ui/wallpaper";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 
 const ITEMS = WALLPAPER_SCENES.map((scene, i) => ({
   id: scene,
@@ -28,6 +29,10 @@ const meta = {
   render: (args) => (
     <div className="mx-auto w-[min(64rem,100vw-2rem)] py-6">
       <ArcCarousel {...args} />
+      <Targets
+        className="px-0 lg:grid-cols-4"
+        items={WALLPAPER_SCENES.map((scene, i) => [scene, WALLPAPER_NAMES[scene], `${i + 1}. sahne. 5120 × 2880, açık ve koyu ekran için aynı dosya.`] as const)}
+      />
     </div>
   ),
 } satisfies Meta<typeof ArcCarousel>;
@@ -35,7 +40,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Sekiz Sahne" };
+export const Default: Story = {
+  name: "Sekiz Sahne",
+  play: async ({ canvasElement }) => {
+    await expectLinksLand(canvasElement);
+  },
+};
 export const Narrow: Story = { name: "İki Yan", args: { visible: 2, initialIndex: 0 } };
 
 export const EdgeAndDrag: Story = {

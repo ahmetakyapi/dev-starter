@@ -850,7 +850,7 @@ function PlanDialog({ open, planFor, onClose, onPlan }: { open: boolean; planFor
       <div className="grid gap-3 sm:grid-cols-2">
         <Input label="Tarih" type="date" value={date} min={dayKey(addDays(TODAY, 1))} onChange={(e) => setDate(e.target.value)} />
         <div className="grid grid-cols-2 gap-3 [&_button]:min-w-0 [&>*]:min-w-0">
-          <Select label="Başlangıç Saati" items={Array.from({ length: 10 }, (_, i) => String(i + 7).padStart(2, "0")).map((h) => ({ value: h, label: `${h}:00` }))} value={hour} onValueChange={(v) => v && setHour(v)} />
+          <Select label="Başlangıç Saati" items={Array.from({ length: 10 }, (_, i) => String(i + 7).padStart(2, "0")).map((h) => ({ value: h, label: `${h}.00` }))} value={hour} onValueChange={(v) => v && setHour(v)} />
           <Select label="Süre" items={[2, 3, 4, 6, 8].map((h) => ({ value: String(h), label: `${h} Saat` }))} value={duration} onValueChange={(v) => v && setDuration(v)} />
         </div>
         <TopologyFields t={t} />

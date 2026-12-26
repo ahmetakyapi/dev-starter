@@ -100,6 +100,7 @@ import {
   useCustomerStore,
   type ListQuery,
   averageUsage,
+  hasReadings,
 } from "./_data-customer";
 import { BUILTIN_VIEWS, FILTER_KEYS, activeViewId, deleteCustomerView, saveCustomerView, useSavedCustomerViews } from "./_data-customer2";
 import { EmptyStateX, FilterBar, Metric, PageHero, fmtNum, fmtPct, fmtTl, useListKeys } from "./_kit";
@@ -224,6 +225,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
     return {
       total: cs.length,
       free: cs.filter((c) => c.free).length,
+      switched: cs.filter((c) => c.free && supplier(c.supplierId).kind === "perakende").length,
       risky: riskyCustomers().length,
       cut: cs.filter((c) => c.status === "kesik").length,
       autoPay: cs.filter((c) => c.autoPay).length,
@@ -283,7 +285,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
   function exportCsv() {
     const head = ["Abone No", "Ad", "Tür", "Gerilim", "Bölge", "Tedarikçi", "Aylık Ort. kWh", "Açık Bakiye (TL)", "Durum"];
     const lines = chosen.map((c) =>
-      [c.id, `"${c.name}"`, KIND_LABEL[c.kind], c.voltage, region(c.regionId).name, `"${supplier(c.supplierId).name}"`, averageUsage(c), (accountOf(c.id).balance / 100).toFixed(2), c.status].join(";"),
+      [c.id, `"${c.name}"`, KIND_LABEL[c.kind], c.voltage, region(c.regionId).name, `"${supplier(c.supplierId).name}"`, hasReadings(c) ? averageUsage(c) : "", (accountOf(c.id).balance / 100).toFixed(2), c.status].join(";"),
     );
     const blob = new Blob(["﻿", [head.join(";"), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -374,7 +376,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
         </div>
       ),
     },
-    { key: "usage", header: "Aylık Ort.", numeric: true, sortable: true, sortValue: averageUsage, render: (c) => kwh(averageUsage(c)) },
+    { key: "usage", header: "Aylık Ort.", numeric: true, sortable: true, sortValue: averageUsage, render: (c) => (hasReadings(c) ? kwh(averageUsage(c)) : <span className="text-muted">Henüz okuma yok</span>) },
     {
       key: "balance",
       header: "Açık Bakiye",
@@ -415,7 +417,12 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
       title: c.name,
       subtitle: `${c.id} · ${KIND_LABEL[c.kind]} · ${c.voltage}`,
       leading: <Avatar name={c.name} size="sm" />,
-      value: accountOf(c.id).balance > 0 ? tl(accountOf(c.id).balance) : kwh(averageUsage(c)),
+      value: (
+        <span className="flex flex-col items-end">
+          <span className="text-small font-normal text-muted">Açık Bakiye</span>
+          {accountOf(c.id).balance > 0 ? tl(accountOf(c.id).balance) : <span className="font-normal text-muted">Yok</span>}
+        </span>
+      ),
       meta: reason ?? `${region(c.regionId).name} · ${c.district}`,
       status: (
         <span className="flex flex-wrap gap-1">
@@ -469,7 +476,7 @@ function MusteriListesi({ params, go }: { params: Params; go: PageProps["go"] })
           primary={{ label: "Riskli Abone", value: fmtNum(stats.risky), foot: "İki ya da daha çok geciken fatura, ya da sayaç şüphesi", icon: <TriangleAlert />, goodWhen: "down", to: { page: "customers", params: { status: "riskli" } } }}
           secondary={[
             { label: "Toplam Abone", value: fmtNum(stats.total), foot: stats.kinds },
-            { label: "Serbest Tüketici", value: fmtNum(stats.free), foot: `${fmtPct((stats.free / stats.total) * 100, 0)} tedarikçisini seçmiş`, to: { page: "customers", params: { status: "serbest" } } },
+            { label: "Serbest Tüketici", value: fmtNum(stats.free), foot: `${fmtNum(stats.switched)} abone tedarikçisini seçmiş`, to: { page: "customers", params: { status: "serbest" } } },
             { label: "Enerjisi Kesik", value: fmtNum(stats.cut), foot: "Yeniden bağlama bekleyenler dahil", to: { page: "customers", params: { status: "kesik" } } },
             { label: "Hassas Abone", value: fmtNum(stats.sensitive), foot: "Kesme listesine alınmaz", to: { page: "customers", params: { tag: "Hassas Abone (Tıbbi Cihaz)" } } },
             { label: "Otomatik Ödeme", value: fmtPct((stats.autoPay / stats.total) * 100, 0), foot: `${fmtNum(stats.autoPay)} talimat` },
@@ -854,7 +861,7 @@ function MusteriDetay({ customer: c, go }: { customer: Customer; go: PageProps["
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <CustomerBadge status={c.status} />
                   <Badge tone="neutral">{KIND_LABEL[c.kind]}</Badge>
-                  <Badge tone={c.free ? "primary" : "neutral"}>{c.free ? "Serbest tüketici" : "Görevli tedarik"}</Badge>
+                  <Badge tone={c.free ? "primary" : "neutral"}>{!c.free ? "Görevli tedarik" : supplier(c.supplierId).kind === "gorevli" ? "Serbest tüketici · seçim yapmadı" : "Serbest tüketici"}</Badge>
                   {fresh ? <Badge tone="success">Yeni kayıt</Badge> : null}
                 </div>
               </div>
@@ -1659,7 +1666,7 @@ function KvkkPanel({ customer: c, canEdit }: { customer: Customer; canEdit: bool
   );
 }
 
-const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}.${String(d.getMinutes()).padStart(2, "0")}`;
 
 /** 12 dönemlik tüketimde belirgin çöküş (medyanın %40 altı): nedeni okuma kaynağından ve bayraklardan açıklar. */
 function usageAnomaly(usage: readonly number[], readings: readonly { period: string; source: keyof typeof SOURCE_LABEL; flags: readonly (keyof typeof FLAG_LABEL)[] }[], kind: Customer["kind"]) {

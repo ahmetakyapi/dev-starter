@@ -25,7 +25,7 @@ function Cell({ cell, className, index }: { cell: HeroCell; className: string; i
     return (
       <div className={cn("flex min-w-0 flex-col justify-between gap-3 rounded-lg p-4 sm:p-5", className)}>
         <p className="text-small text-muted">{cell.label}</p>
-        <Sparkline values={cell.trend} title={`${cell.label} Seyri`} width={220} height={40} />
+        <Sparkline values={cell.trend} title={`${cell.label} Seyri`} width={220} height={40} className="w-full" />
         <p className={cn("font-bold tracking-tight text-strong tabular-nums", big ? "text-hero" : "text-heading sm:text-display")}>
           <RollingNumber value={cell.value} delayMs={index * 120} />
         </p>
@@ -44,9 +44,9 @@ function Cell({ cell, className, index }: { cell: HeroCell; className: string; i
           <p className="mt-1 text-base text-soft">{cell.body}</p>
         </div>
       </div>
-      <ul className="divide-y divide-line-soft rounded-md bg-overlay px-3 shadow-raised">
+      <ul className={cn("divide-y divide-line-soft rounded-md bg-overlay px-3 shadow-raised", big && "flex grow flex-col")}>
         {cell.rows.map((row) => (
-          <li key={row.label} className={cn("flex flex-wrap items-center justify-between gap-x-3 text-small", big ? "min-h-11 py-2" : "min-h-8 py-1")}>
+          <li key={row.label} className={cn("flex flex-wrap items-center justify-between gap-x-3 text-small", big ? "min-h-11 grow py-2" : "min-h-8 py-1")}>
             <span className="text-body">{row.label}</span>
             <span className="text-muted tabular-nums">{row.meta}</span>
           </li>

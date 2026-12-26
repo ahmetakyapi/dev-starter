@@ -13,7 +13,7 @@ import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import { expect, userEvent, within } from "storybook/test";
 import { DocPage, Note, PageHero, Section, Token, storyHref } from "./_lib/doc";
-import { PathPicker, Timeline, type Horizon } from "../_lib/install-ui";
+import { PathPicker, Timeline } from "../_lib/install-ui";
 
 /* Kataloğun vitrin yüzü. Kompozisyondaki her parça gerçek snippet
    bileşeni; renkler toolbar'daki tema ve paletle döner. */
@@ -27,6 +27,46 @@ const WEEK = [
   { label: "Cmt", value: 31 },
   { label: "Paz", value: 24 },
 ];
+
+/** The session card does what its two buttons say: postpone by an hour, start and finish. */
+function SessionCard() {
+  const [hour, setHour] = useState(14);
+  const [phase, setPhase] = useState<"ready" | "live" | "done">("ready");
+  return (
+    <div className="rounded-xl bg-surface p-2">
+      <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-2">
+        <div>
+          <p className="text-small font-medium text-muted">Seans Takvimi</p>
+          <p role="status" className="mt-1 text-title font-semibold text-strong">
+            Perşembe, {hour}.30
+          </p>
+        </div>
+        <Badge tone={phase === "live" ? "primary" : "success"} dot>
+          {phase === "ready" ? "Onaylandı" : phase === "live" ? "Sürüyor" : "Tamamlandı"}
+        </Badge>
+      </div>
+      <div className="rounded-lg bg-overlay px-4 py-1 shadow-raised">
+        <Switch label="Hatırlatma Gönder" hint="Seanstan bir saat önce SMS" defaultChecked />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-3 pt-3 pb-2">
+        <AvatarGroup size="sm" label="Katılımcılar" people={[{ name: "Derya Aksoy" }, { name: "Kerem Yıldız" }, { name: "Selin Başaran" }]} />
+        <div className="flex gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={phase !== "ready"}
+            onClick={() => setHour((h) => (h >= 18 ? 9 : h + 1))}
+          >
+            Ertele
+          </Button>
+          <Button variant="primary" size="sm" onClick={() => setPhase((p) => (p === "ready" ? "live" : p === "live" ? "done" : "ready"))}>
+            {phase === "ready" ? "Başlat" : phase === "live" ? "Bitir" : "Yeni Seans"}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Composition() {
   const [range, setRange] = useState<"gun" | "hafta" | "ay">("hafta");
@@ -78,31 +118,7 @@ function Composition() {
         />
       </ChartCard>
       <div className="grid gap-3 lg:grid-rows-[auto_1fr]">
-        <div className="rounded-xl bg-surface p-2">
-          <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-2">
-            <div>
-              <p className="text-small font-medium text-muted">Seans Takvimi</p>
-              <p className="mt-1 text-title font-semibold text-strong">Perşembe, 14.30</p>
-            </div>
-            <Badge tone="success" dot>
-              Onaylandı
-            </Badge>
-          </div>
-          <div className="rounded-lg bg-overlay px-4 py-1 shadow-raised">
-            <Switch label="Hatırlatma Gönder" hint="Seanstan bir saat önce SMS" defaultChecked />
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 px-3 pt-3 pb-2">
-            <AvatarGroup size="sm" label="Katılımcılar" people={[{ name: "Derya Aksoy" }, { name: "Kerem Yıldız" }, { name: "Selin Başaran" }]} />
-            <div className="flex gap-2">
-              <Button variant="secondary" size="sm">
-                Ertele
-              </Button>
-              <Button variant="primary" size="sm">
-                Başlat
-              </Button>
-            </div>
-          </div>
-        </div>
+        <SessionCard />
         <ChartCard id="giris-hafta" label="Haftalık Seans" value="345" change={6.1} changeLabel="geçen haftaya göre">
           <TrackBarChart title="Haftalık Seans" data={WEEK} series={1} height="h-28" />
         </ChartCard>
@@ -246,14 +262,13 @@ const STEPS = [
 
 const REGISTRY = "https://dev-starter-storybook.vercel.app/r";
 
-type Way = { value: string; label: string; lead: string; icon: ReactNode; horizon: Horizon; meta: string; short: string; steps: { t: string; d: string; code: string; title: string }[] };
+type Way = { value: string; label: string; lead: string; icon: ReactNode; meta: string; short: string; steps: { t: string; d: string; code: string; title: string }[] };
 
 const WAYS: Way[] = [
   {
     value: "ai",
     short: "Ajan yazar, kurar, yerleştirir.",
     icon: <Bot />,
-    horizon: "dusk",
     meta: "≈ 1 dk · Claude Code",
     label: "Yapay Zeka ile",
     lead: "Ajan dosyaları yazar, paketleri kurar, bileşeni yerine koyar. dev-starter kuruluysa komutlar hazır; değilse görev metnini yapıştır.",
@@ -282,7 +297,6 @@ const WAYS: Way[] = [
     value: "shadcn",
     short: "Tek komut, klonlamadan.",
     icon: <Rocket />,
-    horizon: "deep-sea",
     meta: "≈ 30 sn · her Next projesi",
     label: "shadcn",
     lead: "Her Next projesinde, depoyu klonlamadan. Bağımlı bileşenler, yardımcı dosyalar ve npm paketleri kendiliğinden gelir.",
@@ -296,7 +310,6 @@ const WAYS: Way[] = [
     value: "add-ui",
     short: "Üstüne yazmaz, farkı söyler.",
     icon: <SquareTerminal />,
-    horizon: "midnight",
     meta: "Depo klonluysa",
     label: "dev-starter Aracı",
     lead: "Depo bilgisayarındaysa en güvenli yol: var olan dosyanın üstüne yazmaz, farkı söyler, eksik token ve sağlayıcıyı uyarır.",
@@ -310,7 +323,6 @@ const WAYS: Way[] = [
     value: "npm",
     short: "Tema ve kit paket olarak.",
     icon: <Package />,
-    horizon: "fjord",
     meta: "Kopyalamadan",
     label: "npm Paketi",
     lead: "Kaynak kopyalamadan: tema token'ları ve Next'e bağlı olmayan bileşen kiti paket olarak.",
@@ -329,7 +341,6 @@ const WAYS: Way[] = [
     value: "manual",
     short: "Dosyayı al, kendin kur.",
     icon: <Hand />,
-    horizon: "dune",
     meta: "≈ 3 dk · araçsız",
     label: "Elle",
     lead: "Hiç araç kullanmadan: dosyayı GitHub'dan al, paketleri kur, token'ları bağla. Her bileşenin belgesindeki Elle sekmesi bütün dosyaları sırasıyla gösterir.",
@@ -398,11 +409,11 @@ function GirisSayfasi() {
           <Composition />
         </section>
         <Note>
-          Toolbar'dan temayı ve paleti değiştir: kompozisyon gerçek bileşenlerden, anında döner.
+          Üstteki Tema ve Renk butonlarını dene: kompozisyon gerçek bileşenlerden, anında döner.
         </Note>
       </div>
 
-      <Section id="ilkeler" title="Dört İlke" description="Kararların gerekçesi knowledge/decisions.md → Board Görsel Dili.">
+      <Section id="ilkeler" title="Dört İlke" description="Her bileşen ve örnek ekran bu dört kurala göre çizildi.">
         <ol className="grid gap-2 rounded-2xl bg-surface p-2 sm:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map((p, i) => (
             <li key={p.t} className="rounded-xl bg-overlay p-5 shadow-raised">
@@ -488,7 +499,6 @@ function GirisSayfasi() {
             title: w.label,
             description: w.short,
             icon: w.icon,
-            horizon: w.horizon,
             meta: w.meta,
             badge: w.value === "ai" ? "Önerilen" : undefined,
             panel: <WayPanel way={w} />,
@@ -527,5 +537,9 @@ export const PeriodSwitch: Story = {
     const month = canvas.getByRole("radio", { name: "Ay" });
     await userEvent.click(month);
     await expect(month).toHaveAttribute("aria-checked", "true");
+    await userEvent.click(canvas.getByRole("button", { name: "Ertele" }));
+    await expect(canvas.getByText("Perşembe, 15.30")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Başlat" }));
+    await expect(canvas.getByRole("button", { name: "Bitir" })).toBeVisible();
   },
 };

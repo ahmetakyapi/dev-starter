@@ -57,11 +57,28 @@ export const Done: Story = {
 export const Failed: Story = {
   name: "Hata",
   args: { status: "error", onRetry: fn() },
+  render: function Render(args) {
+    const [status, setStatus] = useState(args.status);
+    return (
+      <div className="max-w-xs">
+        <GenerationFrame
+          {...args}
+          status={status}
+          onRetry={() => {
+            args.onRetry?.();
+            setStatus("generating");
+            window.setTimeout(() => setStatus("done"), 900);
+          }}
+        />
+      </div>
+    );
+  },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("status")).toHaveTextContent("Görsel üretilemedi.");
     await userEvent.click(canvas.getByRole("button", { name: "Yeniden Dene" }));
     await expect(args.onRetry).toHaveBeenCalled();
+    await expect(await canvas.findByRole("img", undefined, { timeout: 3000 })).toBeInTheDocument();
   },
 };
 

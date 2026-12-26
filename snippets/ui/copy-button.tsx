@@ -116,9 +116,10 @@ export function CopyButton({
             : tone === "primary"
               ? "border border-transparent bg-cta px-3.5 text-base font-medium text-on-brand shadow-cta active:scale-[0.97] hover:brightness-110"
               : "border border-line bg-overlay px-3 text-small font-semibold shadow-raised active:scale-[0.97] hover:bg-surface hover:text-strong",
-          status === "copied" && !filled && "text-success hover:text-success",
+          // On the filled button the check says it; green on the brand colour cannot be read.
+          status === "copied" && !filled && (iconOnly || tone !== "primary") && "text-success hover:text-success",
           filled && "bg-success bg-none text-page shadow-none hover:bg-success hover:text-page",
-          status === "failed" && "text-danger hover:text-danger",
+          status === "failed" && (iconOnly || tone !== "primary") && "text-danger hover:text-danger",
           className,
         )}
       >

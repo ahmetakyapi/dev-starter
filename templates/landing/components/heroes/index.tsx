@@ -79,6 +79,13 @@ const HEROES = {
   devices: DevicesHero,
 } as const satisfies Record<HeroVariant, ComponentType<never>>;
 
+/** Full-bleed scene heroes: the site header sits transparent on them (`SiteHeader overScene`). */
+const SCENE_HEROES: ReadonlySet<HeroVariant> = new Set(["atmosphere", "corner", "devices", "vista"]);
+
+export function isSceneHero(variant: HeroVariant) {
+  return SCENE_HEROES.has(variant);
+}
+
 export function Hero({ variant, ...props }: { variant: HeroVariant } & HeroProps<unknown>) {
   // Each variant types its own `scene`; the caller pairs it with the variant.
   const Selected = HEROES[variant] as ComponentType<HeroProps<unknown>>;

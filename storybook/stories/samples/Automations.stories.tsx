@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { OtomasyonlarPage } from "./_automations";
 
 const meta = {
@@ -56,5 +56,11 @@ export const Interaction: Story = {
     await userEvent.click(canvas.getByRole("radio", { name: "30 Gün" }));
     await expect(canvas.getByText("Son 30 gün, otomasyona göre")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("radio", { name: "7 Gün" }));
+
+    await userEvent.click(canvas.getByRole("button", { name: "Yeni Otomasyon" }));
+    const dialog = within(await within(canvasElement.ownerDocument.body).findByRole("dialog"));
+    await userEvent.type(dialog.getByLabelText("Otomasyon Adı"), "Satış Özeti");
+    await userEvent.click(dialog.getByRole("button", { name: "Oluştur" }));
+    await waitFor(() => expect(canvas.getByText("6 etkin, 2 duraklatılmış")).toBeInTheDocument());
   },
 };

@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ContextMeter, type ContextPart } from "@/components/ui/context-meter";
+import { testOnly } from "../_lib/testOnly";
 
 const PARCALAR: ContextPart[] = [
   { label: "Sistem", tokens: 4200 },
@@ -26,11 +28,30 @@ const meta = {
     },
   },
   args: { parts: PARCALAR, max: 200000, onCompact: fn() },
-  render: (args) => (
-    <div className="mx-auto w-full max-w-md rounded-xl bg-surface p-5">
-      <ContextMeter {...args} />
-    </div>
-  ),
+  render: function Render(args) {
+    const [parts, setParts] = useState(args.parts);
+    return (
+      <div className="mx-auto w-full max-w-md rounded-xl bg-surface p-5">
+        <ContextMeter
+          {...args}
+          parts={parts}
+          onCompact={
+            args.onCompact &&
+            (() => {
+              args.onCompact?.();
+              // Summarising shrinks the messages and tool results; system and files stay.
+              setParts((all) => all.map((p) => (p.label === "Mesajlar" || p.label === "Araç Sonuçları" ? { ...p, tokens: Math.round(p.tokens * 0.2) } : p)));
+            })
+          }
+        />
+        {parts === args.parts ? null : (
+          <p role="status" className="mt-3 text-small text-muted">
+            Sohbet özetlendi, yer açıldı.
+          </p>
+        )}
+      </div>
+    );
+  },
 } satisfies Meta<typeof ContextMeter>;
 
 export default meta;
@@ -38,7 +59,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const meter = canvas.getByRole("meter", { name: "Bağlam Penceresi" });
     await expect(meter).toHaveAttribute("aria-valuenow", "124000");
@@ -57,7 +78,8 @@ export const Default: Story = {
     await userEvent.keyboard("{Escape}");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(toggle).toHaveFocus();
-  },
+    await expect(canvas.getByText("Sohbet özetlendi, yer açıldı.")).toBeInTheDocument();
+  }),
 };
 
 export const Thresholds: Story = {

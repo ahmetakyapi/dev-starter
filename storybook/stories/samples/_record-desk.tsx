@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Archive,
   ArrowDown,
   ArrowUp,
   BarChart3,
@@ -9,6 +10,7 @@ import {
   CalendarClock,
   CircleDollarSign,
   CircleUser,
+  Download,
   FileSignature,
   FileText,
   Hash,
@@ -26,12 +28,14 @@ import {
   StickyNote,
   Sun,
   Tag,
+  UserRoundCheck,
   Users,
   Workflow,
   type LucideIcon,
+  Loader2,
 } from "lucide-react";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import { type ShellNavGroup } from "@/components/ui/app-shell";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { StatusText } from "@/components/ui/status-icon";
@@ -39,7 +43,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CloseButton } from "@/components/ui/close-button";
-import { CommandPalette, openCommandPalette, type Command, type CommandFilter } from "@/components/ui/command-palette";
+import { openCommandPalette, type Command, type CommandFilter } from "@/components/ui/command-palette";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { DetailSection } from "@/components/ui/detail-panel";
 import { Dialog } from "@/components/ui/dialog";
@@ -49,14 +53,20 @@ import { KeyValueList } from "@/components/ui/key-value-list";
 import { MeshGradient } from "@/components/ui/mesh-gradient";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { SelectionAction, SelectionBar } from "@/components/ui/selection-bar";
 import { Sheet } from "@/components/ui/sheet";
 import { SignalHub } from "@/components/ui/signal-hub";
 import { Stat } from "@/components/ui/stat";
+import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Tabs } from "@/components/ui/tabs";
-import { Timeline } from "@/components/ui/timeline";
+import { Toaster, toast } from "@/components/ui/toast";
+import { Timeline, type TimelineEvent } from "@/components/ui/timeline";
 import { WorkspaceSwitcher } from "@/components/ui/workspace-switcher";
 import { cn } from "@/lib/utils";
+
+import { DESK_PLACES } from "./_record-desk-places";
+import { LiveShell } from "./_live-shell";
 
 /**
  * Kayıt Masası: Nötr Masa yönünün (`notr-masa`) örnek sayfası. Yönetim paneli,
@@ -115,40 +125,63 @@ const CONTRACTS: readonly Contract[] = [
 ];
 
 const tl = (n: number) => `₺${n.toLocaleString("tr-TR")}`;
+const ME = "Defne Arkadaş";
+
+function downloadContracts(list: readonly Contract[]) {
+  const rows = [["Sözleşme No", "Müşteri", "Durum", "Yıllık Değer", "Yenileme", "Sorumlu"], ...list.map((c) => [c.id, c.customer, STATUS[c.status].label, c.value, c.renewal, c.owner])];
+  const csv = rows.map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "sozlesmeler.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/** The sample's "today", and how far ahead a renewal counts as close. */
+const TODAY = "2026-12-26";
+const RENEWAL_WINDOW_DAYS = 60;
+const daysLeft = (c: Contract) => (c.renewalAt ? Math.round((Date.parse(c.renewalAt) - Date.parse(TODAY)) / 86_400_000) : null);
+const dueSoon = (c: Contract) => {
+  const days = daysLeft(c);
+  return days !== null && days >= 0 && days <= RENEWAL_WINDOW_DAYS;
+};
+/* One definition each, read by both the tabs and the summary cards. */
+const waitingSignature = (c: Contract) => c.status === "imza";
 
 type View = "tumu" | "yenileme" | "risk" | "imza";
 const VIEWS: readonly { value: View; label: string; match: (c: Contract) => boolean }[] = [
   { value: "tumu", label: "Tümü", match: () => true },
-  { value: "yenileme", label: "Yenileme", match: (c) => c.status === "yenileme" },
+  { value: "yenileme", label: "Yenileme", match: dueSoon },
   { value: "risk", label: "Riskli", match: (c) => c.status === "risk" },
-  { value: "imza", label: "İmzada", match: (c) => c.status === "imza" || c.status === "taslak" },
+  { value: "imza", label: "İmzada", match: waitingSignature },
 ];
 
 const NAV: readonly ShellNavGroup[] = [
   {
     items: [
-      { href: "#gelen", label: "Gelen Kutusu", icon: <Inbox aria-hidden strokeWidth={1.75} />, badge: 4 },
-      { href: "#gorevler", label: "Görevlerim", icon: <LayoutList aria-hidden strokeWidth={1.75} />, badge: 7 },
-      { href: "#bildirimler", label: "Bildirimler", icon: <Bell aria-hidden strokeWidth={1.75} /> },
+      { href: "/gelen", label: "Gelen Kutusu", icon: <Inbox aria-hidden strokeWidth={1.75} />, badge: 4 },
+      { href: "/gorevler", label: "Görevlerim", icon: <LayoutList aria-hidden strokeWidth={1.75} />, badge: 7 },
+      { href: "/bildirimler", label: "Bildirimler", icon: <Bell aria-hidden strokeWidth={1.75} /> },
     ],
   },
   {
     label: "Kayıtlar",
     collapsible: true,
     items: [
-      { href: "#sozlesmeler", label: "Sözleşmeler", icon: <FileSignature aria-hidden strokeWidth={1.75} />, badge: CONTRACTS.length },
-      { href: "#musteriler", label: "Müşteriler", icon: <Building2 aria-hidden strokeWidth={1.75} />, badge: 31 },
-      { href: "#kisiler", label: "Kişiler", icon: <Users aria-hidden strokeWidth={1.75} />, badge: 112 },
-      { href: "#faturalar", label: "Faturalar", icon: <Receipt aria-hidden strokeWidth={1.75} />, badge: 9 },
+      { href: "/sozlesmeler", label: "Sözleşmeler", icon: <FileSignature aria-hidden strokeWidth={1.75} />, badge: CONTRACTS.length },
+      { href: "/musteriler", label: "Müşteriler", icon: <Building2 aria-hidden strokeWidth={1.75} />, badge: 31 },
+      { href: "/kisiler", label: "Kişiler", icon: <Users aria-hidden strokeWidth={1.75} />, badge: 112 },
+      { href: "/faturalar", label: "Faturalar", icon: <Receipt aria-hidden strokeWidth={1.75} />, badge: 9 },
     ],
   },
   {
     label: "Çalışma Alanı",
     collapsible: true,
     items: [
-      { href: "#raporlar", label: "Raporlar", icon: <BarChart3 aria-hidden strokeWidth={1.75} /> },
-      { href: "#otomasyonlar", label: "Otomasyonlar", icon: <Workflow aria-hidden strokeWidth={1.75} /> },
-      { href: "#ayarlar", label: "Ayarlar", icon: <Settings aria-hidden strokeWidth={1.75} /> },
+      { href: "/raporlar", label: "Raporlar", icon: <BarChart3 aria-hidden strokeWidth={1.75} /> },
+      { href: "/otomasyonlar", label: "Otomasyonlar", icon: <Workflow aria-hidden strokeWidth={1.75} /> },
+      { href: "/ayarlar", label: "Ayarlar", icon: <Settings aria-hidden strokeWidth={1.75} /> },
     ],
   },
 ];
@@ -282,7 +315,14 @@ const ORDER: Record<Order, (a: Contract, b: Contract) => number> = {
 type ViewSettings = { density: Density; preset: Preset; order: Order; owner: boolean; grid: boolean; strip: boolean };
 
 function ListScreen({
+  workspaceName,
   contracts,
+  rows,
+  view,
+  onViewChange,
+  onAssign,
+  onExport,
+  onArchive,
   freshId,
   settings,
   onOpenRecord,
@@ -290,7 +330,15 @@ function ListScreen({
   onOpenTheme,
   onCreate,
 }: {
+  workspaceName: string;
   contracts: readonly Contract[];
+  /** The list as shown: filtered by the view and sorted. */
+  rows: readonly Contract[];
+  view: View;
+  onViewChange: (view: View) => void;
+  onAssign: (ids: readonly string[]) => void;
+  onExport: (ids: readonly string[]) => void;
+  onArchive: (ids: readonly string[]) => void;
   /** The draft just created: shown first, so it is not lost below the fold. */
   freshId?: string;
   settings: ViewSettings;
@@ -299,12 +347,13 @@ function ListScreen({
   onOpenTheme: () => void;
   onCreate: () => void;
 }) {
-  const [view, setView] = useState<View>("tumu");
   const [picked, setPicked] = useState<readonly string[]>([]);
-  const rows = useMemo(
-    () => contracts.filter(VIEWS.find((v) => v.value === view)!.match).sort((a, b) => Number(b.id === freshId) - Number(a.id === freshId) || ORDER[settings.order](a, b)),
-    [contracts, freshId, view, settings.order],
-  );
+  // A row the current view hides is not acted on.
+  const chosen = rows.filter((r) => picked.includes(r.id)).map((r) => r.id);
+  const bulk = (run: (ids: readonly string[]) => void) => () => {
+    run(chosen);
+    setPicked([]);
+  };
   const visible = PRESET_COLUMNS[settings.preset].filter((key) => key !== "owner" || settings.owner);
   const allPicked = rows.length > 0 && rows.every((r) => picked.includes(r.id));
   const total = rows.reduce((sum, r) => sum + r.value, 0);
@@ -364,7 +413,7 @@ function ListScreen({
       <PaperHead
         crumb={
           <>
-            <Breadcrumb items={[{ label: "Kuzey Satış", href: "#gelen" }, { label: "Kayıtlar", href: "#sozlesmeler" }, { label: "Sözleşmeler" }]} className="min-w-0 flex-1" />
+            <Breadcrumb items={[{ label: workspaceName }, { label: "Kayıtlar" }, { label: "Sözleşmeler" }]} className="min-w-0 flex-1" />
             <SampleStamp />
           </>
         }
@@ -374,7 +423,7 @@ function ListScreen({
               aria-label="Görünüm"
               size="sm"
               value={view}
-              onValueChange={setView}
+              onValueChange={onViewChange}
               options={VIEWS.map((v) => ({ value: v.value, label: `${v.label} ${contracts.filter(v.match).length}` }))}
             />
             <div className="ms-auto flex flex-wrap items-center gap-2">
@@ -400,8 +449,8 @@ function ListScreen({
           <dl className="grid grid-cols-2 overflow-hidden rounded-lg border border-line lg:grid-cols-4">
             <Stat className={CELL} label="Kayıtlı Sözleşme" value={contracts.length} note="Taslak ve imzadaki kayıtlar dahil." />
             <Stat label="Yıllık Toplam Değer" value={tl(contracts.reduce((sum, c) => sum + c.value, 0))} className={cn(CELL, "max-[22.5rem]:[&_.text-heading]:text-title")} note="Listedeki bütün kayıtların toplamı." />
-            <Stat className={CELL} label="Yenilemesi Yaklaşan" value={contracts.filter((c) => c.status === "yenileme").length} note="Önümüzdeki 60 gün içinde süresi dolacak." />
-            <Stat className={CELL} label="İmza Bekleyen" value={contracts.filter((c) => c.status === "imza").length} note="Karşı tarafın imzası bekleniyor." />
+            <Stat className={CELL} label="Yenilemesi Yaklaşan" value={contracts.filter(dueSoon).length} note={`Önümüzdeki ${RENEWAL_WINDOW_DAYS} gün içinde süresi dolacak.`} />
+            <Stat className={CELL} label="İmza Bekleyen" value={contracts.filter(waitingSignature).length} note="Karşı tarafın imzası bekleniyor." />
           </dl>
         ) : null}
         <div className="min-w-0 overflow-hidden rounded-lg border border-line">
@@ -422,13 +471,23 @@ function ListScreen({
               <>
                 <span className="tabular-nums">{rows.length} kayıt</span>
                 {freshId ? <span role="status" className="font-medium text-strong">{freshId} taslağı eklendi</span> : null}
-                {picked.length ? <span className="font-medium text-strong tabular-nums">{picked.length} seçili</span> : null}
                 <span className="ms-auto tabular-nums">Toplam {tl(total)}</span>
               </>
             }
           />
         </div>
       </div>
+      <SelectionBar count={chosen.length} noun="sözleşme" onClear={() => setPicked([])}>
+        <SelectionAction icon={<UserRoundCheck />} onClick={bulk(onAssign)}>
+          Bana Ata
+        </SelectionAction>
+        <SelectionAction icon={<Download />} onClick={bulk(onExport)}>
+          Dışa Aktar
+        </SelectionAction>
+        <SelectionAction tone="danger" icon={<Archive />} onClick={bulk(onArchive)}>
+          Arşivle
+        </SelectionAction>
+      </SelectionBar>
     </>
   );
 }
@@ -485,11 +544,103 @@ function NewContractDialog({ open, onOpenChange, onCreate }: { open: boolean; on
   );
 }
 
+/* ── Record actions ───────────────────────────────────────────────────── */
+
+type RecordAction = "mail" | "edit" | "note";
+
+const ACTION_COPY: Record<RecordAction, { title: string; submit: string; busy: string }> = {
+  mail: { title: "E-posta Gönder", submit: "Gönder", busy: "Gönderiliyor" },
+  edit: { title: "Kaydı Düzenle", submit: "Değişiklikleri Kaydet", busy: "Kaydediliyor" },
+  note: { title: "Not Ekle", submit: "Notu Kaydet", busy: "Kaydediliyor" },
+};
+
+/** One dialog for the three record actions; each leaves a line in the record's history. */
+function RecordActionDialog({
+  kind,
+  record,
+  onClose,
+  onDone,
+}: {
+  kind: RecordAction | null;
+  record?: Contract;
+  onClose: () => void;
+  onDone: (kind: RecordAction, data: FormData) => void;
+}) {
+  const formId = useId();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const close = () => {
+    clearTimeout(timer.current);
+    setBusy(false);
+    setError("");
+    onClose();
+  };
+  const copy = ACTION_COPY[kind ?? "note"];
+  return (
+    <Dialog
+      open={!!kind && !!record}
+      onOpenChange={(open) => !open && close()}
+      size="sm"
+      title={copy.title}
+      description={record ? `${record.customer} · ${record.id}` : undefined}
+      footer={
+        <Button type="submit" form={formId} variant="brand" size="sm" className="rounded-md" aria-disabled={busy}>
+          {busy ? <Spin /> : null}
+          {busy ? copy.busy : copy.submit}
+        </Button>
+      }
+    >
+      {kind && record ? (
+        <form
+          key={`${kind}-${record.id}`}
+          id={formId}
+          noValidate
+          className="grid gap-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (busy) return;
+            const data = new FormData(event.currentTarget);
+            const missing = [...event.currentTarget.elements].find((el) => (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && !el.value.trim()) as HTMLElement | undefined;
+            if (missing) {
+              setError("Bu alan boş kalamaz.");
+              missing.focus();
+              return;
+            }
+            setBusy(true);
+            timer.current = setTimeout(() => {
+              setBusy(false);
+              setError("");
+              onDone(kind, data);
+            }, 900);
+          }}
+        >
+          {kind === "mail" ? (
+            <>
+              <Input label="Alıcı" name="to" type="email" defaultValue="nehir@musteri.example" />
+              <Input label="Konu" name="subject" defaultValue={`${record.id} Yenileme Görüşmesi`} />
+              <Textarea label="İleti" name="text" defaultValue="Merhaba, yenileme teklifini ekte iletiyorum. Bu hafta kısa bir görüşme ayarlayalım mı?" error={error || undefined} />
+            </>
+          ) : kind === "edit" ? (
+            <>
+              <Input label="Yıllık Değer (₺)" name="value" type="number" inputMode="numeric" min={1} defaultValue={record.value} error={error || undefined} />
+              <Input label="Lisans Sayısı" name="seats" type="number" inputMode="numeric" min={1} defaultValue={record.seats} />
+            </>
+          ) : (
+            <Textarea label="Not" name="text" placeholder="Görüşmede ne konuşuldu?" error={error || undefined} />
+          )}
+        </form>
+      ) : null}
+    </Dialog>
+  );
+}
+
 /* ── Kayıt ayrıntısı ──────────────────────────────────────────────────── */
 
 const CARD = "min-w-0 rounded-lg border border-line p-4";
 
-function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: readonly Contract[]; id: string; onRenew: (id: string) => void; onClose: () => void; onMove: (step: 1 | -1) => void }) {
+function RecordScreen({ contracts, id, onClose, onMove, onRenew, onAction, log }: { contracts: readonly Contract[]; id: string; onAction: (kind: RecordAction) => void; log: readonly TimelineEvent[]; onRenew: (id: string) => void; onClose: () => void; onMove: (step: 1 | -1) => void }) {
   const index = Math.max(0, contracts.findIndex((c) => c.id === id));
   const record = contracts[index];
   const status = STATUS[record.status];
@@ -508,7 +659,7 @@ function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: 
             <span className="text-small text-muted tabular-nums">
               {index + 1} / {contracts.length}
             </span>
-            <Breadcrumb items={[{ label: "Sözleşmeler", href: "#sozlesmeler" }, { label: record.customer }]} className="ms-1 min-w-0 flex-1" />
+            <Breadcrumb items={[{ label: "Sözleşmeler", href: "/sozlesmeler" }, { label: record.customer }]} className="ms-1 min-w-0 flex-1" />
             <SampleStamp />
           </>
         }
@@ -519,7 +670,7 @@ function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: 
               <span className="truncate">Sözleşme Kaydı</span>
             </span>
             <div className="ms-auto flex flex-wrap items-center gap-2">
-              <button type="button" className={OUTLINE}>
+              <button type="button" className={OUTLINE} onClick={() => onAction("mail")}>
                 <Mail aria-hidden strokeWidth={1.75} />
                 E-posta Gönder
               </button>
@@ -547,11 +698,11 @@ function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: 
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
-            <button type="button" className={OUTLINE}>
+            <button type="button" className={OUTLINE} onClick={() => onAction("edit")}>
               <Pencil aria-hidden strokeWidth={1.75} />
               Düzenle
             </button>
-            <button type="button" className={OUTLINE}>
+            <button type="button" className={OUTLINE} onClick={() => onAction("note")}>
               <StickyNote aria-hidden strokeWidth={1.75} />
               Not Ekle
             </button>
@@ -642,7 +793,7 @@ function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: 
                       <Stat
                         className={CARD}
                         label="Yenilemeye Kalan"
-                        value={record.renewalAt ? "40 gün" : "Belirsiz"}
+                        value={record.renewalAt ? `${daysLeft(record)} gün` : "Belirsiz"}
                         badge={<Badge tone={status.tone} shape="rounded">{status.label}</Badge>}
                         note="Yenileme görüşmesi sözleşme bitiminden 60 gün önce açılır. Teklif taslağı hazır."
                       />
@@ -676,6 +827,7 @@ function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: 
                         <Timeline
                           className="mt-3"
                           events={[
+                            ...log,
                             { id: "h1", at: "2026-12-03", when: "3 Aralık", title: "Yenileme Görüşmesi Açıldı", description: "Teklif taslağı sorumluya atandı." },
                             { id: "h2", at: "2026-11-18", when: "18 Kasım", title: "Fatura Ödendi", tone: "success", description: "Kasım dönemi faturası vadesinde kapandı." },
                             { id: "h3", at: "2026-10-02", when: "2 Ekim", title: "Lisans Sayısı Artırıldı", description: "20 yeni kullanıcı eklendi." },
@@ -720,6 +872,12 @@ const FILTERS: readonly CommandFilter[] = [
 
 /* ── Giriş ekranı ─────────────────────────────────────────────────────── */
 
+const LINK = "inline-flex min-h-11 items-center underline underline-offset-2 hover:text-strong pointer-fine:min-h-0";
+
+function Spin() {
+  return <Loader2 aria-hidden className="size-4 animate-spin motion-reduce:hidden" />;
+}
+
 function Mark({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cn("inline-grid size-7 place-items-center rounded-md bg-strong text-page [&_svg]:size-4", className)}>
@@ -728,7 +886,34 @@ function Mark({ className }: { className?: string }) {
   );
 }
 
-function SignInScreen() {
+type Method = "password" | "sso" | "passkey";
+
+const LEGAL = {
+  terms: { title: "Kullanım Koşulları", text: "Hesabını yalnız yetkili olduğun çalışma alanında kullanırsın. Kayıtlardaki verinin sahibi çalışma alanıdır; ayrılınca erişimin kapanır." },
+  privacy: { title: "Gizlilik Bildirimi", text: "Ad, e-posta ve oturum bilgini hesabını korumak için saklarız. Müşteri kayıtları reklam için kullanılmaz; silme isteğin 30 gün içinde uygulanır." },
+} as const;
+
+function SignInScreen({ onSignedIn }: { onSignedIn: () => void }) {
+  const [busy, setBusy] = useState<Method | null>(null);
+  const [errors, setErrors] = useState<{ email?: string; password?: string; passkey?: string }>({});
+  const [legal, setLegal] = useState<keyof typeof LEGAL | null>(null);
+  const passkeyTries = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const signIn = (method: Method) => {
+    if (busy) return;
+    setBusy(method);
+    setErrors({});
+    timer.current = setTimeout(() => {
+      // The first passkey attempt fails so the retry path can be seen.
+      if (method === "passkey" && passkeyTries.current++ === 0) {
+        setBusy(null);
+        setErrors({ passkey: "Bu cihazda geçiş anahtarı bulunamadı. Güvenlik anahtarını takıp yeniden dene ya da şifreyle gir." });
+        return;
+      }
+      onSignedIn();
+    }, 900);
+  };
   return (
     <div className="grid min-h-dvh bg-page lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
       <main className="flex min-w-0 flex-col justify-between gap-10 p-6 sm:p-10">
@@ -736,14 +921,32 @@ function SignInScreen() {
           <Mark />
           Kayıt Masası
         </p>
-        <form onSubmit={(event) => event.preventDefault()} className="mx-auto grid w-full max-w-sm gap-4">
+        <form
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            const data = new FormData(event.currentTarget);
+            const next = {
+              email: /^\S+@\S+\.\S+$/.test(String(data.get("email"))) ? undefined : "Geçerli bir e-posta yaz.",
+              password: String(data.get("password")) ? undefined : "Şifreni yaz.",
+            };
+            if (next.email || next.password) {
+              setErrors(next);
+              event.currentTarget.querySelector<HTMLInputElement>(next.email ? "[name=email]" : "[name=password]")?.focus();
+              return;
+            }
+            signIn("password");
+          }}
+          className="mx-auto grid w-full max-w-sm gap-4"
+        >
           <div>
             <h1 className="text-heading font-semibold tracking-tight text-strong">Çalışma Alanına Giriş Yap</h1>
             <p className="mt-1.5 text-base text-body">Sözleşmelerin ve müşteri kayıtların kaldığın yerde duruyor.</p>
           </div>
-          <Input label="E-posta" type="email" name="email" autoComplete="email" placeholder="ad@sirket.example" />
-          <Input label="Şifre" type="password" name="password" autoComplete="current-password" />
-          <Button type="submit" variant="brand" className="rounded-md">
+          <Input label="E-posta" type="email" name="email" autoComplete="email" placeholder="ad@sirket.example" error={errors.email} />
+          <Input label="Şifre" type="password" name="password" autoComplete="current-password" error={errors.password} />
+          <Button type="submit" variant="brand" className="rounded-md" aria-disabled={busy === "password"}>
+            {busy === "password" ? <Spin /> : null}
             Giriş Yap
           </Button>
           <div className="flex items-center gap-3 text-small text-muted" role="separator" aria-label="ya da">
@@ -752,19 +955,30 @@ function SignInScreen() {
             <span aria-hidden className="h-px flex-1 bg-line" />
           </div>
           <div className="grid gap-2">
-            <button type="button" className={buttonClass({ variant: "ghost", className: "border border-line text-strong" })}>
+            <Button type="button" variant="ghost" className="border border-line text-strong" aria-disabled={busy === "sso"} onClick={() => signIn("sso")}>
+              {busy === "sso" ? <Spin /> : null}
               Tek Oturum Açma ile Devam Et
-            </button>
-            <button type="button" className={buttonClass({ variant: "ghost", className: "border border-line text-strong" })}>
-              Geçiş Anahtarı ile Devam Et
-            </button>
+            </Button>
+            <Button type="button" variant="ghost" className="border border-line text-strong" aria-disabled={busy === "passkey"} onClick={() => signIn("passkey")}>
+              {busy === "passkey" ? <Spin /> : null}
+              {errors.passkey ? "Geçiş Anahtarını Yeniden Dene" : "Geçiş Anahtarı ile Devam Et"}
+            </Button>
+            {errors.passkey ? (
+              <p role="alert" className="text-small text-danger-ink">
+                {errors.passkey}
+              </p>
+            ) : null}
           </div>
         </form>
         <p className="text-small text-muted">
-          Devam ederek <a href="#kosullar" className="underline underline-offset-2 hover:text-strong">Kullanım Koşulları</a> ile{" "}
-          <a href="#gizlilik" className="underline underline-offset-2 hover:text-strong">Gizlilik Bildirimi</a>ni kabul etmiş olursun.
+          Devam ederek{" "}
+          <button type="button" className={LINK} onClick={() => setLegal("terms")}>Kullanım Koşulları</button> ile{" "}
+          <button type="button" className={LINK} onClick={() => setLegal("privacy")}>Gizlilik Bildirimi</button>ni kabul etmiş olursun.
         </p>
       </main>
+      <Dialog open={!!legal} onOpenChange={(open) => !open && setLegal(null)} size="sm" title={legal ? LEGAL[legal].title : ""}>
+        <p className="text-base text-body">{legal ? LEGAL[legal].text : ""}</p>
+      </Dialog>
       <div className="min-w-0 p-1.5 max-lg:hidden">
         <MeshGradient tone="neutral" intensity="soft" scrim className="flex h-full flex-col items-center justify-center gap-10 rounded-lg p-10 ring-1 ring-line">
           <SignalHub
@@ -807,9 +1021,13 @@ const ACCENTS = [
 
 export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasasiProps) {
   const [workspace, setWorkspace] = useState("satis");
+  const [signedIn, setSignedIn] = useState(false);
+  const [action, setAction] = useState<RecordAction | null>(null);
+  const [logs, setLogs] = useState<Record<string, readonly TimelineEvent[]>>({});
   const [contracts, setContracts] = useState<readonly Contract[]>(CONTRACTS);
   const [creating, setCreating] = useState(false);
   const [freshId, setFreshId] = useState<string>();
+  const [view, setView] = useState<View>("tumu");
   const [recordId, setRecordId] = useState<string | null>(screen === "record" ? CONTRACTS[0].id : null);
   const [panelOpen, setPanelOpen] = useState(overlay === "panel");
   const [themeOpen, setThemeOpen] = useState(overlay === "theme");
@@ -838,8 +1056,8 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
     };
   }, [appearance]);
 
-  const commands = useMemo<Command[]>(() => {
-    const records = CONTRACTS.slice(0, 5).flatMap<Command>((c) => [
+  const commands = useMemo<{ all: Command[]; first: Command[] }>(() => {
+    const records = contracts.flatMap<Command>((c) => [
       {
         id: `s-${c.id}`,
         group: "Sözleşmeler",
@@ -851,7 +1069,7 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
         onSelect: () => setRecordId(c.id),
       },
     ]);
-    const customers = CONTRACTS.slice(0, 3).map<Command>((c) => ({
+    const customers = contracts.map<Command>((c) => ({
       id: `m-${c.id}`,
       group: "Müşteriler",
       scope: "musteri",
@@ -865,24 +1083,67 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
       { id: "e-gorunum", group: "Eylemler", scope: "eylem", label: "Görünüm Ayarlarını Aç", hint: "Sütunlar, sıralama ve yoğunluk", icon: <SlidersHorizontal aria-hidden strokeWidth={1.75} />, onSelect: () => setPanelOpen(true) },
       { id: "e-tema", group: "Eylemler", scope: "eylem", label: "Temayı Değiştir", hint: "Görünüm, vurgu rengi ve yoğunluk", icon: <Palette aria-hidden strokeWidth={1.75} />, onSelect: () => setThemeOpen(true) },
     ];
-    return [...records, ...customers, ...actions];
-  }, []);
+    // Before anything is typed the palette stays short; a search reads every record.
+    return { all: [...records, ...customers, ...actions], first: [...records.slice(0, 5), ...customers.slice(0, 3), ...actions] };
+  }, [contracts]);
 
-  if (screen === "signin") return <SignInScreen />;
+  if (screen === "signin" && !signedIn) return <SignInScreen onSignedIn={() => setSignedIn(true)} />;
+
+  const workspaceName = WORKSPACES.find((w) => w.id === workspace)?.name ?? WORKSPACES[0].name;
+  const record = contracts.find((c) => c.id === recordId);
+  const nav = NAV.map((group) => ({ ...group, items: group.items.map((item) => (item.href === "/sozlesmeler" ? { ...item, badge: contracts.length } : item)) }));
+
+  const sorted = [...contracts].sort((a, b) => Number(b.id === freshId) - Number(a.id === freshId) || ORDER[settings.order](a, b));
+  const shown = sorted.filter(VIEWS.find((v) => v.value === view)!.match);
+  // Position and previous/next follow the list as shown; a record opened from outside it follows the whole list.
+  const trail = shown.some((c) => c.id === recordId) ? shown : sorted;
 
   const move = (step: 1 | -1) => {
-    const index = contracts.findIndex((c) => c.id === recordId);
-    const next = contracts[index + step];
+    const index = trail.findIndex((c) => c.id === recordId);
+    const next = trail[index + step];
     if (next) setRecordId(next.id);
   };
 
+  /** Applies a bulk change and offers to take it back. */
+  const bulkChange = (title: string, next: readonly Contract[]) => {
+    const before = contracts;
+    setContracts(next);
+    toast.undo(title, () => setContracts(before));
+  };
+  const assign = (ids: readonly string[]) =>
+    bulkChange(
+      `${ids.length} sözleşme sana atandı`,
+      contracts.map((c) => (ids.includes(c.id) ? { ...c, owner: ME } : c)),
+    );
+  const archive = (ids: readonly string[]) =>
+    bulkChange(
+      `${ids.length} sözleşme arşivlendi`,
+      contracts.filter((c) => !ids.includes(c.id)),
+    );
+  const exportCsv = (ids: readonly string[]) => {
+    downloadContracts(contracts.filter((c) => ids.includes(c.id)));
+    toast.success("CSV İndirildi", { description: `${ids.length} sözleşme.` });
+  };
+
   return (
-    <AppShell
+    <div
+      onClickCapture={(event) => {
+        // "Sözleşmeler" in the sidebar or the breadcrumb also closes the open record.
+        const link = (event.target as Element).closest("a[href='/sozlesmeler']");
+        if (!link) return;
+        event.preventDefault();
+        setRecordId(null);
+      }}
+    >
+    <LiveShell
+      views={DESK_PLACES}
+      commands={commands.all}
+      palette={{ emptyCommands: commands.first, maxResults: 11, label: "Komut Penceresi", placeholder: "Kayıt, müşteri ya da eylem ara", emptyText: "Eşleşen kayıt yok.", filters: FILTERS, numbered: true, className: "max-w-2xl rounded-lg" }}
       density="compact"
       storageKey={false}
       brand={{
         name: "Kayıt Masası",
-        href: "#sozlesmeler",
+        href: "/sozlesmeler",
         // Kabuk logoyu karoya yayar; iç boşluk ikonu karonun içinde tutar.
         logo: (
           <span className="grid size-full place-items-center rounded-md bg-strong p-1.5 text-page">
@@ -899,21 +1160,30 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
           className={cn("min-h-11 rounded-md bg-transparent", collapsed ? "p-0" : "gap-2 p-1")}
         />
       )}
-      groups={NAV}
-      current="#sozlesmeler"
+      groups={nav}
+      current="/sozlesmeler"
       searchLabel="Ara"
-      user={{ name: "Defne Arkadaş", detail: "Satış Yöneticisi" }}
+      user={{ name: ME, detail: "Satış Yöneticisi" }}
     >
       <div className="flex min-h-full min-w-0 flex-col">
         {recordId ? (
           <RecordScreen
-            contracts={contracts}
+            contracts={trail}
+            onAction={setAction}
+            log={logs[recordId] ?? []}
             onRenew={(id) => setContracts((list) => list.map((c) => (c.id === id ? { ...c, status: "yenileme" } : c)))}
             id={recordId}
             onClose={() => setRecordId(null)} onMove={move} />
         ) : (
           <ListScreen
+            workspaceName={workspaceName}
             contracts={contracts}
+            rows={shown}
+            view={view}
+            onViewChange={setView}
+            onAssign={assign}
+            onExport={exportCsv}
+            onArchive={archive}
             freshId={freshId}
             onCreate={() => setCreating(true)}
             settings={settings}
@@ -924,27 +1194,37 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
         )}
       </div>
 
+      <RecordActionDialog
+        kind={action}
+        record={record}
+        onClose={() => setAction(null)}
+        onDone={(kind, data) => {
+          if (!record) return;
+          if (kind === "edit") setContracts((list) => list.map((c) => (c.id === record.id ? { ...c, value: Number(data.get("value")), seats: Number(data.get("seats")) } : c)));
+          const event: TimelineEvent = {
+            id: `log-${Date.now()}`,
+            at: "2026-12-26",
+            when: "Bugün",
+            title: kind === "mail" ? "E-posta Gönderildi" : kind === "edit" ? "Kayıt Güncellendi" : "Not Eklendi",
+            description: kind === "mail" ? String(data.get("subject")) : kind === "edit" ? `${tl(Number(data.get("value")))} · ${data.get("seats")} lisans` : String(data.get("text")),
+          };
+          setLogs((all) => ({ ...all, [record.id]: [event, ...(all[record.id] ?? [])] }));
+          setAction(null);
+        }}
+      />
+
       <NewContractDialog
         open={creating}
         onOpenChange={setCreating}
         onCreate={(customer, seats) => {
           const last = Math.max(...contracts.map((c) => Number(c.id.slice(3))));
-          const draft: Contract = { id: `SZ-${last + 3}`, customer, sector: "Belirlenmedi", status: "taslak", value: seats * 4200, renewal: "Bekleniyor", renewalAt: "", owner: "Defne Arkadaş", seats };
+          const draft: Contract = { id: `SZ-${last + 3}`, customer, sector: "Belirlenmedi", status: "taslak", value: seats * 4200, renewal: "Bekleniyor", renewalAt: "", owner: ME, seats };
           setContracts((list) => [draft, ...list]);
           setCreating(false);
           setFreshId(draft.id);
+          setView("tumu");
           setRecordId(null);
         }}
-      />
-
-      <CommandPalette
-        commands={commands}
-        label="Komut Penceresi"
-        placeholder="Kayıt, müşteri ya da eylem ara"
-        emptyText="Eşleşen kayıt yok."
-        filters={FILTERS}
-        numbered
-        className="max-w-2xl rounded-lg"
       />
 
       <Sheet
@@ -1052,6 +1332,8 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
           </SettingRow>
         </div>
       </Dialog>
-    </AppShell>
+      <Toaster />
+    </LiveShell>
+    </div>
   );
 }

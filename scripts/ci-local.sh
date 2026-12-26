@@ -56,6 +56,7 @@ if [[ " $* " == *" --build "* ]]; then
   step "storybook build"   bash -c 'cd storybook && npm run -s build >/dev/null'
   step "storybook check:copies" bash -c 'cd storybook && npm run -s check:copies'
   step "storybook check:stage" bash -c 'cd storybook && npm run -s check:stage'
+  step "storybook check:ground" bash -c 'cd storybook && npm run -s check:ground'
 fi
 # check:ids derlenmis storybook-static/index.json'u okur: derlemeden SONRA
 # (temiz kopyada once kosunca ENOENT). Derleme yoksa ve cikti da yoksa atlanir.

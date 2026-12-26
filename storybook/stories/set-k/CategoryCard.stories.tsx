@@ -3,6 +3,16 @@ import { CreditCard, Mail, Rocket, ShieldCheck, Users, Zap } from "lucide-react"
 import { expect, within } from "storybook/test";
 import { CategoryCard, CategoryGrid } from "@/components/ui/category-card";
 
+// What each tile leads to, on the same page.
+const ARTICLES = [
+  ["baslangic", "Başlangıç", ["Çalışma alanını kurma", "Ekibi davet etme", "İlk talebi yanıtlama"]],
+  ["eposta", "E-posta ve Teslimat", ["Alan adını doğrulama", "Gelen kutusunu eşleştirme", "Geri dönen iletiler"]],
+  ["ekip", "Ekip ve Yetkiler", ["Rolleri anlama", "Daveti yeniden gönderme", "Erişimi kaldırma"]],
+  ["odeme", "Ödeme ve Faturalar", ["Planı değiştirme", "Faturayı indirme", "Vergi bilgileri"]],
+  ["otomasyon", "Otomasyonlar", ["İlk tetikleyici", "Koşul ekleme", "Çalışma günlüğü"]],
+  ["guvenlik", "Hesap ve Güvenlik", ["İki adımlı doğrulama", "Açık oturumlar", "Verileri dışa aktarma"]],
+] as const;
+
 const meta = {
   title: "Bileşenler/Gezinme/Kategori Kartı",
   id: "category-card",
@@ -27,6 +37,18 @@ const meta = {
         <CategoryCard href="#otomasyon" title="Otomasyonlar" description="Tetikleyici ve koşullarla tekrarlayan işleri devret." meta="9 makale" icon={<Zap />} tone="primary" />
         <CategoryCard href="#guvenlik" title="Hesap ve Güvenlik" description="Oturum, iki adımlı doğrulama ve veri dışa aktarma." meta="10 makale" icon={<ShieldCheck />} tone="danger" />
       </CategoryGrid>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {ARTICLES.map(([id, title, articles]) => (
+          <section key={id} id={id} className="scroll-mt-4 rounded-xl bg-overlay p-4 shadow-raised target:ring-2 target:ring-primary">
+            <h2 className="text-base font-semibold text-strong">{title}</h2>
+            <ul className="mt-2 grid gap-1.5 text-small text-muted">
+              {articles.map((article) => (
+                <li key={article}>{article}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   ),
 } satisfies Meta<typeof CategoryCard>;
@@ -42,5 +64,6 @@ export const Default: Story = {
     await expect(link).toHaveAttribute("href", "#baslangic");
     await expect(link).toHaveAccessibleDescription("12 makale");
     await expect(canvas.getAllByRole("link")).toHaveLength(6);
+    await expect(canvasElement.querySelector("#baslangic")).toHaveTextContent("Ekibi davet etme");
   },
 };

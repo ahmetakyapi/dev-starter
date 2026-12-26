@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * Sahibinin geri bildirimi (26 Kasım 2026): tam genişlik huni "göz yoruyor,
  * gereksiz" (Portal → Başvurular).
  *
- * Erişilebilirlik: bir `ol`; her adım "Keşif: 16, ilk aşamanın yüzde 67'si,
+ * Erişilebilirlik: bir `ol`; her adım "Keşif: 16, ilk aşamaya oranı yüzde 67,
  * önceki aşamadan 5 eksik" diye okunur. Çubuklar `aria-hidden`. Renk tek
  * işaret değil: en büyük kayıp ayrıca yazıyla ("En çok burada takılıyor").
  * Sunucu bileşeni, JavaScript inmez. 3-8 aşama; fazlası okunmaz.
@@ -70,7 +70,7 @@ export function StageFlow({ stages, title, className }: { stages: readonly FlowS
                 {hot ? <span className="font-medium text-warning"> · En çok burada takılıyor</span> : null}
               </span>
               <span className="sr-only">
-                {`, ilk aşamanın yüzde ${Math.round(share * 100)}'i${i > 0 ? `, önceki aşamadan ${drops[i]} eksik` : ""}`}
+                {`, ilk aşamaya oranı yüzde ${Math.round(share * 100)}${i > 0 ? `, önceki aşamadan ${drops[i]} eksik` : ""}`}
               </span>
             </span>
           </li>

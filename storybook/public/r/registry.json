@@ -8303,6 +8303,11 @@
           "target": "components/blocks/project-pusula/carrier.tsx"
         },
         {
+          "path": "storybook/stories/samples/_turkish.ts",
+          "type": "registry:component",
+          "target": "components/blocks/project-pusula/turkish.ts"
+        },
+        {
           "path": "storybook/stories/showcase/_settings-extra.tsx",
           "type": "registry:component",
           "target": "components/blocks/project-pusula/settings-extra.tsx"
@@ -9300,14 +9305,22 @@
       "title": "Üç Telefon",
       "description": "Gece sahnesinde üç telefon ve ikon yayı. Mobil uygulama tanıtımı için.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "@react-three/fiber@^9.8.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1",
+        "tailwind-merge@^3.7.0",
+        "three@~0.182.0"
+      ],
+      "devDependencies": [
+        "@types/three@~0.182.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/device-frame.json",
         "https://dev-starter-storybook.vercel.app/r/gloss-tile.json",
-        "https://dev-starter-storybook.vercel.app/r/wallpaper.json"
+        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json"
       ],
       "categories": [
         "hero"
@@ -9317,10 +9330,12 @@
         "example": "hero-devices",
         "usage": "import { DevicesHero } from \"@/components/blocks/hero-devices\";\n\n<DevicesHero />",
         "npm": [
+          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge"
+          "tailwind-merge",
+          "three"
         ]
       },
       "files": [
@@ -9340,9 +9355,49 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/shared.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/motion/Magnetic.tsx",
+          "type": "registry:component",
+          "target": "components/motion/Magnetic.tsx"
+        },
+        {
+          "path": "templates/landing/components/motion/RollingNumber.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/motion/RollingNumber.tsx"
+        },
+        {
+          "path": "templates/landing/components/scene/SceneLayer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
+          "path": "templates/landing/hooks/useFinePointer.ts",
+          "type": "registry:component",
+          "target": "hooks/useFinePointer.ts"
+        },
+        {
+          "path": "templates/landing/hooks/useMotionPreference.ts",
+          "type": "registry:component",
+          "target": "hooks/useMotionPreference.ts"
+        },
+        {
+          "path": "templates/landing/components/motion/rolling-number.module.css",
+          "type": "registry:file",
+          "target": "components/blocks/landing/motion/rolling-number.module.css"
+        },
+        {
+          "path": "templates/landing/components/scene/ParticleField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-devices/copy.ts",
@@ -9364,7 +9419,6 @@
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/focus-stack.json",
-        "https://dev-starter-storybook.vercel.app/r/mesh-gradient.json",
         "https://dev-starter-storybook.vercel.app/r/tone-text.json"
       ],
       "categories": [
@@ -10031,6 +10085,11 @@
           "target": "components/blocks/hero-band/exhibit-shared.tsx"
         },
         {
+          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-band/heroes-shared.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_phone-menu.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-band/phone-menu.tsx"
@@ -10695,9 +10754,268 @@
           "target": "components/blocks/hero-strata/exhibit-shared.tsx"
         },
         {
+          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-strata/heroes-shared.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_phone-menu.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-strata/phone-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "landing-product",
+      "type": "registry:block",
+      "title": "Tek Ürün Satış Sayfası",
+      "description": "Galeri ve satın alma kutusu yan yana; tek bir fiziksel ürünü satıyorsan.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/accordion.json",
+        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
+        "https://dev-starter-storybook.vercel.app/r/data-table.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/key-value-list.json",
+        "https://dev-starter-storybook.vercel.app/r/money.json",
+        "https://dev-starter-storybook.vercel.app/r/number-field.json",
+        "https://dev-starter-storybook.vercel.app/r/pattern-bg.json",
+        "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
+        "https://dev-starter-storybook.vercel.app/r/trust-line.json",
+        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
+        "https://dev-starter-storybook.vercel.app/r/banner-alert.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/option-cards.json",
+        "https://dev-starter-storybook.vercel.app/r/phone-field.json",
+        "https://dev-starter-storybook.vercel.app/r/search-field.json",
+        "https://dev-starter-storybook.vercel.app/r/skeleton.json",
+        "https://dev-starter-storybook.vercel.app/r/stateful-button.json",
+        "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
+      ],
+      "categories": [
+        "landing"
+      ],
+      "meta": {
+        "storyId": "sample-product-page--default",
+        "example": "landing-product",
+        "usage": "import { ProductPage } from \"@/components/blocks/landing-product\";\n\n<ProductPage />",
+        "npm": [
+          "@base-ui/react",
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/landing-product.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_product-page.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/product-page.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_checkout.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/checkout.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_phone-menu.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/phone-menu.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_shop.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/shop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "landing-support",
+      "type": "registry:block",
+      "title": "Pusula Tanıtımı",
+      "description": "Destek ürününün tanıtımı: canlı gelen kutusu sahnesi ve ayrıntılı ürün bölümleri.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1",
+        "tailwind-merge@^3.7.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/app-window.json",
+        "https://dev-starter-storybook.vercel.app/r/ask-ai-row.json",
+        "https://dev-starter-storybook.vercel.app/r/blur-in.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/corner-label.json",
+        "https://dev-starter-storybook.vercel.app/r/dock.json",
+        "https://dev-starter-storybook.vercel.app/r/docking-nav.json",
+        "https://dev-starter-storybook.vercel.app/r/duotone-image.json",
+        "https://dev-starter-storybook.vercel.app/r/hand-callout.json",
+        "https://dev-starter-storybook.vercel.app/r/shot-card.json",
+        "https://dev-starter-storybook.vercel.app/r/site-footer.json",
+        "https://dev-starter-storybook.vercel.app/r/status-icon.json",
+        "https://dev-starter-storybook.vercel.app/r/trust-line.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/feature-list.json",
+        "https://dev-starter-storybook.vercel.app/r/head-mark.json",
+        "https://dev-starter-storybook.vercel.app/r/orb.json",
+        "https://dev-starter-storybook.vercel.app/r/section-heading.json",
+        "https://dev-starter-storybook.vercel.app/r/signal-hub.json",
+        "https://dev-starter-storybook.vercel.app/r/step-tabs.json",
+        "https://dev-starter-storybook.vercel.app/r/arc-carousel.json",
+        "https://dev-starter-storybook.vercel.app/r/card-fan.json",
+        "https://dev-starter-storybook.vercel.app/r/doc-extract.json",
+        "https://dev-starter-storybook.vercel.app/r/eclipse-horizon.json",
+        "https://dev-starter-storybook.vercel.app/r/edge-blur.json",
+        "https://dev-starter-storybook.vercel.app/r/folder-card.json",
+        "https://dev-starter-storybook.vercel.app/r/offer-card.json",
+        "https://dev-starter-storybook.vercel.app/r/prompt-bar.json",
+        "https://dev-starter-storybook.vercel.app/r/query-demo.json",
+        "https://dev-starter-storybook.vercel.app/r/tabs.json",
+        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
+        "https://dev-starter-storybook.vercel.app/r/workflow-trace.json",
+        "https://dev-starter-storybook.vercel.app/r/book-cover.json",
+        "https://dev-starter-storybook.vercel.app/r/drift-columns.json",
+        "https://dev-starter-storybook.vercel.app/r/framed-hero.json",
+        "https://dev-starter-storybook.vercel.app/r/notice-deck.json",
+        "https://dev-starter-storybook.vercel.app/r/swatch-list.json",
+        "https://dev-starter-storybook.vercel.app/r/type-poster.json",
+        "https://dev-starter-storybook.vercel.app/r/device-frame.json",
+        "https://dev-starter-storybook.vercel.app/r/flank-showcase.json",
+        "https://dev-starter-storybook.vercel.app/r/focus-stack.json",
+        "https://dev-starter-storybook.vercel.app/r/frame-rails.json",
+        "https://dev-starter-storybook.vercel.app/r/iso-grid.json",
+        "https://dev-starter-storybook.vercel.app/r/scroll-focus.json",
+        "https://dev-starter-storybook.vercel.app/r/showcase-strip.json",
+        "https://dev-starter-storybook.vercel.app/r/accordion.json",
+        "https://dev-starter-storybook.vercel.app/r/avatar.json",
+        "https://dev-starter-storybook.vercel.app/r/case-study-card.json",
+        "https://dev-starter-storybook.vercel.app/r/feature-tile.json",
+        "https://dev-starter-storybook.vercel.app/r/kbd.json",
+        "https://dev-starter-storybook.vercel.app/r/mark-annotate.json",
+        "https://dev-starter-storybook.vercel.app/r/stat-strip.json",
+        "https://dev-starter-storybook.vercel.app/r/step-rail.json",
+        "https://dev-starter-storybook.vercel.app/r/story-card.json",
+        "https://dev-starter-storybook.vercel.app/r/tone-text.json",
+        "https://dev-starter-storybook.vercel.app/r/digit-roll.json",
+        "https://dev-starter-storybook.vercel.app/r/gloss-tile.json",
+        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
+        "https://dev-starter-storybook.vercel.app/r/corner-mascot.json",
+        "https://dev-starter-storybook.vercel.app/r/float-cards.json",
+        "https://dev-starter-storybook.vercel.app/r/horizon-scene.json",
+        "https://dev-starter-storybook.vercel.app/r/liquid-glass.json",
+        "https://dev-starter-storybook.vercel.app/r/mesh-gradient.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json",
+        "https://dev-starter-storybook.vercel.app/r/area-chart.json",
+        "https://dev-starter-storybook.vercel.app/r/sparkline.json"
+      ],
+      "categories": [
+        "landing"
+      ],
+      "meta": {
+        "storyId": "demo-app--landing",
+        "example": "landing-support",
+        "usage": "import { TanitimPage } from \"@/components/blocks/landing-support\";\n\n<TanitimPage />",
+        "npm": [
+          "@base-ui/react",
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/landing-support.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_landing.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/landing.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/pusula.css",
+          "type": "registry:file",
+          "target": "components/blocks/landing-support/pusula.css"
+        },
+        {
+          "path": "templates/landing/components/motion/Reveal.tsx",
+          "type": "registry:component",
+          "target": "components/motion/Reveal.tsx"
+        },
+        {
+          "path": "storybook/stories/set-u/_scenes.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/set-u-scenes.ts"
+        },
+        {
+          "path": "storybook/stories/showcase/_data.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/data.ts"
+        },
+        {
+          "path": "storybook/stories/showcase/_extra-q.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/extra-q.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_extra-s.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/extra-s.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_extra-u.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/extra-u.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_extra-v.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/extra-v.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_landing-extra.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/landing-extra.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_landing-stage.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/landing-stage.tsx"
+        },
+        {
+          "path": "storybook/stories/showcase/_landing-view.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/landing-view.tsx"
+        },
+        {
+          "path": "templates/landing/hooks/useMotionPreference.ts",
+          "type": "registry:component",
+          "target": "hooks/useMotionPreference.ts"
+        },
+        {
+          "path": "packages/@ahmet/theme/tokens.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/tokens.ts"
+        },
+        {
+          "path": "storybook/stories/_lib/scenes.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-support/scenes.tsx"
         }
       ]
     },
@@ -11075,259 +11393,6 @@
       ]
     },
     {
-      "name": "landing-support",
-      "type": "registry:block",
-      "title": "Pusula Tanıtımı",
-      "description": "Destek ürününün tanıtımı: canlı gelen kutusu sahnesi ve ayrıntılı ürün bölümleri.",
-      "dependencies": [
-        "clsx@^2.1.1",
-        "lucide-react@^1.51.0",
-        "motion@^13.5.1",
-        "tailwind-merge@^3.7.0"
-      ],
-      "registryDependencies": [
-        "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-window.json",
-        "https://dev-starter-storybook.vercel.app/r/ask-ai-row.json",
-        "https://dev-starter-storybook.vercel.app/r/blur-in.json",
-        "https://dev-starter-storybook.vercel.app/r/button.json",
-        "https://dev-starter-storybook.vercel.app/r/corner-label.json",
-        "https://dev-starter-storybook.vercel.app/r/dock.json",
-        "https://dev-starter-storybook.vercel.app/r/docking-nav.json",
-        "https://dev-starter-storybook.vercel.app/r/duotone-image.json",
-        "https://dev-starter-storybook.vercel.app/r/hand-callout.json",
-        "https://dev-starter-storybook.vercel.app/r/shot-card.json",
-        "https://dev-starter-storybook.vercel.app/r/site-footer.json",
-        "https://dev-starter-storybook.vercel.app/r/status-icon.json",
-        "https://dev-starter-storybook.vercel.app/r/trust-line.json",
-        "https://dev-starter-storybook.vercel.app/r/badge.json",
-        "https://dev-starter-storybook.vercel.app/r/feature-list.json",
-        "https://dev-starter-storybook.vercel.app/r/head-mark.json",
-        "https://dev-starter-storybook.vercel.app/r/orb.json",
-        "https://dev-starter-storybook.vercel.app/r/section-heading.json",
-        "https://dev-starter-storybook.vercel.app/r/signal-hub.json",
-        "https://dev-starter-storybook.vercel.app/r/step-tabs.json",
-        "https://dev-starter-storybook.vercel.app/r/arc-carousel.json",
-        "https://dev-starter-storybook.vercel.app/r/card-fan.json",
-        "https://dev-starter-storybook.vercel.app/r/doc-extract.json",
-        "https://dev-starter-storybook.vercel.app/r/eclipse-horizon.json",
-        "https://dev-starter-storybook.vercel.app/r/edge-blur.json",
-        "https://dev-starter-storybook.vercel.app/r/folder-card.json",
-        "https://dev-starter-storybook.vercel.app/r/offer-card.json",
-        "https://dev-starter-storybook.vercel.app/r/prompt-bar.json",
-        "https://dev-starter-storybook.vercel.app/r/query-demo.json",
-        "https://dev-starter-storybook.vercel.app/r/tabs.json",
-        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
-        "https://dev-starter-storybook.vercel.app/r/workflow-trace.json",
-        "https://dev-starter-storybook.vercel.app/r/book-cover.json",
-        "https://dev-starter-storybook.vercel.app/r/drift-columns.json",
-        "https://dev-starter-storybook.vercel.app/r/framed-hero.json",
-        "https://dev-starter-storybook.vercel.app/r/notice-deck.json",
-        "https://dev-starter-storybook.vercel.app/r/swatch-list.json",
-        "https://dev-starter-storybook.vercel.app/r/type-poster.json",
-        "https://dev-starter-storybook.vercel.app/r/device-frame.json",
-        "https://dev-starter-storybook.vercel.app/r/flank-showcase.json",
-        "https://dev-starter-storybook.vercel.app/r/focus-stack.json",
-        "https://dev-starter-storybook.vercel.app/r/frame-rails.json",
-        "https://dev-starter-storybook.vercel.app/r/iso-grid.json",
-        "https://dev-starter-storybook.vercel.app/r/scroll-focus.json",
-        "https://dev-starter-storybook.vercel.app/r/showcase-strip.json",
-        "https://dev-starter-storybook.vercel.app/r/accordion.json",
-        "https://dev-starter-storybook.vercel.app/r/avatar.json",
-        "https://dev-starter-storybook.vercel.app/r/case-study-card.json",
-        "https://dev-starter-storybook.vercel.app/r/feature-tile.json",
-        "https://dev-starter-storybook.vercel.app/r/kbd.json",
-        "https://dev-starter-storybook.vercel.app/r/mark-annotate.json",
-        "https://dev-starter-storybook.vercel.app/r/stat-strip.json",
-        "https://dev-starter-storybook.vercel.app/r/step-rail.json",
-        "https://dev-starter-storybook.vercel.app/r/story-card.json",
-        "https://dev-starter-storybook.vercel.app/r/tone-text.json",
-        "https://dev-starter-storybook.vercel.app/r/digit-roll.json",
-        "https://dev-starter-storybook.vercel.app/r/gloss-tile.json",
-        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
-        "https://dev-starter-storybook.vercel.app/r/corner-mascot.json",
-        "https://dev-starter-storybook.vercel.app/r/float-cards.json",
-        "https://dev-starter-storybook.vercel.app/r/horizon-scene.json",
-        "https://dev-starter-storybook.vercel.app/r/liquid-glass.json",
-        "https://dev-starter-storybook.vercel.app/r/mesh-gradient.json",
-        "https://dev-starter-storybook.vercel.app/r/switch.json",
-        "https://dev-starter-storybook.vercel.app/r/area-chart.json",
-        "https://dev-starter-storybook.vercel.app/r/sparkline.json"
-      ],
-      "categories": [
-        "landing"
-      ],
-      "meta": {
-        "storyId": "demo-app--landing",
-        "example": "landing-support",
-        "usage": "import { TanitimPage } from \"@/components/blocks/landing-support\";\n\n<TanitimPage />",
-        "npm": [
-          "@base-ui/react",
-          "clsx",
-          "lucide-react",
-          "motion",
-          "tailwind-merge"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/blocks/landing-support.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_landing.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/landing.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/pusula.css",
-          "type": "registry:file",
-          "target": "components/blocks/landing-support/pusula.css"
-        },
-        {
-          "path": "templates/landing/components/motion/Reveal.tsx",
-          "type": "registry:component",
-          "target": "components/motion/Reveal.tsx"
-        },
-        {
-          "path": "storybook/stories/set-u/_scenes.ts",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/set-u-scenes.ts"
-        },
-        {
-          "path": "storybook/stories/showcase/_data.ts",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/data.ts"
-        },
-        {
-          "path": "storybook/stories/showcase/_extra-q.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/extra-q.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_extra-s.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/extra-s.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_extra-u.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/extra-u.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_extra-v.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/extra-v.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_landing-extra.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/landing-extra.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_landing-stage.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/landing-stage.tsx"
-        },
-        {
-          "path": "storybook/stories/showcase/_landing-view.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/landing-view.tsx"
-        },
-        {
-          "path": "templates/landing/hooks/useMotionPreference.ts",
-          "type": "registry:component",
-          "target": "hooks/useMotionPreference.ts"
-        },
-        {
-          "path": "packages/@ahmet/theme/tokens.ts",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/tokens.ts"
-        },
-        {
-          "path": "storybook/stories/_lib/scenes.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-support/scenes.tsx"
-        }
-      ]
-    },
-    {
-      "name": "landing-product",
-      "type": "registry:block",
-      "title": "Tek Ürün Satış Sayfası",
-      "description": "Galeri ve satın alma kutusu yan yana; tek bir fiziksel ürünü satıyorsan.",
-      "dependencies": [
-        "clsx@^2.1.1",
-        "lucide-react@^1.51.0",
-        "tailwind-merge@^3.7.0"
-      ],
-      "registryDependencies": [
-        "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/button.json",
-        "https://dev-starter-storybook.vercel.app/r/accordion.json",
-        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
-        "https://dev-starter-storybook.vercel.app/r/data-table.json",
-        "https://dev-starter-storybook.vercel.app/r/input.json",
-        "https://dev-starter-storybook.vercel.app/r/key-value-list.json",
-        "https://dev-starter-storybook.vercel.app/r/money.json",
-        "https://dev-starter-storybook.vercel.app/r/number-field.json",
-        "https://dev-starter-storybook.vercel.app/r/pattern-bg.json",
-        "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
-        "https://dev-starter-storybook.vercel.app/r/trust-line.json",
-        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
-        "https://dev-starter-storybook.vercel.app/r/banner-alert.json",
-        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
-        "https://dev-starter-storybook.vercel.app/r/option-cards.json",
-        "https://dev-starter-storybook.vercel.app/r/phone-field.json",
-        "https://dev-starter-storybook.vercel.app/r/skeleton.json",
-        "https://dev-starter-storybook.vercel.app/r/stateful-button.json",
-        "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
-      ],
-      "categories": [
-        "landing"
-      ],
-      "meta": {
-        "storyId": "sample-product-page--default",
-        "example": "landing-product",
-        "usage": "import { ProductPage } from \"@/components/blocks/landing-product\";\n\n<ProductPage />",
-        "npm": [
-          "@base-ui/react",
-          "clsx",
-          "lucide-react",
-          "motion",
-          "tailwind-merge"
-        ]
-      },
-      "files": [
-        {
-          "path": "components/blocks/landing-product.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-product.tsx"
-        },
-        {
-          "path": "storybook/stories/samples/_product-page.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-product/product-page.tsx"
-        },
-        {
-          "path": "storybook/stories/samples/_checkout.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-product/checkout.tsx"
-        },
-        {
-          "path": "storybook/stories/samples/_phone-menu.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-product/phone-menu.tsx"
-        },
-        {
-          "path": "storybook/stories/samples/_shop.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-product/shop.tsx"
-        }
-      ]
-    },
-    {
       "name": "landing-event",
       "type": "registry:block",
       "title": "Etkinlik Sayfası",
@@ -11371,6 +11436,11 @@
           "path": "storybook/stories/samples/_event-page.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-event/event-page.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_turkish.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing-event/turkish.ts"
         }
       ]
     },
@@ -11488,6 +11558,7 @@
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/case-study-card.json",
         "https://dev-starter-storybook.vercel.app/r/device-frame.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
         "https://dev-starter-storybook.vercel.app/r/eclipse-horizon.json",
         "https://dev-starter-storybook.vercel.app/r/flank-showcase.json",
         "https://dev-starter-storybook.vercel.app/r/iso-grid.json",
@@ -12007,6 +12078,9 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
         "https://dev-starter-storybook.vercel.app/r/badge.json",
         "https://dev-starter-storybook.vercel.app/r/feature-tile.json",
         "https://dev-starter-storybook.vercel.app/r/sparkline.json",
@@ -12056,6 +12130,7 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
         "https://dev-starter-storybook.vercel.app/r/art-mat.json",
         "https://dev-starter-storybook.vercel.app/r/orb.json",
         "https://dev-starter-storybook.vercel.app/r/section-heading.json",
@@ -12961,7 +13036,12 @@
         "https://dev-starter-storybook.vercel.app/r/skeleton.json",
         "https://dev-starter-storybook.vercel.app/r/spot-art.json",
         "https://dev-starter-storybook.vercel.app/r/tabs.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -12993,6 +13073,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-traffic/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-traffic/live-shell.tsx"
         },
         {
           "path": "storybook/stories/samples/_traffic-data.ts",
@@ -13083,7 +13168,16 @@
         "https://dev-starter-storybook.vercel.app/r/data-table.json",
         "https://dev-starter-storybook.vercel.app/r/record-list.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/select.json",
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13115,6 +13209,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-agent-spending/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-agent-spending/live-shell.tsx"
         }
       ]
     },
@@ -13140,8 +13239,18 @@
         "https://dev-starter-storybook.vercel.app/r/stacked-bar-chart.json",
         "https://dev-starter-storybook.vercel.app/r/tick-meter.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/select.json",
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/chart-card.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13173,6 +13282,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-automations/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-automations/live-shell.tsx"
         }
       ]
     },
@@ -13190,13 +13304,19 @@
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/date-range-presets.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/insight-callout.json",
         "https://dev-starter-storybook.vercel.app/r/notice-deck.json",
         "https://dev-starter-storybook.vercel.app/r/record-list.json",
         "https://dev-starter-storybook.vercel.app/r/tick-meter.json",
         "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/track-bar-chart.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13228,6 +13348,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-compliance/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-compliance/live-shell.tsx"
         }
       ]
     },
@@ -13253,7 +13378,11 @@
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
         "https://dev-starter-storybook.vercel.app/r/switch.json",
         "https://dev-starter-storybook.vercel.app/r/toast.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json"
       ],
       "categories": [
         "screen"
@@ -13285,6 +13414,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-forecast/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-forecast/live-shell.tsx"
         }
       ]
     },
@@ -13334,7 +13468,7 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json",
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/badge.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
@@ -13344,7 +13478,12 @@
         "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/textarea.json",
         "https://dev-starter-storybook.vercel.app/r/agent-plan.json",
-        "https://dev-starter-storybook.vercel.app/r/command-palette.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13381,6 +13520,16 @@
           "path": "storybook/stories/blocks/_shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-inbox/shared.tsx"
+        },
+        {
+          "path": "storybook/stories/blocks/_screen-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-inbox/screen-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-inbox/live-shell.tsx"
         }
       ]
     },
@@ -13414,13 +13563,18 @@
         "https://dev-starter-storybook.vercel.app/r/mesh-gradient.json",
         "https://dev-starter-storybook.vercel.app/r/palette-switcher.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
+        "https://dev-starter-storybook.vercel.app/r/selection-bar.json",
         "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/signal-hub.json",
         "https://dev-starter-storybook.vercel.app/r/stat.json",
+        "https://dev-starter-storybook.vercel.app/r/textarea.json",
         "https://dev-starter-storybook.vercel.app/r/switch.json",
         "https://dev-starter-storybook.vercel.app/r/tabs.json",
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/timeline.json",
-        "https://dev-starter-storybook.vercel.app/r/workspace-switcher.json"
+        "https://dev-starter-storybook.vercel.app/r/workspace-switcher.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json"
       ],
       "categories": [
         "screen"
@@ -13447,6 +13601,16 @@
           "path": "storybook/stories/samples/_record-desk.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-record-desk/record-desk.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_record-desk-places.ts",
+          "type": "registry:component",
+          "target": "components/blocks/screen-record-desk/record-desk-places.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-record-desk/live-shell.tsx"
         }
       ]
     },
@@ -13478,7 +13642,12 @@
         "https://dev-starter-storybook.vercel.app/r/switch.json",
         "https://dev-starter-storybook.vercel.app/r/timeline.json",
         "https://dev-starter-storybook.vercel.app/r/textarea.json",
-        "https://dev-starter-storybook.vercel.app/r/toast.json"
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json"
       ],
       "categories": [
         "screen"
@@ -13505,6 +13674,21 @@
           "path": "storybook/stories/samples/_approval.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-approvals/approval.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_turkish.ts",
+          "type": "registry:component",
+          "target": "components/blocks/screen-approvals/turkish.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_approval-places.ts",
+          "type": "registry:component",
+          "target": "components/blocks/screen-approvals/approval-places.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-approvals/live-shell.tsx"
         }
       ]
     },
@@ -13527,22 +13711,14 @@
         "https://dev-starter-storybook.vercel.app/r/insight-callout.json",
         "https://dev-starter-storybook.vercel.app/r/key-value-list.json",
         "https://dev-starter-storybook.vercel.app/r/option-cards.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/stamp.json",
         "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/value-diff.json",
-        "https://dev-starter-storybook.vercel.app/r/avatar.json",
-        "https://dev-starter-storybook.vercel.app/r/checkbox.json",
-        "https://dev-starter-storybook.vercel.app/r/dialog.json",
-        "https://dev-starter-storybook.vercel.app/r/impact-bar.json",
-        "https://dev-starter-storybook.vercel.app/r/input.json",
-        "https://dev-starter-storybook.vercel.app/r/kbd.json",
-        "https://dev-starter-storybook.vercel.app/r/policy-checks.json",
-        "https://dev-starter-storybook.vercel.app/r/select.json",
-        "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
-        "https://dev-starter-storybook.vercel.app/r/status-icon.json",
-        "https://dev-starter-storybook.vercel.app/r/switch.json",
-        "https://dev-starter-storybook.vercel.app/r/timeline.json",
-        "https://dev-starter-storybook.vercel.app/r/textarea.json"
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13571,9 +13747,14 @@
           "target": "components/blocks/screen-exception/exception.tsx"
         },
         {
-          "path": "storybook/stories/samples/_approval.tsx",
+          "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
-          "target": "components/blocks/screen-exception/approval.tsx"
+          "target": "components/blocks/screen-exception/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-exception/live-shell.tsx"
         }
       ]
     },
@@ -13602,11 +13783,16 @@
         "https://dev-starter-storybook.vercel.app/r/input.json",
         "https://dev-starter-storybook.vercel.app/r/number-field.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/select.json",
         "https://dev-starter-storybook.vercel.app/r/setup-card.json",
         "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/track-bar-chart.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13638,6 +13824,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-properties/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-properties/live-shell.tsx"
         }
       ]
     },
@@ -13697,8 +13888,18 @@
         "https://dev-starter-storybook.vercel.app/r/path-graph.json",
         "https://dev-starter-storybook.vercel.app/r/record-list.json",
         "https://dev-starter-storybook.vercel.app/r/tabs.json",
+        "https://dev-starter-storybook.vercel.app/r/copy-button.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/select.json",
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/tick-meter.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13730,6 +13931,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-project/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-project/live-shell.tsx"
         }
       ]
     },
@@ -13813,12 +14019,19 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
         "https://dev-starter-storybook.vercel.app/r/chat-composer.json",
         "https://dev-starter-storybook.vercel.app/r/chat-thread.json",
         "https://dev-starter-storybook.vercel.app/r/icon-button.json",
         "https://dev-starter-storybook.vercel.app/r/agent-plan.json",
-        "https://dev-starter-storybook.vercel.app/r/command-palette.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13857,9 +14070,19 @@
           "target": "components/blocks/screen-ai-chat/shared.tsx"
         },
         {
+          "path": "storybook/stories/blocks/_screen-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-ai-chat/screen-shell.tsx"
+        },
+        {
           "path": "storybook/stories/blocks/thread-data.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-ai-chat/thread-data.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-ai-chat/live-shell.tsx"
         }
       ]
     },
@@ -13876,13 +14099,20 @@
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/agent-plan.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/chat-composer.json",
         "https://dev-starter-storybook.vercel.app/r/chat-thread.json",
         "https://dev-starter-storybook.vercel.app/r/icon-button.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
-        "https://dev-starter-storybook.vercel.app/r/command-palette.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13919,6 +14149,16 @@
           "path": "storybook/stories/blocks/_shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-multi-agent/shared.tsx"
+        },
+        {
+          "path": "storybook/stories/blocks/_screen-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-multi-agent/screen-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-multi-agent/live-shell.tsx"
         }
       ]
     },
@@ -13934,7 +14174,9 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/auth-card.json"
+        "https://dev-starter-storybook.vercel.app/r/auth-card.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json"
       ],
       "categories": [
         "screen"
@@ -13984,6 +14226,9 @@
         "https://dev-starter-storybook.vercel.app/r/banner-alert.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/close-button.json",
+        "https://dev-starter-storybook.vercel.app/r/date-picker.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
         "https://dev-starter-storybook.vercel.app/r/empty-state.json",
         "https://dev-starter-storybook.vercel.app/r/icon-button.json",
         "https://dev-starter-storybook.vercel.app/r/key-value-list.json",
@@ -13992,7 +14237,12 @@
         "https://dev-starter-storybook.vercel.app/r/record-list.json",
         "https://dev-starter-storybook.vercel.app/r/skeleton.json",
         "https://dev-starter-storybook.vercel.app/r/status-icon.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -14024,6 +14274,11 @@
           "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-first-run/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-first-run/live-shell.tsx"
         }
       ]
     },
@@ -14047,6 +14302,7 @@
         "https://dev-starter-storybook.vercel.app/r/money.json",
         "https://dev-starter-storybook.vercel.app/r/option-cards.json",
         "https://dev-starter-storybook.vercel.app/r/phone-field.json",
+        "https://dev-starter-storybook.vercel.app/r/search-field.json",
         "https://dev-starter-storybook.vercel.app/r/skeleton.json",
         "https://dev-starter-storybook.vercel.app/r/stateful-button.json",
         "https://dev-starter-storybook.vercel.app/r/trust-line.json"
@@ -14221,8 +14477,7 @@
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/status-icon.json",
         "https://dev-starter-storybook.vercel.app/r/step-flow.json",
-        "https://dev-starter-storybook.vercel.app/r/success-bloom.json",
-        "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
+        "https://dev-starter-storybook.vercel.app/r/success-bloom.json"
       ],
       "categories": [
         "screen"
@@ -14251,11 +14506,6 @@
           "target": "components/blocks/screen-moving-guide/moving.tsx"
         },
         {
-          "path": "storybook/stories/samples/_phone-menu.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/screen-moving-guide/phone-menu.tsx"
-        },
-        {
           "path": "storybook/stories/samples/_moving-route.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-moving-guide/moving-route.tsx"
@@ -14279,7 +14529,7 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/field.json",
@@ -14290,7 +14540,12 @@
         "https://dev-starter-storybook.vercel.app/r/slider.json",
         "https://dev-starter-storybook.vercel.app/r/switch.json",
         "https://dev-starter-storybook.vercel.app/r/agent-plan.json",
-        "https://dev-starter-storybook.vercel.app/r/command-palette.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json"
       ],
       "categories": [
         "screen"
@@ -14329,9 +14584,19 @@
           "target": "components/blocks/screen-settings/shared.tsx"
         },
         {
+          "path": "storybook/stories/blocks/_screen-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-settings/screen-shell.tsx"
+        },
+        {
           "path": "storybook/stories/blocks/settings-data.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-settings/settings-data.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-settings/live-shell.tsx"
         }
       ]
     },
@@ -14361,7 +14626,12 @@
         "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/switch.json",
         "https://dev-starter-storybook.vercel.app/r/tabs.json",
-        "https://dev-starter-storybook.vercel.app/r/toast.json"
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/textarea.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json"
       ],
       "categories": [
         "screen"
@@ -14393,6 +14663,16 @@
           "path": "storybook/stories/samples/_p3-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-integrations/p3-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_p3-places.ts",
+          "type": "registry:component",
+          "target": "components/blocks/screen-integrations/p3-places.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-integrations/live-shell.tsx"
         }
       ]
     },
@@ -14445,10 +14725,17 @@
         "https://dev-starter-storybook.vercel.app/r/app-shell.json",
         "https://dev-starter-storybook.vercel.app/r/badge.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/textarea.json",
         "https://dev-starter-storybook.vercel.app/r/category-card.json",
         "https://dev-starter-storybook.vercel.app/r/chip.json",
         "https://dev-starter-storybook.vercel.app/r/search-field.json",
-        "https://dev-starter-storybook.vercel.app/r/status-list.json"
+        "https://dev-starter-storybook.vercel.app/r/status-list.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -14480,6 +14767,16 @@
           "path": "storybook/stories/samples/_p3-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-help-center/p3-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_p3-places.ts",
+          "type": "registry:component",
+          "target": "components/blocks/screen-help-center/p3-places.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-help-center/live-shell.tsx"
         }
       ]
     },
@@ -14502,7 +14799,14 @@
         "https://dev-starter-storybook.vercel.app/r/requirement-list.json",
         "https://dev-starter-storybook.vercel.app/r/search-field.json",
         "https://dev-starter-storybook.vercel.app/r/select.json",
-        "https://dev-starter-storybook.vercel.app/r/app-shell.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/input.json",
+        "https://dev-starter-storybook.vercel.app/r/textarea.json",
+        "https://dev-starter-storybook.vercel.app/r/toast.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -14534,6 +14838,16 @@
           "path": "storybook/stories/samples/_p3-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-templates/p3-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-templates/live-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_p3-places.ts",
+          "type": "registry:component",
+          "target": "components/blocks/screen-templates/p3-places.ts"
         }
       ]
     },

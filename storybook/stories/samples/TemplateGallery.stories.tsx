@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { SablonGalerisiPage } from "./_template";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Şablon Galerisi",
@@ -25,11 +26,18 @@ type Story = StoryObj<typeof meta>;
 /** Varsayılan hikaye hiçbir süzgeç bırakmaz: "Hepsi" açık ve bütün şablonlar ızgarada. */
 export const Gallery: Story = {
   name: "Galeri",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Şablonlar" })).toBeInTheDocument();
     await expect(canvas.getByRole("button", { pressed: true, name: /^Hepsi/ })).toBeInTheDocument();
-  },
+    await userEvent.click(canvas.getByRole("button", { name: "Akış Oluştur" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Akış Oluştur" }));
+    await userEvent.type(dialog.getByRole("textbox", { name: "Akış Adı" }), "Stok Uyarısı");
+    await userEvent.click(dialog.getByRole("button", { name: "Akışı Oluştur" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Akış Oluştur" })).toBeNull(), { timeout: 3000 });
+    await userEvent.click(canvas.getByRole("link", { name: /Akışlar/ }));
+    await expect(await canvas.findByRole("button", { name: /Stok Uyarısı/ })).toBeInTheDocument();
+  }),
 };
 
 export const Filtered: Story = {

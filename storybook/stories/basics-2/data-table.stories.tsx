@@ -1,13 +1,31 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useState, type MouseEvent } from "react";
+import { useState, type ComponentProps, type MouseEvent } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { DataTable, sortRows, type SortDir, type SortState } from "@/components/ui/data-table";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { useTask } from "../_lib/useTask";
 import { BAR_COLUMNS, ORDERS, ORDER_COLUMNS, type Order } from "./_data";
 
 const OrderTable = DataTable<Order>;
 const sortHref = (key: string, dir: SortDir) => `?sort=${key}&dir=${dir}`;
+
+/** "Tekrar Dene" loads again and the rows arrive. */
+function Retry(args: ComponentProps<typeof OrderTable>) {
+  const [loaded, setLoaded] = useState(false);
+  const { busy, run } = useTask();
+  return (
+    <OrderTable
+      {...args}
+      state={loaded ? "ready" : busy ? "loading" : "error"}
+      errorAction={
+        <Button variant="secondary" size="sm" onClick={() => run("load", () => setLoaded(true))}>
+          Tekrar Dene
+        </Button>
+      }
+    />
+  );
+}
 
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Veri Tablosu",
@@ -57,7 +75,28 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Varsayılan" };
+/** The address does not change in the catalog: the header's link becomes state. @live OrderTable */
+function LiveSort({ rows, sort: first, ...args }: ComponentProps<typeof OrderTable>) {
+  const [sort, setSort] = useState<SortState | undefined>(first ?? undefined);
+  return (
+    <div
+      onClickCapture={(event) => {
+        const params = new URLSearchParams((event.target as HTMLElement).closest("a")?.getAttribute("href")?.split("?")[1]);
+        const [key, dir] = [params.get("sort"), params.get("dir")];
+        if (!key || (dir !== "asc" && dir !== "desc")) return;
+        event.preventDefault();
+        setSort({ key, dir });
+      }}
+    >
+      <OrderTable {...args} sort={sort} rows={sort ? sortRows(rows, args.columns, sort) : rows} />
+    </div>
+  );
+}
+
+export const Default: Story = {
+  name: "Varsayılan",
+  render: (args) => <LiveSort {...args} />,
+};
 
 /* Sıralama adreste; Storybook'ta adres değişmediği için tıklama burada
    yakalanır ve aynı `?sort=&dir=` bağlantısı duruma çevrilir. */
@@ -127,14 +166,12 @@ export const Loading: Story = { name: "Yükleniyor", args: { state: "loading" } 
 
 export const Error: Story = {
   name: "Hata",
-  args: {
-    state: "error",
-    error: "Siparişler alınamadı. Bağlantını kontrol edip tekrar dene.",
-    errorAction: (
-      <Button variant="secondary" size="sm">
-        Tekrar Dene
-      </Button>
-    ),
+  args: { error: "Siparişler alınamadı. Bağlantını kontrol edip tekrar dene." },
+  render: (args) => <Retry {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Tekrar Dene" }));
+    await expect(await canvas.findByText(ORDERS[0].customer, undefined, { timeout: 3000 })).toBeInTheDocument();
   },
 };
 

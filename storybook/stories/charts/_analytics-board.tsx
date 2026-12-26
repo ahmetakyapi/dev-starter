@@ -105,6 +105,10 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
   const siparisOnce = Math.round(ziyaretOnce * 0.0389);
   const donusum = (siparis / ziyaret) * 100;
   const donusumOnce = (siparisOnce / ziyaretOnce) * 100;
+  /* One change per number: every card that repeats a figure repeats its change. */
+  const ziyaretDegisim = yuzdeDegisim(ziyaret, ziyaretOnce);
+  const siparisDegisim = yuzdeDegisim(siparis, siparisOnce);
+  const donusumDegisim = yuzdeDegisim(donusum, donusumOnce);
   const iade = donem === "hafta" ? 3.1 : donem === "ay" ? 2.8 : 2.6;
 
   const cihaz = [
@@ -150,13 +154,13 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
 
         <h2 className="sr-only">Özet Ölçüler</h2>
         <dl className="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="Ziyaretçi" value={sayi(ziyaret)} change={yuzdeDegisim(ziyaret, ziyaretOnce)} changeLabel={s.gore} />
-          <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="Sipariş" value={sayi(siparis)} change={yuzdeDegisim(siparis, siparisOnce)} changeLabel={s.gore} />
+          <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="Ziyaretçi" value={sayi(ziyaret)} change={ziyaretDegisim} changeLabel={s.gore} />
+          <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="Sipariş" value={sayi(siparis)} change={siparisDegisim} changeLabel={s.gore} />
           <Stat
             className="rounded-xl bg-surface px-4 py-4 sm:px-5"
             label="Dönüşüm Oranı"
             value={`%${donusum.toLocaleString("tr-TR", { maximumFractionDigits: 2 })}`}
-            change={yuzdeDegisim(donusum, donusumOnce)}
+            change={donusumDegisim}
             changeLabel={s.gore}
           />
           <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="İade Oranı" value={`%${iade.toLocaleString("tr-TR")}`} change={8.3} positiveIsGood={false} changeLabel="hedef %2,5" />
@@ -170,7 +174,7 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
               className="h-full"
               label="Ziyaretçi"
               value={sayi(ziyaret)}
-              change={yuzdeDegisim(ziyaret, ziyaretOnce)}
+              change={ziyaretDegisim}
               changeLabel={s.gore}
               footer={
                 <ChartLegend
@@ -202,7 +206,8 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
               className="h-full"
               label="Cihaza Göre Ziyaret"
               value={sayi(ziyaret)}
-              change={4.1}
+              change={ziyaretDegisim}
+              changeLabel={s.gore}
               footer={<ChartLegend columns={3} className="px-1 pb-1" items={cihaz} />}
             >
               <div className="grid h-full place-items-center">
@@ -217,15 +222,15 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
               className="h-full"
               label="Ödeme Hunisi"
               value={`%${((siparis / huni[0].value) * 100).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`}
-              change={-1.2}
-              changeLabel="önceki döneme göre"
+              change={donusumDegisim}
+              changeLabel={s.gore}
             >
               <FunnelChart title="Ödeme Hunisi" stages={huni} height="h-44" />
             </ChartCard>
           </Kart>
 
           <Kart className="lg:col-span-5">
-            <ChartCard id="pano-urun" className="h-full" label="En Çok Satan Ürünler" value={sayi(siparis)} change={7.3}>
+            <ChartCard id="pano-urun" className="h-full" label="En Çok Satan Ürünler" value={sayi(siparis)} change={siparisDegisim} changeLabel={s.gore}>
               <BarList
                 title="En Çok Satan Ürünler"
                 columns={["Ürün", "Adet"]}
@@ -250,7 +255,7 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
           </Kart>
 
           <Kart className="lg:col-span-7">
-            <ChartCard id="pano-akis" className="h-full" label="Kaynağa Göre Sonuç" value={sayi(ziyaret)} change={3.8}>
+            <ChartCard id="pano-akis" className="h-full" label="Kaynağa Göre Sonuç" value={sayi(ziyaret)} change={ziyaretDegisim} changeLabel={s.gore}>
               <SankeyChart key={donem} title="Kaynağa Göre Sonuç" unit="ziyaretçi" height="h-60" sources={kaynaklar} targets={hedefler} links={akis} />
             </ChartCard>
           </Kart>

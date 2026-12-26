@@ -71,7 +71,7 @@ function MotionDemo({ kind, run }: { kind: (typeof MOTION)[number]["demo"]; run:
     );
   if (kind === "press")
     return (
-      <button type="button" className="sr-press rounded-full bg-strong px-3 py-1.5 text-small text-page transition-[scale] duration-150">
+      <button type="button" data-specimen className="sr-press rounded-full bg-strong px-3 py-1.5 text-small text-page transition-[scale] duration-150">
         Bas Tut
       </button>
     );

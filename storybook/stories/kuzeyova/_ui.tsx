@@ -176,7 +176,7 @@ export function PageHead({ title, description, actions, crumb, greeting }: { tit
           <DemoBadge />
           <span className="hidden items-center gap-1.5 whitespace-nowrap text-small text-muted 2xl:inline-flex">
             <span aria-hidden className="size-1.5 rounded-full bg-success" />
-            Güncellendi · 21 Kas, 10:40
+            Güncellendi · 21 Kas, 10.40
           </span>
           <NotificationCenter now={`${TODAY_KEY}T10:40`} items={notifications} onMarkRead={markRead} />
         </div>

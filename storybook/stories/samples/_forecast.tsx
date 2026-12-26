@@ -15,6 +15,7 @@ import { Toaster, toast } from "@/components/ui/toast";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
 import { BrandMark, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import type { SideView } from "./_live-shell";
 
 /**
  * Marj tahmin ve senaryo ekranı (ad,
@@ -134,9 +135,35 @@ export function TahminSenaryoPage() {
     ),
   }));
 
+  async function share() {
+    try {
+      await navigator.clipboard.writeText("https://marj.example/tahmin");
+      toast.success("Bağlantı Kopyalandı");
+    } catch {
+      toast.error("Kopyalanamadı", { description: "Tarayıcı izin vermedi. Adres: marj.example/tahmin" });
+    }
+  }
+
+  const views: Record<string, SideView> = {
+    "#senaryolar": {
+      title: "Senaryolar",
+      note: "Kaydettiğin kaldıraç birleşimleri ve vardıkları marj.",
+      rows: saved.map((s) => ({
+        id: s.id,
+        title: s.name,
+        detail: `${s.date} · ${s.levers.map((l) => LEVERS.find((d) => d.id === l)?.short).join(", ") || "Kaldıraç yok"}`,
+        value: pct(s.margin),
+        status: s.margin >= TARGET ? "Hedefte" : "Hedefin Altında",
+        tone: s.margin >= TARGET ? "success" : "warning",
+        facts: [["Dönem Sonu", s.period], ["Haftalık Karşılaştırma", s.compare ? "Açık" : "Kapalı"], ["Hedefe Fark", `${pts(round1(s.margin - TARGET))} puan`]],
+      })),
+      empty: { title: "Henüz Senaryo Yok", hint: "Tahmin sayfasında kaldıraçları açıp kaydet." },
+    },
+  };
+
   return (
     <>
-      <Shell brand={{ name: "Marj Takibi", href: "#tahmin", logo: <BrandMark><Clock /></BrandMark> }} groups={NAV} current="#tahmin" user={{ name: "Nizam", detail: "Finans" }}>
+      <Shell views={views} commands={[{ id: "kaydet", label: "Senaryoyu Kaydet", group: "İşlemler", icon: <Save />, onSelect: openSave }, { id: "paylas", label: "Bağlantıyı Kopyala", group: "İşlemler", icon: <Share2 />, onSelect: share }]} brand={{ name: "Marj Takibi", href: "#tahmin", logo: <BrandMark><Clock /></BrandMark> }} groups={NAV} current="#tahmin" user={{ name: "Nizam", detail: "Finans" }}>
         <Page>
           <PageHead
             title="Tahmin"
@@ -154,8 +181,8 @@ export function TahminSenaryoPage() {
                     { value: "q4", label: "Q4" },
                   ]}
                 />
-                <Button variant="secondary" onClick={() => toast("Paylaşım Bağlantısı Kopyalandı (Örnek)")}>
-                  <Share2 aria-hidden /> Paylaş
+                <Button variant="secondary" onClick={share}>
+                  <Share2 aria-hidden /> Bağlantıyı Kopyala
                 </Button>
               </>
             }

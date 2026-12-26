@@ -150,7 +150,7 @@ function ClearableField() {
     <Frame width="sm">
       <form className="grid gap-3">
         <TimeField label="Randevu Saati" name="saat" value={value} onValueChange={setValue} />
-        <button type="button" onClick={() => setValue(null)} className="min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong">
+        <button type="button" disabled={!value} onClick={() => setValue(null)} className="min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong disabled:text-muted">
           Saati Temizle
         </button>
       </form>

@@ -71,8 +71,11 @@ export const Interaction: Story = {
     await userEvent.type(canvas.getByRole("textbox", { name: "Telefon" }), "5321234567");
     await userEvent.type(canvas.getByRole("textbox", { name: "Ad Soyad" }), SAMPLE_FORM.fullName);
     await userEvent.type(canvas.getByRole("textbox", { name: "Açık Adres" }), SAMPLE_FORM.address);
-    await userEvent.type(canvas.getByRole("combobox", { name: "İl" }), "İzmir");
+    const city = canvas.getByRole("combobox", { name: "İl" });
+    await userEvent.type(city, "Izmir");
     await userEvent.type(canvas.getByRole("textbox", { name: "İlçe" }), "Karşıyaka");
+    // Matched without Turkish letters and case, then written with its proper name.
+    await expect(city).toHaveValue("İzmir");
     await userEvent.type(canvas.getByRole("textbox", { name: "Posta Kodu" }), "35580");
 
     const card = canvas.getByRole("textbox", { name: "Kart Numarası" }) as HTMLInputElement;

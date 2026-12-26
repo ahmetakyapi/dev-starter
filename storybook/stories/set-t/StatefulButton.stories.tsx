@@ -102,22 +102,31 @@ export const ErrorThenRetry: Story = {
 export const Controlled: Story = {
   name: "Dışarıdan Sürülen Durumlar",
   render: () => (
-    <div className="grid justify-items-start gap-3">
-      <StatefulButton status="idle">Kaydet</StatefulButton>
-      <StatefulButton status="loading">Kaydet</StatefulButton>
-      <StatefulButton status="success">Kaydet</StatefulButton>
-      <StatefulButton status="error">Kaydet</StatefulButton>
-      <StatefulButton status="idle" tone="neutral">
-        Bağlantıyı Sına
+    <div className="grid justify-items-start gap-6">
+      {/* One live button first; the frozen states below are a specimen sheet. */}
+      <StatefulButton loadingLabel="Sınanıyor" successLabel="Bağlantı Sağlam" resetMs={4000} onAction={() => wait(900)}>
+        Bağlantıyı Şimdi Sına
       </StatefulButton>
-      <StatefulButton status="idle" disabled>
-        Kaydet
-      </StatefulButton>
+      <div data-specimen>
+        <div className="grid justify-items-start gap-3">
+          <StatefulButton status="idle">Kaydet</StatefulButton>
+          <StatefulButton status="loading">Kaydet</StatefulButton>
+          <StatefulButton status="success">Kaydet</StatefulButton>
+          <StatefulButton status="error">Kaydet</StatefulButton>
+          <StatefulButton status="idle" tone="neutral">
+            Bağlantıyı Sına
+          </StatefulButton>
+          <StatefulButton status="idle" disabled>
+            Kaydet
+          </StatefulButton>
+        </div>
+      </div>
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const buttons = canvas.getAllByRole("button");
+    // The first button is the live one; the rest are the frozen states.
+    const buttons = canvas.getAllByRole("button").slice(1);
     await expect(buttons.map((b) => b.getAttribute("data-status"))).toEqual(["idle", "loading", "success", "error", "idle", "idle"]);
     await expect(buttons[1]).toHaveAttribute("aria-busy", "true");
     await expect(buttons[1]).toHaveAttribute("aria-disabled", "true");
@@ -125,6 +134,8 @@ export const Controlled: Story = {
     const texts = canvas.getAllByRole("status").map((s) => s.textContent);
     await expect(texts).toContain("Kaydedildi");
     await expect(texts).toContain("İşlem tamamlanamadı");
+    await userEvent.click(canvas.getByRole("button", { name: "Bağlantıyı Şimdi Sına" }));
+    await waitFor(() => expect(canvas.getAllByRole("status").map((s) => s.textContent)).toContain("Bağlantı Sağlam"), { timeout: 4000 });
   },
 };
 

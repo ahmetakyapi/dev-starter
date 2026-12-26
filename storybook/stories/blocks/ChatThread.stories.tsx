@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import type { ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ChatThread } from "@/components/ui/chat-thread";
 import { Cell, Gallery } from "../_lib/Frame";
@@ -32,6 +32,38 @@ function Pane({ children, tall = false }: { children: ReactNode; tall?: boolean 
   );
 }
 
+/** A suggestion starts the conversation: the question, a thinking moment, then an answer. */
+function LiveThread(props: ComponentProps<typeof ChatThread>) {
+  const [asked, setAsked] = useState<string | null>(null);
+  const [answered, setAnswered] = useState(false);
+  const empty = props.empty && {
+    ...props.empty,
+    onSuggestion: (text: string) => {
+      props.empty?.onSuggestion?.(text);
+      setAsked(text);
+      setAnswered(false);
+      window.setTimeout(() => setAnswered(true), 900);
+    },
+  };
+  if (!asked || props.messages.length > 0) return <ChatThread {...props} empty={empty} />;
+  return (
+    <div className="flex min-h-full flex-col">
+      <ChatThread
+        {...props}
+        className="mx-auto w-full max-w-2xl"
+        thinking={!answered}
+        messages={[
+          { id: "u1", role: "user", content: asked },
+          ...(answered ? [{ id: "a1", role: "assistant" as const, content: `“${asked}” için kayıtları taradım. İlk taslak hazır; hangi dönemi esas alayım?` }] : []),
+        ]}
+      />
+      <button type="button" onClick={() => setAsked(null)} className="m-2 mt-auto min-h-11 self-center rounded-full px-4 text-small font-medium text-primary-ink hover:bg-surface">
+        Yeni Sohbet
+      </button>
+    </div>
+  );
+}
+
 const meta = {
   title: "Bloklar/Mesaj Akışı",
   id: "chat-thread",
@@ -60,7 +92,7 @@ const meta = {
   },
   render: (args) => (
     <Pane>
-      <ChatThread {...args} className={args.messages.length ? "mx-auto max-w-2xl" : "h-full"} />
+      <LiveThread {...args} className={args.messages.length ? "mx-auto max-w-2xl" : "h-full"} />
     </Pane>
   ),
 } satisfies Meta<typeof ChatThread>;
@@ -77,6 +109,7 @@ export const EmptyState: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: SUGGESTIONS[1] }));
     await expect(onSuggestion).toHaveBeenCalledWith(SUGGESTIONS[1]);
+    await expect(await canvas.findByText(/İlk taslak hazır/, undefined, { timeout: 3000 })).toBeInTheDocument();
   },
 };
 
@@ -130,7 +163,7 @@ export const AllVariants: Story = {
     <Gallery cols={2}>
       <Cell label="Boş Durum + Öneriler" className="block p-2">
         <div className="h-80 rounded-xl bg-overlay shadow-raised ring-1 ring-line">
-          <ChatThread {...args} messages={[]} empty={EMPTY} className="h-full" label="Sohbet: boş" />
+          <LiveThread {...args} messages={[]} empty={EMPTY} className="h-full" label="Sohbet: boş" />
         </div>
       </Cell>
       <Cell label="Düşünüyor" className="block p-2">

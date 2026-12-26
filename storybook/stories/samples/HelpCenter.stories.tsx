@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { YardimMerkeziPage } from "./_help";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Yardım Merkezi",
@@ -24,12 +25,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Home: Story = {
   name: "Ana Sayfa",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Yardım Merkezi" })).toBeInTheDocument();
     await expect(canvas.getByRole("link", { name: "Başlarken" })).toHaveAttribute("href", "#kategori-baslangic");
     await expect(canvas.getAllByText("Tüm Sistemler Çalışıyor").length).toBeGreaterThan(0);
-  },
+    await userEvent.click(canvas.getByRole("button", { name: /Alan Adın için DKIM/ }));
+    const article = within(await screen.findByRole("dialog", { name: /DKIM/ }));
+    await userEvent.click(article.getByRole("button", { name: "Hayır" }));
+    await userEvent.click(article.getByRole("button", { name: "Destekle Konuş" }));
+    const chat = within(await screen.findByRole("dialog", { name: "Canlı Sohbet" }));
+    await userEvent.type(chat.getByRole("textbox", { name: "Mesajın" }), "DNS kaydı görünmüyor{Enter}");
+    await userEvent.click(chat.getByRole("button", { name: "Mesajı Gönder" }));
+    // The first send fails; the retry succeeds.
+    await userEvent.click(await chat.findByRole("button", { name: "Yeniden Dene" }, { timeout: 3000 }));
+    await expect(await chat.findByText(/Talep numaran/, {}, { timeout: 3000 })).toBeInTheDocument();
+  }),
 };
 
 export const Search: Story = {

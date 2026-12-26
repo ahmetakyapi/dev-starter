@@ -1,6 +1,10 @@
 "use client";
 
 import { ShieldCheck, CalendarClock } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { FeatureTile, GlassFrame } from "@/components/ui/feature-tile";
 import { Sparkline } from "@/components/ui/sparkline";
@@ -25,6 +29,8 @@ const SUPPORT = [
 ];
 
 export function SkyColumns() {
+  const [dialog, setDialog] = useState<"request" | "watch" | null>(null);
+  const [sent, setSent] = useState("");
   return (
     <section className="@container mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">
@@ -32,10 +38,10 @@ export function SkyColumns() {
           Satış Ekibin <em>Güne Hazır</em> Başlasın
         </ToneText>
         <div className="flex gap-2">
-          <button type="button" className={`${BTN} bg-cta text-on-brand shadow-cta`}>
-            Demo İste
+          <button type="button" className={`${BTN} bg-cta text-on-brand shadow-cta`} onClick={() => setDialog("request")}>
+            {sent ? "Demo İstendi" : "Demo İste"}
           </button>
-          <button type="button" className={`${BTN} border border-line bg-overlay text-strong shadow-raised`}>
+          <button type="button" className={`${BTN} border border-line bg-overlay text-strong shadow-raised`} onClick={() => setDialog("watch")}>
             Demoyu İzle
           </button>
         </div>
@@ -84,6 +90,33 @@ export function SkyColumns() {
           />
         ))}
       </div>
+      <Dialog open={dialog === "request"} onOpenChange={(open) => !open && setDialog(null)} size="sm" title="Demo İste" description={sent ? undefined : "20 dakikalık görüşme için adresini yaz."}>
+        {sent ? (
+          <p role="status" className="text-base text-strong">
+            İsteğin alındı. {sent} adresine iki gün içinde saat önerisi göndereceğiz.
+          </p>
+        ) : (
+          <form
+            className="grid gap-4"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setSent(String(new FormData(event.currentTarget).get("email")));
+            }}
+          >
+            <Input label="E-posta" name="email" type="email" required />
+            <Button type="submit" variant="brand">
+              Gönder
+            </Button>
+          </form>
+        )}
+      </Dialog>
+      <Dialog open={dialog === "watch"} onOpenChange={(open) => !open && setDialog(null)} size="sm" title="Demo Akışı" description="Üç dakikalık turda göreceklerin.">
+        <ol className="grid list-decimal gap-2 ps-5 text-base text-body">
+          <li>Sabah listesi: kim aranacak, neden.</li>
+          <li>Görüşme notundan kendiliğinden açılan görev.</li>
+          <li>Gün sonu özeti ve ertesi günün hazırlığı.</li>
+        </ol>
+      </Dialog>
     </section>
   );
 }

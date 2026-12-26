@@ -1,9 +1,9 @@
-import { ArrowRight, Bell, BookOpen, Bus, CalendarCheck, ChartPie, Inbox, MessageCircle, PenLine, Repeat, Truck, type LucideIcon } from "lucide-react";
-import { buttonClass } from "@/components/ui/Button";
+import { Bell, BookOpen, Bus, CalendarCheck, ChartPie, Inbox, MessageCircle, PenLine, Repeat, Truck, type LucideIcon } from "lucide-react";
 import { DeviceFrame, DeviceRow } from "@/components/ui/device-frame";
 import { GlossArc, GlossTile } from "@/components/ui/gloss-tile";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
+import { HeroActions } from "./shared";
 
 const ARC_ICONS: Record<string, LucideIcon> = {
   inbox: Inbox,
@@ -40,7 +40,7 @@ export function DevicesHero({ copy, scene }: HeroProps<HeroScene<"devices">>) {
   const TipIcon = tiles[0]?.icon ?? Inbox;
   const angle = Math.round((d.score.value / 100) * 360);
   return (
-    <section id="ust" aria-label="Giriş" className="relative isolate overflow-hidden bg-strong">
+    <section id="ust" aria-label="Giriş" className="scene-hero relative isolate overflow-hidden bg-strong">
       <Wallpaper scene="mesh" className="absolute inset-0 -z-10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-scrim" />
       <div className="mx-auto grid max-w-4xl justify-items-center px-4 pt-20 text-center sm:px-6 sm:pt-28">
@@ -52,20 +52,7 @@ export function DevicesHero({ copy, scene }: HeroProps<HeroScene<"devices">>) {
           {c.title.map((line) => line.text).join(" ")}
         </h1>
         <p className="mt-6 max-w-2xl text-lead text-on-brand/80 text-pretty">{c.description}</p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href={c.primary.href} className={buttonClass({ variant: "brand", size: "lg" })}>
-            {c.primary.label}
-            <ArrowRight aria-hidden />
-          </a>
-          {c.secondary ? (
-            <a
-              href={c.secondary.href}
-              className={buttonClass({ variant: "ghost", size: "lg", className: "border border-on-brand/35 bg-on-brand/10 text-on-brand backdrop-blur-sm hover:bg-on-brand/20 hover:text-on-brand" })}
-            >
-              {c.secondary.label}
-            </a>
-          ) : null}
-        </div>
+        <HeroActions primary={c.primary} secondary={c.secondary} tone="media" className="mt-8 justify-center" />
       </div>
 
       <div className="devices-stage relative mx-auto mt-14 h-[30rem] max-w-5xl overflow-hidden px-4 sm:mt-16 sm:h-[34rem] sm:px-6">

@@ -13,7 +13,7 @@ for (const [gallery, width] of [["heroes", 1440], ["sections", 390], ["screens",
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
   await page.clock.install();
   await page.goto(`${base}/iframe.html?id=${gallery}--overview&viewMode=story`);
-  await page.locator("li button").first().click();
+  await page.locator("li h2 button").first().click();
   for (const when of ["open", "next"]) {
     if (when === "next") await page.getByRole("button", { name: "Sonraki Örnek" }).click();
     const drawn = page.locator('[aria-busy="false"] iframe');

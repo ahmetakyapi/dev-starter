@@ -3,18 +3,32 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { InsightCallout } from "@/components/ui/insight-callout";
+import { useTask } from "../_lib/useTask";
+import { testOnly } from "../_lib/testOnly";
 
 function Demo() {
   const [planned, setPlanned] = useState(false);
+  const { busy, run } = useTask();
   return (
     <div className="mx-auto grid max-w-xl gap-4 p-6">
       <InsightCallout
         title="Kazan Dairesi Arızası Yaklaşıyor"
         label="Öneri"
         actions={
-          <Button variant="secondary" size="sm" onClick={() => setPlanned(true)}>
-            {planned ? "Servis Planlandı" : "Servis Planla"}
-          </Button>
+          planned ? (
+            <>
+              <span role="status" className="self-center text-small font-medium text-strong">
+                Servis 28 Ekim Çarşamba 09.00 için planlandı.
+              </span>
+              <Button variant="ghost" size="sm" onClick={() => setPlanned(false)}>
+                Geri Al
+              </Button>
+            </>
+          ) : (
+            <Button variant="secondary" size="sm" aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined} onClick={() => run("plan", () => setPlanned(true))}>
+              {busy ? "Planlanıyor" : "Servis Planla"}
+            </Button>
+          )
         }
       >
         Kazanın 21 gün içinde arızalanması olası. Bakımı 30 Ekim&apos;den önce yaptırmak tahmini ₺6.400&apos;lik acil onarımı önler.
@@ -51,11 +65,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Üç Tür",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 3, name: "Kazan Dairesi Arızası Yaklaşıyor" })).toBeInTheDocument();
     await expect(canvas.getByRole("complementary", { name: "Kazan Dairesi Arızası Yaklaşıyor" })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Servis Planla" }));
-    await expect(canvas.getByRole("button", { name: "Servis Planlandı" })).toBeInTheDocument();
-  },
+    await expect(await canvas.findByText("Servis 28 Ekim Çarşamba 09.00 için planlandı.", undefined, { timeout: 3000 })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Al" }));
+    await expect(canvas.getByRole("button", { name: "Servis Planla" })).toBeVisible();
+  }),
 };

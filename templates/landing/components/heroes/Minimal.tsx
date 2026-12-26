@@ -15,12 +15,12 @@ export function MinimalHero({ copy }: HeroProps) {
   const { entries } = c;
   return (
     <HeroShell scene={false}>
-      <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20">
+      <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:pt-28 lg:pb-32">
         <div className="grid gap-10 md:grid-cols-2 md:gap-0">
           <div className="min-w-0 md:pr-10">
             <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
-            <HeroTitle lines={c.title} className="text-display" />
-            <p className="mt-4 max-w-md text-read text-soft">{c.description}</p>
+            <HeroTitle lines={c.title} className="text-display lg:text-hero" />
+            <p className="mt-4 max-w-md text-read lg:mt-6 lg:text-lead text-soft">{c.description}</p>
             <HeroActions primary={c.primary} secondary={c.secondary} className="mt-7" />
           </div>
           <div className="min-w-0 border-t border-line pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-10">
