@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { SessionList } from "@/components/ui/session-list";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Açık Oturumlar",
@@ -13,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Hesaba girilmiş cihazlar: bu cihaz üstte ve kapatılamaz, yeni konum uyarı rozetiyle ayrılır, ötekiler yerinde onayla kapanır. Satır gidince odak başlığa döner. Konum tahmindir, altında yazar. Boşluk turu, 24 Aralık 2026.",
+          "Hesaba girilmiş cihazlar: bu cihaz üstte ve kapatılamaz, yeni konum uyarı rozetiyle ayrılır, ötekiler yerinde onayla kapanır. Satır gidince odak başlığa döner. Konum tahmindir, altında yazar.",
       },
     },
   },
@@ -52,7 +53,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const rows = canvas.getAllByRole("listitem");
     await expect(rows[0]).toHaveTextContent("Bu Cihaz");
@@ -64,7 +65,7 @@ export const Default: Story = {
     await waitFor(() => expect(canvas.getAllByRole("listitem")).toHaveLength(2));
     await expect(args.onEnd).toHaveBeenCalledWith("s3");
     await waitFor(() => expect(canvas.getByRole("heading", { name: "Açık Oturumlar" })).toHaveFocus());
-  },
+  }),
 };
 
 export const OnlyThis: Story = {

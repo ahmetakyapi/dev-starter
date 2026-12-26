@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import source from "../../../knowledge/references.md?raw";
 import { PROJECT_COVERS, coverOf, hostOf } from "./_covers";
 import { parseReferences, type Cell, type RefCard } from "./_parse";
+import { testOnly } from "../_lib/testOnly";
 
 /**
  * Referans Arşivi sayfası. Veri `knowledge/references.md`ten derleme
@@ -466,7 +467,7 @@ type Story = StoryObj<typeof meta>;
 export const Overview: Story = {
   name: "Referanslar",
   render: () => <Archive />,
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 1, name: "Referans Arşivi" })).toBeVisible();
     await expect(await canvas.findByRole("link", { name: /bencho\.dev/ })).toHaveAttribute("href", "https://bencho.dev/");
@@ -488,5 +489,5 @@ export const Overview: Story = {
       },
       { timeout: 3000 },
     );
-  },
+  }),
 };

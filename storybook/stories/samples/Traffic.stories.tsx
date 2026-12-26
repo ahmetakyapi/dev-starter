@@ -51,6 +51,12 @@ export const Interaction: Story = {
     const canvas = within(canvasElement);
     const month = await expectAddsUp(canvasElement);
 
+    // An event on the timeline marks its days.
+    const event = canvas.getByRole("button", { name: "Bahçe Dergisinde Haber" });
+    await userEvent.click(event);
+    await expect(event).toHaveAttribute("aria-pressed", "true");
+    await expect(canvas.getByText(/dönem ortalamasının/)).toBeInTheDocument();
+
     await userEvent.click(canvas.getByRole("link", { name: /Doğrudan/ }));
     await expect(canvas.getByRole("group", { name: "Etkin Süzgeçler" })).toHaveTextContent("Doğrudan");
     const direct = await expectAddsUp(canvasElement);

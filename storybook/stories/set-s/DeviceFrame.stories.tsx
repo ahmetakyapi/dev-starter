@@ -64,7 +64,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Token'la çizilmiş telefon maketi: ince çerçeve halkası ve kenar parlaması, durum çubuğu (saat, sinyal, kablosuz, pil), dinamik ada, kaydırılmayan içerik yuvası ve ev çubuğu. Oran 9 / 19.5 sabit, iç ölçüler `cqw` ile ölçeklenir. `tone=\"dark\"` ters ekran, `tilt` hafif 3B eğim (ince işaretçide üzerine gelince düzleşir). `DeviceRow` 2-3 telefonu dizer, telefonda yalnız ortadaki görünür. Çerçeve katmanları `aria-hidden`; `label` ile `figure`. Sunucu bileşeni. Manzara turu.",
+          "Token'la çizilmiş telefon maketi: ince çerçeve halkası ve kenar parlaması, durum çubuğu (saat, sinyal, kablosuz, pil), dinamik ada, kaydırılmayan içerik yuvası ve ev çubuğu. Oran 9 / 19.5 sabit, iç ölçüler `cqw` ile ölçeklenir. `tone=\"dark\"` ters ekran, `tilt` hafif 3B eğim (ince işaretçide üzerine gelince düzleşir). `DeviceRow` 2-3 telefonu dizer, telefonda yalnız ortadaki görünür. Çerçeve katmanları `aria-hidden`; `label` ile `figure`. Sunucu bileşeni.",
       },
     },
   },

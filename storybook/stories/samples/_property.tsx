@@ -23,6 +23,7 @@ import { Toaster, toast } from "@/components/ui/toast";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
+import { BuildingSection, PART_OF_SYSTEM, Skyline, partOfOrder, type Part } from "./_property-section";
 import { BrandMark, CARD, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell, usePending } from "./_dashboards";
 
 /**
@@ -327,6 +328,9 @@ function PropertyDetail({ p, planned, onPlan }: { p: Property; planned: boolean;
   const status = healthOf(p);
   const insight = INSIGHTS[idx % INSIGHTS.length];
   const delta = p.health === null ? null : p.health < 65 ? -9 : p.health < 80 ? -3 : 2;
+  const [part, setPart] = useState<Part | null>(null);
+  const scores = Object.fromEntries(SYSTEMS.map((s) => [s.label, Math.max(8, Math.min(98, (p.health ?? 80) + s.offset))]));
+  const orders = ORDER_POOL.slice(0, Math.min(3, p.orders)).map((title, i) => ({ title, state: ORDER_STATE[(i + idx) % 3], part: partOfOrder(title) }));
   return (
     <Panel
       id="mulk-ayrinti"
@@ -339,6 +343,25 @@ function PropertyDetail({ p, planned, onPlan }: { p: Property; planned: boolean;
       <p className="text-small text-muted">
         {p.units} birim · Yapım yılı {p.built} · {p.type}
       </p>
+      {p.health !== null ? <BuildingSection name={p.name} units={p.units} orders={orders} scores={scores} active={part} onActive={setPart} /> : null}
+      <DetailSection title="Açık İş Emirleri" count={p.orders + (planned ? 1 : 0)}>
+        {planned ? <KeyValueList items={[{ label: "Önleyici Servis Ziyareti", value: <span className="text-small font-normal text-body">Planlandı</span> }]} /> : null}
+        {p.orders === 0 ? (planned ? null : (
+          <p className="mt-2 text-small text-muted">Açık iş emri yok.</p>
+        )) : (
+          <ul role="list" className="mt-2 grid gap-1">
+            {orders.map((o, i) => (
+              <li key={o.title}>
+                <button type="button" aria-pressed={part === o.part} onClick={() => setPart(part === o.part ? null : o.part)} className={cn("-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center gap-3 rounded-md px-2 text-start outline-none transition-colors hover:bg-surface focus-visible:ring-2 focus-visible:ring-line-focus", part === o.part && "bg-surface-raised")}>
+                  <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-danger text-micro font-semibold text-page">{i + 1}</span>
+                  <span className="min-w-0 flex-1 text-base text-strong">{o.title}</span>
+                  <span className="text-small text-body">{o.state}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </DetailSection>
       {p.health === null ? (
         <InsightCallout title="Sensör Verisi Bekleniyor" label="Kurulum" headingLevel={3}>
           Bina sensörleri bağlanınca sağlık skoru ve sistem puanları burada oluşur. O zamana dek başlangıç planı geçerlidir.
@@ -358,16 +381,19 @@ function PropertyDetail({ p, planned, onPlan }: { p: Property; planned: boolean;
               ) : null}
             </p>
           </div>
-          <ul role="list" aria-label="Sistem Puanları" className="grid gap-2.5">
+          <ul role="list" aria-label="Sistem Puanları" className="grid gap-0.5">
             {SYSTEMS.map((s) => {
-              const v = Math.max(8, Math.min(98, p.health! + s.offset));
+              const v = scores[s.label];
+              const on = part === PART_OF_SYSTEM[s.label];
               return (
-                <li key={s.label} className="grid grid-cols-[minmax(0,1fr)_2rem_5rem] items-center gap-3 text-base">
-                  <span className="truncate text-strong">{s.label}</span>
-                  <span className="text-end font-medium text-strong tabular-nums">{v}</span>
-                  <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-chart-track">
-                    <span className={cn("block h-full rounded-full", bar(v))} style={{ width: `${v}%` }} />
-                  </span>
+                <li key={s.label}>
+                  <button type="button" aria-pressed={on} onClick={() => setPart(on ? null : PART_OF_SYSTEM[s.label])} className={cn("-mx-2 grid min-h-11 w-[calc(100%+1rem)] grid-cols-[minmax(0,1fr)_2rem_5rem] items-center gap-3 rounded-md px-2 text-start text-base outline-none transition-colors hover:bg-surface focus-visible:ring-2 focus-visible:ring-line-focus pointer-fine:min-h-9", on && "bg-surface-raised")}>
+                    <span className="truncate text-strong">{s.label}</span>
+                    <span className="text-end font-medium text-strong tabular-nums">{v}</span>
+                    <span aria-hidden className="h-1.5 overflow-hidden rounded-full bg-chart-track">
+                      <span className={cn("block h-full rounded-full", bar(v))} style={{ width: `${v}%` }} />
+                    </span>
+                  </button>
                 </li>
               );
             })}
@@ -402,19 +428,6 @@ function PropertyDetail({ p, planned, onPlan }: { p: Property; planned: boolean;
           )}
         </>
       )}
-      <DetailSection title="Açık İş Emirleri" count={p.orders + (planned ? 1 : 0)}>
-        {planned ? <KeyValueList items={[{ label: "Önleyici Servis Ziyareti", value: <span className="text-small font-normal text-body">Planlandı</span> }]} /> : null}
-        {p.orders === 0 ? (planned ? null : (
-          <p className="mt-2 text-small text-muted">Açık iş emri yok.</p>
-        )) : (
-          <KeyValueList
-            items={ORDER_POOL.slice(0, Math.min(3, p.orders)).map((o, i) => ({
-              label: o,
-              value: <span className="text-small font-normal text-body">{ORDER_STATE[(i + idx) % 3]}</span>,
-            }))}
-          />
-        )}
-      </DetailSection>
       {p.health !== null ? (
         <DetailSection title="Kilit Varlıklar">
           <KeyValueList
@@ -517,7 +530,7 @@ function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: (
               />
             </div>
           </div>
-          <div role="region" aria-label="Mülk Tablosu" tabIndex={0} className="flex-1 overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
+          <div role="region" aria-label="Mülk Tablosu" tabIndex={0} className="overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-inset">
             <table className="w-full border-collapse text-base md:min-w-[44rem]">
               <caption className="sr-only">Mülkler: sağlık skoru, açık iş emri ve maliyet</caption>
               <thead>
@@ -579,6 +592,7 @@ function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: (
               </tbody>
             </table>
           </div>
+          <Skyline items={rows} selected={detail?.id} onSelect={setSelected} />
           <p className="border-t border-line-soft px-4 py-3 text-small text-muted">
             {rows.length} / {all.length} mülk gösteriliyor
           </p>

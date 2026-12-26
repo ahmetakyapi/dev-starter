@@ -2,6 +2,7 @@ import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { watchExampleLinks } from "./example-links";
 import { firstLook } from "./look";
+import { OWN_PALETTE, paletteFor } from "../stories/examples/palettes";
 import { PALETTES } from "./palettes";
 import { lazy, Suspense, type ComponentProps } from "react";
 import { IN_TEST_RUNNER } from "../stories/_lib/testOnly";
@@ -22,7 +23,7 @@ const withRootAttributes: Decorator = (Story, context) => {
   // Hikaye çerçevesi `lang="en"` ile gelir: `uppercase` "BİLGİ" yerine "BILGI" yazar, okuyucu İngilizce seslendirir.
   if (root.lang !== "tr") root.lang = "tr";
   const theme = THEMES[String(context.globals.theme)] ?? "light";
-  const palette = String(context.globals.palette ?? "signature");
+  const palette = paletteFor(context.globals.palette, context.id);
   if (root.dataset.theme !== theme) root.dataset.theme = theme;
   if (root.dataset.palette !== palette) root.dataset.palette = palette;
   return <Story />;
@@ -153,7 +154,7 @@ const preview: Preview = {
     },
     palette: {
       description: "Renk",
-      toolbar: { title: "Palet", icon: "paintbrush", items: [...PALETTES], dynamicTitle: true },
+      toolbar: { title: "Palet", icon: "paintbrush", items: [{ value: OWN_PALETTE, title: "Örneğin Kendi Rengi" }, ...PALETTES], dynamicTitle: true },
     },
   },
   initialGlobals: firstLook(),

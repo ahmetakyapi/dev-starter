@@ -22,6 +22,7 @@ import { PixelLoader } from "@/components/ui/pixel-loader";
 import { Progress } from "@/components/ui/progress";
 import { Rating } from "@/components/ui/rating";
 import { ScatterChart } from "@/components/ui/scatter-chart";
+import { ScrollHideBar } from "@/components/ui/scroll-hide-bar";
 import { Select } from "@/components/ui/select";
 import { Skeleton, SkeletonRow, SkeletonText } from "@/components/ui/skeleton";
 import { Sparkline } from "@/components/ui/sparkline";
@@ -636,22 +637,24 @@ export function RaporlarPage() {
     </div>
   );
 
+  const periodSelect = (
+    <Select
+      label="Dönem"
+      hideLabel
+      value={period}
+      onValueChange={(v) => v && setPeriod(v as Period)}
+      items={PERIODS.map((p) => ({ value: p.value, label: PERIOD_NAMES[p.value] }))}
+      // Başlık eylemleri tek boy (36 px, dokunmatikte 44): öteki sayfalarla aynı.
+      className="w-40 pointer-fine:[&_[role=combobox]]:min-h-9"
+    />
+  );
+
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col max-lg:pb-20">
       <PageBar
         title="Raporlar"
         description={`${PERIOD_NAMES[period]} · ${s.window.caption}`}
-        actions={
-          <Select
-            label="Dönem"
-            hideLabel
-            value={period}
-            onValueChange={(v) => v && setPeriod(v as Period)}
-            items={PERIODS.map((p) => ({ value: p.value, label: PERIOD_NAMES[p.value] }))}
-            // Başlık eylemleri tek boy (36 px, dokunmatikte 44): öteki sayfalarla aynı.
-            className="w-40 pointer-fine:[&_[role=combobox]]:min-h-9"
-          />
-        }
+        actions={<div className="max-lg:hidden">{periodSelect}</div>}
       />
       <div className="grid grid-cols-1 gap-6 p-4 sm:p-6">
         <div className="grid grid-cols-1 gap-3">
@@ -680,6 +683,22 @@ export function RaporlarPage() {
           />
         </div>
       </div>
+
+      {/* Phone and tablet: the header scrolls away, so the period and the export stay under the thumb; reading down hides the bar. */}
+      <ScrollHideBar className="lg:hidden">
+        <div className="[&_[role=combobox]]:border-transparent [&_[role=combobox]]:bg-transparent">{periodSelect}</div>
+        <Button
+          variant="secondary"
+          className="rounded-full whitespace-nowrap"
+          onClick={() => {
+            setTab("export");
+            document.getElementById("rapor-sekmeler")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        >
+          <Download aria-hidden />
+          Dışa Aktar
+        </Button>
+      </ScrollHideBar>
 
       <Dialog
         open={Boolean(shared)}

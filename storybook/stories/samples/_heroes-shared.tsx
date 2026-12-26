@@ -1,24 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-
-/**
- * One warm family for heroes on a sand or cream ground: the action and the data
- * are ink, the second series is a tone of the ground. Set on the hero section;
- * the palette roles are remapped, so every child follows in both themes.
- */
-export const INK_FAMILY = {
-  "--primary": "var(--text-strong)",
-  "--primary-ink": "var(--text-strong)",
-  "--primary-hover": "color-mix(in srgb, var(--text-strong) 86%, var(--page-bg))",
-  "--on-primary": "var(--page-bg)",
-  "--primary-wash": "color-mix(in srgb, var(--accent-warm) 16%, transparent)",
-  "--cta-face": "linear-gradient(var(--text-strong), var(--text-strong))",
-  "--on-cta": "var(--page-bg)",
-  "--line-focus": "var(--text-strong)",
-  "--chart-1": "var(--text-strong)",
-  "--chart-2": "color-mix(in srgb, var(--accent-warm) 70%, var(--page-bg))",
-  "--chart-3": "color-mix(in srgb, var(--accent-warm) 70%, var(--page-bg))",
-} as CSSProperties;
 
 export const PRIMARY_BTN =
   "inline-flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";

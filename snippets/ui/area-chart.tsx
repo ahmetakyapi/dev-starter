@@ -220,7 +220,7 @@ export function AreaChart({
 
   const full = new Intl.NumberFormat("tr-TR", valueFormat);
   // Tarayıcı kısa biçimde "400 B" basıyor; bin mi milyar mı belli değil: "bin" yazılır.
-  const compactFormat = new Intl.NumberFormat("tr-TR", { ...valueFormat, notation: "compact", maximumFractionDigits: 1 });
+  const compactFormat = new Intl.NumberFormat("tr-TR", { ...valueFormat, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 });
   const compact = { format: (v: number) => compactFormat.format(v).replace(/\sB$/, " bin") };
   // Para simgesi başa ("₺1.200"), birim sona ("1.200 adet").
   const fmt = (v: number) => (unit === "₺" ? `₺${full.format(v)}` : full.format(v) + (unit ? ` ${unit}` : ""));

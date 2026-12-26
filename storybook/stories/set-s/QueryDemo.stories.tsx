@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { QueryDemo, type QueryRequest } from "@/components/ui/query-demo";
+import { testOnly } from "../_lib/testOnly";
 
 const buildRequest = (input: string, preset: string): QueryRequest => ({
   method: "GET",
@@ -23,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanın altında \"kendin dene\" şeridi: etiketli giriş, hazır ifade çipleri (radyo grubu) ve koyu çalıştır butonu; arkasından çıkan katmanda canlı istek satırı her yazışta güncellenir. Butona basınca çağıranın verdiği ÖRNEK sonuçlar sırayla belirir. API ve veri servisi tanıtımı. Manzara turu.",
+          "Kahramanın altında \"kendin dene\" şeridi: etiketli giriş, hazır ifade çipleri (radyo grubu) ve koyu çalıştır butonu; arkasından çıkan katmanda canlı istek satırı her yazışta güncellenir. Butona basınca çağıranın verdiği ÖRNEK sonuçlar sırayla belirir. API ve veri servisi tanıtımı.",
       },
     },
   },
@@ -54,7 +55,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const line = canvasElement.querySelector("[aria-live='polite']") as HTMLElement;
     await expect(line).toHaveTextContent("sira=puan");
@@ -71,7 +72,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Sorguyu Çalıştır" }));
     await expect(await canvas.findByText("Kıyı Evleri")).toBeInTheDocument();
     await expect(canvas.getByRole("status")).toHaveTextContent("3 örnek sonuç gösterildi.");
-  },
+  }),
 };
 
 export const WithOnRun: Story = {

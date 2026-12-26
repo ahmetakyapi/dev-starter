@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Page, PageHead, SampleStamp, Shell } from "./_dashboards";
 import type { LiveShellProps } from "./_live-shell";
 import { DIMENSION_LABEL, FIRST_DAY, METRICS, TODAY, report, type Dimension, type Filters, type MetricId } from "./_traffic-data";
+import { EventPicker, eventBands } from "./_traffic-events";
 
 /**
  * Traffic report of a fictional nursery shop: metric tabs and one chart in one
@@ -41,6 +42,8 @@ const count = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const lira = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
 const share = new Intl.NumberFormat("tr-TR", { style: "percent", maximumFractionDigits: 1 });
 const shortDay = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
+/** Server ICU pads the dash with thin spaces, the browser with plain ones: one spelling hydrates. */
+const spanText = (start: Date, end: Date) => shortDay.formatRange(start, end).replace(/\s+/g, " ");
 const longDay = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 
 const format = (id: MetricId, value: number) => (METRIC[id].money ? lira : count).format(value);
@@ -112,6 +115,7 @@ export function TrafficPage({
   const [filters, setFilters] = useState<Filters>(initialFilters);
   const [metric, setMetric] = useState<MetricId>("visitors");
   const [panel, setPanel] = useState(panelState);
+  const [event, setEvent] = useState<string | null>("kampanya");
   const chips = useRef<HTMLDivElement>(null);
 
   const dates = rangeOf(range, PRESETS, TODAY)!;
@@ -161,7 +165,7 @@ export function TrafficPage({
           <PageHead
             title="Trafik Raporu"
             badge={<SampleStamp />}
-            description={`fidanlik.example · ${shortDay.formatRange(dates.start, dates.end)}`}
+            description={`fidanlik.example · ${spanText(dates.start, dates.end)}`}
             actions={
               <>
                 <DateRangePresets label="Dönem" presets={PRESETS} value={range} onValueChange={setRange} today={TODAY} />
@@ -232,8 +236,10 @@ export function TrafficPage({
                     <p className="mb-3 text-small text-muted">
                       {data.previous ? `Düz çizgi seçili dönem, kesikli çizgi önceki ${length} gün.` : "Önceki dönem için ölçüm yok."}
                     </p>
+                    <EventPicker dates={data.daily.map((d) => d.date)} values={data.daily.map((d) => d.totals[metric])} picked={event} onPick={setEvent} />
                     <AreaChart
                       key={metric}
+                      bands={eventBands(data.daily.map((d) => d.date), event)}
                       title={`Günlük ${METRIC[metric].label}`}
                       height="h-56 lg:h-80"
                       unit={METRIC[metric].money ? "₺" : undefined}

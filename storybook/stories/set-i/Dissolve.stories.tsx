@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Trash2 } from "lucide-react";
 import { dissolveOut } from "@/components/ui/dissolve";
+import { testOnly } from "../_lib/testOnly";
 
 const START = [
   { id: "a", title: "Kargo Bağlantısı Hız Sınırı Uyarıları", meta: "Sistem · 2 sa önce" },
@@ -65,11 +66,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Satır Kaldırma",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /Kaldır: Haftalık Özet/ }));
     // Satır listeden çıkar (duyuru metni adı taşıdığı için satır sayısıyla denetlenir).
     await waitFor(() => expect(canvasElement.querySelectorAll("li[data-row]")).toHaveLength(2), { timeout: 3000 });
     await expect(canvas.getByText(/kaldırıldı/)).toBeInTheDocument();
-  },
+  }),
 };

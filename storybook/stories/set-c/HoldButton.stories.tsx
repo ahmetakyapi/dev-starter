@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, fn, waitFor, within } from "storybook/test";
 import { HoldButton } from "@/components/ui/hold-button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Butonlar/Basılı Tut Onayı",
@@ -29,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: /Basılı Tutarak Arşivle/ });
     await expect(button).toHaveAccessibleDescription("Onaylamak için basılı tut");
@@ -44,7 +45,7 @@ export const Default: Story = {
     await waitFor(() => expect(args.onConfirm).toHaveBeenCalledTimes(1), { timeout: 2000 });
     fireEvent.keyUp(button, { key: " " });
     await expect(canvas.getByRole("status")).toHaveTextContent("Arşivlendi");
-  },
+  }),
 };
 
 export const Neutral: Story = {

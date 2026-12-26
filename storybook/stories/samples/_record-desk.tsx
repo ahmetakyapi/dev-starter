@@ -67,6 +67,7 @@ import { cn } from "@/lib/utils";
 
 import { DESK_PLACES } from "./_record-desk-places";
 import { LiveShell } from "./_live-shell";
+import { RenewalHorizon } from "./_record-horizon";
 
 /**
  * Kayıt Masası: Nötr Masa yönünün (`notr-masa`) örnek sayfası. Yönetim paneli,
@@ -141,6 +142,8 @@ function downloadContracts(list: readonly Contract[]) {
 /** The sample's "today", and how far ahead a renewal counts as close. */
 const TODAY = "2026-12-26";
 const RENEWAL_WINDOW_DAYS = 60;
+/** Due date of an upcoming task, counted from the sample's today. */
+const dueIn = (days: number) => new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" }).format(Date.parse(TODAY) + days * 86_400_000);
 const daysLeft = (c: Contract) => (c.renewalAt ? Math.round((Date.parse(c.renewalAt) - Date.parse(TODAY)) / 86_400_000) : null);
 const dueSoon = (c: Contract) => {
   const days = daysLeft(c);
@@ -453,7 +456,13 @@ function ListScreen({
             <Stat className={CELL} label="İmza Bekleyen" value={contracts.filter(waitingSignature).length} note="Karşı tarafın imzası bekleniyor." />
           </dl>
         ) : null}
-        <div className="min-w-0 overflow-hidden rounded-lg border border-line">
+        <RenewalHorizon
+          items={rows.map((c) => ({ id: c.id, customer: c.customer, value: c.value, at: c.renewalAt, date: c.renewal, status: STATUS[c.status].label, tone: STATUS[c.status].tone }))}
+          today={TODAY}
+          window={RENEWAL_WINDOW_DAYS}
+          onOpen={onOpenRecord}
+        />
+        <div data-desk className="min-w-0 overflow-hidden rounded-lg border border-line">
           <DataTable
             caption="Sözleşmeler"
             columns={columns}
@@ -809,11 +818,11 @@ function RecordScreen({ contracts, id, onClose, onMove, onRenew, onAction, log }
                       <DetailSection title="Yaklaşan İşler" count={5} className={CARD}>
                         <ul className="mt-2 divide-y divide-line-soft">
                           {[
-                            { title: "Yenileme Teklifini Gönder", due: "12 Ara", who: record.owner },
-                            { title: "Lisans Sayısını Doğrula", due: "16 Ara", who: "Kerem Yalçın" },
-                            { title: "Hukuk Onayını Al", due: "20 Ara", who: "Selin Ortaç" },
-                            { title: "Yenileme Toplantısını Planla", due: "22 Ara", who: "Emre Kutlu" },
-                            { title: "İmzalı Kopyayı Arşivle", due: "28 Ara", who: record.owner },
+                            { title: "Yenileme Teklifini Gönder", due: dueIn(2), who: record.owner },
+                            { title: "Lisans Sayısını Doğrula", due: dueIn(4), who: "Kerem Yalçın" },
+                            { title: "Hukuk Onayını Al", due: dueIn(6), who: "Selin Ortaç" },
+                            { title: "Yenileme Toplantısını Planla", due: dueIn(10), who: "Emre Kutlu" },
+                            { title: "İmzalı Kopyayı Arşivle", due: dueIn(21), who: record.owner },
                           ].map((task) => (
                             <li key={task.title} className="flex min-h-10 items-center gap-3 py-1.5">
                               <span className="min-w-0 flex-1 truncate text-base text-strong">{task.title}</span>

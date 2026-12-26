@@ -144,3 +144,36 @@ export const AllVariants: Story = {
     </div>
   ),
 };
+
+/** The bubble open over an editor toolbar; the others still open on hover and focus. */
+export const Toolbar: Story = {
+  name: "Araç Çubuğunda",
+  render: () => (
+    <div className="grid w-[min(100vw-2rem,22rem)] gap-3 pt-10">
+      <TooltipProvider>
+        <div role="toolbar" aria-label="Metin Araçları" className="flex justify-center gap-1 justify-self-center rounded-full bg-overlay p-1.5 shadow-floating">
+          <Tooltip label="Düzenle">
+            <IconButton aria-label="Düzenle" icon={Pencil} />
+          </Tooltip>
+          <Tooltip label="Ekiple Paylaş" defaultOpen>
+            <IconButton aria-label="Ekiple Paylaş" icon={Share2} />
+          </Tooltip>
+          <Tooltip label="PDF İndir">
+            <IconButton aria-label="PDF İndir" icon={Download} />
+          </Tooltip>
+          <Tooltip label="Hatırlat">
+            <IconButton aria-label="Hatırlat" icon={Bell} />
+          </Tooltip>
+        </div>
+      </TooltipProvider>
+      <div className="rounded-2xl bg-surface p-5">
+        <p className="text-read font-semibold text-strong">Ekim Kavrum Planı</p>
+        <p className="mt-1 text-base text-muted">Salı ve cuma kavrum, perşembe tadım. Şube siparişleri pazartesi 12.00 sonrasında bir sonraki haftaya kalır.</p>
+      </div>
+    </div>
+  ),
+  play: async () => {
+    // The button has only an aria-label, so this text is the open bubble.
+    await expect(await screen.findByText("Ekiple Paylaş")).toBeInTheDocument();
+  },
+};

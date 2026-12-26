@@ -6,9 +6,9 @@ import { Frame } from "../_lib/Frame";
 /** ÖRNEK veri: gerçek ölçüm değil (guides/08). */
 const ITEMS = [
   { value: "%99", label: "İşlem Başarı Oranı" },
-  { value: "12.000+", label: "Ortalama Tasarruf" },
+  { value: "₺12 bin", label: "Ortalama Tasarruf" },
   { value: "%85", label: "Daha Hızlı Raporlama" },
-  { value: "50 bin+", label: "Aktif kullanıcı" },
+  { value: "50 bin+", label: "Aktif Kullanıcı" },
 ];
 
 const meta = {
@@ -43,7 +43,7 @@ export const Default: Story = {
   name: "Dört Sayı",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Aktif kullanıcı")).toBeInTheDocument();
+    await expect(canvas.getByText("Aktif Kullanıcı")).toBeInTheDocument();
     await expect(canvas.getByText("%99")).toBeInTheDocument();
   },
 };

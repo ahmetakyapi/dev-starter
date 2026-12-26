@@ -73,6 +73,10 @@ const WEEK: readonly (readonly number[])[] = [
   [10, 12, 6, 8, 8],
 ];
 const WEEK_LABELS = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Bugün"];
+/** The sample's "today" (a Saturday). */
+const TODAY = Date.parse("2026-11-21");
+const DAY = 86_400_000;
+const dayMonth = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" });
 
 /** Toplamı `total` olan tamsayıyı ağırlıklara göre paylaştırır (kalan en büyük paya eklenir). */
 function distribute(total: number, weights: readonly number[]): number[] {
@@ -95,11 +99,13 @@ function chartFor(period: Period): { data: StackedPoint[]; unit: string; title: 
     const total = Math.round(AUTOMATIONS.find((a) => a.color === s.color)!.credits * scale);
     return distribute(total, Array.from({ length: count }, (_, i) => 0.6 + ((((i + 1) * (si + 3) * 7) % 10) / 12)));
   });
+  // A column is named by the first day it covers; the last one ends today.
+  const span = period === "30" ? 5 : 7;
   const data = Array.from({ length: count }, (_, i) => ({
-    label: period === "30" ? `${i * 5 + 1}-${i * 5 + 5}` : `H${i + 1}`,
+    label: dayMonth.format(TODAY - ((count - i) * span - 1) * DAY),
     values: perSeries.map((s) => s[i]),
   }));
-  return { data, unit: period === "30" ? "/5 gün" : "/hafta", title: period === "30" ? "5 günlük kredi" : "Haftalık kredi", scale };
+  return { data, unit: period === "30" ? "/5 gün" : "/hafta", title: period === "30" ? "5 Günlük Kredi" : "Haftalık Kredi", scale };
 }
 
 const SPARK: Record<string, readonly number[]> = {
@@ -109,12 +115,31 @@ const SPARK: Record<string, readonly number[]> = {
 };
 
 const SCHEDULE: readonly ScheduleItem[] = [
+  { id: "s2", at: "2026-11-22T08:00", time: "08:00", day: "Paz 22", title: "Kayıp Riski Özeti", detail: "#basari kanalına gönderir", color: 3, apps: <AppChips names={["Kanal"]} /> },
   { id: "s1", at: "2026-11-23T08:00", time: "08:00", day: "Pzt 23", title: "Destek Triyajı", detail: "Sonra saatlik, 20:00'ye kadar", color: 4, apps: <AppChips names={["Gelen"]} /> },
-  { id: "s2", at: "2026-11-23T08:00", time: "08:00", day: "Pzt 23", title: "Kayıp Riski Özeti", detail: "#basari kanalına gönderir", color: 3, apps: <AppChips names={["Kanal"]} /> },
   { id: "s3", at: "2026-11-23T09:00", time: "09:00", day: "Pzt 23", title: "Haftalık Geri Bildirim Özeti", detail: "#urun kanalına gönderir", color: 2, apps: <AppChips names={["Gelen", "Kanal"]} /> },
   { id: "s4", at: "2026-11-25T07:30", time: "07:30", day: "Çar 25", title: "Rakip İzleme", detail: "#urun kanalına gönderir", color: 6, apps: <AppChips names={["Kanal"]} /> },
   { id: "s5", at: "2026-11-27T16:00", time: "16:00", day: "Cum 27", title: "Sürüm Notu Taslağı", detail: "Birleşen değişikliklerden Not'a taslak", color: 5, apps: <AppChips names={["Kod", "Not"]} /> },
 ];
+
+/** When each choice in the dialog runs next, seen from the sample's today. */
+const NEXT_RUN: Record<string, { date: string; time: string; day: string }> = {
+  "Her gün 08:00": { date: "2026-11-22", time: "08:00", day: "Paz 22" },
+  "Hafta içi 09:00": { date: "2026-11-23", time: "09:00", day: "Pzt 23" },
+  "Pazartesi 09:00": { date: "2026-11-23", time: "09:00", day: "Pzt 23" },
+  "Cuma 16:00": { date: "2026-11-27", time: "16:00", day: "Cum 27" },
+};
+
+/** The fixed week plus whatever was created here, in the order they run. */
+function scheduleOf(list: readonly Automation[]): ScheduleItem[] {
+  const created = list
+    .filter((a) => a.id.startsWith("yeni"))
+    .map((a) => {
+      const { date, time, day } = NEXT_RUN[a.schedule];
+      return { id: a.id, at: `${date}T${time}`, time, day, title: a.name, detail: `İlk çalışma · sonuç ${a.apps[0]} uygulamasına`, apps: <AppChips names={a.apps} /> };
+    });
+  return [...SCHEDULE, ...created].sort((x, y) => x.at.localeCompare(y.at));
+}
 
 function AppChips({ names }: { names: readonly string[] }) {
   return (
@@ -227,7 +252,7 @@ function historyOf(a: Automation): SideView {
   return { title: a.name, note: `${a.desc}. ${a.schedule}.`, rows, action: a.id === "surum" ? { label: "Onayla ve Yayınla", done: "Yayınlandı" } : undefined, empty: { title: "İlk Çalışma Henüz Yapılmadı", hint: "Zamanı gelince sonuç burada görünür." } };
 }
 
-const SCHEDULES = ["Her gün 08:00", "Hafta içi 09:00", "Pazartesi 09:00", "Cuma 16:00"];
+const SCHEDULES = Object.keys(NEXT_RUN);
 const APPS = ["Gelen", "Kanal", "Form", "Kod", "Not", "Muhasebe"];
 
 function NewAutomation({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (a: Automation) => void }) {
@@ -401,7 +426,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
               />
             </Panel>
             <Panel id="siradakiler" title="Sıradakiler" note="Önümüzdeki 7 gün" className="flex-1">
-              <ScheduleList label="Sıradaki Çalışmalar" items={SCHEDULE} />
+              <ScheduleList label="Sıradaki Çalışmalar" items={scheduleOf(list)} />
             </Panel>
           </div>
         </div>

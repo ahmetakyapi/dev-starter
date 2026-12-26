@@ -55,10 +55,16 @@ export const CustomerStories: Story = {
       <Stories />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Fotoğraf, sade ve sonuç rakamlı dört alıntı karosu. `StoryGrid`, `StoryCard`; hepsi `sample` ile \"ÖRNEK\" künyeli." } } },
-  play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getAllByRole("article")).toHaveLength(4);
-  },
+  parameters: { docs: { description: { story: "Dört şirketin kendi dünyası çizimle; her hikaye önce ve sonra görünümüyle açılır. `Dialog`, `SegmentedControl`; hepsi örnek." } } },
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getAllByRole("article")).toHaveLength(4);
+    await userEvent.click(canvas.getByRole("button", { name: /Önce ve Sonra.*Ampulbaş/ }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Ampulbaş Hikayesi" }));
+    await userEvent.click(dialog.getByRole("radio", { name: "Sonra" }));
+    await expect(dialog.getByRole("img", { name: "Ampulbaş, sonra" })).toBeInTheDocument();
+    await userEvent.click(dialog.getByRole("button", { name: "Kapat" }));
+  }),
 };
 
 export const Process: Story = {
@@ -68,10 +74,13 @@ export const Process: Story = {
       <ProcessSection />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Koyu bölümde solda başlık, sağda dolan dikey ray. `StepRail tone=\"dark\"`." } } },
-  play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("list", { name: "Süreç" })).toBeInTheDocument();
-  },
+  parameters: { docs: { description: { story: "Koyu bölümde dokunulan adımın ekranı solda, dolan dikey ray sağda." } } },
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = within(canvas.getByRole("list", { name: "Süreç" }));
+    await userEvent.click(list.getByRole("button", { name: /Birikime Başla/ }));
+    await expect(canvas.getByText("Tatil Hedefi")).toBeInTheDocument();
+  }),
 };
 
 export const NumbersAndQuoteStory: Story = {
@@ -81,7 +90,16 @@ export const NumbersAndQuoteStory: Story = {
       <NumbersAndQuote />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Solda başlık, sağda tek alıntı; altında dört büyük sayı. `StoryCard`, `StatStrip`; sayılar örnek." } } },
+  parameters: { docs: { description: { story: "Solda başlık ve dört sayı; sağda bir ayın parası önce ve sonra, kişi seçildikçe değişir. `StatStrip`; veriler örnek." } } },
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Önce" }));
+    await expect(canvas.getByText("₺20.160")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Sonra" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Baran Ateş" }));
+    // 39% of Baran's month.
+    await expect(canvas.getByText("₺21.840")).toBeInTheDocument();
+  }),
 };
 
 export const SkyColumnsStory: Story = {

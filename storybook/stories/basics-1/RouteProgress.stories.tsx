@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { RouteProgress, startRouteProgress, stopRouteProgress, useRouteNavigating } from "@/components/ui/route-progress";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 function Controls() {
   const navigating = useRouteNavigating();
@@ -33,7 +34,35 @@ function Running() {
     startRouteProgress();
     return stopRouteProgress;
   }, []);
-  return <Controls />;
+  return <Page />;
+}
+
+const PAGES = ["Siparişler", "Stok", "Raporlar"];
+
+/** A small app header under the bar: pressing a section runs the bar as a real navigation would. */
+function Page() {
+  const [current, setCurrent] = useState(PAGES[0]!);
+  const navigating = useRouteNavigating();
+  const go = (name: string) => {
+    setCurrent(name);
+    startRouteProgress();
+    window.setTimeout(stopRouteProgress, 1600);
+  };
+  return (
+    <div className="mx-auto mt-12 grid w-[min(100vw-2rem,28rem)] gap-3 rounded-2xl bg-surface p-4">
+      <nav aria-label="Bölümler" className="flex gap-1">
+        {PAGES.map((name) => (
+          <button key={name} type="button" aria-current={name === current ? "page" : undefined} onClick={() => go(name)} className="min-h-11 rounded-full px-4 text-base text-muted hover:text-strong aria-[current=page]:bg-overlay aria-[current=page]:font-medium aria-[current=page]:text-strong aria-[current=page]:shadow-raised">
+            {name}
+          </button>
+        ))}
+      </nav>
+      <div className="grid gap-2 rounded-xl bg-overlay p-4 shadow-raised">
+        <p className="text-read font-semibold text-strong">{current}</p>
+        <p className="text-base text-muted">{navigating ? "Yeni sayfa hazırlanırken eskisi yerinde kalır." : "Bir bölüme bas, çubuk üstte belirsin."}</p>
+      </div>
+    </div>
+  );
 }
 
 const meta = {
@@ -63,7 +92,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan (Boşta)",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const bar = () => document.querySelector("[data-state]");
     // Hızlı gezinme (300 ms altı): çubuk hiç yanmaz.
@@ -79,7 +108,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Durdur" }));
     await expect(canvas.getByText("Boşta")).toBeInTheDocument();
     await waitFor(() => expect(bar()).toBeNull(), { timeout: 2000 });
-  },
+  }),
 };
 
 export const Navigating: Story = {

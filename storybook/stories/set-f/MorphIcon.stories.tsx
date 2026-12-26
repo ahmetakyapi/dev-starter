@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { MorphIcon, type MorphShape } from "@/components/ui/morph-icon";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Butonlar/Dönüşen İkon (Morph)",
@@ -46,11 +47,11 @@ export const Default: Story = {
       </div>
     </Frame>
   ),
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Menüyü Aç" }));
     await expect(canvas.getByRole("button", { name: "Menüyü Kapat" })).toBeVisible();
-  },
+  }),
 };
 
 const PAIRS: [MorphShape, MorphShape, string, string][] = [

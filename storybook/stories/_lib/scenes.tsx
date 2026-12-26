@@ -35,7 +35,7 @@ import { DigitRoll } from "@/components/ui/digit-roll";
 import { Sparkline } from "@/components/ui/sparkline";
 import { StatusIcon } from "@/components/ui/status-icon";
 import { cn } from "@/lib/utils";
-import { OPEN_TICKETS, TICKET_STUBS, TODAY, num, pct, periodStats } from "../showcase/_data";
+import { OPEN_TICKETS, TICKET_STUBS, TODAY, addDays, num, pct, periodStats } from "../showcase/_data";
 
 /**
  * Akış sahneleri: çalışma kartlarının (`shot-card fit`) içindeki ürün ekranları.
@@ -58,7 +58,8 @@ const subscribe = (cb: () => void) => {
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
 };
-const AUTOMATED = typeof navigator !== "undefined" && navigator.webdriver === true;
+/** Read through the store: the server cannot know either, so both arrive after hydration. */
+const isStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.webdriver === true;
 
 const subscribeNarrow = (cb: () => void) => {
   const mq = window.matchMedia("(max-width: 639px)");
@@ -71,10 +72,9 @@ export const useNarrow = () => useSyncExternalStore(subscribeNarrow, () => windo
 /** Görünümdeyken `count` adım arasında `ms` aralıkla döner; azaltmada ve otomasyonda `still` adımda durur. */
 export function useSceneLoop(count: number, ms: number, still = count - 1) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = useSyncExternalStore(subscribe, () => window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => false);
+  const frozen = useSyncExternalStore(subscribe, isStill, () => false);
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(false);
-  const frozen = reduced || AUTOMATED;
   useEffect(() => {
     const el = ref.current;
     if (!el || frozen) return;
@@ -504,15 +504,16 @@ export function BroadcastScene({ width = 640 }: { width?: number }) {
 
 /* Sayılar uygulamanın verisinden: kahraman, vaka ve pano aynı sayıyı söyler. Eğri,
    bugünden geriye 30 günlük altı dilim; dilim adı günlerinin çoğunun düştüğü ay. */
-const DAY = 86_400_000;
-const END = new Date(TODAY).setHours(24, 0, 0, 0);
+/* Calendar days, not milliseconds: across a clock change the two differ by an hour and the
+   server and the visitor would count a ticket into different slices. */
 const WINDOWS = Array.from({ length: 6 }, (_, i) => {
-  const end = END - (5 - i) * 30 * DAY;
-  const list = TICKET_STUBS.filter((t) => t.date.getTime() >= end - 30 * DAY && t.date.getTime() < end);
+  const end = addDays(TODAY, 1 - (5 - i) * 30);
+  const start = addDays(end, -30);
+  const list = TICKET_STUBS.filter((t) => t.date >= start && t.date < end);
   const answered = list.flatMap((t) => (t.firstResponseMin === null ? [] : [t.firstResponseMin]));
   const resolved = list.filter((t) => t.resolved);
   return {
-    month: new Intl.DateTimeFormat("tr-TR", { month: "short" }).format(end - 15 * DAY),
+    month: new Intl.DateTimeFormat("tr-TR", { month: "short" }).format(addDays(end, -15)),
     total: list.length,
     firstReply: Math.round(answered.reduce((a, n) => a + n, 0) / Math.max(1, answered.length)),
     resolved: resolved.length,

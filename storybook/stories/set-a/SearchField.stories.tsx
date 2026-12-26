@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { HighlightMatch, SearchField, matchesTr } from "@/components/ui/search-field";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_settle";
+import { testOnly } from "../_lib/testOnly";
 
 const CITIES = [
   "İstanbul",
@@ -105,7 +106,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByRole("searchbox", { name: "İl Ara" });
     // "/" kısayolu alanı odaklar.
@@ -123,7 +124,7 @@ export const Default: Story = {
     // Önce tam liste döner; süzülmüş hali beklenir (yoksa denetim kaydırmalı listeye bakar).
     await waitFor(() => expect(within(list).getAllByRole("listitem")).toHaveLength(1), { timeout: 5000 });
     await waitFor(() => expect(list).toHaveTextContent("Çankırı"), { timeout: 5000 });
-  },
+  }),
 };
 
 export const Loading: Story = {

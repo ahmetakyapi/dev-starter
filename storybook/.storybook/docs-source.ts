@@ -3,7 +3,7 @@ import { createCopyCode, type CopyItem } from "./copy-code";
 
 declare const __ICON_NAMES__: string[] | undefined;
 
-export const { cleanSource, withImports, pageSource } = createCopyCode([...registry.items, ...registry.templateItems] as CopyItem[], typeof __ICON_NAMES__ === "undefined" ? [] : __ICON_NAMES__);
+export const { cleanSource, withImports, pageSource, withParts } = createCopyCode([...registry.items, ...registry.templateItems] as CopyItem[], typeof __ICON_NAMES__ === "undefined" ? [] : __ICON_NAMES__, registry.shadcnBase);
 
 const pages = new Map<string, Promise<Record<string, string>>>();
 
@@ -16,7 +16,7 @@ export async function exampleSource(code: string, story: { id?: string; componen
   if (page && story.id) {
     if (!pages.has(page)) pages.set(page, fetch(`/story-code/${page}.json`).then((res) => (res.ok ? res.json() : {}), () => ({})));
     const own = (await pages.get(page))?.[story.id];
-    if (own) return own;
+    if (own) return withParts(own, page);
   }
-  return pageSource(code, page, story?.name);
+  return withParts(pageSource(code, page, story?.name), page);
 }

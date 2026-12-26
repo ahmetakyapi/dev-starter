@@ -15,6 +15,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StatefulButton } from "@/components/ui/stateful-button";
 import { TrustLine } from "@/components/ui/trust-line";
 import { cn } from "@/lib/utils";
+import { DELIVERY, DeliveryWeek, LampRoom, PaidScene } from "./_checkout-art";
+import { PayCard, type CardSpot } from "./_checkout-card";
 import { BrandMark, COLORS, FREE_SHIPPING_FROM, LampArt, cartLine, lira, type CartLine } from "./_shop";
 
 /**
@@ -157,6 +159,8 @@ export function CheckoutPage({
   const [method, setMethod] = useState("standart");
   const [quoted, setQuoted] = useState(() => (calculating ? "" : (sameCity(initial?.city ?? "") ?? "")));
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [spot, setSpot] = useState<CardSpot>(null);
+  const [turned, setTurned] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
@@ -191,6 +195,22 @@ export function CheckoutPage({
   const picked = options.find((option) => option.value === method) ?? options[0];
   const fee = shippingState === "ready" ? picked.price : null;
   const total = subtotal + (fee ?? 0);
+
+  // The four parts of the order; each finished one brightens the lamp.
+  const parts = [
+    { label: "İletişim", done: !RULES.email(form.email) && !RULES.phone(form.phone) },
+    { label: "Adres", done: (["fullName", "address", "city", "district", "zip"] as const).every((key) => !RULES[key](form[key])) },
+    { label: "Teslimat", done: shippingState === "ready" },
+    { label: "Kart", done: (["card", "expiry", "cvc", "cardName"] as const).every((key) => !RULES[key](form[key])) },
+  ];
+  const level = parts.filter((part) => part.done).length / parts.length;
+  const lampColor = lines[0]?.color ?? "kehribar";
+  const spotProps = (key: Exclude<CardSpot, null>) => ({
+    onFocus: () => {
+      setSpot(key);
+      setTurned(key === "cvc");
+    },
+  });
 
   const errorOf = (key: keyof CheckoutForm) => (submitted || (touched[key] && form[key]) ? RULES[key](form[key]) : undefined);
   const set = (key: keyof CheckoutForm, value: string) => setForm((current) => ({ ...current, [key]: value }));
@@ -292,35 +312,44 @@ export function CheckoutPage({
   }
 
   if (phase === "success") {
+    const window_ = DELIVERY[method as keyof typeof DELIVERY];
     return (
       <div className="min-h-dvh bg-page text-body">
         {header}
-        <main className="mx-auto max-w-lg px-4 py-10 sm:py-14">
-          <span aria-hidden className="grid size-12 place-items-center rounded-full bg-success-wash text-success">
-            <Check className="size-6" strokeWidth={2.25} />
-          </span>
-          <h1 ref={doneRef} tabIndex={-1} className="mt-4 text-heading font-semibold text-strong">
-            Siparişin Alındı
-          </h1>
-          <p className="mt-2 text-read break-words">Makbuz {form.email || "e-posta"} adresine gönderildi.</p>
-          <div className="mt-8 rounded-xl bg-surface p-5">
-            <LineList lines={lines} />
-            <div className="mt-4 border-t border-line pt-2">
-              <KeyValueList
-                layout="stacked"
-                items={[
-                  { label: "Sipariş Numarası", value: "KA-20418", mono: true },
-                  { label: "Teslimat", value: `${picked.name}, ${picked.time}` },
-                  { label: "Adres", value: `${form.address}, ${form.district} / ${city ?? form.city}` },
-                  { label: "Kart", value: `•••• ${digits(form.card).slice(-4)}` },
-                  { label: "Ödenen Tutar", value: <Money value={total} /> },
-                ]}
-              />
+        <main className="mx-auto grid max-w-[66rem] items-start gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-14 max-lg:max-w-lg">
+          <div>
+            <PaidScene color={lampColor} />
+            <div className="mt-5">
+              <p className="mb-2 text-base">
+                Lamban <strong className="font-semibold text-strong">{window_.label}</strong> tarihinde kapında olacak.
+              </p>
+              <DeliveryWeek method={method as keyof typeof DELIVERY} />
             </div>
           </div>
-          <Button size="lg" className="mt-6 max-sm:w-full" onClick={back}>
-            Alışverişe Dön
-          </Button>
+          <div>
+            <h1 ref={doneRef} tabIndex={-1} className="text-heading font-semibold text-strong">
+              Siparişin Alındı
+            </h1>
+            <p className="mt-2 text-read break-words">Makbuz {form.email || "e-posta"} adresine gönderildi.</p>
+            <div className="mt-6 rounded-xl bg-surface p-5">
+              <LineList lines={lines} />
+              <div className="mt-4 border-t border-line pt-2">
+                <KeyValueList
+                  layout="stacked"
+                  items={[
+                    { label: "Sipariş Numarası", value: "KA-20418", mono: true },
+                    { label: "Teslimat", value: `${picked.name}, ${picked.time}` },
+                    { label: "Adres", value: `${form.address}, ${form.district} / ${city ?? form.city}` },
+                    { label: "Kart", value: `•••• ${digits(form.card).slice(-4)}` },
+                    { label: "Ödenen Tutar", value: <Money value={total} /> },
+                  ]}
+                />
+              </div>
+            </div>
+            <Button size="lg" className="mt-6 max-sm:w-full" onClick={back}>
+              Alışverişe Dön
+            </Button>
+          </div>
         </main>
       </div>
     );
@@ -349,6 +378,20 @@ export function CheckoutPage({
           </button>
           <div id="order-summary" className={cn("lg:block lg:rounded-xl lg:bg-surface lg:p-5 max-lg:pb-4", !summaryOpen && "max-lg:hidden")}>
             <h2 className="text-read font-semibold text-strong max-lg:sr-only">Sipariş Özeti</h2>
+            <div className="mt-3 max-lg:hidden">
+              <LampRoom color={lampColor} level={level} className="h-44 w-full" />
+              <ol aria-label="Sipariş Adımları" className="mt-2 flex justify-between gap-1">
+                {parts.map((part) => (
+                  <li key={part.label} className={cn("flex items-center gap-1 text-small transition-colors duration-300", part.done ? "font-semibold text-strong" : "text-muted")}>
+                    <span aria-hidden className={cn("grid size-4 place-items-center rounded-full transition-colors duration-300", part.done ? "bg-success text-on-primary" : "ring-1 ring-line-strong")}>
+                      {part.done ? <Check className="size-3" strokeWidth={3} /> : null}
+                    </span>
+                    {part.label}
+                    <span className="sr-only">{part.done ? " tamam" : " eksik"}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
             <div className="lg:mt-4">
               <LineList lines={lines} />
             </div>
@@ -441,7 +484,7 @@ export function CheckoutPage({
                   options={options.map((option) => ({
                     value: option.value,
                     title: option.name,
-                    description: `${option.time} · ${option.price ? lira(option.price) : "Ücretsiz"}`,
+                    description: `${DELIVERY[option.value as keyof typeof DELIVERY].label} · ${option.price ? lira(option.price) : "Ücretsiz"}`,
                   }))}
                 />
               ) : (
@@ -449,15 +492,28 @@ export function CheckoutPage({
                   {shippingState === "calculating" ? "Kargo seçenekleri hesaplanıyor…" : "İlini seçince teslimat seçenekleri burada görünür."}
                 </p>
               )}
+              {shippingState === "ready" ? <DeliveryWeek method={method as keyof typeof DELIVERY} /> : null}
             </Section>
 
             <Section title="Kart Bilgileri">
-              <Input label="Kart Numarası" autoComplete="cc-number" inputMode="numeric" leadingIcon={CreditCard} {...formatted("card", groupCard)} />
-              <div className="grid grid-cols-2 items-start gap-4">
-                <Input label="Son Kullanma" placeholder="AA/YY" autoComplete="cc-exp" inputMode="numeric" {...formatted("expiry", groupExpiry)} />
-                <Input label="CVC" autoComplete="cc-csc" inputMode="numeric" maxLength={3} {...field("cvc")} onChange={(event) => set("cvc", digits(event.target.value).slice(0, 3))} />
+              <div className="@container">
+                <PayCard
+                  number={form.card}
+                  expiry={form.expiry}
+                  cvc={form.cvc}
+                  name={form.cardName}
+                  spot={spot}
+                  declined={phase === "declined"}
+                  flipped={turned}
+                  onFlip={() => setTurned((value) => !value)}
+                />
               </div>
-              <Input label="Kart Üzerindeki Ad" autoComplete="cc-name" {...field("cardName")} />
+              <Input label="Kart Numarası" autoComplete="cc-number" inputMode="numeric" leadingIcon={CreditCard} {...formatted("card", groupCard)} {...spotProps("card")} />
+              <div className="grid grid-cols-2 items-start gap-4">
+                <Input label="Son Kullanma" placeholder="AA/YY" autoComplete="cc-exp" inputMode="numeric" {...formatted("expiry", groupExpiry)} {...spotProps("expiry")} />
+                <Input label="CVC" autoComplete="cc-csc" inputMode="numeric" maxLength={3} {...field("cvc")} onChange={(event) => set("cvc", digits(event.target.value).slice(0, 3))} {...spotProps("cvc")} />
+              </div>
+              <Input label="Kart Üzerindeki Ad" autoComplete="cc-name" {...field("cardName")} {...spotProps("cardName")} />
             </Section>
           </fieldset>
 
@@ -470,7 +526,7 @@ export function CheckoutPage({
               Siparişi Tamamla
             </StatefulButton>
           </div>
-          <TrustLine className="mt-4 sm:justify-end" items={["30 gün içinde iade", "2 yıl garanti"]} />
+          <TrustLine className="mt-4 sm:mr-0 sm:justify-end" items={["30 gün içinde iade", "2 yıl garanti"]} />
         </form>
       </main>
     </div>

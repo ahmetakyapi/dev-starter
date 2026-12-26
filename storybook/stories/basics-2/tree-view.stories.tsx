@@ -3,6 +3,7 @@ import { FileSpreadsheet, FileText, Folder, FolderOpen, Image } from "lucide-rea
 import { expect, userEvent, within } from "storybook/test";
 import { TreeView, type TreeNode } from "@/components/ui/tree-view";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const NODES: TreeNode[] = [
   {
@@ -64,7 +65,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const first = canvas.getByRole("treeitem", { name: /Raporlar/ });
     first.focus();
@@ -72,7 +73,7 @@ export const Default: Story = {
     await expect(canvas.getByRole("treeitem", { name: "Üçüncü Çeyrek.pdf" })).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("treeitem", { name: "Üçüncü Çeyrek.pdf" })).toHaveAttribute("aria-selected", "true");
-  },
+  }),
 };
 
 export const Selected: Story = { name: "Seçili Öğe", args: { selectedId: "q2" } };

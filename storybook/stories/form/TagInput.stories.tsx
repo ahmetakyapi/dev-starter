@@ -4,6 +4,7 @@ import { TagInput } from "@/components/ui/tag-input";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_a11y";
 import { SKILLS } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Etiket Girişi",
@@ -41,13 +42,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByRole("combobox", { name: "Beceriler" });
     await userEvent.type(field, "Veri Görselleştirme{Enter}");
     await expect(canvas.getByRole("button", { name: "Veri Görselleştirme etiketini kaldır" })).toBeInTheDocument();
     await expect(args.onValueChange).toHaveBeenLastCalledWith(["Figma", "Tasarım Sistemi", "React", "Veri Görselleştirme"]);
-  },
+  }),
 };
 
 export const Suggestions: Story = {

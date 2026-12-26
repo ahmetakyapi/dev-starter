@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kurgusal taşınma yardımcısı Eşik. Ekran tek soruya cevap verir: şimdi ne yapayım? Üstte sıradaki adım, neden şimdi olduğu, ne kadar sürdüğü ve işin adını taşıyan tek birincil buton; altta sakin görev listesi. Biten iş solar, başlanamayan iş neyi beklediğini söyler, atlanan iş kaybolmaz. Uzun iş ekran başına tek soruluk akışa açılır, göndermeden önce kontrol ekranı gelir. Evden eve giden yol ilerlemeyi yüzdeyle değil yerle anlatır. Kararların gerekçesi `designer-eye` skill'inde. 21 Aralık 2026; kişi ve adres örnek.",
+          "Kurgusal taşınma yardımcısı Eşik. Ekran tek soruya cevap verir: şimdi ne yapayım? Üstte sıradaki adım, neden şimdi olduğu, ne kadar sürdüğü ve işin adını taşıyan tek birincil buton; altta sakin görev listesi. Biten iş solar, başlanamayan iş neyi beklediğini söyler, atlanan iş kaybolmaz. Uzun iş ekran başına tek soruluk akışa açılır, göndermeden önce kontrol ekranı gelir. Evden eve giden yol ilerlemeyi yüzdeyle değil yerle anlatır. Kişi ve adres örnektir.",
       },
     },
   },
@@ -32,6 +32,8 @@ export const Interactive: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 2, name: "İnterneti Yeni Adrese Taşı" })).toBeInTheDocument();
+    // The road lights one stop for each ticked task.
+    await expect(canvasElement.querySelectorAll('[data-lit="true"]')).toHaveLength(2);
     await settle();
   },
 };

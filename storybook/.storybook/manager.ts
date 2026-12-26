@@ -6,6 +6,7 @@ import { THEMES, paletteCss } from "./manager-theme";
 import { mountSearch } from "./search-ui";
 import { storyIndex } from "./story-index";
 import { DRAWER_CLOSE, DRAWER_OPEN, mountDrawerTop, mountLost, mountNames, mountRail, mountReady, mountPlaces, mountSkipLink, mountTreeFocus } from "./shell";
+import { paletteFor } from "../stories/examples/palettes";
 import { PALETTES } from "./palettes";
 import { palettes } from "../../packages/@ahmet/theme/tokens";
 
@@ -119,7 +120,7 @@ addons.register("dev-starter/theme-sync", (api: API) => {
   let chosen: string | undefined;
   const apply = (globals: Record<string, unknown> | undefined) => {
     const mode = globals?.theme === "dark" || globals?.theme === "Koyu" ? "dark" : "light";
-    const palette = String(globals?.palette ?? "signature");
+    const palette = paletteFor(globals?.palette);
     const root = document.documentElement;
     root.dataset.theme = mode;
     root.dataset.palette = palette;

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/spinner";
 import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -68,7 +69,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // 80 ms'lik iş: gösterge hiç çıkmaz.
     await userEvent.click(canvas.getByRole("button", { name: "Hızlı İş" }));
@@ -80,5 +81,5 @@ export const Default: Story = {
     await waitFor(() => expect(canvas.getByRole("status")).toBeInTheDocument(), { timeout: 1000 });
     await waitFor(() => expect(canvas.getByText("Hazır")).toBeInTheDocument(), { timeout: 3000 });
     await expect(canvas.getByText("1")).toBeInTheDocument();
-  },
+  }),
 };

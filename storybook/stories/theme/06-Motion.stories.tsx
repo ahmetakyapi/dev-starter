@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { DUR, EASE, SPRING, STAGGER } from "@/lib/motion";
 import { expect, userEvent, within } from "storybook/test";
 import { DocPage, Note, PageHero, Section, Token } from "./_lib/doc";
+import { testOnly } from "../_lib/testOnly";
 
 /* Değerler lib/motion.ts'ten (EASE, DUR, SPRING, STAGGER); CSS karşılığı
    globals.css `--ease-brand`. Eğri ve yay çizimleri bu sayılardan hesaplanır. */
@@ -379,11 +380,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   name: "Hareket",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const buttons = canvas.getAllByRole("button", { name: /Tekrar Oynat/ });
     await expect(buttons).toHaveLength(4);
     await userEvent.click(buttons[0]);
     await expect(canvas.getByRole("img", { name: /İmza eğrisi/ })).toBeInTheDocument();
-  },
+  }),
 };

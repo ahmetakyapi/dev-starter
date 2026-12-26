@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { TreemapChart, type TreemapItem } from "@/components/ui/treemap-chart";
+import { testOnly } from "../_lib/testOnly";
 
 const DEPOLAMA: TreemapItem[] = [
   { label: "Görseller", value: 38.4 },
@@ -37,7 +38,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Orantılı karo haritası (squarified düzen): karoda ad, değer ve pay (sığdıkça), küçük dilimler “Diğer”de toplanır, odak ve farede ayrıntı balonu. Veri değişince karolar `transform` ile yumuşak yer değiştirir. Harita gerçek bir liste, her karo adlı bir buton. Canlı Karo turu.",
+          "Orantılı karo haritası (squarified düzen): karoda ad, değer ve pay (sığdıkça), küçük dilimler “Diğer”de toplanır, odak ve farede ayrıntı balonu. Veri değişince karolar `transform` ile yumuşak yer değiştirir. Harita gerçek bir liste, her karo adlı bir buton.",
       },
     },
   },
@@ -60,7 +61,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole("list", { name: "Depolama Dağılımı" });
     // Dokuz kalemden üçü %2'nin altında: tek "Diğer" karosu.
@@ -74,7 +75,7 @@ export const Default: Story = {
     await expect(canvasElement.querySelector("[data-detail]")).toHaveTextContent("Görseller");
     await userEvent.keyboard("{Escape}");
     await expect(canvasElement.querySelector("[data-detail]")).toBeNull();
-  },
+  }),
 };
 
 function Donemli() {

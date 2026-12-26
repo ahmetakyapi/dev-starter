@@ -28,14 +28,18 @@ import { VistaHero } from "./Vista";
  *                     görünümü arasında geçen sekmeler (tezgâh yerinde değişir). Veri `hero.board`, ÖRNEK künyeli.
  *  - editorial-split  Gösterecek gerçek bir ürün ekranı ya da fotoğraf varsa; varsayılan güvenli seçim.
  *  - statement        Mesajın kendisi yeterince güçlüyse (lansman, manifesto); görsel gerekmez.
+ *                     `scene` ile altında bir sokak çizilir; ziyaretçi sorunu bildirir, ekip gelip giderir.
  *  - product-frame    Ürünün arayüzü satışı yapıyorsa; geniş bir ekran görüntüsü şart.
  *  - live-data        Kahraman rakamın kendisi: tek dev sayı ve haftalık seyri. Sayıların gerçek kaynağı varsa.
  *  - bento            Tek cümleye sığmayan, eşit ağırlıkta 3-5 güçlü yön varsa (sayfada ikinci bir bento açma).
+ *                     `scene` ile büyük hücre saat saat ölçülen bir binadır; gece açık kalan hat kapatılır.
  *  - minimal          İçerik sayfaları (belge, blog, değişiklik günlüğü): solda kısa giriş, sağda en yeni kayıtlar.
+ *                     `scene` ile sağda nota sayfası, altta çalınan piyano.
  *  - scroll-stage     Hikaye üç adımda anlatılabiliyorsa: ilk ekranda sahne kurulu, kaydırdıkça adım değişir.
  *  - atmosphere       Marka havası ürün ekranından önde: tam genişlik görsel zemin, solan başlık (güven şeridi hemen altındaki Logos bölümünde).
  *  - floating         "Bu ürün çok şey yapıyor" duygusu: başlık çevresinde süzülen ürün kartları (`xl` altında yatay şerit).
  *  - horizon          Ürün panosu manzaradan doğar ve sayfa zeminine solar; ürün gösterilebiliyor ama ekran görüntüsü sıkıcıysa.
+ *                     `scene` ile ufka uzanan bir tarla çizilir; kuru parsel seçilip saat onaylanınca su yürür.
  *  - corner           Yazı öncülüğünde kapak: koyu sahne, sol altta dev başlık, sağda dar içindekiler sütunu.
  *  - calm             Sakin Akış yönü (`sakin-akis`): sola hizalı iki tonlu başlık ve altında tek talebin üç duraklı yolu.
  *                     Kişi/ekip sayfası, kütüphane kapağı, sakin ürün; pano ve gösteriş istenmiyorsa.

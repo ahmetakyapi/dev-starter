@@ -105,3 +105,30 @@ export const AllVariants: Story = {
     </div>
   ),
 };
+
+const INVOICES = [
+  ["Ata Lojistik", "₺18.420", "success", "Ödendi"],
+  ["Deniz Yazılım", "₺6.250", "warning", "Bekliyor"],
+  ["Sedir Mimarlık", "₺12.900", "danger", "Gecikti"],
+  ["Liman Kafe", "₺2.390", "neutral", "Taslak"],
+] as const;
+
+export const InUse: Story = {
+  name: "Fatura Listesinde",
+  parameters: { bare: true },
+  render: () => (
+    <ul className="w-80 divide-y divide-line-soft rounded-xl bg-overlay px-4 shadow-raised">
+      {INVOICES.map(([name, total, tone, status]) => (
+        <li key={name} className="flex items-center gap-3 py-3">
+          <span className="min-w-0 flex-1 truncate text-base text-strong">{name}</span>
+          <span className="text-base text-body tabular-nums">{total}</span>
+          <span className="flex w-24 justify-start">
+            <Badge tone={tone} dot>
+              {status}
+            </Badge>
+          </span>
+        </li>
+      ))}
+    </ul>
+  ),
+};

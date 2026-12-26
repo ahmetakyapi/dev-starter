@@ -109,9 +109,18 @@ export function mountSearch(api: API) {
   trigger.setAttribute("aria-haspopup", "dialog");
   trigger.innerHTML = `${ICONS.search}<span>Ara: Bileşen, Sayfa, Örnek</span><kbd>${isMac() ? "⌘" : "Ctrl"} K</kbd>`;
   trigger.addEventListener("click", () => open());
+  const barTrigger = document.createElement("button");
+  barTrigger.type = "button";
+  barTrigger.className = "ds-bar-search";
+  barTrigger.setAttribute("aria-haspopup", "dialog");
+  barTrigger.innerHTML = `${ICONS.search}<span>Ara</span>`;
+  barTrigger.addEventListener("click", () => open());
   const place = () => {
     const box = document.querySelector('div[role="search"][data-sb-landmark]');
     if (box && trigger.nextElementSibling !== box) box.before(trigger);
+    // Only the phone layout has this bar; there the trigger above hides inside the drawer.
+    const bar = document.querySelector("header.sb-bar");
+    if (bar && barTrigger.parentElement !== bar) bar.append(barTrigger);
   };
   new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
 

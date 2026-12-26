@@ -26,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kurgusal randevu ürünü Uğrak'ın sekiz adımlı kurulumu ve ana sayfası. Solda adım, sağda soldaki her seçimi canlı gösteren önizleme; telefonda önizleme içeriğin altına iner, çubuk ekranın altına yapışır. Geçiş `step-flow`: birincil buton bekleyince spinner, bütün ekran 176 ms'de buğulanıp gider, yeni adımın parçaları 50 ms kademeyle buğudan çıkar, başlık aynı yerde çapraz geçer. Bağlantı kopyalanınca ve misafir saat seçince `success-bloom` dalgası. Randevu Akışı turu, 19 Aralık 2026; kişiler ve adres örnek.",
+          "Kurgusal randevu ürünü Uğrak'ın sekiz adımlı kurulumu ve ana sayfası. Solda adım, sağda soldaki her seçimi canlı gösteren önizleme; telefonda önizleme içeriğin altına iner, çubuk ekranın altına yapışır. Geçiş `step-flow`: birincil buton bekleyince spinner, bütün ekran 176 ms'de buğulanıp gider, yeni adımın parçaları 50 ms kademeyle buğudan çıkar, başlık aynı yerde çapraz geçer. Bağlantı kopyalanınca ve misafir saat seçince `success-bloom` dalgası. Kişiler ve adres örnektir.",
       },
     },
   },

@@ -3,6 +3,7 @@ import { Clock, Layers, Repeat, Tag } from "lucide-react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { LeverCard, LeverGrid } from "@/components/ui/lever-card";
+import { testOnly } from "../_lib/testOnly";
 
 const LEVERS = [
   { id: "emek", title: "Emek Maliyetini Tahminde Tut", effect: "+1,5 puan", note: "aylık 27,6 bin ₺", progress: 0.62, icon: <Clock />, text: "Montaj 7,8 saatte biter, acil işler teklife sadık kalır." },
@@ -67,7 +68,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Dört Kaldıraç",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const sw = canvas.getByRole("switch", { name: "Malzeme Fiyatlarını Sabitle" });
     await expect(sw).not.toBeChecked();
@@ -75,7 +76,7 @@ export const Default: Story = {
     await expect(sw).toBeChecked();
     await expect(canvas.getByText("Açık kaldıraç: 2")).toBeInTheDocument();
     await expect(canvas.getAllByRole("meter")[1]).toHaveAttribute("aria-valuetext", expect.stringContaining("uygulanıyor"));
-  },
+  }),
 };
 
 export const Single: Story = {

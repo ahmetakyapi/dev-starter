@@ -7,6 +7,7 @@ import { Gallery } from "../_lib/Frame";
 import { hydrateReduced } from "../_lib/hydrate";
 import { Donem, GrafikHucre, Sahne } from "../charts/_stage";
 import { AKTIF_GERCEK, AKTIF_TAHMIN, AYLAR, HAFTALAR, KANAL_KAYIT, ORGANIK_HEDEF, sayi, toplam } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 type Args = ComponentProps<typeof LineChart> & { noktaSayisi: number; seriSayisi: number };
 
@@ -75,7 +76,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("figure [aria-live]");
     // Lejant filtresi: Reklam gizlenir, balon ve canlı bölge onu artık saymaz
@@ -90,7 +91,7 @@ export const Default: Story = {
     await expect(live).not.toHaveTextContent("Reklam");
     await userEvent.click(reklam);
     await expect(reklam).toHaveAttribute("aria-pressed", "true");
-  },
+  }),
 };
 
 export const WithTarget: Story = {

@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Koyu tanıtım kahramanının zemini: seyrek, soluk yıldızlar; alt bölümde ekrandan geniş bir gezegenin kenarı. Kenarın üstü ince, parlak, kavisli bir ışık çizgisi (ortada beyaz, yanlara doğru ton rengi), üstünde yükselen atmosfer ışıması, altında siyah gövde. İçerik kenarın üstünde ortalanır ve ona binmez. Zemin iki temada da koyu kalır. `tone` ışıma rengi (`primary` paletten, `neutral` beyaz), `rim` kenarın yüksekliği. Yıldız parıltısı hareketi azaltanda durur. Saf CSS, sunucu bileşeni. Işıltı turu.",
+          "Koyu tanıtım kahramanının zemini: seyrek, soluk yıldızlar; alt bölümde ekrandan geniş bir gezegenin kenarı. Kenarın üstü ince, parlak, kavisli bir ışık çizgisi (ortada beyaz, yanlara doğru ton rengi), üstünde yükselen atmosfer ışıması, altında siyah gövde. İçerik kenarın üstünde ortalanır ve ona binmez. Zemin iki temada da koyu kalır. `tone` ışıma rengi (`primary` paletten, `neutral` beyaz), `rim` kenarın yüksekliği. Yıldız parıltısı hareketi azaltanda durur. Saf CSS, sunucu bileşeni.",
       },
     },
   },

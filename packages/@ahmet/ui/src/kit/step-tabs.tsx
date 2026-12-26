@@ -19,7 +19,8 @@ import { cn } from "../utils";
  * End ile gezilir, gezinince seçilir. `autoPlay` varsa yanında Durdur/Başlat
  * butonu (WCAG 2.2.2); üstüne gelince, odakta ve görünüm dışında durur.
  * Hareketi azaltan kullanıcıda kendiliğinden ilerleme ve geçiş yok.
- * Telefonda şerit yatay kayar (adımlar daralmaz, okunur kalır).
+ * Dar kapta (48rem altı) adımlar küçülür ve yalnız seçili adımın cümlesi
+ * şeridin altında görünür; sığmazsa şerit yatay kayar.
  *
  *   <StepTabs
  *     label="Nasıl Çalışır"
@@ -104,14 +105,14 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
   return (
     <div
       ref={root}
-      className={cn("grid min-w-0 grid-cols-1 gap-8 sm:gap-10", className)}
+      className={cn("@container grid min-w-0 grid-cols-1 gap-6 @3xl:gap-10", className)}
       onPointerEnter={() => setHold(true)}
       onPointerLeave={() => setHold(false)}
       onFocusCapture={() => setHold(true)}
       onBlurCapture={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="flex items-start gap-3">
-        <div role="tablist" aria-label={label} className="-m-1.5 flex min-w-0 flex-1 snap-x scroll-px-1.5 gap-6 overflow-x-auto p-1.5 max-sm:pr-8 max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:gap-10">
+        <div role="tablist" aria-label={label} className="-m-1.5 flex min-w-0 flex-1 snap-x scroll-px-1.5 gap-3 overflow-x-auto p-1.5 [scrollbar-width:none] @3xl:gap-10">
           {steps.map((s, i) => {
             const on = i === index;
             return (
@@ -129,7 +130,7 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
                 onClick={() => select(s.id)}
                 onKeyDown={onKey}
                 className={cn(
-                  "group relative grid w-60 shrink-0 snap-start content-start gap-3 pt-5 text-left outline-none sm:w-auto sm:flex-1", /* davranis-ok: halka focus-visible:ring ile bir alt satırda */
+                  "group relative grid min-w-20 flex-1 snap-start content-start gap-2 pt-4 pb-1 text-left outline-none active:scale-[0.98] motion-safe:transition-transform @3xl:gap-3 @3xl:pt-5", /* davranis-ok: halka focus-visible:ring ile bir alt satırda */
                   "rounded-sm focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-4 focus-visible:ring-offset-page",
                 )}
               >
@@ -146,13 +147,13 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
                   ) : null}
                 </span>
                 {s.icon ? (
-                  <span aria-hidden className={cn("grid size-10 place-items-center transition-colors duration-300 [&_svg]:size-7 [&_svg]:stroke-[1.4]", on ? "text-strong" : "text-muted group-hover:text-body")}>
+                  <span aria-hidden className={cn("grid size-8 place-items-center transition-colors duration-300 [&_svg]:size-6 [&_svg]:stroke-[1.4] @3xl:size-10 @3xl:[&_svg]:size-7", on ? "text-strong" : "text-muted group-hover:text-body")}>
                     {s.icon}
                   </span>
                 ) : null}
-                <span className={cn("font-display text-heading font-semibold tracking-[-0.03em] transition-colors duration-300", on ? "text-strong" : "text-muted group-hover:text-body")}>{s.title}</span>
+                <span className={cn("font-display text-base font-semibold text-balance transition-colors duration-300 @3xl:text-heading @3xl:tracking-[-0.03em]", on ? "text-strong" : "text-muted group-hover:text-body")}>{s.title}</span>
                 {s.description ? (
-                  <span className={cn("max-w-[34ch] text-read transition-colors duration-300", on ? "text-body" : "text-muted")}>{s.description}</span>
+                  <span className={cn("sr-only max-w-[34ch] text-read transition-colors duration-300 @3xl:not-sr-only", on ? "text-body" : "text-muted")}>{s.description}</span>
                 ) : null}
               </button>
             );
@@ -169,6 +170,12 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
           </button>
         ) : null}
       </div>
+      {/* Narrow containers show only the chosen step's sentence; each tab still carries its own for readers. */}
+      {active?.description ? (
+        <p aria-hidden className="-my-2 min-h-[3em] text-base text-body @3xl:hidden">
+          {active.description}
+        </p>
+      ) : null}
       {active?.panel ? (
         <div role="tabpanel" id={`${uid}-p`} aria-labelledby={`${uid}-t-${active.id}`} tabIndex={0} className={cn("relative rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-line-focus", panelClassName)}>
           <AnimatePresence initial={false} mode="popLayout">

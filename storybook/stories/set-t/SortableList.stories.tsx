@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { SortableList, type SortableItem } from "@/components/ui/sortable-list";
+import { testOnly } from "../_lib/testOnly";
 
 type Section = SortableItem & { note: string };
 
@@ -24,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tutamaçtan sürüklenerek yeniden dizilen kısa liste: sürüklenen satır imleci izler, ötekiler yayla yer açar. Klavyede tutamaç odaktayken Boşluk tutar, Yukarı/Aşağı taşır, Boşluk bırakır, Esc eski sıraya döndürür; her adım canlı bölgede okunur. Kontrollü (`items`) ya da kontrolsüz (`defaultItems`); `onReorder` bırakınca bir kez çağrılır. Kolonlar arası taşıma için `kanban-board`. Canlı Karo turu.",
+          "Tutamaçtan sürüklenerek yeniden dizilen kısa liste: sürüklenen satır imleci izler, ötekiler yayla yer açar. Klavyede tutamaç odaktayken Boşluk tutar, Yukarı/Aşağı taşır, Boşluk bırakır, Esc eski sıraya döndürür; her adım canlı bölgede okunur. Kontrollü (`items`) ya da kontrolsüz (`defaultItems`); `onReorder` bırakınca bir kez çağrılır. Kolonlar arası taşıma için `kanban-board`.",
       },
     },
   },
@@ -45,7 +46,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole("list", { name: "Pano Bölümleri" });
     const status = canvas.getByRole("status");
@@ -81,7 +82,7 @@ export const Default: Story = {
       { id: "rapor", from: 0, to: 2 },
     );
     await expect(canvas.getByRole("button", { name: "Sırala: Rapor" })).toHaveAttribute("aria-pressed", "false");
-  },
+  }),
 };
 
 export const Undoable: Story = {

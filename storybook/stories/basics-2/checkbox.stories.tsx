@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /* Belirsiz durum yalnızca DOM özelliğiyle kurulur (HTML özniteliği yok). */
 const indeterminate = (element: HTMLInputElement | null) => {
@@ -39,11 +40,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const box = within(canvasElement).getByRole("checkbox", { name: /Haftalık Rapor/ });
     await userEvent.click(box);
     await expect(box).toBeChecked();
-  },
+  }),
 };
 
 export const Selected: Story = { name: "Seçili", args: { defaultChecked: true } };

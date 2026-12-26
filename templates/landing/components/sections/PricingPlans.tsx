@@ -82,7 +82,7 @@ export function PricingPlans({
               key={plan.name}
               className={cn(
                 "flex min-w-0 flex-col rounded-2xl p-6 sm:p-8",
-                highlighted ? "border border-line bg-overlay shadow-floating" : "bg-surface",
+                highlighted ? "border border-line bg-overlay shadow-floating" : "border border-transparent bg-surface",
               )}
             >
               <div className="flex flex-wrap items-center justify-between gap-3">

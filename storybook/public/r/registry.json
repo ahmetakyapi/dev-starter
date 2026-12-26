@@ -8111,6 +8111,7 @@
         "https://dev-starter-storybook.vercel.app/r/pixel-loader.json",
         "https://dev-starter-storybook.vercel.app/r/progress.json",
         "https://dev-starter-storybook.vercel.app/r/scatter-chart.json",
+        "https://dev-starter-storybook.vercel.app/r/scroll-hide-bar.json",
         "https://dev-starter-storybook.vercel.app/r/stage-flow.json",
         "https://dev-starter-storybook.vercel.app/r/spinner.json",
         "https://dev-starter-storybook.vercel.app/r/split-button.json",
@@ -8439,8 +8440,8 @@
         "https://dev-starter-storybook.vercel.app/r/toggle-group.json",
         "https://dev-starter-storybook.vercel.app/r/impact-bar.json",
         "https://dev-starter-storybook.vercel.app/r/progress.json",
-        "https://dev-starter-storybook.vercel.app/r/stacked-bar-chart.json",
         "https://dev-starter-storybook.vercel.app/r/date-range-presets.json",
+        "https://dev-starter-storybook.vercel.app/r/stacked-bar-chart.json",
         "https://dev-starter-storybook.vercel.app/r/sankey-chart.json",
         "https://dev-starter-storybook.vercel.app/r/category-card.json",
         "https://dev-starter-storybook.vercel.app/r/channel-matrix.json",
@@ -8459,6 +8460,7 @@
       "categories": [
         "project"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "portal--outages",
         "example": "project-portal",
@@ -8718,6 +8720,11 @@
           "target": "components/blocks/project-portal/data-raw.ts"
         },
         {
+          "path": "storybook/stories/kuzeyova/_invoice-ledger.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-portal/invoice-ledger.tsx"
+        },
+        {
           "path": "storybook/stories/kuzeyova/_data-invoice.ts",
           "type": "registry:component",
           "target": "components/blocks/project-portal/data-invoice.ts"
@@ -8778,7 +8785,7 @@
       "name": "hero-showcase",
       "type": "registry:block",
       "title": "Vitrin",
-      "description": "Ortalı başlığın altında üç ürün görünümü; sekmeyle yerinde değişir.",
+      "description": "Ortalı başlığın altında çalışan bir masa. Sekme değişince fişler toplanır ve yeni panoya dizilir.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -8841,9 +8848,19 @@
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/ShowcaseDesk.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ShowcaseDesk.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/ShowcaseViews.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/ShowcaseViews.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -8891,9 +8908,12 @@
       "name": "hero-calm",
       "type": "registry:block",
       "title": "Sakin Akış",
-      "description": "Solda sakin metin, altında tek bir işin üç durağı. Gösterişsiz ürün ve kütüphaneler için.",
+      "description": "Sakin metin ve kapıcı masasındaki paket rafı. Pakete basınca üç durağı oynar, raf boşalır.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -8902,6 +8922,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "landing-hero--calm",
         "example": "hero-calm",
@@ -8930,9 +8951,34 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/ParcelShelf.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ParcelShelf.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/hooks/useMotionPreference.ts",
+          "type": "registry:component",
+          "target": "hooks/useMotionPreference.ts"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/ParcelArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ParcelArt.tsx"
         },
         {
           "path": "components/blocks/hero-calm/copy.ts",
@@ -8945,7 +8991,7 @@
       "name": "hero-editorial-split",
       "type": "registry:block",
       "title": "İkiye Bölünmüş",
-      "description": "Solda metin, sağda ürün. Tek güçlü ekran görüntün ya da fotoğrafın varsa.",
+      "description": "Solda metin, sağda bir günün randevuları. İptal edilen saat bekleme listesinden dolar.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -8964,6 +9010,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "landing-hero--editorial-split",
         "example": "hero-editorial-split",
@@ -8994,6 +9041,11 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/ClinicDay.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ClinicDay.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/HeroBoard.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/HeroBoard.tsx"
@@ -9004,9 +9056,24 @@
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/hooks/useMotionPreference.ts",
+          "type": "registry:component",
+          "target": "hooks/useMotionPreference.ts"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
         },
         {
           "path": "templates/landing/components/demos/styles.ts",
@@ -9022,11 +9089,6 @@
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
-        },
-        {
-          "path": "templates/landing/hooks/useMotionPreference.ts",
-          "type": "registry:component",
-          "target": "hooks/useMotionPreference.ts"
         },
         {
           "path": "templates/landing/hooks/useStory.ts",
@@ -9069,7 +9131,7 @@
       "name": "hero-product-frame",
       "type": "registry:block",
       "title": "Ürün Çerçevesi",
-      "description": "Büyük tarayıcı çerçevesinde ürün. Satışı arayüz yapıyorsa.",
+      "description": "Altında sürüklenen oda takvimi. Çakışan taşıma reddedilir, doluluk anında değişir.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9088,6 +9150,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"ember\"> yaz.",
       "meta": {
         "storyId": "landing-hero--product-frame",
         "example": "hero-product-frame",
@@ -9128,9 +9191,19 @@
           "target": "components/blocks/landing/heroes/HeroBoard.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/RoomBoard.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RoomBoard.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -9168,6 +9241,21 @@
           "target": "components/blocks/landing/heroes/HeroBoardLead.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/RoomBoard.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RoomBoard.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/RoomParts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RoomParts.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/rooms.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/rooms.ts"
+        },
+        {
           "path": "templates/landing/components/motion/Magnetic.tsx",
           "type": "registry:component",
           "target": "components/motion/Magnetic.tsx"
@@ -9198,7 +9286,7 @@
       "name": "hero-live-data",
       "type": "registry:block",
       "title": "Canlı Veri",
-      "description": "Tek dev rakam ve haftalık seyri. Kanıtın bir sayıysa bunu seç.",
+      "description": "Tek dev rakam ve haftanın fiş yığınları. Güne dokununca rakam ve vadesi gelenler değişir.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9218,6 +9306,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "landing-hero--live-data",
         "example": "hero-live-data",
@@ -9253,6 +9342,11 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/DueWeek.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DueWeek.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
@@ -9263,9 +9357,24 @@
           "target": "components/blocks/landing/motion/rolling-number.module.css"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/DueWeek.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DueWeek.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/LiveDigits.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/LiveDigits.tsx"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -9303,7 +9412,7 @@
       "name": "hero-devices",
       "type": "registry:block",
       "title": "Üç Telefon",
-      "description": "Gece sahnesinde üç telefon ve ikon yayı. Mobil uygulama tanıtımı için.",
+      "description": "Öğretmen bir haber gönderir, üç velinin kilit ekranına aynı anda düşer. Mobil uygulama tanıtımı için.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9325,6 +9434,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "landing-hero--devices",
         "example": "hero-devices",
@@ -9355,9 +9465,19 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/SchoolSend.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/SchoolSend.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -9410,20 +9530,21 @@
       "name": "hero-focus-stack",
       "type": "registry:block",
       "title": "Odak Yığını",
-      "description": "Solda başlık, sağda ortadaki öğesi öne çıkan dikey yığın. Hazır ajan ya da şablon listesi tanıtırken.",
+      "description": "Solda başlık, sağda ajanların klasör yığını: öndeki ajan o an yaptığı işi gösterir.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/focus-stack.json",
         "https://dev-starter-storybook.vercel.app/r/tone-text.json"
       ],
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "sample-heroes--focus-stack-scene",
         "example": "hero-focus-stack",
@@ -9447,6 +9568,16 @@
           "target": "components/blocks/hero-focus-stack/hero-focus-stack.tsx"
         },
         {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_focus-jobs.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-focus-stack/focus-jobs.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_heroes-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-focus-stack/heroes-shared.tsx"
@@ -9457,7 +9588,7 @@
       "name": "hero-beige-finance",
       "type": "registry:block",
       "title": "Bej Finans",
-      "description": "Sıcak zeminde para akışını gösteren pencere. Finans ve muhasebe ürünleri için.",
+      "description": "Sıcak kâğıt zeminde aylık bütçe: günü sürükle, fişler basılsın, kavanozlar boşalsın.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
@@ -9465,21 +9596,18 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-window.json",
-        "https://dev-starter-storybook.vercel.app/r/sparkline.json",
-        "https://dev-starter-storybook.vercel.app/r/stat.json",
-        "https://dev-starter-storybook.vercel.app/r/stat-strip.json",
-        "https://dev-starter-storybook.vercel.app/r/tone-text.json",
-        "https://dev-starter-storybook.vercel.app/r/marquee.json"
+        "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
       ],
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "sample-heroes--beige-finance",
         "example": "hero-beige-finance",
         "usage": "import { BeigeFinanceHero } from \"@/components/blocks/hero-beige-finance\";\n\n<BeigeFinanceHero />",
         "npm": [
+          "@base-ui/react",
           "clsx",
           "lucide-react",
           "motion",
@@ -9498,14 +9626,24 @@
           "target": "components/blocks/hero-beige-finance/hero-beige-finance.tsx"
         },
         {
-          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "path": "storybook/stories/samples/_hero-brand-nav.tsx",
           "type": "registry:component",
-          "target": "components/blocks/hero-beige-finance/heroes-shared.tsx"
+          "target": "components/blocks/hero-beige-finance/hero-brand-nav.tsx"
         },
         {
-          "path": "storybook/stories/samples/_logo-strip.tsx",
+          "path": "storybook/stories/samples/_hero-jars.tsx",
           "type": "registry:component",
-          "target": "components/blocks/hero-beige-finance/logo-strip.tsx"
+          "target": "components/blocks/hero-beige-finance/hero-jars.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_exhibit-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-beige-finance/exhibit-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_phone-menu.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-beige-finance/phone-menu.tsx"
         }
       ]
     },
@@ -9513,7 +9651,7 @@
       "name": "hero-bento",
       "type": "registry:block",
       "title": "Bento Düzeni",
-      "description": "Başlığın altında gerçek içerik taşıyan bento hücreleri. Birkaç özelliği birden göstermek için.",
+      "description": "Büyük hücrede saat saat ölçülen bir bina: ziyaretçi saati sürükler, gece açık kalan hattı kapatır, kayıp sıfırlanır.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9533,6 +9671,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"verdant\"> yaz.",
       "meta": {
         "storyId": "landing-hero--bento",
         "example": "hero-bento",
@@ -9568,6 +9707,11 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/OfficeNight.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/OfficeNight.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
@@ -9578,9 +9722,24 @@
           "target": "components/blocks/landing/motion/rolling-number.module.css"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/office.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/office.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/OfficeBuilding.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/OfficeBuilding.tsx"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -9618,7 +9777,7 @@
       "name": "hero-floating",
       "type": "registry:block",
       "title": "Süzülen Kartlar",
-      "description": "Başlığın çevresinde ürün parçaları. Ürün çok iş yapıyorsa; telefonda kartlar gizlenir.",
+      "description": "Çizilmiş şehir haritasında tek rota. Saati sürükledikçe araç ve durak kartları ilerler.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9638,6 +9797,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"ruby\"> yaz.",
       "meta": {
         "storyId": "landing-hero--floating",
         "example": "hero-floating",
@@ -9668,14 +9828,34 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/RouteHero.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RouteHero.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/RouteHero.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RouteHero.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/RouteMapArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RouteMapArt.tsx"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -9723,7 +9903,7 @@
       "name": "hero-statement",
       "type": "registry:block",
       "title": "Tek Cümle",
-      "description": "Yalnız dev bir cümle ve eylem. Lansman ve manifesto için.",
+      "description": "Dev bir cümle ve altında çizilmiş bir sokak: ziyaretçi sorunu bildirir, ekip gelir ve resim değişir.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9742,6 +9922,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "landing-hero--statement",
         "example": "hero-statement",
@@ -9772,14 +9953,34 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/StatementStreet.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/StatementStreet.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/StreetScene.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/StreetScene.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/StreetProblems.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/StreetProblems.tsx"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -9795,6 +9996,11 @@
           "path": "templates/landing/components/scene/SceneLayer.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
         },
         {
           "path": "templates/landing/hooks/useFinePointer.ts",
@@ -9827,7 +10033,7 @@
       "name": "hero-minimal",
       "type": "registry:block",
       "title": "Sade",
-      "description": "Solda kısa giriş, sağda son değişiklikler. Belge ve geliştirici araçları için.",
+      "description": "Solda kısa giriş, sağda nota sayfası, altta çalınan piyano: basılan her tuş sayfaya yazılır.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9847,6 +10053,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "landing-hero--minimal",
         "example": "hero-minimal",
@@ -9877,14 +10084,39 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/MusicBench.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/MusicBench.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/MusicSheet.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/MusicSheet.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Piano.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Piano.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/pitch.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/pitch.ts"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -9900,6 +10132,11 @@
           "path": "templates/landing/components/scene/SceneLayer.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
         },
         {
           "path": "templates/landing/hooks/useFinePointer.ts",
@@ -9932,7 +10169,7 @@
       "name": "hero-corner",
       "type": "registry:block",
       "title": "Köşe Etiketi",
-      "description": "Sahnenin sol altında başlık, sağda sayfanın içindekileri. Editoryal kapak hissi.",
+      "description": "Çizgi sürüklenince rölöve, onarılmış taş eve döner. Altta başlık ve sayfanın içindekiler.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -9953,6 +10190,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"verdant\"> yaz.",
       "meta": {
         "storyId": "landing-hero--corner",
         "example": "hero-corner",
@@ -9983,14 +10221,29 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/RestorationWipe.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RestorationWipe.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/HouseArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/HouseArt.tsx"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -10038,24 +10291,21 @@
       "name": "hero-band",
       "type": "registry:block",
       "title": "Daralan Bant",
-      "description": "Manzara bandının üstünde ödeme kartları; bant kaydırdıkça karta daralır.",
+      "description": "Boğazı geçen vapurla para gönderimi; geniş manzara bandı kaydırdıkça karta daralır.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
-        "https://dev-starter-storybook.vercel.app/r/badge.json",
-        "https://dev-starter-storybook.vercel.app/r/section-heading.json",
-        "https://dev-starter-storybook.vercel.app/r/sparkline.json",
-        "https://dev-starter-storybook.vercel.app/r/stat.json",
         "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
       ],
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "sample-heroes--band",
         "example": "hero-band",
@@ -10080,14 +10330,24 @@
           "target": "components/blocks/hero-band/hero-band.tsx"
         },
         {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-brand-nav.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-band/hero-brand-nav.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-strait-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-band/hero-strait-art.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_exhibit-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-band/exhibit-shared.tsx"
-        },
-        {
-          "path": "storybook/stories/samples/_heroes-shared.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/hero-band/heroes-shared.tsx"
         },
         {
           "path": "storybook/stories/samples/_phone-menu.tsx",
@@ -10100,9 +10360,11 @@
       "name": "hero-prompt",
       "type": "registry:block",
       "title": "Niyet Çubuğu",
-      "description": "İlk ekranda yazılan istek ve hazır şablonlar. Girdisi doğal dil olan ürünler için.",
+      "description": "Gideceğin yeri yaz; gün gün rota resimli haritada çizilsin. Girdisi doğal dil olan ürünler için.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10114,6 +10376,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "landing-hero--prompt",
         "example": "hero-prompt",
@@ -10142,9 +10405,24 @@
           "target": "components/blocks/landing/heroes/PromptField.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/TripPlanner.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/TripPlanner.tsx"
+        },
+        {
           "path": "templates/landing/lib/content.ts",
           "type": "registry:lib",
           "target": "lib/ds-content.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/TripMap.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/TripMap.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -10162,9 +10440,11 @@
       "name": "hero-gallery",
       "type": "registry:block",
       "title": "Sergi Kapısı",
-      "description": "Serif başlık ve ilk ekranda denenen sorgu şeridi. API ve geliştirici araçları için.",
+      "description": "Serif başlık ve çalışan arama: yarım yazılan adresin eşleşmeleri haritada belirir. API ürünleri için.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10176,6 +10456,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "landing-hero--gallery",
         "example": "hero-gallery",
@@ -10204,6 +10485,16 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/AddressFinder.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/AddressFinder.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
@@ -10219,9 +10510,11 @@
       "name": "hero-flow",
       "type": "registry:block",
       "title": "İş Akışı Sahnesi",
-      "description": "Bir talebin adım adım izi ve asistan kartı. İşi kendisi yapan ajan ve otomasyonlar için.",
+      "description": "Su basan mutfaktan ödeme onayına bir hasar dosyası: asistan ilerletir, son kararı ziyaretçi verir.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10260,9 +10553,24 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/ClaimFile.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ClaimFile.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/ClaimRoom.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ClaimRoom.tsx"
         },
         {
           "path": "components/blocks/hero-flow/copy.ts",
@@ -10275,7 +10583,7 @@
       "name": "hero-scroll-stage",
       "type": "registry:block",
       "title": "Kaydırmalı Sahne",
-      "description": "Kaydırdıkça sağdaki sahne adım adım değişir. Ürünün bir akışı varsa.",
+      "description": "Bir kombi arızasının üç adımı: kaydırdıkça sahne değişir, sonunda servis formu imzalanır.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -10294,6 +10602,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"verdant\"> yaz.",
       "meta": {
         "storyId": "landing-hero--scroll-stage",
         "example": "hero-scroll-stage",
@@ -10329,9 +10638,24 @@
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/FieldScenes.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/FieldScenes.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/SignScene.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/SignScene.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/StageLines.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/StageLines.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -10384,7 +10708,7 @@
       "name": "hero-atmosphere",
       "type": "registry:block",
       "title": "Atmosfer",
-      "description": "Tam genişlik görsel zeminde solan başlık. Marka havası ürün ekranından öndeyse.",
+      "description": "Mum ışığında bir sofra. Tabak seçince akşam o servise gelir. Restoran ve mekan siteleri için.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -10405,6 +10729,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "landing-hero--atmosphere",
         "example": "hero-atmosphere",
@@ -10435,14 +10760,29 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/DinnerTable.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DinnerTable.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/DishArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DishArt.tsx"
         },
         {
           "path": "templates/landing/components/motion/Magnetic.tsx",
@@ -10509,6 +10849,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "landing-hero--vista",
         "example": "hero-vista",
@@ -10547,6 +10888,11 @@
           "path": "templates/landing/components/heroes/VistaScene.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/VistaScene.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -10599,9 +10945,11 @@
       "name": "hero-framed",
       "type": "registry:block",
       "title": "Çizgili Çerçeve",
-      "description": "Çizgili tek tabloda yetenek, ne yaptığı ve planı. Karşılaştırarak seçen alıcı için.",
+      "description": "Çizgili tek tabloda modüller; seçilen modülün çalışan örneği sağda denenir, izin onaylanınca bordro değişir.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10612,6 +10960,7 @@
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "landing-hero--framed",
         "example": "hero-framed",
@@ -10640,9 +10989,24 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/heroes/FramedBoard.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/FramedBoard.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/FramedPictures.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/FramedPictures.tsx"
         },
         {
           "path": "components/blocks/hero-framed/copy.ts",
@@ -10655,22 +11019,22 @@
       "name": "hero-exhibit",
       "type": "registry:block",
       "title": "Proje Paftası",
-      "description": "Vurgulu dev başlık, künye sayıları ve kâğıt dokulu çizim penceresi. Mimarlık ve tasarım araçları için.",
+      "description": "Aynı evin planı sürükledikçe kesite, kesit üç boyutlu modele döner. Mimarlık ve tasarım araçları için.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-window.json",
-        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
         "https://dev-starter-storybook.vercel.app/r/head-mark.json",
         "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
       ],
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"ruby\"> yaz.",
       "meta": {
         "storyId": "sample-heroes--exhibit",
         "example": "hero-exhibit",
@@ -10695,9 +11059,24 @@
           "target": "components/blocks/hero-exhibit/hero-exhibit.tsx"
         },
         {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_exhibit-drawing.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-exhibit/exhibit-drawing.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_exhibit-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-exhibit/exhibit-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_exhibit-model.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-exhibit/exhibit-model.ts"
         },
         {
           "path": "storybook/stories/samples/_phone-menu.tsx",
@@ -10710,7 +11089,7 @@
       "name": "hero-strata",
       "type": "registry:block",
       "title": "Boya Katmanı",
-      "description": "Kısa başlığın altında boya dokulu çerçevede satış paneli. Ödeme ve ticaret ürünleri için.",
+      "description": "Elle boyanmış kâğıt çerçevede atölye vitrini: sır seç, parça ve ödeme fişi değişsin.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
@@ -10718,17 +11097,12 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/app-window.json",
-        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
-        "https://dev-starter-storybook.vercel.app/r/badge.json",
-        "https://dev-starter-storybook.vercel.app/r/bar-list.json",
-        "https://dev-starter-storybook.vercel.app/r/head-mark.json",
-        "https://dev-starter-storybook.vercel.app/r/stacked-bar-chart.json",
         "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
       ],
       "categories": [
         "hero"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "sample-heroes--strata",
         "example": "hero-strata",
@@ -10753,19 +11127,390 @@
           "target": "components/blocks/hero-strata/hero-strata.tsx"
         },
         {
+          "path": "storybook/stories/samples/_hero-brand-nav.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-strata/hero-brand-nav.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-pottery.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-strata/hero-pottery.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_exhibit-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-strata/exhibit-shared.tsx"
         },
         {
-          "path": "storybook/stories/samples/_heroes-shared.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/hero-strata/heroes-shared.tsx"
-        },
-        {
           "path": "storybook/stories/samples/_phone-menu.tsx",
           "type": "registry:component",
           "target": "components/blocks/hero-strata/phone-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-field",
+      "type": "registry:block",
+      "title": "Tarla",
+      "description": "Ufka uzanan sekiz parsel. Kuru olanı seç, saati onayla; su karıklara yürür, nem yükselir.",
+      "dependencies": [
+        "@react-three/fiber@^9.8.1",
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1",
+        "tailwind-merge@^3.7.0",
+        "three@~0.182.0"
+      ],
+      "devDependencies": [
+        "@types/three@~0.182.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/horizon-scene.json",
+        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json"
+      ],
+      "categories": [
+        "hero"
+      ],
+      "meta": {
+        "storyId": "landing-hero--horizon",
+        "example": "hero-field",
+        "usage": "import { HorizonHero } from \"@/components/blocks/hero-field\";\n\n<HorizonHero />",
+        "npm": [
+          "@react-three/fiber",
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge",
+          "three"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/hero-field.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-field.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Horizon.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Horizon.tsx"
+        },
+        {
+          "path": "templates/landing/lib/content.ts",
+          "type": "registry:lib",
+          "target": "lib/ds-content.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/HeroBoard.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/HeroBoard.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Irrigation.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Irrigation.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/shared.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
+          "path": "templates/landing/lib/site.ts",
+          "type": "registry:lib",
+          "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/demos/styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/styles.ts"
+        },
+        {
+          "path": "templates/landing/components/motion/RollingNumber.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/motion/RollingNumber.tsx"
+        },
+        {
+          "path": "templates/landing/hooks/useFinePointer.ts",
+          "type": "registry:component",
+          "target": "hooks/useFinePointer.ts"
+        },
+        {
+          "path": "templates/landing/hooks/useMotionPreference.ts",
+          "type": "registry:component",
+          "target": "hooks/useMotionPreference.ts"
+        },
+        {
+          "path": "templates/landing/hooks/useStory.ts",
+          "type": "registry:component",
+          "target": "hooks/useStory.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/HeroBoardLead.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/HeroBoardLead.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Irrigation.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Irrigation.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/IrrigationField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/IrrigationField.tsx"
+        },
+        {
+          "path": "templates/landing/components/motion/Magnetic.tsx",
+          "type": "registry:component",
+          "target": "components/motion/Magnetic.tsx"
+        },
+        {
+          "path": "templates/landing/components/scene/SceneLayer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
+          "path": "templates/landing/components/motion/rolling-number.module.css",
+          "type": "registry:file",
+          "target": "components/blocks/landing/motion/rolling-number.module.css"
+        },
+        {
+          "path": "templates/landing/components/scene/ParticleField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/ParticleField.tsx"
+        },
+        {
+          "path": "components/blocks/hero-field/copy.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-field/copy.ts"
+        }
+      ]
+    },
+    {
+      "name": "hero-load-sky",
+      "type": "registry:block",
+      "title": "Günün Yükü",
+      "description": "Akşam göğünde bir günün elektrik yükü. Ağır vardiyayı kaydırınca sınır aşımı ortadan kalkar.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/liquid-glass.json",
+        "https://dev-starter-storybook.vercel.app/r/tone-text.json",
+        "https://dev-starter-storybook.vercel.app/r/marquee.json"
+      ],
+      "categories": [
+        "hero"
+      ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
+      "meta": {
+        "storyId": "sample-heroes--atmosphere",
+        "example": "hero-load-sky",
+        "usage": "import { AtmosphereHero } from \"@/components/blocks/hero-load-sky\";\n\n<AtmosphereHero />",
+        "npm": [
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/hero-load-sky.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-load-sky.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-atmosphere.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-load-sky/hero-atmosphere.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-load-sky/heroes-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-load-sky.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-load-sky/hero-load-sky.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_logo-strip.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-load-sky/logo-strip.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-load-data.ts",
+          "type": "registry:component",
+          "target": "components/blocks/hero-load-sky/hero-load-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "hero-three-reports",
+      "type": "registry:block",
+      "title": "Üç Rapor",
+      "description": "Üç ekibin farklı saydığı satış, ortak tanım seçilince aynı hizaya iner. Veri ve raporlama ürünleri için.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/corner-label.json",
+        "https://dev-starter-storybook.vercel.app/r/docking-nav.json",
+        "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+      ],
+      "categories": [
+        "hero"
+      ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
+      "meta": {
+        "storyId": "sample-heroes--corner-label-scene",
+        "example": "hero-three-reports",
+        "usage": "import { CornerLabelHero } from \"@/components/blocks/hero-three-reports\";\n\n<CornerLabelHero />",
+        "npm": [
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/hero-three-reports.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-three-reports.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-corner-label.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-three-reports/hero-corner-label.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-three-reports/heroes-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-three-reports.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-three-reports/hero-three-reports.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-one-sale",
+      "type": "registry:block",
+      "title": "Tek Satış",
+      "description": "Başlığın çevresindeki dört kart aynı satışı anlatır; aşama seçildikçe dördü birden güncellenir.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/announcement.json",
+        "https://dev-starter-storybook.vercel.app/r/float-cards.json",
+        "https://dev-starter-storybook.vercel.app/r/pattern-bg.json",
+        "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+      ],
+      "categories": [
+        "hero"
+      ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
+      "meta": {
+        "storyId": "sample-heroes--floating-cards",
+        "example": "hero-one-sale",
+        "usage": "import { FloatCardsHero } from \"@/components/blocks/hero-one-sale\";\n\n<FloatCardsHero />",
+        "npm": [
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/hero-one-sale.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-one-sale.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-float-cards.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-one-sale/hero-float-cards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-one-sale/heroes-shared.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-ad-wall",
+      "type": "registry:block",
+      "title": "Reklam Duvarı",
+      "description": "Bütçe kaydırıcısı büyüdükçe aynı ürünün yeni reklamları ufukta yükselir. Ajans ve stüdyolar için.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
+      ],
+      "registryDependencies": [
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+      ],
+      "categories": [
+        "hero"
+      ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
+      "meta": {
+        "storyId": "sample-heroes--horizon",
+        "example": "hero-ad-wall",
+        "usage": "import { HorizonHero } from \"@/components/blocks/hero-ad-wall\";\n\n<HorizonHero />",
+        "npm": [
+          "clsx",
+          "lucide-react",
+          "motion",
+          "tailwind-merge"
+        ]
+      },
+      "files": [
+        {
+          "path": "components/blocks/hero-ad-wall.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-ad-wall.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-horizon.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-ad-wall/hero-horizon.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_hero-horizon-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-ad-wall/hero-horizon-art.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_heroes-shared.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-ad-wall/heroes-shared.tsx"
         }
       ]
     },
@@ -10777,6 +11522,7 @@
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -10805,6 +11551,7 @@
       "categories": [
         "landing"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"ember\"> yaz.",
       "meta": {
         "storyId": "sample-product-page--default",
         "example": "landing-product",
@@ -10834,6 +11581,11 @@
           "target": "components/blocks/landing-product/checkout.tsx"
         },
         {
+          "path": "storybook/stories/samples/_lamp-room.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/lamp-room.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_phone-menu.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-product/phone-menu.tsx"
@@ -10842,6 +11594,16 @@
           "path": "storybook/stories/samples/_shop.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-product/shop.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_checkout-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/checkout-art.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_checkout-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-product/checkout-card.tsx"
         }
       ]
     },
@@ -10867,6 +11629,7 @@
         "https://dev-starter-storybook.vercel.app/r/docking-nav.json",
         "https://dev-starter-storybook.vercel.app/r/duotone-image.json",
         "https://dev-starter-storybook.vercel.app/r/hand-callout.json",
+        "https://dev-starter-storybook.vercel.app/r/ruler-toc.json",
         "https://dev-starter-storybook.vercel.app/r/shot-card.json",
         "https://dev-starter-storybook.vercel.app/r/site-footer.json",
         "https://dev-starter-storybook.vercel.app/r/status-icon.json",
@@ -11255,6 +12018,11 @@
           "target": "hooks/useMotionPreference.ts"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/components/sections/SectionHeading.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/sections/SectionHeading.tsx"
@@ -11300,6 +12068,11 @@
           "target": "components/text/Phrases.tsx"
         },
         {
+          "path": "templates/landing/components/sections/CtaGather.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/sections/CtaGather.tsx"
+        },
+        {
           "path": "templates/landing/components/sections/HowItWorksStage.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/sections/HowItWorksStage.tsx"
@@ -11315,6 +12088,11 @@
           "target": "components/blocks/landing/sections/TestimonialPicker.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/DinnerTable.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DinnerTable.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
@@ -11325,9 +12103,69 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/OfficeNight.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/OfficeNight.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/ParcelShelf.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ParcelShelf.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/RestorationWipe.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RestorationWipe.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/SchoolSend.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/SchoolSend.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/ClinicDay.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ClinicDay.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/HeroBoard.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/HeroBoard.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/RouteHero.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RouteHero.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/ClaimFile.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ClaimFile.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/FramedBoard.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/FramedBoard.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/AddressFinder.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/AddressFinder.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Irrigation.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Irrigation.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/DueWeek.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DueWeek.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/MusicBench.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/MusicBench.tsx"
         },
         {
           "path": "templates/landing/components/heroes/FrameTilt.tsx",
@@ -11335,9 +12173,29 @@
           "target": "components/blocks/landing/heroes/FrameTilt.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/RoomBoard.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RoomBoard.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/PromptField.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/PromptField.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/TripPlanner.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/TripPlanner.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/FieldScenes.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/FieldScenes.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/SignScene.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/SignScene.tsx"
         },
         {
           "path": "templates/landing/components/heroes/StageLines.tsx",
@@ -11350,9 +12208,24 @@
           "target": "lib/text.ts"
         },
         {
+          "path": "templates/landing/components/heroes/ShowcaseDesk.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ShowcaseDesk.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/ShowcaseViews.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/ShowcaseViews.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/StatementStreet.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/StatementStreet.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/StreetScene.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/StreetScene.tsx"
         },
         {
           "path": "templates/landing/components/heroes/VistaScene.tsx",
@@ -11380,6 +12253,11 @@
           "target": "components/blocks/landing/demos/FlowScene.tsx"
         },
         {
+          "path": "templates/landing/components/heroes/DishArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DishArt.tsx"
+        },
+        {
           "path": "templates/landing/components/scene/SceneLayer.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/scene/SceneLayer.tsx"
@@ -11390,9 +12268,109 @@
           "target": "components/blocks/landing/motion/rolling-number.module.css"
         },
         {
+          "path": "templates/landing/components/heroes/office.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/office.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/OfficeBuilding.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/OfficeBuilding.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/ParcelArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ParcelArt.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/HouseArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/HouseArt.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/HeroBoardLead.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/HeroBoardLead.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/RouteHero.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RouteHero.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/RouteMapArt.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RouteMapArt.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/ClaimRoom.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/ClaimRoom.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/FramedPictures.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/FramedPictures.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Irrigation.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Irrigation.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/IrrigationField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/IrrigationField.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/DueWeek.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/DueWeek.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/LiveDigits.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/LiveDigits.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/MusicSheet.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/MusicSheet.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/Piano.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/Piano.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/pitch.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/pitch.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/RoomBoard.styles.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RoomBoard.styles.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/RoomParts.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/RoomParts.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/rooms.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/rooms.ts"
+        },
+        {
+          "path": "templates/landing/components/heroes/TripMap.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/TripMap.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/StreetProblems.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/StreetProblems.tsx"
         },
         {
           "path": "templates/landing/components/scene/ParticleField.tsx",
@@ -11405,7 +12383,7 @@
       "name": "landing-event",
       "type": "registry:block",
       "title": "Etkinlik Sayfası",
-      "description": "Tarih, program ve kayıt; kontenjan ve canlı yayın durumlarıyla.",
+      "description": "Liman afişinin ışığı seçtiğin saate döner; iki salondan kendi gününü kurarsın.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
@@ -11417,12 +12395,12 @@
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/input.json",
-        "https://dev-starter-storybook.vercel.app/r/option-cards.json",
-        "https://dev-starter-storybook.vercel.app/r/tabs.json"
+        "https://dev-starter-storybook.vercel.app/r/option-cards.json"
       ],
       "categories": [
         "landing"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "sample-event-page--default",
         "example": "landing-event",
@@ -11447,9 +12425,29 @@
           "target": "components/blocks/landing-event/event-page.tsx"
         },
         {
+          "path": "storybook/stories/samples/_event-data.ts",
+          "type": "registry:component",
+          "target": "components/blocks/landing-event/event-data.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_event-poster.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-event/event-poster.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_event-programme.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-event/event-programme.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_turkish.ts",
           "type": "registry:component",
           "target": "components/blocks/landing-event/turkish.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_event-harbour.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-event/event-harbour.tsx"
         }
       ]
     },
@@ -11457,7 +12455,7 @@
       "name": "landing-blog",
       "type": "registry:block",
       "title": "Yazılar",
-      "description": "Öne çıkan tek yazı ve konuya göre süzülen sade liste.",
+      "description": "Her yazının kendi küçük çizimi; üzerine gelince anlattığı şey oynar.",
       "dependencies": [
         "clsx@^2.1.1",
         "tailwind-merge@^3.7.0"
@@ -11466,12 +12464,12 @@
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/empty-state.json",
-        "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
-        "https://dev-starter-storybook.vercel.app/r/spot-art.json"
+        "https://dev-starter-storybook.vercel.app/r/segmented-control.json"
       ],
       "categories": [
         "landing"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "sample-blog-index--default",
         "example": "landing-blog",
@@ -11494,6 +12492,11 @@
           "target": "components/blocks/landing-blog/blog-index.tsx"
         },
         {
+          "path": "storybook/stories/samples/_blog-covers.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-blog/blog-covers.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_product-team-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-blog/product-team-shared.tsx"
@@ -11504,7 +12507,7 @@
       "name": "landing-release-notes",
       "type": "registry:block",
       "title": "Sürüm Notları",
-      "description": "Tarih sütunlu değişiklik akışı; tür süzgeci ve abonelikle.",
+      "description": "Zaman çizgisinde değişiklikler; her sürümde sürüklenen önce ve sonra çizimi.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
@@ -11513,6 +12516,7 @@
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/compare-slider.json",
         "https://dev-starter-storybook.vercel.app/r/copy-button.json",
         "https://dev-starter-storybook.vercel.app/r/empty-state.json",
         "https://dev-starter-storybook.vercel.app/r/input.json",
@@ -11522,6 +12526,7 @@
       "categories": [
         "landing"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "sample-release-notes--default",
         "example": "landing-release-notes",
@@ -11545,6 +12550,11 @@
           "target": "components/blocks/landing-release-notes/release-notes.tsx"
         },
         {
+          "path": "storybook/stories/samples/_release-shots.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-release-notes/release-shots.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_product-team-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-release-notes/product-team-shared.tsx"
@@ -11555,7 +12565,7 @@
       "name": "landing-night-studio",
       "type": "registry:block",
       "title": "Gece Stüdyosu",
-      "description": "Koyu, tek vurgulu stüdyo sayfası: hizmetler, seçilmiş işler ve teklif formu.",
+      "description": "Koyu stüdyo sayfası: hizmet seçtikçe telefonda uygulama parça parça kurulur.",
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
@@ -11582,6 +12592,7 @@
       "categories": [
         "landing"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "sample-night-studio--full-page",
         "example": "landing-night-studio",
@@ -11609,6 +12620,11 @@
           "path": "storybook/stories/samples/_phone-menu.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-night-studio/phone-menu.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_studio-builder.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing-night-studio/studio-builder.tsx"
         }
       ]
     },
@@ -11637,9 +12653,7 @@
         "https://dev-starter-storybook.vercel.app/r/media-lightbox.json",
         "https://dev-starter-storybook.vercel.app/r/note-card.json",
         "https://dev-starter-storybook.vercel.app/r/profile-intro.json",
-        "https://dev-starter-storybook.vercel.app/r/ruler-toc.json",
         "https://dev-starter-storybook.vercel.app/r/scroll-focus.json",
-        "https://dev-starter-storybook.vercel.app/r/scroll-hide-bar.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
         "https://dev-starter-storybook.vercel.app/r/shot-card.json",
         "https://dev-starter-storybook.vercel.app/r/shot-grid.json",
@@ -11653,6 +12667,7 @@
       "categories": [
         "landing"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "demo-app--portfolio",
         "example": "landing-portfolio",
@@ -11744,6 +12759,11 @@
           "target": "components/blocks/landing/sections/SectionHeading.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
@@ -11794,6 +12814,7 @@
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "sample-plan-compare--default",
         "example": "section-plan-compare",
@@ -11839,6 +12860,7 @@
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "sample-usage-price--default",
         "example": "section-usage-price",
@@ -11969,6 +12991,11 @@
           "target": "hooks/useMotionPreference.ts"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
@@ -12006,6 +13033,7 @@
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "sample-ruled-features--default",
         "example": "section-ruled-features",
@@ -12027,6 +13055,11 @@
           "path": "storybook/stories/samples/_ruled-features.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-ruled-features/ruled-features.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_ruled-features-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/section-ruled-features/ruled-features-art.tsx"
         }
       ]
     },
@@ -12036,18 +13069,19 @@
       "title": "Özellik Karoları",
       "description": "Farklı boyda karolar; biri öne çıkar, ötekiler destekler.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "lucide-react@^1.51.0",
+        "motion@^13.5.1"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/feature-tile.json",
-        "https://dev-starter-storybook.vercel.app/r/sparkline.json",
         "https://dev-starter-storybook.vercel.app/r/tone-text.json"
       ],
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "sample-sections--feature-tiles-story",
         "example": "section-feature-tiles",
@@ -12071,6 +13105,16 @@
           "target": "components/blocks/section-feature-tiles/section-feature-tiles.tsx"
         },
         {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_studio-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/section-feature-tiles/studio-art.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_sections-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-feature-tiles/sections-shared.tsx"
@@ -12083,16 +13127,16 @@
       "title": "Üç Sütun Gökyüzü",
       "description": "Gökyüzü zemininde üç kısa vaat. Uzun sayfada nefes arası.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/button.json",
         "https://dev-starter-storybook.vercel.app/r/dialog.json",
         "https://dev-starter-storybook.vercel.app/r/input.json",
-        "https://dev-starter-storybook.vercel.app/r/badge.json",
         "https://dev-starter-storybook.vercel.app/r/feature-tile.json",
-        "https://dev-starter-storybook.vercel.app/r/sparkline.json",
         "https://dev-starter-storybook.vercel.app/r/tone-text.json"
       ],
       "categories": [
@@ -12121,9 +13165,9 @@
           "target": "components/blocks/section-sky-columns/section-sky-columns.tsx"
         },
         {
-          "path": "storybook/stories/samples/_sections-shared.tsx",
+          "path": "storybook/stories/samples/_night-shift.tsx",
           "type": "registry:component",
-          "target": "components/blocks/section-sky-columns/sections-shared.tsx"
+          "target": "components/blocks/section-sky-columns/night-shift.tsx"
         }
       ]
     },
@@ -12140,17 +13184,15 @@
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/dialog.json",
-        "https://dev-starter-storybook.vercel.app/r/art-mat.json",
-        "https://dev-starter-storybook.vercel.app/r/orb.json",
+        "https://dev-starter-storybook.vercel.app/r/digit-roll.json",
+        "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
         "https://dev-starter-storybook.vercel.app/r/section-heading.json",
-        "https://dev-starter-storybook.vercel.app/r/spinner.json",
-        "https://dev-starter-storybook.vercel.app/r/text-shimmer.json",
-        "https://dev-starter-storybook.vercel.app/r/thinking-orb.json",
         "https://dev-starter-storybook.vercel.app/r/wallpaper.json"
       ],
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "sample-cards--overview",
         "example": "section-cards",
@@ -12172,6 +13214,11 @@
           "path": "storybook/stories/samples/_cards.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-cards/cards.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_card-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/section-cards/card-art.tsx"
         }
       ]
     },
@@ -12230,6 +13277,11 @@
           "target": "components/blocks/landing/sections/SectionHeading.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
@@ -12270,21 +13322,19 @@
         "lucide-react@^1.51.0"
       ],
       "registryDependencies": [
-        "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/step-rail.json"
+        "https://dev-starter-storybook.vercel.app/r/tokens.json"
       ],
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "sample-sections--process",
         "example": "section-process",
         "usage": "import { Process } from \"@/components/blocks/section-process\";\n\n<Process />",
         "npm": [
-          "clsx",
           "lucide-react",
-          "motion",
-          "tailwind-merge"
+          "motion"
         ]
       },
       "files": [
@@ -12355,6 +13405,11 @@
           "target": "components/blocks/landing/sections/TestimonialPicker.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
@@ -12368,11 +13423,6 @@
           "path": "templates/landing/lib/utils.ts",
           "type": "registry:lib",
           "target": "lib/ds-utils.ts"
-        },
-        {
-          "path": "templates/landing/components/demos/styles.ts",
-          "type": "registry:component",
-          "target": "components/blocks/landing/demos/styles.ts"
         },
         {
           "path": "templates/landing/lib/motion.ts",
@@ -12391,6 +13441,10 @@
       "type": "registry:block",
       "title": "Görüş Duvarı",
       "description": "Farklı uzunlukta kısa görüşler sütunlara dengeli dağılır.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.7.0"
+      ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
         "https://dev-starter-storybook.vercel.app/r/avatar.json",
@@ -12399,6 +13453,7 @@
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "sample-quote-wall--default",
         "example": "section-quote-wall",
@@ -12420,6 +13475,11 @@
           "path": "storybook/stories/samples/_quote-wall.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-quote-wall/quote-wall.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         }
       ]
     },
@@ -12428,22 +13488,27 @@
       "type": "registry:block",
       "title": "Müşteri Hikayeleri",
       "description": "Kaydırılan hikaye kartları; her kart bir sonucu anlatır.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
+      ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/avatar.json",
-        "https://dev-starter-storybook.vercel.app/r/story-card.json",
-        "https://dev-starter-storybook.vercel.app/r/tone-text.json",
-        "https://dev-starter-storybook.vercel.app/r/wallpaper.json"
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/dialog.json",
+        "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
+        "https://dev-starter-storybook.vercel.app/r/tone-text.json"
       ],
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "sample-sections--customer-stories",
         "example": "section-customer-stories",
         "usage": "import { Stories } from \"@/components/blocks/section-customer-stories\";\n\n<Stories />",
         "npm": [
-          "@base-ui/react",
           "clsx",
           "lucide-react",
           "motion",
@@ -12462,6 +13527,16 @@
           "target": "components/blocks/section-customer-stories/section-customer-stories.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_customer-scenes.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/section-customer-stories/customer-scenes.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_sections-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-customer-stories/sections-shared.tsx"
@@ -12472,25 +13547,27 @@
       "name": "section-numbers-quote",
       "type": "registry:block",
       "title": "Sayılar ve Görüş",
-      "description": "Üç ölçüm ve tek müşteri sözü yan yana.",
+      "description": "Ölçümler ve yanında bir ayın parasının önce ve sonrası.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "motion@^13.5.1",
+        "tailwind-merge@^3.7.0"
+      ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/avatar.json",
         "https://dev-starter-storybook.vercel.app/r/stat-strip.json",
-        "https://dev-starter-storybook.vercel.app/r/story-card.json",
         "https://dev-starter-storybook.vercel.app/r/tone-text.json"
       ],
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "sample-sections--numbers-and-quote-story",
         "example": "section-numbers-quote",
         "usage": "import { NumbersAndQuote } from \"@/components/blocks/section-numbers-quote\";\n\n<NumbersAndQuote />",
         "npm": [
-          "@base-ui/react",
           "clsx",
-          "lucide-react",
           "motion",
           "tailwind-merge"
         ]
@@ -12505,6 +13582,11 @@
           "path": "storybook/stories/samples/_section-numbers-quote.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-numbers-quote/section-numbers-quote.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         }
       ]
     },
@@ -12514,7 +13596,9 @@
       "title": "Logolar",
       "description": "Kayan ve durdurulabilen marka şeridi.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json"
@@ -12527,8 +13611,10 @@
         "example": "section-logos",
         "usage": "import { Logos } from \"@/components/blocks/section-logos\";\n\n<Logos />",
         "npm": [
+          "clsx",
           "lucide-react",
-          "motion"
+          "motion",
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -12548,9 +13634,19 @@
           "target": "lib/ds-content.ts"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/ds-utils.ts"
         }
       ]
     },
@@ -12594,6 +13690,11 @@
           "target": "components/blocks/landing/sections/Faq.tsx"
         },
         {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
+        },
+        {
           "path": "templates/landing/lib/content.ts",
           "type": "registry:lib",
           "target": "lib/ds-content.ts"
@@ -12626,8 +13727,10 @@
       "title": "Kapanış Çağrısı",
       "description": "Sayfanın sonunda tek vaat ve tek eylem.",
       "dependencies": [
+        "clsx@^2.1.1",
         "lucide-react@^1.51.0",
-        "motion@^13.5.1"
+        "motion@^13.5.1",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -12669,6 +13772,11 @@
           "target": "components/text/Phrases.tsx"
         },
         {
+          "path": "templates/landing/components/sections/CtaGather.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/sections/CtaGather.tsx"
+        },
+        {
           "path": "templates/landing/lib/content.ts",
           "type": "registry:lib",
           "target": "lib/ds-content.ts"
@@ -12687,6 +13795,11 @@
           "path": "templates/landing/lib/text.ts",
           "type": "registry:lib",
           "target": "lib/text.ts"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -12741,6 +13854,16 @@
           "path": "storybook/stories/samples/_contact.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-contact/contact.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_contact-aside.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/section-contact/contact-aside.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         }
       ]
     },
@@ -12761,6 +13884,7 @@
       "categories": [
         "section"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "sample-team--default",
         "example": "section-team",
@@ -12782,6 +13906,11 @@
           "path": "storybook/stories/samples/_team.tsx",
           "type": "registry:component",
           "target": "components/blocks/section-team/team.tsx"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         }
       ]
     },
@@ -12840,6 +13969,11 @@
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         }
       ]
     },
@@ -12849,10 +13983,13 @@
       "title": "Alt Bilgi",
       "description": "Bağlantı sütunları, yasal satır ve iletişim.",
       "dependencies": [
-        "lucide-react@^1.51.0"
+        "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
-        "https://dev-starter-storybook.vercel.app/r/tokens.json"
+        "https://dev-starter-storybook.vercel.app/r/tokens.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json"
       ],
       "categories": [
         "section"
@@ -12862,8 +13999,10 @@
         "example": "section-footer",
         "usage": "import { SiteFooter } from \"@/components/blocks/section-footer\";\n\n<SiteFooter />",
         "npm": [
+          "clsx",
           "lucide-react",
-          "motion"
+          "motion",
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -12886,6 +14025,11 @@
           "path": "templates/landing/lib/site.ts",
           "type": "registry:lib",
           "target": "lib/ds-site.ts"
+        },
+        {
+          "path": "templates/landing/components/demos/Portrait.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/demos/Portrait.tsx"
         }
       ]
     },
@@ -12935,6 +14079,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "portal--dashboard",
         "example": "screen-energy-dashboard",
@@ -12964,6 +14109,7 @@
       "description": "Dönem seçimi ziyaret, sipariş, huni ve kaynak akışını birlikte değiştirir.",
       "dependencies": [
         "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -12977,11 +14123,20 @@
         "https://dev-starter-storybook.vercel.app/r/sankey-chart.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
         "https://dev-starter-storybook.vercel.app/r/stat.json",
-        "https://dev-starter-storybook.vercel.app/r/select.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/select.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "dashboard-analytics--default",
         "example": "screen-analytics",
@@ -13006,9 +14161,14 @@
           "target": "components/blocks/screen-analytics/analytics-board.tsx"
         },
         {
-          "path": "storybook/stories/_lib/Frame.tsx",
+          "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
-          "target": "components/blocks/screen-analytics/Frame.tsx"
+          "target": "components/blocks/screen-analytics/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/charts/_board-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-analytics/board-shell.tsx"
         },
         {
           "path": "storybook/stories/charts/_stage.tsx",
@@ -13019,6 +14179,11 @@
           "path": "storybook/stories/charts/_data.ts",
           "type": "registry:component",
           "target": "components/blocks/screen-analytics/data.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-analytics/live-shell.tsx"
         }
       ]
     },
@@ -13092,6 +14257,11 @@
           "path": "storybook/stories/samples/_traffic-data.ts",
           "type": "registry:component",
           "target": "components/blocks/screen-traffic/traffic-data.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_traffic-events.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-traffic/traffic-events.tsx"
         }
       ]
     },
@@ -13112,8 +14282,15 @@
         "https://dev-starter-storybook.vercel.app/r/ring-chart.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
         "https://dev-starter-storybook.vercel.app/r/stage-bars.json",
-        "https://dev-starter-storybook.vercel.app/r/track-bar-chart.json",
-        "https://dev-starter-storybook.vercel.app/r/select.json"
+        "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/select.json",
+        "https://dev-starter-storybook.vercel.app/r/badge.json",
+        "https://dev-starter-storybook.vercel.app/r/button.json",
+        "https://dev-starter-storybook.vercel.app/r/chip.json",
+        "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+        "https://dev-starter-storybook.vercel.app/r/sheet.json",
+        "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
@@ -13142,9 +14319,19 @@
           "target": "components/blocks/screen-sales/sales-summary.tsx"
         },
         {
-          "path": "storybook/stories/_lib/Frame.tsx",
+          "path": "storybook/stories/samples/_dashboards.tsx",
           "type": "registry:component",
-          "target": "components/blocks/screen-sales/Frame.tsx"
+          "target": "components/blocks/screen-sales/dashboards.tsx"
+        },
+        {
+          "path": "storybook/stories/charts/_board-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-sales/board-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/charts/_plan-months.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-sales/plan-months.tsx"
         },
         {
           "path": "storybook/stories/charts/_stage.tsx",
@@ -13155,6 +14342,11 @@
           "path": "storybook/stories/charts/_data.ts",
           "type": "registry:component",
           "target": "components/blocks/screen-sales/data.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_live-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-sales/live-shell.tsx"
         }
       ]
     },
@@ -13191,6 +14383,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "sample-agent-spend--default",
         "example": "screen-agent-spending",
@@ -13264,6 +14457,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "sample-automations--default",
         "example": "screen-automations",
@@ -13321,6 +14515,7 @@
         "https://dev-starter-storybook.vercel.app/r/toast.json",
         "https://dev-starter-storybook.vercel.app/r/track-bar-chart.json",
         "https://dev-starter-storybook.vercel.app/r/app-shell.json",
+        "https://dev-starter-storybook.vercel.app/r/stamp.json",
         "https://dev-starter-storybook.vercel.app/r/badge.json",
         "https://dev-starter-storybook.vercel.app/r/chip.json",
         "https://dev-starter-storybook.vercel.app/r/command-palette.json",
@@ -13330,6 +14525,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "sample-compliance--overview",
         "example": "screen-compliance",
@@ -13352,6 +14548,11 @@
           "path": "storybook/stories/samples/_compliance-report.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-compliance/compliance-report.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_compliance-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-compliance/compliance-calendar.tsx"
         },
         {
           "path": "storybook/stories/samples/_dashboards.tsx",
@@ -13396,6 +14597,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "sample-forecast--overview",
         "example": "screen-forecast",
@@ -13418,6 +14620,11 @@
           "path": "storybook/stories/samples/_forecast.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-forecast/forecast.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_forecast-bridge.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-forecast/forecast-bridge.tsx"
         },
         {
           "path": "storybook/stories/samples/_dashboards.tsx",
@@ -13497,6 +14704,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "inbox-page--default",
         "example": "screen-inbox",
@@ -13620,6 +14828,11 @@
           "path": "storybook/stories/samples/_live-shell.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-record-desk/live-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_record-horizon.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-record-desk/record-horizon.tsx"
         }
       ]
     },
@@ -13661,6 +14874,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"verdant\"> yaz.",
       "meta": {
         "storyId": "sample-approvals--default",
         "example": "screen-approvals",
@@ -13709,6 +14923,7 @@
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -13732,6 +14947,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "sample-exception--default",
         "example": "screen-exception",
@@ -13761,9 +14977,19 @@
           "target": "components/blocks/screen-exception/dashboards.tsx"
         },
         {
+          "path": "storybook/stories/samples/_exception-invoice.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-exception/exception-invoice.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_live-shell.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-exception/live-shell.tsx"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
         }
       ]
     },
@@ -13806,6 +15032,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"verdant\"> yaz.",
       "meta": {
         "storyId": "sample-properties--overview",
         "example": "screen-properties",
@@ -13828,6 +15055,11 @@
           "path": "storybook/stories/samples/_property.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-properties/property.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_property-section.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-properties/property-section.tsx"
         },
         {
           "path": "storybook/stories/samples/_dashboards.tsx",
@@ -13853,6 +15085,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
       "meta": {
         "storyId": "portal--invoices",
         "example": "screen-invoices",
@@ -13913,6 +15146,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "sample-project--default",
         "example": "screen-project",
@@ -13945,6 +15179,11 @@
           "path": "storybook/stories/samples/_live-shell.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-project/live-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_project-views.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-project/project-views.tsx"
         }
       ]
     },
@@ -14045,6 +15284,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "ai-chat--agent-working",
         "example": "screen-ai-chat",
@@ -14126,6 +15366,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "multi-agent-chat--conversation",
         "example": "screen-multi-agent",
@@ -14190,6 +15431,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "sign-in-page--sign-in",
         "example": "screen-login",
@@ -14216,6 +15458,11 @@
           "path": "storybook/stories/_lib/Frame.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-login/Frame.tsx"
+        },
+        {
+          "path": "storybook/stories/blocks/screens/_login-orbit.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-login/login-orbit.tsx"
         }
       ]
     },
@@ -14227,6 +15474,7 @@
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -14238,7 +15486,6 @@
         "https://dev-starter-storybook.vercel.app/r/date-picker.json",
         "https://dev-starter-storybook.vercel.app/r/dialog.json",
         "https://dev-starter-storybook.vercel.app/r/input.json",
-        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
         "https://dev-starter-storybook.vercel.app/r/icon-button.json",
         "https://dev-starter-storybook.vercel.app/r/key-value-list.json",
         "https://dev-starter-storybook.vercel.app/r/money.json",
@@ -14250,12 +15497,14 @@
         "https://dev-starter-storybook.vercel.app/r/badge.json",
         "https://dev-starter-storybook.vercel.app/r/chip.json",
         "https://dev-starter-storybook.vercel.app/r/command-palette.json",
+        "https://dev-starter-storybook.vercel.app/r/empty-state.json",
         "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/switch.json"
       ],
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "sample-first-run--default",
         "example": "screen-first-run",
@@ -14288,6 +15537,11 @@
           "path": "storybook/stories/samples/_live-shell.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-first-run/live-shell.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_first-run-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-first-run/first-run-art.tsx"
         }
       ]
     },
@@ -14299,6 +15553,7 @@
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -14319,6 +15574,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"ember\"> yaz.",
       "meta": {
         "storyId": "sample-checkout--default",
         "example": "screen-checkout",
@@ -14342,9 +15598,24 @@
           "target": "components/blocks/screen-checkout/checkout.tsx"
         },
         {
+          "path": "storybook/stories/samples/_checkout-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-checkout/checkout-art.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_checkout-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-checkout/checkout-card.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_shop.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-checkout/shop.tsx"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
         }
       ]
     },
@@ -14355,6 +15626,7 @@
       "description": "Takvim, bütçe ve oda tercihleri iki kartta; gönderince sonuç yerinde görünür.",
       "dependencies": [
         "clsx@^2.1.1",
+        "lucide-react@^1.51.0",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -14373,6 +15645,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"ember\"> yaz.",
       "meta": {
         "storyId": "example-form--default",
         "example": "screen-reservation",
@@ -14405,6 +15678,16 @@
           "path": "storybook/stories/form/_data.ts",
           "type": "registry:component",
           "target": "components/blocks/screen-reservation/data.ts"
+        },
+        {
+          "path": "storybook/stories/form/_reservation-bill.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-reservation/reservation-bill.tsx"
+        },
+        {
+          "path": "storybook/stories/form/_reservation-room.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-reservation/reservation-room.tsx"
         }
       ]
     },
@@ -14435,6 +15718,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"jade\"> yaz.",
       "meta": {
         "storyId": "sample-booking-setup--interactive",
         "example": "screen-booking-setup",
@@ -14491,6 +15775,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"tangerine\"> yaz.",
       "meta": {
         "storyId": "sample-moving-guide--interactive",
         "example": "screen-moving-guide",
@@ -14534,6 +15819,7 @@
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -14559,6 +15845,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
       "meta": {
         "storyId": "settings-page--default",
         "example": "screen-settings",
@@ -14603,9 +15890,19 @@
           "target": "components/blocks/screen-settings/settings-data.tsx"
         },
         {
+          "path": "storybook/stories/blocks/screens/_settings-preview.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-settings/settings-preview.tsx"
+        },
+        {
           "path": "storybook/stories/samples/_live-shell.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-settings/live-shell.tsx"
+        },
+        {
+          "path": "templates/landing/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "lib/motion.ts"
         }
       ]
     },
@@ -14617,6 +15914,7 @@
       "dependencies": [
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
+        "motion@^13.5.1",
         "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
@@ -14645,6 +15943,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "sample-integrations--grid",
         "example": "screen-integrations",
@@ -14677,6 +15976,11 @@
           "path": "storybook/stories/samples/_p3-places.ts",
           "type": "registry:component",
           "target": "components/blocks/screen-integrations/p3-places.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_integration-map.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-integrations/integration-map.tsx"
         },
         {
           "path": "storybook/stories/samples/_live-shell.tsx",
@@ -14738,7 +16042,6 @@
         "https://dev-starter-storybook.vercel.app/r/input.json",
         "https://dev-starter-storybook.vercel.app/r/sheet.json",
         "https://dev-starter-storybook.vercel.app/r/textarea.json",
-        "https://dev-starter-storybook.vercel.app/r/category-card.json",
         "https://dev-starter-storybook.vercel.app/r/chip.json",
         "https://dev-starter-storybook.vercel.app/r/search-field.json",
         "https://dev-starter-storybook.vercel.app/r/status-list.json",
@@ -14749,6 +16052,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"rose\"> yaz.",
       "meta": {
         "storyId": "sample-help-center--home",
         "example": "screen-help-center",
@@ -14776,6 +16080,11 @@
           "path": "storybook/stories/samples/_p3-shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-help-center/p3-shared.tsx"
+        },
+        {
+          "path": "storybook/stories/samples/_help-art.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-help-center/help-art.tsx"
         },
         {
           "path": "storybook/stories/samples/_p3-places.ts",
@@ -14820,6 +16129,7 @@
       "categories": [
         "screen"
       ],
+      "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"iris\"> yaz.",
       "meta": {
         "storyId": "sample-templates--gallery",
         "example": "screen-templates",
@@ -14857,6 +16167,11 @@
           "path": "storybook/stories/samples/_p3-places.ts",
           "type": "registry:component",
           "target": "components/blocks/screen-templates/p3-places.ts"
+        },
+        {
+          "path": "storybook/stories/samples/_template-flow.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-templates/template-flow.tsx"
         }
       ]
     },
@@ -14896,6 +16211,11 @@
           "path": "templates/landing/app/not-found.tsx",
           "type": "registry:component",
           "target": "components/blocks/screen-not-found/not-found.tsx"
+        },
+        {
+          "path": "templates/landing/app/not-found-path.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/screen-not-found/not-found-path.tsx"
         }
       ]
     },

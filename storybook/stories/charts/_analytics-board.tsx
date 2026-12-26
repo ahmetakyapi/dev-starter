@@ -11,7 +11,8 @@ import { SankeyChart } from "@/components/ui/sankey-chart";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Stat } from "@/components/ui/stat";
 import { cn } from "@/lib/utils";
-import { Screen } from "../_lib/Frame";
+import { PageHead } from "../samples/_dashboards";
+import { BoardShell } from "./_board-shell";
 import { OzetKarolari } from "./_stage";
 import { GUNLER, gunluk, sayi, toplam, yuzdeDegisim } from "./_data";
 
@@ -75,6 +76,19 @@ const KAYNAK = [
   { id: "eposta", label: "E-posta", series: 4, pay: 0.11 },
   { id: "reklam", label: "Reklam", series: 5, pay: 0.09 },
 ] as const;
+/* Device mix per source: mail and ads arrive on phones, direct on desktops. */
+const CIHAZ_PAY: Record<string, readonly [number, number, number]> = {
+  tum: [0.51, 0.34, 0.15],
+  arama: [0.49, 0.37, 0.14],
+  sosyal: [0.71, 0.17, 0.12],
+  dogrudan: [0.36, 0.49, 0.15],
+  eposta: [0.44, 0.39, 0.17],
+  reklam: [0.62, 0.24, 0.14],
+};
+
+type Kaynak = "tum" | (typeof KAYNAK)[number]["id"];
+const KAYNAK_SECIM: readonly { value: Kaynak; label: string }[] = [{ value: "tum", label: "Tümü" }, ...KAYNAK.map((k) => ({ value: k.id, label: k.label }))];
+
 /* Kaynağa göre sonuç payı: sipariş, sepette kaldı, ayrıldı */
 const SONUC: Record<string, readonly [number, number, number]> = {
   // Sipariş payları ağırlıklı toplamı %4,13: panodaki Sipariş kartı ve hunideki %4,12 ile aynı (eskiden %4,69'du).
@@ -98,11 +112,17 @@ function Kart({ className, children }: { className?: string; children: ReactNode
 
 export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem }) {
   const [donem, setDonem] = useState<Donem>(initialPeriod);
-  const s = SERI[donem];
+  const [kaynak, setKaynak] = useState<Kaynak>("tum");
+  const secili = KAYNAK.find((k) => k.id === kaynak);
+  const tum = SERI[donem];
+  const pay = secili?.pay ?? 1;
+  const s = { ...tum, bu: tum.bu.map((v) => Math.round(v * pay)), once: tum.once.map((v) => Math.round(v * pay)) };
+  // How much better or worse than the shop average this source converts.
+  const carpan = secili ? SONUC[secili.id][0] / 0.0413 : 1;
   const ziyaret = toplam(s.bu);
   const ziyaretOnce = toplam(s.once);
-  const siparis = Math.round(ziyaret * 0.0412);
-  const siparisOnce = Math.round(ziyaretOnce * 0.0389);
+  const siparis = Math.round(ziyaret * 0.0412 * carpan);
+  const siparisOnce = Math.round(ziyaretOnce * 0.0389 * carpan);
   const donusum = (siparis / ziyaret) * 100;
   const donusumOnce = (siparisOnce / ziyaretOnce) * 100;
   /* One change per number: every card that repeats a figure repeats its change. */
@@ -111,16 +131,17 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
   const donusumDegisim = yuzdeDegisim(donusum, donusumOnce);
   const iade = donem === "hafta" ? 3.1 : donem === "ay" ? 2.8 : 2.6;
 
+  const [mobil, masa, tablet] = CIHAZ_PAY[kaynak];
   const cihaz = [
-    { label: "Mobil", value: Math.round(ziyaret * 0.51), series: 2 as const },
-    { label: "Masaüstü", value: Math.round(ziyaret * 0.34), series: 3 as const },
-    { label: "Tablet", value: Math.round(ziyaret * 0.15), series: 1 as const },
+    { label: "Mobil", value: Math.round(ziyaret * mobil), series: 2 as const },
+    { label: "Masaüstü", value: Math.round(ziyaret * masa), series: 3 as const },
+    { label: "Tablet", value: Math.round(ziyaret * tablet), series: 1 as const },
   ];
 
   const huni = [
     { label: "Ürün Görüntüleme", value: Math.round(ziyaret * 0.64) },
-    { label: "Sepete Ekleme", value: Math.round(ziyaret * 0.19) },
-    { label: "Ödeme Başlatma", value: Math.round(ziyaret * 0.071) },
+    { label: "Sepete Ekleme", value: Math.round(ziyaret * 0.19 * carpan ** 0.6) },
+    { label: "Ödeme Başlatma", value: Math.round(ziyaret * 0.071 * carpan ** 0.85) },
     { label: "Sipariş", value: siparis },
   ];
 
@@ -130,8 +151,8 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
     { id: "sepet", label: "Sepette" },
     { id: "ayrildi", label: "Ayrıldı" },
   ];
-  const akis = KAYNAK.flatMap((k) =>
-    hedefler.map((h, i) => ({ source: k.id, target: h.id, value: Math.round(ziyaret * k.pay * SONUC[k.id][i]) })),
+  const akis = KAYNAK.filter((k) => !secili || k.id === secili.id).flatMap((k) =>
+    hedefler.map((h, i) => ({ source: k.id, target: h.id, value: Math.round(toplam(tum.bu) * k.pay * SONUC[k.id][i]) })),
   );
 
   const toplamGunluk = toplam(SIPARIS_GUNLUK.map((d) => d.value));
@@ -141,19 +162,18 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
   const yogunGun = GUN_ADI[gunToplam.indexOf(Math.max(...gunToplam))];
 
   return (
-    <Screen>
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
-        <header className="mb-6 flex flex-wrap items-end justify-between gap-4 px-1">
-          <div>
-            <p className="text-small font-medium text-muted">Pera Market · Mağaza</p>
-            <h1 className="mt-1 text-heading font-semibold tracking-tight text-strong">Analitik</h1>
-            <p className="mt-1 text-small text-muted">{ALT_BASLIK[donem]}</p>
-          </div>
-          <SegmentedControl aria-label="Dönem" options={DONEMLER} value={donem} onValueChange={setDonem} />
-        </header>
+    <BoardShell brand="Pera Market" current="#analitik" groupLabel="Mağaza">
+        <PageHead title="Analitik" description={ALT_BASLIK[donem]} actions={<SegmentedControl aria-label="Dönem" options={DONEMLER} value={donem} onValueChange={setDonem} />} />
+
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <SegmentedControl aria-label="Trafik Kaynağı" size="sm" options={KAYNAK_SECIM} value={kaynak} onValueChange={setKaynak} className="max-w-full overflow-x-auto" />
+          <p className="text-small text-muted" aria-live="polite">
+            {secili ? `Bütün kartlar yalnız ${secili.label} ziyaretlerini gösteriyor.` : "Bir kaynak seç: bütün kartlar ona göre yeniden hesaplanır."}
+          </p>
+        </div>
 
         <h2 className="sr-only">Özet Ölçüler</h2>
-        <dl className="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="Ziyaretçi" value={sayi(ziyaret)} change={ziyaretDegisim} changeLabel={s.gore} />
           <Stat className="rounded-xl bg-surface px-4 py-4 sm:px-5" label="Sipariş" value={sayi(siparis)} change={siparisDegisim} changeLabel={s.gore} />
           <Stat
@@ -167,8 +187,8 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
         </dl>
 
         <h2 className="sr-only">Grafikler</h2>
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-          <Kart className="lg:col-span-8">
+        <div className="grid grid-cols-1 gap-3 xl:grid-cols-12">
+          <Kart className="xl:col-span-8">
             <ChartCard
               id="pano-ziyaret"
               className="h-full"
@@ -187,7 +207,7 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
               }
             >
               <AreaChart
-                key={donem}
+                key={`${donem}-${kaynak}`}
                 title="Ziyaretçi"
                 labels={s.labels}
                 unit="ziyaret"
@@ -200,7 +220,7 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
             </ChartCard>
           </Kart>
 
-          <Kart className="lg:col-span-4">
+          <Kart className="xl:col-span-4">
             <ChartCard
               id="pano-cihaz"
               className="h-full"
@@ -216,7 +236,7 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
             </ChartCard>
           </Kart>
 
-          <Kart className="lg:col-span-7">
+          <Kart className="xl:col-span-7">
             <ChartCard
               id="pano-huni"
               className="h-full"
@@ -229,7 +249,7 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
             </ChartCard>
           </Kart>
 
-          <Kart className="lg:col-span-5">
+          <Kart className="xl:col-span-5">
             <ChartCard id="pano-urun" className="h-full" label="En Çok Satan Ürünler" value={sayi(siparis)} change={siparisDegisim} changeLabel={s.gore}>
               <BarList
                 title="En Çok Satan Ürünler"
@@ -239,8 +259,8 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
             </ChartCard>
           </Kart>
 
-          <Kart className="lg:col-span-5">
-            <ChartCard id="pano-ritim" className="h-full" label="Son 22 Hafta Sipariş" value={sayi(toplamGunluk)} change={9.6} changeLabel="önceki 22 haftaya göre"
+          <Kart className="xl:col-span-5">
+            <ChartCard id="pano-ritim" className="h-full" label={secili ? "Son 22 Hafta Sipariş, Tüm Kaynaklar" : "Son 22 Hafta Sipariş"} value={sayi(toplamGunluk)} change={9.6} changeLabel="önceki 22 haftaya göre"
               footer={
                 <OzetKarolari
                   items={[
@@ -254,13 +274,12 @@ export function AnalyticsBoard({ initialPeriod = "ay" }: { initialPeriod?: Donem
             </ChartCard>
           </Kart>
 
-          <Kart className="lg:col-span-7">
+          <Kart className="xl:col-span-7">
             <ChartCard id="pano-akis" className="h-full" label="Kaynağa Göre Sonuç" value={sayi(ziyaret)} change={ziyaretDegisim} changeLabel={s.gore}>
-              <SankeyChart key={donem} title="Kaynağa Göre Sonuç" unit="ziyaretçi" height="h-60" sources={kaynaklar} targets={hedefler} links={akis} />
+              <SankeyChart key={`${donem}-${kaynak}`} title="Kaynağa Göre Sonuç" unit="ziyaretçi" height="h-60" sources={secili ? kaynaklar.filter((k) => k.id === secili.id) : kaynaklar} targets={hedefler} links={akis} />
             </ChartCard>
           </Kart>
         </div>
-      </main>
-    </Screen>
+    </BoardShell>
   );
 }

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { SignaturePad } from "@/components/ui/signature-pad";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/İmza Alanı",
@@ -29,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Çizerek",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const pad = canvas.getByRole("img", { name: /çizim alanı/ });
     const r = pad.getBoundingClientRect();
@@ -41,7 +42,7 @@ export const Default: Story = {
     await expect(hidden?.value).toContain("<svg");
     await userEvent.click(canvas.getByRole("button", { name: "İmzayı Temizle" }));
     await expect(args.onValueChange).toHaveBeenLastCalledWith(null);
-  },
+  }),
 };
 
 export const Typed: Story = {

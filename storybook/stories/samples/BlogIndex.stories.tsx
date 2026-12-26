@@ -13,7 +13,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
-    docs: { description: { component: "Küçük bir ürün ekibinin yazı dizini: en yeni yazı öne çıkar, gerisi tek okuma sütununda sade liste. Konu süzgeci adreste tutulur.\n\nBileşenler: `segmented-control`, `spot-art`, `empty-state`, `Button`." } },
+    docs: { description: { component: "Küçük bir ürün ekibinin yazı dizini: her yazının kendi çizimi var; üzerine gelince ya da odaklanınca yazının anlattığı şey oynar. Konu süzgeci adreste tutulur.\n\nBileşenler: `segmented-control`, `empty-state`, `Button`." } },
   },
 } satisfies Meta<typeof BlogIndex>;
 
@@ -83,7 +83,7 @@ export const LongText: Story = {
   name: "Uzun ve Kısa Metin",
   args: {
     articles: [
-      { slug: "uzun", topic: "engineering", title: "Takvim Eşitlemesinde Aynı Toplantının Üç Kez Görünmesine Yol Açan Saat Dilimi Varsayımını Nasıl Bulduk", excerpt: "Sorun yalnız yaz saatinin bittiği hafta ve yalnız iki takvimi birden bağlamış kişilerde görülüyordu. Kayıtları yan yana koyana kadar her seferinde başka bir yerde aradık, sonunda tek bir satırdaki varsayım çıktı.", author: "Ayşe Nur Karahanoğlu Büyükdemir", date: "2026-12-20", minutes: 14, cover: "step-build" },
+      { slug: "uzun", topic: "engineering", title: "Takvim Eşitlemesinde Aynı Toplantının Üç Kez Görünmesine Yol Açan Saat Dilimi Varsayımını Nasıl Bulduk", excerpt: "Sorun yalnız yaz saatinin bittiği hafta ve yalnız iki takvimi birden bağlamış kişilerde görülüyordu. Kayıtları yan yana koyana kadar her seferinde başka bir yerde aradık, sonunda tek bir satırdaki varsayım çıktı.", author: "Ayşe Nur Karahanoğlu Büyükdemir", date: "2026-12-20", minutes: 14, cover: "offline" },
       { slug: "kisa", topic: "product", title: "Not", excerpt: "Kısa.", author: "Ali Ak", date: "2026-12-01", minutes: 1 },
       { slug: "bitisik", topic: "product", title: "Çokuzunvebölünemeyenbirürünözelliğiadlandırmasıdenemesi", excerpt: "Bölünemeyen başlık sütundan taşmamalı.", author: "Derya Aksoy", date: "2026-11-01", minutes: 2 },
     ],

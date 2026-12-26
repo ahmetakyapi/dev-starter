@@ -1,11 +1,15 @@
 import { HorizonScene } from "@/components/ui/horizon-scene";
 import { Wallpaper } from "@/components/ui/wallpaper";
-import { hero, type HeroProps } from "@/lib/content";
+import { hero, type HeroProps, type IrrigationScene } from "@/lib/content";
 import { HeroBoard } from "./HeroBoard";
-import { HeroActions, HeroEyebrow, HeroTitle } from "./shared";
+import { Irrigation } from "./Irrigation";
+import { HeroActions, HeroEyebrow, HeroShell, HeroTitle } from "./shared";
 
 /**
- * horizon: ürünün canlı panosu arkada kısmen görünür, önüne manzara biner ve
+ * horizon: with `scene` the picture is a farm drawn to the horizon that the visitor waters
+ * (`Irrigation`). Without it:
+ *
+ * ürünün canlı panosu arkada kısmen görünür, önüne manzara biner ve
  * aşağı doğru sayfa zeminine solar; ürün manzaradan doğuyormuş gibi durur.
  * Solma renk değil maske (`mask-image`): zemin hangi tema/palet ise o görünür.
  * Manzara "kağıt katmanları": güneş diski ve parlak bant yok, panonun metnini
@@ -15,8 +19,21 @@ import { HeroActions, HeroEyebrow, HeroTitle } from "./shared";
  * Pano ve manzara süs katmanı (`aria-hidden`); bilgi başlıkta ve altındaki
  * bölümlerde. Başlık (LCP) ilk karede görünür (`HeroTitle`).
  */
-export function HorizonHero({ copy }: HeroProps) {
+export function HorizonHero({ copy, scene }: HeroProps<IrrigationScene>) {
   const c = { ...hero, ...copy };
+  if (scene) {
+    return (
+      <HeroShell scene={false}>
+        <div className="mx-auto max-w-5xl px-4 pt-8 text-center sm:px-6">
+          <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
+          <HeroTitle lines={c.title} className="text-display lg:[&>span]:mr-[0.28em] lg:[&>span]:inline-block lg:[&>span:last-child]:mr-0" />
+          <p className="mx-auto mt-3 max-w-2xl text-read text-soft">{c.description}</p>
+          <HeroActions primary={c.primary} secondary={c.secondary} className="mt-5 justify-center" />
+        </div>
+        <Irrigation scene={scene} />
+      </HeroShell>
+    );
+  }
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate">
       <HorizonScene

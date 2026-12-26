@@ -1,6 +1,7 @@
 import { RollingNumber } from "@/components/motion/RollingNumber";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { hero, SAMPLE_NOTE, type HeroProps, type LiveDataScene } from "@/lib/content";
+import { DueWeek } from "./DueWeek";
 import { HeroActions, HeroEyebrow, HeroShell, HeroStats, HeroTitle, asOfLabel } from "./shared";
 
 /**
@@ -9,10 +10,12 @@ import { HeroActions, HeroEyebrow, HeroShell, HeroStats, HeroTitle, asOfLabel } 
  * altta üç destek rakamı. Ürün ölçülebilir bir sonuç vaat ediyorsa ve sayının
  * gerçek kaynağı varsa. Damga saat değil TARİH yazar: veri günlük, dakika
  * uydurmak sahte kesinlik olur.
+ * With `scene.due` the figure answers a week of receipt piles (`DueWeek`).
  */
 export function LiveDataHero({ copy, scene }: HeroProps<LiveDataScene>) {
   const c = { ...hero, ...copy };
   const { closed } = scene ?? c.board;
+  const due = scene?.due;
   return (
     <HeroShell scene={false}>
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14">
@@ -25,22 +28,28 @@ export function LiveDataHero({ copy, scene }: HeroProps<LiveDataScene>) {
           <HeroActions primary={c.primary} secondary={c.secondary} />
         </div>
 
-        <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-12">
-          <div>
-            <p className="text-base text-muted">{closed.title}</p>
-            <p className="live-figure mt-2 font-bold text-strong tabular-nums">
-              <RollingNumber value={closed.value} delayMs={200} />
-            </p>
-            <p className="mt-3 flex flex-wrap items-center gap-2 text-small text-muted">
-              <span className="rounded-full bg-success-wash px-2 py-0.5 font-semibold text-success">{closed.delta}</span>
-              {c.trend.note}
-            </p>
+        {due ? (
+          <div className="mt-8 border-t border-line pt-7">
+            <DueWeek closed={closed} due={due} note={c.trend.note} />
           </div>
-          {/* One series: it takes the action's colour, so the hero stays one family in every palette. */}
-          <div className="min-w-0 [--chart-2:var(--primary)]">
-            <TrackBarChart title={c.trend.title} series={2} height="h-44 sm:h-52" data={closed.weekly.map((value, index) => ({ label: closed.days[index] ?? "", value }))} />
+        ) : (
+          <div className="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-12">
+            <div>
+              <p className="text-base text-muted">{closed.title}</p>
+              <p className="live-figure mt-2 font-bold text-strong tabular-nums">
+                <RollingNumber value={closed.value} delayMs={200} />
+              </p>
+              <p className="mt-3 flex flex-wrap items-center gap-2 text-small text-muted">
+                <span className="rounded-full bg-success-wash px-2 py-0.5 font-semibold text-success">{closed.delta}</span>
+                {c.trend.note}
+              </p>
+            </div>
+            {/* One series: it takes the action's colour, so the hero stays one family in every palette. */}
+            <div className="min-w-0 [--chart-2:var(--primary)]">
+              <TrackBarChart title={c.trend.title} series={2} height="h-44 sm:h-52" data={closed.weekly.map((value, index) => ({ label: closed.days[index] ?? "", value }))} />
+            </div>
           </div>
-        </div>
+        )}
 
         <HeroStats items={c.stats.items} className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6" figureClassName="text-title sm:text-heading" />
         <p className="mt-4 text-micro text-muted">

@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Planın kayan pencereli kotaları: 5 saatlik, haftalık. Her satırda yüzde, ince çubuk ve sıfırlanma zamanı (24 saatten yakınsa “2 sa 46 dk sonra”, uzaksa gün ve saat). %80'de uyarı, %100'de tehlike tonu; renk tek işaret değil, ikon ve metin de gelir. Üst yuva bağlam ölçeri için. Sunucu bileşeni. Ajan Panosu turu, 15 Aralık 2026.",
+          "Planın kayan pencereli kotaları: 5 saatlik, haftalık. Her satırda yüzde, ince çubuk ve sıfırlanma zamanı (24 saatten yakınsa “2 sa 46 dk sonra”, uzaksa gün ve saat). %80'de uyarı, %100'de tehlike tonu; renk tek işaret değil, ikon ve metin de gelir. Üst yuva bağlam ölçeri için. Sunucu bileşeni.",
       },
     },
   },

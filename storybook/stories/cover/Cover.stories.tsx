@@ -39,6 +39,7 @@ import { KIT_COUNT, STORY_COUNT, TOTAL } from "../flagship/_coverage";
 import { settle } from "../basics-1/_settle";
 import { testOnly } from "../_lib/testOnly";
 import { ProcessScene, SCENES } from "../_lib/scenes";
+import { OWN_PALETTE } from "../examples/palettes";
 import { Hero } from "./_hero";
 import { COMPONENTS, firstOf, under } from "./_map";
 import { href as pageHref } from "../_lib/href";
@@ -815,9 +816,10 @@ const HERO_CSS = `
 @media (prefers-reduced-motion: reduce) { .kh-in, .kh-spectrum, .kh-duo { animation: none; } }
 `;
 
-type LookProps = { palette: PaletteName; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void };
+/** `examples`: the colour handed to the examples, `own` until the visitor picks one. */
+type LookProps = { palette: PaletteName; examples: string; theme: ThemeName; onPick: (value: PaletteName) => void; onTheme: (next: ThemeName) => void };
 
-function Opening({ palette, theme, onPick, onTheme }: LookProps) {
+function Opening({ palette, examples, theme, onPick, onTheme }: LookProps) {
   const order = PALETTES.map((p) => p.value as PaletteName);
   const after = order[(order.indexOf(palette) + 1) % order.length];
   const current = PALETTES.find((p) => p.value === palette)?.title ?? "Mavi";
@@ -854,7 +856,7 @@ function Opening({ palette, theme, onPick, onTheme }: LookProps) {
         </div>
       </div>
       <div className="kh-in" style={step(3)}>
-        <CoverStage theme={theme} palette={palette} />
+        <CoverStage theme={theme} palette={examples} />
       </div>
     </section>
   );
@@ -865,7 +867,7 @@ function CalmCover(look: LookProps) {
     <div className="min-h-dvh overflow-x-clip bg-page text-body">
       <main className="grid grid-cols-[minmax(0,1fr)] gap-24 pt-10 pb-12 sm:gap-36 sm:pt-14">
         <Opening {...look} />
-        <ExampleWall theme={look.theme} palette={look.palette} />
+        <ExampleWall theme={look.theme} palette={look.examples} />
         <Playground />
         <PaletteStrips {...look} />
         <section id="kapak-sekmeler" aria-labelledby="kapak-basla" className="mx-auto grid w-full max-w-6xl gap-8 px-5 sm:px-8">
@@ -894,7 +896,7 @@ export const Overview: Story = {
     const [globals, updateGlobals] = useGlobals();
     const palette = (String(globals.palette ?? "signature") in palettes ? String(globals.palette ?? "signature") : "signature") as PaletteName;
     const theme: ThemeName = ["dark", "Koyu"].includes(String(globals.theme)) ? "dark" : "light";
-    return <CalmCover palette={palette} theme={theme} onPick={(value) => updateGlobals({ palette: value })} onTheme={(next) => updateGlobals({ theme: next })} />;
+    return <CalmCover palette={palette} examples={String(globals.palette ?? OWN_PALETTE)} theme={theme} onPick={(value) => updateGlobals({ palette: value })} onTheme={(next) => updateGlobals({ theme: next })} />;
   },
   // Yalnız test koşusunda: arayüzde sekme kendi kendine değişmesin (ziyaretçi ilk ekranda Akış'ı görür).
   play: testOnly(async ({ canvasElement }) => {

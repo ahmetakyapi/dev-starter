@@ -1,3 +1,4 @@
+import { testOnly } from "../_lib/testOnly";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { SalesSummary } from "./_sales-summary";
@@ -29,14 +30,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const kart = canvas.getByRole("region", { name: "Bu Yıl Kazanılan" });
     await expect(kart).toHaveTextContent("₺58.880");
     await userEvent.click(canvas.getByRole("radio", { name: "Ege" }));
     await expect(kart).toHaveTextContent("₺13.790");
+    // The axis follows the region shown, not the national top.
+    await expect(kart).toHaveTextContent("₺2,4 bin");
     await userEvent.click(canvas.getByRole("radio", { name: "Tümü" }));
-  },
+    // A plan keeps only its slice of each month; a month pins the readout.
+    await userEvent.click(canvas.getByRole("button", { name: /^Pro Yıllık/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /Mart: ₺/ }));
+    await expect(kart).toHaveTextContent("Mart: ₺8.150 · Pro Yıllık");
+    await userEvent.click(canvas.getByRole("button", { name: /Mart: ₺/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /^Pro Yıllık/ }));
+  }),
 };
 
 export const AegeanRegion: Story = {

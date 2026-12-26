@@ -3,6 +3,7 @@ import { Package, Truck, Users } from "lucide-react";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { StepAction, StepBack, StepCard, StepFlow, StepHeading, StepItem, StepLayout } from "@/components/ui/step-flow";
+import { testOnly } from "../_lib/testOnly";
 
 /** Üç adımlı küçük örnek: depo kurulumu (kurgusal). */
 const STEPS = [
@@ -65,7 +66,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kurulum ve karşılama ekranının kabuğu ve geçiş motoru. Solda içerik, sağda gri önizleme, altta sabit çubuk; telefonda önizleme içeriğin altına iner, çubuk ekranın altına yapışır. Birincil eylem işini beklerken ortada spinner (100 ms sonra, en az 500 ms); sonra bütün bölgeler 176 ms'de buğulanıp gider (`exitOf(0.32)`, ease-in), yeni adımın parçaları 320 ms'de buğudan çıkar (50 ms kademe, en çok 6 kademe), başlık aynı yerde çapraz geçer; önizleme kartı önce boş gelir, içeriği sonra. Adım değişince görünmez bölge \"Adım X / Y\" der, odak yeni başlığa geçer. Hareket azaltmada yalnız opaklık. Randevu Akışı turu, 19 Aralık 2026.",
+          "Kurulum ve karşılama ekranının kabuğu ve geçiş motoru. Solda içerik, sağda gri önizleme, altta sabit çubuk; telefonda önizleme içeriğin altına iner, çubuk ekranın altına yapışır. Birincil eylem işini beklerken ortada spinner (100 ms sonra, en az 500 ms); sonra bütün bölgeler 176 ms'de buğulanıp gider (`exitOf(0.32)`, ease-in), yeni adımın parçaları 320 ms'de buğudan çıkar (50 ms kademe, en çok 6 kademe), başlık aynı yerde çapraz geçer; önizleme kartı önce boş gelir, içeriği sonra. Adım değişince görünmez bölge \"Adım X / Y\" der, odak yeni başlığa geçer. Hareket azaltmada yalnız opaklık.",
       },
     },
   },
@@ -78,7 +79,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Üç Adım",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 1, name: "Deponu Adlandır" })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Kargo Firmasını Seç" }));
@@ -90,7 +91,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Geri" }));
     await expect(await canvas.findByRole("heading", { level: 1, name: "Deponu Adlandır" }, { timeout: 3000 })).toBeInTheDocument();
     await new Promise((resolve) => setTimeout(resolve, 400));
-  },
+  }),
 };
 
 export const Phone: Story = {

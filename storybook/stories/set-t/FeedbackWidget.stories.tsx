@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { FeedbackWidget } from "@/components/ui/feedback-widget";
+import { testOnly } from "../_lib/testOnly";
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -14,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Köşedeki `Geri Bildirim` hapı tıklanınca aynı köşeden büyüyerek forma dönüşür: kademeli memnuniyet (ikon yüzler, radyo grubu), mesaj, gönder. Durumlar: gönderiliyor, teşekkür (kendiliğinden kapanır), hata ve yeniden dene. Kipsiz `role=\"dialog\"`; Escape kapatır, odak hapa döner, taslak silinmez. Varsayılan `position: fixed`; `inline` ile akış içinde. Canlı Karo turu.",
+          "Köşedeki `Geri Bildirim` hapı tıklanınca aynı köşeden büyüyerek forma dönüşür: kademeli memnuniyet (ikon yüzler, radyo grubu), mesaj, gönder. Durumlar: gönderiliyor, teşekkür (kendiliğinden kapanır), hata ve yeniden dene. Kipsiz `role=\"dialog\"`; Escape kapatır, odak hapa döner, taslak silinmez. Varsayılan `position: fixed`; `inline` ile akış içinde.",
       },
       story: { height: "440px" },
     },
@@ -37,7 +38,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "Geri Bildirim" });
     await userEvent.click(trigger);
@@ -66,7 +67,7 @@ export const Default: Story = {
     await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument(), { timeout: 3000 });
     await waitFor(() => expect(canvas.getByRole("button", { name: "Geri Bildirim" })).toHaveFocus());
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false);
-  },
+  }),
 };
 
 let attempts = 0;
@@ -158,4 +159,15 @@ export const FocusStaysWithUser: Story = {
     await userEvent.keyboard("haba");
     await expect(other).toHaveValue("merhaba");
   },
+};
+
+export const InUse: Story = {
+  name: "Açık Form",
+  args: { defaultOpen: true },
+  parameters: { layout: "centered" },
+  render: (args) => (
+    <div className="flex justify-center">
+      <FeedbackWidget {...args} />
+    </div>
+  ),
 };

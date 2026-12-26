@@ -41,6 +41,7 @@ import { StatStrip } from "@/components/ui/stat-strip";
 import { TrustLine } from "@/components/ui/trust-line";
 import { cn } from "@/lib/utils";
 import { PhoneMenu } from "./_phone-menu";
+import { StudioBuilder } from "./_studio-builder";
 
 /**
  * Gece Stüdyosu (Işıltı turu, 10 Aralık 2026): ürün yapan bir ekibin koyu
@@ -91,7 +92,7 @@ export function StudioHeader() {
   return (
     <>
       <a href="#teklif" className="block bg-cta px-4 py-2.5 text-center text-base font-medium text-on-brand">
-        Lansman Desteği: 31 Aralık'a kadar imzalanan projelerde 100.000 ₺'ye kadar reklam bütçesi&nbsp;bizden <ArrowRight aria-hidden className="inline size-4" />
+        Lansman Desteği: 31 Aralık'a kadar imzalanan projelerde ₺100.000'ye kadar reklam bütçesi&nbsp;bizden <ArrowRight aria-hidden className="inline size-4" />
       </a>
       <header className="border-b border-line-soft">
         <nav aria-label="Ana Menü" className={cn(WRAP, "flex min-h-18 items-center justify-between gap-6 py-3")}>
@@ -138,15 +139,20 @@ const APPS: { icon: ReactNode; name: string }[] = [
 export function StudioHero() {
   return (
     <section aria-labelledby="gs-hero">
-      <EclipseHorizon rim="low" contentClassName="pt-20 pb-56 sm:pt-28 sm:pb-72">
-        <p className="mx-auto w-fit rounded-full px-3.5 py-1.5 text-base ring-1 ring-horizon-light/25">Mobil Uygulama Stüdyosu</p>
-        <h1 id="gs-hero" className="mx-auto mt-6 max-w-3xl text-[clamp(2.5rem,6.4vw,4.25rem)] leading-[1.08] font-medium tracking-[-0.045em] text-balance">
-          Uygulamanı Yapalım ve Para Kazandıralım
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-lead opacity-80">Tasarım, geliştirme, ödeme duvarı ve büyüme bizde. Uygulama senin.</p>
-        <a href="#gorusme" className={cn(CTA, "mt-8")}>
-          Görüşme Planla <ArrowUpRight aria-hidden className="size-4" />
-        </a>
+      <EclipseHorizon rim="low" contentClassName="max-w-[76rem] pt-12 pb-20 sm:pt-16 sm:pb-24">
+        <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 lg:text-left">
+          <div>
+            <p className="mx-auto w-fit rounded-full px-3.5 py-1.5 text-base ring-1 ring-horizon-light/25 lg:mx-0">Mobil Uygulama Stüdyosu</p>
+            <h1 id="gs-hero" className="mx-auto mt-6 max-w-2xl text-[clamp(2.5rem,5.6vw,4.25rem)] leading-[1.08] font-medium tracking-[-0.045em] text-balance lg:mx-0">
+              Uygulamanı Yapalım ve Para Kazandıralım
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-lead opacity-80 lg:mx-0">Tasarım, geliştirme, ödeme duvarı ve büyüme bizde. Uygulama senin.</p>
+            <a href="#gorusme" className={cn(CTA, "mt-8")}>
+              Görüşme Planla <ArrowUpRight aria-hidden className="size-4" />
+            </a>
+          </div>
+          <StudioBuilder />
+        </div>
       </EclipseHorizon>
       <div className={cn(WRAP, "-mt-10 pb-6 text-center")}>
         <p className="flex items-center justify-center gap-2 text-base text-body">
@@ -186,7 +192,7 @@ export function StudioOffer() {
       <dl className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
         {[
           { value: "%10", label: "geliştirme bedeline göre reklam desteği" },
-          { value: "100.000 ₺", label: "en yüksek destek" },
+          { value: "₺100.000", label: "en yüksek destek" },
           { value: "31 Aralık 2026", label: "son imza günü" },
         ].map((item) => (
           <div key={item.label} className={cn(CARD, "flex flex-col-reverse items-center gap-2 px-6 py-8 text-center shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_28%,transparent),0_0_48px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]")}>
@@ -378,11 +384,11 @@ const SCANNER = (
 
 const VALUE = (
   <Screen title="Koleksiyon Değeri">
-    <p className="text-title font-semibold text-strong tabular-nums">48.250 ₺</p>
+    <p className="text-title font-semibold text-strong tabular-nums">₺48.250</p>
     <Sparkline values={[12, 14, 13, 18, 21, 20, 27]} title="Koleksiyon Değeri Eğrisi" width={180} height={56} className="w-full" />
-    <ListRow lead={<span className={TILE}><Star /></span>} title="Kaptan 2011" sub="Nadir" trail="9.400 ₺" />
-    <ListRow lead={<span className={TILE}><Star /></span>} title="Forvet 2004" sub="İmzalı" trail="6.150 ₺" />
-    <ListRow lead={<span className={TILE}><Star /></span>} title="Kaleci 1998" sub="İyi Durumda" trail="2.800 ₺" />
+    <ListRow lead={<span className={TILE}><Star /></span>} title="Kaptan 2011" sub="Nadir" trail="₺9.400" />
+    <ListRow lead={<span className={TILE}><Star /></span>} title="Forvet 2004" sub="İmzalı" trail="₺6.150" />
+    <ListRow lead={<span className={TILE}><Star /></span>} title="Kaleci 1998" sub="İyi Durumda" trail="₺2.800" />
   </Screen>
 );
 
@@ -545,7 +551,7 @@ export function StudioInside() {
         <ShowcasePanel background="bg-sheen-ember" caption="Ödeme Duvarı">
           <ShowcaseCard>
             <p className="text-small text-muted">Yıllık Plan</p>
-            <p className="mt-1 text-title font-semibold text-strong">899 ₺</p>
+            <p className="mt-1 text-title font-semibold text-strong">₺899</p>
             <span className="mt-3 block rounded-lg bg-cta py-2 text-center text-base font-medium text-on-brand">Ücretsiz Dene</span>
           </ShowcaseCard>
         </ShowcasePanel>
@@ -583,7 +589,7 @@ export function StudioInside() {
 /* ── SSS, kapanış, alt bilgi ───────────────────────────────────────────── */
 
 const FAQ = [
-  ["Lansman Desteği Nedir?", "31 Aralık'a kadar imzalanan projelerde geliştirme bedelinin %10'u kadar ilk ay reklam bütçesini biz karşılarız; üst sınır 100.000 ₺."],
+  ["Lansman Desteği Nedir?", "31 Aralık'a kadar imzalanan projelerde geliştirme bedelinin %10'u kadar ilk ay reklam bütçesini biz karşılarız; üst sınır ₺100.000."],
   ["Küçük Bir İlk Sürüm de Yapıyor musunuz?", "Evet. Çoğu proje tek bir ana akışı olan, iki-üç haftada yayımlanan bir sürümle başlar."],
   ["Var Olan Uygulamayı İyileştirebilir misiniz?", "Tasarım denetimi, ödeme duvarı ve karşılama akışı gibi tek bir alandan başlayabiliriz."],
   ["Yayından Sonra Ne Oluyor?", "Ürün iyileştirmesi, yeni özellik, büyüme deneyleri ve mağaza dönüşümü için birlikte çalışmaya devam ederiz."],

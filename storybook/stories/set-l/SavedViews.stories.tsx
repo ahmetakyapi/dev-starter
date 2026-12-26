@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { expect, userEvent, within } from "storybook/test";
 import { SavedViews, type SavedView } from "@/components/ui/saved-views";
+import { testOnly } from "../_lib/testOnly";
 
 const START: SavedView[] = [
   { id: "hepsi", label: "Hepsi", builtin: true, count: 360 },
@@ -9,11 +11,18 @@ const START: SavedView[] = [
   { id: "sorunlu", label: "Sorunlu Sayaçlar", count: 32 },
 ];
 
+const METERS = [
+  { no: "KV-20418", place: "Liman Cad. 14", state: "Okundu", bad: false, today: true },
+  { no: "KV-20533", place: "Çınar Sok. 3/2", state: "Sinyal Yok", bad: true, today: true },
+  { no: "KV-21007", place: "İskele Meydanı 7", state: "Okundu", bad: false, today: false },
+  { no: "KV-21190", place: "Yamaç Evleri B4", state: "Kapak Açık", bad: true, today: false },
+];
+
 function Demo() {
   const [views, setViews] = useState<SavedView[]>(START);
   const [value, setValue] = useState("hepsi");
   return (
-    <div className="mx-auto max-w-2xl p-6">
+    <div className="mx-auto w-[min(100vw-2rem,32rem)] rounded-2xl bg-surface p-4">
       <SavedViews
         views={views}
         value={value}
@@ -28,7 +37,16 @@ function Demo() {
           setValue("hepsi");
         }}
       />
-      <p className="mt-3 text-small text-muted">Seçili görünüm: {views.find((v) => v.id === value)?.label}</p>
+      <ul className="mt-3 grid divide-y divide-line-soft rounded-xl bg-overlay px-4 shadow-raised">
+        {METERS.filter((m) => (value === "bugun" ? m.today : value === "sorunlu" ? m.bad : true)).map((m) => (
+          <li key={m.no} className="flex items-center gap-3 py-2.5 text-base">
+            <span className="font-mono text-small text-muted tabular-nums">{m.no}</span>
+            <span className="min-w-0 flex-1 truncate text-strong">{m.place}</span>
+            <Badge tone={m.bad ? "warning" : "success"}>{m.state}</Badge>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 px-1 text-small text-muted">Seçili görünüm: {views.find((v) => v.id === value)?.label}</p>
     </div>
   );
 }
@@ -55,7 +73,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kaydet ve Sil",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Görünümü Kaydet" }));
     const input = canvas.getByRole("textbox", { name: "Görünüm adı" });
@@ -66,5 +84,5 @@ export const Default: Story = {
     await expect(canvas.getByRole("button", { name: "Işıklı Hat" })).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Sil: Işıklı Hat" }));
     await expect(canvas.queryByRole("button", { name: "Işıklı Hat" })).not.toBeInTheDocument();
-  },
+  }),
 };

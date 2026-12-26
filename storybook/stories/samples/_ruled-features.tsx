@@ -4,78 +4,40 @@ import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DigitRoll } from "@/components/ui/digit-roll";
-import { SortableList, type SortableItem } from "@/components/ui/sortable-list";
+import { SortableList } from "@/components/ui/sortable-list";
 import { StatusPicker, type Status } from "@/components/ui/status-icon";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
+import { Phone, RouteMap } from "./_ruled-features-art";
 
 /**
  * Feature section without cards: cells are separated only by 1px rules and by
- * proportion (2:1, then 1:1). Every cell holds a small scene that works, built
- * from catalogue components. Customers and prices are made up (repair service).
+ * proportion (2:1, then 1:1). All four cells read one service day: the job order
+ * and statuses drive the customer's phone, the quote and the route map.
+ * Customers, places and prices are made up (repair service).
  */
 
-function Cell({ title, text, wide = false, children }: { title: string; text: string; wide?: boolean; children: ReactNode }) {
+function Cell({ title, text, children }: { title: string; text: string; children: ReactNode }) {
   return (
-    <div className="flex min-w-0 flex-col gap-8 px-4 py-8 md:px-8 md:py-10 lg:min-h-[32rem]">
-      <div className="flex flex-1 flex-col justify-center">
-        <div className={cn("mx-auto w-full", wide ? "max-w-xl" : "max-w-md")}>{children}</div>
-      </div>
+    <div className="flex min-w-0 flex-col gap-6 px-4 py-8 md:px-8 md:py-9">
       <div>
-        <h3 className="text-title font-medium">{title}</h3>
+        <h3 className="text-title font-medium text-strong">{title}</h3>
         <p className="mt-1 max-w-md text-base text-muted">{text}</p>
       </div>
+      <div className="flex flex-1 flex-col justify-between gap-4">{children}</div>
     </div>
   );
 }
 
-const JOBS: readonly { id: string; time: string; customer: string; job: string; status: Status }[] = [
-  { id: "a", time: "09:00", customer: "Nihan Erdem", job: "Kombi yıllık bakımı", status: "done" },
-  { id: "b", time: "10:30", customer: "Çınar Apartmanı", job: "Asansör boşluğunda su kaçağı", status: "progress" },
-  { id: "c", time: "13:00", customer: "Umut Kurt", job: "Klima montajı", status: "todo" },
-  { id: "d", time: "15:30", customer: "Ada Fırını", job: "Fırın bacası temizliği", status: "todo" },
-  { id: "e", time: "17:00", customer: "Sevgi Tan", job: "Radyatör vanası değişimi", status: "blocked" },
-];
-
-function JobBoard() {
-  const [status, setStatus] = useState<Record<string, Status>>(() => Object.fromEntries(JOBS.map((j) => [j.id, j.status])));
-  const done = JOBS.filter((j) => status[j.id] === "done").length;
-  return (
-    <div>
-      <p className="mb-2 text-small text-muted" aria-live="polite">
-        Bugün <span className="font-semibold text-strong tabular-nums">{done}</span> / {JOBS.length} iş tamamlandı
-      </p>
-      <ul>
-        {JOBS.map((job) => (
-          <li key={job.id} className="flex items-center gap-3 py-2">
-            <StatusPicker label={`Durum, ${job.customer}`} value={status[job.id]} onValueChange={(next) => setStatus((s) => ({ ...s, [job.id]: next }))} />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-base font-medium text-strong">{job.customer}</span>
-              <span className="block truncate text-small text-muted">{job.job}</span>
-            </span>
-            <time className="text-small text-muted">{job.time}</time>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Notices() {
-  const [onWay, setOnWay] = useState(true);
-  const [survey, setSurvey] = useState(false);
-  return (
-    <div>
-      <Switch label="Yola Çıkınca Haber Ver" checked={onWay} onChange={(e) => setOnWay(e.currentTarget.checked)} />
-      <Switch label="İş Bitince Puan İste" checked={survey} onChange={(e) => setSurvey(e.currentTarget.checked)} />
-      <div aria-live="polite" className="mt-5 grid min-h-36 content-start gap-2">
-        {onWay ? <p className="w-fit max-w-[18rem] rounded-xl rounded-bl-sm bg-surface-raised px-4 py-2.5 text-base text-strong">Ustamız yola çıktı. Tahmini varış 10:25.</p> : null}
-        {survey ? <p className="w-fit max-w-[18rem] rounded-xl rounded-bl-sm bg-surface-raised px-4 py-2.5 text-base text-strong">İşimiz bitti. Bizi puanlar mısın?</p> : null}
-        {!onWay && !survey ? <p className="text-small text-muted">Müşteriye mesaj gitmeyecek.</p> : null}
-      </div>
-    </div>
-  );
-}
+const JOBS = {
+  a: { customer: "Nihan Erdem", job: "Kombi yıllık bakımı", place: "Bostanlı", x: 56, y: 40, status: "done" },
+  b: { customer: "Çınar Apartmanı", job: "Asansör boşluğunda su kaçağı", place: "Karşıyaka", x: 160, y: 38, status: "progress" },
+  c: { customer: "Ada Fırını", job: "Fırın bacası temizliği", place: "Alsancak", x: 296, y: 118, status: "todo" },
+  d: { customer: "Umut Kurt", job: "Klima montajı", place: "Göztepe", x: 120, y: 134, status: "todo" },
+} as const satisfies Record<string, { customer: string; job: string; place: string; x: number; y: number; status: Status }>;
+type JobId = keyof typeof JOBS;
+/* Times belong to the slot, so moving a stop gives it that slot's time. */
+const SLOTS = ["09:00", "10:30", "13:00", "15:30"];
 
 const PARTS = [
   { id: "visit", label: "Servis Ücreti", price: 600 },
@@ -85,42 +47,27 @@ const PARTS = [
 ];
 const lira = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
 
-function QuoteBuilder() {
-  const [picked, setPicked] = useState<readonly string[]>(["visit", "valve"]);
-  const total = PARTS.filter((p) => picked.includes(p.id)).reduce((sum, p) => sum + p.price, 0);
-  return (
-    <div>
-      <div className="grid">
-        {PARTS.map((part) => (
-          <Checkbox
-            key={part.id}
-            label={part.label}
-            hint={lira.format(part.price)}
-            checked={picked.includes(part.id)}
-            onChange={(e) => {
-              const on = e.currentTarget.checked;
-              setPicked((list) => (on ? [...list, part.id] : list.filter((id) => id !== part.id)));
-            }}
-          />
-        ))}
-      </div>
-      <p className="mt-4 flex items-baseline justify-between border-t border-line pt-3" aria-live="polite">
-        <span className="text-base text-muted">Teklif Toplamı</span>
-        <DigitRoll value={total} format={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }} className="text-heading font-medium text-strong" />
-      </p>
-    </div>
-  );
-}
-
-const STOPS: readonly SortableItem[] = [
-  { id: "1", label: "Bostanlı, Nihan Erdem" },
-  { id: "2", label: "Karşıyaka, Çınar Apartmanı" },
-  { id: "3", label: "Alsancak, Ada Fırını" },
-  { id: "4", label: "Göztepe, Umut Kurt" },
-];
-
 export function RuledFeatures() {
   const [started, setStarted] = useState(false);
+  const [order, setOrder] = useState<readonly JobId[]>(["a", "b", "c", "d"]);
+  const [status, setStatus] = useState<Record<JobId, Status>>(() => ({ a: JOBS.a.status, b: JOBS.b.status, c: JOBS.c.status, d: JOBS.d.status }));
+  const [onWay, setOnWay] = useState(true);
+  const [survey, setSurvey] = useState(false);
+  const [quotes, setQuotes] = useState<Partial<Record<JobId, readonly string[]>>>({});
+
+  const current = order.find((id) => status[id] === "progress") ?? order.find((id) => status[id] === "todo") ?? order[order.length - 1]!;
+  const slot = (id: JobId) => SLOTS[order.indexOf(id)]!;
+  const picked = quotes[current] ?? ["visit", "valve"];
+  const total = PARTS.filter((p) => picked.includes(p.id)).reduce((sum, p) => sum + p.price, 0);
+  const done = order.filter((id) => status[id] === "done");
+  const rated = done[done.length - 1];
+
+  const messages = [
+    ...(survey && rated ? [{ id: "survey", time: slot(rated), text: `${JOBS[rated].customer}, işimiz bitti. Bizi puanlar mısın?` }] : []),
+    ...(onWay && status[current] !== "done" ? [{ id: "way", time: slot(current), text: "Ustamız yola çıktı, birazdan kapında." }] : []),
+    ...(onWay && total > 0 && status[current] !== "done" ? [{ id: "quote", time: slot(current), text: `Teklifin hazır: ${lira.format(total)}` }] : []),
+  ];
+
   return (
     <section aria-labelledby="ruled-title" className="mx-auto w-full max-w-7xl py-12 md:px-6 md:py-20">
       <div className="flex flex-col items-start gap-5 px-4 pb-8 md:px-0 lg:flex-row lg:items-end lg:justify-between">
@@ -139,19 +86,78 @@ export function RuledFeatures() {
 
       <div className="border-y border-line md:border-x">
         <div className="grid divide-y divide-line lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:divide-x lg:divide-y-0">
-          <Cell wide title="İşin Durumu Tek Dokunuşla Değişir" text="Ekip sahadan günceller, ofis aynı anda görür.">
-            <JobBoard />
+          <Cell title="İşin Durumu Tek Dokunuşla Değişir" text="Bir işi bitir: telefon, teklif ve harita sıradaki müşteriye geçer.">
+            <ol className="grid flex-1 auto-rows-fr gap-2">
+              {order.map((id) => (
+                <li key={id} className={cn("grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-2xl px-3 py-3 ring-1 ring-inset transition-colors sm:grid-cols-[3.25rem_minmax(0,1fr)_auto_auto] sm:px-4", id === current && status[id] !== "done" ? "bg-primary-wash ring-primary" : "ring-line-soft")}>
+                  <time className="text-base font-medium text-strong tabular-nums">{slot(id)}</time>
+                  <span className="min-w-0">
+                    <span className="block truncate text-base font-medium text-strong">{JOBS[id].customer}</span>
+                    <span className="block truncate text-small text-muted">{JOBS[id].job}</span>
+                  </span>
+                  <span className="hidden text-small font-medium text-body tabular-nums sm:block">{id === current || quotes[id] ? lira.format((quotes[id] ?? picked).reduce((s, key) => s + (PARTS.find((p) => p.id === key)?.price ?? 0), 0)) : ""}</span>
+                  <span className="col-start-2 justify-self-start sm:col-start-auto sm:w-36 sm:justify-self-end [&>*]:max-w-full">
+                    <StatusPicker label={`Durum, ${JOBS[id].customer}`} value={status[id]} onValueChange={(next) => setStatus((s) => ({ ...s, [id]: next }))} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="text-small text-muted" aria-live="polite">
+              Bugün <span className="font-semibold text-strong tabular-nums">{done.length}</span> / {order.length} iş tamamlandı
+            </p>
           </Cell>
           <Cell title="Müşteri Aramadan Bilir" text="Hangi mesajın gideceğine sen karar verirsin.">
-            <Notices />
+            <Phone name={JOBS[current].customer} messages={messages} />
+            <div>
+              <Switch label="Yola Çıkınca Haber Ver" checked={onWay} onChange={(e) => setOnWay(e.currentTarget.checked)} />
+              <Switch label="İş Bitince Puan İste" checked={survey} onChange={(e) => setSurvey(e.currentTarget.checked)} />
+            </div>
           </Cell>
         </div>
-        <div className="grid divide-y divide-line border-t border-line md:grid-cols-2 md:divide-x md:divide-y-0">
-          <Cell title="Teklif Kapıda Çıkar" text="Parçayı işaretle, tutar hazır olsun.">
-            <QuoteBuilder />
+        <div className="grid divide-y divide-line border-t border-line lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <Cell title="Teklif Kapıda Çıkar" text={`${JOBS[current].customer} için parçayı işaretle, tutar müşteriye gitsin.`}>
+            <div className="grid gap-1 sm:grid-cols-2 sm:gap-x-4">
+              {PARTS.map((part) => (
+                <Checkbox
+                  key={part.id}
+                  label={part.label}
+                  hint={lira.format(part.price)}
+                  checked={picked.includes(part.id)}
+                  onChange={(e) => {
+                    const on = e.currentTarget.checked;
+                    setQuotes((all) => ({ ...all, [current]: on ? [...picked, part.id] : picked.filter((key) => key !== part.id) }));
+                  }}
+                />
+              ))}
+            </div>
+            <div className="flex flex-1 flex-col rounded-2xl bg-surface p-5">
+              <p className="flex items-baseline justify-between gap-3 text-small text-muted">
+                <span className="truncate font-medium text-strong">{JOBS[current].customer}</span>
+                <span className="shrink-0 tabular-nums">Teklif · {slot(current)}</span>
+              </p>
+              <ul className="mt-3 grid gap-2 text-base">
+                {PARTS.filter((part) => picked.includes(part.id)).map((part) => (
+                  <li key={part.id} className="flex items-baseline gap-2">
+                    <span className="text-body">{part.label}</span>
+                    <span aria-hidden className="flex-1 border-b border-dotted border-line-strong" />
+                    <span className="text-strong tabular-nums">{lira.format(part.price)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-auto flex items-baseline justify-between gap-3 border-t border-line pt-4" aria-live="polite">
+                <span className="text-base text-muted">Teklif Toplamı</span>
+                <DigitRoll value={total} format={{ style: "currency", currency: "TRY", maximumFractionDigits: 0 }} className="text-heading font-medium text-strong" />
+              </p>
+            </div>
           </Cell>
-          <Cell title="Yarının Rotasını Sen Sırala" text="Durakları sürükle ya da klavyeyle taşı.">
-            <SortableList label="Yarının Durakları" defaultItems={STOPS} undoable />
+          <Cell title="Günün Rotasını Sen Sırala" text="Durağı sürükle ya da klavyeyle taşı; saatler ve harita yeniden dizilir.">
+            <RouteMap stops={order.map((id) => ({ id, ...JOBS[id], done: status[id] === "done", current: id === current && status[id] !== "done" }))} />
+            <SortableList
+              label="Günün Durakları"
+              items={order.map((id) => ({ id, label: `${JOBS[id].place}, ${JOBS[id].customer}` }))}
+              onReorder={(next) => setOrder(next.map((item) => item.id as JobId))}
+              undoable
+            />
           </Cell>
         </div>
       </div>

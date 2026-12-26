@@ -18,6 +18,7 @@ import { Screen } from "../../_lib/Frame";
 import { ContentBar, MODELS, ROUTES, USER } from "../_shared";
 import { ScreenShell } from "../_screen-shell";
 import { LANGUAGES, TIMEZONES } from "../settings-data";
+import { AppPreview } from "./_settings-preview";
 
 const SECTIONS = [
   { id: "profil", label: "Profil", icon: <UserRound /> },
@@ -28,12 +29,12 @@ const SECTIONS = [
 ] as const;
 
 /** Bölüm: solda başlık + açıklama, sağda satırlar; bölümler arasında ince çizgisi. */
-function Section({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) {
+function Section({ id, title, description, wide, children }: { id: string; title: string; description: string; wide?: boolean; children: ReactNode }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-baslik`}
-      className="grid scroll-mt-6 grid-cols-1 gap-4 border-t border-line-soft py-8 first:border-t-0 first:pt-0 @2xl:grid-cols-[13rem_minmax(0,1fr)] @2xl:gap-10"
+      className={cn("grid scroll-mt-6 grid-cols-1 gap-4 border-t border-line-soft py-8 first:border-t-0 first:pt-0", wide ? "" : "@2xl:grid-cols-[13rem_minmax(0,1fr)] @2xl:gap-10")}
     >
       <div>
         <h2 id={`${id}-baslik`} className="text-base font-semibold text-strong">
@@ -54,6 +55,9 @@ export function SettingsScreen() {
   const [save, setSave] = useState<"idle" | "busy" | "done">("idle");
   const [errors, setErrors] = useState<{ ad?: string; eposta?: string }>({});
   const [mail, setMail] = useState<"idle" | "busy" | "done">("idle");
+  const [density, setDensity] = useState("rahat");
+  const [size, setSize] = useState(16);
+  const [calm, setCalm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [confirm, setConfirm] = useState("");
   const picker = useRef<HTMLInputElement>(null);
@@ -197,12 +201,16 @@ export function SettingsScreen() {
                   </form>
                 </Section>
 
-                <Section id="gorunum" title="Görünüm" description="Bu cihazda geçerli; renk paleti ekranı hemen değiştirir.">
-                  <div className="divide-y divide-line-soft">
+                <Section id="gorunum" title="Görünüm" description="Bu cihazda geçerli; her seçim yandaki önizlemede hemen görünür." wide>
+                  <div className="grid gap-x-8 gap-y-4 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
+                  <div className="sticky top-2 z-10 self-start @2xl:order-2 @2xl:top-4">
+                    <AppPreview compact={density === "siki"} size={size} calm={calm} />
+                  </div>
+                  <div className="min-w-0 divide-y divide-line-soft">
                     <div className="grid grid-cols-1 gap-3 py-3">
                       <div>
                         <p className="text-base font-medium text-strong">Renk Paleti</p>
-                        <p className="mt-0.5 text-small text-muted">Eylemler ve vurgular bu renge döner; sağdaki buton açık/koyu temayı değiştirir.</p>
+                        <p className="mt-0.5 text-small text-muted">Eylemler ve vurgular bu renge döner; sondaki buton açık ve koyu temayı değiştirir.</p>
                       </div>
                       <PaletteSwitcher initialPalette={PALETTE} initialTheme={DEFAULT_THEME} floating={false} className="w-fit max-w-full shadow-raised" />
                     </div>
@@ -211,7 +219,8 @@ export function SettingsScreen() {
                         name="yogunluk"
                         legend="Yoğunluk"
                         orientation="horizontal"
-                        defaultValue="rahat"
+                        value={density}
+                        onChange={setDensity}
                         options={[
                           { value: "rahat", label: "Rahat", hint: "Satırlar arası geniş" },
                           { value: "siki", label: "Sıkı", hint: "Ekrana daha çok satır sığar" },
@@ -222,7 +231,8 @@ export function SettingsScreen() {
                       <Slider
                         label="Yazı Boyutu"
                         hint="Sohbet ve tablo metinleri, piksel"
-                        defaultValue={16}
+                        value={size}
+                        onValueChange={(value) => setSize(Array.isArray(value) ? value[0] : value)}
                         min={14}
                         max={20}
                         step={1}
@@ -230,7 +240,8 @@ export function SettingsScreen() {
                         showMarkLabels
                       />
                     </div>
-                    <Switch label="Hareketi Azalt" hint="Geçiş animasyonlarını kapatır." />
+                    <Switch label="Hareketi Azalt" hint="Geçiş animasyonlarını kapatır." checked={calm} onChange={(event) => setCalm(event.target.checked)} />
+                  </div>
                   </div>
                 </Section>
 

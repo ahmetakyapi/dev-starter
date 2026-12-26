@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Görselin tamamen kapladığı koyu yuvarlak kart: cam künye hapı, kaydet toggle'ı (`aria-pressed`), alt örtüde başlık, puan ve ülke çipleri, fiyat satırı ve tam genişlik açık hap eylem. Metin iki temada da sabit açık (`text-on-brand`, örtü `--color-scrim`). `OfferRow` kartları kendi kayan sırasına dizer; kenar buğusu isteniyorsa `OfferRow` yerine `EdgeBlur scrollable` (kayan şeridi `EdgeBlur` ile sarmalama: kenarlar hep buğulu kalır). Manzara turu.",
+          "Görselin tamamen kapladığı koyu yuvarlak kart: cam künye hapı, kaydet toggle'ı (`aria-pressed`), alt örtüde başlık, puan ve ülke çipleri, fiyat satırı ve tam genişlik açık hap eylem. Metin iki temada da sabit açık (`text-on-brand`, örtü `--color-scrim`). `OfferRow` kartları kendi kayan sırasına dizer; kenar buğusu isteniyorsa `OfferRow` yerine `EdgeBlur scrollable` (kayan şeridi `EdgeBlur` ile sarmalama: kenarlar hep buğulu kalır).",
       },
     },
   },

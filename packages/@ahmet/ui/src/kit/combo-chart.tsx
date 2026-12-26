@@ -89,7 +89,7 @@ export function ComboChart({
   const barTone = (bars.series ?? 1) - 1;
   const lineTone = (line.series ?? 3) - 1;
   const formatter = (mm: Measure, compact = false) =>
-    new Intl.NumberFormat("tr-TR", compact ? { ...mm.format, notation: "compact", maximumFractionDigits: 1 } : mm.format);
+    new Intl.NumberFormat("tr-TR", compact ? { ...mm.format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 } : mm.format);
   const barFull = formatter(bars);
   const lineFull = formatter(line);
   const barCompact = formatter(bars, true);

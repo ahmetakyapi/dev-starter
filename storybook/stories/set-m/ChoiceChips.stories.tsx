@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { ChoiceChips, type Choice } from "@/components/ui/choice-chips";
+import { testOnly } from "../_lib/testOnly";
 
 const OPTIONS: Choice[] = [
   { value: "gaz", label: "Gazlı Isıtma" },
@@ -44,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Dört Seçimle Sınırlı",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("2 seçildi")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Sıcak Su Kazanı" }));
@@ -54,5 +55,5 @@ export const Default: Story = {
     await expect(canvas.getByRole("button", { name: "Güneş Panelleri" })).toBeDisabled();
     await userEvent.click(canvas.getByRole("button", { name: "Gazlı Isıtma" }));
     await expect(canvas.getByRole("button", { name: "Güneş Panelleri" })).toBeEnabled();
-  },
+  }),
 };

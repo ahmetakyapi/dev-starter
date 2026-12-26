@@ -3,14 +3,12 @@ import { SectionHeading } from "./SectionHeading";
 import { TestimonialPicker } from "./TestimonialPicker";
 
 /*
- * Görüşler: FERAH bölüm. Kart yok, kuyu yok: alıntı sayfa zemininde büyük
- * puntoyla, kişiler altta sekme. Yoğun bento (Özellikler) ve gri bant (Nasıl
- * Çalışır) arasında sayfanın sesini alçaltan yer. Avatar fotoğrafı yoksa
- * baş harfler pastel veri renginde (sahte yüz yok).
+ * Testimonials: one person at a time, with the sentence, a drawn portrait and
+ * what changed for them. It sits between the dense feature tiles and pricing.
  */
 export function Testimonials() {
   return (
-    <section aria-labelledby="gorusler-baslik" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+    <section aria-labelledby="gorusler-baslik" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-28">
       <SectionHeading id="gorusler-baslik" title={testimonials.title} />
       <div className="mt-12">
         <TestimonialPicker items={testimonials.items} label={testimonials.pick} />

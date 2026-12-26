@@ -40,7 +40,7 @@ export function KeyValueListCell() {
         items={[
           { label: "Kanal", value: "Web Mağaza" },
           { label: "Sipariş No", value: "KK-3105", mono: true, action: <CopyButton value="KK-3105" label="Sipariş numarasını kopyala" /> },
-          { label: "Bakiye", value: "1.920,00 ₺", tone: "danger" },
+          { label: "Bakiye", value: "₺1.920,00", tone: "danger" },
         ]}
       />
     </Cell>

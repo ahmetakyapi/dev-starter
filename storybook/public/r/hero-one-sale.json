@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-one-sale",
+  "type": "registry:block",
+  "title": "Tek Satış",
+  "description": "Başlığın çevresindeki dört kart aynı satışı anlatır; aşama seçildikçe dördü birden güncellenir.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.51.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/announcement.json",
+    "https://dev-starter-storybook.vercel.app/r/float-cards.json",
+    "https://dev-starter-storybook.vercel.app/r/pattern-bg.json",
+    "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/hero-one-sale.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { FloatCardsHero as FloatCardsHeroBase } from \"@/components/blocks/hero-one-sale/hero-float-cards\";\n\nexport function FloatCardsHero(props: Partial<ComponentProps<typeof FloatCardsHeroBase>>) {\n  return (\n    <BlockRoot>\n      <FloatCardsHeroBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-one-sale.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_hero-float-cards.tsx",
+      "content": "\"use client\";\n\nimport { ArrowRight, CalendarClock, Check, FileText, ReceiptText, Target } from \"lucide-react\";\nimport { useState, type CSSProperties, type ReactNode } from \"react\";\nimport { Announcement } from \"@/components/ui/announcement\";\nimport { FloatCards } from \"@/components/ui/float-cards\";\nimport { PatternBackground } from \"@/components/ui/pattern-bg\";\nimport { ToneText } from \"@/components/ui/tone-text\";\nimport { cn } from \"@/lib/ds-utils\";\nimport { PRIMARY_BTN, SECOND_BTN } from \"@/components/blocks/hero-one-sale/heroes-shared\";\n\n/* 2 — Süzülen kartlar ----------------------------------------------------- */\n\n/** One sample deal, told by four parts of the product. Index = stage. */\nconst STAGES = [\n  { name: \"Görüşme\", next: \"Teklifi Gönder\", date: \"14 Ocak\", quote: \"Taslak\", weight: 0.2, invoice: \"Teklif Bekleniyor\", said: \"Görüşme kaydedildi\" },\n  { name: \"Teklif\", next: \"Onay için Ara\", date: \"17 Ocak\", quote: \"Gönderildi\", weight: 0.4, invoice: \"Taslak Hazır\", said: \"Teklif gönderildi\" },\n  { name: \"Onay\", next: \"Ödemeyi Hatırlat\", date: \"1 Şubat\", quote: \"Onaylandı\", weight: 1, invoice: \"Kesildi\", said: \"Teklif onaylandı\" },\n  { name: \"Tahsilat\", next: \"Yenilemeyi Konuş\", date: \"12 Mart\", quote: \"Onaylandı\", weight: 1, invoice: \"Ödendi\", said: \"Tahsilat işlendi\" },\n] as const;\nconst AMOUNT = 180_000;\nconst BOOKED = 1_160_000;\nconst GOAL = 1_500_000;\nconst money = (value: number) => `₺${value.toLocaleString(\"tr-TR\")}`;\n\n/* Cards drift into place once; the one the stage is about then straightens and lifts. */\nconst CSS = `\n@keyframes deal-drift { from { translate: var(--dx) var(--dy); } to { translate: 0 0; } }\n.deal-card { rotate: var(--r); transition: rotate .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1), box-shadow .3s; animation: deal-drift 1.4s cubic-bezier(.22,1,.36,1) both; }\n.deal-card[data-now] { rotate: 0deg; transform: translateY(-6px); box-shadow: 0 0 0 2px var(--primary), var(--shadow-overlay); }\n@media (min-width: 80rem) { .deal-card { position: absolute; width: 16rem; } }\n@media (max-width: 47.99rem) { .deal-card { rotate: 0deg; } .deal-card[data-now] { transform: none; } }\n@media (prefers-reduced-motion: reduce) { .deal-card { animation: none; transition: none; } }`;\n\nfunction DealCard({ now, icon, title, className, at, children }: { now: boolean; icon: ReactNode; title: string; className: string; at: [r: string, dx: string, dy: string]; children: ReactNode }) {\n  return (\n    <li\n      data-now={now || undefined}\n      className={cn(\"deal-card flex min-w-0 flex-col rounded-(--ds-radius-2xl) border border-line bg-overlay p-3 text-left shadow-floating sm:p-4\", className)}\n      style={{ \"--r\": at[0], \"--dx\": at[1], \"--dy\": at[2] } as CSSProperties}\n    >\n      <p className=\"flex items-center gap-2 text-small text-muted [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-primary-ink\">\n        {icon}\n        {title}\n      </p>\n      {children}\n    </li>\n  );\n}\n\nconst Chip = ({ done, children }: { done: boolean; children: ReactNode }) => (\n  <span className={cn(\"mt-2 inline-flex w-fit items-center gap-1.5 rounded-full px-2.5 py-0.5 text-small font-medium\", done ? \"bg-success-wash text-success\" : \"bg-surface-raised text-body\")}>\n    {done ? <Check aria-hidden className=\"size-3.5\" /> : null}\n    {children}\n  </span>\n);\n\nexport function FloatCardsHero() {\n  const [stage, setStage] = useState(1);\n  const now = STAGES[stage];\n  const share = AMOUNT * now.weight;\n  const total = BOOKED + share;\n\n  return (\n    <section className=\"relative isolate bg-page\">\n      <style href=\"sample-deal-cards\" precedence=\"default\">\n        {CSS}\n      </style>\n      <PatternBackground pattern=\"dot-grid\" fade=\"center\" tone=\"primary\" className=\"-z-10\" />\n      <div className=\"flex justify-center px-4 pt-6\">\n        <Announcement href=\"#ozellikler\" tag=\"Yeni\">\n          Dört Yeni Rapor Şablonu Yayında\n        </Announcement>\n      </div>\n      <FloatCards>\n        <div className=\"relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-8 pb-10 sm:px-6 xl:min-h-[38rem] xl:justify-center\">\n          <div className=\"relative z-10 max-w-2xl text-center\">\n            <ToneText as=\"h1\" className=\"text-display font-medium sm:text-hero\">\n              <span className=\"block\">Satışı Bir Kez İşle</span> <em className=\"font-display\">Her Yerde</em> Görünsün\n            </ToneText>\n            <p className=\"mx-auto mt-4 max-w-md text-lead text-muted\">Aday, teklif, hedef ve tahsilat aynı satıştan beslenir; ekip aynı sayıya bakar.</p>\n            <div className=\"mt-6 flex flex-wrap justify-center gap-3\">\n              <a href=\"#fiyat\" className={PRIMARY_BTN}>\n                Ücretsiz Dene\n                <ArrowRight aria-hidden className=\"size-4\" />\n              </a>\n              <a href=\"#ozellikler\" className={SECOND_BTN}>\n                Nasıl Çalışır\n              </a>\n            </div>\n            <fieldset className=\"mx-auto mt-8 max-w-xl\">\n              <legend className=\"mx-auto text-small text-muted\">Ege Lojistik Satışını İlerlet, Kartları İzle</legend>\n              <div className=\"mt-2 grid grid-cols-4 gap-1 rounded-full border border-line bg-overlay p-1 shadow-raised\">\n                {STAGES.map((item, i) => (\n                  <label\n                    key={item.name}\n                    className={cn(\n                      \"flex min-h-11 cursor-pointer items-center justify-center rounded-full px-1 text-base font-medium transition-colors has-focus-visible:ring-2 has-focus-visible:ring-line-focus has-focus-visible:ring-offset-2\",\n                      i === stage ? \"bg-primary text-on-primary\" : i < stage ? \"bg-primary-wash text-primary-ink\" : \"text-body hover:bg-surface\",\n                    )}\n                  >\n                    <input type=\"radio\" name=\"deal-stage\" value={item.name} checked={i === stage} onChange={() => setStage(i)} className=\"sr-only\" />\n                    {item.name}\n                  </label>\n                ))}\n              </div>\n            </fieldset>\n            <p role=\"status\" className=\"mt-3 min-h-12 text-base text-body\">\n              {now.said}. Ay sonu tahmini {money(total)}, sıradaki iş {now.date} günü.\n            </p>\n          </div>\n\n          <ul aria-label=\"Aynı Satışın Dört Görünümü, Örnek Veri\" className=\"mt-4 grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-5 xl:static xl:mt-0 xl:contents\">\n            <DealCard now={stage === 0} icon={<CalendarClock aria-hidden />} title=\"Aday Kartı\" className=\"xl:top-10 xl:left-6\" at={[\"-4deg\", \"3rem\", \"2rem\"]}>\n              <p className=\"mt-2 text-read font-semibold text-strong\">Ege Lojistik</p>\n              <p className=\"text-small text-muted\">Selin Aksoy, Operasyon</p>\n              <p className=\"mt-3 border-t border-line-soft pt-3 text-small text-muted\">Sıradaki İş · {now.date}</p>\n              <p className=\"text-base font-medium text-strong\">{now.next}</p>\n            </DealCard>\n            <DealCard now={stage === 1} icon={<FileText aria-hidden />} title=\"Teklif\" className=\"xl:top-16 xl:right-6\" at={[\"3deg\", \"-3rem\", \"2rem\"]}>\n              <p className=\"mt-2 text-heading font-semibold text-strong tabular-nums\">{money(AMOUNT)}</p>\n              <p className=\"text-small text-muted\">40 araçlık filo takibi</p>\n              <Chip done={stage >= 2}>{now.quote}</Chip>\n            </DealCard>\n            <DealCard now={stage === 2} icon={<Target aria-hidden />} title=\"Ocak Hedefi\" className=\"xl:bottom-14 xl:left-10\" at={[\"3deg\", \"3rem\", \"-2rem\"]}>\n              <p className=\"mt-2 text-heading font-semibold text-strong tabular-nums\">{money(total)}</p>\n              <div aria-hidden className=\"mt-2 flex h-2.5 overflow-hidden rounded-full bg-chart-track\">\n                <span className=\"bg-primary/45\" style={{ width: `${(BOOKED / GOAL) * 100}%` }} />\n                <span className=\"bg-primary transition-[width] duration-500\" style={{ width: `${(share / GOAL) * 100}%` }} />\n              </div>\n              <p className=\"mt-2 text-small text-muted\">Bu satıştan {money(share)}</p>\n            </DealCard>\n            <DealCard now={stage === 3} icon={<ReceiptText aria-hidden />} title=\"Fatura\" className=\"xl:right-10 xl:bottom-10\" at={[\"-3deg\", \"-3rem\", \"-2rem\"]}>\n              <p className=\"mt-2 text-read font-semibold text-strong tabular-nums\">EL-2026-014</p>\n              <p className=\"text-small text-muted\">Vade 1 Şubat</p>\n              <Chip done={stage === 3}>{now.invoice}</Chip>\n            </DealCard>\n          </ul>\n        </div>\n      </FloatCards>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-one-sale/hero-float-cards.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_heroes-shared.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\nexport const PRIMARY_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\n/** The main action on a full-bleed scene: neutral, so no palette argues with the picture. */\nexport const SCENE_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full bg-on-brand px-5 text-base font-medium text-chart-ink shadow-raised transition-colors outline-none hover:bg-on-brand/90 focus-visible:ring-2 focus-visible:ring-on-brand focus-visible:ring-offset-2\";\nexport const SECOND_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full border border-line bg-overlay px-5 text-base font-medium text-strong shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\n\nexport const Brand = ({ children, tone = \"default\" }: { children: ReactNode; tone?: \"default\" | \"media\" }) => (\n  <span className={cn(\"text-read font-bold tracking-tight\", tone === \"media\" ? \"text-on-brand\" : \"text-strong\")}>{children}</span>\n);\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-one-sale/heroes-shared.tsx"
+    }
+  ],
+  "categories": [
+    "hero"
+  ],
+  "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"violet\"> yaz.",
+  "meta": {
+    "storyId": "sample-heroes--floating-cards",
+    "example": "hero-one-sale",
+    "usage": "import { FloatCardsHero } from \"@/components/blocks/hero-one-sale\";\n\n<FloatCardsHero />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/hero-one-sale.tsx",
+      "components/blocks/hero-one-sale/hero-float-cards.tsx",
+      "components/blocks/hero-one-sale/heroes-shared.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/announcement.tsx",
+      "components/ui/float-cards.tsx",
+      "components/ui/pattern-bg.tsx",
+      "components/ui/tone-text.tsx",
+      "components/ui/close-button.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

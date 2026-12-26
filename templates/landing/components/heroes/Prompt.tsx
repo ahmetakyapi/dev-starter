@@ -4,6 +4,7 @@ import { EdgeBlur } from "@/components/ui/edge-blur";
 import { OfferCard } from "@/components/ui/offer-card";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { PromptField } from "./PromptField";
+import { TripPlanner, type Trip } from "./TripPlanner";
 import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
 
 /** Kapsam çiplerinin ikonu (içerikte ikon tutulmaz: düz veri kalır). */
@@ -17,6 +18,9 @@ const SCOPE_ICONS: Record<string, ReactNode> = {
 const SCOPE_FALLBACK: readonly ReactNode[] = Object.values(SCOPE_ICONS);
 
 /**
+ * `scene.trips` verilince şablon kartları yerine planın kendisi durur: harita ve
+ * gün gün rota (`TripPlanner`).
+ *
  * prompt: "anlat, gerisini o yapsın". Ortalı künye hapı + sıkı başlık, altında
  * NİYET ÇUBUĞU (`PromptBar`: yaz → kapsam çiplerini aç/kapa → gönder) ve
  * hemen altında kenarları kademeli buğulu (`EdgeBlur`) yatay şablon kartı
@@ -33,9 +37,24 @@ const SCOPE_FALLBACK: readonly ReactNode[] = Object.values(SCOPE_ICONS);
  * GET ile gider (`q`, `kapsam`). Gerçek üründe o adres planlayıcının kendisi.
  * Kartların sayıları ÖRNEK. Başlık (LCP) düz metin.
  */
-export function PromptHero({ copy, scene }: HeroProps<HeroScene<"prompt">>) {
+export function PromptHero({ copy, scene }: HeroProps<HeroScene<"prompt"> & { trips?: readonly Trip[] }>) {
   const c = { ...hero, ...copy };
   const p = scene ?? heroScenes.prompt;
+  if (scene?.trips) {
+    return (
+      <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
+        <div aria-hidden className="prompt-mist pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]" />
+        <div className="mx-auto grid max-w-5xl justify-items-center px-4 pt-10 pb-12 text-center sm:px-6">
+          <h1 className="text-display font-semibold text-balance text-strong" style={{ letterSpacing: "-0.04em" }}>
+            {c.title.map((line) => <span key={line.text} className="block">{line.text}</span>)}
+          </h1>
+          <p className="mt-3 mb-6 max-w-xl text-read text-body text-pretty">{c.description}</p>
+          <TripPlanner trips={scene.trips} placeholder={p.placeholder} submitLabel={p.submitLabel} emptyMessage={p.emptyMessage} scopes={p.scopes} listLabel={p.listLabel} />
+          <p className="mt-3 text-micro text-muted">{SAMPLE_NOTE}</p>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
       <div aria-hidden className="prompt-mist pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]" />

@@ -5,6 +5,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SelectionAction, SelectionBar } from "@/components/ui/selection-bar";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const ROWS = ["PSL-1186 · Siparişimiz hâlâ teslim edilmedi", "PSL-1185 · Proformada çift KDV", "PSL-1184 · Toplu yenileme teklifi", "PSL-1183 · Ödeme adımı hata veriyor"];
 
@@ -60,7 +61,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
     await expect(page.queryByRole("toolbar")).toBeNull();
@@ -75,7 +76,7 @@ export const Default: Story = {
     await userEvent.click(within(bar).getByRole("button", { name: /Arşivle/ }));
     await expect(canvas.getByText("2 talep: arşivlendi")).toBeVisible();
     await waitFor(() => expect(page.queryByRole("toolbar")).toBeNull());
-  },
+  }),
 };
 
 export const EscapeClears: Story = {

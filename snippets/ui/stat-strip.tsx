@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
  * Yapı: `dl`; her öğe `dt` etiket + `dd` değer. Görsel sıra ters (değer
  * üstte), DOM sırası etiket-değer: ekran okuyucu "Aktif Kullanıcı, 50K+" der.
  *
- * Düzen: telefonda iki sütun (ayraçsız; 3 öğe 2+1 dizilir), `sm` üstünde tek
- * satır ve `divided` ise kıl çizgili ayraç (yalnız satırın İLK öğesi hariç
+ * Düzen KENDİ genişliğine bakar (`@container`), pencereye değil: dar kutuda iki
+ * sütun (ayraçsız; 3 öğe 2+1 dizilir), 32rem üstünde tek satır ve `divided` ise kıl çizgili ayraç (yalnız satırın İLK öğesi hariç
  * her öğenin soluna). Uzun değer satır sonunda kırılır (`text-balance`). `tone="dark"` ters yüzey (`bg-strong`) üstü; renk `text-page`.
  * `numberClassName`: sayının fontu (varsayılan display; serif vurgu için
  * projenin vurgu font sınıfını ver).
@@ -47,24 +47,26 @@ export function StatStrip({
 }) {
   const dark = tone === "dark";
   const perRow = items.length >= 4 ? 4 : items.length === 3 ? 3 : 2;
-  const cols = perRow === 4 ? "sm:grid-cols-4" : perRow === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+  const cols = perRow === 4 ? "@lg:grid-cols-4" : perRow === 3 ? "@lg:grid-cols-3" : "@lg:grid-cols-2";
   return (
-    <dl className={cn("grid grid-cols-2 gap-y-10", cols, className)}>
-      {items.map((item, index) => (
-        <div
-          key={index}
-          className={cn(
-            // justify-end = top in a reversed column: the numbers share a line even if one label wraps.
-            "flex min-w-0 flex-col-reverse items-center justify-end gap-2 px-4 text-center",
-            divided && index % perRow !== 0 && (dark ? "sm:border-l sm:border-page/25" : "sm:border-l sm:border-line"),
-          )}
-        >
-          <dt className={cn("text-base text-balance", dark ? "text-page/70" : "text-soft")}>{item.label}</dt>
-          <dd className={cn("max-w-full text-heading tracking-tight [overflow-wrap:anywhere] sm:text-display", numberClassName, dark ? "text-page" : "text-strong")}>
-            {item.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className={cn("@container w-full", className)}>
+      <dl className={cn("grid grid-cols-2 gap-y-10", cols)}>
+        {items.map((item, index) => (
+          <div
+            key={index}
+            className={cn(
+              // justify-end = top in a reversed column: the numbers share a line even if one label wraps.
+              "flex min-w-0 flex-col-reverse items-center justify-end gap-2 px-3 text-center @3xl:px-4",
+              divided && index % perRow !== 0 && (dark ? "@lg:border-l @lg:border-page/25" : "@lg:border-l @lg:border-line"),
+            )}
+          >
+            <dt className={cn("text-base text-balance", dark ? "text-page/70" : "text-soft")}>{item.label}</dt>
+            <dd className={cn("max-w-full text-heading tracking-tight [overflow-wrap:anywhere] @3xl:text-display", numberClassName, dark ? "text-page" : "text-strong")}>
+              {item.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

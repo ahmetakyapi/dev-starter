@@ -96,10 +96,14 @@ export function UsagePricing({
       <p className="mt-2 max-w-xl text-read text-muted">Haberci ile e-posta ve SMS gönderiminin aylık tutarı. Fiyatlar örnektir, KDV hariçtir.</p>
 
       <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <form aria-label="Kullanımın" onSubmit={(e) => e.preventDefault()} className="flex min-w-0 flex-col justify-between gap-6 rounded-2xl bg-surface p-5 md:p-6">
-          <Slider label="Aylık Mesaj" value={messages} onValueChange={(v) => { setMessages(v as number); setSent(false); }} min={0} max={MAX} step={10_000} marks={[INCLUDED, 500_000, LIMIT]} />
-          <NumberField label="Kullanıcı Sayısı" value={seats} onValueChange={(v) => setSeats(v ?? 1)} min={1} max={500} />
-          <div className="grid gap-1.5">
+        <form aria-label="Kullanımın" onSubmit={(e) => e.preventDefault()} className="flex min-w-0 flex-col divide-y divide-line rounded-2xl bg-surface px-5 md:px-6 *:flex *:flex-auto *:flex-col *:justify-center *:py-5">
+          <div>
+            <Slider label="Aylık Mesaj" value={messages} onValueChange={(v) => { setMessages(v as number); setSent(false); }} min={0} max={MAX} step={10_000} marks={[INCLUDED, 500_000, LIMIT]} />
+          </div>
+          <div>
+            <NumberField label="Kullanıcı Sayısı" value={seats} onValueChange={(v) => setSeats(v ?? 1)} min={1} max={500} />
+          </div>
+          <div className="gap-1.5">
             <span className="text-small font-semibold text-strong">Kayıt Saklama Süresi</span>
             <SegmentedControl
               aria-label="Kayıt Saklama Süresi"
@@ -112,7 +116,9 @@ export function UsagePricing({
               ]}
             />
           </div>
-          <Switch label="Öncelikli Destek" hint={`Aylık ${lira.format(SUPPORT)}`} checked={support} onChange={(e) => setSupport(e.currentTarget.checked)} />
+          <div>
+            <Switch label="Öncelikli Destek" hint={`Aylık ${lira.format(SUPPORT)}`} checked={support} onChange={(e) => setSupport(e.currentTarget.checked)} />
+          </div>
         </form>
 
         <div className="flex min-w-0 flex-col rounded-2xl bg-overlay p-5 shadow-raised ring-1 ring-line-soft md:p-8">

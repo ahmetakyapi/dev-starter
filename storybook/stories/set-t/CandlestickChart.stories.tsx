@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { CandlestickChart, type Candle } from "@/components/ui/candlestick-chart";
 import { ChartCard } from "@/components/ui/chart-card";
+import { testOnly } from "../_lib/testOnly";
 
 /* Uydurma ama tutarlı veri: tohumlu sayı üreteci, hafta sonları atlanır. */
 function uret(adet: number, baslangic: number, tohum: number): Candle[] {
@@ -43,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "AYDK mum grafiği: yükselen mum içi boş, düşen mum dolu (yalnız renge dayanmaz); altında hacim şeridi, son kapanışta kesik çizgi ve eksende etiketi, artı imleç ve üstte tarih / A-Y-D-K okuma satırı. Odaklanıp ok tuşlarıyla mum mum gezilir; özet ve bütün veri `sr-only` tabloda. Örnek veri uydurmadır. Canlı Karo turu.",
+          "AYDK mum grafiği: yükselen mum içi boş, düşen mum dolu (yalnız renge dayanmaz); altında hacim şeridi, son kapanışta kesik çizgi ve eksende etiketi, artı imleç ve üstte tarih / A-Y-D-K okuma satırı. Odaklanıp ok tuşlarıyla mum mum gezilir; özet ve bütün veri `sr-only` tabloda. Örnek veri uydurmadır.",
       },
     },
   },
@@ -69,7 +70,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const table = canvas.getByRole("table", { name: "Karo Endeksi Günlük" });
     await expect(within(table).getAllByRole("row")).toHaveLength(GUNLUK.length + 1);
@@ -84,7 +85,7 @@ export const Default: Story = {
     await expect(canvasElement.querySelector("[data-readout]")).toHaveTextContent("6 Ekim 2026");
     await userEvent.keyboard("{Escape}");
     await expect(canvasElement.querySelector("[data-readout]")).toHaveTextContent(/Aralık 2026/);
-  },
+  }),
 };
 
 export const Intraday: Story = {

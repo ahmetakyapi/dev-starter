@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { TickRuler } from "@/components/ui/tick-ruler";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /** Gece yarısından dakika → "09:45". */
 const hhmm = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
@@ -46,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Saat",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const slider = within(canvasElement).getByRole("slider", { name: "Toplantı Saati" });
     await expect(slider).toHaveAttribute("aria-valuetext", "Saat 09:45");
     slider.focus();
@@ -56,7 +57,7 @@ export const Default: Story = {
     await expect(slider).toHaveAttribute("aria-valuetext", "Saat 09:15");
     await userEvent.keyboard("{Home}");
     await expect(slider).toHaveAttribute("aria-valuetext", "Saat 08:00");
-  },
+  }),
 };
 
 export const Temperature: Story = {

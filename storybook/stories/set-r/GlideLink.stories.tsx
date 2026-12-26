@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Metin içi bağlantı: dinlenmede ince kıl alt çizgi, üzerine gelince ya da odakta metin rengindeki çizgi soldan sağa süpürülür (450 ms, `--ease-brand`). Dış bağlantı kendiliğinden yeni sekmede açılır ve bunu ekran okuyucuya söyler. Logo duvarı yerine altı çizili düz müşteri listesi için. Sakin Akış turu.",
+          "Metin içi bağlantı: dinlenmede ince kıl alt çizgi, üzerine gelince ya da odakta metin rengindeki çizgi soldan sağa süpürülür (450 ms, `--ease-brand`). Dış bağlantı kendiliğinden yeni sekmede açılır ve bunu ekran okuyucuya söyler. Logo duvarı yerine altı çizili düz müşteri listesi için.",
       },
     },
   },

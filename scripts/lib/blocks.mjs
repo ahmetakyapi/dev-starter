@@ -21,6 +21,7 @@ const CATALOG = join(STORIES, 'examples', 'catalog.ts')
 export const loadCatalog = () => import(pathToFileURL(CATALOG).href)
 const HERO_COPY = join(STORIES, 'examples', 'hero-copy.ts')
 export const loadHeroCopy = () => import(pathToFileURL(HERO_COPY).href)
+const loadPalettes = () => import(pathToFileURL(join(STORIES, 'examples', 'palettes.ts')).href)
 
 /**
  * The catalog copy of one hero as a module of the installed project: the same
@@ -197,6 +198,7 @@ export function BlockRoot({ children, contents = false }: { children: ReactNode;
 export async function addBlocks({ baseUrl, schema, items, dependencyName, npmSpec, errors }) {
   const { EXAMPLES } = await loadCatalog()
   const { HERO_CATALOG } = await loadHeroCopy()
+  const { examplePalette } = await loadPalettes()
   const url = (name) => `${baseUrl}/${name}.json`
   const nameOf = (dependencyUrl) => dependencyUrl.slice(baseUrl.length + 1, -'.json'.length)
   const specName = (spec) => spec.replace(/(?<=.)@[^@/]*$/, '')
@@ -312,6 +314,8 @@ export async function addBlocks({ baseUrl, schema, items, dependencyName, npmSpe
       registryDependencies: [...new Set(registry)].map(url),
       files,
       categories: [example.kind],
+      // `shadcn add` prints this after writing: the colour is the one step the files cannot take.
+      ...(examplePalette(id) === 'signature' ? {} : { docs: `Önizlemedeki renk için app/layout.tsx içinde <html data-palette="${examplePalette(id)}"> yaz.` }),
       meta: {
         storyId,
         example: id,

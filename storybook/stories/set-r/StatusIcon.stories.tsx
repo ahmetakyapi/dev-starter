@@ -47,7 +47,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "İş ya da talep durumunu ŞEKİLLE söyleyen ikon: Ön İnceleme kesik daire, Yapılacak halka, Sürüyor yarım dolu, Engel Var duraklat, Tamamlandı tik, İptal çapraz. Renk ikinci işaret (renk körlüğüne dayanıklı). Durum değişince yay dolar, tik çizilir (280 ms; hareket azaltmada anında). `StatusPicker`: gri hap tetikleyici + klavyeyle gezilen liste. Sakin Akış turu.",
+          "İş ya da talep durumunu ŞEKİLLE söyleyen ikon: Ön İnceleme kesik daire, Yapılacak halka, Sürüyor yarım dolu, Engel Var duraklat, Tamamlandı tik, İptal çapraz. Renk ikinci işaret (renk körlüğüne dayanıklı). Durum değişince yay dolar, tik çizilir (280 ms; hareket azaltmada anında). `StatusPicker`: gri hap tetikleyici + klavyeyle gezilen liste.",
       },
     },
   },

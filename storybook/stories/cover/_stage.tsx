@@ -6,6 +6,7 @@ import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { href } from "../_lib/href";
 import { COVER_PICKS, EXAMPLES, KINDS, type Example } from "../examples/catalog";
+import { OWN_PALETTE } from "../examples/palettes";
 import { DEVICES, DeviceFrame, type Device } from "../examples/Frame";
 
 /**
@@ -60,10 +61,10 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
   const canPlay = !reduce && !AUTOMATED;
   const playing = canPlay && !stopped;
   const drawn = live && shown === example.storyId && arrived === example.id;
-  // The pictures are taken in the signature palette, at desktop size.
+  // The pictures are taken in each example's own colour, at desktop size.
   const covered = !drawn && device === "desktop";
   // Until the first live document is drawn the picture stays, whatever colour is chosen meanwhile.
-  const pictured = !live || !shown || palette === "signature";
+  const pictured = !live || !shown || palette === OWN_PALETTE;
   // The live document changes behind the picture, once the picture covers it: switching at once
   // showed the document's loading skeleton while the picture was still rising.
   const behind = (covered && PICKS.find((pick) => pick.id === arrived)) || example;

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { TabLinks, Tabs, type TabItem } from "@/components/ui/tabs";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const panel = (text: string) => <p className="text-base text-body">{text}</p>;
 
@@ -44,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const first = canvas.getByRole("tab", { name: "Genel Bakış" });
     await userEvent.click(first);
@@ -56,7 +57,7 @@ export const Default: Story = {
     // Devre dışı "Arşiv" atlanır, sondan başa döner.
     await userEvent.keyboard("{ArrowRight}{ArrowRight}");
     await expect(first).toHaveAttribute("aria-selected", "true");
-  },
+  }),
 };
 
 export const Underline: Story = { name: "Alt Çizgi", args: { variant: "underline", "aria-label": "Rapor Türü" } };

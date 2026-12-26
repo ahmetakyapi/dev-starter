@@ -477,6 +477,16 @@ export const Landing: Story = {
     await userEvent.click(canvas.getByRole("switch", { name: /Yardımcı Simge/ }));
     await userEvent.click(await canvas.findByRole("button", { name: "Yardımcı Simgeye Merhaba de" }));
     await canvas.findByText("Merhaba!");
+    // At the end of the page the fixed menu steps aside instead of covering the footer.
+    const menu = canvas.getByRole("navigation", { name: "Ana menü" }).closest("header")!;
+    const footer = canvasElement.querySelector("#tanitim-alt")!;
+    // The footer is shorter than a desktop viewport: room below lets it reach the top, as on a phone.
+    const room = footer.appendChild(Object.assign(document.createElement("div"), { style: "height: 100vh" }));
+    footer.scrollIntoView({ block: "start" });
+    await waitFor(() => expect(menu).toHaveAttribute("data-yield"));
+    room.remove();
+    window.scrollTo({ top: 0 });
+    await waitFor(() => expect(menu).not.toHaveAttribute("data-yield"));
     await settle(globals);
   }),
 };
@@ -485,12 +495,12 @@ export const Portfolio: Story = {
   name: "Portfolyo",
   render: () => <PortfolyoPage />,
   parameters: {
-    // Sabit cetvel ve yüzen süzgeç çubuğu belge sayfasının üstüne binmesin.
+    // Uzun sayfa belge içinde kendi çerçevesinde durur.
     docs: {
       story: { inline: false, height: "900px" },
       description: {
         story:
-          "Sakin Akış dilinin örnek sayfası (`design-directions.md` → `sakin-akis`): Pusula'nın tasarım liderinin kişisel sayfası. Profil açılışı (tazelik satırı, anlamına göre oynayan ikonlar, e-postayı kopyala), altı çizili müşteri listesi, sekmeler: Akış (Akış ↔ Döşeme, süzgeç, karıştır; kaydırınca buğudan netleşen kartlar, büyütme, beğeni), Notlar, Vakalar (doğrulanabilir sayı + katkı takvimi), Lab (noktalı sahnede canlı bileşen). Süzgeç çubuğu aşağı kaydırınca saklanır; sol kenarda çizgi cetveli.",
+          "Sakin Akış dilinin örnek sayfası (`design-directions.md` → `sakin-akis`): Pusula'nın tasarım liderinin kişisel sayfası. Profil açılışı (tazelik satırı, anlamına göre oynayan ikonlar, e-postayı kopyala), altı çizili müşteri listesi, sekmeler: Akış (Akış ↔ Döşeme, süzgeç, karıştır; kaydırınca buğudan netleşen kartlar, büyütme, beğeni; geniş ekranda profil solda sabit), Notlar, Vakalar (doğrulanabilir sayı + katkı takvimi), Lab (noktalı sahnede canlı bileşen).",
       },
     },
   },

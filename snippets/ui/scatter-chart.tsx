@@ -112,7 +112,7 @@ export function ScatterChart({
   const [live, setLive] = useState("");
 
   const f = (a: Axis, compact = false) =>
-    new Intl.NumberFormat("tr-TR", compact ? { ...a.format, notation: "compact", maximumFractionDigits: 1 } : a.format);
+    new Intl.NumberFormat("tr-TR", compact ? { ...a.format, notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 } : a.format);
   const fx = f(xAxis);
   const fy = f(yAxis);
   const fs = sizeAxis ? f(sizeAxis) : null;

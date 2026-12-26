@@ -4,6 +4,7 @@ import { useLocalArgs } from "../_lib/useLocalArgs";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { SegmentedControl, type SegmentOption } from "@/components/ui/segmented-control";
 import { Cell, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const RANGE: readonly SegmentOption<string>[] = [
   { value: "gun", label: "Gün" },
@@ -55,7 +56,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("radio", { name: "Ay" }));
     await expect(args.onValueChange).toHaveBeenLastCalledWith("ay");
@@ -63,7 +64,7 @@ export const Default: Story = {
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(canvas.getByRole("radio", { name: "Yıl" })).toHaveAttribute("aria-checked", "true"));
     await expect(canvas.getByRole("radio", { name: "Yıl" })).toHaveFocus();
-  },
+  }),
 };
 
 export const Small: Story = {

@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ApiKeyList, type ApiKey } from "@/components/ui/api-key-list";
 import { Frame } from "../_lib/Frame";
 import { sampleKey } from "../_lib/sampleKey";
+import { testOnly } from "../_lib/testOnly";
 
 const KEYS: readonly ApiKey[] = [
   { id: "k1", name: "Üretim Sunucusu", prefix: "ornek_canli", lastFour: "7KQ2", env: "live", scopes: ["Sipariş Oku", "Stok Yaz"], lastUsed: "2 dk önce", idleDays: 0, created: "Deniz, 4 Mart 2026", requests: Array.from({ length: 30 }, (_, i) => 900 + ((i * 137) % 420) + i * 14) },
@@ -19,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Uygulamanın verdiği anahtarlar: ad, Canlı / Deneme rozeti, yetki, son kullanım, iptal. Satır açılınca kimin oluşturduğu, 30 günlük istek ve iptal görünür. Liste yalnız son dört haneyi alır; yeni anahtarın tamamı bir kez görünür. 90 gündür kullanılmayan anahtar ikon ve sözle uyarır. İptal yerinde sorulur (`inline-confirm`), satır gidince odak başlığa döner. Boşluk turu, 24 Aralık 2026.",
+          "Uygulamanın verdiği anahtarlar: ad, Canlı / Deneme rozeti, yetki, son kullanım, iptal. Satır açılınca kimin oluşturduğu, 30 günlük istek ve iptal görünür. Liste yalnız son dört haneyi alır; yeni anahtarın tamamı bir kez görünür. 90 gündür kullanılmayan anahtar ikon ve sözle uyarır. İptal yerinde sorulur (`inline-confirm`), satır gidince odak başlığa döner.",
       },
     },
   },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("96 gündür kullanılmadı")).toBeVisible();
     // İptal kapalı satırda durmaz; satır açılınca çıkar.
@@ -74,7 +75,7 @@ export const Default: Story = {
     await expect(args.onRevoke).toHaveBeenCalledWith("k2");
     // Satır gitti: odak boşa düşmedi.
     await waitFor(() => expect(canvas.getByRole("heading", { name: "API Anahtarları" })).toHaveFocus());
-  },
+  }),
 };
 
 export const Open: Story = {

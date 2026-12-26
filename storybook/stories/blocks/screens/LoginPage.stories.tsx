@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tam ekran giriş ve kayıt: ortada kart, üstte marka, altta yasal bağlantılar.",
+          "Tam ekran giriş ve kayıt: solda kart, üstte marka, altta yasal bağlantılar; geniş ekranda sağda taleplerin döndüğü ürün yörüngesi.",
       },
       story: { inline: false, height: "52rem" },
     },

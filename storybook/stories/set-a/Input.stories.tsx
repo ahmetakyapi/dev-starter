@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { Input } from "@/components/ui/input";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_settle";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Metin Kutusu (Input)",
@@ -45,13 +46,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByRole("textbox", { name: "Ad Soyad" });
     await userEvent.type(field, "Deniz Akın");
     await expect(field).toHaveValue("Deniz Akın");
     await expect(field).toHaveAccessibleDescription("Faturada bu ad yazacak.");
-  },
+  }),
 };
 
 export const WithIcon: Story = {

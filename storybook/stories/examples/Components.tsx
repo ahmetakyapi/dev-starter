@@ -1,5 +1,5 @@
 import { SearchX } from "lucide-react";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { FilterChip } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SearchField } from "@/components/ui/search-field";
@@ -9,6 +9,7 @@ import { FavoriteButton } from "../_lib/favorite-button";
 import { href } from "../_lib/href";
 import { under } from "../cover/_map";
 import { PaletteNote } from "./Gallery";
+import { KEYS_HINT, LivePeek, useLivePeek } from "./LivePeek";
 import { addressWindow, useQuery } from "./query";
 
 /** Shelves in sidebar order (preview.tsx → storySort). */
@@ -36,6 +37,18 @@ function useNotes() {
   }, []);
   return notes;
 }
+
+const favorite = (c: { page: string; name: string }) => ({ path: `/${c.page.endsWith("--docs") ? "docs" : "story"}/${c.page}`, name: c.name });
+
+/** A page of its own rather than a library part, so the registry has no line for it. */
+const OWN_NOTES: Record<string, string> = { "pattern-library": "Arkaya konacak zemin desenleri: önizle, ayarla, kodunu kopyala" };
+
+/** The first clause of the note, without the names of props: the card says what the part is for. */
+const plain = (note: string) =>
+  note
+    .split(/; | · /)[0]
+    .replace(/ \(`[^)]*\)/g, "")
+    .replace(/[`*]/g, "");
 
 const CARD_KEY = "ds-components-card";
 /** "Back" returns to the card that was opened; a fresh visit starts at the top. */
@@ -73,6 +86,9 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
   const [query, update] = useQuery(theme);
   const text = query.find ?? "";
   const notes = useNotes();
+  const page = useRef<HTMLElement>(null);
+  const { place, wake, sleep, stay } = useLivePeek(page);
+  const live = place && COMPONENTS.find((c) => c.id === place.id);
   useReturnToCard();
   // The same matching as the big search: a slip of the finger, other names, the name of a shelf.
   const docs = useMemo(
@@ -91,13 +107,18 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
   const total = shown.reduce((n, s) => n + s.items.length, 0);
 
   return (
-    <main className="min-h-dvh bg-page text-body">
+    <main ref={page} className="relative min-h-dvh bg-page text-body">
       <div className="mx-auto grid w-full max-w-[90rem] grid-cols-[minmax(0,1fr)] gap-6 px-4 pt-6 pb-16 sm:px-6 sm:pt-10 lg:px-8">
         <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div className="grid gap-2">
             <h1 className="text-heading font-semibold text-strong sm:text-display">Bütün Bileşenler</h1>
-            <p className="max-w-2xl text-base text-pretty text-muted">Kütüphane bileşenleri, grafikler ve hazır bloklar: {COMPONENT_COUNT} parça tek sayfada. Seçince örnekleri, kodu ve kurulumu açılır.</p>
-            <PaletteNote palette={palette} />
+            <p className="max-w-2xl text-base text-pretty text-muted">Kütüphane bileşenleri, grafikler ve hazır bloklar: {COMPONENT_COUNT} parça tek sayfada. <span className="pointer-coarse:hidden">Üzerine gelince çalışır; seçince örnekleri, kodu ve kurulumu açılır.</span>
+              <span className="pointer-fine:hidden">Dokununca örnekleri, kodu ve kurulumu açılır.</span>
+            </p>
+            <p id={KEYS_HINT} hidden>
+              Boşluk tuşuyla kartın içinde denersin, Escape ile karta dönersin.
+            </p>
+            {palette === "signature" ? null : <PaletteNote palette={palette} drawnIn="Mavi paletle" />}
           </div>
           <SearchField label="Bileşen Ara" placeholder="Ad ya da iş yaz" defaultValue={text} debounce={120} onSearch={(find) => update({ find: find || undefined })} resultCount={total} className="w-full sm:w-72" />
         </header>
@@ -119,23 +140,23 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
             </h2>
             <ul className="grid gap-x-5 gap-y-7 [grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))] max-sm:grid-cols-2 max-sm:gap-x-3">
               {group.items.map((c) => (
-                <li key={c.id} className="group relative grid content-start gap-2.5">
+                <li key={c.id} {...wake(c.id, c.name)} className="group relative grid content-start gap-2.5">
                   <div className="relative">
-                    <span className="block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-200 group-hover:shadow-floating">
+                  <span className="block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-200 group-hover:shadow-floating">
                     <img src={`/thumbs/c/${c.id}-${theme === "dark" ? "dark" : "light"}.webp`} alt="" width={480} height={300} loading={g ? "lazy" : "eager"} decoding="async" className="block aspect-[16/10] w-full bg-surface object-cover" />
                   </span>
                   <FavoriteButton
-                    place={{ path: `/${c.page.endsWith("--docs") ? "docs" : "story"}/${c.page}`, name: c.name }}
-                    className="absolute right-2 bottom-2 z-1 bg-overlay shadow-raised hover:bg-overlay pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-on:opacity-100"
+                    place={favorite(c)}
+                    className="absolute right-2 bottom-2 z-1 bg-overlay shadow-raised hover:bg-overlay pointer-coarse:top-full pointer-coarse:-right-1 pointer-coarse:bottom-auto pointer-coarse:bg-transparent pointer-coarse:shadow-none pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-on:opacity-100"
                   />
                   </div>
                   <div className="grid gap-0.5 px-0.5">
-                    <h3 className="text-base font-semibold text-strong">
-                      <a id={`card-${c.id}`} onClick={() => rememberCard(c.id)} href={href(c.page)} target="_top" className="after:absolute after:inset-0 after:rounded-xl [&:focus-visible]:outline-none [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-primary">
+                    <h3 className="text-base pointer-coarse:pr-10 font-semibold text-strong">
+                      <a id={`card-${c.id}`} aria-describedby={KEYS_HINT} onClick={() => rememberCard(c.id)} href={href(c.page)} target="_top" className="after:absolute after:inset-0 after:rounded-xl [&:focus-visible]:outline-none [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-primary">
                         {c.name}
                       </a>
                     </h3>
-                    <p className="line-clamp-2 text-small text-pretty text-muted">{notes[c.id]?.replace(/[`*]/g, "") ?? `${c.stories} örnek`}</p>
+                    <p className="line-clamp-2 text-small text-pretty text-muted">{plain(notes[c.id] ?? OWN_NOTES[c.id] ?? "")}</p>
                   </div>
                 </li>
               ))}
@@ -156,6 +177,9 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
           />
         )}
       </div>
+      <LivePeek place={place} theme={theme} palette={palette} onOpen={(id) => document.getElementById(`card-${id}`)?.click()} onLeave={sleep} onStay={stay}>
+        {live ? <FavoriteButton key={live.id} place={favorite(live)} className="absolute right-2 bottom-2 bg-overlay shadow-raised hover:bg-overlay" /> : null}
+      </LivePeek>
     </main>
   );
 }

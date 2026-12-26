@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { WheelPicker, WheelPickerGroup, type WheelOption } from "@/components/ui/wheel-picker";
+import { testOnly } from "../_lib/testOnly";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const range = (from: number, to: number, step = 1) =>
@@ -29,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Telefon tarzı tekerlek: dikey `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçilidir ve kaydırma durunca bildirilir. Fareyle sürükleme, satıra tıklama, klavye (Yukarı/Aşağı, PageUp/PageDown, Home/End, harfle atlama). `role=\"listbox\"` + `aria-activedescendant`; devre dışı satır atlanır. `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat için `time-field`, hisle ayarlanan sürekli değer için `dial`. Canlı Karo turu.",
+          "Telefon tarzı tekerlek: dikey `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçilidir ve kaydırma durunca bildirilir. Fareyle sürükleme, satıra tıklama, klavye (Yukarı/Aşağı, PageUp/PageDown, Home/End, harfle atlama). `role=\"listbox\"` + `aria-activedescendant`; devre dışı satır atlanır. `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat için `time-field`, hisle ayarlanan sürekli değer için `dial`.",
       },
     },
   },
@@ -46,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole("listbox", { name: "Kişi Sayısı" });
     const selected = () => within(list).getByRole("option", { selected: true });
@@ -79,7 +80,7 @@ export const Default: Story = {
     // Satıra tıklamak seçer.
     await userEvent.click(within(list).getByRole("option", { name: "7 Kişi" }));
     await expect(selected()).toHaveTextContent("7 Kişi");
-  },
+  }),
 };
 
 const MOUSE = { pointerId: 1, pointerType: "mouse", button: 0, isPrimary: true, bubbles: true };

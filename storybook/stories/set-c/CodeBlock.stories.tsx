@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /* Pano iframe'de çoğu zaman izinsiz: kopyalanan metin taklitle yakalanır. */
 function mockClipboard(sink: string[]) {
@@ -61,7 +62,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Paket Yöneticisi Sekmeleri",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const pnpm = canvas.getByRole("tab", { name: "pnpm" });
     await userEvent.click(canvas.getByRole("tab", { name: "npm" }));
@@ -71,7 +72,7 @@ export const Default: Story = {
     await expect(canvas.getByRole("tabpanel")).toHaveTextContent("pnpm add motion");
     await userEvent.click(canvas.getByRole("button", { name: "pnpm Komutunu Kopyala" }));
     await waitFor(() => expect(copied.at(-1)).toBe("pnpm add motion"));
-  },
+  }),
 };
 
 export const SharedPreference: Story = {

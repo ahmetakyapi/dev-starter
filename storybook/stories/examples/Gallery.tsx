@@ -58,11 +58,11 @@ export function Thumb({ example, theme, className, eager }: { example: Example; 
   );
 }
 
-/** The pictures are drawn once, in the default palette: say so where another one is chosen. */
-export function PaletteNote({ palette }: { palette: string }) {
+/** The pictures are drawn once, `drawnIn` one look: say so where another colour is chosen. */
+export function PaletteNote({ palette, drawnIn = "her örneğin kendi rengiyle" }: { palette: string; drawnIn?: string }) {
   const name = PALETTES.find((p) => p.value === palette)?.title;
-  if (!name || palette === PALETTES[0].value) return null;
-  return <p className="text-small text-pretty text-muted">Önizleme görselleri {PALETTES[0].title} paletle çizildi. Seçtiğin {name} palet, açılan örnekte gelir.</p>;
+  if (!name) return null;
+  return <p className="text-small text-pretty text-muted">Önizleme görselleri {drawnIn} çizildi. Seçtiğin {name} palet, açılan örnekte gelir.</p>;
 }
 
 export function Gallery({ kind, query, theme, palette, onOpen, onFilter }: { kind: ExampleKind; query: Query; theme: string; palette: string; onOpen: (id: string) => void; onFilter: (patch: Query) => void }) {

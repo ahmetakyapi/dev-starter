@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { DeliveryLog } from "@/components/ui/delivery-log";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Teslimat Kaydı",
@@ -13,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Giden olaylar (webhook, e-posta) ulaştı mı: üstte saatlik trafik, altta son denemeler. Durum kodu ikon ve sözle birlikte; düşen satır yerinde yeniden gönderilir, yine düşerse satır söyler. Boşluk turu, 24 Aralık 2026.",
+          "Giden olaylar (webhook, e-posta) ulaştı mı: üstte saatlik trafik, altta son denemeler. Durum kodu ikon ve sözle birlikte; düşen satır yerinde yeniden gönderilir, yine düşerse satır söyler.",
       },
     },
   },
@@ -50,13 +51,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("img")).toHaveAccessibleName(/3 tanesi ulaşmadı/);
     await userEvent.click(canvas.getByRole("button", { name: "Yeniden Gönder: stok.azaldi, 14.08" }));
     await expect(args.onRetry).toHaveBeenCalledWith("d2");
     await waitFor(() => expect(canvas.getAllByRole("button")).toHaveLength(1));
-  },
+  }),
 };
 
 export const StillFails: Story = {

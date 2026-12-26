@@ -1,3 +1,4 @@
+import { testOnly } from "../_lib/testOnly";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { AnalyticsBoard } from "./_analytics-board";
@@ -29,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("2 – 31 Ekim 2026")).toBeInTheDocument();
     // Dönem değişince bütün pano birlikte güncellenir
@@ -37,7 +38,11 @@ export const Default: Story = {
     await expect(canvas.getByText("Kasım 2025 – Ekim 2026")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("radio", { name: "Ay" }));
     await expect(canvas.getByRole("radio", { name: "Ay" })).toBeChecked();
-  },
+    // A source filters every card, and "Tümü" brings the shop back.
+    await userEvent.click(canvas.getByRole("radio", { name: "E-posta" }));
+    await expect(canvas.getByText("Bütün kartlar yalnız E-posta ziyaretlerini gösteriyor.")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("radio", { name: "Tümü" }));
+  }),
 };
 
 export const Yearly: Story = {

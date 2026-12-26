@@ -189,6 +189,7 @@
       "components/ui/pixel-loader.tsx",
       "components/ui/progress.tsx",
       "components/ui/scatter-chart.tsx",
+      "components/ui/scroll-hide-bar.tsx",
       "components/ui/stage-flow.tsx",
       "components/ui/spinner.tsx",
       "components/ui/split-button.tsx",

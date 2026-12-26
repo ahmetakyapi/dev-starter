@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { OptionCards, type OptionCard } from "@/components/ui/option-cards";
+import { testOnly } from "../_lib/testOnly";
 
 const OPTIONS: OptionCard[] = [
   { value: "iste", title: "Tedarikçiden Düzeltme İste", description: "Hazır bir mesaj ve güvenli bağlantı gönderilir; tedarikçi tek alanı düzeltip yeniden gönderir.", badge: "Önerilen" },
@@ -41,7 +42,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kilitli Seçenek ve Önerilen",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const group = canvas.getByRole("group", { name: "Nasıl Çözmek İstiyorsun?" });
     const [iste, burada, reddet] = within(group).getAllByRole("radio");
@@ -53,5 +54,5 @@ export const Default: Story = {
     await userEvent.keyboard("{ArrowDown}");
     await expect(reddet).toBeChecked();
     await expect(canvas.getByText("Seçili: reddet")).toBeInTheDocument();
-  },
+  }),
 };

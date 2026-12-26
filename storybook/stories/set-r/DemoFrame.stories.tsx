@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { DemoFrame } from "@/components/ui/demo-frame";
+import { DigitRoll } from "@/components/ui/digit-roll";
 import { expectLinksLand, Targets } from "../_lib/Targets";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
@@ -23,9 +24,13 @@ function Periods() {
           { value: "ay", label: "Ay" },
         ]}
       />
-      <div aria-hidden className="mt-4 flex h-16 items-end gap-1.5">
+      <p className="mt-3 flex items-baseline gap-1.5 text-strong">
+        <DigitRoll value={bars.reduce((sum, h) => sum + h, 0)} className="text-title font-semibold" />
+        <span className="text-small text-muted">sipariş (örnek)</span>
+      </p>
+      <div aria-hidden className="mt-2 flex h-16 items-end gap-1.5">
         {bars.map((h, i) => (
-          <span key={i} className="flex-1 rounded-sm bg-chart-track transition-[height] duration-300" style={{ height: `${h * 10}%` }} />
+          <span key={i} className={`flex-1 rounded-sm transition-[height] duration-300 ${i === bars.length - 1 ? "bg-primary" : "bg-primary/30"}`} style={{ height: `${h * 10}%` }} />
         ))}
       </div>
     </div>
@@ -41,7 +46,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Canlı bileşeni noktalı zeminli yuvarlak kuyuda sergiler; altında tek paragraf künye (\"**Kalın başlık.** soluk açıklama\") ve isteğe \"Devamı\" hapı. Kişisel sitenin Lab sekmesi, desen sayfası, etkileşim denemesi. Sunucu bileşeni. Sakin Akış turu.",
+          "Canlı bileşeni noktalı zeminli yuvarlak kuyuda sergiler; altında tek paragraf künye (\"**Kalın başlık.** soluk açıklama\") ve isteğe \"Devamı\" hapı. Kişisel sitenin Lab sekmesi, desen sayfası, etkileşim denemesi. Sunucu bileşeni.",
       },
     },
   },

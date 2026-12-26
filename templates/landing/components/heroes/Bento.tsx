@@ -1,7 +1,8 @@
 import { RollingNumber } from "@/components/motion/RollingNumber";
 import { Sparkline } from "@/components/ui/sparkline";
-import { hero, SAMPLE_NOTE, type HeroCell, type HeroProps } from "@/lib/content";
+import { hero, SAMPLE_NOTE, type BentoScene, type HeroCell, type HeroProps } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { OfficeNight } from "./OfficeNight";
 import { HeroActions, HeroEyebrow, HeroShell, HeroTitle } from "./shared";
 
 /*
@@ -56,9 +57,25 @@ function Cell({ cell, className, index }: { cell: HeroCell; className: string; i
   );
 }
 
-/** Başlık ve eylem üstte, altında 3-5 hücreli asimetrik ızgara: her hücre bir özellik ya da rakam. */
-export function BentoHero({ copy }: HeroProps) {
+/**
+ * Başlık ve eylem üstte, altında 3-5 hücreli asimetrik ızgara: her hücre bir özellik ya da rakam.
+ * With `scene` the big cell is a metered building the visitor scrubs through the day (OfficeNight).
+ */
+export function BentoHero({ copy, scene }: HeroProps<BentoScene>) {
   const c = { ...hero, ...copy };
+  if (scene)
+    return (
+      <HeroShell scene={false} className="flex min-h-[calc(100svh-5rem)] flex-col [&>.hero-backdrop]:h-[calc(100%+4rem)]">
+        <OfficeNight scene={scene}>
+          <div className="max-sm:hidden">
+            <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
+          </div>
+          <HeroTitle lines={c.title} className="text-[2.125rem] leading-tight sm:text-hero lg:text-[clamp(2.75rem,3.9vw,3.75rem)]" />
+          <p className="mt-4 max-w-md text-read text-pretty text-soft sm:mt-5 sm:text-lead">{c.description}</p>
+          <HeroActions primary={c.primary} secondary={c.secondary} className="mt-5 sm:mt-7" />
+        </OfficeNight>
+      </HeroShell>
+    );
   const cells = c.bento.slice(0, 5);
   const layout = LAYOUTS[cells.length] ?? LAYOUTS[5];
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { cn } from "@/lib/utils";
 
@@ -26,9 +26,8 @@ import { cn } from "@/lib/utils";
  * gecikince bir kutu düşer.
  *
  * KURULUM (kök layout):
- *   <Suspense fallback={null}><RouteProgress /></Suspense>
- * `useSearchParams` okuduğu için `<Suspense>` ŞART; yoksa altındaki bütün
- * rota statik ön çizimden düşer.
+ *   <RouteProgress />
+ * `useSearchParams` okur; gereken `<Suspense>` sınırını kendi içinde taşır.
  *
  * Sunucu eylemi gibi adresi değiştirmeyen bir bekleme için
  * `startRouteProgress()` / `stopRouteProgress()` elle çağrılır.
@@ -109,7 +108,19 @@ type RouteProgressProps = {
   className?: string;
 };
 
-export function RouteProgress({ label = "Yükleniyor", className }: RouteProgressProps) {
+/**
+ * Carries its own boundary: `useSearchParams` without one fails `next build` on every
+ * statically rendered route, and whoever mounts the bar should not have to know that.
+ */
+export function RouteProgress(props: RouteProgressProps) {
+  return (
+    <Suspense fallback={null}>
+      <Indicator {...props} />
+    </Suspense>
+  );
+}
+
+function Indicator({ label = "Yükleniyor", className }: RouteProgressProps) {
   const pathname = usePathname();
   const search = useSearchParams().toString();
   const run = useSyncExternalStore(subscribe, getRun, getServerRun);

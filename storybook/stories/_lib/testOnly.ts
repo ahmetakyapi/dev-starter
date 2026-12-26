@@ -8,8 +8,8 @@ import { settle } from "../kuzeyova/_settle";
  * arayüzde de oynuyordu: Pano → Faturalar → Sayaçlar → ⌘K arama kutusu açılıp yazılıyor →
  * Aboneler → Pano. Ziyaretçi bunu "sayfalar arası saçma geçişler, arama kutusu gelip gidiyor"
  * diye gördü. Testin kapsamı aynı kalır (npm run test:stories), arayüzde yükleme ekranından
- * sonra doğrudan bitmiş ekran gelir. Arayüzde yalnız `settle` koşar: tema ve animasyonlar
- * otursun, a11y denetimi yarı geçiş rengi okumasın.
+ * sonra doğrudan bitmiş ekran gelir. Arayüzde yalnız `settle` koşar (tema, sayfa başı, odak) ve
+ * animasyonları beklemez. Bileşenin ilk örneği de böyle açılır: dinlenik, kullanılmamış.
  */
 export const IN_TEST_RUNNER = typeof (globalThis as { __vitest_browser__?: unknown }).__vitest_browser__ !== "undefined";
 

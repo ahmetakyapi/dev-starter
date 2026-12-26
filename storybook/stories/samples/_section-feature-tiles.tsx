@@ -1,89 +1,189 @@
 "use client";
 
-import { PenLine, Search, GitBranch, Activity, Mail, CalendarClock } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Check, Download, RotateCcw, Send } from "lucide-react";
+import { AnimatePresence, LazyMotion, domMax, m, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { BentoGrid, FeatureTile, GlassFrame } from "@/components/ui/feature-tile";
-import { Sparkline } from "@/components/ui/sparkline";
 import { ToneText } from "@/components/ui/tone-text";
-import { Section, row, rows } from "./_sections-shared";
+import { DUR, EASE } from "@/lib/motion";
+import { Artwork, PIECES, type PieceId } from "./_studio-art";
+import { Section } from "./_sections-shared";
 
-/* Every panel fills its stage and bleeds off the bottom, so paired tiles share both lines. */
-const PANEL = "h-full rounded-b-none pb-0 [&>div]:rounded-b-none";
+/*
+ * One campaign, four pieces, four tiles reading the same state: send the brief,
+ * watch it move across the board, approve the draft, collect the files.
+ */
 
+type Stage = "brief" | "draft" | "review" | "done";
+const START: Record<PieceId, Stage> = { label: "brief", banner: "draft", poster: "review", story: "done" };
+const IDS = Object.keys(START) as PieceId[];
+const WAITING = { brief: "Brifing bekliyor", draft: "Ekip çiziyor", review: "Onayını bekliyor" };
 const BOARD = [
-  { stage: "Taslak", count: 4, jobs: ["Afiş", "Video"] },
-  { stage: "Revizyon", count: 2, jobs: ["Banner", "Metin"] },
-  { stage: "Hazır", count: 6, jobs: ["Logo", "Kapak"] },
-];
-
-const DECISIONS = [
-  { icon: <GitBranch />, title: "Yaz Kampanyası", sub: "Baskıya gönderildi", tone: "success", state: "Onaylandı" },
-  { icon: <Mail />, title: "Bülten Kapağı", sub: "Değişiklik istendi", tone: "warning", state: "Revizyon" },
-  { icon: <PenLine />, title: "Mağaza Afişi", sub: "Ekibe haber verildi", tone: "neutral", state: "Bekliyor" },
+  { stage: "draft", title: "Çiziliyor" },
+  { stage: "review", title: "Onayda" },
+  { stage: "done", title: "Teslim" },
 ] as const;
 
+/* Every panel fills its stage and bleeds off the bottom, so paired tiles share both lines. */
+const PANEL = "h-full rounded-b-none pb-0 [&>div]:flex [&>div]:flex-col [&>div]:rounded-b-none";
+
 export function FeatureTiles() {
+  const [stages, setStages] = useState(START);
+  const reduced = useReducedMotion();
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const move = (id: PieceId, stage: Stage) => setStages((all) => ({ ...all, [id]: stage }));
+  /* The studio draws it, then it comes back for approval. */
+  const draw = (id: PieceId) => {
+    move(id, "draft");
+    timers.current.push(setTimeout(() => move(id, "review"), 2200));
+  };
+  const waiting = IDS.filter((id) => stages[id] === "review");
+  const current = waiting[0];
+  const files = IDS.filter((id) => stages[id] === "done");
+  const briefSent = stages.label !== "brief";
+  const reset = () => {
+    timers.current.forEach(clearTimeout);
+    setStages(START);
+  };
+
   return (
-    <Section title={<>Her İş <ToneText.Soft>Brifingden Teslime</ToneText.Soft> Tek Yerde</>} lead="Ekip ne istediğini yazar, işin nerede kaldığını aynı ekrandan görür.">
-      <BentoGrid>
-        <FeatureTile tone="light" title="Brifing Gönder" description="Tasarım isteğini doğrudan buradan ilet, referans ekle, önceliğini seç." media={<GlassFrame className={PANEL}>{rows([[<PenLine key="a" />, "Brifing Taslağı", "3 iş teslim edilecek"], [<Search key="b" />, "Referanslar", "5 dosya eklendi"], [<CalendarClock key="c" />, "Teslim", "Cuma 17.00"]])}</GlassFrame>} />
-        <FeatureTile
-          tone="dark"
-          title="İlerlemeyi İzle"
-          description="Her isteği brifingden teslimata kadar canlı izle."
-          media={
-            <GlassFrame className={PANEL}>
-              <div className="grid grid-cols-3 gap-2">
-                {BOARD.map((column) => (
-                  <div key={column.stage} className="min-w-0">
-                    <p className="flex items-baseline justify-between gap-1 text-small font-medium">
-                      <span className="truncate">{column.stage}</span>
-                      <span className="text-muted tabular-nums">{column.count}</span>
-                    </p>
-                    {column.jobs.map((job) => (
-                      <div key={job} className="mt-2 rounded-lg bg-surface p-2.5">
-                        <p className="truncate text-small">{job}</p>
-                        <span className="mt-2 block h-1.5 w-2/3 rounded-full bg-primary-wash" />
+    <LazyMotion features={domMax}>
+      <Section title={<>Her İş <ToneText.Soft>Brifingden Teslime</ToneText.Soft> Tek Yerde</>} lead="Kuyu Limonata'nın yaz kampanyası: ekip ne istediğini yazar, taslağı onaylar, dosyayı alır.">
+        <BentoGrid>
+          <FeatureTile
+            tone="light"
+            title="Brifing Gönder"
+            description="Ne istediğini yaz, referans ekle, teslim gününü seç."
+            mediaHidden={false}
+            mediaHeight="h-80"
+            media={
+              <GlassFrame className={PANEL}>
+                <div className="flex gap-4">
+                  <Artwork id="label" className="h-28 w-auto shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-base font-medium">Kavanoz Etiketi</p>
+                    <p className="text-small text-muted">{PIECES.label.size} · Cuma 17.00</p>
+                    <span aria-label="Renkler" role="img" className="mt-2 flex gap-1.5">
+                      {["var(--chart-1)", "var(--chart-5)", "var(--primary)"].map((c) => (
+                        <span key={c} className="size-5 rounded-full ring-1 ring-line" style={{ background: c }} />
+                      ))}
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-3 rounded-lg bg-surface px-3 py-2 text-base text-body">Limon büyük dursun, yazı kavanozdan uzaktan okunsun.</p>
+                <Button className="mt-3 self-start" disabled={briefSent} onClick={() => draw("label")}>
+                  {briefSent ? <Check aria-hidden /> : <Send aria-hidden />}
+                  {briefSent ? "Gönderildi" : "Brifingi Gönder"}
+                </Button>
+              </GlassFrame>
+            }
+          />
+          <FeatureTile
+            tone="dark"
+            title="İlerlemeyi İzle"
+            description="Her parçanın hangi aşamada olduğu tek bakışta."
+            mediaHidden={false}
+            mediaHeight="h-80"
+            media={
+              <GlassFrame className={`${PANEL} [&>div]:px-2 sm:[&>div]:px-4`}>
+                <div className="grid flex-1 grid-cols-3 gap-1 sm:gap-2">
+                  {BOARD.map((column) => {
+                    const inside = IDS.filter((id) => stages[id] === column.stage);
+                    return (
+                      <div key={column.stage} className="min-w-0 rounded-t-lg bg-surface p-1 sm:p-2">
+                        <p className="flex flex-wrap items-baseline justify-between gap-x-1 text-micro font-medium sm:text-small">
+                          <span>{column.title}</span>
+                          <span className="text-muted tabular-nums">{inside.length}</span>
+                        </p>
+                        <ul aria-label={column.title} className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-2">
+                          {inside.map((id) => (
+                            <m.li key={id} layoutId={`piece-${id}`} transition={{ duration: reduced ? 0 : DUR.slow, ease: EASE }} className="min-w-0 rounded-lg bg-overlay p-1 shadow-raised sm:p-1.5">
+                              <Artwork id={id} className="mx-auto h-24 w-auto max-w-full" />
+                              <p className="sr-only mt-1 truncate text-center text-small sm:not-sr-only sm:mt-1">{PIECES[id].name}</p>
+                            </m.li>
+                          ))}
+                        </ul>
                       </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </GlassFrame>
-          }
-        />
-        <FeatureTile
-          tone="dark"
-          title="Taslakları Onayla"
-          description="Gelen taslakları vaktin olunca onayla, değişiklik iste ya da geri çevir."
-          media={
-            <GlassFrame className={PANEL}>
-              <div className="grid grid-cols-1 gap-3">
-                {DECISIONS.map((item) => (
-                  <div key={item.title} className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">{row(item.icon, item.title, item.sub)}</div>
-                    <Badge tone={item.tone}>{item.state}</Badge>
-                  </div>
-                ))}
-              </div>
-            </GlassFrame>
-          }
-        />
-        <FeatureTile
-          tone="light"
-          title="Dosyaları Teslim Al"
-          description="Baskıya hazır dosyalar biter bitmez gelir, kampanyaya göre klasörlenir."
-          media={
-            <GlassFrame className={PANEL}>
-              <p className="flex items-center gap-2 text-small text-muted">
-                <Activity aria-hidden className="size-3.5" /> Bu Hafta Teslim Edilen
-              </p>
-              <p className="mt-1 text-heading font-medium tabular-nums">24 Dosya</p>
-              <Sparkline values={[4, 6, 5, 9, 8, 12]} title="Örnek Teslim Eğrisi" width={180} height={56} className="mt-3 w-full" />
-            </GlassFrame>
-          }
-        />
-      </BentoGrid>
-    </Section>
+                    );
+                  })}
+                </div>
+              </GlassFrame>
+            }
+          />
+          <FeatureTile
+            tone="dark"
+            title="Taslakları Onayla"
+            description="Gelen taslağı onayla ya da geri yolla; pano kendiliğinden güncellenir."
+            mediaHidden={false}
+            mediaHeight="h-[27rem]"
+            media={
+              <GlassFrame className={PANEL}>
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.div key={current ?? "empty"} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: reduced ? 0 : DUR.fast, ease: EASE }} className="flex flex-1 flex-col">
+                    <div className="grid min-h-0 flex-1 place-items-center rounded-lg bg-surface p-4">
+                      {current ? (
+                        <Artwork id={current} className={current === "banner" ? "h-auto w-full max-w-md" : "h-52 w-auto"} />
+                      ) : (
+                        <p className="text-center text-base text-muted">Onay bekleyen taslak yok.</p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 py-3">
+                      <p role="status" className="text-base">
+                        <span className="font-medium">{current ? PIECES[current].name : "Hepsi Tamam"}</span>
+                        <span className="text-muted">{current ? ` · ${waiting.length} onay bekliyor` : ""}</span>
+                      </p>
+                      <div className="flex gap-2">
+                        {current ? (
+                          <>
+                            <Button variant="secondary" onClick={() => draw(current)}>Revizyon İste</Button>
+                            <Button onClick={() => move(current, "done")}>Onayla</Button>
+                          </>
+                        ) : (
+                          <Button variant="secondary" onClick={reset}><RotateCcw aria-hidden />Baştan Al</Button>
+                        )}
+                      </div>
+                    </div>
+                  </m.div>
+                </AnimatePresence>
+              </GlassFrame>
+            }
+          />
+          <FeatureTile
+            tone="light"
+            title="Dosyaları Teslim Al"
+            description="Onaylanan iş baskıya hazır olarak klasöre düşer."
+            mediaHidden={false}
+            mediaHeight="h-[27rem]"
+            media={
+              <GlassFrame className={PANEL}>
+                <p className="flex items-baseline justify-between gap-2 text-small text-muted">
+                  <span>Yaz Kampanyası</span>
+                  <span role="status" className="tabular-nums">{files.length} / {IDS.length} dosya</span>
+                </p>
+                <ul className="mt-2 grid gap-2">
+                  {[...IDS].sort((x, y) => Number(stages[y] === "done") - Number(stages[x] === "done")).map((id) => {
+                    const ready = stages[id] === "done";
+                    return (
+                      <li key={id} className={`flex items-center gap-3 rounded-lg p-2 ${ready ? "bg-surface" : "border border-dashed border-line-strong"}`}>
+                        <span className={`grid h-12 w-14 shrink-0 place-items-center ${ready ? "" : "opacity-40 grayscale"}`}>
+                          <Artwork id={id} className={id === "banner" ? "h-auto w-14" : "h-12 w-auto"} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-base font-medium">{PIECES[id].name}</span>
+                          <span className="block truncate text-small text-muted">{ready ? PIECES[id].size : WAITING[stages[id] as Exclude<Stage, "done">]}</span>
+                        </span>
+                        {ready ? <Download aria-hidden className="size-4 shrink-0 text-muted" /> : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </GlassFrame>
+            }
+          />
+        </BentoGrid>
+      </Section>
+    </LazyMotion>
   );
 }

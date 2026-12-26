@@ -3,10 +3,19 @@ import { Compass, Mail, NotebookPen, SquareTerminal } from "lucide-react";
 import { AppWindow, WindowStrip } from "@/components/ui/app-window";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
-const Lines = () => (
-  <div className="space-y-2 p-3">
-    <div className="h-2 w-3/4 rounded-full bg-surface" />
-    <div className="h-2 w-1/2 rounded-full bg-surface" />
+const NOTES: Record<string, readonly string[]> = {
+  Notlar: ["Pazartesi Toplantısı", "Kış kataloğu cuma günü basılacak.", "Kapak fotoğrafını Zeynep seçiyor.", "Fiyat listesi Mert'te."],
+  Tarayıcı: ["ozdemir.example/katalog", "Kış Koleksiyonu", "24 ürün · 3 yeni renk"],
+  Terminal: ["Kurulum tamam", "Testler geçti", "Yayında"],
+};
+
+const Lines = ({ of = "Notlar" }: { of?: string }) => (
+  <div className="space-y-1.5 p-3 text-small text-body">
+    {NOTES[of].map((line, i) => (
+      <p key={line} className={i === 0 ? "font-semibold text-strong" : undefined}>
+        {line}
+      </p>
+    ))}
   </div>
 );
 
@@ -26,7 +35,7 @@ const meta = {
   args: { title: "Notlar", focused: true },
   render: (args) => (
     <Frame>
-      <AppWindow {...args} icon={<NotebookPen />} className="h-40 w-64">
+      <AppWindow {...args} icon={<NotebookPen />} className="h-36 w-64">
         <Lines />
       </AppWindow>
     </Frame>
@@ -45,7 +54,7 @@ export const States: Story = {
     <Gallery cols={4}>
       <Cell label="varsayılan">
         <AppWindow title="Tarayıcı" icon={<Compass />} className="h-36 w-full">
-          <Lines />
+          <Lines of="Tarayıcı" />
         </AppWindow>
       </Cell>
       <Cell label="focused">
@@ -71,14 +80,14 @@ export const Strip: Story = {
     <Frame width="xl">
       <WindowStrip role="img" aria-label="Dört pencere yan yana, Notlar odakta" className="h-48 w-full">
         <AppWindow title="Tarayıcı" icon={<Compass />} className="w-56">
-          <Lines />
+          <Lines of="Tarayıcı" />
         </AppWindow>
         <AppWindow title="Notlar" icon={<NotebookPen />} focused className="w-64">
           <Lines />
         </AppWindow>
         <AppWindow title="Posta" icon={<Mail />} ghost className="w-56" />
         <AppWindow title="Terminal" icon={<SquareTerminal />} className="w-56">
-          <Lines />
+          <Lines of="Terminal" />
         </AppWindow>
       </WindowStrip>
     </Frame>

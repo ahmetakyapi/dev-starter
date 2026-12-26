@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/Button";
 import { Toaster, toast } from "@/components/ui/toast";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_settle";
+import { FileText } from "lucide-react";
+import { useEffect, useState } from "react";
+import { testOnly } from "../_lib/testOnly";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const body = () => within(document.body);
@@ -84,12 +87,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Başarı" }));
     await expect(await body().findByText("Taslak Kaydedildi")).toBeInTheDocument();
     await expect(body().getByRole("region", { name: /Bildirimler/ })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const ErrorToast: Story = {
@@ -223,4 +226,41 @@ export const UpdateProgress: Story = {
     await expect((await body().findByText("Dosya yüklendi")).closest("[data-type]")).toHaveAttribute("data-type", "success");
     await waitFor(() => expect(body().queryByText("Dosya yüklendi")).toBeNull(), { timeout: 3000 });
   },
+};
+
+function Moment() {
+  const [files, setFiles] = useState(["Eylül Faturaları.pdf", "Sevkiyat Listesi.xlsx"]);
+  const remove = () => {
+    setFiles([]);
+    toast.undo("2 Dosya Silindi", () => setFiles(["Eylül Faturaları.pdf", "Sevkiyat Listesi.xlsx"]), { id: "moment", timeout: 0 });
+  };
+  useEffect(() => {
+    toast.success("Fatura Gönderildi", { id: "moment-sent", description: "FTR-2026-0148 · Özdemir Zeytincilik", timeout: 0 });
+  }, []);
+  return (
+    <>
+      <Toaster />
+      {/* Right above the toasts, so action and result are one glance. */}
+      <div className="fixed right-4 bottom-32 grid w-[min(100vw-2rem,22.5rem)] gap-2 rounded-2xl bg-surface p-4 sm:right-6">
+        {files.length ? (
+          files.map((name) => (
+            <p key={name} className="flex items-center gap-2 text-base text-strong">
+              <FileText aria-hidden className="size-4 text-muted" /> {name}
+            </p>
+          ))
+        ) : (
+          <p className="text-base text-muted">Klasör boş.</p>
+        )}
+        <Button variant="secondary" size="sm" className="justify-self-start" disabled={!files.length} onClick={remove}>
+          Dosyaları Sil
+        </Button>
+      </div>
+    </>
+  );
+}
+
+export const AfterAction: Story = {
+  name: "Bildirim Anı",
+  tags: ["!autodocs"],
+  render: () => <Moment />,
 };

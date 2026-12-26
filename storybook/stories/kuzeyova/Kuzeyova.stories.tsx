@@ -114,7 +114,18 @@ export const Register: Story = { name: "Abone Kaydı", args: { initialPage: "reg
 export const Meters: Story = { name: "Sayaçlar", args: { initialPage: "meters" }, play: async ({ globals }) => settle(globals) };
 export const Readings: Story = { name: "Okumalar", args: { initialPage: "readings" }, play: async ({ globals }) => settle(globals) };
 export const RawData: Story = { name: "Ham Veri", args: { initialPage: "rawdata" }, play: async ({ globals }) => settle(globals) };
-export const Invoices: Story = { name: "Faturalar", args: { initialPage: "invoices" }, play: async ({ globals }) => settle(globals) };
+export const Invoices: Story = {
+  name: "Faturalar",
+  args: { initialPage: "invoices" },
+  play: testOnly(async ({ canvasElement, globals }) => {
+    await settle(globals);
+    const canvas = within(canvasElement);
+    // A month of the ledger filters the list, and the way back is visible.
+    await userEvent.click(await canvas.findByRole("button", { name: /^Temmuz 2026: tahakkuk/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: /Temmuz 2026 Seçili/ }));
+    await expect(canvas.getByRole("button", { name: /^Temmuz 2026: tahakkuk/ })).toHaveAttribute("aria-pressed", "false");
+  }),
+};
 export const Payments: Story = { name: "Ödemeler", args: { initialPage: "payments" }, play: async ({ globals }) => settle(globals) };
 export const Suppliers: Story = { name: "Tedarikçiler", args: { initialPage: "suppliers" }, play: async ({ globals }) => settle(globals) };
 export const Outages: Story = { name: "Arıza ve Kesintiler", args: { initialPage: "outages" }, play: async ({ globals }) => settle(globals) };

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type MouseEvent } from "react";
+import { Portrait, type Look } from "@/components/demos/Portrait";
 import { Avatar } from "@/components/ui/avatar";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -13,7 +14,7 @@ import { cn } from "@/lib/utils";
  */
 
 export type GroupId = "setup" | "support" | "product" | "billing";
-export type Person = { name: string; title: string; group: GroupId; photo?: string; /** Read only for the group lead (first of the group). */ note?: string; email?: string };
+export type Person = { name: string; title: string; group: GroupId; photo?: Look; /** Read only for the group lead (first of the group). */ note?: string; email?: string };
 
 const GROUPS: readonly { id: GroupId; title: string; ask: string }[] = [
   { id: "setup", title: "Kurulum ve Veri", ask: "Hesabını açmak ya da eski kayıtlarını taşımak istiyorsan." },
@@ -22,46 +23,40 @@ const GROUPS: readonly { id: GroupId; title: string; ask: string }[] = [
   { id: "billing", title: "Fatura ve Sözleşme", ask: "Ödeme, plan değişikliği ve resmi evrak için." },
 ];
 
-/** Grayscale silhouette standing in for a portrait file; `hair` varies the head shape. */
-function portrait(hair: number) {
-  const top = [
-    `<circle cx="120" cy="92" r="56"/>`,
-    `<path d="M62 150 Q56 40 120 40 Q184 40 178 150 Z"/>`,
-    `<circle cx="120" cy="46" r="24"/><circle cx="120" cy="96" r="52"/>`,
-    `<path d="M70 92 Q70 38 132 42 Q178 50 170 92 Z"/>`,
-  ][hair % 4];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="${hair % 2 ? "gainsboro" : "silver"}"/><g fill="dimgray">${top}</g><ellipse cx="120" cy="252" rx="96" ry="74" fill="gray"/><ellipse cx="120" cy="106" rx="40" ry="48" fill="darkgray"/></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
 export const TEAM: readonly Person[] = [
-  { name: "Defne Çınarlı", title: "Kurulum Sorumlusu", group: "setup", photo: portrait(1), email: "defne@ornek.example", note: "Yeni hesapları o açıyor. Eski defterini ya da tablonu gönder, aktarımdan önce sütunları birlikte eşleştirirsin." },
-  { name: "Onur Taşkıran", title: "Destek Sorumlusu", group: "support", photo: portrait(0), email: "onur@ornek.example", note: "Gelen kutusunu sabah ilk o okuyor. Ekran görüntüsü eklersen çoğu soru tek yanıtta kapanır." },
-  { name: "Ece Yelkenci", title: "Destek Uzmanı", group: "support", photo: portrait(2) },
-  { name: "Mert Kuzeyli", title: "Ürün Geliştiricisi", group: "product", photo: portrait(3), email: "mert@ornek.example", note: "İstekleri haftada bir sıraya koyuyor ve yapılmayacak olanı da nedeniyle birlikte yazıyor." },
-  { name: "Selin Ardıçlı", title: "Arayüz Tasarımcısı", group: "product", photo: portrait(2) },
+  { name: "Defne Çınarlı", title: "Kurulum Sorumlusu", group: "setup", photo: { hair: "long", tone: 3, skin: 0, hairTone: 1, collar: "shirt", tilt: -3 }, email: "defne@ornek.example", note: "Yeni hesapları o açıyor. Eski defterini ya da tablonu gönder, aktarımdan önce sütunları birlikte eşleştirirsin." },
+  { name: "Onur Taşkıran", title: "Destek Sorumlusu", group: "support", photo: { hair: "crop", tone: 2, skin: 1, beard: true, tilt: 2 }, email: "onur@ornek.example", note: "Gelen kutusunu sabah ilk o okuyor. Ekran görüntüsü eklersen çoğu soru tek yanıtta kapanır." },
+  { name: "Ece Yelkenci", title: "Destek Uzmanı", group: "support", photo: { hair: "bun", tone: 4, skin: 0, hairTone: 0, glasses: true, tilt: 3 } },
+  { name: "Mert Kuzeyli", title: "Ürün Geliştiricisi", group: "product", photo: { hair: "swoop", tone: 1, skin: 0, hairTone: 2, glasses: true, collar: "turtle", tilt: -2 }, email: "mert@ornek.example", note: "İstekleri haftada bir sıraya koyuyor ve yapılmayacak olanı da nedeniyle birlikte yazıyor." },
+  { name: "Selin Ardıçlı", title: "Arayüz Tasarımcısı", group: "product", photo: { hair: "bob", tone: 5, skin: 2, tilt: 4 } },
 ];
 
 export const LARGE_TEAM: readonly Person[] = [
   ...TEAM,
-  { name: "Kaan Pınarbaşı", title: "Veri Aktarım Uzmanı", group: "setup", photo: portrait(0) },
-  { name: "İpek Sazlıdere", title: "Eğitim Sorumlusu", group: "setup", photo: portrait(1) },
-  { name: "Tolga Kayalık", title: "Destek Uzmanı", group: "support", photo: portrait(3) },
-  { name: "Sude Akarsu", title: "Destek Uzmanı", group: "support", photo: portrait(1) },
-  { name: "Arda Güzyurt", title: "Sunucu Geliştiricisi", group: "product", photo: portrait(0) },
-  { name: "Melis Tepecik", title: "Test Uzmanı", group: "product", photo: portrait(2) },
-  { name: "Cem Bozkır", title: "Mobil Geliştirici", group: "product", photo: portrait(3) },
-  { name: "Nehir Ovacık", title: "Muhasebe Sorumlusu", group: "billing", photo: portrait(1), email: "nehir@ornek.example", note: "Faturalar ve sözleşmeler onda. Unvan ya da vergi numarası değişikliğini ayın 25'inden önce ilet." },
-  { name: "Umut Derebaşı", title: "Sözleşme Uzmanı", group: "billing", photo: portrait(0) },
+  { name: "Kaan Pınarbaşı", title: "Veri Aktarım Uzmanı", group: "setup", photo: { hair: "crop", tone: 6, skin: 2, glasses: true, collar: "shirt" } },
+  { name: "İpek Sazlıdere", title: "Eğitim Sorumlusu", group: "setup", photo: { hair: "curls", tone: 4, skin: 1, hairTone: 1, tilt: -4 } },
+  { name: "Tolga Kayalık", title: "Destek Uzmanı", group: "support", photo: { hair: "swoop", tone: 3, skin: 1, beard: true } },
+  { name: "Sude Akarsu", title: "Destek Uzmanı", group: "support", photo: { hair: "long", tone: 1, skin: 2, tilt: 3 } },
+  { name: "Arda Güzyurt", title: "Sunucu Geliştiricisi", group: "product", photo: { hair: "curls", tone: 2, skin: 0, hairTone: 2, collar: "turtle" } },
+  { name: "Melis Tepecik", title: "Test Uzmanı", group: "product", photo: { hair: "bob", tone: 6, skin: 0, hairTone: 1, glasses: true, tilt: -3 } },
+  { name: "Cem Bozkır", title: "Mobil Geliştirici", group: "product", photo: { hair: "crop", tone: 5, skin: 1, hairTone: 1, collar: "shirt", tilt: 2 } },
+  { name: "Nehir Ovacık", title: "Muhasebe Sorumlusu", group: "billing", photo: { hair: "bun", tone: 2, skin: 2, collar: "shirt", tilt: -2 }, email: "nehir@ornek.example", note: "Faturalar ve sözleşmeler onda. Unvan ya da vergi numarası değişikliğini ayın 25'inden önce ilet." },
+  { name: "Umut Derebaşı", title: "Sözleşme Uzmanı", group: "billing", photo: { hair: "swoop", tone: 4, skin: 2, glasses: true } },
 ];
 
 const mail = (email: string, subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 const LINK = "inline-flex min-h-11 max-w-full items-center text-base font-medium break-all text-strong underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-current pointer-fine:min-h-9";
 
+/** The drawn portrait, or initials when there is none. */
+function Face({ person, size, className }: { person: Person; size?: "sm"; className: string }) {
+  if (person.photo) return <Portrait look={person.photo} className={className} />;
+  return <Avatar name={person.name} size={size} className={className} />;
+}
+
 function Lead({ person, topic }: { person: Person; topic: string }) {
   return (
     <div data-lead className="flex min-w-0 items-start gap-4 @xl:gap-5">
-      <Avatar name={person.name} src={person.photo} className="size-16 rounded-lg text-lead @xl:size-28 @xl:text-heading" />
+      <Face person={person} className="size-16 rounded-lg text-lead @xl:size-28 @xl:text-heading" />
       <div className="min-w-0 flex-1">
         <p className="text-lead font-medium break-words text-strong">{person.name}</p>
         <p className="text-base break-words text-muted">{person.title}</p>
@@ -79,7 +74,7 @@ function Lead({ person, topic }: { person: Person; topic: string }) {
 function Row({ person }: { person: Person }) {
   return (
     <li className="flex min-w-0 items-center gap-3 border-t border-line-soft py-3">
-      <Avatar name={person.name} src={person.photo} size="sm" className="rounded-md" />
+      <Face person={person} size="sm" className={person.photo ? "size-11 rounded-md" : "rounded-md"} />
       <span className="min-w-0 flex-1">
         <span className="block text-base font-medium break-words text-strong">{person.name}</span>
         <span className="block text-small break-words text-muted">{person.title}</span>
@@ -92,7 +87,7 @@ function Solo({ person }: { person: Person }) {
   return (
     <div className="mt-8 grid gap-8 border-t border-line pt-8 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] @3xl:gap-10">
       <div className="flex min-w-0 flex-col items-start gap-5 @xl:flex-row">
-        <Avatar name={person.name} src={person.photo} className="size-32 rounded-xl text-display @xl:size-48" />
+        <Face person={person} className="size-32 rounded-xl text-display @xl:size-48" />
         <div className="min-w-0 flex-1">
           <p className="text-heading font-medium break-words text-strong">{person.name}</p>
           <p className="text-read break-words text-muted">{person.title}</p>

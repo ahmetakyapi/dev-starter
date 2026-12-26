@@ -129,7 +129,7 @@ export function FunnelChart({
   const fill = FILL[(series - 1) % 6];
 
   return (
-    <figure ref={frame} className={cn("w-full", className)}>
+    <figure ref={frame} className={cn("@container w-full", className)}>
       <ol aria-label={title} className="sr-only">
         {stages.map((s, i) => (
           <li key={s.label}>
@@ -141,10 +141,11 @@ export function FunnelChart({
 
       <div aria-hidden>
         {/* Aşama adı + değer: sütunun tam üstünde (lejanta göz gezdirmeden okunur). */}
-        <div className="grid gap-x-2" style={cols}>
+        <div className="grid gap-x-1 @sm:gap-x-2" style={cols}>
           {stages.map((s) => (
-            <div key={s.label} className="grid min-w-0 content-end gap-0.5 px-1">
-              <span className="line-clamp-2 text-small text-muted">{s.label}</span>
+            <div key={s.label} className="grid min-w-0 content-end gap-0.5 px-0.5 @sm:px-1">
+              {/* A stage name is never cut: small type in a narrow card, and a word still too wide wraps. */}
+              <span className="text-micro wrap-anywhere text-muted @sm:text-small">{s.label}</span>
               <span className="text-base font-semibold text-strong tabular-nums">{number.format(s.value)}</span>
             </div>
           ))}

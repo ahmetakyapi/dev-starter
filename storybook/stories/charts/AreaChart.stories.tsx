@@ -6,6 +6,7 @@ import { ChartCard, ChartLegend } from "@/components/ui/chart-card";
 import { Gallery } from "../_lib/Frame";
 import { Donem, GrafikHucre, Sahne } from "./_stage";
 import { AYLAR, BILET_ACILAN, BILET_COZULEN, CIRO_BU_YIL, CIRO_GECEN_YIL, KAYIT_BU_YIL, KAYIT_GECEN_YIL, SON_14_GUN, sayi, toplam, yuzdeDegisim } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 type Args = ComponentProps<typeof AreaChart> & { noktaSayisi: number; seriSayisi: 1 | 2; donem: string };
 
@@ -77,7 +78,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const plot = canvas.getByRole("group", { name: /ok tuşlarıyla/ });
     await userEvent.click(plot);
@@ -87,7 +88,7 @@ export const Default: Story = {
     await expect(canvasElement.querySelector("[aria-live]")).toHaveTextContent("Ara: Bu Yıl 6.270 kayıt");
     await userEvent.keyboard("{Home}");
     await expect(canvasElement.querySelector("[aria-live]")).toHaveTextContent("Oca: Bu Yıl 2.840 kayıt");
-  },
+  }),
 };
 
 /** En çok ve en az kayıt alınan ay: bant verinin kendisinden hesaplanır, elle yazılmaz. */

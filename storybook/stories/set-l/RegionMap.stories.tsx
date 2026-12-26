@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { RegionMap, type MapRegion } from "@/components/ui/region-map";
 import { MAP_SHAPES, MAP_VIEWBOX } from "../kuzeyova/_map";
+import { testOnly } from "../_lib/testOnly";
 
 const NAMES: Record<string, string> = { yayla: "Yayla", ova: "Ova", vadi: "Vadi", merkez: "Merkez", sanayi: "Sanayi", kiyi: "Kıyı" };
 /** Kayıp-kaçak yüzdesi ve hedef (ÖRNEK veri). */
@@ -47,10 +48,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kayıp/Kaçak Haritası",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /^Yayla: %13,6/ }));
     await expect(canvas.getByRole("button", { name: /^Yayla/ })).toHaveAttribute("aria-pressed", "true");
     await expect(canvas.getByText("Seçili: Yayla")).toBeInTheDocument();
-  },
+  }),
 };

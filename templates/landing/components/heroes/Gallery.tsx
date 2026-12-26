@@ -4,8 +4,12 @@ import { FrameRails } from "@/components/ui/frame-rails";
 import { QueryDemo } from "@/components/ui/query-demo";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
+import { AddressFinder, type StreetCopy } from "./AddressFinder";
 
 /**
+ * `scene.town` verilince sanat katmanlarının yerini ürünün işi alır: yarım adres
+ * yazıldıkça çizili mahallede eşleşen sokaklar yanar (`AddressFinder`).
+ *
  * gallery: müze kapısı. Cetvel çizgili çerçevede (`FrameRails`) ortalı dev
  * SERİF başlık, iki yanda yarım tonla (nokta ızgarası) basılmış manzara
  * sütunları, altta bulut denizi; başlığın altında ürünün KENDİSİ denenir:
@@ -25,9 +29,30 @@ import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@
  * Başlık (LCP) düz metin, ilk karede görünür; serif yüz yüklenmezse display
  * yüzüne düşer. Demo verisi ÖRNEK (`heroScenes.gallery.sample`).
  */
-export function GalleryHero({ copy, scene }: HeroProps<HeroScene<"gallery">>) {
+export function GalleryHero({ copy, scene }: HeroProps<HeroScene<"gallery"> & { town?: StreetCopy }>) {
   const c = { ...hero, ...copy };
   const g = scene ?? heroScenes.gallery;
+  if (scene?.town) {
+    return (
+      <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
+        <FrameRails top marks width="max-w-6xl">
+          <div className="grid justify-items-center px-4 pt-8 pb-10 text-center sm:px-8 sm:pt-4 sm:pb-6">
+            <h1 className="hero-serif hero-serif-xl max-w-5xl text-balance text-strong">
+              {c.title.map((line) => <span key={line.text} className="block">{line.text}</span>)}
+            </h1>
+            <p className="mt-3 max-w-2xl text-read text-body text-pretty">{c.description}</p>
+            <a href={c.primary.href} className={buttonClass({ variant: "primary", size: "lg", className: "mt-5" })}>
+              {c.primary.label}
+              <ArrowRight aria-hidden />
+            </a>
+            <div className="mt-6 w-full max-w-5xl min-w-0">
+              <AddressFinder copy={scene.town} path={g.request.path} sample={SAMPLE_NOTE} />
+            </div>
+          </div>
+        </FrameRails>
+      </section>
+    );
+  }
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
       {/* The art keeps its light and shade but takes its colour from the palette:

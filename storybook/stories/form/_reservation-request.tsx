@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { TimeField } from "@/components/ui/time-field";
 import { Screen } from "../_lib/Frame";
 import { NOV, STAY_TAGS, TRY } from "./_data";
+import { RoomSummary } from "./_reservation-bill";
 
 /* Dolu geceler: 20–21 Kasım hafta sonu kongresi. Sabit tarih, görüntü her gün aynı. */
 const BOOKED = new Set([20, 21]);
@@ -94,7 +95,7 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
 
   return (
     <Screen>
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
         <form onSubmit={submit} noValidate aria-labelledby="rez-baslik" className="grid grid-cols-1 gap-6">
           <header className="grid gap-1">
             <p className="text-small font-semibold text-muted">Kaş · Limanağzı Butik Otel</p>
@@ -104,13 +105,12 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
             <p className="text-base text-body">Tarihleri seç, tercihlerini yaz; otel müsaitliği onaylayınca ödeme bağlantısı gelir.</p>
           </header>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
-            {/* Takvim ve form iki eş kart: aynı çizgide başlar, aynı çizgide biter (özet satırı kartın dibinde). */}
-            <section aria-labelledby="rez-tarih" className="flex flex-col gap-3 rounded-lg bg-overlay p-4 shadow-raised max-[22rem]:px-2 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
-              <h2 id="rez-tarih" className="px-1 text-small font-semibold text-strong md:max-lg:col-span-2">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_25rem]">
+            <section aria-labelledby="rez-tarih" className="grid gap-4 rounded-lg bg-overlay p-4 shadow-raised max-[22rem]:px-2 sm:gap-x-6 sm:p-5 sm:max-lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
+              <h2 id="rez-tarih" className="px-1 text-small font-semibold text-strong sm:max-lg:col-span-2 xl:col-span-2">
                 Konaklama
               </h2>
-              <div className="md:max-lg:row-span-3">
+              <div>
                 <DateCalendar
                   mode="range"
                   label="Konaklama"
@@ -121,35 +121,45 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
                   isDateDisabled={isBooked}
                 />
               </div>
-              {/* Konaklamanın kendisi (tarih, kişi, giriş saati) tek kartta; tercihler sağda. İki kart
-                  aynı çizgide biter, seçimin özeti kartın dibinde. `[&>div]:min-w-0`: number-field kökü
-                  dar kolonda taşıyor (snippet hatası, raporlandı). */}
-              <div className="grid gap-4 border-t border-line-soft px-1 pt-4 md:max-lg:border-t-0 md:max-lg:pt-0">
+              {/* `[&>div]:min-w-0`: number-field kökü dar kolonda taşıyor (snippet hatası, raporlandı). */}
+              <div className="flex flex-col gap-4 px-1">
                 <NumberField label="Misafir Sayısı" value={guests} onValueChange={setGuests} min={1} max={6} hint="2 yaş altı çocuklar sayıya dahil değildir." name="misafir" className="[&>div]:min-w-0" />
                 <TimeField label="Tahmini Giriş Saati" value={arrival} onValueChange={setArrival} minuteStep={15} hint="Resepsiyon 24 saat açık." name="giris-saati" />
+                <dl className="mt-auto grid grid-cols-3 gap-2">
+                  {[
+                    ["Giriş", range ? stay.format(range.start) : "Seç"],
+                    ["Çıkış", range?.end ? stay.format(range.end) : "Seç"],
+                    ["Gece", range?.end ? String(count) : "0"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="rounded-lg bg-surface px-2.5 py-2.5">
+                      <dt className="text-small text-muted">{k}</dt>
+                      <dd className="mt-0.5 truncate text-base font-semibold text-strong tabular-nums">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-small text-muted" aria-live="polite">
+                  {range?.end
+                    ? `${stay.formatRange(range.start, range.end)} · ${count} gece`
+                    : range
+                      ? `Giriş ${stay.format(range.start)}; çıkış gününü seç`
+                      : "Üstü çizili geceler dolu."}
+                </p>
               </div>
-              <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-line-soft pt-3">
-                {[
-                  ["Giriş", range ? stay.format(range.start) : "Seç"],
-                  ["Çıkış", range?.end ? stay.format(range.end) : "Seç"],
-                  ["Gece", range?.end ? String(count) : "0"],
-                ].map(([k, v]) => (
-                  <div key={k} className="rounded-lg bg-surface px-3 py-2.5 max-[22.5rem]:px-2">
-                    <dt className="text-small text-muted">{k}</dt>
-                    <dd className="mt-0.5 truncate text-base font-semibold text-strong tabular-nums">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="px-1 text-small text-muted" aria-live="polite">
-                {range?.end
-                  ? `${stay.formatRange(range.start, range.end)} · ${count} gece`
-                  : range
-                    ? `Giriş ${stay.format(range.start)}; çıkış gününü seç`
-                    : "Üstü çizili geceler dolu."}
-              </p>
             </section>
 
-            <div className="grid grid-cols-1 gap-5 rounded-lg bg-overlay p-5 shadow-raised">
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-6">
+              <RoomSummary
+                tags={tags}
+                onTags={setTags}
+                guests={guests ?? 1}
+                hour={Number((arrival ?? "15:00").slice(0, 2))}
+                nights={count}
+                budget={[low, high]}
+                sent={sent}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 rounded-lg bg-overlay p-5 shadow-raised lg:col-start-1">
               <Slider
                 label="Gecelik Bütçe"
                 value={budget}

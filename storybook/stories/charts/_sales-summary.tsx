@@ -7,10 +7,11 @@ import { RadarChart } from "@/components/ui/radar-chart";
 import { RingChart } from "@/components/ui/ring-chart";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { StageBars } from "@/components/ui/stage-bars";
-import { TrackBarChart } from "@/components/ui/track-bar-chart";
-import { Screen } from "../_lib/Frame";
+import { PageHead } from "../samples/_dashboards";
+import { BoardShell } from "./_board-shell";
+import { PlanMonths, PlanTiles } from "./_plan-months";
 import { OzetKarolari } from "./_stage";
-import { AYLAR, KAZANC, sayi, tl, tlKisa, toplam } from "./_data";
+import { KAZANC, sayi, tl, toplam } from "./_data";
 
 /* SaaS satış özeti: aylık kazanç, plan dağılımı, kayıt hunisi ve iki
    satış ekibinin profili. Bölge seçimi bütün kartları birlikte değiştirir. */
@@ -93,9 +94,11 @@ const EKIP: Record<Bolge, readonly [readonly number[], readonly number[]]> = {
 export function SalesSummary({ initialRegion = "tum" }: { initialRegion?: Bolge }) {
   const [bolge, setBolge] = useState<Bolge>(initialRegion);
   const v = VERI[bolge];
+  const [secilenPlan, setSecilenPlan] = useState<string | null>(null);
+  const [secilenAy, setSecilenAy] = useState<number | null>(null);
   const yillik = toplam(v.kazanc);
   const plan = toplam(v.plan.map((p) => p.value));
-  const enBuyuk = v.plan[0];
+  const odak = v.plan.find((p) => p.label === secilenPlan) ?? v.plan[0];
   const [a, b] = EKIP[bolge];
   const ort = (x: readonly number[]) => Math.round(toplam(x) / x.length);
   const enIyi = v.kazanc.indexOf(Math.max(...v.kazanc));
@@ -103,16 +106,8 @@ export function SalesSummary({ initialRegion = "tum" }: { initialRegion?: Bolge 
   const AY_ADI = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
   return (
-    <Screen>
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-        <header className="mb-6 flex flex-wrap items-end justify-between gap-4 px-1">
-          <div>
-            <p className="text-small font-medium text-muted">Defter · Satış</p>
-            <h1 className="mt-1 text-heading font-semibold tracking-tight text-strong">Satış Özeti</h1>
-            <p className="mt-1 text-small text-muted">2026 Yılı, Aylık Abonelik Gelirleri</p>
-          </div>
-          <SegmentedControl aria-label="Bölge" options={BOLGELER} value={bolge} onValueChange={setBolge} />
-        </header>
+    <BoardShell brand="Defter" current="#satis" groupLabel="Satış">
+        <PageHead title="Satış Özeti" description="2026 Yılı, Aylık Abonelik Gelirleri" actions={<SegmentedControl aria-label="Bölge" options={BOLGELER} value={bolge} onValueChange={setBolge} />} />
 
         <h2 className="sr-only">Grafikler</h2>
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
@@ -128,13 +123,7 @@ export function SalesSummary({ initialRegion = "tum" }: { initialRegion?: Bolge 
               />
             }
           >
-            <TrackBarChart
-              title="Aylık Kazanç"
-              data={AYLAR.map((label, i) => ({ label, value: v.kazanc[i] }))}
-              ticks={[0, 5000, 10000]}
-              format={tlKisa}
-              height="h-72"
-            />
+            <PlanMonths months={v.kazanc} plans={v.plan} plan={secilenPlan} month={secilenAy} onMonth={setSecilenAy} />
           </ChartCard>
 
           <ChartCard
@@ -144,12 +133,12 @@ export function SalesSummary({ initialRegion = "tum" }: { initialRegion?: Bolge 
             value={sayi(plan)}
             change={5.2}
             changeLabel="geçen aya göre"
-            footer={<ChartLegend className="px-1 pb-1" items={v.plan} />}
+            footer={<PlanTiles plans={v.plan} plan={secilenPlan} onPlan={setSecilenPlan} />}
           >
             <RingChart title="Plana Göre Abone" rings={v.plan}>
               <div>
-                <p className="text-heading font-semibold tracking-tight text-strong tabular-nums">%{Math.round((enBuyuk.value / plan) * 100)}</p>
-                <p className="text-small text-muted">{enBuyuk.label}</p>
+                <p className="text-heading font-semibold tracking-tight text-strong tabular-nums">%{Math.round((odak.value / plan) * 100)}</p>
+                <p className="text-small text-muted">{odak.label}</p>
               </div>
             </RingChart>
           </ChartCard>
@@ -193,7 +182,6 @@ export function SalesSummary({ initialRegion = "tum" }: { initialRegion?: Bolge 
             />
           </ChartCard>
         </div>
-      </main>
-    </Screen>
+    </BoardShell>
   );
 }

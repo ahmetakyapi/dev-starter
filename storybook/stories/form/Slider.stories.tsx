@@ -4,6 +4,8 @@ import { Slider } from "@/components/ui/slider";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_a11y";
 import { TRY } from "./_data";
+import { useState } from "react";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Kaydırıcı (Slider)",
@@ -49,14 +51,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const thumb = canvas.getByRole("slider");
     thumb.focus();
     await userEvent.keyboard("{ArrowRight}{ArrowRight}");
     await expect(thumb).toHaveAttribute("aria-valuenow", "66");
     await expect(args.onValueChange).toHaveBeenCalled();
-  },
+  }),
 };
 
 export const Range: Story = {
@@ -181,3 +183,29 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+function Roast() {
+  const [roast, setRoast] = useState(45);
+  const name = roast < 35 ? "Açık Kavrum" : roast < 70 ? "Orta Kavrum" : "Koyu Kavrum";
+  const note = roast < 35 ? "Narenciye ve çiçek" : roast < 70 ? "Karamel ve fındık" : "Kakao ve duman";
+  /* The bean's own colour: from green-gold to dark brown, the same in both themes. */
+  const bean = `color-mix(in oklab, color-mix(in oklab, var(--warning) 45%, black) ${roast}%, color-mix(in oklab, var(--warning) 70%, var(--success)))`;
+  return (
+    <div className="grid w-[min(100vw-2rem,24rem)] gap-4 rounded-2xl bg-overlay p-6 shadow-raised">
+      <div className="flex items-center gap-5">
+        <svg viewBox="0 0 80 80" aria-hidden className="size-24 shrink-0">
+          <ellipse cx="40" cy="40" rx="27" ry="35" transform="rotate(28 40 40)" fill={bean} />
+          <path d="M54 12 C34 26 50 50 26 68" fill="none" stroke="color-mix(in oklab, black 40%, transparent)" strokeWidth="5" strokeLinecap="round" />
+          <ellipse cx="29" cy="27" rx="5" ry="11" transform="rotate(34 29 27)" fill="color-mix(in oklab, white 24%, transparent)" />
+        </svg>
+        <p className="grid gap-0.5">
+          <span className="text-title font-semibold text-strong">{name}</span>
+          <span className="text-base text-muted">{note}</span>
+        </p>
+      </div>
+      <Slider label="Kavrum Derecesi" value={roast} onValueChange={(v) => setRoast(Number(v))} min={0} max={100} />
+    </div>
+  );
+}
+
+export const LiveResult: Story = { name: "Sonucu Gösteren", render: () => <Roast /> };

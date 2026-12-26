@@ -15,12 +15,10 @@ import {
   Mail,
   Megaphone,
   MessageCircle,
-  Rocket,
   Send,
   Settings,
   ShieldCheck,
   Users,
-  Wallet,
   Workflow,
   Zap,
   Activity,
@@ -35,11 +33,11 @@ import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Sheet } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
-import { CategoryCard, CategoryGrid, type CategoryTone } from "@/components/ui/category-card";
 import { FilterChip } from "@/components/ui/chip";
 import { SearchField, matchesTr, HighlightMatch } from "@/components/ui/search-field";
 import { StatusList, type StatusItem } from "@/components/ui/status-list";
 import { PageHead, SampleNote, SampleShell } from "./_p3-shared";
+import { TopicArt, type TopicId } from "./_help-art";
 import { NEWSLETTER_PLACES } from "./_p3-places";
 
 /**
@@ -50,19 +48,17 @@ import { NEWSLETTER_PLACES } from "./_p3-places";
  */
 
 const CATEGORIES: readonly {
-  id: string;
+  id: TopicId;
   title: string;
   description: string;
-  icon: LucideIcon;
-  tone: CategoryTone;
   count: number;
 }[] = [
-  { id: "baslangic", title: "Başlarken", description: "Yayınını kur, okurlarını içe aktar ve ilk sayını gönder.", icon: Rocket, tone: "primary", count: 12 },
-  { id: "gonderim", title: "Gönderim ve Ulaşma", description: "Alan adı, DKIM, spam denetimi ve gelen kutusuna ulaşma.", icon: Mail, tone: "chart-2", count: 18 },
-  { id: "aboneler", title: "Aboneler ve İçe Aktarma", description: "İçe aktarma, segmentler, etiketler ve abonelikten çıkış.", icon: Users, tone: "success", count: 14 },
-  { id: "odemeler", title: "Ödemeler ve Hak Ediş", description: "Ücretli kademeler, ödeme bağlantısı, vergiler ve ödemeler.", icon: Wallet, tone: "warning", count: 11 },
-  { id: "otomasyon", title: "Otomasyonlar", description: "Karşılama dizisi, tetikleyiciler ve koşullar.", icon: Zap, tone: "chart-3", count: 9 },
-  { id: "hesap", title: "Hesap ve Faturalama", description: "Planlar, faturalar, ekip koltukları ve güvenlik.", icon: CreditCard, tone: "chart-4", count: 10 },
+  { id: "baslangic", title: "Başlarken", description: "Yayınını kur, okurlarını içe aktar ve ilk sayını gönder.", count: 12 },
+  { id: "gonderim", title: "Gönderim ve Ulaşma", description: "Alan adı, DKIM, spam denetimi ve gelen kutusuna ulaşma.", count: 18 },
+  { id: "aboneler", title: "Aboneler ve İçe Aktarma", description: "İçe aktarma, segmentler, etiketler ve abonelikten çıkış.", count: 14 },
+  { id: "odemeler", title: "Ödemeler ve Hak Ediş", description: "Ücretli kademeler, ödeme bağlantısı, vergiler ve ödemeler.", count: 11 },
+  { id: "otomasyon", title: "Otomasyonlar", description: "Karşılama dizisi, tetikleyiciler ve koşullar.", count: 9 },
+  { id: "hesap", title: "Hesap ve Faturalama", description: "Planlar, faturalar, ekip koltukları ve güvenlik.", count: 10 },
 ];
 
 const ARTICLES: readonly { id: string; title: string; category: string; minutes: number }[] = [
@@ -77,7 +73,7 @@ const ARTICLES: readonly { id: string; title: string; category: string; minutes:
   { id: "fatura", title: "Faturalarını İndir ve Ekip Koltuğu Ekle", category: "Hesap ve Faturalama", minutes: 3 },
 ];
 
-const POPULAR = ["Okurları İçe Aktar", "DKIM Kurulumu", "Ödeme", "Ücretli Duvar", "Özel Alan Adı"] as const;
+const POPULAR = ["Okurları İçe Aktar", "DKIM", "Ödeme", "Ücretli Duvar", "Özel Alan Adı"] as const;
 
 const STATUS: readonly StatusItem[] = [
   { id: "gonder", label: "Gönderim", status: "operational" },
@@ -280,7 +276,7 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
   };
 
   const articles = useMemo(
-    () => ARTICLES.filter((a) => (searching ? matchesTr(`${a.title} ${a.category}`, query, { fold: true }) : !categoryId || a.category === CATEGORIES.find((c) => c.id === categoryId)?.title)),
+    () => ARTICLES.filter((a) => (searching ? query.trim().split(/\s+/).every((word) => matchesTr(`${a.title} ${a.category}`, word, { fold: true })) : !categoryId || a.category === CATEGORIES.find((c) => c.id === categoryId)?.title)),
     [query, searching, categoryId],
   );
 
@@ -345,26 +341,47 @@ export function YardimMerkeziPage({ initialQuery = "" }: { initialQuery?: string
             </FilterChip>
           ))}
         </div>
+        <div aria-live="polite">
+          {searching && articles[0] ? (
+            <article key={articles[0].id} aria-label="Hızlı Yanıt" className="mx-auto mt-5 max-w-xl rounded-xl bg-overlay p-4 text-start shadow-floating sm:p-5">
+              <p className="text-small font-semibold text-primary-ink">Hızlı Yanıt</p>
+              <h3 className="mt-1 text-read font-semibold text-strong">{articles[0].title}</h3>
+              <ol className="mt-3 grid gap-2">
+                {ARTICLE_STEPS[articles[0].id].map((step, i) => (
+                  <li key={step} className="flex gap-3 text-base">
+                    <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-primary-wash text-small font-semibold text-primary-ink tabular-nums">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <Button variant="secondary" size="sm" className="mt-4" onClick={() => openArticle(articles[0].id)}>
+                Makaleyi Aç
+              </Button>
+            </article>
+          ) : null}
+        </div>
       </section>
 
       {searching ? null : (
         <section aria-label="Kategoriler" className="mt-6">
-          <CategoryGrid>
-            {CATEGORIES.map((c) => {
-              const Icon = c.icon;
-              return (
-                <CategoryCard
-                  key={c.id}
-                  href={`#kategori-${c.id}`}
-                  title={c.title}
-                  description={c.description}
-                  meta={`${c.count} makale`}
-                  icon={<Icon />}
-                  tone={c.tone}
-                />
-              );
-            })}
-          </CategoryGrid>
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+            {CATEGORIES.map((c) => (
+              <li key={c.id} className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-overlay shadow-raised transition-[transform,background-color] duration-200 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface active:scale-[0.99] motion-reduce:transition-none">
+                <TopicArt id={c.id} />
+                <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4">
+                  <h3 className="text-read font-semibold text-strong">
+                    <a href={`#kategori-${c.id}`} className="outline-none after:absolute after:inset-0">
+                      {c.title}
+                    </a>
+                  </h3>
+                  <p className="text-small leading-relaxed text-muted max-sm:sr-only">{c.description}</p>
+                  <p className="mt-auto pt-2 text-small font-semibold text-primary-ink">{c.count} makale</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

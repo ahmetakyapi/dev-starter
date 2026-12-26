@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { UptimeBar, type UptimeDay } from "@/components/ui/uptime-bar";
+import { testOnly } from "../_lib/testOnly";
 
 /* Uydurma veri: 90 gün, 5 Aralık 2026'da biter. */
 function gunler(olaylar: Record<number, Partial<UptimeDay>>, adet = 90): UptimeDay[] {
@@ -29,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Durum sayfası şeridi: gün başına ince yuvarlak çubuk; çalışan gün orta boy düz, kesinti tam boy, bakım çizgili, veri olmayan gün kısa (renk + boy + desen). Üstte ad ve çalışma yüzdesi (aşağı yuvarlanır); fare ya da ok tuşlarıyla günün tarihi, durumu ve kesinti süresi. Şerit tek odak durağı. Örnek veri uydurmadır. Canlı Karo turu.",
+          "Durum sayfası şeridi: gün başına ince yuvarlak çubuk; çalışan gün orta boy düz, kesinti tam boy, bakım çizgili, veri olmayan gün kısa (renk + boy + desen). Üstte ad ve çalışma yüzdesi (aşağı yuvarlanır); fare ya da ok tuşlarıyla günün tarihi, durumu ve kesinti süresi. Şerit tek odak durağı. Örnek veri uydurmadır.",
       },
     },
   },
@@ -46,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // 20 dk kesinti / (90 × 1440): bakım sayılmaz; aşağı yuvarlanır.
     await expect(canvasElement.querySelector("[data-uptime]")).toHaveTextContent(/^%99,98 Çalışma$/);
@@ -63,7 +64,7 @@ export const Default: Story = {
     await expect(canvasElement.querySelector("[data-tip]")).toHaveTextContent("Kesinti");
     await userEvent.keyboard("{Escape}");
     await expect(canvasElement.querySelector("[data-tip]")).toBeNull();
-  },
+  }),
 };
 
 export const StatusPage: Story = {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, waitFor, within } from "storybook/test";
 import { EdgeBlur } from "@/components/ui/edge-blur";
 import { Wallpaper, type WallpaperScene } from "@/components/ui/wallpaper";
+import { testOnly } from "../_lib/testOnly";
 
 const SCENES: { scene: WallpaperScene; name: string }[] = [
   { scene: "sunset", name: "Gün Batımı Koyu" },
@@ -33,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yatay kayan şeridin iki kenarında kademeli buğu: kenara yaklaştıkça artan `backdrop-filter` katmanları (maske dilimli) ve hafif zemin solması. `scrollable` çocukları kendi listesine koyar, kenarları kaydırma konumuna göre IntersectionObserver ile ayrı ayrı gösterir. Desteksiz tarayıcıda ve saydamlığı azaltan kullanıcıda yalnız solma. Manzara turu.",
+          "Yatay kayan şeridin iki kenarında kademeli buğu: kenara yaklaştıkça artan `backdrop-filter` katmanları (maske dilimli) ve hafif zemin solması. `scrollable` çocukları kendi listesine koyar, kenarları kaydırma konumuna göre IntersectionObserver ile ayrı ayrı gösterir. Desteksiz tarayıcıda ve saydamlığı azaltan kullanıcıda yalnız solma.",
       },
     },
   },
@@ -60,7 +61,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kendi Kaydırıcısıyla",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const region = canvas.getByRole("region", { name: "Öne çıkan konaklamalar" });
     await expect(region).toHaveAttribute("tabindex", "0");
@@ -75,7 +76,7 @@ export const Default: Story = {
     region.scrollLeft = region.scrollWidth;
     await waitFor(() => expect(sides[0]).toHaveAttribute("data-hidden", "false"));
     await waitFor(() => expect(sides[1]).toHaveAttribute("data-hidden", "true"));
-  },
+  }),
 };
 
 export const Wrapped: Story = {

@@ -7,6 +7,7 @@ import { AuthCard, type AuthState } from "@/components/ui/auth-card";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Screen } from "../../_lib/Frame";
+import { LoginOrbit } from "./_login-orbit";
 
 async function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {
   await new Promise((resolve) => setTimeout(resolve, 300));
@@ -28,7 +29,8 @@ export function LoginScreen({ mode }: LoginScreenProps) {
   const [signedIn, setSignedIn] = useState("");
   return (
     <Screen>
-      <div className="flex min-h-dvh flex-col">
+      <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col">
         <header className="flex h-16 items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-md font-semibold text-strong">
             <span aria-hidden className="inline-grid size-7 place-items-center rounded-sm bg-brand text-on-brand">
@@ -124,6 +126,8 @@ export function LoginScreen({ mode }: LoginScreenProps) {
             Sistem Durumu
           </Link>
         </footer>
+      </div>
+      <LoginOrbit />
       </div>
     </Screen>
   );

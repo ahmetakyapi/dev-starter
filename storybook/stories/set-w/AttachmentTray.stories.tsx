@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { AttachmentTray, type AttachmentItem } from "@/components/ui/attachment-tray";
 import { Button } from "@/components/ui/Button";
 import { ChatComposer } from "@/components/ui/chat-composer";
+import { testOnly } from "../_lib/testOnly";
 
 // token-ok: önizleme küçük resmi örnek görsel verisi
 const THUMB =
@@ -29,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yazma kutusunun üstündeki ek şeridi: 56 px karolar, görselde küçük resim, öteki dosyada tür ikonu ve uzantı. Yüklenirken karonun çevresinde saat yönünde halka çizilir, köşede yüzde sayar; bitince yüzde buğulanıp gider, aynı köşede kaldır belirir. `chat-composer`ın `attachments` yuvasına konur. Yüklemeyi uygulama yapar (`progress`). Ajan Panosu turu, 15 Aralık 2026.",
+          "Yazma kutusunun üstündeki ek şeridi: 56 px karolar, görselde küçük resim, öteki dosyada tür ikonu ve uzantı. Yüklenirken karonun çevresinde saat yönünde halka çizilir, köşede yüzde sayar; bitince yüzde buğulanıp gider, aynı köşede kaldır belirir. `chat-composer`ın `attachments` yuvasına konur. Yüklemeyi uygulama yapar (`progress`).",
       },
     },
   },
@@ -61,7 +62,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("list", { name: "Ekler, 4 dosya" })).toBeVisible();
     await expect(canvas.getByText("sunum-notlari.md, %64 yüklendi")).toBeInTheDocument();
@@ -70,7 +71,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Kaldırılanları Geri Al" }));
     await expect(canvas.getByRole("list", { name: "Ekler, 4 dosya" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Yüklemeyi İptal Et: sunum-notlari.md" })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Failed: Story = {

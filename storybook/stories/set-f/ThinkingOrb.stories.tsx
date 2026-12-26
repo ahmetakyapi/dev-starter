@@ -72,3 +72,14 @@ export const Sizes: Story = {
     </Gallery>
   ),
 };
+
+export const Answering: Story = {
+  name: "Yanıt Hazırlanırken",
+  render: () => (
+    <div className="grid w-[min(100vw-2rem,24rem)] justify-items-center gap-4 rounded-2xl bg-surface p-6 text-center">
+      <p className="justify-self-end rounded-2xl rounded-br-sm bg-overlay px-4 py-2.5 text-base text-strong shadow-raised">Geçen hafta en çok ne sattık?</p>
+      <ThinkingOrb state="thinking" size={120} />
+      <p role="status" className="text-base text-muted">412 siparişe bakılıyor</p>
+    </div>
+  ),
+};

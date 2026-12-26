@@ -13,7 +13,10 @@ import { chromium } from "playwright";
 import { serveBuild } from "./serve-build.mjs";
 
 /** Deliberate findings: `kind` + `hero` + a fragment of the reported label, with the reason. */
-const EXCEPTIONS = [];
+const EXCEPTIONS = [
+  // The button lies on the menu's white pill (5:1 there); past the pill's 8 px edge the band reads the dark room.
+  { kind: "fill", hero: "hero-three-reports", label: "Demo İste" },
+];
 
 /* ── Pure maths ─────────────────────────────────────────────────────────── */
 
@@ -82,7 +85,15 @@ function collect() {
     return [r, g, b, a / 255];
   };
   const root = document.querySelector("#storybook-root");
-  const skipped = (el) => el.closest("[aria-hidden=true], [inert], :disabled, [aria-disabled=true], .sr-only, svg");
+  // `max-sm:sr-only` carries another class name, so a hidden-for-the-eye box is also read from its style.
+  const clipped = (el) => {
+    for (let p = el; p && p !== root; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.position === "absolute" && s.overflow === "hidden" && p.offsetWidth <= 1 && p.offsetHeight <= 1) return true;
+    }
+    return false;
+  };
+  const skipped = (el) => el.closest("[aria-hidden=true], [inert], :disabled, [aria-disabled=true], .sr-only, svg") || clipped(el);
   const shown = (el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   /* The part of a rect that survives its clipping ancestors, and that nothing covers. */
   const visible = (el, r) => {

@@ -1,131 +1,184 @@
 "use client";
 
-import { ArrowRight, Box, Globe2, Layers3, MapPinned, PencilRuler, Ruler, Users } from "lucide-react";
-import type { ReactNode } from "react";
-import { AppWindow } from "@/components/ui/app-window";
-import { ArtMat } from "@/components/ui/art-mat";
+import { Box, Globe2, MapPinned, Users } from "lucide-react";
+import { animate, useReducedMotion } from "motion/react";
+import { useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
 import { HeadMark } from "@/components/ui/head-mark";
+import { EASE_LOOP } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { Drawing } from "./_exhibit-drawing";
 import { CTA_BTN, GHOST_BTN, Nav } from "./_exhibit-shared";
 
-/** Plan çizimi: ızgara üstünde odalar; ürün penceresinin içi. Süs, metni okunur. */
-function PlanCanvas() {
-  const rooms = [
-    { x: 6, y: 10, w: 34, h: 38, label: "Mutfak", area: "32 m²" },
-    { x: 40, y: 10, w: 26, h: 38, label: "Toplantı", area: "18 m²" },
-    { x: 66, y: 10, w: 28, h: 62, label: "Açık Ofis", area: "54 m²" },
-    { x: 6, y: 48, w: 60, h: 24, label: "Giriş", area: "49 m²" },
-  ];
+/* Sergi: one drawing that the visitor turns from floor plan to section to model. */
+
+const STOPS = [
+  { at: 0, name: "Plan", note: "Kat planı, 1,25 m kotundan kesit" },
+  { at: 0.5, name: "Kesit", note: "A-A kesiti, kat yüksekliği 3,00 m" },
+  { at: 1, name: "Model", note: "Aynı duvarlardan üç boyutlu model" },
+] as const;
+
+const STATS = [
+  { Icon: Globe2, value: "43", label: "Ülke" },
+  { Icon: Box, value: "118 Bin", label: "Proje" },
+  { Icon: Users, value: "8.214", label: "Mimar" },
+];
+
+function useTurn() {
+  const reduce = useReducedMotion();
+  const [t, setT] = useState(0);
+  const run = useRef<{ stop: () => void } | null>(null);
+  const now = useRef(0);
+
+  function set(value: number) {
+    now.current = Math.min(1, Math.max(0, value));
+    setT(now.current);
+  }
+
+  function stop() {
+    run.current?.stop();
+    run.current = null;
+  }
+
+  function goTo(target: number, duration = 1.1, delay = 0) {
+    stop();
+    if (reduce) return set(target);
+    run.current = animate(now.current, target, { duration, delay, ease: EASE_LOOP, onUpdate: set });
+  }
+
+  const arrive = useEffectEvent(() => goTo(1, 3.4, 0.9));
+  const leave = useEffectEvent(stop);
+
+  // Once, on arrival: the plan stands up into the model, then rests.
+  useEffect(() => {
+    arrive();
+    return () => leave();
+  }, [reduce]);
+
+  return {
+    t,
+    goTo,
+    scrub(value: number) {
+      stop();
+      set(value);
+    },
+    now,
+  };
+}
+
+function Sheet() {
+  const { t, goTo, scrub, now } = useTurn();
+  const drag = useRef<{ x: number; from: number } | null>(null);
+  const current = STOPS[t < 0.25 ? 0 : t < 0.75 ? 1 : 2];
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { x: event.clientX, from: now.current };
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    if (drag.current) scrub(drag.current.from + (event.clientX - drag.current.x) / event.currentTarget.clientWidth);
+  }
+
   return (
-    <div className="grid content-start justify-items-start gap-2 rounded-lg bg-surface p-2">
-      <span className="rounded-md bg-overlay px-2 py-1 text-small text-strong shadow-raised">Zemin Kat</span>
-      <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
-      <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 100 80" preserveAspectRatio="none">
-        <defs>
-          <pattern id="sergi-plan-grid" width="4" height="4" patternUnits="userSpaceOnUse">
-            <path d="M4 0H0V4" fill="none" className="stroke-line" strokeWidth="0.15" />
-          </pattern>
-        </defs>
-        <rect width="100" height="80" fill="url(#sergi-plan-grid)" />
-        {rooms.map((r) => (
-          <rect key={r.label} x={r.x} y={r.y} width={r.w} height={r.h} fill="none" className="stroke-strong" strokeWidth="0.9" vectorEffect="non-scaling-stroke" />
-        ))}
-        <rect x="6" y="10" width="88" height="62" fill="none" className="stroke-primary" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-      </svg>
-      {rooms.map((r) => (
-        <span key={r.label} className="absolute font-mono text-micro text-muted" style={{ left: `${r.x + 2}%`, top: `${(r.y / 80) * 100 + 4}%` }}>
-          <span className="block">{r.label}</span>
-          <span className="block whitespace-nowrap">{r.area}</span>
-        </span>
-      ))}
+    <div className="exhibit-sheet min-w-0 rounded-[1.75rem] p-2 sm:p-3">
+      <style href="exhibit-sheet" precedence="default">{`
+.exhibit-sheet { background: color-mix(in oklab, var(--primary) 12%, var(--surface)); }
+.exhibit-paper { background: linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, var(--overlay); }
+`}</style>
+      <div className="exhibit-paper overflow-hidden rounded-2xl shadow-raised">
+        <p className="flex flex-wrap items-baseline justify-between gap-x-4 px-4 pt-3">
+          <span className="text-base font-semibold text-strong">{current.name}</span>
+          <span className="text-small text-body">{current.note}</span>
+        </p>
+        <div
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={() => (drag.current = null)}
+          onPointerCancel={() => (drag.current = null)}
+          className="aspect-[1000/840] w-full cursor-ew-resize touch-pan-y select-none sm:aspect-[1000/720]"
+        >
+          <Drawing t={t} label={`Örnek evin ${current.name.toLocaleLowerCase("tr-TR")} görünümü`} />
+        </div>
+      </div>
+      <div className="px-2 pt-2 pb-1">
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={Math.round(t * 100)}
+          onChange={(event) => scrub(Number(event.target.value) / 100)}
+          aria-label="Çizimi Plandan Modele Çevir"
+          aria-valuetext={current.name}
+          className="h-11 w-full cursor-pointer accent-primary"
+        />
+        <div className="flex items-center justify-between gap-2">
+          {STOPS.map((stop) => (
+            <button
+              key={stop.name}
+              type="button"
+              aria-pressed={current.name === stop.name}
+              onClick={() => goTo(stop.at)}
+              className={cn(
+                "min-h-11 min-w-24 rounded-full px-4 text-base font-medium outline-none transition-[background-color,scale] focus-visible:ring-2 focus-visible:ring-line-focus active:scale-95",
+                current.name === stop.name ? "bg-primary text-on-primary" : "bg-overlay text-strong shadow-raised",
+              )}
+            >
+              {stop.name}
+            </button>
+          ))}
+        </div>
+        <p className="pt-2 text-center text-small text-body">Çizimi yana sürükle ya da kaydırıcıyı kullan</p>
       </div>
     </div>
   );
 }
 
-function Tool({ icon, active }: { icon: ReactNode; active?: boolean }) {
-  return (
-    <span aria-hidden className={cn("grid size-8 place-items-center rounded-md [&_svg]:size-4", active ? "bg-strong text-page" : "text-muted")}>
-      {icon}
-    </span>
-  );
-}
-
-/* Sergi */
-
 export function ExhibitHero() {
   return (
     <section className="relative isolate overflow-x-clip">
-      <div className="relative mx-auto max-w-6xl px-6">
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 left-2 hidden border-l border-dashed border-line-strong lg:block" />
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 right-2 hidden border-r border-dashed border-line-strong lg:block" />
+      <div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col px-4 sm:px-6">
         <Nav brand="Taslak" links={["Ürün", "Çözümler", "Fiyat", "Kaynaklar"]} cta="Giriş Yap" />
-        <div className="grid gap-12 pt-14 pb-14 lg:pt-20">
-          <h1 className="max-w-[16ch] font-display text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.92] font-semibold tracking-[-0.06em] text-strong">
-            <HeadMark variant="highlight" icon={<MapPinned />}>
-              Arsadan
-            </HeadMark>{" "}
-            <span className="text-[color-mix(in_srgb,currentColor_52%,transparent)]">Sunuma Hazır Projeye</span>
-          </h1>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
-            <div className="grid gap-6">
-              <div className="grid max-w-[52ch] gap-2">
-                <p className="text-title font-medium text-strong">Mimarlar için Tasarım ve Çizim Yazılımı</p>
-                <p className="text-lead text-pretty text-body">Bir plan, bir arsa ya da kısa bir tarifle başla. Elinde düzenlenebilir bir model olur; bir kez değiştir, plan, kesit ve görünüşler güncellensin.</p>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <a href="#fiyat" className={CTA_BTN}>
-                  Ücretsiz Dene
-                </a>
-                <a href="#ozellikler" className={GHOST_BTN}>
-                  Nasıl Çalışır
-                </a>
-              </div>
-              <p className="text-small text-muted">7 gün ücretsiz, istediğin an bırak. Sayılar örnektir.</p>
+        {/* On a phone the drawing comes right after the headline, so the first screen shows it. */}
+        <div className="grid flex-1 content-center gap-6 pb-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-10">
+          <div className="min-w-0 lg:self-end">
+            <h1 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-strong">
+              <HeadMark variant="highlight" icon={<MapPinned />}>
+                Arsadan
+              </HeadMark>{" "}
+              <span className="text-[color-mix(in_srgb,currentColor_52%,transparent)]">Sunuma Hazır Projeye</span>
+            </h1>
+          </div>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <Sheet />
+          </div>
+          <div className="min-w-0 lg:col-start-1 lg:self-start">
+            <p className="text-title font-medium text-strong">Mimarlar için Tasarım ve Çizim Yazılımı</p>
+            <p className="mt-2 max-w-[48ch] text-lead text-pretty text-body">
+              Bir plan, bir arsa ya da kısa bir tarifle başla. Elinde düzenlenebilir bir model olur; plan, kesit ve görünüş aynı duvardan çıkar.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#fiyat" className={CTA_BTN}>
+                Ücretsiz Dene
+              </a>
+              <a href="#ozellikler" className={GHOST_BTN}>
+                Nasıl Çalışır
+              </a>
             </div>
-            <dl className="grid grid-cols-3 gap-6 lg:justify-self-end">
-              {[
-                [<Globe2 key="g" />, "43", "Ülke"],
-                [<Box key="b" />, "118 Bin", "Proje"],
-                [<Users key="u" />, "8.214", "Mimar"],
-              ].map(([icon, value, label]) => (
-                <div key={label as string} className="grid gap-2">
-                  <span aria-hidden className="text-muted [&_svg]:size-5 [&_svg]:stroke-[1.5]">{icon}</span>
-                  <dt className="order-3 font-mono text-small tracking-[0.12em] text-muted">{(label as string).toLocaleUpperCase("tr-TR")}</dt>
-                  <dd className="order-2 font-mono text-read text-strong tabular-nums">{value}</dd>
+            <p className="mt-4 text-small text-muted">7 gün ücretsiz, istediğin an bırak. Sayılar örnektir.</p>
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-5">
+              {STATS.map(({ Icon, value, label }) => (
+                <div key={label} className="flex items-center gap-3">
+                  <Icon aria-hidden className="size-5 stroke-[1.5] text-muted" />
+                  <div className="flex flex-col-reverse">
+                    <dt className="text-small text-muted">{label}</dt>
+                    <dd className="font-mono text-read text-strong tabular-nums">{value}</dd>
+                  </div>
                 </div>
               ))}
             </dl>
           </div>
         </div>
-      </div>
-      <div className="mx-auto max-w-7xl px-3 sm:px-6">
-        <ArtMat variant="grid" edge="torn" crop pad="lg" className="h-[26rem] sm:h-[34rem]" contentClassName="max-w-5xl">
-          <AppWindow title="Taslak · Kat Planı" icon={<PencilRuler className="size-3.5" />} focused>
-            <div className="@container">
-            <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 p-3 @max-[18rem]:grid-cols-1 sm:grid-cols-[13rem_2.5rem_minmax(0,1fr)]">
-              <div className="hidden content-start gap-3 rounded-lg bg-surface p-3 sm:grid">
-                <p className="text-small font-medium text-strong">Yapı</p>
-                <div className="grid grid-cols-2 gap-2 text-small">
-                  <span className="rounded-md bg-overlay px-2 py-1.5 tabular-nums shadow-raised">27,07 m</span>
-                  <span className="rounded-md bg-overlay px-2 py-1.5 tabular-nums shadow-raised">31,57 m</span>
-                </div>
-                <p className="mt-2 text-small font-medium text-strong">Kesitler</p>
-                {["Kesit A-A", "Kesit C-C", "Görünüş 01"].map((s) => (
-                  <span key={s} className="rounded-md bg-overlay px-2 py-1.5 text-small shadow-raised">{s}</span>
-                ))}
-              </div>
-              <div className="grid content-start gap-1 rounded-lg bg-surface p-1 @max-[18rem]:grid-flow-col @max-[18rem]:justify-start">
-                <Tool icon={<ArrowRight />} active />
-                <Tool icon={<MapPinned />} />
-                <Tool icon={<Ruler />} />
-                <Tool icon={<Layers3 />} />
-              </div>
-              <PlanCanvas />
-            </div>
-            </div>
-          </AppWindow>
-        </ArtMat>
       </div>
     </section>
   );

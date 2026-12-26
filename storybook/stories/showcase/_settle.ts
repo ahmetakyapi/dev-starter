@@ -20,6 +20,9 @@ export async function settle(globals?: Record<string, unknown>) {
   // içindeki odak bırakılır: orada odak tuzağı bilerek tutar.
   const active = document.activeElement;
   if (active instanceof HTMLElement && active !== document.body && !active.closest("dialog[open], [role=dialog]")) active.blur();
+  // Only the audit needs finished colours. A visitor sees the entrance itself: the stage of the
+  // galleries waits for `storyRendered`, and that waited for every animation on the page.
+  if (!(globalThis as { __vitest_browser__?: unknown }).__vitest_browser__) return;
   await frame();
   await frame();
   await waitFor(

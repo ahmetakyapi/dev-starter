@@ -30,6 +30,11 @@ export const Gallery: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Şablonlar" })).toBeInTheDocument();
     await expect(canvas.getByRole("button", { pressed: true, name: /^Hepsi/ })).toBeInTheDocument();
+    // The flow drawn on a card runs from its button, without opening the card.
+    const play = canvas.getAllByRole("button", { name: "Akışı Oynat" })[0];
+    await userEvent.click(play);
+    await expect(play.parentElement!.querySelector("[data-run]")?.getAttribute("data-run")).not.toBe("0");
+    await expect(screen.queryByRole("dialog")).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Akış Oluştur" }));
     const dialog = within(await screen.findByRole("dialog", { name: "Akış Oluştur" }));
     await userEvent.type(dialog.getByRole("textbox", { name: "Akış Adı" }), "Stok Uyarısı");
@@ -64,6 +69,9 @@ export const Detail: Story = {
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog");
     await expect(within(dialog).getByText("Adımlar")).toBeInTheDocument();
     await expect(within(dialog).getByText(/hepsi bağlanınca şablon kullanılabilir/)).toBeInTheDocument();
+    // Eksik varken asıl eylem bağlantıyı kurmaktır; "Şablonu Kullan" henüz yok.
+    await expect(within(dialog).getByRole("button", { name: "Sohbet Bağlantısını Kur" })).toBeEnabled();
+    await expect(within(dialog).queryByRole("button", { name: /Şablonu Kullan/ })).toBeNull();
     // Eksik bağlantı bağlanınca özet güncellenir, "Şablonu Kullan" açılır.
     await userEvent.click(within(dialog).getByRole("button", { name: /^Sohbet Uygulamasını Bağla$/ }));
     await waitFor(() => expect(within(dialog).getByText("Bütün bağlantılar hazır.")).toBeInTheDocument());

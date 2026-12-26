@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Cell, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const SECTIONS = [
   ["ozellikler", "Özellikler", "Pano, takvim ve raporlar tek çalışma alanında."],
@@ -32,14 +33,14 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Varsayılan",
   /* Tıklar ve geri alır: hikaye bittiğinde tema araç çubuğundaki seçimde kalır. */
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole("button");
     const label = button.getAttribute("aria-label");
     await userEvent.click(button);
     await waitFor(() => expect(button).not.toHaveAttribute("aria-label", label ?? ""));
     await userEvent.click(button);
     await waitFor(() => expect(button).toHaveAttribute("aria-label", label ?? ""));
-  },
+  }),
 };
 
 export const InHeaderBar: Story = {

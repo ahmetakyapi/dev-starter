@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { Globe } from "lucide-react";
 import { SharePanel } from "@/components/ui/share-panel";
+import { testOnly } from "../_lib/testOnly";
 
 const TEAM = ["Deniz Akın", "Zeynep Kaya", "Mert Aksoy", "Selin Arslan", "Can Demir", "Burak Öztürk"];
 
@@ -46,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Ekip ve Bağlantı",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const team = canvas.getByRole("switch", { name: /Lidya Tekstil Ekibi/ });
     await expect(team).toBeChecked();
@@ -54,5 +55,5 @@ export const Default: Story = {
     await canvas.findByText(/Erişim kapalı/);
     await userEvent.click(canvas.getByRole("switch", { name: /Bağlantıya sahip herkes/ }));
     await expect(canvas.queryByText(/Erişim kapalı/)).not.toBeInTheDocument();
-  },
+  }),
 };

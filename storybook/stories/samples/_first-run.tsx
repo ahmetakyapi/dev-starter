@@ -9,7 +9,6 @@ import { CloseButton } from "@/components/ui/close-button";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { EmptyState } from "@/components/ui/empty-state";
 import { IconButton } from "@/components/ui/icon-button";
 import { KeyValueList } from "@/components/ui/key-value-list";
 import { Money } from "@/components/ui/money";
@@ -20,6 +19,7 @@ import { StatusIcon, StatusText } from "@/components/ui/status-icon";
 import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Page, PageHead, Panel, SampleStamp, Shell, usePending } from "./_dashboards";
 import type { SideRow, SideView } from "./_live-shell";
+import { GhostCollection, GhostInvoices, StepDone } from "./_first-run-art";
 
 /**
  * First-run home of a brand-new workspace (fictional invoicing product "Defterli"):
@@ -174,7 +174,13 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
   const loading = state === "loading";
   const next = STEPS.find((s) => !done.includes(s.id));
   const guide = Boolean(next) && !dismissed;
-  const complete = (id: StepId) => setDone((d) => (d.includes(id) ? d : [...d, id]));
+  /** The step finished last in this visit: its moment is shown once. */
+  const [justDone, setJustDone] = useState<StepId | null>(null);
+  const complete = (id: StepId) => {
+    setJustDone(id);
+    setDone((d) => (d.includes(id) ? d : [...d, id]));
+  };
+  const finishedTitle = STEPS.find((s) => s.id === justDone)?.title;
 
   function retry() {
     setSending(true);
@@ -252,6 +258,7 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                     />
                     <CloseButton aria-label="Rehberi Kapat" bleed={false} onClick={() => setDismissed(true)} />
                   </div>
+                  {finishedTitle ? <StepDone key={justDone} title={finishedTitle} next={next.title} className="mt-3" /> : null}
                   {collapsed ? (
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
                       <p className="text-base text-muted">
@@ -310,6 +317,8 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                 </section>
               ) : null}
 
+              {!next && finishedTitle ? <StepDone title={finishedTitle} /> : null}
+
               {next ? (
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <p className="text-base text-muted" role="status">
@@ -325,8 +334,9 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                 <Panel id="invoices" title="Son Faturalar" bodyClassName="flex flex-col px-0 sm:px-0 pb-1">
                   {invoices.length ? (
                     <RecordList
+                      key={justDone === "invoice" ? "fresh" : "rest"}
                       label="Son Faturalar"
-                      className="[&>li]:sm:px-5"
+                      className={cn("[&>li]:sm:px-5", justDone === "invoice" && "first-run-fresh")}
                       items={invoices.map((i) => ({
                         id: i.id,
                         title: i.customer,
@@ -336,11 +346,11 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                       }))}
                     />
                   ) : (
-                    <Empty icon={<FileText />} title="Henüz Fatura Yok" hint="Kestiğin faturalar vadesiyle burada listelenir." />
+                    <Empty art={<GhostInvoices customer={done.includes("customer") ? FIRST_INVOICE.customer : undefined} />} title="Henüz Fatura Yok" hint="Kestiğin faturalar vadesiyle burada listelenir." />
                   )}
                 </Panel>
                 <Panel id="collection" title="Tahsilat" bodyClassName="flex flex-col">
-                  {full ? <Collection invoices={invoices} /> : <Empty icon={<Wallet />} title="Henüz Ödeme Yok" hint="İlk ödeme geldiğinde tahsil edilen ve bekleyen tutar burada görünür." />}
+                  {full ? <Collection invoices={invoices} /> : <Empty art={<GhostCollection />} title="Henüz Ödeme Yok" hint="İlk ödeme geldiğinde tahsil edilen ve bekleyen tutar burada görünür." />}
                 </Panel>
               </div>
             </>
@@ -348,13 +358,26 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
         </div>
       </Page>
     </Shell>
+    <style href="first-run-fresh" precedence="default">{`
+      @keyframes first-run-in { from { opacity: 0; transform: translateY(-10px); background: var(--success-wash); } 60% { background: var(--success-wash); } to { opacity: 1; transform: none; } }
+      .first-run-fresh > li:first-child { animation: first-run-in 1.2s var(--ease-brand) both; }
+      @media (prefers-reduced-motion: reduce) { .first-run-fresh > li:first-child { animation: none; } }
+    `}</style>
     <NewInvoice open={creating} onOpenChange={setCreating} onCreate={create} />
     </>
   );
 }
 
-function Empty({ icon, title, hint }: { icon: ReactNode; title: string; hint: string }) {
-  return <EmptyState icon={icon} title={title} hint={hint} titleAs="h3" className="flex-1 justify-center bg-transparent px-4 py-3 sm:py-4 [&>div:first-child]:mb-3" />;
+function Empty({ art, title, hint }: { art: ReactNode; title: string; hint: string }) {
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-4 text-center">
+      {art}
+      <div>
+        <h3 className="text-base font-semibold text-strong">{title}</h3>
+        <p className="mt-1 text-small text-pretty text-muted">{hint}</p>
+      </div>
+    </div>
+  );
 }
 
 function Collection({ invoices }: { invoices: readonly Invoice[] }) {

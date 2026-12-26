@@ -112,7 +112,7 @@ const checksFor = (r: Request): PolicyCheck[] => {
   const b = BUDGETS[r.team];
   const remaining = b.limit - b.spent - r.amount;
   return [
-    { id: "butce", label: `Bütçe içinde: ${r.team}`, detail: remaining >= 0 ? `${tl(remaining)} kalır` : `${tl(-remaining)} aşar`, state: remaining >= 0 ? "pass" : "fail" },
+    { id: "butce", label: `Bütçe içinde: ${r.team}`, detail: remaining >= 0 ? `Onaydan sonra ${tl(remaining)} kalır` : `Onaylanırsa ${tl(-remaining)} aşar`, state: remaining >= 0 ? "pass" : "fail" },
     { id: "satici", label: r.newVendor ? "Yeni satıcı" : "Onaylı satıcı", detail: r.newVendor ? "İlk talep, 30 gün inceleme" : `${r.vendor} · ${fromYear(r.approvedSince)} beri`, state: r.newVendor ? "warn" : "pass" },
     { id: "kopya", label: r.duplicate ? "Kopya kayıt var" : "Çakışan kayıt yok", detail: r.duplicate ? "Kartta 1 koltuk kayıtlı" : "Başka kartta görünmüyor", state: r.duplicate ? "warn" : "pass" },
   ];
@@ -235,9 +235,12 @@ function RejectBody({ request, onClose, onReject }: { request: Request; onClose:
   const [notify, setNotify] = useState(true);
   const [resubmit, setResubmit] = useState(true);
 
+  // "Over budget" is a reason only for a request that does not fit.
+  const budget = BUDGETS[request.team];
+  const over = budget.spent + request.amount - budget.limit;
   const options = (
     [
-      { value: "butce", title: "Takım Bütçesini Aşıyor", description: `${request.team} bütçesinde ${tl(BUDGETS[request.team].limit - BUDGETS[request.team].spent)} kalmış.` },
+      ...(over > 0 ? [{ value: "butce", title: "Takım Bütçesini Aşıyor", description: `Onaylanırsa ${request.team} bütçesi ${tl(over)} aşılır.` } as const] : []),
       { value: "kopya", title: "Mevcut Aracı Kopyalıyor", description: "Aynı araç için kartta zaten bir koltuk var." },
       { value: "teklif", title: "Eksik Teklif ya da Makbuz", description: "Belgeyi iste ve yeniden gönderilsin." },
       { value: "gider", title: "İş Gideri Değil", description: "Kişisel ya da kurum dışı harcama." },
@@ -356,7 +359,7 @@ function DelegateDialog({ open, pending, onClose, onSave }: { open: boolean; pen
         </div>
         <fieldset className="grid gap-1">
           <legend className="mb-1 text-small font-semibold text-strong">Kapsam</legend>
-          <Checkbox label="1.000 ₺'ye kadar talepler" checked={scopeSmall} onChange={(e) => setScopeSmall(e.target.checked)} />
+          <Checkbox label="₺1.000'ye kadar talepler" checked={scopeSmall} onChange={(e) => setScopeSmall(e.target.checked)} />
           <Checkbox label={`Şu an bekleyen ${pending} talebi dahil et`} checked={scopeWaiting} onChange={(e) => setScopeWaiting(e.target.checked)} />
           <Checkbox label="Kart Limiti Değişiklikleri" checked={scopeLimit} onChange={(e) => setScopeLimit(e.target.checked)} />
         </fieldset>

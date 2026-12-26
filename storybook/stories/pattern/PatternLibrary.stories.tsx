@@ -13,6 +13,7 @@ import {
   type PatternCategory,
 } from "@/components/ui/pattern-bg";
 import { cn } from "@/lib/utils";
+import { testOnly } from "../_lib/testOnly";
 
 /**
  * Desen kütüphanesi: kategori, arama, kartta canlı önizleme, "Önizle" ile
@@ -169,7 +170,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   name: "Desenler",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /^Izgara/ }));
     await expect(canvas.getByText(/^\d+ desen$/)).toHaveTextContent("10 desen");
@@ -177,5 +178,5 @@ export const Overview: Story = {
     await userEvent.click(previewBtn);
     await expect(canvas.getByText(/^Önizleme:/)).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Önizlemeyi Kapat" }));
-  },
+  }),
 };

@@ -76,3 +76,33 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+const SHOPS = [
+  ["Alsancak", "₺38.420", "+%9", RISING],
+  ["Bornova", "₺24.150", "+%2", FLAT],
+  ["Karşıyaka", "₺17.900", "−%11", FALLING],
+] as const;
+
+export const InTable: Story = {
+  name: "Şube Tablosunda",
+  parameters: { bare: true },
+  render: () => (
+    <div className="w-[min(100vw-2rem,26rem)] rounded-2xl bg-overlay p-5 shadow-raised">
+      <p className="flex items-baseline justify-between text-read font-semibold text-strong">
+        Haftalık Ciro <span className="text-small font-normal text-muted">Son 12 Hafta · Örnek</span>
+      </p>
+      <ul className="mt-2 grid divide-y divide-line-soft">
+        {SHOPS.map(([shop, total, change, values]) => (
+          <li key={shop} className="grid grid-cols-[1fr_auto_auto] items-center gap-4 py-3">
+            <span className="text-base text-body">{shop}</span>
+            <Sparkline values={values} title={`${shop}, son 12 hafta`} tone="auto" width={120} height={44} />
+            <span className="grid justify-items-end">
+              <span className="text-read font-semibold text-strong tabular-nums">{total}</span>
+              <span className="text-small text-muted tabular-nums">{change}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ),
+};

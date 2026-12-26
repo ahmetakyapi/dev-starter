@@ -5,6 +5,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { AuthCard, type AuthState } from "@/components/ui/auth-card";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /** Sahte sunucu eylemi: e-postada @ yoksa alan hatası, şifre 8'den kısaysa genel hata. */
 async function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {
@@ -126,7 +127,7 @@ type Story = StoryObj<typeof meta>;
 
 export const SignIn: Story = {
   name: "Giriş",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const toggle = canvas.getByRole("button", { name: "Şifreyi Göster" });
     const password = canvas.getByLabelText("Şifre");
@@ -137,7 +138,7 @@ export const SignIn: Story = {
     await userEvent.click(toggle);
     await userEvent.click(canvas.getByRole("button", { name: /GitHub/ }));
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("GitHub hesabınla giriş yapıldı"), { timeout: 4000 });
-  },
+  }),
 };
 
 export const SignUp: Story = {

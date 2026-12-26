@@ -105,8 +105,12 @@ export function SessionList({ title = "Açık Oturumlar", titleAs: Title = "h3",
                 {session.current ? <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-success ring-2 ring-overlay" /> : null}
               </span>
               <div className="min-w-0 flex-1 basis-32">
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span className="text-base font-semibold text-strong">{session.device}</span>
+                <p className="text-base font-semibold text-strong">{session.device}</p>
+                <p className="text-small text-body">
+                  {session.client}, {session.place}
+                </p>
+                {/* The tag opens the line: down the list every tag starts in the same column, whatever the device is called. */}
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-small text-muted">
                   {session.current ? <span className="rounded-sm bg-primary-wash px-1.5 py-0.5 text-micro font-semibold text-primary-ink">Bu Cihaz</span> : null}
                   {session.unusual ? (
                     <span className="inline-flex items-center gap-1 rounded-sm bg-warning-wash px-1.5 py-0.5 text-micro font-semibold text-warning">
@@ -114,11 +118,8 @@ export function SessionList({ title = "Açık Oturumlar", titleAs: Title = "h3",
                       Yeni Konum
                     </span>
                   ) : null}
+                  {session.lastSeen}
                 </p>
-                <p className="text-small text-body">
-                  {session.client}, {session.place}
-                </p>
-                <p className="text-small text-muted">{session.lastSeen}</p>
               </div>
               {session.current ? null : (
                 <InlineConfirm

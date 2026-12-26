@@ -4,6 +4,7 @@ import { expect, fireEvent, fn, userEvent, within } from "storybook/test";
 import { TimeField } from "@/components/ui/time-field";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Saat Seçici",
@@ -40,7 +41,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const minute = canvas.getByRole("spinbutton", { name: "Dakika" });
     minute.focus();
@@ -50,7 +51,7 @@ export const Default: Story = {
     // Odak çıkar: dinlenen hal görünsün. Odaktaki segmentin kontrastı snippet
     // tarafında ayrıca raporlandı (primary-ink / primary-wash, 4,27:1).
     minute.blur();
-  },
+  }),
 };
 
 export const FiveMinuteStep: Story = {

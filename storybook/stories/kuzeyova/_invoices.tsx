@@ -39,7 +39,7 @@ import { Progress } from "@/components/ui/progress";
 import { RecordList, type RecordItem } from "@/components/ui/record-list";
 import { SelectionAction, SelectionBar } from "@/components/ui/selection-bar";
 import { Select } from "@/components/ui/select";
-import { StackedBarChart } from "@/components/ui/stacked-bar-chart";
+import { AgingBand, KindBars, PeriodLedger } from "./_invoice-ledger";
 import { Textarea } from "@/components/ui/textarea";
 import { Timeline } from "@/components/ui/timeline";
 import {
@@ -113,7 +113,7 @@ import {
   type CallState,
 } from "./_data-invoice";
 import { useAging } from "./_data-dashboard";
-import { AgingBars, BarTarget, EmptyStateX, FilterBar, PageHero, UnitLegend, fmtNum, fmtPct, fmtTl, fmtTlCompact } from "./_kit";
+import { AgingBars, EmptyStateX, FilterBar, PageHero, fmtNum, fmtPct, fmtTl, fmtTlCompact } from "./_kit";
 import { useCan, currentUser } from "./_permissions";
 import { COLLECTION_SCOPE, collectionRate } from "./_selectors";
 import { requestInvoiceCancel, useStoreVersion } from "./_store";
@@ -158,7 +158,7 @@ const FILTER_GROUPS: readonly FilterGroup[] = [
   { id: "region", label: "Bölge", multiple: true, options: REGIONS.map((r) => ({ value: r.id, label: r.name })) },
   { id: "tariff", label: "Tarife", options: [{ value: "tek-zamanli", label: "Tek Zamanlı" }, { value: "cok-zamanli", label: "Çok Zamanlı" }] },
   { id: "sup", label: "Tedarikçi", multiple: true, options: SUPPLIERS.map((s) => ({ value: s.id, label: s.name })) },
-  { id: "amount", label: "Tutar Aralığı", options: [{ value: "0-500", label: "500 ₺ Altı" }, { value: "500-2000", label: "500 - 2.000 ₺" }, { value: "2000-ustu", label: "2.000 ₺ Üstü" }] },
+  { id: "amount", label: "Tutar Aralığı", options: [{ value: "0-500", label: "₺500 Altı" }, { value: "500-2000", label: "₺500 - ₺2.000" }, { value: "2000-ustu", label: "₺2.000 Üstü" }] },
 ];
 const GROUP_LABEL = Object.fromEntries(FILTER_GROUPS.map((g) => [g.id, g.label]));
 const OPTION_LABEL: Record<string, string> = Object.fromEntries(FILTER_GROUPS.flatMap((g) => g.options.map((o) => [`${g.id}:${o.value}`, String(o.label)])));
@@ -287,24 +287,25 @@ function InvoiceList({ params, go }: PageProps) {
 
   /* Dönem grafiği: ödenen NÖTR, geciken `danger` ve baskın. */
   const chartPeriods = PERIODS_12.slice(5, 11);
-  const stacked = chartPeriods.map((p) => {
+  const months = chartPeriods.map((p) => {
     const rs = all.filter((i) => i.period === p && !i.cancelled);
     const late = rs.filter(isOverdue).reduce((s, i) => s + (i.total - i.paid), 0);
     const paidSum = rs.reduce((s, i) => s + i.paid, 0);
     const open = rs.reduce((s, i) => s + (i.total - i.paid), 0) - late;
-    return { label: new Intl.DateTimeFormat("tr-TR", { month: "short" }).format(parseDay(p)).replace(".", ""), values: [Math.round(paidSum / 100_000), Math.round(open / 100_000), Math.round(late / 100_000)] };
+    const fmt = (month: "short" | "long") => new Intl.DateTimeFormat("tr-TR", { month }).format(parseDay(p)).replace(".", "");
+    return { period: p, label: fmt("short"), name: `${fmt("long")} ${parseDay(p).getFullYear()}`, paid: paidSum, open, late };
   });
-  const sumSeries = (k: number) => stacked.reduce((s, d) => s + d.values[k], 0);
-  const byKind = KINDS.map((k) => ({
-    id: k,
+  const kindRows = KINDS.map((k) => ({
+    id: k as string,
     label: KIND_LABEL[k],
-    value: inPeriod.filter((i) => !i.cancelled && customer(i.customerId).kind === k).reduce((s, i) => s + i.total, 0),
-  })).sort((a, b) => b.value - a.value);
-  const lateByKind = KINDS.map((k) => ({
-    id: k,
-    label: KIND_LABEL[k],
-    value: overdueAll.filter((i) => customer(i.customerId).kind === k).reduce((s, i) => s + (i.total - i.paid), 0),
-  })).sort((a, b) => b.value - a.value);
+    billed: inPeriod.filter((i) => !i.cancelled && customer(i.customerId).kind === k).reduce((s, i) => s + i.total, 0),
+    late: overdueAll.filter((i) => customer(i.customerId).kind === k).reduce((s, i) => s + (i.total - i.paid), 0),
+  })).sort((a, b) => b.billed - a.billed);
+  const pickMonth = (next: string | null) => {
+    setView(next ? "hepsi" : "kuyruk");
+    setPeriod(next ?? PERIODS_12[10]);
+    setPicked([]);
+  };
 
   /* Etkin süzgeç çipleri */
   const chips = Object.entries(filters).flatMap(([g, vals]) => vals.map((v) => ({ id: `${g}:${v}`, label: GROUP_LABEL[g], value: OPTION_LABEL[`${g}:${v}`] ?? v })));
@@ -532,31 +533,7 @@ function InvoiceList({ params, go }: PageProps) {
       <div>
         {baseView === "kuyruk" ? (
           <div className="grid gap-4 border-b border-line-soft p-4 sm:px-5">
-            <div role="group" aria-label="Gecikme Yaşına Göre Süz" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-              <button
-                type="button"
-                aria-pressed={bucket === "hepsi"}
-                onClick={() => setBucket("hepsi")}
-                className="cursor-pointer rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-primary aria-pressed:bg-primary-wash"
-              >
-                <span className="block text-small text-muted">Hepsi</span>
-                <span className="kz-mono text-heading font-semibold text-strong">{num.format(overdueAll.length)}</span>
-                <span className="kz-mono block text-micro text-muted">{fmtTlCompact(overduePrincipal)}</span>
-              </button>
-              {buckets.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  aria-pressed={bucket === b.id}
-                  onClick={() => setBucket(b.id)}
-                  className="cursor-pointer max-sm:last:col-span-2 rounded-lg border border-line bg-overlay p-3 text-left shadow-raised hover:border-line-strong aria-pressed:border-primary aria-pressed:bg-primary-wash"
-                >
-                  <span className="block text-small text-muted">{b.label}</span>
-                  <span className="kz-mono text-heading font-semibold text-strong">{num.format(b.count)}</span>
-                  <span className="kz-mono block text-micro text-muted">{fmtTlCompact(b.balance)}</span>
-                </button>
-              ))}
-            </div>
+            <AgingBand buckets={buckets} total={overdueAll.length} totalBalance={overduePrincipal} selected={bucket} onSelect={setBucket} />
             {today5.length ? (
               <div className="rounded-xl bg-surface p-3 ring-1 ring-line-soft">
                 {/* Sakin Akış: amber yıkama yerine gri kuyu; aciliyet listedeki gün sayısında. */}
@@ -680,22 +657,10 @@ function InvoiceList({ params, go }: PageProps) {
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
           <ChartCard id="fat-donem" className={`${CARD} xl:col-span-2`} label="Dönem Tahakkuku" value={fmtTlCompact(all.filter((i) => !i.cancelled && chartPeriods.includes(i.period)).reduce((s, i) => s + i.total, 0))} change={null} changeLabel="son altı dönem">
-            <StackedBarChart
-              title="Dönemlere Göre Tutar Durumu"
-              data={stacked}
-              series={[{ name: "Ödenen", color: 3 }, { name: "Vadesi gelmemiş", color: 2 }, { name: "Geciken", color: 6 }]}
-              highlight={stacked.length - 1}
-              format={(v) => (v >= 1000 ? `₺${(v / 1000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} mn` : `₺${num.format(v)} bin`)}
-              showLegend={false}
-            />
-            <UnitLegend items={[{ label: "Ödenen", series: 3, value: fmtTlCompact(sumSeries(0) * 100_000) }, { label: "Vadesi Gelmemiş (Son 6 Ay)", series: 2, value: fmtTlCompact(sumSeries(1) * 100_000) }, { label: "Geciken (Son 6 Ay)", series: 6, value: fmtTlCompact(sumSeries(2) * 100_000) }]} className="mt-3" />
+            <PeriodLedger months={months} selected={baseView === "kuyruk" || period === "tum" ? null : period} onSelect={pickMonth} format={(v) => fmtTlCompact(v)} />
           </ChartCard>
-          <ChartCard id="fat-tur" className={CARD} label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
-            <BarTarget rows={byKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Tahakkuk" />
-            <div className="mt-5 border-t border-line-soft pt-4">
-              <p className="mb-3 text-small font-medium text-strong">Türe Göre Geciken Alacak</p>
-              <BarTarget rows={lateByKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Geciken Alacak" />
-            </div>
+          <ChartCard id="fat-tur" className={CARD} label="Türe Göre Tahakkuk ve Gecikme" value={`${num.format(live.length)} fatura`} change={null}>
+            <KindBars rows={kindRows} selected={filters.kind ?? []} onSelect={(id) => { setFilters((f) => ({ ...f, kind: id ? [id] : [] })); setPicked([]); }} format={(v) => fmtTlCompact(v)} />
           </ChartCard>
         </div>
 

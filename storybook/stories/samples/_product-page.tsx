@@ -1,6 +1,6 @@
 "use client";
 
-import { Truck } from "lucide-react";
+import { Sun, Truck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
@@ -16,6 +16,7 @@ import { TrustLine } from "@/components/ui/trust-line";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { cn } from "@/lib/utils";
 import { CheckoutPage } from "./_checkout";
+import { LampRoom } from "./_lamp-room";
 import { PhoneMenu } from "./_phone-menu";
 import { BrandMark, COLORS, LampArt, PRODUCT, cartLine, type ColorId } from "./_shop";
 
@@ -34,14 +35,15 @@ const VIEWS = [
 
 type ViewId = (typeof VIEWS)[number]["id"];
 
-function Picture({ view, color, thumb = false }: { view: ViewId; color: ColorId; thumb?: boolean }) {
+function Picture({ view, color, level = 65, thumb = false }: { view: ViewId; color: ColorId; level?: number; thumb?: boolean }) {
+  if (view === "front") return <LampRoom color={color} level={level} />;
   /* `Wallpaper` wraps its children in an auto height box, so the lamp is layered next to it instead. */
   if (view !== "size")
     return (
       <div className="relative size-full">
-        <Wallpaper scene={view === "front" ? "paper" : view === "head" ? "clouds" : "summit"} className="absolute inset-0" />
+        <Wallpaper scene={view === "head" ? "clouds" : "summit"} className="absolute inset-0" />
         {view === "desk" ? <div className="absolute inset-x-0 bottom-0 h-[24%] bg-on-brand/55" /> : null}
-        <div className={cn("absolute", view === "front" ? "inset-[6%]" : view === "head" ? "inset-0" : "inset-x-[14%] top-[14%] bottom-[9%]")}>
+        <div className={cn("absolute", view === "head" ? "inset-0" : "inset-x-[14%] top-[14%] bottom-[9%]")}>
           <LampArt color={color} viewBox={view === "head" ? "96 66 208 150" : view === "desk" ? "40 60 320 300" : undefined} />
         </div>
       </div>
@@ -75,11 +77,35 @@ function Picture({ view, color, thumb = false }: { view: ViewId; color: ColorId;
 function Gallery({ color }: { color: ColorId }) {
   const [view, setView] = useState<ViewId>("front");
   const active = VIEWS.find((item) => item.id === view) ?? VIEWS[0];
+  const [level, setLevel] = useState(65);
+  const lumens = level ? Math.round(20 + 4.3 * level) : 0;
   return (
     <div className="min-w-0">
-      <div role="img" aria-label={`Ada 2, ${COLORS[color].name} rengi: ${active.name}`} className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-line-soft">
-        <Picture view={view} color={color} />
+      <div className="relative">
+        <div role="img" aria-label={`Ada 2, ${COLORS[color].name} rengi: ${active.name}`} className={cn("relative overflow-hidden rounded-2xl ring-1 ring-line-soft", view === "front" ? "aspect-square sm:aspect-[4/3]" : "aspect-[4/3]")}>
+          <Picture view={view} color={color} level={level} />
+        </div>
+        {view === "front" ? (
+          <label className="absolute inset-x-3 bottom-3 flex min-h-12 items-center gap-3 rounded-2xl bg-horizon-dark/75 px-4 text-small text-horizon-light sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-80">
+            <Sun aria-hidden className="size-4 shrink-0" />
+            <span className="sr-only">Işık Şiddeti</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={level}
+              onChange={(event) => setLevel(Number(event.target.value))}
+              aria-valuetext={level ? `${lumens} lümen` : "Kapalı"}
+              className="h-11 min-w-0 flex-1 cursor-ew-resize accent-warning-fill"
+            />
+            <span aria-hidden className="w-16 shrink-0 text-right tabular-nums">
+              {level ? `${lumens} lm` : "Kapalı"}
+            </span>
+          </label>
+        ) : null}
       </div>
+      {view === "front" ? <p className="mt-2 text-small text-muted">Işığı sürükleyip kıs. Renk değiştikçe duvardaki yansıma da döner.</p> : null}
       <div role="group" aria-label="Ürün Görselleri" className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
         {VIEWS.map((item) => (
           <button
@@ -272,7 +298,7 @@ export function ProductPage({ initialColor = "kehribar", soldOut = [] }: { initi
                   <NumberField label="Adet" value={quantity} onValueChange={(value) => setQuantity(value ?? 1)} min={1} max={5} className="max-w-40" />
                   <p role="status" className="mt-5 flex items-start gap-2.5 text-base text-strong">
                     <Truck aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
-                    <span className="min-h-11 sm:min-h-0">{item.dispatch}. 2.000 ₺ üzeri kargo ücretsiz.</span>
+                    <span className="min-h-11 sm:min-h-0">{item.dispatch}. ₺2.000 üzeri kargo ücretsiz.</span>
                   </p>
                   <Button size="lg" className="mt-4 max-sm:w-full sm:min-w-48" onClick={() => setCheckout(true)}>
                     Satın Al

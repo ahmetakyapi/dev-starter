@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { AssigneePicker, type Person } from "@/components/ui/assignee-picker";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const TEAM: Person[] = [
   { id: "ahmet", name: "Deniz Akın", detail: "Destek Lideri" },
@@ -46,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Çoklu Seçim",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("button", { name: "İzleyenler: Mert Aksoy, Can Demir" }));
@@ -60,7 +61,7 @@ export const Default: Story = {
     await userEvent.keyboard("{Escape}");
     // Odak, açılır pencere kapanış geçişi bitince butona döner (anında değil).
     await waitFor(() => expect(canvas.getByRole("button", { name: "İzleyenler: Mert Aksoy, Can Demir, Burak Öztürk" })).toHaveFocus());
-  },
+  }),
 };
 
 export const Single: Story = {

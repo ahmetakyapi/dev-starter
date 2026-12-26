@@ -47,6 +47,9 @@ export const Interaction: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /KDV Numarası Uyuşmuyor/ })).toBeInTheDocument();
     await expect(canvas.getByRole("radio", { name: /Burada Düzelt/ })).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: /^Banka Hesabı/ }));
+    await waitFor(() => expect(canvas.getByText("Son 14 Faturada")).toBeInTheDocument());
+    await expect(canvas.getByRole("button", { name: /Banka hesabı: faturada işaretli/ })).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Düzeltme İste" }));
     await waitFor(() => expect(canvas.getAllByText("Düzeltme Bekleniyor").length).toBeGreaterThan(0));
     await userEvent.click(canvas.getByRole("button", { name: "Tedarikçi Yanıtını Simüle Et" }));

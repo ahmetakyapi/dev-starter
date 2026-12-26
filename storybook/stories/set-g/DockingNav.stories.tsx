@@ -1,8 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import {  } from "storybook/test";
+import { Check } from "lucide-react";
 import { DockingNav } from "@/components/ui/docking-nav";
 import { expectLinksLand, Targets } from "../_lib/Targets";
 import { testOnly } from "../_lib/testOnly";
+
+const TASKS = [
+  ["09.00", "Teklifi gönder", true],
+  ["11.30", "Kapak fotoğrafını seç", false],
+  ["15.00", "Fiyat listesini onayla", false],
+] as const;
 
 const meta = {
   title: "Bileşenler/Gezinme/Yapışan Menü",
@@ -32,7 +38,18 @@ const meta = {
   render: (args) => (
     <div className="min-h-[220vh] bg-page">
       <DockingNav {...args} />
-      <div className="h-72 bg-primary" />
+      <div className="bg-primary-wash px-4 pt-24 pb-8 text-center">
+        <p className="text-heading font-semibold tracking-tight text-strong">Günün İşi Tek Şeritte</p>
+        <ul className="mx-auto mt-5 grid max-w-sm gap-2 text-left">
+          {TASKS.map(([time, task, done]) => (
+            <li key={task} className="flex items-center gap-3 rounded-lg bg-overlay px-3 py-2.5 text-base shadow-raised">
+              <span className="w-11 text-small text-muted tabular-nums">{time}</span>
+              <span className={done ? "flex-1 text-muted line-through" : "flex-1 text-strong"}>{task}</span>
+              {done ? <Check aria-label="Bitti" className="size-4 text-success" /> : null}
+            </li>
+          ))}
+        </ul>
+      </div>
       <p className="mx-auto max-w-xl px-4 pt-10 text-read text-soft">Aşağı kaydır: menü yukarı kayıp üst kenara oturur.</p>
       <Targets
         className="max-w-xl sm:grid-cols-1 [&>section]:min-h-72"

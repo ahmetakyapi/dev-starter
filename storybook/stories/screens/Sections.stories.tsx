@@ -1,3 +1,4 @@
+import { testOnly } from "../_lib/testOnly";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { ComponentType } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -10,7 +11,7 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Logos } from "@/components/sections/Logos";
 import { Pricing } from "@/components/sections/Pricing";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { faq, logos, nav, pricing, testimonials } from "@/lib/content";
+import { faq, finalCta, logos, nav, pricing, testimonials } from "@/lib/content";
 import { DEFAULT_THEME } from "@/lib/theme";
 
 /** Bölümü sayfa zemininde, kendi landmark'ının içinde çizer. */
@@ -55,7 +56,7 @@ export const Header: Story = {
       <SiteHeader initialTheme={DEFAULT_THEME} />
     </div>
   ),
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Geniş ekranda buton display:none: erişilebilir adı boş hesaplanır, rolle
     // bulunamaz. Telefonda menü butonu, geniş ekranda satır içi gezinme.
@@ -70,13 +71,13 @@ export const Header: Story = {
     // Menü açılış hareketi bitince görünür (opaklık 0'dan).
     await waitFor(() => expect(within(menu).getByRole("link", { name: nav.links[0].label })).toBeVisible());
     await expect(canvas.getByRole("button", { name: "Menüyü kapat" })).toHaveAttribute("aria-expanded", "true");
-  },
+  }),
 };
 
 export const LogosSection: Story = {
   name: "Logolar",
   args: { of: Logos },
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const label = canvas.getByText(logos.pause).closest("label")!;
     // Hareketi azaltan okuyucuda şerit zaten durgun, denetim gizli (`motion-reduce:hidden`).
@@ -89,7 +90,7 @@ export const LogosSection: Story = {
     // Leave the strip running: a visitor should not open the example on a paused strip.
     await userEvent.click(label);
     await expect(canvas.getByRole("checkbox", { name: logos.pause })).not.toBeChecked();
-  },
+  }),
 };
 
 export const FeaturesSection: Story = { name: "Özellikler", args: { of: Features } };
@@ -99,7 +100,7 @@ export const HowItWorksSection: Story = { name: "Nasıl Çalışır", args: { of
 export const TestimonialsSection: Story = {
   name: "Görüşler",
   args: { of: Testimonials },
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const [first, second] = testimonials.items;
     const tab = canvas.getByRole("tab", { name: new RegExp(second.name) });
@@ -109,7 +110,7 @@ export const TestimonialsSection: Story = {
     // Ok tuşu bir sonraki kişiye, Home ilkine.
     await userEvent.keyboard("{Home}");
     await expect(canvas.getByRole("tab", { name: new RegExp(first.name) })).toHaveFocus();
-  },
+  }),
 };
 
 export const PricingSection: Story = { name: "Fiyatlar", args: { of: Pricing } };
@@ -157,6 +158,16 @@ export const FinalCtaSection: Story = {
       </div>
     ),
   ],
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const { flow } = finalCta;
+    await userEvent.click(canvas.getByRole("button", { name: flow.loose }));
+    await expect(canvas.getByRole("status")).toHaveTextContent(flow.looseNote);
+    // Keyboard path back; the story is left in its finished state.
+    canvas.getByRole("button", { name: flow.gathered }).focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByRole("status")).toHaveTextContent(flow.gatheredNote);
+  }),
 };
 
 export const Footer: Story = {

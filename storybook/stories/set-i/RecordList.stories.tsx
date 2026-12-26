@@ -5,6 +5,7 @@ import { Building2, Home, Hotel } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { RecordList, type RecordItem } from "@/components/ui/record-list";
+import { testOnly } from "../_lib/testOnly";
 
 const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
 
@@ -74,10 +75,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Satış Kayıtları",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("list", { name: "Siparişler" }).querySelectorAll("li")).toHaveLength(3);
     await userEvent.click(canvas.getByRole("button", { name: /Atlas Konaklama/ }));
     await canvas.findByText("SP-2933 açıldı");
-  },
+  }),
 };

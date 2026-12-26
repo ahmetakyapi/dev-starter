@@ -62,5 +62,7 @@ export const Interaction: Story = {
     await userEvent.type(dialog.getByLabelText("Otomasyon Adı"), "Satış Özeti");
     await userEvent.click(dialog.getByRole("button", { name: "Oluştur" }));
     await waitFor(() => expect(canvas.getByText("6 etkin, 2 duraklatılmış")).toBeInTheDocument());
+    // The dialog promises the first result here, so the new run is in the queue.
+    await expect(within(canvas.getByRole("list", { name: "Sıradaki Çalışmalar" })).getByText("Satış Özeti")).toBeInTheDocument();
   },
 };

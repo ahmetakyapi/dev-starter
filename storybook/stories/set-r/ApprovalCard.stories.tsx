@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { FolderLock, ReceiptText } from "lucide-react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ApprovalCard, ApprovalStrip } from "@/components/ui/approval-card";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Yapay Zeka/İnsan Onayı",
@@ -12,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ajanın etkili bir eylemden önce durup kararı insana bıraktığı an: soru başlığı, sonuç cümlesi, etkilenenler, \"Bu karar denetim günlüğüne yazılır.\" satırı, isteğe not, Reddet / Onayla. Karar yalnız çağırana iletilir (`onDecision`); eylemi sunucu, yetkiyi kendisi denetleyerek yapar (`rules/agentic-ui.md` § 2). Konuşma içindeki tek satırlık hali `ApprovalStrip`. Sakin Akış turu.",
+          "Ajanın etkili bir eylemden önce durup kararı insana bıraktığı an: soru başlığı, sonuç cümlesi, etkilenenler, \"Bu karar denetim günlüğüne yazılır.\" satırı, isteğe not, Reddet / Onayla. Karar yalnız çağırana iletilir (`onDecision`); eylemi sunucu, yetkiyi kendisi denetleyerek yapar (`rules/agentic-ui.md` § 2). Konuşma içindeki tek satırlık hali `ApprovalStrip`.",
       },
     },
   },
@@ -39,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("region", { name: "Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?" })).toBeInTheDocument();
     await expect(canvas.getByRole("list", { name: "Etkilenenler" })).toHaveTextContent("Ece Doğan");
@@ -50,7 +51,7 @@ export const Default: Story = {
     await expect(canvas.getByRole("status")).toContainElement(document.activeElement as HTMLElement);
     await expect(canvas.getByText("Ay sonu kapanışı için.")).toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: "Reddet" })).not.toBeInTheDocument();
-  },
+  }),
 };
 
 export const Refund: Story = {

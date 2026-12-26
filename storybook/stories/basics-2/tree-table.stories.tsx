@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { TreeTable, type TreeTableColumn, type TreeTableRow } from "@/components/ui/tree-table";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const COLUMNS: TreeTableColumn[] = [
   { key: "kalem", header: "Kalem" },
@@ -61,7 +62,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const row = canvas.getByRole("row", { name: /Altyapı/ });
     await expect(row).toHaveAttribute("aria-expanded", "false");
@@ -69,7 +70,7 @@ export const Default: Story = {
     await userEvent.keyboard("{ArrowRight}");
     await expect(row).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("row", { name: /Sunucu/ })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Collapsed: Story = { name: "Hepsi Kapalı", args: { defaultExpanded: [] } };

@@ -44,6 +44,12 @@ export const Interaction: Story = {
     const assigned = canvas.getByRole("switch", { name: /Bana Talep Atandığında/ });
     await userEvent.click(assigned);
     await expect(assigned).not.toBeChecked();
+    // Appearance choices show on the small preview right away.
+    const preview = canvas.getByRole("figure", { name: "Görünüm Önizlemesi" });
+    await userEvent.click(canvas.getByRole("radio", { name: /^Sıkı/ }));
+    await expect(within(preview).getByRole("list")).toHaveAttribute("data-density", "compact");
+    await userEvent.click(canvas.getByRole("switch", { name: /Hareketi Azalt/ }));
+    await expect(within(preview).getByText("Hareket kapalı")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("radio", { name: "Yeşil" }));
     await waitFor(() => expect(document.documentElement.dataset.palette).toBe("jade"));
     await userEvent.click(canvas.getByRole("button", { name: "İndirme Bağlantısı İste" }));

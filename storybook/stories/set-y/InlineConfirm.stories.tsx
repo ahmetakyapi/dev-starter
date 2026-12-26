@@ -3,6 +3,7 @@ import { Trash2 } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { InlineConfirm } from "@/components/ui/inline-confirm";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Butonlar/Yerinde Onay",
@@ -13,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Buton aynı yerde soruya döner: diyaloğa değmeyen ama ikinci bakışı hak eden eylem. Soru açılınca odak Vazgeç'te; ilk 250 ms'lik tık yok sayılır (çift tık onay değil). Escape ve dışarı basmak vazgeçer, odak butona döner. Söz veren iş beklenir, düşerse yerinde “Yeniden Dene” der. Boşluk turu, 24 Aralık 2026.",
+          "Buton aynı yerde soruya döner: diyaloğa değmeyen ama ikinci bakışı hak eden eylem. Soru açılınca odak Vazgeç'te; ilk 250 ms'lik tık yok sayılır (çift tık onay değil). Escape ve dışarı basmak vazgeçer, odak butona döner. Söz veren iş beklenir, düşerse yerinde “Yeniden Dene” der.",
       },
     },
   },
@@ -33,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     // Çift tık: soru açılır, onaylanmaz.
     await userEvent.dblClick(canvas.getByRole("button", { name: "Projeyi Sil" }));
@@ -47,7 +48,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Sil" }));
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Silindi"));
     await expect(args.onConfirm).toHaveBeenCalledTimes(1);
-  },
+  }),
 };
 
 export const Fails: Story = {

@@ -13,6 +13,7 @@ import { Toaster, toast } from "@/components/ui/toast";
 import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
+import { DeadlineCalendar, NOTICES } from "./_compliance-calendar";
 import { BrandMark, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 import type { SideRow, SideView } from "./_live-shell";
 
@@ -93,20 +94,15 @@ const NAV: readonly ShellNavGroup[] = [
 
 const sent = (id: string, title: string, detail: string, value: string, open: boolean): SideRow => ({ id, title, detail, value, status: open ? "Gönderilecek" : "Gönderildi", open, tone: open ? "warning" : "success", facts: [["Kanal", "Kayıtlı e-posta"], ["Yasal Süre", value]] });
 
-const PLACES: Record<string, SideView> = {
+/** The sidebar list reads the same notices as the calendar: sending in one place counts in both. */
+const places = (done: ReadonlySet<string>): Record<string, SideView> => ({
   "#bildirimler": {
     title: "Bildirimler",
     note: "Gönderilecek ve gönderilmiş yasal bildirimler.",
     action: { label: "Bildirimi Gönder", done: "Gönderildi" },
-    rows: [
-      sent("b1", "Kira Artış Bildirimi", "Çınarlı Sitesi, 4B", "Cuma 17:00", true),
-      sent("b2", "Tahliye İhtarı", "Tuz Sokak 8, 2A", "30 Kas", true),
-      sent("b3", "Depozito İade Bildirimi", "Kavak Sokak 9", "4 Ara", true),
-      sent("b4", "Sözleşme Yenileme Bildirimi", "Rıhtım Caddesi 2", "12 Kas", false),
-      sent("b5", "Bakım Ziyareti Bildirimi", "Meşe Sokak 31", "5 Kas", false),
-    ],
+    rows: ["b1", "b2", "b3", "b4", "b5"].flatMap((id) => NOTICES.filter((n) => n.id === id)).map((n) => sent(n.id, n.type, n.unit, n.due, !done.has(n.id))),
   },
-};
+});
 
 /** The unregistered renewals behind the open gaps. */
 const GAPS = ["Ardıç Sokak 14, 2A", "Tuz Sokak 8, 5C", "Kavak Sokak 9, 1", "Rıhtım Caddesi 2, 11", "Meşe Sokak 31, 3B", "Dokuma Sokak 17, 6", "Kuyu Sokak 120, 8D"];
@@ -136,8 +132,15 @@ export function UyumRaporlariPage() {
   const [banner, setBanner] = useState(true);
   const [registered, setRegistered] = useState<ReadonlySet<string>>(new Set());
   const [listOpen, setListOpen] = useState(false);
+  const [type, setType] = useState<string | null>(null);
   const key = range.kind === "preset" ? range.id : "30";
-  const d = DATA[key];
+  const [done, setDone] = useState<ReadonlySet<string>>(new Set(NOTICES.filter((n) => n.sent).map((n) => n.id)));
+  const send = (id: string) => setDone((s) => new Set(s).add(id));
+  // A notice sent on this page went out in time: it joins the counts of its type.
+  const d = useMemo(() => {
+    const fresh = NOTICES.filter((n) => !n.sent && done.has(n.id));
+    return { ...DATA[key], rows: DATA[key].rows.map((r) => ({ ...r, ok: r.ok + fresh.filter((n) => n.type === r.label).length, total: r.total + fresh.filter((n) => n.type === r.label).length })) };
+  }, [key, done]);
   const periodLabel = range.kind === "preset" ? (PRESETS.find((p) => p.id === key)?.label ?? "") : "Seçili Aralık";
 
   const { ok, total } = useMemo(() => d.rows.reduce((s, r) => ({ ok: s.ok + r.ok, total: s.total + r.total }), { ok: 0, total: 0 }), [d]);
@@ -201,7 +204,7 @@ export function UyumRaporlariPage() {
 
   return (
     <>
-      <Shell views={PLACES} brand={{ name: "Uyum Defteri", href: "#raporlar", logo: <BrandMark><ShieldCheck /></BrandMark> }} groups={NAV} current="#raporlar" user={{ name: "Nizam", detail: "Uyum Sorumlusu" }}>
+      <Shell views={places(done)} onSettle={send} brand={{ name: "Uyum Defteri", href: "#raporlar", logo: <BrandMark><ShieldCheck /></BrandMark> }} groups={NAV} current="#raporlar" user={{ name: "Nizam", detail: "Uyum Sorumlusu" }}>
         <Page>
           <PageHead
             title="Uyum Raporları"
@@ -209,7 +212,7 @@ export function UyumRaporlariPage() {
             badge={<SampleStamp />}
             actions={<DateRangePresets label="Dönem" presets={PRESETS} value={range} onValueChange={setRange} today={TODAY} />}
           />
-          {banner ? (
+          {banner && !done.has("b1") ? (
             <NoticeDeck
                 className="w-full"
                 label="Bildirim Uyarısı"
@@ -239,24 +242,29 @@ export function UyumRaporlariPage() {
             <Cell label="Zamanında Puanlama" hint={`${d.scored[0]} / ${d.scored[1]} kiracı`}>%{scoredPct}</Cell>
             <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hâlâ açık`}>{closed}</Cell>
           </MetricStrip>
+          <Panel id="takvim" title="Yasal Süre Takvimi" note={type ? `Yalnız ${type} vurgulanıyor` : "Her zarf son gününde durur. Sarı günler Cuma'ya kalan süre."}>
+            <DeadlineCalendar focus={type} sent={done} onSend={send} />
+          </Panel>
           <div className="grid min-w-0 gap-5 lg:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
-              <Panel id="tur-zamaninda" title="Bildirim Türüne Göre Zamanında" note={periodLabel}>
-                <ul role="list" className="grid gap-3.5">
+              <Panel id="tur-zamaninda" title="Bildirim Türüne Göre Zamanında" note={`${periodLabel} · bir türe basınca takvimde görünür`}>
+                <ul role="list" className="grid gap-1">
                   {d.rows.map((r) => {
                     const p = r.ok / r.total;
                     return (
-                      <li key={r.label} className="grid gap-1.5">
-                        <div className="flex items-baseline justify-between gap-3 text-base">
+                      <li key={r.label}>
+                        <button type="button" aria-pressed={type === r.label} onClick={() => setType(type === r.label ? null : r.label)} className={cn("-mx-2 grid min-h-11 w-[calc(100%+1rem)] cursor-pointer gap-1.5 rounded-md px-2 py-1.5 text-start transition-colors hover:bg-surface", type === r.label && "bg-primary-wash hover:bg-primary-wash")}>
+                        <span className="flex items-baseline justify-between gap-3 text-base">
                           <span className="min-w-0 text-strong">{r.label}</span>
                           <span className={cn("shrink-0 font-medium tabular-nums", p < 0.9 ? "text-warning" : "text-strong")}>
                             {r.ok}/{r.total}
                             {p < 0.9 ? <span className="sr-only">, eşiğin altında</span> : null}
                           </span>
-                        </div>
-                        <div role="meter" aria-label={r.label} aria-valuemin={0} aria-valuemax={r.total} aria-valuenow={r.ok} aria-valuetext={`${r.ok} / ${r.total} zamanında`} className="h-1.5 overflow-hidden rounded-full bg-chart-track">
-                          <div className={cn("h-full rounded-full", p < 0.9 ? "bg-warning" : "bg-primary")} style={{ width: `${p * 100}%` }} />
-                        </div>
+                        </span>
+                        <span role="meter" aria-label={r.label} aria-valuemin={0} aria-valuemax={r.total} aria-valuenow={r.ok} aria-valuetext={`${r.ok} / ${r.total} zamanında`} className="block h-1.5 overflow-hidden rounded-full bg-chart-track">
+                          <span className={cn("block h-full rounded-full", p < 0.9 ? "bg-warning" : "bg-primary")} style={{ width: `${p * 100}%` }} />
+                        </span>
+                        </button>
                       </li>
                     );
                   })}

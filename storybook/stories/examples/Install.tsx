@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import registry from "../../../snippets/ui/registry.json";
 import { href } from "../_lib/href";
 import { EXAMPLES, KINDS, type Example } from "./catalog";
+import { examplePalette } from "./palettes";
 
 /** What /r/<id>.json holds; the same file the shadcn command installs. */
 type BlockFile = { path: string; target?: string; content: string };
@@ -58,7 +59,15 @@ const targetOf = (file: BlockFile) => file.target ?? file.path.replace(/^templat
 const depName = (url: string) => url.split("/").pop()!.replace(/\.json$/, "");
 const byName = new Map(registry.items.map((item) => [item.name, item]));
 
-function agentText(example: Example, block: Block) {
+const rootTag = (palette: string) => `<html lang="tr" data-palette="${palette}">`;
+
+/** Links of the example that point at pages of a sample product, not of the reader's project. */
+function sampleRoutes(files: BlockFile[]) {
+  const found = files.flatMap((f) => [...f.content.matchAll(/\bhref(?::\s*|=\{?)["'`](\/[a-z][\w-]*)/g)].map((m) => m[1]));
+  return [...new Set(found)];
+}
+
+function agentText(example: Example, block: Block, palette: string) {
   return [
     `Bu Next.js (App Router, Tailwind v4) projesine dev-starter kataloğundan "${example.name}" örneğini ekle.`,
     "",
@@ -69,6 +78,7 @@ function agentText(example: Example, block: Block) {
     "",
     "2. Kullan:",
     ...(block.meta?.usage ?? "").split("\n").map((line) => (line ? `   ${line}` : "")),
+    ...(palette === "signature" ? [] : [`   Önizlemedeki renk için app/layout.tsx içinde: ${rootTag(palette)}`]),
     "",
     "3. Uyarla: metinleri, bağlantıları ve örnek verileri bu projenin gerçek içeriğiyle değiştir. Uydurma sayı ve yorum bırakma.",
     "   Hex renk yazma; bg-surface, text-strong gibi token sınıflarını kullan.",
@@ -169,7 +179,7 @@ function Step({ title, note, children }: { title: string; note?: ReactNode; chil
   );
 }
 
-export function InstallPanel({ example }: { example: Example }) {
+export function InstallPanel({ example, palette = examplePalette(example.id) }: { example: Example; palette?: string }) {
   const { block, failed, retry } = useBlock(example.id);
   if (failed) return <Failed retry={retry} />;
   if (!block) return <Loading />;
@@ -178,13 +188,26 @@ export function InstallPanel({ example }: { example: Example }) {
   const npm = block.meta?.npm ?? block.dependencies ?? [];
   const installs = block.meta?.installs ?? block.files.map(targetOf);
   const app = block.meta?.project ? EXAMPLES.find((e) => e.id === block.meta?.project) : undefined;
+  const routes = sampleRoutes(block.files);
+  // The preview of these draws the template's header above the block.
+  const headed = example.storyId.startsWith("landing-hero--");
   return (
     <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 p-4 sm:p-6 lg:grid-cols-2">
       <Step title="1. Komutu Çalıştır" note="Projende components.json yoksa önce npx shadcn@latest init.">
         <CodeBlock title="Terminal" code={installCommand(example)} prompt wrap className="bg-overlay" />
       </Step>
-      <Step title="2. Sayfana Koy" note="Renkler ve hareket ayarı komutla birlikte gelir.">
+      <Step
+        title="2. Sayfana Koy"
+        note={palette === "signature" ? "Renk dosyası ve hareket ayarı komutla birlikte gelir." : `Renk dosyası komutla gelir, varsayılan paleti mavi. Önizlemedeki renk (${palette}) için kök etikete paleti yaz.`}
+      >
         <CodeBlock title="app/page.tsx" code={block.meta?.usage ?? ""} className="bg-overlay" />
+        {palette === "signature" ? null : <CodeBlock title="app/layout.tsx" code={rootTag(palette)} className="bg-overlay" />}
+        {headed ? <p className="text-base text-pretty text-muted">Önizlemedeki üst menü sayfanın parçası, komutla gelmez: komut yalnız açılış bölümünü kurar.</p> : null}
+        {routes.length ? (
+          <p className="text-base text-pretty text-muted">
+            Bağlantı adresleri örnektir ({routes.slice(0, 3).join(", ")}{routes.length > 3 ? " …" : ""}): bu sayfalar komutla gelmez, kendi rotalarınla değiştir.
+          </p>
+        ) : null}
       </Step>
       <Step title="Gelen Dosyalar" note="Var olan dosyanın üstüne yazmadan önce komut sana sorar.">
         <p className="text-base text-pretty text-body">
@@ -237,8 +260,8 @@ export function InstallPanel({ example }: { example: Example }) {
         </p>
       </Step>
       <Step title="Agent'a Ver" note="Claude Code, Cursor ya da başka bir agent'a yapıştır. Kurar, uyarlar ve kontrol eder.">
-        <CopyButton value={agentText(example, block)} className="w-fit">Metni Kopyala</CopyButton>
-        <pre tabIndex={0} aria-label="Agent metni" className="max-h-72 overflow-y-auto rounded-lg bg-overlay p-4 font-mono text-small leading-relaxed whitespace-pre-wrap text-body ring-1 ring-line-soft">{agentText(example, block)}</pre>
+        <CopyButton value={agentText(example, block, palette)} className="w-fit">Metni Kopyala</CopyButton>
+        <pre tabIndex={0} aria-label="Agent metni" className="max-h-72 overflow-y-auto rounded-lg bg-overlay p-4 font-mono text-small leading-relaxed whitespace-pre-wrap text-body ring-1 ring-line-soft">{agentText(example, block, palette)}</pre>
       </Step>
     </div>
   );

@@ -10,7 +10,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
-    docs: { description: { component: "Tek günlük konferans sayfası: önce tarih ve yer, iki salonlu program (telefonda sekme), konuşmacılar, ulaşım, bilet seçimi ve sorular.\n\nBileşenler: `tabs`, `avatar`, `option-cards`, `input`, `accordion`, `Button`." } },
+    docs: { description: { component: "Tek günlük konferans sayfası: önce tarih ve yer, saati seçtikçe ışığı değişen liman afişi, iki salondan \"Benim Günüm\" kurulan program, konuşmacılar, ulaşım, bilet seçimi ve sorular.\n\nBileşenler: `avatar`, `option-cards`, `input`, `accordion`, `Button`." } },
   },
 } satisfies Meta<typeof EventPage>;
 

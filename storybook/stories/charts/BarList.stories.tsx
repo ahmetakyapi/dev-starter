@@ -185,7 +185,7 @@ export const Ranked: Story = {
   args: { title: "En İyi Satıcılar", items: SATICILAR, columns: undefined, rank: true, valueFormat: { style: "currency", currency: "TRY", maximumFractionDigits: 0 } },
   render: (args) => (
     <Sahne>
-      <ChartCard id="satici-kart" label="En İyi Satıcılar" value="26.781 ₺">
+      <ChartCard id="satici-kart" label="En İyi Satıcılar" value="₺26.781">
         <BarList {...args} />
       </ChartCard>
     </Sahne>

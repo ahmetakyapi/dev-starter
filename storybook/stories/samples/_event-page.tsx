@@ -4,16 +4,19 @@ import { Bus, CarFront, Check, Ship, TrainFront } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/input";
 import { OptionCards } from "@/components/ui/option-cards";
-import { Tabs } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { PROGRAMME, phaseOf } from "./_event-data";
+import { Poster } from "./_event-poster";
+import { Programme } from "./_event-programme";
 import { atTime } from "./_turkish";
 
 /**
- * Landing page of a one day conference: date and place first, the programme by
- * hour in two parallel halls (tabs on a phone), speakers, venue, ticket choice
+ * Landing page of a one day conference: a harbour poster whose light follows the
+ * programme hour the visitor picks, two parallel halls to build "my day" from,
+ * speakers, venue, ticket choice
  * as the single primary action, questions. `state` covers sold out (waiting
  * list) and live (current session marked). Event, people and venue are made up.
  */
@@ -22,19 +25,6 @@ export type EventState = "default" | "soldOut" | "live";
 
 type Session = { title: string; who?: string };
 type Slot = { start: string; end: string } & ({ shared: Session } | { main: Session; lab: Session });
-
-const HALLS = { main: "Ana Salon", lab: "Atölye Salonu" } as const;
-
-const PROGRAMME: readonly Slot[] = [
-  { start: "09:00", end: "09:45", shared: { title: "Kayıt ve Kahve" } },
-  { start: "09:45", end: "10:00", shared: { title: "Açılış Konuşması" } },
-  { start: "10:00", end: "11:00", main: { title: "Şehrin Tabelaları Ne Anlatıyor", who: "Melis Tunç" }, lab: { title: "Kağıt Üzerinde Arayüz Denemesi", who: "Arda Güneş" } },
-  { start: "11:15", end: "12:15", main: { title: "Az Ekranla Çok İş", who: "Cem Bulut" }, lab: { title: "Erişilebilirlik Denetimi Uygulaması", who: "Sude Aktaş" } },
-  { start: "12:15", end: "13:30", shared: { title: "Öğle Arası" } },
-  { start: "13:30", end: "14:30", main: { title: "Harflerin Ses Tonu", who: "İpek Sönmez" }, lab: { title: "Araştırma Notundan Karara", who: "Kaan Eren" } },
-  { start: "14:45", end: "15:45", main: { title: "Yanlış Giden Bir Yeniden Tasarım", who: "Cem Bulut" }, lab: { title: "Hareketi Kodla Çizmek", who: "Arda Güneş" } },
-  { start: "16:00", end: "17:00", shared: { title: "Kapanış Söyleşisi ve Soru Cevap" } },
-];
 
 const SPEAKERS = [
   { name: "Melis Tunç", role: "Bilgi tasarımcısı", when: "10:00" },
@@ -58,91 +48,8 @@ const QUESTIONS = [
   { q: "Mekan Tekerlekli Sandalyeye Uygun mu?", a: "Giriş düz ayak, iki salon ve tuvaletler aynı katta. Ek ihtiyacın varsa bize yaz." },
 ];
 
-const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 const WRAP = "mx-auto w-full max-w-6xl px-4 md:px-6";
 const H2 = "text-heading font-medium text-balance md:text-display";
-
-function phaseOf(slot: Slot, now: string | null) {
-  if (!now) return "next";
-  if (minutes(now) >= minutes(slot.end)) return "past";
-  return minutes(now) >= minutes(slot.start) ? "now" : "next";
-}
-
-function SessionText({ session, muted }: { session: Session; muted: boolean }) {
-  return (
-    <>
-      <span className={cn("block text-base font-medium", muted ? "text-muted" : "text-strong")}>{session.title}</span>
-      {session.who ? <span className="block text-small text-muted">{session.who}</span> : null}
-    </>
-  );
-}
-
-function NowMark() {
-  return <span className="mt-1 inline-block rounded-full bg-page px-2 py-0.5 text-micro font-semibold text-primary-ink">Şimdi</span>;
-}
-
-function HallList({ hall, now }: { hall: keyof typeof HALLS; now: string | null }) {
-  return (
-    <ol className="divide-y divide-line-soft border-y border-line-soft">
-      {PROGRAMME.map((slot) => {
-        const phase = phaseOf(slot, now);
-        return (
-          <li key={slot.start} data-now={phase === "now" || undefined} aria-current={phase === "now" ? "time" : undefined} className={cn("grid grid-cols-[4rem_minmax(0,1fr)] gap-3 py-3", phase === "now" && "-mx-3 rounded-md bg-primary-wash px-3")}>
-            <time className="text-base text-muted tabular-nums">{slot.start}</time>
-            <div>
-              <SessionText session={"shared" in slot ? slot.shared : slot[hall]} muted={phase === "past" || "shared" in slot} />
-              {phase === "now" ? <NowMark /> : null}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-function Programme({ now }: { now: string | null }) {
-  const cols = "grid grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-6";
-  return (
-    <>
-      <div className="md:hidden">
-        <Tabs aria-label="Salonlar" items={(Object.keys(HALLS) as (keyof typeof HALLS)[]).map((hall) => ({ value: hall, label: HALLS[hall], panel: <HallList hall={hall} now={now} /> }))} />
-      </div>
-      <div role="table" aria-label="Saat Saat Program" className="hidden md:block">
-        <div role="row" className={cn(cols, "border-b border-line-strong pb-2 text-small font-semibold text-strong")}>
-          <span role="columnheader">Saat</span>
-          <span role="columnheader">{HALLS.main}</span>
-          <span role="columnheader">{HALLS.lab}</span>
-        </div>
-        {PROGRAMME.map((slot) => {
-          const phase = phaseOf(slot, now);
-          return (
-            <div role="row" key={slot.start} data-now={phase === "now" || undefined} className={cn(cols, "border-b border-line-soft py-4", phase === "now" && "-mx-3 rounded-md bg-primary-wash px-3")}>
-              <span role="rowheader" className="text-base text-muted tabular-nums">
-                <time>{slot.start}</time>
-                {phase === "now" ? (
-                  <span className="block">
-                    <NowMark />
-                  </span>
-                ) : null}
-              </span>
-              {"shared" in slot ? (
-                <span role="cell" aria-colspan={2} className="col-span-2">
-                  <SessionText session={slot.shared} muted />
-                </span>
-              ) : (
-                (["main", "lab"] as const).map((hall) => (
-                  <span role="cell" key={hall}>
-                    <SessionText session={slot[hall]} muted={phase === "past"} />
-                  </span>
-                ))
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </>
-  );
-}
 
 /** Schematic street plan drawn with tokens; the address beside it is the real content. */
 function VenueMap() {
@@ -248,6 +155,8 @@ const NAV = [
 export function EventPage({ state = "default", now = "11:40" }: { state?: EventState; /** Clock used by the live state. */ now?: string }) {
   const clock = state === "live" ? now : null;
   const current = clock ? PROGRAMME.find((slot) => phaseOf(slot, clock) === "now") : undefined;
+  // The poster opens on the running session, otherwise on the first talks.
+  const [hour, setHour] = useState(() => Math.max(0, current ? PROGRAMME.indexOf(current) : 2));
   const hero = {
     default: { href: "#bilet", action: "Biletini Seç", note: "₺450'den başlayan fiyatlarla." },
     soldOut: { href: "#bilet", action: "Bekleme Listesine Katıl", note: "Biletler tükendi." },
@@ -272,35 +181,14 @@ export function EventPage({ state = "default", now = "11:40" }: { state?: EventS
       </header>
 
       <main>
-        <section aria-labelledby="event-title" className={cn(WRAP, "py-10 md:py-20")}>
-          <p className="text-display font-medium text-strong md:text-hero">
-            17 Nisan 2027
-            <span className="block text-muted">İzmir Liman Ambarı</span>
-          </p>
-          <div className="mt-8 flex flex-col gap-6 border-t border-line pt-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-xl">
-              <h1 id="event-title" className="text-heading font-medium">
-                Kıyı Tasarım Günü
-              </h1>
-              <p className="mt-2 text-read">Arayüz, yazı ve araştırma üzerine tek günlük buluşma. Cumartesi 09:00 ile 17:00 arası, iki salonda.</p>
-              {state === "live" && current ? (
-                <p className="mt-4 text-lead font-medium text-strong">Şu an: {"shared" in current ? current.shared.title : `${current.main.title} ve ${current.lab.title}`}</p>
-              ) : null}
-            </div>
-            <div className="flex flex-col items-start gap-2 lg:items-end">
-              <ButtonLink variant="primary" size="lg" href={hero.href}>
-                {hero.action}
-              </ButtonLink>
-              <p className="text-small text-muted">{hero.note}</p>
-            </div>
-          </div>
-        </section>
+        <Poster hour={hour} onHourChange={setHour} current={state === "live" ? current : undefined} action={hero} />
 
-        <section id="program" aria-labelledby="programme-title" className={cn(WRAP, "py-10 md:py-16")}>
-          <h2 id="programme-title" className={cn(H2, "mb-6")}>
+        <section id="program" aria-labelledby="programme-title" className={cn(WRAP, "py-12 md:py-20")}>
+          <h2 id="programme-title" className={H2}>
             Program
           </h2>
-          <Programme now={clock} />
+          <p className="mt-2 mb-6 max-w-xl text-read">İki salon aynı saatte açık. Konuşmaya dokun, günün kendiliğinden kurulsun.</p>
+          <Programme now={clock} focus={PROGRAMME[hour].start} />
         </section>
 
         <section id="konusmacilar" aria-labelledby="speakers-title" className={cn(WRAP, "py-10 md:py-16")}>
