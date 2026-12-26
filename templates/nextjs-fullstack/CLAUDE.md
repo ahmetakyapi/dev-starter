@@ -109,7 +109,7 @@ Odak halkası `--line-focus`, dokunma hedefi en az 44 piksel. Her panelin bir
 
 ## Yazım: Title Case
 
-Başlık, buton, sekme, rozet, etiket ve künyeler **Title Case**: "Yeni Kayıt",
+Başlık, alt başlık, soru başlığı, buton, sekme, rozet, etiket ve künyeler **Title Case**: "Yeni Kayıt",
 "Tekrar Dene", "Ana Sayfaya Dön". Gövde metni, açıklama, yardım metni, hata
 mesajı gövdesi ve `placeholder` cümle düzeninde; bir kontrolü adlandıran
 `aria-label` görünen etiket gibi Title Case.

@@ -21,6 +21,9 @@
  *      tek dosyadan hangi bileşenin ne zaman kullanıldığını ve kurulum adresini okur
  *      (Canlı Karo turu: "ajanın okuyabildiği belge").
  *
+ * Katalog örnekleri (storybook/stories/examples/catalog.ts) `registry:block`
+ * öğesi olarak aynı dizine yazılır (scripts/lib/blocks.mjs).
+ *
  * --check: diske yazmaz; üretilecek içerik diskteki ile birebir değilse ya da
  * r/ altında artık bileşeni olmayan dosya kaldıysa exit 1. Bir bileşen
  * değişip kayıt yeniden üretilmezse kurulum eski kaynağı dağıtırdı.
@@ -41,10 +44,13 @@ import {
   listComponents,
   packageVersions,
   parseExports,
+  parseUsage,
   readCatalog,
   readStoryMap,
   toPosix,
 } from './lib/ui-graph.mjs'
+import { emitContent, kebab, libraryTarget, templateTarget } from './lib/emit.mjs'
+import { addBlocks, exampleIndex } from './lib/blocks.mjs'
 
 const args = process.argv.slice(2)
 const CHECK = args.includes('--check')
@@ -63,8 +69,6 @@ const stories = readStoryMap()
 const versions = packageVersions()
 const warnings = []
 const errors = []
-
-const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 /** Şablon dosyasının shadcn öğe adı: `lib/utils.ts` → `lib-utils`, `ThemeToggle` → `theme-toggle`. */
 function templateItemName(target) {
@@ -96,6 +100,9 @@ const items = components.map((name) => {
   if (!cat) warnings.push(`${name}: snippets/ui/README.md kataloğunda yok (kategori "Diğer")`)
   if (!story) warnings.push(`${name}: Storybook'ta meta id'si eşleşen hikaye yok`)
   for (const pkg of d.npm) if (!versions[pkg]) warnings.push(`${name}: "${pkg}" sürümü landing/storybook package.json'da yok`)
+  const source = readFileSync(join(REPO, d.file), 'utf8')
+  const exports = parseExports(source)
+  const usage = parseUsage(source, exports.values)
   return {
     name,
     title: story?.title ?? name,
@@ -105,13 +112,53 @@ const items = components.map((name) => {
     client: d.client,
     storyId: story?.storyId ?? null,
     // İçe aktarma satırı için: değer dışa aktarımları (bileşen, kanca) ve tipler.
-    exports: parseExports(readFileSync(join(REPO, d.file), 'utf8')),
+    exports,
+    ...(usage ? { usage } : {}),
     registryDependencies: d.registryDependencies,
     // Bileşenler doğrudan (zincir onlardan sürer); şablon dosyaları ve npm
     // paketleri TRANSİTİF: kurulumda gereken tam liste (date-picker → popover → Base UI).
     templateFiles: closure.templateFiles,
     npm: npmMap(closure.npm.filter((p) => !FRAMEWORK_PACKAGES.has(p))),
     palettes: full.palettes,
+  }
+})
+
+/** Every package a template file needs, through the files it imports. */
+function npmOf(path, seen = new Set()) {
+  if (seen.has(path)) return []
+  seen.add(path)
+  const a = analyzeFile(path)
+  return [...new Set([...a.npm, ...a.files.flatMap((f) => npmOf(f, seen))])].sort()
+}
+
+/** Parts of the project template with a docs page of their own; installed as `ds-<name>.tsx`. */
+const templateItems = [
+  ['Button', 'Birincil, ikincil, sessiz ve tehlikeli eylemler; bağlantı görünümü için ButtonLink.'],
+  ['Field', 'Etiket, giriş, yardım ve hata metni birbirine bağlı form alanı.'],
+  ['PageHeader', 'Uygulama sayfasının tek başlığı: künye, açıklama ve sağda tek eylem.'],
+  ['Panel', 'Sayfanın temel yüzeyi ve başlık satırı.'],
+  ['ThemeToggle', 'Açık ve koyu tema arasında geçiş; tercih çerezde kalır.'],
+].map(([file, description]) => {
+  const path = join(TEMPLATE, 'components/ui', `${file}.tsx`)
+  const a = analyzeFile(path)
+  const source = readFileSync(path, 'utf8')
+  const exports = parseExports(source)
+  const name = kebab(file)
+  return {
+    name,
+    installedAs: `ds-${name}`,
+    title: stories.get(name)?.title ?? file,
+    category: 'Temel',
+    description,
+    file: toPosix(relative(REPO, path)),
+    client: a.client,
+    storyId: name,
+    exports,
+    usage: parseUsage(source, exports.values),
+    registryDependencies: [],
+    templateFiles: a.files.map((f) => templateTarget(describeFile(f).target)).sort(),
+    npm: npmMap(npmOf(path).filter((p) => !FRAMEWORK_PACKAGES.has(p))),
+    palettes: false,
   }
 })
 
@@ -126,12 +173,25 @@ const registry = {
     shadcn: `npx shadcn@latest add ${BASE_URL}/<ad>.json`,
   },
   items,
+  templateItems,
 }
 
 // ─── 2. shadcn registry-item'ları ────────────────────────────────────────────
 
 /** @type {Map<string, object>} dosya adı → JSON */
 const shadcn = new Map()
+
+/**
+ * Installed files round their corners with `--ds-radius-*` (emit.mjs → `rewriteClasses`). Only our
+ * own tokens file defines them: with the theme package alone every corner was square. The item
+ * brings the values it uses, and `shadcn add` writes them into the project's stylesheet. As `css`,
+ * not `cssVars`: that one also writes each name into `@theme inline`, pointing at itself.
+ */
+const RADIUS = Object.fromEntries([...readFileSync(join(TEMPLATE, 'app/globals.css'), 'utf8').matchAll(/--radius-(sm|md|lg|xl|2xl): ([^;]+);/g)].map(([, step, value]) => [`ds-radius-${step}`, value]))
+function radiusVars(content) {
+  const used = [...new Set([...content.matchAll(/--(ds-radius-\w+)/g)].map(([, name]) => name))].sort()
+  return used.length ? { css: { ':root': Object.fromEntries(used.map((name) => [`--${name}`, RADIUS[name]])) } } : {}
+}
 
 function shadcnDeps(file) {
   const a = analyzeFile(file)
@@ -153,6 +213,9 @@ function addTemplateItem(file) {
   const isCss = d.target.endsWith('.css')
   const isUi = d.target.startsWith('components/ui/')
   const type = isCss ? 'registry:file' : isUi ? 'registry:ui' : 'registry:lib'
+  const installed = templateTarget(d.target)
+  // ui/lib projenin components.json takma adına gider; gerisi köke (ya da src/) göre.
+  const explicit = isCss || !(isUi || installed.startsWith('lib/'))
   const deps = isCss ? { dependencies: [], registryDependencies: [] } : shadcnDeps(file)
   shadcn.set(name, {
     $schema: ITEM_SCHEMA,
@@ -162,13 +225,13 @@ function addTemplateItem(file) {
     description: `dev-starter landing şablonundan: ${d.target}`,
     ...(deps.dependencies.length ? { dependencies: deps.dependencies } : {}),
     ...(deps.registryDependencies.length ? { registryDependencies: deps.registryDependencies } : {}),
+    ...radiusVars(emitContent(file, libraryTarget)),
     files: [
       {
-        path: d.source,
-        content: readFileSync(file, 'utf8'),
+        path: d.source.slice(0, d.source.length - d.target.length) + installed,
+        content: emitContent(file, libraryTarget),
         type,
-        // ui/lib projenin components.json takma adına gider; css dosyası köke göre.
-        ...(isCss ? { target: d.target } : {}),
+        ...(explicit ? { target: installed } : {}),
       },
     ],
   })
@@ -185,18 +248,47 @@ for (const item of items) {
     description: item.description || item.title,
     ...(deps.dependencies.length ? { dependencies: deps.dependencies } : {}),
     ...(deps.registryDependencies.length ? { registryDependencies: deps.registryDependencies } : {}),
-    files: [{ path: item.file, content: readFileSync(file, 'utf8'), type: 'registry:ui' }],
+    ...radiusVars(emitContent(file, libraryTarget)),
+    files: [{ path: item.file, content: emitContent(file, libraryTarget), type: 'registry:ui' }],
     categories: [item.category],
     meta: { client: item.client, storyId: item.storyId, palettes: item.palettes },
   })
 }
 
+for (const item of templateItems) addTemplateItem(join(REPO, item.file))
+
+// Katalog örnekleri: blok öğeleri, bileşen ve şablon öğelerinin üstüne.
+await addBlocks({
+  baseUrl: BASE_URL,
+  schema: ITEM_SCHEMA,
+  items: shadcn,
+  dependencyName: (file) => {
+    const d = describeFile(file)
+    if (d.kind === 'ui') return d.name
+    addTemplateItem(file)
+    return templateItemName(d.target)
+  },
+  npmSpec,
+  errors,
+})
+
+// A project made from our templates must keep its own files: an item may land on a template
+// path only with the very same content (scripts/lib/emit.mjs → templateTarget).
+for (const item of shadcn.values())
+  for (const f of item.files)
+    for (const template of ['landing', 'nextjs-fullstack']) {
+      const own = join(REPO, 'templates', template, f.target ?? templateTarget(f.path.replace(/^templates\/landing\//, '')))
+      if (existsSync(own) && readFileSync(own, 'utf8') !== f.content) errors.push(`${item.name}: ${f.path} would replace templates/${template}'s own file`)
+    }
+
 const index = {
   $schema: INDEX_SCHEMA,
   name: 'dev-starter',
   homepage: registry.homepage,
-  items: [...shadcn.values()].map(({ $schema: _s, files, ...rest }) => ({
+  // The long file list stays in the item's own file: every visitor's search loads this index.
+  items: [...shadcn.values()].map(({ $schema: _s, files, meta, ...rest }) => ({
     ...rest,
+    ...(meta ? { meta: { ...meta, installs: undefined } } : {}),
     files: files.map(({ content: _c, ...f }) => f),
   })),
 }
@@ -225,18 +317,6 @@ if (!OUT) {
   const byCategory = new Map()
   for (const it of [...items].sort((a, b) => rank(shelfOf(a)) - rank(shelfOf(b)) || a.title.localeCompare(b.title, 'tr')))
     byCategory.set(shelfOf(it), [...(byCategory.get(shelfOf(it)) ?? []), it])
-  // Örnek ekranlar: bileşenlerin bir arada kullanıldığı tam sayfalar (referans).
-  const screens = []
-  for (const file of readdirSync(join(REPO, 'storybook/stories'), { recursive: true })) {
-    if (!String(file).endsWith('.stories.tsx')) continue
-    const src = readFileSync(join(REPO, 'storybook/stories', String(file)), 'utf8')
-    const title = src.match(/\n\s{2}title:\s*"(Ekranlar\/[^"]+)"/)?.[1]
-    const id = src.match(/\n\s{2}id:\s*"([^"]+)"/)?.[1]
-    if (!title || !id) continue
-    const desc = src.match(/component:\s*\n?\s*"((?:[^"\\]|\\.)*)"/)?.[1]?.split('\\n')[0].replace(/\\"/g, '"') ?? ''
-    screens.push({ name: title.slice('Ekranlar/'.length), id, desc })
-  }
-  screens.sort((a, b) => a.name.localeCompare(b.name, 'tr'))
   const lines = [
     '# dev-starter UI',
     '',
@@ -258,9 +338,11 @@ if (!OUT) {
     lines.push('', `### ${category}`, '')
     for (const it of list) lines.push(`- [${it.title}](${BASE_URL}/${it.name}.json) \`${it.name}\`: ${it.description}${it.client ? '' : ' (sunucu bileşeni)'}`)
   }
-  lines.push('', '## Örnek Ekranlar', '', 'Bileşenlerin bir arada kullanıldığı tam sayfalar; yeni ekran kurarken düzen ve yoğunluk için buradan başla.', '')
-  for (const sc of screens) lines.push(`- [${sc.name}](${home}/${sc.id}): ${sc.desc}`)
+  lines.push(...(await exampleIndex({ home, baseUrl: BASE_URL })))
   outputs.set(join(REPO, 'storybook/public/llms.txt'), lines.join('\n') + '\n')
+  // What the catalog's search and component index read: names and one line each, a tenth of r/registry.json.
+  const short = [...items, ...templateItems].map(({ name, title, description, storyId }) => ({ name, title, description, meta: { storyId } }))
+  outputs.set(join(REPO, 'storybook/public/components.json'), JSON.stringify({ items: short }) + '\n')
 }
 
 const rel = (p) => toPosix(relative(REPO, p))

@@ -19,8 +19,6 @@ import { cn } from "@/lib/utils";
  * tek uygulamalı başlık (orada yalnız ikon karosu). Renk zemini ekranda bir
  * tane: pencere açıkken arkadaki sayfada ikinci bir renk zemini yoksa.
  *
- * Yöntem referans turundan (2026-11; dil ve davranış, kod ve görsel değil).
- *
  * Erişilebilirlik: başlık `role="img"` + tam cümle ("Pusula ile Kargo,
  * bağlanıyor"); karolar ve noktalar `aria-hidden`. Durum değişimi için
  * çağıran ayrıca canlı bölge ya da bildirim verir.

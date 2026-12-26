@@ -6,8 +6,7 @@ import { cn } from "../utils";
  * Etken listesi: bir kaydın NEDEN öne alındığını (ya da neden riskli, neden
  * pahalı olduğunu) ağırlıklı etkenlerle söyler. Başlıkta genel önem
  * (Düşük · Orta · Yüksek · Kritik, dört çubuklu sinyal), altında "etiket
- * solda, değer sağda" satırları. Clearbill istisna ekranındaki "Neden önce"
- * bloğundan alındı (yapı; kod, metin, görsel alınmadı).
+ * solda, değer sağda" satırları.
  *
  * İKON KAROSU YOK: her satırın başında renkli yuvarlak karo + soluk açıklama
  * üçlüsü yorucu bir şablon; burada satır yalnız iki sütun, vurgu değerde. Bir

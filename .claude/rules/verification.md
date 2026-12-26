@@ -44,6 +44,21 @@ kırılır (2026-12-15, `generation-frame` "Hata" hikayesi).
 `ci:local` önce `node_modules` ve `storybook/node_modules`u arar; yoksa `npm ci` ipucuyla
 tek satırda durur (bulut kabında on adımın ayrı ayrı "kırık" görünmesi yerine).
 
+## Kopyalanan Kod Derleniyor mu
+
+```bash
+npm run verify:usages                       # baş yorumdaki kullanım örnekleri (ad verilirse yalnız onlar)
+cd storybook && npm run check:copies        # derlenmiş katalogda "Kodu Kopyala"nın verdiği metin
+node scripts/verify-install.mjs <id|bileşen...> [--shots]   # örneği ya da bileşeni gerçek projeye kurar ve derler (ağ, opt-in)
+```
+
+Örnek kodu `cd storybook && npm run story:code` ile üretilir (`dev` ve `build` kendisi koşar): hikayeyi
+kendi başına çalışan koda çevirir ve tip denetiminden geçirir. Bir örnek kendi kodunu vermiyorsa
+`--why` nedenini, `--print=<hikaye kimliği>` çıktısını basar.
+
+İlk ikisi CI'da. Yeni bileşenin baş yorumundaki örnek tek başına derlenmelidir: eksik prop
+ya da tanımsız veri adı kırar (`mistakes.md #143`).
+
 ## Ecosystem Health Check
 
 ```bash
@@ -126,6 +141,15 @@ sor". Küçük sözcükler `snippets/tr-text.ts`ten okunur; `aria-label`,
 `--fix-suggest` önerilen yazımı basar, dosyaya yazmaz. Öz-sınaması
 health-check'te; kural `machine/CLAUDE.md` → Metin Yazımı.
 
+Kaynak taraması prop'tan, veri dosyasından ve durumdan gelen metni görmez. Katalogda ekranın
+kendisi okunur (Storybook açıkken):
+
+```bash
+cd storybook && npm run check:casing -- http://localhost:6006 [--all] [--only ekran-id] [--soft]
+```
+
+Varsayılan: bütün örnekler ve durumları. Yargı ortak: `scripts/lib/title-case.mjs`.
+
 ## Canlı Proje Denetimi
 
 ```bash
@@ -157,6 +181,16 @@ hikaye ve WCAG 2.5.8 dokunma hedefi (24 px; görünmez `::before/::after` büyü
 cümle içi bağlantı muaf, aralık istisnası, modal açıksa yalnız içi). Aynı ölçü "Mobil"
 görünümün "Telefonda Ölçülen" kartında. Bileşen ya da örnek değişince koşulur; 0 bulgu
 beklenir (2026-12-18). Bulut kabında `SB_CHROMIUM=/opt/pw-browsers/chromium`.
+
+## Sıkışan Yerleşim Taraması (Storybook)
+
+`cd storybook && npm run check:tight [-- --url <storybook>] [--widths 320,1024] [--only <regex>] [--all]`:
+örnek ekranları 320, 834, 1024 ve 1280'de açar; 90 px'ten dar kutuda kesilen metni, dört satıra inen
+başlığı, ikiye bölünen butonu, üst üste binen denetimleri ve yatay kaymayı listeler. Ekran örneği
+değişince koşulur, bulgu gözle doğrulanır. Çare çoğu zaman `@container` (`guides/05` § 3).
+
+`npm run check:stage` (derlenmiş katalog, CI'da): örnek sahnesi 30 saniyeden uzun açık kalınca ve
+"sonraki"ye geçince önizlemenin yerinde durduğunu saati ileri alarak denetler.
 
 ## Duyarlılık Taraması
 

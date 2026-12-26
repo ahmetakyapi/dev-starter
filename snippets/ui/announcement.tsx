@@ -32,6 +32,12 @@ import { cn } from "@/lib/utils";
  * - Başka sekmede kapatılırsa `storage` olayıyla burada da kapanır.
  * Anahtarı duyuruya özgü ver (`duyuru:grafikler-2026-11`): yeni duyuru yeni
  * anahtar, eski kapatma yenisini gizlemez.
+ *
+ * Kullanım:
+ *
+ *   <DismissibleAnnouncement href="/yenilikler" tag="Yeni" storageKey="duyuru:raporlar-2026-12">
+ *     Raporlar artık PDF olarak indirilebiliyor
+ *   </DismissibleAnnouncement>
  */
 
 type AnnouncementProps = {

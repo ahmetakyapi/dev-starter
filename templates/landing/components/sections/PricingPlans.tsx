@@ -96,7 +96,7 @@ export function PricingPlans({
               <p className="mt-2 text-base text-soft">{plan.description}</p>
               <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="price-figure font-semibold text-strong tabular-nums">
-                  <RollingNumber key={period} value={plan.price[period]} />
+                  <RollingNumber key={plan.price[period]} value={plan.price[period]} />
                 </span>
                 <span className="text-small text-muted">/ {plan.period[period]}</span>
               </p>

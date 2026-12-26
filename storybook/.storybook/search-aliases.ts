@@ -19,7 +19,7 @@ const MANUAL_ALIASES: Record<string, string> = {
   input: "text field textbox metin kutusu giris",
   textarea: "multiline cok satirli metin",
   "search-field": "search arama kutusu",
-  "password-field": "password sifre parola",
+  "password-field": "password sifre parola sifremi unuttum forgot password",
   "input-otp": "otp pin sms dogrulama kodu one time",
   "date-picker": "datepicker calendar takvim tarih",
   "date-calendar": "calendar takvim",
@@ -34,11 +34,10 @@ const MANUAL_ALIASES: Record<string, string> = {
   chip: "tag pill filtre",
   "choice-chips": "chips coklu",
   "option-cards": "radio cards secenek",
-  "example-form": "form ornek",
   field: "label form field etiket yardim hata",
 
   // Butonlar ve temel
-  button: "btn cta eylem",
+  button: "btn cta eylem dugme",
   "icon-button": "icon button ikon",
   "button-group": "group",
   "split-button": "split dropdown button",
@@ -52,7 +51,6 @@ const MANUAL_ALIASES: Record<string, string> = {
   panel: "card kart kutu",
   "theme-toggle": "dark mode karanlik koyu tema",
   "empty-state": "empty bos veri yok",
-  "empty-state-template": "empty bos",
 
   // Gezinme
   tabs: "tab sekme",
@@ -72,7 +70,7 @@ const MANUAL_ALIASES: Record<string, string> = {
 
   // Menü ve pencereler
   dialog: "modal popup pencere diyalog onay",
-  sheet: "drawer cekmece side panel offcanvas yan panel",
+  sheet: "drawer cekmece side panel offcanvas yan panel hamburger mobil menu",
   "dropdown-menu": "dropdown menu eylem menusu actions",
   "context-menu": "right click sag tik",
   popover: "popup",
@@ -214,7 +212,7 @@ const PREVIOUS_NAMES: Record<string, string> = {
   "tool-policy-list": "arac politikasi",
   "reasoning": "dusunce blogu",
   "requirement-list": "gerekenler listesi",
-  "ring-chart": "halka grafigi",
+  "ring-chart": "halka grafigi pie pie chart pasta grafik donut",
   "ruler-toc": "cetvel icindekiler",
   "sankey-chart": "akis grafigi",
   "scatter-chart": "sacilim grafigi",
@@ -262,3 +260,51 @@ export const SEARCH_ALIASES: Record<string, string> = Object.fromEntries(
     [MANUAL_ALIASES[k], PREVIOUS_NAMES[k]].filter(Boolean).join(" "),
   ]),
 );
+
+/**
+ * Words that mean the same thing, TR and EN, already folded (no Turkish letters).
+ * Typing one of a row also finds the others, a little below an exact hit.
+ * Multi-word entries match as a phrase.
+ */
+export const SYNONYMS: readonly (readonly string[])[] = [
+  ["pricing", "price", "fiyat", "fiyatlandirma", "ucret", "tarife"],
+  ["login", "signin", "sign in", "log in", "giris", "giris yap", "oturum ac", "oturum acma", "giris formu", "login form"],
+  ["signup", "sign up", "register", "uye ol", "kayit ol"],
+  ["navbar", "header", "topbar", "ust menu", "ust bilgi"],
+  ["footer", "alt bilgi"],
+  ["sidebar", "yan menu", "kenar cubugu"],
+  ["hero", "kahraman"],
+  ["testimonials", "testimonial", "reviews", "review", "yorum", "gorus", "gorusler"],
+  ["faq", "sss", "sik sorulan", "sik sorulanlar"],
+  ["dashboard", "pano", "gosterge paneli"],
+  ["chat", "sohbet", "mesajlasma"],
+  ["onboarding", "karsilama", "kurulum", "ilk adim"],
+  ["cta", "call to action", "eylem cagrisi", "kapanis cagrisi"],
+  ["features", "feature", "ozellik"],
+  ["checkout", "payment", "odeme", "sepet", "satin alma"],
+  ["404", "not found", "bulunamadi"],
+  ["empty state", "bos durum", "veri yok"],
+  ["settings", "ayarlar", "ayar", "preferences", "tercihler"],
+  ["inbox", "gelen kutusu"],
+  ["kanban", "trello", "gorev panosu"],
+  ["invoice", "invoices", "fatura", "billing"],
+  ["portfolio", "portfolyo", "ozgecmis"],
+  ["landing", "acilis sayfasi", "tanitim sayfasi"],
+  ["agent", "ajan"],
+  ["table", "tablo", "tabel"],
+  ["calendar", "takvim", "ajanda"],
+  ["upload", "dosya yukleme", "yukleme alani", "dropzone"],
+  ["blog", "yazilar", "makale"],
+  ["event", "events", "etkinlik"],
+  ["stats", "statistics", "istatistik", "metrik", "metrics", "rakamlar"],
+  ["map", "harita"],
+  ["profile", "profil"],
+  ["dark mode", "karanlik mod", "koyu tema"],
+  ["dark", "karanlik", "koyu"],
+  ["notifications", "notification", "bildirim", "bildirimler"],
+  ["error", "hata"],
+  ["drag drop", "surukle birak"],
+  ["traffic", "trafik"],
+  ["report", "reports", "rapor", "raporu"],
+  ["gantt", "gant", "gant cizelgesi", "gantt cizelgesi", "zaman cizelgesi"],
+];

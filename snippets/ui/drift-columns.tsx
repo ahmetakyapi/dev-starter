@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Süzülen sütunlar: görsel kartları birkaç dikey sütunda, komşu sütunlar ZIT
- * yönde, çok yavaş ve sonsuz akar (offscreen.wtf'in kahramanı: duvar kağıdı
- * galerisi kendi kendine kayan bir vitrin). Galeri, şablon, tema ya da
+ * yönde, çok yavaş ve sonsuz akar.
+ * Galeri, şablon, tema ya da
  * portfolyo sitesinin kahramanında "burada çok şey var" demenin sakin yolu.
  * İçerik sayfası ve veri ekranında değil.
  *
@@ -20,7 +20,12 @@ import { cn } from "@/lib/utils";
  * süs olarak kullan, okunacak metin koyma.
  *
  *   <DriftColumns columns={3} className="h-[38rem]">
- *     {wallpapers.map((w) => <img key={w.id} src={w.thumb} alt={w.title} className="rounded-lg" />)}
+ *     <img src="/duvar/deniz.jpg" alt="Deniz" className="rounded-lg" />
+ *     <img src="/duvar/orman.jpg" alt="Orman" className="rounded-lg" />
+ *     <img src="/duvar/col.jpg" alt="Çöl" className="rounded-lg" />
+ *     <img src="/duvar/dag.jpg" alt="Dağ" className="rounded-lg" />
+ *     <img src="/duvar/sehir.jpg" alt="Şehir" className="rounded-lg" />
+ *     <img src="/duvar/gol.jpg" alt="Göl" className="rounded-lg" />
  *   </DriftColumns>
  */
 

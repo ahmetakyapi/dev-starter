@@ -477,7 +477,7 @@ export const CREDITS: readonly Credit[] = buildCredits();
 /* ======================================================================== */
 
 export type ConsentKind = "aydinlatma" | "ticari-ileti" | "sms" | "eposta";
-export const CONSENT_LABEL: Record<ConsentKind, string> = { aydinlatma: "Aydınlatma Metni", "ticari-ileti": "Ticari Elektronik İleti", sms: "SMS Bilgilendirme", eposta: "E-Posta Bilgilendirme" };
+export const CONSENT_LABEL: Record<ConsentKind, string> = { aydinlatma: "Aydınlatma Metni", "ticari-ileti": "Ticari Elektronik İleti", sms: "SMS Bilgilendirme", eposta: "E-posta Bilgilendirme" };
 export type Consent = { id: string; customerId: string; kind: ConsentKind; given: boolean; at: string; channel: "sube" | "web" | "cagri" | "mobil" };
 export type DataRequestKind = "erisim" | "silme" | "duzeltme" | "itiraz";
 export const DATA_REQUEST_LABEL: Record<DataRequestKind, string> = { erisim: "Verime Erişim", silme: "Verilerin Silinmesi", duzeltme: "Düzeltme", itiraz: "İşlemeye İtiraz" };

@@ -407,7 +407,7 @@ export function SitePreview({ ref, views, status, cover, onSelect, hint }: Props
               <iframe
                 ref={frameRef}
                 src={view.src}
-                title={`${view.label} önizlemesi`}
+                title={`${view.label} Önizlemesi`}
                 data-ready={shown || undefined}
                 style={{ top: layout.top, width: layout.width, height: layout.height, transform: `scale(${layout.scale})` }}
               />

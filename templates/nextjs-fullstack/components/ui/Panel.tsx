@@ -15,6 +15,11 @@ import { cn } from "@/lib/utils";
  * boyutlanıyordu. Ölçüldü: 390 piksel ekranda her panel 461 piksel çıktı ve
  * sağdan taştı; kökteki `overflow-x: clip` taşmayı gizlediği için
  * `scrollWidth` ölçümü bunu göstermedi.
+ *
+ *   <Panel>
+ *     <PanelHeader title="Son Ödemeler" meta="Son otuz gün" />
+ *     <p className="text-base text-body">Bu dönemde üç ödeme alındı.</p>
+ *   </Panel>
  */
 export function Panel({ className, ...props }: ComponentProps<"section">) {
   return <section className={cn("edge-lit min-w-0 rounded-lg bg-surface p-5 sm:p-6", className)} {...props} />;

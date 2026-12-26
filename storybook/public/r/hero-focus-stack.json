@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-focus-stack",
+  "type": "registry:block",
+  "title": "Odak Yığını",
+  "description": "Solda başlık, sağda ortadaki öğesi öne çıkan dikey yığın. Hazır ajan ya da şablon listesi tanıtırken.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.51.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/focus-stack.json",
+    "https://dev-starter-storybook.vercel.app/r/mesh-gradient.json",
+    "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/hero-focus-stack.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { FocusStackHero as FocusStackHeroBase } from \"@/components/blocks/hero-focus-stack/hero-focus-stack\";\n\nexport function FocusStackHero(props: Partial<ComponentProps<typeof FocusStackHeroBase>>) {\n  return (\n    <BlockRoot>\n      <FocusStackHeroBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-focus-stack.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_hero-focus-stack.tsx",
+      "content": "\"use client\";\n\nimport { BarChart3, CalendarClock, LifeBuoy, Mail, Search, Wallet } from \"lucide-react\";\nimport { FocusStack, type FocusItem } from \"@/components/ui/focus-stack\";\nimport { MeshGradient } from \"@/components/ui/mesh-gradient\";\nimport { ToneText } from \"@/components/ui/tone-text\";\nimport { PRIMARY_BTN, SECOND_BTN } from \"@/components/blocks/hero-focus-stack/heroes-shared\";\n\n/* 3 — Odak yığını --------------------------------------------------------- */\n\nconst AGENTS: readonly FocusItem[] = [\n  { id: \"satis\", icon: <Search />, title: \"Satış Ajanı\", subtitle: \"Aday araştırır, ilk teması kurar\" },\n  { id: \"destek\", icon: <LifeBuoy />, title: \"Destek Ajanı\", subtitle: \"Talepleri etiketler ve yönlendirir\" },\n  { id: \"fatura\", icon: <Wallet />, title: \"Fatura Ajanı\", subtitle: \"Gelen faturaları eşleştirir\" },\n  { id: \"takvim\", icon: <CalendarClock />, title: \"Takvim Ajanı\", subtitle: \"Toplantı saatlerini bulur\" },\n  { id: \"rapor\", icon: <BarChart3 />, title: \"Rapor Ajanı\", subtitle: \"Haftalık özeti hazırlar\" },\n  { id: \"posta\", icon: <Mail />, title: \"Posta Ajanı\", subtitle: \"Yanıt taslaklarını yazar\" },\n];\n\nexport function FocusStackHero() {\n  return (\n    <MeshGradient tone=\"primary\" intensity=\"soft\" as=\"section\" className=\"min-h-dvh\">\n      <div className=\"mx-auto grid min-h-dvh max-w-6xl content-center items-center gap-10 px-6 py-16 lg:grid-cols-[1.1fr_1fr]\">\n        <div>\n          <ToneText as=\"h1\" className=\"text-hero font-medium\">\n            Elle Yaptığın Tekrar Eden İşleri <em className=\"font-display\">Ajanlara</em> Bırak\n          </ToneText>\n          <p className=\"mt-5 max-w-lg text-lead text-body\">İş birikiyor, ekip bir işten ötekine koşuyor. Tekrarlayan akışları otomatiğe bağla.</p>\n          <div className=\"mt-8 flex flex-wrap gap-3\">\n            <a href=\"#ozellikler\" className={PRIMARY_BTN}>\n              Ajanları İncele\n            </a>\n            <a href=\"#fiyat\" className={SECOND_BTN}>\n              Bize Yaz\n            </a>\n          </div>\n        </div>\n        <div className=\"mx-auto w-full max-w-md\">\n          <FocusStack label=\"Hazır Ajanlar\" items={AGENTS} />\n        </div>\n      </div>\n    </MeshGradient>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-focus-stack/hero-focus-stack.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_heroes-shared.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\nexport const PRIMARY_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\nexport const SECOND_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full border border-line bg-overlay px-5 text-base font-medium text-strong shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\n\nexport const Brand = ({ children, tone = \"default\" }: { children: ReactNode; tone?: \"default\" | \"media\" }) => (\n  <span className={cn(\"text-read font-bold tracking-tight\", tone === \"media\" ? \"text-on-brand\" : \"text-strong\")}>{children}</span>\n);\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-focus-stack/heroes-shared.tsx"
+    }
+  ],
+  "categories": [
+    "hero"
+  ],
+  "meta": {
+    "storyId": "sample-heroes--focus-stack-scene",
+    "example": "hero-focus-stack",
+    "usage": "import { FocusStackHero } from \"@/components/blocks/hero-focus-stack\";\n\n<FocusStackHero />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/hero-focus-stack.tsx",
+      "components/blocks/hero-focus-stack/hero-focus-stack.tsx",
+      "components/blocks/hero-focus-stack/heroes-shared.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/focus-stack.tsx",
+      "components/ui/mesh-gradient.tsx",
+      "components/ui/tone-text.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

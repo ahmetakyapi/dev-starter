@@ -31,6 +31,20 @@ import { SeriesToggles } from "./line-chart";
  *
  * Hareket: ekrana girince noktalar 0,85 ölçekten soldan sağa sırayla belirir
  * (0'dan değil). Hareket azaltmada hepsi yerinde.
+ *
+ *   <ScatterChart
+ *     title="Kampanya Harcaması ve Yeni Kayıt"
+ *     x={{ label: "Harcama", unit: "bin ₺" }}
+ *     y={{ label: "Yeni Kayıt", unit: "kayıt" }}
+ *     size={{ label: "Tıklama" }}
+ *     categories={[{ key: "arama", label: "Arama Ağı", series: 1 }, { key: "sosyal", label: "Sosyal Medya", series: 2 }]}
+ *     points={[
+ *       { label: "Marka Araması", x: 18, y: 640, size: 21400, category: "arama" },
+ *       { label: "Ücretsiz Deneme", x: 55, y: 980, size: 36200, category: "arama" },
+ *       { label: "Kış İndirimi", x: 24, y: 310, size: 17800, category: "sosyal" },
+ *       { label: "Video Tanıtımı", x: 40, y: 520, size: 26500, category: "sosyal" },
+ *     ]}
+ *   />
  */
 
 export type ScatterPoint = {

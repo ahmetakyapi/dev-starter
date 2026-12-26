@@ -32,15 +32,6 @@ export const List: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Sözleşmeler" })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
-    await expect(canvas.getByRole("button", { name: /Poyraz Enerji/ })).toBeInTheDocument();
-    await expect(canvas.queryByRole("button", { name: /Kırlangıç Yazılım/ })).toBeNull();
-    await userEvent.click(canvas.getByRole("checkbox", { name: "Seç: Poyraz Enerji" }));
-    await expect(canvas.getByText("1 seçili")).toBeInTheDocument();
-    // Hikaye ilk haline döner: açan kişi bütün listeyi görür.
-    await userEvent.click(canvas.getByRole("checkbox", { name: "Seç: Poyraz Enerji" }));
-    await userEvent.click(canvas.getByRole("radio", { name: /Tümü/ }));
-    await expect(canvas.getByRole("button", { name: /Kırlangıç Yazılım/ })).toBeInTheDocument();
   },
 };
 
@@ -50,11 +41,11 @@ export const RecordDetail: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Yelkovan Lojistik" })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Sonraki kayıt" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Sonraki Kayıt" }));
     await expect(await canvas.findByRole("heading", { level: 1, name: "Kırlangıç Yazılım" })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Önceki kayıt" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Önceki Kayıt" }));
     await expect(await canvas.findByRole("heading", { level: 1, name: "Yelkovan Lojistik" })).toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: "Önceki kayıt" })).toBeDisabled();
+    await expect(canvas.getByRole("button", { name: "Önceki Kayıt" })).toBeDisabled();
   },
 };
 
@@ -104,6 +95,23 @@ export const SignIn: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Çalışma Alanına Giriş Yap" })).toBeInTheDocument();
-    await expect(canvas.getByLabelText("E-Posta")).toBeInTheDocument();
+    await expect(canvas.getByLabelText("E-posta")).toBeInTheDocument();
+  },
+};
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Sözleşmeler" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
+    await expect(canvas.getByRole("button", { name: /Poyraz Enerji/ })).toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: /Kırlangıç Yazılım/ })).toBeNull();
+    await userEvent.click(canvas.getByRole("checkbox", { name: "Seç: Poyraz Enerji" }));
+    await expect(canvas.getByText("1 seçili")).toBeInTheDocument();
+    // Hikaye ilk haline döner: açan kişi bütün listeyi görür.
+    await userEvent.click(canvas.getByRole("checkbox", { name: "Seç: Poyraz Enerji" }));
+    await userEvent.click(canvas.getByRole("radio", { name: /Tümü/ }));
+    await expect(canvas.getByRole("button", { name: /Kırlangıç Yazılım/ })).toBeInTheDocument();
   },
 };

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * Kategori kartı: yardım merkezi, belge ya da kaynak kütüphanesinin
  * konu karoları. Renkli yumuşak ikon karosu, başlık, iki satır açıklama,
- * altta "12 makale →". MailPulse yardım merkezinden alındı (yapı).
+ * altta "12 makale →".
  *
  * TEK BAĞLANTI: bağlantı başlığın üstünde, `after:absolute after:inset-0`
  * ile kartın tamamına gerilir; kart tıklanır, ekran okuyucu tek bağlantı
@@ -89,7 +89,7 @@ export function CategoryCard({
   );
 }
 
-/** Üç sütun, tablette iki, telefonda bir. */
+/** En çok üç sütun; kap daraldıkça iki, sonra bir. Sütun en az 16rem. */
 export function CategoryGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}>{children}</div>;
+  return <div className={cn("grid grid-cols-[repeat(auto-fill,minmax(min(100%,max(16rem,calc((100%_-_1.5rem)/3))),1fr))] gap-3", className)}>{children}</div>;
 }

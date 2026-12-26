@@ -180,7 +180,7 @@ export const AllVariants: Story = {
               className="px-1 pb-1"
               items={[
                 { label: "Canlı Destek", value: 4230, series: 2, unit: "bilet" },
-                { label: "E-Posta", value: 3420, series: 3, unit: "bilet" },
+                { label: "E-posta", value: 3420, series: 3, unit: "bilet" },
                 { label: "Telefon", value: 1350, series: 1, unit: "bilet" },
               ]}
             />

@@ -48,24 +48,24 @@ export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("[aria-live]")!;
-    const kart = canvas.getByRole("button", { name: /^Fatura e-postasına PDF eki/ });
+    const kart = canvas.getByRole("button", { name: /^Fatura E-postasına PDF Eki/ });
     kart.focus();
     // Boşlukla tut, sağ okla "Sürüyor"a taşı, aşağı okla sona indir, Boşlukla bırak
     await userEvent.keyboard(" ");
     await expect(kart).toHaveAttribute("aria-pressed", "true");
-    await expect(live).toHaveTextContent("Fatura e-postasına PDF eki tutuldu. Yapılacak kolonu, konum 1 / 3");
+    await expect(live).toHaveTextContent("Fatura E-postasına PDF Eki tutuldu. Yapılacak kolonu, konum 1 / 3");
     await userEvent.keyboard("{ArrowRight}");
     await expect(live).toHaveTextContent("Sürüyor kolonu, konum 1 / 3");
     await userEvent.keyboard("{ArrowDown}");
     await userEvent.keyboard("{ArrowDown}");
     await expect(live).toHaveTextContent("Sürüyor kolonu, konum 3 / 3");
     await userEvent.keyboard(" ");
-    await expect(live).toHaveTextContent("Fatura e-postasına PDF eki bırakıldı. Sürüyor kolonu, konum 3 / 3.");
+    await expect(live).toHaveTextContent("Fatura E-postasına PDF Eki bırakıldı. Sürüyor kolonu, konum 3 / 3.");
     await expect(args.onChange).toHaveBeenCalledTimes(1);
     // Kart gerçekten yeni kolonda ve odak onda
     const suruyor = kolon(canvasElement, "Sürüyor");
     await expect(suruyor.getAllByRole("button")).toHaveLength(3);
-    await waitFor(() => expect(document.activeElement).toHaveAccessibleName(/^Fatura e-postasına PDF eki/));
+    await waitFor(() => expect(document.activeElement).toHaveAccessibleName(/^Fatura E-postasına PDF Eki/));
     // Sınırda (3 / 3): sayaç uyarı tonunda ve okunur
     await expect(suruyor.getByText(/sınır 3, sınırda/)).toBeInTheDocument();
   },
@@ -77,13 +77,13 @@ export const KeyboardCancel: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("[aria-live]")!;
-    const kart = canvas.getByRole("button", { name: /^Proje şablonları galerisi/ });
+    const kart = canvas.getByRole("button", { name: /^Proje Şablonları Galerisi/ });
     kart.focus();
     await userEvent.keyboard(" ");
     await userEvent.keyboard("{ArrowLeft}");
     await expect(live).toHaveTextContent("Sürüyor kolonu");
     await userEvent.keyboard("{Escape}");
-    await expect(live).toHaveTextContent("Taşıma iptal edildi. Proje şablonları galerisi ilk yerine döndü: İncelemede kolonu, konum 1 / 3.");
+    await expect(live).toHaveTextContent("Taşıma iptal edildi. Proje Şablonları Galerisi ilk yerine döndü: İncelemede kolonu, konum 1 / 3.");
     await expect(kolon(canvasElement, "İncelemede").getAllByRole("button")).toHaveLength(3);
   },
 };
@@ -97,7 +97,7 @@ export const BlockLimit: Story = {
     const live = canvasElement.querySelector("[aria-live]")!;
     // İncelemede 3 / 2: sınır aşılmış, Sürüyor'dan oraya taşınamaz
     await expect(kolon(canvasElement, "İncelemede").getByText(/sınır aşıldı/)).toBeInTheDocument();
-    const kart = canvas.getByRole("button", { name: /^CSV dışa aktarımında/ });
+    const kart = canvas.getByRole("button", { name: /^CSV Dışa Aktarımında/ });
     kart.focus();
     await userEvent.keyboard(" ");
     await userEvent.keyboard("{ArrowRight}");
@@ -140,7 +140,7 @@ export const LongTitles: Story = {
         cards: [
           {
             id: "PUS-160",
-            title: "Kurumsal müşteriler için tek oturum açma (SAML) yapılandırma sihirbazı ve hata durumlarının açıklayıcı metinleri",
+            title: "Kurumsal Müşteriler için Tek Oturum Açma (SAML) Yapılandırma Sihirbazı ve Hata Durumlarının Açıklayıcı Metinleri",
             tags: [
               { label: "Güvenlik", tone: "chart-6" },
               { label: "Kurumsal", tone: "chart-4" },
@@ -189,14 +189,14 @@ export const OpenCard: Story = {
   name: "Kartı Açma",
   args: { onCardOpen: fn() },
   play: async ({ canvasElement, args }) => {
-    const card = within(canvasElement).getByRole("button", { name: /^Fatura e-postasına PDF eki/ });
+    const card = within(canvasElement).getByRole("button", { name: /^Fatura E-postasına PDF Eki/ });
     // Dokunma ve ekran okuyucu: yalnız `click` gelir.
     card.click();
     await expect(args.onCardOpen).toHaveBeenCalledTimes(1);
     // Fare: bas-bırak + `click`, yine tek açılış.
     await userEvent.click(card);
     await expect(args.onCardOpen).toHaveBeenCalledTimes(2);
-    await expect(args.onCardOpen).toHaveBeenLastCalledWith(expect.objectContaining({ title: expect.stringMatching(/^Fatura e-postasına PDF eki/) }));
+    await expect(args.onCardOpen).toHaveBeenLastCalledWith(expect.objectContaining({ title: expect.stringMatching(/^Fatura E-postasına PDF Eki/) }));
     // Sürükleyip kendi yerine bırakmanın ardından gelen tık açmaz.
     const { x, y } = card.getBoundingClientRect();
     const mouse = { pointerId: 1, pointerType: "mouse", button: 0, bubbles: true };
@@ -213,23 +213,23 @@ export const BlurDropsCard: Story = {
   name: "Tutarken Ayrılınca Bırakır",
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    canvas.getByRole("button", { name: /^Fatura e-postasına PDF eki/ }).focus();
+    canvas.getByRole("button", { name: /^Fatura E-postasına PDF Eki/ }).focus();
     await userEvent.keyboard(" ");
     await userEvent.keyboard("{ArrowRight}");
     await expect(args.onChange).not.toHaveBeenCalled();
     await userEvent.tab();
     await waitFor(() => expect(args.onChange).toHaveBeenCalledTimes(1));
-    await expect(canvasElement.querySelector("[aria-live]")).toHaveTextContent("Fatura e-postasına PDF eki bırakıldı. Sürüyor kolonu");
+    await expect(canvasElement.querySelector("[aria-live]")).toHaveTextContent("Fatura E-postasına PDF Eki bırakıldı. Sürüyor kolonu");
     await expect(canvas.queryByRole("button", { pressed: true })).toBeNull();
     // Pano kilitli değil: fareyle sürükleme çalışır.
-    const card = canvas.getByRole("button", { name: /^Proje şablonları galerisi/ });
+    const card = canvas.getByRole("button", { name: /^Proje Şablonları Galerisi/ });
     const from = card.getBoundingClientRect();
     const to = canvasElement.querySelector('[data-column="todo"]')!.getBoundingClientRect();
     const mouse = { pointerId: 1, pointerType: "mouse", button: 0 };
     await fireEvent.pointerDown(card, { ...mouse, clientX: from.x + 20, clientY: from.y + 20 });
     await fireEvent.pointerMove(window, { ...mouse, clientX: to.x + 40, clientY: to.y + 60 });
     await fireEvent.pointerUp(window, { ...mouse, clientX: to.x + 40, clientY: to.y + 60 });
-    await waitFor(() => expect(kolon(canvasElement, "Yapılacak").getByText(/^Proje şablonları galerisi/)).toBeInTheDocument());
+    await waitFor(() => expect(kolon(canvasElement, "Yapılacak").getByText(/^Proje Şablonları Galerisi/)).toBeInTheDocument());
     await expect(args.onChange).toHaveBeenCalledTimes(2);
   },
 };

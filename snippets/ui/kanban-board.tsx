@@ -51,6 +51,16 @@ import { Badge } from "@/components/ui/badge";
  * Boşluk'ta kalır. Verilmezse Enter da tutar (eski davranış).
  * Durum içeride (kontrolsüz): `defaultColumns` + `onChange(columns)`.
  * Sunucuya yazmak için `onChange`te sunucu eylemini çağır.
+ *
+ *   <KanbanBoard
+ *     label="Sprint panosu"
+ *     today="2026-11-04"
+ *     defaultColumns={[
+ *       { id: "todo", title: "Yapılacak", cards: [{ id: "1", title: "Fatura E-postasına PDF Eki", due: "2026-11-06", assignee: { name: "Elif Yıldız" } }] },
+ *       { id: "doing", title: "Sürüyor", limit: 3, cards: [{ id: "2", title: "Arama Sonuçlarını Hızlandır", tags: [{ label: "Altyapı", tone: "chart-2" }] }] },
+ *       { id: "done", title: "Bitti", done: true, cards: [{ id: "3", title: "Giriş Ekranı Yenilendi" }] },
+ *     ]}
+ *   />
  */
 
 type Tone = "neutral" | "primary" | "chart-1" | "chart-2" | "chart-3" | "chart-4" | "chart-5" | "chart-6";

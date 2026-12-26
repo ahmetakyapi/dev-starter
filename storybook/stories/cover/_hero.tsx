@@ -34,10 +34,7 @@ import { href as pageHref } from "../_lib/href";
  * bırakılanlar: bej kağıt parçası, numune kartı, kartela destesi, palet
  * küreleri, parmak izi ikonu ("yavan"); karar kaydında.
  *
- * Referans turu: Synaps (sola yaslı başlık, vurgulu kelime + ikon karosu,
- * mono sayılar, kareli mavi kağıt, yırtık kenar, kesik kılavuzlar), Grain
- * (kaydırınca daralan görsel bant), Veridical ve Finance (iki tonlu başlık).
- * Yalnız yapı: renk, metin, görsel ve kod alınmadı; doku token'dan.
+ * Doku token'dan.
  * Karar: knowledge/decisions.md → "Tanıtım Kahramanı: Sergi".
  *
  * Palet turu (Fener'den kaldı): on palet 3,6 sn'de bir bölümü yeniden boyar;
@@ -140,7 +137,7 @@ function usePaletteTour(palette: PaletteName, onPalette: (p: PaletteName) => voi
   };
 }
 
-/** Mono büyük harf sayı sütunu (Synaps "100+ COUNTRIES"): ikon, değer, etiket. */
+/** Mono büyük harf sayı sütunu: ikon, değer, etiket. */
 function Figure({ icon, value, label }: { icon: ReactNode; value: ReactNode; label: string }) {
   return (
     <div className="grid gap-2">
@@ -271,7 +268,7 @@ function SkinDeck({ shown, theme, onPick, still }: { shown: PaletteName; theme: 
                 <Switch label="Bildirimler" defaultChecked />
               </span>
               <span className="mt-3 block">
-                <Sparkline values={[8, 12, 10, 15, 13, 19, 22]} title={`${TITLE[p]} örnek eğri`} width={220} height={34} />
+                <Sparkline values={[8, 12, 10, 15, 13, 19, 22]} title={`${TITLE[p]} Örnek Eğri`} width={220} height={34} />
               </span>
             </span>
             {/* Tıklama ayrı bir örtü butonunda: kartın içindeki örnek bileşenler de buton (iç içe buton olmaz). */}

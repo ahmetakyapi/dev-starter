@@ -9,8 +9,7 @@ import { cn } from "../utils";
  * çerçeve bir nokta ızgarasıdır; ortadan dışa doğru ışıklı bir halka dalga
  * gibi geçer, altta "Görsel üretiliyor" parıldar ve kalan süre geri sayar.
  * Görsel gelince ortadan dışa yumuşak kenarlı bir maskeyle açılır (birden
- * belirmez, ızgaradan doğar). Kaynak: Ajan Panosu turu (yalnız davranış ve
- * yapı; kod, metin, görsel alınmadı).
+ * belirmez, ızgaradan doğar). Ajan Panosu turu.
  *
  * NE ZAMAN: görsel üreten sohbet ve araçlarda üretilecek her görselin
  * yer tutucusu; galeride sıradaki kare. Oran baştan bilinir (`ratio`), sayfa
@@ -35,7 +34,12 @@ import { cn } from "../utils";
  * Dene" (`onRetry`). Hareketi azaltan kullanıcıda dalga durur, görsel
  * maskesiz solarak gelir.
  *
- *   <GenerationFrame status={durum} src={url} alt="Sahilde eski bir bisiklet" eta={12} ratio="4/5" />
+ *   <GenerationFrame
+ *     status="done"
+ *     src="/gorseller/bisiklet.jpg"
+ *     alt="Sahilde eski bir bisiklet"
+ *     ratio="4/5"
+ *   />
  */
 
 const CSS = `

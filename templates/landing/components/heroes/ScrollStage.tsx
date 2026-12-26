@@ -1,20 +1,27 @@
-import { hero } from "@/lib/content";
+import { hero, SAMPLE_NOTE, type HeroProps } from "@/lib/content";
 import { HeroActions, HeroEyebrow, HeroShell, HeroTitle } from "./shared";
 import { StageFrame } from "./StageLines";
 
-/** Yapışkan sahne: başlık sabit, altındaki üç cümle kaydırdıkça sırayla değişir. */
-export function ScrollStageHero() {
+/**
+ * scroll-stage: sahne İLK ekranda kurulu. Solda başlık ve üç adımın cümlesi,
+ * sağda o adımın ürün hali; kaydırdıkça etkin cümle ve sahne birlikte
+ * değişir. Hikaye üç adımda anlatılabiliyorsa.
+ */
+export function ScrollStageHero({ copy }: HeroProps) {
+  const c = { ...hero, ...copy };
   return (
     <HeroShell scene={false}>
       <StageFrame
-        lines={hero.stage}
+        lines={c.stage}
+        scenes={c.stageScenes}
+        sample={SAMPLE_NOTE}
         head={
-          <div className="max-w-3xl">
-            <HeroEyebrow>{hero.eyebrow}</HeroEyebrow>
-            <HeroTitle lines={hero.title} className="text-display sm:text-hero" />
+          <div>
+            <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
+            <HeroTitle lines={c.title} className="text-display" />
           </div>
         }
-        actions={<HeroActions primary={hero.primary} secondary={hero.secondary} className="mt-10" />}
+        actions={<HeroActions primary={c.primary} secondary={c.secondary} />}
       />
     </HeroShell>
   );

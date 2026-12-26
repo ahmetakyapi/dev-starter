@@ -1,32 +1,28 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { CSSProperties } from "react";
 import { buttonClass } from "@/components/ui/Button";
-import { hero } from "@/lib/content";
-import { HeroBoard } from "./HeroBoard";
+import { hero, SAMPLE_NOTE, type HeroProps } from "@/lib/content";
 
 /**
  * calm: Sakin Akış kahramanı (`~/dev-starter/knowledge/design-directions.md` → `sakin-akis`).
  *
- * TASARIM GEREKÇESİ. Hiyerarşi boyla değil TONLA: başlığın ilk satırı güçlü,
- * kalan satırlar soluk (`text-muted`); degrade, ışıma ve parçacık sahnesi yok.
- * Ortalı ve büyük ama sakin: tek koyu hap birincil eylem (`calm` buton), ikincil
- * çerçeveli hap, altında kısa künye satırı. Ürün GENİŞ bir gri kuyuda (`rounded-xl`,
- * kıl halka, gölge yok) gerçek bileşenlerle çizilmiş pano olarak durur
- * (`HeroBoard`, ÖRNEK veri künyeli); ekran görüntüsü yok.
+ * TASARIM GEREKÇESİ. Pano yok: sola hizalı bir okuma sütunu ve altında TEK
+ * talebin yolu, yan yana üç durak (`hero.board.thread`). Hiyerarşi boyla
+ * değil TONLA: başlığın ilk satırı güçlü, kalanı soluk; degrade, ışıma ve
+ * parçacık sahnesi yok. Kişi ve ekip sayfası, kütüphane kapağı, sakin ürün.
  *
  * Başlık (LCP) ilk karede GÖRÜNÜR: satırlar maskenin içinde kayar (`.line-mask`,
- * app/landing.css), opaklık değişmez. Hareket azaltmada satır kayması, metin
- * solması ve panonun döngüsü kapanır (landing.css ve HeroBoard bunu zaten okur).
- * `hero.scene` bu düzende okunmaz: sahne panodan dikkati çalardı. Başlıkta
- * virgül yok, Title Case (`hero.title`).
+ * app/landing.css), opaklık değişmez. `hero.scene` bu düzende okunmaz.
  */
-export function CalmHero() {
-  const meta = [hero.eyebrow, hero.meta].filter(Boolean).join(" · ");
+export function CalmHero({ copy }: HeroProps) {
+  const c = { ...hero, ...copy };
+  const { thread } = c.board;
+  const meta = [c.eyebrow, c.meta].filter(Boolean).join(" · ");
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
-      <div className="mx-auto grid max-w-4xl justify-items-center px-4 pt-14 text-center sm:px-6 sm:pt-20">
+      <div className="mx-auto max-w-4xl px-4 pt-14 pb-16 sm:px-6 sm:pt-24">
         <h1 className="text-display font-semibold text-balance text-strong sm:text-hero">
-          {hero.title.map((line, index) => (
+          {c.title.map((line, index) => (
             <span key={line.text} className="line-mask">
               <span className={index === 0 ? "line-rise" : "line-rise text-muted"} style={{ "--line": index } as CSSProperties}>
                 {line.text}
@@ -34,23 +30,36 @@ export function CalmHero() {
             </span>
           ))}
         </h1>
-        <p className="hero-fade mt-7 max-w-2xl text-lead text-body text-pretty">{hero.description}</p>
-        <div className="hero-fade mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a href={hero.primary.href} className={buttonClass({ variant: "calm", size: "lg" })}>
-            {hero.primary.label}
+        <p className="hero-fade mt-7 max-w-xl text-lead text-body text-pretty">{c.description}</p>
+        <div className="hero-fade mt-9 flex flex-wrap items-center gap-3">
+          <a href={c.primary.href} className={buttonClass({ variant: "primary", size: "lg", className: "rounded-full" })}>
+            {c.primary.label}
             <ArrowRight aria-hidden />
           </a>
-          {hero.secondary ? (
-            <a href={hero.secondary.href} className={buttonClass({ variant: "ghost", size: "lg", className: "rounded-full ring-1 ring-line ring-inset" })}>
-              {hero.secondary.label}
+          {c.secondary ? (
+            <a href={c.secondary.href} className={buttonClass({ variant: "ghost", size: "lg", className: "rounded-full ring-1 ring-line ring-inset" })}>
+              {c.secondary.label}
             </a>
           ) : null}
         </div>
-        {meta ? <p className="hero-fade mt-6 text-small text-muted">{meta}</p> : null}
-      </div>
-      <div className="hero-fade mx-auto mt-14 max-w-6xl px-4 sm:mt-20 sm:px-6">
-        <div className="rounded-xl bg-surface p-3 ring-1 ring-line-soft ring-inset sm:p-6 lg:p-10">
-          <HeroBoard board={hero.board} />
+        {meta ? <p className="hero-fade mt-5 text-small text-muted">{meta}</p> : null}
+
+        <div className="hero-fade mt-16 sm:mt-24">
+          <p className="flex flex-wrap items-baseline justify-between gap-2 text-small text-muted">
+            <span className="font-medium text-strong">{thread.title}</span>
+            <span>{SAMPLE_NOTE}</span>
+          </p>
+          <ol className="mt-4 grid sm:grid-cols-3">
+            {thread.steps.map((step) => (
+              <li key={step.label} className="relative flex gap-3 border-l border-line pb-6 pl-5 last:pb-0 sm:block sm:border-t sm:border-l-0 sm:pt-5 sm:pb-0 sm:pl-0">
+                <span aria-hidden className="absolute top-0 left-0 grid size-5 -translate-x-1/2 place-items-center rounded-full bg-success-wash text-success sm:-translate-y-1/2 sm:translate-x-0 [&_svg]:size-3">
+                  <Check strokeWidth={3} />
+                </span>
+                <p className="text-read font-medium text-strong">{step.label}</p>
+                <p className="text-base text-muted tabular-nums sm:mt-1">{step.time}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanın ya da kapanış eyleminin arkasında dört bulanık leke çok yavaş süzülür. Renk paletin birincil ailesinden (`primary`) ya da metin + zemin karışımından (`neutral`); on palet × iki temada kendiliğinden döner. `grain` film greni, `halftone` nokta ekranı, `scrim` içeriğin arkasına yumuşak örtü. Yalnız `transform`; görünümden çıkınca durur, hareketi azaltan kullanıcıda hiç oynamaz. scrolltide.co turundan (shader yerine CSS).",
+          "Kahramanın ya da kapanış eyleminin arkasında dört bulanık leke çok yavaş süzülür. Renk paletin birincil ailesinden (`primary`) ya da metin + zemin karışımından (`neutral`); on palet × iki temada kendiliğinden döner. `grain` film greni, `halftone` nokta ekranı, `scrim` içeriğin arkasına yumuşak örtü. Yalnız `transform`; görünümden çıkınca durur, hareketi azaltan kullanıcıda hiç oynamaz. Shader yok, saf CSS.",
       },
     },
   },

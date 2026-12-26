@@ -19,6 +19,19 @@ import { cn } from "@/lib/utils";
  *    iner (150 ms, imza eğrisi), devre dışıyken soluk ve tıklanamaz.
  *
  * Sunucu bileşeni: `onClick` istemci bir üstten gelebilir.
+ *
+ * Kullanım:
+ *
+ *   export function NoticeCard() {
+ *     const [open, setOpen] = useState(true);
+ *     if (!open) return null;
+ *     return (
+ *       <div className="flex items-start gap-4 rounded-xl bg-surface p-4">
+ *         <p className="flex-1 text-sm text-strong">Yeni rapor ekranı yayında.</p>
+ *         <CloseButton aria-label="Duyuruyu Kapat" onClick={() => setOpen(false)} />
+ *       </div>
+ *     );
+ *   }
  */
 
 const SIZES = {

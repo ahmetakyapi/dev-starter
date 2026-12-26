@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:ui",
+  "title": "components/ui/PageHeader.tsx",
+  "description": "dev-starter landing şablonundan: components/ui/PageHeader.tsx",
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+  ],
+  "files": [
+    {
+      "path": "templates/landing/components/ui/ds-page-header.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\ntype PageHeaderProps = {\n  /** Üst künye: kısa, tek satır. Her sayfada olması gerekmez. */\n  eyebrow?: ReactNode;\n  title: ReactNode;\n  /** Tek cümlelik açıklama. */\n  description?: ReactNode;\n  /** Sağda ekranın tek denetimi (varsa). */\n  action?: ReactNode;\n  /** Başlığı degrade mürekkeple çizer. Yalnızca kısa başlıkta (bir-üç kelime). */\n  ink?: boolean;\n  className?: string;\n};\n\n/**\n * Sayfa başlığı: sayfanın tek h1'i. Sırası her ekranda aynı. Hiyerarşi tonla\n * (500 ağırlık, Sakin Akış); büyük iddia başlığı kahramanın işi.\n *\n *   <PageHeader title=\"Faturalar\" description=\"Bu ay kesilen ve bekleyen bütün faturalar.\" />\n */\nexport function PageHeader({ eyebrow, title, description, action, ink = false, className }: PageHeaderProps) {\n  return (\n    <header className={cn(\"flex flex-wrap items-end justify-between gap-x-6 gap-y-4\", className)}>\n      <div className=\"min-w-0 max-w-2xl\">\n        {eyebrow ? <p className=\"mb-3 font-mono text-small text-primary-ink\">{eyebrow}</p> : null}\n        <h1 className={cn(\"text-heading font-medium tracking-[-0.03em] sm:text-display\", ink && \"display-ink\")}>{title}</h1>\n        {description ? <p className=\"mt-4 text-lead text-soft\">{description}</p> : null}\n      </div>\n      {action ? <div className=\"shrink-0\">{action}</div> : null}\n    </header>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -36,7 +36,7 @@ import { cn } from "../utils";
  *   <PathGraph
  *     label="Sürüm Yolu"
  *     start={{ title: "Bugün", meta: "20 Kas" }}
- *     columns={[{ id: "yap", label: "Yap", nodes: [{ id: "a", title: "Ödeme servisi", meta: "2g · 25 Kas", critical: true, after: [] }] }]}
+ *     columns={[{ id: "yap", label: "Yap", nodes: [{ id: "a", title: "Ödeme Servisi", meta: "2g · 25 Kas", critical: true, after: [] }] }]}
  *     goal={{ title: "Çıkış", meta: "8 Ara", after: ["a"] }}
  *   />
  */
@@ -96,7 +96,7 @@ const SCROLL_FADE_CSS = `
   }
 }`;
 
-const COL = 232; // sütun genişliği
+const COL = 220; // column width: five columns fit a 1440 app shell
 const NODE_W = 172;
 const ROW = 84; // satır
 const NODE_H = 64;

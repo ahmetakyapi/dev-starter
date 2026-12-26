@@ -7,6 +7,51 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Örnek galerisi, sahne ve tek komutla ekleme — 2026-12-26
+
+- Katalogda beş örnek galerisi: `/heroes`, `/landings`, `/sections`, `/screens`, `/projects`. Tür, sektör, ton ve hareket süzgeci ile seçim adreste durur; eski adresler çalışır.
+- Örnek sahnesi: önceki ve sonraki örneğe yerinde geçiş, gerçek genişlikte Telefon 390, Tablet 834, Masaüstü 1440; cihaz, tema ve palet korunur. Yanında "Kod" ve "Projeye Ekle".
+- Örnekler shadcn kaydına girdi: her birinin tek komutu, dosya yolu, bağımlılığı ve agent'a verilecek metni var.
+- Arama yeniden yazıldı: Türkçe ve İngilizce eş anlam, harf hatası, türe göre gruplama, küçük önizleme; beklenen sonuç testi `search-queries.ts`.
+- Kenar çubuğu niyete göre gruplu, son bakılanlar var, tablette daralır. Telefonda çekmeceden açılan aramaya artık yazılabiliyor.
+- Yeni örnekler: Yazılar, Sürüm Notları, İletişim, Ekip. Kart ızgaraları bulunduğu alana göre dağılır (`StoryGrid`, `BentoGrid`, `category-card`, `integration-card`).
+- `/kickoff`, `strategist`, `researcher`: önce kaynağı açar, sonra kısa bulgu ve en çok dört karar sorusu. Ekran kurarken önce katalogdaki bileşen eşlenir. Dört eval ile ölçüldü, puan düşmedi.
+- Title Case istisnasız: başlık, alt başlık, soru başlığı, bildirim başlığı ve buton; örnek ekranlar, skill, agent ve komut dosyaları. `npm run check:casing` (storybook) çalışan ekranı okur, prop ve veriden gelen başlığı da yakalar.
+- "Kodu Kopyala" projede çalışan kod verir: `import` satırı var, kataloğa ait sarmalayıcı yok; tek başına anlamsız kalan örneklerde bileşenin kendi kullanım örneği gelir.
+- Kopyalanan her kod tip denetiminden geçer: `npm run verify:usages` (267 kullanım örneği) ve `npm run check:copies` (storybook, sayfadaki düğmeden okunan metin). İkisi de CI'da.
+- Şablon parçaları da tek komutla kurulur: `button`, `field`, `page-header`, `panel`, `theme-toggle` kayıtta (`templateItems`).
+- Hero'larda birincil eylem her zaman ilk ve dolgulu; her sahnenin kendi metni ve ürünü var. `bar-list` değeri ayrı sütunda, `rolling-number` sayfayı uzatmaz, ₺ işareti başlık yazı tipiyle aynı ağırlıkta.
+- Katalog sistemin koyu temasıyla açılır, tema ve palet seçimini hatırlar. Kenar çubuğunda klavye odağı görünür satırdadır; tablet şeridinde ikonların adı yazar.
+- Belgelerdeki sayılar kaynaktan yazılır (`npm run readme:assets`), kapaktaki tarih bu dosyadan okunur.
+- Katalog açılışta boş beyaz sayfa göstermez: kabuğun iskeleti ilk yarım saniyede çizilir (`first-paint.html`). Ana sayfada "geri" ilk basışta çalışır; örnek sayfalarında boş açılan ayar paneli düğmesi yok; "Son Bakılanlar" kenar çubuğu kullanılırken satırları kaydırmaz.
+- `code-block` tek sekmeyle de komutunu gösterir ve kopyalar. Uzun içerikli `popover` ekrana sığar, içinde kayar; `date-picker` telefonda kesilmez.
+- Yeni ekranlar: Analitik Panosu, Satış Özeti, Rezervasyon Talebi (eskiden kurulumu olmayan bileşen sayfalarıydı). Boş Durum tek sayfa: şablonların `EmptyState`'i kütüphanedekiyle aynı dosya, health-check karşılaştırır.
+- `week-calendar` çakışan saatleri basamaklı dizer, `tree-table` kenarda kaydığını belli eder, `tick-meter` uzun metni sarar. Logo şeridinin düğmesi yaptığı işi yazar ("Şeridi Durdur", "Şeridi Sürdür").
+- "Bütün Bileşenler" (`/components`): 262 bileşen on dört rafta, küçük önizlemeyle; raf ve arama adreste durur. Aramadaki bileşen satırları da önizleme gösterir.
+- Örnek kodu örneğin kendisidir: `npm run story:code` her hikayeyi çalışan koda çevirir (kurgu, sahne ve test parçaları çıkar, sabitler ve içe aktarmalar gelir) ve tip denetiminden geçirir. 1046 örneğin 1024'ü kendi kodunu verir, 22'si bileşenin kullanım örneğini.
+- "Projeye Ekle" komutun yazdığı bütün dosyaları listeler; bir uygulamanın sayfası olan ekranda bunu açıkça söyler. Kurulum var olan dosyanın üstüne yazmayan hedef adlar kullanır.
+- Özellikler tablosu izin verilen değerleri yazar ("primary, secondary…"), `unknown` ve `union` yok.
+- Olmayan adres sessizce kapağa gitmez: "Sayfa Bulunamadı" bildirimi çıkar.
+- Katalog kabuğu küçültülerek yayınlanır (`scripts/minify-shell.mjs`): Storybook kendi kabuğunu 3,3 MB'lık küçültülmemiş dosyayla veriyordu.
+- `app-shell`: içerik kaydırıcısı konumlu; ekran okuyucu metinleri sayfayı boşluğa kaydırmaz. `treemap-chart` sığmayan sayıyı kesmez, yazmaz.
+- Telefonda tek üst çubuk (Pusula, Portal), ayrıntı sayfasında tek geri bağlantısı.
+- `week-calendar` ekrana değil kendi enine bakar: dar panelde gün listesine geçer; saat penceresine girmeyen etkinlik ince şeride ezilmez, altta gün gün sayılır.
+- `dropdown-menu` listesi `container` alır (kendi teması olan bölümde o temayla açılır), `hold-button` `primary` tonu, `chart-card` lejantında tek kalan karo satırı kaplar.
+- Kurulum temiz projede denendi: `node scripts/verify-install.mjs <ad>` bileşeni de örneği de sıfırdan açılan Next projesine kurar, derler ve ekran görüntüsünü alır (`--shots`). "Projeye Ekle" renkleri `tokens.json` kaydıyla kurar, `MotionProvider`ın layout'taki yerini gösterir; köşe yarıçapları bileşenle birlikte gelir.
+- `/components`: arama metni adreste durur, "geri" açılan karta döner. Kabukta içeriğe atlama bağlantısı var; bileşen sayfası adresle açılınca arama kutusu kenar çubuğunun üstünde sabit kalır.
+- Klavye odağı: `saved-views`, `swipe-row`, `feedback-widget` ve üç örnek ekranda odak çizgisi hiç görünmüyordu (`outline-none`, Tailwind v4'te `focus-visible:outline-2`yi de siler). `behavior-scan` bunu artık yakalar.
+- `command-palette` dar listede adı kesmez: dokunmada ikinci eylem adın altına iner. Onay kuyruğunda çift tık ikinci talebi onaylamaz.
+- Örnek sayfaların başlığı telefonda bağlantılarını kaybetmez: hepsi tek menü butonunda. `landing`: sıradaki adım soluk değil okunur tonda, SSS odak halkası yanıtın üstüne binmez.
+- Şablon sekme başlığı `Proje - Sayfa`; `screen-check --changed` yalnız değişen ekranlara bakar.
+- Örnek sahnesi yirmi saniyeden uzun açık kalınca önizlemenin üstüne "Örnek Açılamadı" yazıyordu; düzeldi. `npm run check:stage` derlenmiş katalogda saati ileri alarak denetler (CI'da).
+- Kenar çubuklu ekranlar 1024 pikselde sıkışmıyor: pano, raporlar, ayarlar, entegrasyonlar, şablonlar, giriş, ödemeler ve portal panosu kendi enine bakar (`@container`). `npm run check:tight` kesilen metni, bölünen butonu ve üst üste binen denetimi listeler.
+- `attention-list` satırları hep aynı düzende kırılır, `arc-carousel` kenarda yumuşak söner, `activity-rings` uzun adı kesmez, `record-list` ve `sheet` 320 pikselde sığar. Hero başlıkları telefonda küçülmez: `showcase`, `minimal`, `live-data`, `scroll-stage`, `editorial-split`.
+- "Projeye Ekle": yalnız kullanım örneğinin istediği parçalar ayrı bir komutla yazılır, agent metnine de girer.
+- `screen-check --changed`: yalnız bu değişikliğin künyelerine bakar (satırı değişenler ve yeni sayfanınki). Eski künyenin eksiği Gate'i düşürmez, künyesiz yeni sayfa adıyla söylenir.
+- Dar telefonda (320 ve 360) Pusula giriş ekranı sağdan kırpılmıyor. Örnek ekranlardaki kart, alan ve olay adları da Title Case. `/start` kendi kendine tıklayıp ortadan açılmıyor.
+- `/story`: işin boyu ve hangi yoldan gideceği tek tabloda; yeni ekran, bölüm ve API en az ORTA sayılır.
+- `/story`: bilinmeyen kimlikte ne yapılacağı, ilk ana ekranda onay ve push koşulu yazılı. Dalga sırası her belgede aynı: önce `qa` ile ekran kararı, sonra `backend` ve `frontend`.
+
 ### Eksiltme turu: ekrandan ne çıkar — 2026-12-25
 
 - `guides/05` § 9 "Eksiltme": bilgi bir kez, rozet yalnız istisnada, etiketi tekrarlayan açıklama yok, ilk ekranda asıl iş, süzgeç adreste. `/review-ui` 4a ve `designer-eye` aynı listeye bakar.

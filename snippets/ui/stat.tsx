@@ -25,6 +25,14 @@ import { cn } from "@/lib/utils";
  *
  * Değer ve birim ayrı (`unit`): birim küçük puntoda, sayıdan kopmasın diye
  * aralarında bölünmez boşluk.
+ *
+ * Kullanım:
+ *
+ *   <StatGrid>
+ *     <Stat label="Aylık Gelir" value="482.300" unit="TL" change={8.4} changeLabel="geçen aya göre" />
+ *     <Stat label="Açık Talep" value={27} change={-12} positiveIsGood={false} />
+ *     <Stat label="Yanıt Süresi" value="3,2" unit="saat" note="Hedef 4 saatin altında." />
+ *   </StatGrid>
  */
 
 type StatProps = {

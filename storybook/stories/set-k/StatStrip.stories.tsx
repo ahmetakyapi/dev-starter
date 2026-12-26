@@ -5,9 +5,9 @@ import { Frame } from "../_lib/Frame";
 
 /** ÖRNEK veri: gerçek ölçüm değil (guides/08). */
 const ITEMS = [
-  { value: "99%", label: "İşlem başarı oranı" },
-  { value: "12.000+", label: "Ortalama tasarruf" },
-  { value: "85%", label: "Daha hızlı raporlama" },
+  { value: "%99", label: "İşlem Başarı Oranı" },
+  { value: "12.000+", label: "Ortalama Tasarruf" },
+  { value: "%85", label: "Daha Hızlı Raporlama" },
   { value: "50 bin+", label: "Aktif kullanıcı" },
 ];
 
@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Üç ya da dört büyük sayı, altında etiket, aralarında ince dikey ayraç; telefonda 2×2. Sayı düz metin (sunucu bileşeni). Doğrulanamayan sayı yazılmaz; buradaki değerler ÖRNEK veridir. `dl` yapısı: ekran okuyucu \"etiket, değer\" okur. Synais referans turundan (yalnız yapı).",
+          "Üç ya da dört büyük sayı, altında etiket, aralarında ince dikey ayraç; telefonda 2×2. Sayı düz metin (sunucu bileşeni). Doğrulanamayan sayı yazılmaz; buradaki değerler ÖRNEK veridir. `dl` yapısı: ekran okuyucu \"etiket, değer\" okur.",
       },
     },
   },
@@ -28,7 +28,7 @@ const meta = {
   argTypes: { tone: { control: "inline-radio", options: ["light", "dark"] } },
   render: (args) => (
     <Frame width="xl">
-      <p className="mb-6 text-center text-micro text-muted">ÖRNEK VERİ</p>
+      <p className="mb-6 text-center text-micro text-muted">Örnek Veri</p>
       <div className={args.tone === "dark" ? "rounded-xl bg-strong py-10" : "py-4"}>
         <StatStrip {...args} />
       </div>
@@ -44,7 +44,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Aktif kullanıcı")).toBeInTheDocument();
-    await expect(canvas.getByText("99%")).toBeInTheDocument();
+    await expect(canvas.getByText("%99")).toBeInTheDocument();
   },
 };
 

@@ -15,6 +15,15 @@
 @source inline("bg-gradient-{aurora-night,mango-tango,golden-hour,sea-glass,forest-mist,lavender-fields,arctic-ice,coral-reef,deep-ocean,desert-dune,cotton-candy,neon-lime,tropical-punch,steel-sky,rose-gold,cherry-cola,electric-dream,peacock,grape-soda,midnight-bloom}");
 @source inline("bg-sheen-{ember,mist,lagoon,mint,dawn} sheen-grain");
 
+/* Schibsted Grotesk draws the lira sign with two bars on an L, which reads as a
+   pound sign. This one-glyph file (Inter, 2 KB) goes in front of it. */
+@font-face {
+  font-family: "Lira Sign";
+  src: url("./fonts/lira-sign.woff2") format("woff2");
+  font-weight: 400 800;
+  unicode-range: U+20BA;
+}
+
 /* next/font yerine (Storybook'ta yalnız görüntü için) Google Fonts bağlantısı
    preview-head.html'de; şablonun beklediği değişken adları buradan. */
 :root {
@@ -22,7 +31,7 @@
   --font-mono-face: "JetBrains Mono";
   /* Display rolü: amiral projenin (Açılış Zili) ailesi; kapak ve belge
      başlıkları. Gövde Inter kalır (board kararı). */
-  --font-display-face: "Schibsted Grotesk";
+  --font-display-face: "Lira Sign", "Schibsted Grotesk";
   /* El yazısı notu (hand-callout) ve serif vurgu (blur-in hikayesi, Pusula tanıtımı). */
   --font-hand-face: "Caveat";
   --font-serif-face: "Instrument Serif";
@@ -36,7 +45,7 @@
 /* Sakin Akış (27 Kasım 2026): başlık 500-600 ağırlık ve tonla; açıklama soluk ve okunur ölçüde;
    önizleme gri kuyu + beyaz karo (20 px kuyu, kıl halka, gölge yok). */
 .sbdocs-wrapper { padding: 4rem 48px; }
-@media (max-width: 600px) { .sbdocs-wrapper { padding: 2.25rem 16px; } }
+@media (max-width: 600px) { .sbdocs.sbdocs-wrapper { padding: 2.25rem 16px; } } /* outranks the theme's 40 px */
 .sbdocs-content { max-width: 1040px; }
 /* Ekran belgeleri (docs-container.tsx → data-docs-wide): sütun pencereyi doldurur. */
 html[data-docs-wide] .sbdocs-wrapper { padding-inline: clamp(16px, 2.5vw, 40px); }
@@ -60,6 +69,8 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
   border-top: 1px solid var(--line-soft);
   border-bottom: 0;
 }
+/* Storybook sets "Diğer Örnekler" and "Bu Sayfada" in capitals; headings here are Title Case. */
+.sbdocs-content h2:not(.sb-unstyled, .sb-unstyled *), .sbdocs aside h2, nav:has(> .toc-wrapper) > h2, .toc-link { text-transform: none !important; letter-spacing: 0 !important; }
 .sbdocs-content h3:not(.sb-anchor, .sb-unstyled, .sb-unstyled *) { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
 /* Önizleme kuyusu: gri kuyu, içindeki hikaye beyaz karoda (canvas zemini sayfa rengi). */
 .sbdocs.sbdocs-preview, .sbdocs-content .sbdocs-preview {
@@ -75,17 +86,40 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
 /* Tek kuyu (2026-12-17): önizleme eskiden üç kattı (gri çerçeve → beyaz bant → hikayenin gri
    kuyusu); örnek, üstünde ve altında boş beyaz bantlarla küçük duruyordu. Artık belgede tek
    gri kuyu: dış çerçeve ve beyaz bant kalktı, hikayenin kendi Frame kuyusu saydamlaştı. */
+/* Touch: "Kodu Göster" and "Kodu Kopyala" are 28 px otherwise. */
+@media (pointer: coarse) { .sbdocs-content .sbdocs-preview-actions button { min-height: 44px; } }
+
 .sbdocs-content .sbdocs-preview { background: transparent; padding: 0; box-shadow: none; }
 .sbdocs-content .sbdocs-preview .docs-story {
-  background-color: var(--page-bg);
-  background-image: linear-gradient(var(--surface), var(--surface));
+  /* The page's own ground, as in a real product: on grey, a field reads as disabled. */
+  background: var(--page-bg);
   border-radius: 20px;
-  box-shadow: 0 0 0 1px var(--line-soft);
+  /* Inset: the preview around it clips, an outer line survived only at the corners. */
+  box-shadow: inset 0 0 0 1px var(--color-line);
   padding: 20px;
 }
 .sbdocs-content .docs-story [id$="-inner"] > .edge-lit { background: transparent; box-shadow: none; width: 100%; padding: 12px; }
-/* Kanvas için yazılmış sabit genişlikler (w-[min(100vw-2rem,72rem)]) belge sütununu taşırıyordu: sütuna sığar. */
-.sbdocs-content .docs-story [id$="-inner"] > [class*="w-[min("] { width: 100%; max-width: 100%; }
+/* The lit edge is drawn in ::before; without this the removed frame left a stray outline. */
+.sbdocs-content .docs-story [id$="-inner"] > .edge-lit::before { display: none; }
+/* Room kept for a menu the story's test opens; on a docs page nothing opens it. */
+.sbdocs-content .docs-story [id$="-inner"] > .edge-lit[class*="min-h-["]:not(:has([aria-expanded="true"], [data-popup-open])) { min-height: 0; }
+/* Story frames carry canvas widths (w-[min(100vw-2rem,72rem)]): cap them to the docs column.
+   Only cap, never `width: 100%`: a centred docs preview shrink-wraps its story, so a
+   percentage width had nothing to resolve against and frames collapsed to 24 px strips.
+   The preview wrapper is stretched so the cap resolves; the frame keeps its own width and
+   stays centred. Content sized stories (no canvas width) are not touched. */
+.sbdocs-content .docs-story [id$="-inner"] [class*="w-[min("] { max-width: 100%; }
+.sbdocs-content .docs-story [id$="-inner"] > [class*="w-[min("] { margin-inline: auto; }
+.sbdocs-content .docs-story:has([id$="-inner"] [class*="w-[min("]) > div { width: 100%; }
+/* Phone: page, preview, zoom border and frame padding stacked up to 80 px of the 310 px
+   column and cut controls off. Keep just enough to separate the preview from the page. */
+@media (max-width: 600px) {
+  .sbdocs-content .sbdocs-preview .docs-story { padding: 8px 4px; }
+  /* A story wider than a phone stays reachable: swipe inside the preview instead of losing it. */
+  .sbdocs-content .docs-story [id$="-inner"] { overflow-x: auto; }
+  .sbdocs-content .docs-story [id$="-inner"] > .edge-lit { padding: 4px; }
+  .sbdocs-content .docs-story .innerZoomElementWrapper > * { border-width: 0 !important; }
+}
 
 /* Belge sayfasındaki önizlemede tam ekran alt sınırı yok (26 Kasım 2026, Vitrin): sayfa
    hikayeleri `min-h-dvh` ile sarılı; belgede "ekran" önizleme çerçevesi olduğu için içerik
@@ -120,7 +154,8 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
   position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   margin: 20px -12px 32px; padding: 6px 12px 0;
-  background: color-mix(in oklab, var(--color-page) 82%, transparent);
+  /* The docs page's own ground: with another token the bar showed as a dark band in the dark theme. */
+  background: color-mix(in oklab, var(--ds-docs-ground, var(--page-bg)) 82%, transparent);
   backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
   box-shadow: inset 0 -1px 0 var(--color-line);
 }
@@ -137,6 +172,12 @@ html[data-docs-wide] .sbdocs-toc--custom { display: none; }
 .ds-device-switch button:hover { color: var(--color-strong); }
 .ds-device-switch button[aria-checked="true"] { color: var(--color-strong); background: var(--color-overlay); box-shadow: var(--shadow-raised); }
 .ds-device-switch svg { width: 16px; height: 16px; }
+/* Tabs come first: when the bar is short the switch keeps its icons only. */
+.sbdocs-content { container: docs / inline-size; }
+@container docs (max-width: 620px) {
+  .ds-device-switch button { padding: 0 11px; }
+  .ds-device-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 600px) {
   .ds-docs-bar { margin-inline: -16px; padding-inline: 8px; }
   .ds-device-switch button { padding: 0 10px; }
@@ -333,3 +374,8 @@ li[data-state="wait"] .ds-check-dot {
 /* Ortalanmış hikayede kök içerik kadar genişler, dar ekranda daralmazdı: `max-w-lg` kart 469 px'e,
    yay şeridi 520 px'e taşıyordu (390 px taraması, 2026-12-17). Kök ekranı aşmaz; çocuklar ona sığar. */
 .sb-main-centered #storybook-root { max-width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* Placeholder of an example not mounted yet: about one preview tall, so the page keeps
+   its length and the scrollbar does not leap while examples arrive below the fold. */
+.ds-settling { visibility: hidden; }
+.ds-lazy-canvas { min-height: 320px; margin: 25px 0 40px; border-radius: 20px; background: var(--color-surface); }

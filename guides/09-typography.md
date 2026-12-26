@@ -298,7 +298,8 @@ tipografi açısından üç not:
 
 ## 10. Title Case ve Türkçe Büyük Harf
 
-Başlık, buton, sekme, rozet, tablo başlığı **Title Case**; paragraf,
+Başlık, alt başlık, soru başlığı, buton, sekme, rozet, tablo başlığı **Title Case**; iki satırlı
+başlığın ikinci satırı ve boş durum, hata, bildirim başlığı da öyle (2026-12-25). Paragraf,
 açıklama, hata gövdesi ve `placeholder` cümleleri cümle düzeni; kontrolü adlandıran `aria-label` Title Case (2026-12-19).
 Bağlaçlar (ve, ile, için, de/da, mi) başta değilse küçük: "Faiz, Tahvil ve
 Getiri Eğrisi".

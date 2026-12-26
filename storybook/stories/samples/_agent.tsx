@@ -13,8 +13,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 
 /**
- * Ajan harcamaları panosu (AgentPay görselinden yapı; ad, tutar ve satıcılar
- * kurgusal): ölçü karoları, canlı karar akışı, karar dağılımı, onay kuyruğu ve
+ * Ajan harcamaları panosu (ad, tutar ve satıcılar kurgusal): ölçü karoları, canlı karar akışı, karar dağılımı, onay kuyruğu ve
  * olağan dışı harcama uyarısı. Açık ve koyu tema aynı sayfa: araç çubuğundaki
  * tema anahtarıyla değişir, sayfada `dark:` yok.
  */
@@ -30,7 +29,7 @@ const TL = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", 
 const nf = new Intl.NumberFormat("tr-TR");
 
 /*
- * Tek kaynak: "Engellenen" ölçüsü = karar dağılımındaki "İlke ile engellendi"
+ * Tek kaynak: "Engellenen" ölçüsü = karar dağılımındaki "İlke ile Engellendi"
  * (`stopped`); "Bekleyen" = onay kuyruğu (7 iş, `held` toplamı, aşağıdaki
  * `WAITING` iki işi bu toplamın içinde); tablodaki 8 satır günün işlemlerinden
  * küçük bir kesit (otomatik onaylılarının toplamı günün harcamasını aşmaz).
@@ -43,8 +42,8 @@ const METRICS: Record<Period, { spend: number; change: number; pending: number; 
 
 type Decision = "auto" | "needs" | "blocked";
 const DECISION: Record<Decision, { label: string; tone: "success" | "warning" | "danger" }> = {
-  auto: { label: "Otomatik onaylı", tone: "success" },
-  needs: { label: "Onay bekliyor", tone: "warning" },
+  auto: { label: "Otomatik Onaylı", tone: "success" },
+  needs: { label: "Onay Bekliyor", tone: "warning" },
   blocked: { label: "Engellendi", tone: "danger" },
 };
 
@@ -66,9 +65,9 @@ const WAITING = [
 ];
 
 const SPLIT = (m: (typeof METRICS)[Period]) => [
-  { label: "Kendiliğinden onaylandı", value: m.auto, bg: "bg-chart-2" },
-  { label: "İnsan onayına gitti", value: m.human, bg: "bg-chart-5" },
-  { label: "İlke ile engellendi", value: m.stopped, bg: "bg-chart-4" },
+  { label: "Kendiliğinden Onaylandı", value: m.auto, bg: "bg-chart-2" },
+  { label: "İnsan Onayına Gitti", value: m.human, bg: "bg-chart-5" },
+  { label: "İlke ile Engellendi", value: m.stopped, bg: "bg-chart-4" },
 ];
 
 const NAV = [
@@ -163,7 +162,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
     <Shell brand={{ name: "AjanKasa", href: "#ozet", logo: <BrandMark><Wallet /></BrandMark> }} groups={NAV} current="#ozet" user={{ name: "Nizam Kaya", detail: "Yapay zeka operasyonları" }}>
       <Page>
         <PageHead
-          title="Günaydın, Nizam"
+          title="Günaydın Nizam"
           badge={<SampleStamp />}
           description={m.greeting}
           actions={
@@ -172,21 +171,23 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
               <Button variant="secondary" size="sm">
                 <Download aria-hidden /> Dışa Aktar
               </Button>
-              <Button variant="brand" size="sm">
-                <Plus aria-hidden /> Yeni Ajan
-              </Button>
             </>
+          }
+          primary={
+            <Button variant="brand" size="sm">
+              <Plus aria-hidden /> Yeni Ajan
+            </Button>
           }
         />
 
-        <section aria-label="Özet ölçüler" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-          <Kpi icon={<Wallet />} label="Toplam ajan harcaması" note={<><span className="font-medium text-success">+%{String(m.change).replace(".", ",")}</span> önceki dönem</>}>
+        <section aria-label="Özet Ölçüler" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          <Kpi icon={<Wallet />} label="Toplam Ajan Harcaması" note={<><span className="font-medium text-success">+%{String(m.change).replace(".", ",")}</span> önceki dönem</>}>
             {TL.format(m.spend)}
           </Kpi>
-          <Kpi icon={<Bot />} label="Etkin ajan" note="6 duraklatıldı">
+          <Kpi icon={<Bot />} label="Etkin Ajan" note="6 duraklatıldı">
             18 <span className="text-read font-normal text-muted">/ 24</span>
           </Kpi>
-          <Kpi icon={<ListChecks />} label="Bekleyen onay" note={<><Badge tone="warning" dot>Sana ihtiyaç var</Badge> <span>{TL.format(m.held)} bekliyor</span></>}>
+          <Kpi icon={<ListChecks />} label="Bekleyen Onay" note={<><Badge tone="warning" dot>Sana İhtiyaç Var</Badge> <span>{TL.format(m.held)} bekliyor</span></>}>
             {m.pending}
           </Kpi>
           <Kpi icon={<ShieldCheck />} label="Engellenen" note={`${TL.format(m.prevented)} önlendi`}>
@@ -284,7 +285,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                   <p className="text-small text-body">Araştırma Ajanı · son 42 dakika</p>
                   <dl className="mt-3 grid grid-cols-2 gap-3 text-small">
                     <div>
-                      <dt className="text-muted">Normal aralık</dt>
+                      <dt className="text-muted">Normal Aralık</dt>
                       <dd className="font-mono text-strong">₺500 – ₺1.200 / gün</dd>
                     </div>
                     <div>

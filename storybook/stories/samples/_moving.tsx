@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { ArrowRight, Building2, CalendarDays, Clock, FileText, House, ListChecks, Menu, Package, Truck, Undo2, Users, Wifi, type LucideIcon } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Clock, FileText, House, ListChecks, Package, Truck, Undo2, Users, Wifi, type LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { StatusIcon } from "@/components/ui/status-icon";
@@ -9,6 +9,7 @@ import { StepAction, StepBack, StepFlow, StepHeading, StepItem, StepLayout, useS
 import { useSuccessBloom } from "@/components/ui/success-bloom";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { PhoneMenu } from "./_phone-menu";
 import { Route } from "./_moving-route";
 import { MOVE, PHASES, SLOTS, START_DONE, TASKS, VISIT_DAYS, isReady, nextTask, type DayId, type MovingTask, type SlotId, type TaskId } from "./_moving-data";
 
@@ -22,7 +23,7 @@ import { MOVE, PHASES, SLOTS, START_DONE, TASKS, VISIT_DAYS, isReady, nextTask, 
  * Durumlar       : başlangıç · bekleyen (neyi beklediği yazar) · ertelenen · bitti
  */
 
-const FOCUS = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
 const NAV: readonly { label: string; icon: LucideIcon; current?: boolean }[] = [
   { label: "Bugün", icon: ListChecks, current: true },
   { label: "Takvim", icon: CalendarDays },
@@ -49,9 +50,7 @@ function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <header className="flex h-16 items-center justify-between px-4 lg:hidden">
         <Brand />
-        <button type="button" aria-label="Menüyü Aç" className={cn("grid size-11 place-items-center rounded-lg text-body hover:bg-surface-raised", FOCUS)}>
-          <Menu aria-hidden className="size-5" />
-        </button>
+        <PhoneMenu links={NAV.map(({ label }) => ({ label, href: "#all-tasks" }))} className="-mr-3" />
       </header>
       <aside className="hidden lg:flex lg:flex-col lg:px-3 lg:py-5">
         <div className="px-2">

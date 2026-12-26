@@ -55,7 +55,7 @@ export const NextToText: Story = {
       <ul className="grid gap-3">
         <li className="flex items-center gap-2 text-base text-body">
           <Icon icon={Mail} className="text-muted" />
-          elif.yildiz@ozdemir.com.tr
+          elif.yildiz@ozdemir.example
         </li>
         <li className="flex items-center gap-2 text-base text-body">
           <Icon icon={Calendar} className="text-muted" />

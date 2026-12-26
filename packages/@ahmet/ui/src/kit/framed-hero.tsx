@@ -30,8 +30,14 @@ import { cn } from "../utils";
  * Telefonda çerçeve payı 8 px, köşe küçülür, yükseklik içeriğe göre;
  * `min-h-[100svh]` adres çubuğu açıkken taşmaz. Sunucu bileşeni.
  *
- *   <FramedHero background={<div className="size-full bg-horizon-midnight" />} nav={<PillNav />} strip={<LogoStrip />}>
- *     <h1 className="text-hero font-semibold">Ekibin Gelen Kutusu</h1>
+ *   <FramedHero
+ *     background={<div className="size-full bg-primary" />}
+ *     nav={<a href="/" className="text-sm font-medium">Atölye</a>}
+ *     strip={<p className="text-base">Kurulum yok, kart yok, ilk proje ücretsiz.</p>}
+ *     height="content"
+ *   >
+ *     <h1 className="text-hero font-semibold">Fikrini Bugün Yayına Al</h1>
+ *     <p className="text-lead">Taslaktan canlı siteye tek bir akışta geç.</p>
  *   </FramedHero>
  */
 

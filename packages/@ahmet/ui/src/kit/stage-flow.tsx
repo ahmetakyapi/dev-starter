@@ -20,6 +20,18 @@ import { cn } from "../utils";
  * önceki aşamadan 5 eksik" diye okunur. Çubuklar `aria-hidden`. Renk tek
  * işaret değil: en büyük kayıp ayrıca yazıyla ("En çok burada takılıyor").
  * Sunucu bileşeni, JavaScript inmez. 3-8 aşama; fazlası okunmaz.
+ *
+ * Kullanım:
+ *
+ *   <StageFlow
+ *     title="Başvuru Hunisi"
+ *     stages={[
+ *       { label: "Başvuru", value: 480 },
+ *       { label: "Ön Görüşme", value: 190 },
+ *       { label: "Teklif", value: 64, note: "Ortalama 9 gün" },
+ *       { label: "İşe Başlama", value: 41 },
+ *     ]}
+ *   />
  */
 
 export type FlowStage = { label: ReactNode; value: number; note?: ReactNode };

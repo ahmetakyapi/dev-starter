@@ -28,6 +28,13 @@ import { monotonePath, niceTicks } from "@/components/ui/area-chart";
  * Etkileşim `area-chart` ile aynı sözleşme: fare, dokunma (`touch-pan-y`),
  * klavye (odaklan, ← → Home End, Escape), seçilen ay canlı bölgede. Veri
  * `sr-only` tabloda; çizim `aria-hidden`.
+ *
+ *   <ComboChart
+ *     title="Aylık Ciro ve Dönüşüm Oranı"
+ *     labels={["Oca", "Şub", "Mar", "Nis", "May", "Haz"]}
+ *     bars={{ label: "Ciro", values: [412000, 468000, 531000, 498000, 574000, 621000], series: 1, format: { style: "currency", currency: "TRY", maximumFractionDigits: 0 } }}
+ *     line={{ label: "Dönüşüm Oranı", values: [0.021, 0.023, 0.026, 0.024, 0.027, 0.029], series: 3, format: { style: "percent", maximumFractionDigits: 1 } }}
+ *   />
  */
 
 type Measure = {

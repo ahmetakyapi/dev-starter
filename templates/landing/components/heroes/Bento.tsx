@@ -1,5 +1,6 @@
 import { RollingNumber } from "@/components/motion/RollingNumber";
-import { hero, type HeroCell } from "@/lib/content";
+import { Sparkline } from "@/components/ui/sparkline";
+import { hero, SAMPLE_NOTE, type HeroCell, type HeroProps } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { HeroActions, HeroEyebrow, HeroShell, HeroTitle } from "./shared";
 
@@ -17,13 +18,15 @@ const LAYOUTS: Record<number, readonly string[]> = {
 /* Yüzey çeşitliliği: tümü aynı düz kart olmasın. Degrade yok, ton ve doku var. */
 const TONES = ["bg-primary-wash border border-line", "surface dot-grid", "surface", "border border-line bg-surface-raised", "surface"] as const;
 
+/* Her hücre ürünün küçük bir parçasını taşır: boş üst yarı yok. */
 function Cell({ cell, className, index }: { cell: HeroCell; className: string; index: number }) {
   const big = index === 0;
   if (cell.kind === "stat") {
     return (
-      <div className={cn("flex min-w-0 flex-col justify-between gap-6 rounded-lg p-5", className)}>
+      <div className={cn("flex min-w-0 flex-col justify-between gap-3 rounded-lg p-4 sm:p-5", className)}>
         <p className="text-small text-muted">{cell.label}</p>
-        <p className={cn("font-bold tracking-tight text-strong tabular-nums", big ? "text-hero" : "text-display")}>
+        <Sparkline values={cell.trend} title={`${cell.label} Seyri`} width={220} height={40} />
+        <p className={cn("font-bold tracking-tight text-strong tabular-nums", big ? "text-hero" : "text-heading sm:text-display")}>
           <RollingNumber value={cell.value} delayMs={index * 120} />
         </p>
       </div>
@@ -31,32 +34,44 @@ function Cell({ cell, className, index }: { cell: HeroCell; className: string; i
   }
   const Icon = cell.icon;
   return (
-    <div className={cn("flex min-w-0 flex-col gap-4 rounded-lg p-5", big && "justify-end sm:p-7", className)}>
-      <span className="grid size-10 place-items-center rounded-md bg-surface-raised text-primary-ink [&_svg]:size-5">
-        <Icon aria-hidden />
-      </span>
-      <div>
-        <h2 className={cn("font-semibold", big ? "text-heading" : "text-read")}>{cell.title}</h2>
-        <p className={cn("mt-1.5 text-soft", big ? "text-read" : "text-base")}>{cell.body}</p>
+    <div className={cn("flex min-w-0 flex-col justify-between gap-4 rounded-lg p-4 sm:p-5", big && "sm:p-6", className)}>
+      <div className="flex gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-raised text-primary-ink [&_svg]:size-5">
+          <Icon aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <h2 className={cn("font-semibold", big ? "text-title" : "text-read")}>{cell.title}</h2>
+          <p className="mt-1 text-base text-soft">{cell.body}</p>
+        </div>
       </div>
+      <ul className="divide-y divide-line-soft rounded-md bg-overlay px-3 shadow-raised">
+        {cell.rows.map((row) => (
+          <li key={row.label} className={cn("flex flex-wrap items-center justify-between gap-x-3 text-small", big ? "min-h-11 py-2" : "min-h-8 py-1")}>
+            <span className="text-body">{row.label}</span>
+            <span className="text-muted tabular-nums">{row.meta}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 /** Başlık ve eylem üstte, altında 3-5 hücreli asimetrik ızgara: her hücre bir özellik ya da rakam. */
-export function BentoHero() {
-  const cells = hero.bento.slice(0, 5);
+export function BentoHero({ copy }: HeroProps) {
+  const c = { ...hero, ...copy };
+  const cells = c.bento.slice(0, 5);
   const layout = LAYOUTS[cells.length] ?? LAYOUTS[5];
   return (
     <HeroShell scene={false}>
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-16">
         <div className="max-w-3xl">
-          <HeroEyebrow>{hero.eyebrow}</HeroEyebrow>
-          <HeroTitle lines={hero.title} className="text-display sm:text-hero" />
-          <p className="mt-6 max-w-xl text-lead text-soft">{hero.description}</p>
-          <HeroActions primary={hero.primary} secondary={hero.secondary} className="mt-8" />
+          <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
+          <HeroTitle lines={c.title} className="text-display sm:text-hero" />
+          <p className="mt-6 max-w-xl text-lead text-soft">{c.description}</p>
+          <HeroActions primary={c.primary} secondary={c.secondary} className="mt-8" />
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(10rem,auto))]">
+        <p className="mt-12 mb-3 text-micro text-muted">{SAMPLE_NOTE}</p>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-[repeat(2,minmax(10rem,auto))]">
           {cells.map((cell, index) => (
             <Cell
               key={cell.kind === "stat" ? cell.label : cell.title}

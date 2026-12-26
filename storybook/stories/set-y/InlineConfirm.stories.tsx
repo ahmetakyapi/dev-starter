@@ -17,7 +17,7 @@ const meta = {
       },
     },
   },
-  args: { children: "Projeyi Sil", icon: Trash2, question: "Kış Kataloğu silinsin mi?", confirmLabel: "Sil", doneLabel: "Silindi", onConfirm: fn() },
+  args: { children: "Projeyi Sil", icon: Trash2, question: "Kış Kataloğu Silinsin mi?", confirmLabel: "Sil", doneLabel: "Silindi", onConfirm: fn() },
   render: (args) => (
     <Frame>
       <div className="flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-xl bg-overlay p-1.5 pl-4 shadow-raised ring-1 ring-line-soft">
@@ -37,7 +37,7 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     // Çift tık: soru açılır, onaylanmaz.
     await userEvent.dblClick(canvas.getByRole("button", { name: "Projeyi Sil" }));
-    await expect(canvas.getByRole("group", { name: "Kış Kataloğu silinsin mi?" })).toBeVisible();
+    await expect(canvas.getByRole("group", { name: "Kış Kataloğu Silinsin mi?" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Vazgeç" })).toHaveFocus();
     await expect(args.onConfirm).not.toHaveBeenCalled();
     await userEvent.keyboard("{Escape}");
@@ -64,10 +64,10 @@ export const Fails: Story = {
 
 export const Neutral: Story = {
   name: "Nötr",
-  args: { tone: "neutral", icon: undefined, children: "Yayından Kaldır", question: "Sayfa yayından kalksın mı?", confirmLabel: "Kaldır", doneLabel: "Kaldırıldı" },
+  args: { tone: "neutral", icon: undefined, children: "Yayından Kaldır", question: "Sayfa Yayından Kalksın mı?", confirmLabel: "Kaldır", doneLabel: "Kaldırıldı" },
 };
 
 export const Plain: Story = {
   name: "Sessiz, Zeminsiz",
-  args: { look: "plain", icon: undefined, children: "Sil", question: "Yorumun silinsin mi?" },
+  args: { look: "plain", icon: undefined, children: "Sil", question: "Yorumun Silinsin mi?" },
 };

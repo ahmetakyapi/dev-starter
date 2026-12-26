@@ -30,12 +30,13 @@ import {
   Wifi,
   Zap,
 } from "lucide-react";
-import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { CodeBlock, installTabs } from "@/components/ui/code-block";
 import { CopyButton } from "@/components/ui/copy-button";
 import registry from "../../snippets/ui/registry.json";
 import { HorizonBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
 import { href as pageHref } from "../stories/_lib/href";
+import { withImports } from "./docs-source";
 import { PALETTES } from "./palettes";
 
 /**
@@ -55,23 +56,27 @@ import { PALETTES } from "./palettes";
  * hatırlanır (`persist`).
  */
 
-type Item = (typeof registry.items)[number];
+/** A library component, or a part of the project template (`installedAs`: its file name in the project). */
+type Item = (typeof registry.items)[number] & { installedAs?: string };
+const ITEMS = [...registry.items, ...registry.templateItems] as Item[];
+const fileName = (item: Item) => item.installedAs ?? item.name;
 
 const REPO = "https://github.com/ahmetakyapi/dev-starter";
 const RAW = "https://raw.githubusercontent.com/ahmetakyapi/dev-starter/main";
 
 const byStory = new Map<string, Item>();
-for (const item of registry.items) {
+for (const item of ITEMS) {
   byStory.set(item.name, item);
   if (item.storyId) byStory.set(item.storyId, item);
 }
-const byName = new Map(registry.items.map((item) => [item.name, item]));
+const byName = new Map(ITEMS.map((item) => [item.name, item]));
 
 function docsHref(name: string) {
   const id = byName.get(name)?.storyId ?? name;
   return pageHref(`${id}--docs`);
 }
 
+const TOKENS_URL = `${registry.shadcnBase}/tokens.json`;
 const registryUrl = (item: Item) => `${registry.shadcnBase}/${item.name}.json`;
 const publicDocsUrl = (item: Item) => `${registry.homepage}/${item.storyId ?? item.name}`;
 const npmList = (item: Item) => Object.entries(item.npm).map(([name, version]) => (version ? `${name}@${version}` : name));
@@ -80,10 +85,10 @@ const usesMotion = (item: Item) => "motion" in item.npm;
 /** Bileşenler ve kancalar önce, sabitler ve yardımcılar sonra: içe aktarma satırı okunur kalsın. */
 function importLine(item: Item) {
   const values = [...item.exports.values].sort((a, b) => rank(a) - rank(b));
-  if (!values.length) return `import "@/components/ui/${item.name}";`;
+  if (!values.length) return `import "@/components/ui/${fileName(item)}";`;
   const list = values.length > 3 ? `\n  ${values.join(",\n  ")},\n` : ` ${values.join(", ")} `;
-  const types = item.exports.types.length ? `\nimport type { ${item.exports.types.join(", ")} } from "@/components/ui/${item.name}";` : "";
-  return `import {${list}} from "@/components/ui/${item.name}";${types}`;
+  const types = item.exports.types.length ? `\nimport type { ${item.exports.types.join(", ")} } from "@/components/ui/${fileName(item)}";` : "";
+  return `import {${list}} from "@/components/ui/${fileName(item)}";${types}`;
 }
 function rank(name: string) {
   if (/^[A-Z][a-z]/.test(name)) return 0;
@@ -124,8 +129,13 @@ export function InstallBlock({ item }: { item: Item }) {
           persist="install-tool"
           tabs={[
             { label: "shadcn", code: `npx shadcn@latest add ${registryUrl(item)}` },
-            { label: "dev-starter", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name}` },
-            { label: "Claude Code", code: `/snippet ${item.name}` },
+            // A project started from the template already has these files: only shadcn installs them.
+            ...(item.installedAs
+              ? []
+              : [
+                  { label: "dev-starter", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name}` },
+                  { label: "Claude Code", code: `/snippet ${item.name}` },
+                ]),
           ]}
           prompt
           className="bg-overlay shadow-raised"
@@ -163,6 +173,17 @@ export function InstallBlock({ item }: { item: Item }) {
 
 // ─── Kurulum ve Kullanım ─────────────────────────────────────────────────────
 
+/** Helper files under the names the command writes: a project's own `lib/utils.ts` is never touched. */
+const helperFiles = (item: Item) => item.templateFiles.map((f) => f.replace(/^lib\/(utils|site|content|theme)\.ts$/, "lib/ds-$1.ts")).join(", ");
+
+/** Parts only the usage example needs (a dialog's trigger button): the component's own command does not write them. */
+function exampleParts(item: Item) {
+  const own = new Set([item.name, ...item.registryDependencies]);
+  const files = [...withImports(item.usage ?? "").matchAll(/from "@\/components\/ui\/([\w-]+)"/g)].map((m) => m[1]);
+  return [...new Set(files)].map((file) => ITEMS.find((i) => fileName(i) === file)).filter((i): i is Item => !!i && !own.has(i.name));
+}
+const examplePartsCommand = (parts: Item[]) => `npx shadcn@latest add ${parts.map(registryUrl).join(" ")}`;
+
 /** Herhangi bir kodlama ajanına yapıştırılacak görev metni. */
 function agentPrompt(item: Item) {
   const deps = item.registryDependencies.length ? item.registryDependencies.join(", ") : "yok";
@@ -173,16 +194,18 @@ function agentPrompt(item: Item) {
     "1. Kurulum:",
     `   npx shadcn@latest add ${registryUrl(item)}`,
     "   Projede components.json yoksa önce: npx shadcn@latest init",
-    `   Bu komut components/ui/${item.name}.tsx dosyasını, bağımlı bileşenleri (${deps}) ve yardımcı dosyaları (${item.templateFiles.join(", ") || "yok"}) yazar${npm.length ? `, npm paketlerini kurar: ${npm.join(" ")}` : ""}.`,
+    `   Bu komut components/ui/${fileName(item)}.tsx dosyasını, bağımlı bileşenleri (${deps}) ve yardımcı dosyaları (${helperFiles(item) || "yok"}) yazar${npm.length ? `, npm paketlerini kurar: ${npm.join(" ")}` : ""}.`,
     "   Var olan dosyanın üstüne yazma; farklıysa bana sor.",
     "",
     "2. Tasarım token'ları: bileşen dev-starter sınıflarını kullanır (bg-page, bg-surface, text-strong, text-muted, shadow-raised…).",
-    "   globals.css'te bu token'lar yoksa: npm i @ahmetakyapi/theme ve @import \"tailwindcss\"; satırının altına @import \"@ahmetakyapi/theme/theme.css\"; ekle.",
+    "   Projede bu token'lar yoksa bir kez:",
+    `   npx shadcn@latest add ${TOKENS_URL}`,
+    "   Bu komut app/dev-starter.css dosyasını, yazı tiplerini ve components/motion/MotionProvider.tsx dosyasını getirir, globals.css'e @import satırını ekler.",
     "   Hex renk ya da Tailwind'in hazır paletini yazma; token sınıfı kullan.",
   ];
   let n = 3;
   if (usesMotion(item)) {
-    lines.push("", `${n++}. Hareket: bileşen motion'ın m.* öğelerini kullanır. Kök layout'ta <LazyMotion features={domAnimation} strict> sağlayıcısı yoksa ekle (dev-starter şablonunda components/motion/MotionProvider.tsx).`);
+    lines.push("", `${n++}. Hareket: bileşen motion'ın m.* öğelerini kullanır. Sağlayıcı yoksa içerik görünmez kalır: app/layout.tsx'te {children}'ı <MotionProvider> ile sar (dosya 2. adımla gelir).`);
   }
   if (item.palettes) {
     lines.push("", `${n++}. Paletler: app/palettes.css gelir; globals.css'te @import "./palettes.css"; satırını ekle.`);
@@ -190,9 +213,11 @@ function agentPrompt(item: Item) {
   lines.push(
     "",
     `${n++}. Kullanım:`,
-    `   ${importLine(item).split("\n").join("\n   ")}`,
+    ...(item.usage ? [] : [`   ${importLine(item).split("\n").join("\n   ")}`]),
     `   ${item.client ? "İstemci bileşeni (\"use client\"): sunucu sayfasından doğrudan içe aktarılabilir." : "Sunucu bileşeni: sunucu sayfasında doğrudan kullanılabilir."}`,
-    `   Örnek kullanım ve bütün prop'lar: ${publicDocsUrl(item)}`,
+    ...(exampleParts(item).length ? ["   Örnekteki öbür parçalar için bir kez:", `   ${examplePartsCommand(exampleParts(item))}`] : []),
+    ...(item.usage ? withImports(item.usage).split("\n").map((line) => `   ${line}`) : []),
+    `   Bütün prop'lar: ${publicDocsUrl(item)}`,
     "   Bileşeni şu yerde, şu amaçla kullan: <BURAYI DOLDUR>",
     "",
     `${n}. Doğrula: typecheck ve lint temiz geçsin; sayfayı açık ve koyu temada, telefon (390 px) ve masaüstü genişliğinde aç, taşma olmasın.`,
@@ -277,7 +302,21 @@ function ManualFiles({ item }: { item: Item }) {
 const THEME_CSS = `/* app/globals.css */
 @import "tailwindcss";
 @import "@ahmetakyapi/theme/theme.css";   /* token'lar: bg-surface, text-strong, shadow-raised… */
-@import "@ahmetakyapi/theme/css";         /* isteğe bağlı: .surface, .glass, .display-ink */`;
+@import "@ahmetakyapi/theme/css";         /* isteğe bağlı: .surface, .glass, .display-ink */
+
+/* Bileşenlerin köşe yarıçapları */
+:root {
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.75rem;
+  --ds-radius-lg: 1rem;
+  --ds-radius-xl: 1.5rem;
+  --ds-radius-2xl: 2rem;
+}`;
+
+const MOTION_LAYOUT = `import { MotionProvider } from "@/components/motion/MotionProvider";
+
+// <body> içinde:
+<MotionProvider>{children}</MotionProvider>`;
 
 const MOTION_PROVIDER = `// components/motion/MotionProvider.tsx
 "use client";
@@ -307,24 +346,26 @@ function AgentPanel({ item }: { item: Item }) {
     <Timeline
       split
       steps={[
-        {
-          icon: <SquareTerminal />,
-          title: "dev-starter Kuruluysa: Tek Komut",
-          body: (
-            <>
-              <p>Projende Claude Code'u aç ve komutu yaz. Bileşen bağımlılıklarıyla gelir, eksik paketler söylenir, token'lara uyarlanır ve istediğin yere yerleşir.</p>
-              <p className="text-small text-muted">
-                Komutlar bir kez <Code>bash ~/dev-starter/machine/bootstrap.sh</Code> ile açılır.
-              </p>
-            </>
-          ),
-          aside: (
-            <>
-              <CodeBlock code={`/snippet ${item.name}`} title="Claude Code" prompt />
-              <CodeBlock code={`/snippet ${item.name} ayarlar sayfasında, kartın içinde`} title="Yerini de Söyle" prompt />
-            </>
-          ),
-        },
+        ...(item.installedAs ? [] : [
+          {
+            icon: <SquareTerminal />,
+            title: "dev-starter Kuruluysa: Tek Komut",
+            body: (
+              <>
+                <p>Projende Claude Code'u aç ve komutu yaz. Bileşen bağımlılıklarıyla gelir, eksik paketler söylenir, token'lara uyarlanır ve istediğin yere yerleşir.</p>
+                <p className="text-small text-muted">
+                  Komutlar bir kez <Code>bash ~/dev-starter/machine/bootstrap.sh</Code> ile açılır.
+                </p>
+              </>
+            ),
+            aside: (
+              <>
+                <CodeBlock code={`/snippet ${item.name}`} title="Claude Code" prompt />
+                <CodeBlock code={`/snippet ${item.name} ayarlar sayfasında, kartın içinde`} title="Yerini de Söyle" prompt />
+              </>
+            ),
+          },
+        ]),
         {
           icon: <WandSparkles />,
           title: "Herhangi Bir Ajanla: Hazır Görev Metni",
@@ -343,7 +384,7 @@ function AgentPanel({ item }: { item: Item }) {
           title: "Ajanın İşini Kontrol Et",
           body: (
             <ul className="grid gap-2">
-              {ok(<><Code>components/ui/{item.name}.tsx</Code> oluştu, var olan dosyaya dokunulmadı</>)}
+              {ok(<><Code>components/ui/{fileName(item)}.tsx</Code> oluştu, var olan dosyaya dokunulmadı</>)}
               {ok("Bileşende hex renk yok, token sınıfları duruyor")}
               {usesMotion(item) ? ok("Kök layout'ta LazyMotion sağlayıcısı var") : null}
               {ok("typecheck ve lint temiz; açık ve koyu temada taşma yok")}
@@ -366,9 +407,13 @@ function CommandPanel({ item }: { item: Item }) {
           <p>
             <strong className="font-semibold text-strong">shadcn</strong> her Next projesinde çalışır; ilk kez kullanıyorsan önce <Code>npx shadcn@latest init</Code>.
           </p>
-          <p>
-            <strong className="font-semibold text-strong">dev-starter</strong> aracı depo bilgisayarındaysa: üstüne yazmaz, farkı gösterir, eksik token'ı uyarır.
-          </p>
+          {item.installedAs ? (
+            <p>dev-starter şablonuyla açılan projede bu dosya zaten var: <Code>{item.file.replace(/^templates\/[^/]+\//, "")}</Code>.</p>
+          ) : (
+            <p>
+              <strong className="font-semibold text-strong">dev-starter</strong> aracı depo bilgisayarındaysa: üstüne yazmaz, farkı gösterir, eksik token'ı uyarır.
+            </p>
+          )}
         </>
       ),
       aside: (
@@ -377,8 +422,12 @@ function CommandPanel({ item }: { item: Item }) {
           prompt
           tabs={[
             { label: "shadcn", code: `npx shadcn@latest add ${registryUrl(item)}` },
-            { label: "dev-starter", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name} --install` },
-            { label: "Önce Dene", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name} --dry-run` },
+            ...(item.installedAs
+              ? []
+              : [
+                  { label: "dev-starter", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name} --install` },
+                  { label: "Önce Dene", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name} --dry-run` },
+                ]),
           ]}
         />
       ),
@@ -388,9 +437,9 @@ function CommandPanel({ item }: { item: Item }) {
       title: "Komut Ne Yapar",
       body: (
         <ul className="grid gap-2">
-          {ok(<><Code>components/ui/{item.name}.tsx</Code> dosyasını yazar</>)}
+          {ok(<><Code>components/ui/{fileName(item)}.tsx</Code> dosyasını yazar</>)}
           {item.registryDependencies.length ? ok(`Bağımlı bileşenleri getirir: ${item.registryDependencies.join(", ")}`) : null}
-          {item.templateFiles.length ? ok(`Yardımcılar: ${item.templateFiles.join(", ")} (varsa dokunmaz)`) : null}
+          {item.templateFiles.length ? ok(`Yardımcılar: ${helperFiles(item)} (varsa dokunmaz)`) : null}
           {ok(npm.length ? `Paketleri kurar: ${npm.length} paket` : "Ek npm paketi gerekmez")}
         </ul>
       ),
@@ -398,13 +447,13 @@ function CommandPanel({ item }: { item: Item }) {
     {
       icon: <Palette />,
       title: "Token'ları Bağla (Bir Kez)",
-      body: <p>dev-starter şablonuyla açılan projede hazır. Başka projede tema paketini kur ve globals.css'e ekle.</p>,
-      aside: (
+      body: (
         <>
-          <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" prompt />
-          <CodeBlock code={THEME_CSS} title="app/globals.css" />
+          <p>dev-starter şablonuyla açılan projede hazır. Başka projede tek komut: renkler, yazı tipleri ve hareket sağlayıcısı gelir, globals.css'e satırı kendisi ekler.</p>
+          <p className="text-small text-muted">Kendi rengin için <Code>app/dev-starter.css</Code> sonuna <Code>{":root:root { --primary: … }"}</Code> yaz.</p>
         </>
       ),
+      aside: <CodeBlock code={`npx shadcn@latest add ${TOKENS_URL}`} title="Terminal" prompt />,
     },
   ];
   if (usesMotion(item))
@@ -413,10 +462,10 @@ function CommandPanel({ item }: { item: Item }) {
       title: "Hareket Sağlayıcısı (Bir Kez)",
       body: (
         <p>
-          Bileşen motion'ın hafif <Code>m.*</Code> öğelerini kullanır; kökte bir kez <Code>LazyMotion</Code> gerekir.
+          Bileşen motion'ın hafif <Code>m.*</Code> öğelerini kullanır; sağlayıcı yoksa içerik görünmez kalır. Dosya token komutuyla geldi, kökte sarman yeter.
         </p>
       ),
-      aside: <CodeBlock code={MOTION_PROVIDER} title="MotionProvider.tsx" />,
+      aside: <CodeBlock code={MOTION_LAYOUT} title="app/layout.tsx" />,
     });
   return <Timeline split steps={steps} />;
 }
@@ -547,18 +596,8 @@ function GuideSection({ item }: { item: Item }) {
             </div>
             <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3">
               <CodeBlock code={importLine(item)} title="İçe Aktar" />
-              <CodeBlock
-                title="app/ornek/page.tsx"
-                code={`${importLine(item)}
-
-export default function Page() {
-  return (
-    <main className="mx-auto max-w-3xl p-6">
-      <${mainExport(item)} /* prop'lar: aşağıdaki örnek kod */ />
-    </main>
-  );
-}`}
-              />
+              {exampleParts(item).length ? <CodeBlock code={examplePartsCommand(exampleParts(item))} title={`Örnekteki Öbür Parçalar: ${exampleParts(item).map((i) => i.title).join(", ")}`} prompt /> : null}
+              {item.usage ? <CodeBlock code={withImports(item.usage)} title="Örnek Kullanım" /> : null}
             </div>
           </div>
         </div>
@@ -575,6 +614,22 @@ function useItem() {
   return byStory.get(resolved.preparedMeta.id) ?? null;
 }
 
+/** Attributes the component hands to its HTML element; the documentation tool only knows its own props. */
+const HTML_TYPES: Record<string, string> = {
+  children: "ReactNode", className: "string", disabled: "boolean", readOnly: "boolean", required: "boolean", defaultChecked: "boolean", defaultOpen: "boolean",
+  name: "string", label: "string", placeholder: "string", autoComplete: "string", maxLength: "number", rows: "number", strokeWidth: "number", onClick: "(event) => void",
+};
+
+/** What can be written there: the allowed values themselves, not "union". */
+function typeText(name: string, summary = "", type?: { name?: string; raw?: string; value?: unknown }) {
+  if (type?.name === "enum" && Array.isArray(type.value)) return type.value.map((v) => (typeof v === "string" && !/^["\d]/.test(v) ? `"${v}"` : String(v))).join(" | ");
+  if (["", "unknown", "union", "other", "array"].includes(summary)) return type?.raw ?? HTML_TYPES[name] ?? (summary === "array" ? "[]" : summary);
+  return summary;
+}
+
+/** Descriptions are written with backticks around code. */
+const withCode = (text: string) => text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? <Code key={i}>{part}</Code> : part));
+
 type ArgRow = { name: string; type: string; def: string; desc: string; required: boolean };
 
 /** Özellikler: Storybook'un İngilizce kontrol tablosu yerine sade, Türkçe, salt okunur liste. */
@@ -582,13 +637,13 @@ function PropsTable({ empty }: { empty?: ReactNode }) {
   const resolved = useOf("meta", ["meta"]);
   const argTypes = (resolved.preparedMeta.argTypes ?? {}) as Record<
     string,
-    { name?: string; description?: string; type?: { name?: string; required?: boolean }; table?: { disable?: boolean; type?: { summary?: string }; defaultValue?: { summary?: string } } }
+    { name?: string; description?: string; type?: { name?: string; required?: boolean; raw?: string; value?: unknown }; table?: { disable?: boolean; type?: { summary?: string }; defaultValue?: { summary?: string } } }
   >;
   const rows: ArgRow[] = Object.entries(argTypes)
     .filter(([, a]) => !a.table?.disable)
     .map(([key, a]) => ({
       name: a.name ?? key,
-      type: a.table?.type?.summary ?? a.type?.name ?? "",
+      type: typeText(a.name ?? key, a.table?.type?.summary, a.type),
       def: a.table?.defaultValue?.summary ?? "",
       desc: a.description ?? "",
       required: Boolean(a.type?.required),
@@ -615,13 +670,13 @@ function PropsTable({ empty }: { empty?: ReactNode }) {
                   <td className="px-3 py-2.5 align-top">
                     <code className="font-mono text-strong">{r.name}</code>
                     {r.required ? <span className="ml-1 text-micro text-danger">gerekli</span> : null}
-                    {r.desc ? <p className="mt-0.5 max-w-[48ch] text-micro text-muted">{r.desc}</p> : null}
+                    {r.desc ? <p className="mt-0.5 max-w-[48ch] text-micro text-muted">{withCode(r.desc)}</p> : null}
                   </td>
                   <td className="px-3 py-2.5 align-top">
                     <code className="font-mono text-micro break-words text-body">{r.type}</code>
                   </td>
                   <td className="px-3 py-2.5 align-top">
-                    {r.def ? <code className="font-mono text-micro text-body">{r.def}</code> : <span className="text-muted">—</span>}
+                    {r.def ? <code className="font-mono text-micro text-body">{r.def}</code> : null}
                   </td>
                 </tr>
               ))}
@@ -648,7 +703,7 @@ const readDevice = (): Device => {
   }
 };
 /* Dar ekranda (telefon, dar pencere) sayfa zaten gerçek mobil düzende: anahtar saklanır, Web çizilir. */
-const NARROW = "(max-width: 760px)";
+const NARROW = "(max-width: 640px)";
 function useNarrow() {
   const [narrow, setNarrow] = useState(() => typeof matchMedia !== "undefined" && matchMedia(NARROW).matches);
   useEffect(() => {
@@ -685,12 +740,21 @@ function DeviceSwitch({ value, onChange }: { value: Device; onChange: (d: Device
     { id: "web", label: "Web", icon: <Monitor /> },
     { id: "mobile", label: "Mobil", icon: <Smartphone /> },
   ] as const;
+  // Radio group keyboard pattern: one tab stop, arrows move and select.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (opts.findIndex((o) => o.id === value) + step + opts.length) % opts.length;
+    onChange(opts[next].id);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+  };
   return (
-    <div role="radiogroup" aria-label="Önizleme Genişliği" className="ds-device-switch">
+    <div role="radiogroup" aria-label="Önizleme Genişliği" className="ds-device-switch" onKeyDown={onKeyDown}>
       {opts.map((o) => (
-        <button key={o.id} type="button" role="radio" aria-checked={o.id === value} onClick={() => onChange(o.id)}>
+        <button key={o.id} type="button" role="radio" aria-checked={o.id === value} tabIndex={o.id === value ? 0 : -1} onClick={() => onChange(o.id)}>
           {o.icon}
-          {o.label}
+          <span>{o.label}</span>
         </button>
       ))}
     </div>
@@ -1087,7 +1151,11 @@ function MobileExamples({ onWeb }: { onWeb: () => void }) {
         const screen = s.parameters?.layout === "fullscreen";
         const web = () => {
           onWeb();
-          requestAnimationFrame(() => document.getElementById(`anchor--${s.id}`)?.scrollIntoView({ block: "start" }));
+          requestAnimationFrame(() => {
+            document.getElementById(`anchor--${s.id}`)?.scrollIntoView({ block: "start" });
+            // Examples around the target mount after this jump: keep it in place (docs-container).
+            dispatchEvent(new CustomEvent("ds-jump", { detail: `anchor--${s.id}` }));
+          });
         };
         const key = `${s.id}-${look}`;
         return (
@@ -1135,6 +1203,33 @@ const tabOfHash = (): TabId | null => {
 };
 
 /**
+ * Examples of the first screen come in one by one and push each other down for a
+ * few frames. Until each has drawn, the panel keeps its place but is not painted.
+ */
+const SETTLE_LIMIT_MS = 1500;
+function useSettled() {
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const started = performance.now();
+    let frame = 0;
+    let height = -1;
+    let still = 0;
+    const check = () => {
+      const near = [...document.querySelectorAll<HTMLElement>(".ds-settling .docs-story, .ds-settling .ds-lazy-canvas")].filter((el) => el.getBoundingClientRect().top < innerHeight);
+      const drawn = near.length > 0 && near.every((el) => el.querySelector('[id^="story--"] > *') !== null);
+      const now = document.querySelector<HTMLElement>(".ds-settling")?.offsetHeight ?? 0;
+      still = drawn && now === height ? still + 1 : 0;
+      height = now;
+      if (still >= 3 || performance.now() - started > SETTLE_LIMIT_MS) setSettled(true);
+      else frame = requestAnimationFrame(check);
+    };
+    frame = requestAnimationFrame(check);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return settled;
+}
+
+/**
  * Bileşen sayfası (2026-12-17, sahibinin geri bildirimi: "direkt açınca Projeye Al gelmesin,
  * önce componentler olsun; projeye al ayrı bir tab olabilir"). Açılışta bileşenin kendisi:
  * başlık, tek cümle, örnekler. Özellik tablosu ve kurulum kendi sekmelerinde; sekmeler
@@ -1152,6 +1247,7 @@ function DocsTabs() {
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
   }, []);
+  const settled = useSettled();
   const [device, setDevice, narrow] = useDevice();
   const showSwitch = !narrow && (!item || tab === "ornekler");
   const move = (dir: 1 | -1) => {
@@ -1188,7 +1284,7 @@ function DocsTabs() {
                   tabIndex={on ? 0 : -1}
                   onClick={() => setTab(t.id)}
                   className={
-                    "relative inline-flex min-h-12 shrink-0 items-center gap-2 px-3 text-base font-medium whitespace-nowrap transition-colors [&_svg]:size-4 " +
+                    "relative inline-flex min-h-12 shrink-0 items-center gap-2 px-3 text-base font-medium whitespace-nowrap transition-colors [&_svg]:size-4 max-[22.5rem]:px-2 max-[22.5rem]:[&_svg]:hidden " +
                     (on ? "text-strong after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:rounded-full after:bg-strong" : "text-muted hover:text-strong")
                   }
                 >
@@ -1205,7 +1301,7 @@ function DocsTabs() {
       </div>
       {item ? (
         <>
-          <div id="panel-ornekler" role="tabpanel" aria-labelledby="sekme-ornekler" hidden={tab !== "ornekler"}>
+          <div id="panel-ornekler" role="tabpanel" aria-labelledby="sekme-ornekler" hidden={tab !== "ornekler"} className={settled ? undefined : "ds-settling"}>
             <Examples device={device} onWeb={() => setDevice("web")} />
           </div>
           <div id="panel-ozellikler" role="tabpanel" aria-labelledby="sekme-ozellikler" hidden={tab !== "ozellikler"} className="ds-tab-panel">
@@ -1219,7 +1315,9 @@ function DocsTabs() {
           </div>
         </>
       ) : (
-        <Examples device={device} onWeb={() => setDevice("web")} />
+        <div className={settled ? undefined : "ds-settling"}>
+          <Examples device={device} onWeb={() => setDevice("web")} />
+        </div>
       )}
     </>
   );

@@ -40,7 +40,7 @@ import { Toaster, toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 
 /**
- * Onay kuyruğu (Spendix görselinden YAPI ve davranış; ad, metin ve veri kurgusal):
+ * Onay kuyruğu (ad, metin ve veri kurgusal):
  * harcama taleplerini bütçe ve politika bağlamıyla hızlı karara bağlayan ekran.
  *
  * Ekranın tek işi: seçili talebi karara bağlamak. Bu yüzden ekranda TEK
@@ -276,9 +276,9 @@ function RejectBody({ request, onClose, onReject }: { request: Request; onClose:
           minRows={3}
         />
         <div className="grid gap-1 rounded-xl bg-surface p-3">
-          <Switch label={`Talep edeni bilgilendir: ${request.requester}`} hint="E-posta ve mesajlaşma, yukarıdaki mesajla birlikte." checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+          <Switch label={`Talep Edeni Bilgilendir: ${request.requester}`} hint="E-posta ve mesajlaşma, yukarıdaki mesajla birlikte." checked={notify} onChange={(e) => setNotify(e.target.checked)} />
         </div>
-        <Checkbox label="Yeniden gönderime izin ver" checked={resubmit} onChange={(e) => setResubmit(e.target.checked)} />
+        <Checkbox label="Yeniden Gönderime İzin Ver" checked={resubmit} onChange={(e) => setResubmit(e.target.checked)} />
       </div>
     </Dialog>
   );
@@ -348,7 +348,7 @@ function DelegateDialog({ open, pending, onClose, onSave }: { open: boolean; pen
           <legend className="mb-1 text-small font-semibold text-strong">Kapsam</legend>
           <Checkbox label="1.000 ₺'ye kadar talepler" checked={scopeSmall} onChange={(e) => setScopeSmall(e.target.checked)} />
           <Checkbox label={`Şu an bekleyen ${pending} talebi dahil et`} checked={scopeWaiting} onChange={(e) => setScopeWaiting(e.target.checked)} />
-          <Checkbox label="Kart limiti değişiklikleri" checked={scopeLimit} onChange={(e) => setScopeLimit(e.target.checked)} />
+          <Checkbox label="Kart Limiti Değişiklikleri" checked={scopeLimit} onChange={(e) => setScopeLimit(e.target.checked)} />
         </fieldset>
         <div className="rounded-xl bg-surface p-3">
           <Switch label="Ofis Dışında" hint={`Talep edenler "${who} vekil" bilgisini görür.`} checked={away} onChange={(e) => setAway(e.target.checked)} />
@@ -409,7 +409,7 @@ function BulkDialog({ items, onClose, onApprove }: { items: readonly Request[]; 
             <ImpactBar key={t} label={t} current={BUDGETS[t].spent} added={items.filter((r) => r.team === t).reduce((s, r) => s + r.amount, 0)} limit={BUDGETS[t].limit} format={tl} />
           ))}
         </section>
-        <Checkbox label="Talep edenleri bilgilendir" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
+        <Checkbox label="Talep Edenleri Bilgilendir" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
       </div>
     </Dialog>
   );
@@ -470,7 +470,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
   // ⌘/Ctrl + Enter: seçili talebi onayla (iletişim kutusu açıkken değil).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!(e.metaKey || e.ctrlKey) || e.key !== "Enter" || rejectFor || bulkOpen || delegateOpen || !selected) return;
+      if (e.repeat || !(e.metaKey || e.ctrlKey) || e.key !== "Enter" || rejectFor || bulkOpen || delegateOpen || !selected) return;
       e.preventDefault();
       approve([selected]);
     };
@@ -478,12 +478,12 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
     return () => window.removeEventListener("keydown", onKey);
   }, [selected, rejectFor, bulkOpen, delegateOpen, approve]);
 
-  // Dar ekranda panel kuyruğun üstündedir: satıra basınca karar görünür alana gelir.
+  // Below xl the panel sits under the queue: picking a row brings the decision into view.
   const panelRef = useRef<HTMLElement>(null);
   const open = (id: string) => {
     setSelectedId(id);
     const panel = panelRef.current;
-    if (panel && panel.getBoundingClientRect().top < 0) panel.scrollIntoView({ block: "start" });
+    if (panel && (!window.matchMedia("(min-width: 80rem)").matches || panel.getBoundingClientRect().top < 0)) panel.scrollIntoView({ block: "start" });
   };
 
   const toggle = (id: string, on: boolean) => setChecked((c) => (on ? [...c, id] : c.filter((x) => x !== id)));
@@ -495,7 +495,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
           <div className="min-w-[min(100%,18rem)] flex-1">
             <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-heading font-semibold tracking-tight text-strong">
               Onaylar
-              <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body">ÖRNEK VERİ</span>
+              <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body">Örnek Veri</span>
             </h1>
             <p className="mt-1 text-base text-muted">{summary}</p>
           </div>
@@ -506,7 +506,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                 <button
                   type="button"
                   onClick={() => setDelegation(null)}
-                  aria-label="Vekili kaldır"
+                  aria-label="Vekili Kaldır"
                   className="inline-grid size-6 place-items-center rounded-sm text-muted hover:bg-surface-raised hover:text-strong"
                 >
                   <X aria-hidden className="size-3.5" />
@@ -517,7 +517,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
               <UserRoundCog aria-hidden />
               Vekil Ata
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => toast.info("Onay kuralları bu örnekte gösterilmiyor")}>
+            <Button variant="secondary" size="sm" onClick={() => toast.info("Onay Kuralları Bu Örnekte Gösterilmiyor")}>
               <SlidersHorizontal aria-hidden />
               Onay Kuralları
             </Button>
@@ -525,65 +525,6 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
         </header>
 
         <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
-          <aside ref={panelRef} aria-labelledby="secili" className={cn(CARD, "min-w-0 scroll-mt-20 self-start xl:order-last")}>
-            {selected ? (
-              <div className="grid gap-5 p-4 sm:p-5">
-                <header className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h2 id="secili" className="text-small font-semibold text-muted">
-                      Seçili Talep
-                    </h2>
-                    <p className="mt-1 text-read font-semibold text-strong">{selected.title}</p>
-                    <p className="text-small text-muted">
-                      {selected.id} · {selected.requester} · {selected.submitted}
-                    </p>
-                  </div>
-                  <WaitText hours={selected.waitHours} />
-                </header>
-                <p className="flex items-baseline gap-2 text-heading font-semibold tracking-tight text-strong tabular-nums">
-                  {tl(selected.amount)}
-                  <span className="text-base font-normal text-muted">{selected.cadence}</span>
-                </p>
-                <section aria-labelledby="etki" className="grid gap-3">
-                  <h3 id="etki" className="text-small font-semibold text-strong">
-                    {selected.team} Bütçe Etkisi
-                  </h3>
-                  <ImpactBar label={selected.team} current={BUDGETS[selected.team].spent} added={selected.amount} limit={BUDGETS[selected.team].limit} format={tl} />
-                </section>
-                <PolicyChecks title="Politika Kontrolleri" checks={checksFor(selected)} />
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-4">
-                  <span className="inline-flex items-center gap-1.5 text-small text-muted pointer-coarse:hidden">
-                    <KbdCombo keys={["⌘", "Enter"]} label="Command Enter" />
-                    ile onayla
-                  </span>
-                  <div className="flex items-center gap-2 pointer-coarse:grid pointer-coarse:w-full pointer-coarse:grid-cols-2">
-                    <Button variant="secondary" onClick={() => setRejectFor(selected)}>
-                      <X aria-hidden />
-                      Reddet
-                    </Button>
-                    <Button variant="brand" onClick={() => approve([selected])}>
-                      <Check aria-hidden strokeWidth={2.5} />
-                      Onayla
-                    </Button>
-                  </div>
-                </div>
-                <section aria-labelledby="gecmis" className="grid gap-3">
-                  <h3 id="gecmis" className="text-read font-semibold text-strong">
-                    Geçmiş
-                  </h3>
-                  <Timeline events={eventsFor(selected)} />
-                </section>
-              </div>
-            ) : (
-              <div className="p-5">
-                <h2 id="secili" className="text-small font-semibold text-muted">
-                  Seçili Talep
-                </h2>
-                <p className="mt-3 text-base text-muted">Kuyrukta talep kalmadı.</p>
-              </div>
-            )}
-          </aside>
-
           <section aria-labelledby="kuyruk" className={cn(CARD, "flex min-w-0 flex-col")}>
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-4 py-3 sm:px-5">
               <h2 id="kuyruk" className="text-read font-semibold text-strong">
@@ -593,6 +534,7 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                 <SegmentedControl
                   aria-label="Kuyruk Süzgeci"
                   size="sm"
+                  className="flex-wrap"
                   value={tab}
                   onValueChange={setTab}
                   options={[
@@ -640,15 +582,17 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
                 {visible.map((r) => {
                   const isSel = selected?.id === r.id;
                   return (
-                    <li key={r.id} aria-current={isSel ? "true" : undefined} className={cn("px-4 py-3.5 sm:px-5", isSel && "bg-surface")}>
+                    <li key={r.id} aria-current={isSel ? "true" : undefined} className={cn("relative px-4 py-3.5 sm:px-5", isSel && "bg-surface")}>
                       <div className="flex items-center gap-3">
-                        <Checkbox aria-label={`Seç: ${r.title}`} checked={checked.includes(r.id)} onChange={(e) => toggle(r.id, e.target.checked)} />
-                        <Avatar name={r.vendor} size="md" />
+                        <span className="relative z-1 inline-flex">
+                          <Checkbox aria-label={`Seç: ${r.title}`} checked={checked.includes(r.id)} onChange={(e) => toggle(r.id, e.target.checked)} />
+                        </span>
+                        <Avatar name={r.vendor} size="md" className="max-sm:hidden" />
                         <div className="min-w-0 flex-1">
-                          <button type="button" onClick={() => open(r.id)} className="block max-w-full truncate text-start text-base font-semibold text-strong hover:underline">
+                          <button type="button" onClick={() => open(r.id)} className="block max-w-full text-start text-base font-semibold text-strong after:absolute after:inset-0 hover:underline">
                             {r.title}
                           </button>
-                          <p className="truncate text-small text-muted">
+                          <p className="text-small text-muted">
                             {r.requester} · {r.team} · {r.id}
                           </p>
                         </div>
@@ -663,6 +607,66 @@ export function OnayKuyrugu({ initialTab = "tumu" }: { initialTab?: Tab } = {}) 
               </ul>
             )}
           </section>
+
+          <aside ref={panelRef} aria-labelledby="secili" className={cn(CARD, "min-w-0 scroll-mt-20")}>
+            {selected ? (
+              <div className="grid gap-5 p-4 sm:p-5">
+                <header className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <h2 id="secili" className="text-small font-semibold text-muted">
+                      Seçili Talep
+                    </h2>
+                    <p className="mt-1 text-read font-semibold text-strong">{selected.title}</p>
+                    <p className="text-small text-muted">
+                      {selected.id} · {selected.requester} · {selected.submitted}
+                    </p>
+                  </div>
+                  <WaitText hours={selected.waitHours} />
+                </header>
+                <p className="flex items-baseline gap-2 text-heading font-semibold tracking-tight text-strong tabular-nums">
+                  {tl(selected.amount)}
+                  <span className="text-base font-normal text-muted">{selected.cadence}</span>
+                </p>
+                <section aria-labelledby="etki" className="grid gap-3">
+                  <h3 id="etki" className="text-small font-semibold text-strong">
+                    {selected.team} Bütçe Etkisi
+                  </h3>
+                  <ImpactBar label={selected.team} current={BUDGETS[selected.team].spent} added={selected.amount} limit={BUDGETS[selected.team].limit} format={tl} />
+                </section>
+                <PolicyChecks title="Politika Kontrolleri" checks={checksFor(selected)} />
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft pt-4">
+                  <span className="inline-flex items-center gap-1.5 text-small text-muted pointer-coarse:hidden">
+                    <KbdCombo keys={["⌘", "Enter"]} label="Command Enter" />
+                    ile onayla
+                  </span>
+                  <div className="flex items-center gap-2 pointer-coarse:grid pointer-coarse:w-full pointer-coarse:grid-cols-2">
+                    <Button variant="secondary" onClick={() => setRejectFor(selected)}>
+                      <X aria-hidden />
+                      Reddet
+                    </Button>
+                    {/* The next request slides under the pointer: the second click of a double click must not approve it. */}
+                    <Button variant="brand" onClick={(e) => e.detail < 2 && approve([selected])}>
+                      <Check aria-hidden strokeWidth={2.5} />
+                      Onayla
+                    </Button>
+                  </div>
+                </div>
+                <section aria-labelledby="gecmis" className="grid gap-3">
+                  <h3 id="gecmis" className="text-read font-semibold text-strong">
+                    Geçmiş
+                  </h3>
+                  <Timeline events={eventsFor(selected)} />
+                </section>
+              </div>
+            ) : (
+              <div className="p-5">
+                <h2 id="secili" className="text-small font-semibold text-muted">
+                  Seçili Talep
+                </h2>
+                <p className="mt-3 text-base text-muted">Kuyrukta talep kalmadı.</p>
+              </div>
+            )}
+          </aside>
         </div>
       </div>
 

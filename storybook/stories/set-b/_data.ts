@@ -25,7 +25,7 @@ export const KANAL_KAYIT = [
   { label: "Organik", values: [1240, 1310, 1420, 1380, 1560, 1690, 1640, 1810, 1950, 2080, 2210, 2350], series: 1 },
   { label: "Reklam", values: [860, 940, 1120, 990, 1180, 1320, 1210, 1260, 1410, 1480, 1620, 1710], series: 2 },
   { label: "Referans", values: [420, 450, 510, 560, 590, 640, 700, 760, 820, 910, 960, 1040], series: 3 },
-  { label: "E-Posta", values: [320, 420, 510, 480, 650, 770, 630, 820, 940, 1010, 1100, 1170], series: 4 },
+  { label: "E-posta", values: [320, 420, 510, 480, 650, 770, 630, 820, 940, 1010, 1100, 1170], series: 4 },
 ] as const;
 
 /** Organik kanalın aylık kayıt hedefi (dört kanalın toplamı değil). */
@@ -48,7 +48,7 @@ export const IADE = [0.064, 0.061, 0.058, 0.066, 0.055, 0.052, 0.057, 0.049, 0.0
 export const KANALLAR = [
   { key: "arama", label: "Arama Ağı", series: 1 },
   { key: "sosyal", label: "Sosyal Medya", series: 2 },
-  { key: "eposta", label: "E-Posta", series: 3 },
+  { key: "eposta", label: "E-posta", series: 3 },
   { key: "gorsel", label: "Görüntülü Reklam", series: 4 },
 ] as const;
 
@@ -97,9 +97,9 @@ export const SPRINT: KanbanColumn[] = [
     id: "todo",
     title: "Yapılacak",
     cards: [
-      { id: "PUS-142", title: "Fatura e-postasına PDF eki", tags: [{ label: "Faturalama", tone: "chart-3" }], assignee: MERT, due: "2026-11-12" },
-      { id: "PUS-147", title: "Ekip davetinde rol seçimi", tags: [{ label: "Ekip", tone: "chart-1" }, { label: "Tasarım", tone: "chart-5" }], assignee: ZEYNEP, due: "2026-11-10" },
-      { id: "PUS-151", title: "Koyu temada grafik ipuçları", tags: [{ label: "Arayüz", tone: "chart-5" }], due: "2026-11-14" },
+      { id: "PUS-142", title: "Fatura E-postasına PDF Eki", tags: [{ label: "Faturalama", tone: "chart-3" }], assignee: MERT, due: "2026-11-12" },
+      { id: "PUS-147", title: "Ekip Davetinde Rol Seçimi", tags: [{ label: "Ekip", tone: "chart-1" }, { label: "Tasarım", tone: "chart-5" }], assignee: ZEYNEP, due: "2026-11-10" },
+      { id: "PUS-151", title: "Koyu Temada Grafik İpuçları", tags: [{ label: "Arayüz", tone: "chart-5" }], due: "2026-11-14" },
     ],
   },
   {
@@ -107,8 +107,8 @@ export const SPRINT: KanbanColumn[] = [
     title: "Sürüyor",
     limit: 3,
     cards: [
-      { id: "PUS-128", title: "Ödeme sayfasında 3D Secure dönüşü", tags: [{ label: "Hata", tone: "chart-2" }, { label: "Ödeme", tone: "chart-3" }], assignee: ELIF, due: "2026-11-02" },
-      { id: "PUS-133", title: "CSV dışa aktarımında Türkçe karakter", tags: [{ label: "Hata", tone: "chart-2" }], assignee: BURAK, due: "2026-11-04" },
+      { id: "PUS-128", title: "Ödeme Sayfasında 3D Secure Dönüşü", tags: [{ label: "Hata", tone: "chart-2" }, { label: "Ödeme", tone: "chart-3" }], assignee: ELIF, due: "2026-11-02" },
+      { id: "PUS-133", title: "CSV Dışa Aktarımında Türkçe Karakter", tags: [{ label: "Hata", tone: "chart-2" }], assignee: BURAK, due: "2026-11-04" },
     ],
   },
   {
@@ -116,9 +116,9 @@ export const SPRINT: KanbanColumn[] = [
     title: "İncelemede",
     limit: 2,
     cards: [
-      { id: "PUS-119", title: "Proje şablonları galerisi", tags: [{ label: "Özellik", tone: "chart-4" }], assignee: DENIZ, due: "2026-11-06" },
-      { id: "PUS-124", title: "Bildirim tercihleri sayfası", tags: [{ label: "Ayarlar", tone: "chart-6" }], assignee: ZEYNEP, due: "2026-11-07" },
-      { id: "PUS-126", title: "Mobil menüde odak tuzağı", tags: [{ label: "Erişilebilirlik", tone: "chart-1" }], assignee: MERT, due: "2026-11-03" },
+      { id: "PUS-119", title: "Proje Şablonları Galerisi", tags: [{ label: "Özellik", tone: "chart-4" }], assignee: DENIZ, due: "2026-11-06" },
+      { id: "PUS-124", title: "Bildirim Tercihleri Sayfası", tags: [{ label: "Ayarlar", tone: "chart-6" }], assignee: ZEYNEP, due: "2026-11-07" },
+      { id: "PUS-126", title: "Mobil Menüde Odak Tuzağı", tags: [{ label: "Erişilebilirlik", tone: "chart-1" }], assignee: MERT, due: "2026-11-03" },
     ],
   },
   {
@@ -126,8 +126,8 @@ export const SPRINT: KanbanColumn[] = [
     title: "Bitti",
     done: true,
     cards: [
-      { id: "PUS-110", title: "Giriş sayfasında tek kullanımlık kod", tags: [{ label: "Güvenlik", tone: "chart-6" }], assignee: ELIF, due: "2026-10-30" },
-      { id: "PUS-114", title: "Aylık rapor e-postası", tags: [{ label: "Raporlama", tone: "chart-4" }], assignee: BURAK, due: "2026-11-01" },
+      { id: "PUS-110", title: "Giriş Sayfasında Tek Kullanımlık Kod", tags: [{ label: "Güvenlik", tone: "chart-6" }], assignee: ELIF, due: "2026-10-30" },
+      { id: "PUS-114", title: "Aylık Rapor E-postası", tags: [{ label: "Raporlama", tone: "chart-4" }], assignee: BURAK, due: "2026-11-01" },
     ],
   },
 ];
@@ -158,31 +158,31 @@ export const TOPLANTILAR: CalendarEvent[] = [
 export const GOREVLER: Task[] = [
   {
     id: "g1",
-    title: "Kuzey Lojistik teklifini gönder",
+    title: "Kuzey Lojistik Teklifini Gönder",
     done: false,
     priority: "high",
     due: "2026-11-03",
     subtasks: [
-      { id: "g1a", title: "Fiyat tablosunu güncelle", done: true },
-      { id: "g1b", title: "Hukuk onayını al", done: true },
-      { id: "g1c", title: "Kapak yazısını yaz", done: false },
+      { id: "g1a", title: "Fiyat Tablosunu Güncelle", done: true },
+      { id: "g1b", title: "Hukuk Onayını Al", done: true },
+      { id: "g1c", title: "Kapak Yazısını Yaz", done: false },
     ],
   },
-  { id: "g2", title: "Sprint gözden geçirme sunumunu hazırla", done: false, priority: "medium", due: "2026-11-04" },
-  { id: "g3", title: "Deneme bitiyor e-postasının metnini düzelt", done: true, priority: "low", due: "2026-11-02" },
+  { id: "g2", title: "Sprint Gözden Geçirme Sunumunu Hazırla", done: false, priority: "medium", due: "2026-11-04" },
+  { id: "g3", title: "Deneme Bitiyor E-postasının Metnini Düzelt", done: true, priority: "low", due: "2026-11-02" },
   {
     id: "g4",
-    title: "Yeni ekip üyesi için erişimleri aç",
+    title: "Yeni Ekip Üyesi için Erişimleri Aç",
     done: false,
     priority: "medium",
     due: "2026-11-09",
     subtasks: [
-      { id: "g4a", title: "Kod deposu", done: false },
-      { id: "g4b", title: "Tasarım dosyaları", done: false },
-      { id: "g4c", title: "Destek paneli", done: false },
-      { id: "g4d", title: "Takvim ve kanallar", done: false },
+      { id: "g4a", title: "Kod Deposu", done: false },
+      { id: "g4b", title: "Tasarım Dosyaları", done: false },
+      { id: "g4c", title: "Destek Paneli", done: false },
+      { id: "g4d", title: "Takvim ve Kanallar", done: false },
     ],
   },
-  { id: "g5", title: "Ekim faturalarını muhasebeye ilet", done: true, priority: "high", due: "2026-11-01" },
-  { id: "g6", title: "Müşteri görüşmesi notlarını paylaş", done: false, priority: "low" },
+  { id: "g5", title: "Ekim Faturalarını Muhasebeye İlet", done: true, priority: "high", due: "2026-11-01" },
+  { id: "g6", title: "Müşteri Görüşmesi Notlarını Paylaş", done: false, priority: "low" },
 ];

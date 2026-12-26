@@ -86,6 +86,36 @@ export function parseExports(src) {
 }
 
 /**
+ * The first usage example in a component's doc comments: a block indented by three
+ * spaces that contains one of the exported names as a tag. The docs page shows it
+ * when the story itself is not code a visitor can paste. An example that starts with a
+ * declaration may have blank lines; one that starts with a tag ends at the first blank line.
+ * Every example must compile: `scripts/verify-usages.mjs`.
+ */
+export function parseUsage(src, names) {
+  if (!names.length) return undefined
+  // A hook has no tag of its own: a call to it marks its example too.
+  const tag = new RegExp(`(?:<|\\b(?=use[A-Z]))(?:${names.map((n) => n.replace(/\$/g, '\\$')).join('|')})\\b`)
+  for (const [, comment] of src.matchAll(/\/\*\*([\s\S]*?)\*\//g)) {
+    const declares = /^\s*(?:const|import|type|function|export) /
+    const blocks = [[]]
+    for (const raw of comment.split('\n')) {
+      const line = raw.replace(/^\s*\* ?/, '')
+      const block = blocks.at(-1)
+      if (/^ {2,}\S/.test(line)) block.push(line)
+      else if (block.length && !line.trim() && declares.test(block[0])) block.push('')
+      else if (block.length) blocks.push([])
+    }
+    const hit = blocks.find((b) => b.some((line) => tag.test(line)) && (declares.test(b[0]) || /^\s*(<|\/\/|\{)/.test(b[0])))
+    if (!hit) continue
+    while (!hit.at(-1)) hit.pop()
+    const depth = Math.min(...hit.filter(Boolean).map((line) => line.length - line.trimStart().length))
+    return hit.map((line) => line.slice(depth).trimEnd()).join('\n')
+  }
+  return undefined
+}
+
+/**
  * İçe aktarımlar: `{ spec, names }`. `names` adlandırılmış içe aktarılanlar
  * (`type` önekleri ve `as` takma adları ayıklanmış); hedefte eksik dışa
  * aktarımı yakalamak için kullanılır.

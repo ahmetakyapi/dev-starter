@@ -52,6 +52,8 @@ const meta = {
     a11y: { test: "todo" },
     layout: "fullscreen",
     docs: {
+      // In a window of its own: inline, the app read the page's width as its own and its dialogs covered the page.
+      story: { inline: false, height: "52rem" },
       description: {
         component:
           `Pusula: küçük ekipler için destek + satış + görev + takvim + asistan paneli. Kataloğun ${TOTAL} bileşeninin hepsi tek bir kurgusal üründe, aynı sahte veriyle (Pusula, 2 Kasım 2026) birlikte çalışır: panodaki ciro = müşteriye göre listenin toplamı = rapor tablosunun dip satırı. Kenar çubuğu, ⌘K ve sayfa içi bağlantılar iç durumla gezer; dönem seçimi (Hafta/Ay/Yıl) bütün grafikleri birlikte değiştirir. Kapsam tablosu: Arşiv → Bileşen Kapsamı.`,
@@ -226,7 +228,7 @@ export const Tasks: Story = {
     // Pano dışarıdan taşınınca yeniden kurulur: bölgeyi yeniden bul.
     await waitFor(() => expect(canvas.getByRole("region", { name: "Ekip İşleri" }).querySelector(`[data-column="bitti"] [data-card="${second.id}"]`)).not.toBeNull());
     // Ekip kararı: oy ver, sonuç görünür; aynı seçeneğe yeniden basınca geri alınır.
-    const opt = canvas.getByRole("button", { name: /^%10 · hacim artışı için/ });
+    const opt = canvas.getByRole("button", { name: /^%10 · Hacim Artışı için/ });
     await userEvent.click(opt);
     await expect(opt).toHaveAttribute("aria-pressed", "true");
     await expect(opt).toHaveAccessibleName(/%67, 4 oy, senin oyun/);
@@ -401,13 +403,13 @@ export const SignedOut: Story = {
     const canvas = within(canvasElement);
     // Şifre alanı yok: tarayıcının şifre yöneticisi devreye girmez.
     await expect(canvasElement.querySelector('input[type="password"]')).toBeNull();
-    const email = await canvas.findByLabelText("E-Posta");
-    await userEvent.type(email, "ahmet@gmail.com");
+    const email = await canvas.findByLabelText("E-posta");
+    await userEvent.type(email, "ahmet@eposta.example");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Bağlantısı Gönder" }));
-    // Alanın altındaki hata (kayıtlı hesap satırı da "lidyatekstil.com.tr" yazar: metni tam ara).
-    await canvas.findByText("Lidya Tekstil hesabıyla gir: ad@lidyatekstil.com.tr", {}, { timeout: 3000 });
-    await userEvent.clear(canvas.getByLabelText("E-Posta"));
-    await userEvent.type(canvas.getByLabelText("E-Posta"), "deniz@lidyatekstil.com.tr");
+    // Alanın altındaki hata (kayıtlı hesap satırı da "lidyatekstil.example" yazar: metni tam ara).
+    await canvas.findByText("Lidya Tekstil hesabıyla gir: ad@lidyatekstil.example", {}, { timeout: 3000 });
+    await userEvent.clear(canvas.getByLabelText("E-posta"));
+    await userEvent.type(canvas.getByLabelText("E-posta"), "deniz@lidyatekstil.example");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Bağlantısı Gönder" }));
     await canvas.findByRole("heading", { name: "Bağlantıyı Gönderdik" }, { timeout: 3000 });
     // Bu cihazda kayıtlı hesap: form gönderilmeden tek dokunuşla pano açılır.
@@ -426,7 +428,7 @@ export const MagicLink: Story = {
     const heading = await canvas.findByRole("heading", { name: "Bağlantıyı Gönderdik" }, { timeout: 3000 });
     await waitFor(() => expect(heading).toHaveFocus());
     await userEvent.click(canvas.getByRole("button", { name: "Başka Adres Kullan" }));
-    await expect(canvas.getByLabelText("E-Posta")).toBeVisible();
+    await expect(canvas.getByLabelText("E-posta")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Bağlantısı Gönder" }));
     await userEvent.click(await canvas.findByRole("button", { name: /Bağlantıyı Aç/ }, { timeout: 3000 }));
     await canvas.findByRole("heading", { name: "Pano" }, { timeout: 3000 });
@@ -453,12 +455,12 @@ export const Landing: Story = {
     // İki eylem: biri giriş, öteki demoya iner.
     await expect(canvas.getAllByRole("button", { name: "Ücretsiz Dene" })[0]).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Demoyu Gör" })).toHaveAttribute("href", "#tanitim-demo");
-    const dock = canvas.getByRole("toolbar", { name: "Pusula uygulamaları" });
+    const dock = canvas.getByRole("toolbar", { name: "Pusula Uygulamaları" });
     await userEvent.click(within(dock).getByRole("button", { name: "Takvim" }));
     await waitFor(() => expect(canvas.getByRole("img", { name: /odakta Takvim/ })).toBeInTheDocument());
     // Kişiselleştir: yardımcı simge açılınca köşede maskot çıkar ve selam verir.
     await userEvent.click(canvas.getByRole("switch", { name: /Yardımcı Simge/ }));
-    await userEvent.click(await canvas.findByRole("button", { name: "Yardımcı simgeye merhaba de" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Yardımcı Simgeye Merhaba de" }));
     await canvas.findByText("Merhaba!");
     await settle(globals);
   }),

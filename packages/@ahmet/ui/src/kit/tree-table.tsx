@@ -32,6 +32,28 @@ import { cn } from "../utils";
  * Hücreler HAZIR İÇERİK (`cells: { gelir: "1.240 ₺" }`): fonksiyon değil
  * ReactNode, yani satırlar bir sunucu bileşeninden olduğu gibi geçer. Sayı
  * biçimlemesi sunucuda yapılır, tarayıcıya yalnızca sonuç iner.
+ *
+ * Kullanım:
+ *
+ *   <TreeTable
+ *     caption="Departman Bütçesi"
+ *     defaultExpanded={["urun"]}
+ *     columns={[
+ *       { key: "ad", header: "Kalem" },
+ *       { key: "tutar", header: "Tutar", numeric: true },
+ *     ]}
+ *     rows={[
+ *       {
+ *         id: "urun",
+ *         cells: { ad: "Ürün", tutar: "420.000 TL" },
+ *         children: [
+ *           { id: "tasarim", cells: { ad: "Tasarım", tutar: "180.000 TL" } },
+ *           { id: "arastirma", cells: { ad: "Araştırma", tutar: "240.000 TL" } },
+ *         ],
+ *       },
+ *       { id: "destek", cells: { ad: "Destek", tutar: "95.000 TL" } },
+ *     ]}
+ *   />
  */
 
 export type TreeTableColumn = { key: string; header: ReactNode; numeric?: boolean; width?: string; /** Dar ekranda (sm altı) gizlenir: özet sütunları telefonda yer yemesin. */ hideOnPhone?: boolean };
@@ -58,7 +80,21 @@ type TreeTableProps = {
   className?: string;
 };
 
-export function TreeTable({ caption, columns, rows, defaultExpanded = [], minWidth = "24rem", className }: TreeTableProps) {
+/* A cut column on a phone needs a sign that the table scrolls: the right edge fades
+   until the last column is reached (same rule as `data-table`). No scroll, no timeline, no fade. */
+const CSS = `
+@property --tt-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tt-fade { from { --tt-fade: 2.5rem } to { --tt-fade: 0px } }
+@supports (animation-timeline: scroll()) {
+  .tt-scroller {
+    mask-image: linear-gradient(to left, transparent, black var(--tt-fade));
+    animation: tt-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+`;
+
+export function TreeTable({ caption, columns, rows, defaultExpanded = [], minWidth = "20rem", className }: TreeTableProps) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set(defaultExpanded));
   const [focusedId, setFocusedId] = useState<string | null>(null);
   const visible = useMemo(() => flatten(rows, expanded), [rows, expanded]);
@@ -104,7 +140,10 @@ export function TreeTable({ caption, columns, rows, defaultExpanded = [], minWid
   /* Kabın kendisi odak durağı değil: satırlar odaklanabilir ve odaklanan
      satır görünür alana kendiliğinden kayar. */
   return (
-    <div className={cn("min-w-0 overflow-x-auto", className)}>
+    <div className={cn("tt-scroller min-w-0 overflow-x-auto overscroll-x-contain", className)}>
+      <style href="ui-tree-table" precedence="default">
+        {CSS}
+      </style>
       <table role="treegrid" aria-label={caption} className="w-full border-collapse text-base" style={{ minWidth }}>
         <thead>
           <tr className="border-b border-line">

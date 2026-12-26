@@ -14,8 +14,6 @@ import { cn } from "@/lib/utils";
  * `OrbCarousel`: küreleri yatay sıralar; ortadaki büyük ve net, yandakiler
  *   küçülür, bulanıklaşır ve kenarda kesilir. Seçilince kayarak yer değişir.
  *
- * Referans turu 25 Kasım 2026: "Frontier meets reality" kartındaki küre
- * şeridi, KODOR kartındaki parlak küre, Grain videosundaki dönen dünya.
  * Görsel/3D varlık yok: hepsi CSS degrade ve SVG, renkler token'dan
  * (`colors` ile çağıran palet değerlerini verebilir: kahramandaki palet
  * küreleri gibi). Beyaz parlama `--on-brand` (iki temada beyaz).
@@ -24,6 +22,18 @@ import { cn } from "@/lib/utils";
  * kullanıcıda küre durağan, görünüş aynı. Küre süstür (`aria-hidden`);
  * anlam taşıyorsa `label` verilir (`role="img"`). Karuselde her küre bir
  * buton (`onSelect` verilirse), seçili olan `aria-pressed`.
+ *
+ * Kullanım:
+ *
+ *   <OrbCarousel
+ *     label="Ses Seçimi"
+ *     value="deniz"
+ *     items={[
+ *       { id: "deniz", label: "Deniz" },
+ *       { id: "ada", label: "Ada", variant: "globe" },
+ *       { id: "ruzgar", label: "Rüzgar" },
+ *     ]}
+ *   />
  */
 
 export interface OrbProps {

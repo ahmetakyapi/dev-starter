@@ -251,7 +251,7 @@ kullanır (aynı etiket, yardım, hata ve `aria-describedby` bağı).
 | `input.tsx` | Tek satır metin; ikon, önek/sonek (₺, .com), temizle, şifre göster/gizle; sm/md/lg | lucide | Evet | Field düzeni (etiket, `aria-describedby`, `aria-invalid`); göster/gizle `aria-pressed` + sabit ad; temizle odağı alana geri verir; dokunmatikte 44 px |
 | `search-field.tsx` | Liste filtreleme, site araması: gecikmeli `onSearch`, yükleniyor, "/" ya da ⌘K; `normalizeTr`/`matchesTr`/`HighlightMatch` | `kbd`, `spinner`, lucide | Evet | `type="search"`, `aria-keyshortcuts`; "Aranıyor" ve "N sonuç" sabit canlı bölgede; Escape önce temizler, sonra odağı bırakır |
 | `rating.tsx` | `Rating` gösterim (yarım yıldız) · `RatingInput` giriş (isteğe bağlı yarım adım) | lucide | Evet | Gösterim tek `role="img"`; giriş `radiogroup` + görünmez yerel radyolar (oklar, `required`, JS'siz gönderim) |
-| `password-field.tsx` | Yeni şifre (kayıt, sıfırlama, ayarlar): yazdıkça kural listesi ve dilimli güç çubuğu; `rules` ile özelleşir (scrolltide.co) | `input`, lucide | Evet | Liste alanın `aria-describedby`ında, maddede gizli "karşılandı"; güç sözcükle de yazılır; canlı bölge yalnız sayı değişince; yapıştırma serbest |
+| `password-field.tsx` | Yeni şifre (kayıt, sıfırlama, ayarlar): yazdıkça kural listesi ve dilimli güç çubuğu; `rules` ile özelleşir | `input`, lucide | Evet | Liste alanın `aria-describedby`ında, maddede gizli "karşılandı"; güç sözcükle de yazılır; canlı bölge yalnız sayı değişince; yapıştırma serbest |
 | `option-cards.tsx` | Birbirini dışlayan 2-5 yoldan biri, her yolun sonucu kartta yazılı; Önerilen rozeti, kilitli seçenek gerekçesiyle (çözüm yolu, ret nedeni, plan) | lucide | Evet | Gerçek radyo grubu: `fieldset` + `legend`, ok tuşları tarayıcıdan; kilitli radyo `disabled`, neden `aria-describedby` ile okunur; seçili kart koyu çerçeve + dolu nokta |
 | `choice-chips.tsx` | Listeden birden çok etiket (bina sistemleri, ilgi alanı): seçili çip koyu + ✓, isteğe `max`; `FilterChip` süzer, bu alan formdur | lucide | Evet | `role="group"` + başlık; `aria-pressed` butonlar; "4 seçildi" canlı; sınır dolunca nedeni yazılı, kalanlar `disabled`; 44/36 px |
 | `lever-card.tsx` | Senaryo kaldıracı: anahtar, büyük etki değeri ("+1,5 puan"), hedef açığının kapanan payı; `LeverGrid` dört karolu satır; `ForecastChart` ile birlikte | `switch` | Evet | Anahtarın adı başlık, açıklaması etki değeri; çubuk `role="meter"` + `aria-valuetext`; kapalı/açık hem renk hem çizgili/dolu çubuk; `headingLevel` |
@@ -268,7 +268,7 @@ kullanır (aynı etiket, yardım, hata ve `aria-describedby` bağı).
 
 ### Hareket ve Doku
 
-secki.dev turu (2026-11-06). Her hareket bir şey söyler (çalışıyor,
+Her hareket bir şey söyler (çalışıyor,
 değişti, burası önemli) ve hareket azaltmada durur; renk yalnız token'dan,
 ışık ve desen tek renk ailesinde.
 
@@ -296,7 +296,7 @@ değişti, burası önemli) ve hareket azaltmada durur; renk yalnız token'dan,
 
 ### Tanıtım
 
-Ribbon, Offscreen, Scrolltide, Kasım 21 ve Manzara turları (meetribbon.app, offscreen.wtf, scrolltide.co; 2026-11-07/11; tanıtım sitesi ve panel görselleri, 2026-11-21; ürünü manzarada sergileyen tanıtım görselleri, 2026-11-28). Görsel zeminli kahraman, sayfada
+Görsel zeminli kahraman, sayfada
 denenen ürün maketi, kişiliği olan küçük dokunuşlar. Hepsi tanıtım sayfası
 içindir; uygulama ekranına ve forma taşıma. Canlı örnek: Pusula → Tanıtım
 Sayfası hikayesi.
@@ -312,13 +312,13 @@ Sayfası hikayesi.
 | `corner-mascot.tsx` | Kişiliği olan tanıtım sayfasında köşe maskotu: göz takibi, göz kırpma, balon | motion | Evet | Buton adlı; balon `role="status"`; göz takibi ve kırpma hareket azaltmada ve dokunmatikte yok |
 | `trust-line.tsx` | Birincil eylemin altında en çok üç güvence ("Kart gerekmez · 2 dakikada kurulum") | lucide | Hayır | Ayraç `aria-hidden`, yerine görünmez virgül; `media` tonu görsel zemin üstü |
 | `wallpaper.tsx` | 12 illüstrasyon duvar kağıdı (SVG; gün batımı, altın saat, lagün, şafak dağları, kutup ışığı, ipek, gece ağı, kağıt katmanları, sulu boya vadi, çayır, bulut denizi, zirvede akşam); maket arkası ya da `downloadWallpaper()` ile PNG (2880×1800, 1290×2796). Renk seti elle seçilmiş (`token-ok-file`) | yok | Hayır | `aria-hidden` süs; hareket yok; sabit tohum, sunucu = istemci |
-| `drift-columns.tsx` | Galeri/portfolyo kahramanında zıt yönde sonsuz süzülen görsel sütunları (offscreen.wtf) | yok | Hayır | İkinci kopya `aria-hidden` + `inert`; üzerine gelme/odak durdurur; hareket azaltmada durur ve kaydırılır |
+| `drift-columns.tsx` | Galeri/portfolyo kahramanında zıt yönde sonsuz süzülen görsel sütunları | yok | Hayır | İkinci kopya `aria-hidden` + `inert`; üzerine gelme/odak durdurur; hareket azaltmada durur ve kaydırılır |
 | `notice-deck.tsx` | Köşede üst üste duyuru kartları, kendiliğinden döner, "2/3" sayaç (sürüm notu, etkinlik) | motion (`useReducedMotion`), lucide | Evet | `region` + ad; arkadakiler `aria-hidden`; dönüş duyurulmaz, durdurulabilir; sayaç butonu elle geçirir |
-| `mesh-gradient.tsx` | Kahraman ve kapanış eyleminin arkasında yavaş süzülen renk zemini; `primary`/`neutral` ton, `soft`/`vivid` yoğunluk, `grain` ya da `halftone` doku, `scrim` örtü (scrolltide.co) | yok | Evet | Katman `aria-hidden`; yalnız `transform`, görünümden çıkınca durur, hareket azaltmada hiç oynamaz; kontrastı lekenin en yoğun yerinde ölç |
+| `mesh-gradient.tsx` | Kahraman ve kapanış eyleminin arkasında yavaş süzülen renk zemini; `primary`/`neutral` ton, `soft`/`vivid` yoğunluk, `grain` ya da `halftone` doku, `scrim` örtü | yok | Evet | Katman `aria-hidden`; yalnız `transform`, görünümden çıkınca durur, hareket azaltmada hiç oynamaz; kontrastı lekenin en yoğun yerinde ölç |
 | `connection-hero.tsx` | Entegrasyon bağlama penceresinin tepesi: iki uygulama karosu + bağlantı durumunu söyleyen üç nokta, arkada renk zemini | `mesh-gradient` | Evet | `role="img"` + tam cümle ("Pusula ile Kargo, bağlanıyor"); noktalar `aria-hidden`; hareket azaltmada sıralı yanma yok |
 | `dissolve.tsx` | Onaylanmış kaldırmada öğe tanecik tanecik dağılır (sessize alınan bildirim, arşivlenen satır); `dissolveOut(el)` / `useDissolve()` | yok | Evet | Görsel eşlik; sonucu çağıran canlı bölgede söyler; hareket azaltmada 150 ms solma; filtre desteklenmezse solma |
-| `morph-nav.tsx` | Zengin alt menülü tanıtım sitesi menüsü: tek kabuk paneller arasında esner, içerik buğulanarak geçer, vurgu karosu kayar; `MorphNavGrid` hazır panel (scrolltide.co) | lucide, motion (`useReducedMotion`) | Evet | Menü rolü yok: `nav` + `aria-expanded`/`aria-controls`; ↓ panele, Esc kapatır ve odak başlığa; kapalı panel `inert`; telefonda gruplar alt alta |
-| `arc-carousel.tsx` | Portfolyo, ekip, koleksiyon: kartlar çember yayına dizilir, ortadaki öne çıkar; altında ad, künye, bağlantı (scrolltide.co) | lucide, motion (`useReducedMotion`) | Evet | `region` + `aria-roledescription`; ←/→, Home/End, sürükleme, oklar; değişim "3 / 9: Ad" diye okunur; tekerlek dinlenmez, kendiliğinden dönmez |
+| `morph-nav.tsx` | Zengin alt menülü tanıtım sitesi menüsü: tek kabuk paneller arasında esner, içerik buğulanarak geçer, vurgu karosu kayar; `MorphNavGrid` hazır panel | lucide, motion (`useReducedMotion`) | Evet | Menü rolü yok: `nav` + `aria-expanded`/`aria-controls`; ↓ panele, Esc kapatır ve odak başlığa; kapalı panel `inert`; telefonda gruplar alt alta |
+| `arc-carousel.tsx` | Portfolyo, ekip, koleksiyon: kartlar çember yayına dizilir, ortadaki öne çıkar; altında ad, künye, bağlantı | lucide, motion (`useReducedMotion`) | Evet | `region` + `aria-roledescription`; ←/→, Home/End, sürükleme, oklar; değişim "3 / 9: Ad" diye okunur; tekerlek dinlenmez, kendiliğinden dönmez |
 | `tone-text.tsx` | İki tonlu başlık: güçlü + soluk bölüm (`ToneText.Soft`), soldan sağa solan `fade`, tek serif italik `<em>`; hero ve manifesto | yok | Hayır | Metin bölünmez, tek cümle okunur; solma `currentColor`'dan, kırpma yoksa düz renk; soluk bölüm yalnız ≥ 24 px |
 | `corner-label.tsx` | Köşe ayraçlı mono eyebrow ("BİRLEŞİK ZEKÂ KATMANI"); görsel zeminli tanıtımda, sayfada en çok iki | yok | Hayır | Ayraçlar `aria-hidden`; büyük harf CSS `uppercase`, `lang="tr"` ile İ/I doğru; `tone="media"` görsel üstü |
 | `float-cards.tsx` | Kahraman başlığı çevresinde döndürülmüş, kenara taşan süzülen kartlar: `FloatCards` + `FloatCard` | yok | Hayır | Kartlar `aria-hidden`, `pointer-events: none`, `md` altında gizli; süzülme hareket azaltmada durur; bilgi başka yerde de olmalı |

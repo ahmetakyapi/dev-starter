@@ -15,7 +15,7 @@ import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { CommandPalette, type Command } from "@/components/ui/command-palette";
 
 /**
- * Blok ve ekran hikayelerinin ortak verisi: tek bir hayali ürün ("Pusula",
+ * Blok ve ekran hikayelerinin ortak verisi: tek bir hayali ürün ("Yörünge",
  * destek ekibinin yapay zeka çalışma alanı). Bütün ekranlar aynı kabuğu,
  * aynı kullanıcıyı ve aynı planı paylaşır ki katalog tek ürün gibi okunsun.
  */
@@ -31,7 +31,7 @@ export const ROUTES = {
 } as const;
 
 export const BRAND = {
-  name: "Pusula",
+  name: "Yörünge",
   href: ROUTES.pano,
   logo: (
     <span className="inline-grid size-7 place-items-center rounded-sm bg-brand text-on-brand">
@@ -101,9 +101,9 @@ export const PLAN_LABELS = PLAN.map((step) => String(step.title));
 export const MODELS = ["Fable 5", "Fable 5 Mini", "Fable 4"] as const;
 
 export const SUGGESTIONS = [
-  "Bu haftanın satış özetini çıkar",
-  "Açık talepleri önceliğe göre sırala",
-  "Toplantı notlarından görev listesi yap",
+  "Bu Haftanın Satış Özetini Çıkar",
+  "Açık Talepleri Önceliğe Göre Sırala",
+  "Toplantı Notlarından Görev Listesi Yap",
 ] as const;
 
 /** İçerik karosunun üst satırı: başlık solda, eylemler sağda. */

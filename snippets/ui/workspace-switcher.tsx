@@ -16,9 +16,8 @@ import { cn } from "@/lib/utils";
 /**
  * Çalışma alanı değiştirici: kenar çubuğunun tepesinde, hangi hesap /
  * şirket / çalışma alanında olduğunu söyleyen ve bir tıkla başkasına
- * geçiren kart ("Dhowline Hospitality · Cari Hesaplar ⇅"). Birden çok
- * kuruluşu olan çok kiracılı ürünlerin ilk kontrolü. Clearbill, Noticeline
- * ve Paymie kenar çubuklarından alındı (yapı; kod, ad, logo alınmadı).
+ * geçiren kart ("Marina Otelcilik · Cari Hesaplar ⇅"). Birden çok
+ * kuruluşu olan çok kiracılı ürünlerin ilk kontrolü.
  *
  * `app-shell.tsx`in kenar çubuğuna `header` olarak takılır; bağımsız da
  * durur. Tetikleyici: logo karosu + ad + alt satır (rol ya da plan) +
@@ -39,15 +38,20 @@ import { cn } from "@/lib/utils";
  * `title` ve erişilebilir ad olarak kalır). Logo çağıranın işi
  * (`logo` yuvası; verilmezse adın baş harfi, Türkçe büyük harf).
  *
- *   <WorkspaceSwitcher
- *     value={current}
- *     onValueChange={setCurrent}
- *     workspaces={[
- *       { id: "dh", name: "Dhowline Hospitality", subtitle: "Cari Hesaplar" },
- *       { id: "nl", name: "Noticeline", subtitle: "Yönetici" },
- *     ]}
- *     footer={<DropdownMenuItem icon={<Plus />}>Yeni Çalışma Alanı</DropdownMenuItem>}
- *   />
+ *   export function TeamSwitcher() {
+ *     const [current, setCurrent] = useState("atolye");
+ *     return (
+ *       <WorkspaceSwitcher
+ *         value={current}
+ *         onValueChange={setCurrent}
+ *         workspaces={[
+ *           { id: "atolye", name: "Pusula Atölye", subtitle: "Cari Hesaplar" },
+ *           { id: "kuzey", name: "Kuzeyova", subtitle: "Yönetici" },
+ *         ]}
+ *         footer={<DropdownMenuItem icon={<Plus />}>Yeni Çalışma Alanı</DropdownMenuItem>}
+ *       />
+ *     );
+ *   }
  */
 
 export type Workspace = { id: string; name: string; subtitle?: string; logo?: ReactNode };
@@ -133,11 +137,14 @@ export function WorkspaceSwitcher({
         <DropdownMenuRadioGroup value={current.id} onValueChange={(next) => onValueChange?.(String(next))}>
           <DropdownMenuLabel>{menuLabel}</DropdownMenuLabel>
           {workspaces.map((w) => (
-            <DropdownMenuRadioItem key={w.id} value={w.id} className="min-h-12 gap-3">
-              <Tile workspace={w} size="sm" />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-base text-strong">{w.name}</span>
-                {w.subtitle ? <span className="block truncate text-small text-body">{w.subtitle}</span> : null}
+            <DropdownMenuRadioItem key={w.id} value={w.id} className="min-h-12">
+              {/* The item holds its content in one box: the tile and the name need a row of their own. */}
+              <span className="flex min-w-0 items-center gap-3">
+                <Tile workspace={w} size="sm" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-base text-strong">{w.name}</span>
+                  {w.subtitle ? <span className="block truncate text-small text-body">{w.subtitle}</span> : null}
+                </span>
               </span>
             </DropdownMenuRadioItem>
           ))}

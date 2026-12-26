@@ -77,9 +77,9 @@ export function ProductShareCard({ s, className }: { s: PeriodStats; className?:
 
 function TeamNotes() {
   const [notes, setNotes] = useState([
-    { id: "1", subject: "Peştemal dokuma takvimi güncellendi", from: "Selin Arslan · 2 Kasım 09.15" },
-    { id: "2", subject: "Kış sezonu fiyat listesi taslağı hazır", from: "Mert Aksoy · 1 Kasım 16.40" },
-    { id: "3", subject: "Ekim faturaları kesildi", from: "Burak Öztürk · 31 Ekim 17.05" },
+    { id: "1", subject: "Peştemal Dokuma Takvimi Güncellendi", from: "Selin Arslan · 2 Kasım 09.15" },
+    { id: "2", subject: "Kış Sezonu Fiyat Listesi Taslağı Hazır", from: "Mert Aksoy · 1 Kasım 16.40" },
+    { id: "3", subject: "Ekim Faturaları Kesildi", from: "Burak Öztürk · 31 Ekim 17.05" },
   ]);
   const [recording, setRecording] = useState(false);
   const drop = (id: string) => setNotes((list) => list.filter((n) => n.id !== id));

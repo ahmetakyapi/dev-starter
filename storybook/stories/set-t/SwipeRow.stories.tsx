@@ -78,7 +78,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dokunmatik liste satırı: sola ya da sağa çekince altından eylem butonları çıkar; tepsinin yarısı geçilince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler, dikey sayfa kaydırması korunur (`touch-action: pan-y`). Klavye ve fare eşdeğeri satır sonundaki `Diğer Eylemler` butonu: tepsiyi açar, odağı ilk eyleme taşır. `SwipeList` aynı anda tek satırı açık tutar. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Dokunmatik liste satırı: sola ya da sağa çekince altından eylem butonları çıkar; tepsinin yarısı geçilince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler, dikey sayfa kaydırması korunur (`touch-action: pan-y`). Klavye ve fare eşdeğeri satır sonundaki `Diğer Eylemler` butonu: tepsiyi açar, odağı ilk eyleme taşır. `SwipeList` aynı anda tek satırı açık tutar. Canlı Karo turu.",
       },
     },
   },

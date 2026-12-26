@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Köşe maskotu: sağ altta duran, gözleri imleci izleyen, ara sıra göz
- * kırpan küçük bir yüz. Dokununca kısa bir balon konuşur. Ribbon'ın sayfa
- * boyunca köşede bekleyen maskotu, ciddi bir araç sitesine sıcaklık katan
+ * kırpan küçük bir yüz. Dokununca kısa bir balon konuşur. Sayfa boyunca
+ * köşede bekler; ciddi bir araç sitesine sıcaklık katan
  * tek oyunbaz öğe. Markanın kişiliği olan tanıtım sayfası için; uygulama
  * içinde, form akışında ve ödeme sayfasında KULLANMA (dikkat dağıtır,
  * butonların üstüne biner).

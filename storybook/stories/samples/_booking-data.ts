@@ -3,9 +3,9 @@
  * uydurmadır; tarihler Ocak 2027 (1 Ocak 2027 cuma, 12 Ocak salı).
  */
 
-export const BRAND = { name: "Uğrak", domain: "ugrak.app" } as const;
+export const BRAND = { name: "Uğrak", domain: "ugrak.example" } as const;
 
-export const OWNER = { name: "Ayşe Demir", email: "ayse@ornek.dev", role: "Ürün Tasarımcısı", zone: "İstanbul" } as const;
+export const OWNER = { name: "Ayşe Demir", email: "ayse@ornek.example", role: "Ürün Tasarımcısı", zone: "İstanbul" } as const;
 export const GUEST = { name: "Ali Kaya", first: "Ali" } as const;
 
 /** Alınmış bağlantılar: yazılan ad bunlardan biriyse "Alınmış". */

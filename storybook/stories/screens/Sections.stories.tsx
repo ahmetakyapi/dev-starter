@@ -50,7 +50,8 @@ type Story = StoryObj<typeof meta>;
 export const Header: Story = {
   name: "Üst Bilgi",
   render: () => (
-    <div className="min-h-[60dvh] bg-page text-body">
+    // Only the open mobile menu needs room under the bar; closed, the story is the bar.
+    <div className="bg-page text-body has-[[aria-expanded=true]]:min-h-96">
       <SiteHeader initialTheme={DEFAULT_THEME} />
     </div>
   ),
@@ -77,14 +78,17 @@ export const LogosSection: Story = {
   args: { of: Logos },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const label = canvas.getByText(logos.pause);
+    const label = canvas.getByText(logos.pause).closest("label")!;
     // Hareketi azaltan okuyucuda şerit zaten durgun, denetim gizli (`motion-reduce:hidden`).
     if (getComputedStyle(label).display === "none") {
       await expect(label).not.toBeVisible();
       return;
     }
     await userEvent.click(label);
-    await expect(canvas.getByRole("checkbox", { name: logos.pause })).toBeChecked();
+    await expect(canvas.getByRole("checkbox", { name: logos.resume })).toBeChecked();
+    // Leave the strip running: a visitor should not open the example on a paused strip.
+    await userEvent.click(label);
+    await expect(canvas.getByRole("checkbox", { name: logos.pause })).not.toBeChecked();
   },
 };
 
@@ -142,7 +146,18 @@ export const FaqOpen: Story = {
   },
 };
 
-export const FinalCtaSection: Story = { name: "Kapanış", args: { of: FinalCta } };
+export const FinalCtaSection: Story = {
+  name: "Kapanış",
+  args: { of: FinalCta },
+  // On a page the section above leaves this space; alone, the panel stuck to the top edge.
+  decorators: [
+    (Story) => (
+      <div className="bg-page pt-10 sm:pt-16">
+        <Story />
+      </div>
+    ),
+  ],
+};
 
 export const Footer: Story = {
   name: "Alt Bilgi",

@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
  * DOKUNMATİK: tuval `touch-action: none` (çizerken sayfa kaymaz); dışarıda
  * sayfa normal kayar. Geri Al son çizgiyi, Temizle hepsini siler.
  *
- *   <SignaturePad label="Teslim Alan İmzası" name="imza" onValueChange={setSig} />
+ *   <SignaturePad label="Teslim Alan İmzası" name="imza" />
  */
 
 type Point = [x: number, y: number, t: number];

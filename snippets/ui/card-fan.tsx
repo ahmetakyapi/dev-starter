@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * ayrılır), bir kartın üstüne gelince o kart öne çıkar. Kartın üstünde
  * başlık, altında küçük künye ("4 Aktif"), sağ altta hap. Bölüm başlığının
  * yanında süs ya da özet: "Koleksiyonlar", "Panolar", "Ekipler". Manzara
- * turu (28 Kasım 2026), yalnız davranış ve yapı.
+ * turu (28 Kasım 2026).
  *
  * NE ZAMAN DEĞİL: kartların içeriği okunacaksa (açıklama, liste) ya da
  * altıdan fazla öğe varsa; üst üste binen kart bilgiyi saklar. Oralarda
@@ -38,7 +38,15 @@ import { cn } from "@/lib/utils";
  * `warning`, `danger`. Açık grafik tonlarında metin koyu mürekkep.
  * Hareketi azaltan kullanıcıda yelpaze açık ve durağan, geçiş yok.
  *
- *   <CardFan label="Dört koleksiyon" cards={[{ title: "Okuma", meta: "12 Kayıt", badge: "Yeni", tone: "chart-2" }, …]} />
+ *   <CardFan
+ *     label="Dört Koleksiyon"
+ *     cards={[
+ *       { title: "Okuma", meta: "12 Kayıt", badge: "Yeni", tone: "chart-1" },
+ *       { title: "Tasarım", meta: "8 Kayıt", tone: "chart-2" },
+ *       { title: "Yazılım", meta: "24 Kayıt", tone: "chart-3" },
+ *       { title: "Gezi", meta: "5 Kayıt", tone: "chart-4" },
+ *     ]}
+ *   />
  */
 
 const TONES = {

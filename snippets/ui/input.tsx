@@ -36,9 +36,13 @@ import { cn } from "@/lib/utils";
  * ince çizgi kalır (seçilebilir, kopyalanabilir, odaklanır); `error` kırmızı
  * kenar + `aria-invalid`, yardım metninin yerini hata alır.
  *
- *   <Input label="Tutar" prefix="₺" inputMode="decimal" placeholder="0,00" />
- *   <Input label="Alan Adı" suffix=".com" leadingIcon={Globe} clearable />
- *   <Input label="Şifre" type="password" autoComplete="current-password" />
+ *   import { Globe } from "lucide-react";
+ *
+ *   <div className="space-y-4">
+ *     <Input label="Tutar" prefix="₺" inputMode="decimal" placeholder="0,00" />
+ *     <Input label="Alan Adı" suffix=".com" leadingIcon={Globe} clearable />
+ *     <Input label="Şifre" type="password" autoComplete="current-password" />
+ *   </div>
  */
 
 const SIZES = {

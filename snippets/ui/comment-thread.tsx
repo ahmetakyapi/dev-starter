@@ -28,7 +28,22 @@ import { cn } from "@/lib/utils";
  * bir buton satırı yer tutmaz.
  * ⌘/Ctrl + Enter gönderir, yanıtlarken Escape yanıttan çıkar.
  *
- *   <CommentThread title="Ambalaj Etiketi" comments={c} people={team} resolved={r} onResolvedChange={setR} onSend={save} />
+ *   export function LabelDiscussion() {
+ *     const [resolved, setResolved] = useState(false);
+ *     return (
+ *       <CommentThread
+ *         title="Ambalaj Etiketi"
+ *         people={[{ id: "elif", name: "Elif Kaya" }, { id: "mert", name: "Mert Demir" }]}
+ *         comments={[
+ *           { id: "1", author: { name: "Elif Kaya" }, time: "2 saat önce", body: "Yazı boyutu küçük kalmış, bir punto büyütelim mi?" },
+ *           { id: "2", author: { name: "Mert Demir" }, time: "35 dk önce", body: "Yeni hali akşama hazır olur." },
+ *         ]}
+ *         resolved={resolved}
+ *         onResolvedChange={setResolved}
+ *         onSend={async () => {}}
+ *       />
+ *     );
+ *   }
  */
 
 export type ThreadComment = {

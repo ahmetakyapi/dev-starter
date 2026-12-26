@@ -8,7 +8,7 @@ const DEPOLAMA: TreemapItem[] = [
   { label: "Videolar", value: 31.2 },
   { label: "Belgeler", value: 17.6 },
   { label: "Yedekler", value: 12.9 },
-  { label: "E-Posta Ekleri", value: 8.3 },
+  { label: "E-posta Ekleri", value: 8.3 },
   { label: "Ses Kayıtları", value: 4.1 },
   { label: "Günlükler", value: 1.2 },
   { label: "Önbellek", value: 0.9 },
@@ -20,7 +20,7 @@ const GECEN_AY: TreemapItem[] = [
   { label: "Videolar", value: 36.8 },
   { label: "Belgeler", value: 15.2 },
   { label: "Yedekler", value: 21.4 },
-  { label: "E-Posta Ekleri", value: 7.7 },
+  { label: "E-posta Ekleri", value: 7.7 },
   { label: "Ses Kayıtları", value: 2.6 },
   { label: "Günlükler", value: 1.0 },
   { label: "Önbellek", value: 0.7 },
@@ -37,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Orantılı karo haritası (squarified düzen): karoda ad, değer ve pay (sığdıkça), küçük dilimler “Diğer”de toplanır, odak ve farede ayrıntı balonu. Veri değişince karolar `transform` ile yumuşak yer değiştirir. Harita gerçek bir liste, her karo adlı bir buton. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Orantılı karo haritası (squarified düzen): karoda ad, değer ve pay (sığdıkça), küçük dilimler “Diğer”de toplanır, odak ve farede ayrıntı balonu. Veri değişince karolar `transform` ile yumuşak yer değiştirir. Harita gerçek bir liste, her karo adlı bir buton. Canlı Karo turu.",
       },
     },
   },

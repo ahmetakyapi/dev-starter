@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
  * (`chat-thread`, `role="log"`) bitince okutur. Hareketi azaltan
  * kullanıcıda sözcükler doğrudan çizilir, imleç yanıp sönmez.
  *
- *   <StreamText text={partial} streaming={!done} />
+ *   <StreamText text="Raporu hazırladım. Ekim ayında açılan talepler geçen aya göre azaldı." streaming={false} />
  */
 
 const CSS = `

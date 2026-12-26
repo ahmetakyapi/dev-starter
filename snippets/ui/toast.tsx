@@ -14,15 +14,30 @@ import { cn } from "@/lib/utils";
  * Eski `snippets/toast.tsx` (Context + useToast) yerine bu: bileşen dışından
  * da çağrılır, yığılır, kaydırılır, promise izler.
  *
- *   // app/layout.tsx — SAYFA BAŞINA TEK
- *   <Toaster />
- *   // herhangi bir istemci kodunda (bileşen dışı da olur)
- *   toast.success("Taslak kaydedildi");
- *   toast.error("Ödeme alınamadı", { description: "Kart limiti yetersiz." });
- *   toast.undo("3 dosya silindi", () => restore(ids));
- *   // geç işleyen geri al: silme ANCAK bildirim geri alınmadan kapanınca
- *   toast.undo("3 dosya silindi", () => {}, { commit: () => remove(ids) });
- *   toast.promise(save(), { loading: "Kaydediliyor", success: "Kaydedildi", error: "Kaydedilemedi" });
+ *   import { toast } from "@/components/ui/toast";
+ *
+ *   export function ToastDemo() {
+ *     return (
+ *       <div className="flex flex-wrap gap-3">
+ *         <Toaster />
+ *         <button type="button" onClick={() => toast.success("Taslak Kaydedildi")} className="min-h-11 rounded-lg border border-line px-4 text-small text-strong">
+ *           Kaydet
+ *         </button>
+ *         <button type="button" onClick={() => toast.error("Ödeme Alınamadı", { description: "Kart limiti yetersiz." })} className="min-h-11 rounded-lg border border-line px-4 text-small text-strong">
+ *           Ödeme Yap
+ *         </button>
+ *         <button type="button" onClick={() => toast.undo("3 dosya silindi", () => toast.success("Dosyalar geri alındı"))} className="min-h-11 rounded-lg border border-line px-4 text-small text-strong">
+ *           Dosyaları Sil
+ *         </button>
+ *       </div>
+ *     );
+ *   }
+ *
+ * `<Toaster />` SAYFA BAŞINA TEK (çoğunlukla `app/layout.tsx`); `toast()`
+ * bileşen dışından da çağrılır. Geç işleyen geri al:
+ * `toast.undo(metin, geriAl, { commit })` işi ancak bildirim geri alınmadan
+ * kapanınca yapar. `toast.promise(söz, { loading, success, error })` bir
+ * isteği izler.
  *
  * HEADLESS KATMAN Base UI Toast: zamanlayıcı (fare üstündeyken, odaktayken
  * ve sekme arka plandayken DURUR), kaydırarak kapatma, F6 ile bildirim

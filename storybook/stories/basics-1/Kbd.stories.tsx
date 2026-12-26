@@ -3,11 +3,11 @@ import { Kbd, KbdCombo } from "@/components/ui/kbd";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const SHORTCUTS = [
-  { keys: ["⌘", "K"], label: "Command K", action: "Komut paletini aç" },
-  { keys: ["⌘", "B"], label: "Command B", action: "Kenar çubuğunu daralt" },
+  { keys: ["⌘", "K"], label: "Command K", action: "Komut Paletini Aç" },
+  { keys: ["⌘", "B"], label: "Command B", action: "Kenar Çubuğunu Daralt" },
   { keys: ["⇧", "⌘", "E"], label: "Shift Command E", action: "Dışa Aktar" },
   { keys: ["G", "P"], label: "G sonra P", action: "Panoya git" },
-  { keys: ["Esc"], label: "Escape", action: "Katmanı kapat" },
+  { keys: ["Esc"], label: "Escape", action: "Katmanı Kapat" },
 ] as const;
 
 const meta = {

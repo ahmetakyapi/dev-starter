@@ -22,8 +22,7 @@ import { cn } from "@/lib/utils";
  * Hata gelince `error` verin: kutular `danger` kenarlık alır, metin
  * `aria-describedby` ile gruba bağlanır.
  *
- *   <InputOTP label="Doğrulama Kodu" hint="Telefonuna gelen 6 haneli kod."
- *     onComplete={(code) => verify(code)} />
+ *   <InputOTP label="Doğrulama Kodu" hint="Telefonuna gelen 6 haneli kod." onComplete={() => {}} />
  */
 
 type InputOTPProps = {
@@ -65,7 +64,7 @@ export function InputOTP({
   const split = groupAt ?? Math.floor(length / 2);
 
   return (
-    <div className={cn("grid content-start gap-1.5", className)}>
+    <div className={cn("grid grid-cols-1 content-start gap-1.5", className)}>
       <label htmlFor={id} className="text-small font-semibold text-strong">
         {label}
       </label>

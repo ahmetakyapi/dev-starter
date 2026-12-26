@@ -1,8 +1,8 @@
 # STORY-NNN: [Başlık]
 
-**Durum**: TASLAK | ONAYLI | IN_PROGRESS | IN_REVIEW | DONE | BLOCKED
+**Durum**: TASLAK | HAZIR | IN_PROGRESS | IN_REVIEW | DONE | BLOCKED
 **Öncelik**: P1 | P2 | P3 — [neden bu öncelik, tek cümle]
-**Boy**: S | M | L | XL
+**Boy**: KÜÇÜK | ORTA | BÜYÜK
 **Bağımsız Test**: [bu story tek başına uygulansa nasıl doğrulanır — tek cümle]
 
 ---
@@ -13,8 +13,9 @@
 
 ## Kabul Kriterleri 🔒
 
-> Bu bölüm onaydan sonra KİLİTLİDİR: uygulama sırasında kriter değiştirilmez;
-> değişiklik gerekiyorsa story kullanıcıyla yeniden onaylanır.
+> HAZIR olunca KİLİTLİDİR: uygulama sırasında kriter değiştirilmez; değişmesi gerekiyorsa
+> kullanıcıya sorulur. HAZIR'a kapsamı onaylanmış planda ana oturum çeker (P6 kontrolü
+> geçince); ayrıca onay beklenmez.
 
 - [ ] Verildiğinde [başlangıç durumu], olduğunda [eylem], o zaman [beklenen sonuç]
 - [ ] Verildiğinde ..., olduğunda ..., o zaman ...
@@ -28,7 +29,7 @@
 - **Etkilenen dosyalar**: [liste]
 - **API**: [endpoint sözleşmesi — ARCHITECTURE.md'den ilgili satırlar]
 - **DB**: [schema değişikliği — varsa Drizzle kesiti]
-- **Ekran/tasarım**: [SCREENS.md'deki ekran künyesinin adresi + token notları; künyesiz ekran story'si ONAYLI olamaz]
+- **Ekran/tasarım**: [SCREENS.md'deki ekran künyesinin adresi + token notları; künyesiz ekran story'si HAZIR olamaz]
 - **Geçerli kurallar**: [rules/ dosyalarından yalnız bu işe değenler]
 
 ## Test Planı

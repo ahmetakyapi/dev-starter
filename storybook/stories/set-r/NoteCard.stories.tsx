@@ -30,7 +30,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kısa not ya da gönderi: avatar, ad, @kullanıcı · göreli zaman, sağ üstte kaynak ikonu; boş satırlarda paragraflanan metin, isteğe oynat butonlu poster, altta yanıt / yeniden paylaş / beğeni. Her kart `<article>`, adı yazar + zaman. `NoteList` 8 px aralıkla dizer. Sakin Akış turundan (yalnız davranış).",
+          "Kısa not ya da gönderi: avatar, ad, @kullanıcı · göreli zaman, sağ üstte kaynak ikonu; boş satırlarda paragraflanan metin, isteğe oynat butonlu poster, altta yanıt / yeniden paylaş / beğeni. Her kart `<article>`, adı yazar + zaman. `NoteList` 8 px aralıkla dizer. Sakin Akış turu.",
       },
     },
   },

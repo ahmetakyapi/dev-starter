@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/motion/Reveal";
 import { testimonials } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
 import { TestimonialPicker } from "./TestimonialPicker";
@@ -13,9 +12,10 @@ export function Testimonials() {
   return (
     <section aria-labelledby="gorusler-baslik" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
       <SectionHeading id="gorusler-baslik" title={testimonials.title} />
-      <Reveal className="mt-12">
+      <div className="mt-12">
         <TestimonialPicker items={testimonials.items} label={testimonials.pick} />
-      </Reveal>
+      </div>
+      <p className="mt-4 px-4 text-center text-small text-muted">{testimonials.note}</p>
     </section>
   );
 }

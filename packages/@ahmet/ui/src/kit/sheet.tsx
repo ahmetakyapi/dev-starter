@@ -32,7 +32,7 @@ import { cn } from "../utils";
  * ve hafifçe genişler, sürüklenebilir olduğunu söyler. Eylem satırı
  * diyalogdaki gibi hafif gri bir kuyu.
  *
- * YAN PANEL ANATOMİSİ (2026-11, Auton referansı): `icon` başlığın solunda
+ * YAN PANEL ANATOMİSİ (2026-11): `icon` başlığın solunda
  * yumuşak karo (nesnenin kimliği: kanal, entegrasyon), `status` başlık
  * satırının sağında durum hapı ("Bağlı", "Açık"), başlık bandı saç
  * çizgisiyle içerikten ayrılır. Alt çubukta `footerStart` sola yaslanır:
@@ -43,6 +43,32 @@ import { cn } from "../utils";
  * İlk odak ve yerel kapanış `dialog.tsx` ile aynı: başka bir öğe için
  * `data-autofocus` (`autoFocus` istemcide işlemez), `<form method="dialog">`
  * gibi React'i atlayan kapanış da duruma yansır.
+ *
+ * Kullanım:
+ *
+ *   export function InviteSheet() {
+ *     const [open, setOpen] = useState(false);
+ *     return (
+ *       <div>
+ *         <button type="button" onClick={() => setOpen(true)} className="min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong">
+ *           Kişi Davet Et
+ *         </button>
+ *         <Sheet
+ *           open={open}
+ *           onOpenChange={setOpen}
+ *           title="Kişi Davet Et"
+ *           description="Davet bağlantısı e-posta ile gider."
+ *           footer={
+ *             <button type="button" onClick={() => setOpen(false)} className="min-h-11 rounded-lg bg-primary px-4 text-small font-medium text-on-primary">
+ *               Daveti Gönder
+ *             </button>
+ *           }
+ *         >
+ *           <input type="email" aria-label="E-posta" placeholder="ad@ornek.example" className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-small text-strong" />
+ *         </Sheet>
+ *       </div>
+ *     );
+ *   }
  */
 
 /* ---- Sürükleme fiziği (Zanaat turu; kendi uygulamamız) ----
@@ -298,7 +324,7 @@ export function Sheet({
         ) : null}
         <header className={cn("flex items-start gap-3 px-5", bottom ? "pt-1" : "border-b border-line-soft pt-4 pb-4")}>
           {icon ? (
-            <span aria-hidden className="inline-grid size-10 shrink-0 place-items-center rounded-lg bg-surface text-strong ring-1 ring-line [&_svg]:size-5">
+            <span aria-hidden className="inline-grid size-10 shrink-0 place-items-center max-[22.5rem]:hidden rounded-lg bg-surface text-strong ring-1 ring-line [&_svg]:size-5">
               {icon}
             </span>
           ) : null}

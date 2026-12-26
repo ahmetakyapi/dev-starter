@@ -301,6 +301,7 @@ SHARED_TEMPLATE_FILES=(
   "tests/palette.test.ts" "tests/theme.test.ts" "tests/utils.test.ts" "tests/validation.test.ts"
 )
 DRIFTED=0
+cmp -s snippets/ui/empty-state.tsx templates/landing/components/ui/EmptyState.tsx || { fail "templates/landing/components/ui/EmptyState.tsx, snippets/ui/empty-state.tsx ile ayni olmali"; DRIFTED=$((DRIFTED + 1)); }
 for f in "${SHARED_TEMPLATE_FILES[@]}"; do
   L="templates/landing/$f"; F="templates/nextjs-fullstack/$f"
   if [ ! -f "$L" ] || [ ! -f "$F" ]; then
@@ -1004,9 +1005,28 @@ for d in evals/*/; do
   TARGET=$(node -e "const c=require('./${d}eval.json');process.stdout.write(c.target||'')")
   if [ -n "$TARGET" ] && [ ! -f "$TARGET" ]; then fail "eval $name: hedef dosya yok → $TARGET"; fi
   [ -f "${d}grader.md" ] || fail "eval $name: grader.md yok"
+  if [ -f "${d}scan-check.mjs" ]; then
+    SC_OUT=$(node "${d}scan-check.mjs" --self-test 2>&1) && pass "eval $name: scan-check oz-sinamasi gecti" || fail "eval $name scan-check kirik: $(echo "$SC_OUT" | tail -n +2 | head -3 | tr '\n' ' ')"
+  fi
   HOLD=$(find "${d}holdout" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')
   [ "$HOLD" -ge 1 ] || warn "eval $name: saklı ornek yok (holdout/) — ezber olculemez"
 done
+
+# Komutlar, wrapper'lar ve skill'ler ~/dev-starter/... yolunu kullanir. O yol
+# baska bir klona cozuluyorsa her oturum eski dosyalari calistirir. Ayni deponun
+# worktree'si sayilir (git ortak dizini ayni). Yol hic yoksa (CI) sessiz.
+common_dir() {
+  local dir="$1" git_dir
+  git_dir=$(git -C "$dir" rev-parse --git-common-dir 2>/dev/null) || git_dir="."
+  (cd "$dir" 2>/dev/null && cd "$git_dir" 2>/dev/null && pwd -P)
+}
+if [ -e "$HOME/dev-starter" ]; then
+  if [ "$(common_dir "$HOME/dev-starter")" = "$(common_dir "$REPO_ROOT")" ]; then
+    pass "~/dev-starter bu depoya cozuluyor"
+  else
+    warn "~/dev-starter baska bir klona cozuluyor ($(cd "$HOME/dev-starter" 2>/dev/null && pwd -P)). Komutlar oradaki dosyalari okur. Duzeltme: bash \"$REPO_ROOT/machine/bootstrap.sh\" (eski baglantiyi yedekler; once --dry-run)"
+  fi
+fi
 
 # README istatistik gorselleri rehber ve kayit SAYISINI basar: yeni bir
 # rehber ya da mistakes kaydi ekleyip `readme:assets`i unutan commit CI'da

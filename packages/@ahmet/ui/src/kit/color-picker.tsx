@@ -25,8 +25,16 @@ import { cn } from "../utils";
  * odak çıkışında uygulanır; geçersiz yazım eski renge döner, sessizce
  * yanlış renk kaydetmez.
  *
- *   <ColorPicker label="Etiket Rengi" defaultValue="#3b82f6"
- *     presets={[{ value: "#3b82f6", label: "Gök Mavisi" }, …]} name="renk" />
+ *   <ColorPicker
+ *     label="Etiket Rengi"
+ *     name="renk"
+ *     defaultValue="#3b82f6"
+ *     presets={[
+ *       { value: "#3b82f6", label: "Gök Mavisi" },
+ *       { value: "#10b981", label: "Zümrüt" },
+ *       { value: "#f59e0b", label: "Kehribar" },
+ *     ]}
+ *   />
  */
 
 type Preset = { value: string; label: string };

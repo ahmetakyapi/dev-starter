@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dört köşesinde vizör ayracı olan mono, büyük harfli kısa etiket; başlığın üstünde eyebrow. Hap rozetin teknik karşılığı: yoğun uygulama ekranında değil, görsel zeminli tanıtım sayfasında, sayfada bir ya da iki tane. Büyük harf `uppercase` CSS'iyle: `<html lang=\"tr\">` ise İ ve I doğru çıkar. Ayraçlar süstür. Sightline referans turundan.",
+          "Dört köşesinde vizör ayracı olan mono, büyük harfli kısa etiket; başlığın üstünde eyebrow. Hap rozetin teknik karşılığı: yoğun uygulama ekranında değil, görsel zeminli tanıtım sayfasında, sayfada bir ya da iki tane. Büyük harf `uppercase` CSS'iyle: `<html lang=\"tr\">` ise İ ve I doğru çıkar. Ayraçlar süstür.",
       },
     },
   },

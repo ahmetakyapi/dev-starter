@@ -6,7 +6,7 @@ import { cn } from "../utils";
 /**
  * İzin listesi: bir uygulamayı bağlama penceresinde "<Uygulama> şunları
  * yapabilecek" dökümü. Kullanıcı OAuth onayından önce neye izin verdiğini
- * satır satır okur. MailPulse'un bağlantı penceresinden alındı (yalnız yapı).
+ * satır satır okur.
  *
  * Her satır: onay ikonu + izin metni + erişim türü. `access` rozeti renkle
  * değil METİNLE söyler: "Okur" sönük, "Yazar" vurgulu çerçeveli; yazma
@@ -21,7 +21,7 @@ import { cn } from "../utils";
  * listeyi liste saymaz): ekran okuyucu "3 öğeden 1" der. İkon süs.
  * `headingLevel`: başlık düzeyi (varsayılan 3).
  *
- *   <PermissionList title="Kargo şunları yapabilecek" items={[{ id: "r", text: "Siparişleri okur", access: "read" }]} footnote="OAuth ile güvenli" />
+ *   <PermissionList title="Kargo Şunları Yapabilecek" items={[{ id: "r", text: "Siparişleri okur", access: "read" }]} footnote="OAuth ile güvenli" />
  */
 
 export type Permission = {

@@ -21,7 +21,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Sohbetin bağlam penceresi doluluğu: halka ve yüzde hapı; basınca aynı yüzey açılıp dökümü gösterir (sistem, mesajlar, araç sonuçları, dosyalar, kalan). Eşik aşılınca renk + ikon + durum cümlesi; isteğe “Özetle” eylemi. Sayıları uygulama verir, bileşen token saymaz. Halka `role=\"meter\"`, hap `aria-expanded`. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Sohbetin bağlam penceresi doluluğu: halka ve yüzde hapı; basınca aynı yüzey açılıp dökümü gösterir (sistem, mesajlar, araç sonuçları, dosyalar, kalan). Eşik aşılınca renk + ikon + durum cümlesi; isteğe “Özetle” eylemi. Sayıları uygulama verir, bileşen token saymaz. Halka `role=\"meter\"`, hap `aria-expanded`. Canlı Karo turu.",
       },
     },
   },

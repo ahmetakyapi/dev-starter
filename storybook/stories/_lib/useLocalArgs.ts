@@ -1,35 +1,46 @@
 import { useRef, useState } from "react";
-import { useArgs } from "storybook/preview-api";
+import { UPDATE_STORY_ARGS } from "storybook/internal/core-events";
+import { addons, useStoryContext } from "storybook/preview-api";
 
 /**
- * Hikaye argümanlarını güncelleyen kanca. `useArgs` yalnız Storybook arayüzünde
- * (kanal bağlıyken) çalışır; Vitest koşusunda (taşınabilir hikaye) hikaye bağlamı
- * olmadığı için ya atar ya da sessizce yutulur ve kontrollü bileşen (açık/kapalı,
- * seçili değer) hiç değişmez. Bu kanca değişikliği yerelde de tutar; kontrol
- * panelinden gelen yeni değer yerel değerin önüne geçer.
+ * Updates story args from inside a story. Controlled components (open/closed,
+ * selected value) need the change to stick in three places: the Storybook canvas,
+ * the docs page and portable stories in Vitest, so the value is held in React
+ * state and mirrored to the controls panel.
+ *
+ * `useArgs` cannot do the mirroring: once the story has rendered, Storybook drops
+ * the story context, so a re-render caused by our own React state threw and
+ * replaced the story with an error on the first click. Skipping `useArgs` there
+ * is no way out either (Storybook counts its hooks). `useStoryContext` is not
+ * counted: the story id is read while the context exists, then the update goes
+ * straight to the channel.
  */
-const IN_VITEST = typeof (globalThis as { __vitest_browser__?: unknown }).__vitest_browser__ !== "undefined";
-
-type Update = (patch: Record<string, unknown>) => void;
-const noUpdate: Update = () => {};
-const useNoUpdate = (): Update => noUpdate;
-const useArgsUpdate = (): Update => useArgs()[1] as Update;
-// Koşu ortamı süreç boyunca sabit: kanca modül yüklenirken bir kez seçilir.
-const useStorybookUpdate = IN_VITEST ? useNoUpdate : useArgsUpdate;
-
 export function useLocalArgs<T extends Record<string, unknown>>(args: T) {
-  const updateStorybook = useStorybookUpdate();
-  const [local, setLocal] = useState<Partial<T>>({});
-  const seen = useRef<Partial<T>>({});
-  const merged: T = { ...args };
-  for (const key of Object.keys(local) as (keyof T)[]) {
-    // Panel aynı anahtarı ayrıca değiştirdiyse (args değişti) yerel değer geçersiz.
-    if (Object.is(args[key], seen.current[key])) merged[key] = local[key] as T[keyof T];
+  const storyId = useRef<string>(undefined);
+  try {
+    storyId.current = useStoryContext().id;
+  } catch {
+    /* React re-render or Vitest: keep the id captured on the first render. */
   }
+  const local = useRef<Partial<T>>({});
+  const [, rerender] = useState(0);
+  // Values sent to Storybook that have not come back as args yet. Args trail behind fast
+  // typing, so an echo of an older keystroke must not overwrite the newer local value.
+  const pending = useRef<Partial<Record<keyof T, unknown[]>>>({});
+  const previous = useRef<T>(args);
+  for (const key of Object.keys(local.current) as (keyof T)[]) {
+    if (Object.is(args[key], previous.current[key])) continue;
+    const echo = pending.current[key]?.indexOf(args[key]) ?? -1;
+    if (echo >= 0) pending.current[key]?.splice(0, echo + 1);
+    else delete local.current[key]; // edited in the controls panel: it wins
+  }
+  previous.current = args;
+  const merged: T = { ...args, ...local.current };
   const update = (patch: Partial<T>) => {
-    seen.current = { ...seen.current, ...Object.fromEntries(Object.keys(patch).map((k) => [k, args[k as keyof T]])) } as Partial<T>;
-    setLocal((current) => ({ ...current, ...patch }));
-    updateStorybook(patch as Record<string, unknown>);
+    local.current = { ...local.current, ...patch };
+    for (const key of Object.keys(patch) as (keyof T)[]) (pending.current[key] ??= []).push(patch[key]);
+    rerender((n) => n + 1);
+    if (storyId.current) addons.getChannel().emit(UPDATE_STORY_ARGS, { storyId: storyId.current, updatedArgs: patch });
   };
   return [merged, update] as const;
 }

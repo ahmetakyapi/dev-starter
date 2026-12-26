@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanın ortasında yüzen hap: arama ikonu, giriş, isteğe seçim hapı, koyu gönder ve altından uzanan vurgu yayı. Altında kapsam çipleri (`aria-pressed`): açık olan dolu ve ×, kapalılar soluk ve +. Boşken gönder odağı girişe verir. Manzara turundan (yalnız davranış ve yapı).",
+          "Kahramanın ortasında yüzen hap: arama ikonu, giriş, isteğe seçim hapı, koyu gönder ve altından uzanan vurgu yayı. Altında kapsam çipleri (`aria-pressed`): açık olan dolu ve ×, kapalılar soluk ve +. Boşken gönder odağı girişe verir. Manzara turu.",
       },
     },
   },

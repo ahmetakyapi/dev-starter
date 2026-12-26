@@ -27,6 +27,15 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  * metne çeviren bir liste: her satır "Hareket · 480 / 600 kcal · %80".
  * Erişilebilirlik: çizim `aria-hidden`; aynı bilgi listede gerçek metin.
  * `layout="stack"` listeyi alta, `"row"` yana koyar (`sm` üstü).
+ *
+ *   <ActivityRings
+ *     title="Bugünkü Hedefler"
+ *     rings={[
+ *       { label: "Hareket", value: 480, goal: 600, unit: "kcal", series: 1 },
+ *       { label: "Egzersiz", value: 42, goal: 30, unit: "dk", series: 2 },
+ *       { label: "Ayakta", value: 9, goal: 12, unit: "saat", series: 3 },
+ *     ]}
+ *   />
  */
 
 export type ActivityRing = {
@@ -162,7 +171,7 @@ export function ActivityRings({
       </div>
 
       {showList ? (
-        <ul aria-label={title} className="grid w-full min-w-0 gap-1.5">
+        <ul aria-label={title} className="grid grid-cols-[minmax(0,1fr)] w-full min-w-0 gap-1.5">
           {rings.map((ring) => {
             const p = ratio(ring);
             const done = p >= 1;
@@ -170,7 +179,7 @@ export function ActivityRings({
               <li key={ring.label} className="flex items-center gap-3 rounded-lg bg-overlay px-3 py-2.5 shadow-raised">
                 <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full", SERIES_BG[ring.series - 1])} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-small text-muted">{ring.label}</span>
+                  <span className="block text-small text-pretty text-muted">{ring.label}</span>
                   <span className="block text-base font-semibold text-strong tabular-nums">
                     {prefix(ring.unit)}
                     {number.format(ring.value)}

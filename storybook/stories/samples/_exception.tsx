@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { FlatShell } from "./_approval";
 
 /**
- * İstisna çözümü (Clearbill görselinden YAPI ve akış; ad, metin, veri kurgusal):
+ * İstisna çözümü (ad, metin, veri kurgusal):
  * fatura işleme hattında otomatik kontrolden geçemeyen bir kaydı insan çözer.
  *
  * - Üst bant: durum, sorumlu, sonraki eylem, risk (tek satır, dört alan).
@@ -57,7 +57,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0 px-4 py-3 sm:px-5">
       <dt className="text-small font-medium text-muted">{label}</dt>
-      <dd className="mt-0.5 truncate text-base font-semibold text-strong">{children}</dd>
+      <dd className="mt-0.5 text-base font-semibold text-strong">{children}</dd>
     </div>
   );
 }
@@ -117,7 +117,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
     <FlatShell brand="Fatura Hattı" logo={<ShieldAlert />} groups={NAV} current="#istisnalar" user={{ name: "Deniz Arda", detail: "Hesaplar Ödenecek" }}>
       <div className="flex w-full min-w-0 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-7">
         <nav aria-label="Yol" className="flex flex-wrap items-center gap-1.5 text-small text-muted">
-          <a href="#istisnalar" className="rounded-sm hover:text-strong hover:underline">
+          <a href="#istisnalar" className="inline-flex min-h-11 items-center rounded-sm hover:text-strong hover:underline pointer-fine:min-h-6">
             İstisnalar
           </a>
           <span aria-hidden>/</span>
@@ -133,7 +133,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
               <Badge tone={p.tone} dot>
                 {p.badge}
               </Badge>
-              <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body">ÖRNEK VERİ</span>
+              <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body">Örnek Veri</span>
             </h1>
             <p className="mt-1 text-base text-muted">Fatura F-2026-0481 · Mavi Liman Ticaret · ₺48.250</p>
           </div>
@@ -217,10 +217,10 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
                 title="Neden Önce"
                 severity={phase === "kabul" ? "low" : "critical"}
                 factors={[
-                  { label: "Vergi numarası", value: "Uyuşmuyor", hint: "3. grup: 2560 ≠ 2650", tone: "danger" },
+                  { label: "Vergi Numarası", value: "Uyuşmuyor", hint: "3. grup: 2560 ≠ 2650", tone: "danger" },
                   { label: "Tutar", value: "₺48.250", hint: "Aylık ortalamanın 3 katı", tone: "warning" },
-                  { label: "Banka hesabı", value: "Değişmiş", hint: "Son faturadan farklı IBAN", tone: "warning" },
-                  { label: "Tedarikçi geçmişi", value: "14 temiz fatura" },
+                  { label: "Banka Hesabı", value: "Değişmiş", hint: "Son faturadan farklı IBAN", tone: "warning" },
+                  { label: "Tedarikçi Geçmişi", value: "14 temiz fatura" },
                 ]}
               />
             </div>

@@ -76,8 +76,8 @@ export type HeroLine = { text: string; /** Degrade mürekkep: yalnızca kısa bi
 export type HeroStat = { value: string; label: string };
 
 export type HeroCell =
-  | { kind: "stat"; value: string; label: string }
-  | { kind: "feature"; title: string; body: string; icon: LucideIcon };
+  | { kind: "stat"; value: string; label: string; /** Sayının gidişatı (ÖRNEK). */ trend: readonly number[] }
+  | { kind: "feature"; title: string; body: string; icon: LucideIcon; rows: readonly { label: string; meta: string }[] };
 
 export type HeroImage = {
   /** `public/` altındaki yol. Dosya yoksa düzen düz bir yüzeye düşer. */
@@ -91,6 +91,11 @@ export type HeroImage = {
  * showcase düzeninin canlı panosu (ÖRNEK veri). Huni aşamaları büyükten
  * küçüğe; `weekly` son yedi günün kapanan talepleri, toplamı `closed.value`.
  */
+export type HeroBoardLead = { title: string; value: string; caption: string } & (
+  | { kind: "calendar"; /** `from`: 0 is the first of `closed.days`. */ rows: readonly { label: string; stays: readonly { name: string; from: number; nights: number }[] }[] }
+  | { kind: "plots"; /** Levels below `low` are marked with `lowLabel`. */ low: number; lowLabel: string; plots: readonly { label: string; level: number }[] }
+);
+
 export type HeroBoard = {
   sample: true;
   title: string;
@@ -100,7 +105,11 @@ export type HeroBoard = {
   funnel: { title: string; rateLabel: string; stages: readonly { label: string; value: number }[] };
   closed: { title: string; value: string; delta: string; weekly: readonly number[]; days: readonly string[] };
   thread: { title: string; pending: string; steps: readonly { label: string; time: string }[] };
+  /** Takes the place of the funnel when the product is better shown by a calendar or a level map. */
+  lead?: HeroBoardLead;
 };
+
+export type StageScene = { title: string; rows: readonly { label: string; detail: string }[] };
 
 export const hero = {
   /* VARSAYILAN `showcase`: ürünün kendisi ilk ekranda canlı duruyor
@@ -110,7 +119,7 @@ export const hero = {
   /** Parçacık arka planı (R3F). Kapalıysa yalnızca CSS ışıması kalır. */
   scene: true,
   /** Üst künye: en fazla bir tane, kısa. Boş dizgi verilirse basılmaz. */
-  eyebrow: "Ekipler İçin İş Akışı",
+  eyebrow: "Ekipler için İş Akışı",
   title: [{ text: "Dağınık İşleri" }, { text: "Tek Akışta Topla", ink: true }],
   description: SITE_DESCRIPTION,
   primary: { label: nav.cta.label, href: nav.cta.href },
@@ -126,7 +135,7 @@ export const hero = {
   },
   /** live-data: sayılar ve hangi tarihe ait oldukları (ÖRNEK veri). */
   stats: {
-    asOf: "2026-10-01",
+    asOf: "2026-10-04",
     items: [
       { value: "2.418", label: "Aktif Ekip" },
       { value: "%38", label: "Daha Kısa Teslim Süresi" },
@@ -140,16 +149,43 @@ export const hero = {
       title: "Tek Gelen Kutusu",
       body: "E-posta, form ve sohbetten gelen talepler aynı listeye düşer.",
       icon: Inbox,
+      rows: [
+        { label: "Ekim Faturasının Kopyası", meta: "E-posta" },
+        { label: "Teslim Adresi Değişikliği", meta: "Sohbet" },
+        { label: "Yeni Kullanıcı Daveti", meta: "Web Formu" },
+        { label: "Sipariş #8812 iptali", meta: "API" },
+      ],
     },
-    { kind: "stat", value: "%38", label: "Daha Kısa Teslim Süresi" },
-    { kind: "stat", value: "2.418", label: "Aktif Ekip" },
+    { kind: "stat", value: "%38", label: "Daha Kısa Teslim Süresi", trend: [4, 9, 12, 19, 24, 31, 38] },
+    { kind: "stat", value: "2.418", label: "Aktif Ekip", trend: [1610, 1745, 1880, 2010, 2150, 2290, 2418] },
     {
       kind: "feature",
       title: "Haftalık Özet",
       body: "Biten, takılan ve yeni gelen işler pazartesi sabahı tek sayfada.",
       icon: CalendarCheck,
+      rows: [
+        { label: "Biten", meta: "42" },
+        { label: "Takılan", meta: "3" },
+        { label: "Yeni Gelen", meta: "57" },
+      ],
     },
   ],
+  /** showcase: başlığın altındaki sekmeler; her biri panonun bir görünümü. */
+  views: { label: "Ürün Görünümü", funnel: "Huni", thread: "Akış", week: "Hafta" },
+  /** live-data: büyük rakamın künyesi (rakam ve haftalık seyir `board.closed`ten). */
+  trend: { title: "Günlere Göre Kapanan Talep", note: "Geçen Haftaya Göre" },
+  /** minimal: başlığın yanındaki son yazılar (ÖRNEK kayıtlar, en yeni üstte). */
+  entries: {
+    sample: true,
+    title: "Son Değişiklikler",
+    items: [
+      { date: "2026-09-28", kind: "Yeni", title: "Talep İçindeki Kararlar Aramada Çıkıyor", href: "#ozellikler" },
+      { date: "2026-09-14", kind: "İyileştirme", title: "Atama Kuralları Sürüklenerek Sıralanıyor", href: "#ozellikler" },
+      { date: "2026-08-31", kind: "Belge", title: "E-posta Adresini Bağlama Rehberi", href: "#nasil" },
+      { date: "2026-08-17", kind: "Yeni", title: "Hafta Özeti Pazartesi Sabahı Geliyor", href: "#ozellikler" },
+      { date: "2026-08-03", kind: "İyileştirme", title: "Ek Dosyalar Talebin İçinde Açılıyor", href: "#ozellikler" },
+    ],
+  },
   /** showcase: başlığın altındaki canlı pano. */
   board: {
     sample: true,
@@ -184,6 +220,33 @@ export const hero = {
       ],
     },
   },
+  /** scroll-stage: sahnenin üç hali; sırası `stage` cümleleriyle aynı (ÖRNEK). */
+  stageScenes: [
+    {
+      title: "Gelen Kutusu",
+      rows: [
+        { label: "Ekim Faturasının Kopyası", detail: "E-posta" },
+        { label: "Teslim Adresi Değişikliği", detail: "Sohbet" },
+        { label: "Yeni Kullanıcı Daveti", detail: "Web Formu" },
+      ],
+    },
+    {
+      title: "Sahip ve Tarih",
+      rows: [
+        { label: "Ekim Faturasının Kopyası", detail: "Nil Aydın · Bugün" },
+        { label: "Teslim Adresi Değişikliği", detail: "Onur Tekin · Yarın" },
+        { label: "Yeni Kullanıcı Daveti", detail: "Ece Karataş · Cuma" },
+      ],
+    },
+    {
+      title: "Haftalık Özet",
+      rows: [
+        { label: "Biten", detail: "42 iş" },
+        { label: "Takılan", detail: "3 iş" },
+        { label: "Sonraki Haftaya Kalan", detail: "12 iş" },
+      ],
+    },
+  ],
   /** scroll-stage: kaydırdıkça sırayla gelen üç cümle. */
   stage: [
     "Talepler tek bir gelen kutusunda toplanır.",
@@ -203,6 +266,10 @@ export const hero = {
   stats: { asOf: string; items: readonly HeroStat[] };
   bento: readonly HeroCell[];
   stage: readonly [string, string, string];
+  stageScenes: readonly [StageScene, StageScene, StageScene];
+  views: { label: string; funnel: string; thread: string; week: string };
+  trend: { title: string; note: string };
+  entries: { sample: true; title: string; items: readonly { date: string; kind: string; title: string; href: string }[] };
   board: HeroBoard;
 };
 
@@ -219,11 +286,35 @@ export const heroScenes = {
   gallery: {
     sample: true,
     input: { label: "Ekip Kodunu Yaz", placeholder: "Ör. DESTEK", defaultValue: "DESTEK" },
-    presetsLabel: "Hazır Bir İfade Seç",
+    presetsLabel: "Hazır Bir Arama Seç",
     presets: [
-      { value: "gecikmiş iade", label: "Gecikmiş İade" },
-      { value: "fatura itirazı", label: "Fatura İtirazı" },
-      { value: "kargo hasarı", label: "Kargo Hasarı" },
+      {
+        value: "gecikmiş iade",
+        label: "Gecikmiş İade",
+        results: [
+          { title: "Talep #1042 · İade Bekliyor", detail: "Muhasebe · 2 gündür açık", value: "%94 Eşleşme" },
+          { title: "Talep #1038 · İade Onaylandı", detail: "Destek · dün kapandı", value: "%88 Eşleşme" },
+          { title: "Talep #1021 · Kısmi İade", detail: "Destek · geçen hafta", value: "%71 Eşleşme" },
+        ],
+      },
+      {
+        value: "fatura itirazı",
+        label: "Fatura İtirazı",
+        results: [
+          { title: "Talep #1051 · Çift Çekim İtirazı", detail: "Muhasebe · 1 gündür açık", value: "%92 Eşleşme" },
+          { title: "Talep #1033 · Tutar Düzeltildi", detail: "Muhasebe · dün kapandı", value: "%85 Eşleşme" },
+          { title: "Talep #1017 · Vergi Bilgisi Hatası", detail: "Destek · geçen hafta", value: "%68 Eşleşme" },
+        ],
+      },
+      {
+        value: "kargo hasarı",
+        label: "Kargo Hasarı",
+        results: [
+          { title: "Talep #1047 · Ezik Koli", detail: "Operasyon · bugün açıldı", value: "%96 Eşleşme" },
+          { title: "Talep #1029 · Değişim Gönderildi", detail: "Destek · dün kapandı", value: "%83 Eşleşme" },
+          { title: "Talep #1012 · Tutanak Bekliyor", detail: "Operasyon · geçen hafta", value: "%66 Eşleşme" },
+        ],
+      },
     ],
     request: {
       method: "GET",
@@ -235,23 +326,27 @@ export const heroScenes = {
       ],
     },
     runLabel: "Sorguyu Çalıştır",
-    results: [
-      { title: "Talep #1042 · İade Bekliyor", detail: "Muhasebe · 2 gündür açık", value: "0,94" },
-      { title: "Talep #1038 · İade Onaylandı", detail: "Destek · dün kapandı", value: "0,88" },
-      { title: "Talep #1021 · Kısmi İade", detail: "Destek · geçen hafta", value: "0,71" },
-    ],
   },
-  /** framed: sağ paneldeki tablo ve altındaki çizgili entegrasyon satırı. */
+  /** framed: yetenek tablosu ve altındaki çizgili entegrasyon satırı. */
   framed: {
     badge: "Hepsi Tek Yerde",
+    caption: "Yetenekler ve bulundukları plan",
+    columns: { name: "Yetenek", does: "Ne Yapar", plan: "Plan" },
+    rows: [
+      { name: "Tek Gelen Kutusu", does: "E-posta, form ve sohbet aynı listeye düşer", plan: "Başlangıç" },
+      { name: "Atama Kuralları", does: "Her talep doğru kişiye kendiliğinden atanır", plan: "Başlangıç" },
+      { name: "Haftalık Özet", does: "Biten ve takılan işler pazartesi tek sayfada", plan: "Başlangıç" },
+      { name: "Kararların Kaydı", does: "Bir kararın nedeni işin yanında yazılı kalır", plan: "Ekip" },
+      { name: "Rol Tabanlı Erişim", does: "Kimin neyi göreceği tek yerden ayarlanır", plan: "Ekip" },
+    ],
     toolsLabel: "Kullandığın Araçlarla Çalışır",
-    tools: ["Defter", "Kargoya", "Not Kutusu", "Sohbet"],
+    tools: ["Defter", "Kargo Takibi", "Not Kutusu", "Sohbet"],
     more: { label: "Bütün Entegrasyonlar", href: "#ozellikler" },
   },
   /** prompt: niyet çubuğu ve altındaki kayan şablon kartları. */
   prompt: {
     badge: "Akıllı İş Planlayıcı",
-    placeholder: "Ör. iade taleplerini muhasebeye yönlendir",
+    placeholder: "Ör. iade akışı kur",
     submitLabel: "Akışı Kur",
     scopes: [
       { value: "e-posta", label: "E-posta" },
@@ -267,6 +362,9 @@ export const heroScenes = {
       { title: "Kargo Takibi", tag: "Operasyon", rating: 4.5, meta: "7 Adım", price: "3 dk", unit: "kurulum", scene: "meadow" },
     ],
     cardAction: "Şablonu Aç",
+    listLabel: "Hazır akış şablonları",
+    /** Shown when the empty field is sent. */
+    emptyMessage: "Önce ne kurmak istediğini bir cümleyle yaz.",
   },
   /** vista: iki alt köşedeki cam künye kartları (en çok iki). */
   vista: {
@@ -278,18 +376,20 @@ export const heroScenes = {
   /** flow: görsel panelde bir talebin izi ve asistanın konuşması. */
   flow: {
     sample: true,
-    badge: "El İşini Aşan Ekipler İçin",
+    badge: "Elle Takibin Yetmediği Ekipler için",
+    /** Icon of the trace header. */
+    icon: "truck",
     trace: {
-      title: "Teslimat Gecikmesi Algılandı",
+      title: "Teslimat Gecikti",
       subtitle: "Talep #1042 · 2 dk önce",
       label: "İş Akışı",
       steps: [
-        { title: "Sorun Algılandı", detail: "Müşteri gecikmeyi bildirdi", time: "09.42", tone: "danger" },
-        { title: "Asistan İnceledi", detail: "Sipariş, stok ve kargo okundu", time: "09.42", tone: "primary" },
+        { title: "Gecikme Bildirildi", detail: "Müşteri gecikmeyi bildirdi", time: "09.42", tone: "danger" },
+        { title: "Asistan İnceledi", detail: "Sipariş, stok ve kargo bilgisine bakıldı", time: "09.42", tone: "primary" },
         { title: "Kargo Güncellendi", detail: "En yakın depodan yeniden çıkış", time: "09.43", tone: "success" },
         { title: "Müşteriye Haber Verildi", detail: "E-posta ve kısa mesaj", time: "09.44", tone: "warning" },
       ],
-      result: { title: "Çözüldü", detail: "Bütün kayıtlar eşitlendi", time: "2 dk" },
+      result: { title: "Çözüldü", detail: "Bütün kayıtlar güncellendi", time: "2 dk" },
     },
     chat: {
       title: "Asistan",
@@ -306,9 +406,15 @@ export const heroScenes = {
   devices: {
     sample: true,
     badge: "Yeni",
-    badgeText: "Erken Erişime Katıl",
+    badgeText: "Erken Erişim Açıldı",
     greeting: "Günaydın Deniz",
-    score: { value: 72, label: "Akış Sağlığı" },
+    rowLabel: "Uygulamanın üç ekranı: zamanında biten işler, ana ekran ve kısayollar",
+    queueTitle: "Sırada",
+    tipTitle: "Bütün İşlerin Tek Ekranda",
+    tipText: "Talep, görev ve kargo bir arada; bir şey değişince bildirim gelir.",
+    /** Right screen icon arc; names are resolved in the component. */
+    arc: ["inbox", "calendar", "truck", "repeat", "bell", "message"],
+    score: { value: 72, label: "Zamanında Biten" },
     figures: [
       { label: "Açık Talep", value: "128", delta: "−%12" },
       { label: "Bu Hafta Kapanan", value: "640", delta: "+%9" },
@@ -321,14 +427,60 @@ export const heroScenes = {
   },
 } as const;
 
+/* ── Hero props ────────────────────────────────────────────────────────── */
+
+/**
+ * Every hero accepts optional `copy` and `scene` props. Without them it renders
+ * `hero` and `heroScenes` above, so editing this file is still all a project needs.
+ */
+export type HeroCopy = {
+  eyebrow: string;
+  title: readonly HeroLine[];
+  description: string;
+  primary: Link;
+  secondary: Link | null;
+  meta: string;
+  image: HeroImage | null;
+  stats: { asOf: string; items: readonly HeroStat[] };
+  bento: readonly HeroCell[];
+  stage: readonly [string, string, string];
+  stageScenes: readonly [StageScene, StageScene, StageScene];
+  trend: { title: string; note: string };
+  entries: { sample: true; title: string; items: readonly { date: string; kind: string; title: string; href: string }[] };
+  board: HeroBoard;
+};
+
+export type HeroProps<Scene = never> = { copy?: Partial<HeroCopy>; scene?: Scene };
+
+/** Literal types of the sample scenes widened; keys that name a variant keep their union. */
+type Widen<T, K = ""> = K extends "tone" | "scene" | "from"
+  ? T
+  : T extends string
+    ? string
+    : T extends number
+      ? number
+      : T extends boolean
+        ? boolean
+        : T extends readonly (infer Item)[]
+          ? readonly Widen<Item>[]
+          : T extends object
+            ? { readonly [P in keyof T]: Widen<T[P], P> }
+            : T;
+
+export type HeroScene<Name extends keyof typeof heroScenes> = Widen<(typeof heroScenes)[Name]>;
+export type CornerScene = { contents: readonly Link[] };
+export type LiveDataScene = { closed: HeroBoard["closed"] };
+
 /* ── Logo şeridi ───────────────────────────────────────────────────────── */
 
 /** Uydurma müşteri adları: işaretleri `components/sections/Logos.tsx` adından üretir. */
 export const logos = {
   title: "Bu Ekipler Her Gün Kullanıyor",
+  note: "Firma adları örnektir.",
   names: ["Kuzey Lojistik", "Mavera", "Ilgaz Gıda", "Pervane", "Lodos Yazılım", "Demirhan", "Selvi Sağlık", "Karafil"],
   /** Şeridin altındaki durdurma denetimi (WCAG 2.2.2). */
   pause: "Şeridi Durdur",
+  resume: "Şeridi Sürdür",
 } as const;
 
 /* ── Özellikler (bento) ────────────────────────────────────────────────── */
@@ -362,8 +514,9 @@ export type FeatureDemo =
 export type Feature = { title: string; body: string; demo: FeatureDemo };
 
 export const features = {
-  title: "Bir İşin Başından Sonuna Kadar",
-  description: "Talep geldiği andan teslim edildiği güne kadar her adım aynı yerde.",
+  // The escaped no-break space keeps the idiom "Baştan Sona" on one line.
+  title: "Her İş Baştan\u00a0Sona Tek Yerde",
+  description: "Talebin geldiği andan işin bittiği güne kadar her adımı görürsün.",
   items: [
     {
       title: "Tek Gelen Kutusu",
@@ -379,24 +532,24 @@ export const features = {
         ],
         ages: ["Şimdi", "4 Dk", "11 Dk"],
         items: [
-          { source: "E-posta", title: "Ekim faturasının kopyası", from: "Kuzey Lojistik" },
-          { source: "Sohbet", title: "Teslim adresi değişikliği", from: "Ilgaz Gıda" },
-          { source: "Web Formu", title: "Yeni kullanıcı daveti", from: "Pervane" },
-          { source: "API", title: "Sipariş #8812 iptal edildi", from: "Mavera" },
-          { source: "E-posta", title: "Sözleşme yenileme sorusu", from: "Selvi Sağlık" },
-          { source: "Sohbet", title: "Rapor indirilemiyor", from: "Lodos Yazılım" },
+          { source: "E-posta", title: "Ekim Faturasının Kopyası", from: "Kuzey Lojistik" },
+          { source: "Sohbet", title: "Teslim Adresi Değişikliği", from: "Ilgaz Gıda" },
+          { source: "Web Formu", title: "Yeni Kullanıcı Daveti", from: "Pervane" },
+          { source: "API", title: "Sipariş #8812 İptal Edildi", from: "Mavera" },
+          { source: "E-posta", title: "Sözleşme Yenileme Sorusu", from: "Selvi Sağlık" },
+          { source: "Sohbet", title: "Rapor İndirilemiyor", from: "Lodos Yazılım" },
         ],
       },
     },
     {
-      title: "Sahiplik Kuralları",
+      title: "Atama Kuralları",
       body: "Her talep yazdığın kurala göre doğru kişiye atanır.",
       demo: {
         kind: "rules",
         rules: [
-          { match: "Fatura", owner: "Derya Aksoy", team: "Muhasebe" },
-          { match: "İade", owner: "Kaan Yıldırım", team: "Destek" },
-          { match: "Hata", owner: "Selin Ekinci", team: "Ürün" },
+          { match: "Fatura", owner: "Nil Aydın", team: "Muhasebe" },
+          { match: "İade", owner: "Onur Tekin", team: "Destek" },
+          { match: "Hata", owner: "Ece Karataş", team: "Ürün" },
         ],
       },
     },
@@ -428,14 +581,14 @@ export const features = {
         status: "Ertelendi",
         noteTitle: "Karar Notu",
         notes: [
-          { text: "Teslim 14 Kasım'a alındı, tedarikçi onayı bekleniyor.", author: "Selin Ekinci", date: "12 Kasım" },
-          { text: "Ek maliyet bu çeyrekte değil, gelecek bütçede karşılanacak.", author: "Derya Aksoy", date: "13 Kasım" },
+          { text: "Teslim 14 Kasım'a alındı, tedarikçi onayı bekleniyor.", author: "Ece Karataş", date: "12 Kasım" },
+          { text: "Ek maliyet bu çeyrekte değil, gelecek bütçede karşılanacak.", author: "Nil Aydın", date: "13 Kasım" },
         ],
       },
     },
     {
       title: "Rol Tabanlı Erişim",
-      body: "Kim neyi görür, kim neyi değiştirir; ekip büyüdükçe ayar tek yerde.",
+      body: "Kimin neyi görüp değiştirebileceğini tek yerden ayarlarsın.",
       demo: {
         kind: "access",
         roles: ["Yönetici", "Üye", "Misafir"],
@@ -457,7 +610,7 @@ export const features = {
  */
 export const steps = {
   title: "Üç Adımda Hazır",
-  description: "Kurulum bir öğleden sonra sürmez; ilk talep birkaç dakika içinde düşer.",
+  description: "Kurulum beş dakika sürer; ilk talep hemen ardından listene düşer.",
   /** Sahnenin üst satırı: ürün parçasının adı. */
   sceneTitle: "Destek Akışı",
   // Adımın adı fiilin kendisi: "Adım 1" gibi bir etiket bilgi taşımaz.
@@ -530,6 +683,7 @@ export const testimonials = {
   title: "Kullananlar Ne Diyor",
   /** Kişi seçicinin ekran okuyucu adı. */
   pick: "Görüş Seç",
+  note: "Görüşler ve kişiler örnektir.",
   items: [
     {
       quote: "Üç ayrı araçtan bire indik. Pazartesi toplantısı artık kimin neyle uğraştığını sormakla geçmiyor.",
@@ -547,7 +701,7 @@ export const testimonials = {
       role: "Ürün Yöneticisi, Pervane",
     },
   ],
-} satisfies { title: string; pick: string; items: readonly Testimonial[] };
+} satisfies { title: string; pick: string; note: string; items: readonly Testimonial[] };
 
 /* ── Fiyatlar ──────────────────────────────────────────────────────────── */
 
@@ -565,18 +719,19 @@ export type Plan = {
 };
 
 export const pricing = {
-  title: "Ekibin Büyüdükçe Ölçeklenen Fiyat",
+  title: "Ekibinin Büyüklüğüne Göre Fiyat",
   description: "Küçük ekipler için ücretsiz; ihtiyaç arttıkça kişi başına öde.",
   /** Aylık / yıllık seçici. `saving` yıllık seçeneğin yanındaki kısa künye. */
-  billing: { label: "Ödeme Dönemi", monthly: "Aylık", yearly: "Yıllık", saving: "%20 Daha Az" },
+  billing: { label: "Ödeme Dönemi", monthly: "Aylık", yearly: "Yıllık", saving: "Yıllıkta %20 İndirim" },
   sample: true,
+  note: "Fiyatlar örnektir.",
   plans: [
     {
       name: "Başlangıç",
       price: { monthly: "₺0", yearly: "₺0" },
       period: { monthly: "Ay", yearly: "Ay" },
       description: "Beş kişiye kadar ekipler için.",
-      features: ["Tek Gelen Kutusu", "Üç Sahiplik Kuralı", "Haftalık Özet"],
+      features: ["Tek Gelen Kutusu", "Üç Atama Kuralı", "Haftalık Özet"],
       cta: nav.cta,
     },
     {
@@ -592,12 +747,12 @@ export const pricing = {
         "Öncelikli Destek",
       ],
       cta: { label: "Ekip Planına Geç", href: SIGNUP_HREF },
-      highlight: "En Çok Seçilen",
+      highlight: "Ekipler için",
     },
   ],
   enterprise: {
     name: "Kurumsal",
-    description: "Tek oturum açma, özel sözleşme ve ayrılmış destek ekibi.",
+    description: "Şirket hesabıyla giriş (SSO), özel sözleşme ve size özel destek ekibi.",
     cta: { label: "Satışla Görüş", href: "mailto:satis@example.com" },
   },
 } satisfies {
@@ -605,6 +760,7 @@ export const pricing = {
   description: string;
   billing: { label: string; monthly: string; yearly: string; saving: string };
   sample: boolean;
+  note: string;
   plans: readonly Plan[];
   enterprise: { name: string; description: string; cta: Link };
 };
@@ -617,20 +773,20 @@ export const faq = {
   contact: { label: "Soru Sor", href: "mailto:merhaba@example.com" },
   items: [
     {
-      question: "Ücretsiz plan ne kadar süre geçerli?",
+      question: "Ücretsiz Plan Ne Kadar Süre Geçerli?",
       answer: "Süre sınırı yok. Beş kişiyi aşana kadar ücretsiz planda kalabilirsin.",
     },
     {
-      question: "Verilerimi dışarı aktarabilir miyim?",
+      question: "Verilerimi Dışarı Aktarabilir miyim?",
       answer: "Evet. Bütün talepler ve kararlar CSV ve JSON olarak tek tıkla indirilir.",
     },
     {
-      question: "Mevcut e-posta adresimizi kullanabilir miyiz?",
+      question: "Mevcut E-posta Adresimizi Kullanabilir miyiz?",
       answer: "Evet. Adresini yönlendirmen yeterli; gelen e-postalar talebe dönüşür, yanıtlar aynı adresten gider.",
     },
     {
-      question: "Planı ay ortasında değiştirebilir miyim?",
-      answer: "Değiştirebilirsin. Fark, kalan günlere bölünerek bir sonraki faturaya yansır.",
+      question: "Planı Ay Ortasında Değiştirebilir miyim?",
+      answer: "Değiştirebilirsin. Fark, kalan gün sayısına göre hesaplanıp bir sonraki faturaya eklenir.",
     },
   ],
 } as const;
@@ -639,7 +795,7 @@ export const faq = {
 
 export const finalCta = {
   title: "İlk Akışını Bugün Kur",
-  description: "Kurulum beş dakika sürer, kredi kartı istenmez.",
+  description: "Ücretsiz planla başla, ekibini hazır olunca davet et.",
   primary: nav.cta,
   secondary: { label: "Satışla Görüş", href: "mailto:satis@example.com" },
 } as const;

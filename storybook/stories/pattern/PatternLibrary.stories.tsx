@@ -15,10 +15,9 @@ import {
 import { cn } from "@/lib/utils";
 
 /**
- * Desen kütüphanesi (patterncraft.fun'ın kütüphane deneyiminden: kategori,
- * arama, kartta canlı önizleme, "Önizle" ile bütün sayfaya uygula, tek
- * tıkla kopyala, favoriler). Onların desenleri sabit renkli; bizimkiler
- * token'dan çizilir, üst çubuktaki tema ve paletle hepsi birlikte döner.
+ * Desen kütüphanesi: kategori, arama, kartta canlı önizleme, "Önizle" ile
+ * bütün sayfaya uygula, tek tıkla kopyala, favoriler. Desenler token'dan
+ * çizilir, üst çubuktaki tema ve paletle hepsi birlikte döner.
  */
 
 type Filter = "Tümü" | PatternCategory | "Favoriler";

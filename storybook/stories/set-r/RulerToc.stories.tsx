@@ -4,15 +4,15 @@ import { RulerToc } from "@/components/ui/ruler-toc";
 
 const SECTIONS = [
   { id: "rt-hos-geldin", label: "Hoş Geldin" },
-  { id: "rt-randevu", label: "Randevu bağlantıları" },
-  { id: "rt-gorev", label: "Görev ayrıntısı" },
+  { id: "rt-randevu", label: "Randevu Bağlantıları" },
+  { id: "rt-gorev", label: "Görev Ayrıntısı" },
   { id: "rt-duyuru", label: "Duyurular" },
-  { id: "rt-baslangic", label: "Elindekiyle başla" },
-  { id: "rt-nasil", label: "Nasıl çalışır" },
-  { id: "rt-marka", label: "Marka dili" },
+  { id: "rt-baslangic", label: "Elindekiyle Başla" },
+  { id: "rt-nasil", label: "Nasıl Çalışır" },
+  { id: "rt-marka", label: "Marka Dili" },
   {
     id: "rt-afis",
-    label: "Afiş serisi",
+    label: "Afiş Serisi",
     preview: (
       <span aria-hidden className="grid h-16 w-40 grid-cols-3 gap-1 bg-surface p-1">
         <span className="rounded-sm bg-chart-1" />
@@ -54,7 +54,7 @@ const meta = {
       story: { inline: false, height: "640px" },
       description: {
         component:
-          "Uzun akışın sol kenarında sabit çizgi cetveli: her bölüm bir çizgi, okunan bölüm uzun ve koyu. İmleç cetvelin üstünde gezinince çizgiler çan eğrisiyle uzar (rAF yayı, yalnız hareket sürerken); satırda balon \"01 · Bölüm\" + isteğe önizleme. Tık bölüme kaydırır ve odağı taşır. Dar ekranda köşede \"01 Hoş Geldin\" butonu açılır liste olur. Sakin Akış turundan (yalnız davranış).",
+          "Uzun akışın sol kenarında sabit çizgi cetveli: her bölüm bir çizgi, okunan bölüm uzun ve koyu. İmleç cetvelin üstünde gezinince çizgiler çan eğrisiyle uzar (rAF yayı, yalnız hareket sürerken); satırda balon \"01 · Bölüm\" + isteğe önizleme. Tık bölüme kaydırır ve odağı taşır. Dar ekranda köşede \"01 Hoş Geldin\" butonu açılır liste olur. Sakin Akış turu.",
       },
     },
   },

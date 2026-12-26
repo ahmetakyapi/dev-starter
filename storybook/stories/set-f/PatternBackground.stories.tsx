@@ -22,7 +22,7 @@ const meta = {
     <section className="relative isolate grid min-h-[520px] place-items-center bg-page px-6 py-24 text-center">
       <PatternBackground {...args} />
       <div className="grid max-w-xl justify-items-center gap-5">
-        <h1 className="text-hero font-semibold tracking-tight text-balance text-strong">Siparişler tek ekranda.</h1>
+        <h1 className="text-hero font-semibold tracking-tight text-balance text-strong">Siparişler Tek Ekranda</h1>
         <p className="text-lead text-body">Web, toptan ve abonelik siparişleri aynı listede; kargoya çıkana kadar.</p>
         <Button>Ücretsiz Dene</Button>
       </div>

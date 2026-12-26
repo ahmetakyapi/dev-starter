@@ -20,7 +20,9 @@ import { cn } from "@/lib/utils";
  * soluk çizgi), dış köşeler yuvarlak, iç köşeler düz. Menü açıkken ok
  * döner (`data-popup-open`). Dokunmatikte ikisi de 44 px.
  *
- *   <SplitButton onClick={csv} items={[{ label: "Excel (.xlsx)", onSelect: xlsx }]}>CSV Olarak İndir</SplitButton>
+ *   <SplitButton onClick={() => {}} items={[{ label: "Excel (.xlsx)", onSelect: () => {} }]}>
+ *     CSV Olarak İndir
+ *   </SplitButton>
  */
 
 export type SplitItem = { label: string; onSelect: () => void; icon?: ReactNode; tone?: "default" | "danger"; disabled?: boolean };

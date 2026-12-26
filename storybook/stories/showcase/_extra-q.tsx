@@ -89,7 +89,7 @@ export function SergiSection() {
         description="Pusula üç adımı tek ekranda toplar; hangi işin kimde olduğunu sormana gerek kalmaz."
         layout="split"
       />
-      <StepTabs label="Pusula nasıl çalışır" steps={STEPS} autoPlay={6000} />
+      <StepTabs label="Pusula Nasıl Çalışır" steps={STEPS} autoPlay={6000} />
       <FeatureList
         items={[
           { id: "a", title: "Tek Gelen Kutusu", description: "Bütün kanallardan gelen talepler aynı listede, aynı etiketlerle.", icon: <Inbox />, color: 1 },
@@ -106,7 +106,7 @@ export function AgentHubPanel() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 pt-8">
       <SignalHub
-        label="Arka planda çalışan ajanlar (örnek)"
+        label="Arka Planda Çalışan Ajanlar (örnek)"
         mark={<Orb size={56} />}
         nodes={[
           { id: "a", name: "Gelen Kutusu", status: "Etkin", progress: 0.5, detail: `${OPEN_TICKETS.length} açık talep sıralanıyor`, icon: <Inbox /> },

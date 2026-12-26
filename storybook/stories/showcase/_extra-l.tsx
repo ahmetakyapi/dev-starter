@@ -136,7 +136,7 @@ export function ActivityWell() {
       <WellTitle id="ayar-etkinlik" hint="Hesapta yapılan değişiklikler değişmez bir günlüğe yazılır; yetkisiz deneme de görünür.">
         Hesap Etkinliği
       </WellTitle>
-      <AuditLog label="Hesap etkinliği" entries={ACTIVITY} />
+      <AuditLog label="Hesap Etkinliği" entries={ACTIVITY} />
     </Well>
   );
 }

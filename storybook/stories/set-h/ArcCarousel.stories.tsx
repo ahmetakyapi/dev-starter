@@ -20,13 +20,13 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kartlar büyük bir çemberin üst yayına dizilir: ortadaki dik ve tam parlak, kenara doğru eğilir, küçülür, söner. Dönüş dış katmanda (merkez çemberin altında), küçülme iç katmanda (kartın kendi ortası). Oklar, ←/→, Home/End, yan karta tıklama ve yatay sürükleme; tekerlek dinlenmez, kendiliğinden dönmez. Değişim \"3 / 8: Ad\" diye okunur. scrolltide.co turundan (WebGL yerine CSS dönüşümü).",
+          "Kartlar büyük bir çemberin üst yayına dizilir: ortadaki dik ve tam parlak, kenara doğru eğilir, küçülür, söner. Dönüş dış katmanda (merkez çemberin altında), küçülme iç katmanda (kartın kendi ortası). Oklar, ←/→, Home/End, yan karta tıklama ve yatay sürükleme; tekerlek dinlenmez, kendiliğinden dönmez. Değişim \"3 / 8: Ad\" diye okunur. WebGL yok, dönüş yalnız CSS dönüşümü.",
       },
     },
   },
   args: { items: ITEMS, label: "Duvar Kağıtları", visible: 3 },
   render: (args) => (
-    <div className="mx-auto max-w-5xl p-6">
+    <div className="mx-auto w-[min(64rem,100vw-2rem)] py-6">
       <ArcCarousel {...args} />
     </div>
   ),

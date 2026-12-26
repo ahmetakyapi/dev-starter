@@ -7,7 +7,7 @@ import { cn } from "../utils";
  * Sesli not çubuğu: mikrofon butonu, basınca kayıt çubuğuna açılır (süre
  * sayacı, canlı dalga formu, vazgeç, gönder). Yanında `VoiceNotePlayer`:
  * kaydedilmiş notun dalga formu, oynat/duraklat ve süre.
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  * NE ZAMAN: sohbet yazma alanında, destek formunda, saha notunda "yazmak
  * yerine söyle". NE ZAMAN DEĞİL: sesi anında yazıya çeviren dikte (orada
@@ -45,8 +45,27 @@ import { cn } from "../utils";
  * Esc kaydı iptal eder. Kayıt göstergesi nokta + "Kayıt" yazısı (yalnız
  * renk değil). Oynatıcıda dalga bir `slider` (← → 5 sn, Home End).
  *
- *   <VoiceNote recording={kayitta} levels={duzeyler} onStart={basla} onCancel={vazgec} onSend={gonder} />
- *   <VoiceNotePlayer peaks={tepeler} durationSec={42} audio={sesOgesi} />
+ *   export function VoiceComposer() {
+ *     const [recording, setRecording] = useState(false);
+ *     const [playing, setPlaying] = useState(false);
+ *     return (
+ *       <div className="grid max-w-sm gap-3">
+ *         <VoiceNotePlayer
+ *           peaks={[0.2, 0.6, 0.9, 0.5, 0.7, 0.3, 0.6, 0.2]}
+ *           durationSec={42}
+ *           playing={playing}
+ *           onToggle={() => setPlaying((v) => !v)}
+ *         />
+ *         <VoiceNote
+ *           recording={recording}
+ *           levels={[0.2, 0.5, 0.8, 0.4, 0.6, 0.3]}
+ *           onStart={() => setRecording(true)}
+ *           onCancel={() => setRecording(false)}
+ *           onSend={() => setRecording(false)}
+ *         />
+ *       </div>
+ *     );
+ *   }
  */
 
 /** 75 → "1:15". */

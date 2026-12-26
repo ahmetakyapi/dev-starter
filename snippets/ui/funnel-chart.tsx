@@ -32,6 +32,16 @@ import { ChartLegend, type Series } from "@/components/ui/chart-card";
  *
  * Erişilebilirlik: çizim `aria-hidden`; aşamalar `sr-only` bir `ol` içinde
  * "Sepet 346, önceki aşamadan %18, ilk aşamaya göre %5" diye okunur.
+ *
+ *   <FunnelChart
+ *     title="Ödeme Hunisi"
+ *     stages={[
+ *       { label: "Sepet", value: 1920 },
+ *       { label: "Adres", value: 1240 },
+ *       { label: "Ödeme", value: 830 },
+ *       { label: "Onay", value: 610 },
+ *     ]}
+ *   />
  */
 
 type Stage = { label: string; value: number };

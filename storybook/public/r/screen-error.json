@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen-error",
+  "type": "registry:block",
+  "title": "Hata Sayfası",
+  "description": "Tekrar deneme butonu ve hata kimliği.",
+  "dependencies": [
+    "lucide-react@^1.51.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/screen-error.tsx",
+      "content": "\"use client\";\n\nimport type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport ErrorPageBase from \"@/components/blocks/screen-error/error\";\n\nexport function ErrorPage(props: Partial<ComponentProps<typeof ErrorPageBase>>) {\n  return (\n    <BlockRoot>\n      <ErrorPageBase {...{ error: new Error(\"Sample error\"), retry: () => window.location.reload() }} {...props} />\n    </BlockRoot>\n  );\n}\n\nexport default ErrorPage;\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-error.tsx"
+    },
+    {
+      "path": "templates/landing/app/error.tsx",
+      "content": "\"use client\";\n\nimport { RotateCw, TriangleAlert } from \"lucide-react\";\nimport { Button } from \"@/components/ui/ds-button\";\n\n/**\n * Segment hata sınırı.\n *\n * `retry` (Next 16.3'te kararlı) `reset`ten farklıdır: segmenti sunucudan\n * YENİDEN İSTER ve sonra çizer. Eski kalıp `startTransition(() => {\n * router.refresh(); reset(); })` aynı işi elle yapıyordu; yalnızca `reset()`\n * ağa çıkmaz ve sunucuda doğan hata aynı yükle anında geri gelir.\n *\n * Hata MESAJI gösterilmez: sunucu hatası dosya yolu, sorgu ya da sağlayıcı\n * yanıtı taşıyabilir. Kullanıcının iletebileceği tek şey `digest`; aynı\n * kimlik `instrumentation.ts` kaydında da var.\n */\nexport default function ErrorBoundary({\n  error,\n  retry,\n}: {\n  error: Error & { digest?: string };\n  retry: () => void;\n}) {\n  return (\n    <main id=\"icerik\" className=\"relative isolate grid min-h-dvh place-items-center overflow-hidden px-6 py-20\">\n      <div aria-hidden className=\"absolute inset-x-0 top-0 -z-10 h-2/3 bg-linear-to-b from-primary-wash to-transparent\" />\n      <div className=\"w-full max-w-2xl text-center\">\n        <span className=\"mx-auto inline-flex size-12 items-center justify-center rounded-(--ds-radius-2xl) bg-overlay text-primary-ink shadow-raised [&_svg]:size-6\">\n          <TriangleAlert aria-hidden />\n        </span>\n        <p className=\"mt-6 font-mono text-small tracking-wide text-muted\">Geçici Sorun</p>\n        <h1 className=\"mt-2 text-hero font-bold text-balance text-strong\">Bu Ekran Yüklenemedi</h1>\n        <p className=\"mx-auto mt-4 max-w-md text-lead text-pretty text-soft\">\n          Çoğu zaman geçici bir sorundur; tekrar denemek genellikle yeter.\n        </p>\n        <div className=\"mt-8 flex flex-wrap justify-center gap-3\">\n          <Button onClick={() => retry()}>\n            <RotateCw aria-hidden />\n            Tekrar Dene\n          </Button>\n          {/* TAM yükleme: aynı adrese yumuşak gezinme (Link) hata sınırını\n              sıfırlamaz; hata ana sayfadaysa (tek sayfalık sitede hep) buton\n              hiçbir şey yapmazdı. Eski dağıtımın parçası (ChunkLoadError) da\n              ancak böyle tazelenir. */}\n          <Button variant=\"ghost\" onClick={() => window.location.assign(new URL(\"/\", window.location.origin))}>\n            Ana Sayfaya Dön\n          </Button>\n        </div>\n        {error.digest ? (\n          <p className=\"mx-auto mt-14 max-w-md border-t border-line pt-6 text-small text-muted\">\n            Sorun sürerse destekle paylaş\n            <span className=\"mt-1 block font-mono whitespace-nowrap text-soft\">Hata Kimliği {error.digest}</span>\n          </p>\n        ) : null}\n      </div>\n    </main>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-error/error.tsx"
+    }
+  ],
+  "categories": [
+    "screen"
+  ],
+  "meta": {
+    "storyId": "system-pages--error-page",
+    "example": "screen-error",
+    "usage": "import { ErrorPage } from \"@/components/blocks/screen-error\";\n\n<ErrorPage />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/screen-error.tsx",
+      "components/blocks/screen-error/error.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/ds-button.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

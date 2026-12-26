@@ -10,9 +10,9 @@ const COLUMNS: readonly PathColumn[] = [
     label: "Yap",
     nodes: [
       { id: "ios", title: "İOS Ödeme", meta: "2g · 23 Kas", after: [] },
-      { id: "api", title: "Ödeme servisi", meta: "1g · 25 Kas", critical: true, blocked: true, after: [] },
+      { id: "api", title: "Ödeme Servisi", meta: "1g · 25 Kas", critical: true, blocked: true, after: [] },
       { id: "android", title: "Android Ödeme", meta: "1g · 20 Kas", after: [] },
-      { id: "sync", title: "Çevrimdışı eşitleme", meta: "3g · 24 Kas", after: [] },
+      { id: "sync", title: "Çevrimdışı Eşitleme", meta: "3g · 24 Kas", after: [] },
     ],
   },
   {
@@ -20,7 +20,7 @@ const COLUMNS: readonly PathColumn[] = [
     label: "Test",
     nodes: [
       { id: "qa", title: "Ödeme Ekranı Testi", meta: "5g · 3 Ara", critical: true, after: ["ios", "api"] },
-      { id: "reg", title: "Gerileme turu", meta: "3g · 30 Kas", after: ["android", "sync"] },
+      { id: "reg", title: "Gerileme Turu", meta: "3g · 30 Kas", after: ["android", "sync"] },
     ],
   },
   {
@@ -40,7 +40,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bağımlılığı olan işleri aşama aşama dizer; teslim tarihini belirleyen zincir `danger` tonunda kalın, boşluğu olan bağlantılar ince gri. Ölçüler sabit piksel: bağlantı yolları bunlardan hesaplanır, ölçüm ve istemci kodu yok. Telefonda tuval yatay kayar (odaklanabilir bölge). Çizim `aria-hidden`; her iş sıralı listede \"kritik yolda\", \"engelli\", \"şunlardan sonra\" diye okunur. Plotline panosu referans turundan (yalnız yapı). Örnek veri ÖRNEK'tir.",
+          "Bağımlılığı olan işleri aşama aşama dizer; teslim tarihini belirleyen zincir `danger` tonunda kalın, boşluğu olan bağlantılar ince gri. Ölçüler sabit piksel: bağlantı yolları bunlardan hesaplanır, ölçüm ve istemci kodu yok. Telefonda tuval yatay kayar (odaklanabilir bölge). Çizim `aria-hidden`; her iş sıralı listede \"kritik yolda\", \"engelli\", \"şunlardan sonra\" diye okunur. Örnek veri ÖRNEK'tir.",
       },
     },
   },
@@ -65,7 +65,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const list = canvas.getByRole("list", { name: "Sürüm Yolu" });
-    await expect(within(list).getByText(/Ödeme servisi, 1g · 25 Kas, kritik yolda, engelli/)).toBeInTheDocument();
+    await expect(within(list).getByText(/Ödeme Servisi, 1g · 25 Kas, kritik yolda, engelli/)).toBeInTheDocument();
     await expect(canvas.getByRole("region", { name: /Sürüm Yolu/ })).toHaveAttribute("tabindex", "0");
   },
 };

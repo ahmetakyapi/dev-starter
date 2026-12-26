@@ -12,6 +12,12 @@ import { cn } from "@/lib/utils";
  *
  * DOKUNMA HEDEFİ: dokunmatik işaretçide her boy en az 44px. `sm` yalnızca
  * hassas işaretçide (fare) 36px'e iner.
+ *
+ *   <div className="flex flex-wrap gap-3">
+ *     <Button type="submit">Kaydet</Button>
+ *     <Button variant="secondary">Vazgeç</Button>
+ *     <ButtonLink href="/ayarlar" variant="ghost">Ayarlara Dön</ButtonLink>
+ *   </div>
  */
 
 /* DEVRE DIŞI: imleç `default`, `pointer-events-none` yok (decisions.md →

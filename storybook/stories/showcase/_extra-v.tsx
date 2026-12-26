@@ -45,7 +45,7 @@ function PhonePanel() {
   return (
     <FlankShowcase
       glow
-      label="Telefon uygulamasının özellikleri"
+      label="Telefon Uygulamasının Özellikleri"
       media={
         <DeviceFrame size={240}>
           <PhoneAlerts />
@@ -86,7 +86,7 @@ function ChannelsPanel() {
         flow
         hub={{ icon: <Inbox />, label: PRODUCT.name, x: 3, y: 2 }}
         tiles={[
-          { id: "mail", icon: <Mail />, x: 0, y: 0, label: "E-Posta" },
+          { id: "mail", icon: <Mail />, x: 0, y: 0, label: "E-posta" },
           { id: "chat", icon: <MessageSquare />, x: 2, y: 0, label: "Canlı Sohbet", tone: "accent" },
           { id: "phone", icon: <Phone />, x: 5, y: 1, label: "Telefon" },
           { id: "form", icon: <NotebookPen />, x: 1, y: 4, label: "Web Formu" },
@@ -98,7 +98,7 @@ function ChannelsPanel() {
         ]}
       />
       <RuledRow label="Bağlanan Kanallar" edges="top">
-        <RuledCell icon={<Mail aria-hidden />}>E-Posta</RuledCell>
+        <RuledCell icon={<Mail aria-hidden />}>E-posta</RuledCell>
         <RuledCell icon={<Phone aria-hidden />}>Telefon</RuledCell>
         <RuledCell icon={<MessageSquare aria-hidden />}>Canlı Sohbet</RuledCell>
         <RuledCell icon={<NotebookPen aria-hidden />}>Web Formu</RuledCell>
@@ -165,7 +165,7 @@ function QueuePanel() {
         <h3 className="text-title font-medium text-strong">Sıradaki Talep Hep Odakta</h3>
         <p className="mt-2 max-w-md text-read text-body">Açık talepler sırayla öne gelir. <span className="pointer-coarse:hidden">Üzerine gelince döngü durur; ok tuşlarıyla sen gezersin.</span></p>
       </div>
-      <FocusStack label="Açık talepler" items={items} itemHeight={76} className="mx-auto w-full max-w-md" />
+      <FocusStack label="Açık Talepler" items={items} itemHeight={76} className="mx-auto w-full max-w-md" />
     </div>
   );
 }

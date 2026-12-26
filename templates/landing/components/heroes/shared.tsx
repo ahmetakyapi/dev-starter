@@ -192,7 +192,7 @@ export function HeroStats({
   );
 }
 
-/** "1 Ekim 2026 İtibarıyla": sayının hangi güne ait olduğu, saat uydurmadan. */
+/** "4 Ekim 2026 İtibarıyla": sayının hangi güne ait olduğu, saat uydurmadan. */
 export function asOfLabel(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00Z`);
   const formatted = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(date);

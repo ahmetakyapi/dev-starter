@@ -35,8 +35,8 @@ function ShareCard() {
         <p className="text-small text-muted">Bağlantıyı gönder, insanlar hemen yer ayırsın.</p>
       </div>
       <div className="flex min-w-0 items-center gap-2 rounded-lg bg-overlay p-1.5 pl-3 ring-1 ring-line">
-        <span className="min-w-0 flex-1 truncate text-base text-strong">ugrak.app/aysedemir</span>
-        <CopyButton value="https://ugrak.app/aysedemir" tone="primary" copiedFill resetAfter={2000} onCopied={(button) => celebrate(button)}>
+        <span className="min-w-0 flex-1 truncate text-base text-strong">ugrak.example/aysedemir</span>
+        <CopyButton value="https://ugrak.example/aysedemir" tone="primary" copiedFill resetAfter={2000} onCopied={(button) => celebrate(button)}>
           Bağlantıyı Kopyala
         </CopyButton>
       </div>

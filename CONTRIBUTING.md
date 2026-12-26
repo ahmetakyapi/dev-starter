@@ -21,7 +21,6 @@ dev-starter ekosistemini geliştirmek için bu rehberi takip edin.
    - Tipografi (font-family, weight'ler, boyutlar)
    - Bileşen stilleri (card, button, input)
    - Özel kurallar (dark-only, data-theme, vb.)
-3. `agents/AGENT_PROTOCOL.md` → "Ahmet'in Repo'ları" tablosuna ekleyin
 
 ---
 
@@ -78,7 +77,8 @@ orada yapın ve commit'leyin.
    - Rol tanımı
    - Sistem Bağlamı (hangi dosyaları okur)
    - Context seviyesi
-   - Kullandığı Skills
+   - Kullandığı Skills (yalnız ana oturumun üstlendiği rollerde; kayıtlı subagent skill
+     çağıramaz, yerine çalıştıracağı komutlar yazılır)
    - Agent İletişimi (kimden alır, kime verir)
    - Görev Kapsamı
    - Çıktı Standardı
@@ -141,7 +141,7 @@ orada yapın ve commit'leyin.
 
 1. `snippets/[snippet-adi].tsx` dosyası oluşturun
 2. Zorunlu:
-   - Dosya başında JSDoc comment (açıklama + kullanım örneği)
+   - Dosya başında JSDoc comment (açıklama + tek başına derlenen kullanım örneği; `npm run verify:usages <ad>`)
    - TypeScript interface'leri
    - `'use client'` sadece interaktif ise
    - Rol token sınıfları (`bg-surface`, `text-strong`...); hardcoded renk ve `dark:` yok

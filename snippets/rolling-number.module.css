@@ -31,6 +31,9 @@
   padding-block: 0.12em;
   margin-block: -0.12em;
   box-sizing: content-box;
+  /* The hidden strip is twenty lines tall: without this it adds to the
+     scrollable height and a short page scrolls into empty space. */
+  overflow: visible clip;
 }
 
 /* Duran rakam şerit DEĞİL, bu kopya. Kırpma yalnızca dönüş süresince var

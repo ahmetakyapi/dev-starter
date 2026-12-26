@@ -136,7 +136,7 @@ export const AllVariants: Story = {
   ),
 };
 
-/** Sayaçlı sekmeler: "Tümü 48", "Riskli 3" (Fixora, Brick). */
+/** Sayaçlı sekmeler: "Tümü 48", "Riskli 3". */
 export const WithCounts: Story = {
   name: "Sayaçlı",
   args: {

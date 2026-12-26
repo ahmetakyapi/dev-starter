@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Code2, Palette, Rocket, Users, Video } from "lucide-react";
 import { WeekCalendar, type CalendarEvent } from "@/components/ui/week-calendar";
-import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { Cell, Frame } from "../_lib/Frame";
 import { HAFTA, SIMDI, TOPLANTILAR } from "./_data";
 
 const meta = {
@@ -183,19 +183,19 @@ export const EndsAtMidnight: Story = {
 export const AllVariants: Story = {
   name: "Bütün Varyantlar",
   render: () => (
-    <Gallery cols={2}>
+    <div className="grid w-[min(100vw-2rem,60rem)] gap-6">
       <Cell label="Sabah odaklı, sık ızgara (08–13)" className="block p-4">
-        <WeekCalendar week={HAFTA} events={TOPLANTILAR} now={SIMDI} startHour={8} endHour={13} hourHeight={44} label="Sabah toplantıları" />
+        <WeekCalendar week={HAFTA} events={TOPLANTILAR} now={SIMDI} startHour={8} endHour={13} hourHeight={72} label="Sabah toplantıları" />
       </Cell>
       <Cell label="Öğleden sonra (12–18)" className="block p-4">
         <WeekCalendar week={HAFTA} events={TOPLANTILAR} now={SIMDI} startHour={12} endHour={18} hourHeight={44} label="Öğleden sonra toplantıları" />
       </Cell>
       <Cell label="Boş hafta" className="block p-4">
-        <WeekCalendar week={HAFTA} events={[]} now={SIMDI} startHour={9} endHour={13} hourHeight={36} label="Boş hafta" />
+        <WeekCalendar week={HAFTA} events={[]} now={SIMDI} startHour={9} endHour={13} hourHeight={44} label="Boş hafta" />
       </Cell>
       <Cell label="Şu an çizgisi olmayan hafta" className="block p-4">
-        <WeekCalendar week="2026-11-09" events={[{ id: "s1", title: "Yayın Sonrası Değerlendirme", start: "2026-11-10T10:00", end: "2026-11-10T11:00", series: 2 }]} now={SIMDI} startHour={9} endHour={13} hourHeight={36} label="Gelecek hafta" />
+        <WeekCalendar week="2026-11-09" events={[{ id: "s1", title: "Yayın Sonrası Değerlendirme", start: "2026-11-10T10:00", end: "2026-11-10T11:00", series: 2 }]} now={SIMDI} startHour={9} endHour={13} hourHeight={44} label="Gelecek hafta" />
       </Cell>
-    </Gallery>
+    </div>
   ),
 };

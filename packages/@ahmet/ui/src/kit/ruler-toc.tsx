@@ -39,9 +39,15 @@ import { cn } from "../utils";
  * `aria-current="location"`. Dar ekran butonunun adı görünen metinden ("01 Hoş Geldin", gizli ek ", Bu Sayfada"); `aria-expanded` +
  * `aria-controls`. Hareket azaltmada tümsek anında, yaysız.
  *
- * Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili).
  *
- *   <RulerToc sections={[{ id: "giris", label: "Hoş geldin" }, { id: "isler", label: "İşler" }, …]} />
+ *   <RulerToc
+ *     sections={[
+ *       { id: "giris", label: "Hoş Geldin" },
+ *       { id: "isler", label: "İşler" },
+ *       { id: "iletisim", label: "İletişim" },
+ *     ]}
+ *   />
  */
 
 export type RulerSection = { id: string; label: string; preview?: ReactNode };

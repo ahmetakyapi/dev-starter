@@ -185,7 +185,7 @@ function LogoTile({ name, size = "sm" }: { name: string; size?: "sm" | "lg" }) {
 }
 
 function SampleStamp() {
-  return <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body">ÖRNEK VERİ</span>;
+  return <span className="rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body">Örnek Veri</span>;
 }
 
 /** Kağıdın tepesindeki iki satır: konum satırı + sekme/eylem satırı. */
@@ -282,21 +282,28 @@ const ORDER: Record<Order, (a: Contract, b: Contract) => number> = {
 type ViewSettings = { density: Density; preset: Preset; order: Order; owner: boolean; grid: boolean; strip: boolean };
 
 function ListScreen({
+  contracts,
+  freshId,
   settings,
   onOpenRecord,
   onOpenPanel,
   onOpenTheme,
+  onCreate,
 }: {
+  contracts: readonly Contract[];
+  /** The draft just created: shown first, so it is not lost below the fold. */
+  freshId?: string;
   settings: ViewSettings;
   onOpenRecord: (id: string) => void;
   onOpenPanel: () => void;
   onOpenTheme: () => void;
+  onCreate: () => void;
 }) {
   const [view, setView] = useState<View>("tumu");
   const [picked, setPicked] = useState<readonly string[]>([]);
   const rows = useMemo(
-    () => CONTRACTS.filter(VIEWS.find((v) => v.value === view)!.match).sort(ORDER[settings.order]),
-    [view, settings.order],
+    () => contracts.filter(VIEWS.find((v) => v.value === view)!.match).sort((a, b) => Number(b.id === freshId) - Number(a.id === freshId) || ORDER[settings.order](a, b)),
+    [contracts, freshId, view, settings.order],
   );
   const visible = PRESET_COLUMNS[settings.preset].filter((key) => key !== "owner" || settings.owner);
   const allPicked = rows.length > 0 && rows.every((r) => picked.includes(r.id));
@@ -308,7 +315,7 @@ function ListScreen({
       key: "sec",
       header: (
         <Checkbox
-          aria-label="Bütün satırları seç"
+          aria-label="Bütün Satırları Seç"
           checked={allPicked}
           onChange={() => setPicked(allPicked ? [] : rows.map((r) => r.id))}
         />
@@ -345,7 +352,7 @@ function ListScreen({
       render: (r) => (
         <span className="flex items-center gap-2 whitespace-nowrap">
           <Avatar name={r.owner} size="sm" className="size-5 text-[0.5625rem]" />
-          {r.owner}
+          <span className="max-xl:sr-only">{r.owner}</span>
         </span>
       ),
     },
@@ -368,18 +375,18 @@ function ListScreen({
               size="sm"
               value={view}
               onValueChange={setView}
-              options={VIEWS.map((v) => ({ value: v.value, label: `${v.label} ${CONTRACTS.filter(v.match).length}` }))}
+              options={VIEWS.map((v) => ({ value: v.value, label: `${v.label} ${contracts.filter(v.match).length}` }))}
             />
             <div className="ms-auto flex flex-wrap items-center gap-2">
               <button type="button" className={OUTLINE} onClick={onOpenPanel}>
                 <SlidersHorizontal aria-hidden strokeWidth={1.75} />
-                Görünüm Ayarları
+                <span className="max-sm:sr-only">Görünüm Ayarları</span>
               </button>
               <button type="button" className={OUTLINE} onClick={onOpenTheme}>
                 <Palette aria-hidden strokeWidth={1.75} />
-                Tema
+                <span className="max-sm:sr-only">Tema</span>
               </button>
-              <button type="button" className={PRIMARY}>
+              <button type="button" className={PRIMARY} onClick={onCreate}>
                 <Plus aria-hidden strokeWidth={2} />
                 Yeni Sözleşme
               </button>
@@ -391,10 +398,10 @@ function ListScreen({
         <h1 className="sr-only">Sözleşmeler</h1>
         {settings.strip ? (
           <dl className="grid grid-cols-2 overflow-hidden rounded-lg border border-line lg:grid-cols-4">
-            <Stat className={CELL} label="Kayıtlı Sözleşme" value={CONTRACTS.length} note="Taslak ve imzadaki kayıtlar dahil." />
-            <Stat className={CELL} label="Yıllık Toplam Değer" value={tl(CONTRACTS.reduce((sum, c) => sum + c.value, 0))} note="Listedeki bütün kayıtların toplamı." />
-            <Stat className={CELL} label="Yenilemesi Yaklaşan" value={CONTRACTS.filter((c) => c.status === "yenileme").length} note="Önümüzdeki 60 gün içinde süresi dolacak." />
-            <Stat className={CELL} label="İmza Bekleyen" value={CONTRACTS.filter((c) => c.status === "imza").length} note="Karşı tarafın imzası bekleniyor." />
+            <Stat className={CELL} label="Kayıtlı Sözleşme" value={contracts.length} note="Taslak ve imzadaki kayıtlar dahil." />
+            <Stat label="Yıllık Toplam Değer" value={tl(contracts.reduce((sum, c) => sum + c.value, 0))} className={cn(CELL, "max-[22.5rem]:[&_.text-heading]:text-title")} note="Listedeki bütün kayıtların toplamı." />
+            <Stat className={CELL} label="Yenilemesi Yaklaşan" value={contracts.filter((c) => c.status === "yenileme").length} note="Önümüzdeki 60 gün içinde süresi dolacak." />
+            <Stat className={CELL} label="İmza Bekleyen" value={contracts.filter((c) => c.status === "imza").length} note="Karşı tarafın imzası bekleniyor." />
           </dl>
         ) : null}
         <div className="min-w-0 overflow-hidden rounded-lg border border-line">
@@ -408,11 +415,13 @@ function ListScreen({
             grid={settings.grid}
             stickyFirst={false}
             on="page"
-            minWidth={settings.preset === "takip" ? "36rem" : "56rem"}
-            className="[&_.dt-scroller]:rounded-none"
+            minWidth={settings.preset === "takip" ? "var(--desk-narrow)" : "var(--desk-wide)"}
+            // Phone: row number, selection and contract number step aside, so customer, status and value fit.
+            className="[--desk-narrow:36rem] [--desk-wide:46rem] max-sm:[--desk-narrow:26rem] max-sm:[--desk-wide:34rem] max-sm:[&_:is(td,th):nth-child(-n+2)]:hidden max-xl:[&_td]:px-2 max-xl:[&_th]:px-2 [&_.dt-scroller]:rounded-none"
             footer={
               <>
                 <span className="tabular-nums">{rows.length} kayıt</span>
+                {freshId ? <span role="status" className="font-medium text-strong">{freshId} taslağı eklendi</span> : null}
                 {picked.length ? <span className="font-medium text-strong tabular-nums">{picked.length} seçili</span> : null}
                 <span className="ms-auto tabular-nums">Toplam {tl(total)}</span>
               </>
@@ -426,13 +435,63 @@ function ListScreen({
 
 const CELL = "min-w-0 border-line-soft p-3 sm:p-4 max-lg:[&:nth-child(2n)]:border-l max-lg:[&:nth-child(n+3)]:border-t lg:[&:not(:first-child)]:border-l";
 
+/* ── New contract ─────────────────────────────────────────────────────── */
+
+/** Two fields are enough for a draft; the rest is filled in on the record page. */
+function NewContractDialog({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (customer: string, seats: number) => void }) {
+  const formId = useId();
+  const [errors, setErrors] = useState<{ customer?: string; seats?: string }>({});
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) setErrors({});
+        onOpenChange(next);
+      }}
+      size="sm"
+      title="Yeni Sözleşme"
+      description="Taslak olarak açılır. Tarih ve sorumluyu kayıt sayfasında tamamlarsın."
+      footer={
+        <Button type="submit" form={formId} variant="brand" size="sm" className="rounded-md">
+          Taslağı Oluştur
+        </Button>
+      }
+    >
+      <form
+        id={formId}
+        noValidate
+        className="grid gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          const customer = String(data.get("customer") ?? "").trim();
+          const seats = Number(data.get("seats"));
+          const next = {
+            customer: customer ? undefined : "Müşteri adını yaz.",
+            seats: Number.isInteger(seats) && seats > 0 ? undefined : "Bir ya da daha büyük bir sayı yaz.",
+          };
+          setErrors(next);
+          if (next.customer || next.seats) {
+            event.currentTarget.querySelector<HTMLInputElement>(next.customer ? "[name=customer]" : "[name=seats]")?.focus();
+            return;
+          }
+          onCreate(customer, seats);
+        }}
+      >
+        <Input label="Müşteri" name="customer" autoComplete="organization" error={errors.customer} />
+        <Input label="Lisans Sayısı" name="seats" inputMode="numeric" defaultValue="10" error={errors.seats} />
+      </form>
+    </Dialog>
+  );
+}
+
 /* ── Kayıt ayrıntısı ──────────────────────────────────────────────────── */
 
 const CARD = "min-w-0 rounded-lg border border-line p-4";
 
-function RecordScreen({ id, onClose, onMove }: { id: string; onClose: () => void; onMove: (step: 1 | -1) => void }) {
-  const index = Math.max(0, CONTRACTS.findIndex((c) => c.id === id));
-  const record = CONTRACTS[index];
+function RecordScreen({ contracts, id, onClose, onMove, onRenew }: { contracts: readonly Contract[]; id: string; onRenew: (id: string) => void; onClose: () => void; onMove: (step: 1 | -1) => void }) {
+  const index = Math.max(0, contracts.findIndex((c) => c.id === id));
+  const record = contracts[index];
   const status = STATUS[record.status];
   const monthly = Math.round(record.value / 12);
 
@@ -443,11 +502,11 @@ function RecordScreen({ id, onClose, onMove }: { id: string; onClose: () => void
       <PaperHead
         crumb={
           <>
-            <CloseButton aria-label="Kaydı kapat" size="sm" bleed={false} onClick={onClose} className="-ms-2" />
-            <IconButton aria-label="Önceki kayıt" icon={ArrowUp} size="sm" disabled={index === 0} onClick={() => onMove(-1)} className="pointer-fine:size-7" />
-            <IconButton aria-label="Sonraki kayıt" icon={ArrowDown} size="sm" disabled={index === CONTRACTS.length - 1} onClick={() => onMove(1)} className="pointer-fine:size-7" />
+            <CloseButton aria-label="Kaydı Kapat" size="sm" bleed={false} onClick={onClose} className="-ms-2" />
+            <IconButton aria-label="Önceki Kayıt" icon={ArrowUp} size="sm" disabled={index === 0} onClick={() => onMove(-1)} className="pointer-fine:size-7" />
+            <IconButton aria-label="Sonraki Kayıt" icon={ArrowDown} size="sm" disabled={index === contracts.length - 1} onClick={() => onMove(1)} className="pointer-fine:size-7" />
             <span className="text-small text-muted tabular-nums">
-              {index + 1} / {CONTRACTS.length}
+              {index + 1} / {contracts.length}
             </span>
             <Breadcrumb items={[{ label: "Sözleşmeler", href: "#sozlesmeler" }, { label: record.customer }]} className="ms-1 min-w-0 flex-1" />
             <SampleStamp />
@@ -462,9 +521,18 @@ function RecordScreen({ id, onClose, onMove }: { id: string; onClose: () => void
             <div className="ms-auto flex flex-wrap items-center gap-2">
               <button type="button" className={OUTLINE}>
                 <Mail aria-hidden strokeWidth={1.75} />
-                E-Posta Gönder
+                E-posta Gönder
               </button>
-              <button type="button" className={PRIMARY}>Yenileme Başlat</button>
+              {record.status === "yenileme" ? (
+                <span role="status" className="flex min-h-8 items-center gap-1.5 text-base font-medium text-strong">
+                  <CalendarClock aria-hidden className="size-4 text-primary-ink" strokeWidth={1.75} />
+                  Yenileme Sürüyor
+                </span>
+              ) : (
+                <button type="button" className={PRIMARY} onClick={() => onRenew(record.id)}>
+                  Yenileme Başlat
+                </button>
+              )}
             </div>
           </>
         }
@@ -673,7 +741,7 @@ function SignInScreen() {
             <h1 className="text-heading font-semibold tracking-tight text-strong">Çalışma Alanına Giriş Yap</h1>
             <p className="mt-1.5 text-base text-body">Sözleşmelerin ve müşteri kayıtların kaldığın yerde duruyor.</p>
           </div>
-          <Input label="E-Posta" type="email" name="email" autoComplete="email" placeholder="ad@sirket.com" />
+          <Input label="E-posta" type="email" name="email" autoComplete="email" placeholder="ad@sirket.example" />
           <Input label="Şifre" type="password" name="password" autoComplete="current-password" />
           <Button type="submit" variant="brand" className="rounded-md">
             Giriş Yap
@@ -739,6 +807,9 @@ const ACCENTS = [
 
 export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasasiProps) {
   const [workspace, setWorkspace] = useState("satis");
+  const [contracts, setContracts] = useState<readonly Contract[]>(CONTRACTS);
+  const [creating, setCreating] = useState(false);
+  const [freshId, setFreshId] = useState<string>();
   const [recordId, setRecordId] = useState<string | null>(screen === "record" ? CONTRACTS[0].id : null);
   const [panelOpen, setPanelOpen] = useState(overlay === "panel");
   const [themeOpen, setThemeOpen] = useState(overlay === "theme");
@@ -790,7 +861,7 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
       onSelect: () => setRecordId(c.id),
     }));
     const actions: Command[] = [
-      { id: "e-yeni", group: "Eylemler", scope: "eylem", label: "Yeni Sözleşme Oluştur", hint: "Boş kayıt açılır", icon: <Plus aria-hidden strokeWidth={1.75} />, shortcut: ["N"], onSelect: () => setRecordId(null) },
+      { id: "e-yeni", group: "Eylemler", scope: "eylem", label: "Yeni Sözleşme Oluştur", hint: "Taslak olarak listeye eklenir", icon: <Plus aria-hidden strokeWidth={1.75} />, shortcut: ["N"], onSelect: () => setCreating(true) },
       { id: "e-gorunum", group: "Eylemler", scope: "eylem", label: "Görünüm Ayarlarını Aç", hint: "Sütunlar, sıralama ve yoğunluk", icon: <SlidersHorizontal aria-hidden strokeWidth={1.75} />, onSelect: () => setPanelOpen(true) },
       { id: "e-tema", group: "Eylemler", scope: "eylem", label: "Temayı Değiştir", hint: "Görünüm, vurgu rengi ve yoğunluk", icon: <Palette aria-hidden strokeWidth={1.75} />, onSelect: () => setThemeOpen(true) },
     ];
@@ -800,8 +871,8 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
   if (screen === "signin") return <SignInScreen />;
 
   const move = (step: 1 | -1) => {
-    const index = CONTRACTS.findIndex((c) => c.id === recordId);
-    const next = CONTRACTS[index + step];
+    const index = contracts.findIndex((c) => c.id === recordId);
+    const next = contracts[index + step];
     if (next) setRecordId(next.id);
   };
 
@@ -835,9 +906,16 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
     >
       <div className="flex min-h-full min-w-0 flex-col">
         {recordId ? (
-          <RecordScreen id={recordId} onClose={() => setRecordId(null)} onMove={move} />
+          <RecordScreen
+            contracts={contracts}
+            onRenew={(id) => setContracts((list) => list.map((c) => (c.id === id ? { ...c, status: "yenileme" } : c)))}
+            id={recordId}
+            onClose={() => setRecordId(null)} onMove={move} />
         ) : (
           <ListScreen
+            contracts={contracts}
+            freshId={freshId}
+            onCreate={() => setCreating(true)}
             settings={settings}
             onOpenRecord={setRecordId}
             onOpenPanel={() => setPanelOpen(true)}
@@ -845,6 +923,19 @@ export function KayitMasasiPage({ screen = "list", overlay = "none" }: KayitMasa
           />
         )}
       </div>
+
+      <NewContractDialog
+        open={creating}
+        onOpenChange={setCreating}
+        onCreate={(customer, seats) => {
+          const last = Math.max(...contracts.map((c) => Number(c.id.slice(3))));
+          const draft: Contract = { id: `SZ-${last + 3}`, customer, sector: "Belirlenmedi", status: "taslak", value: seats * 4200, renewal: "Bekleniyor", renewalAt: "", owner: "Defne Arkadaş", seats };
+          setContracts((list) => [draft, ...list]);
+          setCreating(false);
+          setFreshId(draft.id);
+          setRecordId(null);
+        }}
+      />
 
       <CommandPalette
         commands={commands}

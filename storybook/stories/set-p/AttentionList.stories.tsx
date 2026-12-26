@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "\"Şimdi bakman gerekenler\": kısa, işlem odaklı satırlar. Her satırda kim/ne, ikonlu durum cümlesi ve mümkünse tek tıkla çözüm (`action` yuvası: bağlantı ya da buton). Başlıktaki sayaç satır sayısından türer. Renk tek işaret değil: durum metni ve ikon aynı şeyi söyler. Boşken `emptyText` yalnız veri geldiyse verilir. Brick zaman çizelgesinden (yalnız yapı). Örnek kayıtlar ÖRNEK'tir.",
+          "\"Şimdi bakman gerekenler\": kısa, işlem odaklı satırlar. Her satırda kim/ne, ikonlu durum cümlesi ve mümkünse tek tıkla çözüm (`action` yuvası: bağlantı ya da buton). Başlıktaki sayaç satır sayısından türer. Renk tek işaret değil: durum metni ve ikon aynı şeyi söyler. Boşken `emptyText` yalnız veri geldiyse verilir. Örnek kayıtlar ÖRNEK'tir.",
       },
     },
   },

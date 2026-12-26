@@ -7,7 +7,7 @@ import { Gallery } from "../_lib/Frame";
 import { Donem, GrafikHucre, Sahne } from "./_stage";
 import { AYLAR, BILET_ACILAN, BILET_COZULEN, CIRO_BU_YIL, CIRO_GECEN_YIL, KAYIT_BU_YIL, KAYIT_GECEN_YIL, SON_14_GUN, sayi, toplam, yuzdeDegisim } from "./_data";
 
-type Args = ComponentProps<typeof AreaChart> & { noktaSayisi: number; seriSayisi: 1 | 2 };
+type Args = ComponentProps<typeof AreaChart> & { noktaSayisi: number; seriSayisi: 1 | 2; donem: string };
 
 const meta = {
   title: "Grafikler/Alan Grafiği",
@@ -34,6 +34,7 @@ const meta = {
     ],
     noktaSayisi: 12,
     seriSayisi: 2,
+    donem: "yil",
   },
   argTypes: {
     labels: { control: "object" },
@@ -41,9 +42,10 @@ const meta = {
     valueFormat: { control: "object" },
     height: { control: "select", options: ["h-40", "h-52", "h-64", "h-80"] },
     noktaSayisi: { control: { type: "range", min: 2, max: 14, step: 1 }, description: "Gösterilen nokta sayısı" },
+    donem: { table: { disable: true } },
     seriSayisi: { control: "inline-radio", options: [1, 2], description: "Bir ya da iki seri" },
   },
-  render: ({ noktaSayisi, seriSayisi, labels, series, ...args }) => {
+  render: ({ noktaSayisi, seriSayisi, donem, labels, series, ...args }) => {
     const n = Math.min(noktaSayisi, labels.length);
     const shown = series.slice(0, seriSayisi).map((s) => ({ ...s, values: s.values.slice(0, n) }));
     const sums = shown.map((s) => toplam(s.values.map((v) => v ?? 0)));
@@ -55,7 +57,7 @@ const meta = {
           value={sayi(sums[0] ?? 0)}
           change={sums[1] !== undefined ? yuzdeDegisim(sums[0], sums[1]) : null}
           changeLabel="geçen yıla göre"
-          action={<Donem defaultValue="yil" />}
+          action={<Donem defaultValue={donem} />}
           footer={
             <ChartLegend
               className="px-1 pb-1"
@@ -105,7 +107,7 @@ export const PeriodBands: Story = {
     docs: {
       description: {
         story:
-          "Adı olan dönemler kalıcı işaretli: tam boy sütun (tonun yıkanmışı), üstte bandın adı ve ilk serinin değeri, altta ikinci serinin değeri; eksen etiketi aynı tonda. Aralık birden çok noktaysa değer toplamdır. Ekran okuyucu bantları tablonun altındaki cümlede, klavyeyle banda girince canlı bölgede duyar. Assetora turundan.",
+          "Adı olan dönemler kalıcı işaretli: tam boy sütun (tonun yıkanmışı), üstte bandın adı ve ilk serinin değeri, altta ikinci serinin değeri; eksen etiketi aynı tonda. Aralık birden çok noktaysa değer toplamdır. Ekran okuyucu bantları tablonun altındaki cümlede, klavyeyle banda girince canlı bölgede duyar.",
       },
     },
   },
@@ -143,6 +145,7 @@ export const DailyTickets: Story = {
     title: "Açılan ve Çözülen Bilet",
     labels: SON_14_GUN,
     unit: "bilet",
+    donem: "14g",
     noktaSayisi: 14,
     series: [
       { label: "Çözülen", values: BILET_COZULEN, series: 6 },
@@ -161,6 +164,7 @@ export const ZeroValues: Story = {
   args: {
     title: "Kampanya Siparişi",
     unit: "sipariş",
+    donem: "7g",
     labels: ["1 Kas", "2 Kas", "3 Kas", "4 Kas", "5 Kas", "6 Kas", "7 Kas", "8 Kas"],
     noktaSayisi: 8,
     series: [

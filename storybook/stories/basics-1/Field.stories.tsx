@@ -22,10 +22,10 @@ const meta = {
     </Frame>
   ),
   args: {
-    label: "E-Posta",
+    label: "E-posta",
     name: "email",
     type: "email",
-    placeholder: "ahmet@ozdemir.com.tr",
+    placeholder: "ahmet@ozdemir.example",
     autoComplete: "email",
   },
 } satisfies Meta<typeof Field>;
@@ -36,9 +36,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Varsayılan",
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText("E-Posta");
-    await userEvent.type(input, "ahmet@ozdemir.com.tr");
-    await expect(input).toHaveValue("ahmet@ozdemir.com.tr");
+    const input = within(canvasElement).getByLabelText("E-posta");
+    await userEvent.type(input, "ahmet@ozdemir.example");
+    await expect(input).toHaveValue("ahmet@ozdemir.example");
   },
 };
 
@@ -55,7 +55,7 @@ export const Error: Story = {
     error: "Geçerli bir e-posta adresi girin.",
   },
   play: async ({ canvasElement }) => {
-    const input = within(canvasElement).getByLabelText("E-Posta");
+    const input = within(canvasElement).getByLabelText("E-posta");
     await expect(input).toHaveAttribute("aria-invalid", "true");
     await expect(input).toHaveAccessibleDescription("Geçerli bir e-posta adresi girin.");
   },

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  * Dolgu `progress.tsx` ile aynı: iz kadar geniş hap, `translateX` ile kayar,
  * uç her değerde yuvarlak; genişlik animasyonu yok.
  *
- * TİK GÖRÜNÜMÜ (`look="ticks"`, 2026-11 referans turu): düz çubuk yerine
+ * TİK GÖRÜNÜMÜ (`look="ticks"`): düz çubuk yerine
  * sık dikey tikler; dolu tikler renkli, kalanı iz rengi. Kategori kırılımı
  * listesinde ("Ekler 3,1 GB", "Ahmet 3 / 4") göz satırları tik sayısıyla
  * karşılaştırır, çubuk uzunluğunu tahmin etmez. `series` verilirse renk
@@ -27,6 +27,10 @@ import { cn } from "@/lib/utils";
  * önünde aynı renkte nokta çıkar (lejant gerekmez).
  * Değer metni `format` ile verilir: ham sayıyı birimiyle biçimlemek
  * çağıranın işi ("38,4 GB"). Verilmezse `tr-TR` yüzde.
+ *
+ * Kullanım:
+ *
+ *   <Meter label="Depolama" value={78} valueText="7,8 GB / 10 GB" hint="Eski ekleri silerek yer açabilirsin." />
  */
 
 const percent = new Intl.NumberFormat("tr-TR", { style: "percent", maximumFractionDigits: 0 });
@@ -96,7 +100,7 @@ export function Meter({
       aria-describedby={hint ? hintId : undefined}
       className={cn("grid gap-2", className)}
     >
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <Base.Label className="flex min-w-0 items-center gap-2 text-base font-medium text-strong">
           {series ? <span aria-hidden className={cn("size-2 shrink-0 rounded-full", fill)} /> : null}
           <span className="truncate">{label}</span>
@@ -242,7 +246,7 @@ export function SegmentedMeter({
   if (!lg) {
     return (
       <div className={cn("grid gap-3", className)}>
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
           <span id={labelId} className="text-base font-medium text-strong">
             {label}
           </span>

@@ -7,8 +7,7 @@ import { cn } from "../utils";
  * Damga: bir kaydın KARAR anını (Onaylandı, Reddedildi, Ödendi, İptal) kağıt
  * damgası gibi, hafif eğik ve çift çerçeveli gösterir. Teklif onayı,
  * fatura ödemesi, başvuru sonucu: "bu iş bitti, kim ne zaman karar verdi"
- * bir bakışta okunur. Brick proje kartındaki "Teklif Onaylandı · 27 Eylül"
- * damgasından alındı (yapı; kod, ad, tarih alınmadı).
+ * bir bakışta okunur.
  *
  * BİLGİ DAMGANIN METNİNDE: renk ve eğim süs. `label` ("Onaylandı") ve
  * `date` düz metindir, ekran okuyucu "Onaylandı, 27 Eylül 2026" okur;

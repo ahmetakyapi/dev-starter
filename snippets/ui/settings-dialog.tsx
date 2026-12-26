@@ -27,6 +27,34 @@ import { cn } from "@/lib/utils";
  *
  * Kontrollü (`open` + `onOpenChange`) ya da kendi butonuyla
  * (`triggerLabel`) kullanılır.
+ *
+ * Kullanım:
+ *
+ *   <SettingsDialog
+ *     description="Hesabını ve bildirimlerini yönet."
+ *     tabs={[
+ *       {
+ *         value: "genel",
+ *         label: "Genel",
+ *         content: (
+ *           <SettingsSection title="Profil">
+ *             <SettingsRow label="Görünen Ad" hint="Yorumlarda görünür.">
+ *               <input defaultValue="Elif Yıldız" aria-label="Görünen Ad" className="min-h-11 rounded-lg border border-line bg-surface px-3 text-small text-strong" />
+ *             </SettingsRow>
+ *           </SettingsSection>
+ *         ),
+ *       },
+ *       {
+ *         value: "bildirim",
+ *         label: "Bildirimler",
+ *         content: (
+ *           <SettingsSection title="E-posta">
+ *             <Switch label="Haftalık Özet" hint="Her pazartesi e-posta ile gelir." defaultChecked />
+ *           </SettingsSection>
+ *         ),
+ *       },
+ *     ]}
+ *   />
  */
 
 export type SettingsTab = { value: string; label: string; icon?: ReactNode; content: ReactNode };

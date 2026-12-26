@@ -25,7 +25,7 @@ import { cn } from "../utils";
  * Her bağlantının adı tam cümle ("ChatGPT'de Kıyı Kahve hakkında sor, yeni
  * sekmede açılır"); dokunma hedefi 44 px. Sunucu bileşeni.
  *
- *   <AskAiRow subject="Kıyı Kahve" url="https://kiyikahve.com" assistants={["chatgpt", "claude", "perplexity"]} />
+ *   <AskAiRow subject="Kıyı Kahve" url="https://kiyikahve.example" assistants={["chatgpt", "claude", "perplexity"]} />
  */
 
 export const ASSISTANTS = {

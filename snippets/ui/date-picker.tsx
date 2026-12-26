@@ -24,8 +24,7 @@ import { cn } from "@/lib/utils";
  * giriş (`<name>-start`, `<name>-end`). Saat dilimi yok: gün takvim
  * günüdür, sunucu onu UTC gece yarısına çevirmemeli.
  *
- *   <DatePicker label="Teslim Tarihi" min={new Date()} name="teslim" />
- *   <DatePicker mode="range" label="Konaklama" placeholder="Giriş – Çıkış" />
+ *   <DatePicker mode="range" label="Konaklama Tarihleri" placeholder="Giriş ve çıkış" name="konaklama" />
  */
 
 type CommonProps = {
@@ -107,7 +106,7 @@ export function DatePicker(props: SingleProps | RangeProps) {
           </span>
           <CalendarDays aria-hidden className="size-4 shrink-0 text-muted" />
         </PopoverTrigger>
-        <PopoverContent align="start" initialFocus={false} aria-labelledby={labelId} className="w-auto p-3">
+        <PopoverContent align="start" initialFocus={false} aria-labelledby={labelId} className="w-auto max-w-(--available-width) p-3">
           {props.mode === "range" ? (
             <DateCalendar
               {...common}

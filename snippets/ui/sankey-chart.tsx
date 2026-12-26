@@ -34,6 +34,19 @@ import { SERIES_BG, type Series } from "@/components/ui/chart-card";
  * `scaleX`), düğümler belirir. Hareketi azaltan kullanıcıda süre 0.
  * Erişilebilirlik: her akış `sr-only` tabloda; etiketler buton, odakla da
  * yalıtır; seçili akışın satırı canlı bölge.
+ *
+ *   <SankeyChart
+ *     title="Kaynağa Göre Sipariş"
+ *     unit="ziyaretçi"
+ *     sources={[{ id: "arama", label: "Arama", series: 1 }, { id: "sosyal", label: "Sosyal", series: 2 }]}
+ *     targets={[{ id: "siparis", label: "Sipariş" }, { id: "sepet", label: "Sepet" }]}
+ *     links={[
+ *       { source: "arama", target: "siparis", value: 420 },
+ *       { source: "arama", target: "sepet", value: 260 },
+ *       { source: "sosyal", target: "siparis", value: 180 },
+ *       { source: "sosyal", target: "sepet", value: 310 },
+ *     ]}
+ *   />
  */
 
 type SourceNode = { id: string; label: string; series: Series };

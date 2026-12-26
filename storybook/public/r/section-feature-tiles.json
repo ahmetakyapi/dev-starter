@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-feature-tiles",
+  "type": "registry:block",
+  "title": "Özellik Karoları",
+  "description": "Farklı boyda karolar; biri öne çıkar, ötekiler destekler.",
+  "dependencies": [
+    "lucide-react@^1.51.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/badge.json",
+    "https://dev-starter-storybook.vercel.app/r/feature-tile.json",
+    "https://dev-starter-storybook.vercel.app/r/sparkline.json",
+    "https://dev-starter-storybook.vercel.app/r/tone-text.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/section-feature-tiles.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { FeatureTiles as FeatureTilesBase } from \"@/components/blocks/section-feature-tiles/section-feature-tiles\";\n\nexport function FeatureTiles(props: Partial<ComponentProps<typeof FeatureTilesBase>>) {\n  return (\n    <BlockRoot>\n      <FeatureTilesBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-feature-tiles.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_section-feature-tiles.tsx",
+      "content": "\"use client\";\n\nimport { PenLine, Search, GitBranch, Activity, Mail, CalendarClock } from \"lucide-react\";\nimport { Badge } from \"@/components/ui/badge\";\nimport { BentoGrid, FeatureTile, GlassFrame } from \"@/components/ui/feature-tile\";\nimport { Sparkline } from \"@/components/ui/sparkline\";\nimport { ToneText } from \"@/components/ui/tone-text\";\nimport { Section, row, rows } from \"@/components/blocks/section-feature-tiles/sections-shared\";\n\n/* Every panel fills its stage and bleeds off the bottom, so paired tiles share both lines. */\nconst PANEL = \"h-full rounded-b-none pb-0 [&>div]:rounded-b-none\";\n\nconst BOARD = [\n  { stage: \"Taslak\", count: 4, jobs: [\"Afiş\", \"Video\"] },\n  { stage: \"Revizyon\", count: 2, jobs: [\"Banner\", \"Metin\"] },\n  { stage: \"Hazır\", count: 6, jobs: [\"Logo\", \"Kapak\"] },\n];\n\nconst DECISIONS = [\n  { icon: <GitBranch />, title: \"Yaz Kampanyası\", sub: \"Baskıya gönderildi\", tone: \"success\", state: \"Onaylandı\" },\n  { icon: <Mail />, title: \"Bülten Kapağı\", sub: \"Değişiklik istendi\", tone: \"warning\", state: \"Revizyon\" },\n  { icon: <PenLine />, title: \"Mağaza Afişi\", sub: \"Ekibe haber verildi\", tone: \"neutral\", state: \"Bekliyor\" },\n] as const;\n\nexport function FeatureTiles() {\n  return (\n    <Section title={<>Her İş <ToneText.Soft>Brifingden Teslime</ToneText.Soft> Tek Yerde</>} lead=\"Ekip ne istediğini yazar, işin nerede kaldığını aynı ekrandan görür.\">\n      <BentoGrid>\n        <FeatureTile tone=\"light\" title=\"Brifing Gönder\" description=\"Tasarım isteğini doğrudan buradan ilet, referans ekle, önceliğini seç.\" media={<GlassFrame className={PANEL}>{rows([[<PenLine key=\"a\" />, \"Brifing Taslağı\", \"3 iş teslim edilecek\"], [<Search key=\"b\" />, \"Referanslar\", \"5 dosya eklendi\"], [<CalendarClock key=\"c\" />, \"Teslim\", \"Cuma 17.00\"]])}</GlassFrame>} />\n        <FeatureTile\n          tone=\"dark\"\n          title=\"İlerlemeyi İzle\"\n          description=\"Her isteği brifingden teslimata kadar canlı izle.\"\n          media={\n            <GlassFrame className={PANEL}>\n              <div className=\"grid grid-cols-3 gap-2\">\n                {BOARD.map((column) => (\n                  <div key={column.stage} className=\"min-w-0\">\n                    <p className=\"flex items-baseline justify-between gap-1 text-small font-medium\">\n                      <span className=\"truncate\">{column.stage}</span>\n                      <span className=\"text-muted tabular-nums\">{column.count}</span>\n                    </p>\n                    {column.jobs.map((job) => (\n                      <div key={job} className=\"mt-2 rounded-(--ds-radius-lg) bg-surface p-2.5\">\n                        <p className=\"truncate text-small\">{job}</p>\n                        <span className=\"mt-2 block h-1.5 w-2/3 rounded-full bg-primary-wash\" />\n                      </div>\n                    ))}\n                  </div>\n                ))}\n              </div>\n            </GlassFrame>\n          }\n        />\n        <FeatureTile\n          tone=\"dark\"\n          title=\"Taslakları Onayla\"\n          description=\"Gelen taslakları vaktin olunca onayla, değişiklik iste ya da geri çevir.\"\n          media={\n            <GlassFrame className={PANEL}>\n              <div className=\"grid grid-cols-1 gap-3\">\n                {DECISIONS.map((item) => (\n                  <div key={item.title} className=\"flex items-center justify-between gap-3\">\n                    <div className=\"min-w-0\">{row(item.icon, item.title, item.sub)}</div>\n                    <Badge tone={item.tone}>{item.state}</Badge>\n                  </div>\n                ))}\n              </div>\n            </GlassFrame>\n          }\n        />\n        <FeatureTile\n          tone=\"light\"\n          title=\"Dosyaları Teslim Al\"\n          description=\"Baskıya hazır dosyalar biter bitmez gelir, kampanyaya göre klasörlenir.\"\n          media={\n            <GlassFrame className={PANEL}>\n              <p className=\"flex items-center gap-2 text-small text-muted\">\n                <Activity aria-hidden className=\"size-3.5\" /> Bu Hafta Teslim Edilen\n              </p>\n              <p className=\"mt-1 text-heading font-medium tabular-nums\">24 Dosya</p>\n              <Sparkline values={[4, 6, 5, 9, 8, 12]} title=\"Örnek Teslim Eğrisi\" width={180} height={56} className=\"mt-3 w-full\" />\n            </GlassFrame>\n          }\n        />\n      </BentoGrid>\n    </Section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-feature-tiles/section-feature-tiles.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_sections-shared.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { ToneText } from \"@/components/ui/tone-text\";\n\nexport function Section({ eyebrow, title, lead, children, id }: { eyebrow?: string; title: ReactNode; lead?: string; children: ReactNode; id?: string }) {\n  return (\n    <section id={id} className=\"mx-auto max-w-6xl px-6 py-20\">\n      <div className=\"mx-auto max-w-2xl text-center\">\n        {eyebrow ? <p className=\"mb-3 inline-block rounded-full bg-primary-wash px-3 py-1 text-small font-medium text-primary-ink\">{eyebrow}</p> : null}\n        <ToneText as=\"h2\" className=\"text-display font-medium\">\n          {title}\n        </ToneText>\n        {lead ? <p className=\"mt-4 text-lead text-muted\">{lead}</p> : null}\n      </div>\n      <div className=\"mt-12\">{children}</div>\n    </section>\n  );\n}\n\nexport const row = (icon: ReactNode, title: string, sub: string) => (\n  <div className=\"flex items-center gap-2.5\">\n    <span aria-hidden className=\"grid size-7 shrink-0 place-items-center rounded-(--ds-radius-md) bg-primary-wash text-primary-ink [&_svg]:size-4\">\n      {icon}\n    </span>\n    <div className=\"min-w-0\">\n      <p className=\"truncate text-base font-medium\">{title}</p>\n      <p className=\"truncate text-small text-muted\">{sub}</p>\n    </div>\n  </div>\n);\n\n/** Karoların sahnesi: tek satır yerine küçük bir liste, alt boşluk dolsun. */\nexport const rows = (items: readonly [ReactNode, string, string][]) => (\n  <div className=\"grid grid-cols-1 gap-3\">\n    {items.map(([icon, title, sub]) => (\n      <div key={title}>{row(icon, title, sub)}</div>\n    ))}\n  </div>\n);\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-feature-tiles/sections-shared.tsx"
+    }
+  ],
+  "categories": [
+    "section"
+  ],
+  "meta": {
+    "storyId": "sample-sections--feature-tiles-story",
+    "example": "section-feature-tiles",
+    "usage": "import { FeatureTiles } from \"@/components/blocks/section-feature-tiles\";\n\n<FeatureTiles />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/section-feature-tiles.tsx",
+      "components/blocks/section-feature-tiles/section-feature-tiles.tsx",
+      "components/blocks/section-feature-tiles/sections-shared.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/badge.tsx",
+      "components/ui/feature-tile.tsx",
+      "components/ui/sparkline.tsx",
+      "components/ui/tone-text.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

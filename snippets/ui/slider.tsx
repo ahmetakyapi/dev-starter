@@ -129,8 +129,9 @@ export function Slider({
     >
       <div className="flex items-baseline justify-between gap-3">
         <Base.Label className="text-small font-semibold text-strong">{label}</Base.Label>
+        {/* While the balloon shows the same number, this copy steps back: at the right end they overlapped. */}
         {showValue ? (
-          <Base.Value className="text-small font-semibold text-strong tabular-nums">
+          <Base.Value className="text-small font-semibold text-strong tabular-nums transition-opacity duration-150 group-has-[:focus-visible]/slider:opacity-0 group-data-dragging/slider:opacity-0">
             {(formatted) => formatted.join(" – ")}
           </Base.Value>
         ) : null}

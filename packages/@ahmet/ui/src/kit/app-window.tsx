@@ -4,14 +4,14 @@ import { cn } from "../utils";
 
 /**
  * Masaüstü uygulama penceresi maketi: üç pencere butonlu başlık çubuğu ve
- * gövde. Ürünü ekran görüntüsü yerine CANLI parçalarla anlatmak için
- * (Ribbon'ın bento kartlarında her özellik, içinde gerçek ikonlar olan
- * küçük pencerelerle çizilmiş). Ekran görüntüsü bayatlar ve temayla dönmez;
+ * gövde. Ürünü ekran görüntüsü yerine CANLI parçalarla anlatmak için: her
+ * özellik, içinde gerçek ikonlar olan küçük bir pencereyle çizilir.
+ * Ekran görüntüsü bayatlar ve temayla dönmez;
  * maket token'la çizilir, iki temada da doğru, metni seçilebilir.
  *
  * DURUMLAR:
  *   - `focused`: odaktaki pencere, birincil renkte iki piksel halka. Bir
- *     sahnede TEK pencere odakta (Ribbon'daki mavi çerçeve).
+ *     sahnede TEK pencere odakta.
  *   - `ghost`: henüz açılmamış, gelecek pencere. Kesik çizgili çerçeve,
  *     soluk içerik ("yeni pencere buraya açılır").
  *   - `tone="inverse"`: ters zemin (açık temada koyu). Her iki temada koyu
@@ -87,7 +87,7 @@ export function AppWindow({ title, icon, focused, ghost, tone = "default", actio
 
 /**
  * Pencere şeridi: pencereleri yan yana, ekranın dışına taşarak dizer
- * (Ribbon'ın "küçültmek yerine kaydır" fikri). Taşan pencere kenarda solar,
+ * (küçültmek yerine kaydır). Taşan pencere kenarda solar,
  * böylece sahnenin devam ettiği anlaşılır. Kaydırılabilir DEĞİL, maket.
  */
 export function WindowStrip({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {

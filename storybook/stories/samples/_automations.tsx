@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 
 /**
- * Otomasyonlar panosu (baobun.studio görselinden yapı; metin ve veri kurgusal):
+ * Otomasyonlar panosu (metin ve veri kurgusal):
  * ölçü şeridi, gün başına kredi (yığılı sütun), sıradaki çalışmalar, tüm
  * otomasyonların tablosu. Dönem değişince şerit, grafik ve tablo birlikte döner.
  * Telefonda tablo kayıt listesine dönüşür (`record-list`).
@@ -25,9 +25,9 @@ import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell } from 
 
 type Period = "7" | "30" | "90";
 const PERIODS: readonly { value: Period; label: string }[] = [
-  { value: "7", label: "7 gün" },
-  { value: "30", label: "30 gün" },
-  { value: "90", label: "90 gün" },
+  { value: "7", label: "7 Gün" },
+  { value: "30", label: "30 Gün" },
+  { value: "90", label: "90 Gün" },
 ];
 
 type Automation = {
@@ -221,19 +221,21 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           actions={
             <>
               <SegmentedControl<Period> aria-label="Dönem" options={PERIODS} value={period} onValueChange={setPeriod} size="sm" />
-              <Button variant="brand" size="sm">
-                <Plus aria-hidden /> Yeni Otomasyon
-              </Button>
             </>
+          }
+          primary={
+            <Button variant="brand" size="sm">
+              <Plus aria-hidden /> Yeni Otomasyon
+            </Button>
           }
         />
 
-        <section aria-label="Özet ölçüler" className={cn(CARD, "grid grid-cols-2 lg:grid-cols-4 [&>*]:border-line-soft max-lg:[&>*:nth-child(n+3)]:border-t max-lg:[&>*:nth-child(2n)]:border-l lg:[&>*+*]:border-l")}>
+        <section aria-label="Özet Ölçüler" className={cn(CARD, "grid grid-cols-2 lg:grid-cols-4 [&>*]:border-line-soft max-lg:[&>*:nth-child(n+3)]:border-t max-lg:[&>*:nth-child(2n)]:border-l lg:[&>*+*]:border-l")}>
           <Metric label="Çalışma" value={nf.format(total("runs"))} note={`Son ${period} gün · 1 yeniden denendi`} spark={SPARK.runs} />
-          <Metric label="Kullanılan kredi" value={nf.format(total("credits"))} note={`Son ${period} gün`} spark={SPARK.credits} />
-          <Metric label="Etiketlenen konuşma" value={nf.format(Math.round(294 * chart.scale))} note="Destek triyajı tarafından" spark={SPARK.tagged} />
+          <Metric label="Kullanılan Kredi" value={nf.format(total("credits"))} note={`Son ${period} gün`} spark={SPARK.credits} />
+          <Metric label="Etiketlenen Konuşma" value={nf.format(Math.round(294 * chart.scale))} note="Destek triyajı tarafından" spark={SPARK.tagged} />
           <div className="flex min-w-0 flex-col gap-1 p-4 sm:p-5">
-            <span className="text-small text-muted">Sana ihtiyaç var</span>
+            <span className="text-small text-muted">Sana İhtiyaç Var</span>
             <span className="text-heading font-semibold tracking-tight text-strong tabular-nums">1</span>
             <span className="text-small text-muted">Sürüm notu · Cum 16:04'ten beri</span>
           </div>
@@ -246,7 +248,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           <div className="flex min-w-0 flex-col gap-5">
             <Panel id="kredi-ay" title="Aylık Kredi Kotası" note="Kasım, 21 Kas'a kadar: 788 / 2.000">
               <SegmentedMeter
-                label="Aylık kredi"
+                label="Aylık Kredi"
                 max={2000}
                 format={(n) => nf.format(n)}
                 segments={[
@@ -259,7 +261,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
               />
             </Panel>
             <Panel id="siradakiler" title="Sıradakiler" note="Önümüzdeki 7 gün" className="flex-1">
-              <ScheduleList label="Sıradaki çalışmalar" items={SCHEDULE} />
+              <ScheduleList label="Sıradaki Çalışmalar" items={SCHEDULE} />
             </Panel>
           </div>
         </div>
@@ -269,7 +271,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           title="Bütün Otomasyonlar"
           actions={
             <SegmentedControl<StatusFilter>
-              aria-label="Duruma göre süz"
+              aria-label="Duruma Göre Süz"
               size="sm"
               value={filter}
               onValueChange={setFilter}
@@ -282,9 +284,9 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           }
           bodyClassName="px-0 sm:px-0 pt-2 pb-0"
         >
-          <DataTable caption="Bütün Otomasyonlar" columns={columns} rows={rows} rowKey={(a) => a.id} on="page" stickyFirst={false} minWidth="60rem" className="max-md:hidden" />
+          <DataTable caption="Bütün Otomasyonlar" columns={columns} rows={rows} rowKey={(a) => a.id} on="page" stickyFirst={false} minWidth="60rem" className="max-xl:hidden" />
           <RecordList
-            className="md:hidden"
+            className="xl:hidden"
             label="Bütün Otomasyonlar"
             items={rows.map((a) => ({
               id: a.id,

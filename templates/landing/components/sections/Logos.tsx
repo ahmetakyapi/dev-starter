@@ -79,8 +79,11 @@ export function Logos() {
         <input type="checkbox" className="peer sr-only" />
         <Pause aria-hidden className="peer-checked:hidden" />
         <Play aria-hidden className="hidden peer-checked:block" />
-        {logos.pause}
+        {/* The words follow the icon; the hidden one is out of the accessible name too. */}
+        <span className="peer-checked:hidden">{logos.pause}</span>
+        <span className="hidden peer-checked:inline">{logos.resume}</span>
       </label>
+      <p className="mt-4 px-4 text-center text-small text-muted">{logos.note}</p>
     </section>
   );
 }

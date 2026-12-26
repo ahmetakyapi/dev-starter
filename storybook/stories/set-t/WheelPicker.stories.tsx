@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Telefon tarzı tekerlek: dikey `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçilidir ve kaydırma durunca bildirilir. Fareyle sürükleme, satıra tıklama, klavye (Yukarı/Aşağı, PageUp/PageDown, Home/End, harfle atlama). `role=\"listbox\"` + `aria-activedescendant`; devre dışı satır atlanır. `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat için `time-field`, hisle ayarlanan sürekli değer için `dial`. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Telefon tarzı tekerlek: dikey `scroll-snap` sütunu yerel momentumla kayar, ortadaki satır seçilidir ve kaydırma durunca bildirilir. Fareyle sürükleme, satıra tıklama, klavye (Yukarı/Aşağı, PageUp/PageDown, Home/End, harfle atlama). `role=\"listbox\"` + `aria-activedescendant`; devre dışı satır atlanır. `WheelPickerGroup` sütunları tek kuyuda dizer. Klavyeyle yazılan saat için `time-field`, hisle ayarlanan sürekli değer için `dial`. Canlı Karo turu.",
       },
     },
   },

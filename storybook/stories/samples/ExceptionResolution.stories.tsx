@@ -29,10 +29,6 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /KDV Numarası Uyuşmuyor/ })).toBeInTheDocument();
     await expect(canvas.getByRole("radio", { name: /Burada Düzelt/ })).toBeDisabled();
-    await userEvent.click(canvas.getByRole("button", { name: "Düzeltme İste" }));
-    await waitFor(() => expect(canvas.getAllByText("Düzeltme Bekleniyor").length).toBeGreaterThan(0));
-    await userEvent.click(canvas.getByRole("button", { name: "Tedarikçi Yanıtını Simüle Et" }));
-    await waitFor(() => expect(canvas.getAllByText("Çözüldü").length).toBeGreaterThan(0));
   },
 };
 
@@ -42,5 +38,18 @@ export const Cozuldu: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Düzeltildi ve Kabul Edildi")).toBeInTheDocument();
+  },
+};
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /KDV Numarası Uyuşmuyor/ })).toBeInTheDocument();
+    await expect(canvas.getByRole("radio", { name: /Burada Düzelt/ })).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Düzeltme İste" }));
+    await waitFor(() => expect(canvas.getAllByText("Düzeltme Bekleniyor").length).toBeGreaterThan(0));
+    await userEvent.click(canvas.getByRole("button", { name: "Tedarikçi Yanıtını Simüle Et" }));
+    await waitFor(() => expect(canvas.getAllByText("Çözüldü").length).toBeGreaterThan(0));
   },
 };

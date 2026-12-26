@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Durum sayfası şeridi: gün başına ince yuvarlak çubuk; çalışan gün orta boy düz, kesinti tam boy, bakım çizgili, veri olmayan gün kısa (renk + boy + desen). Üstte ad ve çalışma yüzdesi (aşağı yuvarlanır); fare ya da ok tuşlarıyla günün tarihi, durumu ve kesinti süresi. Şerit tek odak durağı. Örnek veri uydurmadır. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Durum sayfası şeridi: gün başına ince yuvarlak çubuk; çalışan gün orta boy düz, kesinti tam boy, bakım çizgili, veri olmayan gün kısa (renk + boy + desen). Üstte ad ve çalışma yüzdesi (aşağı yuvarlanır); fare ya da ok tuşlarıyla günün tarihi, durumu ve kesinti süresi. Şerit tek odak durağı. Örnek veri uydurmadır. Canlı Karo turu.",
       },
     },
   },

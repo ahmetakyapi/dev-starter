@@ -1,0 +1,77 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-beige-finance",
+  "type": "registry:block",
+  "title": "Bej Finans",
+  "description": "Sıcak zeminde para akışını gösteren pencere. Finans ve muhasebe ürünleri için.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.51.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/app-window.json",
+    "https://dev-starter-storybook.vercel.app/r/sparkline.json",
+    "https://dev-starter-storybook.vercel.app/r/stat.json",
+    "https://dev-starter-storybook.vercel.app/r/stat-strip.json",
+    "https://dev-starter-storybook.vercel.app/r/tone-text.json",
+    "https://dev-starter-storybook.vercel.app/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/hero-beige-finance.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { BeigeFinanceHero as BeigeFinanceHeroBase } from \"@/components/blocks/hero-beige-finance/hero-beige-finance\";\n\nexport function BeigeFinanceHero(props: Partial<ComponentProps<typeof BeigeFinanceHeroBase>>) {\n  return (\n    <BlockRoot>\n      <BeigeFinanceHeroBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-beige-finance.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_hero-beige-finance.tsx",
+      "content": "\"use client\";\n\nimport { BarChart3 } from \"lucide-react\";\nimport { AppWindow } from \"@/components/ui/app-window\";\nimport { Sparkline } from \"@/components/ui/sparkline\";\nimport { Stat, StatGrid } from \"@/components/ui/stat\";\nimport { StatStrip } from \"@/components/ui/stat-strip\";\nimport { ToneText } from \"@/components/ui/tone-text\";\nimport { PRIMARY_BTN, SECOND_BTN, Brand } from \"@/components/blocks/hero-beige-finance/heroes-shared\";\nimport { LogoStrip } from \"@/components/blocks/hero-beige-finance/logo-strip\";\n\n/* 6 — Bej finans ---------------------------------------------------------- */\n\nexport function BeigeFinanceHero() {\n  return (\n    <section\n      className=\"relative isolate min-h-dvh overflow-hidden\"\n      style={{\n        background:\n          \"radial-gradient(46rem 30rem at 100% -8%, color-mix(in srgb, var(--accent-warm) 34%, transparent), transparent 62%), radial-gradient(40rem 28rem at -6% 62%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%), color-mix(in srgb, var(--accent-warm) 9%, var(--page-bg))\",\n      }}\n    >\n      <div className=\"mx-auto max-w-6xl px-6 pb-20\">\n        <header className=\"flex justify-center pt-6\">\n          <div className=\"flex w-full max-w-lg items-center justify-between rounded-full bg-overlay py-2 pr-2 pl-5 shadow-raised\">\n            <Brand>Sinais</Brand>\n            <a href=\"#fiyat\" className=\"inline-flex h-9 items-center rounded-full bg-cta px-4 text-small font-medium text-on-brand shadow-cta\">\n              Uygulamayı Aç\n            </a>\n          </div>\n        </header>\n        <div className=\"mx-auto mt-16 max-w-3xl text-center\">\n          <ToneText as=\"h1\" className=\"text-hero font-medium\">\n            Herkes için <ToneText.Soft>Sade Finans</ToneText.Soft> Yönetimi\n          </ToneText>\n          <p className=\"mx-auto mt-5 max-w-lg text-lead text-body\">Gelirini ve giderini tek ekranda gör, ay sonunu tahmin etme.</p>\n          <div className=\"mt-8 flex flex-wrap justify-center gap-3\">\n            <a href=\"#ozellikler\" className={PRIMARY_BTN}>\n              Özellikleri Gör\n            </a>\n            <a href=\"#fiyat\" className={SECOND_BTN}>\n              Demo İste\n            </a>\n          </div>\n        </div>\n        <AppWindow title=\"Raporlar\" icon={<BarChart3 />} focused className=\"mx-auto mt-14 max-w-4xl\">\n          <div className=\"grid gap-4 p-4 sm:grid-cols-2\">\n            <div className=\"rounded-(--ds-radius-xl) border border-line p-4\">\n              <StatGrid>\n                <Stat label=\"Toplam Gider\" value=\"678,23\" unit=\"₺\" change={10.5} changeLabel=\"Geçen Aya Göre\" positiveIsGood={false} />\n              </StatGrid>\n              <Sparkline values={[8, 6, 9, 7, 12, 10, 14]} title=\"Gider Eğrisi, Örnek Veri\" width={240} height={40} className=\"mt-3\" />\n            </div>\n            <div className=\"rounded-(--ds-radius-xl) border border-line p-4\">\n              <StatGrid>\n                <Stat label=\"Toplam Gelir\" value=\"15.000\" unit=\"₺\" change={9.5} changeLabel=\"Geçen Aya Göre\" />\n              </StatGrid>\n              <Sparkline values={[10, 11, 11, 13, 12, 15, 16]} title=\"Gelir Eğrisi, Örnek Veri\" width={240} height={40} className=\"mt-3\" />\n            </div>\n          </div>\n        </AppWindow>\n        <div className=\"mx-auto mt-14 max-w-4xl\">\n          <LogoStrip label=\"Birlikte Çalıştığımız Kurumlar\" />\n        </div>\n        <div className=\"mx-auto mt-14 max-w-4xl\">\n          <StatStrip\n            items={[\n              { value: \"480+\", label: \"Şirket\" },\n              { value: \"%72\", label: \"Daha Hızlı Raporlama\" },\n              { value: \"₺2,4 Mr\", label: \"İşlem Hacmi\" },\n            ]}\n          />\n          <p className=\"mt-4 text-center text-small text-muted\">Kurum adları ve sayılar örnektir; yayına çıkmadan gerçekleriyle değiştir.</p>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-beige-finance/hero-beige-finance.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_heroes-shared.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\nexport const PRIMARY_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\nexport const SECOND_BTN =\n  \"inline-flex h-11 items-center gap-2 rounded-full border border-line bg-overlay px-5 text-base font-medium text-strong shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2\";\n\nexport const Brand = ({ children, tone = \"default\" }: { children: ReactNode; tone?: \"default\" | \"media\" }) => (\n  <span className={cn(\"text-read font-bold tracking-tight\", tone === \"media\" ? \"text-on-brand\" : \"text-strong\")}>{children}</span>\n);\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-beige-finance/heroes-shared.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_logo-strip.tsx",
+      "content": "\"use client\";\n\nimport { Marquee } from \"@/components/ui/marquee\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/** Kurgusal kelime işaretleri: farklı ağırlık ve harf aralığı, hepsi metin. */\nconst MARKS = [\n  { name: \"Kuzeyenerji\", cls: \"font-display text-lg italic\" },\n  { name: \"VOLTİS\", cls: \"text-base font-extrabold tracking-wider\" },\n  { name: \"Yeşilakış\", cls: \"text-lg font-bold tracking-tight\" },\n  { name: \"terravolt\", cls: \"font-mono text-base tracking-tight\" },\n  { name: \"Akarsu Grid\", cls: \"text-base font-light tracking-[0.2em] uppercase\" },\n] as const;\n\nexport function LogoStrip({ tone = \"default\", label = \"Güvenen Kuruluşlar\" }: { tone?: \"default\" | \"media\"; label?: string }) {\n  return (\n    <div className=\"w-full\">\n      <p className={cn(\"text-center text-small\", tone === \"media\" ? \"text-on-brand/80\" : \"text-muted\")}>{label}</p>\n      <Marquee label={`${label}, örnek markalar`} duration={36} control tone={tone} className={cn(\"mt-4\", tone === \"media\" ? \"text-on-brand/80\" : \"text-soft\")}>\n        {MARKS.map((mark) => (\n          <span key={mark.name} className={cn(\"whitespace-nowrap\", mark.cls)}>\n            {mark.name}\n          </span>\n        ))}\n      </Marquee>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/hero-beige-finance/logo-strip.tsx"
+    }
+  ],
+  "categories": [
+    "hero"
+  ],
+  "meta": {
+    "storyId": "sample-heroes--beige-finance",
+    "example": "hero-beige-finance",
+    "usage": "import { BeigeFinanceHero } from \"@/components/blocks/hero-beige-finance\";\n\n<BeigeFinanceHero />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/hero-beige-finance.tsx",
+      "components/blocks/hero-beige-finance/hero-beige-finance.tsx",
+      "components/blocks/hero-beige-finance/heroes-shared.tsx",
+      "components/blocks/hero-beige-finance/logo-strip.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/app-window.tsx",
+      "components/ui/sparkline.tsx",
+      "components/ui/stat.tsx",
+      "components/ui/stat-strip.tsx",
+      "components/ui/tone-text.tsx",
+      "components/ui/marquee.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

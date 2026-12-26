@@ -47,7 +47,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir yeteneği başlık, tek cümle ve altta kırpılan sahneyle anlatan bento karosu. Tonlar: açık gri kuyu, koyu, marka (beyaz metin her noktada AA) ve metni karonun altında duran gökyüzü sahnesi. `GlassFrame` sahnenin içindeki cam çerçeveli kart, `BentoGrid` dört karoyu 2/3 + 3/2 dizer (telefonda tek sütun). `href` karonun tamamını tek bağlantı yapar. Socialscale, Respan ve Axon tanıtım bölümlerinin yapısından; metin ve görsel alınmadı.",
+          "Bir yeteneği başlık, tek cümle ve altta kırpılan sahneyle anlatan bento karosu. Tonlar: açık gri kuyu, koyu, marka (beyaz metin her noktada AA) ve metni karonun altında duran gökyüzü sahnesi. `GlassFrame` sahnenin içindeki cam çerçeveli kart, `BentoGrid` dört karoyu 2/3 + 3/2 dizer (telefonda tek sütun). `href` karonun tamamını tek bağlantı yapar.",
       },
     },
   },

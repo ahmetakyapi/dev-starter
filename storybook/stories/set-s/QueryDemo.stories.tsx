@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanın altında \"kendin dene\" şeridi: etiketli giriş, hazır ifade çipleri (radyo grubu) ve koyu çalıştır butonu; arkasından çıkan katmanda canlı istek satırı her yazışta güncellenir. Butona basınca çağıranın verdiği ÖRNEK sonuçlar sırayla belirir. API ve veri servisi tanıtımı. Manzara turundan (yalnız davranış ve yapı).",
+          "Kahramanın altında \"kendin dene\" şeridi: etiketli giriş, hazır ifade çipleri (radyo grubu) ve koyu çalıştır butonu; arkasından çıkan katmanda canlı istek satırı her yazışta güncellenir. Butona basınca çağıranın verdiği ÖRNEK sonuçlar sırayla belirir. API ve veri servisi tanıtımı. Manzara turu.",
       },
     },
   },

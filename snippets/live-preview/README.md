@@ -132,7 +132,7 @@ için genel kuraldan SONRA (Next aynı anahtarda sonuncuyu uygular):
 ```
 
 Doğrulama: `curl -sI localhost:3000/admin/onizleme/home | grep -i frame` →
-`SAMEORIGIN`; `curl -sI localhost:3000/ | grep -i frame` → hala `DENY`.
+`SAMEORIGIN`; `curl -sI localhost:3000/ | grep -i frame` → hâlâ `DENY`.
 
 ```tsx
 // app/(admin)/admin/onizleme/[page]/page.tsx

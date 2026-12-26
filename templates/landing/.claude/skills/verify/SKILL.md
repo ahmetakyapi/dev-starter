@@ -21,7 +21,7 @@ bash scripts/check.sh
 ```
 
 Ekransız çalışır: tarayıcı adımları Playwright ile (`require('playwright')`,
-`chromium.launch()`), 390 ve 1440 genişlikte, iki temada.
+`chromium.launch()`), 390, 834 ve 1440 genişlikte, iki temada.
 
 ## Her Değişiklikte
 
@@ -44,4 +44,4 @@ Ekransız çalışır: tarayıcı adımları Playwright ile (`require('playwrigh
 - [ ] `scripts/check.sh` geçti (çıktının son satırı raporda).
 - [ ] Değişen akış bir kez başarılı, bir kez beklenen hatayla denendi.
 - [ ] Konsolda beklenmeyen hata 0; son düzeltmeden sonra akış yeniden denendi.
-- [ ] Görsel değişiklikte 390 ve 1440 görüntüsü alındı, yatay taşma 0.
+- [ ] Görsel değişiklikte 390, 834 ve 1440 görüntüsü alındı, yatay taşma 0.

@@ -27,8 +27,18 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Mobil Uygulama 3\.0/ })).toBeInTheDocument();
     await expect(canvas.getAllByRole("meter").length).toBeGreaterThanOrEqual(4);
+  },
+};
+
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Mobil Uygulama 3\.0/ })).toBeInTheDocument();
+    await expect(canvas.getAllByRole("meter").length).toBeGreaterThanOrEqual(4);
     // Yolu kır: sonraki öneriye geç.
-    await userEvent.click(canvas.getByRole("button", { name: "Sonraki öneri" }));
-    await expect(canvas.getByText("Mine'nin iki test turunu ikiye böl")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Sonraki Öneri" }));
+    await expect(canvas.getByText("Mine'nin İki Test Turunu İkiye Böl")).toBeInTheDocument();
   },
 };

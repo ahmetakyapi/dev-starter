@@ -1,0 +1,62 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen-login",
+  "type": "registry:block",
+  "title": "Giriş Sayfası",
+  "description": "E-posta ve sağlayıcıyla giriş; kayıt ve hata durumları.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "lucide-react@^1.51.0",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/auth-card.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/screen-login.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { LoginScreen as LoginScreenBase } from \"@/components/blocks/screen-login/login-page\";\n\nexport function LoginScreen(props: Partial<ComponentProps<typeof LoginScreenBase>>) {\n  return (\n    <BlockRoot>\n      <LoginScreenBase {...{ mode: \"giris\" as const }} {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-login.tsx"
+    },
+    {
+      "path": "storybook/stories/blocks/screens/_login-page.tsx",
+      "content": "\"use client\";\n\nimport { Orbit } from \"lucide-react\";\nimport Link from \"next/link\";\nimport { AuthCard, type AuthState } from \"@/components/ui/auth-card\";\nimport { Screen } from \"@/components/blocks/screen-login/Frame\";\n\nasync function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {\n  await new Promise((resolve) => setTimeout(resolve, 300));\n  const email = String(data.get(\"email\") ?? \"\").trim();\n  const password = String(data.get(\"password\") ?? \"\");\n  if (!email.includes(\"@\")) return { email, fieldErrors: { email: \"Geçerli bir e-posta adresi yaz.\" } };\n  if (password.length < 8) return { email, error: \"E-posta ya da şifre hatalı.\" };\n  return { email };\n}\n\nasync function demoSocial() {\n  await new Promise((resolve) => setTimeout(resolve, 300));\n}\n\ntype LoginScreenProps = { mode: \"giris\" | \"kayit\" };\n\nexport function LoginScreen({ mode }: LoginScreenProps) {\n  const signUp = mode === \"kayit\";\n  return (\n    <Screen>\n      <div className=\"flex min-h-dvh flex-col\">\n        <header className=\"flex h-16 items-center justify-between px-5 sm:px-8\">\n          <Link href=\"/\" className=\"flex min-h-11 items-center gap-2.5 rounded-(--ds-radius-md) font-semibold text-strong\">\n            <span aria-hidden className=\"inline-grid size-7 place-items-center rounded-(--ds-radius-sm) bg-brand text-on-brand\">\n              <Orbit className=\"size-4\" strokeWidth={2} />\n            </span>\n            Yörünge\n          </Link>\n          <Link\n            href={signUp ? \"/giris\" : \"/kayit\"}\n            className=\"inline-flex min-h-11 items-center rounded-(--ds-radius-md) px-3 text-base font-medium text-body transition-colors hover:bg-surface hover:text-strong pointer-fine:min-h-9\"\n          >\n            {signUp ? \"Giriş Yap\" : \"Hesap Oluştur\"}\n          </Link>\n        </header>\n\n        <main className=\"flex flex-1 flex-col items-center justify-center px-4 py-10\">\n          <h1 className=\"sr-only\">{signUp ? \"Yörünge'ye Kaydol\" : \"Yörünge'ye Giriş\"}</h1>\n          <AuthCard\n            action={demoSignIn}\n            socialAction={demoSocial}\n            forgotHref={signUp ? undefined : \"/sifremi-unuttum\"}\n            title={signUp ? \"Hesap Oluştur\" : \"Tekrar Hoş Geldin\"}\n            description={\n              signUp\n                ? \"Ekibinle birlikte çalışmaya iki dakikada başla. Kredi kartı istemiyoruz.\"\n                : \"Destek çalışma alanına e-posta ya da bir sağlayıcıyla gir.\"\n            }\n            submitLabel={signUp ? \"Kaydol\" : \"Giriş Yap\"}\n            pendingLabel={signUp ? \"Hesap Oluşturuluyor\" : \"Giriş Yapılıyor\"}\n            passwordAutoComplete={signUp ? \"new-password\" : \"current-password\"}\n            footer={\n              signUp ? (\n                <>\n                  Zaten hesabın var mı?{\" \"}\n                  <Link href=\"/giris\" className=\"font-semibold text-strong underline-offset-4 hover:underline\">\n                    Giriş Yap\n                  </Link>\n                </>\n              ) : (\n                <>\n                  Ekibin Yörünge kullanıyor mu?{\" \"}\n                  <Link href=\"/davet\" className=\"font-semibold text-strong underline-offset-4 hover:underline\">\n                    Davet Bağlantısıyla Katıl\n                  </Link>\n                </>\n              )\n            }\n          />\n          {signUp ? (\n            <p className=\"mt-4 max-w-sm text-center text-small text-pretty text-muted\">\n              Kaydolarak{\" \"}\n              <Link href=\"/kosullar\" className=\"font-medium text-body underline underline-offset-4\">\n                Kullanım Koşulları\n              </Link>\n              'nı ve{\" \"}\n              <Link href=\"/gizlilik\" className=\"font-medium text-body underline underline-offset-4\">\n                Gizlilik Bildirimi\n              </Link>\n              'ni kabul etmiş olursun.\n            </p>\n          ) : null}\n        </main>\n\n        <footer className=\"flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-5 pb-6 text-small text-muted\">\n          <span>© 2026 Yörünge</span>\n          <Link href=\"/gizlilik\" className=\"inline-flex min-h-11 items-center hover:text-strong pointer-fine:min-h-6\">\n            Gizlilik\n          </Link>\n          <Link href=\"/kosullar\" className=\"inline-flex min-h-11 items-center hover:text-strong pointer-fine:min-h-6\">\n            Koşullar\n          </Link>\n          <Link href=\"/durum\" className=\"inline-flex min-h-11 items-center hover:text-strong pointer-fine:min-h-6\">\n            Sistem Durumu\n          </Link>\n        </footer>\n      </div>\n    </Screen>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-login/login-page.tsx"
+    },
+    {
+      "path": "storybook/stories/_lib/Frame.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/**\n * Hikaye çerçeveleri — board vitrini gibi: büyük yuvarlak gri kuyu, içinde\n * bileşen, altında ad + tek cümle. Bütün hikayeler bunları kullanır ki katalog\n * tek bir el çıkmış gibi dursun.\n */\n\n/** Tek bileşeni kuyunun ortasında gösterir. `width`: içeriğin en geniş hali. */\nexport function Frame({\n  children,\n  width = \"md\",\n  className,\n}: {\n  children: ReactNode;\n  width?: \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\";\n  className?: string;\n}) {\n  const w = { sm: \"max-w-xs\", md: \"max-w-md\", lg: \"max-w-2xl\", xl: \"max-w-4xl\", full: \"max-w-none\" }[width];\n  return (\n    <div className={cn(\"w-[min(100vw-2rem,64rem)] rounded-(--ds-radius-2xl) bg-surface edge-lit p-6 sm:p-10\", className)}>\n      <div className={cn(\"mx-auto w-full\", w)}>{children}</div>\n    </div>\n  );\n}\n\n/** Varyant galerisi: her hücre bir durum, altında küçük etiket. */\nexport function Gallery({ children, cols = 3 }: { children: ReactNode; cols?: 2 | 3 | 4 }) {\n  const c = { 2: \"sm:grid-cols-2\", 3: \"sm:grid-cols-2 lg:grid-cols-3\", 4: \"sm:grid-cols-2 lg:grid-cols-4\" }[cols];\n  return <div className={cn(\"grid w-[min(100vw-2rem,72rem)] gap-4\", c)}>{children}</div>;\n}\n\nexport function Cell({ label, children, className }: { label: string; children: ReactNode; className?: string }) {\n  return (\n    // Chromium applies justify-items to block children too: a `block` cell would shrink its content.\n    // h-full + flex-1: galeride yan yana hücreler EŞİT boy (içerik kısa olsa da).\n    <figure className=\"flex h-full flex-col gap-3\">\n      <div className={cn(\"grid min-h-40 flex-1 place-items-center rounded-(--ds-radius-2xl) bg-surface edge-lit p-6 [&.block]:justify-items-stretch\", className)}>{children}</div>\n      <figcaption className=\"px-1 text-small font-medium text-muted\">{label}</figcaption>\n    </figure>\n  );\n}\n\n/** Tam sayfa ekranlar için: kenar boşluğu yok, sayfa zemini. */\nexport function Screen({ children }: { children: ReactNode }) {\n  return <div className=\"min-h-dvh w-full bg-page text-body\">{children}</div>;\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-login/Frame.tsx"
+    }
+  ],
+  "categories": [
+    "screen"
+  ],
+  "meta": {
+    "storyId": "sign-in-page--sign-in",
+    "example": "screen-login",
+    "usage": "import { LoginScreen } from \"@/components/blocks/screen-login\";\n\n<LoginScreen />",
+    "npm": [
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/screen-login.tsx",
+      "components/blocks/screen-login/login-page.tsx",
+      "components/blocks/screen-login/Frame.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/auth-card.tsx",
+      "components/ui/spinner.tsx",
+      "components/ui/use-delayed-flag.tsx",
+      "lib/ds-utils.ts"
+    ]
+  }
+}

@@ -394,7 +394,7 @@ function ApplicationSheet({ app, onClose }: { app: Application | undefined; onCl
   }).reverse();
   const events: TimelineEvent[] = [
     ...(app.stage === "tamam" || app.stage === "red" ? [{ id: "end", at: app.stageSince, when: dayLabel(app.stageSince), title: app.stage === "tamam" ? "Enerjilendi, Abonelik Açıldı" : "Başvuru Reddedildi", description: app.note, tone: (app.stage === "tamam" ? "success" : "danger") as TimelineEvent["tone"] }] : [{ id: "stage", at: app.stageSince, when: dayLabel(app.stageSince), title: `${stageLabel(app.stage)} Aşamasında`, description: `${daysIn(app)} gündür; hedef ${SLA_DAYS[app.stage]} gün`, tone: (slaOver(app) > 0 ? "danger" : "primary") as TimelineEvent["tone"] }]),
-    ...linked.map((w) => ({ id: w.id, at: w.createdAt.toISOString(), when: dayLabel(w.createdAt.toISOString().slice(0, 10)), title: `${WORK_TYPE_LABEL[w.type]} iş emri ${w.id}`, description: WORK_STATUS_LABEL[w.status], tone: (w.status === "tamamlandi" ? "success" : "neutral") as TimelineEvent["tone"] })),
+    ...linked.map((w) => ({ id: w.id, at: w.createdAt.toISOString(), when: dayLabel(w.createdAt.toISOString().slice(0, 10)), title: `${WORK_TYPE_LABEL[w.type]} İş Emri ${w.id}`, description: WORK_STATUS_LABEL[w.status], tone: (w.status === "tamamlandi" ? "success" : "neutral") as TimelineEvent["tone"] })),
     ...passed,
     { id: "created", at: app.createdAt, when: dayLabel(app.createdAt), title: "Başvuru Alındı", description: `${APPLICATION_KIND_LABEL[app.kind]} · ${app.assignedTo}`, tone: "neutral" },
   ];
@@ -408,7 +408,7 @@ function ApplicationSheet({ app, onClose }: { app: Application | undefined; onCl
     }
     const after = getApplications().find((x) => x.id === a.id);
     if (after?.stage === "tamam") notify({ title: "Enerjilendi", body: after.note ?? "Abonelik açıldı", tone: "success" });
-    else notify({ title: `${stageLabel(after?.stage ?? a.stage)} aşamasına geçti`, body: a.id, tone: "success" });
+    else notify({ title: `${stageLabel(after?.stage ?? a.stage)} Aşamasına Geçti`, body: a.id, tone: "success" });
   }
 
   return (

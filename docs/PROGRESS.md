@@ -1,0 +1,102 @@
+# Puan Kartı: Katalog ve Agentic Akış
+
+Ölçüt: **10** = kanıtı var, bilinen P0/P1/P2 kusuru yok, iki bağımsız hakem önemli bir şey
+bulamıyor · **9** = yalnız küçük cila · **7** = çalışıyor ama kullanıcı takılıyor · **5** =
+belirgin sorun. Ölçülmeyen alana puan verilmez. Yazılan puan, ölçüm ile kör hakemin düşük
+olanıdır. Hakem işi yapmamıştır, başka modeldir, eski puanı görmez.
+
+## Durum
+
+Tur 1-8 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
+düzeltildi; puan düzeltmeden **önceki** hâlin puanıdır ve sonradan yükseltilmez. "—": o turda
+bakılmadı. Son ölçüm hepsinde 2026-12-26.
+
+| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 10 için eksik olan |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | — |
+| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | Olmayan sözcükte ("qr kod") alakasız sonuç yerine öneri; telefonda bağlam etiketi kesiliyor |
+| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | Telefon çekmecesinde iki kapatma yolu yan yana |
+| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | Olmayan örnek adresi uyarısız galeriye düşüyor. 7. turdaki 4, kapatılan P0'dır |
+| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | Komutlar canlı adresi gösterir; yayından sonra bir kez daha denenir |
+| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | `framed` düzeninde 320'de başlık küçük, bağlantı ızgarasının son hücresi boş |
+| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 320'de maket kartlarının küçük satırları kesiliyor |
+| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 8. turun P1'i (dar telefonda kırpılan giriş ekranı) düzeltildi, kör turda yeniden bakılmadı |
+| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | Kart başlığı yazımı 8. turdan sonra eşitlendi |
+| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | `check:tight` 876 görünümde 2 bilinçli bulgu |
+| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | Dar telefonda kesilen birkaç alt metin |
+| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | Koyu tema 320 ve 834'te kör turda bakılmadı |
+| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | Gerçek dokunma cihazında sürükleme |
+| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | Gerçek telefon |
+| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | Gerçek tablet |
+| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | Yalnız cila |
+| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
+| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
+| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | Uçtan uca gerçek bir `/kickoff` koşusu |
+| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
+| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | Uçtan uca gerçek bir `/story` koşusu |
+| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — |
+| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
+
+**Bitiş ölçütü karşılanmadı:** hiçbir alan 10 değil ve art arda iki önemli bulgusuz tur yok. 8. turda
+P0 çıkmadı; bir P1 ve altı P2 çıktı, hepsi düzeltildi.
+
+## Son Kanıt (2026-12-26)
+
+| Ne | Komut | Sonuç |
+|---|---|---|
+| Hikaye testleri (play + axe) | `cd storybook && npm run test:stories` | 1315 test geçti |
+| Kopyalanan kod | `npm run check:copies` | 873 örnek derlendi |
+| Örnekleri temiz projeye kurma | `node scripts/verify-install.mjs <id>` | bütün örnekler kuruldu, `next build` ve `tsc` geçti |
+| Örnek sahnesi | `npm run check:stage` | 6/6 |
+| Sıkışan yerleşim | `npm run check:tight` | 876 görünüm, 2 bilinçli bulgu |
+| Title Case | `npm run check:casing` | 195 ekran, 0 |
+| Şablonlar | `npm run verify:anatomy` | iki şablon derlendi |
+| Skill ve agent sınavları | `/eval` | designer-eye 24/25, frontend 24/25, strategist 57 → 69/70, researcher 47 → 68/70, interaction-craft 67 = 67 |
+
+## Ölçülmedi
+
+Gerçek iPhone, Android ve iPad; Safari ve Firefox; ekran okuyucu; canlı adreste hız; gerçek bir
+projede uçtan uca `/kickoff` ve `/story`.
+
+## Açık İş ve Sıradaki İlk Adım
+
+1. **İlk adım:** yayından sonra taze bir kör tur (katalog, tasarım, agentic). Yukarıda "yeniden
+   bakılmadı" yazan alanlar önce.
+2. Yavaş ağda açılış: Google Fonts (250 KB) ve ilk önizleme parçası (400 KB) küçültülebilir mi?
+3. Aramada hiç karşılığı olmayan sözcük için eşik: alakasız sonuç yerine öneri.
+4. Gerçek telefonda sahne, çekmece ve sürükleme.
+
+## Turlar Ne Öğretti
+
+- Hakem puanı yükselirken P0 gözden kaçabilir: sahnedeki zaman aşımı hatasını altı hakem görmedi, çünkü
+  kimse bir örneğe yirmi saniye bakmadı. Zamana bağlı her şey saati ileri alan bir testle sınanır.
+- 390 ve 1440 temizken 1024 bozuk olabilir (kenar çubuğu 256 px alır). Kural `guides/05` § 3'te.
+- `overflow-x: clip` taşmayı `scrollWidth`ten gizler; sağ kenarı aşan denetim tek tek ölçülür.
+
+## Tur 0 (2026-12-25)
+
+| Alan | Tur 0 | Kanıt (Tur 0) | 10 için eksik olan | Son ölçüm |
+|---|---|---|---|---|
+| Bilgi mimarisi | 4 | "Ekranlar" altında 27 sayfa düz alfabetik; hero'lar üç ayrı yerde; adlar "Kapak"/"Tanıtım" karışık | Niyete göre gruplar, tek hero yeri, tek ad | 2026-12-25 |
+| Arama | 3 | "pricing", "testimonials", "navbar" doğru sayfayı bulmuyor; "fiyat"ta ilk sonuç Para Tutarı; hakem: telefonda çekmeceden açılan aramaya yazılamıyor (P0) | 40+ sorgu testinde doğru sonuç ilk üçte | 2026-12-25 |
+| Kenar çubuğu | 5 | 834 px'te 299 px, içerik 534 px; son bakılan yok | Tablette daralan, son bakılanlar | 2026-12-25 |
+| Örnek galerisi | 2 | Yok: /landing-hero 21.400–23.641 px alt alta | Galeri, süzgeç, sahne | 2026-12-25 |
+| Kod ve kurulum | 3 | Örneklerde komut yok; "Kodu Kopyala" fiyat bölümünde `<O of={function KY(){}} />` veriyor (P0) | Her örnekte denenmiş tek komut | 2026-12-25 |
+| Hero ve landing | 5 | Hakem: tekrar eden yapılar, boş ürün alanları | Yapısı farklı, dolu hero'lar | 2026-12-25 |
+| Bölümler | 6 | Özellik Karoları'nın sağ yarısı boş; 390 px'te tutar ikiye bölünüyor | Dengeli kartlar, eksik bölümler | 2026-12-25 |
+| Uygulama ekranları | 7 | Üç örnek kendi kendine tıklayıp kayık açılıyor (390'da 664–942 px) | Varsayılan hikaye dokunulmamış; eksik ekranlar | 2026-12-25 |
+| Bileşen tutarlılığı | 5 | 5 bileşen ilk tıklamada hata ekranına düşüyor; 6 belge önizlemesi 24–64 px'e çöküyor | İki P0'ın kökten düzeltmesi, bütün belgelerin taraması | 2026-12-25 |
+| Denge ve yerleşim | 5 | Yan yana kartlarda eşit olmayan alt çizgi, boş yarılar | Eşit çizgiler, uç veriyle deneme | 2026-12-25 |
+| Tipografi ve metin | 6 | Kesilen başlıklar, bölünen tutar, sayı fontu farklı | Kesilme ve bölünme yok | 2026-12-25 |
+| Renk ve iki tema | 8 | Süreç bölümü koyuda beyaza dönüyor; Gece Stüdyosu temayı izlemiyor | İki temada da doğru zemin | 2026-12-25 |
+| Hareket ve etkileşim | 5 | Katman ve klavye testleri temiz; 5 bileşen etkileşimde düşüyor | P0 düzeltmesi, sürükleme ölçümü | 2026-12-25 |
+| Telefon | 7 | Araç çubuğu 390'da 189 px taşıyor; onay başlıkları kesik | Taşma yok, birincil eylem ilk satırda | 2026-12-25 |
+| Tablet | 6 | İçerik 534 px; önizlemede tablet yok (hakem 8 verdi, ölçüm daha düşük) | Daralan kenar çubuğu, tablet önizleme | 2026-12-25 |
+| Masaüstü | 8 | Yol grafiğinin son düğümü 1440'ta kesik | Bilinen kusurların kapanması | 2026-12-25 |
+| Erişilebilirlik | 7 | axe: kabukta 2,98:1 kontrast, `lang="en"`, İngilizce düğme adları | Kabuk ihlallerinin kapanması | 2026-12-25 |
+| Performans | 6 | Kapak 13,3 MB ham; /landing-hero 3,2 sn engelleme (4x işlemci) | Ekran dışı örnekler sonra kurulur, test eklentisi yayında çalışmaz | 2026-12-25 |
+| Kickoff ve araştırma | 6 | Araştırmadan önce soru; eval yok | Eval puanı, tek soru turu | 2026-12-25 |
+| Ekran kurma akışı | 7 | Bileşen eşlemesi isteğe bağlıydı | Eşleme zorunlu, eval ile ölçülü | 2026-12-25 |
+| Alt agent düzeni | 6 | Brif alanları eksik; paralel yazma kuralı belirsiz | Beş alanlı brif, dosya sahipliği | 2026-12-25 |
+| Skill kalitesi | 7 | Üç tasarım skill'i aynı cümlede tetikleniyor | Net tetikleme, eval artışı | 2026-12-25 |
+| Belgelerin doğruluğu | 5 | README'de bozuk "{L}/", 211/13 (gerçek 262/19), elle tarih | Sayı ve tarih kaynaktan, CI denetler | 2026-12-25 |

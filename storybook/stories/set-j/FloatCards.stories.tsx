@@ -13,7 +13,7 @@ const meta = {
       story: { inline: false, height: "520px" },
       description: {
         component:
-          "Ortadaki başlığın çevresine dağılmış, hafif döndürülmüş, kenara taşan kartlar. `FloatCards` taşanı kesen sahne kabı; `FloatCard` mutlak konumlu (`at`: kenardan uzaklık, negatif değer dışarı taşırır; `rotate`, `depth` 0-2, `lift`/`duration`/`delay` süzülme). Kartlar süstür: `aria-hidden`, `pointer-events: none`, telefonda (`md` altı) gizlenir; içlerindeki bilgi sayfanın başka yerinde de olmalı. Hareketi azaltanda durur. Socialscale kahramanı referans turundan.",
+          "Ortadaki başlığın çevresine dağılmış, hafif döndürülmüş, kenara taşan kartlar. `FloatCards` taşanı kesen sahne kabı; `FloatCard` mutlak konumlu (`at`: kenardan uzaklık, negatif değer dışarı taşırır; `rotate`, `depth` 0-2, `lift`/`duration`/`delay` süzülme). Kartlar süstür: `aria-hidden`, `pointer-events: none`, telefonda (`md` altı) gizlenir; içlerindeki bilgi sayfanın başka yerinde de olmalı. Hareketi azaltanda durur.",
       },
     },
   },
@@ -38,7 +38,7 @@ const meta = {
       </FloatCard>
       <div className="relative z-10 mx-auto grid min-h-[32rem] max-w-2xl place-items-center px-6 text-center">
         <ToneText as="h1" className="text-hero">
-          Sosyal ticaretin <ToneText.Soft>işletim sistemi</ToneText.Soft>
+          Sosyal Satışın <ToneText.Soft>Tek Ekranı</ToneText.Soft>
         </ToneText>
       </div>
     </FloatCards>

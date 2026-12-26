@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { FileText, SearchX } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { FileText, MapPinOff, SearchX } from "lucide-react";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SpotArt } from "@/components/ui/spot-art";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
@@ -11,7 +11,7 @@ function SearchScene() {
 }
 
 const meta = {
-  title: "Bileşenler/Veri ve Listeler/Sahneli Boş Durum",
+  title: "Bileşenler/Veri ve Listeler/Boş Durum",
   id: "empty-state",
   component: EmptyState,
   tags: ["autodocs"],
@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Üç biçim: `icon` panel içinde ikonlu kuyu, `scene` sayfa düzeyinde çizimli boşluk (arama sonucu yok, ilk kurulum), `inline` küçük listeler için tek satır. Başlık Title Case; `hint` bir sonraki adımı söyler, suçlamaz. Panel içine sahne konmaz.",
+          "Üç biçim: `icon` panel içinde ikonlu kuyu, `scene` sayfa düzeyinde çizimli boşluk (arama sonucu yok, ilk kurulum), `inline` küçük listeler için tek satır. Başlık Title Case; `hint` bir sonraki adımı söyler, suçlamaz. Panel içine sahne konmaz. Sayfanın tek içeriğiyse (404) `titleAs=\"h1\"` ver.",
       },
     },
   },
@@ -74,6 +74,17 @@ export const Illustrated: Story = {
 export const Inline: Story = {
   name: "Satır İçi",
   args: { variant: "inline", icon: undefined, title: "Bu Hafta Etkinlik Yok", hint: undefined, action: undefined },
+};
+
+export const NotFound: Story = {
+  name: "Sayfa Bulunamadı",
+  args: {
+    title: "Sayfa Bulunamadı",
+    titleAs: "h1",
+    hint: "Aradığın sayfa taşınmış ya da kaldırılmış olabilir.",
+    icon: <MapPinOff />,
+    action: <ButtonLink href="/" size="sm">Ana Sayfaya Dön</ButtonLink>,
+  },
 };
 
 export const TitleOnly: Story = { name: "Yalnız Başlık", args: { hint: undefined, action: undefined, icon: <SearchX /> } };

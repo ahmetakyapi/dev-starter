@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Cam klasör: sekmeli arka kapak, içinde beyaz kağıtlar, önde `backdrop-filter` camı; camın üstünde başlık, sol altta kişi, sağ altta durum hapı. Üzerine gelince (ince işaretçi) ya da klavye odağında ön kapak menteşe gibi açılır, kağıtlar sırayla yükselir. `href` verilirse tek bağlantı, değilse `role=\"img\"` süs. Hareketi azaltanda kağıtlar hafif yükselmiş durağan. Sunucu bileşeni, yalnız CSS. Manzara turundan (yalnız davranış ve yapı).",
+          "Cam klasör: sekmeli arka kapak, içinde beyaz kağıtlar, önde `backdrop-filter` camı; camın üstünde başlık, sol altta kişi, sağ altta durum hapı. Üzerine gelince (ince işaretçi) ya da klavye odağında ön kapak menteşe gibi açılır, kağıtlar sırayla yükselir. `href` verilirse tek bağlantı, değilse `role=\"img\"` süs. Hareketi azaltanda kağıtlar hafif yükselmiş durağan. Sunucu bileşeni, yalnız CSS. Manzara turu.",
       },
     },
   },

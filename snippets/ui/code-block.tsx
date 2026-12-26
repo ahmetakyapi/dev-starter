@@ -31,9 +31,7 @@ import { cn } from "@/lib/utils";
  * temada da AA; renklendirme gerekiyorsa sunucuda (shiki) üretip `code`
  * yerine hazır düğüm ver (`children`).
  *
- *   <CodeBlock tabs={installTabs("motion")} persist="pm" />
- *   <CodeBlock title="app/globals.css" code={css} />
- *   <CodeBlock code="npx dev-starter add code-block" prompt />
+ *   <CodeBlock title="app/globals.css" code={`@import "tailwindcss";\n\n@theme {\n  --radius-card: 1rem;\n}`} />
  */
 
 export type CodeTab = { label: string; code: string };
@@ -112,7 +110,8 @@ export function CodeBlock({ code = "", tabs, title, persist, prompt = false, wra
     () => null,
   );
   const active = stored && labels.includes(stored) ? stored : labels.includes(local) ? local : labels[0];
-  const current = hasTabs ? tabs!.find((tab) => tab.label === active)! : null;
+  // One tab needs no tab list, but its command must still be shown and copied.
+  const current = hasTabs ? tabs!.find((tab) => tab.label === active)! : (tabs?.[0] ?? null);
   const text = current ? current.code : code;
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -171,9 +170,9 @@ export function CodeBlock({ code = "", tabs, title, persist, prompt = false, wra
             })}
           </div>
         ) : (
-          <span className="min-w-0 truncate px-1 font-mono text-small text-muted">{title}</span>
+          <span className="min-w-0 truncate px-1 font-mono text-small text-muted">{title ?? current?.label}</span>
         )}
-        <CopyButton value={text} label={hasTabs ? `${active} Komutunu Kopyala` : "Kodu Kopyala"} />
+        <CopyButton value={text} label={current ? `${current.label} Komutunu Kopyala` : "Kodu Kopyala"} />
       </div>
       <pre
         id={`${id}-panel`}

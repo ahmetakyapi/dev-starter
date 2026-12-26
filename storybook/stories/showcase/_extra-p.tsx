@@ -13,8 +13,7 @@ import { CUSTOMERS, DELAYED, ORDERS, PRIORITIES, WORKSPACE, customer, num, type 
 import { Well, WellTitle, href, useApp } from "./_ui";
 
 /**
- * Dördüncü görsel turunun Pusula yerleşimleri (Fixora, Brick, Noticeline ve
- * Clearbill ekranları): her bileşen gerçek bir ihtiyaca bağlı. Sayılar
+ * Dördüncü görsel turunun Pusula yerleşimleri: her bileşen gerçek bir ihtiyaca bağlı. Sayılar
  * `_data.ts`ten türer; müşteri telefon ve e-postası KURGUDUR (555 numaraları,
  * ayrılmış `.example` alanı).
  */
@@ -46,7 +45,7 @@ export function OpenTicketsCard({ className }: { className?: string }) {
           tone: t.firstResponseMin === null || t.priority === "Yüksek" ? ("warning" as const) : ("neutral" as const),
           detail: `${customer(t.customerId).name} · ${t.firstResponseMin === null ? "İlk yanıt bekliyor" : t.status === "Beklemede" ? "Müşteride bekliyor" : `${t.priority} öncelik`}`,
           action: (
-            <a href={href("inbox", { ticket: t.id })} aria-label={`Talebi Aç: ${t.subject}`} className="inline-block py-0.5">
+            <a href={href("inbox", { ticket: t.id })} aria-label={`Talebi Aç: ${t.subject}`} className="inline-flex min-h-6 min-w-11 items-center pointer-coarse:min-h-11">
               Talebi Aç
             </a>
           ),

@@ -397,7 +397,7 @@ function InvoiceList({ params, go }: PageProps) {
     render: (r) => (
       <span className="block min-w-0">
         <span className="block truncate font-medium text-strong">{customer(r.customerId).name}</span>
-        <span className="kz-mono text-micro text-muted">{customer(r.customerId).installation}</span>
+        <span className="kz-keep kz-mono text-micro text-muted">{customer(r.customerId).installation}</span>
       </span>
     ),
   };
@@ -441,7 +441,7 @@ function InvoiceList({ params, go }: PageProps) {
     { key: "period", header: "Dönem", render: (r) => periodLabel(r.period) },
     { key: "usage", header: "Tüketim", numeric: true, render: (r) => <span className="kz-mono">{kwh(r.usageKwh)}</span> },
     { key: "total", header: "Tutar", numeric: true, render: (r) => <span className="kz-mono font-medium text-strong">{tl(r.total)}</span> },
-    { key: "balance", header: "Bakiye", numeric: true, render: (r) => <span className={dueNow(r).total > 0 && !r.cancelled ? "kz-mono text-strong" : "kz-mono text-muted"}>{r.cancelled ? "-" : tl(dueNow(r).total)}</span> },
+    { key: "balance", header: "Bakiye", numeric: true, render: (r) => <span className={dueNow(r).total > 0 && !r.cancelled ? "kz-mono text-strong" : "kz-mono text-muted"}>{r.cancelled ? "—" : tl(dueNow(r).total)}</span> },
     {
       key: "due",
       header: "Vade",
@@ -693,7 +693,7 @@ function InvoiceList({ params, go }: PageProps) {
           <ChartCard id="fat-tur" className={CARD} label="Türe Göre Tahakkuk" value={`${num.format(live.length)} fatura`} change={null}>
             <BarTarget rows={byKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Tahakkuk" />
             <div className="mt-5 border-t border-line-soft pt-4">
-              <p className="mb-1 text-small font-medium text-strong">Türe Göre Geciken Alacak</p>
+              <p className="mb-3 text-small font-medium text-strong">Türe Göre Geciken Alacak</p>
               <BarTarget rows={lateByKind} format={(v) => fmtTlCompact(v)} aria-label="Abone Türüne Göre Geciken Alacak" />
             </div>
           </ChartCard>
@@ -978,7 +978,7 @@ function AccrualDialog({ open, onOpenChange, go }: { open: boolean; onOpenChange
         step === "onizleme" ? (
           <>
             <Button variant="ghost" onClick={() => onOpenChange(false)}>Vazgeç</Button>
-            <HoldButton tone="neutral" disabled={already} hint="Başlatmak için basılı tut" onConfirm={() => setStep("calisiyor")} doneLabel="Başladı">
+            <HoldButton tone="primary" disabled={already} hint="Başlatmak için basılı tut" onConfirm={() => setStep("calisiyor")} doneLabel="Başladı">
               Tahakkuku Başlat
             </HoldButton>
           </>
@@ -1016,7 +1016,7 @@ function AccrualDialog({ open, onOpenChange, go }: { open: boolean; onOpenChange
             <dl className="grid grid-cols-2 gap-3 rounded-lg bg-surface p-3 text-small">
               <div><dt className="text-muted">Kesilecek Fatura</dt><dd className="kz-mono mt-0.5 text-read font-semibold text-strong">{num.format(drafts.length)}</dd></div>
               <div><dt className="text-muted">Toplam Tutar</dt><dd className="kz-mono mt-0.5 text-read font-semibold text-strong">{tl(total)}</dd></div>
-              <div><dt className="text-muted">Ortalama Fatura</dt><dd className="kz-mono mt-0.5 text-body">{drafts.length ? tl(Math.round(total / drafts.length)) : "-"}</dd></div>
+              <div><dt className="text-muted">Ortalama Fatura</dt><dd className="kz-mono mt-0.5 text-body">{drafts.length ? tl(Math.round(total / drafts.length)) : "—"}</dd></div>
               <div><dt className="text-muted">Vade</dt><dd className="mt-0.5 text-body">{fullDate.format(parseDay(drafts[0]?.due ?? TODAY_KEY))}</dd></div>
             </dl>
           )}
@@ -1115,7 +1115,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
         description={`${periodLabel(inv.period)} dönemi · ${c.name} · tesisat ${c.installation}`}
         actions={
           <>
-            <Button variant="ghost" size="sm" onClick={() => go("invoices")}><ArrowLeft aria-hidden /> Listeye Dön</Button>
+            <Button variant="ghost" size="sm" className="max-lg:hidden" onClick={() => go("invoices")}><ArrowLeft aria-hidden /> Listeye Dön</Button>
             <Button
               variant="secondary"
               size="sm"
@@ -1169,7 +1169,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                   <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-small">
                     <dt className="text-muted">Sayaç No</dt><dd className="kz-mono text-body">{meter.serial}</dd>
                     <dt className="text-muted">Çarpan</dt><dd className="kz-mono text-body">{meter.multiplier}</dd>
-                    <dt className="text-muted">Okuma</dt><dd className="text-body">{reading ? `${fullDate.format(parseDay(reading.date))} · ${SOURCE_LABEL[reading.source]}` : "-"}</dd>
+                    <dt className="text-muted">Okuma</dt><dd className="text-body">{reading ? `${fullDate.format(parseDay(reading.date))} · ${SOURCE_LABEL[reading.source]}` : "—"}</dd>
                   </dl>
                 </section>
               </div>
@@ -1195,7 +1195,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                           const last = reading.index[t];
                           return (
                             <tr key={t} className="border-t border-line-soft">
-                              <th scope="row" className="py-1.5 text-left font-medium text-strong">{t === "t1" ? (c.tariff === "cok-zamanli" ? "T1 Gündüz" : "Tek zaman") : t === "t2" ? "T2 Puant" : "T3 Gece"}</th>
+                              <th scope="row" className="py-1.5 text-left font-medium text-strong">{t === "t1" ? (c.tariff === "cok-zamanli" ? "T1 Gündüz" : "Tek Zaman") : t === "t2" ? "T2 Puant" : "T3 Gece"}</th>
                               <td className="py-1.5 text-right text-body">{num.format(Math.round(last - rawUsed))}</td>
                               <td className="py-1.5 text-right text-body">{num.format(Math.round(last))}</td>
                               <td className="py-1.5 text-right font-medium text-strong">{kwh(c.tariff === "cok-zamanli" ? used : reading.usage.total)}</td>
@@ -1308,7 +1308,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                 size="sm"
                 onClick={() => {
                   logSend(inv.id, "e-posta");
-                  notify({ title: "Fatura E-Postası Gönderildi", body: `${c.name} adresine PDF eklendi.`, tone: "success" });
+                  notify({ title: "Fatura E-postası Gönderildi", body: `${c.name} adresine PDF eklendi.`, tone: "success" });
                 }}
               >
                 <Mail aria-hidden /> E-posta Gönder

@@ -115,11 +115,11 @@ export const Error: Story = {
   parameters: { docs: { description: { story: "Sunucu genel hata döndürdü: kartın üstünde `role=\"alert\"`, e-posta yeniden dolu, şifre boş." } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByLabelText("E-Posta"), "deniz@lidyatekstil.com.tr");
+    await userEvent.type(canvas.getByLabelText("E-posta"), "deniz@lidyatekstil.example");
     await userEvent.type(canvas.getByLabelText("Şifre"), "1234");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Yap" }));
     await expect(await canvas.findByRole("alert")).toHaveTextContent("E-posta ya da şifre hatalı.");
-    await expect(canvas.getByLabelText("E-Posta")).toHaveValue("deniz@lidyatekstil.com.tr");
+    await expect(canvas.getByLabelText("E-posta")).toHaveValue("deniz@lidyatekstil.example");
   },
 };
 
@@ -128,11 +128,11 @@ export const FieldError: Story = {
   name: "Alan Hatası",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByLabelText("E-Posta"), "ahmet.pusula");
+    await userEvent.type(canvas.getByLabelText("E-posta"), "ahmet.pusula");
     await userEvent.type(canvas.getByLabelText("Şifre"), "uzunbirsifre");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Yap" }));
     await expect(await canvas.findByText("Geçerli bir e-posta adresi yaz.")).toBeVisible();
-    await expect(canvas.getByLabelText("E-Posta")).toHaveAttribute("aria-invalid", "true");
+    await expect(canvas.getByLabelText("E-posta")).toHaveAttribute("aria-invalid", "true");
   },
 };
 
@@ -142,7 +142,7 @@ export const Submitting: Story = {
   args: { action: neverResolves },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByLabelText("E-Posta"), "deniz@lidyatekstil.com.tr");
+    await userEvent.type(canvas.getByLabelText("E-posta"), "deniz@lidyatekstil.example");
     await userEvent.type(canvas.getByLabelText("Şifre"), "guclu-sifre-2026");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Yap" }));
     const pending = await canvas.findByRole("button", { name: /Giriş Yapılıyor/ });
@@ -171,7 +171,7 @@ export const MagicLink: Story = {
     method: "link",
     action: demoSendLink,
     socialAction: undefined,
-    title: "E-Postayla Gir",
+    title: "E-postayla Gir",
     description: "Şifre yok: adresine tek kullanımlık giriş bağlantısı gelir.",
     submitLabel: "Giriş Bağlantısı Gönder",
     pendingLabel: "Gönderiliyor",
@@ -188,13 +188,13 @@ export const MagicLink: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvasElement.querySelector('input[type="password"]')).toBeNull();
-    await userEvent.type(canvas.getByLabelText("E-Posta"), "deniz@ornek.com");
+    await userEvent.type(canvas.getByLabelText("E-posta"), "deniz@ornek.example");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Bağlantısı Gönder" }));
     const heading = await canvas.findByRole("heading", { name: "Bağlantıyı Gönderdik" }, { timeout: 5000 });
     await waitFor(() => expect(heading).toHaveFocus());
-    await expect(canvas.getByText("deniz@ornek.com")).toBeVisible();
+    await expect(canvas.getByText("deniz@ornek.example")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Başka Adres Kullan" }));
-    await expect(canvas.getByLabelText("E-Posta")).toBeVisible();
+    await expect(canvas.getByLabelText("E-posta")).toBeVisible();
   },
 };
 
@@ -208,11 +208,11 @@ export const AllVariants: Story = {
       <Cell label="Kayıt · Yeni Şifre">
         <AuthCard {...args} {...SIGN_UP} />
       </Cell>
-      <Cell label="Yalnız E-Posta">
-        <AuthCard {...args} socialAction={undefined} title="E-Postayla Gir" description={undefined} />
+      <Cell label="Yalnız E-posta">
+        <AuthCard {...args} socialAction={undefined} title="E-postayla Gir" description={undefined} />
       </Cell>
       <Cell label="Bağlantıyla · Şifresiz">
-        <AuthCard {...args} method="link" action={demoSendLink} socialAction={undefined} title="E-Postayla Gir" description={undefined} submitLabel="Giriş Bağlantısı Gönder" forgotHref={undefined} />
+        <AuthCard {...args} method="link" action={demoSendLink} socialAction={undefined} title="E-postayla Gir" description={undefined} submitLabel="Giriş Bağlantısı Gönder" forgotHref={undefined} />
       </Cell>
     </Gallery>
   ),

@@ -1919,6 +1919,9 @@ Sergi turu satırı). Yöntem `/harvest`; yalnız yapı ve davranış.
 - **Title Case:** yeni kahramanlarda, örneklerde ve hikayelerde başlık, alt
   başlık ve butonlar Title Case'e çekildi ("Arsadan Sunuma Hazır Projeye");
   iki tonlu başlığın soluk satırı da başlıktır, nokta almaz.
+  **Değişti (2026-12-25, kullanıcı isteği):** istisna yok. İki satırlı başlığın ikinci satırı, soru
+  başlığı (SSS), bildirim başlığı, görev ve talep başlığı, hazır soru butonu da Title Case; altındaki
+  açıklama, form yer tutucusu ve mesaj metni cümle. Ekranı okuyan denetim `npm run check:casing`.
 - **Alınmayanlar:** fotoğraflar (kaya, dağ, uçak, el), gerçek marka ve
   logolar, doğrulanamayan sayılar, Nexora'nın dev kelime işaretli alt bilgisi
   (2026-11-24 kararıyla çelişir), Brainbase'in çizgili poster kahramanı
@@ -2685,6 +2688,59 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   değiştirmez.** Ölçüm kalıcı komut: `cd storybook && npm run scan:touch` (0 bulgu).
 
 - **Künye kartı ve kütüphane bağlantıları (aynı gün):** künye telefonla dikey ortalı, yapışkan değil; telefondan açıkta ayrı bir kart ("dip dibe" bulundu). Tüm Kütüphane'deki her hücrenin adı bileşen sayfasına gider; eşleme hikaye dosyalarından türetilir, elle liste tutulmaz.
+
+### Değişti (2026-12-25) — Örnek Galerisi, Sahne, Tek Kaynak
+
+**Karar:** Hero, landing, bölüm, ekran ve örnek projeler artık kenar çubuğunda 27
+satır değil, beş galeri: `/heroes`, `/landings`, `/sections`, `/screens`, `/projects`.
+Örnek sahnede açılır: gerçek iframe genişliğinde telefon 390, tablet 834, masaüstü
+1440; Önizleme, Kod, Projeye Ekle aynı yerde. Süzgeç, cihaz ve sekme adrestedir.
+
+- **Tek kaynak** `storybook/stories/examples/catalog.ts`: galeri, arama, küçük
+  resimler, kurulum kayıtları (`/r/<id>.json`) ve eski adres yönlendirmesi oradan.
+- **Yeni örnek ancak yapısı farklıysa** girer; aynı yapının ikinci rengi girmez.
+  Bu yüzden "Ufuk" hero'su listeden çıktı, adresi "Ürün Çerçevesi"ni açar.
+- **Kenar çubuğu** niyete göre: Başla, Örnekler, Kütüphane. 600-1023 px'te dar
+  ray, telefonda çekmece. "Son Bakılanlar" en çok üç satır.
+- **Arama** başta üç "En İyi Eşleşme" verir, altında türe göre gruplar. Beklenen
+  sonuç tablosu `search-queries.ts`; doğru sonuç ilk üçte değilse test düşer.
+- **Komut geliştiriciye, metin ajana**: her örnekte `shadcn add` komutu ve
+  "Agent'a Ver" metni birlikte durur.
+
+**Seçilmeyen:** sahneyi hikaye içinde doğrudan çizmek (medya sorguları pencereye
+bakar, telefon görünümü yalan söyler); eski hikaye adreslerini silmek (dışarıdaki
+bağlantılar kırılır); örnek başına ayrı kenar çubuğu satırı (85 satır).
+
+**Tamamlandı (2026-12-26):**
+
+- **Tema sırası:** adresteki tema, ziyaretçinin son seçimi, sistemin tercihi
+  (`.storybook/look.ts`). Bağlantıyla gelen ya da hikayenin kendi teması seçim
+  sayılmaz, saklanmaz.
+- **Tablet rayı 84 px ve adlı:** 64 px'lik yalnız ikonlu ray denendi; dokunan kişi
+  ipucu göremediği için ikonları tahmin ediyordu.
+- **Kopyalanan kod** hikayenin kaynağı değil, projede çalışan hali. Önce çizilen
+  JSX düzeltiliyordu (`copy-code.ts`), ama veri ve yardımcılar eksik kalıyordu; artık
+  hikaye dosyası okunup örnek kendi sabitleriyle kesiliyor ve derleniyor
+  (`scripts/story-code.mjs`). Kesilemeyen birkaç örnekte bileşenin baş yorumundaki kullanım
+  örneği gelir; bu yüzden her baş yorum tek başına derlenir, CI denetler.
+- **Şablon parçaları kayıtta** (`registry.json` → `templateItems`): `button`, `field`,
+  `page-header`, `panel`, `theme-toggle`. Bileşenler bunlara dayanıyordu ama komutla
+  kurulamıyordu. Projedeki dosyanın üstüne yazmasın diye adları `ds-` ile başlar.
+- **₺ işareti ayrı yazı tipi dosyasında:** başlık yazı tipinde bu işaret yok, tarayıcı
+  başka aileden ince bir ₺ koyuyordu. Yalnız U+20BA taşıyan küçük dosya önüne geçer.
+- **Kuzeyova tablolarında tutar da soldan başlar** (Ahmet'in önceki kararı); bağımsız
+  hakem sağa yaslamayı önerdi, uygulanmadı.
+- **Her hero kendi ürününü anlatır** (`stories/examples/hero-copy.ts`): aynı metin 14
+  hero'da durunca yapılar farklı olsa da hepsi aynı görünüyordu.
+- **Bütün bileşenler tek sayfada** (`/components`): ağaçta 262 satır aramak yerine raf ve
+  önizleme. Sayfa ile arama, kaydın 62 KB'lık özetini (`components.json`) okur; tam kayıt
+  449 KB.
+- **Bölüm girişi animasyonsuz:** her bölüm aynı kaymayla gelince hareket bir şey
+  anlatmıyordu. Yalnız sırası olan ızgara kademeli gelir.
+- **Hız sınırı:** Storybook'un kendi kabuğu küçültülerek yayınlanıyor (1.175 → 846 KB),
+  gerisi onun bedeli. Kısılmış telefonda önce iskelet çizilir.
+- **Seçilmeyen:** küçük resimleri palete göre çoğaltmak (170 yerine 1.700 dosya);
+  bileşen belgesine Tablet anahtarı (belge sütunu zaten tablet genişliğinde).
 
 ## Randevu Akışı Turu — Adım Geçişi ve Başarı Dalgası (2026-12-19)
 

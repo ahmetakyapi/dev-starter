@@ -8,7 +8,7 @@ const APPS = [
   { id: "kargo", name: "Kargo", category: "Lojistik", description: "Siparişi kargo firmasına iletir, takip numarasını talebe yazar.", icon: <Truck />, connected: true, lastSync: "4 dk önce eşitlendi" },
   { id: "muhasebe", name: "Muhasebe", category: "Finans", description: "Faturaları ve tahsilatları muhasebe defterine aktarır.", icon: <Wallet />, connected: true, lastSync: "1 sa önce eşitlendi" },
   { id: "takvim", name: "Takvim", category: "Planlama", description: "Randevuları ve teslim tarihlerini ekip takvimine yansıtır.", icon: <CalendarDays />, connected: false },
-  { id: "eposta", name: "E-Posta", category: "İletişim", description: "Gelen kutusundaki yanıtları taleplerle eşleştirir.", icon: <Mail />, connected: false, setup: "Ücretsiz · 3 dk kurulum" },
+  { id: "eposta", name: "E-posta", category: "İletişim", description: "Gelen kutusundaki yanıtları taleplerle eşleştirir.", icon: <Mail />, connected: false, setup: "Ücretsiz · 3 dk kurulum" },
   { id: "mesaj", name: "Mesajlaşma", category: "İletişim", description: "Yeni talepleri ekip kanalına bildirir, kanaldan yanıtlanır.", icon: <MessageSquare />, connected: false },
 ];
 
@@ -16,7 +16,7 @@ function Demo() {
   const [connected, setConnected] = useState<Record<string, boolean>>(Object.fromEntries(APPS.map((a) => [a.id, a.connected])));
   const [sync, setSync] = useState<Record<string, boolean>>({ kargo: true, muhasebe: true });
   return (
-    <div className="mx-auto max-w-4xl p-6">
+    <div className="w-[min(100vw-2rem,56rem)]">
       <h2 className="mb-3 text-read font-semibold text-strong">Entegrasyonlar</h2>
       <IntegrationGrid>
         {APPS.map((a) => (
@@ -44,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bağlanabilir uygulamanın ızgara karosu. Bağlıysa yeşil \"Bağlı\" hapı, son eşitleme zamanı ve anında etki eden anahtar; değilse \"Bağla\" butonu ve kurulum maliyeti. Kartın tamamı tıklanmaz: bağla butonu ile anahtar ayrı iki hedef. Kebab menü `menu` yuvasında. MailPulse entegrasyonlar sayfasından (yalnız yapı).",
+          "Bağlanabilir uygulamanın ızgara karosu. Bağlıysa yeşil \"Bağlı\" hapı, son eşitleme zamanı ve anında etki eden anahtar; değilse \"Bağla\" butonu ve kurulum maliyeti. Kartın tamamı tıklanmaz: bağla butonu ile anahtar ayrı iki hedef. Kebab menü `menu` yuvasında.",
       },
     },
   },
@@ -63,7 +63,7 @@ export const Default: Story = {
     await expect(toggle).toBeChecked();
     await userEvent.click(toggle);
     await expect(toggle).not.toBeChecked();
-    await userEvent.click(canvas.getByRole("button", { name: "Takvim uygulamasını bağla" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Takvim Uygulamasını Bağla" }));
     await expect(canvas.getByRole("switch", { name: "Takvim: eşitleme" })).toBeInTheDocument();
   },
 };

@@ -3,8 +3,8 @@ import type { ElementType, ReactNode } from "react";
 import { cn } from "../utils";
 
 /**
- * Süreç rayı: tanıtım sayfasında "nasıl çalışır" bölümü (Synais "Workflow"
- * bölümünün yapısı). Dikey liste; her adımda yuvarlak ikon karosu, başlık ve
+ * Süreç rayı: tanıtım sayfasında "nasıl çalışır" bölümü.
+ * Dikey liste; her adımda yuvarlak ikon karosu, başlık ve
  * tek satır açıklama; karoları kalın bir hap çizgi birleştirir. Tamamlanan
  * kısım `primary` ile dolu, kalan kısım iz.
  *
@@ -32,7 +32,14 @@ import { cn } from "../utils";
  * `tone="dark"`: TERS yüzeyin (`bg-strong`) üstünde; bölüm zeminini çağıran
  * verir. Açık temada koyu, koyu temada açık bölüm olur; metin `text-page`. `tone="light"` sayfa zemininde.
  *
- *   <StepRail current={2} steps={[{ icon: <Pencil />, title: "Kaydol", description: "Hesabını dakikalar içinde aç." }, …]} />
+ *   <StepRail
+ *     current={1}
+ *     steps={[
+ *       { icon: <Pencil />, title: "Kaydol", description: "Hesabını birkaç dakikada aç." },
+ *       { icon: <Users />, title: "Ekibini Ekle", description: "Davet bağlantısını paylaş." },
+ *       { icon: <Rocket />, title: "Yayınla", description: "İlk projeni yayına al." },
+ *     ]}
+ *   />
  */
 
 export type RailStep = { icon: ReactNode; title: ReactNode; description?: ReactNode };

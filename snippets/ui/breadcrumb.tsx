@@ -20,6 +20,16 @@ import { cn } from '@/lib/utils'
  * TELEFONDA yalnızca bir üst sayfaya dönüş bağlantısı ("‹ Projeler"): dört
  * düzeyli bir yol 390 piksele sığmıyor, kırpılmış bir yol ise hiçbir şey
  * söylemiyor. Tam yol `sm` ve üstünde.
+ *
+ * Kullanım:
+ *
+ *   <Breadcrumb
+ *     items={[
+ *       { label: "Projeler", href: "/projeler" },
+ *       { label: "Web Sitesi", href: "/projeler/web-sitesi" },
+ *       { label: "Ayarlar" },
+ *     ]}
+ *   />
  */
 
 export type Crumb = { label: ReactNode; href?: string; icon?: ReactNode }
@@ -81,7 +91,7 @@ export function Breadcrumb({
               ) : (
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-8 items-center gap-1.5 rounded-sm px-1.5 text-muted transition-colors hover:bg-surface-raised hover:text-strong"
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-sm pointer-coarse:min-h-11 px-1.5 text-muted transition-colors hover:bg-surface-raised hover:text-strong"
                 >
                   {content}
                 </Link>

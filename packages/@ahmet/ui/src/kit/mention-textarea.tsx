@@ -27,7 +27,18 @@ import { cn } from "../utils";
  * bırakır. Adın hemen arkasında Backspace adı bütün siler (yarım ad kalmaz).
  * ⌘/Ctrl + Enter `onSubmit`. Odak hep alanda; seçenek `aria-activedescendant`.
  *
- *   <MentionTextarea label="Yorum" people={team} value={text} onValueChange={setText} />
+ *   export function CommentBox() {
+ *     const [text, setText] = useState("");
+ *     return (
+ *       <MentionTextarea
+ *         label="Yorum"
+ *         placeholder="Birini anmak için @ yaz"
+ *         people={[{ id: "elif", name: "Elif Kaya" }, { id: "mert", name: "Mert Demir" }]}
+ *         value={text}
+ *         onValueChange={setText}
+ *       />
+ *     );
+ *   }
  */
 
 export type MentionPerson = {

@@ -26,12 +26,16 @@ import { cn } from "@/lib/utils";
  * kendisi. Bitince "Arşivlendi" + onay işareti 1,6 sn kalır ve ekran
  * okuyucuya söylenir (`role="status"`).
  *
- *   <HoldButton onConfirm={() => archive(t)} doneLabel="Arşivlendi">Basılı Tutarak Arşivle</HoldButton>
+ *   <HoldButton onConfirm={() => {}} doneLabel="Arşivlendi">
+ *     Basılı Tutarak Arşivle
+ *   </HoldButton>
  */
 
 const TONES = {
   danger: { face: "bg-danger-wash text-danger", fill: "bg-danger text-on-primary" },
   neutral: { face: "bg-overlay text-strong shadow-raised", fill: "bg-strong text-page" },
+  // The one main action of a dialog that still deserves a held press (starting a billing run).
+  primary: { face: "bg-cta text-on-brand shadow-cta", fill: "bg-cta-deep text-on-brand" },
 } as const;
 
 type HoldButtonProps = {

@@ -14,8 +14,13 @@ import { cn } from "@/lib/utils";
  * görünüşü veriyoruz; görünüş token sınıfı.
  *
  *   <Popover>
- *     <PopoverTrigger className={buttonClass({ variant: "secondary" })}>Filtre</PopoverTrigger>
- *     <PopoverContent title="Filtreler">…</PopoverContent>
+ *     <PopoverTrigger className="min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong">Filtre</PopoverTrigger>
+ *     <PopoverContent title="Filtreler">
+ *       <label className="flex min-h-11 items-center gap-2 text-small text-strong">
+ *         <input type="checkbox" defaultChecked />
+ *         Yalnız açık kayıtlar
+ *       </label>
+ *     </PopoverContent>
  *   </Popover>
  *
  * Tetikleyici kendi butonunu taşıyacaksa: `<PopoverTrigger render={<Button />}>`.
@@ -64,7 +69,7 @@ export function PopoverContent({
     <Base.Portal>
       <Base.Positioner side={side} align={align} sideOffset={sideOffset} collisionPadding={12} className="z-50">
         <Base.Popup
-          className={cn(FLOATING_SURFACE, "w-[min(20rem,var(--available-width))] p-4", className)}
+          className={cn(FLOATING_SURFACE, "max-h-(--available-height) w-[min(20rem,var(--available-width))] overflow-y-auto overscroll-contain p-4", className)}
           {...props}
         >
           {title ? <Base.Title className="text-base font-semibold text-strong">{title}</Base.Title> : null}

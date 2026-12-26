@@ -12,11 +12,11 @@ const meta = {
     docs: {
       description: {
         component:
-          "Metin içi bağlantı: dinlenmede ince kıl alt çizgi, üzerine gelince ya da odakta metin rengindeki çizgi soldan sağa süpürülür (450 ms, `--ease-brand`). Dış bağlantı kendiliğinden yeni sekmede açılır ve bunu ekran okuyucuya söyler. Logo duvarı yerine altı çizili düz müşteri listesi için. Sakin Akış turundan (yalnız davranış).",
+          "Metin içi bağlantı: dinlenmede ince kıl alt çizgi, üzerine gelince ya da odakta metin rengindeki çizgi soldan sağa süpürülür (450 ms, `--ease-brand`). Dış bağlantı kendiliğinden yeni sekmede açılır ve bunu ekran okuyucuya söyler. Logo duvarı yerine altı çizili düz müşteri listesi için. Sakin Akış turu.",
       },
     },
   },
-  args: { href: "https://ornek.dev", children: "Kıyı Stüdyo" },
+  args: { href: "https://ornek.example", children: "Kıyı Stüdyo" },
   render: (args) => (
     <Frame width="md">
       <p className="text-base leading-relaxed text-body">

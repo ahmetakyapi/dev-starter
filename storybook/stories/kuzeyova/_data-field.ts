@@ -6,7 +6,7 @@ import type { enterReading } from "./_ops";
  * Saha okuma durumu (okuyucunun cep ekranı): çevrimdışı kayıt listesi, erişilemeyen
  * duraklar, kapanan turlar. Modül düzeyinde dilim: sayfa değişince ve
  * "çevrimdışı" modunda kaybolmaz. Okuma yalnız SENKRONDA depoya (`enterReading`)
- * yazılır; gönderilmeyi bekleyen okuma Okumalar sayfasında hala "bekliyor" görünür.
+ * yazılır; gönderilmeyi bekleyen okuma Okumalar sayfasında hâlâ "bekliyor" görünür.
  */
 
 export type ReadingInput = Parameters<typeof enterReading>[1];

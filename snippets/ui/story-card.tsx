@@ -5,9 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * Müşteri hikayesi karosu: logo + alıntı + kim söyledi, ya da tek bir büyük
  * sonuç rakamı. "En hızlı büyüyen markalar bizi kullanıyor" bölümünün
- * parçası; dört karo `StoryGrid`de 3/2 + 2/3 asimetrik oturur. Referans:
- * Socialscale müşteri bölümü (yalnız yapı; kod, metin, logo ve fotoğraf
- * alınmadı).
+ * parçası; dört karo `StoryGrid`de 3/2 + 2/3 asimetrik oturur.
  *
  * `tone`:
  *  - `photo`  `background` yuvası (fotoğraf, video karesi, `Wallpaper`) tam
@@ -37,8 +35,20 @@ import { cn } from "@/lib/utils";
  * çağıranda adlanır (görsel logoda `alt`, metin logoda yazının kendisi).
  *
  *   <StoryGrid>
- *     <StoryCard tone="photo" background={<Wallpaper scene="dunes" />} logo={<Logo />} quote="…" href="/hikayeler/a" />
- *     <StoryCard tone="plain" logo={<Logo />} quote="…" author={{ name: "…", role: "…" }} href="/hikayeler/b" />
+ *     <StoryCard
+ *       tone="photo"
+ *       background={<Wallpaper scene="dunes" />}
+ *       logo="Kıyı Kahve"
+ *       quote="Siparişleri artık tek ekrandan takip ediyoruz."
+ *       href="/hikayeler/kiyi-kahve"
+ *     />
+ *     <StoryCard
+ *       tone="plain"
+ *       logo="Pusula Atölye"
+ *       quote="Haftalık rapor bir saat yerine beş dakika sürüyor."
+ *       author={{ name: "Elif Yıldız", role: "Operasyon Sorumlusu" }}
+ *       href="/hikayeler/pusula-atolye"
+ *     />
  *   </StoryGrid>
  */
 
@@ -119,10 +129,12 @@ export function StoryCard({
 
       <div className="flex items-start justify-between gap-4">
         <div className={cn("min-w-0 text-title font-medium", inverse ? "text-on-brand" : "text-strong")}>{logo}</div>
-        {tone === "plain" ? cta : null}
-        {sample ? (
-          <span className={cn("rounded-full px-2 py-0.5 text-micro font-medium", inverse ? "bg-on-brand/20 text-on-brand backdrop-blur-sm" : "bg-warning-wash text-warning")}>ÖRNEK</span>
-        ) : null}
+        <div className="flex shrink-0 items-center gap-2">
+          {sample ? (
+            <span className={cn("rounded-full px-2 py-0.5 text-micro font-medium", inverse ? "bg-on-brand/20 text-on-brand backdrop-blur-sm" : "bg-warning-wash text-warning")}>ÖRNEK</span>
+          ) : null}
+          {tone === "plain" ? cta : null}
+        </div>
       </div>
 
       <div className="flex flex-col gap-5">
@@ -156,18 +168,19 @@ export function StoryCard({
 
 /**
  * Dört karolu asimetrik ızgara: üst sıra 3fr / 2fr, alt sıra 2fr / 3fr.
- * Telefonda tek sütun, sırayla.
+ * Dar kapta tek sütun, sırayla; kırılma pencereye değil kaba bakar.
  */
 export function StoryGrid({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div
-      className={cn(
-        "grid gap-3 sm:gap-4 md:grid-cols-5",
-        "md:[&>*]:col-span-3 md:[&>:nth-child(4n+2)]:col-span-2 md:[&>:nth-child(4n+3)]:col-span-2",
-        className,
-      )}
-    >
-      {children}
+    <div className={cn("@container", className)}>
+      <div
+        className={cn(
+          "grid gap-3 @2xl:grid-cols-5 @2xl:gap-4",
+          "@2xl:[&>*]:col-span-3 @2xl:[&>:nth-child(4n+2)]:col-span-2 @2xl:[&>:nth-child(4n+3)]:col-span-2",
+        )}
+      >
+        {children}
+      </div>
     </div>
   );
 }

@@ -41,7 +41,7 @@ export function ChannelMatrixCell() {
         caption="Bildirim Kanalları"
         channels={[
           { id: "app", label: "Uygulama" },
-          { id: "mail", label: "E-Posta" },
+          { id: "mail", label: "E-posta" },
           { id: "sms", label: "SMS" },
         ]}
         rows={[
@@ -61,7 +61,7 @@ export function QuickPollCell() {
   return (
     <Cell file="quick-poll" name="Hızlı Anket" note="Sonuç oy verince açılır; kendi oyuna yeniden basmak geri alır." align="stretch" span={3}>
       <QuickPoll
-        question="Kış harmanı hangi çekirdekle açılsın?"
+        question="Kış Harmanı Hangi Çekirdekle Açılsın?"
         meta="Kavurucu ekibi · cumaya kadar"
         options={[
           { id: "etiyopya", label: "Etiyopya Yirgacheffe" },

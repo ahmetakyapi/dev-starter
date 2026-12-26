@@ -21,7 +21,7 @@ import { DELAYED, EVENTS, OPEN_TICKETS, clock, customer, member } from "./_data"
  * boş çubuk değil, aynı gelen kutusunun verisi.
  */
 
-const CHANNEL = { "E-Posta": Mail, Telefon: Phone, "Canlı Sohbet": MessageSquare, "Web Formu": NotebookPen } as const;
+const CHANNEL = { "E-posta": Mail, Telefon: Phone, "Canlı Sohbet": MessageSquare, "Web Formu": NotebookPen } as const;
 const ROWS = OPEN_TICKETS.slice(0, 6).map((t, i) => ({
   id: t.id,
   subject: t.subject,

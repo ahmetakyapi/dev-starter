@@ -20,7 +20,9 @@ import { cn } from "@/lib/utils";
  * akış bitince "6 sn düşündü" canlı bölgede bir kez okunur. Hareketi
  * azaltan kullanıcıda parıltı düz metin olur.
  *
- *   <Reasoning streaming={isThinking} startedAt={t0}>{thoughts}</Reasoning>
+ *   <Reasoning streaming={false} durationSec={6}>
+ *     Önce faturanın tarihini siparişle karşılaştırdım. İkisi uyuşmadığı için tutarı ayrıca kontrol ettim.
+ *   </Reasoning>
  */
 
 type ReasoningProps = {

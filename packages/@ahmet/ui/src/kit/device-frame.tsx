@@ -9,7 +9,7 @@ import { cn } from "../utils";
  * kenar parlaması), üstte durum çubuğu (saat, sinyal, kablosuz, pil),
  * dinamik ada, içerik yuvası ve altta ev çubuğu. Tanıtım sayfasının
  * "uygulamada" bölümü, özellik karosu sahnesi, indirme çağrısı. Manzara
- * turu (28 Kasım 2026), yalnız davranış ve yapı.
+ * turu (28 Kasım 2026).
  *
  * NE ZAMAN DEĞİL: gerçek mobil önizleme (`live-preview` kiti cihaz
  * genişliğinde gerçek sayfayı gösterir), masaüstü ürünü (onun için

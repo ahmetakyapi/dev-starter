@@ -16,6 +16,18 @@ import { cn } from "@/lib/utils";
  * hap: tamamlanan kısım vurgu, kalan kısım iz (`bg-chart-track`).
  *
  * Telefonda dikey (etiketler sığar, açıklama okunur), `sm` üstünde yatay.
+ *
+ * Kullanım:
+ *
+ *   <Stepper
+ *     aria-label="Sipariş Adımları"
+ *     current={1}
+ *     steps={[
+ *       { label: "Sepet" },
+ *       { label: "Teslimat", description: "Adres ve kargo" },
+ *       { label: "Ödeme" },
+ *     ]}
+ *   />
  */
 
 export type Step = { label: ReactNode; description?: ReactNode };

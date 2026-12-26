@@ -39,8 +39,15 @@ import { cn } from "@/lib/utils";
  * sayı yerinde değişir (`digit-roll`). Kenarlar alfa maskesiyle söner,
  * renk değil: zemin ne olursa olsun çalışır.
  *
- *   <TickRuler label="Toplantı Saati" min={480} max={1200} step={15}
- *     majorEvery={4} defaultValue={585} format={hhmm} />
+ *   <TickRuler
+ *     label="Toplantı Saati"
+ *     min={480}
+ *     max={1200}
+ *     step={15}
+ *     majorEvery={4}
+ *     defaultValue={585}
+ *     format={(v) => `${String(Math.floor(v / 60)).padStart(2, "0")}.${String(v % 60).padStart(2, "0")}`}
+ *   />
  */
 
 type TickRulerProps = {

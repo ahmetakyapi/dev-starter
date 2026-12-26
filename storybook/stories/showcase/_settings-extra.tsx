@@ -12,7 +12,7 @@ import { CarrierDialog } from "./_carrier";
 import { Well, WellTitle, href, useApp } from "./_ui";
 
 /**
- * Ayarlar eki (MailPulse turu): entegrasyon kartları, "Gerekenler" listesi
+ * Ayarlar eki: entegrasyon kartları, "Gerekenler" listesi
  * ve bağlantı izinleri; altta yardım kategorileri ve sistem durumu. Uygulama
  * adları kurgusaldır (kargo takibi, muhasebe, takvim eşitleme).
  */
@@ -62,7 +62,7 @@ export function IntegrationsWell() {
       <CarrierDialog open={renewing} onOpenChange={setRenewing} />
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <RequirementList
-          title="Teklif Akışını Açmak İçin"
+          title="Teklif Akışını Açmak için"
           items={[
             { id: "muhasebe", name: "Muhasebe", icon: <Calculator />, status: connected.has("muhasebe") ? "connected" : "missing" },
             { id: "takvim", name: "Takvim Eşitleme", icon: <CalendarDays />, status: connected.has("takvim") ? "connected" : "missing" },

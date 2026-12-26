@@ -28,11 +28,27 @@ import { cn } from "@/lib/utils";
  * kendiliğinden oynamaz ve açılış animasyonu yoktur. Görselin `alt`ı verilmeli
  * (başlık görseli anlatmıyorsa).
  *
- * Kaynak: Sakin Akış turu (kişisel portfolyo dili, Kasım 2026); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili, Kasım 2026).
  *
- *   const box = useLightbox(items.length);
- *   <button onClick={() => box.show(2)}>…</button>
- *   <MediaLightbox items={items} {...box.props} />
+ *   export function Gallery() {
+ *     const items = [
+ *       { id: "1", title: "Sahil", src: "/galeri/sahil.jpg", alt: "Gün batımında sahil" },
+ *       { id: "2", title: "Orman", src: "/galeri/orman.jpg", alt: "Sisli orman yolu" },
+ *     ];
+ *     const box = useLightbox(items.length);
+ *     return (
+ *       <>
+ *         <div className="flex gap-2">
+ *           {items.map((item, index) => (
+ *             <button key={item.id} type="button" onClick={() => box.show(index)}>
+ *               <img src={item.src} alt={item.alt} className="size-24 rounded-lg object-cover" />
+ *             </button>
+ *           ))}
+ *         </div>
+ *         <MediaLightbox items={items} {...box.props} />
+ *       </>
+ *     );
+ *   }
  */
 
 export type LightboxItem = {

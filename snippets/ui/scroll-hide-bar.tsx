@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Kaydırınca çekilen yüzen çubuk: ekranın altında (ya da üstünde) hap
  * biçimli araç çubuğu. Okur AŞAĞI kaydırınca (içerik okuyor) kayıp
  * gizlenir, YUKARI kaydırınca (bir şey arıyor) geri gelir. Sakin Akış turu
- * (kişisel portfolyo dili); yalnız davranış, kod alınmadı.
+ * (kişisel portfolyo dili).
  *
  * NE ZAMAN: uzun akışın süzgeç / görünüm çubuğu (`ShotGridToolbar`),
  * makale okurken yazı boyu ve paylaş, galeride "Karıştır".
@@ -33,7 +33,10 @@ import { cn } from "@/lib/utils";
  * kullanıcıda kayma yerine solar.
  *
  *   <ScrollHideBar edge="bottom">
- *     <ShotGridToolbar … />
+ *     <nav aria-label="Sayfa İşlemleri" className="flex gap-4 rounded-xl border border-line bg-surface-raised px-4 py-2 text-small text-strong">
+ *       <a href="#ozet" className="flex min-h-11 items-center">Özet</a>
+ *       <a href="#iletisim" className="flex min-h-11 items-center">İletişim</a>
+ *     </nav>
  *   </ScrollHideBar>
  */
 

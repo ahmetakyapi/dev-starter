@@ -35,18 +35,23 @@ import { cn } from "../utils";
  * CSS `<style href="ui-lever-card">`. Çubuk dolgusu hareketi azaltanda
  * geçişsiz.
  *
- *   <LeverGrid label="Marj Kaldıraçları">
- *     <LeverCard
- *       title="Emek Maliyetini Tahminde Tut"
- *       effect="+1,5 puan"
- *       effectNote="aylık 27,6 bin ₺"
- *       progress={0.62}
- *       checked={on}
- *       onCheckedChange={setOn}
- *       description="Montaj 7,8 saatte biter, acil işler teklife sadık kalır."
- *       icon={<Clock />}
- *     />
- *   </LeverGrid>
+ *   export function MarginLevers() {
+ *     const [on, setOn] = useState(true);
+ *     return (
+ *       <LeverGrid label="Marj Kaldıraçları">
+ *         <LeverCard
+ *           title="Emek Maliyetini Tahminde Tut"
+ *           effect="+1,5 puan"
+ *           effectNote="aylık 27,6 bin ₺"
+ *           progress={0.62}
+ *           checked={on}
+ *           onCheckedChange={setOn}
+ *           description="Montaj 7,8 saatte biter, acil işler teklife sadık kalır."
+ *           icon={<Clock />}
+ *         />
+ *       </LeverGrid>
+ *     );
+ *   }
  */
 
 const CSS = `

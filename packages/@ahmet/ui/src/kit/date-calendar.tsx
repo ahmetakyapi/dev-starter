@@ -26,7 +26,7 @@ import { cn } from "../utils";
  * haftanın başı/sonu, PageUp/PageDown ay, Shift+PageUp/PageDown yıl,
  * Enter/Space seç. Tek sekme durağı (gezici tabindex); odak ayı aşarsa ay
  * döner. Ay başlığı canlı bölge: önceki/sonraki butonu ayı söyletir.
- * Etkinlik günleri (`markedDates`, Allo turu 2026-11): altta soluk nokta ve
+ * Etkinlik günleri (`markedDates`): altta soluk nokta ve
  * ekran okuyucuda "…, etkinlik var"; bugünün noktası vurgu renginde kalır.
  * Bugün `aria-current="date"` + altta nokta; devre dışı gün odaklanır ama
  * seçilmez (`aria-disabled`), klavye kullanıcısı onu atlamak zorunda kalmaz.
@@ -34,6 +34,13 @@ import { cn } from "../utils";
  * "Bugün" yalnız tarayıcıda hesaplanır (`useSyncExternalStore`, sunucuda
  * boş): sunucu UTC'de, kullanıcı İstanbul'da olunca gece yarısı ayrışıp
  * hidrasyon hatası vermesin.
+ *
+ * Kullanım:
+ *
+ *   export function DayPicker() {
+ *     const [day, setDay] = useState<Date | null>(null);
+ *     return <DateCalendar label="Randevu Günü" value={day} onValueChange={setDay} />;
+ *   }
  */
 
 export type DateRange = { start: Date; end: Date | null };
@@ -338,7 +345,7 @@ export function DateCalendar(props: DateCalendarProps) {
                       onClick={() => select(date)}
                       onMouseEnter={() => isRange && setHovered(date)}
                       className={cn(
-                        "relative mx-auto grid size-11 place-items-center rounded-full text-base tabular-nums transition-[background-color,color,scale] duration-150 pointer-fine:size-9",
+                        "relative mx-auto grid aspect-square w-full max-w-11 place-items-center rounded-full text-base tabular-nums transition-[background-color,color,scale] duration-150 pointer-fine:max-w-9",
                         "[&:focus-visible]:outline-offset-0",
                         filled
                           ? "bg-primary font-semibold text-on-primary shadow-raised"

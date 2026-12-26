@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Aynı kimliğin iki kaynaktaki yazılışı alt alta, FARKLI grup vurgulu: faturadaki vergi numarası ile doğrulanmış kayıt, sözleşme no ile sistem kaydı. Değer parçalara (`groups`) bölünür; farklı gruplar elle verilir ya da satırlardan türer. Renk tek işaret değil: farklı grup kalın altı çizgi taşır ve ekran okuyucuya \"farklı\" okunur, blok başında tek cümlelik özet vardır. Clearbill istisna ekranından (yalnız yapı). Örnek veri ÖRNEK'tir.",
+          "Aynı kimliğin iki kaynaktaki yazılışı alt alta, FARKLI grup vurgulu: faturadaki vergi numarası ile doğrulanmış kayıt, sözleşme no ile sistem kaydı. Değer parçalara (`groups`) bölünür; farklı gruplar elle verilir ya da satırlardan türer. Renk tek işaret değil: farklı grup kalın altı çizgi taşır ve ekran okuyucuya \"farklı\" okunur, blok başında tek cümlelik özet vardır. Örnek veri ÖRNEK'tir.",
       },
     },
   },

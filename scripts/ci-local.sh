@@ -51,8 +51,11 @@ step "slop-scan (CI dizinleri)" bash scripts/slop-scan.sh --quiet templates snip
 step "health-check"       bash -c 'out=$(bash scripts/health-check.sh 2>&1); code=$?; echo "$out" | grep -E "SONUC|❌" | tail -5; [ $code -eq 0 ]'
 # Storybook Build
 step "storybook typecheck" bash -c 'cd storybook && npm run -s typecheck'
+step "verify:usages"      npm run -s verify:usages
 if [[ " $* " == *" --build "* ]]; then
   step "storybook build"   bash -c 'cd storybook && npm run -s build >/dev/null'
+  step "storybook check:copies" bash -c 'cd storybook && npm run -s check:copies'
+  step "storybook check:stage" bash -c 'cd storybook && npm run -s check:stage'
 fi
 # check:ids derlenmis storybook-static/index.json'u okur: derlemeden SONRA
 # (temiz kopyada once kosunca ENOENT). Derleme yoksa ve cikti da yoksa atlanir.

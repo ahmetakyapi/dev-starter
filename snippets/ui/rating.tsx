@@ -32,8 +32,10 @@ import { cn } from "@/lib/utils";
  * DOKUNMATİK: girişte her yıldız 44 px hedef (`pointer-fine:` ile 32);
  * gösterim boyları 16/20/28.
  *
- *   <Rating value={4.6} count={1284} showValue />
- *   <RatingInput label="Puanın" name="puan" labels={["Çok Kötü", "Kötü", "Orta", "İyi", "Mükemmel"]} />
+ *   <div className="grid gap-4">
+ *     <Rating value={4.6} count={1284} showValue />
+ *     <RatingInput label="Puanın" name="puan" labels={["Çok Kötü", "Kötü", "Orta", "İyi", "Mükemmel"]} />
+ *   </div>
  */
 
 const fmt = (n: number) => n.toLocaleString("tr-TR", { maximumFractionDigits: 1 });

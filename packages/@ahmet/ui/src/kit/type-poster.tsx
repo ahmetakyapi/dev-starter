@@ -32,7 +32,7 @@ import { cn } from "../utils";
  * ERİŞİLEBİLİRLİK: kelime `as` ile başlık olabilir (varsayılan `p`). Künye
  * ve tutamak gerçek metin. Arka plan `aria-hidden`. Sunucu bileşeni.
  *
- *   <TypePoster word="Kıyı" caption="Yeni Yazı Tipi · 2026" handle="@kiyi.studio" stretch="wide" background={<Wallpaper scene="fjord" />} />
+ *   <TypePoster word="Kıyı" caption="Yeni Yazı Tipi · 2026" handle="@kiyi.example" stretch="wide" background={<Wallpaper scene="lagoon" />} />
  */
 
 /**

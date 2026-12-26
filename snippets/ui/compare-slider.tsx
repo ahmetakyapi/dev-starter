@@ -34,7 +34,10 @@ import { cn } from "@/lib/utils";
  * Hareketi azaltan kullanıcı için ayrı bir şey gerekmez: hareket kendiliğinden
  * değil, kullanıcının elinde.
  *
- *   <CompareSlider before={<img alt="Eski" …/>} after={<img alt="Yeni" …/>} />
+ *   <CompareSlider
+ *     before={<img src="/mutfak-once.jpg" alt="Yenileme öncesi mutfak" className="size-full object-cover" />}
+ *     after={<img src="/mutfak-sonra.jpg" alt="Yenileme sonrası mutfak" className="size-full object-cover" />}
+ *   />
  */
 
 type CompareSliderProps = {

@@ -50,6 +50,20 @@ import { cn } from "@/lib/utils";
  * Durumlar: `loading` iskelet satır basar, `error` mesaj ve isteğe bağlı
  * eylem, boş veri `empty` metnini gösterir. Üçü de tablonun yerini tutar,
  * sayfa zıplamaz.
+ *
+ *   <DataTable
+ *     caption="Son Siparişler"
+ *     rowKey={(row) => row.id}
+ *     columns={[
+ *       { key: "id", header: "Sipariş" },
+ *       { key: "customer", header: "Müşteri" },
+ *       { key: "total", header: "Tutar", numeric: true, render: (row) => `₺${row.total.toLocaleString("tr-TR")}` },
+ *     ]}
+ *     rows={[
+ *       { id: "SP-1042", customer: "Elif Yıldız", total: 12480 },
+ *       { id: "SP-1041", customer: "Mert Aksoy", total: 3250 },
+ *     ]}
+ *   />
  */
 
 export type SortDir = "asc" | "desc";

@@ -27,7 +27,7 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
+  title: { default: SITE_NAME, template: `${SITE_NAME} - %s` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   // Başlık ve açıklama burada YOK: Next onları her sayfanın kendisinden türetir.

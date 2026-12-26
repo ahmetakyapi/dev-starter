@@ -1,8 +1,8 @@
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { ThemedDocsContainer } from "./docs-container";
-import { DocsPageWithInstall } from "./install-block";
+import { firstLook } from "./look";
 import { PALETTES } from "./palettes";
+import { lazy, Suspense, type ComponentProps } from "react";
 import "./preview.css";
 
 
@@ -35,6 +35,9 @@ if (typeof window !== "undefined" && window.frameElement?.id.startsWith("iframe-
   HTMLElement.prototype.focus = function (options?: FocusOptions) {
     focus.call(this, { ...options, preventScroll: true });
   };
+  // A view transition inside a frame that is off screen crashes the tab in some Chromium versions
+  // (settings-page docs, measured 2026-12-25). Callers already fall back to a plain switch.
+  Object.defineProperty(document, "startViewTransition", { value: undefined, configurable: true });
   /* `scrollIntoView` bütün ataları, üst belgeyi de kaydırır: iframe içini
      kaydırsın, üst belge yerinde kalsın. */
   const intoView = Element.prototype.scrollIntoView;
@@ -52,6 +55,21 @@ const withMotion: Decorator = (Story) => (
   <MotionProvider>
     <Story />
   </MotionProvider>
+);
+
+/* The docs blocks and the component registry (about 350 KB compressed) load only on docs
+   pages: the cover, the galleries and every example frame did without them. */
+const DocsContainer = lazy(() => import("./docs-container").then((m) => ({ default: m.ThemedDocsContainer })));
+const DocsPage = lazy(() => import("./install-block").then((m) => ({ default: m.DocsPageWithInstall })));
+const LazyContainer = (props: ComponentProps<typeof DocsContainer>) => (
+  <Suspense fallback={null}>
+    <DocsContainer {...props} />
+  </Suspense>
+);
+const LazyPage = () => (
+  <Suspense fallback={null}>
+    <DocsPage />
+  </Suspense>
 );
 
 const preview: Preview = {
@@ -75,27 +93,28 @@ const preview: Preview = {
     // docs.page'ini veren hikaye bunu ezer; kayıtta olmayan sayfada blok yok.
     // Belge kabı temayı izler; `lang: "tr"` Türkçe tireleme ve İ/ı dönüşümü için.
     docs: {
-      page: DocsPageWithInstall,
-      container: ThemedDocsContainer,
+      page: LazyPage,
+      container: LazyContainer,
       lang: "tr",
+      // What "Kodu Kopyala" copies must run in a project (docs-source.ts).
+      source: { type: "dynamic", transform: async (code: string, context: { id?: string; componentId?: string; name?: string }) => (await import("./docs-source")).exampleSource(code, context) },
       // Uzun bileşen belgesinde sağda "Bu Sayfada" (geniş ekranda): Projeye Ekle,
       // Kurulum ve Kullanım, hikayeler. Hikayenin içindeki başlıklar sayılmaz.
       toc: { title: "Bu Sayfada", headingSelector: "h2, h3", ignoreSelector: ".docs-story h2, .docs-story h3, .sbdocs-preview h2, .sbdocs-preview h3, .ds-tab-panel h2, .ds-tab-panel h3, .ds-mobile h3" },
     },
     options: {
-      // Üç bölüm (manager-head.html'deki etiketlerle aynı; 2026-12-17 sadeleştirme):
-      //   Başla      · Kapak, Başlangıç, Her Şey Bir Arada (Vitrin sayfaları içinde)
-      //   Kütüphane  · Tema, Bileşenler, Grafikler, Bloklar (Desenler içinde)
-      //   Uygulamada · Pusula, Portal, Ekranlar (tek düz liste), Arşiv
-      // 2026-12-17 ikinci tur: içi bir-iki sayfalık ara gruplar (Ekranlar/Uygulama,
-      // Grafikler/Pano…) kaldırıldı; ağaç en çok iki seviye.
+      // Sidebar order; scripts/sidebar-icons.mjs → TOP holds the same list with icons and section labels:
+      //   Başla      · Tanıtım, Başlangıç
+      //   Örnekler   · Hero, Landing, Bölümler, Uygulama Ekranları, Örnek Projeler, Pusula, Portal
+      //   Kütüphane  · Bütün Bileşenler, Bileşenler, Grafikler, Bloklar, Tema, Her Şey Bir Arada, Arşiv
+      // "Ekranlar/…" stories feed the example galleries and are filtered out of the tree (manager.ts).
       // Fonksiyon kendi içinde kapalı olmalı (Storybook onu dizeye çevirip derler).
       // Üst düzey ve alt grup sırası elle; bileşen ve grafik sayfaları grubun içinde
       // ALFABETİK (Türkçe): uzun listede göz adı tarar, ekleme sırası anlamsızdı.
       // Pusula, Portal ve ekranlarda hikaye sırası dosyadaki gibi kalır.
       // Storybook bu fonksiyonu metin olarak alıp DÜZ JS gibi derler: tip yazılmaz, tipler varsayılan değerlerden çıkar.
       storySort: (a = { title: "", name: "" }, b = { title: "", name: "" }) => {
-        const TOP = ["Kapak", "Başlangıç", "Her Şey Bir Arada", "Tema", "Bileşenler", "Grafikler", "Bloklar", "Pusula", "Portal", "Ekranlar", "Arşiv"];
+        const TOP = ["Tanıtım", "Başlangıç", "Hero", "Landing", "Bölümler", "Uygulama Ekranları", "Örnek Projeler", "Pusula", "Portal", "Bütün Bileşenler", "Bileşenler", "Grafikler", "Bloklar", "Tema", "Her Şey Bir Arada", "Arşiv", "Ekranlar"];
         const SUB = {
           "Her Şey Bir Arada": ["Tüm Kütüphane", "Bütün Vitrinler", "Temel Vitrini", "Form Vitrini", "Pencere ve Durum Vitrini", "Grafik Vitrini", "Blok Vitrini"],
           Tema: ["Renkler", "Paletler", "Ufuk Degradeleri", "Degrade Paletleri", "Tipografi", "Yüzeyler", "Grafik Renkleri", "Hareket", "Sakin Akış Ritmi"],
@@ -128,11 +147,11 @@ const preview: Preview = {
       toolbar: { title: "Tema", icon: "mirror", items: [{ value: "light", title: "Açık", icon: "sun" }, { value: "dark", title: "Koyu", icon: "moon" }], dynamicTitle: true },
     },
     palette: {
-      description: "Renk Paleti",
+      description: "Renk",
       toolbar: { title: "Palet", icon: "paintbrush", items: [...PALETTES], dynamicTitle: true },
     },
   },
-  initialGlobals: { theme: "light", palette: "signature" },
+  initialGlobals: firstLook(),
   decorators: [withMotion, withRootAttributes],
 };
 

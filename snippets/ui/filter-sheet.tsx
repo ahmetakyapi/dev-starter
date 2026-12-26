@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  *
  * Neden sonuç sayılı buton: çekmece listeyi örter; kullanıcı seçtiği
  * filtrenin kaç kayıt bıraktığını göremez. Sayı butonda olunca "0 sonuç"a
- * düşmeden önce görür (Assetora turu 2026-11, davranış alındı, kod değil).
+ * düşmeden önce görür.
  * Seçimler ANINDA uygulanır (sayı gerçek); buton yalnız çekmeceyi kapatır.
  *
  * Gruplar: `multiple` grup çoklu seçim (`aria-pressed` butonlar, ✓ ile),
@@ -28,9 +28,28 @@ import { cn } from "@/lib/utils";
  * `children` olarak grupların altına.
  *
  * Örnek:
- *   <FilterSheet open={open} onOpenChange={setOpen} groups={GROUPS}
- *     value={filters} onValueChange={setFilters} resultCount={rows.length}
- *     resultLabel={(n) => `${n} Talebi Göster`} onClear={clear} />
+ *   export function RequestFilters() {
+ *     const [open, setOpen] = useState(false);
+ *     const [filters, setFilters] = useState<Readonly<Record<string, readonly string[]>>>({});
+ *     return (
+ *       <>
+ *         <Button variant="secondary" onClick={() => setOpen(true)}>Filtrele</Button>
+ *         <FilterSheet
+ *           open={open}
+ *           onOpenChange={setOpen}
+ *           groups={[
+ *             { id: "status", label: "Durum", multiple: true, options: [{ value: "open", label: "Açık", count: 14 }, { value: "done", label: "Tamamlanan", count: 23 }] },
+ *             { id: "sort", label: "Sıralama", options: [{ value: "new", label: "En Yeni" }, { value: "old", label: "En Eski" }] },
+ *           ]}
+ *           value={filters}
+ *           onValueChange={setFilters}
+ *           resultCount={37}
+ *           resultLabel={(n) => `${n} Talebi Göster`}
+ *           onClear={() => setFilters({})}
+ *         />
+ *       </>
+ *     );
+ *   }
  */
 
 export type FilterOption = { value: string; label: ReactNode; count?: number };

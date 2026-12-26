@@ -98,10 +98,10 @@ export const AllVariants: Story = {
   ],
   render: () => (
     <div className="grid gap-8">
-      <Row title="Durum · soft · Noktalı (Üst Sıra pill, Alt Sıra rounded)" items={STATUS} variant="soft" dot />
-      <Row title="Durum · outline" items={STATUS} variant="outline" />
-      <Row title="Kategori · soft" items={CATEGORY} variant="soft" />
-      <Row title="Kategori · outline · Noktalı" items={CATEGORY} variant="outline" dot />
+      <Row title="Durum · Soft · Noktalı (Üst Sıra Pill, Alt Sıra Rounded)" items={STATUS} variant="soft" dot />
+      <Row title="Durum · Outline" items={STATUS} variant="outline" />
+      <Row title="Kategori · Soft" items={CATEGORY} variant="soft" />
+      <Row title="Kategori · Outline · Noktalı" items={CATEGORY} variant="outline" dot />
     </div>
   ),
 };

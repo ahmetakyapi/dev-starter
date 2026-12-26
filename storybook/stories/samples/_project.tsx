@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 
 /**
- * Proje görünümü (Plotline görselinden yapı; kişi, proje ve tarih kurgusal):
+ * Proje görünümü (kişi, proje ve tarih kurgusal):
  * teslim tarihini belirleyen zincir, dört çentikli ölçü, yoldaki açık işler.
  * "Yolu kır" kartı önerileri sırayla gösterir; her öneri tarihi kaç gün
  * öne çektiğini söyler. Telefonda tablo kayıt listesine döner.
@@ -31,9 +31,9 @@ const COLUMNS: readonly PathColumn[] = [
     label: "Yap",
     nodes: [
       { id: "ios", title: "İOS Ödeme", meta: "2g · 26 Kas", leading: person("Ayşe Ural"), after: [] },
-      { id: "api", title: "Ödeme API v2", meta: "1g · 2 Ara · engelli", leading: person("Serkan Okur"), critical: true, blocked: true, after: [] },
+      { id: "api", title: "Ödeme API v2", meta: "1g · 2 Ara", leading: person("Serkan Okur"), critical: true, blocked: true, after: [] },
       { id: "android", title: "Android Ödeme", meta: "1g · 25 Kas", leading: person("Levent Bal"), after: [] },
-      { id: "offline", title: "Çevrimdışı eşitleme", meta: "3g · 27 Kas", leading: person("Devrim Malkoç"), after: [] },
+      { id: "offline", title: "Çevrimdışı Eşitleme", meta: "3g · 27 Kas", leading: person("Devrim Malkoç"), after: [] },
     ],
   },
   {
@@ -63,8 +63,8 @@ const TASKS: readonly Task[] = [
 ];
 
 const BREAKS = [
-  { id: "b1", title: "Sağlayıcıdan test anahtarlarını iste", detail: "15 Ara → 11 Ara", gain: "2 işi açar", action: "Sağlayıcıya Hatırlat" },
-  { id: "b2", title: "Mine'nin iki test turunu ikiye böl", detail: "15 Ara → 12 Ara", gain: "1 işi açar", action: "Görevi böl" },
+  { id: "b1", title: "Sağlayıcıdan Test Anahtarlarını İste", detail: "15 Ara → 11 Ara", gain: "2 işi açar", action: "Sağlayıcıya Hatırlat" },
+  { id: "b2", title: "Mine'nin İki Test Turunu İkiye Böl", detail: "15 Ara → 12 Ara", gain: "1 işi açar", action: "Görevi Böl" },
 ] as const;
 
 const PEOPLE = [{ name: "Ayşe Ural" }, { name: "Serkan Okur" }, { name: "Levent Bal" }, { name: "Mine Tan" }, { name: "Cem Yıldız" }, { name: "Devrim Malkoç" }, { name: "Duru Er" }];
@@ -170,21 +170,23 @@ export function ProjeGorunumuPage() {
           }
           actions={
             <>
-              <AvatarGroup people={PEOPLE} max={5} size="sm" label="Proje ekibi" />
+              <AvatarGroup people={PEOPLE} max={5} size="sm" label="Proje Ekibi" />
               <Button variant="secondary" size="sm">
                 <Share2 aria-hidden /> Paylaş
               </Button>
-              <Button variant="brand" size="sm">
-                <Plus aria-hidden /> Yeni Görev
-              </Button>
             </>
+          }
+          primary={
+            <Button variant="brand" size="sm">
+              <Plus aria-hidden /> Yeni Görev
+            </Button>
           }
         />
 
         {/* Telefonda sekmeler sığmaz: yatay kayar, sağ kenardaki solma "devamı var" der. */}
         <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
           <TabLinks
-            aria-label="Proje görünümleri"
+            aria-label="Proje Görünümleri"
             current="#gorunum"
             className="w-max"
             items={[
@@ -197,18 +199,18 @@ export function ProjeGorunumuPage() {
           />
         </div>
 
-        <section aria-label="Proje ölçüleri" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-          <Kpi label="Biten görevler" value={<>31<span className="text-muted">/50</span></>} note="+7 bu hafta · 19 açık">
-            <TickMeter label="Biten görevler" value={31} max={50} ticks={40} text="%62" valueText="31 / 50 görev, %62" />
+        <section aria-label="Proje Ölçüleri" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          <Kpi label="Biten Görevler" value={<>31<span className="text-muted">/50</span></>} note="+7 bu hafta · 19 açık">
+            <TickMeter label="Biten Görevler" value={31} max={50} ticks={40} text="%62" valueText="31 / 50 görev, %62" />
           </Kpi>
-          <Kpi label="Bu yolla çıkış" value="15 Ara" note={<span className="text-danger">Söze göre +2 gün</span>}>
-            <TickMeter label="Çıkışa kalan süre" value={12} max={10} ticks={10} text="12 / 10g" valueText="12 iş günü, söz verilen 10, 2 gün fazla" />
+          <Kpi label="Bu Yolla Çıkış" value="15 Ara" note={<span className="text-danger">Söze göre +2 gün</span>}>
+            <TickMeter label="Çıkışa Kalan Süre" value={12} max={10} ticks={10} text="12 / 10g" valueText="12 iş günü, söz verilen 10, 2 gün fazla" />
           </Kpi>
-          <Kpi label="Başlangıçtan beri kapsam" value={<>+6 <span className="text-base font-normal text-muted">görev</span></>} note="Cüzdan, tablet ve 4 iş daha">
-            <TickMeter label="Kapsam artışı" value={50} max={44} ticks={44} text="44 → 50" valueText="Görev sayısı 44'ten 50'ye çıktı" />
+          <Kpi label="Başlangıçtan Beri Kapsam" value={<>+6 <span className="text-base font-normal text-muted">görev</span></>} note="Cüzdan, tablet ve 4 iş daha">
+            <TickMeter label="Kapsam Artışı" value={50} max={44} ticks={44} text="44 → 50" valueText="Görev sayısı 44'ten 50'ye çıktı" />
           </Kpi>
-          <Kpi label="Ekip yükü, bu hafta" value={<>%95 <span className="text-base font-normal text-muted">ortalama</span></>} note={<><span className="text-danger">Mine %130</span> (52 s / 40 s), Duru'nun 18 s boşu var</>}>
-            <TickMeter label="Ekip yükü" value={95} max={100} ticks={25} marker={0.8} text="ort. 95 / 100" valueText="Ekip ortalama yükü %95, sağlıklı sınır %80'in üstünde; Mine %130'da" />
+          <Kpi label="Bu Hafta Ekip Yükü" value={<>%95 <span className="text-base font-normal text-muted">ortalama</span></>} note={<><span className="text-danger">Mine %130</span> (52 s / 40 s), Duru'nun 18 s boşu var</>}>
+            <TickMeter label="Ekip Yükü" value={95} max={100} ticks={25} marker={0.8} text="ort. 95 / 100" valueText="Ekip ortalama yükü %95, sağlıklı sınır %80'in üstünde; Mine %130'da" />
           </Kpi>
         </section>
 
@@ -227,8 +229,8 @@ export function ProjeGorunumuPage() {
               <div className="flex items-center justify-between gap-3">
                 <p className="text-micro font-medium tracking-wide text-muted">YOLU KIR · {step + 1} / {BREAKS.length}</p>
                 <span className="flex gap-1">
-                  <IconButton icon={ChevronLeft} aria-label="Önceki öneri" size="sm" variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)} />
-                  <IconButton icon={ChevronRight} aria-label="Sonraki öneri" size="sm" variant="ghost" disabled={step === BREAKS.length - 1} onClick={() => setStep(step + 1)} />
+                  <IconButton icon={ChevronLeft} aria-label="Önceki Öneri" size="sm" variant="ghost" disabled={step === 0} onClick={() => setStep(step - 1)} />
+                  <IconButton icon={ChevronRight} aria-label="Sonraki Öneri" size="sm" variant="ghost" disabled={step === BREAKS.length - 1} onClick={() => setStep(step + 1)} />
                 </span>
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -245,9 +247,9 @@ export function ProjeGorunumuPage() {
             </div>
             <div className="rounded-lg bg-surface p-4">
               <p className="text-micro font-medium tracking-wide text-muted">SIRADAKİ DÖNÜM NOKTASI</p>
-              <p className="mt-2 font-medium text-strong">Kod dondurma</p>
+              <p className="mt-2 font-medium text-strong">Kod Dondurma</p>
               <p className="text-small text-muted">Cum 27 Kas · 4 gün sonra</p>
-              <TickMeter className="mt-3" label="Dönüm noktasına kalan süre" value={4} max={17} ticks={17} text="bugün → çıkış" valueText="Çıkışa 17 günün 4'ü geçti" size="sm" />
+              <TickMeter className="mt-3" label="Dönüm Noktasına Kalan Süre" value={4} max={17} ticks={17} text="bugün → çıkış" valueText="Çıkışa 17 günün 4'ü geçti" size="sm" />
             </div>
           </div>
         </Panel>
@@ -269,9 +271,9 @@ export function ProjeGorunumuPage() {
         </section>
 
         <Panel id="isler" title="Yoldaki Açık İşler" note="Önce kritik olanlar. Tahmine karşı harcanan, her çentik bir iş günü." bodyClassName="px-0 sm:px-0 pt-2 pb-0">
-          <DataTable caption="Yoldaki Açık İşler" columns={columns} rows={TASKS} rowKey={(t) => t.id} on="page" stickyFirst={false} minWidth="60rem" className="max-md:hidden" />
+          <DataTable caption="Yoldaki Açık İşler" columns={columns} rows={TASKS} rowKey={(t) => t.id} on="page" stickyFirst={false} minWidth="60rem" className="max-xl:hidden" />
           <RecordList
-            className="md:hidden"
+            className="xl:hidden"
             label="Yoldaki Açık İşler"
             items={TASKS.map((t) => ({
               id: t.id,

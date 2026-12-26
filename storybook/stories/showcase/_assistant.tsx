@@ -377,7 +377,7 @@ export function AsistanPage() {
           <ChatThread
             messages={fresh && extra.length === 0 ? [] : [...base, ...extra]}
             thinking={thinking}
-            thinkingLabel="Asistan düşünüyor"
+            thinkingLabel="Asistan Düşünüyor"
             empty={{
               title: "Bugün Ne Yapalım?",
               description: "Pusula'daki siparişler, talepler ve takvim üzerinde çalışabilirim.",

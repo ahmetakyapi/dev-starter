@@ -31,7 +31,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Aynı günün toplamı ve neyden oluştuğu: her sütun birkaç serinin üst üste yığılmış hali. `highlight` sütunu doygun kalır ve balonu kalıcıdır, ötekiler soluklaşır; fareyle ya da oklarla başka sütuna gelince balon oraya geçer. Çizim alanı bir grup, her sütun odaklanabilir bir buton (← → Home End) ve adı bütün değeri söyler. Asıl soru toplam değilse `line-chart` kullan. baobun.studio turundan.",
+          "Aynı günün toplamı ve neyden oluştuğu: her sütun birkaç serinin üst üste yığılmış hali. `highlight` sütunu doygun kalır ve balonu kalıcıdır, ötekiler soluklaşır; fareyle ya da oklarla başka sütuna gelince balon oraya geçer. Çizim alanı bir grup, her sütun odaklanabilir bir buton (← → Home End) ve adı bütün değeri söyler. Asıl soru toplam değilse `line-chart` kullan.",
       },
     },
   },

@@ -39,12 +39,12 @@ const meta = {
     docs: {
       description: {
         component:
-          "Canlı bileşeni noktalı zeminli yuvarlak kuyuda sergiler; altında tek paragraf künye (\"**Kalın başlık.** soluk açıklama\") ve isteğe \"Devamı\" hapı. Kişisel sitenin Lab sekmesi, desen sayfası, etkileşim denemesi. Sunucu bileşeni. Sakin Akış turundan (yalnız davranış).",
+          "Canlı bileşeni noktalı zeminli yuvarlak kuyuda sergiler; altında tek paragraf künye (\"**Kalın başlık.** soluk açıklama\") ve isteğe \"Devamı\" hapı. Kişisel sitenin Lab sekmesi, desen sayfası, etkileşim denemesi. Sunucu bileşeni. Sakin Akış turu.",
       },
     },
   },
   args: {
-    title: "Kayan seçim.",
+    title: "Kayan Seçim.",
     description: "Sekme ve anahtarlar yeni durumlarına sıçramaz, kayar.",
     href: "#kayan-secim",
     children: null,
@@ -66,7 +66,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const figure = canvas.getByRole("figure");
-    await expect(figure).toHaveAccessibleName(/Kayan seçim\./);
+    await expect(figure).toHaveAccessibleName(/Kayan Seçim\./);
     await userEvent.click(canvas.getByRole("radio", { name: "Hafta" }));
     await expect(canvas.getByRole("radio", { name: "Hafta" })).toBeChecked();
     await expect(canvas.getByRole("link", { name: "Devamı" })).toHaveAttribute("href", "#kayan-secim");
@@ -75,7 +75,7 @@ export const Default: Story = {
 
 export const WithControls: Story = {
   name: "Sahne Seçicili, Küçük",
-  args: { title: "Anında etki.", description: "Kaydet butonu yok; anahtar değeri hemen uygular.", href: undefined, size: "sm" },
+  args: { title: "Anında Etki.", description: "Kaydet butonu yok; anahtar değeri hemen uygular.", href: undefined, size: "sm" },
   render: (args) => (
     <div className="w-[min(100vw-2rem,36rem)]">
       <DemoFrame

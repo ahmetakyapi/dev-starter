@@ -17,7 +17,7 @@ export const CARD = "rounded-xl bg-overlay shadow-raised ring-1 ring-line";
 export function SampleStamp({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center rounded-sm bg-surface-raised px-1.5 py-0.5 font-mono text-micro tracking-wide text-body", className)}>
-      ÖRNEK VERİ
+      Örnek Veri
     </span>
   );
 }
@@ -66,24 +66,32 @@ export function PageHead({
   description,
   badge,
   actions,
+  primary,
   className,
 }: {
   title: ReactNode;
   description?: ReactNode;
   badge?: ReactNode;
   actions?: ReactNode;
+  /** The one filled button: shares the title row on phones, ends the action row from `md` up. */
+  primary?: ReactNode;
   className?: string;
 }) {
   return (
-    <header className={cn("flex flex-wrap items-end gap-x-6 gap-y-3", className)}>
-      <div className="min-w-[min(100%,18rem)] flex-1">
-        <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-heading font-semibold tracking-tight text-strong">
+    <header className={cn("flex flex-wrap items-start gap-x-3 gap-y-2 md:items-end md:gap-x-6 md:gap-y-3", className)}>
+      <div className="min-w-[min(100%,18rem)] flex-1 max-md:contents">
+        <h1 className="flex flex-wrap items-center md:min-w-0 max-md:order-1 max-md:grow max-md:basis-0 gap-x-3 gap-y-1 text-heading font-semibold tracking-tight text-strong">
           {title}
           {badge}
         </h1>
-        {description ? <p className="mt-1 text-base text-muted">{description}</p> : null}
+        {description ? <p className="mt-1 text-base text-muted max-md:order-3 max-md:-mt-1 max-md:basis-full">{description}</p> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions || primary ? (
+        <div className="flex flex-wrap items-center gap-2 max-md:contents">
+          {actions ? <div className="flex flex-wrap items-center gap-2 max-md:order-4 max-md:mt-1 max-md:basis-full">{actions}</div> : null}
+          {primary ? <div className="max-md:order-2 max-[22.5rem]:order-3">{primary}</div> : null}
+        </div>
+      ) : null}
     </header>
   );
 }

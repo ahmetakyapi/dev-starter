@@ -38,9 +38,11 @@ import { cn } from "@/lib/utils";
  * Hareketi azaltanda sallanma ve çizilme yok, spinner durağan yay olur.
  * Devre dışıyken imleç `default` (yasak işareti hata gibi okunur).
  *
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
- *   <StatefulButton onAction={() => saveProfile(form)} successLabel="Kaydedildi">Kaydet</StatefulButton>
+ *   <StatefulButton onAction={async () => {}} successLabel="Kaydedildi">
+ *     Kaydet
+ *   </StatefulButton>
  */
 
 const CSS = `

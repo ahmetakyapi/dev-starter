@@ -185,7 +185,7 @@ export function DeliveryLogCell() {
     <Cell file="delivery-log" name="Teslimat Kaydı" note="Giden olay ulaştı mı: saatlik trafik, durum kodu ve düşeni yeniden gönderme." span={3} align="stretch">
       <DeliveryLog
         title="Sipariş Webhook'u"
-        target="kasa.ornek.com/olaylar"
+        target="kasa.ornek.example/olaylar"
         hours={HOURS}
         deliveries={list}
         onRetry={async (id) => {

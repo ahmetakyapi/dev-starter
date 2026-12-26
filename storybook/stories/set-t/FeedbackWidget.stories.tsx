@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Köşedeki `Geri Bildirim` hapı tıklanınca aynı köşeden büyüyerek forma dönüşür: kademeli memnuniyet (ikon yüzler, radyo grubu), mesaj, gönder. Durumlar: gönderiliyor, teşekkür (kendiliğinden kapanır), hata ve yeniden dene. Kipsiz `role=\"dialog\"`; Escape kapatır, odak hapa döner, taslak silinmez. Varsayılan `position: fixed`; `inline` ile akış içinde. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Köşedeki `Geri Bildirim` hapı tıklanınca aynı köşeden büyüyerek forma dönüşür: kademeli memnuniyet (ikon yüzler, radyo grubu), mesaj, gönder. Durumlar: gönderiliyor, teşekkür (kendiliğinden kapanır), hata ve yeniden dene. Kipsiz `role=\"dialog\"`; Escape kapatır, odak hapa döner, taslak silinmez. Varsayılan `position: fixed`; `inline` ile akış içinde. Canlı Karo turu.",
       },
       story: { height: "440px" },
     },

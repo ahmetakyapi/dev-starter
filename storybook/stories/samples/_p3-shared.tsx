@@ -70,7 +70,7 @@ export function AppTile({ id, className }: { id: AppId; className?: string }) {
 export function SampleNote({ className }: { className?: string }) {
   return (
     <p className={cn("text-micro font-medium tracking-wide text-muted", className)}>
-      ÖRNEK VERİ · kurgusal ürün, uydurma adlar ve sayılar
+      Örnek Veri · kurgusal ürün, uydurma adlar ve sayılar
     </p>
   );
 }

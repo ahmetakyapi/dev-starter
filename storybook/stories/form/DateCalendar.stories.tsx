@@ -49,8 +49,19 @@ const meta = {
     defaultValue: NOV(5),
   },
   argTypes: {
-    defaultMonth: { control: "date" },
-    defaultValue: { control: "date" },
+    // The two modes are a union type, which the documentation tool cannot read: the table is written here.
+    mode: { control: false, description: "Tek gün ya da tarih aralığı. Verilmezse tek gün.", table: { type: { summary: '"single" | "range"' } } },
+    value: { control: false, description: "Seçim dışarıda tutuluyorsa. Aralıkta `{ start, end }`.", table: { type: { summary: "Date | null · DateRange | null" } } },
+    defaultValue: { control: "date", description: "Seçim bileşende tutuluyorsa ilk değer.", table: { type: { summary: "Date | null · DateRange | null" } } },
+    onValueChange: { control: false, description: "Gün seçilince çağrılır; aralıkta her iki tıkta.", table: { type: { summary: "(value: Date | DateRange) => void" } } },
+    min: { control: false, description: "Bundan önceki günler seçilemez.", table: { type: { summary: "Date" } } },
+    max: { control: false, description: "Bundan sonraki günler seçilemez.", table: { type: { summary: "Date" } } },
+    isDateDisabled: { control: false, description: "Tek tek kapalı günler: hafta sonu, dolu gün.", table: { type: { summary: "(date: Date) => boolean" } } },
+    defaultMonth: { control: "date", description: "İlk görünen ay; verilmezse seçim ya da bugün.", table: { type: { summary: "Date" } } },
+    markedDates: { control: false, description: "Altında nokta görünen günler: etkinlik, son tarih.", table: { type: { summary: "(date: Date) => boolean" } } },
+    markedLabel: { control: false, description: "İşaretli günün ekran okuyucu metni.", table: { type: { summary: "string" } } },
+    autoFocus: { control: false, description: "Açılınca seçili güne odaklanır.", table: { type: { summary: "boolean" } } },
+    className: { control: false, description: "Kapsayıcının sınıfı.", table: { type: { summary: "string" } } },
   },
   render: (args) => (
     <Frame width="sm">

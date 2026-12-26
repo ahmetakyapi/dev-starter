@@ -11,7 +11,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bağlantı penceresinde \"Uygulama şunları yapabilecek\" dökümü. Her satırda onay ikonu, izin metni ve erişim türü; tür renkle değil metinle söylenir (\"Okur\" / \"Yazar\"). Alttaki güvence satırı yalnız doğruysa yazılır. MailPulse bağlantı penceresinden (yalnız yapı).",
+          "Bağlantı penceresinde \"Uygulama şunları yapabilecek\" dökümü. Her satırda onay ikonu, izin metni ve erişim türü; tür renkle değil metinle söylenir (\"Okur\" / \"Yazar\"). Alttaki güvence satırı yalnız doğruysa yazılır.",
       },
     },
   },

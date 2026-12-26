@@ -7,7 +7,7 @@ import { WorkspaceSwitcher, type Workspace } from "@/components/ui/workspace-swi
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
 const WORKSPACES: Workspace[] = [
-  { id: "dh", name: "Dhowline Otelcilik", subtitle: "Cari Hesaplar" },
+  { id: "marina", name: "Marina Otelcilik", subtitle: "Cari Hesaplar" },
   { id: "nl", name: "Notisline", subtitle: "Yönetici" },
   { id: "pm", name: "Paymi Ödeme", subtitle: "Denetçi" },
 ];
@@ -21,11 +21,11 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kenar çubuğunun tepesinde: hangi hesap/şirkette olduğunu söyler, bir tıkla başkasına geçirir. Menü `dropdown-menu` (Base UI Menu) üstünde: ok tuşları gezer, Escape tetikleyiciye döner; seçili alan radyo + işaret. Tek çalışma alanı varsa tıklanamaz düz kimlik kartı (ölü açılır liste çizilmez). `collapsed` yalnız logo karosunu gösterir. Clearbill, Noticeline ve Paymie'den (yalnız yapı). Şirket adları KURGUDUR.",
+          "Kenar çubuğunun tepesinde: hangi hesap/şirkette olduğunu söyler, bir tıkla başkasına geçirir. Menü `dropdown-menu` (Base UI Menu) üstünde: ok tuşları gezer, Escape tetikleyiciye döner; seçili alan radyo + işaret. Tek çalışma alanı varsa tıklanamaz düz kimlik kartı (ölü açılır liste çizilmez). `collapsed` yalnız logo karosunu gösterir. Şirket adları KURGUDUR.",
       },
     },
   },
-  args: { workspaces: WORKSPACES, value: "dh" },
+  args: { workspaces: WORKSPACES, value: "marina" },
   argTypes: { workspaces: { control: false }, collapsed: { control: "boolean" } },
   render: (args) => {
     const [value, setValue] = useState(args.value);
@@ -49,7 +49,7 @@ export const Default: Story = {
   name: "Varsayılan",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("button", { name: /Çalışma Alanı: Dhowline Otelcilik/ });
+    const trigger = canvas.getByRole("button", { name: /Çalışma Alanı: Marina Otelcilik/ });
     await userEvent.click(trigger);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(await body.findByRole("menuitemradio", { name: /Notisline/ }));
@@ -64,7 +64,7 @@ export const Single: Story = {
     <Gallery cols={2}>
       <Cell label="Tek çalışma alanı: düz kart">
         <div className="w-60">
-          <WorkspaceSwitcher workspaces={[WORKSPACES[0]]} value="dh" />
+          <WorkspaceSwitcher workspaces={[WORKSPACES[0]]} value="marina" />
         </div>
       </Cell>
       <Cell label="Daraltılmış kenar çubuğu">
@@ -77,7 +77,7 @@ export const Single: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Tek çalışma alanında tıklanabilir tetikleyici yok.
-    await expect(canvas.queryByRole("button", { name: /Dhowline/ })).toBeNull();
+    await expect(canvas.queryByRole("button", { name: /Marina/ })).toBeNull();
     await expect(canvas.getByRole("button", { name: /Notisline/ })).toBeInTheDocument();
   },
 };

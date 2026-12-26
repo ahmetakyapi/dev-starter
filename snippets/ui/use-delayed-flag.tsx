@@ -13,9 +13,19 @@ import { useEffect, useRef, useState } from "react";
  *   Bölge göstergesi (liste, panel, rota çubuğu)   300 / 500
  *   Buton içi spinner (buton zaten basılı görünür)  100 / 500
  *
- *   const { pending } = useFormStatus();
- *   const spinning = useDelayedFlag(pending, 100, 500);
- *   <Button aria-busy={pending}>{spinning ? <Spinner … /> : null} Kaydet</Button>
+ *   export function SaveButton() {
+ *     const [busy, setBusy] = useState(false);
+ *     const spinning = useDelayedFlag(busy, 100, 500);
+ *     const save = () => {
+ *       setBusy(true);
+ *       setTimeout(() => setBusy(false), 1200);
+ *     };
+ *     return (
+ *       <button type="button" aria-busy={busy} disabled={busy} onClick={save} className="min-h-11 rounded-lg border border-line px-4 text-small font-medium text-strong">
+ *         {spinning ? "Kaydediliyor" : "Kaydet"}
+ *       </button>
+ *     );
+ *   }
  *
  * Bekleme durumunun KENDİSİ (`aria-busy`, tekrar basmayı yutma, devre dışı)
  * gecikmez; yalnız gösterge gecikir. Sonuç da alt sınırı bekleyebilir:

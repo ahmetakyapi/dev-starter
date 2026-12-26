@@ -41,8 +41,15 @@ import { cn } from "@/lib/utils";
  * Punto, ağırlık ve renk çağırandan: sakin büyük sayı için
  * `text-display font-medium tracking-tight`; birim yanında `text-muted`.
  *
- *   <DigitRoll value={175.6} format={{ maximumFractionDigits: 1 }} className="text-display font-medium" />
- *   <DigitRoll value="09:45" />   // biçimlenmiş metin de olur
+ *   export function SeatCounter() {
+ *     const [seats, setSeats] = useState(12);
+ *     return (
+ *       <div className="flex items-center gap-3 text-2xl font-semibold text-strong">
+ *         <DigitRoll value={seats} />
+ *         <Button variant="secondary" size="sm" onClick={() => setSeats((n) => n + 1)}>Koltuk Ekle</Button>
+ *       </div>
+ *     );
+ *   }
  */
 
 /** Satır yüksekliği em cinsinden: şeridin adımı ile pencerenin boyu aynı sayı olmalı. */

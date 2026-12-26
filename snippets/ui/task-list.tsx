@@ -35,6 +35,16 @@ import { Checkbox } from "@/components/ui/checkbox";
  * ve gizleme canlı bölgede duyurulur.
  *
  * Durum içeride: `defaultTasks` + `onChange(tasks)`.
+ *
+ *   <TaskList
+ *     title="Bu Haftanın İşleri"
+ *     today="2026-11-04"
+ *     defaultTasks={[
+ *       { id: "1", title: "Sprint sunumunu hazırla", done: false, priority: "high", due: "2026-11-05" },
+ *       { id: "2", title: "Yayın notlarını yaz", done: false, subtasks: [{ id: "a", title: "Taslak", done: true }, { id: "b", title: "Gözden geçirme", done: false }] },
+ *       { id: "3", title: "Müşteri görüşmesini planla", done: true },
+ *     ]}
+ *   />
  */
 
 export type Priority = "high" | "medium" | "low";

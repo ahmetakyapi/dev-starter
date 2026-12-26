@@ -1,15 +1,115 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, within } from "storybook/test";
-import {
-  AtmosphereHero,
-  BeigeFinanceHero,
-  CornerLabelHero,
-  FloatCardsHero,
-  FocusStackHero,
-  HorizonHero,
-  Scene,
-} from "./_heroes";
-import { BandHero, ExhibitHero, StrataHero } from "./_exhibit";
+
+import { AtmosphereHero } from "./_hero-atmosphere";
+import { BandHero } from "./_hero-band";
+import { BeigeFinanceHero } from "./_hero-beige-finance";
+import { CornerLabelHero } from "./_hero-corner-label";
+import { ExhibitHero } from "./_hero-exhibit";
+import { FloatCardsHero } from "./_hero-float-cards";
+import { FocusStackHero } from "./_hero-focus-stack";
+import { HorizonHero } from "./_hero-horizon";
+import { Scene, type SceneCopy } from "./_hero-scene";
+import { StrataHero } from "./_hero-strata";
+
+const ATMOSPHERE_COPY: SceneCopy = {
+  title: "Sayaçtan Karara",
+  items: [
+    ["Saatlik Okuma", "Elektrik ve gaz sayaçları her saat kendiliğinden okunur."],
+    ["Sınır Uyarısı", "Sözleşme gücü aşılmadan yarım saat önce haber gelir."],
+    ["Tesis Karşılaştırması", "Aynı işi yapan iki tesisin tüketimi yan yana durur."],
+  ],
+  price: "Tesis Başı Ayda ₺1.450",
+  priceNote: "Kurulum ücretsiz. Fiyat örnektir.",
+};
+
+const FLOAT_CARDS_COPY: SceneCopy = {
+  title: "Adaydan Tahsilata",
+  items: [
+    ["Aday Takibi", "Her görüşmenin sonraki adımı ve tarihi kayıtta yazar."],
+    ["Kampanya Onayı", "Metin ve bütçe onaylanmadan kampanya yayına çıkmaz."],
+    ["Gelir Tahmini", "Açık teklifler kapanma olasılığıyla ay sonuna eklenir."],
+  ],
+  price: "Kişi Başı Ayda ₺320",
+  priceNote: "On dört gün ücretsiz. Fiyat örnektir.",
+};
+
+const CORNER_LABEL_COPY: SceneCopy = {
+  title: "Bir Kararın Yolu",
+  items: [
+    ["Ortak Sayı", "Satış, stok ve finans aynı tanımla hesaplanır."],
+    ["Kararın Gerekçesi", "Kim, hangi veriye bakarak karar verdi; hepsi kayıtlı."],
+    ["Sonuç Kontrolü", "Karardan otuz gün sonra beklenen ile olan yan yana gelir."],
+  ],
+  price: "Ekip Başı Ayda ₺4.900",
+  priceNote: "Yirmi kişiye kadar. Fiyat örnektir.",
+};
+
+const HORIZON_COPY: SceneCopy = {
+  title: "Bir Ayda Ne Çıkar",
+  items: [
+    ["Yirmi Reklam Kavramı", "Her biri üç boyutta ve iki farklı girişle gelir."],
+    ["Dört Açılış Sayfası", "Kazanan kavramın sayfası aynı hafta yayına girer."],
+    ["Haftalık Okuma", "Hangi kare neden tuttu, pazartesi tek sayfada anlatılır."],
+  ],
+  price: "Ayda ₺85.000",
+  priceNote: "İstediğin ay durdurabilirsin. Fiyat örnektir.",
+};
+
+const BEIGE_FINANCE_COPY: SceneCopy = {
+  title: "Ay Sonunu Beklemeden",
+  items: [
+    ["Tek Ekran", "Banka, kart ve nakit hareketleri aynı listede birleşir."],
+    ["Gider Sınırı", "Bir kalem sınıra yaklaşınca haber verir."],
+    ["Muhasebeye Hazır", "Ay sonunda dosya tek dokunuşla muhasebecine gider."],
+  ],
+  price: "Ayda ₺390",
+  priceNote: "İlk ay ücretsiz. Fiyat örnektir.",
+};
+
+const EXHIBIT_COPY: SceneCopy = {
+  title: "Plandan Kesite Tek Model",
+  items: [
+    ["Tek Değişiklik", "Duvarı planda taşı, kesit ve görünüş kendiliğinden güncellensin."],
+    ["Arsa Verisi", "Parselin ölçüsü ve yönü çizime hazır gelir."],
+    ["Pafta Çıktısı", "Ölçekli pafta PDF ve DWG olarak iner."],
+  ],
+  price: "Kişi Başı Ayda ₺690",
+  priceNote: "Yedi gün ücretsiz. Fiyat örnektir.",
+};
+
+const STRATA_COPY: SceneCopy = {
+  title: "Ödeme Nasıl İlerler",
+  items: [
+    ["Tek Bağlantı", "Kart, havale ve taksit aynı ödeme sayfasında."],
+    ["Akıllı Yönlendirme", "Ödeme, onay oranı yüksek bankaya gider."],
+    ["Günlük Aktarım", "Tahsilat ertesi iş günü hesabına geçer."],
+  ],
+  price: "İşlem Başına %1,9",
+  priceNote: "Aylık ücret yok. Oran örnektir.",
+};
+
+const BAND_COPY: SceneCopy = {
+  title: "Paran Yolda Nerede",
+  items: [
+    ["Aynı Gün", "Hafta içi 15.00'ten önce gönderilen para aynı gün ulaşır."],
+    ["Sabit Kur", "Onayladığın kur işlem bitene kadar değişmez."],
+    ["Adım Adım Takip", "Alıcı ve sen aynı durumu görürsünüz."],
+  ],
+  price: "Gönderim Başına ₺45",
+  priceNote: "Alıcı ücret ödemez. Tutar örnektir.",
+};
+
+const FOCUS_STACK_COPY: SceneCopy = {
+  title: "Ajan İşe Nasıl Başlar",
+  items: [
+    ["Hazır Tarif", "Ajan, seçtiğin işin adımlarını bilerek gelir."],
+    ["Sınırlı Yetki", "Yalnız izin verdiğin araçlara dokunur."],
+    ["Onay Sende", "Para ve silme işlerinde durup sana sorar."],
+  ],
+  price: "Ajan Başına Ayda ₺590",
+  priceNote: "İlk 100 iş ücretsiz. Fiyat örnektir.",
+};
 
 const meta = {
   title: "Ekranlar/Kahraman Sahneleri",
@@ -28,7 +128,7 @@ const meta = {
       },
     },
   },
-  args: { children: null },
+  args: { children: null, copy: ATMOSPHERE_COPY },
 } satisfies Meta<typeof Scene>;
 
 export default meta;
@@ -41,18 +141,18 @@ const h1Once = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
 export const Atmosphere: Story = {
   name: "Atmosfer",
   render: () => (
-    <Scene>
+    <Scene copy={ATMOSPHERE_COPY}>
       <AtmosphereHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Manzara zemini üstünde soldan sağa solan başlık, serif vurgu, cam eylem ve altta kayan logo şeridi (Qbick, Ocost, Haven sahnelerinden). `ToneText fade`, `LiquidGlassLink`, `Marquee`, `Wallpaper`." } } },
+  parameters: { docs: { description: { story: "Manzara zemini üstünde soldan sağa solan başlık, serif vurgu, dolu birincil ve cam ikincil eylem, altta kayan logo şeridi. `ToneText fade`, `LiquidGlassLink`, `Marquee`, `Wallpaper`." } } },
   play: h1Once,
 };
 
 export const FloatingCards: Story = {
   name: "Süzülen Kartlar",
   render: () => (
-    <Scene>
+    <Scene copy={FLOAT_CARDS_COPY}>
       <FloatCardsHero />
     </Scene>
   ),
@@ -63,32 +163,32 @@ export const FloatingCards: Story = {
 export const FocusStackScene: Story = {
   name: "Odak Yığını",
   render: () => (
-    <Scene>
+    <Scene copy={FOCUS_STACK_COPY}>
       <FocusStackHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Solda başlık ve eylemler, sağda ortadaki öğenin öne çıktığı dikey yığın (Forge). `FocusStack` ok tuşlarıyla gezilir, hover ve odak döngüyü durdurur; zemin `MeshGradient`." } } },
+  parameters: { docs: { description: { story: "Solda başlık ve eylemler, sağda ortadaki öğenin öne çıktığı dikey yığın. `FocusStack` ok tuşlarıyla gezilir, hover ve odak döngüyü durdurur; zemin `MeshGradient`." } } },
   play: async (ctx) => {
     await h1Once(ctx);
-    await expect(within(ctx.canvasElement).getByRole("region", { name: "Hazır ajanlar" })).toBeInTheDocument();
+    await expect(within(ctx.canvasElement).getByRole("region", { name: "Hazır Ajanlar" })).toBeInTheDocument();
   },
 };
 
 export const CornerLabelScene: Story = {
   name: "Köşe Etiketi",
   render: () => (
-    <Scene>
+    <Scene copy={CORNER_LABEL_COPY}>
       <CornerLabelHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Tam ekran koyu sahne, altta solda köşe ayraçlı mono etiket ve dev başlık (Sightline). `CornerLabel`, `ToneText`, `DockingNav`, `Wallpaper`." } } },
+  parameters: { docs: { description: { story: "Tam ekran koyu sahne, altta solda köşe ayraçlı mono etiket ve dev başlık. `CornerLabel`, `ToneText`, `DockingNav`, `Wallpaper`." } } },
   play: h1Once,
 };
 
 export const Horizon: Story = {
   name: "Ufuk",
   render: () => (
-    <Scene>
+    <Scene copy={HORIZON_COPY}>
       <HorizonHero />
     </Scene>
   ),
@@ -99,18 +199,18 @@ export const Horizon: Story = {
 export const BeigeFinance: Story = {
   name: "Bej Finans",
   render: () => (
-    <Scene>
+    <Scene copy={BEIGE_FINANCE_COPY}>
       <BeigeFinanceHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Köşelerde renk lekeleri, hap menü, iki tonlu başlık, pano penceresi, logo şeridi ve sayı şeridi (Synais). `MeshGradient`, `ToneText.Soft`, `AppWindow`, `StatStrip`; sayılar \"ÖRNEK\" künyeli." } } },
+  parameters: { docs: { description: { story: "Köşelerde renk lekeleri, hap menü, iki tonlu başlık, pano penceresi, logo şeridi ve sayı şeridi. `MeshGradient`, `ToneText.Soft`, `AppWindow`, `StatStrip`; sayılar \"ÖRNEK\" künyeli." } } },
   play: h1Once,
 };
 
 export const Exhibit: Story = {
   name: "Sergi",
   render: () => (
-    <Scene>
+    <Scene copy={EXHIBIT_COPY}>
       <ExhibitHero />
     </Scene>
   ),
@@ -121,7 +221,7 @@ export const Exhibit: Story = {
 export const Strata: Story = {
   name: "Boya Katmanı",
   render: () => (
-    <Scene>
+    <Scene copy={STRATA_COPY}>
       <StrataHero />
     </Scene>
   ),
@@ -132,7 +232,7 @@ export const Strata: Story = {
 export const Band: Story = {
   name: "Daralan Bant",
   render: () => (
-    <Scene>
+    <Scene copy={BAND_COPY}>
       <BandHero />
     </Scene>
   ),

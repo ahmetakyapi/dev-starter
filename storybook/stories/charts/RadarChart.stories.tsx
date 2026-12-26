@@ -130,7 +130,7 @@ export const AllVariants: Story = {
       <GrafikHucre label="İki Profil, Altı Ölçüt">
         <ChartCard id="r-v1" label="Destek Ekibi · Altı Ölçüt" value="84">
           <RadarChart
-            title="Destek ekibi, iki profil"
+            title="Destek Ekibi, İki Profil"
             axes={RADAR_EKSEN.slice(0, 6)}
             series={[
               { label: "Gündüz", values: RADAR_EKIP_A.slice(0, 6), series: 2 },
@@ -147,7 +147,7 @@ export const AllVariants: Story = {
       <GrafikHucre label="İki Profil, Sekiz Ölçüt">
         <ChartCard id="r-v3" label="Destek Ekibi · Sekiz Ölçüt" value="82">
           <RadarChart
-            title="Destek ekibi, sekiz ölçüt"
+            title="Destek Ekibi, Sekiz Ölçüt"
             axes={RADAR_EKSEN}
             series={[
               { label: "Gündüz", values: RADAR_EKIP_A, series: 3 },

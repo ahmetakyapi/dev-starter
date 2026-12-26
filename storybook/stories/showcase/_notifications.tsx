@@ -39,7 +39,7 @@ import { DEFAULT_MATRIX, type ChannelId, type NotificationPrefs } from "./_state
 import { IconTile, PageBar, useApp } from "./_ui";
 
 /**
- * Bildirimler (Axon referans turu, 2026-11): sekmeli ve gün gün gruplu akış;
+ * Bildirimler (2026-11): sekmeli ve gün gün gruplu akış;
  * satırda işin kendisi (İndirimi Onayla, Yanıtla, Yeniden Bağla), ⋯ menüsünde
  * okunma, erteleme ve sessize alma. Sağda teslimat kanalları ve ertelenenler;
  * Tercihler yan panelde olay × kanal tablosu. Bütün sayılar Pusula'nın
@@ -121,7 +121,7 @@ export function buildItems(now = Date.now()): Item[] {
       label: `Can Demir senden bahsetti: ${late.id}`,
       title: (
         <>
-          <b className="font-medium">Can Demir</b> senden bahsetti: “@Deniz {customer(late.customerId).name}’nın kargosu hala aktarmada, müşteriyi sen arar mısın?”
+          <b className="font-medium">Can Demir</b> senden bahsetti: “@Deniz {customer(late.customerId).name}’nın kargosu hâlâ aktarmada, müşteriyi sen arar mısın?”
         </>
       ),
       meta: `Gelen Kutusu · ${late.id.replace("-", "\u2011")}\u00a0· 25\u00a0dk\u00a0önce`,
@@ -166,7 +166,7 @@ export function buildItems(now = Date.now()): Item[] {
       day: "dun",
       icon: <CalendarPlus />,
       tone: "neutral",
-      label: "Selin Arslan bir randevu ekledi",
+      label: "Selin Arslan Bir Randevu Ekledi",
       title: (
         <>
           <b className="font-medium">Selin Arslan</b> bir randevu ekledi: Peştemal kartelası sunumu, 4 Kas 15.30
@@ -201,8 +201,8 @@ export const SNOOZED_START: Item = {
   day: "bugun",
   icon: <AlarmClock />,
   tone: "neutral",
-  label: "Kargo bağlantısı hız sınırı uyarıları",
-  title: "Kargo bağlantısı hız sınırı uyarıları",
+  label: "Kargo Bağlantısı Hız Sınırı Uyarıları",
+  title: "Kargo Bağlantısı Hız Sınırı Uyarıları",
   meta: "Yarın 09.00",
   read: true,
 };
@@ -217,7 +217,7 @@ const TABS: readonly { value: "tum" | Kind; label: string; match: (i: Item) => b
 
 const CHANNELS = [
   { id: "app", label: "Uygulama İçi" },
-  { id: "mail", label: "E-Posta" },
+  { id: "mail", label: "E-posta" },
   { id: "sms", label: "SMS" },
 ] as const;
 
@@ -257,7 +257,7 @@ export function BildirimPage() {
   const [draft, setDraft] = useState<NotificationPrefs>(saved);
   const { quiet, digest, channels, digestAt } = saved;
   const openChannels = new Intl.ListFormat("tr", { type: "conjunction" }).format(
-    [channels.app && "Uygulama İçi", channels.mail && "E-Posta", channels.sms && "SMS"].filter((c): c is string => Boolean(c)),
+    [channels.app && "Uygulama İçi", channels.mail && "E-posta", channels.sms && "SMS"].filter((c): c is string => Boolean(c)),
   );
   const setChannel = (id: ChannelId) => (on: boolean) => setSaved((p) => ({ ...p, channels: { ...p.channels, [id]: on } }));
   const openPrefs = () => {
@@ -491,7 +491,7 @@ export function BildirimPage() {
             <p className="mt-0.5 text-small text-muted">Bildirimler nereye gitsin</p>
             <div className="mt-3 flex flex-1 flex-col divide-y divide-line-soft [&>*]:flex-1">
               <Channel icon={<Bell />} label="Uygulama İçi" hint="Her şey" checked={channels.app} onCheckedChange={setChannel("app")} />
-              <Channel icon={<Mail />} label="E-Posta" hint={digest === "aninda" ? "Anında" : digest === "haftalik" ? "Haftalık özet, Pazartesi" : `Günlük özet ${formatClock(digestAt)}`} checked={channels.mail} onCheckedChange={setChannel("mail")} />
+              <Channel icon={<Mail />} label="E-posta" hint={digest === "aninda" ? "Anında" : digest === "haftalik" ? "Haftalık özet, Pazartesi" : `Günlük özet ${formatClock(digestAt)}`} checked={channels.mail} onCheckedChange={setChannel("mail")} />
               <Channel icon={<Smartphone />} label="SMS" hint="Acil talep ve yanıt süresi" checked={channels.sms} onCheckedChange={setChannel("sms")} />
               <Channel icon={<Moon />} label="Sessiz Saatler" hint={quiet === "kapali" ? "Kapalı" : `${QUIET.find((q) => q.value === quiet)?.label} · yalnız acil`} checked={quiet !== "kapali"} onCheckedChange={(on) => setSaved((p) => ({ ...p, quiet: on ? "20-08" : "kapali" }))} />
             </div>
@@ -565,9 +565,9 @@ export function BildirimPage() {
           <ChannelMatrix caption="Olaylara Göre Bildirim Kanalları" channels={CHANNELS} rows={EVENTS} value={draft.matrix} onValueChange={(matrix) => setDraft((d) => ({ ...d, matrix }))} />
           <div className="grid gap-4 sm:grid-cols-2">
             <Select label="Sessiz Saatler" items={QUIET} value={draft.quiet} onValueChange={(v) => setDraft((d) => ({ ...d, quiet: v }))} />
-            <Select label="E-Posta Özeti" items={digestItems(draft.digestAt)} value={draft.digest} onValueChange={(v) => setDraft((d) => ({ ...d, digest: v }))} />
+            <Select label="E-posta Özeti" items={digestItems(draft.digestAt)} value={draft.digest} onValueChange={(v) => setDraft((d) => ({ ...d, digest: v }))} />
           </div>
-          <Switch label="Acil talepler sessiz saatlerde de gelir" hint="İlk yanıt hedefine 10 dakikadan az kalan Acil talepler SMS’le gelir." defaultChecked />
+          <Switch label="Acil Talepler Sessiz Saatlerde de Gelir" hint="İlk yanıt hedefine 10 dakikadan az kalan Acil talepler SMS’le gelir." defaultChecked />
         </div>
       </Sheet>
     </div>

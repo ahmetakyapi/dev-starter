@@ -159,7 +159,7 @@ export function logFollowUp(customerId: string, state: CallState, input: { promi
 
 export const followUpOf = (customerId: string): FollowUp => getFollowUps()[customerId] ?? { state: "aranmadi", by: "", at: "" };
 
-/** Söz tarihi gelmiş (ya da geçmiş) ve hala ödemeyen abone mi? */
+/** Söz tarihi gelmiş (ya da geçmiş) ve hâlâ ödemeyen abone mi? */
 export const promiseBroken = (f: FollowUp) => f.state === "soz-verdi" && !!f.promiseDate && f.promiseDate <= TODAY_KEY;
 
 /* ======================================================================== */

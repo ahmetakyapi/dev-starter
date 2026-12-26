@@ -29,7 +29,7 @@ export function MapOptions() {
       </header>
       {looks.map((l) => (
         <figure key={l.look} className="grid content-start gap-3">
-          <CartoMap title={`Bölge haritası, ${l.name}`} look={l.look} regions={regions} markers={markers} selectedId={selected} onSelect={(id) => setSelected((c) => (c === id ? null : id))} className="ring-1 ring-line" />
+          <CartoMap title={`Bölge Haritası, ${l.name}`} look={l.look} regions={regions} markers={markers} selectedId={selected} onSelect={(id) => setSelected((c) => (c === id ? null : id))} className="ring-1 ring-line" />
           <figcaption className="grid gap-0.5 px-1">
             <span className="text-base font-semibold text-strong">{l.name}</span>
             <span className="text-small text-muted">{l.note}</span>

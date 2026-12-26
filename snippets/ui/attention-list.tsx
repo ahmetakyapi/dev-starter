@@ -7,9 +7,7 @@ import { cn } from "@/lib/utils";
  * kısa, işlem odaklı satırlar. Her satırda KİM/NE (başlık + konu), NE
  * SORUN (ikonlu durum metni: "Gecikti · vade 27 Eki · %75 tamam") ve
  * mümkünse TEK TIKLA ÇÖZÜM ("Tarihleri düzelt"). Proje panosu, onay
- * kuyruğu, saha takvimi, sipariş panosunun üst şeridi. Brick zaman
- * çizelgesinin "Needs attention / Starts today" bloklarından alındı
- * (yapı; kod, ad, veri alınmadı).
+ * kuyruğu, saha takvimi, sipariş panosunun üst şeridi.
  *
  * `status-list.tsx` ile farkı: o ürünün sistem bileşenlerini listeler
  * (çalışıyor/kesinti). Bu ise iş KAYITLARI için ve her satır bir eylem
@@ -77,7 +75,7 @@ export function AttentionList({
   if (items.length === 0 && !emptyText) return null;
   const H = `h${headingLevel}` as ElementType;
   return (
-    <section className={cn("min-w-0", className)}>
+    <section className={cn("@container w-full min-w-0", className)}>
       <H className="flex items-center gap-2 text-read font-semibold text-strong">
         {title}
         {items.length > 0 ? (
@@ -95,16 +93,19 @@ export function AttentionList({
             const tone = TONE[item.tone ?? "neutral"];
             const Glyph = tone.icon;
             return (
-              <li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5">
+              <li key={item.id} className="flex items-center gap-x-3 py-2.5">
                 {item.leading}
-                <p className="min-w-0 flex-1 basis-40 text-base text-strong">
-                  <span className="font-medium">{item.title}</span>
-                  {item.subject ? <span className="ms-2 text-body">{item.subject}</span> : null}
-                </p>
-                <p className={cn("flex min-w-0 items-center gap-1.5 text-small", tone.ink)}>
-                  {item.icon ?? <Glyph aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />}
-                  <span className="min-w-0">{item.detail}</span>
-                </p>
+                {/* Dar kapta durum başlığın altında, genişte sağında: her satır aynı düzende kırılır. */}
+                <div className="grid min-w-0 flex-1 gap-1 @xl:flex @xl:items-center @xl:gap-3">
+                  <p className="min-w-0 flex-1 text-base text-strong">
+                    <span className="font-medium">{item.title}</span>
+                    {item.subject ? <span className="ms-2 text-body">{item.subject}</span> : null}
+                  </p>
+                  <p className={cn("flex min-w-0 items-center gap-1.5 text-small", tone.ink)}>
+                    {item.icon ?? <Glyph aria-hidden strokeWidth={1.75} className="size-4 shrink-0" />}
+                    <span className="min-w-0">{item.detail}</span>
+                  </p>
+                </div>
                 {item.action ? (
                   <span className="shrink-0 text-small font-medium text-primary-ink [&_:is(a,button)]:relative [&_:is(a,button)]:underline [&_:is(a,button)]:underline-offset-4 [&_:is(a,button)]:before:absolute [&_:is(a,button)]:before:-inset-x-2 [&_:is(a,button)]:before:-inset-y-3">
                     {/* Metin bağlantısı 18 px boyunda kalır; görünmez ::before dokunma alanını ~42 px'e

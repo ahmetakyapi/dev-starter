@@ -77,9 +77,9 @@ export function SearchTrailCell() {
         elapsed={7.6}
         steps={[
           { id: "1", where: "Web", query: "kış harmanı tadım notları", count: 5, status: "done", sources: [
-            { title: "Kavurma Derecesi Rehberi", domain: "kavurma.ornek.dev" },
-            { title: "Tadım Çarkı", domain: "tadim.ornek.org" },
-            { title: "Etiket Yazımı", domain: "etiket.ornek.net" },
+            { title: "Kavurma Derecesi Rehberi", domain: "kavurma.ornek.example" },
+            { title: "Tadım Çarkı", domain: "tadim.ornek.example" },
+            { title: "Etiket Yazımı", domain: "etiket.ornek.example" },
           ] },
           { id: "2", where: "Forum", query: "kakule ve portakal kabuğu dengesi", count: 12, unit: "gönderi", status: "done" },
           { id: "3", kind: "read", query: "Kıyı Kahve geçen yılın etiket metni", status: "done" },

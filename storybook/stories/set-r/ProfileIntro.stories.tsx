@@ -4,8 +4,8 @@ import { expect, userEvent, within } from "storybook/test";
 import { ProfileIntro } from "@/components/ui/profile-intro";
 
 const LINKS = [
-  { label: "@denizaydin sosyal ağda", href: "https://ornek.com/denizaydin", icon: AtSign, motion: "bounce" as const },
-  { label: "Kod Deposu", href: "https://ornek.com/kod", icon: CodeXml, motion: "spin" as const },
+  { label: "@denizaydin Sosyal Ağda", href: "https://ornek.example/denizaydin", icon: AtSign, motion: "bounce" as const },
+  { label: "Kod Deposu", href: "https://ornek.example/kod", icon: CodeXml, motion: "spin" as const },
   { label: "Yazılar", href: "/yazilar", icon: PenLine, motion: "wiggle" as const },
 ];
 
@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kişisel sitenin, ekip ya da yazar sayfasının sakin girişi: dar sütunda avatar, ad, \"Güncellendi\" tazelik satırı, koyu hap eylem + anlamına göre oynayan ikon bağlantıları ve kısa biyografi. Açılış yalnız CSS (ad hiç gizlenmez); e-posta ikonu adresi kopyalar, balon \"Panoya kopyalandı\" olur (canlı bölge). Sakin Akış turundan (yalnız davranış).",
+          "Kişisel sitenin, ekip ya da yazar sayfasının sakin girişi: dar sütunda avatar, ad, \"Güncellendi\" tazelik satırı, koyu hap eylem + anlamına göre oynayan ikon bağlantıları ve kısa biyografi. Açılış yalnız CSS (ad hiç gizlenmez); e-posta ikonu adresi kopyalar, balon \"Panoya kopyalandı\" olur (canlı bölge). Sakin Akış turu.",
       },
     },
   },
@@ -28,7 +28,7 @@ const meta = {
     updated: "2026-11-22",
     cta: { label: "Görüşme Planla", href: "#gorusme" },
     links: LINKS,
-    email: "deniz@ornek.com",
+    email: "deniz@ornek.example",
   },
   render: (args) => (
     <div className="min-h-[36rem] bg-page px-5 py-14">
@@ -52,7 +52,7 @@ export const Default: Story = {
     await expect(canvas.getByText("22 Kas 2026")).toHaveAttribute("dateTime", "2026-11-22");
     await expect(canvas.getByRole("link", { name: "Kod Deposu" })).toHaveAttribute("target", "_blank");
     await expect(canvas.getByRole("link", { name: "Yazılar" })).not.toHaveAttribute("target");
-    await expect(canvas.getByRole("button", { name: "E-postayı kopyala: deniz@ornek.com" })).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "E-postayı Kopyala: deniz@ornek.example" })).toBeInTheDocument();
   },
 };
 
@@ -61,7 +61,7 @@ export const CopyEmail: Story = {
   name: "E-postayı Kopyala",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByRole("button", { name: /E-postayı kopyala/ });
+    const button = canvas.getByRole("button", { name: /E-postayı Kopyala/ });
     await userEvent.click(button);
     // Pano izni yoksa hata da canlı bölgede söylenir: iki sonuçtan biri.
     await expect(await canvas.findByText(/Panoya kopyalandı|E-posta kopyalanamadı/, { selector: "[role=status]" })).toBeInTheDocument();

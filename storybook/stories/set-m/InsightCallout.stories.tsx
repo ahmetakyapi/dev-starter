@@ -38,7 +38,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir kaydın yanında duran kısa değerlendirme: tür etiketi, gerçek başlık, 2-3 cümle ve en çok iki eylem. `banner-alert` bölümün durumunu söyler, bu kutu kayda bağlı öneriyi. Üç tür (öneri, dikkat, sonuç); zemin tonu ince çerçeveyle gelir, tek kenar şeridi yok. Etiket metindir, renk tek işaret değil; model iddiası taşımaz, kaynağı çağıran yazar. Fixora, Clearbill ve Noticeline ekranlarının ortak kalıbı.",
+          "Bir kaydın yanında duran kısa değerlendirme: tür etiketi, gerçek başlık, 2-3 cümle ve en çok iki eylem. `banner-alert` bölümün durumunu söyler, bu kutu kayda bağlı öneriyi. Üç tür (öneri, dikkat, sonuç); zemin tonu ince çerçeveyle gelir, tek kenar şeridi yok. Etiket metindir, renk tek işaret değil; model iddiası taşımaz, kaynağı çağıran yazar.",
       },
     },
   },

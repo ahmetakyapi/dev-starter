@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * Süzülen kart sahnesi: ortadaki başlığın çevresine dağılmış, hafif
- * döndürülmüş, kenarlara taşan ürün kartları (Socialscale kahramanı:
- * video, takvim, kampanya durumu, satış kartı). Metin yetmediğinde "bu ürün
+ * döndürülmüş, kenarlara taşan ürün kartları (video, takvim,
+ * kampanya durumu, satış kartı). Metin yetmediğinde "bu ürün
  * çok şey yapıyor" duygusunu tek bakışta verir; kartlar süstür, başlık
  * ve eylemler asıl yükü taşır. Ürün ekranının yerine geçmez (onun için
  * `app-window`).

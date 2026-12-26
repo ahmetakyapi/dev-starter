@@ -35,6 +35,18 @@ import { cn } from "../utils";
  *
  * Hareketi azaltan kullanıcıda buton ve klavye anında atlar (`behavior:
  * "auto"`), nokta ve ok geçişleri de kapanır.
+ *
+ * Kullanım:
+ *
+ *   <Carousel
+ *     label="Müşteri Yorumları"
+ *     slides={[
+ *       <p key="a" className="rounded-xl bg-surface p-6 text-sm text-strong">Kurulum on dakika sürdü.</p>,
+ *       <p key="b" className="rounded-xl bg-surface p-6 text-sm text-strong">Raporları artık elle hazırlamıyoruz.</p>,
+ *       <p key="c" className="rounded-xl bg-surface p-6 text-sm text-strong">Ekibin tamamı ilk günden kullandı.</p>,
+ *       <p key="d" className="rounded-xl bg-surface p-6 text-sm text-strong">Destek aynı gün yanıt verdi.</p>,
+ *     ]}
+ *   />
  */
 
 type CarouselProps = {

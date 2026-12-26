@@ -9,7 +9,7 @@ import { cn } from "../utils";
  * işareti. Altında `RuledRow`: hücreleri kıl çizgiyle bölünmüş yatay şerit
  * (logo / entegrasyon satırı: "Kullandığın Araçlarla Çalışır" + eşit
  * hücreler + "Bütün Entegrasyonlar"). Tanıtım ve ürün sayfasının iskeleti.
- * Manzara turundan (2026-11-28, yalnız davranış ve yapı).
+ * Manzara turu (2026-11-28).
  *
  * NE ZAMAN DEĞİL: uygulama ekranı, form, veri paneli (çizgiler okumayı
  * böler). Bölüm arkasına desen için `pattern-bg`; tek ayırıcı için
@@ -36,13 +36,11 @@ import { cn } from "../utils";
  * düşürmesin diye açık rol), etiket listenin adıdır (`aria-labelledby`).
  * Bağlantı hücresi ≥ 44 piksel. Hepsi sunucu bileşeni, hareket yok.
  *
- *   <FrameRails top bottom marks width="max-w-6xl">
- *     <Hero />
- *   </FrameRails>
- *   <FrameRails bottom marks>
- *     <RuledRow label="Kullandığın Araçlarla Çalışır">
- *       <RuledCell icon={<Truck />}>Kargoya</RuledCell>
- *       <RuledCell href="/entegrasyonlar">Bütün Entegrasyonlar</RuledCell>
+ *   <FrameRails top bottom marks>
+ *     <RuledRow label="Öne Çıkanlar">
+ *       <RuledCell icon={<Zap />}>Hızlı Kurulum</RuledCell>
+ *       <RuledCell icon={<ShieldCheck />}>Güvenli Ödeme</RuledCell>
+ *       <RuledCell icon={<Download />} href="/disa-aktar">Dışa Aktarma</RuledCell>
  *     </RuledRow>
  *   </FrameRails>
  */

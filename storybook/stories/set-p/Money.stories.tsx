@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Parasal değer: tam kısım güçlü, ondalık ayracı ve kesir sönük (\"54.590**,00**\"). Büyük tutarların yan yana durduğu ekranlarda göz önce liraya takılır. Biçimleme `Intl.NumberFormat.formatToParts` ile, dilin kendi ayracıyla; ekran okuyucuya tam biçimli tutar tek metin gider, sönüklük süstür. Sayı yoksa \"—\". Brick ve Paymie ekranlarından (yalnız yapı). Örnek tutarlar ÖRNEK'tir.",
+          "Parasal değer: tam kısım güçlü, ondalık ayracı ve kesir sönük (\"54.590**,00**\"). Büyük tutarların yan yana durduğu ekranlarda göz önce liraya takılır. Biçimleme `Intl.NumberFormat.formatToParts` ile, dilin kendi ayracıyla; ekran okuyucuya tam biçimli tutar tek metin gider, sönüklük süstür. Sayı yoksa \"—\". Örnek tutarlar ÖRNEK'tir.",
       },
     },
   },

@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
  * değişir. 44 px dokunma alanı (görsel daha küçük). Hareket azaltmada pop
  * yok, yalnız renk ve dolgu değişir; rakam yerinde değişir.
  *
- * Kaynak: Sakin Akış turu (kişisel portfolyo dili, Kasım 2026); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili, Kasım 2026).
  *
  *   <LikeButton count={220} onToggle={(liked) => fetch(`/api/begen?l=${liked}`, { method: "POST" })} />
  */

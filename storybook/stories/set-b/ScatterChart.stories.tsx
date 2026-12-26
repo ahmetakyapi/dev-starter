@@ -69,9 +69,9 @@ export const Default: Story = {
     plot.focus();
     // En düşük harcama ilk: Haftalık Bülten (4 bin ₺)
     await userEvent.keyboard("{Home}");
-    await expect(live).toHaveTextContent("Haftalık Bülten (E-Posta): Harcama 4 bin ₺, Yeni Kayıt 260 kayıt, Tıklama 6.100");
+    await expect(live).toHaveTextContent("Haftalık Bülten (E-posta): Harcama 4 bin ₺, Yeni Kayıt 260 kayıt, Tıklama 6.100");
     // E-posta gizlenince klavye onu atlar
-    await userEvent.click(canvas.getByRole("button", { name: "E-Posta" }));
+    await userEvent.click(canvas.getByRole("button", { name: "E-posta" }));
     plot.focus();
     await userEvent.keyboard("{Home}");
     await expect(live).toHaveTextContent(/^Kullanıcı Hikayeleri \(Sosyal Medya\)/);
@@ -108,7 +108,7 @@ export const LongLabels: Story = {
     categories: [
       { key: "arama", label: "Arama Ağı ve Alışveriş Reklamları", series: 1 },
       { key: "sosyal", label: "Sosyal Medya Sponsorlu İçerikleri", series: 2 },
-      { key: "eposta", label: "E-Posta ve Bülten", series: 3 },
+      { key: "eposta", label: "E-posta ve Bülten", series: 3 },
       { key: "gorsel", label: "Görüntülü Reklam Ağı", series: 4 },
     ],
     points: KAMPANYALAR.map((p, i) => (i === 3 ? { ...p, label: "Ücretsiz Deneme Kampanyası, Kasım Dönemi Genişletilmiş Hedefleme" } : p)),

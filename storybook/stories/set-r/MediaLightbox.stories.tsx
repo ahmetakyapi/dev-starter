@@ -63,7 +63,7 @@ const meta = {
       story: { inline: false, iframeHeight: 640 },
       description: {
         component:
-          "Galerideki kareyi sayfanın üstünde büyük gösterir: yerel `<dialog>`, zemin solar, kart 0,97 ölçek ve 8 px aşağıdan yükselir. ← / → ve Önceki/Sonraki ile gezilir, konum (\"2 / 3\") canlı bölgede, Escape kapatır ve odak açan karta döner. Görsel, sessiz video ya da canlı sahne. Sakin Akış turundan (yalnız davranış).",
+          "Galerideki kareyi sayfanın üstünde büyük gösterir: yerel `<dialog>`, zemin solar, kart 0,97 ölçek ve 8 px aşağıdan yükselir. ← / → ve Önceki/Sonraki ile gezilir, konum (\"2 / 3\") canlı bölgede, Escape kapatır ve odak açan karta döner. Görsel, sessiz video ya da canlı sahne. Sakin Akış turu.",
       },
     },
   },

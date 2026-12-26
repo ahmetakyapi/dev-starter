@@ -8,9 +8,7 @@ import { cn } from "@/lib/utils";
 /**
  * Kavisli galeri: kartlar büyük bir çemberin üst yayına dizilir; ortadaki
  * dik ve tam parlak durur, kenara doğru eğilir, küçülür ve söner. Altında
- * ortadaki kartın adı, kısa künyesi ve bağlantısı. scrolltide.co'nun "Arc
- * Wave" ve "Flow Tunnel" bileşenlerinden öğrenildi (kod alınmadı; onlar
- * WebGL, bu CSS dönüşümü).
+ * ortadaki kartın adı, kısa künyesi ve bağlantısı. WebGL yok, CSS dönüşümü.
  *
  * NE ZAMAN: portfolyo, ekip, koleksiyon, şablon vitrini: 5-15 görsel,
  * her biri bir başlık taşıyor ve biri öne çıkıyor.
@@ -35,8 +33,11 @@ import { cn } from "@/lib/utils";
  *
  *   <ArcCarousel
  *     label="Seçilmiş İşler"
- *     items={works.map((w) => ({ id: w.slug, title: w.name, meta: w.year, href: `/is/${w.slug}`,
- *       media: <img src={w.cover} alt="" className="size-full object-cover" /> }))}
+ *     items={[
+ *       { id: "atlas", title: "Atlas Paneli", meta: "2026", href: "/isler/atlas", media: <img src="/isler/atlas.jpg" alt="" className="size-full object-cover" /> },
+ *       { id: "liman", title: "Liman Mağazası", meta: "2025", href: "/isler/liman", media: <img src="/isler/liman.jpg" alt="" className="size-full object-cover" /> },
+ *       { id: "kiyi", title: "Kıyı Dergisi", meta: "2025", href: "/isler/kiyi", media: <img src="/isler/kiyi.jpg" alt="" className="size-full object-cover" /> },
+ *     ]}
  *   />
  */
 
@@ -66,6 +67,7 @@ const CSS = `
 .ui-arc { --arc-r: 560px; --arc-step: 14deg; --arc-w: 116px; --arc-h: 148px; }
 @media (min-width: 768px) { .ui-arc { --arc-r: 1000px; --arc-step: 11.5deg; --arc-w: 168px; --arc-h: 212px; } }
 .ui-arc-stage { position: relative; height: calc(3.5rem + var(--arc-h) + var(--arc-r) * (1 - cos(var(--arc-step) * var(--arc-visible))) + var(--arc-w) * 0.5 * sin(var(--arc-step) * var(--arc-visible))); overflow-x: clip; touch-action: pan-y; }
+.ui-arc-fan { position: absolute; inset: 0; mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
 .ui-arc-card { position: absolute; left: 50%; top: 2.5rem; width: var(--arc-w); height: var(--arc-h); margin-left: calc(var(--arc-w) / -2);
   transform-origin: 50% calc(100% + var(--arc-r));
   transform: rotate(calc(var(--arc-offset) * var(--arc-step)));
@@ -114,7 +116,7 @@ export function ArcCarousel({
       aria-label={label}
       data-reduce={reduce ? "" : undefined}
       style={{ "--arc-visible": visible } as CSSProperties}
-      className={cn("ui-arc grid gap-4", className)}
+      className={cn("ui-arc grid w-full gap-4", className)}
     >
       <style href="ui-arc-carousel" precedence="default">
         {CSS}
@@ -164,6 +166,8 @@ export function ArcCarousel({
         onPointerCancel={() => (drag.current = null)}
         className="ui-arc-stage rounded-2xl outline-offset-4"
       >
+        {/* The edge fade sits on an inner layer: a mask on the stage would also hide its focus ring. */}
+        <div className="ui-arc-fan">
         {items.map((item, index) => {
           const offset = index - active;
           const dist = Math.abs(offset);
@@ -206,6 +210,7 @@ export function ArcCarousel({
             </button>
           );
         })}
+        </div>
       </div>
 
       <div className="mx-auto grid w-full max-w-md grid-cols-[auto_1fr_auto] items-center gap-3 px-2">

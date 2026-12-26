@@ -38,8 +38,21 @@ import { cn } from "@/lib/utils";
  * (sunucuda süzme) onları `lib/tr-search.ts`e taşı; istemci modülünden
  * dışa aktarılan fonksiyon sunucuda gerçek değer olarak gelmez.
  *
- *   <SearchField label="Müşteri Ara" shortcut="/" loading={isPending}
- *     resultCount={rows.length} onSearch={(q) => startTransition(() => setQuery(q))} />
+ *   export function CustomerSearch() {
+ *     const [query, setQuery] = useState("");
+ *     const customers = ["Elif Yıldız", "Deniz Aydın", "Mert Kaya"];
+ *     const rows = customers.filter((name) => matchesTr(name, query));
+ *     return (
+ *       <div className="grid max-w-sm gap-2">
+ *         <SearchField label="Müşteri Ara" shortcut="/" resultCount={rows.length} onSearch={setQuery} />
+ *         <ul className="text-small text-muted">
+ *           {rows.map((name) => (
+ *             <li key={name}>{name}</li>
+ *           ))}
+ *         </ul>
+ *       </div>
+ *     );
+ *   }
  */
 
 const FOLD: Record<string, string> = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" };

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen-reservation",
+  "type": "registry:block",
+  "title": "Rezervasyon Talebi",
+  "description": "Takvim, bütçe ve oda tercihleri iki kartta; gönderince sonuç yerinde görünür.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/banner-alert.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json",
+    "https://dev-starter-storybook.vercel.app/r/date-calendar.json",
+    "https://dev-starter-storybook.vercel.app/r/divider.json",
+    "https://dev-starter-storybook.vercel.app/r/input-otp.json",
+    "https://dev-starter-storybook.vercel.app/r/number-field.json",
+    "https://dev-starter-storybook.vercel.app/r/slider.json",
+    "https://dev-starter-storybook.vercel.app/r/tag-input.json",
+    "https://dev-starter-storybook.vercel.app/r/textarea.json",
+    "https://dev-starter-storybook.vercel.app/r/time-field.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/screen-reservation.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { ReservationRequestPage as ReservationRequestPageBase } from \"@/components/blocks/screen-reservation/reservation-request\";\n\nexport function ReservationRequestPage(props: Partial<ComponentProps<typeof ReservationRequestPageBase>>) {\n  return (\n    <BlockRoot>\n      <ReservationRequestPageBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-reservation.tsx"
+    },
+    {
+      "path": "storybook/stories/form/_reservation-request.tsx",
+      "content": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { BannerAlert } from \"@/components/ui/banner-alert\";\nimport { Button } from \"@/components/ui/ds-button\";\nimport { DateCalendar, type DateRange } from \"@/components/ui/date-calendar\";\nimport { Divider } from \"@/components/ui/divider\";\nimport { InputOTP } from \"@/components/ui/input-otp\";\nimport { NumberField } from \"@/components/ui/number-field\";\nimport { Slider } from \"@/components/ui/slider\";\nimport { TagInput } from \"@/components/ui/tag-input\";\nimport { Textarea } from \"@/components/ui/textarea\";\nimport { TimeField } from \"@/components/ui/time-field\";\nimport { Screen } from \"@/components/blocks/screen-reservation/Frame\";\nimport { NOV, STAY_TAGS, TRY } from \"@/components/blocks/screen-reservation/data\";\n\n/* Dolu geceler: 20–21 Kasım hafta sonu kongresi. Sabit tarih, görüntü her gün aynı. */\nconst BOOKED = new Set([20, 21]);\nconst isBooked = (date: Date) => date.getMonth() === 10 && BOOKED.has(date.getDate());\nconst stay = new Intl.DateTimeFormat(\"tr-TR\", { day: \"numeric\", month: \"long\" });\nconst money = new Intl.NumberFormat(\"tr-TR\", TRY);\n\ntype Result = { tone: \"success\"; title: string; description: string } | { tone: \"danger\"; title: string; description: string };\n\nfunction nights(range: DateRange | null) {\n  if (!range?.end) return 0;\n  return Math.round((range.end.getTime() - range.start.getTime()) / 86_400_000);\n}\n\nexport function ReservationRequestPage({ initial }: { initial?: { range: DateRange; tags: string[] } }) {\n  const [range, setRange] = useState<DateRange | null>(initial?.range ?? null);\n  const [guests, setGuests] = useState<number | null>(2);\n  const [arrival, setArrival] = useState<string | null>(\"15:00\");\n  const [budget, setBudget] = useState<number | number[]>([2500, 5500]);\n  const [tags, setTags] = useState<string[]>(initial?.tags ?? [\"Sessiz Oda\"]);\n  const [code, setCode] = useState(\"\");\n  const [result, setResult] = useState<Result | null>(null);\n\n  const count = nights(range);\n  const [low, high] = Array.isArray(budget) ? budget : [budget, budget];\n\n  function submit(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (!range?.end) {\n      setResult({ tone: \"danger\", title: \"Çıkış Tarihi Eksik\", description: \"Takvimde giriş ve çıkış gününü seçin.\" });\n      return;\n    }\n    if (code.length < 6) {\n      setResult({ tone: \"danger\", title: \"Doğrulama Kodu Eksik\", description: \"Telefonunuza gelen 6 haneli kodu girin.\" });\n      return;\n    }\n    setResult({\n      tone: \"success\",\n      title: \"Rezervasyon Talebiniz Alındı\",\n      description: `${stay.formatRange(range.start, range.end)}, ${count} gece, ${guests ?? 1} misafir, giriş ${arrival ?? \"belirtilmedi\"}. Otel 2 saat içinde onaylayacak.`,\n    });\n  }\n\n  return (\n    <Screen>\n      <main className=\"mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10\">\n        <form onSubmit={submit} noValidate aria-labelledby=\"rez-baslik\" className=\"grid grid-cols-1 gap-6\">\n          <header className=\"grid gap-1\">\n            <p className=\"text-small font-semibold text-muted\">Kaş · Limanağzı Butik Otel</p>\n            <h1 id=\"rez-baslik\" className=\"text-heading font-semibold text-strong\">\n              Rezervasyon Talebi\n            </h1>\n            <p className=\"text-base text-body\">Tarihleri seçin, tercihlerinizi yazın; otel müsaitliği onaylayınca ödeme bağlantısı gelir.</p>\n          </header>\n\n          <div className=\"grid grid-cols-1 gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]\">\n            {/* Takvim ve form iki eş kart: aynı çizgide başlar, aynı çizgide biter (özet satırı kartın dibinde). */}\n            <section aria-labelledby=\"rez-tarih\" className=\"flex flex-col gap-3 rounded-(--ds-radius-lg) bg-overlay p-4 shadow-raised max-[22rem]:px-2 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6\">\n              <h2 id=\"rez-tarih\" className=\"px-1 text-small font-semibold text-strong md:max-lg:col-span-2\">\n                Konaklama\n              </h2>\n              <div className=\"md:max-lg:row-span-3\">\n                <DateCalendar\n                  mode=\"range\"\n                  label=\"Konaklama\"\n                  value={range}\n                  onValueChange={setRange}\n                  defaultMonth={NOV(1)}\n                  min={NOV(4)}\n                  isDateDisabled={isBooked}\n                />\n              </div>\n              {/* Konaklamanın kendisi (tarih, kişi, giriş saati) tek kartta; tercihler sağda. İki kart\n                  aynı çizgide biter, seçimin özeti kartın dibinde. `[&>div]:min-w-0`: number-field kökü\n                  dar kolonda taşıyor (snippet hatası, raporlandı). */}\n              <div className=\"grid gap-4 border-t border-line-soft px-1 pt-4 md:max-lg:border-t-0 md:max-lg:pt-0\">\n                <NumberField label=\"Misafir Sayısı\" value={guests} onValueChange={setGuests} min={1} max={6} hint=\"2 yaş altı çocuklar sayıya dahil değildir.\" name=\"misafir\" className=\"[&>div]:min-w-0\" />\n                <TimeField label=\"Tahmini Giriş Saati\" value={arrival} onValueChange={setArrival} minuteStep={15} hint=\"Resepsiyon 24 saat açık.\" name=\"giris-saati\" />\n              </div>\n              <dl className=\"mt-auto grid grid-cols-3 gap-2 border-t border-line-soft pt-3\">\n                {[\n                  [\"Giriş\", range ? stay.format(range.start) : \"Seçin\"],\n                  [\"Çıkış\", range?.end ? stay.format(range.end) : \"Seçin\"],\n                  [\"Gece\", range?.end ? String(count) : \"0\"],\n                ].map(([k, v]) => (\n                  <div key={k} className=\"rounded-(--ds-radius-lg) bg-surface px-3 py-2.5 max-[22.5rem]:px-2\">\n                    <dt className=\"text-small text-muted\">{k}</dt>\n                    <dd className=\"mt-0.5 truncate text-base font-semibold text-strong tabular-nums\">{v}</dd>\n                  </div>\n                ))}\n              </dl>\n              <p className=\"px-1 text-small text-muted\" aria-live=\"polite\">\n                {range?.end\n                  ? `${stay.formatRange(range.start, range.end)} · ${count} gece`\n                  : range\n                    ? `Giriş ${stay.format(range.start)}; çıkış gününü seçin`\n                    : \"Üstü çizili geceler dolu.\"}\n              </p>\n            </section>\n\n            <div className=\"grid grid-cols-1 gap-5 rounded-(--ds-radius-lg) bg-overlay p-5 shadow-raised\">\n              <Slider\n                label=\"Gecelik Bütçe\"\n                value={budget}\n                onValueChange={setBudget}\n                min={1000}\n                max={9000}\n                step={250}\n                minStepsBetweenValues={2}\n                marks={[1000, 3000, 5000, 7000, 9000]}\n                showMarkLabels\n                format={TRY}\n                thumbLabels={[\"En Düşük Bütçe\", \"En Yüksek Bütçe\"]}\n                hint={count ? `${count} gece için ${money.format(low * count)} – ${money.format(high * count)}` : \"Oda önerileri bu aralığa göre sıralanır.\"}\n                name=\"butce\"\n              />\n\n              <Divider tone=\"soft\" decorative />\n\n              <TagInput\n                label=\"Oda Tercihleri\"\n                value={tags}\n                onValueChange={setTags}\n                suggestions={STAY_TAGS}\n                maxTags={5}\n                hint=\"Listede olmayanı da yazabilirsiniz; en fazla 5 tercih.\"\n                name=\"tercih\"\n              />\n\n              <Textarea\n                label=\"Otele Not\"\n                maxLength={280}\n                minRows={3}\n                placeholder=\"Kutlama, alerji, geç giriş gibi bilgiler\"\n                name=\"not\"\n              />\n\n              <Divider label=\"Telefon Doğrulama\" align=\"start\" tone=\"soft\" />\n\n              <InputOTP\n                label=\"Doğrulama Kodu\"\n                value={code}\n                onValueChange={setCode}\n                hint=\"0532 *** ** 47 numarasına gönderdik.\"\n                name=\"kod\"\n              />\n\n              {result ? (\n                <BannerAlert announce tone={result.tone} title={result.title} description={result.description} onDismiss={() => setResult(null)} />\n              ) : null}\n\n              <div className=\"flex flex-wrap items-center justify-end gap-3\">\n                <Button type=\"reset\" variant=\"ghost\" onClick={() => setResult(null)}>\n                  Vazgeç\n                </Button>\n                <Button type=\"submit\" variant=\"brand\">\n                  Talebi Gönder\n                </Button>\n              </div>\n            </div>\n          </div>\n        </form>\n      </main>\n    </Screen>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-reservation/reservation-request.tsx"
+    },
+    {
+      "path": "storybook/stories/_lib/Frame.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/**\n * Hikaye çerçeveleri — board vitrini gibi: büyük yuvarlak gri kuyu, içinde\n * bileşen, altında ad + tek cümle. Bütün hikayeler bunları kullanır ki katalog\n * tek bir el çıkmış gibi dursun.\n */\n\n/** Tek bileşeni kuyunun ortasında gösterir. `width`: içeriğin en geniş hali. */\nexport function Frame({\n  children,\n  width = \"md\",\n  className,\n}: {\n  children: ReactNode;\n  width?: \"sm\" | \"md\" | \"lg\" | \"xl\" | \"full\";\n  className?: string;\n}) {\n  const w = { sm: \"max-w-xs\", md: \"max-w-md\", lg: \"max-w-2xl\", xl: \"max-w-4xl\", full: \"max-w-none\" }[width];\n  return (\n    <div className={cn(\"w-[min(100vw-2rem,64rem)] rounded-(--ds-radius-2xl) bg-surface edge-lit p-6 sm:p-10\", className)}>\n      <div className={cn(\"mx-auto w-full\", w)}>{children}</div>\n    </div>\n  );\n}\n\n/** Varyant galerisi: her hücre bir durum, altında küçük etiket. */\nexport function Gallery({ children, cols = 3 }: { children: ReactNode; cols?: 2 | 3 | 4 }) {\n  const c = { 2: \"sm:grid-cols-2\", 3: \"sm:grid-cols-2 lg:grid-cols-3\", 4: \"sm:grid-cols-2 lg:grid-cols-4\" }[cols];\n  return <div className={cn(\"grid w-[min(100vw-2rem,72rem)] gap-4\", c)}>{children}</div>;\n}\n\nexport function Cell({ label, children, className }: { label: string; children: ReactNode; className?: string }) {\n  return (\n    // Chromium applies justify-items to block children too: a `block` cell would shrink its content.\n    // h-full + flex-1: galeride yan yana hücreler EŞİT boy (içerik kısa olsa da).\n    <figure className=\"flex h-full flex-col gap-3\">\n      <div className={cn(\"grid min-h-40 flex-1 place-items-center rounded-(--ds-radius-2xl) bg-surface edge-lit p-6 [&.block]:justify-items-stretch\", className)}>{children}</div>\n      <figcaption className=\"px-1 text-small font-medium text-muted\">{label}</figcaption>\n    </figure>\n  );\n}\n\n/** Tam sayfa ekranlar için: kenar boşluğu yok, sayfa zemini. */\nexport function Screen({ children }: { children: ReactNode }) {\n  return <div className=\"min-h-dvh w-full bg-page text-body\">{children}</div>;\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-reservation/Frame.tsx"
+    },
+    {
+      "path": "storybook/stories/form/_data.ts",
+      "content": "/* Form hikayelerinin ortak verisi. Takvimler sabit bir aya (Kasım 2026)\n   bakar: ekran görüntüsü her gün aynı çıksın. */\n\nexport const NOV = (d: number) => new Date(2026, 10, d);\nexport const isSunday = (date: Date) => date.getDay() === 0;\n\n/** Takvim günlerinin erişilebilir adı: `date-calendar.tsx` ile aynı biçim. */\nexport const dayLabel = new Intl.DateTimeFormat(\"tr-TR\", {\n  weekday: \"long\",\n  day: \"numeric\",\n  month: \"long\",\n  year: \"numeric\",\n});\n\nexport const TRY = { style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 } as const;\n\nexport const COLORS = [\n  { value: \"#a3e635\", label: \"Fıstık Yeşili\" },\n  { value: \"#3b82f6\", label: \"Gök Mavisi\" },\n  { value: \"#c084fc\", label: \"Leylak\" },\n  { value: \"#f472b6\", label: \"Gül Kurusu\" },\n  { value: \"#facc15\", label: \"Hardal\" },\n  { value: \"#34d399\", label: \"Nane\" },\n  { value: \"#0a0a0a\", label: \"Kömür\" },\n] as const;\n\nexport const SKILLS = [\n  \"Figma\",\n  \"React\",\n  \"Kullanıcı Araştırması\",\n  \"Tasarım Sistemi\",\n  \"Prototipleme\",\n  \"Erişilebilirlik\",\n  \"Hareket Tasarımı\",\n  \"TypeScript\",\n] as const;\n\nexport const STAY_TAGS = [\n  \"Deniz Manzarası\",\n  \"Sessiz Oda\",\n  \"Erken Giriş\",\n  \"Bebek Yatağı\",\n  \"Vejetaryen Kahvaltı\",\n  \"Otopark\",\n  \"Evcil Hayvan\",\n] as const;\n",
+      "type": "registry:component",
+      "target": "components/blocks/screen-reservation/data.ts"
+    }
+  ],
+  "categories": [
+    "screen"
+  ],
+  "meta": {
+    "storyId": "example-form--default",
+    "example": "screen-reservation",
+    "usage": "import { ReservationRequestPage } from \"@/components/blocks/screen-reservation\";\n\n<ReservationRequestPage />",
+    "npm": [
+      "@base-ui/react",
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/screen-reservation.tsx",
+      "components/blocks/screen-reservation/reservation-request.tsx",
+      "components/blocks/screen-reservation/Frame.tsx",
+      "components/blocks/screen-reservation/data.ts",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/banner-alert.tsx",
+      "components/ui/ds-button.tsx",
+      "components/ui/date-calendar.tsx",
+      "components/ui/divider.tsx",
+      "components/ui/input-otp.tsx",
+      "components/ui/number-field.tsx",
+      "components/ui/slider.tsx",
+      "components/ui/tag-input.tsx",
+      "components/ui/textarea.tsx",
+      "components/ui/time-field.tsx",
+      "components/ui/close-button.tsx",
+      "lib/ds-utils.ts",
+      "lib/motion.ts"
+    ]
+  }
+}

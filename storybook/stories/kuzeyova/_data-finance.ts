@@ -486,7 +486,7 @@ export function createPlan(customerId: string, installments: number, monthlyRate
   };
   const patches = { ...live().patches };
   for (const i of allInvoices(live()).filter((x) => x.customerId === customerId && isOverdue(x))) {
-    patches[i.id] = { ...(patches[i.id] ?? { events: [] }), events: [...(patches[i.id]?.events ?? []), { id: nextId("e-plan-"), at: TODAY_KEY, when: when(TODAY_KEY), title: "Ödeme planına bağlandı", detail: `${plan.id} · ${installments} taksit`, tone: "primary" }] };
+    patches[i.id] = { ...(patches[i.id] ?? { events: [] }), events: [...(patches[i.id]?.events ?? []), { id: nextId("e-plan-"), at: TODAY_KEY, when: when(TODAY_KEY), title: "Ödeme Planına Bağlandı", detail: `${plan.id} · ${installments} taksit`, tone: "primary" }] };
   }
   set({ plans: [plan, ...live().plans], patches });
   return plan;
@@ -559,10 +559,10 @@ export function advanceCut(ids: string[], stage: CutStage) {
 /* --- Bakiye yaşlandırma ------------------------------------------------------ */
 
 export const AGE_BUCKETS = [
-  { id: "0-30", label: "0-30 gün", min: 1, max: 30 },
-  { id: "31-60", label: "31-60 gün", min: 31, max: 60 },
-  { id: "61-90", label: "61-90 gün", min: 61, max: 90 },
-  { id: "90-ustu", label: "90 gün üstü", min: 91, max: Infinity },
+  { id: "0-30", label: "0-30 Gün", min: 1, max: 30 },
+  { id: "31-60", label: "31-60 Gün", min: 31, max: 60 },
+  { id: "61-90", label: "61-90 Gün", min: 61, max: 90 },
+  { id: "90-ustu", label: "90 Gün Üstü", min: 91, max: Infinity },
 ] as const;
 
 export function aging(s: Store) {

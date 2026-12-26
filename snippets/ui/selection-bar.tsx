@@ -31,10 +31,19 @@ import { cn } from "@/lib/utils";
  * HAREKET: 16 px aşağıdan ve 0,96 ölçekten yayla gelir, sayı değişince
  * yeniden canlanmaz. Hareketi azaltanda yalnız solar (MotionConfig).
  *
- *   <SelectionBar count={ids.length} noun="talep" onClear={() => setIds([])}>
- *     <SelectionAction icon={<Check />} onClick={resolve}>Çözüldü</SelectionAction>
- *     <SelectionAction tone="danger" icon={<Archive />} onClick={archive}>Arşivle</SelectionAction>
- *   </SelectionBar>
+ *   export function TicketSelection() {
+ *     const [ids, setIds] = useState(["TLP-214", "TLP-209"]);
+ *     return (
+ *       <SelectionBar count={ids.length} noun="talep" onClear={() => setIds([])}>
+ *         <SelectionAction icon={<Check />} onClick={() => setIds([])}>
+ *           Çözüldü
+ *         </SelectionAction>
+ *         <SelectionAction tone="danger" icon={<Archive />} onClick={() => setIds([])}>
+ *           Arşivle
+ *         </SelectionAction>
+ *       </SelectionBar>
+ *     );
+ *   }
  */
 
 type SelectionBarProps = {

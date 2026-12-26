@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * kapanış (AYDK) tek bir mumda. Gövde açılışla kapanış arasını, fitil
  * dönemin uçlarını gösterir. Altında isteğe bağlı hacim çubukları, son
  * kapanışta yatay kesik çizgi ve etiketi, gezinince artı imleç.
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
  * NE ZAMAN: bir dönemin İÇİNDEKİ hareket de önemliyse (fiyat, kur, emtia,
  * gün içi yük/gecikme aralığı). NE ZAMAN DEĞİL: yalnız gidişat okunacaksa
@@ -45,7 +45,16 @@ import { cn } from "@/lib/utils";
  * bileşenine sunucudan fonksiyon geçmez). `date` `YYYY-AA-GG` ise tr-TR
  * biçimlenir (UTC); başka bir metinse ("09:30") olduğu gibi yazılır.
  *
- *   <CandlestickChart title="Karo Endeksi Günlük" data={mumlar} unit="₺" />
+ *   <CandlestickChart
+ *     title="Karo Endeksi Günlük"
+ *     unit="₺"
+ *     data={[
+ *       { date: "2026-11-16", open: 102.4, high: 104.1, low: 101.8, close: 103.6, volume: 12400 },
+ *       { date: "2026-11-17", open: 103.6, high: 105.2, low: 103.0, close: 104.8, volume: 15100 },
+ *       { date: "2026-11-18", open: 104.8, high: 105.0, low: 102.2, close: 102.9, volume: 18300 },
+ *       { date: "2026-11-19", open: 102.9, high: 103.9, low: 102.1, close: 103.4, volume: 9800 },
+ *     ]}
+ *   />
  */
 
 export type Candle = {

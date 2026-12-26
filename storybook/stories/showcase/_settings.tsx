@@ -56,12 +56,12 @@ const ZONES = [
 ];
 
 const SHORTCUTS: readonly { keys: readonly string[]; label: string; spoken: string }[] = [
-  { keys: ["⌘", "K"], label: "Komut paletini aç", spoken: "Command K" },
-  { keys: ["⌘", "B"], label: "Kenar çubuğunu daralt", spoken: "Command B" },
-  { keys: ["↑", "↓"], label: "Komut paletinde gezin", spoken: "Yukarı Aşağı" },
-  { keys: ["/"], label: "Gelen kutusunda ara", spoken: "Eğik Çizgi" },
-  { keys: ["Esc"], label: "Açık pencereyi kapat", spoken: "Escape" },
-  { keys: ["⇧", "↵"], label: "Asistanda yeni satır", spoken: "Shift Enter" },
+  { keys: ["⌘", "K"], label: "Komut Paletini Aç", spoken: "Command K" },
+  { keys: ["⌘", "B"], label: "Kenar Çubuğunu Daralt", spoken: "Command B" },
+  { keys: ["↑", "↓"], label: "Komut Paletinde Gezin", spoken: "Yukarı Aşağı" },
+  { keys: ["/"], label: "Gelen Kutusunda Ara", spoken: "Eğik Çizgi" },
+  { keys: ["Esc"], label: "Açık Pencereyi Kapat", spoken: "Escape" },
+  { keys: ["⇧", "↵"], label: "Asistanda Yeni Satır", spoken: "Shift Enter" },
 ];
 
 const WEBHOOK_URL = `https://api.${WORKSPACE.domain}/talep`;
@@ -275,7 +275,7 @@ export function AyarlarPage() {
               <Select label="Saat Dilimi" value={zone} onValueChange={(v) => v && setZone(v)} items={ZONES} />
             </div>
             <Textarea
-              label="E-Posta İmzası"
+              label="E-posta İmzası"
               value={signature}
               onChange={(e) => setSignature(e.target.value)}
               maxLength={160}
@@ -390,7 +390,7 @@ export function AyarlarPage() {
           </WellTitle>
           <div className="grid grid-cols-1">
             {channelBox("app", "Uygulama İçi", "Üst çubuktaki zil.")}
-            {channelBox("mail", "E-Posta", ME.email)}
+            {channelBox("mail", "E-posta", ME.email)}
             {channelBox("sms", "SMS", "Acil talep ve yanıt süresi uyarıları.")}
           </div>
           <Divider label="Ses" align="start" tone="soft" className="my-3" />
@@ -528,7 +528,7 @@ export function AyarlarPage() {
           </WellTitle>
           <div className="grid grid-cols-1 gap-4">
             <WebhookDeliveries />
-            <CodeBlock tabs={WEBHOOK_TABS} persist="pusula-webhook" aria-label="Webhook örneği" />
+            <CodeBlock tabs={WEBHOOK_TABS} persist="pusula-webhook" aria-label="Webhook Örneği" />
             <Terminal title="Bağlantı Testi" lines={WEBHOOK_TEST} copyable={false} />
             <Accordion>
               <AccordionItem title={<span className="text-base font-medium">Son Yük Değişikliği</span>}>

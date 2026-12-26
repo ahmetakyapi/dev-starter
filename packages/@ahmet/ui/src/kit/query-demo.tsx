@@ -35,7 +35,7 @@ import { cn } from "../utils";
  * içinde kısa özet ("3 örnek sonuç gösterildi."). Hareketi azaltan
  * kullanıcıda vurgu ve sıralı giriş yok, içerik hemen görünür.
  *
- * Manzara turundan (tanıtım sitesi deneme şeridi; yalnız davranış ve yapı).
+ * Manzara turu.
  *
  *   <QueryDemo
  *     fields={{ label: "Şehir", placeholder: "Bir şehir yaz", defaultValue: "İzmir" }}
@@ -63,7 +63,12 @@ export type QueryRequest = {
   params: readonly (readonly [key: string, value: string])[];
 };
 
-export type QueryPreset = { value: string; label: string };
+export type QueryPreset = {
+  value: string;
+  label: string;
+  /** Rows for this preset; they replace `results` while it is selected. */
+  results?: readonly QueryResult[];
+};
 
 /**
  * Serileştirilebilir istek şablonu: sunucu bileşeninden verilebilir
@@ -157,6 +162,7 @@ export function QueryDemo({
       ? fromTemplate(template, input, preset)
       : { method: "GET", path: "/", params: [] };
   const shown = !onRun && run > 0;
+  const rows = presets.find((item) => item.value === preset)?.results ?? results;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -254,11 +260,11 @@ export function QueryDemo({
         </p>
 
         <div role="status" className="sr-only">
-          {shown ? `${results.length} ${sample.toLocaleLowerCase("tr-TR")} sonuç gösterildi.` : ""}
+          {shown ? `${rows.length} ${sample.toLocaleLowerCase("tr-TR")} sonuç gösterildi.` : ""}
         </div>
 
         <AnimatePresence initial={false}>
-          {shown && results.length > 0 ? (
+          {shown && rows.length > 0 ? (
             <m.div
               key="results"
               initial={reduce ? false : { opacity: 0, y: -6 }}
@@ -272,7 +278,7 @@ export function QueryDemo({
                 <span aria-hidden className="h-px flex-1 bg-line-soft" />
               </p>
               <ul key={run} className="flex flex-col">
-                {results.map((row, i) => (
+                {rows.map((row, i) => (
                   <m.li
                     key={i}
                     initial={reduce ? false : { opacity: 0, y: 4 }}

@@ -1,6 +1,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500..800&display=swap&subset=latin-ext" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500..800&display=swap&subset=latin-ext" rel="stylesheet" media="print" onload="this.media='all'" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <!-- Paylaşım önizlemesi (WhatsApp, X, LinkedIn, Slack, Telegram). Görsel
@@ -27,6 +27,16 @@
 <meta name="twitter:description" content="Next 16 projeleri için kopyalanabilir bileşenler, desenler ve ekranlar. On palet, iki tema." />
 <meta name="twitter:image" content="https://dev-starter-storybook.vercel.app/og.png" />
 <meta name="twitter:image:alt" content="dev-starter Görsel Katalog: Tek Kimlik, On Palet başlığı ve Pusula panosundan bir kare" />
+<script>
+  /* Theme before the first paint: address, then the visitor's last choice, then the system
+     (same order as .storybook/look.ts). */
+  try {
+    var g = (location.search.match(/[?&]globals=([^&]*)/) || [])[1] || "";
+    var t = (decodeURIComponent(g).match(/(?:^|;)theme:(\w+)/) || [])[1] || localStorage.getItem("ds-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
+    if (t === "dark") document.documentElement.style.background = "#0c0c0d";
+  } catch (e) {}
+</script>
 <style>
   /* dev-starter kabuğu. Seçiciler SB 10.6.3 manager/runtime.js'te doğrulandı
      (#storybook-explorer-menu, .sidebar-item[data-nodetype|data-selected]);
@@ -60,102 +70,15 @@
   /* Alt satır Title Case ve Inter: eşaralıklı küçük harf kod gibi okunuyordu. */
   .ds-mark__meta { display: block; margin-top: 4px; font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }
 
-  /* Üst düzey bölümler: editoryal başlık, aralarında nefes. Büyük harf yok
-     (Türkçe İ/ı dönüşümü ve bağıran ton). */
-  #storybook-explorer-menu .sidebar-item[data-nodetype="group"]:not([data-parent-id]) { margin-top: 14px; }
-  #storybook-explorer-menu .sidebar-item[data-nodetype="group"]:not([data-parent-id]) :is(a, button) {
-    font-family: "Schibsted Grotesk", "Inter", sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.005em;
-  }
-
-  /* ---- Kenar çubuğu bilgi mimarisi (2026-11-17, ikinci tasarım turu) ----
-     Üst düzey on iki öğe ÜÇ bölümde, hepsi kendi adıyla bir tıkta:
-       Başla      · Kapak, Başlangıç, Her Şey Bir Arada (Vitrin içinde)
-       Kütüphane  · Tema, Bileşenler, Grafikler, Bloklar (Desenler içinde)
-       Uygulamada · Pusula, Portal, Ekranlar, Arşiv
-     2026-12-17: her bileşen tek satır (bütün örnekleri kendi sayfasında),
-     Bileşenler'in on üç karışık alt grubu on iki açık gruba indi; ikinci turda
-     içi bir-iki sayfalık ara gruplar (Ekranlar/Uygulama, Grafikler/Pano) kalktı.
-     Eskiden "Örnek Tasarım" klasörü uygulamayı, desenleri ve kapsam
-     tablosunu tek belirsiz adın altına saklıyordu. Sıra preview.tsx →
-     storySort ile aynı. Storybook'un düğüm türüne göre verdiği karışık
-     ikonlar (yer imi, klasör, ızgara) yerine her öğenin anlamını söyleyen
-     tek çizgi ikon (lucide, uygulamayla aynı aile; maske, rengi paletle
-     döner). Üst düzey öğelerin hepsi aynı ağırlıkta. */
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"]),
-  #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="tema"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="pusula"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"],
-  #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] {
-    position: relative; margin-top: 2px;
-  }
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"]) > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button),
-  #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) {
-    font-family: "Schibsted Grotesk", "Inter", sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.005em;
-  }
-  /* Yerleşik tür ikonu gizlenir (açma oku iç içe div'de, o kalır). */
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"]) > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button) > div:first-child > svg,
-  #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) > div:first-child > svg { display: none; }
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"]) > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button) > div:first-child::after,
-  #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) > div:first-child::after {
-    content: ""; display: block; flex: none; width: 15px; height: 15px; margin-inline-end: 2px;
-    background: currentColor; opacity: 0.62; -webkit-mask: var(--ds-icon) center / contain no-repeat; mask: var(--ds-icon) center / contain no-repeat;
-  }
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"]) > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2021v-8a1%201%200%200%200-1-1h-4a1%201%200%200%200-1%201v8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%2010a2%202%200%200%201%20.709-1.528l7-6a2%202%200%200%201%202.582%200l7%206A2%202%200%200%201%2021%2010v9a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="start--overview"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2015v5s3.03-.55%204-2c1.08-1.62%200-5%200-5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M4.5%2016.5c-1.5%201.26-2%205-2%205s3.74-.5%205-2c.71-.84.7-2.13-.09-2.91a2.18%202.18%200%200%200-2.91-.09%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2012a22%2022%200%200%201%202-3.95A12.88%2012.88%200%200%201%2022%202c0%202.72-.78%207.5-6%2011a22.4%2022.4%200%200%201-4%202z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2012H4s.55-3.03%202-4c1.62-1.08%205%20.05%205%20.05%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="her-şey-bir-arada"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M3%209h18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2021V9%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="tema"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022a1%201%200%200%201%200-20%2010%209%200%200%201%2010%209%205%205%200%200%201-5%205h-2.25a1.75%201.75%200%200%200-1.4%202.8l.3.4a1.75%201.75%200%200%201-1.4%202.8z%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%226.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2210.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%226.5%22%20cy%3D%2212.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%227.5%22%20r%3D%22.5%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="bileşenler"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2022V7a1%201%200%200%200-1-1H4a2%202%200%200%200-2%202v12a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-5a1%201%200%200%200-1-1H2%22%3E%3C%2Fpath%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%228%22%20height%3D%228%22%20rx%3D%221%22%3E%3C%2Frect%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="grafikler"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v16a2%202%200%200%200%202%202h16%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18%2017V9%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M13%2017V5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M8%2017v-3%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="bloklar"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12.83%202.18a2%202%200%200%200-1.66%200L2.6%206.08a1%201%200%200%200%200%201.83l8.58%203.91a2%202%200%200%200%201.66%200l8.58-3.9a1%201%200%200%200%200-1.83z%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2012a1%201%200%200%200%20.58.91l8.6%203.91a2%202%200%200%200%201.65%200l8.58-3.9A1%201%200%200%200%2022%2012%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M2%2017a1%201%200%200%200%20.58.91l8.6%203.91a2%202%200%200%200%201.65%200l8.58-3.9A1%201%200%200%200%2022%2017%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="pusula"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22m16.24%207.76-1.804%205.411a2%202%200%200%201-1.265%201.265L7.76%2016.24l1.804-5.411a2%202%200%200%201%201.265-1.265z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="ekranlar"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2220%22%20height%3D%2214%22%20x%3D%222%22%20y%3D%223%22%20rx%3D%222%22%3E%3C%2Frect%3E%3Cline%20x1%3D%228%22%20x2%3D%2216%22%20y1%3D%2221%22%20y2%3D%2221%22%3E%3C%2Fline%3E%3Cline%20x1%3D%2212%22%20x2%3D%2212%22%20y1%3D%2217%22%20y2%3D%2221%22%3E%3C%2Fline%3E%3C%2Fsvg%3E"); }
-  #storybook-explorer-menu .sidebar-item[data-item-id="arşiv"] > :is(a, button) > div:first-child::after { --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2220%22%20height%3D%225%22%20x%3D%222%22%20y%3D%223%22%20rx%3D%221%22%3E%3C%2Frect%3E%3Cpath%20d%3D%22M4%208v11a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M10%2012h4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
-
-
-  /* Portal: Pusula'nın hemen altında, aynı bölümde ("Uygulamada"), kendi ikonu (şimşek). */
-  #storybook-explorer-menu .sidebar-item[data-item-id="portal"] { position: relative; margin-top: 2px; }
-  #storybook-explorer-menu .sidebar-item[data-item-id="portal"] > :is(a, button) { font-family: "Schibsted Grotesk", "Inter", sans-serif; font-weight: 600; font-size: 13.5px; letter-spacing: -0.005em; }
-  #storybook-explorer-menu .sidebar-item[data-item-id="portal"] > :is(a, button) > div:first-child > svg { display: none; }
-  #storybook-explorer-menu .sidebar-item[data-item-id="portal"] > :is(a, button) > div:first-child::after {
-    content: ""; display: block; flex: none; width: 15px; height: 15px; margin-inline-end: 2px;
-    background: currentColor; opacity: 0.62; -webkit-mask: var(--ds-icon) center / contain no-repeat; mask: var(--ds-icon) center / contain no-repeat;
-    --ds-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2014a1%201%200%200%201-.78-1.63l9.9-10.2a.5.5%200%200%201%20.86.46l-1.92%206.02A1%201%200%200%200%2013%2010h7a1%201%200%200%201%20.78%201.63l-9.9%2010.2a.5.5%200%200%201-.86-.46l1.92-6.02A1%201%200%200%200%2011%2014z%22%2F%3E%3C%2Fsvg%3E");
-  }
-
   /* Alt köşedeki "Run tests" kutusu (addon-vitest) kataloğu gezen için anlamsız ve İngilizce;
      testler `npm run test:stories` ve CI'da koşar (2026-12-17). Yerine aynı alt yuvada
      kenar çubuğu araçları (manager.ts → nav-tools): her zaman görünür, listenin altında. */
-  #sidebar-bottom-wrapper > :not(.ds-navtools) { display: none !important; }
+  #sidebar-bottom-wrapper > :not(.ds-navtools, :has([title="Sayfa Bulunamadı"])) { display: none !important; }
+  #sidebar-bottom-wrapper > :has([title="Sayfa Bulunamadı"]) { margin: 0 12px 8px; }
   #sidebar-bottom-wrapper { left: 0; right: 0; padding: 0 !important; }
+  #sidebar-bottom-wrapper.ds-own-slot { position: absolute; bottom: 0; z-index: 4; }
+  /* The last row scrolls clear of the bar below the list. */
+  #storybook-sidebar-region #storybook-explorer-menu { padding-bottom: 96px; }
 
   /* ikonlu-ikinci-seviye:başla */
   /* İkonlu kenar çubuğu: üreten scripts/sidebar-icons.mjs (lucide → maske); elle düzenleme.
@@ -194,7 +117,6 @@
     --ds-i-component: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z'%3E%3C/path%3E%3Cpath d='M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z'%3E%3C/path%3E%3Cpath d='M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z'%3E%3C/path%3E%3Cpath d='M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-circle-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Ccircle cx='12' cy='10' r='3'%3E%3C/circle%3E%3Cpath d='M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-separator-horizontal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 16-4 4-4-4'%3E%3C/path%3E%3Cpath d='M3 12h18'%3E%3C/path%3E%3Cpath d='m8 8 4-4 4 4'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-inbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'%3E%3C/polyline%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-rectangle-horizontal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='12' x='2' y='6' rx='2'%3E%3C/rect%3E%3C/svg%3E");
     --ds-i-panel-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'%3E%3C/rect%3E%3Cpath d='M3 9h18'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-tag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'%3E%3C/path%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='currentColor'%3E%3C/circle%3E%3C/svg%3E");
@@ -239,7 +161,6 @@
     --ds-i-align-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 5H3'%3E%3C/path%3E%3Cpath d='M15 12H3'%3E%3C/path%3E%3Cpath d='M17 19H3'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-text-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1'%3E%3C/path%3E%3Cpath d='M7 22h1a4 4 0 0 0 4-4'%3E%3C/path%3E%3Cpath d='M7 2h1a4 4 0 0 1 4 4'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-square-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'%3E%3C/rect%3E%3Cpath d='m16 9-5.5 5.5L8 12'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-clipboard-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'%3E%3C/rect%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'%3E%3C/path%3E%3Cpath d='M12 11h4'%3E%3C/path%3E%3Cpath d='M12 16h4'%3E%3C/path%3E%3Cpath d='M8 11h.01'%3E%3C/path%3E%3Cpath d='M8 16h.01'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-pipette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12'%3E%3C/path%3E%3Cpath d='m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z'%3E%3C/path%3E%3Cpath d='m2 22 .414-.414'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='M12 6v6l4 2'%3E%3C/path%3E%3C/svg%3E");
@@ -299,6 +220,7 @@
     --ds-i-list-tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5h13'%3E%3C/path%3E%3Cpath d='M13 12h8'%3E%3C/path%3E%3Cpath d='M13 19h8'%3E%3C/path%3E%3Cpath d='M3 10a2 2 0 0 0 2 2h3'%3E%3C/path%3E%3Cpath d='M3 5v12a2 2 0 0 0 2 2h3'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-list: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h.01'%3E%3C/path%3E%3Cpath d='M3 12h.01'%3E%3C/path%3E%3Cpath d='M3 19h.01'%3E%3C/path%3E%3Cpath d='M8 5h13'%3E%3C/path%3E%3Cpath d='M8 12h13'%3E%3C/path%3E%3Cpath d='M8 19h13'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-panel-right-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'%3E%3C/rect%3E%3Cpath d='M15 3v18'%3E%3C/path%3E%3Cpath d='m10 15-3-3 3-3'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-inbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'%3E%3C/polyline%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-arrow-right-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 3 4 4-4 4'%3E%3C/path%3E%3Cpath d='M20 7H4'%3E%3C/path%3E%3Cpath d='m8 21-4-4 4-4'%3E%3C/path%3E%3Cpath d='M4 17h16'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-history: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'%3E%3C/path%3E%3Cpath d='M3 3v5h5'%3E%3C/path%3E%3Cpath d='M12 7v5l4 2'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-circle-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='12' x2='12' y1='8' y2='12'%3E%3C/line%3E%3Cline x1='12' x2='12.01' y1='16' y2='16'%3E%3C/line%3E%3C/svg%3E");
@@ -397,35 +319,27 @@
     --ds-i-layout-panel-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='18' x='3' y='3' rx='1'%3E%3C/rect%3E%3Crect width='7' height='7' x='14' y='3' rx='1'%3E%3C/rect%3E%3Crect width='7' height='7' x='14' y='14' rx='1'%3E%3C/rect%3E%3C/svg%3E");
     --ds-i-chart-candlestick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5v4'%3E%3C/path%3E%3Crect width='4' height='6' x='7' y='9' rx='1'%3E%3C/rect%3E%3Cpath d='M9 15v2'%3E%3C/path%3E%3Cpath d='M17 3v2'%3E%3C/path%3E%3Crect width='4' height='8' x='15' y='5' rx='1'%3E%3C/rect%3E%3Cpath d='M17 13v3'%3E%3C/path%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-chart-scatter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='7.5' r='.5' fill='currentColor'%3E%3C/circle%3E%3Ccircle cx='18.5' cy='5.5' r='.5' fill='currentColor'%3E%3C/circle%3E%3Ccircle cx='11.5' cy='11.5' r='.5' fill='currentColor'%3E%3C/circle%3E%3Ccircle cx='7.5' cy='16.5' r='.5' fill='currentColor'%3E%3C/circle%3E%3Ccircle cx='17.5' cy='14.5' r='.5' fill='currentColor'%3E%3C/circle%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-receipt-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 16H8'%3E%3C/path%3E%3Cpath d='M14 8H8'%3E%3C/path%3E%3Cpath d='M16 12H8'%3E%3C/path%3E%3Cpath d='M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-chart-column-stacked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 13H7'%3E%3C/path%3E%3Cpath d='M19 9h-4'%3E%3C/path%3E%3Cpath d='M3 3v16a2 2 0 0 0 2 2h16'%3E%3C/path%3E%3Crect x='15' y='5' width='4' height='12' rx='1'%3E%3C/rect%3E%3Crect x='7' y='8' width='4' height='9' rx='1'%3E%3C/rect%3E%3C/svg%3E");
     --ds-i-settings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915'%3E%3C/path%3E%3Ccircle cx='12' cy='12' r='3'%3E%3C/circle%3E%3C/svg%3E");
     --ds-i-log-in: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m10 17 5-5-5-5'%3E%3C/path%3E%3Cpath d='M15 12H3'%3E%3C/path%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-panel-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'%3E%3C/rect%3E%3Cpath d='M9 3v18'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-messages-square: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'%3E%3C/path%3E%3Cpath d='M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-send-horizontal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z'%3E%3C/path%3E%3Cpath d='M6 12h16'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-layout-template: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='7' x='3' y='3' rx='1'%3E%3C/rect%3E%3Crect width='9' height='7' x='3' y='14' rx='1'%3E%3C/rect%3E%3Crect width='5' height='7' x='16' y='14' rx='1'%3E%3C/rect%3E%3C/svg%3E");
-    --ds-i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'%3E%3C/path%3E%3Cpath d='M2 12h20'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-presentation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h20'%3E%3C/path%3E%3Cpath d='M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3'%3E%3C/path%3E%3Cpath d='m7 21 5-5 5 5'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-wallet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1'%3E%3C/path%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-users: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3Cpath d='M16 3.128a4 4 0 0 1 0 7.744'%3E%3C/path%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'%3E%3C/path%3E%3Ccircle cx='9' cy='7' r='4'%3E%3C/circle%3E%3C/svg%3E");
-    --ds-i-moon-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 5h4'%3E%3C/path%3E%3Cpath d='M20 3v4'%3E%3C/path%3E%3Cpath d='M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-octagon-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16h.01'%3E%3C/path%3E%3Cpath d='M12 8v4'%3E%3C/path%3E%3Cpath d='M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-archive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'%3E%3C/rect%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'%3E%3C/path%3E%3Cpath d='M10 12h4'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'%3E%3C/path%3E%3Cpath d='M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-circle-check-big: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.801 10A10 10 0 1 1 17 3.335'%3E%3C/path%3E%3Cpath d='m9 11 3 3L22 4'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-folder-kanban: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z'%3E%3C/path%3E%3Cpath d='M8 10v4'%3E%3C/path%3E%3Cpath d='M12 10v2'%3E%3C/path%3E%3Cpath d='M16 10v6'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-file-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'%3E%3C/path%3E%3Cpath d='M12 9v4'%3E%3C/path%3E%3Cpath d='M12 17h.01'%3E%3C/path%3E%3C/svg%3E");
-    --ds-i-life-buoy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='m4.93 4.93 4.24 4.24'%3E%3C/path%3E%3Cpath d='m14.83 9.17 4.24-4.24'%3E%3C/path%3E%3Cpath d='m14.83 14.83 4.24 4.24'%3E%3C/path%3E%3Cpath d='m9.17 14.83-4.24 4.24'%3E%3C/path%3E%3Ccircle cx='12' cy='12' r='4'%3E%3C/circle%3E%3C/svg%3E");
-    --ds-i-truck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'%3E%3C/path%3E%3Cpath d='M15 18H9'%3E%3C/path%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14'%3E%3C/path%3E%3Ccircle cx='17' cy='18' r='2'%3E%3C/circle%3E%3Ccircle cx='7' cy='18' r='2'%3E%3C/circle%3E%3C/svg%3E");
     --ds-i-file-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z'%3E%3C/path%3E%3Cpath d='M14 2v5a1 1 0 0 0 1 1h5'%3E%3C/path%3E%3Cpath d='M10 9H8'%3E%3C/path%3E%3Cpath d='M16 13H8'%3E%3C/path%3E%3Cpath d='M16 17H8'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-ticket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z'%3E%3C/path%3E%3Cpath d='M13 5v2'%3E%3C/path%3E%3Cpath d='M13 17v2'%3E%3C/path%3E%3Cpath d='M13 11v2'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-log-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m16 17 5-5-5-5'%3E%3C/path%3E%3Cpath d='M21 12H9'%3E%3C/path%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-globe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20'%3E%3C/path%3E%3Cpath d='M2 12h20'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-users: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'%3E%3C/path%3E%3Cpath d='M16 3.128a4 4 0 0 1 0 7.744'%3E%3C/path%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.87'%3E%3C/path%3E%3Ccircle cx='9' cy='7' r='4'%3E%3C/circle%3E%3C/svg%3E");
     --ds-i-database: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='5' rx='9' ry='3'%3E%3C/ellipse%3E%3Cpath d='M3 5V19A9 3 0 0 0 21 19V5'%3E%3C/path%3E%3Cpath d='M3 12A9 3 0 0 0 21 12'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-receipt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17V7'%3E%3C/path%3E%3Cpath d='M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8'%3E%3C/path%3E%3Cpath d='M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z'%3E%3C/path%3E%3C/svg%3E");
     --ds-i-credit-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='5' rx='2'%3E%3C/rect%3E%3Cline x1='2' x2='22' y1='10' y2='10'%3E%3C/line%3E%3Cpath d='M6 14h2'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-truck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2'%3E%3C/path%3E%3Cpath d='M15 18H9'%3E%3C/path%3E%3Cpath d='M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14'%3E%3C/path%3E%3Ccircle cx='17' cy='18' r='2'%3E%3C/circle%3E%3Ccircle cx='7' cy='18' r='2'%3E%3C/circle%3E%3C/svg%3E");
     --ds-i-package: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'%3E%3C/path%3E%3Cpath d='M12 22V12'%3E%3C/path%3E%3Cpolyline points='3.29 7 12 12 20.71 7'%3E%3C/polyline%3E%3Cpath d='m7.5 4.27 9 5.15'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-house: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8'%3E%3C/path%3E%3Cpath d='M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-presentation: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h20'%3E%3C/path%3E%3Cpath d='M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3'%3E%3C/path%3E%3Cpath d='m7 21 5-5 5 5'%3E%3C/path%3E%3C/svg%3E");
+    --ds-i-monitor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='14' x='2' y='3' rx='2'%3E%3C/rect%3E%3Cline x1='8' x2='16' y1='21' y2='21'%3E%3C/line%3E%3Cline x1='12' x2='12' y1='17' y2='21'%3E%3C/line%3E%3C/svg%3E");
+    --ds-i-archive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='5' x='2' y='3' rx='1'%3E%3C/rect%3E%3Cpath d='M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'%3E%3C/path%3E%3Cpath d='M10 12h4'%3E%3C/path%3E%3C/svg%3E");
   }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-parent-id] > :is(a, button) > div:first-child > svg { display: none; }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-parent-id] > :is(a, button) > div:first-child::after {
@@ -434,6 +348,37 @@
     -webkit-mask: var(--ds-icon, var(--ds-i-file-text)) center / contain no-repeat; mask: var(--ds-icon, var(--ds-i-file-text)) center / contain no-repeat;
   }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-parent-id][data-selected="true"] > :is(a, button) > div:first-child::after { opacity: 1; background: currentColor; width: 15px; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:not([data-parent-id]) { position: relative; margin-top: 2px; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:not([data-parent-id]) > :is(a, button) { font: 600 13.5px/1.3 "Schibsted Grotesk", "Inter", sans-serif; letter-spacing: -0.005em; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:not([data-parent-id]) > :is(a, button) > div:first-child > svg { display: none; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:not([data-parent-id]) > :is(a, button) > div:first-child::after {
+    content: ""; display: block; flex: none; width: 15px; height: 15px; margin-inline-end: 2px; background: currentColor; opacity: 0.62;
+    -webkit-mask: var(--ds-icon) center / contain no-repeat; mask: var(--ds-icon) center / contain no-repeat;
+  }
+  /* Pages have no expand arrow: line them up with the icon column of the groups. */
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:not([data-parent-id]) > a > div:first-child { margin-inline-start: 18px; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="cover--overview"] { --ds-icon: var(--ds-i-house); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="cover--overview"] { margin-top: 40px; overflow: visible; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="cover--overview"]::after { content: "Başla"; position: absolute; inset-inline-start: 10px; top: -21px; pointer-events: none; font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="start--overview"] { --ds-icon: var(--ds-i-rocket); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="heroes--overview"] { --ds-icon: var(--ds-i-presentation); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="heroes--overview"] { margin-top: 40px; overflow: visible; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="heroes--overview"]::after { content: "Örnekler"; position: absolute; inset-inline-start: 10px; top: -21px; pointer-events: none; font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="landings--overview"] { --ds-icon: var(--ds-i-globe); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="sections--overview"] { --ds-icon: var(--ds-i-rows3); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="screens--overview"] { --ds-icon: var(--ds-i-monitor); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="projects--overview"] { --ds-icon: var(--ds-i-layout-grid); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="pusula"] { --ds-icon: var(--ds-i-compass); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="portal"] { --ds-icon: var(--ds-i-zap); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="components--overview"] { --ds-icon: var(--ds-i-grid3x3); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="components--overview"] { margin-top: 40px; overflow: visible; }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="components--overview"]::after { content: "Kütüphane"; position: absolute; inset-inline-start: 10px; top: -21px; pointer-events: none; font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="bileşenler"] { --ds-icon: var(--ds-i-blocks); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="grafikler"] { --ds-icon: var(--ds-i-chart-column); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="bloklar"] { --ds-icon: var(--ds-i-layers); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="tema"] { --ds-icon: var(--ds-i-palette); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="her-şey-bir-arada"] { --ds-icon: var(--ds-i-library-big); }
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="arşiv"] { --ds-icon: var(--ds-i-archive); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="bileşenler-temel"] { --ds-icon: var(--ds-i-shapes); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="bileşenler-butonlar"] { --ds-icon: var(--ds-i-mouse-pointer-click); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="bileşenler-form"] { --ds-icon: var(--ds-i-text-cursor-input); }
@@ -470,7 +415,6 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="pattern-library--overview"] { --ds-icon: var(--ds-i-component); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="avatar--"] { --ds-icon: var(--ds-i-circle-user); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="divider--"] { --ds-icon: var(--ds-i-separator-horizontal); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="empty-state-template--"] { --ds-icon: var(--ds-i-inbox); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="button--"] { --ds-icon: var(--ds-i-rectangle-horizontal); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="field--"] { --ds-icon: var(--ds-i-text-cursor-input); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="panel--"] { --ds-icon: var(--ds-i-panel-top); }
@@ -517,7 +461,6 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="textarea--"] { --ds-icon: var(--ds-i-align-left); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="input--"] { --ds-icon: var(--ds-i-text-cursor); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="checkbox--"] { --ds-icon: var(--ds-i-square-check); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="example-form--"] { --ds-icon: var(--ds-i-clipboard-list); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="rating--"] { --ds-icon: var(--ds-i-star); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="color-picker--"] { --ds-icon: var(--ds-i-pipette); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="time-field--"] { --ds-icon: var(--ds-i-clock); }
@@ -695,7 +638,6 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sankey-chart--"] { --ds-icon: var(--ds-i-waypoints); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="activity-rings--"] { --ds-icon: var(--ds-i-circle-dashed); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="area-chart--"] { --ds-icon: var(--ds-i-chart-area); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="dashboard-analytics--"] { --ds-icon: var(--ds-i-layout-dashboard); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="stage-flow--"] { --ds-icon: var(--ds-i-workflow); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="stage-bars--"] { --ds-icon: var(--ds-i-chart-bar-big); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="combo-chart--"] { --ds-icon: var(--ds-i-chart-column-big); }
@@ -711,7 +653,6 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="candlestick-chart--"] { --ds-icon: var(--ds-i-chart-candlestick); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="radar-chart--"] { --ds-icon: var(--ds-i-radar); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="scatter-chart--"] { --ds-icon: var(--ds-i-chart-scatter); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="dashboard-sales--"] { --ds-icon: var(--ds-i-receipt-text); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="bar-chart--"] { --ds-icon: var(--ds-i-chart-column); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="forecast-chart--"] { --ds-icon: var(--ds-i-chart-spline); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="gauge-chart--"] { --ds-icon: var(--ds-i-gauge); }
@@ -723,32 +664,6 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="chat-thread--"] { --ds-icon: var(--ds-i-messages-square); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="chat-composer--"] { --ds-icon: var(--ds-i-send-horizontal); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="palette-switcher--"] { --ds-icon: var(--ds-i-palette); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="landing-sections--"] { --ds-icon: var(--ds-i-layout-template); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="landing--"] { --ds-icon: var(--ds-i-globe); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="landing-hero--"] { --ds-icon: var(--ds-i-presentation); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-agent-spend--"] { --ds-icon: var(--ds-i-wallet); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="settings-page--"] { --ds-icon: var(--ds-i-settings); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="multi-agent-chat--"] { --ds-icon: var(--ds-i-users); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-integrations--"] { --ds-icon: var(--ds-i-plug); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-night-studio--"] { --ds-icon: var(--ds-i-moon-star); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="inbox-page--"] { --ds-icon: var(--ds-i-inbox); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sign-in-page--"] { --ds-icon: var(--ds-i-log-in); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-exception--"] { --ds-icon: var(--ds-i-octagon-alert); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-heroes--"] { --ds-icon: var(--ds-i-presentation); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-cards--"] { --ds-icon: var(--ds-i-layout-grid); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-record-desk--"] { --ds-icon: var(--ds-i-archive); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-properties--"] { --ds-icon: var(--ds-i-house); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-approvals--"] { --ds-icon: var(--ds-i-circle-check-big); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-automations--"] { --ds-icon: var(--ds-i-bot); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-project--"] { --ds-icon: var(--ds-i-folder-kanban); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="system-pages--"] { --ds-icon: var(--ds-i-file-warning); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-templates--"] { --ds-icon: var(--ds-i-layout-template); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-forecast--"] { --ds-icon: var(--ds-i-trending-up); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-sections--"] { --ds-icon: var(--ds-i-rows3); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-compliance--"] { --ds-icon: var(--ds-i-shield-check); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="ai-chat--"] { --ds-icon: var(--ds-i-message-circle); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-help-center--"] { --ds-icon: var(--ds-i-life-buoy); }
-  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id^="sample-moving-guide--"] { --ds-icon: var(--ds-i-truck); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:is([data-item-id="demo-app--docs"], [data-item-id="portal--docs"]) { --ds-icon: var(--ds-i-file-text); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:is([data-item-id="demo-app--overview"], [data-item-id="portal--overview"]) { --ds-icon: var(--ds-i-compass); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:is([data-item-id="demo-app--dashboard"], [data-item-id="portal--dashboard"]) { --ds-icon: var(--ds-i-layout-dashboard); }
@@ -780,31 +695,13 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:is([data-item-id="demo-app--kit"], [data-item-id="portal--kit"]) { --ds-icon: var(--ds-i-package); }
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:is([data-item-id="demo-app--map-looks"], [data-item-id="portal--map-looks"]) { --ds-icon: var(--ds-i-map); }
   /* ikonlu-ikinci-seviye:bitti */
-  /* Bölüm etiketleri: küçük, soluk, Title Case (büyük harf yok). */
-  #storybook-explorer-menu .sidebar-item:is(:is([data-item-id="kapak"], [data-item-id="cover--overview"]), [data-item-id="tema"], [data-item-id="pusula"]) { margin-top: 44px !important; }
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"]) { margin-top: 30px !important; }
-  /* Satır kendi içinde taşmayı kırpar (metin kısaltması için); etiket satırın üstünde durduğundan bu üç satırda açılır. */
-  #storybook-explorer-menu .sidebar-item:is(:is([data-item-id="kapak"], [data-item-id="cover--overview"]), [data-item-id="tema"], [data-item-id="pusula"]) { overflow: visible; }
-  /* Açma oku olmayan üst düzey sayfalar ikon sütununa hizalanır: ok + boşluk kadar içeri. */
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="start--overview"], [data-item-id="cover--overview"]) > a > div:first-child { margin-inline-start: 18px; }
-  #storybook-explorer-menu .sidebar-item:is(:is([data-item-id="kapak"], [data-item-id="cover--overview"]), [data-item-id="tema"], [data-item-id="pusula"])::after {
-    position: absolute; inset-inline-start: 10px; top: -22px; pointer-events: none;
-    font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); letter-spacing: 0;
-  }
-  #storybook-explorer-menu .sidebar-item:is([data-item-id="kapak"], [data-item-id="cover--overview"])::after { content: "Başla"; }
-  #storybook-explorer-menu .sidebar-item[data-item-id="tema"]::after { content: "Kütüphane"; }
-  #storybook-explorer-menu .sidebar-item[data-item-id="pusula"]::after { content: "Uygulamada"; }
-  /* Bölüm arası boşluğu artık etiketler kuruyor; eski tekdüze 14 px aralık yalnız onlarda. */
-  #storybook-explorer-menu .sidebar-item[data-nodetype="group"]:not([data-parent-id]):not(:is([data-item-id="kapak"], [data-item-id="cover--overview"]), [data-item-id="tema"], [data-item-id="pusula"]) { margin-top: 2px; }
-  #storybook-explorer-menu .sidebar-item[data-nodetype="component"]:not([data-parent-id]):not(:is([data-item-id="kapak"], [data-item-id="cover--overview"]), [data-item-id="tema"], [data-item-id="pusula"]) { margin-top: 2px; }
-
   /* Arama yanındaki "Yeni hikaye oluştur" (+) butonu: katalog okunur, bu
      depoda hikaye elle ve kurala göre yazılır; buton yalnız kafa karıştırıyordu
      (geliştirme sunucusunda görünür, yayında zaten yok). */
   button[aria-label="Create a new story"] { display: none !important; }
   /* "Show modified stories" (git'e göre değişen hikayeler): İngilizce ve
      yalnız geliştirme sunucusunda, kataloğu gezen kişiye anlamsız. */
-  div:has(> button[aria-label="Show modified stories since last commit"]) { display: none !important; }
+  div:has(> button:is([aria-label="Show modified stories since last commit"], [aria-label="Show new and modified stories since last commit"])) { display: none !important; }
 
   /* Ağaç ikonları Storybook'un mor tonunda gelir; paletin mürekkebine çekilir. */
   #storybook-explorer-menu .sidebar-item svg { color: var(--ds-ink); opacity: 0.85; }
@@ -886,10 +783,12 @@
   @media (prefers-reduced-motion: reduce) { .ds-navtool, .ds-navtool-icon { transition: none; } .ds-navtool:hover { translate: none; } .ds-navtool:hover .ds-navtool-icon { scale: none; } }
 
   /* Araç çubuğu anahtarları (manager.ts → toolbar-labels): "Tema · Açık", "● Renk · Mavi". */
-  .ds-tb { gap: 6px !important; padding-inline: 10px !important; }
-  .ds-tb-key { font-weight: 500; opacity: .6; }
-  .ds-tb-key::after { content: "·"; margin-left: 6px; opacity: .7; }
-  button.ds-tb[aria-label^="Renk Paleti"] > svg { display: none; }
+  [data-ds-tb] { gap: 6px !important; padding-inline: 10px !important; color: inherit !important; }
+  /* Hooked on the data attribute: Storybook rewrites `class` on every change of a global.
+     It also redraws the icon after our key: `order` keeps icon, key, value in place. */
+  [data-ds-tb] svg, [data-ds-tb] .ds-tb-swatch { order: -2; }
+  .ds-tb-key { order: -1; font-weight: 500; color: var(--ds-muted); }
+  button[aria-label^="Renk "] svg { display: none; }
   .ds-tb-swatch { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 0 0 1px rgb(0 0 0 / .12); }
   [role="option"] .ds-tb-swatch { margin-right: 8px; vertical-align: -2px; }
 
@@ -909,7 +808,7 @@
   div[role="search"][data-sb-landmark], label[for="storybook-explorer-searchfield"] { display: none !important; }
   .ds-search-trigger { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; margin: 2px 0 10px; padding: 0 8px 0 10px;
     border-radius: 9px; border: 1px solid var(--ds-line-strong); background: var(--ds-field, rgb(255 255 255 / .7)); color: var(--ds-muted);
-    font: 500 13px/1 "Inter", sans-serif; cursor: text; text-align: start; transition: border-color 160ms var(--ds-ease), background-color 160ms var(--ds-ease); }
+    font: 500 13px/1.4 "Inter", sans-serif; cursor: text; text-align: start; transition: border-color 160ms var(--ds-ease), background-color 160ms var(--ds-ease); }
   :root[data-theme="dark"] .ds-search-trigger { --ds-field: rgb(255 255 255 / .04); }
   .ds-search-trigger:hover { border-color: color-mix(in oklab, var(--ds-ink) 40%, transparent); }
   .ds-search-trigger:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 1px; }
@@ -924,15 +823,29 @@
     display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--ds-panel, #fff); color: var(--ds-text, #18181b);
     box-shadow: 0 0 0 1px var(--ds-line-strong), 0 24px 60px -12px rgb(0 0 0 / .35); animation: ds-pop 180ms var(--ds-ease); }
   :root[data-theme="dark"] .ds-search__panel { --ds-panel: #1c1c1f; --ds-text: #f4f4f5; }
-  .ds-search__field { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; height: 54px; border-bottom: 1px solid var(--ds-line); color: var(--ds-muted); }
+  .ds-search__field { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; height: 54px; border-bottom: 1px solid var(--ds-line); color: var(--ds-muted); }
   .ds-search__field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ds-text, inherit); font: 500 15.5px/1 "Inter", sans-serif; }
   .ds-search__field input::placeholder { color: var(--ds-muted); }
   .ds-search__esc { flex: none; height: 26px; padding: 0 8px; border-radius: 7px; border: 1px solid var(--ds-line-strong); background: transparent; color: var(--ds-muted); font: 500 11.5px/1 "Inter", sans-serif; cursor: pointer; }
+  .ds-touch { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .ds-touch { display: inline; }
+    .ds-keys, .ds-search-trigger kbd, .ds-search .ds-search__foot { display: none; }
+  }
   .ds-search__esc:focus-visible { outline: 2px solid var(--ds-ink); }
   .ds-search__body { overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; }
+  .ds-search__opt { scroll-margin-block: 34px 8px; }
+  .ds-search__thumb { flex: none; width: 64px; height: 40px; overflow: hidden; border-radius: 6px; border: 1px solid var(--ds-line-strong); background: var(--ds-line); }
+  .ds-search__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .ds-search__thumb img[hidden] { display: none; }
+  .ds-search__more { justify-content: space-between; min-height: 36px; }
+  .ds-search__more .ds-search__name { color: var(--ds-ink); }
+  .ds-search__empty[hidden], .ds-search__tip[hidden] { display: none; }
   .ds-search__head { padding: 12px 10px 6px; font: 600 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }
   .ds-search__opt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 10px; border-radius: 9px; cursor: pointer; }
   .ds-search__opt[aria-selected="true"] { background: var(--ds-wash); }
+  /* The wash lowers the contrast of the quiet texts: they come up a step on the chosen row. */
+  .ds-search__opt[aria-selected="true"] :is(.ds-search__desc, .ds-search__where, code) { color: color-mix(in oklab, var(--ds-muted) 75%, currentColor); }
   .ds-search__opt[aria-selected="true"] .ds-search__icon { color: var(--ds-ink); border-color: color-mix(in oklab, var(--ds-ink) 30%, transparent); }
   .ds-search__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--ds-line-strong); color: var(--ds-muted); }
   .ds-search__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
@@ -941,12 +854,12 @@
   .ds-search__desc { font: 400 12.5px/1.3 "Inter", sans-serif; color: var(--ds-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .ds-search__meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 42%; }
   .ds-search__where { font: 500 12px/1.2 "Inter", sans-serif; color: var(--ds-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%; }
-  .ds-search__meta code { font: 500 11.5px/1 "JetBrains Mono", monospace; color: var(--ds-muted); padding: 2px 5px; border-radius: 5px; background: var(--ds-line); }
+  .ds-search__meta code { font: 500 11.5px/1 "JetBrains Mono", monospace; color: color-mix(in oklab, var(--ds-muted) 85%, currentColor); padding: 2px 5px; border-radius: 5px; background: var(--ds-line); }
   .ds-search__tip { margin: 10px 10px 2px; font: 400 12.5px/1.5 "Inter", sans-serif; color: var(--ds-muted); }
   .ds-search__tip em, .ds-search__empty em { font-style: normal; font-weight: 600; color: var(--ds-text, inherit); }
   .ds-search__empty { display: flex; flex-direction: column; gap: 8px; padding: 22px 10px 8px; font: 400 13.5px/1.5 "Inter", sans-serif; color: var(--ds-muted); }
   .ds-search__empty strong { color: var(--ds-text, inherit); font-weight: 600; }
-  .ds-search__foot { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--ds-line); font: 500 12px/1 "Inter", sans-serif; color: var(--ds-muted); }
+  .ds-search__foot { flex: none; display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--ds-line); font: 500 12px/1 "Inter", sans-serif; color: var(--ds-muted); }
   .ds-search__foot kbd { margin-inline-end: 3px; }
   .ds-search__count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
   .ds-search__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -956,6 +869,94 @@
     .ds-search__panel { margin-top: 10px; max-height: calc(100dvh - 20px); }
     .ds-search__meta code, .ds-search__foot { display: none; }
     .ds-search__desc { display: none; }
+    .ds-search-trigger { height: 44px; }
+    .ds-search__opt, .ds-search__more { min-height: 48px; }
+    .ds-search__esc { min-width: 44px; height: 44px; }
+    .ds-search__field input { font-size: 16px; }
+    .ds-search__thumb { width: 56px; height: 36px; }
+    .ds-search__name { white-space: normal; }
+    .ds-search__parent { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .ds-search__scrim, .ds-search__panel { animation: none; } }
+  /* ---- Shell (shell.ts, 2026-12-25) ----------------------------------------
+     Developer tools of Storybook a catalog visitor has no use for; on 320-834 px
+     they pushed "Tema" and "Renk" out of the bar. */
+  button:is([aria-label="Reload story"], [aria-label="Measure tool"], [aria-label="Outline tool"], [aria-label="Vision filter"], [aria-label="Change zoom level"], [aria-label="Enter full screen"], [aria-label="Open in editor"], [aria-label="Settings"], [aria-label="Tag filters"]) { display: none !important; }
+  @media (max-width: 1023px) { button:is([aria-label="Viewport size"], [aria-label="Önizleme Genişliği"]) { display: none !important; } }
+
+  /* 320 px: the icon and the value say it; the button keeps its full name for screen readers. */
+  @media (max-width: 359px) { .ds-tb-key { display: none; } }
+
+  :root { --ds-shell: #f7f7f7; --ds-shell-drawer: #fff; }
+  :root[data-theme="dark"] { --ds-shell: #0c0c0d; --ds-shell-drawer: #0c0c0d; }
+
+  /* Son Bakılanlar: three quiet rows above the tree. */
+  .ds-recents { padding: 0 0 6px; }
+  .ds-recents[hidden] { display: none; }
+  .ds-recents h2 { margin: 6px 0 2px; padding: 6px 8px; font: 600 11.5px/1.35 "Inter", sans-serif; color: var(--ds-muted); }
+  .ds-recents ul { list-style: none; margin: 0; padding: 0; }
+  .ds-recents button { display: block; width: 100%; min-height: 30px; padding: 0 8px 0 30px; border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: start;
+    font: 500 13px/1.4 "Inter", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .ds-recents button:hover { background: color-mix(in oklab, currentColor 6%, transparent); }
+  .ds-recents button:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: -2px; }
+  #storybook-mobile-menu .ds-recents button { min-height: 44px; }
+  /* A component page opened by its address scrolls the list to its row: search stays at the top edge. */
+  #storybook-sidebar-region .ds-search-trigger { position: sticky; top: 12px; z-index: 4; background: color-mix(in srgb, #fff 70%, var(--ds-shell)); box-shadow: 0 0 0 12px var(--ds-shell); }
+  :root[data-theme="dark"] #storybook-sidebar-region .ds-search-trigger { background: color-mix(in srgb, #fff 4%, var(--ds-shell)); }
+  /* The drawer opens scrolled to the current page: search stays in reach at its top edge. */
+  #storybook-mobile-menu .ds-search-trigger { position: sticky; top: 12px; z-index: 4; background: var(--ds-shell-drawer); box-shadow: 0 0 0 12px var(--ds-shell-drawer); }
+
+  /* The close button stays in the corner while the list scrolls: its row must not hold it. */
+  #storybook-mobile-menu div:has(> div > :is(button[aria-label="Close menu"], button[aria-label="Kataloğu Kapat"])) { position: static; }
+  #storybook-mobile-menu :is(button[aria-label="Close menu"], button[aria-label="Kataloğu Kapat"]) { position: absolute; top: 12px; right: 12px; z-index: 5; width: 44px; height: 44px; justify-content: center; border-radius: 10px; background: var(--ds-shell-drawer); }
+  #storybook-mobile-menu .ds-search-trigger { width: calc(100% - 52px); }
+
+  /* Tablet: an 84 px bar, icon with its name below; "Menüyü Aç" lays the full list over the page. */
+  .ds-rail-toggle, .ds-rail-scrim { display: none; }
+  @media (min-width: 600px) and (max-width: 1023px) {
+    #root > div { --nav-width: 84px !important; }
+    #root > div > div:has(> * > #storybook-sidebar-region) { z-index: 20; }
+    #storybook-sidebar-region { right: auto !important; width: 84px; overflow: clip; transition: width 220ms var(--ds-ease), box-shadow 220ms var(--ds-ease); background: var(--ds-shell); }
+    #storybook-sidebar-region > * { width: 299px; }
+    [data-ds-rail="open"] #storybook-sidebar-region { width: 300px; box-shadow: 0 0 0 1px var(--ds-line-strong), 0 24px 60px -12px rgb(0 0 0 / .35); }
+    [data-ds-rail="open"] .ds-rail-scrim { display: block; position: fixed; inset: 0; z-index: 10; background: rgb(10 10 12 / .38); animation: ds-fade 160ms var(--ds-ease); }
+    .ds-rail-toggle { display: grid; place-items: center; position: absolute; left: 0; bottom: 0; z-index: 5; width: 84px !important; height: 56px; padding: 0; border: 0; border-top: 1px solid var(--ds-line); background: var(--ds-shell); color: inherit; cursor: pointer; }
+    .ds-rail-toggle:hover { background: color-mix(in oklab, currentColor 6%, var(--ds-shell)); }
+    .ds-rail-toggle:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: -4px; border-radius: 10px; }
+    [data-ds-rail="open"] .ds-rail-arrow { transform: rotate(180deg); transform-origin: 15.5px 12px; }
+    #sidebar-bottom-wrapper .ds-navtools { padding-left: 88px; grid-template-columns: 1fr; }
+    #sidebar-bottom-wrapper .ds-navtool:last-child { display: none; }
+    [data-ds-rail="closed"] :is(.ds-recents, .ds-navtools, .ds-search-trigger > kbd, .ds-count, .ds-new) { display: none !important; }
+    /* Clipped, not removed: the text is still the name of the link and the button. */
+    [data-ds-rail="closed"] :is(.ds-mark > :not(.ds-mark__tile), .ds-search-trigger > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [data-ds-rail="closed"] #storybook-explorer-tree .sidebar-item[data-parent-id] { display: none; }
+    /* The last row scrolls clear of the toggle. */
+    [data-ds-rail="closed"] #storybook-sidebar-region #storybook-explorer-menu { padding-bottom: 72px; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item { width: 72px; margin-left: -6px; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > :is(a, button):first-child { flex-direction: column; align-items: center !important; justify-content: center; gap: 5px; width: 100%; min-height: 52px; padding: 7px 2px 6px; font: 500 10.5px/1.15 "Inter", sans-serif; letter-spacing: 0; text-align: center; white-space: normal; text-wrap: balance; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > :is(a, button):first-child > div:first-child { margin: 0; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > :is(a, button):first-child > div:first-child > * { display: none; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > :is(a, button):first-child > div:first-child::after { width: 18px; height: 18px; margin: 0; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > button:not(:first-child) { display: none; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id]::after { font-size: 0; width: 24px; height: 1px; top: -9px; inset-inline-start: 24px; background: var(--ds-line-strong); }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item:is([data-item-id="heroes--overview"], [data-item-id="components--overview"]) { margin-top: 18px; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="cover--overview"] { margin-top: 8px; }
+    [data-ds-rail="closed"] #storybook-explorer-menu #storybook-explorer-tree .sidebar-item[data-item-id="cover--overview"]::after { content: none; }
+    [data-ds-rail="closed"] .ds-search-trigger { width: 44px; margin-left: 8px; padding: 0; justify-content: center; }
+  }
+  /* Theme and palette lists: Storybook paints them 95 % opaque, the page title showed through. */
+  div:has(> [role="listbox"][id^="select-"]) { background: #fff !important; }
+  :root[data-theme="dark"] div:has(> [role="listbox"][id^="select-"]) { background: #1d1d20 !important; }
+  /* The drawer opens at the current row: keep it clear of the search box that sticks to the top. */
+  #storybook-mobile-menu #storybook-explorer-tree .sidebar-item { scroll-margin-block: 120px 56px; }
+  /* Pages without props (manager.ts → page-stories): the panel button opened an empty panel. */
+  :root[data-ds-page] button:is([aria-label="Open addon panel"], [aria-label="Show addon panel"], [aria-label="Hide addon panel"], [aria-label^="Ayar Paneli"]) { display: none !important; }
+  /* Touch: the toolbar, the tree and its buttons reach a finger. */
+  @media (pointer: coarse), (max-width: 1023px) {
+    #storybook-mobile-menu #storybook-explorer-tree .sidebar-item > :is(a, button):first-child { min-height: 40px; align-items: center; }
+    [data-ds-tb][data-ds-tb] { height: 36px; padding-inline: 12px !important; }
+  }
+  /* The focused row of the tree (shell.ts → mountTreeFocus). */
+  #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > :is(a, button):focus-visible { outline: 2px solid var(--ds-ink); outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) { #storybook-sidebar-region { transition: none; } [data-ds-rail="open"] .ds-rail-scrim { animation: none; } }
 </style>

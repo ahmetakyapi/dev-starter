@@ -1,23 +1,23 @@
 # storybook — dev-starter Görsel Kataloğu
 
-**750+ hikaye** (güncel sayı Tanıtım sayfasında, derleme anında sayılır), her biri açık/koyu tema ve 10 palette. Storybook'un kendi kabuğu (sidebar, araç çubuğu, belge) da seçilen tema ve paletle döner:
+Her hikaye açık/koyu temada ve <!-- fact:palettes -->10<!-- /fact --> palette çalışır (güncel hikaye sayısı Tanıtım sayfasında, derleme anında sayılır). Storybook'un kendi kabuğu (sidebar, araç çubuğu, belge) da seçilen tema ve paletle döner:
 
-| Bölüm | İçerik |
-|-------|--------|
-| **Tanıtım** (en üstte) | Kataloğun vitrini: ortalanmış başlık, iki eylem ve kabuğun aramasını açan kutu; altında katalogdaki gerçek bileşenlerden kurulmuş, çalışan bir kolaj (Pusula panosu, ekip oylaması, ayar kartı). Ardından katalog haritası (üç bölüm yan yana; sayılar ve bağlantılar hikaye dosyalarından, `stories/cover/_map.ts`), 15 raf, palet seçimi (numune föyü ile on palet eşit iki sütunda) ve kurulum. Paylaşım görseli bu kolajdan üretilir (`npm run og`) |
+İlk sayfa **Tanıtım** (adres `/`): kataloğun vitrini ve haritası; harita ve sayılar
+hikaye dosyalarından okunur (`stories/cover/_map.ts`), elle yazılmaz. Paylaşım görseli
+bu sayfadan üretilir (`npm run og`).
 
-Kenar çubuğu üç bölüm, her öğe kendi adıyla bir tıkta:
+Kenar çubuğu dört bölüm:
 
 | Bölüm | Öğeler |
 |-------|--------|
-| Başla | Tanıtım · Başlangıç (manifesto, kurallar) · **Her Şey Bir Arada** (bütün kütüphane tek uzun sayfada; kapsam 141/141) · Vitrin (gruplara göre seçilmiş örnekler, `snippets/ui/demos/`) |
-| Kütüphane | Tema (renkler, 10 palet, tipografi, yüzeyler, grafik renkleri, hareket) · Bileşenler (13 raf: Temel → Tanıtım → Yapay Zeka; her biri varsayılan, durumlar, bütün varyantlar, `play`) · Grafikler (15 grafik + iki pano) · Bloklar · **Desenler** (35 token'lı zemin, Önizle ve Kopyala) |
-| Uygulamada | **Pusula** (aynı bileşenlerle kurulmuş uygulama: 15 ekran) · Ekranlar (uygulama ekranları; açılış sayfası: tam sayfa, 8 üst bölüm varyantı, bölümler, sistem sayfaları) · Arşiv (Bileşen Kapsamı, Referanslar) |
+| Başla | Tanıtım · Başlangıç (manifesto, kurallar) |
+| Örnekler | Hero (`/heroes`) · Landing (`/landings`) · Bölümler (`/sections`) · Uygulama Ekranları (`/screens`) · Örnek Projeler (`/projects`) |
+| Kütüphane | Tema (renkler, paletler, tipografi, yüzeyler, grafik renkleri, hareket) · Bileşenler (raf raf; varsayılan, durumlar, varyantlar, `play`) · Grafikler · Bloklar (token'lı zemin desenleri dahil: Önizle ve Kopyala) · Her Şey Bir Arada (bütün kütüphane tek sayfada ve grup vitrinleri, `snippets/ui/demos/`) |
+| Arşiv | Bileşen Kapsamı · Referanslar |
 
-Ekosistemin bileşenleri, ekranları ve temaları tek yerde, canlı: `snippets/ui`
-kütüphanesinin her bileşeni bütün durumlarıyla, landing şablonunun ekranları,
-uygulama ekranı kompozisyonları ve token'ların (renk, punto, yüzey, grafik,
-hareket) görsel belgesi.
+Eski sayfa adresleri çalışmaya devam eder. Ekosistemin bileşenleri, ekranları ve
+temaları tek yerde, canlı: `snippets/ui` kütüphanesinin her bileşeni bütün durumlarıyla,
+landing şablonunun ekranları, uygulama ekranı kompozisyonları ve token'ların görsel belgesi.
 
 ```bash
 cd storybook && npm ci     # ilk sefer
@@ -32,7 +32,7 @@ npm run typecheck          # hikayeler + snippet'ler + şablon, tek tip denetimi
   hex kopyası yok. `manager.ts` araç çubuğunu dinler (`SET_GLOBALS`,
   `GLOBALS_UPDATED`) ve `api.setOptions({ theme })` ile kabuğu döndürür.
 - Sidebar seçimi, marka karosu ve odak halkası paletten: `paletteCss()`
-  10 palet × 2 tema değişkeni üretir, `manager-head.html` kullanır.
+  her palet × tema için değişken üretir, `manager-head.html` kullanır.
   Seçiciler SB 10.6.3'te doğrulandı; Storybook yükseltmesinden sonra gözle denetle.
 - Belge sayfası (`docs-container.tsx`) temayı izler, `lang: "tr"`.
 - "yeni" etiketli bileşenin adının yanında "Yeni" hapı (`renderLabel`).
@@ -41,7 +41,7 @@ npm run typecheck          # hikayeler + snippet'ler + şablon, tek tip denetimi
 ## Üst Çubuk
 
 - **Tema** (Açık / Koyu) → `<html data-theme>`, şablonun gerçek mekanizması.
-- **Palet** (10 palet) → `<html data-palette>`; değerler şablonun
+- **Palet** → `<html data-palette>`; değerler şablonun
   `app/palettes.css`inden (tokens.ts'ten üretilir).
 - **Accessibility** sekmesi her hikayede axe denetimini gösterir.
 
@@ -77,7 +77,7 @@ Grup kimliği **kısa**: bileşenin dosya adı (`tooltip`, `area-chart`), en ço
 24 harf, grup adı (Bileşenler/Menü ve Pencereler) adrese girmez. Tek hikayeli sayfada
 dışa aktarım `Overview` (`colors--overview`), grup adı tekrar etmez.
 
-Adresler kısa ve tek biçim (2026-12-17'den beri yönlendirme yok): `/` kapak, `/<grup>`
+Adresler kısa ve tek biçim (2026-12-17'den beri yönlendirme yok): `/` Tanıtım, `/<grup>`
 bileşenin ya da bölümün sayfası (ör. `/tooltip`, `/start`, `/references`), `/<grup>/<hikaye>`
 tek hikaye (ör. `/tooltip/default`, `/demo-app/inbox`). Çeviriyi `.storybook/pretty-url.js`
 yapar; hikaye içi bağlantılar `stories/_lib/href.ts`ten üretilir, elle `?path=` yazılmaz.
@@ -93,7 +93,7 @@ bozuk adresler üretir. `npm run check:ids` (CI'da derlemeden sonra) yalnızca
 
 ## Projeye Ekle Bloğu ve shadcn Kaydı
 
-Bileşen belgesi (`/c/<ad>`) üç sekme: **Örnekler** (açılışta, önce bileşenin
+Bileşen belgesi (`/<ad>`) üç sekme: **Örnekler** (açılışta, önce bileşenin
 kendisi), **Özellikler** (Türkçe prop tablosu) ve **Projeye Ekle**: shadcn,
 dev-starter ve Claude Code kurulum komutları (kopyala butonlu), kaynak
 bağlantıları, iç bileşen, şablon dosyası ve npm bağımlılıkları. Eski

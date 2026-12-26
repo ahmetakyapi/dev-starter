@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import type { ComponentProps } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, within, waitFor } from "storybook/test";
 import { ChartCard } from "@/components/ui/chart-card";
 import { Heatmap } from "@/components/ui/heatmap";
 import { Gallery } from "../_lib/Frame";
@@ -92,7 +92,28 @@ export const Empty: Story = {
 export const Mobile: Story = {
   name: "Telefon Genişliği",
   globals: { viewport: { value: "mobile2", isRotated: false } },
-  parameters: { docs: { story: { inline: false, height: "560px" } } },};
+  parameters: { docs: { story: { inline: false, height: "560px" } } },
+  play: async ({ canvasElement }) => {
+    const scroller = canvasElement.querySelector<HTMLElement>("[role=group]")!;
+    // The heatmap's own figure, not the gallery cell around the card.
+    const figure = scroller.closest("figure")!;
+    // Sweep narrow widths so the left edge lands inside a month label several times.
+    for (let width = 220; width <= 340; width += 6) {
+      figure.style.minWidth = figure.style.maxWidth = `${width}px`;
+      scroller.scrollLeft = scroller.scrollWidth;
+      // The labels move on the scroll event, so wait for it instead of guessing a delay.
+      await waitFor(() => {
+        const edge = scroller.getBoundingClientRect().left;
+        const cut = [...scroller.querySelectorAll<HTMLElement>("[data-month]")].filter((label) => {
+          const box = label.getBoundingClientRect();
+          return getComputedStyle(label).visibility === "visible" && box.left < edge - 0.5 && box.right > edge;
+        });
+        expect({ width, cut: cut.map((label) => label.textContent) }).toEqual({ width, cut: [] });
+      });
+    }
+    figure.style.minWidth = figure.style.maxWidth = "";
+  },
+};
 
 export const AllVariants: Story = {
   name: "Bütün Varyantlar",
@@ -108,7 +129,7 @@ export const AllVariants: Story = {
         return (
           <GrafikHucre key={v.label} label={v.label}>
             <ChartCard id={`isi-${v.seed}`} label={`Günlük Sipariş · ${v.label}`} value={sayi(toplam(data.map((d) => d.value)))}>
-              <Heatmap title={`Günlük sipariş, ${v.label}`} data={data} weeks={20} unit="sipariş" />
+              <Heatmap title={`Günlük Sipariş, ${v.label}`} data={data} weeks={20} unit="sipariş" />
             </ChartCard>
           </GrafikHucre>
         );

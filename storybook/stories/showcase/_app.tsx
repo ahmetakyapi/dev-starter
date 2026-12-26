@@ -23,6 +23,7 @@ import {
 import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
 import { CommandPalette, type Command } from "@/components/ui/command-palette";
 import { IconButton } from "@/components/ui/icon-button";
+import { NotificationCenter } from "@/components/ui/notification-center";
 import { RouteProgress, startRouteProgress, stopRouteProgress } from "@/components/ui/route-progress";
 import { Skeleton, SkeletonCard } from "@/components/ui/skeleton";
 import { Toaster, toast } from "@/components/ui/toast";
@@ -325,6 +326,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
         current={href(loadingPage ?? route.page)}
         user={{ name: ME.name, detail: ME.role }}
         userAction={<IconButton icon={LogOut} aria-label="Oturumu Kapat" size="sm" onClick={() => setSignedIn(false)} />}
+        mobileActions={<NotificationCenter items={bell} onMarkRead={markRead} />}
         searchLabel="Ara ya da Git"
         className="pusula-shell [&>aside]:sticky [&>aside]:top-0 [&>aside]:h-dvh [&>aside]:self-start"
       >

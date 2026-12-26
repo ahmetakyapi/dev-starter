@@ -29,9 +29,9 @@ const trail = (open: number): readonly SearchStep[] => [
     unit: "kayıt",
     status: "done",
     sources: [
-      { title: "Çiğli Aktarma Durumu", domain: "takip.ornekkargo.com" },
-      { title: "Denizli Şube Duyurusu", domain: "duyuru.ornekkargo.com" },
-      { title: "Dağıtım Planı", domain: "dagitim.yolcuk.net" },
+      { title: "Çiğli Aktarma Durumu", domain: "takip.ornekkargo.example" },
+      { title: "Denizli Şube Duyurusu", domain: "duyuru.ornekkargo.example" },
+      { title: "Dağıtım Planı", domain: "dagitim.yolcuk.example" },
     ],
   },
 ];

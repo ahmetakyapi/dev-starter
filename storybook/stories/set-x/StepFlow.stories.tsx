@@ -8,7 +8,7 @@ import { StepAction, StepBack, StepCard, StepFlow, StepHeading, StepItem, StepLa
 const STEPS = [
   { title: "Deponu Adlandır", text: "Siparişler bu adla etiketlenir.", icon: Package, field: "Depo Adı", value: "Kadıköy Depo" },
   { title: "Kargo Firmasını Seç", text: "Etiketler bu firmanın biçiminde basılır.", icon: Truck, field: "Firma", value: "Yolcuk Kargo" },
-  { title: "Ekibini Ekle", text: "Paketleyenler siparişleri telefondan görür.", icon: Users, field: "E-posta", value: "selin@ornek.dev" },
+  { title: "Ekibini Ekle", text: "Paketleyenler siparişleri telefondan görür.", icon: Users, field: "E-posta", value: "selin@ornek.example" },
 ] as const;
 
 const wait = () => new Promise<void>((resolve) => setTimeout(resolve, 350));

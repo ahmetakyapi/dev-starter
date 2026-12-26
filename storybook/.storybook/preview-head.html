@@ -15,9 +15,9 @@
   [data-theme="dark"] .sb-preparing-story, .dark .sb-preparing-story { color-scheme: dark; }
   .sb-preparing-story .sb-loader { display: none !important; }
   /* Yalnız yükleme sırasında görünür (Storybook body sınıfı); aksi halde kendi display:none kuralı geçerli. */
-  .sb-show-preparing-story .sb-preparing-story { display: grid !important; place-items: center; padding: 2rem; background: Canvas; position: fixed; inset: 0; }
+  .sb-show-preparing-story .sb-preparing-story { display: grid !important; grid-template-columns: minmax(0, 1fr); place-items: center; padding: min(2rem, 4vw); background: Canvas; position: fixed; inset: 0; }
   .sb-preparing-story::before {
-    content: ""; width: min(64rem, 92vw); aspect-ratio: 16 / 9; max-height: 78vh; border-radius: 1rem;
+    content: ""; width: min(64rem, 100%); aspect-ratio: 16 / 9; max-height: 78vh; border-radius: 1rem;
     border: 1px solid var(--ld-line); box-shadow: 0 24px 60px -30px color-mix(in oklab, CanvasText 30%, transparent);
     background:
       /* ışık süpürmesi */
@@ -68,7 +68,8 @@
      (yoksa sayfa betiği inene dek açık iskelet yanıp sonra koyuya geçiyordu). */
   try {
     var g = new URLSearchParams(location.search).get("globals") || "";
-    if (/(^|;)theme:(dark|koyu)/i.test(g)) document.documentElement.dataset.theme = "dark";
+    var own = localStorage.getItem("ds-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    if (/(^|;)theme:/i.test(g) ? /(^|;)theme:(dark|koyu)/i.test(g) : own === "dark") document.documentElement.dataset.theme = "dark";
   } catch (e) {}
 </script>
 <style>

@@ -4,8 +4,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Sistem durumu listesi: ürünün bileşenleri (gönderim, API, ödemeler) ve
- * her birinin şu anki hali; başlıkta genel durum, dipte son olay. MailPulse
- * yardım merkezinin "Sistem durumu" bloğundan alındı (yapı).
+ * her birinin şu anki hali; başlıkta genel durum, dipte son olay.
  *
  * DÖRT DURUM, renk + METİN: `operational` "Çalışıyor" (yeşil),
  * `degraded` "Yavaş" (uyarı), `outage` "Kesinti" (tehlike), `maintenance`
@@ -26,7 +25,7 @@ import { cn } from "@/lib/utils";
  * canlı güncelleme gerekiyorsa üst sayfa kendi canlı bölgesini kurar).
  * `ul`; son olay satırı (`incident`) hazır metin: tarih biçimi çağıranın.
  *
- *   <StatusList title="Sistem durumu" items={[{ id: "g", label: "Gönderim", status: "operational" }]} incident="Son olay 3 Ara · 18 dakikada çözüldü" />
+ *   <StatusList title="Sistem Durumu" items={[{ id: "g", label: "Gönderim", status: "operational" }]} incident="Son olay 3 Ara · 18 dakikada çözüldü" />
  */
 
 export type SystemStatus = "operational" | "degraded" | "outage" | "maintenance";

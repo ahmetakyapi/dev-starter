@@ -1,56 +1,95 @@
 "use client";
 
-import { m, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { useMotionValueEvent, useScroll } from "motion/react";
+import { useRef, useState, type ReactNode } from "react";
+import type { StageScene } from "@/lib/content";
+import { cn } from "@/lib/utils";
 
 /*
- * scroll-stage: bölüm üç ekran boyu, sahne yapışkan; kaydırdıkça üç cümle
- * aynı yerde sırayla değişir. İlk cümle ilk karede görünür (opaklığı 1'den
- * başlar). Hareketi azaltan ve JavaScript'i kapalı okuyucuda üç cümle alt
- * alta durur: kararı CSS veriyor (app/landing.css → `.stage`).
- *
- * Aralıklar üst üste biner: bir cümle çıkarken öteki girer, arada boş kare
- * kalmaz. Sayılar kaydırma payının oranı.
+ * scroll-stage: bölüm üç ekran boyu, sahne yapışkan; kaydırdıkça etkin adım
+ * ve sağındaki ürün hali birlikte değişir. İlk adım ilk karede sahnededir.
+ * Geniş ekranda üç cümle de okunur (etkin olmayan soluk), dar ekranda yalnız
+ * etkin olan. Hareketi azaltan okuyucuda yapışkanlık kalkar ve üç cümle ile
+ * üç sahne alt alta durur (kararı CSS veriyor).
  */
-const RANGES = [
-  { input: [0, 0.28, 0.36], opacity: [1, 1, 0], y: [0, 0, -24] },
-  { input: [0.28, 0.36, 0.61, 0.69], opacity: [0, 1, 1, 0], y: [24, 0, 0, -24] },
-  { input: [0.61, 0.69, 1], opacity: [0, 1, 1], y: [24, 0, 0] },
-] as const;
-
-function Line({ text, index, progress }: { text: string; index: number; progress: MotionValue<number> }) {
-  const range = RANGES[index] ?? RANGES[0];
-  const opacity = useTransform(progress, [...range.input], [...range.opacity]);
-  const y = useTransform(progress, [...range.input], [...range.y]);
-  return (
-    <m.p className="stage-line text-heading font-semibold text-strong sm:text-display" style={{ opacity, y }}>
-      {text}
-    </m.p>
-  );
-}
-
 export function StageFrame({
   lines,
+  scenes,
+  sample,
   head,
   actions,
 }: {
   lines: readonly string[];
+  scenes: readonly StageScene[];
+  sample: string;
   head: ReactNode;
   actions: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    setActive(Math.min(lines.length - 1, Math.max(0, Math.floor(value * lines.length))));
+  });
 
   return (
     <div ref={ref} className="stage">
-      <div className="stage-pin mx-auto flex max-w-6xl flex-col px-4 pt-24 pb-10 sm:justify-center sm:px-6 sm:pt-16">
-        {head}
-        <div className="stage-lines mt-8 max-w-3xl sm:mt-10">
-          {lines.map((text, index) => (
-            <Line key={text} text={text} index={index} progress={scrollYProgress} />
+      <div className="stage-pin mx-auto grid max-w-6xl content-start gap-6 px-4 pt-10 pb-8 sm:px-6 sm:pt-14 lg:grid-cols-2 lg:content-center lg:items-center lg:gap-12 lg:pt-16">
+        <div className="min-w-0">
+          {head}
+          <ol className="stage-lines mt-6 lg:mt-8 lg:gap-1 motion-reduce:gap-3">
+            {lines.map((text, index) => (
+              <li
+                key={text}
+                aria-current={index === active ? "step" : undefined}
+                className={cn(
+                  "flex gap-3 text-read font-medium transition-[opacity,color] duration-300 sm:text-lead motion-reduce:opacity-100 motion-reduce:[grid-area:auto] motion-reduce:text-strong lg:py-2 lg:opacity-100 lg:[grid-area:auto]",
+                  "[grid-area:1/1]",
+                  index === active ? "text-strong opacity-100" : "text-muted opacity-0",
+                )}
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "grid size-7 shrink-0 place-items-center rounded-full text-small tabular-nums",
+                    index === active ? "bg-primary text-on-primary" : "bg-surface text-muted",
+                  )}
+                >
+                  {index + 1}
+                </span>
+                {text}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 hidden lg:block">{actions}</div>
+        </div>
+
+        <div className="grid min-w-0 motion-reduce:gap-3">
+          {scenes.map((scene, index) => (
+            <div
+              key={scene.title}
+              className={cn(
+                "rounded-2xl bg-surface p-2 transition-[opacity,translate] duration-300 [grid-area:1/1] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:[grid-area:auto] sm:p-3",
+                index === active ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
+              )}
+            >
+              <div className="flex items-center justify-between gap-3 px-3 pt-1 pb-3">
+                <p className="text-base font-semibold text-strong">{scene.title}</p>
+                <span className="text-micro text-muted">{sample}</span>
+              </div>
+              <ul className="divide-y divide-line-soft rounded-xl bg-overlay px-4 shadow-raised">
+                {scene.rows.map((row) => (
+                  <li key={row.label} className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 py-2.5 sm:min-h-16">
+                    <span className="text-base font-medium text-strong">{row.label}</span>
+                    <span className="text-small text-muted tabular-nums">{row.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
-        {actions}
+
+        <div className="lg:hidden">{actions}</div>
       </div>
     </div>
   );

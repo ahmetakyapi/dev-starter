@@ -49,9 +49,17 @@ import { cn } from "@/lib/utils";
  * Öğeler `{ id, label }` taşır: `id` kalıcı anahtar, `label` duyuru ve
  * tutamaç adı. Satırın görünümü `renderItem` ile değişir.
  *
- * Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * Canlı Karo turu.
  *
- *   <SortableList label="Pano Bölümleri" defaultItems={sections} onReorder={(next) => save(next.map((s) => s.id))} undoable />
+ *   <SortableList
+ *     label="Pano Bölümleri"
+ *     defaultItems={[
+ *       { id: "ozet", label: "Özet" },
+ *       { id: "gelir", label: "Gelir" },
+ *       { id: "talepler", label: "Talepler" },
+ *     ]}
+ *     undoable
+ *   />
  */
 
 export type SortableItem = { id: string; label: string };

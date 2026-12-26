@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
  * EKSİK NUMARA yazarken değil, alandan ÇIKINCA söylenir ("3 rakam eksik").
  * Hane tamamlanınca sağda onay işareti belirir: "bitti mi" diye saymak gerekmez.
  *
- *   <PhoneField label="Cep Telefonu" onValueChange={(v) => setPhone(v.e164)} />
+ *   <PhoneField label="Cep Telefonu" name="phone" hint="Doğrulama kodu bu numaraya gider." />
  */
 
 type Country = { code: string; name: string; dial: string; groups: readonly number[]; min?: number; sample: string };

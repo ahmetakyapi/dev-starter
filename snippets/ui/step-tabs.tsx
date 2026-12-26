@@ -12,9 +12,6 @@ import { cn } from "@/lib/utils";
  * gösterir. İsteğe bağlı kendiliğinden ilerler, ilerleme çizgisi seçili
  * adımın üstünde dolar.
  *
- * Referans turu 25 Kasım 2026: Synaps "How it works" (dört adım, seçili
- * "Select your site" koyu, diğerleri gri; altta ürün penceresi). Yalnız yapı.
- *
  * `step-rail` ile FARKI: o dikey ve süreci baştan sona ANLATIR (kaydırınca
  * dolar). Bu yatay ve SEÇİLİR: her adımın kendi sahnesi var, ziyaretçi
  * adımlar arasında gezer. `stepper` form akışıdır.
@@ -24,6 +21,16 @@ import { cn } from "@/lib/utils";
  * butonu (WCAG 2.2.2); üstüne gelince, odakta ve görünüm dışında durur.
  * Hareketi azaltan kullanıcıda kendiliğinden ilerleme ve geçiş yok.
  * Telefonda şerit yatay kayar (adımlar daralmaz, okunur kalır).
+ *
+ *   <StepTabs
+ *     label="Nasıl Çalışır"
+ *     defaultValue="sec"
+ *     steps={[
+ *       { id: "ciz", title: "Çiz ya da Anlat", description: "Bir taslak yükle ya da ne istediğini yaz.", panel: <p>Taslağını buraya bırak.</p> },
+ *       { id: "sec", title: "Alanı Seç", description: "Haritada yerini işaretle.", panel: <p>Sınırları haritada belirle.</p> },
+ *       { id: "uret", title: "Yapıyı Üret", description: "İlk sürüm saniyeler içinde hazır.", panel: <p>Her parçası düzenlenebilir.</p> },
+ *     ]}
+ *   />
  */
 
 export interface StepTab {
@@ -105,7 +112,7 @@ export function StepTabs({ steps, label, value, defaultValue, onValueChange, aut
       onBlurCapture={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <div className="flex items-start gap-3">
-        <div role="tablist" aria-label={label} className="-mx-1 flex min-w-0 flex-1 snap-x gap-6 overflow-x-auto px-1 pb-1 max-sm:pr-8 max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:gap-10">
+        <div role="tablist" aria-label={label} className="-m-1.5 flex min-w-0 flex-1 snap-x scroll-px-1.5 gap-6 overflow-x-auto p-1.5 max-sm:pr-8 max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-2rem),transparent)] [scrollbar-width:none] sm:gap-10">
           {steps.map((s, i) => {
             const on = i === index;
             return (

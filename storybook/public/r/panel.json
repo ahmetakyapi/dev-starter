@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "panel",
+  "type": "registry:ui",
+  "title": "components/ui/Panel.tsx",
+  "description": "dev-starter landing şablonundan: components/ui/Panel.tsx",
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/lib-utils.json"
+  ],
+  "css": {
+    ":root": {
+      "--ds-radius-lg": "1rem"
+    }
+  },
+  "files": [
+    {
+      "path": "templates/landing/components/ui/ds-panel.tsx",
+      "content": "import type { ComponentProps, ReactNode } from \"react\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/**\n * Panel: sayfanın temel yüzeyi. Derinlik GÖLGEYLE DEĞİL ton farkı + tek\n * piksellik, üstten ışıklı kenarla (`edge-lit`: kenar yukarıda parlak, aşağı\n * doğru söner; koyu temada düz çizginin kaybolduğu yerde yüzeyi çizer).\n * Cam efekti burada yok (gerekiyorsa `glass` sınıfı).\n *\n * Her panelin bir başlığı olur (`PanelHeader`, h2). Başlıksız panelin nerede\n * başladığı yalnızca çizgiden anlaşılır; ekran okuyucu ise hiç anlamaz.\n *\n * `min-w-0` ŞART: ızgara öğesinin varsayılanı `min-width: auto` ve iz,\n * içerideki `truncate`/`nowrap` satırın KESİLMEMİŞ genişliğine göre\n * boyutlanıyordu. Ölçüldü: 390 piksel ekranda her panel 461 piksel çıktı ve\n * sağdan taştı; kökteki `overflow-x: clip` taşmayı gizlediği için\n * `scrollWidth` ölçümü bunu göstermedi.\n *\n *   <Panel>\n *     <PanelHeader title=\"Son Ödemeler\" meta=\"Son otuz gün\" />\n *     <p className=\"text-base text-body\">Bu dönemde üç ödeme alındı.</p>\n *   </Panel>\n */\nexport function Panel({ className, ...props }: ComponentProps<\"section\">) {\n  return <section className={cn(\"edge-lit min-w-0 rounded-(--ds-radius-lg) bg-surface p-5 sm:p-6\", className)} {...props} />;\n}\n\ntype PanelHeaderProps = {\n  title: ReactNode;\n  /** Başlığın altında tek satırlık künye ya da açıklama. */\n  meta?: ReactNode;\n  /** Sağda tek denetim (buton, bağlantı). */\n  action?: ReactNode;\n  className?: string;\n};\n\nexport function PanelHeader({ title, meta, action, className }: PanelHeaderProps) {\n  return (\n    <header className={cn(\"mb-5 flex flex-wrap items-start justify-between gap-x-4 gap-y-2\", className)}>\n      <div className=\"min-w-0\">\n        <h2 className=\"text-title font-medium\">{title}</h2>\n        {meta ? <p className=\"mt-1 text-small text-muted\">{meta}</p> : null}\n      </div>\n      {action ? <div className=\"shrink-0\">{action}</div> : null}\n    </header>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

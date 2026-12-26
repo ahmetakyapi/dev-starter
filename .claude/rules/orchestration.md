@@ -81,7 +81,7 @@ Gerekçe `knowledge/decisions.md` → "Bağlam Dosyaları".
 ## Context Curation
 
 Her agent sadece ihtiyacı olan bilgiyi alır (`rules/context-curation.md`;
-token bütçeli tam tablo `agents/AGENT_PROTOCOL.md` → Context Curation):
+tam tablo `agents/AGENT_PROTOCOL.md` → Context Curation):
 
 | Agent | Seviye | Ne Okur |
 |-------|--------|---------|

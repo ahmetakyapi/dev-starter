@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Renkli çizgi ikon + başlık + soluk açıklama, satırlar kıl çizgiyle ayrılır. Sergilenen ürün görselinin yanında durur: görsel \"ne\", liste \"neden\" der. Kart ve ikon karesi yok; renk yalnız ikonda (süs), anlam metinde. Lasso referansından (yalnız yapı).",
+          "Renkli çizgi ikon + başlık + soluk açıklama, satırlar kıl çizgiyle ayrılır. Sergilenen ürün görselinin yanında durur: görsel \"ne\", liste \"neden\" der. Kart ve ikon karesi yok; renk yalnız ikonda (süs), anlam metinde.",
       },
     },
   },

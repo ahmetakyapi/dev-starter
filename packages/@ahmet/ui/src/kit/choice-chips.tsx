@@ -26,8 +26,22 @@ import { cn } from "../utils";
  * ("En fazla 4 seçim"): sessiz yok sayma yok. Dokunmatikte 44 piksel,
  * farede 36.
  *
- *   <ChoiceChips legend="Bina Sistemleri" options={[{ value: "gaz", label: "Gazlı Isıtma" }, …]}
- *     value={sistemler} onValueChange={setSistemler} max={6} />
+ *   export function HeatingPicker() {
+ *     const [selected, setSelected] = useState(["gas"]);
+ *     return (
+ *       <ChoiceChips
+ *         legend="Bina Sistemleri"
+ *         options={[
+ *           { value: "gas", label: "Gazlı Isıtma" },
+ *           { value: "solar", label: "Güneş Paneli" },
+ *           { value: "pump", label: "Isı Pompası" },
+ *         ]}
+ *         value={selected}
+ *         onValueChange={setSelected}
+ *         max={2}
+ *       />
+ *     );
+ *   }
  */
 
 export type Choice = { value: string; label: ReactNode };

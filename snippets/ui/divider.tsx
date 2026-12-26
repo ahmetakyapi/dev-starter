@@ -20,6 +20,14 @@ import { cn } from "@/lib/utils";
  * ekran okuyucuya her satırda "ayırıcı" dedirtme.
  *
  * Renk `border-line` (kıl), `strong` yalnızca yoğun tablolarda. Sunucu bileşeni.
+ *
+ * Kullanım:
+ *
+ *   <div className="space-y-3 text-center text-sm text-strong">
+ *     <p>Tek Kullanımlık Bağlantı ile Gir</p>
+ *     <Divider label="ya da" />
+ *     <p>E-posta ile Gir</p>
+ *   </div>
  */
 
 type DividerProps = {

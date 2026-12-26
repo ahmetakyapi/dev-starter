@@ -48,7 +48,7 @@ import { Toaster, toast } from "@/components/ui/toast";
 import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId } from "./_p3-shared";
 
 /**
- * Entegrasyonlar sayfası (MailPulse referansı: yapı ve davranış; ürün, uygulama
+ * Entegrasyonlar sayfası (ürün, uygulama
  * adları ve metinler kurgusal). Izgara: Bağla → izin dökümlü pencere, bağlanınca
  * kart bağlı olur ve bildirim çıkar; bağlı kartın menüsü; "Ayrıntılar" yan
  * panelde Ayarlar / Olaylar / Son hareket.
@@ -80,9 +80,9 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "p", text: "Ödeme ve iade güncellemelerini alır", access: "read" },
     ],
     events: [
-      { id: "yeni", label: "Yeni ücretli abone", hint: "Ad, plan ve kaynak", on: true },
-      { id: "iade", label: "İade yapıldı", hint: "Tutar ve gerekçe", on: true },
-      { id: "kayip", label: "Abonelik iptali", hint: "İptal gerekçesiyle", on: false },
+      { id: "yeni", label: "Yeni Ücretli Abone", hint: "Ad, plan ve kaynak", on: true },
+      { id: "iade", label: "İade Yapıldı", hint: "Tutar ve gerekçe", on: true },
+      { id: "kayip", label: "Abonelik İptali", hint: "İptal gerekçesiyle", on: false },
     ],
     activity: [
       { id: "1", text: "Eşitlendi: 14 müşteri güncellendi", when: "4 dk önce" },
@@ -100,8 +100,8 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "y", text: "Sayfalara bülten parçası ekler", access: "write" },
     ],
     events: [
-      { id: "form", label: "Form gönderildi", hint: "E-posta ve kaynak sayfa", on: true },
-      { id: "yayin", label: "Yazı yayımlandı", hint: "Bülten arşivine ekle", on: true },
+      { id: "form", label: "Form Gönderildi", hint: "E-posta ve kaynak sayfa", on: true },
+      { id: "yayin", label: "Yazı Yayımlandı", hint: "Bülten arşivine ekle", on: true },
     ],
     activity: [{ id: "1", text: "Form gönderildi: /kayit", when: "18 dk önce" }],
   },
@@ -131,9 +131,9 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "m", text: "Seçtiğin kanala ileti yazar", access: "write" },
     ],
     events: [
-      { id: "yeni", label: "Yeni ücretli abone", hint: "Ad, plan ve kaynak", on: true },
-      { id: "kamp", label: "Kampanya gönderildi", hint: "Bir saat sonra açılma oranı", on: true },
-      { id: "cik", label: "Abonelikten çıkış artışı", hint: "Bir günde %2'nin üstü", on: false },
+      { id: "yeni", label: "Yeni Ücretli Abone", hint: "Ad, plan ve kaynak", on: true },
+      { id: "kamp", label: "Kampanya Gönderildi", hint: "Bir saat sonra açılma oranı", on: true },
+      { id: "cik", label: "Abonelikten Çıkış Artışı", hint: "Bir günde %2'nin üstü", on: false },
       { id: "ozet", label: "Haftalık Özet", hint: "Pazartesi 09:00", on: true },
     ],
     activity: [
@@ -150,8 +150,8 @@ const INTEGRATIONS: readonly Integration[] = [
     setup: "Ücretsiz · 5 dk kurulum",
     scopes: [{ id: "o", text: "Olayları belirlediğin adrese gönderir", access: "write" }],
     events: [
-      { id: "abone", label: "Abone olayları", hint: "Kayıt, çıkış, güncelleme", on: true },
-      { id: "kamp", label: "Kampanya olayları", hint: "Gönderim, açılma, tıklama", on: true },
+      { id: "abone", label: "Abone Olayları", hint: "Kayıt, çıkış, güncelleme", on: true },
+      { id: "kamp", label: "Kampanya Olayları", hint: "Gönderim, açılma, tıklama", on: true },
     ],
     activity: [{ id: "1", text: "Son olay 32 sn önce gönderildi", when: "32 sn önce" }],
   },
@@ -165,7 +165,7 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "s", text: "Sipariş ve alıcıları okur", access: "read" },
       { id: "a", text: "Alıcıları abone olarak ekler", access: "write" },
     ],
-    events: [{ id: "s", label: "Yeni sipariş", hint: "Alıcıyı aboneye çevir", on: true }],
+    events: [{ id: "s", label: "Yeni Sipariş", hint: "Alıcıyı aboneye çevir", on: true }],
     activity: [],
   },
   {
@@ -175,7 +175,7 @@ const INTEGRATIONS: readonly Integration[] = [
     description: "Yayın takvimini kampanyalarınla eşle.",
     setup: "Ücretsiz · 2 dk kurulum",
     scopes: [{ id: "t", text: "Etkinlikleri okur ve yazar", access: "write" }],
-    events: [{ id: "t", label: "Gönderim planlandı", hint: "Takvime etkinlik ekle", on: true }],
+    events: [{ id: "t", label: "Gönderim Planlandı", hint: "Takvime etkinlik ekle", on: true }],
     activity: [],
   },
   {
@@ -185,7 +185,7 @@ const INTEGRATIONS: readonly Integration[] = [
     description: "Notlardaki taslakları yazıya çevir ve tek tıkla içe aktar.",
     setup: "Ücretsiz · 2 dk kurulum",
     scopes: [{ id: "n", text: "Seçtiğin sayfaları okur", access: "read" }],
-    events: [{ id: "n", label: "Taslak güncellendi", hint: "Bülten taslağını yenile", on: false }],
+    events: [{ id: "n", label: "Taslak Güncellendi", hint: "Bülten taslağını yenile", on: false }],
     activity: [],
   },
   {
@@ -195,7 +195,7 @@ const INTEGRATIONS: readonly Integration[] = [
     description: "Abone listesini canlı bir tabloya aktar.",
     setup: "Ücretsiz · 1 dk kurulum",
     scopes: [{ id: "t", text: "Tablolara satır yazar", access: "write" }],
-    events: [{ id: "t", label: "Abone eklendi", hint: "Tabloya yeni satır", on: true }],
+    events: [{ id: "t", label: "Abone Eklendi", hint: "Tabloya yeni satır", on: true }],
     activity: [],
   },
   {
@@ -205,7 +205,7 @@ const INTEGRATIONS: readonly Integration[] = [
     description: "Son videolarını her sayıya katıl.",
     setup: "Ücretsiz · 1 dk kurulum",
     scopes: [{ id: "v", text: "Kanal videolarını okur", access: "read" }],
-    events: [{ id: "v", label: "Yeni video", hint: "Sonraki sayıya ekle", on: false }],
+    events: [{ id: "v", label: "Yeni Video", hint: "Sonraki sayıya ekle", on: false }],
     activity: [],
   },
   {
@@ -215,7 +215,7 @@ const INTEGRATIONS: readonly Integration[] = [
     description: "Aylık gelir ve büyüme raporunu dosya olarak al.",
     setup: "Ücretsiz · 2 dk kurulum",
     scopes: [{ id: "r", text: "Raporları oluşturur", access: "write" }],
-    events: [{ id: "r", label: "Aylık rapor", hint: "Ayın ilk günü", on: false }],
+    events: [{ id: "r", label: "Aylık Rapor", hint: "Ayın ilk günü", on: false }],
     activity: [],
   },
   {
@@ -228,7 +228,7 @@ const INTEGRATIONS: readonly Integration[] = [
       { id: "g", text: "Gelir kayıtlarını okur", access: "read" },
       { id: "f", text: "Fatura taslağı oluşturur", access: "write" },
     ],
-    events: [{ id: "f", label: "Fatura taslağı", hint: "Her ödeme için", on: false }],
+    events: [{ id: "f", label: "Fatura Taslağı", hint: "Her ödeme için", on: false }],
     activity: [],
   },
 ];
@@ -237,8 +237,8 @@ const TABS = ["Hepsi", "Bağlı", "Ödemeler", "Web Sitesi", "Analitik", "Toplul
 type Tab = (typeof TABS)[number];
 
 const CURRENCIES = [
-  { value: "try", label: "TRY: Türk lirası" },
-  { value: "usd", label: "USD: ABD doları" },
+  { value: "try", label: "TRY: Türk Lirası" },
+  { value: "usd", label: "USD: ABD Doları" },
   { value: "eur", label: "EUR: Euro" },
 ];
 
@@ -328,7 +328,8 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
   const detailItem = INTEGRATIONS.find((i) => i.id === detail) ?? null;
 
   const grid = (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="@container">
+    <div className="grid gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
       {visible.map((i) => {
         const s = stateOf(state, i.id);
         return (
@@ -347,7 +348,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
             menu={
               s.connected ? (
                 <DropdownMenu>
-                  <DropdownMenuTrigger render={<IconButton icon={MoreHorizontal} aria-label={`${i.name} seçenekleri`} variant="ghost" />} />
+                  <DropdownMenuTrigger render={<IconButton icon={MoreHorizontal} aria-label={`${i.name} Seçenekleri`} variant="ghost" />} />
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem icon={<Plug />} onClick={() => setDetail(i.id)}>
                       Ayrıntılar
@@ -357,22 +358,22 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
                       shortcut="S"
                       onClick={() => {
                         patch(i.id, { lastSync: "Az önce eşitlendi" });
-                        toast.success(`${i.name} eşitlendi`);
+                        toast.success(`${i.name} Eşitlendi`);
                       }}
                     >
-                      Şimdi eşitle
+                      Şimdi Eşitle
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       icon={<Pause />}
                       onClick={() => {
                         patch(i.id, { syncing: false });
-                        toast(`${i.name} eşitlemesi duraklatıldı`);
+                        toast(`${i.name} Eşitlemesi Duraklatıldı`);
                       }}
                     >
-                      Eşitlemeyi duraklat
+                      Eşitlemeyi Duraklat
                     </DropdownMenuItem>
-                    <DropdownMenuItem icon={<Copy />} onClick={() => toast.info("Webhook adresi kopyalandı")}>
-                      Webhook adresini kopyala
+                    <DropdownMenuItem icon={<Copy />} onClick={() => toast.info("Webhook Adresi Kopyalandı")}>
+                      Webhook Adresini Kopyala
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -380,7 +381,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
                       icon={<Unplug />}
                       onClick={() => {
                         patch(i.id, { connected: false });
-                        toast(`${i.name} bağlantısı kesildi`);
+                        toast(`${i.name} Bağlantısı Kesildi`);
                       }}
                     >
                       Bağlantıyı Kes
@@ -392,6 +393,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
           />
         );
       })}
+    </div>
     </div>
   );
 
@@ -420,16 +422,16 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <div className="min-w-0 max-w-full">
           <Tabs
-            aria-label="Entegrasyon grubu"
+            aria-label="Entegrasyon Grubu"
             value={tab}
             onValueChange={(v) => setTab(v as Tab)}
             items={TABS.map((t) => ({ value: t, label: tabLabel(t), panel: null }))}
           />
         </div>
-        <SearchField label="Entegrasyon ara" placeholder="Entegrasyon ara" value={query} onValueChange={setQuery} resultCount={visible.length} className="w-full sm:ml-auto sm:w-64" />
+        <SearchField label="Entegrasyon Ara" placeholder="Entegrasyon Ara" value={query} onValueChange={setQuery} resultCount={visible.length} className="w-full sm:ml-auto sm:w-64" />
       </div>
 
-      <section aria-label="Entegrasyon listesi" className="mt-4">
+      <section aria-label="Entegrasyon Listesi" className="mt-4">
         {visible.length > 0 ? grid : empty}
       </section>
 
@@ -441,7 +443,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
         onOpenChange={(open) => {
           if (!open) setConnecting(null);
         }}
-        title={connecting ? `${connecting.name} uygulamasını bağla` : ""}
+        title={connecting ? `${connecting.name} Uygulamasını Bağla` : ""}
         description={connecting?.description}
         footer={
           <>
@@ -453,11 +455,11 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
               onClick={() => {
                 if (!connecting) return;
                 patch(connecting.id, { connected: true, syncing: true, lastSync: "Az önce eşitlendi" });
-                toast.success(`${connecting.name} bağlandı`, { description: importAll ? (isPayment(connecting) ? "Mevcut müşteriler e-postayla eşleniyor." : "Son 30 günün kayıtları eşitleniyor.") : undefined });
+                toast.success(`${connecting.name} Bağlandı`, { description: importAll ? (isPayment(connecting) ? "Mevcut müşteriler e-postayla eşleniyor." : "Son 30 günün kayıtları eşitleniyor.") : undefined });
                 setConnecting(null);
               }}
             >
-              {connecting ? `${connecting.name} ile bağlan` : "Bağlan"}
+              {connecting ? `${connecting.name} ile Bağlan` : "Bağlan"}
             </Button>
           </>
         }
@@ -479,14 +481,14 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
             <PolicyChecks
               title="Bağlanmadan Önce"
               checks={[
-                { id: "yetki", label: "Yetkilendirme (OAuth) ile bağlanır", detail: "Parola paylaşılmaz.", state: "pass" },
+                { id: "yetki", label: "Yetkilendirme (OAuth) ile Bağlanır", detail: "Parola paylaşılmaz.", state: "pass" },
                 { id: "kapsam", label: `${connecting.scopes.length} izin istenecek`, detail: "Ayrıntıdan her an geri alınır.", state: connecting.scopes.length > 3 ? "warn" : "pass" },
                 { id: "para", label: isPayment(connecting) ? "Para birimi seçili" : "Eşitleme aralığı hazır", state: "pass" },
               ]}
             />
             {isPayment(connecting) ? (
               <>
-                <Select label="Para birimi" items={CURRENCIES} value={currency} onValueChange={(v) => setCurrency(v ?? "try")} />
+                <Select label="Para Birimi" items={CURRENCIES} value={currency} onValueChange={(v) => setCurrency(v ?? "try")} />
                 <p className="-mt-2 text-micro text-muted">Fiyatlar, faturalar ve gelir raporları bu birimi kullanır.</p>
               </>
             ) : null}
@@ -521,7 +523,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
             onClick={() => {
               if (!detailItem) return;
               patch(detailItem.id, { connected: false });
-              toast(`${detailItem.name} bağlantısı kesildi`);
+              toast(`${detailItem.name} Bağlantısı Kesildi`);
               setDetail(null);
             }}
           >
@@ -533,7 +535,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
           <Button
             variant="brand"
             onClick={() => {
-              toast.success("Değişiklikler kaydedildi");
+              toast.success("Değişiklikler Kaydedildi");
               setDetail(null);
             }}
           >
@@ -562,7 +564,7 @@ function DetailBody({ item }: { item: Integration }) {
           label: "Ayarlar",
           panel: (
             <div className="grid gap-3 pt-4">
-              <Select label="Gönderilecek kanal" items={CHANNELS} value={channel} onValueChange={(v) => setChannel(v ?? "yeni")} />
+              <Select label="Gönderilecek Kanal" items={CHANNELS} value={channel} onValueChange={(v) => setChannel(v ?? "yeni")} />
               <p className="text-micro text-muted">Özel kanallara yazmadan önce uygulamayı kanala davet et.</p>
               <PermissionList title="İZİNLER" items={item.scopes} />
             </div>
@@ -606,7 +608,7 @@ function DetailBody({ item }: { item: Integration }) {
               ) : (
                 <p className="rounded-xl bg-surface p-4 text-base text-muted">Henüz hareket yok.</p>
               )}
-              <p className="mt-4 text-micro text-muted">Bağlayan: Ayşe Demir · {APPS[item.id].name} · ÖRNEK VERİ</p>
+              <p className="mt-4 text-micro text-muted">Bağlayan: Ayşe Demir · {APPS[item.id].name} · Örnek Veri</p>
             </div>
           ),
         },

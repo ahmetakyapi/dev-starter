@@ -55,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Hizmet ya da özellik bölümü: ortada tek bir görsel (telefon maketi, ürün çizimi), iki yanında üst üste dizilmiş özellik kartları (tipik 3 + 3). Kart yumuşak köşeli yüzey, kıl halka, soluk ikon, başlık ve iki üç satırlık açıklama; ağır gölge yok. `md` altında görsel üste çıkar, kartlar tek ya da iki sütun. İki `ul`, kart `li`; görsel `mediaLabel` yoksa süs. `glow` görselin arkasına birincil renkten yumuşak ışık. Sunucu bileşeni. Işıltı turundan (yalnız dil ve davranış).",
+          "Hizmet ya da özellik bölümü: ortada tek bir görsel (telefon maketi, ürün çizimi), iki yanında üst üste dizilmiş özellik kartları (tipik 3 + 3). Kart yumuşak köşeli yüzey, kıl halka, soluk ikon, başlık ve iki üç satırlık açıklama; ağır gölge yok. `md` altında görsel üste çıkar, kartlar tek ya da iki sütun. İki `ul`, kart `li`; görsel `mediaLabel` yoksa süs. `glow` görselin arkasına birincil renkten yumuşak ışık. Sunucu bileşeni. Işıltı turu.",
       },
     },
   },

@@ -39,9 +39,14 @@ import { cn } from "@/lib/utils";
  * kullanımlık giriş bağlantısı gider. Eylem başarıda `{ sentTo: email }`
  * döndürür, form yerini "Bağlantıyı Gönderdik" paneline bırakır (başlık
  * odak alır, `role="status"`); "Başka Adres Kullan" forma döner.
- * `sentAction` panelin eylem yuvası (ör. "E-Postayı Aç"). Örnek uygulama ve
+ * `sentAction` panelin eylem yuvası (ör. "E-postayı Aç"). Örnek uygulama ve
  * Storybook bunu kullanır: şifre alanı olmayan form gönderilip kaybolunca
  * tarayıcı "şifre kaydedilsin mi?" diye sormaz.
+ *
+ *   <AuthCard
+ *     action={async (_, data) => ({ email: String(data.get("email")), error: "E-posta ya da şifre hatalı." })}
+ *     forgotHref="/sifre"
+ *   />
  */
 
 export type AuthState = {
@@ -213,7 +218,7 @@ export function AuthCard({
 
           <div className="grid gap-1.5">
             <label htmlFor={`${id}-email`} className="text-small font-semibold text-strong">
-              E-Posta
+              E-posta
             </label>
             <input
               id={`${id}-email`}
@@ -225,7 +230,7 @@ export function AuthCard({
               defaultValue={state.email}
               // Sunucudan dönen e-posta yeni bir değer: alan yeniden doldurulsun.
               key={state.email ?? ""}
-              placeholder="ad@alanadi.com"
+              placeholder="ad@alanadi.example"
               aria-invalid={emailError ? true : undefined}
               aria-describedby={emailError ? `${id}-email-error` : undefined}
               className={FIELD}

@@ -666,14 +666,14 @@ export function RaporlarPage({ params, go }: PageProps) {
         <Panel id="ozet-saidi" title="SAIDI / SAIFI Hesap Dökümü · Son 30 Gün" note="Yalnız plansız ve 3 dakikayı aşan (uzun) kesintiler sayılır; payda aktif abone sayısıdır. ÖRNEK kural: yürürlükteki tanım doğrulanmalı.">
           <dl className="grid h-full auto-rows-fr gap-px overflow-hidden rounded-b-2xl bg-line-soft sm:grid-cols-2">
             {[
-              ["Payda: aktif abone", fmtNum(brk.denominator)],
-              ["Uzun kesinti (sayılan)", fmtNum(brk.longCount)],
-              ["Kısa kesinti (sayılmayan)", fmtNum(brk.shortCount)],
-              ["Etkilenen abone (toplam)", fmtNum(brk.interruptions)],
+              ["Payda: Aktif Abone", fmtNum(brk.denominator)],
+              ["Uzun Kesinti (Sayılan)", fmtNum(brk.longCount)],
+              ["Kısa Kesinti (Sayılmayan)", fmtNum(brk.shortCount)],
+              ["Etkilenen Abone (Toplam)", fmtNum(brk.interruptions)],
               ["Abone × dakika", fmtNum(brk.customerMinutes)],
               ["SAIFI = etkilenen ÷ payda", fmtDec(rel30.saifi, 2)],
               ["SAIDI = abone·dk ÷ payda", `${fmtDec(rel30.saidi, 1)} dk`],
-              ["Ortalama onarım (MTTR)", fmtDur(rel30.mttr)],
+              ["Ortalama Onarım (MTTR)", fmtDur(rel30.mttr)],
             ].map(([k, v]) => (
               <div key={k} className="bg-overlay p-3.5">
                 <dt className="text-small text-muted">{k}</dt>
@@ -686,12 +686,12 @@ export function RaporlarPage({ params, go }: PageProps) {
         <Panel id="ozet-kalite" title="Ticari Kalite Göstergeleri" note="Süreler başvuru, çağrı ve itiraz kayıtlarından hesaplanır; hedefler ÖRNEK.">
           <dl className="grid flex-1 auto-rows-fr gap-px bg-line-soft sm:grid-cols-2">
             {[
-              ["Başvurudan enerjilendirmeye", quality.appFinished ? `${fmtDec(quality.appDays, 1)} gün` : "Veri yok", `${quality.appFinished} tamamlanan başvuru`],
-              ["Açık başvuru yaşı (ort.)", quality.openApps ? `${fmtDec(quality.openAppAge, 1)} gün` : "—", `${quality.openApps} açık başvuru`],
-              ["Açık çağrı bekleme (ort.)", quality.callOpen ? fmtDur(Math.round(quality.callWait)) : "—", `${quality.callOpen} açık çağrı`],
-              ["SLA aşan çağrı", fmtNum(quality.callSlaOver), "Çözüm hedefini geçen açık çağrı"],
-              ["Açık itiraz", fmtNum(quality.disputeOpen), "Yanıt süresi 15 gün (ÖRNEK)"],
-              ["Süresi aşan itiraz", fmtNum(quality.disputeLate), quality.disputeLate ? "Öncelikle yanıtlanmalı" : "Gecikme yok"],
+              ["Başvurudan Enerjilendirmeye", quality.appFinished ? `${fmtDec(quality.appDays, 1)} gün` : "Veri yok", `${quality.appFinished} tamamlanan başvuru`],
+              ["Açık Başvuru Yaşı (Ort.)", quality.openApps ? `${fmtDec(quality.openAppAge, 1)} gün` : "—", `${quality.openApps} açık başvuru`],
+              ["Açık Çağrı Bekleme (Ort.)", quality.callOpen ? fmtDur(Math.round(quality.callWait)) : "—", `${quality.callOpen} açık çağrı`],
+              ["SLA Aşan Çağrı", fmtNum(quality.callSlaOver), "Çözüm hedefini geçen açık çağrı"],
+              ["Açık İtiraz", fmtNum(quality.disputeOpen), "Yanıt süresi 15 gün (ÖRNEK)"],
+              ["Süresi Aşan İtiraz", fmtNum(quality.disputeLate), quality.disputeLate ? "Öncelikle yanıtlanmalı" : "Gecikme yok"],
             ].map(([k, v, f]) => (
               <div key={k} className="bg-overlay p-3.5">
                 <dt className="text-small text-muted">{k}</dt>

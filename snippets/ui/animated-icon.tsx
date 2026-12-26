@@ -19,7 +19,12 @@ import { cn } from "@/lib/utils";
  * İkon her zaman `aria-hidden` (adı butonun). Hareketi azaltan kullanıcıda
  * hiç oynamaz. Sunucu bileşeni: yalnız CSS.
  *
- *   <button className="group …"><AnimatedIcon icon={Bell} motion="ring" /> Bildirimler</button>
+ *   import { Bell } from "lucide-react";
+ *
+ *   <button type="button" className="group inline-flex items-center gap-2 text-sm font-medium text-strong">
+ *     <AnimatedIcon icon={Bell} motion="ring" />
+ *     Bildirimler
+ *   </button>
  */
 
 const CSS = `

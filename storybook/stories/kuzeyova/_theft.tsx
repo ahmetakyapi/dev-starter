@@ -382,7 +382,7 @@ function LeakDetail({ l, go, can }: { l: LeakCase; go: PageProps["go"]; can: boo
         <div className="grid gap-5 xl:grid-cols-5">
           <Panel id="kd-tuketim" title="Son 12 Ay Tüketim" note="Düşüş ya da sıçrama kaçağın başladığı dönemi işaret eder (kWh)." className="xl:col-span-3">
             <div className="p-4 sm:p-5">
-              {series.values.length ? <LineChart title={`${cust.name} aylık tüketim`} labels={series.labels} series={[{ label: "Tüketim", values: series.values, series: 1 }]} unit="kWh" showToggles={false} markers /> : <EmptyStateX title="Okuma Geçmişi Yok" hint="Bu sayaç için doğrulanmış okuma bulunmuyor." />}
+              {series.values.length ? <LineChart title={`${cust.name} Aylık Tüketim`} labels={series.labels} series={[{ label: "Tüketim", values: series.values, series: 1 }]} unit="kWh" showToggles={false} markers /> : <EmptyStateX title="Okuma Geçmişi Yok" hint="Bu sayaç için doğrulanmış okuma bulunmuyor." />}
             </div>
           </Panel>
           <Panel id="kd-olay" title="Sayaç Olay Günlüğü" note={events.length > 4 ? `Son 4 olay; 90 günde toplam ${fmtNum(events.length)}.` : "Kapak açma, manyetik alan, gerilim ve saat olayları."} className="xl:col-span-2">

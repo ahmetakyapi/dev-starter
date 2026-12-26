@@ -22,7 +22,7 @@ import {
 import { CARD, Well, useApp } from "./_ui";
 
 /**
- * Pano eki (Plotline, baobun ve Axon turları): talepleri haftanın gününe ve
+ * Pano eki: talepleri haftanın gününe ve
  * kanala göre yığan sütun grafiği, takvimden "Sıradakiler" listesi ve
  * hedeflerin çentikli gidişatı. Hepsi `periodStats` ve takvim verisinden
  * türer; elle yazılmış sayı yok.
@@ -81,7 +81,7 @@ export function UpcomingCard({ className }: { className?: string }) {
       <h3 id="pano-siradakiler" className="text-read font-semibold text-strong">
         Sıradaki Etkinlikler
       </h3>
-      <ScheduleList label="Takvimdeki sıradaki etkinlikler" items={items} className="mt-1" />
+      <ScheduleList label="Takvimdeki Sıradaki Etkinlikler" items={items} className="mt-1" />
     </Well>
   );
 }

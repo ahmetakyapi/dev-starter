@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
  * `scroll`: liste sayfanın tepesindeyse varsayılan (true) doğru, yeni sayfa
  * başından okunur. Liste sayfanın ortasında bir panelse `scroll={false}` ve
  * listenin başına bir çapa (`#liste`) daha iyi.
+ *
+ *   <Pagination page={3} pageCount={12} hrefFor={(page) => `?sayfa=${page}`} />
  */
 
 type PaginationProps = {

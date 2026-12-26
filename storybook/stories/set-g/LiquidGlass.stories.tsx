@@ -58,7 +58,7 @@ export const Auto: Story = {
   name: "Tema Tonu (Otomatik)",
   render: () => (
     <Frame>
-      <LiquidGlassButton>Düz zeminde: yalnız kenar ve buğu</LiquidGlassButton>
+      <LiquidGlassButton>Düz Zeminde: Yalnız Kenar ve Buğu</LiquidGlassButton>
     </Frame>
   ),
 };

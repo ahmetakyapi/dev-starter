@@ -89,7 +89,7 @@ export const GlobalErrorPage: Story = {
   render: (args, { globals }) => (
     <main className="grid min-h-dvh place-items-center p-4">
       <iframe
-        title="Genel hata sayfası"
+        title="Genel Hata Sayfası"
         style={{ colorScheme: globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light" }}
         className="h-[32rem] w-full max-w-3xl rounded-2xl border border-line bg-surface"
         srcDoc={`<!doctype html>${renderToStaticMarkup(<GlobalError {...args} />)}`}

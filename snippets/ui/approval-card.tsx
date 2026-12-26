@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils";
 
 /**
  * İnsan onayı: ajan (ya da bir iş akışı) etkili bir eylemden önce durur ve
- * kararı insana bırakır. "Ece Doğan'a Muhasebe klasörüne erişim verilsin mi?"
+ * kararı insana bırakır. "Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?"
  * Kart ne olacağını (sonuç cümlesi), kimi etkilediğini (kişi çipleri) ve
  * kararın kayda geçtiğini ("Bu karar denetim günlüğüne yazılır.") tek bakışta
  * söyler; isteğe not alanı kararın gerekçesini taşır.
  *
- * Sakin Akış turu (kişisel portfolyo dili); yalnız davranış, kod alınmadı.
+ * Sakin Akış turu (kişisel portfolyo dili).
  *
  * NE ZAMAN: geri alınması zor ya da başkasını etkileyen eylem: erişim verme,
  * para iadesi, toplu e-posta, kayıt silme. Konuşma ya da talep akışının
@@ -43,10 +43,10 @@ import { cn } from "@/lib/utils";
  *
  *   <ApprovalCard
  *     icon={<FolderLock />}
- *     title="Ece Doğan'a Muhasebe klasörüne erişim verilsin mi?"
+ *     title="Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?"
  *     description="Ece klasördeki 214 faturayı görebilecek ve yeni dosya yükleyebilecek."
  *     people={[{ name: "Ece Doğan" }]}
- *     onDecision={(d, note) => kararıGönder(d, note)}
+ *     onDecision={async () => {}}
  *   />
  */
 
@@ -239,7 +239,7 @@ export function ApprovalCard({
         <div role="status" className="contents">
           {decided && (
             <div className="grid gap-2 border-t border-line-soft pt-4">
-              <p data-decision-result="" tabIndex={-1} className="flex w-fit flex-wrap items-center gap-2 rounded-sm text-small">
+              <p data-decision-result="" tabIndex={-1} className="-mx-1.5 flex w-fit flex-wrap items-center gap-2 rounded-md px-1.5 py-1 text-small">
                 <span
                   aria-hidden
                   className={cn(

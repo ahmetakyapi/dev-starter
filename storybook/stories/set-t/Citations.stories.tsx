@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yanıt içi kaynak işaretleri: `Cite` üst simge butonu (fare ve odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList`. İşarete basınca liste açılır, ilgili kaynağın bağlantısı odaklanır ve satır kısa süre vurgulanır. Kaynaklar akarken sırayla eklenebilir; kaynağı gelmemiş işaret bekler. Bağlantılar `rel=\"noreferrer\"`. Örnek kaynaklar uydurmadır. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Yanıt içi kaynak işaretleri: `Cite` üst simge butonu (fare ve odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList`. İşarete basınca liste açılır, ilgili kaynağın bağlantısı odaklanır ve satır kısa süre vurgulanır. Kaynaklar akarken sırayla eklenebilir; kaynağı gelmemiş işaret bekler. Bağlantılar `rel=\"noreferrer\"`. Örnek kaynaklar uydurmadır. Canlı Karo turu.",
       },
     },
   },

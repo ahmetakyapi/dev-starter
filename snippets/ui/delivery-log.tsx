@@ -21,7 +21,16 @@ import { cn } from "@/lib/utils";
  * besleyenin işi: satırı yeni durumuyla geri ver. Düşerse satır söyler.
  * Aynı olay iki kez gidebilir; alıcı olay kimliğiyle ayıklamalı.
  *
- *   <DeliveryLog title="Sipariş Webhook'u" target="api.ornek.com/pusula" hours={h} deliveries={d} onRetry={retry} />
+ *   <DeliveryLog
+ *     title="Sipariş Webhook'u"
+ *     target="api.ornek.example/siparis"
+ *     hours={[{ ok: 42, failed: 0 }, { ok: 38, failed: 2 }, { ok: 51, failed: 0 }, { ok: 47, failed: 1 }]}
+ *     deliveries={[
+ *       { id: "1", status: 200, event: "siparis.olusturuldu", duration: "142 ms", time: "14:32" },
+ *       { id: "2", status: 500, event: "siparis.odendi", duration: "3,1 sn", time: "14:10" },
+ *     ]}
+ *     onRetry={async () => {}}
+ *   />
  */
 
 export type Delivery = {

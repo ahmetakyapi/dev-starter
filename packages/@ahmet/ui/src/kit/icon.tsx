@@ -13,6 +13,9 @@ import { cn } from "../utils";
  *
  * Boyut ölçeği metinle eşleşir: sm → text-small/base satırı, md → read,
  * lg → başlık. Piksel yazma; ölçeği büyütmek gerekirse buraya ekle.
+ *
+ *   import { Bell } from "lucide-react";
+ *   <Icon icon={Bell} size="md" className="text-strong" />
  */
 
 export const ICON_SIZES = { sm: 16, md: 20, lg: 24 } as const;

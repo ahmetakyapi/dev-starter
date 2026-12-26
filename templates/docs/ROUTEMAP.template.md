@@ -24,7 +24,7 @@
 
 | Adım | Açıklama | Durum | Çıktı |
 |------|----------|-------|-------|
-| P1 | Discovery & Brainstorm | NOT_STARTED | decisions.md |
+| P1 | Discovery & Brainstorm | NOT_STARTED | Kararlar Logu |
 | P2 | Product Definition | NOT_STARTED | PRODUCT.md |
 | P3 | Architecture Design | NOT_STARTED | ARCHITECTURE.md |
 | P4 | Screen Design | NOT_STARTED | SCREENS.md |

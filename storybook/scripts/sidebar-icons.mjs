@@ -11,6 +11,29 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import * as L from 'lucide-react'
 
+/**
+ * Top level rows in sidebar order (same as preview.tsx → storySort). The first
+ * row of a section carries its label.
+ */
+const TOP = [
+  ['cover--overview', 'House', 'Başla'],
+  ['start--overview', 'Rocket'],
+  ['heroes--overview', 'Presentation', 'Örnekler'],
+  ['landings--overview', 'Globe'],
+  ['sections--overview', 'Rows3'],
+  ['screens--overview', 'Monitor'],
+  ['projects--overview', 'LayoutGrid'],
+  ['pusula', 'Compass'],
+  ['portal', 'Zap'],
+  ['components--overview', 'Grid3x3', 'Kütüphane'],
+  ['bileşenler', 'Blocks'],
+  ['grafikler', 'ChartColumn'],
+  ['bloklar', 'Layers'],
+  ['tema', 'Palette'],
+  ['her-şey-bir-arada', 'LibraryBig'],
+  ['arşiv', 'Archive'],
+]
+
 // Grup ve sayfa satırları (kimlik aynen)
 const NODES = {
   'bileşenler-temel': 'Shapes', 'bileşenler-butonlar': 'MousePointerClick', 'bileşenler-form': 'TextCursorInput',
@@ -29,7 +52,7 @@ const NODES = {
 // Bileşen, grafik, blok ve ekran satırları: hikaye kimliğinin `--` öncesi
 const COMPONENTS = {
   // Temel
-  avatar: 'CircleUser', divider: 'SeparatorHorizontal', 'empty-state-template': 'Inbox', button: 'RectangleHorizontal',
+  avatar: 'CircleUser', divider: 'SeparatorHorizontal', button: 'RectangleHorizontal',
   field: 'TextCursorInput', panel: 'PanelTop', badge: 'Tag', 'page-header': 'Heading1', 'theme-toggle': 'SunMoon', reactions: 'SmilePlus',
   // Butonlar
   'hold-button': 'Fingerprint', 'like-button': 'Heart', 'morph-icon': 'Shuffle', 'split-button': 'SquareSplitHorizontal',
@@ -41,7 +64,7 @@ const COMPONENTS = {
   'input-otp': 'KeyRound', 'file-dropzone': 'Upload', dial: 'Gauge', 'tag-input': 'Hash', chip: 'Filter',
   'requirement-list': 'ListTodo', 'quick-poll': 'Vote', 'signature-pad': 'Signature', 'permission-list': 'ShieldCheck',
   'lever-card': 'SlidersVertical', 'channel-matrix': 'Grid3x3', slider: 'SlidersHorizontal', 'assignee-picker': 'UserPlus',
-  'password-field': 'LockKeyhole', textarea: 'AlignLeft', input: 'TextCursor', checkbox: 'SquareCheck', 'example-form': 'ClipboardList',
+  'password-field': 'LockKeyhole', textarea: 'AlignLeft', input: 'TextCursor', checkbox: 'SquareCheck',
   rating: 'Star', 'color-picker': 'Pipette', 'time-field': 'Clock', 'time-scrubber': 'Clock3', 'number-field': 'Binary',
   'radio-group': 'CircleDot', 'option-cards': 'LayoutList', 'date-calendar': 'Calendar', 'date-range-presets': 'CalendarRange',
   'date-picker': 'CalendarDays', 'wheel-picker': 'GalleryVertical',
@@ -95,23 +118,15 @@ const COMPONENTS = {
   dissolve: 'Wind', 'tilt-card': 'Rotate3d', 'border-beam': 'ScanLine', 'scroll-focus': 'ScrollText', burst: 'PartyPopper',
   magnetic: 'Magnet', terminal: 'Terminal',
   // Grafikler
-  'sankey-chart': 'Waypoints', 'activity-rings': 'CircleDashed', 'area-chart': 'ChartArea', 'dashboard-analytics': 'LayoutDashboard',
+  'sankey-chart': 'Waypoints', 'activity-rings': 'CircleDashed', 'area-chart': 'ChartArea',
   'stage-flow': 'Workflow', 'stage-bars': 'ChartBarBig', 'combo-chart': 'ChartColumnBig', 'region-map': 'MapPinned',
   'line-chart': 'ChartLine', 'bar-list': 'ChartBar', 'chart-card': 'ChartNoAxesCombined', 'ring-chart': 'ChartPie',
   'funnel-chart': 'Filter', heatmap: 'Grid3x3', 'treemap-chart': 'LayoutPanelLeft', 'path-graph': 'Route',
-  'candlestick-chart': 'ChartCandlestick', 'radar-chart': 'Radar', 'scatter-chart': 'ChartScatter', 'dashboard-sales': 'ReceiptText',
+  'candlestick-chart': 'ChartCandlestick', 'radar-chart': 'Radar', 'scatter-chart': 'ChartScatter',
   'bar-chart': 'ChartColumn', 'forecast-chart': 'ChartSpline', 'gauge-chart': 'Gauge', 'stacked-bar-chart': 'ChartColumnStacked',
   // Bloklar
   'agent-plan': 'ListTodo', 'settings-dialog': 'Settings', 'auth-card': 'LogIn', 'app-shell': 'PanelLeft',
   'chat-thread': 'MessagesSquare', 'chat-composer': 'SendHorizontal', 'palette-switcher': 'Palette',
-  // Ekranlar
-  'landing-sections': 'LayoutTemplate', landing: 'Globe', 'landing-hero': 'Presentation', 'sample-agent-spend': 'Wallet',
-  'settings-page': 'Settings', 'multi-agent-chat': 'Users', 'sample-integrations': 'Plug', 'sample-night-studio': 'MoonStar',
-  'inbox-page': 'Inbox', 'sign-in-page': 'LogIn', 'sample-exception': 'OctagonAlert', 'sample-heroes': 'Presentation',
-  'sample-cards': 'LayoutGrid', 'sample-record-desk': 'Archive', 'sample-properties': 'House', 'sample-approvals': 'CircleCheckBig',
-  'sample-automations': 'Bot', 'sample-project': 'FolderKanban', 'system-pages': 'FileWarning', 'sample-templates': 'LayoutTemplate',
-  'sample-forecast': 'TrendingUp', 'sample-sections': 'Rows3', 'sample-compliance': 'ShieldCheck', 'ai-chat': 'MessageCircle',
-  'sample-help-center': 'LifeBuoy', 'sample-moving-guide': 'Truck',
 }
 
 // Pusula ve Portal ekranları: hikaye adı (`--` sonrası)
@@ -148,7 +163,7 @@ const icon = (name) => {
 }
 
 // Aynı ikon tek değişkende; satır yalnız `--ds-icon` taşır (özel özellik ikon sütununa miras geçer).
-const names = [...new Set([...rows.map(([, n]) => n), FALLBACK])]
+const names = [...new Set([...rows.map(([, n]) => n), ...TOP.map(([, n]) => n), FALLBACK])]
 const varOf = (n) => `--ds-i-${n.replace(/[A-Z]/g, (c, i) => (i ? '-' : '') + c.toLowerCase())}`
 const ICON = `${PREFIX} .sidebar-item[data-parent-id] > :is(a, button) > div:first-child`
 let css = `  /* İkonlu kenar çubuğu: üreten scripts/sidebar-icons.mjs (lucide → maske); elle düzenleme.
@@ -164,6 +179,25 @@ let css = `  /* İkonlu kenar çubuğu: üreten scripts/sidebar-icons.mjs (lucid
   }
   ${PREFIX} .sidebar-item[data-parent-id][data-selected="true"] > :is(a, button) > div:first-child::after { opacity: 1; background: currentColor; width: 15px; }
 `
+const ROOT = `${PREFIX} .sidebar-item:not([data-parent-id])`
+css += `  ${ROOT} { position: relative; margin-top: 2px; }
+  ${ROOT} > :is(a, button) { font: 600 13.5px/1.3 "Schibsted Grotesk", "Inter", sans-serif; letter-spacing: -0.005em; }
+  ${ROOT} > :is(a, button) > div:first-child > svg { display: none; }
+  ${ROOT} > :is(a, button) > div:first-child::after {
+    content: ""; display: block; flex: none; width: 15px; height: 15px; margin-inline-end: 2px; background: currentColor; opacity: 0.62;
+    -webkit-mask: var(--ds-icon) center / contain no-repeat; mask: var(--ds-icon) center / contain no-repeat;
+  }
+  /* Pages have no expand arrow: line them up with the icon column of the groups. */
+  ${ROOT} > a > div:first-child { margin-inline-start: 18px; }
+`
+for (const [id, name, section] of TOP) {
+  const row = `${PREFIX} .sidebar-item[data-item-id="${id}"]`
+  css += `  ${row} { --ds-icon: var(${varOf(name)}); }\n`
+  // The label sits above the row, so the row must not clip.
+  if (section)
+    css += `  ${row} { margin-top: 40px; overflow: visible; }
+  ${row}::after { content: "${section}"; position: absolute; inset-inline-start: 10px; top: -21px; pointer-events: none; font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }\n`
+}
 for (const [s, n] of rows) css += `  ${PREFIX} .sidebar-item${s} { --ds-icon: var(${varOf(n)}); }\n`
 
 const file = new URL('../.storybook/manager-head.html', import.meta.url)

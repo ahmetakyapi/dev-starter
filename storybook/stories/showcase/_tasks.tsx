@@ -168,7 +168,7 @@ export function GorevlerPage() {
             ) : null}
           </Well>
 
-          {/* Ekip kararı: panodaki "Kış sezonu fiyat listesi taslağı" (son tarih 6 Kas) için; seçenekler Ayarlar'daki %12 indirim sınırıyla tutarlı. */}
+          {/* Ekip kararı: panodaki "Kış Sezonu Fiyat Listesi Taslağı" (son tarih 6 Kas) için; seçenekler Ayarlar'daki %12 indirim sınırıyla tutarlı. */}
           <Well labelledBy="gorev-karar" className="lg:col-span-2">
             <WellTitle id="gorev-karar" hint="Panodaki işe bağlı küçük kararlar.">
               Ekip Kararı
@@ -176,12 +176,12 @@ export function GorevlerPage() {
             {/* Anket + bağlam: kuyu tam genişlik, sağ yarı boş kalmasın; bağlam panodaki CANLI karttan (kolon taşınınca değişir). */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
               <QuickPoll
-                question="Kış sezonu fiyat listesinde bayi indirimi kaç olsun?"
+                question="Kış Sezonu Fiyat Listesinde Bayi İndirimi Kaç Olsun?"
                 meta={"Mert Aksoy soruyor · Kış sezonu fiyat listesi taslağı · 6\u00a0Kas'a\u00a0kadar"}
                 options={[
-                  { id: "8", label: "%8 · marjı korumak için" },
-                  { id: "10", label: "%10 · hacim artışı için" },
-                  { id: "12", label: "%12 · satış kuralının sınırı" },
+                  { id: "8", label: "%8 · Marjı Korumak için" },
+                  { id: "10", label: "%10 · Hacim Artışı için" },
+                  { id: "12", label: "%12 · Satış Kuralının Sınırı" },
                 ]}
                 counts={POLL_COUNTS}
                 value={vote}

@@ -31,10 +31,6 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Otomasyonlar/ })).toBeInTheDocument();
-    // Dönem değişince grafiğin alt notu döner; sonunda varsayılana dönülür (hikaye "Hepsi" ve 7 günle açık kalır).
-    await userEvent.click(canvas.getByRole("radio", { name: "30 gün" }));
-    await expect(canvas.getByText("Son 30 gün, otomasyona göre")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("radio", { name: "7 gün" }));
   },
 };
 
@@ -48,5 +44,17 @@ export const Paused: Story = {
     const list = canvas.queryByRole("list", { name: "Bütün Otomasyonlar" });
     if (table) await expect(within(table).getAllByRole("row")).toHaveLength(3);
     else await expect(within(list!).getAllByRole("listitem")).toHaveLength(2);
+  },
+};
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Otomasyonlar/ })).toBeInTheDocument();
+    // Dönem değişince grafiğin alt notu döner; sonunda varsayılana dönülür (hikaye "Hepsi" ve 7 günle açık kalır).
+    await userEvent.click(canvas.getByRole("radio", { name: "30 Gün" }));
+    await expect(canvas.getByText("Son 30 gün, otomasyona göre")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("radio", { name: "7 Gün" }));
   },
 };

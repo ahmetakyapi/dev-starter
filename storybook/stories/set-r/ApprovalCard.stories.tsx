@@ -12,13 +12,13 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ajanın etkili bir eylemden önce durup kararı insana bıraktığı an: soru başlığı, sonuç cümlesi, etkilenenler, \"Bu karar denetim günlüğüne yazılır.\" satırı, isteğe not, Reddet / Onayla. Karar yalnız çağırana iletilir (`onDecision`); eylemi sunucu, yetkiyi kendisi denetleyerek yapar (`rules/agentic-ui.md` § 2). Konuşma içindeki tek satırlık hali `ApprovalStrip`. Sakin Akış turundan (yalnız davranış).",
+          "Ajanın etkili bir eylemden önce durup kararı insana bıraktığı an: soru başlığı, sonuç cümlesi, etkilenenler, \"Bu karar denetim günlüğüne yazılır.\" satırı, isteğe not, Reddet / Onayla. Karar yalnız çağırana iletilir (`onDecision`); eylemi sunucu, yetkiyi kendisi denetleyerek yapar (`rules/agentic-ui.md` § 2). Konuşma içindeki tek satırlık hali `ApprovalStrip`. Sakin Akış turu.",
       },
     },
   },
   args: {
     icon: <FolderLock />,
-    title: "Ece Doğan'a Muhasebe klasörüne erişim verilsin mi?",
+    title: "Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?",
     description: (
       <>
         <p>Ece klasördeki 214 faturayı görebilecek ve yeni dosya yükleyebilecek.</p>
@@ -41,7 +41,7 @@ export const Default: Story = {
   name: "Varsayılan",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("region", { name: "Ece Doğan'a Muhasebe klasörüne erişim verilsin mi?" })).toBeInTheDocument();
+    await expect(canvas.getByRole("region", { name: "Ece Doğan'a Muhasebe Klasörüne Erişim Verilsin mi?" })).toBeInTheDocument();
     await expect(canvas.getByRole("list", { name: "Etkilenenler" })).toHaveTextContent("Ece Doğan");
     await userEvent.type(canvas.getByLabelText("Not"), "Ay sonu kapanışı için.");
     canvas.getByRole("button", { name: "Onayla" }).focus();
@@ -57,7 +57,7 @@ export const Refund: Story = {
   name: "Birden Çok Kişi, Bekleyen Gönderim",
   args: {
     icon: <ReceiptText />,
-    title: "Dört müşteriye toplam 2.480 ₺ iade yapılsın mı?",
+    title: "Dört Müşteriye Toplam 2.480 ₺ İade Yapılsın mı?",
     description: <p>Ödemesi iki kez çekilen siparişler iade edilir; müşterilere bilgi e-postası gider.</p>,
     people: [{ name: "Selin Başaran" }, { name: "Kerem Arıkan" }, { name: "Onur Tekin" }, { name: "Deniz Aydın" }],
     note: false,

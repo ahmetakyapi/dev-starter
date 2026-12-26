@@ -5,8 +5,8 @@ import { cn } from "../utils";
 
 /**
  * Güven satırı: birincil eylemin hemen altında, küçük ikon ve noktayla
- * ayrılmış kısa güvenceler. Ribbon her indirme butonunun altına aynı
- * satırı koyar ("Apple onaylı · Geliştirici kimliğiyle imzalı · Gatekeeper'dan
+ * ayrılmış kısa güvenceler. İndirme butonunun altında
+ * ("Apple onaylı · Geliştirici kimliğiyle imzalı · Gatekeeper'dan
  * temiz açılır"); tıklamadan hemen önceki "güvenli mi?" sorusunu orada,
  * butonun dibinde yanıtlar. Ödeme butonunun altında "Ödeme Stripe
  * güvencesinde", kayıtta "Kart gerekmez · 2 dakikada kurulum".

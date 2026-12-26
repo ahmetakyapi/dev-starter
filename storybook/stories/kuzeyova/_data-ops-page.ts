@@ -103,8 +103,8 @@ export const outageCountByRegion = (outages: readonly Outage[], days = 30) => {
 };
 
 export const ETA_CHOICES = [30, 60, 90, 120, 180, 240] as const;
-export const OUTAGE_CAUSES = ["Kablo arızası", "Trafo aşırı yüklenme", "Fırtına, hat kopması", "Kuş teması", "Ağaç dalı teması", "Hatalı üçüncü kişi müdahalesi", "Izgara parçası arızası"] as const;
-export const PLAN_CAUSES = ["Hat bakımı", "Trafo değişimi", "Yeni şebeke bağlantısı", "Direk değişimi"] as const;
+export const OUTAGE_CAUSES = ["Kablo Arızası", "Trafo Aşırı Yüklenme", "Fırtına, Hat Kopması", "Kuş Teması", "Ağaç Dalı Teması", "Hatalı Üçüncü Kişi Müdahalesi", "Izgara Parçası Arızası"] as const;
+export const PLAN_CAUSES = ["Hat Bakımı", "Trafo Değişimi", "Yeni Şebeke Bağlantısı", "Direk Değişimi"] as const;
 export const OUTAGES_BASE = OUTAGES;
 
 /* --- Çağrı ------------------------------------------------------------------- */

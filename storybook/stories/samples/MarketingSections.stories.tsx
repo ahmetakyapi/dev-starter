@@ -1,8 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, within } from "storybook/test";
-import { FeatureTiles, NumbersAndQuote, Process as ProcessSection, SkyColumns, Stories } from "./_sections";
 import type { ReactNode } from "react";
 
+import { FeatureTiles } from "./_section-feature-tiles";
+import { NumbersAndQuote } from "./_section-numbers-quote";
+import { Process as ProcessSection } from "./_section-process";
+import { SkyColumns } from "./_section-sky-columns";
+import { Stories } from "./_section-customer-stories";
 const Page = ({ children }: { children: ReactNode }) => (
   <div className="min-h-dvh bg-page text-body">
     <main>{children}</main>
@@ -63,7 +67,7 @@ export const Process: Story = {
       <ProcessSection />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Koyu bölümde solda başlık, sağda dolan dikey ray (Synais). `StepRail tone=\"dark\"`." } } },
+  parameters: { docs: { description: { story: "Koyu bölümde solda başlık, sağda dolan dikey ray. `StepRail tone=\"dark\"`." } } },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole("list", { name: "Süreç" })).toBeInTheDocument();
   },
@@ -76,7 +80,7 @@ export const NumbersAndQuoteStory: Story = {
       <NumbersAndQuote />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Solda başlık, sağda tek alıntı; altında dört büyük sayı (Synais). `StoryCard`, `StatStrip`; sayılar örnek." } } },
+  parameters: { docs: { description: { story: "Solda başlık, sağda tek alıntı; altında dört büyük sayı. `StoryCard`, `StatStrip`; sayılar örnek." } } },
 };
 
 export const SkyColumnsStory: Story = {
@@ -86,5 +90,5 @@ export const SkyColumnsStory: Story = {
       <SkyColumns />
     </Page>
   ),
-  parameters: { docs: { description: { story: "Başlığın sağında iki eylem, altında üç gökyüzü sahnesi ve altlarında başlık + açıklama (Respan). `FeatureTile tone=\"sky\"`, `GlassFrame`." } } },
+  parameters: { docs: { description: { story: "Başlığın sağında iki eylem, altında ürün görünümlü geniş bir gökyüzü karosu ve yanında iki yardımcı karo. `FeatureTile tone=\"sky\"`, `GlassFrame`." } } },
 };

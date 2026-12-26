@@ -11,7 +11,7 @@ import { cn } from "../utils";
  * listesi (`<CitationList />`). İşaretin üstüne gelince ya da odaklanınca
  * kaynağın önizlemesi (başlık, alan adı, alıntı) açılır; basınca liste
  * açılır, ilgili kaynağa kaydırılır, bağlantısı odaklanır ve satır kısa
- * süre vurgulanır. Kaynak: Canlı Karo turu (yalnız davranış ve yapı).
+ * süre vurgulanır. Canlı Karo turu.
  *
  * NE ZAMAN: yanıt dış kaynağa (web araması, belge, bilgi tabanı) dayanıyorsa
  * ve okuyucu "bunu nereden biliyorsun" diye sorabilecekse. NE ZAMAN DEĞİL:
@@ -39,8 +39,13 @@ import { cn } from "../utils";
  * çerçeveyle 44 px'e büyür. Hareketi azaltan kullanıcıda kaydırma ve
  * belirme anında; vurgu renk + kalın kenarlıkla (yalnız renk değil).
  *
- *   <Citations sources={kaynaklar}>
- *     <p>Kargo süresi iki iş günü <Cite n={1} />, iade on dört gün <Cite n={2} />.</p>
+ *   <Citations
+ *     sources={[
+ *       { title: "Teslimat Koşulları", url: "https://ornek.com/teslimat", quote: "Siparişler iki iş günü içinde kargoya verilir." },
+ *       { title: "İade Politikası", url: "https://ornek.com/iade" },
+ *     ]}
+ *   >
+ *     <p>Kargo süresi iki iş günüdür <Cite n={1} />, iade süresi on dört gündür <Cite n={2} />.</p>
  *     <CitationList />
  *   </Citations>
  */
@@ -71,7 +76,7 @@ function useCitations(part: string): Ctx {
   return ctx;
 }
 
-/** "https://www.ornek.com.tr/yol" → "ornek.com.tr". Geçersiz adreste boş. */
+/** "https://www.ornek.example/yol" → "ornek.example". Geçersiz adreste boş. */
 export function citationDomain(source: CitationSource): string {
   if (source.domain) return source.domain;
   try {

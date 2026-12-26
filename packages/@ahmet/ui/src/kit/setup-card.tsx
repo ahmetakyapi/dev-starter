@@ -25,8 +25,19 @@ import { cn } from "../utils";
  * (`headingLevel`), kart `section` ve başlığıyla adlanır. İstemci bileşeni
  * (butonlar).
  *
- *   <SetupCard title="Kurulumu Bitir" description="Bina sensörlerini bağla, arızaları erken görelim."
- *     step={3} total={4} onSkip={…} onNext={…} />
+ *   export function SetupProgress() {
+ *     const [step, setStep] = useState(2);
+ *     return (
+ *       <SetupCard
+ *         title="Kurulumu Bitir"
+ *         description="Bina sensörlerini bağla, arızaları erken görelim."
+ *         step={step}
+ *         total={4}
+ *         onSkip={() => setStep(4)}
+ *         onNext={() => setStep((s) => Math.min(s + 1, 4))}
+ *       />
+ *     );
+ *   }
  */
 
 type SetupCardProps = {

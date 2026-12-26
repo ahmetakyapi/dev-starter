@@ -5,9 +5,9 @@ import { Trash2 } from "lucide-react";
 import { dissolveOut } from "@/components/ui/dissolve";
 
 const START = [
-  { id: "a", title: "Kargo bağlantısı hız sınırı uyarıları", meta: "Sistem · 2 sa önce" },
-  { id: "b", title: "Haftalık özet: 28 sipariş, ₺307.300 ciro", meta: "Özet · Pazartesi 09.00" },
-  { id: "c", title: "Selin Arslan bir randevu ekledi", meta: "Takvim · Dün 16.20" },
+  { id: "a", title: "Kargo Bağlantısı Hız Sınırı Uyarıları", meta: "Sistem · 2 sa önce" },
+  { id: "b", title: "Haftalık Özet: 28 Sipariş, ₺307.300 Ciro", meta: "Özet · Pazartesi 09.00" },
+  { id: "c", title: "Selin Arslan Bir Randevu Ekledi", meta: "Takvim · Dün 16.20" },
 ];
 
 function Demo() {
@@ -67,7 +67,7 @@ export const Default: Story = {
   name: "Satır Kaldırma",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: /Kaldır: Haftalık özet/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /Kaldır: Haftalık Özet/ }));
     // Satır listeden çıkar (duyuru metni adı taşıdığı için satır sayısıyla denetlenir).
     await waitFor(() => expect(canvasElement.querySelectorAll("li[data-row]")).toHaveLength(2), { timeout: 3000 });
     await expect(canvas.getByText(/kaldırıldı/)).toBeInTheDocument();

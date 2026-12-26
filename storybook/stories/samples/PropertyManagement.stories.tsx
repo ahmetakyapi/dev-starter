@@ -27,9 +27,7 @@ export const Overview: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Mülkler/ })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
-    await expect(canvas.getByRole("button", { name: /Çınarlı Sitesi/ })).toBeInTheDocument();
-    await expect(canvas.queryByRole("button", { name: /Papatya Evleri/ })).toBeNull();
+    await expect(canvas.getByRole("button", { name: /Papatya Evleri/ })).toBeInTheDocument();
   },
 };
 
@@ -52,10 +50,21 @@ export const AddProperty: Story = {
 export const Vendors: Story = {
   tags: ["!autodocs"],
   name: "Satıcılar",
+  args: { initialView: "saticilar" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("link", { name: "Satıcılar" }));
     await expect(await canvas.findByRole("heading", { level: 1, name: /Satıcılar/ })).toBeInTheDocument();
     await expect(canvas.getByText("Olağan Dışı Maliyet: Limanlı Loftlar")).toBeInTheDocument();
+  },
+};
+
+export const Interaction: Story = {
+  name: "Etkileşim",
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Mülkler/ })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
+    await expect(canvas.getByRole("button", { name: /Çınarlı Sitesi/ })).toBeInTheDocument();
+    await expect(canvas.queryByRole("button", { name: /Papatya Evleri/ })).toBeNull();
   },
 };

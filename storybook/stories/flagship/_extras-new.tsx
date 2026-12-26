@@ -27,10 +27,9 @@ import { BRAND, CAFES, ME, TEAM, OCTOBER_GOALS, ROAST_TOTAL, SUBSCRIBERS, REVENU
 import { Cell } from "./_ui";
 
 /**
- * İkinci görsel turunun kuyuları (Socialscale, Synais, StatiQ, Forge,
- * MailPulse, AgentPay, Plotline turları): her biri kendi grubunun
- * ızgarasına son satır olarak girer. Aynı Kıyı Kahve kurgusu; rakamlar
- * `_data.ts`ten türer, müşteri sözü ÖRNEK künyelidir.
+ * İkinci görsel turunun kuyuları: her biri kendi grubunun ızgarasına son
+ * satır olarak girer. Aynı Kıyı Kahve kurgusu; rakamlar `_data.ts`ten
+ * türer, müşteri sözü ÖRNEK künyelidir.
  */
 
 /* ── Seçim ──────────────────────────────────────────────────────────────── */

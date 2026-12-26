@@ -7,7 +7,7 @@
  * birlikte sınanır.
  */
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync, copyFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync, copyFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -128,7 +128,9 @@ describe('add-ui: var olan dosya', () => {
     writeFileSync(join(base, 'components/ui/Skeleton.tsx'), 'export {}\n')
     const r = run(dir, 'skeleton')
     expect(r.out).toMatch(/çakışma/)
-    expect(existsSync(join(base, 'components/ui/skeleton.tsx'))).toBe(false)
+    // The directory listing, not existsSync: on a case-insensitive disk the old file answers to both names.
+    expect(readdirSync(join(base, 'components/ui')).filter((name) => /^skeleton\.tsx$/i.test(name))).toEqual(['Skeleton.tsx'])
+    expect(readFileSync(join(base, 'components/ui/Skeleton.tsx'), 'utf8')).toBe('export {}\n')
   })
 })
 

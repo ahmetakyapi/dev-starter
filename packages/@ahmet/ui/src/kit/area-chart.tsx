@@ -42,7 +42,7 @@ import { SERIES_BG, type Series } from "./chart-card";
  * Biçim `Intl.NumberFormatOptions` olarak gelir, fonksiyon değil: bu bir
  * istemci bileşeni ve sunucu sayfasından fonksiyon prop'u geçemez.
  *
- * DÖNEM BANTLARI (`bands`, Assetora turu 2026-11): adı olan dönemleri
+ * DÖNEM BANTLARI (`bands`): adı olan dönemleri
  * KALICI işaretler: "En İyi Gün", "Kampanya Haftası". Gezinen balon bir
  * noktayı sorulunca söyler; bant okuyucu sormadan önce "şuraya bak" der.
  * Bant tam boy bir sütun (tonun yıkanmış rengi, `success`/`danger`/
@@ -51,6 +51,16 @@ import { SERIES_BG, type Series } from "./chart-card";
  * TOPLAM). Banda düşen eksen etiketi aynı tonda. En çok iki üç bant: her
  * şeyi işaretleyen grafik hiçbir şeyi işaretlemez. Ekran okuyucu bantları
  * tablonun altındaki cümlede, klavyeyle banda girince canlı bölgede duyar.
+ *
+ *   <AreaChart
+ *     title="Aylık Yeni Kayıt"
+ *     unit="kayıt"
+ *     labels={["Oca", "Şub", "Mar", "Nis", "May", "Haz"]}
+ *     series={[
+ *       { label: "Bu Yıl", values: [820, 932, 1101, 1034, 1290, 1430], series: 1 },
+ *       { label: "Geçen Yıl", values: [620, 710, 790, 880, 910, 1020], series: 2 },
+ *     ]}
+ *   />
  */
 
 /** Grafikte kalıcı işaretli dönem; `from`/`to` etiket dizisindeki sıra (dahil). */

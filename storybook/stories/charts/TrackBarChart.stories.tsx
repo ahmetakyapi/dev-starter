@@ -114,7 +114,7 @@ export const Threshold: Story = {
     </Sahne>
   ),
   parameters: {
-    docs: { description: { story: "Hedefi (4 sa) aşan son üç hafta `warning` tonunda; her sütundan kesikli hedef çizgisi geçer. Aşım yalnız renkle değil, `sr-only` tabloda \"eşiği aştı\" ile de söylenir. Fixora satıcı ekranından (yalnız yapı)." } },
+    docs: { description: { story: "Hedefi (4 sa) aşan son üç hafta `warning` tonunda; her sütundan kesikli hedef çizgisi geçer. Aşım yalnız renkle değil, `sr-only` tabloda \"eşiği aştı\" ile de söylenir." } },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -153,7 +153,7 @@ export const AllVariants: Story = {
       {([1, 2, 3, 4, 5, 6] as const).map((s) => (
         <GrafikHucre key={s} label={`Seri ${s}`}>
           <ChartCard id={`iz-v${s}`} label={`Aylık Kazanç · Seri ${s}`} value={tl(toplam(KAZANC))} change={s % 2 ? 14.8 : -2.1}>
-            <TrackBarChart title={`Aylık Kazanç, seri ${s}`} data={AYLIK} ticks={[0, 5000, 10000]} format={tlKisa} series={s} height="h-32" />
+            <TrackBarChart title={`Aylık Kazanç, Seri ${s}`} data={AYLIK} ticks={[0, 5000, 10000]} format={tlKisa} series={s} height="h-32" />
           </ChartCard>
         </GrafikHucre>
       ))}

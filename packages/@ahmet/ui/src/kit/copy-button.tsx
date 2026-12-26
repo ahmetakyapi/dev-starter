@@ -28,6 +28,12 @@ import { cn } from "../utils";
  * bağlanır: `onCopied={(button) => bloom({ origin: button })}`.
  *
  * `children` verilirse metinli buton, verilmezse yalnızca ikon (44 piksel).
+ *
+ * Kullanım:
+ *
+ *   <CopyButton value="https://ornek.com/davet/7k2m" copiedLabel="Bağlantı Kopyalandı">
+ *     Davet Bağlantısını Kopyala
+ *   </CopyButton>
  */
 
 /** Onayın ekranda kalma süresi. */

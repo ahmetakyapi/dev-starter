@@ -11,11 +11,6 @@ import { cn } from "@/lib/utils";
  * "yapıldı" çipleri. Yapay zeka ürününün "arka planda ne yapıyor" sorusunu
  * tek bakışta yanıtlar: kim çalışıyor, ne kadar ilerledi, ne bitti.
  *
- * Referans turu 25 Kasım 2026: Veridical (ortada logo karosu, altta
- * "Project Phoenix · Active" kartları, çevrede "Created 2 research
- * summaries" çipleri), Xenora (akış düğümleri arası "Success" çizgileri).
- * Yalnız yapı.
- *
  * `nodes`: 2-3 kart. Her kartta ad, durum metni, ilerleme (0-1, parçalı
  * çubuk) ve alt satır. `done`: bitmiş işler (en çok dört), geniş ekranda
  * iki yanda süzülür, telefonda kartların altında liste olur.
@@ -25,6 +20,19 @@ import { cn } from "@/lib/utils";
  * ERİŞİLEBİLİRLİK: çizgiler ve göbek süs (`aria-hidden`); kartlar `ul`,
  * ilerleme metinle de söylenir ("4 adımın 1'i"). Bitmiş işler ayrı liste
  * ("Tamamlananlar"). Veri ÖRNEK ise çağıran öyle etiketler.
+ *
+ * Kullanım:
+ *
+ *   <SignalHub
+ *     label="Yayın Hattı Durumu"
+ *     mark={<Rocket />}
+ *     done={["Tasarım", "Metin"]}
+ *     nodes={[
+ *       { id: "test", name: "Testler", status: "Çalışıyor", progress: 0.6, detail: "48 testten 29 tanesi geçti." },
+ *       { id: "derleme", name: "Derleme", status: "Hazır", progress: 1, detail: "Son derleme 3 dakika sürdü." },
+ *       { id: "yayin", name: "Yayın", status: "Sırada", progress: 0, detail: "Testler bitince başlar." },
+ *     ]}
+ *   />
  */
 
 export interface SignalNode {
@@ -72,6 +80,7 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
     ? {}
     : { initial: { opacity: 0, scaleY: 0.05 }, whileInView: { opacity: 1, scaleY: 1 }, viewport: { once: true, amount: 0.6 }, transition: { duration: 0.7, ease: EASE, delay: 0.15 } };
   const sides = [done.slice(0, Math.ceil(done.length / 2)), done.slice(Math.ceil(done.length / 2))];
+  const floats = done.length <= 4;
   const chip = (text: string, k: string, i: number) => (
     <m.li
       key={k}
@@ -88,12 +97,12 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
     </m.li>
   );
   return (
-    <section aria-label={label} className={cn("relative mx-auto grid w-full max-w-5xl justify-items-center", className)}>
+    <section aria-label={label} className={cn("@container relative mx-auto grid w-full max-w-5xl grid-cols-[minmax(0,1fr)] justify-items-center", className)}>
       <span aria-hidden className="grid size-20 place-items-center rounded-2xl bg-overlay text-strong shadow-floating ring-1 ring-inset ring-line-soft [&_svg]:size-9">
         {mark}
       </span>
-      <span aria-hidden className="h-10 w-px bg-line-strong sm:hidden" />
-      <m.svg aria-hidden className="hidden h-20 w-full max-w-3xl origin-top sm:block" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" {...draw}>
+      <span aria-hidden className="h-10 w-px bg-line-strong @3xl:hidden" />
+      <m.svg aria-hidden className="hidden h-20 w-full max-w-3xl origin-top @3xl:block" viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" {...draw}>
         {Array.from({ length: n }, (_, i) => {
           const x = cx(i);
           const dir = x < 50 ? -1 : x > 50 ? 1 : 0;
@@ -101,12 +110,12 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
           return <path key={i} d={d} className="stroke-line-strong" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />;
         })}
       </m.svg>
-      <ul role="list" className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:[grid-template-columns:var(--hub-cols)]" style={{ "--hub-cols": `repeat(${n}, minmax(0, 1fr))` } as CSSProperties}>
+      <ul role="list" className="grid w-full max-w-3xl grid-cols-1 gap-4 @3xl:[grid-template-columns:var(--hub-cols)]" style={{ "--hub-cols": `repeat(${n}, minmax(0, 1fr))` } as CSSProperties}>
         {nodes.slice(0, n).map((node) => {
           const seg = node.segments ?? 4;
           const filled = Math.round(Math.max(0, Math.min(1, node.progress)) * seg);
           return (
-            <li key={node.id} className="grid min-w-0 gap-3 rounded-2xl bg-overlay p-4 shadow-raised ring-1 ring-inset ring-line-soft">
+            <li key={node.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 rounded-2xl bg-overlay p-4 shadow-raised ring-1 ring-inset ring-line-soft">
               <div className="flex items-center justify-between gap-2">
                 <span className="flex min-w-0 items-center gap-2 text-title font-medium text-strong">
                   {node.icon ? <span aria-hidden className="shrink-0 [&_svg]:size-5">{node.icon}</span> : null}
@@ -125,13 +134,13 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
       </ul>
       {done.length ? (
         <>
-          {/* Geniş ekran: iki yanda süzülen çipler. Telefon: kartların altında liste. */}
-          <ul role="list" aria-label="Tamamlananlar" className="mt-8 grid justify-items-center gap-3 lg:hidden">
+          {/* Geniş kap: göbeğin iki yanında, kartların ÜSTÜNDE kalan bantta süzülen en çok dört çip. Dar kap ya da çok çip: altta liste. */}
+          <ul role="list" aria-label="Tamamlananlar" className={cn("mt-8 grid justify-items-center gap-3", floats && "@4xl:hidden")}>
             {done.map((d, i) => chip(d, `m-${i}`, i))}
           </ul>
-          <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+          <div aria-hidden className={cn("pointer-events-none absolute inset-0 hidden", floats && "@4xl:block")}>
             {sides.map((list, s) => (
-              <ul key={s} className={cn("absolute top-[18%] grid gap-24", s === 0 ? "left-0 justify-items-start" : "right-0 justify-items-end")}>
+              <ul key={s} className={cn("absolute top-2 grid gap-5", s === 0 ? "left-0 justify-items-start" : "right-0 justify-items-end")}>
                 {list.map((d, i) => (
                   <m.li
                     key={d}
@@ -145,7 +154,7 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
               </ul>
             ))}
           </div>
-          <ul role="list" aria-label="Tamamlananlar" className="sr-only max-lg:hidden">
+          <ul role="list" aria-label="Tamamlananlar" className={cn("sr-only", floats ? "@max-4xl:hidden" : "hidden")}>
             {done.map((d) => (
               <li key={d}>{d}</li>
             ))}

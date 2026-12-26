@@ -16,6 +16,10 @@ import { cn } from "@/lib/utils";
  * bir tur (1 sn üstü ağır, 0,5 altı telaşlı görünür). `tone="current"`
  * butonun metin rengini alır: `bg-cta` butonda beyaz, ikincilde koyu;
  * buton içinde vurgu mavisi sırıtırdı.
+ *
+ * Kullanım:
+ *
+ *   <Spinner label="Rapor hazırlanıyor" />
  */
 
 const SIZES = { sm: "size-4", md: "size-5", lg: "size-8" } as const;

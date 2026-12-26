@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Portfolyo akışının kartı: büyük gri kuyunun ortasında sahne (görsel, sessiz döngü video ya da gerçek bileşenlerle çizilmiş ekran), altında başlık, tek cümle ve künye. Video yalnız görünümdeyken oynar, dışına çıkınca durur; hareket azaltmada posterde kalır ve Oynat butonu çıkar. Yüklenene kadar iskelet ışıltısı. `onOpen` ile sahne “Aç: …” adlı buton olur; eylemler (beğen) künyenin sağındaki yuvada. Sakin Akış turundan (yalnız davranış).",
+          "Portfolyo akışının kartı: büyük gri kuyunun ortasında sahne (görsel, sessiz döngü video ya da gerçek bileşenlerle çizilmiş ekran), altında başlık, tek cümle ve künye. Video yalnız görünümdeyken oynar, dışına çıkınca durur; hareket azaltmada posterde kalır ve Oynat butonu çıkar. Yüklenene kadar iskelet ışıltısı. `onOpen` ile sahne “Aç: …” adlı buton olur; eylemler (beğen) künyenin sağındaki yuvada. Sakin Akış turu.",
       },
     },
   },

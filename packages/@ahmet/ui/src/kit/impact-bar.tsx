@@ -6,9 +6,7 @@ import { cn } from "../utils";
  * gösterir. Tek yatay çubuk üç parçadan kurulur: o ana kadar harcanan (dolu),
  * BU işlemin eklediği dilim (çizgili), kalan boşluk (iz). Sağda "önce → sonra
  * / limit · yüzde". Toplu onay penceresinde "Pazarlama $1.900 → $2.380 /
- * $6.000 · %40" satırı, taşıma planında "Depo 410 → 520 / 600 GB" gibi. Spendix
- * toplu onay penceresindeki "Onaydan sonra bütçe" bloğundan alındı (yapı; kod,
- * metin, görsel alınmadı).
+ * $6.000 · %40" satırı, taşıma planında "Depo 410 → 520 / 600 GB" gibi.
  *
  * `meter.tsx` ve `tick-meter.tsx` ile farkı: onlar bir DURUMU gösterir
  * (kota doluluğu, işin gidişatı). Bu ise bir ÖNERİLEN DEĞİŞİKLİĞİN sonucunu

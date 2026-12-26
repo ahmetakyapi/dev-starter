@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tutamak izin sonuna kadar sürüklenince onaylar; erken bırakılırsa yayla başa döner, iz dolarak ilerlemeyi gösterir. Onaydan sonra kilitlenir (sıfırlamak için `key` değiştir). Klavye eşdeğeri `role=\"slider\"`: Sağ/Sol ok ilerletir, End onaylar, odak ayrılırsa başa döner. Satır içi ve tekrar kullanılabilen diyalogsuz onay için `hold-button`. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Tutamak izin sonuna kadar sürüklenince onaylar; erken bırakılırsa yayla başa döner, iz dolarak ilerlemeyi gösterir. Onaydan sonra kilitlenir (sıfırlamak için `key` değiştir). Klavye eşdeğeri `role=\"slider\"`: Sağ/Sol ok ilerletir, End onaylar, odak ayrılırsa başa döner. Satır içi ve tekrar kullanılabilen diyalogsuz onay için `hold-button`. Canlı Karo turu.",
       },
     },
   },

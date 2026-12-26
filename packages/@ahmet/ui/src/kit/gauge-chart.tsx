@@ -29,6 +29,15 @@ import type { Series } from "./chart-card";
  *
  * Erişilebilirlik: `role="img"` ve bütün parçaları sayan bir ad; renklerin
  * açıklaması için altına `ChartLegend` (chart-card.tsx) koy.
+ *
+ *   <GaugeChart
+ *     title="Kanala Göre Destek Bileti"
+ *     parts={[
+ *       { label: "E-posta", value: 470, series: 1 },
+ *       { label: "Sohbet", value: 380, series: 2 },
+ *       { label: "Telefon", value: 150, series: 3 },
+ *     ]}
+ *   />
  */
 
 type Part = { label: string; value: number; series: Series };

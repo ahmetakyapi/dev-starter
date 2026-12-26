@@ -57,7 +57,7 @@ export const Detail: Story = {
     await expect(within(dialog).getByText("Adımlar")).toBeInTheDocument();
     await expect(within(dialog).getByText(/hepsi bağlanınca şablon kullanılabilir/)).toBeInTheDocument();
     // Eksik bağlantı bağlanınca özet güncellenir, "Şablonu Kullan" açılır.
-    await userEvent.click(within(dialog).getByRole("button", { name: /^Sohbet uygulamasını bağla$/ }));
+    await userEvent.click(within(dialog).getByRole("button", { name: /^Sohbet Uygulamasını Bağla$/ }));
     await waitFor(() => expect(within(dialog).getByText("Bütün bağlantılar hazır.")).toBeInTheDocument());
     await expect(within(dialog).getByRole("button", { name: /Şablonu Kullan/ })).toBeEnabled();
   },

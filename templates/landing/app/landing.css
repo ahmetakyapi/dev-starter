@@ -57,7 +57,7 @@
      yalnızca bu düzende. Satır yüksekliği maskenin payıyla birlikte ölçüldü:
      1.0'ın altında iki satır birbirinin kuyruğuna değiyor. */
   .statement-title {
-    font-size: clamp(2.75rem, 9.5vw, 7.25rem);
+    font-size: clamp(2.75rem, 9.5vw, 8.75rem);
     line-height: 1;
     letter-spacing: -0.035em;
   }
@@ -95,6 +95,23 @@
       --pill-d: 0px;
     }
 
+    /* Page content fades out before it reaches the pill, so a big heading
+       is not cut in half by its edge. Same colour as the page: no band. */
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 -0.75rem;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(var(--page-bg) 55%, transparent);
+      opacity: 0;
+      transition: opacity 300ms;
+    }
+
+    .site-header[data-scrolled="true"]::before {
+      opacity: 1;
+    }
+
     .site-header[data-scrolled="true"] .header-bar {
       --pill-d: max(0px, (min(100vw - 2rem, 72rem) - 50rem) / 2);
     }
@@ -119,7 +136,7 @@
 
     @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
       .header-glass {
-        background-color: color-mix(in srgb, var(--overlay) 86%, transparent);
+        background-color: color-mix(in srgb, var(--overlay) 95%, transparent);
         -webkit-backdrop-filter: blur(16px) saturate(140%);
         backdrop-filter: blur(16px) saturate(140%);
       }
@@ -270,7 +287,8 @@
      "tezgâh": üst kısmı görünür, alt kenarı sayfa zeminine solar; hero ilk
      ekranı aşmaz, altındaki bölüm solmadan devralır. */
   .showcase-title {
-    font-size: clamp(2.5rem, 7.4vw, 5.5rem);
+    /* 320 px'te 2 rem, 390 px'ten sonra 2,5 rem: dar telefonda da başlık ölçeği. */
+    font-size: clamp(2rem, 11.4vw - 0.28rem, max(2.5rem, min(7.4vw, 5.5rem)));
     line-height: 1;
     letter-spacing: -0.04em;
   }
@@ -286,18 +304,6 @@
       linear-gradient(to right, var(--line-soft) 1px, transparent 1px) 0 0 / 4rem 4rem,
       linear-gradient(to bottom, var(--line-soft) 1px, transparent 1px) 0 0 / 4rem 4rem;
     mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 30%, transparent 85%);
-  }
-
-  .showcase-stage {
-    max-height: 14rem;
-    overflow: hidden;
-    mask-image: linear-gradient(to bottom, #000 58%, transparent);
-  }
-
-  @media (width >= 48rem) {
-    .showcase-stage {
-      max-height: 17rem;
-    }
   }
 
   /* Horizon manzarası: üst yarı panonun metnini yıkamasın (alfa maskesi,
@@ -497,15 +503,19 @@
 
     .how-step {
       display: flex;
-      min-height: 56vh;
+      min-height: 38vh;
       flex-direction: column;
       justify-content: center;
       padding-left: 2.5rem;
-      transition: opacity 300ms;
     }
 
-    .how-step:not([data-active="true"]) {
-      opacity: 0.4;
+    .how-step .step-title {
+      transition: color 300ms;
+    }
+
+    /* Sıradaki adım soluk ama okunur: ton başlıkta düşer, metin AA kalır. */
+    .how-step:not([data-active="true"]) .step-title {
+      color: var(--text-muted);
     }
   }
 

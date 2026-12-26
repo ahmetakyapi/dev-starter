@@ -260,7 +260,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
       <div className="grid gap-5 lg:grid-cols-5">
         <Panel id="trafo-doluluk" title="Tepe Doluluk" note={`Son 24 saatin en yüksek saati. Kullanılabilir kapasite ${fmtDec(t.kva * 0.9, 0)} kVA (güç faktörü 0,9 varsayımı)`} className="lg:col-span-2">
           <div className="grid gap-3 p-4 sm:p-5">
-            <GaugeChart title={`${t.name} doluluğu`} parts={[{ label: "Doluluk", value: pct, series: pct >= LIMIT ? 6 : tone === "warning" ? 4 : 1 }]} max={Math.max(100, pct)} label="Doluluk" />
+            <GaugeChart title={`${t.name} Doluluğu`} parts={[{ label: "Doluluk", value: pct, series: pct >= LIMIT ? 6 : tone === "warning" ? 4 : 1 }]} max={Math.max(100, pct)} label="Doluluk" />
             <p className="text-center text-small text-muted"><Badge tone={tone} dot>{TONE_LABEL[tone]}</Badge> · yük {fmtDec(l?.loadKw ?? 0)} kW · bağlı {fmtNum(l?.connectedKva ?? 0)} kVA</p>
             {pct >= LIMIT ? (
               <InsightCallout kind="warning" label="Öneri" title="Yük Dengeleme Öner" headingLevel={3}>
@@ -271,7 +271,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
         </Panel>
         <Panel id="trafo-egri" title="24 Saatlik Yük" note={`Dünkü tepe saat ${String(peakHour).padStart(2, "0")}:00 · kapasiteye oran (%)`} className="lg:col-span-3">
           <div className="p-4 sm:p-5">
-            <AreaChart title={`${t.name} gün içi doluluk`} labels={labels} series={[{ label: "Bugün", values: today, series: 1 }, { label: "Dün", values: yest, series: 3 }]} unit="%" valueFormat={{ maximumFractionDigits: 1 }} />
+            <AreaChart title={`${t.name} Gün İçi Doluluk`} labels={labels} series={[{ label: "Bugün", values: today, series: 1 }, { label: "Dün", values: yest, series: 3 }]} unit="%" valueFormat={{ maximumFractionDigits: 1 }} />
             <UnitLegend className="mt-3" items={[{ label: "Bugün", series: 1, value: `${TODAY.getHours()}:00'a kadar` }, { label: "Dün", series: 3 }]} />
           </div>
         </Panel>

@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { cn } from "../utils";
 
 /**
- * Boş durum, üç biçim. Şablonun `components/ui/EmptyState.tsx`ünün
- * genişletilmiş hali; aynı dil, aynı sınıflar.
+ * Boş durum, üç biçim. Şablonların `components/ui/EmptyState.tsx`i bu
+ * dosyanın aynısı (health-check karşılaştırır).
  *
  * `variant="icon"` (varsayılan): panel içinde, ikonlu kutu. "Henüz Kayıt
  * Yok" + ne yapılacağını söyleyen bir cümle + tek eylem.
@@ -24,6 +24,15 @@ import { cn } from "../utils";
  * Başlık Title Case; `hint` cümle düzeninde ve bir sonraki adımı söyler
  * ("İlk kaydı eklediğinde burada listelenecek."), suçlamaz ("Hiç kaydınız
  * yok!" değil).
+ *
+ * Kullanım:
+ *
+ *   <EmptyState
+ *     title="Henüz Kayıt Yok"
+ *     hint="İlk kaydı eklediğinde burada listelenecek."
+ *     icon={<Inbox />}
+ *     action={<Button variant="secondary">Kayıt Ekle</Button>}
+ *   />
  */
 
 type EmptyStateProps = {

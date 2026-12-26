@@ -307,6 +307,10 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
+      # Every usage example in a component's header comment has to compile.
+      - name: Usage examples compile
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON ../scripts/verify-usages.mjs
+
       - name: Build Storybook
         run: npm run build
 
@@ -314,6 +318,17 @@ jobs:
       # Türkçe başlıktan "giriş--giris" gibi adres üretir; burada kırılır.
       - name: Story URLs are English
         run: npm run check:ids
+
+      # What "Kodu Kopyala" puts on the clipboard has to compile too.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Copied code compiles
+        run: npm run check:copies
+
+      # An example left open must stay on screen (a leaked timer once covered it).
+      - name: Example stage keeps its preview
+        run: npm run check:stage
 
   storybook-tests:
     name: Storybook Tests

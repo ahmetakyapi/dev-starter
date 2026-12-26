@@ -2,7 +2,6 @@
 
 import { CalendarDays, Inbox, Link2, Pencil, Reply, Sparkles, Users } from "lucide-react";
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/motion/Reveal";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
 import { CaseStudyCard, FannedShots } from "@/components/ui/case-study-card";
@@ -43,14 +42,14 @@ export function ProofSection() {
   const [support, operations] = [TEAM[1], TEAM[4]];
   return (
     <section id="tanitim-hikaye" aria-labelledby="tanitim-hikaye-baslik" className={`${SECTION} scroll-mt-24`}>
-      <Reveal className="max-w-2xl">
+      <div className="max-w-2xl">
         <ToneText as="h2" className={H2}>
           <span id="tanitim-hikaye-baslik">
             Altı Kişilik Ekip <ToneText.Soft>Tek Gelen Kutusu</ToneText.Soft>
           </span>
         </ToneText>
-      </Reveal>
-      <Reveal delay={0.08} className="mt-8 grid gap-3 sm:gap-4">
+      </div>
+      <div className="mt-8 grid gap-3 sm:gap-4">
         <CaseStudyCard
           sample
           as="h3"
@@ -85,7 +84,7 @@ export function ProofSection() {
           <StoryCard sample tone="plain" className="min-h-56" logo="Destek" quote="Talepler artık kaybolmuyor; her yanıtın bir sahibi ve bir saati var." author={{ name: support.name, role: support.role, avatar: <Avatar name={support.name} size="sm" /> }} />
           <StoryCard sample tone="plain" className="min-h-56" logo="Teslimat" quote="Teslimat ve görüşme aynı takvimde; birbirimizi aramıyoruz." author={{ name: operations.name, role: operations.role, avatar: <Avatar name={operations.name} size="sm" /> }} />
         </StoryGrid>
-      </Reveal>
+      </div>
     </section>
   );
 }
@@ -96,14 +95,14 @@ export function FeaturesSection() {
   const events = EVENTS.slice(0, 3);
   return (
     <section id="tanitim-ozellik" aria-labelledby="tanitim-ozellik-baslik" className={`${SECTION} scroll-mt-24`}>
-      <Reveal className="max-w-2xl">
+      <div className="max-w-2xl">
         <ToneText as="h2" className={H2}>
           <span id="tanitim-ozellik-baslik">
             Bütün İş <ToneText.Soft>Tek Şeritte Toplanır</ToneText.Soft>
           </span>
         </ToneText>
-      </Reveal>
-      <Reveal delay={0.08} className="mt-8">
+      </div>
+      <div className="mt-8">
         <BentoGrid>
           <FeatureTile
             tone="light"
@@ -177,10 +176,10 @@ export function FeaturesSection() {
             }
           />
         </BentoGrid>
-      </Reveal>
+      </div>
 
       <div id="tanitim-kisayol" className="scroll-mt-24">
-      <Reveal className="mt-3 grid gap-5 rounded-2xl bg-surface p-6 ring-1 ring-line-soft sm:mt-4 sm:p-7 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-12">
+      <div className="mt-3 grid gap-5 rounded-2xl bg-surface p-6 ring-1 ring-line-soft sm:mt-4 sm:p-7 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-12">
         <h3 className="text-title font-medium text-strong">
           Fareye <MarkAnnotate type="underline">Uzanmadan</MarkAnnotate>
         </h3>
@@ -201,21 +200,21 @@ export function FeaturesSection() {
             </li>
           ))}
         </ul>
-      </Reveal>
+      </div>
       </div>
     </section>
   );
 }
 
 const FEATURE_TASKS = [
-  { title: "Atlas teklif tablosu", owner: TEAM[2].name, status: "progress" },
-  { title: "Lavanta kartelası", owner: TEAM[3].name, status: "todo" },
-  { title: "Kış fiyat listesi", owner: TEAM[2].name, status: "todo" },
+  { title: "Atlas Teklif Tablosu", owner: TEAM[2].name, status: "progress" },
+  { title: "Lavanta Kartelası", owner: TEAM[3].name, status: "todo" },
+  { title: "Kış Fiyat Listesi", owner: TEAM[2].name, status: "todo" },
 ] as const;
 
 const SHORTCUTS = [
   { keys: ["⌘", "K"], label: "Command K", text: "Talep ya da müşteri ara" },
-  { keys: ["⌥", "→"], label: "Option sağ ok", text: "Sonraki pencere" },
+  { keys: ["⌥", "→"], label: "Option Sağ Ok", text: "Sonraki pencere" },
   { keys: ["⌘", "Z"], label: "Command Z", text: "Son işlemi geri al" },
 ];
 
@@ -229,11 +228,11 @@ export function FaqSection() {
   ];
   return (
     <section id="tanitim-sss" aria-labelledby="tanitim-sss-baslik" className={`${SECTION} grid scroll-mt-24 gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
-      <Reveal>
+      <div>
         <h2 id="tanitim-sss-baslik" className={H2}>
           Aklındaki Sorular
         </h2>
-      </Reveal>
+      </div>
       <Accordion variant="well">
         {faq.map(([q, a], i) => (
           <AccordionItem key={q} title={q} defaultOpen={i === 0} exclusive="tanitim-sss">
@@ -249,7 +248,7 @@ export function FaqSection() {
 export function ClosingSection({ action }: { action: ReactNode }) {
   return (
     <section aria-labelledby="tanitim-kapanis-baslik" className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-      <Reveal className="grid gap-12 rounded-[1.75rem] bg-surface px-6 py-12 ring-1 ring-line-soft sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
+      <div className="grid gap-12 rounded-[1.75rem] bg-surface px-6 py-12 ring-1 ring-line-soft sm:px-12 sm:py-16 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center">
         <div className="grid justify-items-start gap-6">
           <ToneText as="h2" className="font-display text-display font-semibold tracking-[-0.04em] text-balance text-strong sm:text-hero">
             <span id="tanitim-kapanis-baslik">
@@ -262,7 +261,7 @@ export function ClosingSection({ action }: { action: ReactNode }) {
         </div>
         <StepRail
           tone="light"
-          aria-label="Pusula kurulum adımları"
+          aria-label="Pusula Kurulum Adımları"
           steps={[
             { icon: <Pencil />, title: "Kaydol", description: "Çalışma alanını aç." },
             { icon: <Link2 />, title: "Kanalları Bağla", description: "E-posta, telefon ve web formu." },
@@ -271,7 +270,7 @@ export function ClosingSection({ action }: { action: ReactNode }) {
             { icon: <Users />, title: "Ekibi Ekle", description: "Rol ver, kuyruğu paylaş." },
           ]}
         />
-      </Reveal>
+      </div>
     </section>
   );
 }

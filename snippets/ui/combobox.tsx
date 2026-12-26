@@ -26,6 +26,18 @@ import { cn } from "@/lib/utils";
  *
  * Sunucuda arama yapılacaksa (binlerce öğe) `filteredItems` ile sonuçları
  * dışarıdan ver ve `filter={null}`; Base UI belgesindeki "async" örneği.
+ *
+ * Kullanım:
+ *
+ *   <Combobox
+ *     label="Şehir"
+ *     name="sehir"
+ *     items={[
+ *       { value: "ankara", label: "Ankara" },
+ *       { value: "izmir", label: "İzmir" },
+ *       { value: "bursa", label: "Bursa" },
+ *     ]}
+ *   />
  */
 
 export type ComboboxItem = { value: string; label: string };

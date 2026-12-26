@@ -5,8 +5,8 @@ import { cn } from "../utils";
 
 /**
  * Odak yığını: dikey bir listede aynı anda biri odakta. Ortadaki öğe büyük
- * ve net; uzaklaştıkça küçülür, solar, bulanıklaşır (Forge kahramanındaki
- * "Sales Agent" yığını). Birkaç benzer öğenin (ajan, şablon, paket, ekip
+ * ve net; uzaklaştıkça küçülür, solar, bulanıklaşır.
+ * Birkaç benzer öğenin (ajan, şablon, paket, ekip
  * üyesi) bir arada durduğunu ve sırayla öne geldiğini gösterir. Tanıtım sayfası
  * içindir; gerçek seçim listesi için `select`, `tabs` ya da `radio-group`.
  *
@@ -27,7 +27,15 @@ import { cn } from "../utils";
  * kendine alır. Fare ile odak birbirinden bağımsız durdurur. Değişim ekran okuyucuya BİLDİRİLMEZ
  * (kendiliğinden dönen içerik okuyucuyu sürekli bölerdi).
  *
- *   <FocusStack label="Ajanlar" items={[{ id: "satis", icon: <Sparkles />, title: "Satış Ajanı", subtitle: "Aday araştırma ve ilk mesaj" }, …]} />
+ *   <FocusStack
+ *     label="Ajanlar"
+ *     items={[
+ *       { id: "sales", icon: <Sparkles />, title: "Satış Ajanı", subtitle: "Aday araştırma ve ilk mesaj" },
+ *       { id: "support", icon: <MessageCircle />, title: "Destek Ajanı", subtitle: "Talepleri sınıflar ve yanıtlar" },
+ *       { id: "report", icon: <ChartColumn />, title: "Rapor Ajanı", subtitle: "Haftalık özeti hazırlar" },
+ *       { id: "plan", icon: <CalendarDays />, title: "Plan Ajanı", subtitle: "Toplantıları takvime yerleştirir" },
+ *     ]}
+ *   />
  */
 
 export type FocusItem = { id: string; icon?: ReactNode; title: ReactNode; subtitle?: ReactNode };

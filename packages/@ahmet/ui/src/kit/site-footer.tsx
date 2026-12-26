@@ -35,10 +35,12 @@ import { cn } from "../utils";
  * çizgiler `aria-hidden`. Sunucu bileşeni.
  *
  *   <SiteFooter
- *     brand={<Logo />} tagline="Ege kıyısında küçük partilerle kavrulan kahve."
- *     social={[{ label: "Instagram", href: "…", icon: <Instagram /> }]}
- *     columns={[{ title: "Ürün", links: [{ label: "Abonelik", href: "/abonelik" }] }]}
- *     legal="© 2026 Kıyı Kahve" credit="İzmir'de yapıldı"
+ *     brand={<span className="font-display text-title text-strong">Kıyı Kahve</span>}
+ *     tagline="Ege kıyısında küçük partilerle kavrulan kahve."
+ *     social={[{ label: "E-posta", href: "mailto:merhaba@ornek.example", icon: <AtSign /> }]}
+ *     columns={[{ title: "Ürün", links: [{ label: "Abonelik", href: "/abonelik" }, { label: "Çekirdekler", href: "/cekirdekler" }] }]}
+ *     legal="© 2026 Kıyı Kahve"
+ *     credit="İzmir'de yapıldı"
  *     scene={<Wallpaper scene="valley" />}
  *   />
  */

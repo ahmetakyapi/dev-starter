@@ -117,8 +117,8 @@ Ayrıntısı [03-theming.md](03-theming.md) § 3.
 
 ## 2. Şablonda Olmayan Bileşenler
 
-Şablon yalnızca her projede gereken yedi parçayı taşır. Gerisi kopyalanarak
-alınır, paket olarak kurulmaz:
+İki şablonda ortak yedi temel parça var; `landing` ayrıca kullandığı kütüphane
+parçalarını taşır. Gerisi kopyalanarak alınır:
 
 - **Bileşen kütüphanesi** — `~/dev-starter/snippets/ui/`: yükleme, ikon ve
   buton çeşitleri, popover / tooltip / dropdown / dialog / komut paleti /
@@ -145,11 +145,12 @@ alınır, paket olarak kurulmaz:
 - **Agentic UI** — `agent-tool.tsx`, `action-card.tsx`, `agent-approval.tsx`;
   proaktif akış (agent hazırlar, kullanıcı onaylar) için `agent-feed.tsx`;
   karar için `/agentic`.
-- **Tanıtım sayfası kahramanı** — `landing` şablonunda on üç düzen
-  (`components/heroes/`: **showcase** (varsayılan, 2026-11), editorial-split,
-  statement, product-frame, live-data, bento, minimal, scroll-stage, atmosphere, floating, horizon, corner,
-  **calm** (Sakin Akış, 2026-11-27: ortalı iki tonlu başlık, koyu hap `Button variant="calm"`, geniş kuyuda ürün ekranı)),
-  `lib/content.ts` → `hero.variant` ile seçilir. `showcase` ("tezgâh", 2026-11-21):
+- **Tanıtım sayfası kahramanı** — `landing` şablonunda <!-- fact:heroes -->19<!-- /fact --> düzen
+  (`components/heroes/`: <!-- fact:hero-list -->`showcase`, `editorial-split`, `statement`, `product-frame`, `live-data`, `bento`, `minimal`, `scroll-stage`, `atmosphere`, `floating`, `horizon`, `corner`, `calm`, `gallery`, `framed`, `prompt`, `vista`, `flow`, `devices`<!-- /fact -->).
+  Düzen `lib/content.ts` → `hero.variant` ile seçilir; öne çıkan ikisi
+  **showcase** (varsayılan, 2026-11) ve **calm** (Sakin Akış, 2026-11-27: ortalı
+  iki tonlu başlık, koyu hap `Button variant="calm"`, geniş kuyuda ürün ekranı).
+  `showcase` ("tezgâh", 2026-11-21):
   iki tonlu başlık (ink'siz satır soluk, ink'li satır net; -0.04em, anlam
   öbekleriyle maskeli satır girişi; opaklık değişmez, LCP ilk karede) + altında
   CANLI ürün panosu (`HeroBoard`), ekran görüntüsü değil; pano ilk ekranda
@@ -221,6 +222,11 @@ Bağlı kurallar:
   Sütun vermeyen düz `grid` de aynı: örtük sütun içeriğe göre büyür; tek
   sütunlu yığında `grid-cols-1` yaz (❌ `grid gap-5` → paylaşım satırı 390'da
   445'e taştı; ✅ `grid grid-cols-1 gap-5`). Mistakes #138.
+- **Kabuk içindeki ızgara ekrana değil kabına bakar.** 256 px kenar çubuğu olan
+  1024 px ekranda içeriğe 768 px kalır, ama `lg:` masaüstü ızgarasını açar: kart
+  başlığı üç satıra iner, tutar bölünür, tablo sütunu kesilir (26 Aralık 2026,
+  dokuz ekranda görüldü). ❌ `lg:grid-cols-3` ✅ üst öğe `@container`, ızgara
+  `@2xl:grid-cols-2 @4xl:grid-cols-3`. Ölçü: `cd storybook && npm run check:tight`.
 - **Kaydırılan katman sıfır genişlikte.** İmleç, ipucu gibi `%` ile kayan
   katman `inset-0` + `translateX` ile değil `inset-y-0 w-0` + `left: %` ile
   konumlanır; tam genişlik kutu sağ kenarda sayfayı taşırır (#138).
@@ -279,7 +285,7 @@ Veri gösteren her panelin dört hali vardır; tasarımda dördü de çizilir:
 
 ## 6. Title Case
 
-Başlık, buton, sekme, rozet, tablo başlığı, künye: **Title Case**.
+Başlık, alt başlık, soru başlığı, bildirim başlığı, buton, sekme, rozet, tablo başlığı, künye: **Title Case**.
 Paragraf, açıklama, hata mesajı gövdesi, yer tutucu: cümle. Kontrolü adlandıran `aria-label`: Title Case (2026-12-19).
 
 ✅ `Tümünü Gör` · `Hesabımı Sil` · `Son 30 Gün` · `15 Dakika Gecikmeli`
@@ -337,7 +343,7 @@ sevimli mesaj, ölü bağlantı).
 
 ## 8. Sakin Akış: Kart, Durum ve Ürün Ekranı Dili (2026-11-27)
 
-Yön `sakin-akis` (`knowledge/design-directions.md`); örnek ekranlar Storybook → Kapak, Pusula →
+Yön `sakin-akis` (`knowledge/design-directions.md`); örnek ekranlar Storybook → Tanıtım, Pusula →
 Portfolyo, Portal. Ölçüler kaynak analizinden, bileşen seçimi `guides/10` → "Sakin Akış Turu".
 
 - **İki katman:** gri kuyu (`bg-surface`, 20 px) içinde beyaz karo (`bg-overlay`, 14-16 px, kıl halka,

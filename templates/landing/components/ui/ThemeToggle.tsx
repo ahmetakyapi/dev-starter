@@ -41,6 +41,12 @@ function setThemeCookie(theme: Theme) {
    çapraz solması araya girer. */
 let activeTransition: ViewTransition | null = null;
 
+/**
+ * Light and dark switch for the header. `initialTheme` is the theme the server
+ * painted, read from the cookie (`lib/theme.ts`).
+ *
+ *   <ThemeToggle initialTheme="light" />
+ */
 export function ThemeToggle({ initialTheme, className }: { initialTheme: Theme; className?: string }) {
   const theme = useSyncExternalStore(subscribe, readTheme, () => initialTheme);
   const next: Theme = theme === "dark" ? "light" : "dark";

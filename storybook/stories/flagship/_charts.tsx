@@ -353,8 +353,8 @@ export function Dashboard() {
             hideLegend
             start={{ title: "Bugün", meta: "2 Kas" }}
             columns={[
-              { id: "hazirlik", label: "Hazırlık", nodes: [{ id: "giris", title: "Çuval girişi", meta: "2g · 4 Kas", critical: true, after: [] }, { id: "etiket", title: "Etiket baskısı", meta: "1g · 4 Kas", after: [] }] },
-              { id: "kavrum", label: "Kavrum", nodes: [{ id: "lot", title: "Lot 47 kavrumu", meta: "1g · 5 Kas", critical: true, after: ["giris"] }, { id: "tadim", title: "Tadım testi", meta: "1g · 6 Kas", after: ["giris"] }] },
+              { id: "hazirlik", label: "Hazırlık", nodes: [{ id: "giris", title: "Çuval Girişi", meta: "2g · 4 Kas", critical: true, after: [] }, { id: "etiket", title: "Etiket Baskısı", meta: "1g · 4 Kas", after: [] }] },
+              { id: "kavrum", label: "Kavrum", nodes: [{ id: "lot", title: "Lot 47 Kavrumu", meta: "1g · 5 Kas", critical: true, after: ["giris"] }, { id: "tadim", title: "Tadım Testi", meta: "1g · 6 Kas", after: ["giris"] }] },
               { id: "paket", label: "Paket", nodes: [{ id: "paketleme", title: "Paketleme", meta: "2g · 7 Kas", critical: true, after: ["lot", "etiket", "tadim"] }] },
             ]}
             goal={{ title: "Satışta", meta: "9 Kas", after: ["paketleme"] }}
@@ -416,7 +416,7 @@ export function Dashboard() {
       <Tile file="waterfall-chart" className="lg:col-span-6">
         <ChartCard id="g-kopru" label="Ciro Köprüsü · Kanal Kanal" value={fromK(REVENUE_TOTAL)} change={REVENUE_CHANGE} changeLabel="önceki 12 aya göre" action={<FileTag file="waterfall-chart" />}>
           <WaterfallChart
-            title="Önceki 12 aydan son 12 aya ciro, bin ₺"
+            title="Önceki 12 Aydan Son 12 Aya Ciro, Bin ₺"
             start={{ label: "Önceki 12 Ay", value: REVENUE_PREV }}
             steps={REVENUE_BRIDGE}
             endLabel="Son 12 Ay"
@@ -426,7 +426,7 @@ export function Dashboard() {
 
       <Tile file="waffle-chart" className="lg:col-span-6">
         <ChartCard id="g-yuz-lira" label="Her 100 Liranın Kanalı · Son 12 Ay" value={fromK(REVENUE_TOTAL)} action={<FileTag file="waffle-chart" />}>
-          <WaffleChart title="Cironun kanallara payı" items={CHANNEL_REVENUE.map((c) => ({ label: c.label, value: c.value, series: c.series, note: fromK(c.value) }))} />
+          <WaffleChart title="Cironun Kanallara Payı" items={CHANNEL_REVENUE.map((c) => ({ label: c.label, value: c.value, series: c.series, note: fromK(c.value) }))} />
         </ChartCard>
       </Tile>
 
@@ -456,7 +456,7 @@ export function Dashboard() {
       <Tile file="budget-bars" className="lg:col-span-5">
         <ChartCard id="g-butce" label="Ekim Gideri ve Bütçesi" value="₺186.900" action={<FileTag file="budget-bars" />}>
           <BudgetBars
-            title="Kalem kalem bütçe"
+            title="Kalem Kalem Bütçe"
             total={false}
             items={[
               { label: "Kargo", spent: 48200, budget: 42000, note: "2 ek sefer" },

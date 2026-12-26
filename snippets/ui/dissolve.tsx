@@ -14,13 +14,12 @@ import { useCallback, useRef } from "react";
  * anda birden fazla öğeyi dağıtma ("Hepsini Temizle" bile satır satır,
  * aralıklı).
  *
- * NASIL: kaynak (dissolve.rselmi.com, 2026-11) her bileşeni kanvasa elle
- * yeniden çiziyordu; bu genellenemez. Burada GERÇEK öğeye bir SVG filtresi
+ * NASIL: her bileşeni kanvasa elle yeniden çizmek genellenemez. Burada
+ * GERÇEK öğeye bir SVG filtresi
  * uygulanır: `feTurbulence` gürültüsü alfa maskesine çevrilir ve eşik
  * (`feFuncA` kesişimi) zamanla kayar; gürültüde açık pikseller önce gider,
  * öğe kumlu biçimde erir. Yanında hafif yukarı kayma ve sonda solma. Her
  * çağrı kendi filtresini kurar ve bitince siler (aynı anda iki öğe olabilir).
- * Kod alınmadı, yöntem bizim.
  *
  * Hareketi azaltan kullanıcıda filtre yok: 150 ms solma. Filtreyi
  * desteklemeyen tarayıcıda da (eski Safari) sonuç aynıdır: öğe solar.
@@ -28,10 +27,20 @@ import { useCallback, useRef } from "react";
  * bölgede / bildirimde söyler, odağı sıradaki öğeye taşır.
  *
  * Örnek:
- *   const [ref, dissolve] = useDissolve<HTMLLIElement>();
- *   <li ref={ref}>…</li>
- *   await dissolve(); remove(item.id);
- *   // ya da elde öğe varsa: await dissolveOut(element)
+ *   export function RemovableRow() {
+ *     const [ref, dissolve] = useDissolve<HTMLLIElement>();
+ *     const [shown, setShown] = useState(true);
+ *     return (
+ *       <ul>
+ *         {shown ? (
+ *           <li ref={ref} className="flex items-center justify-between gap-3 text-sm text-strong">
+ *             Haftalık Özet
+ *             <Button variant="ghost" size="sm" onClick={async () => { await dissolve(); setShown(false); }}>Kaldır</Button>
+ *           </li>
+ *         ) : null}
+ *       </ul>
+ *     );
+ *   }
  */
 
 const SVG_NS = "http://www.w3.org/2000/svg";

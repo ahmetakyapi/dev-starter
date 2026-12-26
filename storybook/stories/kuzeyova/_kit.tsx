@@ -177,11 +177,11 @@ export function Metric({ label, value, unit, delta, deltaLabel, deltaPoints, goo
       <p className="flex min-w-0 items-center gap-1.5 text-small text-muted" title={label}>
         {icon ? <span aria-hidden className="shrink-0 [&_svg]:size-3.5">{icon}</span> : null}
         {to ? (
-          <NavLink to={to} className="truncate outline-none after:absolute after:inset-0 focus-visible:after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-line-focus focus-visible:after:ring-inset">
+          <NavLink to={to} className="sm:truncate outline-none after:absolute after:inset-0 focus-visible:after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-line-focus focus-visible:after:ring-inset">
             {label}
           </NavLink>
         ) : (
-          <span className="truncate">{label}</span>
+          <span className="sm:truncate">{label}</span>
         )}
       </p>
       <div className="flex items-end justify-between gap-3">
@@ -189,12 +189,12 @@ export function Metric({ label, value, unit, delta, deltaLabel, deltaPoints, goo
           <span>{value}</span>
           {unit ? <span className="text-base font-medium text-muted">{unit}</span> : null}
         </p>
-        {spark ? <Sparkline values={spark} title={`${label} eğilimi`} width={lg ? 88 : 64} height={lg ? 28 : 22} className="shrink-0" /> : null}
+        {spark ? <Sparkline values={spark} title={`${label} Eğilimi`} width={lg ? 88 : 64} height={lg ? 28 : 22} className="shrink-0" /> : null}
       </div>
       {delta !== undefined || context ? (
         <p className="flex min-w-0 items-center gap-1.5 text-small text-muted" title={[deltaLabel, foot].filter(Boolean).join(" · ")}>
           {delta !== undefined ? <Delta value={delta} goodWhen={goodWhen} label={deltaLabel} points={deltaPoints} /> : null}
-          {context ? <span className="line-clamp-2">{context}</span> : null}
+          {context ? <span className="sm:line-clamp-2">{context}</span> : null}
         </p>
       ) : null}
       {visual ? <div className="relative pt-2">{visual}</div> : null}
@@ -215,12 +215,12 @@ export function AgingBars({ buckets, format, className }: { buckets: readonly Ag
           <span key={b.id} className={cn("h-full min-w-1 first:rounded-s-full last:rounded-e-full", tones[i] ?? "bg-muted")} style={{ width: `${Math.max((b.value / total) * 100, b.value > 0 ? 3 : 0)}%` }} />
         ))}
       </div>
-      <dl aria-hidden className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-small">
+      <dl aria-hidden className="grid grid-cols-[repeat(auto-fit,minmax(8.25rem,1fr))] gap-x-4 gap-y-0.5 text-small">
         {buckets.map((b, i) => (
-          <div key={b.id} className="flex min-w-0 items-center justify-between gap-1.5" title={`${b.label}: ${format(b.value)} · ${b.count} fatura`}>
+          <div key={b.id} className="flex min-w-0 items-center justify-between gap-1.5" title={`${b.label}: ${format(b.value)} · ${b.count} Fatura`}>
             <dt className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-muted">
               <span className={cn("size-1.5 shrink-0 rounded-full", tones[i] ?? "bg-muted")} />
-              <span>{b.label.replace(" gün", " g").replace("Daha eski", "90 g+")}</span>
+              <span>{b.label.replace(" gün", " g").replace("Daha eski", "90+ Gün")}</span>
             </dt>
             <dd className="shrink-0 font-medium text-strong tabular-nums">{format(b.value)}</dd>
           </div>
@@ -412,11 +412,12 @@ export type BarRow = { id: string; label: string; value: number; target?: number
 export function BarTarget({ rows, format, targetLabel = "hedef", className, "aria-label": ariaLabel }: { rows: readonly BarRow[]; format: (value: number) => string; targetLabel?: string; className?: string; "aria-label": string }) {
   const max = Math.max(...rows.flatMap((r) => [r.value, r.target ?? 0]), 1) * 1.08;
   return (
-    <ul role="list" aria-label={ariaLabel} className={cn("grid gap-3", className)}>
+    <ul role="list" aria-label={ariaLabel} className={cn("grid grid-cols-[minmax(0,7.5rem)_1fr_auto] gap-x-3 gap-y-3 sm:grid-cols-[minmax(0,10rem)_1fr_auto]", className)}>
       {rows.map((r) => {
         const over = r.target !== undefined && r.value > r.target;
         return (
-          <li key={r.id} className="grid grid-cols-[minmax(0,7.5rem)_1fr_auto] items-center gap-x-3 gap-y-0.5 sm:grid-cols-[minmax(0,10rem)_1fr_auto]">
+          // Subgrid: one value column for the whole list, so every track has the same length.
+          <li key={r.id} className="col-span-full grid grid-cols-subgrid items-center gap-y-0.5">
             <span className="truncate text-base text-body" title={r.label}>
               {r.label}
             </span>

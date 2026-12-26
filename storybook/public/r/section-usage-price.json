@@ -1,0 +1,64 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-usage-price",
+  "type": "registry:block",
+  "title": "Kullanıma Göre Fiyat",
+  "description": "Sürgüyle kullanım seçilir, fiyat yerinde hesaplanır.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json",
+    "https://dev-starter-storybook.vercel.app/r/digit-roll.json",
+    "https://dev-starter-storybook.vercel.app/r/number-field.json",
+    "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
+    "https://dev-starter-storybook.vercel.app/r/slider.json",
+    "https://dev-starter-storybook.vercel.app/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/section-usage-price.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { UsagePricing as UsagePricingBase } from \"@/components/blocks/section-usage-price/usage-price\";\n\nexport function UsagePricing(props: Partial<ComponentProps<typeof UsagePricingBase>>) {\n  return (\n    <BlockRoot>\n      <UsagePricingBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-usage-price.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_usage-price.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Button } from \"@/components/ui/ds-button\";\nimport { DigitRoll } from \"@/components/ui/digit-roll\";\nimport { NumberField } from \"@/components/ui/number-field\";\nimport { SegmentedControl } from \"@/components/ui/segmented-control\";\nimport { Slider } from \"@/components/ui/slider\";\nimport { Switch } from \"@/components/ui/switch\";\nimport { cn } from \"@/lib/ds-utils\";\n\n/**\n * Usage based price calculator: inputs on the left third, the breakdown on the\n * right two thirds, tier thresholds drawn on a scale. Above the limit no price\n * is invented; the screen offers a conversation instead. All prices are example\n * data for a made-up messaging product.\n */\n\nconst BASE = 750;\nconst INCLUDED = 100_000;\nconst LIMIT = 1_000_000;\nconst MAX = 1_200_000;\n/** Price per 1.000 messages between `from` and `to`. */\nconst TIERS = [\n  { from: INCLUDED, to: 500_000, per: 4 },\n  { from: 500_000, to: LIMIT, per: 3 },\n] as const;\nconst SEATS_INCLUDED = 3;\nconst SEAT = 180;\nconst RETENTION = { \"30\": 0, \"90\": 240, \"365\": 900 } as const;\ntype Retention = keyof typeof RETENTION;\nconst SUPPORT = 1_200;\n\nconst count = new Intl.NumberFormat(\"tr-TR\");\nconst lira = new Intl.NumberFormat(\"tr-TR\", { style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 });\n\nexport function quote(messages: number, seats: number, retention: Retention, support: boolean) {\n  const lines = [{ label: \"Temel Paket\", note: `${count.format(INCLUDED)} mesaj ve ${SEATS_INCLUDED} kullanıcı dahil`, amount: BASE }];\n  for (const tier of TIERS) {\n    const used = Math.min(messages, tier.to) - tier.from;\n    if (used > 0) lines.push({ label: \"Ek Mesaj\", note: `${count.format(used)} mesaj, her 1.000 için ${lira.format(tier.per)}`, amount: (used / 1000) * tier.per });\n  }\n  const extra = seats - SEATS_INCLUDED;\n  if (extra > 0) lines.push({ label: \"Ek Kullanıcı\", note: `${count.format(extra)} kişi, kişi başı ${lira.format(SEAT)}`, amount: extra * SEAT });\n  if (RETENTION[retention] > 0) lines.push({ label: \"Kayıt Saklama\", note: `${retention} gün`, amount: RETENTION[retention] });\n  if (support) lines.push({ label: \"Öncelikli Destek\", note: \"İlk yanıt 1 saat içinde\", amount: SUPPORT });\n  return { lines, total: lines.reduce((sum, line) => sum + line.amount, 0), custom: messages > LIMIT };\n}\n\n/** Three segments sized by their share of the limit, filled up to the chosen volume. */\nfunction TierScale({ messages }: { messages: number }) {\n  const segments = [{ from: 0, to: INCLUDED, label: \"Pakette\" }, ...TIERS.map((t) => ({ from: t.from, to: t.to, label: `1.000 mesaj ${lira.format(t.per)}` }))];\n  return (\n    <ol aria-label=\"Mesaj Kademeleri\" className=\"flex gap-1\">\n      {segments.map((segment, index) => {\n        const share = Math.max(0, Math.min(1, (messages - segment.from) / (segment.to - segment.from)));\n        const active = messages > segment.from && messages <= segment.to;\n        return (\n          <li key={segment.from} aria-current={active ? \"step\" : undefined} style={{ flexGrow: index === 0 ? 2 : segment.to - segment.from > 450_000 ? 5 : 4 }} className=\"min-w-0 basis-0\">\n            <span aria-hidden className=\"block h-1.5 overflow-hidden rounded-full bg-surface-raised\">\n              <span className=\"block h-full origin-left bg-primary transition-transform duration-300 motion-reduce:transition-none\" style={{ transform: `scaleX(${share})` }} />\n            </span>\n            <span className={cn(\"mt-2 block text-micro\", active ? \"font-semibold text-strong\" : \"text-muted\")}>{segment.label}</span>\n            <span className=\"block text-micro text-muted tabular-nums\">\n              {index === 0 ? \"\" : \"≤ \"}\n              {segment.to >= LIMIT ? \"1 milyon\" : `${count.format(segment.to / 1000)} bin`}\n            </span>\n          </li>\n        );\n      })}\n    </ol>\n  );\n}\n\nexport function UsagePricing({\n  defaultMessages = 250_000,\n  defaultSeats = 5,\n  defaultRetention = \"90\",\n}: {\n  defaultMessages?: number;\n  defaultSeats?: number;\n  defaultRetention?: Retention;\n}) {\n  const [messages, setMessages] = useState(defaultMessages);\n  const [seats, setSeats] = useState(defaultSeats);\n  const [retention, setRetention] = useState<Retention>(defaultRetention);\n  const [support, setSupport] = useState(false);\n  const [sent, setSent] = useState(false);\n  const { lines, total, custom } = quote(messages, seats, retention, support);\n\n  return (\n    <section aria-labelledby=\"usage-title\" className=\"mx-auto w-full max-w-6xl px-4 py-12 md:px-6 md:py-20\">\n      <h2 id=\"usage-title\" className=\"text-display font-medium text-balance\">\n        Temel Paket ve Kullandığın Kadarı\n      </h2>\n      <p className=\"mt-2 max-w-xl text-read text-muted\">Haberci ile e-posta ve SMS gönderiminin aylık tutarı. Fiyatlar örnektir, KDV hariçtir.</p>\n\n      <div className=\"mt-8 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]\">\n        <form aria-label=\"Kullanımın\" onSubmit={(e) => e.preventDefault()} className=\"flex min-w-0 flex-col justify-between gap-6 rounded-(--ds-radius-2xl) bg-surface p-5 md:p-6\">\n          <Slider label=\"Aylık Mesaj\" value={messages} onValueChange={(v) => { setMessages(v as number); setSent(false); }} min={0} max={MAX} step={10_000} marks={[INCLUDED, 500_000, LIMIT]} />\n          <NumberField label=\"Kullanıcı Sayısı\" value={seats} onValueChange={(v) => setSeats(v ?? 1)} min={1} max={500} />\n          <div className=\"grid gap-1.5\">\n            <span className=\"text-small font-semibold text-strong\">Kayıt Saklama Süresi</span>\n            <SegmentedControl\n              aria-label=\"Kayıt Saklama Süresi\"\n              value={retention}\n              onValueChange={setRetention}\n              options={[\n                { value: \"30\", label: \"30 Gün\" },\n                { value: \"90\", label: \"90 Gün\" },\n                { value: \"365\", label: \"1 Yıl\" },\n              ]}\n            />\n          </div>\n          <Switch label=\"Öncelikli Destek\" hint={`Aylık ${lira.format(SUPPORT)}`} checked={support} onChange={(e) => setSupport(e.currentTarget.checked)} />\n        </form>\n\n        <div className=\"flex min-w-0 flex-col rounded-(--ds-radius-2xl) bg-overlay p-5 shadow-raised ring-1 ring-line-soft md:p-8\">\n          <div aria-live=\"polite\" aria-atomic=\"true\">\n            <p className=\"text-base text-muted\">Aylık Tahmini Tutar</p>\n            {custom ? (\n              <p className=\"mt-1 text-display font-medium text-strong\">Sana Özel Fiyat</p>\n            ) : (\n              <p className=\"mt-1 text-hero font-medium text-strong\">\n                <DigitRoll value={total} format={{ style: \"currency\", currency: \"TRY\", maximumFractionDigits: 0 }} />\n              </p>\n            )}\n          </div>\n          <div className=\"mt-6\">\n            <TierScale messages={messages} />\n          </div>\n          {custom ? (\n            <p className=\"mt-8 max-w-md text-read\">\n              {count.format(messages)} mesaj, liste fiyatının üst sınırı olan {count.format(LIMIT)} mesajı aşıyor. Bu hacimde fiyatı birlikte belirliyoruz.\n            </p>\n          ) : (\n            <dl className=\"mt-6 divide-y divide-line-soft border-t border-line-soft\">\n              {lines.map((line) => (\n                <div key={`${line.label}-${line.note}`} className=\"flex items-baseline justify-between gap-4 py-3\">\n                  <dt className=\"min-w-0\">\n                    <span className=\"block text-base font-medium text-strong\">{line.label}</span>\n                    <span className=\"block text-small text-muted\">{line.note}</span>\n                  </dt>\n                  <dd className=\"shrink-0 text-base text-strong tabular-nums\">{lira.format(line.amount)}</dd>\n                </div>\n              ))}\n            </dl>\n          )}\n          <div className=\"mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6\">\n            <Button size=\"lg\" onClick={() => setSent(true)}>\n              {custom ? \"Teklif Alın\" : \"Bu Kullanımla Başla\"}\n            </Button>\n            <p role=\"status\" className=\"text-small text-muted\">\n              {sent ? (custom ? \"Sırada iletişim bilgilerin var. Bir iş günü içinde ararız.\" : \"Kullanımın kaydedildi. Sırada hesap bilgilerin var.\") : \"Pakete dahil olmayan mesajlar ay sonunda eklenir.\"}\n            </p>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/section-usage-price/usage-price.tsx"
+    }
+  ],
+  "categories": [
+    "section"
+  ],
+  "meta": {
+    "storyId": "sample-usage-price--default",
+    "example": "section-usage-price",
+    "usage": "import { UsagePricing } from \"@/components/blocks/section-usage-price\";\n\n<UsagePricing />",
+    "npm": [
+      "@base-ui/react",
+      "clsx",
+      "lucide-react",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/section-usage-price.tsx",
+      "components/blocks/section-usage-price/usage-price.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/ds-button.tsx",
+      "components/ui/digit-roll.tsx",
+      "components/ui/number-field.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/slider.tsx",
+      "components/ui/switch.tsx",
+      "lib/ds-utils.ts",
+      "lib/motion.ts"
+    ]
+  }
+}

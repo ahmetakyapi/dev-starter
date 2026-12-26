@@ -30,6 +30,20 @@ import { cn } from "@/lib/utils";
  * Açılış animasyonu `::details-content` + `interpolate-size` (yalnızca
  * destekleyen tarayıcıda; desteklemeyen anında açar). Hareketi azaltan
  * kullanıcıda süre sıfıra iner (globals.css genel kuralı).
+ *
+ * Kullanım:
+ *
+ *   <Accordion variant="well">
+ *     <AccordionItem title="Faturamı Ne Zaman Alırım?" exclusive="sss" defaultOpen>
+ *       Faturalar her ayın ilk iş günü kayıtlı e-posta adresine gönderilir.
+ *     </AccordionItem>
+ *     <AccordionItem title="Planımı Sonradan Değiştirebilir miyim?" exclusive="sss">
+ *       Evet. Yeni plan hemen başlar, fark bir sonraki faturaya yansır.
+ *     </AccordionItem>
+ *     <AccordionItem title="Verilerimi Dışa Aktarabilir miyim?" exclusive="sss">
+ *       Ayarlar sayfasından tüm kayıtlarını CSV olarak indirebilirsin.
+ *     </AccordionItem>
+ *   </Accordion>
  */
 
 /** Çapalamanın kapalı kaldığı süre: açılış geçişinin (280 ms) üstünde. */

@@ -4,8 +4,7 @@ import { cn } from "@/lib/utils";
  * Parasal değer: tam kısım güçlü, ondalık kısım SÖNÜK ("₺54.590,00" → ",00"
  * gri). Fatura, bakiye, tahmin kartı gibi büyük ve çok sayıda tutarın yan
  * yana durduğu ekranlarda göz önce kuruşa değil liraya takılır; ondalık
- * sessiz kalınca sütun hızlı taranır. Brick ve Paymie müşteri/analiz
- * ekranlarından alındı (yapı; kod, ad, tutar alınmadı).
+ * sessiz kalınca sütun hızlı taranır.
  *
  * Biçimleme `Intl.NumberFormat.formatToParts` ile: ondalık ayracı ve
  * kesir hanesi dilin kendisinden gelir (tr-TR "54.590,00", en-US "54,590.00"),
@@ -23,8 +22,10 @@ import { cn } from "@/lib/utils";
  * sonsuzsa "—" (uydurma "0,00" yazılmaz). `fractionless`: tam sayıya
  * yuvarlanmış kartlarda kesri hiç yazma.
  *
- *   <Money value={54590} currency="TRY" className="text-heading" />
- *   <Money value={8352} currency="USD" tone="danger" locale="en-US" />
+ *   <div className="flex gap-4 text-2xl font-semibold">
+ *     <Money value={54590} currency="TRY" />
+ *     <Money value={8352} currency="USD" tone="danger" locale="en-US" />
+ *   </div>
  */
 
 const TONE = { neutral: "text-strong", danger: "text-danger", success: "text-success" } as const;

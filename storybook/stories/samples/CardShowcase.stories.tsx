@@ -30,5 +30,7 @@ export const Overview: Story = {
     // Küre şeridi: yandakine basınca o seçilir.
     await userEvent.click(canvas.getByRole("button", { name: "Dünya" }));
     await expect(canvas.getByRole("button", { name: "Dünya" })).toHaveAttribute("aria-pressed", "true");
+    // Clicking below the fold scrolls the canvas; leave the story at the top.
+    window.scrollTo(0, 0);
   },
 };

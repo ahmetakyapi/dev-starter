@@ -982,7 +982,7 @@ export function ContextMenuCell() {
   return (
     <Cell file="context-menu" name="Sağ Tık Menüsü" note="Sağ tık ya da uzun basma; kısayollar ve ayrı yıkıcı grup." span={2} size="sm">
       <ContextMenu>
-        <ContextMenuTrigger className="mx-auto block w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised outline-none select-none focus-visible:outline-2 focus-visible:outline-line-focus">
+        <ContextMenuTrigger className="mx-auto block w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised select-none focus-visible:outline-2 focus-visible:outline-line-focus">
           <div className="grid h-20 place-items-center rounded-xl bg-chart-1/25">
             <FileText aria-hidden className="size-7 text-strong" strokeWidth={1.5} />
           </div>
@@ -1101,8 +1101,8 @@ export function PopoverCell() {
           <PopoverTrigger render={<Button variant="secondary" size="sm" />}>Paylaş</PopoverTrigger>
           <PopoverContent title="Toptan Fiyat Listesi" description="Bağlantıya sahip olan her kafe listeyi görür.">
             <div className="flex items-center gap-2 rounded-md bg-surface px-3 py-2 text-small text-body">
-              <span className="min-w-0 flex-1 truncate">kiyikahve.com.tr/toptan</span>
-              <CopyButton value="https://kiyikahve.com.tr/toptan" />
+              <span className="min-w-0 flex-1 truncate">kiyikahve.example/toptan</span>
+              <CopyButton value="https://kiyikahve.example/toptan" />
             </div>
           </PopoverContent>
         </Popover>
@@ -1205,9 +1205,9 @@ const BOARD: readonly KanbanColumn[] = [
     id: "yapilacak",
     title: "Yapılacak",
     cards: [
-      { id: "k1", title: "Guji etiketini matbaaya gönder", tags: [{ label: "Ambalaj", tone: "chart-4" }], assignee: { name: TEAM[0].name }, due: "2026-11-04" },
-      { id: "k2", title: "Kenya Nyeri yeşil çekirdek siparişi", tags: [{ label: "Tedarik", tone: "chart-2" }], assignee: { name: TEAM[3].name }, due: "2026-11-06" },
-      { id: "k3", title: "Kasım abonelik kutularını hazırla", tags: [{ label: "Abonelik", tone: "chart-1" }], assignee: { name: TEAM[4].name }, due: "2026-11-09" },
+      { id: "k1", title: "Guji Etiketini Matbaaya Gönder", tags: [{ label: "Ambalaj", tone: "chart-4" }], assignee: { name: TEAM[0].name }, due: "2026-11-04" },
+      { id: "k2", title: "Kenya Nyeri Yeşil Çekirdek Siparişi", tags: [{ label: "Tedarik", tone: "chart-2" }], assignee: { name: TEAM[3].name }, due: "2026-11-06" },
+      { id: "k3", title: "Kasım Abonelik Kutularını Hazırla", tags: [{ label: "Abonelik", tone: "chart-1" }], assignee: { name: TEAM[4].name }, due: "2026-11-09" },
     ],
   },
   {
@@ -1216,13 +1216,13 @@ const BOARD: readonly KanbanColumn[] = [
     limit: 3,
     cards: [
       { id: "k4", title: "Alsancak Demleme · 24 kg Kıyı Harmanı", tags: [{ label: "Toptan", tone: "chart-3" }], assignee: { name: TEAM[1].name }, due: "2026-11-02" },
-      { id: "k5", title: "Urla Bağ Evi gecikmesi için kafeyi ara", tags: [{ label: "Toptan", tone: "chart-3" }, { label: "Kargo", tone: "neutral" }], assignee: { name: TEAM[2].name }, due: "2026-11-01" },
+      { id: "k5", title: "Urla Bağ Evi Gecikmesi için Kafeyi Ara", tags: [{ label: "Toptan", tone: "chart-3" }, { label: "Kargo", tone: "neutral" }], assignee: { name: TEAM[2].name }, due: "2026-11-01" },
     ],
   },
   {
     id: "kontrol",
     title: "Kontrolde",
-    cards: [{ id: "k6", title: "Ekim faturalarının eşleşmesi", tags: [{ label: "Muhasebe", tone: "chart-5" }], assignee: { name: TEAM[5].name }, due: "2026-11-03" }],
+    cards: [{ id: "k6", title: "Ekim Faturalarının Eşleşmesi", tags: [{ label: "Muhasebe", tone: "chart-5" }], assignee: { name: TEAM[5].name }, due: "2026-11-03" }],
   },
   {
     id: "bitti",
@@ -1230,27 +1230,27 @@ const BOARD: readonly KanbanColumn[] = [
     done: true,
     cards: [
       { id: "k7", title: "Lot 44 · Brezilya Cerrado", tags: [{ label: "Kavurucu", tone: "chart-6" }], assignee: { name: TEAM[1].name }, due: "2026-10-31" },
-      { id: "k8", title: "Kargo anlaşmasını yenile", tags: [{ label: "Kargo", tone: "neutral" }], assignee: { name: TEAM[3].name }, due: "2026-11-01" },
+      { id: "k8", title: "Kargo Anlaşmasını Yenile", tags: [{ label: "Kargo", tone: "neutral" }], assignee: { name: TEAM[3].name }, due: "2026-11-01" },
     ],
   },
 ];
 
 const TODAY_TASKS: readonly Task[] = [
-  { id: "t1", title: "Urla Bağ Evi'ne yeni teslim saatini yaz", done: false, priority: "high", due: "2026-11-02" },
+  { id: "t1", title: "Urla Bağ Evi'ne Yeni Teslim Saatini Yaz", done: false, priority: "high", due: "2026-11-02" },
   {
     id: "t2",
-    title: "Kasım kahvesi etiketini onayla",
+    title: "Kasım Kahvesi Etiketini Onayla",
     done: false,
     priority: "medium",
     due: "2026-11-04",
     subtasks: [
-      { id: "t2a", title: "Tat notalarını son kez oku", done: true },
-      { id: "t2b", title: "Barkodu kontrol et", done: false },
-      { id: "t2c", title: "Matbaaya PDF gönder", done: false },
+      { id: "t2a", title: "Tat Notalarını Son Kez Oku", done: true },
+      { id: "t2b", title: "Barkodu Kontrol Et", done: false },
+      { id: "t2c", title: "Matbaaya PDF Gönder", done: false },
     ],
   },
-  { id: "t3", title: "Ekim kapanışını Barış'la imzala", done: false, priority: "medium", due: "2026-11-06" },
-  { id: "t4", title: "Açık atölye günü duyurusu", done: false, priority: "low", due: "2026-11-05" },
+  { id: "t3", title: "Ekim Kapanışını Barış'la İmzala", done: false, priority: "medium", due: "2026-11-06" },
+  { id: "t4", title: "Açık Atölye Günü Duyurusu", done: false, priority: "low", due: "2026-11-05" },
 ];
 
 const MENU = ["Filtre Kahve", "Latte", "Flat White", "Soğuk Demleme"] as const;
@@ -1370,7 +1370,7 @@ export function SparklineCell() {
               <span className="block truncate text-base font-medium text-strong">{s.name}</span>
               <span className="text-small text-muted tabular-nums">{s.values[s.values.length - 1]} paket / hafta</span>
             </span>
-            <Sparkline title={`${s.name}, son 12 hafta`} values={s.values} tone="auto" />
+            <Sparkline title={`${s.name}, Son 12 Hafta`} values={s.values} tone="auto" />
           </li>
         ))}
       </ul>
@@ -1572,7 +1572,7 @@ const SLIDES = [
   { tag: "Kasım Kahvesi", title: "Etiyopya Guji", body: "Şeftali, yasemin, bal. Açık kavrulma, filtre için.", series: "bg-chart-2/30" },
   { tag: "Harman", title: "Kıyı Harmanı", body: "Fındık ve sütlü çikolata; espressoda kremalı.", series: "bg-chart-3/30" },
   { tag: "Sınırlı Lot", title: "Kenya Nyeri AA", body: "Frenk üzümü ve greyfurt; yalnızca 60 paket.", series: "bg-chart-4/30" },
-  { tag: "Kafeler İçin", title: "Gece Harmanı", body: "Koyu kavrulma, sütle güçlü; 5 kg toptan torba.", series: "bg-chart-1/30" },
+  { tag: "Kafeler için", title: "Gece Harmanı", body: "Koyu kavrulma, sütle güçlü; 5 kg toptan torba.", series: "bg-chart-1/30" },
 ];
 
 const PEAK = ROAST_WEEK.reduce((a, d) => (d.value > a.value ? d : a));
@@ -1718,7 +1718,7 @@ export function LoadingMarkCell() {
   return (
     <Cell file="loading-mark" name="Marka Halkası" note="Sayfa ya da kart düzeyinde bekleme." size="sm" span={2}>
       <div className="grid justify-items-center">
-        <LoadingMark showLabel label="Rapor hazırlanıyor" />
+        <LoadingMark showLabel label="Rapor Hazırlanıyor" />
       </div>
     </Cell>
   );

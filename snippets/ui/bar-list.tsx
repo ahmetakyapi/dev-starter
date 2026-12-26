@@ -10,14 +10,15 @@ import type { Series } from "@/components/ui/chart-card";
 /**
  * Sıralı çubuk listesi: "En Çok Ziyaret Edilen Sayfalar", "Kaynaklar",
  * "Ülkeler" gibi uzun adlı, 3-10 kalemlik bir sıralama. Ad solda, değer
- * sağda, satırın ARKASINDA değerle orantılı soluk bir dolgu (wash). Grafik
+ * sağda, adın ARKASINDA değerle orantılı soluk bir dolgu (wash). Grafik
  * gibi değil liste gibi okunur; ad uzun olduğunda sütun grafiğinden iyidir
  * (etiket döndürmek, kısaltmak gerekmez).
  *
  * DOLGU METNİN ARKASINDA: ayrı bir çubuk satırı ad ile değer arasında yer
  * kaplar ve telefonda adı kısaltır. Dolgu serinin rengi `%30`
  * (`bg-chart-N/30`); üstündeki `text-strong` iki temada da AA kalır. En
- * büyük değer tam genişlik, gerisi ona göre.
+ * büyük değer ad sütununun tamamı, gerisi ona göre. Değerler ayrı sütunda:
+ * dolgu onların altına girerse ucu bir rakamın ortasından geçer.
  *
  * Varsayılan olarak BÜYÜKTEN KÜÇÜĞE sıralanır (`sort={false}` verilen
  * sırayı korur: zaman ya da aşama sırası gibi anlamlı bir düzen varsa).
@@ -38,6 +39,17 @@ import type { Series } from "@/components/ui/chart-card";
  * çizimi; genişlik animasyonu değil). Hareketi azaltan kullanıcıda süre 0.
  * Erişilebilirlik: bir `ol`; her satır "Fiyatlandırma 2.140" diye okunur,
  * dolgu `aria-hidden`.
+ *
+ *   <BarList
+ *     title="En Çok Satan Ürünler"
+ *     columns={["Ürün", "Adet"]}
+ *     items={[
+ *       { label: "Kablosuz Kulaklık", value: 1240 },
+ *       { label: "Mekanik Klavye", value: 980 },
+ *       { label: "Dizüstü Standı", value: 760 },
+ *       { label: "USB-C Bağlantı İstasyonu", value: 540 },
+ *     ]}
+ *   />
  */
 
 type Item = {
@@ -97,39 +109,41 @@ export function BarList({
           <span>{columns[1]}</span>
         </div>
       ) : null}
-      <ol aria-label={title} className="space-y-1">
+      <ol aria-label={title} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1">
         {rows.map((row, i) => {
           const body = (
             <>
-              <m.span
-                aria-hidden
-                className={cn("absolute inset-y-0 left-0 rounded-md", WASH[series - 1])}
-                style={{ width: `${Math.max((row.value / max) * 100, 1.5)}%`, originX: 0 }}
-                initial={reduce ? false : { scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : i * 0.06, ease: EASE }}
-              />
-              <span className="relative flex min-w-0 items-center gap-2 text-base text-strong [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted">
-                {rank ? (
-                  <span aria-hidden className="w-4 shrink-0 text-small text-body tabular-nums">
-                    {i + 1}
-                  </span>
-                ) : null}
-                {row.leading}
-                {row.icon}
-                <span className="truncate">{row.label}</span>
+              <span className="relative flex min-w-0 items-center self-stretch rounded-md px-3 text-base text-strong">
+                <m.span
+                  aria-hidden
+                  className={cn("absolute inset-y-0 left-0 rounded-md", WASH[series - 1])}
+                  style={{ width: `${Math.max((row.value / max) * 100, 1.5)}%`, originX: 0 }}
+                  initial={reduce ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : i * 0.06, ease: EASE }}
+                />
+                <span className="relative flex min-w-0 items-center gap-2 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted">
+                  {rank ? (
+                    <span aria-hidden className="w-4 shrink-0 text-small text-body tabular-nums">
+                      {i + 1}
+                    </span>
+                  ) : null}
+                  {row.leading}
+                  {row.icon}
+                  <span className="truncate">{row.label}</span>
+                </span>
               </span>
-              <span className="relative flex shrink-0 items-center gap-3">
+              <span className="relative flex shrink-0 items-center justify-end gap-3 pr-3">
                 {row.meta !== undefined ? <span className="text-small text-body tabular-nums">{row.meta}</span> : null}
                 <span className="text-base font-semibold text-strong tabular-nums">{format.format(row.value)}</span>
                 {typeof row.delta === "number" && Number.isFinite(row.delta) ? <Delta value={row.delta} positiveIsGood={positiveIsGood} /> : null}
               </span>
             </>
           );
-          const rowClass = "relative flex min-h-11 items-center justify-between gap-4 rounded-md px-3 pointer-fine:min-h-9";
+          const rowClass = "relative col-span-2 grid min-h-11 grid-cols-subgrid items-center rounded-md pointer-fine:min-h-9";
           return (
-            <li key={i}>
+            <li key={i} className="col-span-2 grid grid-cols-subgrid">
               {row.href ? (
                 <Link href={row.href} className={cn(rowClass, "transition-colors hover:bg-surface-raised")}>
                   {body}

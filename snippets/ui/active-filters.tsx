@@ -24,12 +24,20 @@ import { cn } from "@/lib/utils";
  * süzgeç değişince sayıyı duyurmak istiyorsan çağıran kendi `role="status"`
  * bölgesine yazar.
  *
- *   <ActiveFilters
- *     filters={[{ id: "status", label: "Durum", value: "Geciken" }]}
- *     onRemove={(id) => clear(id)}
- *     onClear={clearAll}
- *     summary="37 fatura"
- *   />
+ *   export function InvoiceFilters() {
+ *     const [filters, setFilters] = useState([
+ *       { id: "status", label: "Durum", value: "Geciken" },
+ *       { id: "city", label: "Şehir", value: "İzmir" },
+ *     ]);
+ *     return (
+ *       <ActiveFilters
+ *         filters={filters}
+ *         onRemove={(id) => setFilters((list) => list.filter((filter) => filter.id !== id))}
+ *         onClear={() => setFilters([])}
+ *         summary="37 fatura"
+ *       />
+ *     );
+ *   }
  */
 
 export type ActiveFilter = {

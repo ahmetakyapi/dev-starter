@@ -30,7 +30,13 @@ import { cn } from "@/lib/utils";
  * Satır gidince odak boşa düşmez, başlığa döner; iptal ayrıca duyurulur.
  * Liste kimliği doğrulamaz: iptal eden Server Action `auth()` + sahiplik bakar.
  *
- *   <ApiKeyList keys={keys} fresh={fresh} onFreshDone={clear} onCreate={open} onRevoke={revoke} />
+ *   export function ApiKeys() {
+ *     const [keys, setKeys] = useState([
+ *       { id: "1", name: "Web Sitesi", prefix: "sk_live_", lastFour: "8f2a", env: "live" as const, lastUsed: "2 saat önce", created: "12 Eki 2026" },
+ *       { id: "2", name: "Deneme Ortamı", prefix: "sk_test_", lastFour: "41cd", env: "test" as const, idleDays: 120, created: "3 Mar 2026" },
+ *     ]);
+ *     return <ApiKeyList keys={keys} onRevoke={(id) => setKeys((list) => list.filter((key) => key.id !== id))} />;
+ *   }
  */
 
 export type ApiKey = {
@@ -235,7 +241,7 @@ export function ApiKeyList({
                         <InlineConfirm
                           label={`İptal Et: ${key.name}`}
                           icon={Trash2}
-                          question="Anahtar iptal edilsin mi?"
+                          question="Anahtar İptal Edilsin mi?"
                           confirmLabel="İptal Et"
                           doneLabel="İptal Edildi"
                           onConfirm={() => revoke(key)}

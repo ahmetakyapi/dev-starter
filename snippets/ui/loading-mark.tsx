@@ -20,6 +20,10 @@ import { cn } from "@/lib/utils";
  * Anahtar kareler bileşenle birlikte gelir (`<style href precedence>`, React
  * 19): React aynı `href`i sayfada bir kez basar, globals.css'e dokunmak
  * gerekmez.
+ *
+ * Kullanım:
+ *
+ *   <LoadingMark label="Rapor Hazırlanıyor" showLabel />
  */
 
 const SIZES = { sm: 32, md: 48, lg: 72 } as const;

@@ -2,9 +2,9 @@ import { CalendarClock, Mail, MessageCircle, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { EdgeBlur } from "@/components/ui/edge-blur";
 import { OfferCard } from "@/components/ui/offer-card";
-import { PromptBar } from "@/components/ui/prompt-bar";
 import { Wallpaper } from "@/components/ui/wallpaper";
-import { hero, heroScenes } from "@/lib/content";
+import { PromptField } from "./PromptField";
+import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
 
 /** Kapsam çiplerinin ikonu (içerikte ikon tutulmaz: düz veri kalır). */
 const SCOPE_ICONS: Record<string, ReactNode> = {
@@ -12,6 +12,9 @@ const SCOPE_ICONS: Record<string, ReactNode> = {
   form: <CalendarClock aria-hidden />,
   sohbet: <MessageCircle aria-hidden />,
 };
+
+/** Scopes without their own icon take these in order. */
+const SCOPE_FALLBACK: readonly ReactNode[] = Object.values(SCOPE_ICONS);
 
 /**
  * prompt: "anlat, gerisini o yapsın". Ortalı künye hapı + sıkı başlık, altında
@@ -26,12 +29,13 @@ const SCOPE_ICONS: Record<string, ReactNode> = {
  * ama metni kesmez (buğu yalnız kenardaki kartın dış yarısında). Kart
  * görselleri illüstrasyon (`Wallpaper`), fotoğraf yok.
  *
- * Çubuk `onSubmit` almaz: sunucu bileşeni; yerel form `hero.primary.href`e
+ * Boş gönderimde `PromptField` kısa bir ileti gösterir. Çubuk `onSubmit` almaz; yerel form `hero.primary.href`e
  * GET ile gider (`q`, `kapsam`). Gerçek üründe o adres planlayıcının kendisi.
  * Kartların sayıları ÖRNEK. Başlık (LCP) düz metin.
  */
-export function PromptHero() {
-  const p = heroScenes.prompt;
+export function PromptHero({ copy, scene }: HeroProps<HeroScene<"prompt">>) {
+  const c = { ...hero, ...copy };
+  const p = scene ?? heroScenes.prompt;
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
       <div aria-hidden className="prompt-mist pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]" />
@@ -41,23 +45,25 @@ export function PromptHero() {
           {p.badge}
         </p>
         <h1 className="mt-6 text-display font-semibold text-balance text-strong sm:text-hero" style={{ letterSpacing: "-0.055em" }}>
-          {hero.title.map((line) => (
+          {c.title.map((line) => (
             <span key={line.text} className="block">
               {line.text}
             </span>
           ))}
         </h1>
-        <p className="mt-5 max-w-xl text-lead text-muted text-pretty">{hero.description}</p>
-        <PromptBar
+        <p className="mt-5 max-w-xl text-lead text-muted text-pretty">{c.description}</p>
+        <PromptField
+          emptyMessage={p.emptyMessage}
           className="mt-9 w-full max-w-2xl min-w-0 text-left"
-          action={hero.primary.href}
+          action={c.primary.href}
           placeholder={p.placeholder}
           submitLabel={p.submitLabel}
-          scopes={p.scopes.map((scope) => ({ ...scope, icon: SCOPE_ICONS[scope.value] }))}
+          scopes={p.scopes.map((scope, index) => ({ ...scope, icon: SCOPE_ICONS[scope.value] ?? SCOPE_FALLBACK[index % SCOPE_FALLBACK.length] }))}
           defaultScopes={[...p.defaultScopes]}
         />
       </div>
-      <EdgeBlur scrollable label="Hazır akış şablonları" className="mt-14 sm:mt-16" inset="max(1rem, calc((100% - 72rem) / 2))" listClassName="gap-4 pb-6 sm:gap-5" itemClassName="w-64 shrink-0 sm:w-72">
+      <p className="mt-4 px-4 text-center text-micro text-muted sm:mt-6">{SAMPLE_NOTE}</p>
+      <EdgeBlur scrollable label={p.listLabel} className="mt-3" inset="max(1rem, calc((100% - 72rem) / 2))" listClassName="gap-4 pb-6 sm:gap-5" itemClassName="w-64 shrink-0 sm:w-72">
         {p.cards.map((card) => (
           <OfferCard
             key={card.title}
@@ -69,7 +75,7 @@ export function PromptHero() {
             meta={[card.meta]}
             price={card.price}
             priceUnit={card.unit}
-            action={{ label: p.cardAction, href: hero.primary.href }}
+            action={{ label: p.cardAction, href: c.primary.href }}
           />
         ))}
       </EdgeBlur>

@@ -28,7 +28,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir şablonun çalışması için bağlı olması gereken uygulamalar: bağlıysa yeşil \"Bağlı\" hapı, değilse \"Bağla\" butonu. Eksik sayısı başlığın altında metinle söylenir (\"1 bağlantı eksik\"), canlı bölge değil. Durum rengi tek işaret değil: yazı ve onay işareti. Axon turundan.",
+          "Bir şablonun çalışması için bağlı olması gereken uygulamalar: bağlıysa yeşil \"Bağlı\" hapı, değilse \"Bağla\" butonu. Eksik sayısı başlığın altında metinle söylenir (\"1 bağlantı eksik\"), canlı bölge değil. Durum rengi tek işaret değil: yazı ve onay işareti.",
       },
     },
   },
@@ -44,7 +44,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("1 bağlantı eksik")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Ekip Sohbeti uygulamasını bağla" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Ekip Sohbeti Uygulamasını Bağla" }));
     await expect(canvas.getByText("Hepsi bağlı")).toBeInTheDocument();
   },
 };

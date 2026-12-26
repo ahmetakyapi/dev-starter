@@ -6,8 +6,7 @@ import { cn } from "@/lib/utils";
  * yüzeyi. Soldaki tabloda bir satır seçilince sağda o kaydın özeti: başlık
  * (ikon + ad + alt satır + eylem), altında başlıklı BÖLÜMLER (sağlık
  * puanı, açık iş emirleri, önemli varlıklar). Mülk, satıcı, müşteri,
- * sipariş, cihaz. Fixora mülk ve satıcı ekranlarının sağ panelinden
- * alındı (yapı; kod, ad, veri alınmadı).
+ * sipariş, cihaz.
  *
  * İKİ PARÇA: `DetailPanel` (kabuk + başlık) ve `DetailSection` (başlıklı
  * bölüm: sayaç + "Tümünü Gör" yuvası). İçerik yuvası serbest: `stat`,
@@ -29,12 +28,12 @@ import { cn } from "@/lib/utils";
  * BOŞ HAL: kayıt seçilmemişse `emptyText` ("Ayrıntı için bir kayıt seç.")
  * çizilir, boş iskelet değil. Yüklenirken `skeleton.tsx`.
  *
- *   <DetailPanel
- *     icon={<Building2 />} title="Çınar Apartmanı" subtitle="Atatürk Cad. 14, Çankaya"
- *     action={<IconButton label="Aç">…</IconButton>}
- *   >
- *     <DetailSection title="Açık İş Emirleri" count={14} action={<a href="…">Tümünü Gör</a>}>
- *       …
+ *   <DetailPanel icon={<Building2 />} title="Çınar Apartmanı" subtitle="Atatürk Cad. 14, Çankaya">
+ *     <DetailSection title="Açık İş Emirleri" count={2} action={<a href="/is-emirleri">Tümünü Gör</a>}>
+ *       <ul className="space-y-2 text-sm text-strong">
+ *         <li>Asansör bakımı</li>
+ *         <li>Otopark aydınlatması</li>
+ *       </ul>
  *     </DetailSection>
  *   </DetailPanel>
  */

@@ -34,6 +34,10 @@ import { cn } from "@/lib/utils";
  *
  * ERİŞİLEBİLİRLİK: varsayılan süs (`aria-hidden`), anlam başlıkta. `title`
  * verilirse `role="img"` ve adı o olur (çizim tek başına bilgi taşıyorsa).
+ *
+ * Kullanım:
+ *
+ *   <SpotArt name="upload" draw title="Dosya yükleme çizimi" className="w-64" />
  */
 
 type ArtPath = { readonly d: string; readonly t: 1 | 2 | 3; readonly p: number; readonly l: number };

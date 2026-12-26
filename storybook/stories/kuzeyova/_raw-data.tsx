@@ -223,7 +223,7 @@ export function HamVeriPage({ params, go }: PageProps) {
     const fresh = ids.filter((id) => (gapState[id] ?? "bekliyor") === "bekliyor");
     if (!fresh.length) return;
     setGapState((s) => ({ ...s, ...Object.fromEntries(fresh.map((id) => [id, "istendi" as Status])) }));
-    notify({ title: `${fresh.length} aralık için yeniden istek gönderildi`, body: `${meter.serial} sayacından kayıp paketler isteniyor`, tone: "info" });
+    notify({ title: `${fresh.length} Aralık için Yeniden İstek Gönderildi`, body: `${meter.serial} sayacından kayıp paketler isteniyor`, tone: "info" });
     timers.current.push(
       window.setTimeout(() => {
         setGapState((s) => ({ ...s, ...Object.fromEntries(fresh.map((id) => [id, "alindi" as Status])) }));
@@ -239,7 +239,7 @@ export function HamVeriPage({ params, go }: PageProps) {
     setPage(1);
     setGapState({});
     go("rawdata", { id: q.meterId });
-    notify({ title: `"${q.name}" yüklendi`, tone: "info" });
+    notify({ title: `"${q.name}" Yüklendi`, tone: "info" });
   };
   const saveQuery = () => {
     const name = saveName.trim() || `Sorgu ${saved.length + 1}`;

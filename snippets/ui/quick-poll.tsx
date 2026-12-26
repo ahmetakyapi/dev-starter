@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
  * (`rating.tsx`); tek kişinin tercihi (radyo grubu). Oylamanın sonucu bir
  * kararsa, karar ayrıca yazılır; oylama yalnız eğilimi gösterir.
  *
- * Yöntem Allo font sayfasındaki anket kartından (2026-11; davranış, kod değil).
  * Çubuk `transform: scaleX` ile dolar (genişlik canlandırılmaz), 350 ms;
  * hareketi azaltanda anında. Durum kontrollü: `value` (senin oyun) ve
  * `counts` (sen hariç diğer oylar) çağırandan; bileşen yalnız gösterir.
@@ -26,8 +25,18 @@ import { cn } from "@/lib/utils";
  * canlı bölgede.
  *
  * Örnek:
- *   <QuickPoll question="Hangi yanıt şablonu?" options={[{ id: "kisa", label: "Kısa" }]}
- *     counts={{ kisa: 2 }} value={mine} onValueChange={setMine} />
+ *   export function ReplyPoll() {
+ *     const [mine, setMine] = useState<string | null>(null);
+ *     return (
+ *       <QuickPoll
+ *         question="Hangi Yanıt Şablonu?"
+ *         options={[{ id: "kisa", label: "Kısa" }, { id: "ayrintili", label: "Ayrıntılı" }]}
+ *         counts={{ kisa: 2, ayrintili: 1 }}
+ *         value={mine}
+ *         onValueChange={setMine}
+ *       />
+ *     );
+ *   }
  */
 
 export type PollOption = { id: string; label: string };

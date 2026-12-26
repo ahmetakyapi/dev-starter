@@ -56,7 +56,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Sesli not çubuğu: mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga formu, vazgeç, gönder). Kaydı uygulama yönetir: bileşen `recording` ve `levels` alır, mikrofona kendisi erişmez. `VoiceNotePlayer` kaydedilmiş notun dalgasını, oynat/duraklat butonunu ve süresini gösterir. Durum `aria-live` ile duyurulur, Esc iptal eder. Hikaye gerçek ses kaydetmez. Canlı Karo turundan (yalnız davranış ve yapı).",
+          "Sesli not çubuğu: mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga formu, vazgeç, gönder). Kaydı uygulama yönetir: bileşen `recording` ve `levels` alır, mikrofona kendisi erişmez. `VoiceNotePlayer` kaydedilmiş notun dalgasını, oynat/duraklat butonunu ve süresini gösterir. Durum `aria-live` ile duyurulur, Esc iptal eder. Hikaye gerçek ses kaydetmez. Canlı Karo turu.",
       },
     },
   },

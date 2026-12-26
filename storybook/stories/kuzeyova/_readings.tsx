@@ -639,7 +639,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
       render: (r) => (
         <span className="grid">
           <span className="text-body">{customer(r.customerId).name}</span>
-          <a href={href("meters", { id: r.meterId })} className="text-small text-muted hover:text-strong hover:underline"><Mono>{meterById(r.meterId)?.serial}</Mono></a>
+          <a href={href("meters", { id: r.meterId })} className="kz-keep text-small text-muted hover:text-strong hover:underline"><Mono>{meterById(r.meterId)?.serial}</Mono></a>
         </span>
       ),
     },
@@ -696,7 +696,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
           onClick={() => {
             if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma onayı yetkin yok.", tone: "info" });
             selected.forEach((id) => resolveReading(id, "onayla"));
-            notify({ title: `${selected.size} okuma onaylandı`, body: "Faturalamaya serbest bırakıldı.", tone: "success" });
+            notify({ title: `${selected.size} Okuma Onaylandı`, body: "Faturalamaya serbest bırakıldı.", tone: "success" });
             setSelected(new Set());
           }}
         >
@@ -707,7 +707,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
           onClick={() => {
             if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma onayı yetkin yok.", tone: "info" });
             selected.forEach((id) => resolveReading(id, "yeniden"));
-            notify({ title: `${selected.size} sayaç için yeniden okuma istendi`, body: "Saha turuna eklendi.", tone: "success" });
+            notify({ title: `${selected.size} Sayaç için Yeniden Okuma İstendi`, body: "Saha turuna eklendi.", tone: "success" });
             setSelected(new Set());
           }}
         >
@@ -851,7 +851,7 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
                 </tr>
               </thead>
               <tbody className="divide-y divide-line-soft">
-                {(meter.multiZone ? ([["T1 · Gündüz", "t1"], ["T2 · Puant", "t2"], ["T3 · Gece", "t3"]] as const) : ([["Tek zaman", "t1"]] as const)).map(([label, key]) => (
+                {(meter.multiZone ? ([["T1 · Gündüz", "t1"], ["T2 · Puant", "t2"], ["T3 · Gece", "t3"]] as const) : ([["Tek Zaman", "t1"]] as const)).map(([label, key]) => (
                   <tr key={key}>
                     <th scope="row" className="px-3 py-2 text-left font-medium text-strong">{label}</th>
                     <td className="px-3 py-2 text-right tabular-nums">{reading.status === "bekliyor" ? "—" : num.format(reading.index[key])}</td>
@@ -864,7 +864,7 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
                   <td className="px-3 py-2 text-right tabular-nums">{reading.status === "bekliyor" ? "—" : num.format(reading.usage.total)}</td>
                 </tr>
                 <tr>
-                  <th scope="row" className="px-3 py-2 text-left font-medium text-strong">Reaktif (endüktif · kapasitif)</th>
+                  <th scope="row" className="px-3 py-2 text-left font-medium text-strong">Reaktif (Endüktif · Kapasitif)</th>
                   <td colSpan={2} className="px-3 py-2 text-right tabular-nums">{num.format(reading.reactive.inductive)} · {num.format(reading.reactive.capacitive)} kVArh</td>
                 </tr>
                 <tr>
@@ -879,7 +879,7 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
             <div>
               <h3 className="mb-2 text-read font-semibold text-strong">Önceki Dönemlerle Karşılaştırma</h3>
               <AreaChart
-                title={`${meter.serial} dönem tüketimi`}
+                title={`${meter.serial} Dönem Tüketimi`}
                 labels={history.map((r) => periodLabel(r.period).split(" ")[0].slice(0, 3))}
                 series={[{ label: "Tüketim", values: history.map((r) => r.usage.total), series: 1 }]}
                 unit="kWh"
@@ -973,7 +973,7 @@ function ImportTab() {
         <div className="p-6">
           <EmptyState
             icon={<CheckCircle2 />}
-            title={`${num.format(imported)} okuma içe aktarıldı`}
+            title={`${num.format(imported)} Okuma İçe Aktarıldı`}
             hint={`${bad.length} hatalı satır aktarılmadı; hata raporu indirilebilir. Aktarılan okumalar sayaçların bu dönemki okuması oldu.`}
             action={<Button variant="secondary" size="sm" onClick={() => { setImported(null); setFile(null); }}>Yeni Dosya Yükle</Button>}
           />
@@ -1069,7 +1069,7 @@ function ImportTab() {
                 if (!canApprove) return notify({ title: "Yetki Yok", body: "Okuma girme yetkin yok.", tone: "info" });
                 const n = importGood(good);
                 setImported(n);
-                notify({ title: `${n} okuma içe aktarıldı`, body: `${bad.length} hatalı satır atlandı; okumalar faturalamaya serbest.`, tone: "success" });
+                notify({ title: `${n} Okuma İçe Aktarıldı`, body: `${bad.length} hatalı satır atlandı; okumalar faturalamaya serbest.`, tone: "success" });
               }}
             >
               Aktar

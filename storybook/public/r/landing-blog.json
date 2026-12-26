@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "landing-blog",
+  "type": "registry:block",
+  "title": "Yazılar",
+  "description": "Öne çıkan tek yazı ve konuya göre süzülen sade liste.",
+  "dependencies": [
+    "clsx@^2.1.1",
+    "tailwind-merge@^3.7.0"
+  ],
+  "registryDependencies": [
+    "https://dev-starter-storybook.vercel.app/r/tokens.json",
+    "https://dev-starter-storybook.vercel.app/r/button.json",
+    "https://dev-starter-storybook.vercel.app/r/empty-state.json",
+    "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
+    "https://dev-starter-storybook.vercel.app/r/spot-art.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/landing-blog.tsx",
+      "content": "import type { ComponentProps } from \"react\";\nimport { BlockRoot } from \"@/components/blocks/block-root\";\nimport { BlogIndex as BlogIndexBase } from \"@/components/blocks/landing-blog/blog-index\";\n\nexport function BlogIndex(props: Partial<ComponentProps<typeof BlogIndexBase>>) {\n  return (\n    <BlockRoot>\n      <BlogIndexBase {...props} />\n    </BlockRoot>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/landing-blog.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_blog-index.tsx",
+      "content": "\"use client\";\n\nimport { ButtonLink, Button } from \"@/components/ui/ds-button\";\nimport { EmptyState } from \"@/components/ui/empty-state\";\nimport { SegmentedControl } from \"@/components/ui/segmented-control\";\nimport { SpotArt } from \"@/components/ui/spot-art\";\nimport { cn } from \"@/lib/ds-utils\";\nimport { formatDate, replaceAddress, useAddressParam } from \"@/components/blocks/landing-blog/product-team-shared\";\n\n/**\n * Article index of a small product team: the newest article of the chosen topic\n * leads, the rest follow as a plain list in one reading column. The topic filter\n * is kept in the address (`?konu=`). Product, people and articles are made up.\n */\n\nexport const TOPICS = { product: \"Ürün\", design: \"Tasarım\", engineering: \"Mühendislik\", team: \"Ekip\" } as const;\nexport type Topic = keyof typeof TOPICS;\n\nexport type Article = {\n  slug: string;\n  topic: Topic;\n  title: string;\n  excerpt: string;\n  author: string;\n  /** ISO day. */\n  date: string;\n  minutes: number;\n  /** Drawing shown beside the article while it leads. */\n  cover?: \"step-plan\" | \"step-build\" | \"step-launch\";\n};\n\nexport const ARTICLES: readonly Article[] = [\n  { slug: \"bos-ekran\", topic: \"design\", title: \"Boş Ekran Bir Sonraki Adımı Söylemeli\", excerpt: \"İlk gün açılan ekranda henüz hiçbir şey yok. O anı bir özür cümlesiyle değil yapılacak tek işle karşılamayı denedik.\", author: \"Derya Aksoy\", date: \"2026-12-14\", minutes: 6, cover: \"step-plan\" },\n  { slug: \"cevrimdisi\", topic: \"engineering\", title: \"Bağlantı Koptuğunda Yazılanı Saklamak\", excerpt: \"Tren tünele girince not kaybolmasın diye kuyruğu nasıl kurduğumuz ve ilk denemede neyi yanlış yaptığımız.\", author: \"Onur Şahin\", date: \"2026-12-02\", minutes: 9 },\n  { slug: \"haftalik-plan\", topic: \"product\", title: \"Haftalık Plan Görünümünü Neden Sadeleştirdik\", excerpt: \"Aynı ekranda üç ayrı sayaç vardı ve kimse hangisine bakacağını bilmiyordu.\", author: \"Elif Yıldırım\", date: \"2026-11-18\", minutes: 4 },\n  { slug: \"destek-nobeti\", topic: \"team\", title: \"Destek Nöbetini Herkes Tutuyor\", excerpt: \"Kodu yazan kişi soruyu da okuyunca hangi düzeltmenin beklediği tartışma konusu olmaktan çıktı.\", author: \"Kerem Doğan\", date: \"2026-11-03\", minutes: 5 },\n  { slug: \"renk-token\", topic: \"design\", title: \"İki Tema için Tek Renk Sözlüğü\", excerpt: \"Koyu görünümü sonradan eklemek yerine her rengi ne işe yaradığıyla adlandırdık.\", author: \"Derya Aksoy\", date: \"2026-10-21\", minutes: 7 },\n  { slug: \"arama\", topic: \"engineering\", title: \"Aramada Türkçe Harfler\", excerpt: \"Büyük İ ile küçük i eşleşmeyince kullanıcı kaydının silindiğini sandı.\", author: \"Zeynep Arslan\", date: \"2026-10-06\", minutes: 8 },\n];\n\ntype Choice = \"all\" | Topic;\nconst OPTIONS: readonly { value: Choice; label: string }[] = [{ value: \"all\", label: \"Tümü\" }, ...(Object.keys(TOPICS) as Topic[]).map((value) => ({ value, label: TOPICS[value] }))];\n\nfunction Byline({ article, withTopic, className }: { article: Article; withTopic: boolean; className?: string }) {\n  return (\n    <p className={cn(\"text-small break-words text-muted\", className)}>\n      {withTopic ? `${TOPICS[article.topic]} · ` : \"\"}\n      <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.minutes} dk okuma · {article.author}\n    </p>\n  );\n}\n\nconst hrefOf = (article: Article) => `#yazi-${article.slug}`;\n\nfunction Lead({ article, withTopic }: { article: Article; withTopic: boolean }) {\n  return (\n    <article id={`yazi-${article.slug}`} aria-labelledby={`baslik-${article.slug}`} className={cn(\"grid items-center gap-6 border-b border-line pb-8\", article.cover && \"@2xl:grid-cols-[minmax(0,1fr)_15rem] @2xl:gap-10\")}>\n      {article.cover ? (\n        <div data-cover className=\"hidden place-items-center rounded-(--ds-radius-xl) bg-surface @2xl:order-last @2xl:grid @2xl:h-full @2xl:min-h-52\">\n          <SpotArt name={article.cover} className=\"w-44 text-body\" />\n        </div>\n      ) : null}\n      <div className=\"min-w-0\">\n        <h2 id={`baslik-${article.slug}`} className=\"text-heading font-medium text-balance break-words text-strong\">\n          {article.title}\n        </h2>\n        <p className=\"mt-3 max-w-prose text-read text-body\">{article.excerpt}</p>\n        <Byline article={article} withTopic={withTopic} className=\"mt-3\" />\n        <ButtonLink variant=\"primary\" href={hrefOf(article)} className=\"mt-5\">\n          Yazıyı Oku\n        </ButtonLink>\n      </div>\n    </article>\n  );\n}\n\nfunction Row({ article, withTopic }: { article: Article; withTopic: boolean }) {\n  return (\n    <li id={`yazi-${article.slug}`} className=\"relative py-6\">\n      <h3 className=\"text-lead font-medium text-balance break-words text-strong\">\n        <a href={hrefOf(article)} className=\"underline-offset-4 after:absolute after:inset-0 hover:underline\">\n          {article.title}\n        </a>\n      </h3>\n      <p className=\"mt-1 line-clamp-3 max-w-prose text-base text-body\">{article.excerpt}</p>\n      <Byline article={article} withTopic={withTopic} className=\"mt-2\" />\n    </li>\n  );\n}\n\nexport function BlogIndex({ articles = ARTICLES }: { articles?: readonly Article[] }) {\n  const param = useAddressParam(\"konu\");\n  const choice: Choice = param && param in TOPICS ? (param as Topic) : \"all\";\n  const select = (next: Choice) =>\n    replaceAddress((url) => (next === \"all\" ? url.searchParams.delete(\"konu\") : url.searchParams.set(\"konu\", next)));\n\n  const shown = [...articles].filter((article) => choice === \"all\" || article.topic === choice).sort((a, b) => b.date.localeCompare(a.date));\n  const [lead, ...rest] = shown;\n  const withTopic = choice === \"all\";\n\n  return (\n    <div className=\"@container flex min-h-dvh flex-col bg-page text-body\">\n      <main className=\"mx-auto w-full max-w-3xl flex-1 px-4 py-10 md:px-6 md:py-16\">\n        <header>\n          <p className=\"text-base font-medium text-muted\">Mekik</p>\n          <h1 className=\"mt-1 text-display font-medium text-strong\">Yazılar</h1>\n          <p className=\"mt-2 max-w-prose text-read\">Ürünü yaparken öğrendiklerimizi yapan kişi anlatıyor.</p>\n        </header>\n\n        {articles.length === 0 ? (\n          <EmptyState className=\"mt-8\" titleAs=\"h2\" title=\"İlk Yazı Henüz Yayında Değil\" hint=\"Yayınladığımızda en yenisi burada en üstte duracak.\" />\n        ) : (\n          <>\n            <SegmentedControl aria-label=\"Konu\" options={OPTIONS} value={choice} onValueChange={select} size=\"sm\" className=\"mt-8\" />\n            <p role=\"status\" className=\"sr-only\">\n              {shown.length} yazı listeleniyor\n            </p>\n            <div className=\"@container mt-8\">\n              {lead ? (\n                <>\n                  <Lead article={lead} withTopic={withTopic} />\n                  {rest.length ? (\n                    <ul aria-label=\"Diğer Yazılar\" className=\"divide-y divide-line-soft\">\n                      {rest.map((article) => (\n                        <Row key={article.slug} article={article} withTopic={withTopic} />\n                      ))}\n                    </ul>\n                  ) : null}\n                </>\n              ) : (\n                <EmptyState\n                  titleAs=\"h2\"\n                  title=\"Bu Konuda Henüz Yazı Yok\"\n                  hint=\"Diğer konulardaki yazıların tamamı duruyor.\"\n                  action={\n                    <Button variant=\"secondary\" onClick={() => select(\"all\")}>\n                      Tüm Yazıları Göster\n                    </Button>\n                  }\n                />\n              )}\n            </div>\n          </>\n        )}\n      </main>\n      <footer className=\"mx-auto w-full max-w-3xl px-4 pb-8 text-small text-muted md:px-6\">Örnek içerik: ürün, kişiler ve yazılar kurgusaldır.</footer>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/blocks/landing-blog/blog-index.tsx"
+    },
+    {
+      "path": "storybook/stories/samples/_product-team-shared.tsx",
+      "content": "\"use client\";\n\nimport { useSyncExternalStore } from \"react\";\n\n/**\n * Shared by the two product team pages (blog index and release notes): a filter\n * that lives in the address, so the view can be shared and survives a reload.\n */\n\nconst CHANGE = \"address-change\";\n\nfunction subscribe(change: () => void) {\n  const events = [\"popstate\", \"hashchange\", CHANGE] as const;\n  events.forEach((event) => window.addEventListener(event, change));\n  return () => events.forEach((event) => window.removeEventListener(event, change));\n}\n\n/** Rewrites the current address without adding a history entry. */\nexport function replaceAddress(edit: (url: URL) => void) {\n  const url = new URL(window.location.href);\n  edit(url);\n  window.history.replaceState(window.history.state, \"\", url);\n  window.dispatchEvent(new Event(CHANGE));\n}\n\nexport function useAddressParam(param: string) {\n  return useSyncExternalStore(\n    subscribe,\n    () => new URLSearchParams(window.location.search).get(param),\n    () => null,\n  );\n}\n\nexport function useAddressHash() {\n  return useSyncExternalStore(\n    subscribe,\n    () => window.location.hash.slice(1),\n    () => \"\",\n  );\n}\n\nexport const formatDate = (iso: string) => new Intl.DateTimeFormat(\"tr-TR\", { day: \"numeric\", month: \"long\", year: \"numeric\", timeZone: \"UTC\" }).format(new Date(iso));\n",
+      "type": "registry:component",
+      "target": "components/blocks/landing-blog/product-team-shared.tsx"
+    }
+  ],
+  "categories": [
+    "landing"
+  ],
+  "meta": {
+    "storyId": "sample-blog-index--default",
+    "example": "landing-blog",
+    "usage": "import { BlogIndex } from \"@/components/blocks/landing-blog\";\n\n<BlogIndex />",
+    "npm": [
+      "clsx",
+      "motion",
+      "tailwind-merge"
+    ],
+    "installs": [
+      "components/blocks/landing-blog.tsx",
+      "components/blocks/landing-blog/blog-index.tsx",
+      "components/blocks/landing-blog/product-team-shared.tsx",
+      "app/dev-starter.css",
+      "components/blocks/block-root.tsx",
+      "components/motion/MotionProvider.tsx",
+      "components/ui/ds-button.tsx",
+      "components/ui/empty-state.tsx",
+      "components/ui/segmented-control.tsx",
+      "components/ui/spot-art.tsx",
+      "lib/ds-utils.ts",
+      "lib/motion.ts"
+    ]
+  }
+}

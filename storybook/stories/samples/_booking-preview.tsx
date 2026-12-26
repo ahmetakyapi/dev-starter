@@ -87,13 +87,14 @@ function AddressBar({ slug, className }: { slug: string; className?: string }) {
 
 /* --- 1. Giriş: kendi kendine oynayan sohbet ----------------------------- */
 
-const CHAT_TIMES = [500, 1100, 1900, 2500, 3100] as const;
+const CHAT_TIMES = [0, 0, 500, 1100, 1700] as const;
 
 function ChatLine({ show, children, className }: { show: boolean; children: ReactNode; className?: string }) {
+  const reduced = useReducedMotion();
   if (!show) return null;
   return (
     <m.div
-      initial={{ opacity: 0, y: 6, filter: "blur(6px)" }}
+      initial={reduced ? false : { opacity: 0, y: 6, filter: "blur(6px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
       transition={{ duration: 0.3, ease: EASE }}
       className={className}
@@ -500,7 +501,7 @@ export function PhoneBooking({ slug, type, duration, place, booked, onBook }: Ph
                 <p className="text-small font-medium text-strong">Salı 12 Ocak</p>
                 <p className="text-micro text-muted">{slots.length} boş</p>
               </div>
-              <div role="group" aria-label="Boş saatler" className="mt-2 grid grid-cols-2 gap-2">
+              <div role="group" aria-label="Boş Saatler" className="mt-2 grid grid-cols-2 gap-2">
                 {slots.map((time) => {
                   const mine = booked === time;
                   return (

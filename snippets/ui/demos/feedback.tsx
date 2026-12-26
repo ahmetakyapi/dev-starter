@@ -92,7 +92,7 @@ const SLIDES = [
   { tag: "Grafikler", title: "Huni ve Sütun Grafikleri Panoya Geldi", body: "Kayıttan ödemeye her aşamayı tek kartta karşılaştırın.", series: "bg-chart-1" },
   { tag: "Ekip", title: "Panoya Misafir Davet Edin", body: "Düzenleme yetkisi vermeden yalnızca okuma bağlantısı paylaşın.", series: "bg-chart-2" },
   { tag: "Dışa Aktarma", title: "CSV ve PDF Tek Tıkla", body: "Filtrelenmiş görünüm neyse dosyaya o yazılır.", series: "bg-chart-3" },
-  { tag: "Bildirimler", title: "Günlük Özet E-Postası", body: "Her sabah 09.00'da yalnızca değişenler.", series: "bg-chart-4" },
+  { tag: "Bildirimler", title: "Günlük Özet E-postası", body: "Her sabah 09.00'da yalnızca değişenler.", series: "bg-chart-4" },
   { tag: "Mobil", title: "Telefondan Onay Verin", body: "Bekleyen harcamalar tek ekranda, iki dokunuşla.", series: "bg-chart-5" },
 ];
 
@@ -122,7 +122,7 @@ export default function Page() {
       <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
         <Showcase name="Sağ Tık Menüsü" summary="Sağ tık ya da uzun basma; alt menü, kısayol, yıkıcı öğe ayrı grupta.">
           <ContextMenu>
-            <ContextMenuTrigger className="w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised outline-none select-none focus-visible:outline-2 focus-visible:outline-line-focus">
+            <ContextMenuTrigger className="w-full max-w-72 rounded-xl bg-overlay p-3 shadow-raised select-none focus-visible:outline-2 focus-visible:outline-line-focus">
               <div className="grid aspect-[16/9] place-items-center rounded-lg bg-chart-2/15">
                 <FileText aria-hidden className="size-8 text-primary-ink" strokeWidth={1.5} />
               </div>
@@ -324,7 +324,7 @@ export default function Page() {
           <div className="grid w-full max-w-xs gap-4">
             <button className={SECONDARY + " justify-center"}>Google ile Giriş Yap</button>
             <Divider label="Ya da" />
-            <button className={SECONDARY + " justify-center"}>E-Postayla Devam Et</button>
+            <button className={SECONDARY + " justify-center"}>E-postayla Devam Et</button>
             <div className="mt-2 flex h-9 items-center justify-center gap-3 text-small text-muted">
               <span>Taslak</span>
               <Divider orientation="vertical" />

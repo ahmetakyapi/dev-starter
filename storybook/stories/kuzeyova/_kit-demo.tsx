@@ -147,7 +147,7 @@ export function KitGallery() {
       </section>
 
       <section aria-labelledby="kit-bugun" className="grid gap-3">
-        <h2 id="kit-bugun" className="text-read font-semibold text-strong">TodayBand: rol değişince içerik değişir</h2>
+        <h2 id="kit-bugun" className="text-read font-semibold text-strong">TodayBand: Rol Değişince İçerik Değişir</h2>
         <RoleSwitch />
         <TodayBand />
       </section>
@@ -169,7 +169,7 @@ export function KitGallery() {
         </Panel>
         <Panel title="StepCountChart" note="Ayrık sayım (günlük açık arıza) basamaklı; yumuşatılmış eğri sahte tepecik çizer.">
           <div className="p-4 sm:p-5">
-            <StepCountChart data={DAILY} title="Günlük açık arıza sayısı" unit=" arıza" />
+            <StepCountChart data={DAILY} title="Günlük Açık Arıza Sayısı" unit=" arıza" />
             <UnitLegend className="mt-2" items={[{ label: "Açık arıza", series: 1, value: "2 bugün" }]} />
           </div>
         </Panel>

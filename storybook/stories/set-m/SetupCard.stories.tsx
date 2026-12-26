@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kenar çubuğunun dibinde kullanıcıyı kurulumu bitirmeye çağıran küçük kart: başlık, tek cümle, ilerleme halkası (3 / 4), \"Atla\" ve sıradaki işin adı (\"Sensörleri Bağla\"). Halka `role=\"progressbar\"` ve \"Adım 3, toplam 4\" okur; sayı da yazılı, çember tek işaret değil. Bitince kısa \"hazır\" metni verir, atlamak kartı çağıranın ağacından kaldırır. 15-17 rem genişlik için ölçüldü. Fixora kenar çubuğundan.",
+          "Kenar çubuğunun dibinde kullanıcıyı kurulumu bitirmeye çağıran küçük kart: başlık, tek cümle, ilerleme halkası (3 / 4), \"Atla\" ve sıradaki işin adı (\"Sensörleri Bağla\"). Halka `role=\"progressbar\"` ve \"Adım 3, toplam 4\" okur; sayı da yazılı, çember tek işaret değil. Bitince kısa \"hazır\" metni verir, atlamak kartı çağıranın ağacından kaldırır. 15-17 rem genişlik için ölçüldü.",
       },
     },
   },

@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Öğe ekranın altından yükselirken buğudan netleşir: saydamlık .34→1, bulanıklık 8px→0, kayma 18px→0, ölçek 1.012→1 (`title`: .2→1, 10px, 14px). Kaydırma konumuna bağlı, geri kaydırınca geri sarar. Sunucu bileşeni: CSS `animation-timeline: view()`; desteklemeyen tarayıcıda ve hareket azaltmada içerik düz ve tam görünür. Kahramana ve gövde metnine verilmez. Sakin Akış turundan (yalnız davranış).",
+          "Öğe ekranın altından yükselirken buğudan netleşir: saydamlık .34→1, bulanıklık 8px→0, kayma 18px→0, ölçek 1.012→1 (`title`: .2→1, 10px, 14px). Kaydırma konumuna bağlı, geri kaydırınca geri sarar. Sunucu bileşeni: CSS `animation-timeline: view()`; desteklemeyen tarayıcıda ve hareket azaltmada içerik düz ve tam görünür. Kahramana ve gövde metnine verilmez. Sakin Akış turu.",
       },
     },
   },
