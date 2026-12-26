@@ -177,7 +177,7 @@ Her yayında:
 ```bash
 npm version minor -w packages/@ahmet/theme --no-git-tag-version   # sürümü artır
 # CHANGELOG.md'ye satır, commit, main'e gönder; sonra etiket:
-git tag theme-v3.2.0 && git push origin theme-v3.2.0               # ui için: ui-vX.Y.Z
+git tag theme-v3.3.0 && git push origin theme-v3.3.0               # ui için: ui-vX.Y.Z
 ```
 
 İş, etiketteki sürüm `package.json`la aynı değilse ya da o sürüm zaten

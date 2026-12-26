@@ -501,6 +501,8 @@
   --color-body: var(--text-body);
   --color-soft: var(--text-soft);
   --color-muted: var(--text-muted);
+  /* `text-muted` only: a shadcn project keeps its own --color-muted (a background). */
+  --text-color-muted: var(--text-muted);
 
   --color-line: var(--line);
   --color-line-soft: var(--line-soft);
@@ -556,6 +558,16 @@
 
   --font-sans: var(--font-sans-face, ui-sans-serif), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-mono-face, ui-monospace), "SFMono-Regular", Menlo, monospace;
+}
+
+/* The names the installed components (shadcn registry, /r/<name>.json) round their corners with:
+   a shadcn project has its own --radius-*, so theirs are separate. */
+:root {
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.75rem;
+  --ds-radius-lg: 1rem;
+  --ds-radius-xl: 1.5rem;
+  --ds-radius-2xl: 2rem;
 }
 
 /* ─── Ölçekler — temayla değişmez ──────────────────────────────────────── */
