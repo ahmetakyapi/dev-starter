@@ -10,6 +10,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 ### 12. kör tur: palet, telefon, arama — 2026-12-26
 
 - `verdant` ("Çam Yeşili") artık gerçekten çam yeşili: açıkta `#2f6b45`, koyuda `#8ccf9f`. Eskiden koyu temada "Yeşil" (`jade`) ile aynı renkti. Bu paleti kullanan projede ana renk değişir; eski ton istenirse `jade`.
+- `@ahmetakyapi/theme` 3.4.0: yeni çam yeşili paketle gelir. `verdant` kullanan projede sürüm yükselince ana renk değişir; öteki paletler aynı.
 - Telefonda geri tuşu açık aramayı ya da menüyü kapatır; eskiden siteden çıkarıyordu.
 - Örnek sahnesinde odak önizlemenin içindeyken de ⌘K aramayı açar. "Favoriler" ile tür süzgeçleri birbirini kapatır, yanlarındaki sayı basınca görülecek sayıdır.
 - Bilinmeyen `?example=` adresi haber verir. Aramada yalnız birkaç harfi benzeyen öneri çıkmaz; "indirim" ve "kupon" fiyat örneklerini bulur.
