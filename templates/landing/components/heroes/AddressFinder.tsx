@@ -16,6 +16,8 @@ export type StreetCopy = {
   label: string;
   placeholder: string;
   presets: readonly { label: string; value: string }[];
+  /** Before anything is typed. */
+  start: string;
   empty: string;
   match: string;
   map: string;
@@ -140,7 +142,7 @@ export function AddressFinder({ copy, path, sample }: { copy: StreetCopy; path: 
           {found.length ? null : (
             <li className="flex items-start gap-2 px-2 py-2 text-base text-body">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
-              {copy.empty}
+              {query.trim() ? copy.empty : copy.start}
             </li>
           )}
         </ol>

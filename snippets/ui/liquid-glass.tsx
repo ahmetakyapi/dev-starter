@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 
 const CSS = `
 .ui-glass { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  --glass-edge: var(--text-strong); --glass-glow: var(--page); }
+  --glass-edge: var(--text-strong); --glass-glow: var(--page-bg); }
 .ui-glass[data-tone="media"] { --glass-edge: var(--scrim); --glass-glow: var(--on-brand); }
 .ui-glass > .ui-glass-rim, .ui-glass > .ui-glass-fog, .ui-glass > .ui-glass-bend {
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }

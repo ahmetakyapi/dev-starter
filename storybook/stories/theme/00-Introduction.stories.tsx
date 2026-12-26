@@ -13,7 +13,9 @@ import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import { palettes } from "../../../packages/@ahmet/theme/tokens";
 import { expect, userEvent, within } from "storybook/test";
 import { DocPage, Note, PageHero, Section, Token, storyHref } from "./_lib/doc";
+import { href as pageHref } from "../_lib/href";
 import { PathPicker, Timeline } from "../_lib/install-ui";
+import { under } from "../cover/_map";
 
 /* Kataloğun vitrin yüzü. Kompozisyondaki her parça gerçek snippet
    bileşeni; renkler toolbar'daki tema ve paletle döner. */
@@ -244,10 +246,10 @@ const THEME_PAGES: { id: string; title: string; text: string; preview: ReactNode
 ];
 
 const OTHER = [
-  { t: "Bileşenler", d: "Butondan diyaloğa; her biri durumları ve klavye davranışıyla." },
-  { t: "Grafikler", d: "ChartCard kuyusunda, lejant karolarıyla on bir grafik." },
-  { t: "Bloklar", d: "Uygulama kabuğu, sohbet, giriş, ayarlar: birleşmiş parçalar." },
-  { t: "Ekranlar", d: "Şablonların tam sayfaları, iki temada." },
+  { t: "Bileşenler", id: "components--overview", query: "", d: "Butondan diyaloğa; her biri durumları ve klavye davranışıyla." },
+  { t: "Grafikler", id: "components--overview", query: "type=Grafikler", d: `ChartCard kuyusunda, lejant karolarıyla ${under("Grafikler").length} grafik.` },
+  { t: "Bloklar", id: "components--overview", query: "type=Bloklar", d: "Uygulama kabuğu, sohbet, giriş, ayarlar: birleşmiş parçalar." },
+  { t: "Ekranlar", id: "screens--overview", query: "", d: "Şablonların tam sayfaları, iki temada." },
 ];
 
 const STEPS = [
@@ -462,10 +464,14 @@ function GirisSayfasi() {
         </ul>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {OTHER.map((o) => (
-            <li key={o.t} className="rounded-2xl border border-line p-5">
-              <p className="text-base font-semibold text-strong">{o.t}</p>
-              <p className="mt-1.5 text-small text-body">{o.d}</p>
-              <p className="mt-3 text-micro text-muted">Kenar Çubuğunda</p>
+            <li key={o.t}>
+              <a href={pageHref(o.id, o.query)} target="_top" className="group flex h-full items-start justify-between gap-3 rounded-2xl border border-line p-5 transition-colors hover:bg-surface">
+                <span>
+                  <span className="block text-base font-semibold text-strong">{o.t}</span>
+                  <span className="mt-1.5 block text-small text-body">{o.d}</span>
+                </span>
+                <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-strong" />
+              </a>
             </li>
           ))}
         </ul>

@@ -16,6 +16,15 @@ export type Trip = {
   }[];
 };
 
+const COUNTS = ["bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on"];
+/** "beş gün kaçkar", "2 gün likya": the number before "gün", or null when none is given. */
+export function daysIn(text: string): number | null {
+  const said = /(\p{L}+|\d+)\s*gün/u.exec(text.toLocaleLowerCase("tr-TR"))?.[1];
+  if (!said) return null;
+  const count = /^\d/.test(said) ? Number(said) : COUNTS.indexOf(said) + 1;
+  return count || null;
+}
+
 const SCOPE_ICONS = [Route, BedDouble, Utensils];
 
 /**
@@ -35,13 +44,17 @@ export function TripPlanner({ trips, placeholder, submitLabel, emptyMessage, sco
   const [day, setDay] = useState(0);
   const [on, setOn] = useState([true, true, false]);
   const [note, setNote] = useState("");
+  /** Days asked for; the route shows no more than that. */
+  const [asked, setAsked] = useState<number | null>(null);
   const trip = trips[at];
-  const today = trip.days[day];
+  const days = trip.days.slice(0, asked ?? trip.days.length);
+  const today = days[day];
   const lines = [today.ride, today.stay, today.meal];
   const fold = (value: string) => value.toLocaleLowerCase("tr-TR");
 
-  function open(index: number) {
+  function open(index: number, count: number | null = null) {
     setAt(index);
+    setAsked(count);
     setDay(0);
     setNote("");
   }
@@ -49,7 +62,10 @@ export function TripPlanner({ trips, placeholder, submitLabel, emptyMessage, sco
     event.preventDefault();
     const found = trips.findIndex((t) => fold(text).includes(fold(t.place).split(" ")[0]));
     if (found < 0) return setNote(emptyMessage);
-    open(found);
+    const count = daysIn(text);
+    const has = trips[found].days.length;
+    open(found, count);
+    if (count && count > has) setNote(`Bu örnek rota ${has} gün, tamamı aşağıda.`);
   }
 
   return (
@@ -82,7 +98,7 @@ export function TripPlanner({ trips, placeholder, submitLabel, emptyMessage, sco
         </div>
         <div className="flex min-w-0 flex-col gap-3 p-4 sm:p-5">
           <div role="group" aria-label="Gün" className="flex gap-1 rounded-full bg-overlay p-1">
-            {trip.days.map((d, i) => (
+            {days.map((d, i) => (
               <button key={d.title} type="button" aria-pressed={i === day} onClick={() => setDay(i)} className="min-h-11 flex-1 rounded-full text-small font-medium text-body outline-none hover:bg-surface focus-visible:outline-3 focus-visible:outline-line-focus aria-pressed:bg-primary aria-pressed:text-on-primary">
                 {i + 1}. Gün
               </button>

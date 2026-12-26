@@ -82,8 +82,11 @@ export function watchExampleLinks() {
     const address = ownSection(link) ?? missingPlace(link.getAttribute("href"), (id) => !!document.getElementById(id)) ?? appAddress({ href: link.getAttribute("href"), target: link.getAttribute("target"), download: link.hasAttribute("download") });
     // The router stand-in prevents the jump inside the page too: do what the real link does.
     const id = decodeURIComponent(/^#(.+)/.exec(link.getAttribute("href") ?? "")?.[1] ?? "");
-    const place = address || !event.defaultPrevented ? null : id === "top" ? document.documentElement : document.getElementById(id);
+    const place = address || link.getAttribute("target") ? null : id === "top" ? document.documentElement : document.getElementById(id);
     if (place) {
+      // Storybook's `<base target="_parent">` sends a bare "#place" to the window around the frame:
+      // the visitor was thrown out of the catalog. The jump stays inside this page.
+      event.preventDefault();
       const from = window.scrollY;
       const was = before;
       window.setTimeout(() => {

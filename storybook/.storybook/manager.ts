@@ -21,14 +21,15 @@ type Item = { name: string; tags?: string[]; type?: string; depth?: number; chil
 /**
  * Etiket: belge sayfaları "Docs" yerine "Belge" (yalnız görünen ad; adres
  * `…--docs` kalır, README bağlantıları ve İngilizce adres denetimi bozulmaz).
- * "yeni" etiketli hikaye grubunun adının yanında küçük "Yeni" hapı.
+ * "yeni" etiketli bileşenin adının yanında küçük "Yeni" hapı; üst grupta yok:
+ * beş grup birden "Yeni" deyince hiçbiri ayırt edilmiyordu.
  */
 function renderLabel(item: Item) {
   if (item.type === "docs" && item.name === "Docs") return "Belge";
   // Alt grup (Bileşenler/Temel, Tema/Paletler…): yanında kaç sayfa olduğu,
   // soluk ve sağa yaslı. Grubu açmadan "burada ne kadar şey var" okunur.
   const count = item.type === "group" && (item.depth ?? 0) > 0 && item.children?.length ? item.children.length : 0;
-  const isNew = item.tags?.includes("yeni") && item.type !== "story" && item.type !== "docs";
+  const isNew = item.tags?.includes("yeni") && item.type === "component";
   if (!count && !isNew) return undefined;
   return createElement(
     "span",
@@ -91,6 +92,8 @@ addons.register("dev-starter/layout-guard", (api: API) => {
   const sync = () => {
     if (!button.isConnected) document.body.append(button);
     button.hidden = !odd();
+    // While the toolbar stands the button sits in it; over the page it would cover the text.
+    button.toggleAttribute("data-in-bar", toolbarShown());
   };
 
   document.addEventListener("keydown", (event) => {

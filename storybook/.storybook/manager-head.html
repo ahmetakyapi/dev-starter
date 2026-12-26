@@ -803,6 +803,8 @@
   /* Düzen koruması (manager.ts → layout-guard): düzen değişince sol altta tek çıkış. */
   .ds-layout-reset { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 14px; border: 0; border-radius: 999px; background: #18181b; color: #fafafa; font-family: inherit; font-size: 13px; font-weight: 500; box-shadow: 0 0 0 .5px rgb(0 0 0 / .16), 0 8px 24px rgb(0 0 0 / .18); cursor: pointer; animation: ds-reset-in 320ms cubic-bezier(.22,1,.36,1) both; }
   .ds-layout-reset[hidden] { display: none; }
+  .ds-layout-reset[data-in-bar] { top: 4px; right: 104px; bottom: auto; left: auto; height: 32px; box-shadow: none; }
+  @media (max-width: 760px) { .ds-layout-reset[data-in-bar] span { display: none; } }
   .ds-layout-reset kbd { font: inherit; font-size: 11px; padding: 2px 6px; border-radius: 6px; background: rgb(255 255 255 / .14); }
   .ds-layout-reset:hover { background: #27272a; }
   .ds-layout-reset:focus-visible { outline: 2px solid var(--ds-accent, #fafafa); outline-offset: 2px; }

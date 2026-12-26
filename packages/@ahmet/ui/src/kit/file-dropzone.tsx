@@ -73,8 +73,11 @@ type FileDropzoneProps = {
   className?: string;
 };
 
-const formatBytes = (bytes: number) =>
-  new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 }).format(bytes / (1024 * 1024)) + " MB";
+/** Under 1 MB in whole KB, never "0": a 40 KB file must not read "0 MB". */
+const formatBytes = (bytes: number) => {
+  const kb = Math.ceil(bytes / 1024);
+  return kb < 1024 ? `${kb} KB` : `${new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 }).format(bytes / (1024 * 1024))} MB`;
+};
 
 /** Tam MIME ya da `tür/*` joker. Joker SVG'yi kapsamaz: SVG yalnızca adıyla girer. */
 const allowed = (accept: readonly string[], type: string) =>

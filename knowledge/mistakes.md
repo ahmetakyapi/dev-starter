@@ -38,7 +38,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Katalog Telefon Taraması (2026-12-17) | 138 | storybook, taşma, grid, mobil, imleç-katmanı |
 | Zanaat Turu Kararları (2026-12-19) | 139 | server-component, onClick, şablon, ci-local, verify-anatomy |
 | Kapsamlı Denetim (2026-12-22) | 140 | eval, eval-check, sessiz geçiş, yol |
-| Katalog Turu (2026-12-25) | 141–145 | storybook, adres, eval, sızıntı, kopyalama, yayın derlemesi, blok hizası |
+| Katalog Turu (2026-12-25) | 141–146 | storybook, adres, eval, sızıntı, kopyalama, yayın derlemesi, blok hizası, tanımsız token |
 
 ---
 
@@ -2197,3 +2197,11 @@ görüntüsüyle öncekine karşılaştırılır.
 `justify-items`i blok kutunun çocuklarına da uygular, iskelet satırları 0 px genişledi.
 **Kural**: Izgara hizası ızgarada kalır: `display` değişince hizayı da sıfırla
 (`[&.block]:justify-items-stretch`). Görünmeyen içerik ekran görüntüsünde aranır, testte değil.
+
+### 146. Tanımsız Token Bütün Bildirimi Sessizce Düşürdü
+
+**Hata**: `var(--page)` yazıldı, token'ın adı `--page-bg`. Yapışkan sütun zeminsiz kaldı,
+altından kayan yazı üstüne bindi; cam butonun kenarı da aynı nedenle hiç çizilmiyordu.
+**Sebep**: Tanımsız değişken o satırı geçersiz sayar; hata, uyarı ya da tip denetimi yok.
+**Kural**: `tests/css-variables.test.ts` kullanılan her değişkenin tanımını arar. Kaydırınca
+beliren stil, kaydırılmış hâlde ekran görüntüsüyle bakılır.

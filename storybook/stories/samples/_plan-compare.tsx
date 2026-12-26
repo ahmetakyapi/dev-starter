@@ -51,13 +51,13 @@ const GROUPS: readonly CompareGroup[] = [
       { label: "Kullanıcı", values: ["1", "5", "Sınırsız"] },
       { label: "İki Adımlı Giriş", values: [true, true, true] },
       { label: "Rol ve Yetki", values: [false, false, true] },
-      { label: "İşlem Geçmişi", values: [false, "90 Gün", "5 yıl"] },
+      { label: "İşlem Geçmişi", values: [false, "90 Gün", "5 Yıl"] },
     ],
   },
   {
     title: "Destek",
     rows: [
-      { label: "Yanıt Süresi", values: ["3 iş günü", "1 iş günü", "4 saat"] },
+      { label: "Yanıt Süresi", values: ["3 İş Günü", "1 İş Günü", "4 Saat"] },
       { label: "Kurulum Görüşmesi", values: [false, false, true] },
     ],
   },

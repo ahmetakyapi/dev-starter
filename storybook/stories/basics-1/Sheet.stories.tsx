@@ -15,26 +15,32 @@ import { testOnly } from "../_lib/testOnly";
 const STATUSES = ["Açık", "Beklemede", "Kapandı"] as const;
 
 const INVOICES = [
-  { id: "FTR-2026-1184", customer: "Ata Lojistik", amount: "₺18.420", status: "Açık" },
-  { id: "FTR-2026-1183", customer: "Deniz Yazılım", amount: "₺6.250", status: "Beklemede" },
-  { id: "FTR-2026-1179", customer: "Sedir Mimarlık", amount: "₺12.900", status: "Kapandı" },
-  { id: "FTR-2026-1176", customer: "Ufuk Gıda", amount: "₺4.780", status: "Açık" },
+  { id: "FTR-2026-1184", customer: "Ata Lojistik", amount: 18420, status: "Açık" },
+  { id: "FTR-2026-1183", customer: "Deniz Yazılım", amount: 6250, status: "Beklemede" },
+  { id: "FTR-2026-1179", customer: "Sedir Mimarlık", amount: 12900, status: "Kapandı" },
+  { id: "FTR-2026-1176", customer: "Ufuk Gıda", amount: 4780, status: "Açık" },
 ];
 
-function FilterBody({ picked, onToggle }: { picked: readonly string[]; onToggle: (status: string) => void }) {
+const lira = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
+const fold = (text: string) => text.trim().toLocaleLowerCase("tr-TR");
+
+type Filters = { status: readonly string[]; customer: string; least: string };
+const NO_FILTERS: Filters = { status: [], customer: "", least: "" };
+
+function FilterBody({ value, onChange }: { value: Filters; onChange: (next: Filters) => void }) {
   return (
     <div className="grid gap-5">
       <fieldset className="grid gap-2">
         <legend className="mb-1 text-small font-semibold text-strong">Durum</legend>
         {STATUSES.map((status) => (
           <label key={status} className="flex min-h-11 items-center gap-3 rounded-md px-1 text-base text-body">
-            <input type="checkbox" checked={picked.includes(status)} onChange={() => onToggle(status)} className="size-4 accent-(--primary)" />
+            <input type="checkbox" checked={value.status.includes(status)} onChange={() => onChange({ ...value, status: value.status.includes(status) ? value.status.filter((s) => s !== status) : [...value.status, status] })} className="size-4 accent-(--primary)" />
             {status}
           </label>
         ))}
       </fieldset>
-      <Field label="Müşteri" name="musteri" placeholder="Ata Lojistik" />
-      <Field label="En Az Tutar (₺)" name="tutar" type="number" inputMode="numeric" placeholder="5.000" />
+      <Field label="Müşteri" name="musteri" placeholder="Ata Lojistik" value={value.customer} onChange={(event) => onChange({ ...value, customer: event.target.value })} />
+      <Field label="En Az Tutar (₺)" name="tutar" type="number" inputMode="numeric" placeholder="5.000" value={value.least} onChange={(event) => onChange({ ...value, least: event.target.value })} />
     </div>
   );
 }
@@ -42,12 +48,12 @@ function FilterBody({ picked, onToggle }: { picked: readonly string[]; onToggle:
 /** The sheet filters the invoices behind it. */
 function Invoices(args: ComponentProps<typeof Sheet>) {
   const [live, updateArgs] = useLocalArgs(args);
-  const [picked, setPicked] = useState<readonly string[]>(["Açık"]);
+  const [filters, setFilters] = useState<Filters>({ ...NO_FILTERS, status: ["Açık"] });
   const setOpen = (open: boolean) => {
     updateArgs({ open });
     args.onOpenChange(open);
   };
-  const rows = INVOICES.filter((row) => picked.length === 0 || picked.includes(row.status));
+  const rows = INVOICES.filter((row) => (!filters.status.length || filters.status.includes(row.status)) && fold(row.customer).includes(fold(filters.customer)) && row.amount >= Number(filters.least));
   return (
     <Frame width="sm" className="min-h-80">
       <div className="grid gap-3">
@@ -60,6 +66,7 @@ function Invoices(args: ComponentProps<typeof Sheet>) {
           </Button>
         </div>
         <ul className="divide-y divide-line-soft rounded-xl bg-overlay px-4 shadow-raised">
+          {rows.length ? null : <li className="py-3 text-base text-muted">Bu süzgeçle eşleşen fatura yok.</li>}
           {rows.map((row) => (
             <li key={row.id} className="flex items-center justify-between gap-3 py-3">
               <span className="min-w-0">
@@ -68,7 +75,7 @@ function Invoices(args: ComponentProps<typeof Sheet>) {
                   {row.status} · {row.id}
                 </span>
               </span>
-              <span className="shrink-0 text-base font-semibold text-strong tabular-nums">{row.amount}</span>
+              <span className="shrink-0 text-base font-semibold text-strong tabular-nums">{lira.format(row.amount)}</span>
             </li>
           ))}
         </ul>
@@ -78,14 +85,14 @@ function Invoices(args: ComponentProps<typeof Sheet>) {
         onOpenChange={setOpen}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setPicked([])}>
+            <Button variant="ghost" onClick={() => setFilters(NO_FILTERS)}>
               Temizle
             </Button>
             <Button onClick={() => setOpen(false)}>Sonuçları Göster</Button>
           </>
         }
       >
-        <FilterBody picked={picked} onToggle={(status) => setPicked((list) => (list.includes(status) ? list.filter((s) => s !== status) : [...list, status]))} />
+        <FilterBody value={filters} onChange={setFilters} />
       </Sheet>
     </Frame>
   );
@@ -132,6 +139,12 @@ export const Default: Story = {
     await userEvent.click(within(sheet).getByRole("checkbox", { name: "Beklemede" }));
     await userEvent.click(within(sheet).getByRole("button", { name: "Sonuçları Göster" }));
     await expect(await canvas.findByText("3 fatura listeleniyor.")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Filtreler" }));
+    await userEvent.type(within(sheet).getByRole("spinbutton", { name: "En Az Tutar (₺)" }), "6000");
+    await waitFor(() => expect(canvas.getByRole("status", { hidden: true })).toHaveTextContent("2 fatura listeleniyor."));
+    await userEvent.type(within(sheet).getByRole("textbox", { name: "Müşteri" }), "ata");
+    await waitFor(() => expect(canvas.getByRole("status", { hidden: true })).toHaveTextContent("1 fatura listeleniyor."));
+    await userEvent.click(within(sheet).getByRole("button", { name: "Sonuçları Göster" }));
     await settle(globals);
   }),
 };

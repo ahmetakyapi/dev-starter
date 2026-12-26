@@ -46,12 +46,15 @@ const D = 22;
 const CSS = `
 .report-slab { transition: transform .55s var(--ease-brand), opacity .4s; }
 .report-level { transition: transform .55s var(--ease-brand), opacity .4s; }
+.report-scene { --report-ghost: color-mix(in oklab, var(--primary) 45%, var(--on-brand)); --slab: var(--on-brand); --paid: 88%; --open: 62%; --back: 40%; --cancel: 22%; }
+/* The dark theme's primary is itself pale: towards white the four parts were one colour. */
+[data-theme="dark"] .report-scene { --report-ghost: color-mix(in oklab, var(--primary) 70%, var(--chart-ink)); --slab: var(--chart-ink); --paid: 100%; --open: 76%; --back: 58%; --cancel: 44%; }
 @media (prefers-reduced-motion: reduce) { .report-slab, .report-level { transition: none; } }
 `;
 
-const tone = (share: number) => `color-mix(in oklab, var(--primary) ${share}%, var(--on-brand))`;
+const tone = (part: string) => `color-mix(in oklab, var(--primary) var(--${part}), var(--slab))`;
 const shade = (color: string, ink: number) => `color-mix(in oklab, ${color}, var(--chart-ink) ${ink}%)`;
-const FACE = { paid: tone(88), open: tone(62), back: tone(40), cancel: tone(22) } as const;
+const FACE = { paid: tone("paid"), open: tone("open"), back: tone("back"), cancel: tone("cancel") } as const;
 
 function Tower({ x, depth }: { x: number; depth: number }) {
   let y = FLOOR;
@@ -64,7 +67,7 @@ function Tower({ x, depth }: { x: number; depth: number }) {
         const face = FACE[slab.key];
         return (
           <g key={slab.key} className="report-slab" style={{ transform: `translateY(${counted ? 0 : -18 - (index - depth) * 8}px)`, opacity: counted ? 1 : 0.55 }}>
-            <g style={counted ? undefined : { fill: "transparent", stroke: face, strokeDasharray: "4 4" }}>
+            <g style={counted ? undefined : { fill: "transparent", stroke: "var(--report-ghost)", strokeDasharray: "4 4" }}>
               <path style={counted ? { fill: face } : undefined} d={`M${x} ${y}h${W}v${h - 2}h${-W}z`} />
               <path style={counted ? { fill: shade(face, 38) } : undefined} d={`M${x + W} ${y}l${D} ${-D / 2}v${h - 2}l${-D} ${D / 2}z`} />
               <path style={counted ? { fill: shade(face, 8) } : undefined} d={`M${x} ${y}l${D} ${-D / 2}h${W}l${-D} ${D / 2}z`} />
@@ -89,7 +92,7 @@ export function ThreeReports() {
   const options = [{ name: "Ayrı Ayrı", value: null }, ...DEFINITIONS.map((definition, value) => ({ name: definition.name, value }))];
 
   return (
-    <div className="w-full max-w-2xl">
+    <div className="report-scene w-full max-w-2xl">
       <style href="hero-three-reports" precedence="default">
         {CSS}
       </style>

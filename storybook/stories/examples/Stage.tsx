@@ -36,7 +36,7 @@ const defaultDevice = (): Device => {
  * buttons, thumbnails, arrow keys or a swipe. Device, tab, theme and palette
  * stay as they are while stepping; that is what makes two examples comparable.
  */
-export function Stage({ example, list, query, theme, palette, onChange, onClose }: { example: Example; list: readonly Example[]; query: Query; theme: string; palette: string; onChange: (patch: Query) => void; onClose: () => void }) {
+export function Stage({ example, list, query, theme, palette, onTheme, onChange, onClose }: { example: Example; list: readonly Example[]; query: Query; theme: string; palette: string; onTheme?: (theme: string) => void; onChange: (patch: Query) => void; onClose: () => void }) {
   const device: Device = query.device && query.device in DEVICES ? (query.device as Device) : defaultDevice();
   const tab: Tab = TABS.some((t) => t.value === query.view) ? (query.view as Tab) : "preview";
   const stories = storiesOf(example);
@@ -79,7 +79,8 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
   const several = list.length > 1;
 
   return (
-    <div className="grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_minmax(0,1fr)_auto] bg-page text-body">
+    // A phone held sideways has no room for the bars and the strip: the preview keeps a usable height and the page scrolls.
+    <div className="grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_minmax(0,1fr)_auto] bg-page text-body [@media(max-height:32rem)]:h-auto [@media(max-height:32rem)]:min-h-dvh [@media(max-height:32rem)]:grid-rows-[auto_auto_minmax(18rem,1fr)]">
       <header className="flex min-w-0 items-center gap-1 px-2 pt-2 sm:gap-2 sm:px-4 sm:pt-3">
         <Tooltip label={`${KINDS[example.kind].title} Listesine Dön`} side="bottom">
           <button type="button" onClick={onClose} className={ICON_BUTTON} aria-label={`${KINDS[example.kind].title} Listesine Dön`}>
@@ -87,10 +88,10 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
           </button>
         </Tooltip>
         <div className="min-w-0 flex-1">
-          <h1 ref={heading} tabIndex={-1} className="truncate text-read font-semibold text-strong outline-none">
+          <h1 ref={heading} tabIndex={-1} className="truncate text-read font-semibold text-strong outline-none max-sm:line-clamp-2 max-sm:leading-tight max-sm:whitespace-normal">
             {example.name}
           </h1>
-          <p className="hidden line-clamp-2 text-base text-pretty text-muted sm:block">{example.summary}</p>
+          <p className="hidden line-clamp-2 text-base text-pretty text-muted sm:[@media(min-height:32rem)]:block">{example.summary}</p>
         </div>
         <FavoriteButton place={placeOf(example)} />
         {several ? (
@@ -146,14 +147,16 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
             ) : null}
           </>
         ) : null}
-        {tab === "preview" ? <CopyButton value={installCommand(example)} label="Komutu Kopyala" className="ml-auto bg-overlay shadow-raised sm:hidden" /> : null}
+        {tab === "preview" ? <CopyButton value={installCommand(example)} label="Komutu Kopyala" className="ml-auto bg-overlay shadow-raised max-[22rem]:hidden sm:hidden" /> : null}
         <div className="ml-auto flex items-center gap-1 max-sm:hidden">
           <Tooltip label="Yeni Sekmede Aç" side="bottom">
             <a href={`./iframe.html?id=${storyId}&viewMode=story&globals=theme:${theme};palette:${palette}`} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="Yeni Sekmede Aç">
               <ExternalLink aria-hidden className="size-4" />
             </a>
           </Tooltip>
-          <CopyButton value={installCommand(example)} tone="primary" className="pointer-fine:min-h-9">
+          {/* Beside the menu of a tablet the words would push it to a row of its own. */}
+          {tab === "preview" ? <CopyButton value={installCommand(example)} label="Komutu Kopyala" className="bg-overlay shadow-raised lg:hidden" /> : null}
+          <CopyButton value={installCommand(example)} tone="primary" className={cn("pointer-fine:min-h-9", tab === "preview" && "max-lg:hidden")}>
             Komutu Kopyala
           </CopyButton>
         </div>
@@ -161,8 +164,17 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
 
       {/* The frame stays mounted behind the other tabs: coming back costs nothing. */}
       <main className="relative min-h-0 min-w-0 bg-surface sm:mx-4 sm:rounded-xl">
+        {several && tab === "preview" ? (
+          <button
+            type="button"
+            onClick={() => strip.current?.querySelector<HTMLElement>('[aria-current="true"]')?.focus()}
+            className="sr-only [@media(max-height:32rem)]:hidden focus-visible:not-sr-only focus-visible:absolute focus-visible:top-3 focus-visible:left-3 focus-visible:z-10 focus-visible:min-h-11 focus-visible:rounded-md focus-visible:bg-overlay focus-visible:px-4 focus-visible:text-base focus-visible:font-medium focus-visible:text-strong focus-visible:shadow-floating"
+          >
+            Önizlemeyi Atla
+          </button>
+        ) : null}
         <div className={cn("absolute inset-0 sm:p-4", tab !== "preview" && "invisible")}>
-          <DeviceFrame storyId={storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => several && step(by)} />
+          <DeviceFrame storyId={storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => several && step(by)} onTheme={onTheme} />
         </div>
         {tab !== "preview" ? (
           <div className="absolute inset-0 overflow-y-auto overscroll-contain" key={`${tab}-${example.id}`}>
@@ -172,7 +184,7 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
       </main>
 
       {several ? (
-        <ul ref={strip} aria-label="Bu Listedeki Örnekler" className="relative flex gap-2 overflow-x-auto px-3 py-2 [scrollbar-width:none] sm:px-4 sm:py-3 [@media(max-height:44rem)]:max-sm:hidden">
+        <ul ref={strip} aria-label="Bu Listedeki Örnekler" className="relative flex gap-2 overflow-x-auto px-3 py-2 [scrollbar-width:none] sm:px-4 sm:py-3 [@media(max-height:44rem)]:max-sm:hidden [@media(max-height:32rem)]:hidden">
           {list.map((e) => (
             <li key={e.id} className="shrink-0">
               <button

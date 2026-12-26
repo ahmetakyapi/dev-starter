@@ -148,6 +148,9 @@ export function AyarlarPage() {
   const [fullName, setFullName] = useState<string>(ME.name);
   const [savedName, setSavedName] = useState<string>(ME.name);
   const [nameError, setNameError] = useState<string>();
+  const [savedReply, setSavedReply] = useState<string>(ME.email.split("@")[0]);
+  const [reply, setReply] = useState(savedReply);
+  const [replyError, setReplyError] = useState<string>();
   const [zone, setZone] = useState("ist");
 
   // Sekme adreste: önce `tab`, yoksa `#ayar-…` kartının sekmesi, o da yoksa ilk sekme.
@@ -282,7 +285,19 @@ export function AyarlarPage() {
             <PhoneField label="Cep Telefonu" defaultValue="+905550100012" hint="SMS bildirimi ve giriş kodu bu numaraya gelir." />
             <Input
               label="Yanıt Adresi"
-              defaultValue={ME.email.split("@")[0]}
+              value={reply}
+              onChange={(e) => {
+                setReply(e.target.value);
+                setReplyError(undefined);
+              }}
+              onBlur={() => {
+                const next = reply.trim();
+                if (/^[a-z0-9]+([._-][a-z0-9]+)*$/i.test(next)) {
+                  setReply(next);
+                  setSavedReply(next);
+                } else setReplyError(`@ işaretinden önceki bölümü yaz: harf, rakam, nokta, tire. Kayıtlı adres değişmedi: ${savedReply}@${WORKSPACE.domain}.`);
+              }}
+              error={replyError}
               suffix={`@${WORKSPACE.domain}`}
               autoComplete="off"
               spellCheck={false}

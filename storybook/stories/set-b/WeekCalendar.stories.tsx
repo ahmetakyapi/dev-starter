@@ -126,7 +126,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir haftanın toplantı ve randevuları saat ızgarasında; çakışanlar yan yana şeritlere bölünür, bugünün kolonunda şu an çizgisi. Tarih seçmek için değil (o tarih takvimi). Telefonda ızgara yerine gün gün liste: üstte gün hapları, altında seçili günün saat sıralı etkinlikleri.",
+          "Bir haftanın toplantı ve randevuları saat ızgarasında; çakışanlar yan yana şeritlere bölünür, başlangıçları yarım saat ve daha fazla aralıysa basamaklanır (üzerine gelinen öne çıkar), bugünün kolonunda şu an çizgisi. Tarih seçmek için değil (o tarih takvimi). Telefonda ızgara yerine gün gün liste: üstte gün hapları, altında seçili günün saat sıralı etkinlikleri.",
       },
     },
   },

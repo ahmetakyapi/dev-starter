@@ -271,6 +271,16 @@ export const Calendar: Story = {
     await userEvent.click(within(dialog).getByRole("button", { name: "Oluştur ve Davet Gönder" }));
     // Bildirim (toast) sayfanın köküne taşınır: kanvasta değil, belgede aranır.
     await within(document.body).findByText("Randevu Oluşturuldu");
+    // An event opens; cancelling it takes it off the week and can be undone.
+    const [event] = await canvas.findAllByRole("button", { name: /Görüşme: Atlas/ });
+    const eventName = event.textContent;
+    const shown = canvas.getAllByRole("button", { name: /Görüşme: Atlas/ }).length;
+    await userEvent.click(event);
+    const details = await canvas.findByRole("dialog", { name: /Görüşme: Atlas/ });
+    await userEvent.click(within(details).getByRole("button", { name: "Etkinliği İptal Et" }));
+    await waitFor(() => expect(canvas.queryAllByRole("button", { name: /Görüşme: Atlas/ })).toHaveLength(shown - 1));
+    await within(document.body).findByText("Etkinlik İptal Edildi");
+    await expect(eventName).toBeTruthy();
     await expect(canvas.getByRole("button", { name: /Bildirimler, \d+ okunmamış/ })).toBeInTheDocument();
     await settle(globals);
   }),

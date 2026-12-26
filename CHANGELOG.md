@@ -7,6 +7,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### 13. kör tur: yatay telefon, sayfa içi bağlantı, takvim — 2026-12-26
+
+- Telefon yatay tutulunca örnek sahnesi kullanılabilir boyda kalır ve kayar; eskiden önizleme 14 piksele iniyordu.
+- Sayfa içi bağlantılar (`#kurulum`) katalogdan çıkarmaz, o bölüme iner. Başlangıç'taki Bileşenler, Grafikler, Bloklar ve Ekranlar kartları artık bağlantı.
+- Örneğin kendi tema butonuna basınca katalog da döner; araç çubuğu "Açık" derken örnek koyu kalmıyor. Klavyeyle "Önizlemeyi Atla" var.
+- `data-table`: yapışkan ilk sütun ancak tablo kayınca zemin alır, durağanken farklı renkte bir blok gibi durmaz. Kopyalanan ilk örnek artık gerçekten sıralar.
+- `week-calendar`: üstüne binilen etkinliğin saati yarım kesilmez, üzerine gelince öne çıkar; 15 dakikalık etkinliğin adı okunur. `file-dropzone` küçük dosyayı "0 MB" değil KB yazar.
+- Kurulum adımları koyu temanın `data-theme="dark"` ile açıldığını söyler.
+- "Bütün Bileşenler": adı eşleşen önce gelir, canlı kartta açılan liste kartın kenarında kesilmez, "Canlı" etiketi içeriği örtmez. Arama "akordeon", "drag and drop", "kayan yazı" ve "kırıntı"yı tanır.
+- Pusula: takvimde etkinlik açılır, iptal edilir ve geri alınır; yeni randevu da geri alınır. Yanıt adresi denetlenir, "Tümünü Okundu Say" geri alınabilir.
+- Hero'lar: tablette dağılan kartlar panelin içinde kalır, bakiye eksiye düşmez, gezi örneği yazılan gün sayısını izler, "Üç Rapor"un koyu temada dört rengi ayırt edilir.
+- `liquid-glass`: cam kenarı artık çiziliyor; tanımsız bir token yüzünden iki temada da hiç görünmüyordu. Kullanılan her CSS değişkeninin tanımını arayan bir test eklendi.
+- Barındırma: içeriği değişmeyen dosyalar tarayıcıda saklanır; tekrar gelen ziyaretçi yüzlerce dosyayı yeniden sormaz.
+
 ### 12. kör tur: palet, telefon, arama — 2026-12-26
 
 - `verdant` ("Çam Yeşili") artık gerçekten çam yeşili: açıkta `#2f6b45`, koyuda `#8ccf9f`. Eskiden koyu temada "Yeşil" (`jade`) ile aynı renkti. Bu paleti kullanan projede ana renk değişir; eski ton istenirse `jade`.

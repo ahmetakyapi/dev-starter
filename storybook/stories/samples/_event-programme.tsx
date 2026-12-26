@@ -74,7 +74,7 @@ function MyDay({ picks, onRemove }: { picks: ReadonlySet<string>; onRemove: (key
         {clashes.length ? (
           <>
             <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
-            <span>Saat {clashes.join(" ve ")} için iki salondan da seçtin. Aynı anda ikisine giremezsin, birini bırak.</span>
+            <span>Saat {new Intl.ListFormat("tr-TR").format(clashes)} için iki salondan da seçtin. Aynı anda ikisine giremezsin, birini bırak.</span>
           </>
         ) : null}
       </p>
