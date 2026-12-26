@@ -16,6 +16,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Tablette açık menüde sekme tuşu menünün içinde kalır, Escape kapatır. "Menüyü Gizle"den sonra odak geri açan butona gider. Kenar çubuğunun üzerine gelme rengi seçili paleti izler.
 - Arama sayfaları da adıyla bulur: "kurulum", "yazı tipi", "renkler". Kurulum komutu telefonda satır sonunda kesilmez.
 - Çizgili Özellikler: iş bitince fiyat o müşteride kalır, sıradaki kendi teklifini açar. Odak Yığını'nın takvimi gerçekten ilk boş saati gösterir. Gece Stüdyosu'nun teklifi geçmişte kalacak bir tarih yazmaz.
+- `ember` ("Bakır") koyu temada artık sarı değil bakır: `#d98a5f` (eskisi `#fbbf24`). Bu paleti koyu temada kullanan projede ana renk değişir; açık tema aynı. npm'deki `@ahmetakyapi/theme` 3.4.0 henüz eski tonu taşır.
+- `@ahmetakyapi/ui` 3.7.1: `multi-select`, `metric-tabs`, `chat-thread`, `week-calendar`, `file-dropzone` ve `liquid-glass` düzeltmeleri. Yeni bileşen ya da değişen prop yok.
 - Mülk Yönetimi telefonda seçilen kaydı görünür yere getirir; Tahmin aynı adla ikinci senaryo kabul etmez; Takvim'de bütün türler kapanınca "Hepsini Göster" çıkar.
 
 ### 13. kör tur: yatay telefon, sayfa içi bağlantı, takvim — 2026-12-26
