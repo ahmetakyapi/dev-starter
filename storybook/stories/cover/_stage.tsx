@@ -62,7 +62,11 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
   const drawn = live && shown === example.storyId && arrived === example.id;
   // The pictures are taken in the signature palette, at desktop size.
   const covered = !drawn && device === "desktop";
-  const pictured = !live || palette === "signature";
+  // Until the first live document is drawn the picture stays, whatever colour is chosen meanwhile.
+  const pictured = !live || !shown || palette === "signature";
+  // The live document changes behind the picture, once the picture covers it: switching at once
+  // showed the document's loading skeleton while the picture was still rising.
+  const behind = (covered && PICKS.find((pick) => pick.id === arrived)) || example;
 
   useEffect(() => {
     for (const next of [PICKS[(index + 1) % PICKS.length]]) new Image().src = picture(next, theme);
@@ -153,7 +157,7 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
       <div className="group/view relative isolate aspect-[16/10] overflow-hidden rounded-md sm:rounded-lg">
         {live ? (
           <div className="absolute inset-0" inert={!trying}>
-            <DeviceFrame storyId={example.storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => go(index + by)} onShown={setShown} />
+            <DeviceFrame storyId={behind.storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => go(index + by)} onShown={setShown} />
           </div>
         ) : null}
         <AnimatePresence initial={false}>

@@ -366,12 +366,22 @@ export const heroScenes = {
     /** Shown when the empty field is sent. */
     emptyMessage: "Önce ne kurmak istediğini bir cümleyle yaz.",
   },
-  /** vista: iki alt köşedeki cam künye kartları (en çok iki). */
+  /** vista: zemindeki not, ikincil bağlantı ve sahnenin ışığını değiştiren saat seçici. */
   vista: {
-    captions: [
-      { text: "Gelen her talep doğru kişiye, doğru sırayla ve kaybolmadan ulaşır.", link: { label: "Nasıl Çalışır", href: "#nasil" } },
-      { text: "Haftanın sonunda neyin bittiği, neyin takıldığı kendiliğinden görünür.", link: null },
-    ],
+    light: {
+      label: "Sahnenin Işığını Seç",
+      initial: "dusk",
+      options: [
+        { value: "dawn", label: "Şafak" },
+        { value: "day", label: "Gündüz" },
+        { value: "dusk", label: "Akşam" },
+        { value: "night", label: "Gece" },
+      ],
+    },
+    note: {
+      text: "Sabah bakılan liste akşamki işi gösterir. Saati değiştir, sahne de dönsün.",
+      link: { label: "Nasıl Çalışır", href: "#nasil" },
+    },
   },
   /** flow: görsel panelde bir talebin izi ve asistanın konuşması. */
   flow: {

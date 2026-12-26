@@ -428,18 +428,132 @@
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
 
-  /* vista: örtü yalnız başlığın (sol üst) ve kartların (alt) olduğu yerde;
-     ortadaki zirve ve güneş örtüsüz kalır. */
-  .vista-scrim {
-    -webkit-mask-image: radial-gradient(90% 75% at 8% 28%, #000 35%, transparent 80%), linear-gradient(to top, #000, transparent 45%);
-    mask-image: radial-gradient(90% 75% at 8% 28%, #000 35%, transparent 80%), linear-gradient(to top, #000, transparent 45%);
+  /* vista: four hours of one landscape. The scene (heroes/VistaScene.tsx) reads only these
+     variables; the checked radio button picks the set. Dusk is the first paint.
+     The headline is white: keep --v-sky-1 and --v-sky-2 dark in every set. token-ok: illustration colours. */
+  .vista {
+    --v-sky-1: #15183f;
+    --v-sky-2: #47306f;
+    --v-sky-3: #c25a7c;
+    --v-sky-4: #ffb27a;
+    --v-far: #c06a8c;
+    --v-haze: #f39a7c;
+    --v-haze-deep: #8a4a78;
+    --v-lit: #f0a088;
+    --v-shade: #5b3a74;
+    --v-snow: #ffe3cf;
+    --v-mid: #4a2f66;
+    --v-forest: #2a1d48;
+    --v-front: #130d28;
+    --v-sun: #fff0cf;
+    --v-glow: #ffbe78;
+    --v-sun-at: 1130px, 214px;
+    --v-stars: 0.25;
+    --v-glow-strength: 0.9;
+    background: var(--v-front);
   }
 
-  /* Narrow screens: the text runs across the whole width, so the veil does too. */
-  @media (width < 48rem) {
-    .vista-scrim {
-      -webkit-mask-image: none;
-      mask-image: none;
+  .vista:has(input[value="dawn"]:checked) {
+    --v-sky-1: #1a2f5c;
+    --v-sky-2: #3f5b93;
+    --v-sky-3: #b592b4;
+    --v-sky-4: #ffd2ba;
+    --v-far: #a7a6cb;
+    --v-haze: #f0c3bd;
+    --v-haze-deep: #7f88b5;
+    --v-lit: #f7cfc4;
+    --v-shade: #5f6fa3;
+    --v-snow: #fff4ec;
+    --v-mid: #435587;
+    --v-forest: #22345c;
+    --v-front: #0e1a33;
+    --v-sun: #fff6e6;
+    --v-glow: #ffd9c2;
+    --v-sun-at: 505px, 262px;
+    --v-stars: 0.12;
+  }
+
+  .vista:has(input[value="day"]:checked) {
+    --v-sky-1: #0b4f92;
+    --v-sky-2: #1f6bae;
+    --v-sky-3: #6fb0db;
+    --v-sky-4: #d8eef8;
+    --v-far: #8fb9d8;
+    --v-haze: #cfe5f0;
+    --v-haze-deep: #6f9db4;
+    --v-lit: #dfe9f0;
+    --v-shade: #56799c;
+    --v-snow: #ffffff;
+    --v-mid: #3c7383;
+    --v-forest: #1d5450;
+    --v-front: #0b2f2c;
+    --v-sun: #fffdf2;
+    --v-glow: #fff6d8;
+    --v-sun-at: 1350px, 150px;
+    --v-stars: 0;
+    --v-glow-strength: 0.42;
+  }
+
+  .vista:has(input[value="night"]:checked) {
+    --v-sky-1: #040817;
+    --v-sky-2: #0c1a3a;
+    --v-sky-3: #1f3b69;
+    --v-sky-4: #44689a;
+    --v-far: #2c4670;
+    --v-haze: #3d5f8e;
+    --v-haze-deep: #1b3157;
+    --v-lit: #6f8dbb;
+    --v-shade: #1d3157;
+    --v-snow: #d3e0f3;
+    --v-mid: #14264a;
+    --v-forest: #0b1731;
+    --v-front: #030814;
+    --v-sun: #f2f6ff;
+    --v-glow: #5f83bd;
+    --v-sun-at: 330px, 110px;
+    --v-stars: 1;
+    --v-glow-strength: 0.7;
+  }
+
+  .vista-ground {
+    background: var(--v-front);
+  }
+
+  .vista-sky {
+    background: linear-gradient(to bottom, var(--v-sky-1), var(--v-sky-2) 34%, var(--v-sky-3) 56%, var(--v-sky-4) 72%);
+  }
+
+  .vista-stars {
+    opacity: var(--v-stars);
+  }
+
+  .vista-sun {
+    transform: translate(var(--v-sun-at));
+  }
+
+  .vista-rec {
+    fill: #ff4d4d;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vista :is(path, circle, g, stop, .vista-stars),
+    .vista-ground {
+      transition: fill 900ms var(--ease-brand), stop-color 900ms var(--ease-brand), opacity 900ms var(--ease-brand), background-color 900ms var(--ease-brand), transform 900ms var(--ease-brand);
+    }
+
+    /* The headline sinks behind the peak while the page scrolls away. */
+    @supports (animation-timeline: scroll()) {
+      .vista-copy {
+        animation: vista-sink linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+      }
+    }
+  }
+
+  @keyframes vista-sink {
+    to {
+      translate: 0 16rem;
     }
   }
 
