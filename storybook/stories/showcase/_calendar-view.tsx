@@ -121,6 +121,14 @@ export function TakvimPage() {
   };
 
   const problem = timeProblem(day, time, minutes);
+  // A clash does not block the booking, it is said before confirming.
+  const clash = (() => {
+    if (!day || !time || !minutes) return undefined;
+    const [h, m] = time.split(":").map(Number);
+    const from = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m).getTime();
+    const other = events.find((e) => e.date.getTime() < from + minutes * 60_000 && from < e.date.getTime() + e.minutes * 60_000);
+    return other ? `Bu saatte başka bir etkinlik var: ${other.title}, ${timeOf(other.date)}.` : undefined;
+  })();
   const ready0 = Boolean(who && kind && owner);
   const ready1 = Boolean(day && time && minutes) && !problem;
 
@@ -247,6 +255,11 @@ export function TakvimPage() {
                   ))}
                 </dl>
               )}
+              {step > 0 && clash && !problem ? (
+                <p role="status" className="mt-4 rounded-lg bg-warning-wash px-3 py-2.5 text-base text-strong">
+                  {clash}
+                </p>
+              ) : null}
             </div>
             <div className="mt-6 flex flex-wrap justify-between gap-2">
               <Button variant="ghost" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>
@@ -271,7 +284,7 @@ export function TakvimPage() {
         title="Randevu Oluşturulsun mu?"
         description={
           who && day && time
-            ? `${customer(who).contact} (${customer(who).name}) için ${longDate.format(day)}, ${dotted(time)} saatine ${minutes ?? 0} dakikalık ${kind?.toLocaleLowerCase("tr-TR")} eklenecek ve davet gönderilecek.`
+            ? `${customer(who).contact} (${customer(who).name}) için ${longDate.format(day)}, ${dotted(time)} saatine ${minutes ?? 0} dakikalık ${kind?.toLocaleLowerCase("tr-TR")} eklenecek ve davet gönderilecek.${clash ? ` ${clash}` : ""}`
             : undefined
         }
         footer={

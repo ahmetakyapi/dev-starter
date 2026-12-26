@@ -364,10 +364,14 @@ const SECTIONS = [
 ];
 
 export function PortfolyoPage() {
+  const [tab, setTab] = useState("akis");
   return (
     <div className="min-h-dvh bg-page text-body">
       <RulerToc sections={SECTIONS} label="Bu Sayfada" className="max-md:hidden" />
-      <main className="mx-auto grid max-w-3xl grid-cols-1 gap-16 px-5 pt-14 pb-28 sm:pt-20">
+      <main
+        onClickCapture={(event) => (event.target as Element).closest("a[href='#notlar']") && setTab("notlar")}
+        className="mx-auto grid max-w-3xl grid-cols-1 gap-16 px-5 pt-14 pb-28 sm:pt-20"
+      >
         <section id="hos-geldin" aria-label="Hoş Geldin" className="mx-auto w-full max-w-[34rem]">
           <ProfileIntro
             name="Deniz Aydın"
@@ -388,8 +392,11 @@ export function PortfolyoPage() {
           </ProfileIntro>
         </section>
         <section id="calismalar" aria-label="Çalışmalar" className="grid grid-cols-1 gap-8">
+          <span id="notlar" className="sr-only">Notlar Bölümü</span>
           <Tabs
             aria-label="Bölümler"
+            value={tab}
+            onValueChange={setTab}
             // Sekme listesi profil sütunuyla aynı sol kenardan başlar (34rem ölçü, 48rem akış).
             className="sm:[&>[role=tablist]]:ml-[max(0px,calc((100%-34rem)/2))]"
             items={[

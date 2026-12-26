@@ -1,9 +1,120 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState, type ComponentProps } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
+import { Button } from "@/components/ui/Button";
 import { Code2, Palette, Rocket, Users, Video } from "lucide-react";
 import { WeekCalendar, type CalendarEvent } from "@/components/ui/week-calendar";
 import { Cell, Frame } from "../_lib/Frame";
 import { HAFTA, SIMDI, TOPLANTILAR } from "./_data";
+import { testOnly } from "../_lib/testOnly";
+
+const dayName = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+const pad = (n: number) => String(n).padStart(2, "0");
+/** The same moment, `hours` later, in the component's local `YYYY-MM-DDTHH:mm` form. */
+const later = (iso: string, hours: number) => {
+  const d = new Date(iso);
+  d.setHours(d.getHours() + hours);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
+/** Pressing an event opens its details above the grid: move it, remove it, bring it back. @live WeekCalendar */
+function LiveWeek({ events, onSelect, ...props }: ComponentProps<typeof WeekCalendar>) {
+  const [list, setList] = useState(events);
+  const [seen, setSeen] = useState(events);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [joined, setJoined] = useState<string | null>(null);
+  const [removed, setRemoved] = useState<CalendarEvent | null>(null);
+  if (seen !== events) {
+    setSeen(events);
+    setList(events);
+  }
+  const open = list.find((e) => e.id === openId);
+  const call = list.find((e) => e.id === joined);
+  const shown = list.map((e) =>
+    e.action
+      ? {
+          ...e,
+          action: {
+            ...e.action,
+            onClick: () => {
+              e.action?.onClick();
+              setJoined(e.id);
+              setOpenId(null);
+              setRemoved(null);
+            },
+          },
+        }
+      : e,
+  );
+  return (
+    <div className="grid gap-3">
+      <div aria-live="polite" className="flex min-h-16 flex-wrap items-center justify-between gap-3 rounded-xl bg-overlay px-4 py-3 shadow-raised">
+        {open ? (
+          <>
+            <div className="min-w-0">
+              <h3 className="truncate text-read font-semibold text-strong">{open.title}</h3>
+              <p className="text-small text-muted">
+                {dayName.format(new Date(open.start))}, {open.start.slice(11)}–{open.end.slice(11)}
+                {open.location ? ` · ${open.location}` : ""}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" size="sm" onClick={() => setList((l) => l.map((e) => (e.id === open.id ? { ...e, start: later(e.start, 1), end: later(e.end, 1) } : e)))}>
+                Bir Saat Ertele
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setList((l) => l.filter((e) => e.id !== open.id));
+                  setRemoved(open);
+                  setOpenId(null);
+                }}
+              >
+                Takvimden Kaldır
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setOpenId(null)}>
+                Kapat
+              </Button>
+            </div>
+          </>
+        ) : call ? (
+          <>
+            <p className="text-small text-strong">{call.title} görüşmesine bağlandınız.</p>
+            <Button variant="secondary" size="sm" onClick={() => setJoined(null)}>
+              Görüşmeden Ayrıl
+            </Button>
+          </>
+        ) : removed ? (
+          <>
+            <p className="text-small text-strong">{removed.title} takvimden kaldırıldı.</p>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setList((l) => [...l, removed]);
+                setRemoved(null);
+              }}
+            >
+              Geri Al
+            </Button>
+          </>
+        ) : (
+          <p className="text-small text-muted">Ayrıntı için bir etkinlik seçin.</p>
+        )}
+      </div>
+      <WeekCalendar
+        {...props}
+        events={shown}
+        onSelect={(event) => {
+          setOpenId(event.id);
+          setRemoved(null);
+          onSelect?.(event);
+        }}
+      />
+    </div>
+  );
+}
 
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Haftalık Takvim",
@@ -36,7 +147,7 @@ const meta = {
   },
   render: (args) => (
     <Frame width="full">
-      <WeekCalendar {...args} />
+      <LiveWeek {...args} />
     </Frame>
   ),
 } satisfies Meta<typeof WeekCalendar>;
@@ -47,14 +158,19 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Varsayılan",
   args: { onSelect: fn() },
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     // Etkinlik butonunun adı görünen metinden (başlık, saat, yer); tıklayınca onSelect gelir.
     // Hem ızgarada hem (telefonda) listede aynı ad var: görünür olanı seç.
     const blok = canvas.getAllByRole("button", { name: /Ödeme Akışı Atölyesi/ })[0];
     await userEvent.click(blok);
     await expect(args.onSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "t7" }));
-  },
+    await expect(canvas.getByRole("heading", { name: "Ödeme Akışı Atölyesi" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Bir Saat Ertele" }));
+    await expect(canvas.getByRole("heading", { name: "Ödeme Akışı Atölyesi" }).nextElementSibling).toHaveTextContent("11:00–13:00");
+    await userEvent.click(canvas.getByRole("button", { name: "Takvimden Kaldır" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Al" }));
+  }),
 };
 
 /** Kart görünümü için zenginleştirilmiş veri: ikon, katılımcı, eylem; son tarihler tüm gün. */
@@ -183,7 +299,7 @@ export const EndsAtMidnight: Story = {
 export const AllVariants: Story = {
   name: "Bütün Varyantlar",
   render: () => (
-    <div className="grid w-[min(100vw-2rem,60rem)] gap-6">
+    <div data-specimen className="grid w-[min(100vw-2rem,60rem)] gap-6">
       <Cell label="Sabah odaklı, sık ızgara (08–13)" className="block p-4">
         <WeekCalendar week={HAFTA} events={TOPLANTILAR} now={SIMDI} startHour={8} endHour={13} hourHeight={72} label="Sabah toplantıları" />
       </Cell>

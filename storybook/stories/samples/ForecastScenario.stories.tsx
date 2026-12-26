@@ -50,6 +50,10 @@ export const SaveScenario: Story = {
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog");
     await userEvent.type(within(dialog).getByLabelText("Senaryo Adı"), "Kış Planı");
     await userEvent.click(within(dialog).getByRole("button", { name: "Kaydet" }));
-    await waitFor(() => expect(canvas.getByText("Kış Planı")).toBeInTheDocument());
+    const list = canvas.getByRole("list", { name: "Kayıtlı Senaryolar" });
+    await waitFor(() => expect(within(list).getByText("Kış Planı")).toBeInTheDocument());
+
+    await userEvent.click(canvas.getByRole("link", { name: /Senaryolar/ }));
+    await expect(await canvas.findByRole("button", { name: /Kış Planı/ })).toBeInTheDocument();
   },
 };

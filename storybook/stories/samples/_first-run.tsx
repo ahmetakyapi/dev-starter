@@ -1,11 +1,14 @@
 "use client";
 
 import { ChevronDown, ChevronUp, FileText, Home, Plus, Receipt, Settings, Users, Wallet } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AccordionItem, Accordion } from "@/components/ui/accordion";
 import { BannerAlert } from "@/components/ui/banner-alert";
 import { Button } from "@/components/ui/Button";
 import { CloseButton } from "@/components/ui/close-button";
+import { DatePicker } from "@/components/ui/date-picker";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/empty-state";
 import { IconButton } from "@/components/ui/icon-button";
 import { KeyValueList } from "@/components/ui/key-value-list";
@@ -15,7 +18,8 @@ import { RecordList } from "@/components/ui/record-list";
 import { Skeleton, SkeletonRow } from "@/components/ui/skeleton";
 import { StatusIcon, StatusText } from "@/components/ui/status-icon";
 import { cn } from "@/lib/utils";
-import { BrandMark, CARD, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import { BrandMark, CARD, Page, PageHead, Panel, SampleStamp, Shell, usePending } from "./_dashboards";
+import type { SideRow, SideView } from "./_live-shell";
 
 /**
  * First-run home of a brand-new workspace (fictional invoicing product "Defterli"):
@@ -65,6 +69,88 @@ const NAV = [
   },
 ] as const;
 
+function placesFor(invoices: readonly Invoice[], done: readonly StepId[]): Record<string, SideView> {
+  const tl = (n: number) => `₺${n.toLocaleString("tr-TR")}`;
+  const rowOf = (i: Invoice): SideRow => ({ id: i.id, title: i.customer, detail: `${i.id} · Vade ${i.due}`, value: tl(i.amount), status: STATUS[i.status].label, tone: STATUS[i.status].tone, facts: [["Vade", i.due], ["Fatura No", i.id]] });
+  const names = [...new Set([...(done.includes("customer") ? ["Mavi Kapı Mimarlık"] : []), ...invoices.map((i) => i.customer)])];
+  return {
+    "#faturalar": { title: "Faturalar", note: "Kestiğin faturalar ve vadeleri.", rows: invoices.map(rowOf), empty: { title: "Henüz Fatura Yok", hint: "Genel Bakış'taki Fatura Oluştur ile ilkini kes." } },
+    "#musteriler": {
+      title: "Müşteriler",
+      note: "Fatura kestiğin ya da eklediğin kişiler.",
+      rows: names.map((name, i) => ({ id: `musteri-${i}`, title: name, detail: `${invoices.filter((x) => x.customer === name).length} fatura`, facts: [["Açık Alacak", tl(invoices.filter((x) => x.customer === name && x.status !== "paid").reduce((n, x) => n + x.amount, 0))]] })),
+      empty: { title: "Henüz Müşteri Yok", hint: "Kurulum rehberindeki ilk müşteri adımıyla ekle." },
+    },
+    "#tahsilat": { title: "Tahsilat", note: "Ödemesi gelen faturalar.", rows: invoices.filter((i) => i.status === "paid").map((i) => ({ ...rowOf(i), id: `t-${i.id}` })), empty: { title: "Henüz Ödeme Yok", hint: "İlk ödeme geldiğinde burada görünür." } },
+    "#ayarlar": {
+      kind: "settings",
+      title: "Ayarlar",
+      note: "Fatura ve hatırlatma tercihleri.",
+      groups: [{ title: "Faturalar", items: [{ label: "Vade Gelince Hatırlat", on: true }, { label: "Ödemede Bana Haber Ver", on: true }, { label: "Faturaya Banka Bilgisi Ekle" }] }],
+    },
+  };
+}
+
+/** The sample's "today" and the default due date, 14 days later. */
+const TODAY = "2026-12-26";
+const DEFAULT_DUE = "2027-01-09";
+/** Calendar days: local midnight for the picker, "YYYY-MM-DD" for the record. */
+const day = (iso: string) => new Date(`${iso}T00:00:00`);
+const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dayMonth = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", timeZone: "UTC" });
+
+function NewInvoice({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (customer: string, amount: number, due: string) => void }) {
+  const [customer, setCustomer] = useState("Mavi Kapı Mimarlık");
+  const [amount, setAmount] = useState("");
+  const [due, setDue] = useState(DEFAULT_DUE);
+  const [errors, setErrors] = useState<{ customer?: string; amount?: string; due?: string }>({});
+  const formId = useId();
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const found = {
+      customer: customer.trim().length < 2 ? "Müşteri adını yaz." : undefined,
+      amount: Number(amount) > 0 ? undefined : "Tutarı yaz.",
+    };
+    setErrors(found);
+    const first = found.customer ? "customer" : found.amount ? "amount" : null;
+    if (first) {
+      event.currentTarget.querySelector<HTMLInputElement>(`[name=${first}]`)?.focus();
+      return;
+    }
+    onCreate(customer.trim(), Number(amount), dayMonth.format(new Date(due)));
+    setAmount("");
+    setDue(DEFAULT_DUE);
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) setErrors({});
+        onOpenChange(next);
+      }}
+      title="Fatura Oluştur"
+      description="Müşteri, tutar ve vade yeter; gerisini sonra eklersin."
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            İptal
+          </Button>
+          <Button type="submit" form={formId}>Faturayı Kes</Button>
+        </>
+      }
+    >
+      <form id={formId} noValidate className="grid gap-4" onSubmit={submit}>
+        <Input label="Müşteri" name="customer" value={customer} onChange={(e) => setCustomer(e.target.value)} error={errors.customer} />
+        <Input label="Tutar (₺)" name="amount" inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} error={errors.amount} placeholder="12500" />
+        <DatePicker label="Vade Tarihi" min={day(TODAY)} value={day(due)} onValueChange={(date) => setDue(isoDay(date))} />
+      </form>
+    </Dialog>
+  );
+}
+
 const DONE_AT: Record<FirstRunState, readonly StepId[]> = {
   default: ["business", "customer"],
   loading: ["business", "customer"],
@@ -80,6 +166,8 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
   const [sample, setSample] = useState(false);
   const [failed, setFailed] = useState(state === "failed");
   const [sending, setSending] = useState(false);
+  const [created, setCreated] = useState<readonly Invoice[]>([]);
+  const [creating, setCreating] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -98,10 +186,30 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
   }
 
   const full = sample || !next;
-  const invoices: readonly Invoice[] = full ? SAMPLE_INVOICES : done.includes("invoice") ? [FIRST_INVOICE] : [];
+  // The user's own invoices. Sample rows are shown beside them under their own numbers
+  // and never replace or renumber these.
+  const own: readonly Invoice[] = !next ? [...created, ...SAMPLE_INVOICES] : created.length ? created : done.includes("invoice") ? [FIRST_INVOICE] : [];
+  const examples = next && sample ? SAMPLE_INVOICES.map((i) => ({ ...i, id: i.id.replace("DF", "ÖRNEK") })) : [];
+  const invoices: readonly Invoice[] = [...own, ...examples];
+  function create(customer: string, amount: number, due: string) {
+    const invoice: Invoice = { id: `DF-${String(own.length + 1).padStart(4, "0")}`, customer, due, amount, status: "waiting" };
+    // The invoice cut before stays in the list when the next one arrives.
+    setCreated(next ? [invoice, ...own] : [invoice, ...created]);
+    complete("invoice");
+  }
+  /** The invoice step asks for the invoice; the other steps are marked done by their button. */
+  const run = (id: StepId) => (id === "invoice" ? setCreating(true) : complete(id));
 
   return (
-    <Shell brand={{ name: "Defterli", href: "#genel", logo: <BrandMark><Receipt /></BrandMark> }} groups={NAV} current="#genel" user={{ name: "Selin Korkmaz", detail: "Çınar Marangozluk" }}>
+    <>
+    <Shell
+      brand={{ name: "Defterli", href: "#genel", logo: <BrandMark><Receipt /></BrandMark> }}
+      groups={NAV}
+      current="#genel"
+      views={placesFor(invoices, done)}
+      commands={[{ id: "yeni", label: "Fatura Oluştur", group: "İşlemler", icon: <Plus />, onSelect: () => setCreating(true) }]}
+      user={{ name: "Selin Korkmaz", detail: "Çınar Marangozluk" }}
+    >
       <Page>
         <div className="mx-auto flex w-full max-w-[60rem] flex-col gap-5">
           <PageHead
@@ -116,7 +224,7 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                       Kurulum Rehberi {done.length} / {STEPS.length}
                     </Button>
                   ) : null}
-                  <Button>
+                  <Button onClick={() => setCreating(true)}>
                     <Plus aria-hidden /> Fatura Oluştur
                   </Button>
                 </>
@@ -149,7 +257,7 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                       <p className="text-base text-muted">
                         Sıradaki: <span className="font-medium text-strong">{next.title}</span>
                       </p>
-                      <Button onClick={() => complete(next.id)} className="max-sm:w-full">
+                      <Button onClick={() => run(next.id)} className="max-sm:w-full">
                         {next.action}
                       </Button>
                     </div>
@@ -185,11 +293,11 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
                                   }
                                 />
                               ) : isDone ? null : current ? (
-                                <Button className="mt-3 max-sm:w-full" onClick={() => complete(step.id)}>
+                                <Button className="mt-3 max-sm:w-full" onClick={() => run(step.id)}>
                                   {step.action}
                                 </Button>
                               ) : (
-                                <Button variant="secondary" className="mt-3 max-sm:w-full" onClick={() => complete(step.id)}>
+                                <Button variant="secondary" className="mt-3 max-sm:w-full" onClick={() => run(step.id)}>
                                   {step.action}
                                 </Button>
                               )}
@@ -240,6 +348,8 @@ export function FirstRunPage({ state = "default" }: { state?: FirstRunState }) {
         </div>
       </Page>
     </Shell>
+    <NewInvoice open={creating} onOpenChange={setCreating} onCreate={create} />
+    </>
   );
 }
 
@@ -252,6 +362,7 @@ function Collection({ invoices }: { invoices: readonly Invoice[] }) {
   const open = sum("waiting") + sum("late");
   const late = invoices.find((i) => i.status === "late");
   const [reminded, setReminded] = useState(false);
+  const [busy, run] = usePending();
   return (
     <div className="flex flex-1 flex-col gap-3">
       <p>
@@ -271,8 +382,8 @@ function Collection({ invoices }: { invoices: readonly Invoice[] }) {
             <span className="block font-medium text-strong">{late.customer}</span>
             Vadesi {late.due} günü doldu
           </p>
-          <Button variant="secondary" size="sm" aria-disabled={reminded} onClick={() => setReminded(true)}>
-            {reminded ? "Hatırlatıldı" : "Hatırlatma Gönder"}
+          <Button variant="secondary" size="sm" aria-disabled={reminded || busy !== null} onClick={() => run("remind", () => setReminded(true))}>
+            {reminded ? "Hatırlatıldı" : busy ? "Gönderiliyor" : "Hatırlatma Gönder"}
           </Button>
         </div>
       ) : null}

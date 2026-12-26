@@ -391,7 +391,7 @@ export const TEMPLATE_SAMPLE: Record<string, string> = {
   "{son_odeme}": "5 Aralık",
   "{bolge}": "Vadi",
   "{sure}": "2 saat",
-  "{tarih}": "24 Kasım, 09:00-13:00",
+  "{tarih}": "24 Kasım, 09.00-13.00",
 };
 export const TEMPLATES_START: readonly Template[] = [
   { id: "fatura", label: "Fatura Kesildi", channel: "both", active: true, body: "Sayin {ad}, {abone_no} numarali tesisatinizin {donem} faturasi {tutar}. Son odeme tarihi {son_odeme}." },

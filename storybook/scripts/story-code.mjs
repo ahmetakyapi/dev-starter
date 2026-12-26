@@ -70,11 +70,38 @@ function childText(node, print) {
 
 const around = (open, tag, child) => (child.includes("\n") || open.includes("\n") ? `${open}\n${indent(child, "  ")}\n</${tag}>` : `${open}${child}</${tag}>`);
 
+/**
+ * `@live Button -done` above a helper: it only makes the example work in the catalog (a pretended
+ * wait, a result line). The copied code uses the component itself, without the helper's own props.
+ */
+export function withoutLive(text) {
+  const live = new Map();
+  for (const [, target, drop, name] of text.matchAll(/@live (\w+)((?: -\w+)*)[^/]*\*\/\s*function (\w+)/g)) live.set(name, { target, drop: drop.split(" -").filter(Boolean) });
+  if (!live.size) return text;
+  const source = ts.createSourceFile("x.tsx", text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const drops = new Set([...live.values()].flatMap((l) => l.drop));
+  const edits = [];
+  const visit = (node) => {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node) || ts.isJsxClosingElement(node)) && live.has(node.tagName.getText(source))) {
+      const { target, drop } = live.get(node.tagName.getText(source));
+      edits.push([node.tagName.getStart(source), node.tagName.end, target]);
+      for (const a of node.attributes?.properties ?? []) if (ts.isJsxAttribute(a) && drop.includes(a.name.getText(source))) edits.push([a.getFullStart(), a.end, ""]);
+    }
+    // The same props in a story's `args`.
+    if (ts.isPropertyAssignment(node) && node.name.getText(source) === "args" && ts.isObjectLiteralExpression(node.initializer))
+      for (const p of node.initializer.properties)
+        if (p.name && drops.has(p.name.getText(source))) edits.push([p.getFullStart(), text[p.end] === "," ? p.end + 1 : p.end, ""]);
+    ts.forEachChild(node, visit);
+  };
+  visit(source);
+  return edits.sort((a, b) => b[0] - a[0]).reduce((out, [from, to, by]) => out.slice(0, from) + by + out.slice(to), text);
+}
+
 const modules = new Map();
 /** Top-level names of a file: its declarations and its imports. */
 function moduleOf(file) {
   if (modules.has(file)) return modules.get(file);
-  const text = readFileSync(file, "utf8");
+  const text = withoutLive(readFileSync(file, "utf8"));
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const decls = new Map();
   const imports = new Map();

@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, ChevronLeft, ChevronRight, Flag, Home, Inbox, ListTodo, Plus, Settings, Share2, Target, Users } from "lucide-react";
+import { BarChart3, ChevronLeft, ChevronRight, Check, Flag, Home, Inbox, ListTodo, Plus, Settings, Target, Users } from "lucide-react";
 import { useState } from "react";
 import { AttentionList } from "@/components/ui/attention-list";
 import { Avatar, AvatarGroup } from "@/components/ui/avatar";
@@ -11,10 +11,16 @@ import { DataTable, type Column } from "@/components/ui/data-table";
 import { IconButton } from "@/components/ui/icon-button";
 import { PathGraph, type PathColumn } from "@/components/ui/path-graph";
 import { RecordList } from "@/components/ui/record-list";
-import { TabLinks } from "@/components/ui/tabs";
+import { Tabs } from "@/components/ui/tabs";
+import { CopyButton } from "@/components/ui/copy-button";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Toaster, toast } from "@/components/ui/toast";
 import { TickMeter } from "@/components/ui/tick-meter";
 import { cn } from "@/lib/utils";
-import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell, usePending } from "./_dashboards";
+import type { SideRow, SideView } from "./_live-shell";
 
 /**
  * Proje görünümü (kişi, proje ve tarih kurgusal):
@@ -73,7 +79,7 @@ const NAV = [
   {
     items: [
       { href: "#ana", label: "Ana Sayfa", icon: <Home /> },
-      { href: "#gorevlerim", label: "Görevlerim", icon: <ListTodo />, badge: "8" },
+      { href: "#gorevlerim", label: "Görevlerim", icon: <ListTodo /> },
       { href: "#gelen", label: "Gelen Kutusu", icon: <Inbox /> },
       { href: "#hedefler", label: "Hedefler", icon: <Target /> },
       { href: "#raporlar", label: "Raporlar", icon: <BarChart3 /> },
@@ -91,11 +97,219 @@ const NAV = [
   },
   {
     items: [
-      { href: "#ekip", label: "Ekip", icon: <Users />, badge: "24" },
+      { href: "#ekip", label: "Ekip", icon: <Users /> },
       { href: "#ayarlar", label: "Ayarlar", icon: <Settings /> },
     ],
   },
 ] as const;
+
+const row = (id: string, title: string, detail: string, value: string, status: string, facts: SideRow["facts"], tone: SideRow["tone"] = "primary", open = false): SideRow => ({ id, title, detail, value, status, tone, open, facts });
+
+const project = (title: string, note: string, rows: SideRow[]): SideView => ({ title, note, rows });
+
+const PLACES: Record<string, SideView> = {
+  "#ana": project("Ana Sayfa", "Bugün bakman gereken üç şey.", [
+    row("h1", "Mobil Uygulama 3.0 Risk Altında", "Ödeme API v2 engelli", "15 Ara", "Risk", [["Söz Verilen", "11 Ara"]], "danger"),
+    row("h2", "Kod Dondurma Yaklaşıyor", "Mobil Uygulama 3.0", "27 Kas", "4 Gün", [["Açık İş", "7"]], "warning"),
+    row("h3", "Web Ödeme Yayında", "Geçen hafta", "18 Kas", "Tamam", [["Sorumlu", "Serkan Okur"]], "success"),
+  ]),
+  "#gorevlerim": {
+    title: "Görevlerim",
+    note: "Sana atanmış işler. Bitirince kapanır.",
+    action: { label: "Tamamlandı Olarak İşaretle", done: "Tamamlandı" },
+    rows: [
+      row("g1", "Sağlayıcıya Anahtar Talebini Yaz", "Mobil Uygulama 3.0", "Bugün", "Açık", [["Engellediği İş", "PRJ-208"]], "warning", true),
+      row("g2", "Kod Dondurma Duyurusu", "Mobil Uygulama 3.0", "25 Kas", "Açık", [["Alıcı", "Proje ekibi"]], "warning", true),
+      row("g3", "Mağaza Metinlerini Onayla", "Mobil Uygulama 3.0", "30 Kas", "Açık", [["Sorumlu", "Seda Çelik"]], "warning", true),
+      row("g4", "Destek Makrolarını Gözden Geçir", "Destek Makroları", "2 Ara", "Açık", [["Makro", "11"]], "warning", true),
+      row("g5", "Veri Ambarı Bütçesini Sun", "Veri Ambarı", "4 Ara", "Açık", [["Toplantı", "Perşembe"]], "warning", true),
+    ],
+  },
+  "#gelen": {
+    title: "Gelen Kutusu",
+    note: "Sana yazılanlar. Okuyunca kapanır.",
+    action: { label: "Okundu Olarak İşaretle", done: "Okundu" },
+    rows: [
+      row("i1", "Serkan Test Anahtarlarını Sordu", "PRJ-208", "1 sa", "Yeni", [["Yazan", "Serkan Okur"]], "primary", true),
+      row("i2", "Mine İki Turu Aynı Haftaya Koydu", "PRJ-221", "3 sa", "Yeni", [["Yazan", "Mine Tan"]], "primary", true),
+      row("i3", "Tasarım Teslim Edildi", "Karşılama v2", "Dün", "Okundu", [["Yazan", "Duru Er"]], "neutral"),
+    ],
+  },
+  "#hedefler": project("Hedefler", "Bu çeyreğin hedefleri.", [
+    row("o1", "Ödemeyi Mobilde Aç", "Mobil Uygulama 3.0", "15 Ara", "Risk", [["Söz Verilen", "11 Ara"]], "danger"),
+    row("o2", "Destek Yanıtını 2 Saate İndir", "Destek Makroları", "31 Ara", "Yolda", [["Şu An", "2 sa 40 dk"]]),
+    row("o3", "Tek Veri Kaynağı", "Veri Ambarı", "31 Ara", "Yolda", [["Taşınan Tablo", "18 / 24"]]),
+  ]),
+  "#raporlar": project("Raporlar", "Düzenli gönderilen proje raporları.", [
+    row("rp1", "Teslim Durumu", "Her pazartesi", "16 Kas", "Gönderildi", [["Alıcı", "6 kişi"]], "success"),
+    row("rp2", "Ekip Yükü", "Her cuma", "20 Kas", "Gönderildi", [["Alıcı", "2 kişi"]], "success"),
+    row("rp3", "Kapsam Değişimi", "Ayda bir", "1 Kas", "Gönderildi", [["Alıcı", "4 kişi"]], "success"),
+  ]),
+  "#web": project("Web Ödeme", "Yayında. Geriye kalan izleme işleri.", [
+    row("w1", "Hata İzleme Panosu", "Serkan Okur", "25 Kas", "Yolda", [["Tahmin", "2 gün"]]),
+    row("w2", "3D Doğrulama Metinleri", "Duru Er", "27 Kas", "Yolda", [["Tahmin", "1 gün"]]),
+    row("w3", "İade Akışı", "Levent Bal", "18 Kas", "Bitti", [["Tahmin", "4 gün"]], "success"),
+  ]),
+  "#karsilama": project("Karşılama v2", "Yeni kullanıcının ilk günü.", [
+    row("k1", "Adım Sayacı", "Duru Er", "2 Ara", "Yolda", [["Tahmin", "3 gün"]]),
+    row("k2", "Boş Ekran Metinleri", "Ayşe Ural", "4 Ara", "Yolda", [["Tahmin", "2 gün"]]),
+    row("k3", "Tasarım Onayı", "Seda Çelik", "20 Kas", "Bitti", [["Tahmin", "1 gün"]], "success"),
+  ]),
+  "#veri": project("Veri Ambarı", "Raporların tek kaynağı.", [
+    row("v1", "Sipariş Tabloları", "Devrim Malkoç", "8 Ara", "Yolda", [["Taşınan", "6 / 8"]]),
+    row("v2", "Eski Raporları Kapat", "Cem Yıldız", "18 Ara", "Bekliyor", [["Ön Koşul", "Sipariş tabloları"]], "neutral"),
+    row("v3", "Erişim İzinleri", "Seda Çelik", "12 Kas", "Bitti", [["Rol", "3"]], "success"),
+  ]),
+  "#makrolar": project("Destek Makroları", "Sık sorulara hazır yanıtlar.", [
+    row("m1", "Ödeme Hatası Makrosu", "Mine Tan", "26 Kas", "Yolda", [["Kullanım", "haftada 40"]]),
+    row("m2", "İade Süresi Makrosu", "Duru Er", "28 Kas", "Yolda", [["Kullanım", "haftada 22"]]),
+    row("m3", "Şifre Sıfırlama Makrosu", "Duru Er", "14 Kas", "Bitti", [["Kullanım", "haftada 65"]], "success"),
+  ]),
+  "#ekip": project("Ekip", "Projede çalışanlar ve bu haftaki yükleri.", [
+    row("e1", "Mine Tan", "Test", "%130", "Aşırı Yük", [["Saat", "52 / 40"]], "danger"),
+    row("e2", "Serkan Okur", "Arka Uç", "%100", "Dolu", [["Saat", "40 / 40"]], "warning"),
+    row("e3", "Ayşe Ural", "iOS", "%90", "Dolu", [["Saat", "36 / 40"]], "warning"),
+    row("e4", "Duru Er", "Tasarım", "%55", "Boşu Var", [["Saat", "22 / 40"]], "success"),
+  ]),
+  "#ayarlar": {
+    kind: "settings",
+    title: "Ayarlar",
+    note: "Proje uyarıları ve takvim.",
+    groups: [
+      { title: "Uyarılar", items: [{ label: "Teslim Tarihi Kayınca Haber Ver", on: true }, { label: "Engellenen İş Uyarısı", on: true }] },
+      { title: "Takvim", items: [{ label: "Hafta Sonlarını Say" }, { label: "Resmi Tatilleri Atla", on: true }] },
+    ],
+  },
+};
+
+const OWNERS = PEOPLE.map((p) => p.name);
+
+function NewTask({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (name: string, owner: string, est: number) => void }) {
+  const [name, setName] = useState("");
+  const [owner, setOwner] = useState(OWNERS[0]);
+  const [est, setEst] = useState("2");
+  const [error, setError] = useState<string>();
+
+  function submit() {
+    if (name.trim().length < 3) return setError("En az 3 harflik bir ad yaz.");
+    onCreate(name.trim(), owner, Math.max(1, Number(est) || 1));
+    setName("");
+    setError(undefined);
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Yeni Görev"
+      description="Görev yoldaki açık işlere eklenir; çıkış tarihini henüz etkilemez."
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            İptal
+          </Button>
+          <Button onClick={submit}>Görevi Ekle</Button>
+        </>
+      }
+    >
+      <div className="grid gap-4">
+        <Input label="Görev Adı" value={name} onChange={(e) => setName(e.target.value)} error={error} placeholder="Örnek: İade Ekranı" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Select label="Sorumlu" value={owner} onValueChange={(v) => v && setOwner(v)} items={OWNERS.map((o) => ({ value: o, label: o }))} />
+          <Input label="Tahmin (İş Günü)" inputMode="numeric" value={est} onChange={(e) => setEst(e.target.value.replace(/\D/g, ""))} />
+        </div>
+      </div>
+    </Dialog>
+  );
+}
+
+/** Other views of the same tasks: one question each. */
+function Board({ tasks }: { tasks: readonly Task[] }) {
+  const columns = [
+    { title: "Engelli ya da Aşan", items: tasks.filter((t) => t.tone === "warning" || t.tone === "danger") },
+    { title: "Yolda", items: tasks.filter((t) => t.tone === "primary") },
+    { title: "Boşluğu Olan ve Yeni", items: tasks.filter((t) => t.tone === "neutral") },
+  ];
+  return (
+    <div className="grid gap-4 md:grid-cols-3">
+      {columns.map((c) => (
+        <section key={c.title} aria-label={c.title} className="grid content-start gap-2 rounded-xl bg-surface p-3">
+          <h2 className="text-base font-semibold text-strong">
+            {c.title} <span className="font-normal text-muted tabular-nums">{c.items.length}</span>
+          </h2>
+          {c.items.length ? null : <p className="text-small text-muted">Bu sütunda iş yok.</p>}
+          {c.items.map((t) => (
+            <article key={t.id} className={cn(CARD, "grid gap-1 p-3")}>
+              <p className="font-medium text-strong">{t.name}</p>
+              <p className="text-small text-muted">
+                {t.key} · {t.owner} · {t.finish}
+              </p>
+              <StatusText tone={t.tone}>{t.status}</StatusText>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** Working days from 23 Kas; 17 days end at 15 Ara. */
+function workDay(finish: string) {
+  const [d, month] = finish.split(" ");
+  const offset = month === "Kas" ? Number(d) - 23 : Number(d) + 7;
+  return Math.max(1, Math.min(17, Math.round((offset * 5) / 7) + 1));
+}
+
+function Timeline({ tasks }: { tasks: readonly Task[] }) {
+  return (
+    <section aria-label="Zaman Çizelgesi" className={cn(CARD, "grid gap-3 p-4 sm:p-5")}>
+      <p className="flex justify-between text-small text-muted">
+        <span>23 Kas</span>
+        <span>15 Ara</span>
+      </p>
+      <ul className="grid gap-3">
+        {tasks.map((t) => {
+          const end = workDay(t.finish);
+          const width = Math.min(end, Math.max(1, t.est));
+          return (
+            <li key={t.id} className="grid gap-1">
+              <span className="flex justify-between gap-3 text-base">
+                <span className="truncate text-strong">{t.name}</span>
+                <span className="shrink-0 font-mono text-small text-muted">{t.finish}</span>
+              </span>
+              <span aria-hidden className="block h-2 rounded-full bg-chart-track">
+                <span className={cn("block h-full rounded-full", t.critical ? "bg-danger" : "bg-primary")} style={{ marginInlineStart: `${((end - width) / 17) * 100}%`, width: `${(width / 17) * 100}%` }} />
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Load({ tasks }: { tasks: readonly Task[] }) {
+  return (
+    <section aria-label="İş Yükü" className={cn(CARD, "grid gap-4 p-4 sm:grid-cols-2 sm:p-5")}>
+      {OWNERS.map((o) => {
+        const mine = tasks.filter((t) => t.owner === o);
+        const left = mine.reduce((n, t) => n + Math.max(0, t.est - t.spent), 0);
+        return (
+          <div key={o} className="grid gap-1">
+            <p className="flex justify-between gap-3 text-base">
+              <span className="font-medium text-strong">{o}</span>
+              <span className="text-small text-muted">
+                {mine.length} iş · {left} gün kaldı
+              </span>
+            </p>
+            <TickMeter label={`${o}, kalan iş günü`} value={left} max={10} ticks={10} text={`${left}/10g`} valueText={`${left} iş günü kaldı`} size="sm" />
+          </div>
+        );
+      })}
+    </section>
+  );
+}
 
 function Kpi({ label, value, note, children }: { label: string; value: React.ReactNode; note: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -111,6 +325,28 @@ function Kpi({ label, value, note, children }: { label: string; value: React.Rea
 export function ProjeGorunumuPage() {
   const [step, setStep] = useState(0);
   const brk = BREAKS[step];
+  const [busy, run] = usePending();
+  const [done, setDone] = useState<readonly string[]>([]);
+  const [added, setAdded] = useState<readonly Task[]>([]);
+  const [creating, setCreating] = useState(false);
+  const [view, setView] = useState("gorunum");
+  const reminded = done.includes("b1");
+  const split = done.includes("b2");
+  const tasks: readonly Task[] = [
+    ...TASKS.map((t) => {
+      if (t.id === "t3" && reminded) return { ...t, status: "Hatırlatıldı", tone: "primary" as const, why: "Sağlayıcıya hatırlatma gitti, yanıt bekleniyor" };
+      if (t.id === "t4" && split) return { ...t, owner: "Duru Er", finish: "3 Ara", why: "Mine'nin ikinci turu Duru'ya geçti" };
+      return t;
+    }),
+    ...added,
+  ];
+  const ship = split ? "12 Ara" : "15 Ara";
+  const late = split ? 1 : 2;
+  const total = 50 + added.length;
+  const create = (name: string, owner: string, est: number) => {
+    setAdded((a) => [...a, { id: `n${a.length}`, key: `PRJ-${231 + a.length}`, area: "Yeni", name, owner, est, spent: 0, finish: "11 Ara", why: "Yeni eklendi", tone: "neutral", status: "Yeni" }]);
+    toast.success("Görev Eklendi", { description: `${name}, ${owner}.` });
+  };
 
   const columns: Column<Task>[] = [
     {
@@ -149,8 +385,35 @@ export function ProjeGorunumuPage() {
     { key: "status", header: "Durum", render: (t) => <StatusText tone={t.tone}>{t.status}</StatusText> },
   ];
 
+  const table = (
+        <Panel id="isler" title="Yoldaki Açık İşler" note="Önce kritik olanlar. Tahmine karşı harcanan, her çentik bir iş günü." bodyClassName="px-0 sm:px-0 pt-2 pb-0">
+          <DataTable caption="Yoldaki Açık İşler" columns={columns} rows={tasks} rowKey={(t) => t.id} on="page" stickyFirst={false} minWidth="60rem" className="max-xl:hidden" />
+          <RecordList
+            className="xl:hidden"
+            label="Yoldaki Açık İşler"
+            items={tasks.map((t) => ({
+              id: t.id,
+              title: t.name,
+              subtitle: `${t.key} · ${t.area}`,
+              value: t.finish,
+              meta: `${t.owner} · ${t.spent}/${t.est}g`,
+              status: <StatusText tone={t.tone}>{t.status}</StatusText>,
+            }))}
+          />
+          <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">{18 + added.reduce((n, t) => n + t.est, 0)} iş günlük iş kaldı · 1 iş tahmini aştı · Mağaza incelemesi ortalama 3 gün sürer</p>
+        </Panel>
+  );
+
   return (
-    <Shell brand={{ name: "Yolhane", href: "#ana", logo: <BrandMark><Flag /></BrandMark> }} groups={NAV} current="#mobil" user={{ name: "Seda Çelik", detail: "Ürün müdürü" }}>
+    <>
+    <Shell
+      brand={{ name: "Yolhane", href: "#ana", logo: <BrandMark><Flag /></BrandMark> }}
+      groups={NAV}
+      current="#mobil"
+      views={PLACES}
+      commands={[{ id: "yeni", label: "Yeni Görev", group: "İşlemler", icon: <Plus />, onSelect: () => setCreating(true) }]}
+      user={{ name: "Seda Çelik", detail: "Ürün müdürü" }}
+    >
       <Page>
         <PageHead
           title="Mobil Uygulama 3.0"
@@ -164,50 +427,41 @@ export function ProjeGorunumuPage() {
           }
           description={
             <>
-              Bu yolla <strong className="font-semibold text-strong">Sal 15 Ara</strong>'da çıkıyor, söz verilen Cum 11 Ara'dan{" "}
-              <span className="text-danger">2 iş günü geç</span>. <strong className="font-semibold text-strong">2 iş</strong> tarihi ileri itiyor.
+              Bu yolla <strong className="font-semibold text-strong">{split ? "Cmt 12 Ara" : "Sal 15 Ara"}</strong>'da çıkıyor, söz verilen Cum 11 Ara'dan{" "}
+              <span className="text-danger">{late} iş günü geç</span>. <strong className="font-semibold text-strong">{late} iş</strong> tarihi ileri itiyor.
             </>
           }
           actions={
             <>
               <AvatarGroup people={PEOPLE} max={5} size="sm" label="Proje Ekibi" />
-              <Button variant="secondary" size="sm">
-                <Share2 aria-hidden /> Paylaş
-              </Button>
+              <CopyButton value="https://yolhane.example/mobil-3" copiedLabel="Bağlantı Kopyalandı" failedLabel="Kopyalanamadı">
+                Bağlantıyı Kopyala
+              </CopyButton>
             </>
           }
           primary={
-            <Button variant="brand" size="sm">
+            <Button variant="brand" size="sm" onClick={() => setCreating(true)}>
               <Plus aria-hidden /> Yeni Görev
             </Button>
           }
         />
 
-        {/* Telefonda sekmeler sığmaz: yatay kayar, sağ kenardaki solma "devamı var" der. */}
-        <div className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-          <TabLinks
-            aria-label="Proje Görünümleri"
-            current="#gorunum"
-            className="w-max"
-            items={[
-              { href: "#gorunum", label: "Görünüm" },
-              { href: "#pano", label: "Pano", count: 19 },
-              { href: "#zaman", label: "Zaman Çizelgesi" },
-              { href: "#liste", label: "Liste", count: 50 },
-              { href: "#yuk", label: "İş Yükü" },
-            ]}
-          />
-        </div>
-
+        <Tabs
+          aria-label="Proje Görünümleri"
+          className="min-w-0"
+          value={view}
+          onValueChange={setView}
+          items={[
+            { value: "gorunum", label: "Görünüm", panel: <div className="flex min-w-0 flex-col gap-5 pt-5">
         <section aria-label="Proje Ölçüleri" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-          <Kpi label="Biten Görevler" value={<>31<span className="text-muted">/50</span></>} note="+7 bu hafta · 19 açık">
-            <TickMeter label="Biten Görevler" value={31} max={50} ticks={40} text="%62" valueText="31 / 50 görev, %62" />
+          <Kpi label="Biten Görevler" value={<>31<span className="text-muted">/{total}</span></>} note={`+7 bu hafta · ${total - 31} açık`}>
+            <TickMeter label="Biten Görevler" value={31} max={total} ticks={40} text={`%${Math.round((31 / total) * 100)}`} valueText={`31 / ${total} görev`} />
           </Kpi>
-          <Kpi label="Bu Yolla Çıkış" value="15 Ara" note={<span className="text-danger">Söze göre +2 gün</span>}>
-            <TickMeter label="Çıkışa Kalan Süre" value={12} max={10} ticks={10} text="12 / 10g" valueText="12 iş günü, söz verilen 10, 2 gün fazla" />
+          <Kpi label="Bu Yolla Çıkış" value={ship} note={<span className="text-danger">Söze göre +{late} gün</span>}>
+            <TickMeter label="Çıkışa Kalan Süre" value={10 + late} max={10} ticks={10} text={`${10 + late} / 10g`} valueText={`${10 + late} iş günü, söz verilen 10, ${late} gün fazla`} />
           </Kpi>
-          <Kpi label="Başlangıçtan Beri Kapsam" value={<>+6 <span className="text-base font-normal text-muted">görev</span></>} note="Cüzdan, tablet ve 4 iş daha">
-            <TickMeter label="Kapsam Artışı" value={50} max={44} ticks={44} text="44 → 50" valueText="Görev sayısı 44'ten 50'ye çıktı" />
+          <Kpi label="Başlangıçtan Beri Kapsam" value={<>+{6 + added.length} <span className="text-base font-normal text-muted">görev</span></>} note="Cüzdan, tablet ve 4 iş daha">
+            <TickMeter label="Kapsam Artışı" value={total} max={44} ticks={44} text={`44 → ${total}`} valueText={`Görev sayısı 44 iken ${total} oldu`} />
           </Kpi>
           <Kpi label="Bu Hafta Ekip Yükü" value={<>%95 <span className="text-base font-normal text-muted">ortalama</span></>} note={<><span className="text-danger">Mine %130</span> (52 s / 40 s), Duru'nun 18 s boşu var</>}>
             <TickMeter label="Ekip Yükü" value={95} max={100} ticks={25} marker={0.8} text="ort. 95 / 100" valueText="Ekip ortalama yükü %95, sağlıklı sınır %80'in üstünde; Mine %130'da" />
@@ -219,7 +473,7 @@ export function ProjeGorunumuPage() {
             label="Çıkışa Giden Yol"
             columns={COLUMNS}
             start={{ title: "Bugün", meta: "23 Kas", note: "+2g geç" }}
-            goal={{ title: "Çıkış", meta: "15 Ara", note: "Söz verilen 11 Ara", after: ["store"] }}
+            goal={{ title: "Çıkış", meta: ship, note: "Söz verilen 11 Ara", after: ["store"] }}
           />
           <p aria-hidden className="mt-2 flex items-center justify-end gap-1 px-2 text-micro text-muted lg:hidden">
             Yolun devamı için yana kaydır <ChevronRight className="size-3" />
@@ -240,9 +494,20 @@ export function ProjeGorunumuPage() {
                     <span className="font-mono">{brk.detail}</span> · <span className="font-medium text-success">{brk.gain}</span>
                   </p>
                 </div>
-                <Button variant="secondary" size="sm">
-                  {brk.action}
-                </Button>
+                {done.includes(brk.id) ? (
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span role="status" className="inline-flex items-center gap-1.5 text-small font-medium text-success">
+                      <Check aria-hidden className="size-4" /> {brk.id === "b1" ? "Hatırlatıldı" : "Görev Bölündü"}
+                    </span>
+                    <Button variant="ghost" size="sm" onClick={() => setDone((d) => d.filter((x) => x !== brk.id))}>
+                      Geri Al
+                    </Button>
+                  </span>
+                ) : (
+                  <Button variant="secondary" size="sm" aria-disabled={busy === brk.id} onClick={() => run(brk.id, () => setDone((d) => [...d, brk.id]))}>
+                    {busy === brk.id ? (brk.id === "b1" ? "Gönderiliyor" : "Bölünüyor") : brk.action}
+                  </Button>
+                )}
               </div>
             </div>
             <div className="rounded-lg bg-surface p-4">
@@ -259,7 +524,7 @@ export function ProjeGorunumuPage() {
             title="Dikkat Gerekenler"
             headingLevel={2}
             emptyText="Tahmini aşan ya da engelli iş yok."
-            items={TASKS.filter((t) => t.spent > t.est || t.status.startsWith("Engel Var")).map((t) => ({
+            items={tasks.filter((t) => t.spent > t.est || t.status.startsWith("Engel Var")).map((t) => ({
               id: t.id,
               title: t.name,
               subject: t.key,
@@ -270,23 +535,18 @@ export function ProjeGorunumuPage() {
           />
         </section>
 
-        <Panel id="isler" title="Yoldaki Açık İşler" note="Önce kritik olanlar. Tahmine karşı harcanan, her çentik bir iş günü." bodyClassName="px-0 sm:px-0 pt-2 pb-0">
-          <DataTable caption="Yoldaki Açık İşler" columns={columns} rows={TASKS} rowKey={(t) => t.id} on="page" stickyFirst={false} minWidth="60rem" className="max-xl:hidden" />
-          <RecordList
-            className="xl:hidden"
-            label="Yoldaki Açık İşler"
-            items={TASKS.map((t) => ({
-              id: t.id,
-              title: t.name,
-              subtitle: `${t.key} · ${t.area}`,
-              value: t.finish,
-              meta: `${t.owner} · ${t.spent}/${t.est}g`,
-              status: <StatusText tone={t.tone}>{t.status}</StatusText>,
-            }))}
-          />
-          <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">18 iş günlük iş kaldı · 1 iş tahmini aştı · Mağaza incelemesi ortalama 3 gün sürer</p>
-        </Panel>
+        {table}
+            </div> },
+            { value: "pano", label: "Pano", panel: <div className="pt-5"><Board tasks={tasks} /></div> },
+            { value: "zaman", label: "Zaman Çizelgesi", panel: <div className="pt-5"><Timeline tasks={tasks} /></div> },
+            { value: "liste", label: "Liste", panel: <div className="pt-5">{table}</div> },
+            { value: "yuk", label: "İş Yükü", panel: <div className="pt-5"><Load tasks={tasks} /></div> },
+          ]}
+        />
       </Page>
     </Shell>
+    <NewTask open={creating} onOpenChange={setCreating} onCreate={create} />
+    <Toaster />
+    </>
   );
 }

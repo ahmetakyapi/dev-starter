@@ -29,6 +29,15 @@ export const Interaction: Story = {
   parameters: { docs: { description: { story: "Anahtar, radyo ve palet satırı tıklanır; palet `<html data-palette>`ı değiştirir." } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    // An empty name is not saved: the field says so and takes the focus.
+    const name = canvas.getByRole("textbox", { name: "Ad Soyad" });
+    await userEvent.clear(name);
+    await userEvent.click(canvas.getByRole("button", { name: "Profili Kaydet" }));
+    await expect(name).toHaveFocus();
+    await expect(name).toHaveAccessibleDescription("Adını ve soyadını yaz.");
+    await expect(canvas.queryByText("Profilin kaydedildi.")).toBeNull();
+    await userEvent.type(name, "Deniz Akın");
+    await expect(name).not.toHaveAttribute("aria-invalid");
     const ask = canvas.getByRole("radio", { name: /Her İşlemde/ });
     await userEvent.click(ask);
     await expect(ask).toBeChecked();
@@ -37,5 +46,7 @@ export const Interaction: Story = {
     await expect(assigned).not.toBeChecked();
     await userEvent.click(canvas.getByRole("radio", { name: "Yeşil" }));
     await waitFor(() => expect(document.documentElement.dataset.palette).toBe("jade"));
+    await userEvent.click(canvas.getByRole("button", { name: "İndirme Bağlantısı İste" }));
+    await expect(await canvas.findByRole("button", { name: "Bağlantı E-postanda" }, { timeout: 3000 })).toBeInTheDocument();
   },
 };

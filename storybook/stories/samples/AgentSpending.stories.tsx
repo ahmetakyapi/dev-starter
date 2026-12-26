@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { AjanHarcamalariPage } from "./_agent";
 
 const meta = {
@@ -41,5 +41,14 @@ export const Interaction: Story = {
     await expect(canvas.getByText(/bu ay ₺84\.420 harcandı/)).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("radio", { name: "Bugün" }));
     await expect(canvas.getByText(/Bugün 18 ajan çalıştı/)).toBeInTheDocument();
+
+    // The queue is one source: approving a payment lowers the count on the overview.
+    await userEvent.click(canvas.getByRole("link", { name: /Onay Merkezini Aç/ }));
+    await userEvent.click(await canvas.findByRole("button", { name: /Pazarlama Ajanı/ }));
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await body.findByRole("button", { name: "Ödemeyi Onayla" }));
+    await userEvent.click(body.getByRole("button", { name: "Kapat" }));
+    await userEvent.click(canvas.getByRole("button", { name: /Genel Bakış/ }));
+    await waitFor(() => expect(canvas.getByText("6 bekliyor")).toBeInTheDocument());
   },
 };

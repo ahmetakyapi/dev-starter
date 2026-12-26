@@ -20,9 +20,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AgentPlan, type PlanStep } from "@/components/ui/agent-plan";
 import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
 import { AuthCard, type AuthState } from "@/components/ui/auth-card";
+import { Button } from "@/components/ui/Button";
 import { ChatComposer } from "@/components/ui/chat-composer";
 import { ChatThread, type ChatMessage } from "@/components/ui/chat-thread";
+import { RemovableChip } from "@/components/ui/chip";
 import { CommandPalette, type Command } from "@/components/ui/command-palette";
+import { EmptyState } from "@/components/ui/empty-state";
 import { PaletteSwitcher } from "@/components/ui/palette-switcher";
 import { Select } from "@/components/ui/select";
 import { SettingsDialog, SettingsRow, SettingsSection, type SettingsTab } from "@/components/ui/settings-dialog";
@@ -70,6 +73,9 @@ const REPLIES = [
   "Tamam. Son iki çeyreği karşılaştırıp farkı ayrıca yazarım.",
   "Anlaşıldı. Örnek talepleri müşteri adı olmadan veririm.",
 ];
+
+const ATTACHMENTS = ["destek-kayitlari.csv", "eylul-raporu.pdf", "musteri-notlari.docx"];
+const DICTATED = "İade taleplerini ayrıca listele.";
 
 const SUGGESTIONS = [
   "Bu Haftanın Satış Özetini Çıkar",
@@ -125,6 +131,9 @@ function ChatApp() {
   const [extra, setExtra] = useState<ChatMessage[]>([]);
   const [thinking, setThinking] = useState(false);
   const [model, setModel] = useState<string>(MODELS[0]);
+  const [files, setFiles] = useState<string[]>([]);
+  const [voice, setVoice] = useState<"idle" | "listening" | "heard">("idle");
+  const voiceTimer = useRef<number | null>(null);
   const timer = useRef<number | null>(null);
   const replyCount = useRef(0);
 
@@ -137,7 +146,17 @@ function ChatApp() {
 
   useEffect(() => () => {
     if (timer.current) window.clearTimeout(timer.current);
+    if (voiceTimer.current) window.clearTimeout(voiceTimer.current);
   }, []);
+
+  function dictate() {
+    setVoice("listening");
+    voiceTimer.current = window.setTimeout(() => setVoice("heard"), 900);
+  }
+
+  function attach() {
+    setFiles((list) => (list.length >= ATTACHMENTS.length ? list : [...list, ATTACHMENTS[list.length]]));
+  }
 
   const messages: ChatMessage[] = [
     {
@@ -150,7 +169,9 @@ function ChatApp() {
   ];
 
   function send(text: string) {
-    setExtra((list) => [...list, { id: `u-${Date.now()}`, role: "user", content: text }]);
+    const content = files.length > 0 ? `${text} (Ek: ${files.join(", ")})` : text;
+    setFiles([]);
+    setExtra((list) => [...list, { id: `u-${Date.now()}`, role: "user", content }]);
     setThinking(true);
     timer.current = window.setTimeout(() => {
       const reply = REPLIES[replyCount.current % REPLIES.length];
@@ -182,8 +203,38 @@ function ChatApp() {
           model={model}
           models={MODELS}
           onModelChange={setModel}
-          onAttach={() => undefined}
-          onVoice={() => undefined}
+          onAttach={attach}
+          onVoice={dictate}
+          attachments={
+            files.length > 0 || voice !== "idle" ? (
+              <div className="flex flex-wrap items-center gap-2 px-1 pb-2">
+                {files.map((name) => (
+                  <RemovableChip key={name} label={name} onRemove={() => setFiles((list) => list.filter((file) => file !== name))}>
+                    {name}
+                  </RemovableChip>
+                ))}
+                <p role="status" className="text-small text-body">
+                  {voice === "listening" ? "Dinliyorum…" : voice === "heard" ? `Duyduğum: “${DICTATED}”` : ""}
+                </p>
+                {voice === "heard" ? (
+                  <>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setVoice("idle");
+                        send(DICTATED);
+                      }}
+                    >
+                      Gönder
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setVoice("idle")}>
+                      Vazgeç
+                    </Button>
+                  </>
+                ) : null}
+              </div>
+            ) : undefined
+          }
         />
       </div>
     </div>
@@ -199,10 +250,6 @@ async function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {
   if (!email.includes("@")) return { email, fieldErrors: { email: "Geçerli bir e-posta adresi yaz." } };
   if (password.length < 8) return { email, error: "E-posta ya da şifre hatalı." };
   return { email };
-}
-
-async function demoSocial() {
-  await new Promise((resolve) => setTimeout(resolve, 600));
 }
 
 const SETTINGS: readonly SettingsTab[] = [
@@ -296,6 +343,14 @@ const SETTINGS: readonly SettingsTab[] = [
 
 export default function VitrinBloklar() {
   const [emptyNote, setEmptyNote] = useState<string | null>(null);
+  const [signedOut, setSignedOut] = useState(false);
+  const [provider, setProvider] = useState<string | null>(null);
+
+  async function demoSocial(data: FormData) {
+    const id = String(data.get("provider") ?? "");
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    setProvider(id === "github" ? "GitHub" : "Google");
+  }
 
   const commands: Command[] = NAV.flatMap((group) =>
     group.items.map((item) => ({
@@ -339,6 +394,7 @@ export default function VitrinBloklar() {
                 type="button"
                 aria-label="Çıkış Yap"
                 title="Çıkış Yap"
+                onClick={() => setSignedOut(true)}
                 className="inline-grid size-10 place-items-center rounded-md text-muted transition-colors hover:bg-surface-raised hover:text-strong [&_svg]:size-4"
               >
                 <LogOut aria-hidden strokeWidth={1.75} />
@@ -347,7 +403,18 @@ export default function VitrinBloklar() {
             contentAs="div"
             className="h-[46rem] min-h-0 rounded-xl"
           >
-            <ChatApp />
+            {signedOut ? (
+              <div className="grid h-full place-items-center p-6">
+                <EmptyState
+                  icon={<LogOut />}
+                  title="Oturum Kapatıldı"
+                  hint="Sohbet geçmişin hesabında duruyor."
+                  action={<Button size="sm" onClick={() => setSignedOut(false)}>Yeniden Giriş Yap</Button>}
+                />
+              </div>
+            ) : (
+              <ChatApp />
+            )}
           </AppShell>
         </Showcase>
 
@@ -357,19 +424,28 @@ export default function VitrinBloklar() {
             note="Sağlayıcı butonları, e-posta ve şifre, sunucu eylemine bağlanan hata durumu."
             bodyClassName="border border-line bg-page"
           >
-            <AuthCard
-              action={demoSignIn}
-              socialAction={demoSocial}
-              forgotHref="/vitrin?bolum=sifre"
-              footer={
-                <>
-                  Hesabın yok mu?{" "}
-                  <Link href="/vitrin?bolum=kayit" className="font-semibold text-strong underline-offset-4 hover:underline">
-                    Kaydol
-                  </Link>
-                </>
-              }
-            />
+            {provider ? (
+              <EmptyState
+                icon={<Orbit />}
+                title={`${provider} Hesabınla Girdin`}
+                hint="Deniz Akın olarak Pusula açılıyor."
+                action={<Button size="sm" variant="secondary" onClick={() => setProvider(null)}>Başka Hesapla Gir</Button>}
+              />
+            ) : (
+              <AuthCard
+                action={demoSignIn}
+                socialAction={demoSocial}
+                forgotHref="/vitrin?bolum=sifre"
+                footer={
+                  <>
+                    Hesabın yok mu?{" "}
+                    <Link href="/vitrin?bolum=kayit" className="font-semibold text-strong underline-offset-4 hover:underline">
+                      Kaydol
+                    </Link>
+                  </>
+                }
+              />
+            )}
           </Showcase>
 
           {/* Sağ sütun soldaki uzun kuyuyla aynı çizgide biter: son kuyu kalan boyu alır. */}

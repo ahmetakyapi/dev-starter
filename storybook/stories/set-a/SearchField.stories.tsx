@@ -212,7 +212,7 @@ function ResettableSearch(props: ComponentProps<typeof SearchField>) {
     <Frame width="sm">
       <div className="grid gap-3">
         <SearchField {...props} value={value} onValueChange={setValue} />
-        <button type="button" onClick={() => setValue("")} className="min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong">
+        <button type="button" disabled={!value} onClick={() => setValue("")} className="min-h-11 rounded-md bg-surface px-3 text-small font-medium text-strong disabled:text-muted">
           Süzgeçleri Sıfırla
         </button>
       </div>

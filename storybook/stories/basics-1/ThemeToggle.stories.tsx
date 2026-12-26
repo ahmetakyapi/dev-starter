@@ -3,6 +3,12 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Cell, Gallery } from "../_lib/Frame";
 
+const SECTIONS = [
+  ["ozellikler", "Özellikler", "Pano, takvim ve raporlar tek çalışma alanında."],
+  ["fiyatlar", "Fiyatlar", "5 kişiye kadar ücretsiz; sonrası kişi başı aylık ₺120."],
+  ["sss", "SSS", "Verilerinizi istediğiniz an CSV olarak dışa aktarabilirsiniz."],
+] as const;
+
 const meta = {
   title: "Bileşenler/Temel/Tema Butonu",
   id: "theme-toggle",
@@ -39,18 +45,30 @@ export const Default: Story = {
 export const InHeaderBar: Story = {
   name: "Başlık Çubuğunda",
   render: (args) => (
-    <header className="flex w-[min(100vw-2rem,48rem)] items-center justify-between gap-4 rounded-2xl bg-surface px-5 py-3">
+    <div className="w-[min(100vw-2rem,48rem)]">
+    <header className="flex items-center justify-between gap-4 rounded-2xl bg-surface px-5 py-3">
       <span className="inline-flex items-center gap-2 text-base font-semibold text-strong">
         <span aria-hidden className="size-6 rounded-sm bg-brand" />
         Pusula
       </span>
       <nav aria-label="Ana menü" className="hidden gap-5 text-small font-medium text-body sm:flex">
-        <a href="#ozellikler" className="hover:text-strong">Özellikler</a>
-        <a href="#fiyatlar" className="hover:text-strong">Fiyatlar</a>
-        <a href="#sss" className="hover:text-strong">SSS</a>
+        {SECTIONS.map(([id, title]) => (
+          <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center hover:text-strong">
+            {title}
+          </a>
+        ))}
       </nav>
       <ThemeToggle {...args} />
     </header>
+    <div className="mt-3 grid gap-3">
+      {SECTIONS.map(([id, title, body]) => (
+        <section key={id} id={id} className="scroll-mt-4 rounded-xl bg-overlay px-5 py-4 shadow-raised target:ring-2 target:ring-primary">
+          <h2 className="text-read font-semibold text-strong">{title}</h2>
+          <p className="mt-1 text-base text-muted">{body}</p>
+        </section>
+      ))}
+    </div>
+    </div>
   ),
 };
 

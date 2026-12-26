@@ -15,6 +15,7 @@ import { SpotArt } from "@/components/ui/spot-art";
 import { Tabs } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Page, PageHead, SampleStamp, Shell } from "./_dashboards";
+import type { LiveShellProps } from "./_live-shell";
 import { DIMENSION_LABEL, FIRST_DAY, METRICS, TODAY, report, type Dimension, type Filters, type MetricId } from "./_traffic-data";
 
 /**
@@ -55,6 +56,45 @@ const NAV = [
     ],
   },
 ] as const;
+
+const VIEWS: LiveShellProps["views"] = {
+  "#ozet": {
+    title: "Özet",
+    note: "Bu hafta bakmaya değer üç değişiklik. Bakınca satır kapanır.",
+    action: { label: "Baktım Olarak İşaretle", done: "Bakıldı" },
+    rows: [
+      { id: "arama", title: "Aramadan Gelen Ziyaret Arttı", detail: "Fidan bakım yazıları", value: "+%18", status: "Yeni", tone: "primary", open: true, facts: [["Sayfa", "/bakim/zeytin"], ["Dönem", "Son 7 gün"]] },
+      { id: "telefon", title: "Telefonda Sepet Terki Yükseldi", detail: "Ödeme adımı", value: "+%6", status: "Dikkat", tone: "warning", open: true, facts: [["Adım", "Teslimat adresi"], ["Cihaz", "Telefon"]] },
+      { id: "bulten", title: "Bülten Tıklamaları Sabit", detail: "Aralık sayısı", value: "%0", status: "Bakıldı", tone: "success", facts: [["Gönderim", "12 Aralık"]] },
+    ],
+  },
+  "#hedefler": {
+    title: "Hedefler",
+    note: "Ziyaretçinin yapmasını istediğin işler ve bu ayki durumları.",
+    rows: [
+      { id: "siparis", title: "Sipariş Tamamlama", detail: "Hedef 420", value: "368", status: "Yolunda", tone: "success", facts: [["Hedef", "420"], ["Kalan Gün", "9"]] },
+      { id: "uyelik", title: "Bülten Üyeliği", detail: "Hedef 300", value: "141", status: "Geride", tone: "warning", facts: [["Hedef", "300"], ["Kalan Gün", "9"]] },
+      { id: "arama", title: "Telefonla Arama", detail: "Hedef 60", value: "63", status: "Tamamlandı", tone: "primary", facts: [["Hedef", "60"]] },
+    ],
+  },
+  "#raporlar": {
+    title: "Kayıtlı Raporlar",
+    note: "Süzülmüş görünümler; her pazartesi e-postayla gelir.",
+    rows: [
+      { id: "haftalik", title: "Haftalık Kaynak Özeti", detail: "Emre Yalçın", value: "21 Ara", status: "Haftalık", facts: [["Alıcı", "3 kişi"], ["Biçim", "CSV"]] },
+      { id: "telefon", title: "Telefon Ziyaretleri", detail: "Selin Ak", value: "18 Ara", status: "Aylık", facts: [["Alıcı", "1 kişi"], ["Biçim", "PDF"]] },
+    ],
+  },
+  "#ayarlar": {
+    kind: "settings",
+    title: "Ayarlar",
+    note: "Neyin sayılacağını ve sana ne zaman haber verileceğini seç.",
+    groups: [
+      { title: "Sayım", items: [{ label: "Ekip Ziyaretlerini Sayma", hint: "Ofis ağından gelenler rapora girmez.", on: true }, { label: "Botları Ayıkla", on: true }] },
+      { title: "Bildirim", items: [{ label: "Haftalık Özet", hint: "Her pazartesi sabahı.", on: true }, { label: "Ani Düşüş Uyarısı" }] },
+    ],
+  },
+};
 
 export type PanelState = "loading" | "error";
 
@@ -115,7 +155,7 @@ export function TrafficPage({
   );
 
   return (
-    <Shell brand={{ name: "Ölçek", href: "#ozet", logo: <BrandMark><Sprout /></BrandMark> }} groups={NAV} current="#trafik" user={{ name: "Emre Yalçın", detail: "Fidanlık Atölyesi" }}>
+    <Shell brand={{ name: "Ölçek", href: "#ozet", logo: <BrandMark><Sprout /></BrandMark> }} groups={NAV} views={VIEWS} current="#trafik" user={{ name: "Emre Yalçın", detail: "Fidanlık Atölyesi" }}>
       <Page>
         <div className="mx-auto flex w-full max-w-[72rem] flex-col gap-5">
           <PageHead

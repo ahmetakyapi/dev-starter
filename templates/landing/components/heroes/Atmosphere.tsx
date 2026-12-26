@@ -20,7 +20,7 @@ import { HeroActions } from "./shared";
 export function AtmosphereHero({ copy }: HeroProps) {
   const c = { ...hero, ...copy };
   return (
-    <section id="ust" aria-label="Giriş" className="relative isolate overflow-hidden bg-strong">
+    <section id="ust" aria-label="Giriş" className="scene-hero relative isolate overflow-hidden bg-strong">
       <Wallpaper scene="silk" className="absolute inset-0 -z-10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-scrim" />
       <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-7xl content-end gap-8 px-4 pt-24 pb-12 sm:px-6 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-16">

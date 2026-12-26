@@ -35,7 +35,7 @@ function portrait(hair: number) {
 }
 
 export const TEAM: readonly Person[] = [
-  { name: "Defne Çınarlı", title: "Kurulum Sorumlusu", group: "setup", photo: portrait(1), email: "defne@ornek.example", note: "Yeni hesapları o açıyor. Eski defterini ya da tablonu gönder, aktarımdan önce sütunları birlikte eşleştirirsiniz." },
+  { name: "Defne Çınarlı", title: "Kurulum Sorumlusu", group: "setup", photo: portrait(1), email: "defne@ornek.example", note: "Yeni hesapları o açıyor. Eski defterini ya da tablonu gönder, aktarımdan önce sütunları birlikte eşleştirirsin." },
   { name: "Onur Taşkıran", title: "Destek Sorumlusu", group: "support", photo: portrait(0), email: "onur@ornek.example", note: "Gelen kutusunu sabah ilk o okuyor. Ekran görüntüsü eklersen çoğu soru tek yanıtta kapanır." },
   { name: "Ece Yelkenci", title: "Destek Uzmanı", group: "support", photo: portrait(2) },
   { name: "Mert Kuzeyli", title: "Ürün Geliştiricisi", group: "product", photo: portrait(3), email: "mert@ornek.example", note: "İstekleri haftada bir sıraya koyuyor ve yapılmayacak olanı da nedeniyle birlikte yazıyor." },

@@ -6,7 +6,7 @@ import { Sparkline } from "@/components/ui/sparkline";
 import { Stat, StatGrid } from "@/components/ui/stat";
 import { StatStrip } from "@/components/ui/stat-strip";
 import { ToneText } from "@/components/ui/tone-text";
-import { PRIMARY_BTN, SECOND_BTN, Brand } from "./_heroes-shared";
+import { PRIMARY_BTN, SECOND_BTN, Brand, INK_FAMILY } from "./_heroes-shared";
 import { LogoStrip } from "./_logo-strip";
 
 /* 6 — Bej finans ---------------------------------------------------------- */
@@ -16,8 +16,9 @@ export function BeigeFinanceHero() {
     <section
       className="relative isolate min-h-dvh overflow-hidden"
       style={{
+        ...INK_FAMILY,
         background:
-          "radial-gradient(46rem 30rem at 100% -8%, color-mix(in srgb, var(--accent-warm) 34%, transparent), transparent 62%), radial-gradient(40rem 28rem at -6% 62%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 60%), color-mix(in srgb, var(--accent-warm) 9%, var(--page-bg))",
+          "radial-gradient(46rem 30rem at 100% -8%, color-mix(in srgb, var(--accent-warm) 34%, transparent), transparent 62%), radial-gradient(40rem 28rem at -6% 62%, color-mix(in srgb, var(--accent-warm) 18%, transparent), transparent 60%), color-mix(in srgb, var(--accent-warm) 9%, var(--page-bg))",
       }}
     >
       <div className="mx-auto max-w-6xl px-6 pb-20">
@@ -43,7 +44,7 @@ export function BeigeFinanceHero() {
             </a>
           </div>
         </div>
-        <AppWindow title="Raporlar" icon={<BarChart3 />} focused className="mx-auto mt-14 max-w-4xl">
+        <AppWindow title="Raporlar" icon={<BarChart3 />} className="mx-auto mt-14 max-w-4xl shadow-floating">
           <div className="grid gap-4 p-4 sm:grid-cols-2">
             <div className="rounded-xl border border-line p-4">
               <StatGrid>

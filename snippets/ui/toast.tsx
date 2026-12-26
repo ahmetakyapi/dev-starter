@@ -83,6 +83,9 @@ import { cn } from "@/lib/utils";
  * değilken). `commit` verilmezse eski davranış: iş çağıran tarafta zaten
  * yapılmıştır, "Geri Al" yalnız `onUndo`yu çağırır.
  *
+ * DİYALOG ALT ÇUBUĞU: açık diyalog ya da çekmecenin eylem satırı bildirimin
+ * köşesine denk geliyorsa yığın çubuğun ÜSTÜNE kalkar; asıl buton örtülmez.
+ *
  * TEK TOASTER: iki Toaster aynı yöneticiye abone olsa her bildirim iki kez
  * çıkardı. İkinci Toaster sessizce çizilmez, ilki kalkınca devralır
  * (Storybook belgeler sayfası gibi birden çok örneğin aynı anda durduğu
@@ -380,10 +383,34 @@ const topDialog = (): HTMLElement | null =>
 function watchDialogs(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
-  return () => observer.disconnect();
+  window.addEventListener("resize", onChange);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("resize", onChange);
+  };
 }
 const watchNothing = () => () => {};
 const noDialog = () => null;
+const noLift = () => 0;
+
+/**
+ * Pixels the stack has to rise so that it does not cover the action bar of the
+ * open dialog or drawer. Layout boxes (`offset*`) ignore the slide and scale
+ * transforms, so the value is final while the drawer is still coming in.
+ */
+function footerLift(): number {
+  const dialog = topDialog();
+  const footer = dialog?.querySelector<HTMLElement>(":scope > div > footer");
+  if (!dialog || !footer) return 0;
+  const { innerWidth: width, innerHeight: height } = window;
+  // The stack sits bottom right: 22.5rem wide from `sm`, full width below it.
+  const stackLeft = width >= 640 ? width - 24 - 360 : 16;
+  const right = dialog.offsetLeft + footer.offsetLeft + footer.offsetWidth;
+  const top = dialog.offsetTop + footer.offsetTop;
+  // A footer well above the stack (a short centred dialog) needs no room.
+  const reached = top + footer.offsetHeight > height - 160;
+  return right > stackLeft && reached ? Math.max(0, height - top) : 0;
+}
 
 /** Bölge diyaloğa yerleşince üst katmana çıkar; yer değiştirdiğinde yeniden bağlanır. */
 function raise(region: HTMLDivElement | null) {
@@ -397,6 +424,7 @@ function ToastList() {
   // dönüşümünden çıkarır, yine ekranın köşesine oturur. Yalnız bildirim varken izlenir.
   const active = toasts.length > 0;
   const host = useSyncExternalStore(active ? watchDialogs : watchNothing, active ? topDialog : noDialog, noDialog);
+  const lift = useSyncExternalStore(active ? watchDialogs : watchNothing, active ? footerLift : noLift, noLift);
 
   // Sağlayıcı yöneticiye KENDİ effect'inde abone olur; çocuk effect'leri
   // ondan önce koşar. Bir tur bekleyip sırayı boşaltmak abonelikten sonraya düşer.
@@ -435,6 +463,7 @@ function ToastList() {
         ref={raise}
         popover={host ? "manual" : undefined}
         aria-label="Bildirimler"
+        style={lift ? { bottom: lift + 8 } : undefined}
         className="group/viewport fixed top-auto right-4 bottom-4 left-4 z-60 h-auto w-auto overflow-visible bg-transparent text-inherit outline-none sm:right-6 sm:bottom-6 sm:left-auto sm:w-[22.5rem]" /* davranis-ok: bölge F6 ile odaklanır, odak hemen karoya geçer; halka karoda */
       >
         {hidden > 0 ? (

@@ -198,7 +198,7 @@ function Count({ n }: { n: number }) {
 
 export function GelenPage() {
   // Talepler uygulama durumunda: kapatılan talep kenar çubuğundaki sayıdan da düşer.
-  const { params, navigate, notify, tickets, patchTickets, archiveTickets, restoreTickets, density } = useApp();
+  const { params, navigate, notify, tickets, patchTickets, archiveTickets, restoreTickets, density, logStatus, unlog } = useApp();
   const perPage = TICKETS_PER_PAGE[density];
   /** Sayfa içi gezinmede taşınan adres: filtre ekranın kendi durumunda, burada yalnız sıra ve sayfa. */
   const place = { sort: params.sort, dir: params.dir, page: params.page };
@@ -241,7 +241,16 @@ export function GelenPage() {
 
   const setStatus = (t: Ticket, status: TicketStatus) => {
     patchTickets([t.id], { status, resolved: status === "Çözüldü" });
-    notify({ tone: "success", title: `${t.id} → ${status}`, body: t.subject, undo: () => patchTickets([t.id], { status: t.status, resolved: t.resolved }) });
+    const entries = logStatus([t.id], status);
+    notify({
+      tone: "success",
+      title: `${t.id} → ${status}`,
+      body: t.subject,
+      undo: () => {
+        patchTickets([t.id], { status: t.status, resolved: t.resolved });
+        unlog(entries);
+      },
+    });
   };
   const assignToMe = (t: Ticket) => {
     patchTickets([t.id], { assignee: ME.id });
@@ -290,11 +299,15 @@ export function GelenPage() {
       return;
     }
     patchTickets(ready.map((t) => t.id), { status: "Çözüldü", resolved: true });
+    const entries = logStatus(ready.map((t) => t.id), "Çözüldü");
     notify({
       tone: "success",
       title: `${ready.length} Talep Çözüldü`,
       body: note,
-      undo: () => ready.forEach((t) => patchTickets([t.id], { status: t.status, resolved: t.resolved })),
+      undo: () => {
+        ready.forEach((t) => patchTickets([t.id], { status: t.status, resolved: t.resolved }));
+        unlog(entries);
+      },
     });
     setPicked([]);
   };
@@ -1013,18 +1026,20 @@ function Metric({ label, value, note, bar }: { label: string; value: ReactNode; 
 const REPLY_TARGET_MIN = 30;
 
 function TicketDetail({ t, onAssign }: { t: Ticket; onAssign: (id: string) => void }) {
-  const { notify, replies, sendReplies } = useApp();
+  const { notify, replies, sendReplies, log } = useApp();
   const reply = replies[t.id];
   const c = customer(t.customerId);
   const [watchers, setWatchers] = useState<string[]>([...t.watchers]);
   const [tab, setTab] = useState("genel");
   const o = t.orderId ? order(t.orderId) : undefined;
   // Şimdi giden yanıt: ilk yanıtsa olay zaten akışta, değilse sona eklenir.
-  const base = ticketEvents(t);
-  const events =
-    reply && !base.some((e) => e.id === "yanit" && e.at.getTime() >= TODAY.getTime() - 60_000)
-      ? [...base, { id: "yanit-son", at: TODAY, title: "Yanıt Gönderildi", description: "Asistan taslağı, senin onayınla", tone: "primary" as const }]
-      : base;
+  // The seeded record gives the history; a later status never rewrites it, this session's steps append.
+  const base = ticketEvents(TICKETS.find((x) => x.id === t.id) ?? t);
+  const events = [
+    ...base,
+    ...(reply ? [{ id: "yanit-son", at: TODAY, title: "Yanıt Gönderildi", description: "Asistan taslağı, senin onayınla", tone: "primary" as const }] : []),
+    ...log.filter((e) => e.ticketId === t.id).map((e) => ({ id: e.id, at: TODAY, title: e.title, description: undefined, tone: e.tone })),
+  ];
   const first = t.firstResponseMin;
 
   const genel = (

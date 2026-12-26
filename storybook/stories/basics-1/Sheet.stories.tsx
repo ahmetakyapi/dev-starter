@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { useLocalArgs } from "../_lib/useLocalArgs";
 import { expect, fn, screen, userEvent, waitFor, within } from "storybook/test";
 import { Truck } from "lucide-react";
@@ -9,17 +9,26 @@ import { Dialog } from "@/components/ui/dialog";
 import { Sheet } from "@/components/ui/sheet";
 import { settle } from "./_settle";
 import { Frame } from "../_lib/Frame";
+import { useTask } from "../_lib/useTask";
+import { testOnly } from "../_lib/testOnly";
 
 const STATUSES = ["Açık", "Beklemede", "Kapandı"] as const;
 
-function FilterBody() {
+const INVOICES = [
+  { id: "FTR-2026-1184", customer: "Ata Lojistik", amount: "₺18.420", status: "Açık" },
+  { id: "FTR-2026-1183", customer: "Deniz Yazılım", amount: "₺6.250", status: "Beklemede" },
+  { id: "FTR-2026-1179", customer: "Sedir Mimarlık", amount: "₺12.900", status: "Kapandı" },
+  { id: "FTR-2026-1176", customer: "Ufuk Gıda", amount: "₺4.780", status: "Açık" },
+];
+
+function FilterBody({ picked, onToggle }: { picked: readonly string[]; onToggle: (status: string) => void }) {
   return (
     <div className="grid gap-5">
       <fieldset className="grid gap-2">
         <legend className="mb-1 text-small font-semibold text-strong">Durum</legend>
-        {STATUSES.map((status, i) => (
+        {STATUSES.map((status) => (
           <label key={status} className="flex min-h-11 items-center gap-3 rounded-md px-1 text-base text-body">
-            <input type="checkbox" defaultChecked={i === 0} className="size-4 accent-(--primary)" />
+            <input type="checkbox" checked={picked.includes(status)} onChange={() => onToggle(status)} className="size-4 accent-(--primary)" />
             {status}
           </label>
         ))}
@@ -27,6 +36,58 @@ function FilterBody() {
       <Field label="Müşteri" name="musteri" placeholder="Ata Lojistik" />
       <Field label="En Az Tutar (₺)" name="tutar" type="number" inputMode="numeric" placeholder="5.000" />
     </div>
+  );
+}
+
+/** The sheet filters the invoices behind it. */
+function Invoices(args: ComponentProps<typeof Sheet>) {
+  const [live, updateArgs] = useLocalArgs(args);
+  const [picked, setPicked] = useState<readonly string[]>(["Açık"]);
+  const setOpen = (open: boolean) => {
+    updateArgs({ open });
+    args.onOpenChange(open);
+  };
+  const rows = INVOICES.filter((row) => picked.length === 0 || picked.includes(row.status));
+  return (
+    <Frame width="sm" className="min-h-80">
+      <div className="grid gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <p role="status" className="text-small text-muted">
+            {rows.length} fatura listeleniyor.
+          </p>
+          <Button variant="secondary" onClick={() => setOpen(true)}>
+            Filtreler
+          </Button>
+        </div>
+        <ul className="divide-y divide-line-soft rounded-xl bg-overlay px-4 shadow-raised">
+          {rows.map((row) => (
+            <li key={row.id} className="flex items-center justify-between gap-3 py-3">
+              <span className="min-w-0">
+                <span className="block truncate text-base font-medium text-strong">{row.customer}</span>
+                <span className="block text-small text-muted">
+                  {row.status} · {row.id}
+                </span>
+              </span>
+              <span className="shrink-0 text-base font-semibold text-strong tabular-nums">{row.amount}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Sheet
+        {...live}
+        onOpenChange={setOpen}
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setPicked([])}>
+              Temizle
+            </Button>
+            <Button onClick={() => setOpen(false)}>Sonuçları Göster</Button>
+          </>
+        }
+      >
+        <FilterBody picked={picked} onToggle={(status) => setPicked((list) => (list.includes(status) ? list.filter((s) => s !== status) : [...list, status]))} />
+      </Sheet>
+    </Frame>
   );
 }
 
@@ -54,41 +115,26 @@ const meta = {
     side: "bottom",
   },
   render: function Render(args) {
-    const [live, updateArgs] = useLocalArgs(args);
-    const setOpen = (open: boolean) => {
-      updateArgs({ open });
-      args.onOpenChange(open);
-    };
-    return (
-      <Frame width="sm" className="min-h-80">
-        <div className="flex justify-center">
-          <Button variant="secondary" onClick={() => setOpen(true)}>
-            Filtreler
-          </Button>
-        </div>
-        <Sheet
-          {...live}
-          onOpenChange={setOpen}
-          footer={
-            <>
-              <Button variant="ghost" onClick={() => setOpen(false)}>
-                Temizle
-              </Button>
-              <Button onClick={() => setOpen(false)}>Sonuçları Göster</Button>
-            </>
-          }
-        >
-          <FilterBody />
-        </Sheet>
-      </Frame>
-    );
+    return <Invoices {...args} />;
   },
 } satisfies Meta<typeof Sheet>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Varsayılan (Kapalı)" };
+export const Default: Story = {
+  name: "Varsayılan (Kapalı)",
+  play: testOnly(async ({ canvasElement, globals }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("2 fatura listeleniyor.")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Filtreler" }));
+    const sheet = await screen.findByRole("dialog", { name: "Filtreler" });
+    await userEvent.click(within(sheet).getByRole("checkbox", { name: "Beklemede" }));
+    await userEvent.click(within(sheet).getByRole("button", { name: "Sonuçları Göster" }));
+    await expect(await canvas.findByText("3 fatura listeleniyor.")).toBeVisible();
+    await settle(globals);
+  }),
+};
 
 export const OpensOnClick: Story = {
   name: "Tıklayınca Açılır",
@@ -131,33 +177,43 @@ export const DetailPanel: Story = {
     title: "Kargo Entegrasyonu",
     description: "Lidya Tekstil ekibi · Deniz Akın bağladı, 12 Eyl",
   },
-  render: (args) => {
+  render: function Render(args) {
     const [live, update] = useLocalArgs(args);
+    const [connected, setConnected] = useState(true);
+    const [note, setNote] = useState("");
+    const { busy, run } = useTask();
     return (
       <Sheet
         {...live}
         onOpenChange={(open) => update({ open })}
         icon={<Truck />}
         status={
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-success-wash px-2.5 py-0.5 text-small font-medium text-success">
-            <span aria-hidden className="size-1.5 rounded-full bg-success" />
-            Bağlı
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-small font-medium ${connected ? "bg-success-wash text-success" : "bg-surface-raised text-muted"}`}
+          >
+            <span aria-hidden className={`size-1.5 rounded-full ${connected ? "bg-success" : "bg-muted"}`} />
+            {connected ? "Bağlı" : "Bağlı Değil"}
           </span>
         }
         footerStart={
-          <Button variant="ghost" className="text-danger hover:bg-danger-wash hover:text-danger">
-            Bağlantıyı Kes
+          <Button variant="ghost" className={connected ? "text-danger hover:bg-danger-wash hover:text-danger" : undefined} onClick={() => setConnected((v) => !v)}>
+            {connected ? "Bağlantıyı Kes" : "Yeniden Bağla"}
           </Button>
         }
         footer={
           <>
-            <Button variant="secondary">Anahtarı Yenile</Button>
-            <Button>Değişiklikleri Kaydet</Button>
+            <Button variant="secondary" aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined} onClick={() => run("key", () => setNote("Yeni anahtar üretildi: •••• 7Q2K."))}>
+              {busy ? "Yenileniyor" : "Anahtarı Yenile"}
+            </Button>
+            <Button onClick={() => update({ open: false })}>Değişiklikleri Kaydet</Button>
           </>
         }
       >
         <p className="text-base text-body">
           Başlıkta kimlik karosu ve durum hapı, bandın altında saç çizgisi; alt çubukta yıkıcı eylem onay butonlarının karşı kenarında.
+        </p>
+        <p role="status" className="mt-3 text-small text-muted">
+          {note}
         </p>
       </Sheet>
     );
@@ -170,23 +226,55 @@ export const DetailPanel: Story = {
   },
 };
 
+function History(args: ComponentProps<typeof Sheet>) {
+  const [open, setOpen] = useState(args.open);
+  const [done, setDone] = useState(false);
+  const { busy, run } = useTask();
+  return (
+    <Frame width="sm" className="min-h-80">
+      <div className="flex justify-center">
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          Okuma Geçmişini Aç
+        </Button>
+      </div>
+      <Sheet
+        {...args}
+        open={open}
+        onOpenChange={setOpen}
+        footer={
+          <>
+            <span role="status" className="text-small text-muted">
+              {done ? "okuma-gecmisi.csv hazır." : ""}
+            </span>
+            <Button
+              aria-busy={busy ? true : undefined} aria-disabled={busy ? true : undefined}
+              onClick={() => {
+                setDone(false);
+                run("export", () => setDone(true));
+              }}
+            >
+              {busy ? "Hazırlanıyor" : "Dışa Aktar"}
+            </Button>
+          </>
+        }
+      >
+        <ul className="grid gap-3 text-base text-body">
+          {LONG_ROWS.map((row) => (
+            <li key={row}>{row}</li>
+          ))}
+        </ul>
+      </Sheet>
+    </Frame>
+  );
+}
+
 /** Uzun içerik: gövde kayar, başlık ve alt çubuk sabit; her açılışta en üstten başlar. */
 export const LongContent: Story = {
   name: "Uzun İçerik (Gövde Kayar)",
   tags: ["!autodocs"],
   args: { open: true, side: "right", title: "Okuma Geçmişi", description: "Kaydırırken başlık ve eylem çubuğu yerinde kalır." },
   render: function Render(args) {
-    return (
-      <Frame width="sm" className="min-h-80">
-        <Sheet {...args} footer={<Button>Dışa Aktar</Button>}>
-          <ul className="grid gap-3 text-base text-body">
-            {LONG_ROWS.map((row) => (
-              <li key={row}>{row}</li>
-            ))}
-          </ul>
-        </Sheet>
-      </Frame>
-    );
+    return <History {...args} />;
   },
   play: async ({ globals }) => {
     const sheet = await screen.findByRole("dialog", { name: "Okuma Geçmişi" });

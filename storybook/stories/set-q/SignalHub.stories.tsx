@@ -21,7 +21,7 @@ const meta = {
     label: "Ajanların çalışma durumu (örnek)",
     mark: <Grid3x3 />,
     nodes: [
-      { id: "a", name: "Pusula Projesi", status: "Etkin", progress: 0.25, detail: "4 adımın 1'i tamam", icon: <Boxes /> },
+      { id: "a", name: "Pusula Projesi", status: "Etkin", progress: 0.25, detail: "4 adımdan 1 tamam", icon: <Boxes /> },
       { id: "b", name: "API Servisleri", status: "Etkin", progress: 0.8, segments: 5, detail: "8.096 / 10.000 çağrı kotası", icon: <Server /> },
       { id: "c", name: "Analist v1.2", status: "Etkin", progress: 0.75, detail: "%98 doğruluk · 5.490 iş", icon: <Bot /> },
     ],

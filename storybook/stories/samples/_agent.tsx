@@ -5,12 +5,17 @@ import { useState, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { StatusText } from "@/components/ui/status-icon";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClass } from "@/components/ui/Button";
 import { DataTable, type Column } from "@/components/ui/data-table";
 import { RecordList } from "@/components/ui/record-list";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Toaster, toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import type { SideRow, SideView } from "./_live-shell";
 
 /**
  * Ajan harcamaları panosu (ad, tutar ve satıcılar kurgusal): ölçü karoları, canlı karar akışı, karar dağılımı, onay kuyruğu ve
@@ -29,15 +34,14 @@ const TL = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", 
 const nf = new Intl.NumberFormat("tr-TR");
 
 /*
- * Tek kaynak: "Engellenen" ölçüsü = karar dağılımındaki "İlke ile Engellendi"
- * (`stopped`); "Bekleyen" = onay kuyruğu (7 iş, `held` toplamı, aşağıdaki
- * `WAITING` iki işi bu toplamın içinde); tablodaki 8 satır günün işlemlerinden
+ * One source: "Engellenen" equals the blocked share (`stopped`) and "Bekleyen"
+ * is the approval queue (`QUEUE`); tablodaki 8 satır günün işlemlerinden
  * küçük bir kesit (otomatik onaylılarının toplamı günün harcamasını aşmaz).
  */
-const METRICS: Record<Period, { spend: number; change: number; pending: number; held: number; prevented: number; total: number; auto: number; human: number; stopped: number; greeting: string }> = {
-  gun: { spend: 9840, change: 4.1, pending: 7, held: 13240, prevented: 9600, total: 892, auto: 696, human: 134, stopped: 62, greeting: "Bugün 18 ajan çalıştı. 6 cüzdanda ₺9.840 harcandı." },
-  hafta: { spend: 21300, change: 8.6, pending: 7, held: 13240, prevented: 24300, total: 4120, auto: 3210, human: 640, stopped: 270, greeting: "Bu hafta 18 ajan çalıştı. 6 cüzdanda ₺21.300 harcandı." },
-  ay: { spend: 84420, change: 12.4, pending: 7, held: 13240, prevented: 61800, total: 16900, auto: 13180, human: 2530, stopped: 1190, greeting: "18 ajan etkin. 6 cüzdanda bu ay ₺84.420 harcandı." },
+const METRICS: Record<Period, { of: string; spend: number; change: number; prevented: number; total: number; auto: number; human: number; stopped: number; greeting: string }> = {
+  gun: { of: "Bugünkü", spend: 9840, change: 4.1, prevented: 9600, total: 892, auto: 696, human: 134, stopped: 62, greeting: "Bugün 18 ajan çalıştı. 6 cüzdanda ₺9.840 harcandı." },
+  hafta: { of: "Bu haftaki", spend: 21300, change: 8.6, prevented: 24300, total: 4120, auto: 3210, human: 640, stopped: 270, greeting: "Bu hafta 18 ajan çalıştı. 6 cüzdanda ₺21.300 harcandı." },
+  ay: { of: "Bu ayki", spend: 84420, change: 12.4, prevented: 61800, total: 16900, auto: 13180, human: 2530, stopped: 1190, greeting: "18 ajan etkin. 6 cüzdanda bu ay ₺84.420 harcandı." },
 };
 
 type Decision = "auto" | "needs" | "blocked";
@@ -59,9 +63,15 @@ const ACTIVITY: readonly Activity[] = [
   { id: "a8", agent: "Tedarik Ajanı", policy: "Tedarik v2", icon: <Bot />, merchant: "Not Uygulaması", amount: 4800, decision: "blocked", when: "46 dk" },
 ];
 
-const WAITING = [
+/* The seven jobs of the approval queue; their total is `held`. */
+const QUEUE = [
   { id: "w1", agent: "Pazarlama Ajanı", detail: "Tasarım Platformu · yeni satıcı", amount: 1800, risk: "Orta" as const },
   { id: "w2", agent: "Tedarik Ajanı", detail: "Bulut Sunucu Hizmeti · yenileme", amount: 1840, risk: "Düşük" as const },
+  { id: "w3", agent: "Satış Ajanı", detail: "Müşteri İlişkileri Aracı · koltuk artışı", amount: 2400, risk: "Orta" as const },
+  { id: "w4", agent: "Tedarik Ajanı", detail: "Not Uygulaması · yıllık plan", amount: 4800, risk: "Orta" as const },
+  { id: "w5", agent: "Destek Ajanı", detail: "Destek Masası Aracı · ek koltuk", amount: 600, risk: "Düşük" as const },
+  { id: "w6", agent: "Araştırma Ajanı", detail: "Veri Servisi · tek seferlik rapor", amount: 900, risk: "Düşük" as const },
+  { id: "w7", agent: "Araştırma Ajanı", detail: "Dil Servisi · kota artışı", amount: 900, risk: "Düşük" as const },
 ];
 
 const SPLIT = (m: (typeof METRICS)[Period]) => [
@@ -69,6 +79,140 @@ const SPLIT = (m: (typeof METRICS)[Period]) => [
   { label: "İnsan Onayına Gitti", value: m.human, bg: "bg-chart-5" },
   { label: "İlke ile Engellendi", value: m.stopped, bg: "bg-chart-4" },
 ];
+
+const row = (id: string, title: string, detail: string, value: string, status: string, facts: SideRow["facts"], tone: SideRow["tone"] = "success", open = false): SideRow => ({ id, title, detail, value, status, tone, open, facts });
+
+const AGENTS = [
+  row("ag-arastirma", "Araştırma Ajanı", "Araştırma API'leri v1", "₺8.400 bugün", "Etkin", [["Günlük Sınır", "₺1.200"], ["Cüzdan", "Araştırma"]], "warning"),
+  row("ag-pazarlama", "Pazarlama Ajanı", "Reklam Harcaması v3", "₺4.200 bugün", "Etkin", [["Günlük Sınır", "₺6.000"], ["Cüzdan", "Büyüme"]]),
+  row("ag-tedarik", "Tedarik Ajanı", "Tedarik v2", "₺0 bugün", "Etkin", [["Günlük Sınır", "₺5.000"], ["Cüzdan", "Operasyon"]]),
+  row("ag-destek", "Destek Ajanı", "Destek Araçları v1", "₺240 bugün", "Etkin", [["Günlük Sınır", "₺1.000"], ["Cüzdan", "Destek"]]),
+  row("ag-satis", "Satış Ajanı", "Satış Araçları v2", "₺0 bugün", "Duraklatıldı", [["Günlük Sınır", "₺3.000"], ["Cüzdan", "Satış"]], "neutral"),
+];
+
+const PLACES: Record<string, SideView> = {
+  "#ag": {
+    title: "Ajan Ağı",
+    note: "Hangi ajan hangi ajana iş veriyor ve parayı kim harcıyor.",
+    rows: [
+      row("n1", "Araştırma Ajanı → Dil Servisi", "Doğrudan ödeme", "₺8.400", "Yoğun", [["İstek", "142"]], "warning"),
+      row("n2", "Pazarlama Ajanı → Reklam Paneli", "Doğrudan ödeme", "₺4.200", "Olağan", [["İstek", "3"]]),
+      row("n3", "Satış Ajanı → Araştırma Ajanı", "İş devri, ödeme yok", "₺0", "Olağan", [["Devredilen İş", "8"]]),
+    ],
+  },
+  "#islemler": {
+    title: "İşlemler",
+    note: "Bugün kaydedilen ödemeler.",
+    rows: ACTIVITY.map((a) => row(`t-${a.id}`, a.merchant, a.agent, TL.format(a.amount), DECISION[a.decision].label, [["Politika", a.policy], ["Ne Zaman", `${a.when} önce`]], DECISION[a.decision].tone)),
+  },
+  "#cuzdanlar": {
+    title: "Kartlar ve Cüzdanlar",
+    note: "Altı cüzdan, her biri bir ekibe bağlı.",
+    rows: [
+      row("c1", "Araştırma Cüzdanı", "Sanal kart ··4821", "₺11.400 kaldı", "Açık", [["Aylık Sınır", "₺20.000"]]),
+      row("c2", "Büyüme Cüzdanı", "Sanal kart ··1190", "₺22.600 kaldı", "Açık", [["Aylık Sınır", "₺60.000"]]),
+      row("c3", "Operasyon Cüzdanı", "Sanal kart ··7734", "₺3.100 kaldı", "Az Kaldı", [["Aylık Sınır", "₺25.000"]], "warning"),
+      row("c4", "Satış Cüzdanı", "Sanal kart ··0562", "₺9.000 kaldı", "Donduruldu", [["Aylık Sınır", "₺9.000"]], "neutral"),
+    ],
+  },
+  "#butceler": {
+    title: "Bütçeler",
+    note: "Bu ayın ekip bütçeleri.",
+    rows: [
+      row("b1", "Büyüme", "₺60.000 bütçe", "%62", "Yolunda", [["Harcanan", "₺37.400"]]),
+      row("b2", "Operasyon", "₺25.000 bütçe", "%88", "Sınıra Yakın", [["Harcanan", "₺21.900"]], "warning"),
+      row("b3", "Araştırma", "₺20.000 bütçe", "%43", "Yolunda", [["Harcanan", "₺8.600"]]),
+    ],
+  },
+  "#politikalar": {
+    title: "Politikalar",
+    note: "Ödemeye karar veren kurallar.",
+    rows: [
+      row("p1", "Araştırma API'leri v1", "Günlük ₺1.200 sınır", "2 ajan", "Etkin", [["Üstü", "İnsan onayı"]]),
+      row("p2", "Reklam Harcaması v3", "Onaylı satıcı listesi", "1 ajan", "Etkin", [["Yeni Satıcı", "İnsan onayı"]]),
+      row("p3", "Tedarik v2", "₺2.000 üstü onaylı", "1 ajan", "Etkin", [["Üstü", "İnsan onayı"]]),
+    ],
+  },
+  "#risk": {
+    title: "Risk Merkezi",
+    note: "Olağanın dışına çıkan harcamalar. İnceleyince kapanır.",
+    action: { label: "İncelendi, Sınırı Uygula", done: "Sınır Uygulandı" },
+    rows: [
+      row("r1", "Araştırma Ajanı Olağan Aralığı Aştı", "Son 42 dakika", "₺8.400", "Açık", [["Olağan", "₺500 – ₺1.200 / gün"], ["Satıcı", "Dil Servisi"]], "danger", true),
+      row("r2", "Yeni Satıcıya İlk Ödeme", "Pazarlama Ajanı", "₺1.800", "Açık", [["Satıcı", "Tasarım Platformu"]], "warning", true),
+      row("r3", "Gece Saatinde İşlem", "Tedarik Ajanı", "₺240", "Kapandı", [["Saat", "03:12"]]),
+    ],
+  },
+  "#analitik": {
+    title: "Analitik",
+    note: "Son üç ayın özeti.",
+    rows: [
+      row("an1", "Kasım", "Onaya giden oran %15", "₺84.420", "Tamam", [["İşlem", "16.900"]]),
+      row("an2", "Ekim", "Onaya giden oran %17", "₺75.100", "Tamam", [["İşlem", "15.300"]]),
+      row("an3", "Eylül", "Onaya giden oran %21", "₺68.700", "Tamam", [["İşlem", "14.100"]]),
+    ],
+  },
+  "#denetim": {
+    title: "Denetim Günlüğü",
+    note: "Kimin neyi ne zaman değiştirdiği.",
+    rows: [
+      row("d1", "Sınır Güncellendi", "Nizam Kaya", "09:40", "Politika", [["Alan", "Günlük sınır"], ["Yeni", "₺1.200"]], "neutral"),
+      row("d2", "Satış Ajanı Duraklatıldı", "Nizam Kaya", "Dün 17:05", "Ajan", [["Neden", "Koltuk artışı bekliyor"]], "neutral"),
+      row("d3", "Kart Donduruldu", "Sistem", "Dün 08:12", "Cüzdan", [["Kart", "··0562"]], "neutral"),
+    ],
+  },
+};
+
+function NewAgent({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (name: string, policy: string, limit: number) => void }) {
+  const [name, setName] = useState("");
+  const [policy, setPolicy] = useState("Tedarik v2");
+  const [limit, setLimit] = useState("1000");
+  const [errors, setErrors] = useState<{ name?: string; limit?: string }>({});
+
+  function submit() {
+    const found = { name: name.trim().length < 3 ? "En az 3 harflik bir ad yaz." : undefined, limit: Number(limit) > 0 ? undefined : "Günlük sınır sıfırdan büyük olmalı." };
+    setErrors(found);
+    if (found.name || found.limit) return;
+    onCreate(name.trim(), policy, Number(limit));
+    setName("");
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Yeni Ajan"
+      description="Ajan bu politikayla çalışır; sınır üstü her ödeme sana gelir."
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            İptal
+          </Button>
+          <Button onClick={submit}>Ajanı Ekle</Button>
+        </>
+      }
+    >
+      <div className="grid gap-4">
+        <Input label="Ajan Adı" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} placeholder="Örnek: Lojistik Ajanı" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Select label="Politika" value={policy} onValueChange={(v) => v && setPolicy(v)} items={["Tedarik v2", "Araştırma API'leri v1", "Destek Araçları v1"].map((v) => ({ value: v, label: v }))} />
+          <Input label="Günlük Sınır (₺)" inputMode="numeric" value={limit} onChange={(e) => setLimit(e.target.value.replace(/\D/g, ""))} error={errors.limit} />
+        </div>
+      </div>
+    </Dialog>
+  );
+}
+
+function downloadActivity() {
+  const csv = [["Ajan", "Satıcı", "Tutar", "Karar"], ...ACTIVITY.map((a) => [a.agent, a.merchant, a.amount, DECISION[a.decision].label])].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ajan-hareketi.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 const NAV = [
   { items: [{ href: "#ozet", label: "Genel Bakış", icon: <LayoutGrid /> }] },
@@ -83,7 +227,7 @@ const NAV = [
     label: "Para",
     items: [
       { href: "#islemler", label: "İşlemler", icon: <ArrowLeftRight /> },
-      { href: "#onaylar", label: "Onaylar", icon: <ListChecks />, badge: "7" },
+      { href: "#onaylar", label: "Onaylar", icon: <ListChecks /> },
       { href: "#cuzdanlar", label: "Kartlar ve Cüzdanlar", icon: <Wallet /> },
       { href: "#butceler", label: "Bütçeler", icon: <PiggyBank /> },
     ],
@@ -121,7 +265,26 @@ function Kpi({ icon, label, children, note }: { icon: ReactNode; label: string; 
 
 export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: Period }) {
   const [period, setPeriod] = useState<Period>(initialPeriod);
+  const [approved, setApproved] = useState<ReadonlySet<string>>(new Set());
+  const [added, setAdded] = useState<readonly SideRow[]>([]);
+  const [creating, setCreating] = useState(false);
   const m = METRICS[period];
+  const queue = QUEUE.filter((q) => !approved.has(q.id));
+  const held = queue.reduce((n, q) => n + q.amount, 0);
+  const views: Record<string, SideView> = {
+    ...PLACES,
+    "#ajanlar": { title: "Ajanlar", note: "Harcama yetkisi olan ajanlar ve günlük sınırları.", rows: [...added, ...AGENTS] },
+    "#onaylar": {
+      title: "Onaylar",
+      note: "İlke motorunun sana bıraktığı ödemeler.",
+      action: { label: "Ödemeyi Onayla", done: "Onaylandı" },
+      rows: QUEUE.map((q) => row(q.id, q.agent, q.detail, TL.format(q.amount), "Onay Bekliyor", [["Risk", q.risk]], "warning", true)),
+    },
+  };
+  const create = (name: string, policy: string, limit: number) => {
+    setAdded((a) => [row(`ag-${Date.now()}`, name, policy, "₺0 bugün", "Etkin", [["Günlük Sınır", TL.format(limit)]]), ...a]);
+    toast.success("Ajan Eklendi", { description: `${name} artık etkin.` });
+  };
   const pct = (n: number) => `%${Math.round((n / m.total) * 100)}`;
 
   const columns: Column<Activity>[] = [
@@ -159,7 +322,19 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
   ];
 
   return (
-    <Shell brand={{ name: "AjanKasa", href: "#ozet", logo: <BrandMark><Wallet /></BrandMark> }} groups={NAV} current="#ozet" user={{ name: "Nizam Kaya", detail: "Yapay zeka operasyonları" }}>
+    <>
+    <Shell
+      brand={{ name: "AjanKasa", href: "#ozet", logo: <BrandMark><Wallet /></BrandMark> }}
+      groups={NAV}
+      current="#ozet"
+      views={views}
+      onSettle={(id) => setApproved((s) => new Set(s).add(id))}
+      commands={[
+        { id: "yeni", label: "Yeni Ajan", group: "İşlemler", icon: <Plus />, onSelect: () => setCreating(true) },
+        { id: "disa", label: "Dışa Aktar", group: "İşlemler", icon: <Download />, onSelect: downloadActivity },
+      ]}
+      user={{ name: "Nizam Kaya", detail: "Yapay zeka operasyonları" }}
+    >
       <Page>
         <PageHead
           title="Günaydın Nizam"
@@ -168,13 +343,20 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
           actions={
             <>
               <SegmentedControl<Period> aria-label="Dönem" size="sm" options={PERIODS} value={period} onValueChange={setPeriod} />
-              <Button variant="secondary" size="sm">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  downloadActivity();
+                  toast.success("CSV İndirildi", { description: "Ajan hareketi, 8 satır." });
+                }}
+              >
                 <Download aria-hidden /> Dışa Aktar
               </Button>
             </>
           }
           primary={
-            <Button variant="brand" size="sm">
+            <Button variant="brand" size="sm" onClick={() => setCreating(true)}>
               <Plus aria-hidden /> Yeni Ajan
             </Button>
           }
@@ -185,10 +367,10 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
             {TL.format(m.spend)}
           </Kpi>
           <Kpi icon={<Bot />} label="Etkin Ajan" note="6 duraklatıldı">
-            18 <span className="text-read font-normal text-muted">/ 24</span>
+            {18 + added.length} <span className="text-read font-normal text-muted">/ {24 + added.length}</span>
           </Kpi>
-          <Kpi icon={<ListChecks />} label="Bekleyen Onay" note={<><Badge tone="warning" dot>Sana İhtiyaç Var</Badge> <span>{TL.format(m.held)} bekliyor</span></>}>
-            {m.pending}
+          <Kpi icon={<ListChecks />} label="Bekleyen Onay" note={<><Badge tone="warning" dot>Sana İhtiyaç Var</Badge> <span>{TL.format(held)} bekliyor</span></>}>
+            {queue.length}
           </Kpi>
           <Kpi icon={<ShieldCheck />} label="Engellenen" note={`${TL.format(m.prevented)} önlendi`}>
             {nf.format(m.stopped)}
@@ -220,7 +402,7 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                 ),
               }))}
             />
-            <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">Bugünkü {nf.format(m.total)} işlemin 8'i gösteriliyor</p>
+            <p className="border-t border-line-soft px-4 py-3 text-small text-muted sm:px-5">{m.of} {nf.format(m.total)} işlemin 8'i gösteriliyor</p>
           </Panel>
 
           <div className="flex min-w-0 flex-col gap-5">
@@ -250,9 +432,9 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
               </dl>
             </Panel>
 
-            <Panel id="bekleyen" title="Sende Bekleyenler" note="7 işten ilk ikisi" actions={<Badge tone="warning" dot>{m.pending} bekliyor</Badge>}>
+            <Panel id="bekleyen" title="Sende Bekleyenler" note={queue.length > 2 ? `${queue.length} işten ilk ikisi` : "Sırada kalanlar"} actions={<Badge tone={queue.length ? "warning" : "success"} dot>{queue.length} bekliyor</Badge>}>
               <ul className="divide-y divide-line-soft">
-                {WAITING.map((w) => (
+                {queue.slice(0, 2).map((w) => (
                   <li key={w.id} className="flex items-center gap-3 py-3 first:pt-0">
                     <Avatar name={w.agent} size="sm" />
                     <div className="min-w-0 flex-1">
@@ -268,9 +450,10 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                   </li>
                 ))}
               </ul>
-              <Button variant="ghost" size="sm" className="mt-2 -ml-3">
+              {queue.length ? null : <p className="py-3 text-base text-muted">Bekleyen ödeme kalmadı.</p>}
+              <a data-go href="#onaylar" className={buttonClass({ variant: "ghost", size: "sm", className: "mt-2 -ml-3" })}>
                 Onay Merkezini Aç <ArrowRight aria-hidden />
-              </Button>
+              </a>
             </Panel>
 
             <section aria-labelledby="uyari" className="rounded-xl bg-warning-wash p-4 ring-1 ring-warning/20 ring-inset">
@@ -293,9 +476,9 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
                       <dd className="font-mono font-semibold text-danger">₺8.400</dd>
                     </div>
                   </dl>
-                  <Button variant="ghost" size="sm" className="mt-2 -ml-3">
+                  <a data-go href="#risk" className={buttonClass({ variant: "ghost", size: "sm", className: "mt-2 -ml-3" })}>
                     Risk Merkezinde İncele <ArrowRight aria-hidden />
-                  </Button>
+                  </a>
                 </div>
               </div>
             </section>
@@ -303,5 +486,8 @@ export function AjanHarcamalariPage({ initialPeriod = "ay" }: { initialPeriod?: 
         </div>
       </Page>
     </Shell>
+    <NewAgent open={creating} onOpenChange={setCreating} onCreate={create} />
+    <Toaster />
+    </>
   );
 }

@@ -1,29 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { useState, type ComponentProps } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ChatComposer } from "@/components/ui/chat-composer";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { LiveComposer } from "./_live-composer";
 import { MODELS } from "./_shared";
+import { testOnly } from "../_lib/testOnly";
 
 /*
  * "Model Seçimi" hikayesi menüyü gerçekten açar: snippet'te etiket radyo
  * grubunun dışındayken Base UI 1.8 menü açılır açılmaz "MenuGroupContext is
  * missing" (#31) fırlatıyordu. Bu hikaye o hatanın geri dönmemesinin testi.
  */
-function WithModel(props: ComponentProps<typeof ChatComposer>) {
-  const [model, setModel] = useState(props.model);
-  return (
-    <ChatComposer
-      {...props}
-      model={model}
-      onModelChange={(next) => {
-        setModel(next);
-        props.onModelChange?.(next);
-      }}
-    />
-  );
-}
-
 const meta = {
   title: "Bloklar/Mesaj Kutusu",
   id: "chat-composer",
@@ -57,7 +44,7 @@ const meta = {
   },
   render: (args) => (
     <Frame width="lg">
-      <WithModel {...args} />
+      <LiveComposer {...args} />
     </Frame>
   ),
 } satisfies Meta<typeof ChatComposer>;
@@ -65,7 +52,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Empty: Story = { name: "Boş" };
+export const Empty: Story = {
+  name: "Boş",
+  play: testOnly(async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Dosya Ekle" }));
+    await expect(canvas.getByRole("button", { name: "Kaldır: destek-kayitlari.csv" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Sesle Yaz" }));
+    await userEvent.click(await canvas.findByRole("button", { name: "Gönder" }, { timeout: 3000 }));
+    await expect(args.onSend).toHaveBeenCalledWith("İade taleplerini ayrıca listele.");
+    await expect(canvas.getByRole("status")).toHaveTextContent("1 ek");
+  }),
+};
 
 export const Typed: Story = {
   tags: ["!autodocs"],
@@ -120,20 +118,27 @@ export const Disabled: Story = { name: "Devre Dışı", args: { disabled: true, 
 export const AllVariants: Story = {
   name: "Bütün Varyantlar",
   render: (args) => (
-    <Gallery cols={2}>
-      <Cell label="Boş · Gönder Soluk" className="block">
-        <ChatComposer {...args} />
-      </Cell>
-      <Cell label="Yanıt Akıyor · Durdur" className="block">
-        <ChatComposer {...args} status="streaming" />
-      </Cell>
-      <Cell label="Tek Model · Ek ve Ses Yok" className="block">
-        <ChatComposer {...args} models={undefined} onAttach={undefined} onVoice={undefined} />
-      </Cell>
-      <Cell label="Devre Dışı" className="block">
-        <ChatComposer {...args} disabled placeholder="Bağlantı bekleniyor" />
-      </Cell>
-    </Gallery>
+    <div className="grid gap-6">
+      <Frame width="lg">
+        <LiveComposer {...args} />
+      </Frame>
+      <div data-specimen>
+        <Gallery cols={2}>
+          <Cell label="Boş · Gönder Soluk" className="block">
+            <ChatComposer {...args} />
+          </Cell>
+          <Cell label="Yanıt Akıyor · Durdur" className="block">
+            <ChatComposer {...args} status="streaming" />
+          </Cell>
+          <Cell label="Tek Model · Ek ve Ses Yok" className="block">
+            <ChatComposer {...args} models={undefined} onAttach={undefined} onVoice={undefined} />
+          </Cell>
+          <Cell label="Devre Dışı" className="block">
+            <ChatComposer {...args} disabled placeholder="Bağlantı bekleniyor" />
+          </Cell>
+        </Gallery>
+      </div>
+    </div>
   ),
 };
 

@@ -94,13 +94,14 @@ export const Sent: Story = {
 
 export const Failed: Story = {
   name: "Gönderilemedi",
-  args: { send: fn(() => Promise.reject(new Error("offline"))) },
+  // The failure takes as long as a real request, so a retry visibly tries again.
+  args: { send: fn(() => new Promise<void>((_, reject) => setTimeout(() => reject(new Error("offline")), 700))) },
   play: async ({ canvasElement, args }) => {
     const canvas = await fill(canvasElement);
-    await waitFor(() => expect(canvas.getByText("Mesaj Gönderilemedi")).toBeInTheDocument());
+    await waitFor(() => expect(canvas.getByText("Mesaj Gönderilemedi")).toBeInTheDocument(), { timeout: 3000 });
     await expect(canvas.getByRole("textbox", { name: "Ne Oldu?" })).toHaveValue("Fatura bana ulaşmadı.");
     await expect(canvas.getByRole("textbox", { name: "Sipariş Numarası" })).toHaveValue("SP-4821");
-    await userEvent.click(canvas.getByRole("button", { name: "Yeniden Gönder" }));
-    await waitFor(() => expect(args.send).toHaveBeenCalledTimes(2));
+    await userEvent.click(await canvas.findByRole("button", { name: "Yeniden Gönder" }, { timeout: 3000 }));
+    await waitFor(() => expect(args.send).toHaveBeenCalledTimes(2), { timeout: 3000 });
   },
 };

@@ -12,9 +12,14 @@ import { Sparkline } from "@/components/ui/sparkline";
 import { StackedBarChart, type StackedPoint } from "@/components/ui/stacked-bar-chart";
 import { TickMeter } from "@/components/ui/tick-meter";
 import { Button } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Toaster, toast } from "@/components/ui/toast";
 import type { Series } from "@/components/ui/chart-card";
 import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import type { SideRow, SideView } from "./_live-shell";
 
 /**
  * Otomasyonlar panosu (metin ve veri kurgusal):
@@ -60,10 +65,10 @@ const SERIES = AUTOMATIONS.filter((a) => a.color).map((a) => ({ name: a.name, co
 /** 7 gün sabit; 30 ve 90 günde sütunlar türetilir (tamsayı, belirleyici: sunucuda da aynı çıkar). */
 const WEEK: readonly (readonly number[])[] = [
   [26, 12, 8, 0, 0],
-  [24, 12, 0, 6, 12],
+  [24, 12, 0, 6, 10],
   [0, 12, 0, 0, 0],
   [0, 12, 0, 0, 0],
-  [26, 12, 38, 6, 0],
+  [26, 12, 24, 10, 0],
   [26, 12, 0, 0, 0],
   [10, 12, 6, 8, 8],
 ];
@@ -138,11 +143,11 @@ function Metric({ label, value, note, spark, title }: { label: string; value: st
   );
 }
 
-const NAV = [
+const navFor = (list: readonly Automation[]) => [
   {
     items: [
       { href: "#ana", label: "Ana Sayfa", icon: <Home /> },
-      { href: "#gelen", label: "Gelen Kutusu", icon: <Inbox />, badge: "1" },
+      { href: "#gelen", label: "Gelen Kutusu", icon: <Inbox /> },
       { href: "#otomasyonlar", label: "Otomasyonlar", icon: <Zap /> },
       { href: "#icgoruler", label: "İçgörüler", icon: <BarChart3 /> },
       { href: "#musteriler", label: "Müşteriler", icon: <Users /> },
@@ -150,13 +155,123 @@ const NAV = [
   },
   {
     label: "Otomasyonlarım",
-    items: AUTOMATIONS.map((a) => ({
+    items: list.map((a) => ({
       href: `#${a.id}`,
       label: a.name,
       icon: <Dot className={a.color ? `bg-chart-${a.color}` : "bg-line-strong"} />,
     })),
   },
-] as const;
+];
+
+const row = (id: string, title: string, detail: string, value: string, status: string, facts: SideRow["facts"], tone: SideRow["tone"] = "success", open = false): SideRow => ({ id, title, detail, value, status, tone, open, facts });
+
+const PLACES: Record<string, SideView> = {
+  "#ana": {
+    title: "Ana Sayfa",
+    note: "Bugün senin bakmanı bekleyen ve arka planda bitenler.",
+    action: { label: "Gördüm", done: "Görüldü" },
+    rows: [
+      row("a-hesap", "3 Hesap Sessizleşti", "Kayıp Riski Özeti", "Bugün 08:00", "Yeni", [["Hesap", "Mavi Fidan, Kuzey Fırın, Ada Kırtasiye"], ["Sessizlik", "14 gün"]], "warning", true),
+      row("a-destek", "Destek Kuyruğu Temiz", "Destek Triyajı", "Bugün 11:00", "Bitti", [["Etiketlenen", "12 konuşma"], ["Kredi", "4"]]),
+      row("a-fiyat", "Rakip Fiyatı Değişmedi", "Rakip İzleme", "Çar 07:30", "Bitti", [["Okunan Sayfa", "6"], ["Değişiklik", "Yok"]]),
+    ],
+  },
+  "#gelen": {
+    title: "Gelen Kutusu",
+    note: "Otomasyonların sana yazdığı notlar. Okuyunca kapanır.",
+    action: { label: "Okundu Olarak İşaretle", done: "Okundu" },
+    rows: [
+      row("g-surum", "Sürüm Notu Taslağı Hazır", "Sürüm Notu Taslağı", "Cum 16:04", "Yeni", [["Değişiklik", "14 birleşme"], ["Sürüm", "4.8"]], "primary", true),
+      row("g-rapor", "Haftalık Özet Gönderildi", "Haftalık Geri Bildirim Özeti", "Pzt 09:00", "Okundu", [["Alıcı", "#urun"], ["Konu", "5"]]),
+      row("g-fatura", "Fatura Hatırlatıcı Duraklatıldı", "Sistem", "3 Kas", "Okundu", [["Neden", "Muhasebe bağlantısı koptu"]], "neutral"),
+    ],
+  },
+  "#icgoruler": {
+    title: "İçgörüler",
+    note: "Otomasyonlardan çıkan, haftalık bakmaya değer sayılar.",
+    rows: [
+      row("i-sure", "Ortalama Yanıt Süresi Kısaldı", "Destek Triyajı", "−%22", "İyi", [["Önceki", "3 sa 10 dk"], ["Şimdi", "2 sa 28 dk"]]),
+      row("i-konu", "En Sık Konu: Ödeme Hataları", "Haftalık Geri Bildirim Özeti", "38 bildirim", "Dikkat", [["Geçen Hafta", "24"], ["Öneri", "Ürün ekibine aç"]], "warning"),
+      row("i-kayip", "Kayıp Riski Azaldı", "Kayıp Riski Özeti", "3 hesap", "İyi", [["Önceki Hafta", "5"]]),
+    ],
+  },
+  "#musteriler": {
+    title: "Müşteriler",
+    note: "Otomasyonların izlediği hesaplar. Riskli olanlar ilgini bekler.",
+    action: { label: "Arandı Olarak İşaretle", done: "Arandı" },
+    rows: [
+      row("m-mavi", "Mavi Fidan", "Son konuşma 9 Kas", "₺4.800/ay", "Riskli", [["Sessizlik", "14 gün"], ["Sorumlu", "Deniz Aksoy"]], "danger", true),
+      row("m-kuzey", "Kuzey Fırın", "Son konuşma 11 Kas", "₺2.100/ay", "Riskli", [["Sessizlik", "12 gün"], ["Sorumlu", "Seda Kaya"]], "danger", true),
+      row("m-ada", "Ada Kırtasiye", "Son konuşma 20 Kas", "₺900/ay", "Sağlıklı", [["Sorumlu", "Deniz Aksoy"]]),
+      row("m-isik", "Işık Diş Kliniği", "Son konuşma 22 Kas", "₺6.300/ay", "Sağlıklı", [["Sorumlu", "Seda Kaya"]]),
+    ],
+  },
+};
+
+/** Run history of one automation: what the sidebar entry opens. */
+function historyOf(a: Automation): SideView {
+  const id = (n: number) => `${a.id}-${n}`;
+  const rows: SideRow[] =
+    a.status === "paused"
+      ? [row(id(1), "Son Çalışma", a.name, a.last, "Duraklatıldı", [["Zamanlama", "Kapalı"], ["Bağlı", a.apps.join(", ")]], "neutral")]
+      : a.id.startsWith("yeni")
+        ? []
+        : [
+            row(id(1), a.last, a.desc, `${Math.max(1, Math.round(a.credits / Math.max(a.runs, 1)))} kredi`, "Başarılı", [["Zamanlama", a.schedule], ["Süre", "42 sn"]]),
+            row(id(2), "Bir Önceki Çalışma", a.desc, "1 kredi", "Başarılı", [["Süre", "39 sn"]]),
+            row(id(3), "Yeniden Denenen Çalışma", "Bağlantı bir kez koptu", "2 kredi", "Yeniden Denendi", [["Deneme", "2"], ["Süre", "1 dk 12 sn"]], "warning"),
+          ];
+  if (a.id === "surum") {
+    rows.unshift(row("surum-taslak", "Sürüm 4.8 Notu Onayını Bekliyor", "14 birleşen değişiklik", "Cum 16:04", "Onay Bekliyor", [["Alıcı", "Kod, Not"], ["Kredi", "18"]], "warning", true));
+  }
+  return { title: a.name, note: `${a.desc}. ${a.schedule}.`, rows, action: a.id === "surum" ? { label: "Onayla ve Yayınla", done: "Yayınlandı" } : undefined, empty: { title: "İlk Çalışma Henüz Yapılmadı", hint: "Zamanı gelince sonuç burada görünür." } };
+}
+
+const SCHEDULES = ["Her gün 08:00", "Hafta içi 09:00", "Pazartesi 09:00", "Cuma 16:00"];
+const APPS = ["Gelen", "Kanal", "Form", "Kod", "Not", "Muhasebe"];
+
+function NewAutomation({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange: (open: boolean) => void; onCreate: (a: Automation) => void }) {
+  const [name, setName] = useState("");
+  const [desc, setDesc] = useState("");
+  const [schedule, setSchedule] = useState(SCHEDULES[0]);
+  const [app, setApp] = useState(APPS[0]);
+  const [error, setError] = useState<string>();
+
+  function submit() {
+    if (name.trim().length < 3) return setError("En az 3 harflik bir ad yaz.");
+    onCreate({ id: `yeni-${Date.now()}`, name: name.trim(), desc: desc.trim() || "Henüz açıklama yok", schedule, apps: [app], last: "Henüz çalışmadı", runs: 0, credits: 0, status: "active" });
+    setName("");
+    setDesc("");
+    setError(undefined);
+    onOpenChange(false);
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Yeni Otomasyon"
+      description="Ne zaman çalışacağını seç; ilk sonuç o saatte burada görünür."
+      footer={
+        <>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            İptal
+          </Button>
+          <Button onClick={submit}>Oluştur</Button>
+        </>
+      }
+    >
+      <div className="grid gap-4">
+        <Input label="Otomasyon Adı" value={name} onChange={(e) => setName(e.target.value)} error={error} placeholder="Örnek: Haftalık Satış Özeti" />
+        <Input label="Ne Yapsın?" value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="Tek cümleyle anlat" />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Select label="Zamanlama" value={schedule} onValueChange={(v) => v && setSchedule(v)} items={SCHEDULES.map((v) => ({ value: v, label: v }))} />
+          <Select label="Sonucu Gönder" value={app} onValueChange={(v) => v && setApp(v)} items={APPS.map((v) => ({ value: v, label: v }))} />
+        </div>
+      </div>
+    </Dialog>
+  );
+}
 
 type StatusFilter = "all" | "active" | "paused";
 
@@ -164,17 +279,27 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
   const [period, setPeriod] = useState<Period>(initialPeriod);
   const [filter, setFilter] = useState<StatusFilter>(initialFilter);
 
+  const [list, setList] = useState(AUTOMATIONS);
+  const [creating, setCreating] = useState(false);
+  const [waiting, setWaiting] = useState(true);
+
   const chart = useMemo(() => chartFor(period), [period]);
   const top = Math.max(20, Math.ceil(Math.max(...chart.data.map((p) => p.values.reduce((a, b) => a + b, 0))) / 20) * 20);
-  const rows = AUTOMATIONS.filter((a) => filter === "all" || a.status === filter).map((a) => ({
+  const rows = list.filter((a) => filter === "all" || a.status === filter).map((a) => ({
     ...a,
     runs: Math.round(a.runs * chart.scale),
     credits: Math.round(a.credits * chart.scale),
   }));
   const max = Math.max(...AUTOMATIONS.map((a) => Math.round(a.credits * chart.scale)), 1);
   const total = (key: "runs" | "credits") => AUTOMATIONS.reduce((n, a) => n + Math.round(a[key] * chart.scale), 0);
-  const active = AUTOMATIONS.filter((a) => a.status === "active").length;
-  const paused = AUTOMATIONS.length - active;
+  const active = list.filter((a) => a.status === "active").length;
+  const paused = list.length - active;
+  const views: Record<string, SideView> = { ...PLACES, ...Object.fromEntries(list.map((a) => [`#${a.id}`, historyOf(a)])) };
+  const create = (a: Automation) => {
+    setList((l) => [a, ...l]);
+    setFilter("all");
+    toast.success("Otomasyon Oluşturuldu", { description: `${a.name}: ${a.schedule}.` });
+  };
 
   const columns: Column<(typeof rows)[number]>[] = [
     {
@@ -212,7 +337,16 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
   ];
 
   return (
-    <Shell brand={{ name: "Kalfa", href: "#ana", logo: <BrandMark><Zap /></BrandMark> }} groups={NAV} current="#otomasyonlar" user={{ name: "Deniz Aksoy", detail: "Sahip" }}>
+    <>
+    <Shell
+      brand={{ name: "Kalfa", href: "#ana", logo: <BrandMark><Zap /></BrandMark> }}
+      groups={navFor(list)}
+      current="#otomasyonlar"
+      views={views}
+      onSettle={(id) => id === "surum-taslak" && setWaiting(false)}
+      commands={[{ id: "yeni", label: "Yeni Otomasyon", group: "İşlemler", icon: <Plus />, onSelect: () => setCreating(true) }]}
+      user={{ name: "Deniz Aksoy", detail: "Sahip" }}
+    >
       <Page>
         <PageHead
           title="Otomasyonlar"
@@ -224,7 +358,7 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
             </>
           }
           primary={
-            <Button variant="brand" size="sm">
+            <Button variant="brand" size="sm" onClick={() => setCreating(true)}>
               <Plus aria-hidden /> Yeni Otomasyon
             </Button>
           }
@@ -236,8 +370,14 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
           <Metric label="Etiketlenen Konuşma" value={nf.format(Math.round(294 * chart.scale))} note="Destek triyajı tarafından" spark={SPARK.tagged} />
           <div className="flex min-w-0 flex-col gap-1 p-4 sm:p-5">
             <span className="text-small text-muted">Sana İhtiyaç Var</span>
-            <span className="text-heading font-semibold tracking-tight text-strong tabular-nums">1</span>
-            <span className="text-small text-muted">Sürüm notu · Cum 16:04'ten beri</span>
+            <span className="text-heading font-semibold tracking-tight text-strong tabular-nums">{waiting ? 1 : 0}</span>
+            {waiting ? (
+              <a data-go href="#surum" className="inline-flex min-h-11 items-center self-start text-small font-medium text-primary-ink underline-offset-2 hover:underline pointer-fine:min-h-6">
+                Notu Onayla
+              </a>
+            ) : (
+              <span className="text-small text-muted">Bekleyen iş yok</span>
+            )}
           </div>
         </section>
 
@@ -304,5 +444,8 @@ export function OtomasyonlarPage({ initialPeriod = "7", initialFilter = "all" }:
         </Panel>
       </Page>
     </Shell>
+    <NewAutomation open={creating} onOpenChange={setCreating} onCreate={create} />
+    <Toaster />
+    </>
   );
 }

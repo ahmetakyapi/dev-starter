@@ -121,14 +121,29 @@ export const Confetti: Story = {
 
 export const Click: Story = {
   name: "Tıklama Serpintisi",
-  render: () => (
-    <ClickBurst>
-      <button type="button" className={QUIET} onClick={onSaved}>
-        <Bookmark aria-hidden className="size-4 text-primary-ink" />
-        Listeye Kaydet
-      </button>
-    </ClickBurst>
-  ),
+  render: function Render() {
+    const [saved, setSaved] = useState(false);
+    return (
+      <div className="grid justify-items-center gap-2">
+        <ClickBurst>
+          <button
+            type="button"
+            className={QUIET}
+            onClick={() => {
+              setSaved((value) => !value);
+              onSaved();
+            }}
+          >
+            <Bookmark aria-hidden fill={saved ? "currentColor" : "none"} className="size-4 text-primary-ink" />
+            {saved ? "Listeden Çıkar" : "Listeye Kaydet"}
+          </button>
+        </ClickBurst>
+        <p role="status" className="min-h-5 text-small text-muted">
+          {saved ? "Kaydedildi: Okuma Listesi, 4 kayıt." : ""}
+        </p>
+      </div>
+    );
+  },
   play: async ({ canvasElement }) => {
     onSaved.mockClear();
     const canvas = within(canvasElement);
@@ -158,13 +173,28 @@ export const Click: Story = {
 
 export const Disabled: Story = {
   name: "Kapalı",
-  render: () => (
-    <ClickBurst disabled>
-      <button type="button" className={QUIET} onClick={onSaved}>
-        Listeye Kaydet
-      </button>
-    </ClickBurst>
-  ),
+  render: function Render() {
+    const [saved, setSaved] = useState(false);
+    return (
+      <div className="grid justify-items-center gap-2">
+        <ClickBurst disabled>
+          <button
+            type="button"
+            className={QUIET}
+            onClick={() => {
+              setSaved((value) => !value);
+              onSaved();
+            }}
+          >
+            {saved ? "Listeden Çıkar" : "Listeye Kaydet"}
+          </button>
+        </ClickBurst>
+        <p role="status" className="min-h-5 text-small text-muted">
+          {saved ? "Kaydedildi; efekt kapalı, sonuç aynı." : ""}
+        </p>
+      </div>
+    );
+  },
   play: async ({ canvasElement }) => {
     onSaved.mockClear();
     const restore = allowMotion();

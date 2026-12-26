@@ -221,7 +221,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
             { label: "Çatı Klima Grubu", meta: "27 kW" },
           ],
         },
-        { kind: "stat", value: "%14", label: "Daha Düşük Gece Tüketimi", trend: [2, 4, 5, 8, 10, 12, 14] },
+        { kind: "stat", value: "%14", label: "Gece Tüketiminde Tasarruf", trend: [2, 4, 5, 8, 10, 12, 14] },
         { kind: "stat", value: "326", label: "İzlenen Sayaç", trend: [212, 231, 250, 268, 291, 309, 326] },
         {
           kind: "feature",

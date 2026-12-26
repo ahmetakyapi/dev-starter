@@ -9,11 +9,13 @@ import { FactorList } from "@/components/ui/factor-list";
 import { InsightCallout } from "@/components/ui/insight-callout";
 import { KeyValueList } from "@/components/ui/key-value-list";
 import { OptionCards } from "@/components/ui/option-cards";
+import { Sheet } from "@/components/ui/sheet";
 import { Stamp } from "@/components/ui/stamp";
-import { toast } from "@/components/ui/toast";
+import { Toaster, toast } from "@/components/ui/toast";
 import { ValueDiff } from "@/components/ui/value-diff";
 import { cn } from "@/lib/utils";
-import { FlatShell } from "./_approval";
+import { BrandMark, Shell } from "./_dashboards";
+import type { SideRow, SideView } from "./_live-shell";
 
 /**
  * İstisna çözümü (ad, metin, veri kurgusal):
@@ -43,6 +45,24 @@ const NAV: readonly ShellNavGroup[] = [
   },
   { items: [{ href: "#ayarlar", label: "Ayarlar", icon: <Settings2 /> }] },
 ];
+
+const row = (id: string, title: string, detail: string, value: string, status: string, open = false, tone: SideRow["tone"] = open ? "warning" : "success"): SideRow => ({ id, title, detail, value, status, tone, open, facts: [["Kayıt", detail]] });
+
+/** The other exceptions of the queue. */
+const QUEUE = [
+  { id: "x2", title: "Sipariş Numarası Eksik", detail: "Kuzey Fırın · F-2026-0477", value: "₺6.120" },
+  { id: "x3", title: "Tutar Siparişi Aşıyor", detail: "Ada Kırtasiye · F-2026-0469", value: "₺3.940" },
+  { id: "x4", title: "Mükerrer Fatura Şüphesi", detail: "Işık Elektrik · F-2026-0466", value: "₺12.800" },
+];
+
+const PLACES: Record<string, SideView> = {
+  "#pano": { title: "Pano", note: "Hattın bu haftaki durumu.", rows: [row("p1", "Gelen Fatura", "Son 7 gün", "128", "Olağan"), row("p2", "Kendiliğinden Onaylanan", "Son 7 gün", "%91", "Olağan"), row("p3", "Açık İstisna", "Bekleyen", "4", "İncele", false, "warning")] },
+  "#faturalar": { title: "Faturalar", note: "Hattaki son faturalar.", rows: [row("f1", "Mavi Liman Ticaret", "F-2026-0481", "₺48.250", "İstisnada", false, "warning"), row("f2", "Kuzey Fırın", "F-2026-0477", "₺6.120", "İstisnada", false, "warning"), row("f3", "Işık Elektrik", "F-2026-0465", "₺9.400", "Ödendi"), row("f4", "Ada Kırtasiye", "F-2026-0462", "₺1.260", "Ödendi")] },
+  "#gelen": { title: "Gelen Kutusu", note: "Tedarikçilerden gelen yanıtlar.", action: { label: "Okundu Olarak İşaretle", done: "Okundu" }, rows: [row("m1", "Kuzey Fırın Yanıt Verdi", "Sipariş numarası ekte", "1 sa", "Yeni", true), row("m2", "Işık Elektrik Belge Gönderdi", "Teslim tutanağı", "Dün", "Yeni", true), row("m3", "Ada Kırtasiye Onayladı", "Tutar düzeltmesi", "3 Gün", "Okundu")] },
+  "#tedarikciler": { title: "Tedarikçiler", note: "Faturası hatta olan şirketler.", rows: [row("t1", "Mavi Liman Ticaret", "Lojistik, 2022'den beri", "14 fatura", "Açık İstisna", false, "warning"), row("t2", "Kuzey Fırın", "Gıda, 2024'ten beri", "31 fatura", "Açık İstisna", false, "warning"), row("t3", "Işık Elektrik", "Bakım, 2021'den beri", "58 fatura", "Sorunsuz")] },
+  "#ekip": { title: "Ekip", note: "İstisnaları çözenler.", rows: [row("e1", "Deniz Arda", "Hesaplar Ödenecek", "4 açık", "Çevrimiçi"), row("e2", "Seda Kaya", "Satın Alma", "1 açık", "Çevrimiçi"), row("e3", "Cem Yıldız", "Finans Müdürü", "0 açık", "İzinde", false, "neutral")] },
+  "#ayarlar": { kind: "settings", title: "Ayarlar", note: "Hattın hangi faturayı durduracağı.", groups: [{ title: "Kontroller", items: [{ label: "Vergi Numarası Uyuşmazlığında Durdur", on: true }, { label: "IBAN Değişince Durdur", on: true }, { label: "Sipariş Numarası Zorunlu" }] }] },
+};
 
 type Phase = "acik" | "bekliyor" | "kabul" | "reddedildi";
 
@@ -96,6 +116,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
   const [phase, setPhase] = useState<Phase>(initialPhase);
   const [choice, setChoice] = useState("iste");
   const p = PHASE[phase];
+  const [listOpen, setListOpen] = useState(false);
 
   function submit() {
     if (choice === "reddet") {
@@ -114,12 +135,13 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
 
 
   return (
-    <FlatShell brand="Fatura Hattı" logo={<ShieldAlert />} groups={NAV} current="#istisnalar" user={{ name: "Deniz Arda", detail: "Hesaplar Ödenecek" }}>
+    <>
+    <Shell brand={{ name: "Fatura Hattı", href: "#istisnalar", logo: <BrandMark><ShieldAlert /></BrandMark> }} groups={NAV} current="#istisnalar" views={PLACES} user={{ name: "Deniz Arda", detail: "Hesaplar Ödenecek" }}>
       <div className="flex w-full min-w-0 flex-col gap-5 px-4 py-6 sm:px-6 lg:py-7">
         <nav aria-label="Yol" className="flex flex-wrap items-center gap-1.5 text-small text-muted">
-          <a href="#istisnalar" className="inline-flex min-h-11 items-center rounded-sm hover:text-strong hover:underline pointer-fine:min-h-6">
+          <button type="button" aria-haspopup="dialog" onClick={() => setListOpen(true)} className="inline-flex min-h-11 items-center rounded-sm hover:text-strong hover:underline pointer-fine:min-h-6">
             İstisnalar
-          </a>
+          </button>
           <span aria-hidden>/</span>
           <span aria-current="page" className="font-medium text-strong">
             KDV Numarası Uyuşmuyor
@@ -242,6 +264,21 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
           </aside>
         </div>
       </div>
-    </FlatShell>
+    </Shell>
+    <Sheet open={listOpen} onOpenChange={setListOpen} side="right" title="Açık İstisnalar" description="Sıradaki kayıtlar">
+      <ul className="divide-y divide-line-soft">
+        {[{ id: "x1", title: "KDV Numarası Uyuşmuyor", detail: "Mavi Liman Ticaret · F-2026-0481", value: "Şu An Açık" }, ...QUEUE].map((x) => (
+          <li key={x.id} className="flex items-center justify-between gap-3 py-3">
+            <span className="min-w-0">
+              <span className="block text-base font-medium text-strong">{x.title}</span>
+              <span className="block text-small text-muted">{x.detail}</span>
+            </span>
+            <span className="shrink-0 text-small text-body tabular-nums">{x.value}</span>
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+    <Toaster />
+    </>
   );
 }

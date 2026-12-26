@@ -420,7 +420,7 @@ export function PanoPage({ go, params }: PageProps) {
     const days = daysBetween(TODAY, w.scheduled);
     return {
       id: w.id,
-      at: `${w.scheduled.getFullYear()}-${String(w.scheduled.getMonth() + 1).padStart(2, "0")}-${String(w.scheduled.getDate()).padStart(2, "0")}T${clock.format(w.scheduled)}`,
+      at: `${w.scheduled.getFullYear()}-${String(w.scheduled.getMonth() + 1).padStart(2, "0")}-${String(w.scheduled.getDate()).padStart(2, "0")}T${clock.format(w.scheduled).replace(".", ":")}`,
       time: clock.format(w.scheduled),
       day: days === 0 ? "Bugün" : days === 1 ? "Yarın" : new Intl.DateTimeFormat("tr-TR", { weekday: "short", day: "numeric" }).format(w.scheduled),
       title: WORK_LABEL_X[w.type],
@@ -536,7 +536,7 @@ export function PanoPage({ go, params }: PageProps) {
             className={`${FLAT} xl:col-span-3`}
             label="Günlük Yük Eğrisi"
             // Başlık bir yargı: tepe yükün değeri ve saati (Türkçe ek saate göre değiştiği için ek yok) (Sakin Akış grafik dili: değer + bağlam tek cümle).
-            value={`${fmtDec(peak(yesterday), 2)} MW · Tepe ${String(yesterday.indexOf(peak(yesterday))).padStart(2, "0")}:00`}
+            value={`${fmtDec(peak(yesterday), 2)} MW · Tepe ${String(yesterday.indexOf(peak(yesterday))).padStart(2, "0")}.00`}
             change={Math.round(((peak(yesterday) - peak(lastWeek)) / peak(lastWeek)) * 1000) / 10}
             changeLabel="geçen haftaya göre (dünün tepe yükü)"
             action={<Badge tone="neutral">Saatlik · MW</Badge>}

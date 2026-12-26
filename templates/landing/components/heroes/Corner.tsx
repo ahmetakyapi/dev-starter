@@ -18,7 +18,7 @@ export function CornerHero({ copy, scene }: HeroProps<CornerScene>) {
   const c = { ...hero, ...copy };
   const contents = scene?.contents ?? nav.links;
   return (
-    <section id="ust" aria-label="Giriş" className="relative isolate overflow-hidden bg-strong">
+    <section id="ust" aria-label="Giriş" className="scene-hero relative isolate overflow-hidden bg-strong">
       <Wallpaper scene="aurora" className="absolute inset-0 -z-10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-scrim" />
       <div className="mx-auto grid min-h-[calc(100dvh-4rem)] max-w-6xl content-end gap-10 px-4 pt-20 pb-10 sm:px-6 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end lg:gap-16">

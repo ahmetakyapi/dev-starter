@@ -35,6 +35,15 @@ function Demo({ start = ["emek"] }: { start?: string[] }) {
   );
 }
 
+function SingleDemo() {
+  const [on, setOn] = useState(true);
+  return (
+    <div className="mx-auto max-w-xs p-6">
+      <LeverCard title="Emek Maliyetini Tahminde Tut" effect="+1,5 puan" effectNote="aylık 27,6 bin ₺" progress={0.62} icon={<Clock />} description="Montaj 7,8 saatte biter." checked={on} onCheckedChange={setOn} />
+    </div>
+  );
+}
+
 const meta = {
   title: "Bileşenler/Form/Senaryo Kartı",
   id: "lever-card",
@@ -71,9 +80,5 @@ export const Default: Story = {
 
 export const Single: Story = {
   name: "Tek Kart",
-  render: () => (
-    <div className="mx-auto max-w-xs p-6">
-      <LeverCard title="Emek Maliyetini Tahminde Tut" effect="+1,5 puan" effectNote="aylık 27,6 bin ₺" progress={0.62} icon={<Clock />} description="Montaj 7,8 saatte biter." checked onCheckedChange={() => {}} />
-    </div>
-  ),
+  render: () => <SingleDemo />,
 };

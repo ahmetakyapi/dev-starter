@@ -46,7 +46,9 @@ export const mwh = (value: number) => `${num1.format(value / 1000)} MWh`;
 export const shortDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
 export const fullDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 export const longDay = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", weekday: "long" });
-export const clock = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
+const colonClock = new Intl.DateTimeFormat("tr-TR", { hour: "2-digit", minute: "2-digit" });
+/** Turkish writes the time of day with a dot ("10.40"). Display text only, never an input or ISO value. */
+export const clock = { format: (d: Date) => colonClock.format(d).replace(":", ".") };
 export const monthName = new Intl.DateTimeFormat("tr-TR", { month: "long", year: "numeric" });
 export const monthShort = new Intl.DateTimeFormat("tr-TR", { month: "short" });
 export const dateTime = (d: Date) => `${shortDate.format(d)}, ${clock.format(d)}`;

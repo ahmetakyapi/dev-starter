@@ -121,7 +121,8 @@ export const InvalidAddress: Story = {
 
 export const SubscribeFailed: Story = {
   name: "Abonelik Gönderilemedi",
-  args: { onSubscribe: fn(async () => Promise.reject(new Error("offline"))) },
+  // The failure takes as long as a real request, so a retry visibly tries again.
+  args: { onSubscribe: fn(() => new Promise<void>((_, reject) => setTimeout(() => reject(new Error("offline")), 700))) },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.type(canvas.getByRole("textbox", { name: "E-posta Adresin" }), "deniz@ornek.example{Enter}");

@@ -6,6 +6,7 @@ import { useMemo, useRef, useState } from "react";
 import type { ActiveFilter } from "@/components/ui/active-filters";
 import type { SavedView } from "@/components/ui/saved-views";
 import type { FilterValue } from "@/components/ui/filter-sheet";
+import { Button } from "@/components/ui/Button";
 import { CUSTOMERS, METERS } from "./_data";
 import { setViewAs, useSession, ROLES } from "./_permissions";
 import {
@@ -92,6 +93,32 @@ function RoleSwitch() {
           {r.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+/** The retry really retries: a short load, then the data arrives. */
+function RetryExample() {
+  const [state, setState] = useState<"error" | "loading" | "done">("error");
+  if (state === "error")
+    return (
+      <ErrorState
+        onRetry={() => {
+          setState("loading");
+          window.setTimeout(() => setState("done"), 900);
+        }}
+      />
+    );
+  return (
+    <div className="grid justify-items-center gap-3 py-8 text-center">
+      <p role="status" className="text-base text-strong">
+        {state === "loading" ? "Yeniden yükleniyor…" : "Veri yüklendi: 128 fatura."}
+      </p>
+      {state === "done" ? (
+        <Button variant="secondary" size="sm" onClick={() => setState("error")}>
+          Hata Durumunu Göster
+        </Button>
+      ) : null}
     </div>
   );
 }
@@ -198,7 +225,7 @@ export function KitGallery() {
           <EmptyStateX title="Bu Süzgeçle Fatura Yok" hint="Süzgeçleri gevşetmeyi dene." />
         </Panel>
         <Panel title="ErrorState">
-          <ErrorState onRetry={() => {}} />
+          <RetryExample />
         </Panel>
         <Panel title="Forbidden">
           <Forbidden what="Ham Veri" permission="Ham Veri Görüntüleme" className="py-8" />

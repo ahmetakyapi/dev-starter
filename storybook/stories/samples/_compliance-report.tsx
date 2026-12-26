@@ -4,6 +4,7 @@ import { Download, FileText, ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { DateRangePresets, type DateRangeValue, type RangePreset } from "@/components/ui/date-range-presets";
+import { Sheet } from "@/components/ui/sheet";
 import { InsightCallout } from "@/components/ui/insight-callout";
 import { NoticeDeck } from "@/components/ui/notice-deck";
 import { RecordList, type RecordItem } from "@/components/ui/record-list";
@@ -13,6 +14,7 @@ import { TrackBarChart } from "@/components/ui/track-bar-chart";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
 import { BrandMark, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
+import type { SideRow, SideView } from "./_live-shell";
 
 /**
  * Kira uyum raporları (ad, metin,
@@ -89,6 +91,26 @@ const NAV: readonly ShellNavGroup[] = [
   },
 ];
 
+const sent = (id: string, title: string, detail: string, value: string, open: boolean): SideRow => ({ id, title, detail, value, status: open ? "Gönderilecek" : "Gönderildi", open, tone: open ? "warning" : "success", facts: [["Kanal", "Kayıtlı e-posta"], ["Yasal Süre", value]] });
+
+const PLACES: Record<string, SideView> = {
+  "#bildirimler": {
+    title: "Bildirimler",
+    note: "Gönderilecek ve gönderilmiş yasal bildirimler.",
+    action: { label: "Bildirimi Gönder", done: "Gönderildi" },
+    rows: [
+      sent("b1", "Kira Artış Bildirimi", "Çınarlı Sitesi, 4B", "Cuma 17:00", true),
+      sent("b2", "Tahliye İhtarı", "Tuz Sokak 8, 2A", "30 Kas", true),
+      sent("b3", "Depozito İade Bildirimi", "Kavak Sokak 9", "4 Ara", true),
+      sent("b4", "Sözleşme Yenileme Bildirimi", "Rıhtım Caddesi 2", "12 Kas", false),
+      sent("b5", "Bakım Ziyareti Bildirimi", "Meşe Sokak 31", "5 Kas", false),
+    ],
+  },
+};
+
+/** The unregistered renewals behind the open gaps. */
+const GAPS = ["Ardıç Sokak 14, 2A", "Tuz Sokak 8, 5C", "Kavak Sokak 9, 1", "Rıhtım Caddesi 2, 11", "Meşe Sokak 31, 3B", "Dokuma Sokak 17, 6", "Kuyu Sokak 120, 8D"];
+
 function Cell({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
   return (
     <div className="min-w-0 p-4 sm:p-5">
@@ -111,7 +133,9 @@ function download(name: string, header: string[], body: (string | number)[][]) {
 
 export function UyumRaporlariPage() {
   const [range, setRange] = useState<DateRangeValue>({ kind: "preset", id: "30" });
-  const [notice, setNotice] = useState(true);
+  const [banner, setBanner] = useState(true);
+  const [registered, setRegistered] = useState<ReadonlySet<string>>(new Set());
+  const [listOpen, setListOpen] = useState(false);
   const key = range.kind === "preset" ? range.id : "30";
   const d = DATA[key];
   const periodLabel = range.kind === "preset" ? (PRESETS.find((p) => p.id === key)?.label ?? "") : "Seçili Aralık";
@@ -119,7 +143,8 @@ export function UyumRaporlariPage() {
   const { ok, total } = useMemo(() => d.rows.reduce((s, r) => ({ ok: s.ok + r.ok, total: s.total + r.total }), { ok: 0, total: 0 }), [d]);
   const pctOn = Math.round((ok / total) * 100);
   const last = d.pay[d.pay.length - 1];
-  const open = d.gaps.start - d.gaps.closed + d.gaps.fresh;
+  const open = d.gaps.start - d.gaps.closed + d.gaps.fresh - registered.size;
+  const closed = d.gaps.closed + registered.size;
   const scoredPct = Math.round((d.scored[0] / d.scored[1]) * 100);
 
   const files: RecordItem[] = [
@@ -176,7 +201,7 @@ export function UyumRaporlariPage() {
 
   return (
     <>
-      <Shell brand={{ name: "Uyum Defteri", href: "#raporlar", logo: <BrandMark><ShieldCheck /></BrandMark> }} groups={NAV} current="#raporlar" user={{ name: "Nizam", detail: "Uyum Sorumlusu" }}>
+      <Shell views={PLACES} brand={{ name: "Uyum Defteri", href: "#raporlar", logo: <BrandMark><ShieldCheck /></BrandMark> }} groups={NAV} current="#raporlar" user={{ name: "Nizam", detail: "Uyum Sorumlusu" }}>
         <Page>
           <PageHead
             title="Uyum Raporları"
@@ -184,12 +209,12 @@ export function UyumRaporlariPage() {
             badge={<SampleStamp />}
             actions={<DateRangePresets label="Dönem" presets={PRESETS} value={range} onValueChange={setRange} today={TODAY} />}
           />
-          {notice ? (
+          {banner ? (
             <NoticeDeck
                 className="w-full"
                 label="Bildirim Uyarısı"
                 interval={0}
-                onDismiss={() => setNotice(false)}
+                onDismiss={() => setBanner(false)}
                 items={[
                   {
                     id: "cuma",
@@ -197,9 +222,9 @@ export function UyumRaporlariPage() {
                     title: "Bildirim Cuma Günü Doluyor",
                     body: "Kira artış bildirimi için yasal süre Cuma 17:00'de bitiyor.",
                     action: (
-                      <button type="button" className="inline-flex min-h-11 items-center font-medium text-primary-ink underline-offset-2 hover:underline pointer-fine:min-h-6" onClick={() => toast("Bildirim Taslağı Açıldı (Örnek)")}>
+                      <a data-go href="#bildirimler" className="inline-flex min-h-11 items-center font-medium text-primary-ink underline-offset-2 hover:underline pointer-fine:min-h-6">
                         Bildirimi Aç
-                      </button>
+                      </a>
                     ),
                   },
                 ]}
@@ -212,7 +237,7 @@ export function UyumRaporlariPage() {
             </Cell>
             <Cell label="Ödeme Süresi" hint="Son ay ortalaması">{dayText(last)}</Cell>
             <Cell label="Zamanında Puanlama" hint={`${d.scored[0]} / ${d.scored[1]} kiracı`}>%{scoredPct}</Cell>
-            <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hâlâ açık`}>{d.gaps.closed}</Cell>
+            <Cell label="Kapatılan Boşluklar" hint={`${open} boşluk hâlâ açık`}>{closed}</Cell>
           </MetricStrip>
           <div className="grid min-w-0 gap-5 lg:grid-cols-2">
             <div className="flex min-w-0 flex-col gap-5 [&>*:last-child]:flex-1">
@@ -249,7 +274,7 @@ export function UyumRaporlariPage() {
                 <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line-soft sm:grid-cols-4">
                   {[
                     ["Başta Açık", d.gaps.start],
-                    ["Kapanan", d.gaps.closed],
+                    ["Kapanan", closed],
                     ["Yeni", d.gaps.fresh],
                     ["Şu An Açık", open],
                   ].map(([k, v]) => (
@@ -259,9 +284,15 @@ export function UyumRaporlariPage() {
                     </div>
                   ))}
                 </dl>
-                <InsightCallout title={`${open} Açık Boşluğun Tek Nedeni Var: Eksik Sözleşme Tescili`} label="Neden" kind="warning" headingLevel={3} actions={<Button variant="secondary" size="sm" onClick={() => toast("Tescil Listesi Açıldı (Örnek)")}>Listeyi Aç</Button>}>
-                  Boşlukların hepsi kamu kaydına işlenmemiş sözleşme yenilemeleri. Üç tescili tamamlamak açık boşluk sayısını yarıya indirir.
-                </InsightCallout>
+                {open ? (
+                  <InsightCallout title={`${open} Açık Boşluğun Tek Nedeni Var: Eksik Sözleşme Tescili`} label="Neden" kind="warning" headingLevel={3} actions={<Button variant="secondary" size="sm" onClick={() => setListOpen(true)}>Listeyi Aç</Button>}>
+                    Boşlukların hepsi kamu kaydına işlenmemiş sözleşme yenilemeleri. Listeden tek tek tescil edebilirsin.
+                  </InsightCallout>
+                ) : (
+                  <InsightCallout title="Açık Boşluk Kalmadı" label="Sonuç" kind="success" headingLevel={3}>
+                    Bütün sözleşme yenilemeleri kamu kaydına işlendi.
+                  </InsightCallout>
+                )}
               </Panel>
               <Panel id="aktarma" title="Dışa Aktarma Paketi" note="Denetim için hazır dosyalar" bodyClassName="p-0">
                 <RecordList label="Dışa Aktarma Paketi" items={files} />
@@ -270,6 +301,22 @@ export function UyumRaporlariPage() {
           </div>
         </Page>
       </Shell>
+      <Sheet open={listOpen} onOpenChange={setListOpen} side="right" title="Tescil Bekleyenler" description={`${open} sözleşme yenilemesi kamu kaydında yok`}>
+        <ul className="divide-y divide-line-soft">
+          {GAPS.map((unit) => (
+            <li key={unit} className="flex min-h-14 items-center justify-between gap-3 py-1.5">
+              <span className="text-base text-strong">{unit}</span>
+              {registered.has(unit) ? (
+                <span role="status" className="text-small font-medium text-success">Tescil Edildi</span>
+              ) : (
+                <Button variant="secondary" size="sm" aria-label={`${unit} için Tescil Et`} onClick={() => setRegistered((r) => new Set(r).add(unit))}>
+                  Tescil Et
+                </Button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Sheet>
       <Toaster />
     </>
   );

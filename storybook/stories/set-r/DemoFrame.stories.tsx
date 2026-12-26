@@ -2,8 +2,10 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { DemoFrame } from "@/components/ui/demo-frame";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Switch } from "@/components/ui/switch";
+import { testOnly } from "../_lib/testOnly";
 
 function Periods() {
   const [value, setValue] = useState<"gun" | "hafta" | "ay">("gun");
@@ -54,6 +56,10 @@ const meta = {
       <DemoFrame {...args}>
         <Periods />
       </DemoFrame>
+      <Targets
+        className="px-0 sm:grid-cols-1"
+        items={[["kayan-secim", "Kayan Seçim, Ayrıntı", "Seçili karo tek bir öğe olarak kayar; ok tuşları seçimi taşır, hareketi azaltanda karo yerinde değişir."]]}
+      />
     </div>
   ),
 } satisfies Meta<typeof DemoFrame>;
@@ -63,14 +69,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const figure = canvas.getByRole("figure");
     await expect(figure).toHaveAccessibleName(/Kayan Seçim\./);
     await userEvent.click(canvas.getByRole("radio", { name: "Hafta" }));
     await expect(canvas.getByRole("radio", { name: "Hafta" })).toBeChecked();
     await expect(canvas.getByRole("link", { name: "Devamı" })).toHaveAttribute("href", "#kayan-secim");
-  },
+    await expectLinksLand(canvasElement);
+  }),
 };
 
 export const WithControls: Story = {
@@ -86,6 +93,7 @@ export const WithControls: Story = {
           <Switch label="Haftalık Özet" defaultChecked />
         </div>
       </DemoFrame>
+      <Targets className="px-0 sm:grid-cols-1" items={[["kayan-secim", "Anahtar, Ayrıntı", "Değişiklik anında uygulanır; kaydet butonu yoktur."]]} />
     </div>
-  ),
+  )
 };

@@ -7,6 +7,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Canlı kapak, favoriler ve çalışan örnekler — 2026-12-26
+
+- Kapak baştan: başlıktaki renge basınca palet, temaya basınca tema sayfaya yayılır; sahnede altı örnek canlı döner, cihazı değişir, içinde gezilir. Altında 88 örneklik duvar, sekiz çalışan bileşen, on palet şeridi ve kurulum komutu.
+- Favoriler: örnek kartında, örnek sahnesinde ve bileşen sayfasında yıldız. Kenar çubuğunda ve aramada "Favoriler", galeride süzgeç. "Son Bakılanlar" ikonlu, üstündeki boşluk kapandı.
+- Koyu temadan açığa geçince kenar çubuğunun alt şeridi koyu kalmıyor.
+- Hero renkleri zeminiyle uyumlu: sahne üstünde nötr eylem ve saydam başlık çubuğu, krem ve kum zeminde mürekkep, grafikler palete uyar. Ölçümü `npm run check:ground`: 83 bulgudan 0'a.
+- Örnek ekranların denetimleri çalışır: menü sayfa açar, süzgeç süzer, buton sonucunu gösterir. Örnek dinlenik halde açılır; projede başka sayfaya gidecek bağlantı bunu not olarak söyler. Taraması `npm run check:dead`.
+- `/components` araması büyük aramayla aynı: yazım hatası, eş anlam ve raf adı da bulur. Başka palet seçiliyken araç çubuğu da o renkte.
+- `stacked-bar-chart`: dar yerde gün adları üst üste binmez, balon ok tuşlarını izler. `copy-button`: dolgulu butonda "Kopyalandı" okunur.
+- "Kodu Kopyala" kataloğun oynatma parçalarını vermez: buton örneği 63 değil 10 satır. Komut paletinin sayfasında ⌘K örneği açar.
+- `popover`, `date-picker`, `tooltip` ve `hover-card` diyalog içinde açılır; eskiden diyaloğun arkasında kalıyordu.
+- `toast`: açık çekmecenin ya da diyaloğun alt butonlarını örtmez. `app-shell`: menü kayıyorsa alt kenarı yumuşak söner. `sparkline`: `w-full` ile esneyince uç noktası yuvarlak kalır.
+- `week-calendar`: çakışan günün sütunu genişler, başlıklar okunur. `date-calendar`: dolu günün üstü iki temada da çizili. `integration-card`: anahtarın "Eşitleme" etiketi ve "Duraklatıldı" durumu var.
+- `command-palette`: tarayıcı pencereyi kendisi kapatınca (ikinci Escape) bir daha açılmıyordu; aynı sayfada iki palet varsa yalnız biri açılır.
+- `@ahmetakyapi/theme` 3.3.0: `rounded-sm` ile `rounded-2xl` arası köşeler ve `text-muted` paketten gelir, elle blok eklemek gerekmez.
+
 ### Örnek galerisi, sahne ve tek komutla ekleme — 2026-12-26
 
 - Katalogda beş örnek galerisi: `/heroes`, `/landings`, `/sections`, `/screens`, `/projects`. Tür, sektör, ton ve hareket süzgeci ile seçim adreste durur; eski adresler çalışır.
@@ -28,7 +44,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Yeni ekranlar: Analitik Panosu, Satış Özeti, Rezervasyon Talebi (eskiden kurulumu olmayan bileşen sayfalarıydı). Boş Durum tek sayfa: şablonların `EmptyState`'i kütüphanedekiyle aynı dosya, health-check karşılaştırır.
 - `week-calendar` çakışan saatleri basamaklı dizer, `tree-table` kenarda kaydığını belli eder, `tick-meter` uzun metni sarar. Logo şeridinin düğmesi yaptığı işi yazar ("Şeridi Durdur", "Şeridi Sürdür").
 - "Bütün Bileşenler" (`/components`): 262 bileşen on dört rafta, küçük önizlemeyle; raf ve arama adreste durur. Aramadaki bileşen satırları da önizleme gösterir.
-- Örnek kodu örneğin kendisidir: `npm run story:code` her hikayeyi çalışan koda çevirir (kurgu, sahne ve test parçaları çıkar, sabitler ve içe aktarmalar gelir) ve tip denetiminden geçirir. 1046 örneğin 1024'ü kendi kodunu verir, 22'si bileşenin kullanım örneğini.
+- Örnek kodu örneğin kendisidir: `npm run story:code` her hikayeyi çalışan koda çevirir (kurgu, sahne ve test parçaları çıkar, sabitler ve içe aktarmalar gelir) ve tip denetiminden geçirir. 1048 örneğin 1007'si kendi kodunu verir, 41'i bileşenin kullanım örneğini.
 - "Projeye Ekle" komutun yazdığı bütün dosyaları listeler; bir uygulamanın sayfası olan ekranda bunu açıkça söyler. Kurulum var olan dosyanın üstüne yazmayan hedef adlar kullanır.
 - Özellikler tablosu izin verilen değerleri yazar ("primary, secondary…"), `unknown` ve `union` yok.
 - Olmayan adres sessizce kapağa gitmez: "Sayfa Bulunamadı" bildirimi çıkar.

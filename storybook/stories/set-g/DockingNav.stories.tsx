@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import {  } from "storybook/test";
 import { DockingNav } from "@/components/ui/docking-nav";
+import { expectLinksLand, Targets } from "../_lib/Targets";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Gezinme/Yapışan Menü",
@@ -31,6 +34,15 @@ const meta = {
       <DockingNav {...args} />
       <div className="h-72 bg-primary" />
       <p className="mx-auto max-w-xl px-4 pt-10 text-read text-soft">Aşağı kaydır: menü yukarı kayıp üst kenara oturur.</p>
+      <Targets
+        className="max-w-xl sm:grid-cols-1 [&>section]:min-h-72"
+        items={[
+          ["demo", "Demo", "Üç dakikalık turda bir listeyi içe aktarıp ilk hatırlatmayı kuruyorsun."],
+          ["fiyat", "Fiyat", "Kişisel kullanım ücretsiz. Ekip planı kişi başı aylık ₺129."],
+          ["kisayol", "Kısayollar", "N yeni kayıt, / arama, E arşiv. Hepsi ? ile listelenir."],
+          ["sss", "SSS", "Verilerini istediğin an CSV olarak indirebilir, hesabını tek adımda silebilirsin."],
+        ]}
+      />
     </div>
   ),
 } satisfies Meta<typeof DockingNav>;
@@ -38,4 +50,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Kaydırarak Dene" };
+export const Default: Story = {
+  name: "Kaydırarak Dene",
+  play: testOnly(async ({ canvasElement }) => {
+    await expectLinksLand(canvasElement);
+  }),
+};

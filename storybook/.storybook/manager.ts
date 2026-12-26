@@ -5,7 +5,7 @@ import { firstLook, rememberLook } from "./look";
 import { THEMES, paletteCss } from "./manager-theme";
 import { mountSearch } from "./search-ui";
 import { storyIndex } from "./story-index";
-import { DRAWER_CLOSE, DRAWER_OPEN, mountDrawerTop, mountLost, mountNames, mountRail, mountReady, mountRecents, mountSkipLink, mountTreeFocus } from "./shell";
+import { DRAWER_CLOSE, DRAWER_OPEN, mountDrawerTop, mountLost, mountNames, mountRail, mountReady, mountPlaces, mountSkipLink, mountTreeFocus } from "./shell";
 import { PALETTES } from "./palettes";
 import { palettes } from "../../packages/@ahmet/theme/tokens";
 
@@ -171,7 +171,7 @@ addons.register("dev-starter/page-stories", (api: API) => {
 addons.register("dev-starter/search", (api: API) => mountSearch(api));
 
 /* Shell pieces Storybook has no API for (shell.ts): Turkish control names, the narrow
-   tablet sidebar, "Son Bakılanlar" and the ready flag that pretty-url.js waits for. */
+   tablet sidebar, "Favoriler", "Son Bakılanlar" and the ready flag that pretty-url.js waits for. */
 addons.register("dev-starter/shell", (api: API) => {
   mountReady(api);
   mountLost(api);
@@ -180,7 +180,7 @@ addons.register("dev-starter/shell", (api: API) => {
   mountTreeFocus();
   mountSkipLink();
   mountDrawerTop();
-  mountRecents(api);
+  mountPlaces(api);
 });
 
 /* Telefondaki alt çubuk etiketi: Storybook bütün ata yolunu "/" ile birleştiriyor
@@ -282,19 +282,7 @@ addons.register("dev-starter/nav-tools", (api: API) => {
       make("Menüyü Gizle", "Kenar çubuğunu gizler, tuval genişler (⌥S)", '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>', close),
     );
     menu.append(bar);
-    paint();
   };
-  // Yapışık şeridin zemini: kenar çubuğunun gerçek rengi (tema/palet değişince yeniden okunur).
-  const paint = () => {
-    const bar = document.querySelector<HTMLElement>(".ds-navtools");
-    let n: HTMLElement | null = bar?.parentElement ?? null;
-    while (n) {
-      const bg = getComputedStyle(n).backgroundColor;
-      if (bg && bg !== "transparent" && !bg.endsWith(", 0)")) { bar!.style.setProperty("--ds-nav-bg", bg); return; }
-      n = n.parentElement;
-    }
-  };
-  api.on(GLOBALS_UPDATED, () => requestAnimationFrame(paint));
   new MutationObserver(place).observe(document.body, { childList: true, subtree: true });
   place();
 });

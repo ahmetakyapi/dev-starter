@@ -71,7 +71,7 @@ const CATEGORY_TONE: Record<CategoryId, CategoryTone> = { tuketim: "primary", ta
 
 const MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 /** `2026-11-01 06:00` → `1 Kas, 06:00`. */
-const stamp = (value: string | null) => (value ? `${Number(value.slice(8, 10))} ${MONTHS[Number(value.slice(5, 7)) - 1]}, ${value.slice(11)}` : "—");
+const stamp = (value: string | null) => (value ? `${Number(value.slice(8, 10))} ${MONTHS[Number(value.slice(5, 7)) - 1]}, ${value.slice(11).replace(":", ".")}` : "—");
 const FILING_TONE: Record<FilingStatus, "neutral" | "success" | "danger" | "primary"> = { hazirlaniyor: "neutral", hazir: "primary", gonderildi: "success", gecikti: "danger" };
 const FORMAT_LABEL = { pdf: "PDF", xlsx: "Excel", csv: "CSV" } as const;
 

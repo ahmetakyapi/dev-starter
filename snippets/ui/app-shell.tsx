@@ -323,7 +323,12 @@ export function AppShell({
             </button>
           ) : null}
 
-          <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 [scrollbar-width:thin]">
+          {/* While there is more below, the last rows fade out instead of being cut to a sliver.
+              A mask, not an overlay: the surface colour is a translucent wash and cannot cover. */}
+          <div
+            ref={watchMore}
+            className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 [scrollbar-width:thin] data-more:[mask-image:linear-gradient(to_bottom,black_calc(100%-2.5rem),transparent)]"
+          >
             <ShellNav groups={groups} current={current} collapsed={!open} density={density} />
           </div>
 
@@ -381,6 +386,21 @@ export function AppShell({
 }
 
 /** Etiket: DOM'da kalır (ekran okuyucu), görsel olarak solar; kap genişliği kırpar. */
+/** Ref callback: keeps `data-more` on a scroll box while content remains below the fold. */
+function watchMore(box: HTMLDivElement | null) {
+  if (!box) return;
+  const update = () => box.toggleAttribute("data-more", box.scrollHeight - box.scrollTop - box.clientHeight > 1);
+  // The box resizes with the window, its content when a group opens or closes.
+  const observer = new ResizeObserver(update);
+  observer.observe(box);
+  if (box.firstElementChild) observer.observe(box.firstElementChild);
+  box.addEventListener("scroll", update, { passive: true });
+  return () => {
+    observer.disconnect();
+    box.removeEventListener("scroll", update);
+  };
+}
+
 function Fade({ open, className, children }: { open: boolean; className?: string; children: ReactNode }) {
   return (
     <span className={cn("min-w-0 whitespace-nowrap transition-opacity duration-150 motion-reduce:transition-none", open ? "opacity-100 delay-75" : "opacity-0", className)}>

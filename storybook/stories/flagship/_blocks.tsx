@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Bell, Coffee, Flame, Inbox, LayoutDashboard, LogOut, MessageSquare, Package, Palette, Shield, SlidersHorizontal, Store } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -35,21 +37,21 @@ function BlockCell({ file, name, note, className, bodyClassName, children }: { f
 
 /* --- Sohbet uygulaması --------------------------------------------------- */
 
-const CURRENT = "#asistan";
+const CURRENT = "/asistan";
 const NAV: readonly ShellNavGroup[] = [
   {
     items: [
-      { href: "#pano", label: "Pano", icon: <LayoutDashboard /> },
-      { href: "#siparisler", label: "Siparişler", icon: <Inbox />, badge: 14 },
+      { href: "/pano", label: "Pano", icon: <LayoutDashboard /> },
+      { href: "/siparisler", label: "Siparişler", icon: <Inbox />, badge: 14 },
       { href: CURRENT, label: "Asistan", icon: <MessageSquare /> },
     ],
   },
   {
     label: "Atölye",
     items: [
-      { href: "#kavrum", label: "Kavurucu", icon: <Flame /> },
-      { href: "#stok", label: "Stok", icon: <Package /> },
-      { href: "#kafeler", label: "Kafeler", icon: <Store />, badge: 8 },
+      { href: "/kavrum", label: "Kavurucu", icon: <Flame /> },
+      { href: "/stok", label: "Stok", icon: <Package /> },
+      { href: "/kafeler", label: "Kafeler", icon: <Store />, badge: 8 },
     ],
   },
 ];
@@ -145,6 +147,55 @@ function ChatApp() {
   );
 }
 
+/** A place in the sidebar changes the current mark and the content; the other places are not separate pages here. */
+function SampleShell() {
+  const [current, setCurrent] = useState(CURRENT);
+  const place = NAV.flatMap((group) => group.items).find((item) => item.href === current)?.label;
+  return (
+    <div
+      className="contents"
+      onClick={(event) => {
+        const href = (event.target as HTMLElement).closest("a[href]")?.getAttribute("href");
+        if (!href || !NAV.some((group) => group.items.some((item) => item.href === href))) return;
+        event.preventDefault();
+        setCurrent(href);
+      }}
+    >
+      <AppShell
+        brand={{
+          name: BRAND.name,
+          href: CURRENT,
+          logo: (
+            <span className="inline-grid size-7 place-items-center rounded-sm bg-brand text-on-brand">
+              <Coffee className="!size-4" strokeWidth={2} />
+            </span>
+          ),
+        }}
+        groups={NAV}
+        current={current}
+        user={{ name: ME.name, detail: ME.role }}
+        userAction={<IconButton icon={LogOut} aria-label="Oturumu Kapat" size="sm" onClick={() => setCurrent("")} />}
+        searchLabel="Ara ya da Git"
+        contentAs="div"
+        className="h-[42rem] min-h-0 rounded-xl"
+      >
+        {current === CURRENT ? (
+          <ChatApp />
+        ) : (
+          <div className="grid h-full place-items-center p-6">
+            <EmptyState
+              title={current ? `${place} Burada Açılır` : "Oturum Kapatıldı"}
+              hint={current ? "Örnek kabuk: sayfanın içeriği bu alana gelir." : "Sohbet geçmişin hesabında duruyor."}
+              action={<Button size="sm" onClick={() => setCurrent(CURRENT)}>{current ? "Asistana Dön" : "Yeniden Giriş Yap"}</Button>}
+            />
+          </div>
+        )}
+      </AppShell>
+    </div>
+  );
+}
+
+
 /* --- Giriş ve ayarlar --------------------------------------------------- */
 
 async function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {
@@ -215,26 +266,7 @@ export function Blocks() {
         className="lg:col-span-2"
         bodyClassName="block p-2 sm:p-3"
       >
-        <AppShell
-          brand={{
-            name: BRAND.name,
-            href: "#pano",
-            logo: (
-              <span className="inline-grid size-7 place-items-center rounded-sm bg-brand text-on-brand">
-                <Coffee className="!size-4" strokeWidth={2} />
-              </span>
-            ),
-          }}
-          groups={NAV}
-          current={CURRENT}
-          user={{ name: ME.name, detail: ME.role }}
-          userAction={<IconButton icon={LogOut} aria-label="Oturumu Kapat" size="sm" />}
-          searchLabel="Ara ya da Git"
-          contentAs="div"
-          className="h-[42rem] min-h-0 rounded-xl"
-        >
-          <ChatApp />
-        </AppShell>
+        <SampleShell />
       </BlockCell>
 
       <BlockCell file="auth-card" name="Giriş Kartı" note="Sağlayıcı butonları, e-posta ve şifre; sunucu eylemine bağlanır, hatası alanın altında." bodyClassName="border border-line bg-page">
@@ -243,11 +275,11 @@ export function Blocks() {
           socialAction={async () => {
             await new Promise((resolve) => setTimeout(resolve, 600));
           }}
-          forgotHref="#sifre"
+          forgotHref="#b-auth-card"
           footer={
             <>
               Atölyende hesabın yok mu?{" "}
-              <Link href="#kayit" className="font-semibold text-strong underline-offset-4 hover:underline">
+              <Link href="#b-auth-card" className="font-semibold text-strong underline-offset-4 hover:underline">
                 Kaydol
               </Link>
             </>

@@ -231,7 +231,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
   const outage = openOutages().find((o) => (o.transformerIds ?? []).includes(id));
   const pct = l?.loadPct ?? 0;
   const tone = loadTone(pct);
-  const labels = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}:00`);
+  const labels = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, "0")}.00`);
   // Günün geçmemiş saatleri ölçülmedi: çizgi şu anki saatte biter.
   const today = transformerCurve(id, 0).map((v, h) => (h <= TODAY.getHours() ? v : null));
   const yest = transformerCurve(id, 1);
@@ -269,10 +269,10 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
             ) : null}
           </div>
         </Panel>
-        <Panel id="trafo-egri" title="24 Saatlik Yük" note={`Dünkü tepe saat ${String(peakHour).padStart(2, "0")}:00 · kapasiteye oran (%)`} className="lg:col-span-3">
+        <Panel id="trafo-egri" title="24 Saatlik Yük" note={`Dünkü tepe saat ${String(peakHour).padStart(2, "0")}.00 · kapasiteye oran (%)`} className="lg:col-span-3">
           <div className="p-4 sm:p-5">
             <AreaChart title={`${t.name} Gün İçi Doluluk`} labels={labels} series={[{ label: "Bugün", values: today, series: 1 }, { label: "Dün", values: yest, series: 3 }]} unit="%" valueFormat={{ maximumFractionDigits: 1 }} />
-            <UnitLegend className="mt-3" items={[{ label: "Bugün", series: 1, value: `${TODAY.getHours()}:00'a kadar` }, { label: "Dün", series: 3 }]} />
+            <UnitLegend className="mt-3" items={[{ label: "Bugün", series: 1, value: `${TODAY.getHours()}.00'a kadar` }, { label: "Dün", series: 3 }]} />
           </div>
         </Panel>
       </div>
@@ -298,7 +298,7 @@ function TransformerDetail({ id, go }: { id: string; go: PageProps["go"] }) {
             {mine.length ? (
               <>
                 <p className="flex items-center gap-2 text-base text-strong"><SunMedium aria-hidden className="size-4 text-warning" /> {mine.length} üretici · toplam {fmtNum(installed)} kW kurulu güç</p>
-                <p className="text-small text-muted">Öğle saatlerinde şebekeye verilen enerji trafo yükünü düşürür; akşam tepesinde katkı yoktur. Kurulu güç trafo kapasitesinin %{fmtDec((installed / t.kva) * 100, 1)}'i.</p>
+                <p className="text-small text-muted">Öğle saatlerinde şebekeye verilen enerji trafo yükünü düşürür; akşam tepesinde katkı yoktur. Kurulu gücün trafo kapasitesine oranı: %{fmtDec((installed / t.kva) * 100, 1)}.</p>
                 <ul role="list" className="grid gap-1 text-small">
                   {mine.map((p) => (
                     <li key={p.id} className="flex justify-between gap-3"><a href={href("producers", { id: p.id })} className="font-medium text-strong hover:underline">{customerOf(p.customerId).name}</a><span className="text-muted tabular-nums">{p.installedKw} kW</span></li>

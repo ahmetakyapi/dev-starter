@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useEffect, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { AttachmentTray, type AttachmentItem } from "@/components/ui/attachment-tray";
+import { Button } from "@/components/ui/Button";
 import { ChatComposer } from "@/components/ui/chat-composer";
 
 // token-ok: önizleme küçük resmi örnek görsel verisi
@@ -33,6 +34,26 @@ const meta = {
     },
   },
   args: { items: ITEMS, onRemove: fn() },
+  render: function Render(args) {
+    const [items, setItems] = useState(args.items);
+    return (
+      <div className="grid max-w-xl gap-2">
+        <AttachmentTray
+          {...args}
+          items={items}
+          onRemove={(id) => {
+            args.onRemove?.(id);
+            setItems((list) => list.filter((item) => item.id !== id));
+          }}
+        />
+        {items.length < args.items.length ? (
+          <Button variant="ghost" size="sm" className="justify-self-start" onClick={() => setItems(args.items)}>
+            Kaldırılanları Geri Al
+          </Button>
+        ) : null}
+      </div>
+    );
+  },
 } satisfies Meta<typeof AttachmentTray>;
 
 export default meta;
@@ -46,6 +67,8 @@ export const Default: Story = {
     await expect(canvas.getByText("sunum-notlari.md, %64 yüklendi")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Kaldır: takvim.xlsx" }));
     await expect(args.onRemove).toHaveBeenCalledWith("3");
+    await userEvent.click(canvas.getByRole("button", { name: "Kaldırılanları Geri Al" }));
+    await expect(canvas.getByRole("list", { name: "Ekler, 4 dosya" })).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Yüklemeyi İptal Et: sunum-notlari.md" })).toBeInTheDocument();
   },
 };

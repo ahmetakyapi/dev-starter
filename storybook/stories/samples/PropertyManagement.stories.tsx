@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MulkYonetimiPage } from "./_property";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Mülk ve Satıcı Yönetimi",
@@ -51,11 +52,17 @@ export const Vendors: Story = {
   tags: ["!autodocs"],
   name: "Satıcılar",
   args: { initialView: "saticilar" },
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Satıcılar/ })).toBeInTheDocument();
     await expect(canvas.getByText("Olağan Dışı Maliyet: Limanlı Loftlar")).toBeInTheDocument();
-  },
+
+    await userEvent.click(canvas.getByRole("button", { name: "Satıcı Ekle" }));
+    const dialog = within(await within(canvasElement.ownerDocument.body).findByRole("dialog"));
+    await userEvent.type(dialog.getByLabelText("Satıcı Adı"), "Deniz Boya");
+    await userEvent.click(dialog.getByRole("button", { name: "Satıcıyı Ekle" }));
+    await waitFor(() => expect(canvas.getByRole("button", { name: /Deniz Boya/, pressed: true })).toBeInTheDocument());
+  }),
 };
 
 export const Interaction: Story = {
@@ -66,5 +73,9 @@ export const Interaction: Story = {
     await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
     await expect(canvas.getByRole("button", { name: /Çınarlı Sitesi/ })).toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: /Papatya Evleri/ })).toBeNull();
+    // The side panel follows the filtered list.
+    await userEvent.click(canvas.getByRole("radio", { name: /Sağlıklı/ }));
+    await expect(canvas.queryByRole("heading", { name: "Çınarlı Sitesi" })).toBeNull();
+    await expect(canvas.getByRole("heading", { name: "Dokuma Sıraevleri" })).toBeInTheDocument();
   },
 };

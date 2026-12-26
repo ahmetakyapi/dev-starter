@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/heroes";
+import { Hero, isSceneHero } from "@/components/heroes";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
@@ -43,7 +43,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       <ScrollProgress />
       {/* Sunucu çerezi okumaz (sayfa statik); buton hidrasyondan hemen sonra
           `<html data-theme>`daki gerçek temaya geçer. */}
-      <SiteHeader initialTheme={DEFAULT_THEME} />
+      <SiteHeader initialTheme={DEFAULT_THEME} overScene={isSceneHero(variant)} />
       <main id="icerik">
         <Hero variant={variant} />
         <Logos />

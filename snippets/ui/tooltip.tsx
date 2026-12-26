@@ -3,7 +3,7 @@
 import { Popover } from "@base-ui/react/popover";
 import { Tooltip as Base } from "@base-ui/react/tooltip";
 import { Info } from "lucide-react";
-import type { ReactElement, ReactNode } from "react";
+import { useState, type ReactElement, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -53,10 +53,12 @@ type TooltipProps = {
 };
 
 export function Tooltip({ label, children, side = "top", delay = 500 }: TooltipProps) {
+  // Inside a native `<dialog>` (top layer) the bubble has to open in the dialog, else it is behind it.
+  const [host, setHost] = useState<HTMLElement | null>(null);
   return (
-    <Base.Root>
+    <Base.Root onOpenChange={(open, { trigger }) => open && setHost(trigger?.closest("dialog") ?? null)}>
       <Base.Trigger delay={delay} render={children} />
-      <Base.Portal>
+      <Base.Portal container={host ?? undefined}>
         <Base.Positioner side={side} sideOffset={8} collisionPadding={8} className="z-50">
           <Base.Popup className={cn(SURFACE, "rounded-lg px-2.5 py-1.5 text-small font-medium")}>{label}</Base.Popup>
         </Base.Positioner>
@@ -75,8 +77,9 @@ type InfoTipProps = {
 };
 
 export function InfoTip({ label, children, side = "top", className }: InfoTipProps) {
+  const [host, setHost] = useState<HTMLElement | null>(null);
   return (
-    <Popover.Root>
+    <Popover.Root onOpenChange={(open, { trigger }) => open && setHost(trigger?.closest("dialog") ?? null)}>
       <Popover.Trigger
         openOnHover
         delay={200}
@@ -89,7 +92,7 @@ export function InfoTip({ label, children, side = "top", className }: InfoTipPro
       >
         <Info aria-hidden strokeWidth={1.75} />
       </Popover.Trigger>
-      <Popover.Portal>
+      <Popover.Portal container={host ?? undefined}>
         <Popover.Positioner side={side} sideOffset={4} collisionPadding={12} className="z-50">
           <Popover.Popup className={cn(SURFACE, "w-[min(18rem,var(--available-width))] rounded-xl p-4 text-body")}>
             <Popover.Title className="text-small font-semibold text-strong">{label}</Popover.Title>

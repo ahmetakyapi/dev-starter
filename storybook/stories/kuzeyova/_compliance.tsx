@@ -57,7 +57,7 @@ const roleLabel = (id: string) => ROLES.find((r) => r.id === id)?.label ?? id;
 const dayLabel = (key: string) => new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(parseDay(key));
 
 const DECIDE_ERROR: Record<string, string> = {
-  "kendi-istegi": "İsteği açan kişi kendi isteğini onaylayamaz. Başka bir kullanıcı olarak giriş yapın (Oturum ve Güvenlik).",
+  "kendi-istegi": "İsteği açan kişi kendi isteğini onaylayamaz. Başka bir kullanıcı olarak giriş yap (Oturum ve Güvenlik).",
   yetki: "Bu rolün bu işlemi onaylama yetkisi yok.",
   bulunamadi: "Onay kaydı bulunamadı.",
   "karar-verilmis": "Bu isteğe zaten karar verilmiş.",

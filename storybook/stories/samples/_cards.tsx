@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowUp, Sparkles } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Dialog } from "@/components/ui/dialog";
 import { ArtMat } from "@/components/ui/art-mat";
 import { Orb, OrbCarousel } from "@/components/ui/orb";
 import { Eyebrow } from "@/components/ui/section-heading";
@@ -20,6 +21,25 @@ import { cn } from "@/lib/utils";
  */
 
 const CARD = "relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-overlay shadow-raised ring-1 ring-inset ring-line-soft";
+/** A card button that opens what it promises in a dialog. */
+function ReadMore({ label, title, paragraphs, className }: { label: string; title: string; paragraphs: readonly string[]; className: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className={className} onClick={() => setOpen(true)}>
+        {label}
+      </button>
+      <Dialog open={open} onOpenChange={setOpen} size="md" title={title}>
+        <div className="grid gap-3 text-base text-body">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Dialog>
+    </>
+  );
+}
+
 const CTA_BTN = "inline-flex h-11 items-center justify-center rounded-xl bg-cta px-5 text-base font-medium text-on-brand shadow-cta outline-none transition-[translate] hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
 
 /** Köşe ayraçları: boş alanı "kadraj" gibi çerçeveler (kartın odak nesnesi içinde durur). */
@@ -46,9 +66,12 @@ export function BigPictureCard() {
           <Orb variant="globe" size={150} />
         </Brackets>
         <p className="max-w-[34ch] text-read text-muted">Ekibimizin ve ortaklarımızın yapay zeka araştırmalarını buradan takip et.</p>
-        <a href="#fiyat" className={CTA_BTN}>
-          Devamını Oku
-        </a>
+        <ReadMore
+          label="Devamını Oku"
+          title="Büyük Resmi Gör"
+          className={CTA_BTN}
+          paragraphs={["Bu ay küçük modellerin uzun belgelerde ne kadar geri kaldığını ölçtük.", "Fark, belge parçalara ayrılıp her parçanın özeti sırayla verildiğinde büyük ölçüde kapanıyor.", "Yöntemi ve ölçüm kümesini ortaklarımızla birlikte güncelliyoruz."]}
+        />
       </div>
       <ArtMat variant="smear" pad="sm" className="mt-auto h-48 rounded-none sm:rounded-none" />
     </article>
@@ -100,9 +123,12 @@ export function ImpactCard() {
           <p className="text-base text-strong">
             <span className="text-muted">Geliştiren</span> KUZEY LAB
           </p>
-          <a href="#fiyat" className={cn(CTA_BTN, "h-9 w-fit rounded-lg px-4 text-small whitespace-nowrap")}>
-            Çalışmayı İncele
-          </a>
+          <ReadMore
+            label="Çalışmayı İncele"
+            title="Kuzey Lab Çalışması"
+            className={cn(CTA_BTN, "h-9 w-fit rounded-lg px-4 text-small whitespace-nowrap")}
+            paragraphs={["1,3 milyar video karesi 12 milyon etikete indirildi.", "Etiketleme önce otomatik yapılıyor, güveni düşük kareler insana gidiyor.", "Kurulum iki haftada tamamlandı."]}
+          />
         </div>
         <dl className="grid gap-1.5 @xs:text-right">
           {[
@@ -186,19 +212,35 @@ export function ThinkingCard() {
 
 /* 6 — Cam soru kutusu: koyu, akışkan dokunun üstünde buzlu cam giriş. */
 export function AskCard() {
+  const [question, setQuestion] = useState("");
+  const [reply, setReply] = useState<{ asked: string; done: boolean } | null>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <article className={cn(CARD, "min-h-56 bg-cta-deep")}>
       <ArtMat variant="smear" pad="lg" className="absolute inset-0 rounded-none opacity-80 sm:rounded-none" />
       <span aria-hidden className="absolute inset-0 bg-scrim" />
-      <form className="relative m-auto flex w-[min(100%-2.5rem,22rem)] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--on-brand)_16%,transparent)] py-1.5 pr-1.5 pl-5 ring-1 ring-inset ring-[color-mix(in_srgb,var(--on-brand)_30%,transparent)] backdrop-blur-md" onSubmit={(e) => e.preventDefault()}>
+      <form className="relative m-auto flex w-[min(100%-2.5rem,22rem)] items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--on-brand)_16%,transparent)] py-1.5 pr-1.5 pl-5 ring-1 ring-inset ring-[color-mix(in_srgb,var(--on-brand)_30%,transparent)] backdrop-blur-md" onSubmit={(e) => {
+          e.preventDefault();
+          const asked = question.trim();
+          if (!asked) return field.current?.focus();
+          setQuestion("");
+          setReply({ asked, done: false });
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => setReply({ asked, done: true }), 900);
+        }}>
         <label htmlFor="kart-sor" className="sr-only">
           Asistana sor
         </label>
-        <input id="kart-sor" placeholder="Bir şey sor…" className="min-w-0 flex-1 bg-transparent text-read text-on-brand outline-none placeholder:text-[color-mix(in_srgb,var(--on-brand)_70%,transparent)]" />
+        <input ref={field} id="kart-sor" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Bir şey sor…" className="min-w-0 flex-1 bg-transparent text-read text-on-brand outline-none placeholder:text-[color-mix(in_srgb,var(--on-brand)_70%,transparent)]" />
         <button type="submit" aria-label="Gönder" className="grid size-9 place-items-center rounded-full bg-on-brand text-primary outline-none focus-visible:ring-2 focus-visible:ring-line-focus">
           <ArrowUp aria-hidden className="size-4" />
         </button>
       </form>
+      <p role="status" className="absolute inset-x-6 bottom-4 text-center text-small text-on-brand empty:hidden">
+        {reply ? (reply.done ? `“${reply.asked}” için kısa yanıt: ekip bu konuyu haftalık notlarda ele aldı.` : "Yanıt hazırlanıyor…") : ""}
+      </p>
     </article>
   );
 }

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { CaseStudyCard, FannedShots } from "@/components/ui/case-study-card";
 import { DeviceFrame } from "@/components/ui/device-frame";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 import { AppIcon, AppraiseScreen, CardListScreen, ICONS, RoutineScreen, ScanScreen } from "./_screens";
 
 function Cta({ href, children }: { href: string; children: string }) {
@@ -12,6 +13,12 @@ function Cta({ href, children }: { href: string; children: string }) {
     </a>
   );
 }
+
+const CASES: Record<string, readonly [string, string]> = {
+  "#kartlik": ["Kartlık Vakası", "Sorun: kartvizitler çekmecede kayboluyordu. Çözüm: tek dokunuşla tarama ve rehbere yazma. Altı haftada yayında."],
+  "#cilt-defteri": ["Cilt Defteri Vakası", "Sorun: rutin ikinci haftada bırakılıyordu. Çözüm: sabah ve akşam iki adımlık liste, kaçan güne ceza yok."],
+  "#antika-goz": ["Antika Göz Vakası", "Sorun: pazarda eşyanın dönemi bilinmiyordu. Çözüm: fotoğraftan dönem tahmini ve benzer satış kayıtları."],
+};
 
 const meta = {
   title: "Bileşenler/Kart ve Vitrin/Vaka Çalışması Kartı",
@@ -26,6 +33,16 @@ const meta = {
           "Uygulama ya da ürün portfolyosunda tek işin büyük kartı: simge, ürün adı, kalın sonuç cümlesi, kısa açıklama, kıl çizgilerle ayrılmış ölçüm satırı (puan beş yıldızla, `aria-label=\"5 üzerinden 4,6\"`), eylem; yanında `FannedShots` ile üst üste dizilmiş ekranlar. `reverse` görseli sola alır. Telefonda görsel üstte, ölçümler 2 × 2 ve çizgisiz. Doğrulanamayan sayı `sample` ile \"ÖRNEK\" künyesi taşır (guides/08). Sunucu bileşeni. Işıltı turu.",
       },
     },
+  },
+  render: function Render(args) {
+    const href = (args.action as { props?: { href?: string } } | undefined)?.props?.href ?? "";
+    const [title, text] = CASES[href] ?? [];
+    return (
+      <>
+        <CaseStudyCard {...args} />
+        {title ? <Targets className="sm:grid-cols-1" items={[[href.slice(1), title, text]]} /> : null}
+      </>
+    );
   },
   args: {
     icon: <AppIcon>{ICONS.kartlik}</AppIcon>,
@@ -69,6 +86,7 @@ export const Default: Story = {
     await expect(within(card).getByText("ÖRNEK")).toBeVisible();
     // Ekranlar süs: ağaçta yok.
     await expect(card.querySelector(".ui-device")?.closest("[aria-hidden]")).not.toBeNull();
+    await expectLinksLand(canvasElement);
   },
 };
 

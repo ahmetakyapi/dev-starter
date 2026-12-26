@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState, type ComponentProps, type ReactNode } from "react";
+import { Button } from "@/components/ui/Button";
 import { AtSign } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { NoteCard, NoteList, NoteMedia } from "@/components/ui/note-card";
@@ -17,6 +19,78 @@ function Tabs() {
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** A note with working actions: reply opens a box, repost counts you in, play runs the scene. */
+function LiveNote(props: ComponentProps<typeof NoteCard> & { scene?: ReactNode; sceneLabel?: string }) {
+  const { scene, sceneLabel = "", ...note } = props;
+  const [writing, setWriting] = useState(false);
+  const [mine, setMine] = useState<string[]>([]);
+  const [reposted, setReposted] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="grid gap-2">
+      <NoteCard
+        {...note}
+        replies={(note.replies ?? 0) + mine.length}
+        reposts={(note.reposts ?? 0) + (reposted ? 1 : 0)}
+        onReply={() => setWriting((open) => !open)}
+        onRepost={() => setReposted((value) => !value)}
+        media={
+          scene ? (
+            <NoteMedia label={sceneLabel} onPlay={playing ? undefined : () => setPlaying(true)}>
+              {scene}
+              {playing ? (
+                <button type="button" onClick={() => setPlaying(false)} className="absolute right-2 bottom-2 min-h-11 rounded-full bg-overlay px-4 text-small font-medium text-strong shadow-raised">
+                  Durdur
+                </button>
+              ) : null}
+            </NoteMedia>
+          ) : (
+            note.media
+          )
+        }
+      />
+      {reposted ? (
+        <p role="status" className="px-2 text-small text-muted">
+          Kendi akışında paylaştın. Geri almak için aynı butona bas.
+        </p>
+      ) : null}
+      {playing ? (
+        <p role="status" className="px-2 text-small text-muted">
+          Oynatılıyor: {sceneLabel}
+        </p>
+      ) : null}
+      {mine.map((text, i) => (
+        <p key={i} className="ml-8 rounded-xl bg-surface px-3 py-2 text-base text-body">
+          <span className="font-medium text-strong">Sen: </span>
+          {text}
+        </p>
+      ))}
+      {writing ? (
+        <form
+          className="ml-8 flex gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const text = String(new FormData(event.currentTarget).get("yanit") ?? "").trim();
+            if (!text) return;
+            setMine((list) => [...list, text]);
+            setWriting(false);
+          }}
+        >
+          <input
+            name="yanit"
+            aria-label="Yanıtın"
+            required
+            autoFocus
+            onKeyDown={(event) => event.key === "Escape" && setWriting(false)}
+            className="min-h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-surface-sunken px-3 text-base text-strong focus-visible:border-line-focus focus-visible:shadow-focus"
+          />
+          <Button type="submit">Yanıtla</Button>
+        </form>
+      ) : null}
     </div>
   );
 }
@@ -44,7 +118,7 @@ const meta = {
   },
   render: (args) => (
     <Frame width="md">
-      <NoteCard {...args} />
+      <LiveNote {...args} />
     </Frame>
   ),
 } satisfies Meta<typeof NoteCard>;
@@ -68,24 +142,21 @@ export const Feed: Story = {
   render: () => (
     <Frame width="md">
       <NoteList label="Notlar">
-        <NoteCard author={AUTHOR} time="2026-11-27T08:00:00" now={NOW} source={<AtSign />} sourceLabel="İlk yayımlandığı yer" likes={6} replies={1}>
+        <LiveNote author={AUTHOR} time="2026-11-27T08:00:00" now={NOW} source={<AtSign />} sourceLabel="İlk yayımlandığı yer" likes={6} replies={1}>
           {"sekmelerde seçili zemin aralarında gezince daha yumuşak.\n\ntek hap hem yerini hem genişliğini yayla değiştirir.\nyay sertliği: 260\nsönüm oranı: 0,725"}
-        </NoteCard>
-        <NoteCard
+        </LiveNote>
+        <LiveNote
           author={AUTHOR}
           time="2026-11-16T09:00:00"
           now={NOW}
           likes={220}
           liked
           replies={14}
-          media={
-            <NoteMedia label="Sekme geçişi" onPlay={() => {}}>
-              <Tabs />
-            </NoteMedia>
-          }
+          sceneLabel="Sekme geçişi"
+          scene={<Tabs />}
         >
           {"kenar çubuğu yerinde kalsın, içerik üstünden kaysın. daha az yarışan hareket, daha az zıplama."}
-        </NoteCard>
+        </LiveNote>
       </NoteList>
     </Frame>
   ),
@@ -93,6 +164,10 @@ export const Feed: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("region", { name: "Notlar" })).toBeInTheDocument();
     await expect(canvas.getAllByRole("article")).toHaveLength(2);
-    await expect(canvas.getByRole("button", { name: "Oynat: Sekme geçişi" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Oynat: Sekme geçişi" }));
+    await expect(canvas.getByText("Oynatılıyor: Sekme geçişi")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Yanıtla, 1 yanıt" }));
+    await userEvent.type(canvas.getByRole("textbox", { name: "Yanıtın" }), "Katılıyorum{Enter}");
+    await expect(canvas.getByRole("button", { name: "Yanıtla, 2 yanıt" })).toBeInTheDocument();
   },
 };

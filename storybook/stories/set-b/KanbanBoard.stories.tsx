@@ -1,9 +1,47 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState, type ComponentProps } from "react";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
-import { KanbanBoard, type KanbanColumn } from "@/components/ui/kanban-board";
+import { Sheet } from "@/components/ui/sheet";
+import { KanbanBoard, type KanbanCard, type KanbanColumn } from "@/components/ui/kanban-board";
 import { Gallery } from "../_lib/Frame";
 import { GrafikHucre, Sahne } from "../charts/_stage";
 import { BUGUN, SPRINT } from "./_data";
+
+const dueDay = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
+
+/** Pressing a card opens its details beside the board. @live KanbanBoard */
+function LiveBoard({ onCardOpen, ...props }: ComponentProps<typeof KanbanBoard>) {
+  const [card, setCard] = useState<KanbanCard | null>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <KanbanBoard
+        {...props}
+        onCardOpen={(next) => {
+          setCard(next);
+          setOpen(true);
+          onCardOpen?.(next);
+        }}
+      />
+      <Sheet open={open} onOpenChange={setOpen} side="right" title={card?.title ?? ""} description={card?.id}>
+        <dl className="grid gap-4 text-base">
+          <div>
+            <dt className="text-small text-muted">Sorumlu</dt>
+            <dd className="text-strong">{card?.assignee?.name ?? "Atanmadı"}</dd>
+          </div>
+          <div>
+            <dt className="text-small text-muted">Son Tarih</dt>
+            <dd className="text-strong">{card?.due ? dueDay.format(new Date(card.due)) : "Yok"}</dd>
+          </div>
+          <div>
+            <dt className="text-small text-muted">Etiketler</dt>
+            <dd className="text-strong">{card?.tags?.map((tag) => tag.label).join(", ") || "Yok"}</dd>
+          </div>
+        </dl>
+      </Sheet>
+    </>
+  );
+}
 
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Kanban Panosu",
@@ -32,7 +70,7 @@ const meta = {
   },
   render: (args) => (
     <Sahne width="xl">
-      <KanbanBoard {...args} />
+      <LiveBoard {...args} />
     </Sahne>
   ),
 } satisfies Meta<typeof KanbanBoard>;
@@ -169,16 +207,16 @@ export const AllVariants: Story = {
   render: () => (
     <Gallery cols={2}>
       <GrafikHucre label="Uyarı: sınır aşılınca sayaç kırmızı">
-        <KanbanBoard label="Uyarı modlu pano" today={BUGUN} defaultColumns={[SPRINT[1], SPRINT[2]]} />
+        <LiveBoard label="Uyarı modlu pano" today={BUGUN} defaultColumns={[SPRINT[1], SPRINT[2]]} />
       </GrafikHucre>
       <GrafikHucre label="Engel: dolu kolona bırakılmaz">
-        <KanbanBoard label="Engel modlu pano" today={BUGUN} limitMode="block" defaultColumns={[SPRINT[0], { ...SPRINT[1], limit: 2 }]} />
+        <LiveBoard label="Engel modlu pano" today={BUGUN} limitMode="block" defaultColumns={[SPRINT[0], { ...SPRINT[1], limit: 2 }]} />
       </GrafikHucre>
       <GrafikHucre label="Bitti kolonu: gecikme gösterilmez">
-        <KanbanBoard label="Bitti kolonlu pano" today={BUGUN} defaultColumns={[SPRINT[3], { ...SPRINT[3], id: "done-2", title: "Arşiv", cards: [] }]} />
+        <LiveBoard label="Bitti kolonlu pano" today={BUGUN} defaultColumns={[SPRINT[3], { ...SPRINT[3], id: "done-2", title: "Arşiv", cards: [] }]} />
       </GrafikHucre>
       <GrafikHucre label="Boş kolonlar">
-        <KanbanBoard label="Boş pano" today={BUGUN} defaultColumns={[BOS[0], BOS[1]]} />
+        <LiveBoard label="Boş pano" today={BUGUN} defaultColumns={[BOS[0], BOS[1]]} />
       </GrafikHucre>
     </Gallery>
   ),

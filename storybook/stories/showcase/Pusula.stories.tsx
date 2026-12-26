@@ -189,6 +189,16 @@ export const TicketDetail: Story = {
     const sheet = await within(canvasElement).findByRole("dialog", { name: TICKETS[0].subject });
     await userEvent.click(within(sheet).getByRole("tab", { name: /Olay Akışı/ }));
     await expect(within(sheet).getByRole("heading", { name: "Olay Akışı" })).toBeInTheDocument();
+    // An action appends to the flow without rewriting it; undo removes only what it added.
+    const flow = () => within(sheet).getByRole("tab", { name: /Olay Akışı/ }).textContent;
+    const seeded = flow();
+    await userEvent.click(within(sheet).getByRole("button", { name: "Talebi Sonuçlandır" }));
+    await userEvent.click(await within(document.body).findByRole("button", { name: "Beklemeye Al" }));
+    await within(sheet).findByText("Beklemeye Alındı");
+    await expect(within(sheet).getByText("Acil Olarak İşaretlendi")).toBeInTheDocument();
+    await userEvent.click(await within(document.body).findByRole("button", { name: "Geri Al" }));
+    await waitFor(() => expect(within(sheet).queryByText("Beklemeye Alındı")).toBeNull());
+    await expect(flow()).toBe(seeded);
     // Onaylanan taslak talebe işler: durum değişir, metin kalır, onay butonu geri gelmez.
     await userEvent.click(within(sheet).getByRole("tab", { name: "Genel" }));
     await userEvent.click(within(sheet).getByRole("button", { name: "Taslağı Onayla" }));
@@ -337,6 +347,11 @@ export const Notifications: Story = {
     await waitFor(async () => expect((await within(document.body).findAllByText(/İndirim Onaylandı/)).length).toBeGreaterThanOrEqual(2));
     await userEvent.click(canvas.getByRole("button", { name: "Tercihler" }));
     const sheet = await canvas.findByRole("dialog", { name: "Bildirim Tercihleri" });
+    // The toast still on screen sits above the drawer's action bar, not on its main button.
+    await waitFor(() => {
+      const region = within(document.body).getByRole("region", { name: "Bildirimler" });
+      return expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(sheet.querySelector("footer")!.getBoundingClientRect().top);
+    });
     const column = within(sheet).getByRole("checkbox", { name: "SMS: bütün olaylar" });
     await userEvent.click(column);
     await expect(within(sheet).getByRole("checkbox", { name: "Onay İstekleri, SMS" })).toBeChecked();

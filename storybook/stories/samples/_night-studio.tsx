@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -29,6 +29,7 @@ import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Avatar } from "@/components/ui/avatar";
 import { CaseStudyCard, FannedShots } from "@/components/ui/case-study-card";
 import { DeviceFrame } from "@/components/ui/device-frame";
+import { Dialog } from "@/components/ui/dialog";
 import { EclipseHorizon } from "@/components/ui/eclipse-horizon";
 import { FlankCard, FlankShowcase } from "@/components/ui/flank-showcase";
 import { IsoGrid } from "@/components/ui/iso-grid";
@@ -448,6 +449,8 @@ const WORKS = [
 ] as const;
 
 export function StudioWorks() {
+  const [open, setOpen] = useState<string | null>(null);
+  const study = WORKS.find((work) => work.name === open);
   return (
     <section id="İşler" aria-labelledby="gs-isler" className={SECTION}>
       <TwoLine id="gs-isler" eyebrow="Seçilmiş İşler" first="Yaptıklarımız" second="Sözümüzün Kanıtı" lead="Farklı pazarlarda kurucularla tasarladığımız, kurduğumuz ve büyüttüğümüz ürünlerden bir seçki." />
@@ -463,9 +466,9 @@ export function StudioWorks() {
             description={work.description}
             metrics={work.metrics}
             action={
-              <a href={`#${work.name}`} className={CTA}>
+              <button type="button" className={CTA} onClick={() => setOpen(work.name)}>
                 {work.name} Uygulamasını İncele <ArrowUpRight aria-hidden className="size-4" />
-              </a>
+              </button>
             }
             media={
               <FannedShots label={`${work.name} ekranları`}>
@@ -479,6 +482,27 @@ export function StudioWorks() {
           />
         ))}
       </div>
+      <Dialog open={!!study} onOpenChange={(next) => !next && setOpen(null)} size="md" title={study?.name ?? ""} description={study?.result}>
+        {study ? (
+          <div className="grid gap-4">
+            <p className="text-base text-body">{study.description}</p>
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 text-base">
+              {study.metrics.map((metric) => {
+                const label = "label" in metric ? metric.label : "caption" in metric ? metric.caption : "";
+                return (
+                  <div key={label} className="contents">
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="text-end font-medium text-strong">{metric.value}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <a href="#gorusme" onClick={() => setOpen(null)} className={cn(CTA, "justify-self-start")}>
+              Benzerini Konuşalım
+            </a>
+          </div>
+        ) : null}
+      </Dialog>
     </section>
   );
 }
@@ -609,7 +633,7 @@ export function StudioClosing() {
         tagline="Mobil uygulama tasarlar, geliştirir, yayımlar ve büyütürüz."
         columns={[
           { title: BRAND.name, links: ["Nasıl Çalışır", "Hizmetler", "İşler"].map((label) => ({ label, href: `#${label}` })) },
-          { title: "Bilgi", links: ["SSS", "Hakkımızda", "İletişim"].map((label) => ({ label, href: `#${label}` })) },
+          { title: "Bilgi", links: [{ label: "SSS", href: "#SSS" }, { label: "İletişim", href: "#gorusme" }] },
         ]}
         legal={`© 2026 ${BRAND.name} Stüdyo`}
       />

@@ -17,7 +17,7 @@ import {
   RefreshCw,
   CalendarClock,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { DismissibleAnnouncement, Announcement } from "@/components/ui/announcement";
 import { BannerAlert } from "@/components/ui/banner-alert";
 import { Carousel } from "@/components/ui/carousel";
@@ -106,6 +106,26 @@ export default function Page() {
   const [banner, setBanner] = useState(true);
   const [starred, setStarred] = useState(true);
   const [upload, setUpload] = useState(64);
+  const [plan, setPlan] = useState(false);
+  const [bank, setBank] = useState<"broken" | "busy" | "retry" | "ok">("broken");
+  const bankTries = useRef(0);
+  const [summaryCard, setSummaryCard] = useState(true);
+  const [panel, setPanel] = useState(false);
+  const [entry, setEntry] = useState<{ via: "google" | "mail"; done: boolean } | null>(null);
+
+  // The first try fails on purpose: the retry path is part of the example.
+  function reconnect() {
+    setBank("busy");
+    window.setTimeout(() => {
+      bankTries.current += 1;
+      setBank(bankTries.current === 1 ? "retry" : "ok");
+    }, 900);
+  }
+
+  function signIn(via: "google" | "mail") {
+    setEntry({ via, done: false });
+    window.setTimeout(() => setEntry({ via, done: true }), 900);
+  }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
@@ -202,7 +222,11 @@ export default function Page() {
                 tone="warning"
                 title="Deneme Süreniz 4 Gün Sonra Bitiyor"
                 description="Panolarınız silinmez; yalnızca düzenleme kapanır."
-                actions={<button className={SECONDARY}>Plan Seç</button>}
+                actions={
+                  <button type="button" className={SECONDARY} aria-expanded={plan} onClick={() => setPlan((open) => !open)}>
+                    Plan Seç
+                  </button>
+                }
                 onDismiss={() => setBanner(false)}
               />
             ) : (
@@ -210,16 +234,48 @@ export default function Page() {
                 Uyarıyı Geri Getir
               </button>
             )}
+            {plan && banner ? (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl bg-overlay p-3 shadow-raised">
+                <span className="me-auto text-base text-body">Aylık plan seç, deneme biter bitmez başlasın.</span>
+                {["Başlangıç · ₺249", "Ekip · ₺749"].map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className={SECONDARY}
+                    onClick={() => {
+                      setBanner(false);
+                      setPlan(false);
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            {bank === "ok" ? (
+              <BannerAlert
+                tone="success"
+                title="Banka Yeniden Bağlandı"
+                description="28 Eki’den beri gelmeyen 37 işlem alındı."
+                onDismiss={() => setBank("broken")}
+              />
+            ) : (
             <BannerAlert
               tone="danger"
               title="Banka Eşitlemesi Başarısız"
-              description="Banka bağlantısının süresi doldu; son işlemler 28 Eki’den beri gelmiyor."
+              description={
+                bank === "retry"
+                  ? "Banka yanıt vermedi. Bağlantı açılmadı; yeniden dene."
+                  : "Banka bağlantısının süresi doldu; son işlemler 28 Eki’den beri gelmiyor."
+              }
               actions={
-                <button className={SECONDARY}>
-                  <RefreshCw aria-hidden className="size-4" /> Yeniden Bağla
+                <button type="button" className={SECONDARY} disabled={bank === "busy"} onClick={reconnect}>
+                  <RefreshCw aria-hidden className={bank === "busy" ? "size-4 motion-safe:animate-spin" : "size-4"} />
+                  {bank === "busy" ? "Bağlanıyor" : bank === "retry" ? "Yeniden Dene" : "Yeniden Bağla"}
                 </button>
               }
             />
+            )}
             <BannerAlert tone="success" title="Eylül Kapanışı Tamamlandı" description="214 işlem eşleşti, fark yok." />
             <BannerAlert tone="info" title="Kur Bilgisi TCMB’den 15.30’da Güncellenir" />
           </div>
@@ -305,26 +361,50 @@ export default function Page() {
         </Showcase>
 
         <Showcase name="Kapat Butonu" summary="Görsel 28–32 piksel, dokunma alanı 44; halka dairenin çevresinde.">
-          <div className="flex items-center gap-8">
-            <div className="relative w-56 rounded-xl bg-overlay p-4 shadow-raised">
-              <div className="absolute top-3 right-3">
-                <CloseButton aria-label="Kartı Kapat" />
+          <div className="flex w-full flex-wrap items-center justify-center gap-6">
+            {summaryCard ? (
+              <div className="relative w-56 rounded-xl bg-overlay p-4 shadow-raised">
+                <div className="absolute top-3 right-3">
+                  <CloseButton aria-label="Kartı Kapat" onClick={() => setSummaryCard(false)} />
+                </div>
+                <p className="pr-8 text-base font-semibold text-strong">Haftalık Özet</p>
+                <p className="mt-1 text-small text-muted">Satışlar geçen haftaya göre %6,2 arttı.</p>
               </div>
-              <p className="pr-8 text-base font-semibold text-strong">Haftalık Özet</p>
-              <p className="mt-1 text-small text-muted">Satışlar geçen haftaya göre %6,2 arttı.</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <CloseButton aria-label="Paneli Kapat" size="sm" />
-              <CloseButton aria-label="Devre Dışı Kapat" disabled />
-            </div>
+            ) : (
+              <button type="button" className={SECONDARY} onClick={() => setSummaryCard(true)}>
+                Kartı Geri Getir
+              </button>
+            )}
+            {panel ? (
+              <div className="flex w-56 items-center gap-2 rounded-xl bg-surface-raised py-1 pr-1 pl-4">
+                <p className="me-auto text-base text-body">3 yeni yorum</p>
+                <CloseButton aria-label="Paneli Kapat" size="sm" onClick={() => setPanel(false)} />
+              </div>
+            ) : (
+              <button type="button" className={SECONDARY} onClick={() => setPanel(true)}>
+                Yorum Panelini Aç
+              </button>
+            )}
+            <CloseButton aria-label="Devre Dışı Kapat" disabled />
           </div>
         </Showcase>
 
         <Showcase name="Ayırıcı (Divider)" summary="Yatay, dikey ve ortasında etiketli; etiket ekran okuyucuda kaybolmaz.">
           <div className="grid w-full max-w-xs gap-4">
-            <button className={SECONDARY + " justify-center"}>Google ile Giriş Yap</button>
+            <button type="button" className={SECONDARY + " justify-center"} disabled={entry?.done === false} onClick={() => signIn("google")}>
+              Google ile Giriş Yap
+            </button>
             <Divider label="Ya da" />
-            <button className={SECONDARY + " justify-center"}>E-postayla Devam Et</button>
+            <button type="button" className={SECONDARY + " justify-center"} disabled={entry?.done === false} onClick={() => signIn("mail")}>
+              E-postayla Devam Et
+            </button>
+            <p role="status" className="min-h-6 text-center text-small text-body">
+              {entry === null
+                ? ""
+                : entry.via === "google"
+                  ? entry.done ? "Google hesabınla giriş yapıldı." : "Google’a bağlanılıyor…"
+                  : entry.done ? "Giriş bağlantısı e-postana gönderildi." : "Bağlantı gönderiliyor…"}
+            </p>
             <div className="mt-2 flex h-9 items-center justify-center gap-3 text-small text-muted">
               <span>Taslak</span>
               <Divider orientation="vertical" />

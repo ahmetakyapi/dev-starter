@@ -34,6 +34,9 @@ export const Filtering: Story = {
     const list = canvas.getByRole("region", { name: "Talepler" });
     await waitFor(() => expect(within(list).getByText("3 talep")).toBeVisible());
     await expect(within(list).queryByText("İadem Onaylandı ama Hesabıma Geçmedi")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Ertele" }));
+    await expect(await canvas.findByText(/yarın 09:00'a ertelendi/)).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Geri Al" }));
   },
 };
 

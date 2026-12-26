@@ -166,4 +166,8 @@ export const Footer: Story = {
       <SiteFooter />
     </div>
   ),
+  // Alone it has nowhere to scroll to; in the catalog a press says which section it goes to.
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("link", { name: "Fiyatlar" })).toHaveAttribute("href", "#fiyatlar");
+  },
 };

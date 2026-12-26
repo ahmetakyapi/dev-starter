@@ -5,6 +5,7 @@ import { ScatterChart } from "@/components/ui/scatter-chart";
 import { Gallery } from "../_lib/Frame";
 import { Donem, GrafikHucre, Sahne } from "../charts/_stage";
 import { KAMPANYALAR, KANALLAR, sayi, toplam } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const HARCAMA = { label: "Harcama", unit: "bin ₺" };
 const KAYIT = { label: "Yeni Kayıt", unit: "kayıt" };
@@ -62,7 +63,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("figure [aria-live]");
     const plot = canvas.getByRole("group", { name: /ok tuşlarıyla/ });
@@ -75,7 +76,7 @@ export const Default: Story = {
     plot.focus();
     await userEvent.keyboard("{Home}");
     await expect(live).toHaveTextContent(/^Kullanıcı Hikayeleri \(Sosyal Medya\)/);
-  },
+  }),
 };
 
 export const UniformSize: Story = {

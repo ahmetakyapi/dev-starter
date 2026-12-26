@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { SearchX } from "lucide-react";
+import { CircleCheck, SearchX } from "lucide-react";
+import { useState, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, fn, userEvent, within } from "storybook/test";
 import ErrorBoundary from "@/app/error";
 import GlobalError from "@/app/global-error";
 import NotFound from "@/app/not-found";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
@@ -59,12 +60,45 @@ export const NotFoundPage: Story = {
   },
 };
 
+/** The retry works here: the page comes back, and the error can be brought back to look again. */
+function Recovering({ retry, ...args }: ComponentProps<typeof ErrorBoundary>) {
+  const [fine, setFine] = useState(false);
+  if (!fine) {
+    return (
+      <ErrorBoundary
+        {...args}
+        retry={() => {
+          retry();
+          setFine(true);
+        }}
+      />
+    );
+  }
+  return (
+    <main className="grid min-h-dvh place-items-center p-6">
+      <EmptyState
+        icon={<CircleCheck />}
+        title="Sayfa Yeniden Açıldı"
+        hint="Hata geçiciydi. İkinci denemede de sürerse kimliğiyle destek ekibine yaz."
+        action={
+          <Button variant="secondary" onClick={() => setFine(false)}>
+            Hatayı Geri Getir
+          </Button>
+        }
+      />
+    </main>
+  );
+}
+
 export const ErrorPage: Story = {
   name: "Hata",
+  render: (args) => <Recovering {...args} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.getByText("Hata Kimliği 3170429855")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Tekrar Dene" }));
     await expect(args.retry).toHaveBeenCalledOnce();
+    await userEvent.click(await canvas.findByRole("button", { name: "Hatayı Geri Getir" }));
     await expect(canvas.getByText("Hata Kimliği 3170429855")).toBeInTheDocument();
   },
 };

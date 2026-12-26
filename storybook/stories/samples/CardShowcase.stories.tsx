@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, within } from "storybook/test";
 import { CardShowcase } from "./_cards";
 
 const meta = {
@@ -32,5 +32,8 @@ export const Overview: Story = {
     await expect(canvas.getByRole("button", { name: "Dünya" })).toHaveAttribute("aria-pressed", "true");
     // Clicking below the fold scrolls the canvas; leave the story at the top.
     window.scrollTo(0, 0);
+    await userEvent.click(canvas.getByRole("button", { name: "Devamını Oku" }));
+    const read = within(await screen.findByRole("dialog", { name: "Büyük Resmi Gör" }));
+    await userEvent.click(read.getByRole("button", { name: "Kapat" }));
   },
 };

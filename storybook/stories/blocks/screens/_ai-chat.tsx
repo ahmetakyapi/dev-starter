@@ -1,13 +1,15 @@
 "use client";
 
+import { Button } from "@/components/ui/Button";
+import { Dialog } from "@/components/ui/dialog";
 import { Share2, SquarePen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppShell } from "@/components/ui/app-shell";
 import { ChatComposer } from "@/components/ui/chat-composer";
 import { ChatThread, type ChatMessage } from "@/components/ui/chat-thread";
 import { IconButton } from "@/components/ui/icon-button";
 import { Screen } from "../../_lib/Frame";
-import { BRAND, ContentBar, MODELS, NAV, PLAN, ROUTES, ShellCommands, SignOutButton, streamText, SUGGESTIONS, USER } from "../_shared";
+import { ContentBar, MODELS, PLAN, ROUTES, streamText, SUGGESTIONS } from "../_shared";
+import { ScreenShell, useAttachment } from "../_screen-shell";
 import { FIRST_QUESTION, LongAnswer, PlanMessage } from "../thread-data";
 
 /** Sahte yanıtlar: sırayla, kelime kelime akar. */
@@ -105,22 +107,18 @@ export function AiChatScreen({ start, livePlan = false }: AiChatScreenProps) {
     setPlanIndex(3);
   }
 
+  const file = useAttachment();
+  const [shared, setShared] = useState<"closed" | "open" | "copied">("closed");
+
   const title = started ? "Destek Talepleri Özeti" : extra.length ? "Yeni Sohbet" : "Asistan";
 
   return (
     <Screen>
-      <AppShell
-        brand={BRAND}
-        groups={NAV}
-        current={ROUTES.asistan}
-        user={USER}
-        userAction={<SignOutButton />}
-        className="h-dvh min-h-0"
-      >
+      <ScreenShell current={ROUTES.asistan} className="h-dvh min-h-0">
         <div className="flex h-full flex-col">
           <ContentBar title={title} meta={started ? "Bugün 14:20 · Fable 5" : undefined}>
-            {started ? <IconButton icon={Share2} aria-label="Sohbeti Paylaş" size="sm" /> : null}
-            <IconButton icon={SquarePen} aria-label="Yeni Sohbet" size="sm" onClick={reset} />
+            {started ? <IconButton icon={Share2} aria-label="Sohbeti Paylaş" size="sm" onClick={() => setShared("open")} /> : null}
+            <IconButton icon={SquarePen} aria-label="Yeni Sohbet" size="sm" onClick={reset} disabled={!started && !extra.length} />
           </ContentBar>
           <div data-chat-scroll tabIndex={0} role="region" aria-label="Mesajlar" className="min-h-0 flex-1 overflow-y-auto">
             <ChatThread
@@ -138,6 +136,7 @@ export function AiChatScreen({ start, livePlan = false }: AiChatScreenProps) {
             />
           </div>
           <div className="mx-auto w-full max-w-2xl shrink-0 px-3 pb-3 sm:px-6 sm:pb-5">
+            {file.node}
             <ChatComposer
               onSend={send}
               onStop={stop}
@@ -145,16 +144,34 @@ export function AiChatScreen({ start, livePlan = false }: AiChatScreenProps) {
               model={model}
               models={MODELS}
               onModelChange={setModel}
-              onAttach={() => undefined}
-              onVoice={() => undefined}
+              onAttach={file.attach}
             />
             <p className="mt-2 text-center text-micro text-muted">
               Asistan hata yapabilir; sayıları kaynak kayıtlarla karşılaştır.
             </p>
           </div>
         </div>
-      </AppShell>
-      <ShellCommands />
+      </ScreenShell>
+      <Dialog
+        open={shared !== "closed"}
+        onOpenChange={(open) => !open && setShared("closed")}
+        size="sm"
+        title="Sohbeti Paylaş"
+        description="Bağlantıyı açan ekip arkadaşların bu sohbeti okuyabilir."
+        footer={
+          <Button
+            variant="brand"
+            onClick={() => {
+              void navigator.clipboard?.writeText("https://yorunge.example/sohbet/destek-ozeti");
+              setShared("copied");
+            }}
+          >
+            {shared === "copied" ? "Bağlantı Kopyalandı" : "Bağlantıyı Kopyala"}
+          </Button>
+        }
+      >
+        <p className="rounded-lg bg-surface p-3 font-mono text-small break-all text-strong">https://yorunge.example/sohbet/destek-ozeti</p>
+      </Dialog>
     </Screen>
   );
 }

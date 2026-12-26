@@ -82,6 +82,7 @@ export function Examples({ kind, theme, palette }: { kind: ExampleKind; theme: s
           kind={kind}
           query={clean}
           theme={theme}
+          palette={palette}
           onFilter={change}
           onOpen={(id) => {
             scroll.current = window.scrollY;

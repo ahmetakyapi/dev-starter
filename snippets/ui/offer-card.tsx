@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  *
  * NASIL: görsel `media` yuvasından (img, `Wallpaper`, video) ya da
  * `image {src, alt}` ile gelir ve kartı kaplar. Alt yarıda örtü: üç kat
- * `--color-scrim` degradesi (iki temada da siyah tabanlı; `--color-strong`
+ * `--color-chart-ink` degradesi (iki temada da koyu mürekkep; `--color-strong`
  * koyu temada açık döneceği için kullanılmadı). Metin bu yüzden iki temada
  * da sabit açık: `text-on-brand`. Eylem hapı açık zemin (`bg-on-brand`),
  * metni `text-chart-ink` (iki temada sabit koyu mürekkep; açık hap koyu
@@ -45,12 +45,14 @@ import { cn } from "@/lib/utils";
  *   />
  */
 
+// The art can be a pale sky or bright sand, so the veil is near-opaque ink where
+// the text is: a theme scrim (40% black) left white titles unreadable.
 const CSS = `
 .ui-offer-shade {
-  background:
-    linear-gradient(to top, var(--color-scrim), transparent 55%),
-    linear-gradient(to top, var(--color-scrim), transparent 75%),
-    linear-gradient(to top, var(--color-scrim) 20%, transparent 95%);
+  background: linear-gradient(to top,
+    color-mix(in srgb, var(--color-chart-ink) 90%, transparent),
+    color-mix(in srgb, var(--color-chart-ink) 72%, transparent) 60%,
+    transparent);
 }`;
 
 type OfferAction = {
@@ -121,7 +123,7 @@ export function OfferCard({
   }
 
   const pill =
-    "inline-flex items-center gap-1 rounded-full bg-scrim px-2.5 py-1 text-small font-medium text-on-brand ring-1 ring-inset ring-on-brand/20 backdrop-blur-md [&_svg]:size-3.5";
+    "inline-flex items-center gap-1 rounded-full bg-chart-ink/70 px-2.5 py-1 text-small font-medium text-on-brand ring-1 ring-inset ring-on-brand/20 backdrop-blur-md [&_svg]:size-3.5";
   const actionClass =
     "mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-on-brand px-5 text-base font-semibold text-chart-ink transition-[opacity,translate] hover:opacity-90 active:translate-y-px";
   // Ad açıkça verilir: `sr-only` parça (konumlu öğe) ad hesabında virgülden
@@ -150,7 +152,7 @@ export function OfferCard({
             </picture>
           ) : null)}
       </div>
-      <div aria-hidden className="ui-offer-shade pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-3/4" />
+      <div aria-hidden className="ui-offer-shade pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-4/5" />
 
       <div className="flex items-start justify-between gap-2 p-3">
         {tag ? <span className={pill}>{tag}</span> : <span />}

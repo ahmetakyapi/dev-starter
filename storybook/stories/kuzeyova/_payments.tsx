@@ -43,6 +43,7 @@ import {
   tl,
   tlShort,
   type Reconciliation,
+  clock,
 } from "./_data";
 import {
   aging,
@@ -761,8 +762,8 @@ function AutoPay({ params, go }: PageProps) {
 
 type Candidate = { customerId: string; debt: number; days: number; invoices: number };
 
-const slotShort = (d: Date) => new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d);
-const slotText = (d: Date) => new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(d);
+const slotShort = (d: Date) => `${new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" }).format(d)} ${clock.format(d)}`;
+const slotText = (d: Date) => `${new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long" }).format(d)} ${clock.format(d)}`;
 
 function Cuts({ go }: { go: PageProps["go"] }) {
   const { notify } = useApp();
@@ -927,7 +928,7 @@ function Cuts({ go }: { go: PageProps["go"] }) {
                 <RecordList label="Kesilebilecek Aboneler" items={items} />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-4 py-3 sm:px-5">
-                <p className="text-small text-muted">{candidates.length > listed.length ? `Geciken ${num.format(candidates.length)} abonenin ilk ${num.format(listed.length)}'si` : `Geciken ${num.format(candidates.length)} abonenin hepsi`}{picked.length ? ` · ${num.format(picked.length)} seçili` : ""}</p>
+                <p className="text-small text-muted">{candidates.length > listed.length ? `Geciken ${num.format(candidates.length)} aboneden ilk ${num.format(listed.length)}` : `Geciken ${num.format(candidates.length)} abonenin hepsi`}{picked.length ? ` · ${num.format(picked.length)} seçili` : ""}</p>
                 {candidates.length > listed.length ? <Button variant="secondary" size="sm" onClick={() => setShown((n) => n + 20)}>Sonraki {num.format(Math.min(20, candidates.length - listed.length))} Aboneyi Göster</Button> : null}
               </div>
             </>

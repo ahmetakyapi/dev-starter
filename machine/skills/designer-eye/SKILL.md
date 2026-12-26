@@ -174,6 +174,13 @@ Bir ekranda dikkat sınırlıdır; nereye harcandığını sen seçersin.
 8. **Hareket bir soruya cevap verir.** "Nereden geldi, nereye gitti, ne
    değişti?" Cevap vermiyorsa yok. Sık yapılan işlerde (menü, arama, klavye)
    animasyon beklemedir.
+9. **Görünen her denetim çalışır.** Örnek ekranda da: menü satırı bir sayfa açar, süzgeç
+   süzer, düğme bir şeyi değiştirir. Çalışmayacak düğme çizilmez; ürün parçası
+   maketse `inert` olur, tıklanır gibi durmaz.
+10. **Sahnenin üstünde eylem nötrdür.** Zemin tam ekran resim ya da güçlü bir renkse
+   birincil eylem beyaz dolgu ve koyu yazı, ikincil cam çerçeve; marka rengi sahneyle
+   kavga eder, palet değişince de bozulur. Zeminin kendi rengi varsa (krem, kum) eylem
+   mürekkep olur. Yazı, resmin en açık yerinde de 4,5:1 tutar: örtü yazının altına konur.
 
 Renk için: marka rengi varsa palet göz kararıyla türetilmez. Yoksa projenin var olan
 token'ları kalır; yeni projede palet ürün türüne göre seçilir (`~/dev-starter/guides/00-brand-identity.md` § 2);
@@ -250,6 +257,9 @@ bitiş durumları çizildi, eşleme tablosu ekranla aynı, üç genişlik ve iki
 
 Her düzeltme tarihli tek satırla girer.
 
+- 2026-12-26: gün batımı sahnesinin üstünde mavi buton, krem zeminde mavi ışıma;
+  eylem ve ışık zeminin renk ailesinden gelir.
+- 2026-12-26: basınca hiçbir şey yapmayan menü, süzgeç ve düğme; örnek de çalışır.
 - 2026-12-21: panel boyunca uzayan, geçişli ve parlak "₺8.900 Onayla" butonu;
   öne çıkarmak için büyütme ve parlatma, çevresini sadeleştir.
 - 2026-12-18: telefon maketi içerik kadar uzatıldı, aynı gün geri alındı; bir

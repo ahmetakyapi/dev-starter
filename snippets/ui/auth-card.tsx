@@ -3,6 +3,7 @@
 import { AlertCircle, Eye, EyeOff, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useFormStatus } from "react-dom";
 import { Spinner } from "@/components/ui/spinner";
 import { useDelayedFlag } from "@/components/ui/use-delayed-flag";
 import { cn } from "@/lib/utils";
@@ -109,6 +110,30 @@ const DEFAULT_PROVIDERS: readonly AuthProvider[] = [
 const FIELD =
   "min-h-11 w-full rounded-md border border-line-strong bg-surface-sunken shadow-well px-3 text-base text-strong transition-[color,background-color,border-color,box-shadow] placeholder:text-muted hover:border-primary-soft focus-visible:border-line-focus focus-visible:shadow-focus aria-invalid:border-danger";
 
+/** Its own component: `useFormStatus` reads the pending state of the surrounding form. */
+function SocialButtons({ providers }: { providers: readonly AuthProvider[] }) {
+  const { pending, data } = useFormStatus();
+  return providers.map((provider) => {
+    const busy = pending && data?.get("provider") === provider.id;
+    return (
+      <button
+        key={provider.id}
+        type="submit"
+        name="provider"
+        value={provider.id}
+        aria-busy={busy || undefined}
+        aria-disabled={pending || undefined}
+        onClick={(event) => pending && event.preventDefault()}
+        className="flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-overlay px-3 text-base font-medium text-strong shadow-raised transition-[background-color,border-color] hover:border-line-strong hover:bg-surface active:translate-y-px"
+      >
+        {busy ? <Spinner size="sm" tone="current" label="Bağlanıyor" /> : (provider.icon ?? MARKS[provider.id])}
+        {provider.label}
+        <span className="sr-only"> ile devam et</span>
+      </button>
+    );
+  });
+}
+
 export function AuthCard({
   action,
   initialState = {},
@@ -182,19 +207,7 @@ export function AuthCard({
         {!sent && socialAction && providers.length > 0 ? (
           <>
             <form action={socialAction} className="grid grid-cols-2 gap-2">
-              {providers.map((provider) => (
-                <button
-                  key={provider.id}
-                  type="submit"
-                  name="provider"
-                  value={provider.id}
-                  className="flex min-h-11 items-center justify-center gap-2 rounded-md border border-line bg-overlay px-3 text-base font-medium text-strong shadow-raised transition-[background-color,border-color] hover:border-line-strong hover:bg-surface active:translate-y-px"
-                >
-                  {provider.icon ?? MARKS[provider.id]}
-                  {provider.label}
-                  <span className="sr-only"> ile devam et</span>
-                </button>
-              ))}
+              <SocialButtons providers={providers} />
             </form>
             <div className="my-5 flex items-center gap-3 text-small text-muted" role="separator" aria-label="ya da">
               <span aria-hidden className="h-px flex-1 bg-line" />

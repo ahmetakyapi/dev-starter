@@ -167,7 +167,7 @@ export const FocusStackScene: Story = {
       <FocusStackHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Solda başlık ve eylemler, sağda ortadaki öğenin öne çıktığı dikey yığın. `FocusStack` ok tuşlarıyla gezilir, hover ve odak döngüyü durdurur; zemin `MeshGradient`." } } },
+  parameters: { docs: { description: { story: "Solda başlık ve eylemler, sağda ortadaki öğenin öne çıktığı dikey yığın. `FocusStack` ok tuşlarıyla gezilir, hover ve odak döngüyü durdurur; zemin sayfa rengi ve tek yumuşak ışık." } } },
   play: async (ctx) => {
     await h1Once(ctx);
     await expect(within(ctx.canvasElement).getByRole("region", { name: "Hazır Ajanlar" })).toBeInTheDocument();

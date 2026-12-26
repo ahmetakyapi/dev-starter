@@ -91,16 +91,28 @@ export const Bento: Story = {
   render: () => (
     <div className="w-[min(100vw-2rem,72rem)]">
       <BentoGrid>
-        <FeatureTile tone="brand" title="Otomatik İş Akışları" description="Modelleri ve veri hatlarını dakikalar içinde bağla." media={<FormMock />} href="#a" />
-        <FeatureTile tone="dark" title="Platform İçgörüleri" description="Kullanım, başarım ve sistem sağlığını canlı izle." media={<RunsMock />} href="#b" />
+        <FeatureTile tone="brand" title="Otomatik İş Akışları" description="Modelleri ve veri hatlarını dakikalar içinde bağla." media={<FormMock />} href="#is-akislari" />
+        <FeatureTile tone="dark" title="Platform İçgörüleri" description="Kullanım, başarım ve sistem sağlığını canlı izle." media={<RunsMock />} href="#icgoruler" />
         <FeatureTile tone="dark" title="Hareket Açıklar, Dağıtmaz" description="Küçük etkileşimlerden ürün animasyonuna." media={<RunsMock />} />
         <FeatureTile tone="light" title="SaaS için Kuruldu" description="Büyümeye hazır, kullanılabilir ve hızlı." media={<FormMock />} />
       </BentoGrid>
+      <div className="mt-6 grid gap-3 md:grid-cols-2">
+        {[
+          ["is-akislari", "Otomatik İş Akışları: Ayrıntılar", "Tetikleyici seçilir, koşullar eklenir, her çalıştırma günlüğe yazılır. Hata olan adım tek başına yeniden koşulur."],
+          ["icgoruler", "Platform İçgörüleri: Ayrıntılar", "Kullanım ve hata oranı dakikada bir güncellenir; eşik aşılınca sorumlu kişiye bildirim gider."],
+        ].map(([id, title, body]) => (
+          <section key={id} id={id} className="scroll-mt-4 rounded-xl bg-overlay p-5 shadow-raised target:ring-2 target:ring-primary">
+            <p className="text-read font-semibold text-strong">{title}</p>
+            <p className="mt-1 text-base text-muted">{body}</p>
+          </section>
+        ))}
+      </div>
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole("heading", { level: 3 })).toHaveLength(4);
     await expect(canvas.getAllByRole("link")).toHaveLength(2);
+    await expect(canvasElement.querySelector("#is-akislari")).toHaveTextContent("Tetikleyici seçilir");
   },
 };

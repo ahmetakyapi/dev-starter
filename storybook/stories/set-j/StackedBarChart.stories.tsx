@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { ChartCard } from "@/components/ui/chart-card";
 import { StackedBarChart } from "@/components/ui/stacked-bar-chart";
+import { testOnly } from "../_lib/testOnly";
 
 const SERIES = [
   { name: "Destek", color: 4 },
@@ -36,13 +37,16 @@ const meta = {
     },
   },
   args: { title: "Gün Başına Kredi", series: SERIES, data: DATA, ticks: [0, 20, 40, 60, 80], highlight: 6, unit: "/gün" },
-  render: (args) => (
-    <div className="mx-auto max-w-2xl">
-      <ChartCard label="Gün Başına Kredi" value="276" action={<span className="text-small text-muted">Son 7 gün</span>}>
-        <StackedBarChart {...args} />
-      </ChartCard>
-    </div>
-  ),
+  render: (args) => {
+    const total = args.data.reduce((sum, d) => sum + d.values.reduce((a, b) => a + b, 0), 0);
+    return (
+      <div className="mx-auto max-w-2xl">
+        <ChartCard label="Gün Başına Kredi" value={String(total)} action={<span className="text-small text-muted">Son 7 gün</span>}>
+          <StackedBarChart {...args} />
+        </ChartCard>
+      </div>
+    );
+  },
 } satisfies Meta<typeof StackedBarChart>;
 
 export default meta;
@@ -50,7 +54,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Gün Başına Kredi",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const col = canvas.getByRole("button", { name: /^Pzt 16:/ });
     await userEvent.hover(col);
@@ -59,7 +63,9 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /^Bugün:/ }));
     await userEvent.keyboard("{ArrowLeft}");
     await expect(canvas.getByRole("button", { name: /^Sal 17:/ })).toHaveFocus();
-  },
+    // The balloon follows the arrows even though the pointer still rests on the last column.
+    await expect(canvas.getByRole("button", { name: /^Sal 17:/ })).toHaveTextContent("40/gün");
+  }),
 };
 
 export const TekSeri: Story = {

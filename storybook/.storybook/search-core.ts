@@ -55,7 +55,7 @@ export function fold(text: string): string {
     .trim();
 }
 
-const words = (text: string) => (text ? fold(text).split(" ").filter(Boolean) : []);
+export const words = (text: string) => (text ? fold(text).split(" ").filter(Boolean) : []);
 
 /** Gruba göre genel eş anlamlar: "chart" yazan bütün grafikleri bulsun. */
 const GROUP_ALIASES: Record<string, string> = {

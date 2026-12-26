@@ -1,6 +1,7 @@
 import type { API } from "storybook/manager-api";
 import { openGallery, viewParams } from "./open-example";
-import { pushRecent, readRecents } from "./recents";
+import { readFavorites } from "./favorites";
+import { pushRecent, readRecents, type Recent } from "./recents";
 import { storyIndex } from "./story-index";
 import { SEARCH_ALIASES } from "./search-aliases";
 import {
@@ -38,6 +39,8 @@ const ICONS = {
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 20V9"/></svg>',
   example:
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
+  favorite:
+    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" fill="currentColor"/></svg>',
   recent:
     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',
 };
@@ -195,12 +198,14 @@ export function mountSearch(api: API) {
     if (!loaded) {
       message = "<span>Katalog yükleniyor…</span>";
     } else if (!q) {
-      const recent = readRecents()
-        .map((r) => docs.find((d) => sameAddress(r, d)))
-        .filter((d): d is Doc => !!d)
+      const known = (places: readonly Recent[]) => places.map((r) => docs.find((d) => sameAddress(r, d))).filter((d): d is Doc => !!d);
+      const favorites = known(readFavorites()).slice(0, 5);
+      html += group("favorites", "Favoriler", favorites.map((d) => docRow(d, "", true, ICONS.favorite)).join(""));
+      const recent = known(readRecents())
+        .filter((d) => !favorites.includes(d))
         .slice(0, 4);
       html += group("recent", "Son Açılanlar", recent.map((d) => docRow(d, "", true, ICONS.recent)).join(""));
-      const fresh = (d: Doc | undefined): d is Doc => !!d && !recent.includes(d);
+      const fresh = (d: Doc | undefined): d is Doc => !!d && !recent.includes(d) && !favorites.includes(d);
       const featured = FEATURED.map((id) => docs.find((d) => d.example === id)).filter(fresh);
       html += group("start", "Örneklerden Başla", featured.map((d) => docRow(d, "", true)).join(""));
       html += group("galleries", "Galeriler", galleries().filter(fresh).map((d) => docRow(d, "", false)).join(""));
@@ -385,6 +390,9 @@ export function mountSearch(api: API) {
     const t = e.target as HTMLElement | null;
     const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      // On the palette's own page, and inside an example that has one, the example answers.
+      const page = t?.ownerDocument;
+      if (page && page !== document && (page.querySelector('.sbdocs .sb-anchor[id*="--command-palette--"]') || t.closest(".docs-story"))) return;
       e.preventDefault();
       if (root.hidden) open();
       else close();

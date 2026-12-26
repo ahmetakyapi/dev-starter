@@ -354,7 +354,7 @@ export function DateCalendar(props: DateCalendarProps) {
                             ? "font-medium text-primary-ink hover:bg-primary-wash"
                             : "text-strong hover:bg-surface-raised",
                         outside && !filled && !inBand && "text-muted",
-                        off && "cursor-default text-muted line-through decoration-line-strong opacity-50 hover:bg-transparent",
+                        off && "cursor-default text-muted line-through opacity-70 hover:bg-transparent",
                         !off && "active:scale-[0.92] motion-reduce:active:scale-100",
                       )}
                     >

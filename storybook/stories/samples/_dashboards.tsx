@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { AppShell, type ShellNavGroup } from "@/components/ui/app-shell";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ShellNavGroup } from "@/components/ui/app-shell";
+import { LiveShell, type LiveShellProps } from "./_live-shell";
 import { cn } from "@/lib/utils";
 
 /**
@@ -41,22 +42,29 @@ type ShellProps = {
   groups: readonly ShellNavGroup[];
   current: string;
   user: { name: string; detail?: string };
+  /** The other places of the product and what the search can run (`_live-shell.tsx`). */
+  views?: LiveShellProps["views"];
+  commands?: LiveShellProps["commands"];
+  onSettle?: LiveShellProps["onSettle"];
   children: ReactNode;
 };
 
-/** Kabuk: sayfada tek `main`, kenar çubuğu yapışkan; adresler `#...` (Storybook'ta gezinme yok). */
-export function Shell({ brand, groups, current, user, children }: ShellProps) {
+/** The app shell: one `main`, a sticky sidebar, every place opens a page. */
+export function Shell({ brand, groups, current, user, views, commands, onSettle, children }: ShellProps) {
   return (
-    <AppShell
+    <LiveShell
       brand={brand}
       groups={groups}
       current={current}
       user={user}
+      views={views}
+      commands={commands}
+      onSettle={onSettle}
       searchLabel="Ara ya da Git"
       className="[&>aside]:sticky [&>aside]:top-0 [&>aside]:h-dvh [&>aside]:self-start"
     >
       {children}
-    </AppShell>
+    </LiveShell>
   );
 }
 
@@ -142,4 +150,21 @@ export function MetricStrip({ children, className }: { children: ReactNode; clas
 /** Sayfa gövdesi: kabuğun içinde ortalanmış, sıkı olmayan boşluklu sütun. */
 export function Page({ children }: { children: ReactNode }) {
   return <div className="mx-auto flex w-full max-w-[88rem] flex-col gap-5 px-4 py-6 sm:px-6 lg:py-8">{children}</div>;
+}
+
+
+/** Slow work of an example: one job at a time shows as pending, then `done` runs. */
+export function usePending(ms = 900) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  function run(id: string, done: () => void) {
+    if (busy) return;
+    setBusy(id);
+    timer.current = window.setTimeout(() => {
+      setBusy(null);
+      done();
+    }, ms);
+  }
+  return [busy, run] as const;
 }

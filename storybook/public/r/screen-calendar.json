@@ -55,6 +55,7 @@
       "components/blocks/project-pusula/extra-q.tsx",
       "components/blocks/project-pusula/extra-w.tsx",
       "components/blocks/project-pusula/carrier.tsx",
+      "components/blocks/project-pusula/turkish.ts",
       "components/blocks/project-pusula/settings-extra.tsx",
       "components/blocks/project-pusula/extra-l.tsx",
       "components/blocks/project-pusula/extra-n.tsx",

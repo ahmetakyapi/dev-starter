@@ -42,8 +42,8 @@ import { cn } from "../utils";
  * süs, klavye yolu gerçek olan. `className` pencerenin köşesini ve
  * genişliğini çağırana bırakır.
  *
- * Arama Türkçe küçük harfle karşılaştırır (`toLocaleLowerCase("tr-TR")`):
- * "İ" aranınca "i", "I" aranınca "ı" bulunur. `keywords` eş anlamlılar
+ * Arama Türkçe harfe takılmaz: büyük/küçük harf ve aksan düzlenir
+ * ("kirlan" → "Kırlangıç", "ILGAZ" → "Ilgaz"). `keywords` eş anlamlılar
  * içindir ("tema" → "görünüm").
  *
  *   import { openCommandPalette } from "./command-palette";
@@ -106,10 +106,16 @@ function openerOf(): HTMLElement | null {
 
 /** Paleti ağacın herhangi bir yerinden aç (başlıktaki arama butonu). */
 export function openCommandPalette() {
-  window.dispatchEvent(new Event(OPEN_EVENT));
+  window.dispatchEvent(new Event(OPEN_EVENT, { cancelable: true }));
 }
 
-const fold = (value: string) => value.toLocaleLowerCase("tr-TR");
+/** Lower case without Turkish letters: "kirlan" finds "Kırlangıç", "ilgaz" finds "Ilgaz". */
+const fold = (value: string) =>
+  value
+    .toLocaleLowerCase("tr-TR")
+    .replace(/ı/g, "i")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
 let lockCount = 0;
 // Palet genel kısayolla açık bir Dialog'un ÜSTÜNDE de açılır. Sayfa zaten
@@ -215,22 +221,34 @@ export function CommandPalette({
     setScope(filters?.[0]?.value ?? "");
   }, [filters]);
 
+  // Read through a ref so the listeners are added once: with two palettes on a page
+  // the one that mounted first keeps answering, whichever of them opened last.
+  const openRef = useRef(open);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      // `defaultPrevented`: another palette on the page has already answered.
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !event.defaultPrevented) {
         event.preventDefault();
-        if (open) close();
+        if (openRef.current) close();
         else setOpen(true);
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = (event: Event) => {
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      setOpen(true);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener(OPEN_EVENT, onOpen);
     return () => {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_EVENT, onOpen);
     };
-  }, [open, close]);
+  }, [close]);
 
   useEffect(() => {
     const node = dialog.current;
@@ -285,6 +303,11 @@ export function CommandPalette({
       onCancel={(event) => {
         event.preventDefault();
         close();
+      }}
+      onClose={() => {
+        // The browser may close it without `cancel` (a second Escape in Chromium). Left
+        // unnoticed, the palette would count as open and never open again.
+        if (openRef.current && !dialog.current?.open) close();
       }}
       onPointerDown={(event) => {
         // Arka plan yalnızca basış ORADA başladıysa kapatır: arama metnini

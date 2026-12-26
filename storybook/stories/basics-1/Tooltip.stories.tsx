@@ -1,10 +1,30 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Bell, Download, Pencil, Settings, Share2 } from "lucide-react";
+import { cloneElement, useState, type ComponentProps, type ReactElement } from "react";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { IconButton } from "@/components/ui/icon-button";
+import { Switch } from "@/components/ui/switch";
 import { InfoTip, Tooltip, TooltipProvider } from "@/components/ui/tooltip";
 import { settle } from "./_settle";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
+
+/** The tip names the button; pressing it does what the name says. @live Tooltip */
+function Live(args: ComponentProps<typeof Tooltip>) {
+  const [open, setOpen] = useState(false);
+  const trigger = args.children as ReactElement<ComponentProps<typeof IconButton>>;
+  return (
+    <div className="grid justify-items-center gap-3">
+      <Tooltip {...args}>{cloneElement(trigger, { "aria-expanded": open, onClick: () => setOpen((v) => !v) })}</Tooltip>
+      {open ? (
+        <div role="group" aria-label="Ayarlar" className="w-full rounded-xl bg-overlay px-4 py-2 shadow-raised">
+          <Switch label="Sessiz Saatler" />
+          <Switch label="Haftalık Özet" defaultChecked />
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 const meta = {
   title: "Bileşenler/Menü ve Pencereler/İpucu (Tooltip)",
@@ -31,8 +51,8 @@ const meta = {
   },
   render: (args) => (
     <Frame width="sm" className="min-h-56">
-      <div className="flex justify-center pt-12">
-        <Tooltip {...args} />
+      <div className="pt-12">
+        <Live {...args} />
       </div>
     </Frame>
   ),
@@ -41,7 +61,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = { name: "Varsayılan (Kapalı)" };
+export const Default: Story = {
+  name: "Varsayılan (Kapalı)",
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Ayarları Aç" }));
+    await expect(canvas.getByRole("switch", { name: "Sessiz Saatler" })).toBeVisible();
+  }),
+};
 
 export const OpensOnFocus: Story = {
   name: "Klavyeyle Odaklanınca Açılır",
@@ -87,31 +114,33 @@ export const AllVariants: Story = {
   name: "Bütün Varyantlar",
   parameters: { layout: "padded" },
   render: () => (
-    <Gallery cols={2}>
-      <Cell label="Araç Çubuğu: TooltipProvider ile Komşular Beklemeden Açılır">
-        <TooltipProvider>
-          <div className="flex gap-1 rounded-lg bg-overlay p-1 shadow-raised">
-            <Tooltip label="Düzenle">
-              <IconButton icon={Pencil} aria-label="Düzenle" showTitle={false} size="sm" />
-            </Tooltip>
-            <Tooltip label="Paylaş">
-              <IconButton icon={Share2} aria-label="Paylaş" showTitle={false} size="sm" />
-            </Tooltip>
-            <Tooltip label="İndir">
-              <IconButton icon={Download} aria-label="İndir" showTitle={false} size="sm" />
-            </Tooltip>
-            <Tooltip label="Bildirimler" side="bottom">
-              <IconButton icon={Bell} aria-label="Bildirimler" showTitle={false} size="sm" />
-            </Tooltip>
-          </div>
-        </TooltipProvider>
-      </Cell>
-      <Cell label="InfoTip: Sayının Yanında Açıklama">
-        <p className="flex items-center gap-2 text-base font-medium text-body">
-          Aktif Kullanıcı
-          <InfoTip label="Aktif Kullanıcı Nedir">Son 30 günde en az bir kez oturum açan kişi sayısı.</InfoTip>
-        </p>
-      </Cell>
-    </Gallery>
+    <div data-specimen>
+      <Gallery cols={2}>
+        <Cell label="Araç Çubuğu: TooltipProvider ile Komşular Beklemeden Açılır">
+          <TooltipProvider>
+            <div className="flex gap-1 rounded-lg bg-overlay p-1 shadow-raised">
+              <Tooltip label="Düzenle">
+                <IconButton icon={Pencil} aria-label="Düzenle" showTitle={false} size="sm" />
+              </Tooltip>
+              <Tooltip label="Paylaş">
+                <IconButton icon={Share2} aria-label="Paylaş" showTitle={false} size="sm" />
+              </Tooltip>
+              <Tooltip label="İndir">
+                <IconButton icon={Download} aria-label="İndir" showTitle={false} size="sm" />
+              </Tooltip>
+              <Tooltip label="Bildirimler" side="bottom">
+                <IconButton icon={Bell} aria-label="Bildirimler" showTitle={false} size="sm" />
+              </Tooltip>
+            </div>
+          </TooltipProvider>
+        </Cell>
+        <Cell label="InfoTip: Sayının Yanında Açıklama">
+          <p className="flex items-center gap-2 text-base font-medium text-body">
+            Aktif Kullanıcı
+            <InfoTip label="Aktif Kullanıcı Nedir">Son 30 günde en az bir kez oturum açan kişi sayısı.</InfoTip>
+          </p>
+        </Cell>
+      </Gallery>
+    </div>
   ),
 };

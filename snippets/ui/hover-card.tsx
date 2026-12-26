@@ -69,10 +69,18 @@ export function HoverCard({
   const triggerId = useId();
   const [open, setOpen] = useState(defaultOpen);
   const pointer = useRef<string>("mouse");
+  // Inside a native `<dialog>` (top layer) the card has to open in the dialog, else it is behind it.
+  const link = useRef<HTMLAnchorElement>(null);
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  function show(next: boolean) {
+    if (next) setHost(link.current?.closest("dialog") ?? null);
+    setOpen(next);
+  }
 
   return (
-    <Base.Root open={open} onOpenChange={setOpen} triggerId={triggerId}>
+    <Base.Root open={open} onOpenChange={show} triggerId={triggerId}>
       <Base.Trigger
+        ref={link}
         id={triggerId}
         href={href}
         delay={delay}
@@ -84,7 +92,7 @@ export function HoverCard({
           // Dokunmatikte ilk dokunuş kartı açar; açıkken dokunuş bağlantıya gider.
           if (pointer.current === "touch" && !open) {
             event.preventDefault();
-            setOpen(true);
+            show(true);
           }
         }}
         className={cn(
@@ -94,7 +102,7 @@ export function HoverCard({
       >
         {trigger}
       </Base.Trigger>
-      <Base.Portal>
+      <Base.Portal container={host ?? undefined}>
         <Base.Positioner side={side} align={align} sideOffset={8} collisionPadding={12} className="z-50">
           <Base.Popup
             className={cn(

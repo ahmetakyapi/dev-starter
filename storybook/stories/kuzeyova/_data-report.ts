@@ -235,7 +235,7 @@ export const presetOf = (id: string | undefined) => PRESETS.find((p) => p.id ===
 /* --- Kayıtlı raporlar -------------------------------------------------------------------------- */
 
 export type Cadence = "gunluk" | "haftalik" | "aylik" | "yok";
-export const CADENCE_LABEL: Record<Cadence, string> = { gunluk: "Her Gün 07:30", haftalik: "Her Pazartesi 08:00", aylik: "Ayın 1'i 06:00", yok: "Zamanlanmamış" };
+export const CADENCE_LABEL: Record<Cadence, string> = { gunluk: "Her Gün 07.30", haftalik: "Her Pazartesi 08.00", aylik: "Ayın 1'i 06.00", yok: "Zamanlanmamış" };
 export type RunStatus = "basarili" | "hata" | "bekliyor";
 export type SavedReport = {
   id: string;

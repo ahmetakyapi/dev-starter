@@ -35,24 +35,60 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
   const [tags, setTags] = useState<string[]>(initial?.tags ?? ["Sessiz Oda"]);
   const [code, setCode] = useState("");
   const [result, setResult] = useState<Result | null>(null);
+  const [note, setNote] = useState("");
+  /* What "Vazgeç" threw away, kept so it can be brought back. */
+  const [cleared, setCleared] = useState<null | { range: DateRange | null; guests: number | null; arrival: string | null; budget: number | number[]; tags: string[]; code: string; note: string }>(null);
+
+  function clear() {
+    setCleared({ range, guests, arrival, budget, tags, code, note });
+    setRange(null);
+    setGuests(2);
+    setArrival("15:00");
+    setBudget([2500, 5500]);
+    setTags([]);
+    setCode("");
+    setNote("");
+    setResult(null);
+  }
+
+  function restore() {
+    if (!cleared) return;
+    setRange(cleared.range);
+    setGuests(cleared.guests);
+    setArrival(cleared.arrival);
+    setBudget(cleared.budget);
+    setTags(cleared.tags);
+    setCode(cleared.code);
+    setNote(cleared.note);
+    setCleared(null);
+  }
 
   const count = nights(range);
   const [low, high] = Array.isArray(budget) ? budget : [budget, budget];
 
+  const sent = result?.tone === "success";
+
+  function startOver() {
+    clear();
+    setCleared(null);
+  }
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sent) return;
+    setCleared(null);
     if (!range?.end) {
-      setResult({ tone: "danger", title: "Çıkış Tarihi Eksik", description: "Takvimde giriş ve çıkış gününü seçin." });
+      setResult({ tone: "danger", title: "Çıkış Tarihi Eksik", description: "Takvimde giriş ve çıkış gününü seç." });
       return;
     }
     if (code.length < 6) {
-      setResult({ tone: "danger", title: "Doğrulama Kodu Eksik", description: "Telefonunuza gelen 6 haneli kodu girin." });
+      setResult({ tone: "danger", title: "Doğrulama Kodu Eksik", description: "Telefonuna gelen 6 haneli kodu gir." });
       return;
     }
     setResult({
       tone: "success",
-      title: "Rezervasyon Talebiniz Alındı",
-      description: `${stay.formatRange(range.start, range.end)}, ${count} gece, ${guests ?? 1} misafir, giriş ${arrival ?? "belirtilmedi"}. Otel 2 saat içinde onaylayacak.`,
+      title: "Rezervasyon Talebin Alındı",
+      description: `${stay.formatRange(range.start, range.end)}, ${count} gece, ${guests ?? 1} misafir, giriş ${arrival?.replace(":", ".") ?? "belirtilmedi"}. Otel 2 saat içinde onaylayacak.`,
     });
   }
 
@@ -65,7 +101,7 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
             <h1 id="rez-baslik" className="text-heading font-semibold text-strong">
               Rezervasyon Talebi
             </h1>
-            <p className="text-base text-body">Tarihleri seçin, tercihlerinizi yazın; otel müsaitliği onaylayınca ödeme bağlantısı gelir.</p>
+            <p className="text-base text-body">Tarihleri seç, tercihlerini yaz; otel müsaitliği onaylayınca ödeme bağlantısı gelir.</p>
           </header>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
@@ -94,8 +130,8 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
               </div>
               <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-line-soft pt-3">
                 {[
-                  ["Giriş", range ? stay.format(range.start) : "Seçin"],
-                  ["Çıkış", range?.end ? stay.format(range.end) : "Seçin"],
+                  ["Giriş", range ? stay.format(range.start) : "Seç"],
+                  ["Çıkış", range?.end ? stay.format(range.end) : "Seç"],
                   ["Gece", range?.end ? String(count) : "0"],
                 ].map(([k, v]) => (
                   <div key={k} className="rounded-lg bg-surface px-3 py-2.5 max-[22.5rem]:px-2">
@@ -108,7 +144,7 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
                 {range?.end
                   ? `${stay.formatRange(range.start, range.end)} · ${count} gece`
                   : range
-                    ? `Giriş ${stay.format(range.start)}; çıkış gününü seçin`
+                    ? `Giriş ${stay.format(range.start)}; çıkış gününü seç`
                     : "Üstü çizili geceler dolu."}
               </p>
             </section>
@@ -138,7 +174,7 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
                 onValueChange={setTags}
                 suggestions={STAY_TAGS}
                 maxTags={5}
-                hint="Listede olmayanı da yazabilirsiniz; en fazla 5 tercih."
+                hint="Listede olmayanı da yazabilirsin; en fazla 5 tercih."
                 name="tercih"
               />
 
@@ -148,6 +184,8 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
                 minRows={3}
                 placeholder="Kutlama, alerji, geç giriş gibi bilgiler"
                 name="not"
+                value={note}
+                onChange={(event) => setNote(event.target.value)}
               />
 
               <Divider label="Telefon Doğrulama" align="start" tone="soft" />
@@ -161,16 +199,39 @@ export function ReservationRequestPage({ initial }: { initial?: { range: DateRan
               />
 
               {result ? (
-                <BannerAlert announce tone={result.tone} title={result.title} description={result.description} onDismiss={() => setResult(null)} />
+                <BannerAlert announce tone={result.tone} title={result.title} description={result.description} onDismiss={sent ? undefined : () => setResult(null)} />
+              ) : null}
+
+              {cleared ? (
+                <BannerAlert
+                  announce
+                  tone="info"
+                  title="Talep Temizlendi"
+                  description="Tarihler ve tercihler silindi."
+                  actions={
+                    <Button type="button" size="sm" variant="secondary" onClick={restore}>
+                      Geri Al
+                    </Button>
+                  }
+                  onDismiss={() => setCleared(null)}
+                />
               ) : null}
 
               <div className="flex flex-wrap items-center justify-end gap-3">
-                <Button type="reset" variant="ghost" onClick={() => setResult(null)}>
-                  Vazgeç
-                </Button>
-                <Button type="submit" variant="brand">
-                  Talebi Gönder
-                </Button>
+                {sent ? (
+                  <Button key="new" type="button" variant="secondary" onClick={startOver}>
+                    Yeni Talep
+                  </Button>
+                ) : (
+                  <>
+                    <Button type="button" variant="ghost" onClick={clear}>
+                      Vazgeç
+                    </Button>
+                    <Button type="submit" variant="brand">
+                      Talebi Gönder
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           </div>

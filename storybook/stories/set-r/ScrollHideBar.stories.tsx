@@ -1,14 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Minus, Plus, Share2 } from "lucide-react";
 import { useState } from "react";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, waitFor, within, userEvent } from "storybook/test";
 import { ScrollHideBar } from "@/components/ui/scroll-hide-bar";
+import { testOnly } from "../_lib/testOnly";
 
 function Reader() {
   const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const [size, setSize] = useState(1);
+  const [note, setNote] = useState("");
+  const act = (label: string) => {
+    if (label === "Paylaş") {
+      void navigator.clipboard?.writeText(window.location.href).catch(() => undefined);
+      setNote("Bağlantı kopyalandı.");
+      return;
+    }
+    const next = Math.min(2, Math.max(0, size + (label === "Yazıyı Büyüt" ? 1 : -1)));
+    setSize(next);
+    setNote(`Yazı boyutu: ${["Küçük", "Orta", "Büyük"][next]}`);
+  };
   return (
     <div ref={setBox} data-testid="scroller" className="relative h-[420px] w-[min(100vw-2rem,40rem)] overflow-y-auto rounded-2xl bg-surface">
-      <article className="mx-auto grid max-w-prose gap-4 px-6 py-10 text-read text-body">
+      <article style={{ fontSize: ["0.875rem", "1rem", "1.125rem"][size] }} className="mx-auto grid max-w-prose gap-4 px-6 py-10 text-read text-body">
         <h2 className="text-title font-medium text-strong">Kavrum Günlüğü</h2>
         {Array.from({ length: 14 }, (_, i) => (
           <p key={i}>
@@ -17,6 +30,9 @@ function Reader() {
           </p>
         ))}
       </article>
+      <p role="status" className="sr-only">
+        {note}
+      </p>
       <div className="sticky bottom-0 h-0">
         <ScrollHideBar scrollContainer={box} position="absolute" className="bottom-4">
           <div role="toolbar" aria-label="Okuma" className="flex items-center gap-0.5">
@@ -27,7 +43,12 @@ function Reader() {
             ].map(([Icon, label]) => {
               const I = Icon as typeof Minus;
               return (
-                <button key={label as string} type="button" aria-label={label as string} className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface hover:text-strong">
+                <button
+                  key={label as string}
+                  type="button"
+                  aria-label={label as string}
+                  onClick={() => act(label as string)}
+                  className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface hover:text-strong">
                   <I aria-hidden className="size-4" />
                 </button>
               );
@@ -62,7 +83,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const scroller = canvas.getByTestId("scroller");
     const bar = canvas.getByRole("toolbar", { name: "Okuma" }).closest("[data-edge]") as HTMLElement;
@@ -73,5 +94,7 @@ export const Default: Story = {
     scroller.scrollTop = 200;
     scroller.dispatchEvent(new Event("scroll"));
     await waitFor(() => expect(bar).not.toHaveAttribute("data-hidden"));
-  },
+    await userEvent.click(canvas.getByRole("button", { name: "Yazıyı Büyüt" }));
+    await expect(canvas.getByText("Yazı boyutu: Büyük")).toBeInTheDocument();
+  }),
 };

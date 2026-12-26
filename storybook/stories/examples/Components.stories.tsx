@@ -9,7 +9,7 @@ const meta = {
   component: Components,
   parameters: { layout: "fullscreen", controls: { disable: true } },
   args: { theme: "light" },
-  render: (_, { globals }) => <Components theme={globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light"} />,
+  render: (_, { globals }) => <Components theme={globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light"} palette={String(globals.palette ?? "signature")} />,
 } satisfies Meta<typeof Components>;
 
 export default meta;

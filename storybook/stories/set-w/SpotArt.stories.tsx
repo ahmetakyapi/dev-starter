@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, within } from "storybook/test";
+import { useState } from "react";
+import { expect, within, userEvent } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SPOT_ART_NAMES, SpotArt } from "@/components/ui/spot-art";
@@ -68,23 +69,43 @@ export const Default: Story = {
 
 export const InEmptyState: Story = {
   name: "Boş Durumda",
-  render: () => (
-    <EmptyState
-      variant="scene"
-      scene={<SpotArt name="search" className="mx-auto w-48 text-muted" />}
-      title="Sonuç Bulunamadı"
-      hint="“Kayseri şubesi” için eşleşen kayıt yok. Yazımı kontrol et ya da filtreleri temizle."
-      action={
-        <Button variant="secondary" size="sm">
-          Filtreleri Temizle
-        </Button>
-      }
-    />
-  ),
+  render: function Render() {
+    const [filtered, setFiltered] = useState(true);
+    if (!filtered)
+      return (
+        <div className="grid w-full max-w-sm gap-2">
+          <ul aria-label="Kayıtlar" className="divide-y divide-line-soft rounded-xl bg-surface px-4">
+            {["Ankara şubesi", "İzmir şubesi", "İstanbul şubesi"].map((name) => (
+              <li key={name} className="py-3 text-base text-body">
+                {name}
+              </li>
+            ))}
+          </ul>
+          <Button variant="ghost" size="sm" onClick={() => setFiltered(true)}>
+            Filtreyi Yeniden Uygula
+          </Button>
+        </div>
+      );
+    return (
+      <EmptyState
+        variant="scene"
+        scene={<SpotArt name="search" className="mx-auto w-48 text-muted" />}
+        title="Sonuç Bulunamadı"
+        hint="“Kayseri şubesi” için eşleşen kayıt yok. Yazımı kontrol et ya da filtreleri temizle."
+        action={
+          <Button variant="secondary" size="sm" onClick={() => setFiltered(false)}>
+            Filtreleri Temizle
+          </Button>
+        }
+      />
+    );
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Sonuç Bulunamadı")).toBeVisible();
     await expect(canvas.queryByRole("img")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Filtreleri Temizle" }));
+    await expect(canvas.getByRole("list", { name: "Kayıtlar" })).toBeVisible();
   },
 };
 

@@ -198,7 +198,10 @@ for (const [id, name, section] of TOP) {
     css += `  ${row} { margin-top: 40px; overflow: visible; }
   ${row}::after { content: "${section}"; position: absolute; inset-inline-start: 10px; top: -21px; pointer-events: none; font: 500 11.5px/1 "Inter", sans-serif; color: var(--ds-muted); }\n`
 }
-for (const [s, n] of rows) css += `  ${PREFIX} .sidebar-item${s} { --ds-icon: var(${varOf(n)}); }\n`
+// "Favoriler" and "Son Bakılanlar" (shell.ts → mountPlaces) carry the same ids and take the same icons.
+const own = (s) => `:is(${PREFIX} .sidebar-item, #storybook-explorer-menu .ds-place)${s}`
+for (const [id, name] of TOP) if (id.includes('--')) css += `  #storybook-explorer-menu .ds-place[data-item-id="${id}"] { --ds-icon: var(${varOf(name)}); }\n`
+for (const [s, n] of rows) css += `  ${own(s)} { --ds-icon: var(${varOf(n)}); }\n`
 
 const file = new URL('../.storybook/manager-head.html', import.meta.url)
 const html = readFileSync(file, 'utf8')

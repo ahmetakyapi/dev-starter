@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 import { EdgeBlur } from "@/components/ui/edge-blur";
 import { OfferCard, OfferRow } from "@/components/ui/offer-card";
 import { Wallpaper, type WallpaperScene } from "@/components/ui/wallpaper";
+import { testOnly } from "../_lib/testOnly";
 
 const OFFERS: { scene: WallpaperScene; title: string; country: string; rating: number; reviews: number; price: string }[] = [
   { scene: "lagoon", title: "Kıyı Evleri", country: "Türkiye", rating: 4.8, reviews: 674, price: "₺2.400'den" },
@@ -11,6 +14,12 @@ const OFFERS: { scene: WallpaperScene; title: string; country: string; rating: n
   { scene: "aurora", title: "Kuzey Kulübesi", country: "Norveç", rating: 4.9, reviews: 98, price: "₺5.600'den" },
   { scene: "sunset", title: "Liman Konağı", country: "Yunanistan", rating: 4.5, reviews: 451, price: "₺2.950'den" },
 ];
+
+/** What each "İncele" link opens below the cards. */
+const details = (scenes: readonly string[]) =>
+  OFFERS.filter((o) => scenes.includes(o.scene)).map(
+    (o) => [o.scene, o.title, `${o.country} · ${o.price} / gece · 2 gece en az konaklama, girişten 3 gün önceye kadar ücretsiz iptal.`] as const,
+  );
 
 const meta = {
   title: "Bileşenler/Kart ve Vitrin/Teklif Kartı",
@@ -37,11 +46,32 @@ const meta = {
     action: { label: "İncele", onClick: fn() },
     onSavedChange: fn(),
   },
-  render: (args) => (
-    <div className="w-[min(100vw-2rem,20rem)]">
-      <OfferCard {...args} />
-    </div>
-  ),
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <div className="grid w-[min(100vw-2rem,20rem)] gap-3">
+        <OfferCard
+          {...args}
+          action={
+            args.action && "onClick" in args.action && args.action.onClick
+              ? {
+                  ...args.action,
+                  onClick: () => {
+                    setOpen((value) => !value);
+                    (args.action as { onClick?: () => void }).onClick?.();
+                  },
+                }
+              : args.action
+          }
+        />
+        {open ? (
+          <p role="status" className="rounded-xl bg-surface p-4 text-base text-body">
+            {args.title}: 14 - 16 Kasım için 2 oda boş. 2 gece {args.price} üzerinden, girişten 3 gün önceye kadar ücretsiz iptal.
+          </p>
+        ) : null}
+      </div>
+    );
+  },
 } satisfies Meta<typeof OfferCard>;
 
 export default meta;
@@ -49,7 +79,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("article", { name: "Kıyı Evleri" })).toBeInTheDocument();
     await expect(canvas.getByText("4,8 (674 Yorum)")).toBeInTheDocument();
@@ -62,7 +92,8 @@ export const Default: Story = {
 
     await userEvent.click(canvas.getByRole("button", { name: "İncele, Kıyı Evleri" }));
     await expect(args.action?.onClick).toHaveBeenCalled();
-  },
+    await expect(canvas.getByRole("status")).toHaveTextContent("2 oda boş");
+  }),
 };
 
 export const Row: Story = {
@@ -85,6 +116,7 @@ export const Row: Story = {
             />
           ))}
       </EdgeBlur>
+      <Targets className="px-0" items={details(OFFERS.map((o) => o.scene))} />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -114,11 +146,13 @@ export const PlainRow: Story = {
           />
         ))}
       </OfferRow>
+      <Targets className="px-0" items={details(OFFERS.slice(0, 3).map((o) => o.scene))} />
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const region = canvas.getByRole("region", { name: "Şehir kaçamakları" });
     await expect(within(region).getAllByRole("article")).toHaveLength(3);
+    await expectLinksLand(canvasElement);
   },
 };

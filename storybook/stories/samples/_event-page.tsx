@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { OptionCards } from "@/components/ui/option-cards";
 import { Tabs } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { atTime } from "./_turkish";
 
 /**
  * Landing page of a one day conference: date and place first, the programme by
@@ -250,7 +251,7 @@ export function EventPage({ state = "default", now = "11:40" }: { state?: EventS
   const hero = {
     default: { href: "#bilet", action: "Biletini Seç", note: "₺450'den başlayan fiyatlarla." },
     soldOut: { href: "#bilet", action: "Bekleme Listesine Katıl", note: "Biletler tükendi." },
-    live: { href: "#program", action: "Programı Aç", note: current ? `Saat ${clock}. Sıradaki ara ${current.end}'te başlıyor.` : `Saat ${clock}.` },
+    live: { href: "#program", action: "Programı Aç", note: current ? `Saat ${clock}. Sıradaki ara ${atTime(current.end)} başlıyor.` : `Saat ${clock}.` },
   }[state];
 
   return (

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, within } from "storybook/test";
+import { useState } from "react";
 import { Download, Sparkles } from "lucide-react";
 import { LiquidGlass, LiquidGlassButton, LiquidGlassLink } from "@/components/ui/liquid-glass";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
@@ -40,7 +42,8 @@ export const Strength: Story = {
   name: "Bükülme Gücü",
   parameters: { layout: "padded" },
   render: () => (
-    <Gallery cols={3}>
+    <div data-specimen>
+      <Gallery cols={3}>
       {[30, 60, 100].map((s) => (
         <Cell key={s} label={`strength={${s}}`}>
           <Media className="min-h-48 w-full p-6">
@@ -51,14 +54,28 @@ export const Strength: Story = {
         </Cell>
       ))}
     </Gallery>
+      </div>
   ),
 };
 
 export const Auto: Story = {
   name: "Tema Tonu (Otomatik)",
-  render: () => (
-    <Frame>
-      <LiquidGlassButton>Düz Zeminde: Yalnız Kenar ve Buğu</LiquidGlassButton>
-    </Frame>
-  ),
+  render: function Render() {
+    const [saved, setSaved] = useState(false);
+    return (
+      <Frame>
+        <div className="grid justify-items-center gap-3">
+          <LiquidGlassButton onClick={() => setSaved((value) => !value)}>{saved ? "Kaydı Geri Al" : "Düz Zeminde Kaydet"}</LiquidGlassButton>
+          <p role="status" className="min-h-5 text-small text-muted">
+            {saved ? "Okuma listene eklendi." : "Düz zeminde yalnız kenar ve buğu görünür."}
+          </p>
+        </div>
+      </Frame>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Düz Zeminde Kaydet" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent("eklendi");
+  },
 };

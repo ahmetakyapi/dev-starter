@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, within } from "storybook/test";
+import { expect, screen, userEvent, within } from "storybook/test";
 import type { ReactNode } from "react";
 
 import { FeatureTiles } from "./_section-feature-tiles";
@@ -7,6 +7,7 @@ import { NumbersAndQuote } from "./_section-numbers-quote";
 import { Process as ProcessSection } from "./_section-process";
 import { SkyColumns } from "./_section-sky-columns";
 import { Stories } from "./_section-customer-stories";
+import { testOnly } from "../_lib/testOnly";
 const Page = ({ children }: { children: ReactNode }) => (
   <div className="min-h-dvh bg-page text-body">
     <main>{children}</main>
@@ -91,4 +92,11 @@ export const SkyColumnsStory: Story = {
     </Page>
   ),
   parameters: { docs: { description: { story: "Başlığın sağında iki eylem, altında ürün görünümlü geniş bir gökyüzü karosu ve yanında iki yardımcı karo. `FeatureTile tone=\"sky\"`, `GlassFrame`." } } },
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Demo İste" }));
+    const dialog = within(await screen.findByRole("dialog", { name: "Demo İste" }));
+    await userEvent.type(dialog.getByRole("textbox", { name: "E-posta" }), "deniz@ornek.example{Enter}");
+    await expect(await dialog.findByText(/İsteğin alındı/)).toBeInTheDocument();
+  }),
 };

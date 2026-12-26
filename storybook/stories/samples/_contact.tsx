@@ -58,7 +58,11 @@ function check(topic: Topic, values: typeof EMPTY): Errors {
   const errors: Errors = {};
   if (!values.name.trim()) errors.name = "Adını yaz.";
   if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) errors.email = "E-posta adresini ad@alan.example biçiminde yaz.";
-  if (topic === "support" && !values.orderNo.trim()) errors.orderNo = "Sipariş numaranı yaz.";
+  if (topic === "support") {
+    const orderNo = values.orderNo.trim();
+    if (!orderNo) errors.orderNo = "Sipariş numaranı yaz.";
+    else if (!/^SP-\d{4}$/i.test(orderNo)) errors.orderNo = "Sipariş numarasını SP-4821 biçiminde yaz.";
+  }
   if (!values.message.trim()) errors.message = "Birkaç cümleyle ne istediğini yaz.";
   return errors;
 }

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * own (iframe.html, tests) the frame's own address is used.
  */
 /** `tab`, `path`, `panel`, `full`, `nav`… belong to Storybook: a `tab` it does not know blanks the page. */
-export const QUERY_KEYS = ["example", "state", "device", "view", "type", "sector", "tone", "motion", "find"] as const;
+export const QUERY_KEYS = ["example", "state", "device", "view", "type", "sector", "tone", "motion", "find", "starred"] as const;
 export type QueryKey = (typeof QUERY_KEYS)[number];
 export type Query = Partial<Record<QueryKey, string>>;
 

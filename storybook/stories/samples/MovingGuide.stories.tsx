@@ -89,6 +89,9 @@ export const Finished: Story = {
     await waitFor(() => expect(heading).toHaveFocus());
     await expect(c.getByText("7 iş tamam, 0 iş kaldı")).toBeInTheDocument();
     await settle();
+    const [takvim] = within(canvasElement).getAllByRole("button", { name: "Takvim" });
+    await userEvent.click(takvim);
+    await expect(await within(canvasElement).findByRole("heading", { level: 1, name: "Takvim" })).toBeInTheDocument();
   },
 };
 

@@ -2,6 +2,7 @@
 
 import {
   Bell,
+  BellOff,
   Bold,
   Copy,
   FileText,
@@ -10,7 +11,6 @@ import {
   House,
   Italic,
   LayoutDashboard,
-  Moon,
   Package,
   Pencil,
   Search,
@@ -20,7 +20,6 @@ import {
   Truck,
   Underline,
   User,
-  Users,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
@@ -124,12 +123,28 @@ const TEAM = [
   { name: "Burak Ural" },
 ];
 
+/** Week of 26 October 2026, moved by whole weeks. */
+function weekLabel(offset: number) {
+  const start = new Date(2026, 9, 26 + offset * 7);
+  const end = new Date(2026, 9, 26 + offset * 7 + 6);
+  const day = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
+  return `${day.formatRange(start, end)}${offset === 0 ? " · Bu Hafta" : ""}`;
+}
+
 export default function Vitrin() {
   const [range, setRange] = useState<"gun" | "hafta" | "ay">("hafta");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [format, setFormat] = useState({ bold: true, italic: false, underline: false });
   const [showGrid, setShowGrid] = useState(true);
+  const [view, setView] = useState<"liste" | "kart">("liste");
+  const [week, setWeek] = useState(0);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [notify, setNotify] = useState(true);
+  const [invoice, setInvoice] = useState<"none" | "busy" | "done">("none");
+  const [fileName, setFileName] = useState("Üçüncü Çeyrek.pdf");
+  const [renaming, setRenaming] = useState(false);
+  const [removed, setRemoved] = useState(false);
   const partial = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -137,11 +152,10 @@ export default function Vitrin() {
   }, []);
 
   const commands: Command[] = [
-    { id: "pano", label: "Panoya Git", group: "Gezinme", icon: <LayoutDashboard />, shortcut: ["G", "P"], onSelect: () => {} },
-    { id: "siparis", label: "Siparişler", hint: "Son 30 Günün Siparişleri", group: "Gezinme", icon: <Package />, shortcut: ["G", "S"], onSelect: () => {} },
-    { id: "ekip", label: "Ekip Üyeleri", group: "Gezinme", icon: <Users />, onSelect: () => {} },
-    { id: "tema", label: "Koyu Temaya Geç", group: "Ayarlar", icon: <Moon />, keywords: ["görünüm"], onSelect: () => {} },
-    { id: "bildirim", label: "Bildirim Ayarları", group: "Ayarlar", icon: <Bell />, onSelect: () => {} },
+    { id: "diyalog", label: "Siparişi İptal Et", group: "Eylemler", icon: <Package />, onSelect: () => setDialogOpen(true) },
+    { id: "filtre", label: "Sipariş Filtrelerini Aç", group: "Eylemler", icon: <LayoutDashboard />, onSelect: () => setSheetOpen(true) },
+    { id: "ayar", label: "Dosya Ayarları", group: "Ayarlar", icon: <Settings />, onSelect: () => setSettingsOpen(true) },
+    { id: "bildirim", label: "Dosya Bildirimini Aç ya da Kapat", group: "Ayarlar", icon: <Bell />, onSelect: () => setNotify((on) => !on) },
   ];
 
   return (
@@ -238,13 +252,24 @@ export default function Vitrin() {
             <SegmentedControl
               aria-label="Görünüm"
               size="sm"
-              value="liste"
-              onValueChange={() => {}}
+              value={view}
+              onValueChange={setView}
               options={[
                 { value: "liste", label: "Liste" },
                 { value: "kart", label: "Kart" },
               ]}
             />
+            <ul aria-label="Siparişler" className={view === "kart" ? "grid w-56 grid-cols-2 gap-2" : "grid w-56 divide-y divide-line-soft"}>
+              {[["SP-2042", "₺1.240"], ["SP-2041", "₺860"]].map(([id, total]) => (
+                <li
+                  key={id}
+                  className={view === "kart" ? "grid gap-1 rounded-md bg-overlay p-3 shadow-raised" : "flex justify-between gap-3 py-1.5"}
+                >
+                  <span className="text-base text-body">{id}</span>
+                  <span className="text-base font-semibold text-strong tabular-nums">{total}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Showcase>
 
@@ -338,16 +363,19 @@ export default function Vitrin() {
               ))}
             </ButtonGroup>
             <ButtonGroup aria-label="Tarih Gezinmesi">
-              <Button variant="secondary" size="sm">
+              <Button variant="secondary" size="sm" onClick={() => setWeek((w) => w - 1)}>
                 Önceki
               </Button>
-              <Button variant="secondary" size="sm">
+              <Button variant="secondary" size="sm" onClick={() => setWeek(0)}>
                 Bugün
               </Button>
-              <Button variant="secondary" size="sm">
+              <Button variant="secondary" size="sm" onClick={() => setWeek((w) => w + 1)}>
                 Sonraki
               </Button>
             </ButtonGroup>
+            <p role="status" className="text-base text-body tabular-nums">
+              {weekLabel(week)}
+            </p>
           </div>
         </Showcase>
 
@@ -424,7 +452,7 @@ export default function Vitrin() {
               </PopoverContent>
             </Popover>
             <Tooltip label="Ayarları Aç">
-              <IconButton icon={Settings} aria-label="Ayarları Aç" variant="secondary" showTitle={false} />
+              <IconButton icon={Settings} aria-label="Ayarları Aç" variant="secondary" showTitle={false} onClick={() => setSettingsOpen(true)} />
             </Tooltip>
             <span className="inline-flex items-center gap-2 text-base text-body">
               Dönüşüm
@@ -466,9 +494,26 @@ export default function Vitrin() {
           <EmptyState
             className="bg-overlay shadow-raised"
             icon={<FileText />}
-            title="Henüz Fatura Yok"
-            hint="İlk siparişin tamamlandığında faturası burada listelenecek."
-            action={<Button size="sm">Fatura Oluştur</Button>}
+            title={invoice === "done" ? "FTR-2026-0001 Hazır" : "Henüz Fatura Yok"}
+            hint={invoice === "done" ? "SP-2042 için ₺1.240 tutarında taslak oluşturuldu." : "İlk siparişin tamamlandığında faturası burada listelenecek."}
+            action={
+              invoice === "done" ? (
+                <Button size="sm" variant="secondary" onClick={() => setInvoice("none")}>
+                  Taslağı Sil
+                </Button>
+              ) : (
+                <Button
+                  size="sm"
+                  disabled={invoice === "busy"}
+                  onClick={() => {
+                    setInvoice("busy");
+                    window.setTimeout(() => setInvoice("done"), 900);
+                  }}
+                >
+                  {invoice === "busy" ? "Oluşturuluyor" : "Fatura Oluştur"}
+                </Button>
+              )
+            }
           />
         </Showcase>
 
@@ -571,12 +616,60 @@ export default function Vitrin() {
         </Showcase>
 
         <Showcase name="İkon Butonu" note="Hayalet, ikincil, birincil ve tehlike; basınca 0,95'e çöker.">
-          <div className="flex justify-center gap-2">
-            <IconButton icon={Bell} aria-label="Bildirimler" />
-            <IconButton icon={Settings} aria-label="Ayarlar" variant="secondary" />
-            <IconButton icon={Pencil} aria-label="Düzenle" variant="primary" />
-            <IconButton icon={Trash2} aria-label="Sil" variant="danger" />
+          <div className="grid w-full justify-items-center gap-3">
+            {removed ? (
+              <Button variant="secondary" onClick={() => setRemoved(false)}>
+                Dosyayı Geri Getir
+              </Button>
+            ) : (
+              <div className="grid w-full max-w-72 gap-2 rounded-xl bg-overlay p-3 shadow-raised">
+                {renaming ? (
+                  <form
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const next = String(new FormData(event.currentTarget).get("ad") ?? "").trim();
+                      if (next) setFileName(next);
+                      setRenaming(false);
+                    }}
+                    className="flex gap-2"
+                  >
+                    <input
+                      name="ad"
+                      aria-label="Dosya Adı"
+                      defaultValue={fileName}
+                      autoFocus
+                      onKeyDown={(event) => event.key === "Escape" && setRenaming(false)}
+                      className="min-h-11 min-w-0 flex-1 rounded-md border border-line-strong bg-surface-sunken px-3 text-base text-strong focus-visible:border-line-focus focus-visible:shadow-focus"
+                    />
+                    <Button size="sm" type="submit">
+                      Kaydet
+                    </Button>
+                  </form>
+                ) : (
+                  <p className="truncate px-1 text-base font-semibold text-strong">{fileName}</p>
+                )}
+                <div className="flex justify-between gap-2">
+                  <IconButton icon={notify ? Bell : BellOff} aria-label="Bildirimler" aria-pressed={notify} onClick={() => setNotify((on) => !on)} />
+                  <IconButton icon={Settings} aria-label="Ayarlar" variant="secondary" onClick={() => setSettingsOpen(true)} />
+                  <IconButton icon={Pencil} aria-label="Düzenle" variant="primary" onClick={() => setRenaming(true)} />
+                  <IconButton icon={Trash2} aria-label="Sil" variant="danger" onClick={() => setRemoved(true)} />
+                </div>
+                <p role="status" className="px-1 text-small text-muted">
+                  {notify ? "Değişiklik olursa haber vereceğiz." : "Bu dosya için bildirim kapalı."}
+                </p>
+              </div>
+            )}
           </div>
+          <Dialog
+            open={settingsOpen}
+            onOpenChange={setSettingsOpen}
+            size="sm"
+            title="Dosya Ayarları"
+            description="Değişiklikler hemen uygulanır."
+            footer={<Button onClick={() => setSettingsOpen(false)}>Tamam</Button>}
+          >
+            <Switch label="Değişiklik Bildirimi" checked={notify} onChange={(event) => setNotify(event.target.checked)} />
+          </Dialog>
         </Showcase>
       </div>
     </main>

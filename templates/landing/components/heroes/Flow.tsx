@@ -56,7 +56,7 @@ export function FlowHero({ copy, scene }: HeroProps<HeroScene<"flow">>) {
         <div className="relative isolate overflow-hidden rounded-xl">
           <Wallpaper scene="meadow" className="scene-dim absolute inset-0 -z-10" />
           <div aria-hidden className="matrix-veil absolute inset-0 -z-10" />
-          <span className="absolute top-3 right-3 rounded-full bg-strong/55 px-2.5 py-1 text-micro font-medium text-on-brand backdrop-blur-sm">
+          <span className="absolute top-3 right-3 rounded-full bg-scrim px-2.5 py-1 text-micro font-medium text-on-brand backdrop-blur-sm">
             {SAMPLE_NOTE}
           </span>
           <div className="grid gap-4 px-3 py-10 sm:px-8 sm:py-16 md:grid-cols-2 lg:px-24">
@@ -88,7 +88,7 @@ export function FlowHero({ copy, scene }: HeroProps<HeroScene<"flow">>) {
                 <ul className="grid flex-1 content-start gap-3 p-4 text-left">
                   {chat.messages.map((message) =>
                     message.from === "user" ? (
-                      <li key={message.text} className="justify-self-end rounded-lg rounded-br-sm bg-cta px-3.5 py-2.5 text-small text-on-brand shadow-cta">
+                      <li key={message.text} className="justify-self-end rounded-lg rounded-br-sm bg-strong px-3.5 py-2.5 text-small text-page">
                         {message.text}
                       </li>
                     ) : (

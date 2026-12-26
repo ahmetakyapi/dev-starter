@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Bell,
   Bot,
-  Eye,
   FlaskConical,
   GitBranch,
   GitFork,
@@ -23,8 +22,9 @@ import {
   Zap,
   Clock,
   type LucideIcon,
+  Loader2,
 } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
 import { FilterChip } from "@/components/ui/chip";
@@ -34,7 +34,12 @@ import { SearchField, matchesTr } from "@/components/ui/search-field";
 import { Select } from "@/components/ui/select";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Toaster, toast } from "@/components/ui/toast";
 import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId } from "./_p3-shared";
+import type { SideView } from "./_live-shell";
+import { FLOW_PLACES } from "./_p3-places";
 
 /**
  * Şablon galerisi (ad, metin, ikon ve
@@ -422,11 +427,13 @@ function TemplateDialog({
   t,
   connected,
   onConnect,
+  onUse,
   onClose,
 }: {
   t: Template | null;
   connected: ReadonlySet<AppId>;
   onConnect: (id: AppId) => void;
+  onUse: (t: Template) => void;
   onClose: () => void;
 }) {
   const items: Requirement[] = (t?.requires ?? []).map((id) => ({
@@ -447,15 +454,11 @@ function TemplateDialog({
       description={t?.summary}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose} className="max-sm:hidden">
-            <Eye aria-hidden />
-            Oluşturucuda Önizle
-          </Button>
           {/* İlk odak footer'daki Kapat'a: tarayıcı varsayılanı gövdedeki ilk butona (Gerekenler → Bağla) gidip telefonda gövdeyi aşağı kaydırıyordu. */}
           <Button variant="secondary" onClick={onClose} data-autofocus>
             Kapat
           </Button>
-          <Button variant="brand" disabled={missing > 0} aria-describedby="sablon-eksik">
+          <Button variant="brand" disabled={missing > 0} aria-describedby="sablon-eksik" onClick={() => t && onUse(t)}>
             <ArrowRight aria-hidden />
             Şablonu Kullan
           </Button>
@@ -508,12 +511,98 @@ function TemplateDialog({
   );
 }
 
+type Creating = "submit" | "flow";
+
+const CREATE_COPY: Record<Creating, { title: string; description: string; submit: string }> = {
+  submit: { title: "Şablon Gönder", description: "Ekip inceler; onaylanınca galeriye eklenir.", submit: "İncelemeye Gönder" },
+  flow: { title: "Akış Oluştur", description: "Boş bir akış taslak olarak açılır.", submit: "Akışı Oluştur" },
+};
+
+function CreateDialog({ kind, onClose, onDone }: { kind: Creating | null; onClose: () => void; onDone: (kind: Creating, name: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const close = () => {
+    clearTimeout(timer.current);
+    setBusy(false);
+    setError("");
+    onClose();
+  };
+  const copy = CREATE_COPY[kind ?? "flow"];
+  return (
+    <Dialog
+      open={!!kind}
+      onOpenChange={(open) => !open && close()}
+      size="sm"
+      title={copy.title}
+      description={copy.description}
+      footer={
+        <Button type="submit" form="template-create" variant="brand" aria-disabled={busy}>
+          {busy ? <Loader2 aria-hidden className="animate-spin motion-reduce:hidden" /> : null}
+          {busy ? "Kaydediliyor" : copy.submit}
+        </Button>
+      }
+    >
+      <form
+        id="template-create"
+        key={kind}
+        noValidate
+        className="grid gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (busy || !kind) return;
+          const name = String(new FormData(event.currentTarget).get("name") ?? "").trim();
+          if (!name) return setError("Bir ad yaz.");
+          setError("");
+          setBusy(true);
+          timer.current = setTimeout(() => {
+            close();
+            onDone(kind, name);
+          }, 900);
+        }}
+      >
+        <Input label={kind === "submit" ? "Şablon Adı" : "Akış Adı"} name="name" error={error || undefined} />
+        {kind === "submit" ? <Textarea label="Adımlar" name="steps" hint="Her satıra bir adım yaz." /> : null}
+      </form>
+    </Dialog>
+  );
+}
+
 export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("Hepsi");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<(typeof SORTS)[number]["value"]>("used");
   const [openId, setOpenId] = useState<string | null>(initialOpen ?? null);
   const [connected, setConnected] = useState<ReadonlySet<AppId>>(new Set<AppId>(["posta", "muhasebe", "tablo", "takvim"]));
+
+  const [creating, setCreating] = useState<Creating | null>(null);
+  const [flows, setFlows] = useState<readonly { id: string; name: string }[]>([]);
+  const [submitted, setSubmitted] = useState<readonly { id: string; name: string }[]>([]);
+  const addFlow = (name: string) => {
+    setFlows((list) => [{ id: `f${list.length + 4}`, name }, ...list]);
+    toast.success("Akış Oluşturuldu", { description: `${name} · Akışlar listesinde.` });
+  };
+  const views: Record<string, SideView> = {
+    ...FLOW_PLACES,
+    "/akislar": {
+      title: "Akışlar",
+      note: "Çalışma alanındaki akışlar.",
+      rows: [
+        ...flows.map((f) => ({ id: f.id, title: f.name, detail: "Az önce oluşturuldu", status: "Taslak", tone: "neutral" as const, facts: [["Adım", "Henüz yok"]] as const })),
+        { id: "f1", title: "Fatura Yakalama", detail: "Muhasebe ve Tablo", value: "412 çalıştırma", status: "Yayında", tone: "success", facts: [["Son hata", "09:02"]] },
+        { id: "f2", title: "İade Onayı", detail: "Ödeme ve Sohbet", value: "96 çalıştırma", status: "Yayında", tone: "success", facts: [["Onaycı", "Kerem Yalçın"]] },
+        { id: "f3", title: "İşe Alım Karşılama", detail: "Posta ve Takvim", value: "Durduruldu", status: "Durduruldu", tone: "warning", facts: [["Durduran", "Selin Ortaç"]] },
+      ],
+    },
+    "/inceleme": {
+      ...(FLOW_PLACES["/inceleme"] as Extract<SideView, { rows: unknown }>),
+      rows: [
+        ...submitted.map((t) => ({ id: t.id, title: t.name, detail: "Şablon başvurusu · az önce", status: "Bekliyor", tone: "warning" as const, open: true })),
+        ...(FLOW_PLACES["/inceleme"] as Extract<SideView, { rows: unknown }>).rows,
+      ],
+    },
+  };
 
   const counts = useMemo(
     () => Object.fromEntries(CATEGORIES.map((c) => [c, c === "Hepsi" ? TEMPLATES.length : TEMPLATES.filter((t) => t.category === c).length])),
@@ -540,17 +629,23 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
       current="/sablonlar"
       user={{ name: "Ayşe Demir", detail: "Operasyon" }}
       crumbs={["Çalışma Alanı", "Şablonlar"]}
+      views={views}
+      commands={[
+        { id: "new-flow", group: "İşlemler", label: "Akış Oluştur", onSelect: () => setCreating("flow") },
+        { id: "submit-template", group: "İşlemler", label: "Şablon Gönder", onSelect: () => setCreating("submit") },
+        ...TEMPLATES.map((t) => ({ id: t.id, group: "Şablonlar", label: t.title, onSelect: () => setOpenId(t.id) })),
+      ]}
     >
       <PageHead
         title="Şablonlar"
         subtitle={`${TEMPLATES.length} sınanmış şablon, kategoriye ve uygulamaya göre`}
         actions={
           <>
-            <Button variant="secondary">
+            <Button variant="secondary" onClick={() => setCreating("submit")}>
               <Upload aria-hidden />
               Şablon Gönder
             </Button>
-            <Button variant="brand">
+            <Button variant="brand" onClick={() => setCreating("flow")}>
               <Plus aria-hidden />
               Akış Oluştur
             </Button>
@@ -625,8 +720,22 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
         t={open}
         connected={connected}
         onConnect={(id) => setConnected((prev) => new Set(prev).add(id))}
+        onUse={(t) => {
+          setOpenId(null);
+          addFlow(t.title);
+        }}
         onClose={() => setOpenId(null)}
       />
+      <CreateDialog
+        kind={creating}
+        onClose={() => setCreating(null)}
+        onDone={(kind, name) => {
+          if (kind === "flow") return addFlow(name);
+          setSubmitted((list) => [{ id: `p${list.length + 1}`, name }, ...list]);
+          toast.success("Şablon Gönderildi", { description: `${name} inceleme sırasında.` });
+        }}
+      />
+      <Toaster />
     </SampleShell>
   );
 }

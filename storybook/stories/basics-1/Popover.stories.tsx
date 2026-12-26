@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Filter, Share2 } from "lucide-react";
+import { useState } from "react";
 import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -70,21 +71,28 @@ export const Open: Story = {
   },
 };
 
-export const WithFormOpen: Story = {
-  name: "Formlu (Odak Tuzağı, Açık)",
-  tags: ["!autodocs"],
-  render: () => (
+/** The form keeps what was applied, so the button on the page says it too. */
+function AmountFilter() {
+  const [open, setOpen] = useState(true);
+  const [range, setRange] = useState({ min: "5000", max: "25000" });
+  const money = (v: string) => `₺${Number(v || 0).toLocaleString("tr-TR")}`;
+  return (
     <Frame width="sm" className="min-h-[28rem]">
       <div className="flex justify-center">
-        <Popover defaultOpen modal="trap-focus">
+        <Popover open={open} onOpenChange={setOpen} modal="trap-focus">
           <PopoverTrigger className={buttonClass({ variant: "secondary" })}>
             <Filter aria-hidden />
-            Filtrele
+            {`${money(range.min)} ile ${money(range.max)} Arası`}
           </PopoverTrigger>
           <PopoverContent title="Tutar Aralığı" align="center">
-            <form className="grid gap-3" onSubmit={(event) => event.preventDefault()}>
-              <Field label="En Az (₺)" name="min" type="number" defaultValue={5000} />
-              <Field label="En Çok (₺)" name="max" type="number" defaultValue={25000} />
+            <form className="grid gap-3" onSubmit={(event) => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              setRange({ min: String(data.get("min")), max: String(data.get("max")) });
+              setOpen(false);
+            }}>
+              <Field label="En Az (₺)" name="min" type="number" defaultValue={range.min} />
+              <Field label="En Çok (₺)" name="max" type="number" defaultValue={range.max} />
               <div className="flex justify-end gap-2 pt-1">
                 <PopoverClose className={buttonClass({ variant: "ghost", size: "sm" })}>Vazgeç</PopoverClose>
                 <Button size="sm" type="submit">
@@ -96,7 +104,13 @@ export const WithFormOpen: Story = {
         </Popover>
       </div>
     </Frame>
-  ),
+  );
+}
+
+export const WithFormOpen: Story = {
+  name: "Formlu (Odak Tuzağı, Açık)",
+  tags: ["!autodocs"],
+  render: () => <AmountFilter />,
   play: async ({ globals }) => {
     await settle(globals);
   },

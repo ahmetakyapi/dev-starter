@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expectLinksLand, Targets } from "../_lib/Targets";
 import { expect, userEvent, within } from "storybook/test";
 import { SearchTrail, type SearchStep } from "@/components/ui/search-trail";
+import { testOnly } from "../_lib/testOnly";
 
 const STEPS: SearchStep[] = [
   {
@@ -10,8 +12,8 @@ const STEPS: SearchStep[] = [
     count: 5,
     status: "done",
     sources: [
-      { title: "Bileşen Kütüphanesi Fiyatları", domain: "fiyat.ornek.example", href: "#" },
-      { title: "Tasarım Sistemi Bütçesi", domain: "butce.ornek.example", href: "#" },
+      { title: "Bileşen Kütüphanesi Fiyatları", domain: "fiyat.ornek.example", href: "#kaynak-fiyat" },
+      { title: "Tasarım Sistemi Bütçesi", domain: "butce.ornek.example", href: "#kaynak-butce" },
       { title: "Lisans Türleri", domain: "lisans.ornek.example" },
       { title: "Ekip Planları Karşılaştırması", domain: "plan.ornek.example" },
       { title: "Açık Kaynak mı Ücretli mi", domain: "acik.ornek.example" },
@@ -38,7 +40,20 @@ const meta = {
   },
   args: { steps: STEPS, status: "running", elapsed: 7.6 },
   // Sohbet sütunu genişliği: kayıt yanıtın içinde durur.
-  decorators: [(Story) => <div className="max-w-xl"><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div className="max-w-xl">
+        <Story />
+        <Targets
+          className="px-0 sm:grid-cols-1"
+          items={[
+            ["kaynak-fiyat", "Bileşen Kütüphanesi Fiyatları", "Kişi başı yıllık lisans 79 ile 299 dolar arasında; ekip paketleri beş kişiden başlıyor."],
+            ["kaynak-butce", "Tasarım Sistemi Bütçesi", "Küçük ekiplerde ilk yılın en büyük kalemi bakım: haftada yaklaşık bir gün."],
+          ]}
+        />
+      </div>
+    ),
+  ],
 } satisfies Meta<typeof SearchTrail>;
 
 export default meta;
@@ -46,7 +61,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Running: Story = {
   name: "Sürüyor",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("button", { name: "Aranıyor" })).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("status")).toHaveTextContent("Aranıyor: React bileşen lisansı ticari kullanım");
@@ -54,7 +69,8 @@ export const Running: Story = {
     await userEvent.click(sources);
     await expect(sources).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("link", { name: "Bileşen Kütüphanesi Fiyatları" })).toBeVisible();
-  },
+    await expectLinksLand(canvasElement);
+  }),
 };
 
 export const Done: Story = {

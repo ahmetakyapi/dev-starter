@@ -1,8 +1,11 @@
 "use client";
 
-import { Orbit } from "lucide-react";
+import { CircleCheck, Orbit } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { AuthCard, type AuthState } from "@/components/ui/auth-card";
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Screen } from "../../_lib/Frame";
 
 async function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {
@@ -22,6 +25,7 @@ type LoginScreenProps = { mode: "giris" | "kayit" };
 
 export function LoginScreen({ mode }: LoginScreenProps) {
   const signUp = mode === "kayit";
+  const [signedIn, setSignedIn] = useState("");
   return (
     <Screen>
       <div className="flex min-h-dvh flex-col">
@@ -42,9 +46,28 @@ export function LoginScreen({ mode }: LoginScreenProps) {
 
         <main className="flex flex-1 flex-col items-center justify-center px-4 py-10">
           <h1 className="sr-only">{signUp ? "Yörünge'ye Kaydol" : "Yörünge'ye Giriş"}</h1>
+          {signedIn ? (
+            <EmptyState
+              icon={<CircleCheck />}
+              title="Giriş Yapıldı"
+              hint={signedIn}
+              action={
+                <Button variant="secondary" onClick={() => setSignedIn("")}>
+                  Çıkış Yap
+                </Button>
+              }
+            />
+          ) : (
           <AuthCard
-            action={demoSignIn}
-            socialAction={demoSocial}
+            action={async (state, data) => {
+              const next = await demoSignIn(state, data);
+              if (next && !next.error && !next.fieldErrors) setSignedIn(`${next.email} ile çalışma alanına girdin.`);
+              return next;
+            }}
+            socialAction={async (data) => {
+              await demoSocial();
+              setSignedIn(`${data.get("provider") === "github" ? "GitHub" : "Google"} hesabınla çalışma alanına girdin.`);
+            }}
             forgotHref={signUp ? undefined : "/sifremi-unuttum"}
             title={signUp ? "Hesap Oluştur" : "Tekrar Hoş Geldin"}
             description={
@@ -73,7 +96,8 @@ export function LoginScreen({ mode }: LoginScreenProps) {
               )
             }
           />
-          {signUp ? (
+          )}
+          {signUp && !signedIn ? (
             <p className="mt-4 max-w-sm text-center text-small text-pretty text-muted">
               Kaydolarak{" "}
               <Link href="/kosullar" className="font-medium text-body underline underline-offset-4">

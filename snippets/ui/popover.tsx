@@ -1,7 +1,7 @@
 "use client";
 
 import { Popover as Base } from "@base-ui/react/popover";
-import type { ComponentProps, ReactNode } from "react";
+import { useCallback, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -46,6 +46,16 @@ export const PopoverClose = Base.Close;
 const FLOATING_SURFACE =
   "rounded-xl border border-line bg-overlay text-body shadow-modal outline-none origin-(--transform-origin) transition-[opacity,scale] duration-200 ease-[var(--ease-brand)] data-starting-style:scale-[0.96] data-starting-style:opacity-0 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-150"; /* davranis-ok: açılır kap programla odaklanır; halka içteki denetimlerde */
 
+/**
+ * A native `<dialog>` lives in the browser's top layer: a panel portalled to the body would open
+ * BEHIND it, out of reach. The marker finds the dialog around us and the panel opens inside it.
+ */
+function useDialogHost() {
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  const mark = useCallback((node: HTMLElement | null) => setHost(node?.closest("dialog") ?? null), []);
+  return { container: host ?? undefined, marker: <span hidden ref={mark} /> };
+}
+
 type PopoverContentProps = Omit<ComponentProps<typeof Base.Popup>, "title" | "className"> & {
   title?: ReactNode;
   description?: ReactNode;
@@ -65,20 +75,24 @@ export function PopoverContent({
   children,
   ...props
 }: PopoverContentProps) {
+  const { container, marker } = useDialogHost();
   return (
-    <Base.Portal>
-      <Base.Positioner side={side} align={align} sideOffset={sideOffset} collisionPadding={12} className="z-50">
-        <Base.Popup
-          className={cn(FLOATING_SURFACE, "max-h-(--available-height) w-[min(20rem,var(--available-width))] overflow-y-auto overscroll-contain p-4", className)}
-          {...props}
-        >
-          {title ? <Base.Title className="text-base font-semibold text-strong">{title}</Base.Title> : null}
-          {description ? (
-            <Base.Description className="mt-1 text-small text-muted">{description}</Base.Description>
-          ) : null}
-          {title || description ? <div className="mt-3">{children}</div> : children}
-        </Base.Popup>
-      </Base.Positioner>
-    </Base.Portal>
+    <>
+      {marker}
+      <Base.Portal container={container}>
+        <Base.Positioner side={side} align={align} sideOffset={sideOffset} collisionPadding={12} className="z-50">
+          <Base.Popup
+            className={cn(FLOATING_SURFACE, "max-h-(--available-height) w-[min(20rem,var(--available-width))] overflow-y-auto overscroll-contain p-4", className)}
+            {...props}
+          >
+            {title ? <Base.Title className="text-base font-semibold text-strong">{title}</Base.Title> : null}
+            {description ? (
+              <Base.Description className="mt-1 text-small text-muted">{description}</Base.Description>
+            ) : null}
+            {title || description ? <div className="mt-3">{children}</div> : children}
+          </Base.Popup>
+        </Base.Positioner>
+      </Base.Portal>
+    </>
   );
 }

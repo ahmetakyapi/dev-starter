@@ -64,5 +64,9 @@ export const Interaction: Story = {
     await waitFor(() => expect(canvas.queryByRole("rowheader", { name: "E-Fatura Gönderimi" })).toBeNull());
     await userEvent.click(canvas.getByRole("button", { name: "Planı Seç: Büyüme" }));
     await expect(canvas.getByRole("button", { name: "Seçildi: Büyüme" })).toBeInTheDocument();
+    // A chosen plan can be taken back.
+    const chosen = canvas.getByRole("button", { name: "Seçildi: Büyüme" });
+    await userEvent.click(chosen);
+    await expect(canvas.getByRole("button", { name: "Planı Seç: Büyüme" })).toBeInTheDocument();
   },
 };

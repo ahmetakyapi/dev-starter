@@ -330,6 +330,10 @@ jobs:
       - name: Example stage keeps its preview
         run: npm run check:stage
 
+      # Hero text and actions stay readable on the picture behind them.
+      - name: Hero colours sit on their ground
+        run: npm run check:ground
+
   storybook-tests:
     name: Storybook Tests
     needs: ecosystem

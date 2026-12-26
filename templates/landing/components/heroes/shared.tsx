@@ -54,6 +54,16 @@ export function HeroEyebrow({ children }: { children: ReactNode }) {
   return <p className="mb-5 font-mono text-small text-primary-ink">{children}</p>;
 }
 
+/*
+ * Actions on a full-bleed scene are neutral, so they sit on any illustration and
+ * any palette: a light fill with dark ink, then a glass outline. The hover
+ * classes repeat the variant prefix of `ghost`, otherwise the ghost hover wins.
+ */
+const MEDIA_PRIMARY =
+  "bg-on-brand text-chart-ink not-disabled:not-aria-disabled:hover:bg-on-brand/90 not-disabled:not-aria-disabled:hover:text-chart-ink focus-visible:outline-on-brand";
+const MEDIA_SECONDARY =
+  "border border-on-brand/45 bg-on-brand/10 text-on-brand backdrop-blur-sm not-disabled:not-aria-disabled:hover:bg-on-brand/20 not-disabled:not-aria-disabled:hover:text-on-brand focus-visible:outline-on-brand";
+
 /** Birincil (brand, fareyle mıknatıslı) ve isteğe bağlı ikincil eylem. */
 export function HeroActions({
   primary,
@@ -64,13 +74,13 @@ export function HeroActions({
   primary: Link;
   secondary: Link | null;
   className?: string;
-  /** `media`: sabit koyu görsel zemin üstü; ikincil eylem açık yazı. */
+  /** `media`: on a full-bleed scene both actions turn neutral. */
   tone?: "default" | "media";
 }) {
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
       <Magnetic>
-        <a href={primary.href} className={buttonClass({ variant: "brand", size: "lg" })}>
+        <a href={primary.href} className={buttonClass(tone === "media" ? { variant: "ghost", size: "lg", className: MEDIA_PRIMARY } : { variant: "brand", size: "lg" })}>
           {primary.label}
           <ArrowRight aria-hidden />
         </a>
@@ -78,7 +88,7 @@ export function HeroActions({
       {secondary ? (
         <a
           href={secondary.href}
-          className={buttonClass({ variant: "ghost", size: "lg", className: tone === "media" ? "border border-on-brand/35 bg-on-brand/10 text-on-brand backdrop-blur-sm hover:bg-on-brand/20 hover:text-on-brand" : undefined })}
+          className={buttonClass({ variant: "ghost", size: "lg", className: tone === "media" ? MEDIA_SECONDARY : undefined })}
         >
           {secondary.label}
         </a>

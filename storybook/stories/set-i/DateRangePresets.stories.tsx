@@ -21,7 +21,7 @@ function Demo() {
   const span = rangeOf(value, PRESETS, TODAY);
   const n = ORDERS.filter((d) => !span || (d >= span.start && d <= span.end)).length;
   return (
-    <div className="grid min-h-[34rem] content-start gap-3 p-6">
+    <div className="grid content-start gap-3 p-6">
       <DateRangePresets label="Sipariş" presets={PRESETS} value={value} onValueChange={setValue} today={TODAY} className="justify-self-start" />
       <p aria-live="polite" className="text-small text-muted">
         {n} sipariş

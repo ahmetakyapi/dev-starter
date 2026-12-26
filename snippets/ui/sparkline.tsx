@@ -86,8 +86,9 @@ export function Sparkline({ values, title, width = 120, height = 32, tone = "pri
         vectorEffect="non-scaling-stroke"
       />
       {/* Son nokta: zeminden bir halka ayırır, eğri neresinde biterse bitsin seçilir. */}
-      <circle cx={lastX} cy={lastY} r={4.5} fill="var(--page-bg)" />
-      <circle cx={lastX} cy={lastY} r={2.75} fill={color} />
+      {/* Zero-length strokes with round caps: they stay round when the box is stretched (`w-full`). */}
+      <path d={`M${lastX.toFixed(1)} ${lastY.toFixed(1)}h0`} stroke="var(--page-bg)" strokeWidth={9} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d={`M${lastX.toFixed(1)} ${lastY.toFixed(1)}h0`} stroke={color} strokeWidth={5.5} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

@@ -156,7 +156,7 @@ export const hero = {
         { label: "Sipariş #8812 iptali", meta: "API" },
       ],
     },
-    { kind: "stat", value: "%38", label: "Daha Kısa Teslim Süresi", trend: [4, 9, 12, 19, 24, 31, 38] },
+    { kind: "stat", value: "%38", label: "Teslimde Kazanılan Süre", trend: [4, 9, 12, 19, 24, 31, 38] },
     { kind: "stat", value: "2.418", label: "Aktif Ekip", trend: [1610, 1745, 1880, 2010, 2150, 2290, 2418] },
     {
       kind: "feature",
@@ -814,6 +814,7 @@ export const footer = {
     },
   ],
   legalTitle: "Yasal",
+  // The two "#" links need the project's own legal pages before launch.
   links: [
     { label: "Gizlilik", href: "#" },
     { label: "Kullanım Koşulları", href: "#" },

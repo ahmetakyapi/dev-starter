@@ -9,7 +9,6 @@ import { StepAction, StepBack, StepFlow, StepHeading, StepItem, StepLayout, useS
 import { useSuccessBloom } from "@/components/ui/success-bloom";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { PhoneMenu } from "./_phone-menu";
 import { Route } from "./_moving-route";
 import { MOVE, PHASES, SLOTS, START_DONE, TASKS, VISIT_DAYS, isReady, nextTask, type DayId, type MovingTask, type SlotId, type TaskId } from "./_moving-data";
 
@@ -45,35 +44,119 @@ function Brand() {
 
 /* --- Kabuk --------------------------------------------------------------- */
 
+const NAV_PAGES: Record<string, { note: string; rows: readonly { title: string; detail: string; tel?: string; file?: string }[] }> = {
+  Takvim: {
+    note: "Taşınmaya kadar tarihli işler.",
+    rows: [
+      { title: "29 Aralık Salı", detail: "Doğalgaz aboneliğini yeni adrese taşı" },
+      { title: "31 Aralık Perşembe", detail: "Koli teslimi, 14.00 ile 17.00 arası" },
+      { title: MOVE.day, detail: "Taşınma günü, nakliye 09.00" },
+      { title: "4 Ocak Pazartesi", detail: "Eski evin anahtar teslimi" },
+    ],
+  },
+  Belgeler: {
+    note: "Taşınma boyunca lazım olacak dosyalar. Her biri metin dosyası olarak iner.",
+    rows: [
+      { title: "Nakliye Sözleşmesi", detail: "Poyraz Nakliyat", file: "nakliye-sozlesmesi.txt" },
+      { title: "Eşya Listesi", detail: "42 koli, 11 parça mobilya", file: "esya-listesi.txt" },
+      { title: "Yeni Kira Sözleşmesi", detail: MOVE.to, file: "kira-sozlesmesi.txt" },
+    ],
+  },
+  Kişiler: {
+    note: "Aramak için adına dokun.",
+    rows: [
+      { title: "Poyraz Nakliyat", detail: "0 (216) 000 00 01", tel: "+902160000001" },
+      { title: "Yeni Ev Yöneticisi", detail: "0 (532) 000 00 02", tel: "+905320000002" },
+      { title: "Eski Ev Sahibi", detail: "0 (533) 000 00 03", tel: "+905330000003" },
+    ],
+  },
+};
+
+/** Saves a small text file, so "download" really downloads something. */
+function saveText(name: string, text: string) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function NavPage({ name }: { name: keyof typeof NAV_PAGES }) {
+  const page = NAV_PAGES[name];
+  const [saved, setSaved] = useState<readonly string[]>([]);
+  return (
+    <div className="max-w-2xl p-5 sm:p-7">
+      <h1 className="text-heading font-semibold text-strong">{name}</h1>
+      <p className="mt-2 text-read text-muted">{page.note}</p>
+      <ul className="mt-5 divide-y divide-line-soft border-y border-line-soft">
+        {page.rows.map((row) => (
+          <li key={row.title} className="flex min-h-14 flex-wrap items-center justify-between gap-2 py-2">
+            <span className="min-w-0">
+              <span className="block text-base font-medium text-strong">{row.title}</span>
+              <span className="block text-small text-muted">{row.detail}</span>
+            </span>
+            {row.tel ? (
+              <a href={`tel:${row.tel}`} className={cn("inline-flex min-h-11 items-center rounded-md px-3 text-base font-medium text-primary-ink hover:underline", FOCUS)}>
+                Ara
+              </a>
+            ) : null}
+            {row.file ? (
+              <button
+                type="button"
+                onClick={() => {
+                  saveText(row.file ?? "belge.txt", `${row.title}\n${row.detail}\nÖrnek belge.`);
+                  setSaved((list) => [...list, row.title]);
+                }}
+                className={cn("inline-flex min-h-11 items-center rounded-md px-3 text-base font-medium text-primary-ink hover:underline", FOCUS)}
+              >
+                {saved.includes(row.title) ? "İndirildi" : "İndir"}
+              </button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Shell({ children }: { children: ReactNode }) {
+  const [at, setAt] = useState(NAV[0].label);
+  const items = NAV.map(({ label, icon: Icon }) => (
+    <li key={label}>
+      <button
+        type="button"
+        aria-current={at === label ? "page" : undefined}
+        onClick={() => setAt(label)}
+        className={cn("flex min-h-11 w-full items-center gap-2.5 rounded-md px-2 text-base transition-colors duration-150 lg:min-h-9", at === label ? "bg-surface-raised font-medium text-strong" : "text-body hover:bg-surface-raised", FOCUS)}
+      >
+        <Icon aria-hidden className="size-4 text-muted max-sm:hidden" strokeWidth={1.75} />
+        {label}
+      </button>
+    </li>
+  ));
   return (
     <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <header className="flex h-16 items-center justify-between px-4 lg:hidden">
+      <header className="grid gap-2 px-4 py-3 lg:hidden">
         <Brand />
-        <PhoneMenu links={NAV.map(({ label }) => ({ label, href: "#all-tasks" }))} className="-mr-3" />
+        <nav aria-label="Ana Menü">
+          <ul className="grid grid-cols-4 gap-1">{items}</ul>
+        </nav>
       </header>
       <aside className="hidden lg:flex lg:flex-col lg:px-3 lg:py-5">
         <div className="px-2">
           <Brand />
         </div>
         <nav aria-label="Ana Menü" className="mt-6">
-          <ul className="grid gap-0.5">
-            {NAV.map(({ label, icon: Icon, current }) => (
-              <li key={label}>
-                <button type="button" aria-current={current ? "page" : undefined} className={cn("flex h-9 w-full items-center gap-2.5 rounded-md px-2 text-base transition-colors duration-150", current ? "bg-surface-raised font-medium text-strong" : "text-body hover:bg-surface-raised", FOCUS)}>
-                  <Icon aria-hidden className="size-4 text-muted" strokeWidth={1.75} />
-                  {label}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <ul className="grid gap-0.5">{items}</ul>
         </nav>
         <div className="mt-auto flex items-center gap-2.5 px-2 text-base text-body">
           <Avatar name={MOVE.person} size="sm" />
           {MOVE.person}
         </div>
       </aside>
-      <main className="min-w-0 bg-page lg:my-2 lg:mr-2 lg:rounded-xl lg:ring-1 lg:ring-line-soft">{children}</main>
+      <main className="min-w-0 bg-page lg:my-2 lg:mr-2 lg:rounded-xl lg:ring-1 lg:ring-line-soft">
+        {at === NAV[0].label ? children : <NavPage key={at} name={at} />}
+      </main>
     </div>
   );
 }
@@ -135,6 +218,7 @@ function NextCard({ task, onDone, onLater, canPostpone, takeFocus }: { task: Mov
 
 function AllDone({ takeFocus }: { takeFocus: boolean }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const [saved, setSaved] = useState(false);
   useEffect(() => {
     if (takeFocus) heading.current?.focus({ preventScroll: true });
   }, [takeFocus]);
@@ -147,9 +231,15 @@ function AllDone({ takeFocus }: { takeFocus: boolean }) {
         </h2>
         <p className="mt-2 max-w-[34rem] text-read text-pretty text-body">Yapman gereken bir şey kalmadı. Depozito iadesi hesabına geçince sana haber vereceğiz.</p>
       </div>
-      <button type="button" className={cn("inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg bg-overlay px-4 text-base font-medium text-strong shadow-raised ring-1 ring-line transition-[background-color,scale] duration-150 hover:bg-surface active:scale-[0.97]", FOCUS)}>
+      <button
+        type="button"
+        onClick={() => {
+          saveText("tasinma-ozeti.txt", `Taşınma Özeti\n${MOVE.from} - ${MOVE.to}\n${MOVE.day}`);
+          setSaved(true);
+        }}
+        className={cn("inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg bg-overlay px-4 text-base font-medium text-strong shadow-raised ring-1 ring-line transition-[background-color,scale] duration-150 hover:bg-surface active:scale-[0.97]", FOCUS)}>
         <FileText aria-hidden className="size-4" />
-        Taşınma Özetini İndir
+        {saved ? "Özet İndirildi" : "Taşınma Özetini İndir"}
       </button>
     </m.div>
   );

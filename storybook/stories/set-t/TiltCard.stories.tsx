@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { testOnly } from "../_lib/testOnly";
 
 const effectOn = () =>
   window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8,6 +10,7 @@ const effectOn = () =>
 const onPick = fn();
 
 function PlanCard() {
+  const [picked, setPicked] = useState(false);
   return (
     <>
       <p className="text-small font-semibold text-primary-ink">Ekip Planı</p>
@@ -15,11 +18,18 @@ function PlanCard() {
       <p className="mt-2 text-base text-body">On kullanıcıya kadar ortak pano, sınırsız rapor ve haftalık özet e-postası.</p>
       <button
         type="button"
-        onClick={onPick}
+        aria-pressed={picked}
+        onClick={() => {
+          setPicked((value) => !value);
+          onPick();
+        }}
         className="mt-5 inline-flex min-h-11 items-center rounded-md bg-cta px-4 text-base font-semibold text-on-brand shadow-cta"
       >
-        Planı Seç
+        {picked ? "Seçimi Kaldır" : "Planı Seç"}
       </button>
+      <p role="status" className="mt-2 min-h-5 text-small text-muted">
+        {picked ? "Ekip Planı seçildi. İlk ödeme 1 Ocak'ta." : ""}
+      </p>
     </>
   );
 }
@@ -52,7 +62,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     onPick.mockClear();
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Planı Seç" });
@@ -73,7 +83,8 @@ export const Default: Story = {
     await userEvent.hover(button);
     await userEvent.click(button);
     await expect(onPick).toHaveBeenCalledTimes(1);
-  },
+    await expect(canvas.getByRole("status")).toHaveTextContent("seçildi");
+  }),
 };
 
 export const NoGlare: Story = {

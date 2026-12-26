@@ -224,6 +224,9 @@ export function WeekCalendar({
   const span = (endHour - startHour) * 60;
   const top = (m: number) => ((Math.min(Math.max(m - startHour * 60, 0), span)) / span) * 100;
   const hours = Array.from({ length: endHour - startHour + 1 }, (_, i) => startHour + i);
+  // Card view: a day with side-by-side blocks gets a wider column, so both titles stay readable.
+  const clashing = keys.map((key) => card && layoutDay((byDay.get(key) ?? []).filter((e) => !outside(e))).some((p) => p.lanes > 1 && !(p.cascade && p.lanes > 2)));
+  const columns = clashing.some(Boolean) ? { gridTemplateColumns: `4rem ${clashing.map((c) => `minmax(0,${c ? 2.5 : 1}fr)`).join(" ")}` } : undefined;
   const range = (e: CalendarEvent) => `${time.format(new Date(e.start))}–${time.format(new Date(e.end))}`;
   const spoken = (e: CalendarEvent) => [range(e), e.title, e.location].filter(Boolean).join(", ");
 
@@ -326,7 +329,7 @@ export function WeekCalendar({
 
       {/* ---------- Geniş kap: saat ızgarası ---------- */}
       <div role="region" aria-label={label} className="hidden @2xl:block">
-        <div className={cn("grid", gutter, card && "border-b border-line")}>
+        <div className={cn("grid", gutter, card && "border-b border-line")} style={columns}>
           {card ? (
             <span aria-hidden className="flex items-end justify-center pb-2.5">
               {timeZone ? <span className="rounded-full bg-surface px-2 py-0.5 text-micro text-muted ring-1 ring-inset ring-line-soft">{timeZone}</span> : null}
@@ -362,7 +365,7 @@ export function WeekCalendar({
         </div>
 
         {hasAllDay ? (
-          <div role="group" aria-label={allDayLabel} className={cn("grid border-b border-line", gutter)}>
+          <div role="group" aria-label={allDayLabel} className={cn("grid border-b border-line", gutter)} style={columns}>
             <span aria-hidden className="flex items-center justify-end pr-2 text-micro text-muted">
               {allDayLabel}
             </span>
@@ -390,7 +393,7 @@ export function WeekCalendar({
           </div>
         ) : null}
 
-        <div className={cn("grid", gutter, card && "pt-2")} style={{ height: (endHour - startHour) * hourHeight }}>
+        <div className={cn("grid", gutter, card && "pt-2")} style={{ ...columns, height: (endHour - startHour) * hourHeight }}>
           {/* Saat sütunu */}
           <div aria-hidden className="relative text-micro text-muted tabular-nums">
             {hours.map((h, i) => (
@@ -485,7 +488,7 @@ export function WeekCalendar({
         </div>
 
         {hasOutside ? (
-          <div role="group" aria-label="Görünen Saatlerin Dışında" className={cn("grid border-t border-line", gutter)}>
+          <div role="group" aria-label="Görünen Saatlerin Dışında" className={cn("grid border-t border-line", gutter)} style={columns}>
             <span aria-hidden className="py-1.5 pr-2 text-right text-micro text-muted">
               Diğer
             </span>

@@ -17,7 +17,7 @@ import { cn } from "../utils";
  * azaltan kullanıcıda baştan çizili, çipler durağan.
  *
  * ERİŞİLEBİLİRLİK: çizgiler ve göbek süs (`aria-hidden`); kartlar `ul`,
- * ilerleme metinle de söylenir ("4 adımın 1'i"). Bitmiş işler ayrı liste
+ * ilerleme metinle de söylenir ("4 adımdan 1 tamam"). Bitmiş işler ayrı liste
  * ("Tamamlananlar"). Veri ÖRNEK ise çağıran öyle etiketler.
  *
  * Kullanım:
@@ -124,7 +124,7 @@ export function SignalHub({ mark, nodes, done = [], label, className }: SignalHu
               </div>
               <Bar value={node.progress} segments={seg} />
               <p className="text-small text-muted">
-                <span className="sr-only">{`${seg} adımın ${filled}'i. `}</span>
+                <span className="sr-only">{`${seg} adımdan ${filled} tamam. `}</span>
                 {node.detail}
               </p>
             </li>

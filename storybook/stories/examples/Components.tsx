@@ -2,9 +2,13 @@ import { SearchX } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { FilterChip } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
-import { SearchField, matchesTr } from "@/components/ui/search-field";
+import { SearchField } from "@/components/ui/search-field";
+import { SEARCH_ALIASES } from "../../.storybook/search-aliases";
+import { search, words, type Doc } from "../../.storybook/search-core";
+import { FavoriteButton } from "../_lib/favorite-button";
 import { href } from "../_lib/href";
 import { under } from "../cover/_map";
+import { PaletteNote } from "./Gallery";
 import { addressWindow, useQuery } from "./query";
 
 /** Shelves in sidebar order (preview.tsx → storySort). */
@@ -65,12 +69,21 @@ function useReturnToCard() {
 }
 
 /** Every component of the library on one page: a picture, a name, what it is for. */
-export function Components({ theme }: { theme: string }) {
+export function Components({ theme, palette = "signature" }: { theme: string; palette?: string }) {
   const [query, update] = useQuery(theme);
   const text = query.find ?? "";
   const notes = useNotes();
   useReturnToCard();
-  const found = useMemo(() => COMPONENTS.filter((c) => !text || matchesTr(`${c.name} ${c.id.replace(/-/g, " ")} ${notes[c.id] ?? ""}`, text)), [text, notes]);
+  // The same matching as the big search: a slip of the finger, other names, the name of a shelf.
+  const docs = useMemo(
+    () => new Map(COMPONENTS.map((c): [string, Doc] => [c.id, { path: c.id, kind: "component", name: c.name, group: [c.shelf], code: c.id, desc: notes[c.id], aliases: words(SEARCH_ALIASES[c.id] ?? ""), variants: [] }])),
+    [notes],
+  );
+  const found = useMemo(() => {
+    if (!text.trim()) return COMPONENTS;
+    const hits = new Set(search([...docs.values()], text, COMPONENTS.length).map((r) => r.doc.path));
+    return COMPONENTS.filter((c) => hits.has(c.id));
+  }, [text, docs]);
   const shelf = SHELVES.includes(query.type ?? "") ? query.type : undefined;
   const shown = SHELVES.filter((s) => !shelf || s === shelf)
     .map((name) => ({ name, items: found.filter((c) => c.shelf === name) }))
@@ -84,6 +97,7 @@ export function Components({ theme }: { theme: string }) {
           <div className="grid gap-2">
             <h1 className="text-heading font-semibold text-strong sm:text-display">Bütün Bileşenler</h1>
             <p className="max-w-2xl text-base text-pretty text-muted">Kütüphane bileşenleri, grafikler ve hazır bloklar: {COMPONENT_COUNT} parça tek sayfada. Seçince örnekleri, kodu ve kurulumu açılır.</p>
+            <PaletteNote palette={palette} />
           </div>
           <SearchField label="Bileşen Ara" placeholder="Ad ya da iş yaz" defaultValue={text} debounce={120} onSearch={(find) => update({ find: find || undefined })} resultCount={total} className="w-full sm:w-72" />
         </header>
@@ -106,9 +120,15 @@ export function Components({ theme }: { theme: string }) {
             <ul className="grid gap-x-5 gap-y-7 [grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))] max-sm:grid-cols-2 max-sm:gap-x-3">
               {group.items.map((c) => (
                 <li key={c.id} className="group relative grid content-start gap-2.5">
-                  <span className="block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-200 group-hover:shadow-floating">
+                  <div className="relative">
+                    <span className="block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-200 group-hover:shadow-floating">
                     <img src={`/thumbs/c/${c.id}-${theme === "dark" ? "dark" : "light"}.webp`} alt="" width={480} height={300} loading={g ? "lazy" : "eager"} decoding="async" className="block aspect-[16/10] w-full bg-surface object-cover" />
                   </span>
+                  <FavoriteButton
+                    place={{ path: `/${c.page.endsWith("--docs") ? "docs" : "story"}/${c.page}`, name: c.name }}
+                    className="absolute right-2 bottom-2 z-1 bg-overlay shadow-raised hover:bg-overlay pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-on:opacity-100"
+                  />
+                  </div>
                   <div className="grid gap-0.5 px-0.5">
                     <h3 className="text-base font-semibold text-strong">
                       <a id={`card-${c.id}`} onClick={() => rememberCard(c.id)} href={href(c.page)} target="_top" className="after:absolute after:inset-0 after:rounded-xl [&:focus-visible]:outline-none [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-primary">

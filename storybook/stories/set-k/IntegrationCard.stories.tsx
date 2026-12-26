@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CalendarDays, Mail, MessageSquare, Truck, Wallet } from "lucide-react";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { IntegrationCard, IntegrationGrid } from "@/components/ui/integration-card";
 
@@ -35,6 +35,30 @@ function Demo() {
   );
 }
 
+/** Sync, disconnect and connect again, all on the card. */
+function Single(args: ComponentProps<typeof IntegrationCard>) {
+  const [connected, setConnected] = useState(true);
+  const [syncing, setSyncing] = useState(true);
+  return (
+    <div className="mx-auto max-w-sm p-6">
+      <IntegrationCard
+        {...args}
+        connected={connected}
+        syncing={syncing}
+        onToggle={setSyncing}
+        onConnect={() => setConnected(true)}
+        action={
+          connected ? (
+            <button type="button" onClick={() => setConnected(false)} className="min-h-11 text-small font-semibold text-body underline-offset-4 hover:underline">
+              Bağlantıyı Kes
+            </button>
+          ) : undefined
+        }
+      />
+    </div>
+  );
+}
+
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Entegrasyon Kartı",
   id: "integration-card",
@@ -59,24 +83,23 @@ export const Default: Story = {
   name: "Entegrasyon Izgarası",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const toggle = canvas.getByRole("switch", { name: "Kargo: eşitleme" });
+    const toggle = canvas.getByRole("switch", { name: "Kargo: Eşitleme" });
     await expect(toggle).toBeChecked();
     await userEvent.click(toggle);
     await expect(toggle).not.toBeChecked();
     await userEvent.click(canvas.getByRole("button", { name: "Takvim Uygulamasını Bağla" }));
-    await expect(canvas.getByRole("switch", { name: "Takvim: eşitleme" })).toBeInTheDocument();
+    await expect(canvas.getByRole("switch", { name: "Takvim: Eşitleme" })).toBeInTheDocument();
   },
 };
 
 export const WithAction: Story = {
   name: "Kart İçi İşlem",
   parameters: { docs: { description: { story: "`action`: açıklamanın altındaki ikincil işlem (bağlantıyı kes, günlüğü aç). Anahtar eşitlemeyi durdurur, bu işlem bağlantının kendisine dokunur." } } },
-  render: (args) => (
-    <div className="mx-auto max-w-sm p-6">
-      <IntegrationCard {...args} syncing onToggle={() => {}} action={<button type="button" className="min-h-11 text-small font-semibold text-body underline-offset-4 hover:underline">Bağlantıyı Kes</button>} />
-    </div>
-  ),
+  render: (args) => <Single {...args} />,
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("button", { name: "Bağlantıyı Kes" })).toBeVisible();
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Bağlantıyı Kes" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Kargo Uygulamasını Bağla" }));
+    await expect(canvas.getByRole("button", { name: "Bağlantıyı Kes" })).toBeVisible();
   },
 };

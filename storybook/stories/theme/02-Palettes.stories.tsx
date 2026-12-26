@@ -54,7 +54,7 @@ function PaletteHalf({ name, theme }: { name: PaletteName; theme: ThemeName }) {
         <span aria-hidden className="size-9 rounded-md bg-brand shadow-raised" />
       </div>
       <p className="display-ink text-heading font-semibold tracking-[-0.03em]">Gün Sonu Raporu</p>
-      <div className="flex flex-wrap items-center gap-2">
+      <div data-specimen className="flex flex-wrap items-center gap-2">
         <Button variant="brand" size="sm" tabIndex={-1}>
           Hesap Aç
         </Button>
@@ -129,7 +129,7 @@ function PaletlerSayfasi() {
         title="Degrade Üç Yerde"
         description="Degrade kısa display başlıkta, ekranın tek birincil eyleminde ve marka karosunda. Veri yüzeyi ve gövde metni düz renk; degradeler tek aile içinde kalır."
       >
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div data-specimen className="grid gap-4 sm:grid-cols-3">
           {[
             { cls: ".display-ink", text: "Kısa başlık; küçük puntoda -tight." },
             { cls: "bg-cta text-on-brand", text: "Ekranda bir kez. Diğer vurgulu butonlar primary." },
@@ -191,7 +191,7 @@ function SeciliPalet() {
         title={<span className="display-ink">{info.title}</span>}
         lead={
           <>
-            {info.use} Toolbar'dan paleti ve temayı değiştir: aşağıdaki her şey gerçek bileşen, değerler kökten canlı okunur.
+            {info.use} Üstteki Renk ve Tema butonlarını dene: aşağıdaki her şey gerçek bileşen, değerler kökten canlı okunur.
           </>
         }
       />
@@ -206,7 +206,7 @@ function SeciliPalet() {
         <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <div className="rounded-2xl bg-surface p-5 sm:p-6">
             <p className="text-small font-medium text-muted">Butonlar</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div data-specimen className="mt-3 flex flex-wrap gap-2">
               <Button variant="brand">
                 Siparişi Onayla <ArrowRight />
               </Button>
