@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Bileşen kartlarının resimleri — 2026-12-26
+
+- "Bütün Bileşenler"de kartı boydan boya kesen ince çizgi gitti (170 resim), sayfanın iki yanındaki kartların kenarı kesilmiyor, kısa örnek kartın üstüne yapışmak yerine ortada duruyor.
+- Koyu temada kısa bir örneğin altında kalan daha açık şerit kalktı.
+- Resim çeken betik metinsiz ve ikonsuz çizimi de görür: yükleniyor noktaları ve iskelet kartı artık kırpılmıyor.
+
 ### Etki, nabız ve Hayır defteri — 2026-12-26
 
 - `npm run impact -- <bileşen|dosya|--token>`: değiştirmeden önce hangi bileşen, örnek, şablon ve paketin etkilendiğini, hangi hikaye testlerinin yettiğini söyler. `--changed` çalışma ağacına, `--projects` verilen projelere bakar.

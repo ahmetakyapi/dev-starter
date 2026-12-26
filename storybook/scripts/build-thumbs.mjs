@@ -77,9 +77,11 @@ async function worker() {
       const { height, background, box } = await page.evaluate(() => {
         const root = document.querySelector("#storybook-root");
         const bottoms = [...root.querySelectorAll("*")].filter((el) => el.childElementCount === 0 || el.matches("section, article, a, button")).map((el) => el.getBoundingClientRect()).filter((r) => r.height > 4 && r.width > 4).map((r) => r.bottom);
+        // A loader's dot has no text and is no picture, only a small painted box.
+        const dot = (el) => !el.childElementCount && el.offsetWidth <= 48 && el.offsetHeight <= 48 && !/, 0\)$|^transparent$/.test(getComputedStyle(el).backgroundColor);
         // What is drawn: text, pictures and controls; the well around them is not the component.
         const drawn = [...document.body.querySelectorAll("*")]
-          .filter((el) => el.matches("svg, img, canvas, input, button, a, textarea") || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+          .filter((el) => el.matches("svg, img, canvas, input, button, a, textarea") || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || dot(el))
           .filter((el) => !el.closest(".sr-only") && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
           .map((el) => el.getBoundingClientRect())
           .filter((r) => r.width > 2 && r.height > 2 && r.top < innerHeight && r.left < innerWidth && r.bottom > 0 && r.right > 0);

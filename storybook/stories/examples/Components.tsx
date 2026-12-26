@@ -134,7 +134,7 @@ export function Components({ theme, palette = "signature" }: { theme: string; pa
         </div>
 
         {shown.map((group, g) => (
-          <section key={group.name} aria-labelledby={`shelf-${g}`} style={{ "--n": group.items.length } as CSSProperties} className="grid gap-4 pt-2 [contain-intrinsic-size:auto_calc(var(--n)*6.5rem+3rem)] [content-visibility:auto] xl:[contain-intrinsic-size:auto_calc(var(--n)*4rem+3rem)]">
+          <section key={group.name} aria-labelledby={`shelf-${g}`} style={{ "--n": group.items.length } as CSSProperties} className="-mx-4 grid gap-4 px-4 pt-2 pb-1 [contain-intrinsic-size:auto_calc(var(--n)*6.5rem+3rem)] [content-visibility:auto] xl:[contain-intrinsic-size:auto_calc(var(--n)*4rem+3rem)]">
             <h2 id={`shelf-${g}`} className="text-title font-semibold text-strong">
               {group.name}
             </h2>

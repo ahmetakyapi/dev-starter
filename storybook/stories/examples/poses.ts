@@ -65,7 +65,7 @@ export const posed = (firstStoryId: string, exists: (storyId: string) => boolean
 
 /**
  * A small component stands in a grey well: the page takes the well's colour, otherwise the picture
- * shows the well's edges as a band across the card. Runs inside the example's document, so it may
+ * shows the well's edges as a band across the card. A short example moves to the middle. Runs inside the example's document, so it may
  * use nothing from this file.
  */
 export function spreadWell(doc: Document = document) {
@@ -73,6 +73,16 @@ export function spreadWell(doc: Document = document) {
   html.style.background = "";
   body.style.background = "";
   const view = doc.defaultView!;
+  // A short example that starts at the top of its page left the lower half of the card empty. An open
+  // menu was placed against the old spot, so that one stays.
+  const root = doc.querySelector<HTMLElement>("#storybook-root");
+  if (root && !doc.querySelector('[aria-expanded="true"], [data-popup-open], dialog[open]')) {
+    // Reduced motion leaves a hair of a transition on everything: measured too early, nothing had moved.
+    root.style.transition = "none";
+    root.style.marginTop = "";
+    const { top, height } = root.getBoundingClientRect();
+    if (top <= 24 && height < view.innerHeight - 48) root.style.marginTop = `${Math.round((view.innerHeight - height) / 2 - top)}px`;
+  }
   const well = doc.querySelector<HTMLElement>("#storybook-root .bg-surface.edge-lit");
   if (!well || well.getBoundingClientRect().width < view.innerWidth * 0.8) return;
   // The well's colour is see-through: it goes on the page once, over the page's own ground.
@@ -81,4 +91,7 @@ export function spreadWell(doc: Document = document) {
   html.style.background = `linear-gradient(${ground}, ${ground}), ${under}`;
   body.style.background = "transparent";
   Object.assign(well.style, { backgroundColor: "transparent", boxShadow: "none", backgroundImage: "none", borderColor: "transparent" });
+  // The lit edge is painted by ::before, which no inline style reaches: it crossed the dark cards as a line.
+  well.dataset.spread = "";
+  if (!doc.getElementById("spread-well")) doc.head.append(Object.assign(doc.createElement("style"), { id: "spread-well", textContent: "[data-spread]::before { display: none; }" }));
 }
