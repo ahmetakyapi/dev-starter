@@ -209,7 +209,7 @@ done
 # ─── 6. Template Files ───────────────────────────────────────────────────────
 header "Template Dosyalari"
 
-TEMPLATES=("docs/ROUTEMAP.template" "docs/PRODUCT.template" "docs/ARCHITECTURE.template" "docs/SCREENS.template" "docs/STORY.template" "docs/KICKOFF.template" "docs/DESIGN.template")
+TEMPLATES=("docs/ROUTEMAP.template" "docs/PRODUCT.template" "docs/ARCHITECTURE.template" "docs/SCREENS.template" "docs/STORY.template" "docs/KICKOFF.template" "docs/DESIGN.template" "docs/DECLINED.template")
 for tpl in "${TEMPLATES[@]}"; do
   if [ -f "templates/${tpl}.md" ]; then
     pass "$tpl.md mevcut"
@@ -319,7 +319,7 @@ fi
 # ─── 7. Knowledge Base ───────────────────────────────────────────────────────
 header "Knowledge Base"
 
-for kb in "mistakes" "patterns" "design-references"; do
+for kb in "mistakes" "patterns" "design-references" "declined"; do
   if [ -f "knowledge/${kb}.md" ]; then
     LINES=$(wc -l < "knowledge/${kb}.md")
     pass "$kb.md mevcut ($LINES satir)"
@@ -381,6 +381,16 @@ CAS=scripts/scan-casing.mjs
 if [ -f "$CAS" ]; then
   CAS_OUT=$(node "$CAS" --self-test 2>&1) && pass "scan-casing oz-sinamasi gecti" || fail "scan-casing oz-sinamasi kirik: $(echo "$CAS_OUT" | head -2)"
 fi
+
+# Etki ve nabiz: "neyi bozarim" ve "projeler kutuphaneyi nerede dolasti".
+for SYS in impact system-pulse; do
+  SYS_OUT=$(node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON "scripts/$SYS.mjs" --self-test 2>&1) && pass "$SYS oz-sinamasi gecti" || fail "$SYS oz-sinamasi kirik: $(echo "$SYS_OUT" | grep -E 'Error' | head -2)"
+done
+
+# Hayir defteri: oneri ureten her yer once onu okumali, yoksa reddedilen fikir geri gelir.
+for f in .claude/commands/kickoff.md .claude/commands/roadmap.md .claude/commands/evolve.md .claude/commands/harvest.md agents/strategist-agent.md .claude/agents/strategist.md; do
+  grep -qi 'declined.md' "$f" 2>/dev/null && pass "$f hayir defterini okuyor" || fail "$f hayir defterini (declined.md) anmiyor"
+done
 
 # Tasarim yonu sistemi: katalog <-> kayit <-> komutlar tutarli mi?
 # Her yon ayni anda 10 alan tasimali; kayittaki her yon katalogda olmali; yeni

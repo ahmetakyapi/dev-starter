@@ -14,6 +14,8 @@
     "health": "bash scripts/health-check.sh",
     "direction": "node scripts/pick-direction.mjs",
     "scan:responsive": "node scripts/responsive-scan.mjs",
+    "impact": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/impact.mjs",
+    "pulse": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/system-pulse.mjs",
     "scan:casing": "node scripts/scan-casing.mjs",
     "scan:names": "node scripts/scan-names.mjs . --check",
     "verify:direction": "node scripts/test-pick-direction.mjs && node scripts/pick-direction.mjs --check",

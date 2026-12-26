@@ -28,7 +28,7 @@ force push, harcama) aynen durur. Fikir boşsa önce tek cümlelik tarifini iste
    **tek** AskUserQuestion turu, en çok 4 soru: ürün yönü (önerilen ilk;
    araştırma "yapma" diyorsa o da seçenek), tasarım yönü (üç aday, ad, neden,
    hero, kabuk, yasak) ve agent'ın en çok 2 karar sorusu. Araştırmanın ya da
-   brifin cevapladığını sorma. "Sen seç" dendiyse bu turu atla, seçileni tek
+   brifin cevapladığını sorma. Hedefte `docs/DECLINED.md` varsa oradaki yön yeniden sunulmaz. "Sen seç" dendiyse bu turu atla, seçileni tek
    satırla bildir.
 4. **Belgeleri agent yazar:** yanıtları ve `oku: docs/research/kickoff.md`yi Görev Tanımı'na
    ekleyip agent'ı **yeniden çağır** (subagent tek turluktur; yön metinleri o dosyada): `docs/KICKOFF.md` (şablon:
@@ -38,7 +38,9 @@ force push, harcama) aynen durur. Fikir boşsa önce tek cümlelik tarifini iste
    teknoloji kararlarından sapmaları göster; tek soru: **"Bu kapsamla
    `/new-project`'e geçelim mi?"** Onay gelirse `/new-project <ad>`; şablon,
    palet, tema ve tasarım yönü KICKOFF.md'den gelir, yeniden sorulmaz. İki onayı da
-   KICKOFF.md → Onaylar tablosuna tarihiyle yaz (`/new-project` ROUTEMAP Kararlar Logu'na taşır). Onay
+   KICKOFF.md → Onaylar tablosuna tarihiyle yaz (`/new-project` ROUTEMAP Kararlar Logu'na taşır).
+   Seçilmeyen ürün yönlerini ve "yapılmayacaklar"ı nedeni ve yeniden bakılma koşuluyla
+   `docs/DECLINED.md`ye yaz (`~/dev-starter/templates/docs/DECLINED.template.md`). Onay
    gelmezse belgeler yerinde kalır; düzeltme istenirse agent'ı o notla çağır.
 
 Çıktı: iki dosya yolu, önerilen yön (tek cümle), seçilen tasarım yönü, Must listesi, en büyük risk,

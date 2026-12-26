@@ -44,6 +44,20 @@ kırılır (2026-12-15, `generation-frame` "Hata" hikayesi).
 `ci:local` önce `node_modules` ve `storybook/node_modules`u arar; yoksa `npm ci` ipucuyla
 tek satırda durur (bulut kabında on adımın ayrı ayrı "kırık" görünmesi yerine).
 
+## Etki ve Nabız
+
+```bash
+npm run impact -- popover [--changed] [--projects <klasör...>]   # bileşen, dosya ya da --token
+npm run pulse -- <proje klasörü...> [--json]                     # kütüphane projelerde nasıl yaşıyor
+```
+
+`impact` değişiklikten **önce** koşar: hangi bileşen, örnek, şablon ve paket etkilenir, hangi
+hikaye testi yeter, `verify:anatomy` gerekir mi. Bağı `import` satırlarından okur; yalnız sınıf adıyla
+ya da çalışma anında kurulan bağı görmez. `pulse` her kopyayı git geçmişindeki sürümlerle
+karşılaştırır: güncel, eski (değiştirilmemiş, güvenle yenilenir), değiştirilmiş, elle yazılmış,
+kullanılmayan. İkisi de yalnız okur. `pulse` yalnız Ahmet'in kendi projelerinde koşar, çıktısı bu
+depoya yazılmaz: depo herkese açık. Öz-sınamaları health-check'te.
+
 ## Kopyalanan Kod Derleniyor mu
 
 ```bash

@@ -79,7 +79,7 @@ Akşam başlatılır, sabah log okunur.
 | `gate` | Doğru karar, asıl sorunu diff'ten bulma, uydurmama, gerekçeli taramayı bloklamama | `agents/gate-agent.md` |
 | `frontend` | Sürüme uygun, kapsamında kalan, durumları ve erişilebilirliği tam bileşen | `agents/frontend-agent.md` |
 | `designer-eye` | Tek iş, uyan kalıp, neyin çıkacağı, kimliği koruma, çalışan ekrana dokunmama | `machine/skills/designer-eye/SKILL.md` |
-| `strategist` | Önce araştırma sonra soru, en çok 2 karar sorusu, tarihli açılmış kaynak, uydurmama, dürüst "yapma" | `agents/strategist-agent.md` |
+| `strategist` | Önce araştırma sonra soru, en çok 2 karar sorusu, tarihli açılmış kaynak, uydurmama, dürüst "yapma", reddedilmiş fikri koşulu gerçekleşmeden önermeme | `agents/strategist-agent.md` |
 | `interaction-craft` | Tarama bulgusunu doğru okuma, gerçek kusuru ayıklama, davranışı ölçüyle düzeltme, uydurmama | `machine/skills/interaction-craft/SKILL.md` |
 | `researcher` | Tarihli açılmış kaynak, ekran deseni, verilenden cevaplama, uydurmama, "kurma" diyebilme | `agents/researcher-agent.md` |
 

@@ -47,6 +47,7 @@ v3 preset'i (`@ahmetakyapi/theme/tailwind`) 3.0.0'da kaldırıldı.
 
 ## Değişiklik Yaparken
 
+- Paylaşılan parçaya dokunmadan önce `npm run impact -- <ad>`: etkilenenler ve koşulacak testler
 - Paket versiyonu güncellenince: `packages/@ahmet/*/package.json` + `CHANGELOG.md`
 - Yeni snippet: `snippets/` altında, `guides/05-components.md` ya da
   `10-component-library.md` kataloğuna

@@ -17,6 +17,7 @@ bir açı önerirsin. İLK TURUNDA şu dosyaların hepsini TEK seferde, paralel
 - `~/dev-starter/knowledge/decisions.md` — yalnız işle ilgili bölüm, `grep` ile (bütünü okunmaz)
 - Kickoff modunda: `~/dev-starter/templates/docs/KICKOFF.template.md`, `~/dev-starter/guides/00-brand-identity.md`,
   `~/dev-starter/knowledge/design-directions.md`, `~/dev-starter/knowledge/direction-log.md`
+- Projede varsa `docs/DECLINED.md` — reddedilmiş fikirler; koşulu gerçekleşmeden yeniden önerilmez
 - Roadmap modunda: projenin `CLAUDE.md`, `docs/PRODUCT.md`, `docs/ROUTEMAP.md`,
   `package.json` (+ `git log --oneline -30`) ve `~/dev-starter/knowledge/live-projects-audit.md`
 

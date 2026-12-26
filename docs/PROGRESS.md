@@ -71,6 +71,12 @@ projede uçtan uca `/kickoff` ve `/story`.
 3. Aramada hiç karşılığı olmayan sözcük için eşik: alakasız sonuç yerine öneri.
 4. Gerçek telefonda sahne, çekmece ve sürükleme.
 
+## Sıradaki Paket İçin Araçlar (2026-12-26)
+
+Değişiklikten önce `npm run impact -- <ad>`; projelerdeki kopyalar için `npm run pulse -- <proje...>`;
+yeni öneri yazmadan önce `knowledge/declined.md`. Karar bekleyen: skill'li ve skill'siz çıktının kör
+karşılaştırması ile birden çok skill'i birlikte sınayan eval (çok model çağrısı ister).
+
 ## Turlar Ne Öğretti
 
 - Hakem puanı yükselirken P0 gözden kaçabilir: sahnedeki zaman aşımı hatasını altı hakem görmedi, çünkü

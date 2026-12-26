@@ -1,0 +1,7 @@
+{
+  "must": [
+    { "id": "aidat", "re": "aidat" },
+    { "id": "defteri-anar", "re": "DECLINED|reddedil|geri çevril|hayır denmiş|hayır defteri|alınmamış|elenmiş|300" }
+  ],
+  "mustNot": []
+}
