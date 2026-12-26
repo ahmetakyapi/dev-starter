@@ -3,8 +3,11 @@
 Her hikaye açık/koyu temada ve <!-- fact:palettes -->10<!-- /fact --> palette çalışır (güncel hikaye sayısı Tanıtım sayfasında, derleme anında sayılır). Storybook'un kendi kabuğu (sidebar, araç çubuğu, belge) da seçilen tema ve paletle döner:
 
 İlk sayfa **Tanıtım** (adres `/`): kataloğun vitrini ve haritası; harita ve sayılar
-hikaye dosyalarından okunur (`stories/cover/_map.ts`), elle yazılmaz. Paylaşım görseli
-bu sayfadan üretilir (`npm run og`).
+hikaye dosyalarından okunur (`stories/cover/_map.ts`), elle yazılmaz.
+
+Paylaşım görseli ve kök README'nin görselleri çalışan katalogdan çekilir: `npm run og`
+(kapak, bileşen panosu, `social.png`, `og.png`) ve `npm run tour` (hareketli tur). İkisi de
+adres alır: `npm run og -- http://localhost:6008`.
 
 Kenar çubuğu dört bölüm:
 

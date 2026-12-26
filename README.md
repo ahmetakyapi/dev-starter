@@ -1,56 +1,54 @@
+<p>
+<a href="https://dev-starter-storybook.vercel.app/">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/cover-dark.png">
-  <img alt="dev-starter Görsel Katalog: Tek Kimlik, On Palet. Solda başlık, sağda katalogdaki gerçek bileşenlerden kurulmuş Pusula panosu, ekip oylaması ve ayar kartı" src=".github/readme/cover-light.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/cover-dark.webp">
+  <img alt="dev-starter: Tek Kimlik, On Palet ve İki Tema. Sağda katalogdaki gerçek ekranlardan bir duvar: raporlar, hero'lar, bir satış sayfası ve panolar, farklı paletlerde" src=".github/readme/cover-light.webp" width="100%">
 </picture>
+</a>
+</p>
 
 <p align="center">
   <a href="https://dev-starter-storybook.vercel.app/"><b>Canlı Katalog</b></a> ·
-  <a href="https://dev-starter-storybook.vercel.app/demo-app">Pusula Örnek Uygulaması</a> ·
-  <a href="https://dev-starter-storybook.vercel.app/showcase">Her Şey Bir Arada</a> ·
-  <a href="snippets/ui/README.md">Bileşen Listesi</a> ·
-  <a href="guides/">Rehberler</a> ·
+  <a href="https://dev-starter-storybook.vercel.app/heroes">Hero'lar</a> ·
+  <a href="https://dev-starter-storybook.vercel.app/screens">Ekranlar</a> ·
+  <a href="https://dev-starter-storybook.vercel.app/components">Bileşenler</a> ·
+  <a href="#60-saniyede-başla">Başla</a> ·
   <a href="CHANGELOG.md">Değişiklikler</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ahmetakyapi/dev-starter/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ahmetakyapi/dev-starter/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-0d74c4?logo=nextdotjs&logoColor=white">
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-0d74c4?logo=react&logoColor=white">
-  <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind-v4-0d74c4?logo=tailwindcss&logoColor=white">
-  <img alt="motion" src="https://img.shields.io/badge/motion-13-0d74c4">
-  <a href="https://www.npmjs.com/package/@ahmetakyapi/theme"><img alt="@ahmetakyapi/theme" src="https://img.shields.io/npm/v/@ahmetakyapi/theme?label=%40ahmetakyapi%2Ftheme&color=0d74c4"></a>
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/lisans-MIT-54677c"></a>
+  <a href="https://github.com/ahmetakyapi/dev-starter/actions/workflows/ci.yml"><img alt="CI durumu" src="https://github.com/ahmetakyapi/dev-starter/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.npmjs.com/package/@ahmetakyapi/ui"><img alt="@ahmetakyapi/ui npm sürümü" src="https://img.shields.io/npm/v/@ahmetakyapi/ui?label=ui&color=0d74c4"></a>
+  <a href="https://www.npmjs.com/package/@ahmetakyapi/theme"><img alt="@ahmetakyapi/theme npm sürümü" src="https://img.shields.io/npm/v/@ahmetakyapi/theme?label=theme&color=0d74c4"></a>
+  <a href="LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/badge/lisans-MIT-54677c"></a>
 </p>
 
-**dev-starter**, bütün projelerimin başladığı yer ve ortak hafızası:
-kopyalanabilir bileşenler, hazır Next.js şablonları, her projede aynı kalan bir
-marka kimliği ve fikirden canlıya sırayla izlenen rehberler. Bir fikri plana
-çeviren agent'lar, her değişiklikte koşan kalite kontrolleri ve yaşanan her
-hatanın kaydı da burada. Hepsi tek kaynaktan, her makinede aynı kurulur.
+Yeni bir projeye başlarken alıp kullandığım her şey: kopyalanabilir bileşenler,
+hazır ekranlar, Next.js şablonları ve işi baştan sona götüren Claude Code
+agent'ları. Bir renk seçersin, hepsi birlikte döner; açık ve koyu tema hazır gelir.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/stats-dark.svg">
-  <img alt="dev-starter sayıları: rehber, bileşen, kayıtlı agent, komut, kayıtlı hata" src=".github/readme/stats-light.svg" width="100%">
-</picture>
-
----
+**Next.js 16 · React 19 · Tailwind CSS 4 · Motion · TypeScript**
 
 ## 60 Saniyede Başla
 
-Ne istediğine göre üç yol; üçü de aynı bileşenleri ve token'ları kullanır.
+Üç yol var; üçü de aynı bileşenleri ve renkleri kullanır.
 
-**1. Var olan bir projeye bileşen al** (kaynak olarak; dosya senin olur):
+**Var olan projeye parça ekle.** Kod projene kopyalanır, senin olur:
 
 ```bash
-node ~/dev-starter/scripts/add-ui.mjs --list                    # kataloğu gruplara göre listele
-node ~/dev-starter/scripts/add-ui.mjs . date-picker --dry-run   # önce ne kopyalanacağını gör
-node ~/dev-starter/scripts/add-ui.mjs . date-picker --install   # bağımlılıklarıyla kur
+# Bir kez: renkler ve yazı tipleri
+npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/tokens.json
+
+# Sonra istediğin bileşen ya da ekran
+npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/date-picker.json
 ```
 
-**2. Paket olarak kur** (<!-- fact:kit-components -->226<!-- /fact --> bileşen tek pakette, güncellemeyi sürüm taşır):
+Komut, kod ve agent'a verilecek metin her örneğin **Projeye Ekle** sekmesinde yazar.
+
+**Paket olarak kur.** <!-- fact:kit-components -->226<!-- /fact --> bileşen tek pakette, güncelleme sürümle gelir:
 
 ```bash
-npm install @ahmetakyapi/theme @ahmetakyapi/ui motion
+npm install @ahmetakyapi/theme @ahmetakyapi/ui motion lucide-react
 ```
 
 ```css
@@ -60,281 +58,172 @@ npm install @ahmetakyapi/theme @ahmetakyapi/ui motion
 @import "@ahmetakyapi/ui/source.css";
 ```
 
-**3. Yeni proje başlat** (Claude Code ile, fikirden şablona):
+**Fikirden yeni proje aç.** Claude Code ile; agent önce araştırır, sonra şablonu kurar:
 
 ```bash
-git clone https://github.com/ahmetakyapi/dev-starter ~/Desktop/Projects/dev-starter
-bash ~/Desktop/Projects/dev-starter/machine/bootstrap.sh   # komutlar, agent'lar, kurallar
+git clone https://github.com/ahmetakyapi/dev-starter ~/dev-starter
+
+# Ne bağlayacağını gösterir; beğenirsen --dry-run olmadan çalıştır
+bash ~/dev-starter/machine/bootstrap.sh --dry-run
 ```
 
 ```text
 /kickoff ergoterapistler için seans takip uygulaması
 ```
 
-`strategist` agent'ı pazarı araştırır, 2-3 yön önerir, yalnız yönü değiştiren kararı sorar ve
-`docs/KICKOFF.md` yazar; onaylayınca `/new-project` şablonu kurar, paleti uygular
-ve ilk doğrulamayı koşar.
+## Hazır Örnekler
 
----
-
-## Canlı Katalog
-
-Her bileşen, açık ve koyu temada, <!-- fact:palettes -->10<!-- /fact --> palette, bütün durumlarıyla
-[dev-starter-storybook.vercel.app](https://dev-starter-storybook.vercel.app/) adresinde. Kenar çubuğu dört bölüm:
-**Başla** (Tanıtım, Başlangıç) · **Örnekler** (Hero, Landing, Bölümler, Uygulama
-Ekranları, Örnek Projeler) · **Kütüphane** (Tema, Bileşenler, Grafikler, Bloklar,
-Her Şey Bir Arada) · **Arşiv**. CI her push'ta hikayelerin etkileşim ve erişilebilirlik
-testlerini koşar; hizalama ölçümü elle: `storybook/` içinde `npm run check:align`.
+Hero, landing, bölüm, uygulama ekranı ve iki tam örnek proje. Her biri canlı
+açılır; telefon, tablet ve masaüstü genişliğinde gezilir, kodu tek komutla alınır.
 
 <table>
 <tr>
-<td width="68%" valign="top"><a href="https://dev-starter-storybook.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-landing-dark.webp"><img alt="Tanıtım sayfası: Tek Kimlik, On Palet başlığı, arama ve gerçek bileşenlerden kurulmuş vitrin" src=".github/readme/shots/catalog-landing-light.webp" width="100%"></picture></a><br><b>Tanıtım</b> · kataloğun vitrini ve haritası</td>
-<td width="32%" valign="top" rowspan="2"><a href="https://dev-starter-storybook.vercel.app/demo-app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-mobile-dark.webp"><img alt="Pusula panosu telefonda" src=".github/readme/shots/catalog-pusula-mobile-light.webp" width="100%"></picture></a><br><b>Pusula, telefonda</b></td>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-vista"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-vista-dark.webp"><img alt="Manzara hero'su: tek zirve, gökte serif başlık, saat seçici" src="storybook/public/thumbs/hero-vista-light.webp" width="100%"></picture></a><br><sub><b>Manzara</b> · Hero</sub></td>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/screens?example=screen-traffic"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/screen-traffic-dark.webp"><img alt="Trafik raporu ekranı: ölçü şeridi ve alan grafiği" src="storybook/public/thumbs/screen-traffic-light.webp" width="100%"></picture></a><br><sub><b>Trafik Raporu</b> · Ekran</sub></td>
 </tr>
 <tr>
-<td valign="top"><a href="https://dev-starter-storybook.vercel.app/demo-app"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/catalog-pusula-dark.webp"><img alt="Pusula panosu: teslim tarihi geçen siparişler, ölçü şeridi ve grafikler" src=".github/readme/shots/catalog-pusula-light.webp" width="100%"></picture></a><br><b>Pusula</b> · bütün bileşenler tek bir üründe: pano, gelen kutusu, görevler, takvim, asistan, raporlar</td>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/landings?example=landing-product"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/landing-product-dark.webp"><img alt="Tek ürün satış sayfası: ürün görseli, renk seçimi ve sepet" src="storybook/public/thumbs/landing-product-light.webp" width="100%"></picture></a><br><sub><b>Tek Ürün Satış Sayfası</b> · Landing</sub></td>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-band"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-band-dark.webp"><img alt="Finans hero'su: altın tonlu sahnede ödeme kartları" src="storybook/public/thumbs/hero-band-light.webp" width="100%"></picture></a><br><sub><b>Daralan Bant</b> · Hero</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/screens?example=screen-automations"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/screen-automations-dark.webp"><img alt="Otomasyonlar ekranı: gün başına kredi grafiği" src="storybook/public/thumbs/screen-automations-light.webp" width="100%"></picture></a><br><sub><b>Otomasyonlar</b> · Ekran</sub></td>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-devices"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-devices-dark.webp"><img alt="Üç telefonlu uygulama hero'su" src="storybook/public/thumbs/hero-devices-light.webp" width="100%"></picture></a><br><sub><b>Üç Telefon</b> · Hero</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/sections?example=section-sky-columns"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/section-sky-columns-dark.webp"><img alt="Üç gök mavisi kartlı özellik bölümü" src="storybook/public/thumbs/section-sky-columns-light.webp" width="100%"></picture></a><br><sub><b>Üç Sütun Gökyüzü</b> · Bölüm</sub></td>
+<td width="50%" valign="top"><a href="https://dev-starter-storybook.vercel.app/projects?example=project-portal"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/project-portal-dark.webp"><img alt="Portal örnek projesi: arıza ve kesintiler sayfası" src="storybook/public/thumbs/project-portal-light.webp" width="100%"></picture></a><br><sub><b>Portal</b> · Örnek Proje</sub></td>
 </tr>
 </table>
 
-Kısa adresler: [`/demo-app`](https://dev-starter-storybook.vercel.app/demo-app) (Pusula) · [`/heroes`](https://dev-starter-storybook.vercel.app/heroes) · [`/landings`](https://dev-starter-storybook.vercel.app/landings) · [`/sections`](https://dev-starter-storybook.vercel.app/sections) · [`/screens`](https://dev-starter-storybook.vercel.app/screens) · [`/projects`](https://dev-starter-storybook.vercel.app/projects) · [`/showcase`](https://dev-starter-storybook.vercel.app/showcase) ·
-[`/start`](https://dev-starter-storybook.vercel.app/start) · [`/colors`](https://dev-starter-storybook.vercel.app/colors) · [`/palettes`](https://dev-starter-storybook.vercel.app/palettes) · [`/references`](https://dev-starter-storybook.vercel.app/references) · [`/portal`](https://dev-starter-storybook.vercel.app/portal) · bileşen sayfası `/<ad>` (ör. [`/date-picker`](https://dev-starter-storybook.vercel.app/date-picker)), içindeki bir örnek `/<ad>/<örnek>` (ör. [`/portal/customers`](https://dev-starter-storybook.vercel.app/portal/customers)). Eski `?path=` bağlantıları da açılır, okunur adrese döner.
+[Hero'lar](https://dev-starter-storybook.vercel.app/heroes) · [Landing](https://dev-starter-storybook.vercel.app/landings) · [Bölümler](https://dev-starter-storybook.vercel.app/sections) · [Uygulama Ekranları](https://dev-starter-storybook.vercel.app/screens) · [Örnek Projeler](https://dev-starter-storybook.vercel.app/projects)
 
----
+## Bileşenler
 
-## Fikirden Canlıya
+Katalogda <!-- fact:components -->262<!-- /fact --> bileşen var: form, tablo, grafik, takvim, pencere, yapay zeka
+arayüzü. Hepsi klavyeyle kullanılır, iki temada ve <!-- fact:palettes -->10<!-- /fact --> palette aynı kalitede durur.
 
-```mermaid
-flowchart LR
-    A([Fikir]) --> K["/kickoff<br/><sub>strategist</sub>"]
-    K -->|KICKOFF.md| N["/new-project<br/><sub>şablon + palet</sub>"]
-    N --> D{{Geliştirme Döngüsü}}
-    D --> S["/snippet<br/><sub>snippets/ui</sub>"]
-    D --> R["design-reviewer<br/><sub>ekranı ölçer</sub>"]
-    D --> E["content-editor<br/><sub>metni düzeltir</sub>"]
-    S & R & E --> G["/check + gate<br/><sub>kalite kontrolü</sub>"]
-    G --> P["/deploy<br/><sub>Vercel</sub>"]
-    P --> M["/roadmap<br/><sub>sırada ne var?</sub>"]
-    M -.-> D
+<p>
+<a href="https://dev-starter-storybook.vercel.app/components">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/components-dark.webp">
+  <img alt="Yirmi dört bileşenden bir pano: alan grafiği, halkalar, renk seçici, takvim, kanban, akış grafiği, entegrasyon kartları ve daha fazlası" src=".github/readme/components-light.webp" width="100%">
+</picture>
+</a>
+</p>
 
-    classDef step fill:#0d74c4,stroke:#0a5a9a,color:#fff
-    classDef soft fill:#e8f1fa,stroke:#3a93d6,color:#101c2b
-    class K,N,G,P step
-    class S,R,E,M soft
-```
+[Bütün Bileşenler](https://dev-starter-storybook.vercel.app/components) canlı olarak katalogda; ne zaman hangisi:
+[`snippets/ui/README.md`](snippets/ui/README.md).
 
----
+## Tek Kimlik ve On Palet
 
-## Marka Kimliği: Kimlik Ortak, Palet Projeye Göre
+Projeden projeye değişen tek şey palet. Yazı ölçeği, köşeler, hareket ve
+bileşen davranışı aynı kalır; proje kendi rengini alır.
 
-Her proje aynı **mantıkla** kurulur: iki katmanlı token, tonla derinlik, tek
-hareket eğrisi, aynı bileşen davranışı. Değişen tek şey **palet**. Varsayılan
-`signature` paleti, Açılış Zili'nin lacivertten maviye uzanan ailesi.
+<p>
+<a href="https://dev-starter-storybook.vercel.app/">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/tour-still.webp">
+  <img alt="Kataloğun karşılama sayfası kullanılırken: başlıktaki renge basınca palet, temaya basınca tema değişiyor; sahnede örnekler geziliyor ve telefon görünümüne geçiliyor" src=".github/readme/tour.webp" width="100%">
+</picture>
+</a>
+</p>
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/palettes-dark.svg">
-  <img alt="Paletler, açık ve koyu temada: her birinin marka karosu, başlık degradesi, rol renkleri ve butonu" src=".github/readme/palettes-light.svg" width="100%">
+  <img alt="On palet: her birinin marka karosu, başlık degradesi, rol renkleri ve butonu" src=".github/readme/palettes-light.svg" width="100%">
 </picture>
+</p>
 
-| Her Projede Aynı | Projeye Göre Seçilen |
-|---|---|
-| Rol adlı token'lar (`--text-strong`, `--surface`, `--primary-ink`) | Vurgu ailesi (`--primary` ve türevleri) |
-| Derinlik gölgeyle değil ton farkıyla; glass yalnızca bilinçli seçimle | Zemin ve metnin hafif renk eğilimi |
-| Degrade yalnızca üç yerde: kısa başlık, birincil CTA, marka karosu | Display ve marka degradesi |
-| Tek değişken font ailesi, rol adlı punto ölçeği, Title Case | Font eşleşmesi ([`snippets/fonts`](snippets/fonts)) |
-| Tek eğri, aynı süreler, `prefers-reduced-motion` | Varsayılan tema (gündüz aracı açık, gece ürünü koyu) |
+Her palet iki temada WCAG AA kontrastına göre test edilir. Seçim rehberi:
+[`guides/00-brand-identity.md`](guides/00-brand-identity.md) · canlı: [Paletler](https://dev-starter-storybook.vercel.app/palettes).
 
-Paletler `tokens.ts`'te tanımlı ve her palet × tema kombinasyonu WCAG AA
-kontrastına göre **test ediliyor** (`npm test`). Yukarıdaki görseller de aynı
-dosyadan üretiliyor; token değişip görsel güncellenmezse CI kırılıyor.
-→ [`guides/00-brand-identity.md`](guides/00-brand-identity.md)
-
----
-
-## Tasarım Dili: Sakin Akış
-
-Katalog ve örnek uygulamalar tek bir sakin dille konuşur (yeni projede `sakin-akis` bir yön seçeneği; yön projenin işine göre seçilir): **hiyerarşi
-boyla değil tonla**, gri kuyu içinde beyaz karo, gölge yerine kıl halka, koyu hap birincil eylem,
-durum ikonun şekliyle. Hareket işlevsel: içerik kaydırdıkça buğudan netleşir, sekme içeriği 480 ms'de
-gelir, ürün ekranları görünümdeyken bir ekran kaydı gibi kendi kendine oynar.
-
-| Ne | Nasıl |
-|---|---|
-| Tipografi | 12-17 px tek boy; yalnız sayı ve tarih büyür; 400 ve 500 ağırlık; Title Case, başlıkta virgül yok |
-| Kart | Kuyu 20 px, karo 14-16 px, akış karesi 28 px; gölge yok, kıl halka |
-| Durum | İş durumu `status-icon` şekliyle; kayıt kimliği 2 px çizgi; tek açık tonlu rozet en çok bir |
-| Yapay zeka | Sohbet balonu değil iş akışında: öneri çipleri, `approval-card`, `tool-policy-list` |
-| Vitrin | `shot-card fit`: gerçek bileşenlerle çizilmiş ürün ekranı kuyuya ölçeklenir, okunur kalır |
-
-Canlı örnekler: Tanıtım, Pusula → Portfolyo ve Portal. Kurallar ve ölçüler:
-[`knowledge/design-directions.md`](knowledge/design-directions.md) (`sakin-akis`),
-[`guides/05-components.md`](guides/05-components.md) § 8, [`guides/04-motion.md`](guides/04-motion.md) § 16.
-
----
-
-## Hareket Dili
-
+<details>
+<summary><b>Hareket Eğrisi ve Süreler</b></summary>
+<br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/motion-dark.svg">
   <img alt="Marka eğrisi ve süre tablosu" src=".github/readme/motion-light.svg" width="100%">
 </picture>
 
-`motion/react` + `LazyMotion` (yalnızca kullanılan özellikler iner), tüm geçişler
-tek eğriyle, reduced-motion her yerde. LCP başlığı hiçbir zaman görünmez başlamaz; Reveal
-SSR'da görünür kalır. → [`guides/04-motion.md`](guides/04-motion.md)
+Bütün geçişler tek eğriyle; hareketi azaltan kullanıcıda durağan. → [`guides/04-motion.md`](guides/04-motion.md)
 
----
-
-## Açıklayıcı Figürler
-
-Bir sistemin nasıl çalıştığını anlatan canlı figürler (Açılış Zili'ndeki Seans
-Zili, Kural Tezgahı) [anatomy](https://github.com/wheresryan22/anatomy) kitiyle
-çiziliyor (MIT): izometrik SVG, döndürülerek üretilen parçalar (çan, kubbe),
-zamana bağlı hareket. Kit bir npm paketi değil:
-
-| Adım | Nasıl |
-|---|---|
-| Skill olarak kurulum | `machine/bootstrap.sh`, sabit bir commit'ten (`ANATOMY_REF`) |
-| Projeye ekleme | `node scripts/add-figure-kit.mjs <proje> [--lathe]` → `components/iso/` |
-| Doğrulama | `npm run verify:anatomy`: iki şablonda build, tip, lint, test |
-| Figür yazdırma | Claude Code'da `/anatomy` ya da "bunu açıklayan bir figür çiz" |
-
-Hareket kuralları `motion-film` skill'inde: ekran dışında dur, hedefe yumuşak git,
-tek seferlik olayı kısa bir yükselme ve sönümle göster. **Oynatma deseni** de orada (Seans Zili →
-"Günü Oynat"): buton değeri hedefe ışınlamaz; önce başlangıca taşır, sonra süreci
-yürütür. Zil, ibre açılışın ya da kapanışın üstünden ileri geçtiği an çalar, geri
-sarmak çaldırmaz. Hazır fonksiyonlar `carryLeg`, `walkLeg`, `planAt` ve `crossings`.
-→ [`explainer-figure.md`](machine/skills/motion-film/reference/explainer-figure.md) ·
-[`figure-kit.ts`](machine/skills/motion-film/assets/figure-kit.ts)
-
----
+</details>
 
 ## Şablonlar
 
 | Şablon | Ne Zaman | İçinde |
 |---|---|---|
-| [`nextjs-fullstack`](templates/nextjs-fullstack) | Ürün, panel, kullanıcılı uygulama | Next 16 · Auth.js v5 + `proxy.ts` · Neon + Drizzle (tembel bağlantı) · zod env · güvenlik başlıkları · testler · CI |
-| [`landing`](templates/landing) | Tanıtım sayfası, portfolyo | Aynı sistem katmanı · <!-- fact:heroes -->19<!-- /fact --> hero düzeni · içerik tek dosyada (`lib/content.ts`) · JSON-LD · OG |
-| [`agentic-chat`](templates/agentic-chat) | AI agent arayüzü (overlay) | AG-UI + CopilotKit, sabitlenmiş sürümler, senaryo testleri |
-| [`docs/`](templates/docs) | Her proje | KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN · STORY |
-
-İki uygulama şablonu da temiz kurulumdan `build`, `typecheck`, `lint` ve `test`
-ile doğrulanıyor.
-
-### Hero Kataloğu
-
-Landing şablonunda <!-- fact:heroes -->19<!-- /fact --> hero düzeni var (<!-- fact:hero-list -->`showcase`, `editorial-split`, `statement`, `product-frame`, `live-data`, `bento`, `minimal`, `scroll-stage`, `atmosphere`, `floating`, `horizon`, `corner`, `calm`, `gallery`, `framed`, `prompt`, `vista`, `flow`, `devices`<!-- /fact -->; görseli
-aşağıda olanlar bir seçki); `lib/content.ts` içinde `hero.variant` tek satırla değiştirilir. Sakin Akış yönü için `calm`: ortalı iki tonlu başlık,
-koyu hap eylem, geniş kuyuda ürün ekranı. Görseller GitHub temana göre açık ya da koyu gelir.
-
-<table>
-<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-live-data-dark.webp"><img alt="hero-live-data" src=".github/readme/shots/hero-live-data-light.webp" width="100%"></picture><br><b>Canlı Veri</b> · <code>live-data</code><br><sub>Ölçülebilir bir vaat ve sayıların gerçek kaynağı varsa. Varsayılan.</sub></td><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-statement-dark.webp"><img alt="hero-statement" src=".github/readme/shots/hero-statement-light.webp" width="100%"></picture><br><b>Tek Mesaj</b> · <code>statement</code><br><sub>Mesaj tek başına güçlüyse: lansman, manifesto.</sub></td></tr>
-<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-editorial-split-dark.webp"><img alt="hero-editorial-split" src=".github/readme/shots/hero-editorial-split-light.webp" width="100%"></picture><br><b>İki Kolonlu Editoryal</b> · <code>editorial-split</code><br><sub>Gösterilecek gerçek bir ürün ekranı ya da fotoğraf varsa.</sub></td><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-product-frame-dark.webp"><img alt="hero-product-frame" src=".github/readme/shots/hero-product-frame-light.webp" width="100%"></picture><br><b>Ürün Çerçevesi</b> · <code>product-frame</code><br><sub>Satışı arayüzün kendisi yapıyorsa; çerçeve kaydırdıkça düzleşir.</sub></td></tr>
-<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-bento-dark.webp"><img alt="hero-bento" src=".github/readme/shots/hero-bento-light.webp" width="100%"></picture><br><b>Bento</b> · <code>bento</code><br><sub>Eşit ağırlıkta 3-5 güçlü yön varsa.</sub></td><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-scroll-stage-dark.webp"><img alt="hero-scroll-stage" src=".github/readme/shots/hero-scroll-stage-light.webp" width="100%"></picture><br><b>Kaydırma Sahnesi</b> · <code>scroll-stage</code><br><sub>Hikaye üç adımda anlatılabiliyorsa.</sub></td></tr>
-<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/hero-minimal-dark.webp"><img alt="hero-minimal" src=".github/readme/shots/hero-minimal-light.webp" width="100%"></picture><br><b>Minimal</b> · <code>minimal</code><br><sub>İçerik ağırlıklı sayfalar: blog, belge, rehber.</sub></td><td width="50%" valign="top"></td></tr>
-</table>
+| [`nextjs-fullstack`](templates/nextjs-fullstack) | Ürün, panel, girişli uygulama | Auth.js, Neon + Drizzle, zod, güvenlik başlıkları, testler, CI |
+| [`landing`](templates/landing) | Tanıtım sayfası, portfolyo | <!-- fact:heroes -->19<!-- /fact --> hero düzeni, bütün metin tek dosyada, SEO hazır |
+| [`agentic-chat`](templates/agentic-chat) | Yapay zeka agent'ı olan arayüz | AG-UI + CopilotKit, sabit sürümler, senaryo testleri |
+| [`docs`](templates/docs) | Her proje | Ürün, mimari, ekran ve yol haritası belgelerinin boş halleri |
 
 <details>
-<summary><b>Tüm Sayfa ve Telefon</b></summary>
+<summary><b>Landing Şablonundaki 19 Hero</b> (tek satırla değişir: <code>hero.variant</code>)</summary>
 <br>
-<table><tr>
-<td width="68%" valign="top"><img alt="Landing tüm sayfa, açık tema" src=".github/readme/shots/landing-full-light.webp" width="100%"></td>
-<td width="32%" valign="top"><img alt="Landing telefon, koyu tema" src=".github/readme/shots/landing-mobile-dark.webp" width="100%"></td>
-</tr></table>
-</details>
-
----
-
-## Bileşenler
-
-Kopyala-yapıştır kütüphane: her dosya tek başına projeye eklenir, yalnızca token
-sınıflarına ve `cn()`'e dayanır, açık/koyu ve <!-- fact:palettes -->10<!-- /fact --> palette doğru görünür.
-`/snippet <ad>` uyarlayarak kopyalar.
-
-| Raf | Örnekler |
-|---|---|
-| **Temel** | `badge` · `avatar` · `divider` · `empty-state` · `reactions` |
-| **Buton ve İkon** | `icon-button` (`aria-label` tipte zorunlu) · `button-group` · `split-button` · `copy-button` · `hold-button` · `kbd` |
-| **Form Girişleri** | `date-picker` · `date-range-presets` · `number-field` · `input-otp` · `password-field` · `tag-input` · `file-dropzone` · `signature-pad` |
-| **Seçim** | `switch` · `checkbox` · `segmented-control` · `combobox` (Türkçe arar) · `assignee-picker` · `channel-matrix` · `quick-poll` |
-| **Gezinme** | `tabs` · `accordion` · `breadcrumb` · `stepper` · `toc-nav` · `marquee` |
-| **Katmanlar** | `dialog` · `sheet` · `popover` · `tooltip` · `dropdown-menu` · `command-palette` (⌘K) · `filter-sheet` · `share-panel` · `product-tour` |
-| **Geri Bildirim ve Yükleme** | `toast` · `banner-alert` · `meter` · `progress` · `skeleton` · `spinner` · `route-progress` |
-| **Veri ve Verimlilik** | `data-table` · `record-list` · `tree-view` · `tree-table` · `stat` · `timeline` · `kanban-board` · `task-list` · `week-calendar` |
-| **Grafikler** | `area-chart` · `line-chart` · `combo-chart` · `funnel-chart` · `sankey-chart` · `heatmap` · `ring-chart` · `radar-chart` · `activity-rings` |
-| **Sakin Akış** | `profile-intro` · `shot-card` · `shot-grid` · `scroll-focus` · `media-lightbox` · `note-card` · `demo-frame` · `ruler-toc` · `status-icon` · `phase-checklist` · `approval-card` · `tool-policy-list` |
-| **Hareket, Tanıtım, Yapay Zeka** | `pattern-bg` · `dissolve` · `slot-text` · `mesh-gradient` · `liquid-glass` · `app-window` · `thinking-orb` · `stream-text` · `tool-call` |
-
-Tam liste, ne zaman hangisi ve bağımlılıklar: [`snippets/ui/README.md`](snippets/ui/README.md);
-hepsi canlı olarak [kataloğun Bileşenler bölümünde](https://dev-starter-storybook.vercel.app/button).
-
-Menü, açılır pencere ve konumlandırma gibi erişilebilirliği zor parçalar
-[Base UI](https://base-ui.com) üzerinde, görünüm tamamen token'la. Ağaç ve
-ağaç tablo WAI-ARIA klavye haritasını eksiksiz uygular (oklar, Home/End,
-yazarak arama; `ı` ile `I`, `i` ile `İ` doğru eşleşir).
 
 <table>
-<tr><td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/ui-controls-dark.webp"><img alt="Yükleme, butonlar, katmanlar, seçim denetimleri" src=".github/readme/shots/ui-controls-light.webp" width="100%"></picture></td>
-<td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/ui-data-dark.webp"><img alt="Ağaç, ağaç tablo, ölçüler, veri tablosu" src=".github/readme/shots/ui-data-light.webp" width="100%"></picture></td></tr>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/ui-forms-dark.webp"><img alt="Form denetimleri, rozet, adım ve zaman çizelgesi" src=".github/readme/shots/ui-forms-light.webp" width="100%"></picture></td></tr>
+<tr>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-showcase"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-showcase-dark.webp"><img alt="showcase hero düzeni" src="storybook/public/thumbs/hero-showcase-light.webp" width="100%"></picture></a><br><sub><code>showcase</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-editorial-split"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-editorial-split-dark.webp"><img alt="editorial-split hero düzeni" src="storybook/public/thumbs/hero-editorial-split-light.webp" width="100%"></picture></a><br><sub><code>editorial-split</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-statement"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-statement-dark.webp"><img alt="statement hero düzeni" src="storybook/public/thumbs/hero-statement-light.webp" width="100%"></picture></a><br><sub><code>statement</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-product-frame"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-product-frame-dark.webp"><img alt="product-frame hero düzeni" src="storybook/public/thumbs/hero-product-frame-light.webp" width="100%"></picture></a><br><sub><code>product-frame</code> · <code>horizon</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-live-data"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-live-data-dark.webp"><img alt="live-data hero düzeni" src="storybook/public/thumbs/hero-live-data-light.webp" width="100%"></picture></a><br><sub><code>live-data</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-bento"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-bento-dark.webp"><img alt="bento hero düzeni" src="storybook/public/thumbs/hero-bento-light.webp" width="100%"></picture></a><br><sub><code>bento</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-minimal"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-minimal-dark.webp"><img alt="minimal hero düzeni" src="storybook/public/thumbs/hero-minimal-light.webp" width="100%"></picture></a><br><sub><code>minimal</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-scroll-stage"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-scroll-stage-dark.webp"><img alt="scroll-stage hero düzeni" src="storybook/public/thumbs/hero-scroll-stage-light.webp" width="100%"></picture></a><br><sub><code>scroll-stage</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-atmosphere"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-atmosphere-dark.webp"><img alt="atmosphere hero düzeni" src="storybook/public/thumbs/hero-atmosphere-light.webp" width="100%"></picture></a><br><sub><code>atmosphere</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-floating"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-floating-dark.webp"><img alt="floating hero düzeni" src="storybook/public/thumbs/hero-floating-light.webp" width="100%"></picture></a><br><sub><code>floating</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-corner"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-corner-dark.webp"><img alt="corner hero düzeni" src="storybook/public/thumbs/hero-corner-light.webp" width="100%"></picture></a><br><sub><code>corner</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-calm"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-calm-dark.webp"><img alt="calm hero düzeni" src="storybook/public/thumbs/hero-calm-light.webp" width="100%"></picture></a><br><sub><code>calm</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-gallery"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-gallery-dark.webp"><img alt="gallery hero düzeni" src="storybook/public/thumbs/hero-gallery-light.webp" width="100%"></picture></a><br><sub><code>gallery</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-framed"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-framed-dark.webp"><img alt="framed hero düzeni" src="storybook/public/thumbs/hero-framed-light.webp" width="100%"></picture></a><br><sub><code>framed</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-prompt"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-prompt-dark.webp"><img alt="prompt hero düzeni" src="storybook/public/thumbs/hero-prompt-light.webp" width="100%"></picture></a><br><sub><code>prompt</code></sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-vista"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-vista-dark.webp"><img alt="vista hero düzeni" src="storybook/public/thumbs/hero-vista-light.webp" width="100%"></picture></a><br><sub><code>vista</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-flow"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-flow-dark.webp"><img alt="flow hero düzeni" src="storybook/public/thumbs/hero-flow-light.webp" width="100%"></picture></a><br><sub><code>flow</code></sub></td>
+<td width="33%" valign="top"><a href="https://dev-starter-storybook.vercel.app/heroes?example=hero-devices"><picture><source media="(prefers-color-scheme: dark)" srcset="storybook/public/thumbs/hero-devices-dark.webp"><img alt="devices hero düzeni" src="storybook/public/thumbs/hero-devices-light.webp" width="100%"></picture></a><br><sub><code>devices</code></sub></td>
+</tr>
 </table>
 
-### Fontlar
+</details>
 
-[`snippets/fonts`](snippets/fonts) on hazır eşleşme taşır (`signature`, `editorial`,
-`longform`, `product`, `playful` …); hepsi `latin-ext` ve ğ, ş, İ, ı için ekranda
-denetlendi. Ölçülerek bulunan tuzaklar rehberde: `₺` bazı ailelerde yok,
-Schibsted Grotesk'te `tabular-nums` virgülü açıyor, `capitalize` Türkçede
-`Istanbul` üretiyor. → [`guides/09-typography.md`](guides/09-typography.md)
+## Agent'larla Çalışmak
 
-→ [`guides/10-component-library.md`](guides/10-component-library.md) · [`snippets/ui/README.md`](snippets/ui/README.md)
-
----
-
-## Rehberler
-
-Yeni bir projeye başlarken sırayla okunur; her kuralın yanında "neden" ve hangi
-projede yaşandığı yazar.
-
-| # | Rehber | Ne Anlatır |
-|---|---|---|
-| 00 | [Marka Kimliği](guides/00-brand-identity.md) | Değişmezler, proje türüne göre palet ve tema seçimi, yeni paletin ölçülerek türetilmesi |
-| 01 | [Kickoff](guides/01-kickoff.md) | `/kickoff`'tan ilk deploy'a ilk gün ve ilk hafta listesi |
-| 02 | [Tasarım Token'ları](guides/02-design-tokens.md) | İki katman, rol adları, `-ink`/`-wash`, punto ve twMerge tuzakları, kontrast |
-| 03 | [Tema](guides/03-theming.md) | Çerez + sunucuda `data-theme`, view transition'lı buton, zemin katmanları |
-| 04 | [Hareket](guides/04-motion.md) | LazyMotion, süre tablosu, Reveal kuralları, kaydırma ve sayfa geçişleri |
-| 05 | [Bileşenler](guides/05-components.md) | Şablon bileşenleri, ekran düzeni sırası, boş/yükleme/hata durumları |
-| 06 | [Next.js 16](guides/06-nextjs-16.md) | `proxy.ts`, async API'ler, önbellek katmanları, soft 404, React 19 formları |
-| 07 | [Veri, Kimlik, Güvenlik](guides/07-data-auth-security.md) | Neon/Drizzle, migration disiplini, Auth.js sertleştirme, başlıklar |
-| 08 | [Kalite ve Yayın](guides/08-quality-and-ship.md) | Commit öncesi kontroller, smoke testi, CWV, erişilebilirlik, deploy listesi |
-| 09 | [Tipografi](guides/09-typography.md) | Font eşleşmeleri, Türkçe glif kontrolü, punto ölçeği |
-| 10 | [Bileşen Kütüphanesi](guides/10-component-library.md) | Headless kütüphane kararı, klavye kısayolları, a11y listesi |
-| 11 | [VPS, E-posta, Push](guides/11-vps-email-push.md) | Vercel dışı deploy (Actions → SSH → sürüm dizini), env senkronu, arama motoru açılışı, Resend, Web Push |
-
----
-
-## Agent'lar ve Komutlar
+Bir fikir yazarsın; agent'lar araştırır, planlar, kurar, denetler. Yalnız yönü
+değiştiren kararları sana sorarlar.
 
 ```mermaid
-flowchart TB
-    subgraph Plan["Planlayanlar"]
-        ST["strategist<br/><sub>pazar · yön · teknoloji · MVP</sub>"]
-        RS["researcher<br/><sub>benzer çözümler, kaynaklı</sub>"]
-        BA["business-analyst<br/><sub>kapsam · iş dağıtımı</sub>"]
-    end
-    subgraph Kuranlar["Geliştirenler"]
-        UX["uiux"] --- FE["frontend"] --- BE["backend"] --- AG["agentic-ui"] --- QA["qa"]
-    end
-    subgraph Ölçenler["Kontrol Edenler"]
-        DR["design-reviewer<br/><sub>ekran × tema × genişlik</sub>"]
-        CE["content-editor<br/><sub>Türkçe dil ve doğruluk</sub>"]
-        GT["gate<br/><sub>6+1 adımlı kontrol</sub>"]
-    end
-    DP["deploy"]
-    ST --> BA --> Kuranlar --> Ölçenler --> DP
+flowchart LR
+    A([Fikir]) --> K["/kickoff<br/>araştır ve yön öner"]
+    K --> N["/new-project<br/>şablon ve palet"]
+    N --> S["/story<br/>ekranı ya da API'yi kur"]
+    S --> G["/gate<br/>denetle"]
+    G -->|düzelt| S
+    G --> P["/deploy<br/>yayına al"]
+    P -.->|/roadmap| S
 
-    classDef lead fill:#0d74c4,stroke:#0a5a9a,color:#fff
-    class ST,GT lead
+    classDef step fill:#0d74c4,stroke:#0a5a9a,color:#fff
+    class K,N,S,G,P step
 ```
+
+Kurulumdan sonra <!-- fact:agents -->9<!-- /fact --> agent (`strategist`, `researcher`, `frontend`, `backend`, `qa`, `design-reviewer`,
+`content-editor`, `gate`, `deploy`) ve <!-- fact:commands -->23<!-- /fact --> komut her projede çalışır.
+Nasıl iş bölüştükleri: [`agents/AGENT_PROTOCOL.md`](agents/AGENT_PROTOCOL.md).
+
+<details>
+<summary><b>Bütün Komutlar</b></summary>
+<br>
 
 | Komut | Ne Yapar |
 |---|---|
@@ -362,16 +251,45 @@ flowchart TB
 | `/eval <ad>` | Skill ya da subagent'ı cevabı bilinen örneklerle sınar, puanlar |
 | `/new-game [ad]` | Mağazaya hazır web oyunu: araştırma, teknoloji kararları, iskelet, ilk sahne |
 
-`.claude/agents/` altındaki <!-- fact:agents -->9<!-- /fact --> agent (`strategist`, `design-reviewer`,
-`content-editor`, `gate`, `deploy`, `frontend`, `backend`, `qa`, `researcher`)
-bootstrap ile `~/.claude/agents`'a symlink'lenir ve **her projede** kullanılabilir.
-İşi ana oturum yönetir: her agent'a standart bir görev tanımı verir, sonucu
-ROUTEMAP'e yazar ([`agents/AGENT_PROTOCOL.md`](agents/AGENT_PROTOCOL.md) → Orkestrasyon).
-Rol tanımlarının tek kaynağı [`agents/`](agents).
+</details>
 
----
+## Rehberler ve Bilgi Tabanı
 
-## Bilgi Tabanı
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/stats-dark.svg">
+  <img alt="dev-starter sayıları: rehber, bileşen, kayıtlı agent, komut, kayıtlı hata" src=".github/readme/stats-light.svg" width="100%">
+</picture>
+</p>
+
+Rehberler sırayla okunur; her kuralın yanında nedeni yazar. Yaşanan her hata da
+kayıtlıdır: belirtisi, sebebi, çözümü. Kataloğun görsel dili [Sakin Akış](knowledge/design-directions.md),
+şema ve akış çizimleri [Açıklayıcı Figürler](machine/skills/motion-film/reference/explainer-figure.md) rehberinde.
+
+<details>
+<summary><b>Rehberler</b></summary>
+<br>
+
+| # | Rehber | Ne Anlatır |
+|---|---|---|
+| 00 | [Marka Kimliği](guides/00-brand-identity.md) | Değişmezler, proje türüne göre palet ve tema seçimi, yeni paletin ölçülerek türetilmesi |
+| 01 | [Kickoff](guides/01-kickoff.md) | `/kickoff`'tan ilk deploy'a ilk gün ve ilk hafta listesi |
+| 02 | [Tasarım Token'ları](guides/02-design-tokens.md) | İki katman, rol adları, `-ink`/`-wash`, punto ve twMerge tuzakları, kontrast |
+| 03 | [Tema](guides/03-theming.md) | Çerez + sunucuda `data-theme`, view transition'lı buton, zemin katmanları |
+| 04 | [Hareket](guides/04-motion.md) | LazyMotion, süre tablosu, Reveal kuralları, kaydırma ve sayfa geçişleri |
+| 05 | [Bileşenler](guides/05-components.md) | Şablon bileşenleri, ekran düzeni sırası, boş/yükleme/hata durumları |
+| 06 | [Next.js 16](guides/06-nextjs-16.md) | `proxy.ts`, async API'ler, önbellek katmanları, soft 404, React 19 formları |
+| 07 | [Veri, Kimlik, Güvenlik](guides/07-data-auth-security.md) | Neon/Drizzle, migration disiplini, Auth.js sertleştirme, başlıklar |
+| 08 | [Kalite ve Yayın](guides/08-quality-and-ship.md) | Commit öncesi kontroller, smoke testi, CWV, erişilebilirlik, deploy listesi |
+| 09 | [Tipografi](guides/09-typography.md) | Font eşleşmeleri, Türkçe glif kontrolü, punto ölçeği |
+| 10 | [Bileşen Kütüphanesi](guides/10-component-library.md) | Headless kütüphane kararı, klavye kısayolları, a11y listesi |
+| 11 | [VPS, E-posta, Push](guides/11-vps-email-push.md) | Vercel dışı deploy (Actions → SSH → sürüm dizini), env senkronu, arama motoru açılışı, Resend, Web Push |
+
+</details>
+
+<details>
+<summary><b>Bilgi Tabanı</b></summary>
+<br>
 
 | Dosya | İçerik |
 |---|---|
@@ -382,11 +300,16 @@ Rol tanımlarının tek kaynağı [`agents/`](agents).
 | [`knowledge/themes/`](knowledge/themes) | <!-- fact:themes -->8<!-- /fact --> projenin görsel hafızası |
 | [`knowledge/live-projects-audit.md`](knowledge/live-projects-audit.md) | Canlı projelerin denetimi |
 
----
+</details>
 
-## Kalite Kontrolleri
+## Kalite
 
-Her push'ta CI şunları çalıştırır; biri başarısızsa merge yapılmaz.
+Her push'ta bütün bileşen örnekleri gerçek tarayıcıda denenir: etkileşim,
+erişilebilirlik, kontrast ve kopyalanan kodun derlenmesi.
+
+<details>
+<summary><b>CI'da Koşan Kontroller</b></summary>
+<br>
 
 | Kontrol | Ne Doğrular |
 |---|---|
@@ -399,23 +322,23 @@ Her push'ta CI şunları çalıştırır; biri başarısızsa merge yapılmaz.
 | `test-hooks.sh` | Commit hook'larının davranışı |
 | `test-slop-scan.sh` · `slop-scan.sh` | AI slop tarayıcısı kendi testinden geçiyor, şablonlar ve snippet'ler temiz |
 | `health-check.sh` | Şablonlar yeni tech stack'te mi (Tailwind v4, flat ESLint, `proxy.ts`, `motion`) |
+| Hikaye testleri · `check:ground` · `check:copies` | Örnekler çalışıyor mu, hero'da yazı zemininden ayrılıyor mu, kopyalanan kod derleniyor mu |
 
----
+</details>
 
-## Yeni Makine
+<details>
+<summary><b>Yeni Makine Kurulumu</b></summary>
+<br>
 
-[`machine/bootstrap.sh`](machine/bootstrap.sh) tekrar tekrar çalıştırılabilen bir
-kurulum script'i: global `CLAUDE.md`'yi, yol kapsamlı global kuralları (`machine/rules/`),
-komutları, agent'ları ve depodaki skill'leri `~/.claude`'a **symlink'ler** (kopyalamaz; tek kaynak burada kalır),
-kullanılan taste-skill parçalarını ve anatomy figür kitini kurar, üzerine yazdığı her şeyi önce yedekler.
-`--dry-run` ile ne yapacağını önceden gösterir. İzin listesi bilinçli olarak
-taşınmaz (tek istisna: subagent'ların rol dosyasını okuyabilmesi için `Read(~/dev-starter/**)`); claude.ai eklentileri girişle kendiliğinden gelir.
-→ [`machine/README.md`](machine/README.md)
+[`machine/bootstrap.sh`](machine/bootstrap.sh) global kuralları, komutları, agent'ları ve
+skill'leri `~/.claude` altına bağlar; kopya çıkarmaz, üzerine yazacağı dosyayı önce yedekler.
+Tekrar çalıştırılabilir, `--dry-run` ne yapacağını gösterir. → [`machine/README.md`](machine/README.md)
 
----
+</details>
 
 <details>
 <summary><b>Klasör Yapısı</b></summary>
+<br>
 
 ```text
 dev-starter/
@@ -446,4 +369,6 @@ dev-starter/
 
 </details>
 
-<sub>MIT · Ahmet Akyapı · Değişiklik geçmişi: [CHANGELOG](CHANGELOG.md) · Katkı: [CONTRIBUTING](CONTRIBUTING.md)</sub>
+---
+
+<p align="center"><sub>MIT · Ahmet Akyapı · <a href="CONTRIBUTING.md">Katkı</a> · <a href="CHANGELOG.md">Değişiklik Geçmişi</a></sub></p>
