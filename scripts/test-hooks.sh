@@ -1486,6 +1486,28 @@ done
 cd "$REPO_ROOT" || exit 1
 
 echo
+# ─────────────────────────────────────────────────────────────
+# ci-changes.sh — which CI jobs run
+# ─────────────────────────────────────────────────────────────
+echo "ci-changes.sh"
+# A list over 64 KB used to break `printf | grep -q` under pipefail: every job was
+# skipped and a 2,331-file pull request looked green without running a test.
+mkdir -p "$SANDBOX/cichanges/docs" "$SANDBOX/cichanges/storybook" && cd "$SANDBOX/cichanges" || exit 1
+git init -q . 2>/dev/null
+git config user.email t@t.t && git config user.name t
+git commit -q --no-verify --allow-empty -m base
+BASE_SHA=$(git rev-parse HEAD)
+echo "# x" > docs/a.md && git add docs/a.md && git commit -q --no-verify -m docs
+OUT=$(bash "$REPO_ROOT/scripts/ci-changes.sh" "$BASE_SHA" 2>/dev/null | tr '\n' ' ')
+[ "$OUT" = "code=false storybook=false agentic=false anatomy=false " ] && ok "yalnız belge → işler atlanır" || no "yalnız belge" "hepsi false" "$OUT"
+i=0
+while [ $i -lt 900 ]; do echo "$i" > "storybook/$LONG-$i.ts"; i=$((i + 1)); done
+git add storybook && git commit -q --no-verify -m big
+OUT=$(bash "$REPO_ROOT/scripts/ci-changes.sh" "$BASE_SHA" 2>/dev/null | tr '\n' ' ')
+[ "$OUT" = "code=true storybook=true agentic=false anatomy=false " ] && ok "büyük liste → Storybook ve kalite işleri koşar" || no "büyük liste işleri atlatmamalı" "code=true storybook=true" "$OUT"
+cd "$REPO_ROOT" || exit 1
+
+echo
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 if [ $FAIL -gt 0 ]; then
   echo "  SONUC: $PASS geçti, $FAIL BAŞARISIZ"

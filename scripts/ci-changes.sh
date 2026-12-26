@@ -26,7 +26,9 @@ fi
 files=$(git diff --name-only "$base" HEAD)
 echo "değişen dosya: $(printf '%s\n' "$files" | grep -c . || true)" >&2
 
-has() { printf '%s\n' "$files" | grep -qE "$1"; }
+# Here-string, not `printf | grep -q`: on a long list grep exits at the first match,
+# printf gets SIGPIPE and pipefail reports "no match", so every job was skipped.
+has() { grep -qE "$1" <<< "$files"; }
 
 if has '^(\.github/workflows/|\.nvmrc$|package(-lock)?\.json$|scripts/ci-changes\.sh$)'; then
   emit true true true true
@@ -35,7 +37,7 @@ fi
 
 code=false; storybook=false; agentic=false; anatomy=false
 # Belge dışında herhangi bir dosya → kalite işi
-if printf '%s\n' "$files" | grep -E . | grep -vqE '^[^/]*\.md$|^(guides|knowledge|docs|agents|rules|phases|machine|evals|\.claude)/.*\.md$'; then
+if grep -vqE '^$|^[^/]*\.md$|^(guides|knowledge|docs|agents|rules|phases|machine|evals|\.claude)/.*\.md$' <<< "$files"; then
   code=true
 fi
 # Kodun okuduğu belgeler: testler gradient-palettes.md'yi, Storybook
