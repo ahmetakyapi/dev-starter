@@ -61,7 +61,7 @@ Görünen adlar gündelik renk adı (2026-12-17; kod adı İngilizce kalır, adr
 | Palet | Görünen Ad | Açık `--primary` | Koyu `--primary` | Aile |
 |-------|-----------|------------------|------------------|------|
 | `signature` | Mavi | `#0d74c4` | `#35b8ff` | Lacivert → mavi (varsayılan) |
-| `verdant` | Çam Yeşili | ~`#0f7a5a` | ~`#34d399` ailesi | Koyu yeşil |
+| `verdant` | Çam Yeşili | ~`#2f6b45` | ~`#8ccf9f` ailesi | Koyu yeşil |
 | `ember` | Bakır | ~`#b45309` | ~`#fbbf24` ailesi | Bakır → turuncu |
 | `iris` | İndigo | ~`#5b4bd6` | ~`#a5b4fc` ailesi | Mor → indigo |
 | `cobalt` | Saks Mavisi | `#2563eb` | `#60a5fa` | Parlak mavi; SaaS, pano |
@@ -136,7 +136,7 @@ projeye dokunulduğunda hangi yöne gidileceğini söyler.
 7. Her iki temada bir ekranı yan yana aç; biri "bitmemiş" görünüyorsa o
    temanın kendi kararı eksik.
 
-✅ `verdant` açık: `--primary #0f7a5a`, wash üstünde `-ink` bir basamak koyu,
+✅ `verdant` açık: `--primary #2f6b45`, wash üstünde `-ink` bir basamak koyu,
    ölçüm yorumda.
 ❌ `--primary: #10b981` her iki temada aynı: açık zeminde beyaz metinle 2,5:1.
 

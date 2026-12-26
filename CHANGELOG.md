@@ -7,6 +7,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### 12. kör tur: palet, telefon, arama — 2026-12-26
+
+- `verdant` ("Çam Yeşili") artık gerçekten çam yeşili: açıkta `#2f6b45`, koyuda `#8ccf9f`. Eskiden koyu temada "Yeşil" (`jade`) ile aynı renkti. Bu paleti kullanan projede ana renk değişir; eski ton istenirse `jade`.
+
 ### Bileşen kartlarının resimleri — 2026-12-26
 
 - "Bütün Bileşenler"de kartı boydan boya kesen ince çizgi gitti (170 resim), sayfanın iki yanındaki kartların kenarı kesilmiyor, kısa örnek kartın üstüne yapışmak yerine ortada duruyor.

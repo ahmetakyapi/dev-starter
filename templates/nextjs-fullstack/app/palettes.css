@@ -15,7 +15,7 @@
 /* Palet seçici noktaları (snippets/ui/palette-switcher.tsx) */
 :root {
   --swatch-signature: #0d74c4;
-  --swatch-verdant: #0f7a5a;
+  --swatch-verdant: #2f6b45;
   --swatch-ember: #b45309;
   --swatch-iris: #5b4bd6;
   --swatch-cobalt: #2563eb;
@@ -28,7 +28,7 @@
 
 :root[data-theme="dark"] {
   --swatch-signature: #35b8ff;
-  --swatch-verdant: #34d399;
+  --swatch-verdant: #8ccf9f;
   --swatch-ember: #fbbf24;
   --swatch-iris: #a5b4fc;
   --swatch-cobalt: #60a5fa;
@@ -41,29 +41,29 @@
 
 /* verdant */
 :root[data-palette="verdant"] {
-  --primary: #0f7a5a;
-  --primary-hover: #0b5f46;
-  --primary-soft: #3a9b7c;
-  --primary-wash: rgb(15 122 90 / 0.1);
-  --primary-ink: #0d6e51;
+  --primary: #2f6b45;
+  --primary-hover: #245537;
+  --primary-soft: #5a9470;
+  --primary-wash: rgb(47 107 69 / 0.1);
+  --primary-ink: #2a623e;
   --on-primary: #ffffff;
-  --display-gradient: linear-gradient(112deg, #062a1f 0%, #0b5a42 44%, #0f7a5a 76%, #1f9a74 100%);
-  --display-gradient-tight: linear-gradient(100deg, #06301f 0%, #137a5c 100%);
-  --brand-gradient: linear-gradient(150deg, #6ee7b7 0%, #14a37a 48%, #08523c 100%);
-  --cta-gradient: linear-gradient(180deg, #0f7a5a 0%, #0c6a4e 100%);
+  --display-gradient: linear-gradient(112deg, #0f2417 0%, #225234 44%, #2f6b45 76%, #4c8a62 100%);
+  --display-gradient-tight: linear-gradient(100deg, #10281a 0%, #34714b 100%);
+  --brand-gradient: linear-gradient(150deg, #aee0bb 0%, #4d9366 48%, #1d4a2e 100%);
+  --cta-gradient: linear-gradient(180deg, #2f6b45 0%, #275c3a 100%);
 }
 
 :root[data-theme="dark"][data-palette="verdant"] {
-  --primary: #34d399;
-  --primary-hover: #6ee7b7;
-  --primary-soft: #4fdcaa;
-  --primary-wash: rgb(52 211 153 / 0.14);
-  --primary-ink: #34d399;
-  --on-primary: #04140e;
-  --display-gradient: linear-gradient(112deg, #f0faf6 0%, #b4f0d8 44%, #6ee0b4 76%, #34d399 100%);
-  --display-gradient-tight: linear-gradient(100deg, #eefaf5 0%, #4fdcaa 100%);
-  --brand-gradient: linear-gradient(150deg, #6ee7b7 0%, #14a37a 48%, #08523c 100%);
-  --cta-gradient: linear-gradient(180deg, #0f7a5a 0%, #0c6a4e 100%);
+  --primary: #8ccf9f;
+  --primary-hover: #aee0bb;
+  --primary-soft: #9cd8ac;
+  --primary-wash: rgb(140 207 159 / 0.14);
+  --primary-ink: #8ccf9f;
+  --on-primary: #08150c;
+  --display-gradient: linear-gradient(112deg, #f2faf4 0%, #cdebd5 44%, #abdcb8 76%, #8ccf9f 100%);
+  --display-gradient-tight: linear-gradient(100deg, #f1faf3 0%, #9cd8ac 100%);
+  --brand-gradient: linear-gradient(150deg, #aee0bb 0%, #4d9366 48%, #1d4a2e 100%);
+  --cta-gradient: linear-gradient(180deg, #2f6b45 0%, #275c3a 100%);
 }
 
 /* ember */
