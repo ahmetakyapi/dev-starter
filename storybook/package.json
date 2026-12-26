@@ -18,7 +18,8 @@
     "check:dead": "node scripts/check-dead.mjs",
     "check:ground": "node scripts/check-ground.mjs",
     "verify:kuzeyova": "node scripts/verify-kuzeyova-data.mjs",
-    "og": "node scripts/build-og.mjs",
+    "og": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-og.mjs",
+    "tour": "node scripts/build-tour.mjs",
     "verify:kuzeyova-finans": "node scripts/verify-kuzeyova-finans.mjs",
     "scan:touch": "node scripts/touch-scan.mjs"
   },

@@ -1256,6 +1256,18 @@ eşitliği denetler.
 - Kapakta yeni Tanıtım bileşenleri bilerek yok (yığılma olurdu); Pusula
   Tanıtım Sayfası'nda sergileniyorlar.
 
+### Değişti (26 Aralık 2026): README'nin Yüzü Gerçek Ekranlar
+
+Sahibi README kapağını "tek düze" buldu: palet kartları ve maketler ürünü anlatmıyordu.
+
+- Kapak, katalogdaki gerçek örneklerden eğik bir duvar; her karo ayrı palet ve temada.
+  Bir görsel tek başına "ne kadar çeşitli" sorusunu cevaplar.
+- Hareketli tur kısa ve iki kez oynar, sonra durur (WCAG 2.2.2); hareketi azaltana durağan kare.
+- Sıra: ne olduğu, 60 saniyede kullanmak, örnekler, bileşenler, kimlik, şablon, agent.
+  Komut ve rehber tabloları açılır bölümde; ilk okuyan onlarla karşılaşmaz.
+- Görsel elle hazırlanmaz: `npm run og` ve `npm run tour`. Katalog belirgin değişince ikisi koşulur;
+  CI görselin tazeliğini denetlemez, çünkü tarayıcı çizimi makineden makineye değişir.
+
 ## Sorgu Komutu — `/grill` (2026-11-15)
 
 **Karar:** Kodlamadan önce planı sorguya çeken görüşme döngüsü ayrı bir komut
@@ -2215,6 +2227,8 @@ metin, logo, fotoğraf, klasik resim ve marka alınmadı.
 - **Kural:** bir sayfada en çok iki manzara zemini (kahraman + bir bölüm). Kartlar
   görselin boş alanına oturur, özneyle (güneş, zirve) çakışmaz. Görsel üstü metin sabit
   açık + maskeli örtü (`vista-scrim`); iki temada kontrast aynı.
+  **Değişti (26 Aralık 2026):** `vista` baştan çizildi: eşit üçgenler ve iki cam kart yerine tek zirve, gökte
+  başlık, koyu zeminde açıklama ve eylemler. Saat seçici dört radyo butonu + `:has()`, JavaScript yok; örtü kalktı.
 - **Alınmayanlar:** klasik resim figürleri ve sütunlar (telifli/üçüncü taraf görsel;
   yerine manzara + yarım ton), sürüklenen el imleci (oyuncak hareket, frekans kapısı),
   "5000+ işletme" türü doğrulanamayan sayı, gerçek marka logoları (yerine kurgu kelime

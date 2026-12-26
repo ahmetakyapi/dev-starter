@@ -7,6 +7,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Yeni README ve Manzara hero'su — 2026-12-26
+
+- README baştan: kapakta katalogdaki gerçek ekranlardan bir duvar, altında hareketli bir tur, "60 Saniyede Başla" ve tıklanınca canlı açılan dokuz örnek. Uzun tablolar açılır bölümlerde.
+- Görseller çalışan katalogdan üretilir: `npm run og` ve `npm run tour` (storybook). Kapak, bileşen panosu ve paylaşım görseli iki temada; hareketi azaltan okuyucu turun durağan karesini görür.
+- `vista` (Manzara) hero'su yeniden çizildi: tek zirve, orman ve ön planda çekim ekibi. Başlık gökte, butonlar koyu zeminde; ziyaretçi saati seçer (Şafak, Gündüz, Akşam, Gece).
+- Kapak sahnesinde canlı örnek, küçük görselin arkasında hazır olunca açılır; geçişte boş kare görünmez.
+
 ### Canlı kapak, favoriler ve çalışan örnekler — 2026-12-26
 
 - Kapak baştan: başlıktaki renge basınca palet, temaya basınca tema sayfaya yayılır; sahnede altı örnek canlı döner, cihazı değişir, içinde gezilir. Altında 88 örneklik duvar, sekiz çalışan bileşen, on palet şeridi ve kurulum komutu.

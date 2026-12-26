@@ -294,12 +294,10 @@ export function Hero({ palette, theme, onPalette, showcase }: { palette: Palette
     still ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { duration: DUR.slow, ease: EASE, delay: step * STAGGER } };
   const total = useCountUp(TOTAL, still);
   const stories = useCountUp(STORY_COUNT, still);
-  const ogCounts = `${TOTAL} bileşen · ${STORY_COUNT} hikaye · ${PALETTES.length} palet · 2 tema`;
   return (
     <section
       ref={t.ref}
       aria-labelledby="kapak-baslik"
-      data-og-counts={ogCounts}
       style={t.previewing ? paletteVars(t.shown, theme) : undefined}
       className={cn("relative isolate grid grid-cols-[minmax(0,1fr)]", !still && "ks-tour")}
     >
@@ -434,8 +432,7 @@ export function Hero({ palette, theme, onPalette, showcase }: { palette: Palette
         </div>
       </div>
 
-      {/* build-og.mjs bu sarmalayıcıyı (`> div.mt-14`) yakalar: sınıfı ve yeri sabit.
-          Paspartu: kareli kağıt, yırtık kenar; vitrin altta kırpılır, bant daralarak oturur. */}
+      {/* Paspartu: kareli kağıt, yırtık kenar; vitrin altta kırpılır, bant daralarak oturur. */}
       <div className="col-span-full mt-14 w-full lg:mt-20">
         <ArtMat variant="grid" edge="torn" pad="lg" scrollInset={!still} bleed={0.05} className="w-full" contentClassName="max-w-[68rem]">
           {showcase}

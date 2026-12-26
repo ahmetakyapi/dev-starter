@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// README görsellerini (afiş, palet kartları, hareket eğrisi) doğrudan
+// README görsellerini (palet kartları, hareket eğrisi, sayılar) doğrudan
 // packages/@ahmet/theme/tokens.ts'ten üretir. Elle çizilmiş bir palet görseli
 // token değiştiğinde sessizce bayatlar; buradan üretilen görsel bayatlayamaz,
 // çünkü `--check` CI'da üretilen ile depodakini karşılaştırır.
@@ -90,70 +90,6 @@ function mark(x, y, size, fillId) {
   const bar = (i, w, o) =>
     `<rect x="${n1(16 * u)}" y="${n1((18 + i * 11) * u)}" width="${n1(w * u)}" height="${n1(7 * u)}" rx="${n1(3.5 * u)}" fill="#fff" fill-opacity="${o}"/>`
   return `<g transform="translate(${x} ${y})"><rect width="${size}" height="${size}" rx="${n1(16 * u)}" fill="url(#${fillId})"/>${bar(0, 32, 0.95)}${bar(1, 24, 0.75)}${bar(2, 16, 0.55)}</g>`
-}
-
-// ── Afiş ────────────────────────────────────────────────────────────────
-// Sol: işaret, ad, tek cümle. Sağ: paletlerin numune yelpazesi (boya
-// kartelası): tokens.ts'teki BÜTÜN paletler, sayısı kaç olursa olsun sığar.
-function banner(theme) {
-  const r = roles[theme]
-  const p = palettes.signature[theme]
-  const W = 1280
-  const H = 400
-  const PAD = 88
-  const stack = ['Next 16', 'React 19', 'Tailwind v4', 'motion', 'Drizzle', 'Neon', 'Auth.js v5']
-
-  // Numuneler: sağ kenara yaslı; ilk numune (varsayılan palet) bir basamak yukarıda.
-  const AREA = 520
-  const GAP = 10
-  const count = PALETTE_ORDER.length
-  const cw = Math.min(46, (AREA - GAP * (count - 1)) / count)
-  const total = count * cw + (count - 1) * GAP
-  const x0 = W - PAD - total
-  const chipTop = 92
-  const chipH = 216
-  const chips = PALETTE_ORDER.map((name, i) => {
-    const x = n1(x0 + i * (cw + GAP))
-    const y = i === 0 ? chipTop - 18 : chipTop
-    return `<g transform="translate(${x} ${y})">
-  <rect width="${n1(cw)}" height="${chipH}" rx="${n1(cw / 3.2)}" fill="url(#chip-${name})"/>
-  <rect x="0.5" y="0.5" width="${n1(cw - 1)}" height="${chipH - 1}" rx="${n1(cw / 3.2)}" fill="none" stroke="#fff" stroke-opacity="${theme === 'dark' ? 0.14 : 0.28}"/>
-  <circle cx="${n1(cw / 2)}" cy="${n1(cw / 2)}" r="${n1(cw / 9)}" fill="${r.pageBg}"/>
-</g>`
-  }).join('\n')
-
-  // Nokta ızgarası: sağ üstten sola doğru söner (maske), numunelerin arkasında.
-  const dots = `<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" ${paint(r.lineStrong)}/></pattern>
-<linearGradient id="fade" x1="1" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<mask id="fade-mask"><rect width="${W}" height="${H}" fill="url(#fade)"/></mask>`
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="dev-starter: Fikirden Canlıya, Aynı Kimlikle. ${count} palet, tek token mimarisi.">
-<defs>
-${gradient('display', p.displayGradient)}
-${gradient('brand', p.brandGradient)}
-${PALETTE_ORDER.map((name) => gradient(`chip-${name}`, palettes[name][theme].brandGradient)).join('\n')}
-${dots}
-<radialGradient id="glow" cx="0.86" cy="0.1" r="0.7"><stop offset="0" stop-color="${p.primary}" stop-opacity="${theme === 'dark' ? 0.2 : 0.1}"/><stop offset="1" stop-color="${p.primary}" stop-opacity="0"/></radialGradient>
-<clipPath id="card"><rect width="${W}" height="${H}" rx="${R}"/></clipPath>
-</defs>
-${frame(
-  W,
-  H,
-  r,
-  `<g clip-path="url(#card)">
-<rect width="${W}" height="${H}" fill="url(#glow)"/>
-<rect width="${W}" height="${H}" fill="url(#dots)" mask="url(#fade-mask)"/>
-</g>
-${mark(PAD, 84, 56, 'brand')}
-<text x="${PAD + 74}" y="126" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1.7" fill="${r.textStrong}">dev-starter</text>
-<text x="${PAD}" y="222" font-family="${FONT}" font-size="40" font-weight="800" letter-spacing="-1.5" fill="url(#display)">Fikirden Canlıya,</text>
-<text x="${PAD}" y="268" font-family="${FONT}" font-size="40" font-weight="800" letter-spacing="-1.5" fill="${r.textStrong}">Aynı Kimlikle</text>
-<text x="${PAD}" y="316" font-family="${MONO}" font-size="13" fill="${r.textMuted}">${esc(stack.join('  ·  '))}</text>
-${chips}
-<text x="${W - PAD}" y="${chipTop + chipH + 30}" text-anchor="end" font-family="${MONO}" font-size="13" fill="${r.textMuted}">${count} palet  ·  açık + koyu  ·  tek token mimarisi</text>`,
-)}
-</svg>
-`
 }
 
 // ── Palet kartları ─────────────────────────────────────────────────────
@@ -327,7 +263,6 @@ ${frame(W, H, r, `<rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="${R
 const stats = countRepo()
 const files = {}
 for (const t of THEMES) {
-  files[`banner-${t}.svg`] = banner(t)
   files[`palettes-${t}.svg`] = paletteBoard(t)
   files[`motion-${t}.svg`] = motionBoard(t)
   files[`stats-${t}.svg`] = statsBoard(t, stats)
