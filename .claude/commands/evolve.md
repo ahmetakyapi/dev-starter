@@ -34,17 +34,24 @@ projeye bağlanmaz). Yollar depo köküne göredir.
    - Son turdan beri model değiştiyse `/doctor prompt-audit`: eskiyen, çelişen ve
      kapsamsız üslup kuralları (ölçüt `.claude/rules/orchestration.md` → Modele uyum).
      Betikten: `claude -p "/doctor prompt-audit" --permission-mode plan`, arka planda; uzun sürer
+   - **Sistem nabzı**: `npm run pulse -- <proje klasörü...>` (yalnız Ahmet'in kendi
+     projeleri; klasörü bilmiyorsan sor). "Eski sürüm" yenilenir; "Değiştirilmiş" ve
+     "Kendi yazmış" için neden kütüphanedeki yetmedi diye projeye bak: bir prop, bir
+     varyant ya da "böyle kalsın". Aynı sapma iki projedeyse kütüphane adayıdır. Proje adı
+     ve içeriği bu depoya yazılmaz (depo herkese açık), yalnız sohbette söylenir.
 3. **Dış tarama** (`researcher` subagent'ı): Claude Code ekosistemi ve benzer
    starter/orkestrasyon projelerinde (spec-kit, BMAD, agent-os, claude-flow
    vb.) son dönemde öne çıkan desenler; her bulgu kaynaklı ve "dev-starter'a
    uyarlanırsa ne kazandırır" cümlesiyle. Çıktı:
    `~/dev-starter/docs/research/evolve-<tarih>.md` (dizin yoksa oluştur).
-4. **Öncelikli liste**: bulguları etki × çaba ile sırala, en çok 7 madde.
+4. **Öncelikli liste**: önce `knowledge/declined.md`yi oku; oradaki fikir, koşulu
+   gerçekleşmedikçe listeye girmez. Bulguları etki × çaba ile sırala, en çok 7 madde.
    Kullanıcıya sun; her maddenin "yapılırsa hangi dosyalar değişir" satırı olsun.
 5. **Onaylananları uygula** — ekosistem prosedürleriyle: yeni hook → script +
    settings.json + test-hooks testi; yeni komut → `.claude/commands/` +
    CLAUDE.md tablosu; kural → `rules/` + AGENT_PROTOCOL referansı. Sonunda
-   health-check yeniden koş, CHANGELOG'a işle.
+   health-check yeniden koş, CHANGELOG'a işle. Kullanıcının almadığı madde nedeniyle
+   `knowledge/declined.md`ye tek satır girer.
 
 Kural: `rules/self-improvement.md` — bu komutta onaysız kural/bilgi
 dosyası değişmez (onaysız uygulama yalnız haftalık turun istisnasıdır); her uygulanan madde CHANGELOG'da bir satırdır.

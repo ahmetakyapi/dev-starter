@@ -2963,3 +2963,34 @@ aynılıktı: çoğu aynı mavi beyaz blok, aynı kart ızgarası, değiştirile
   üstelik her geçişte ağır bir belge yüklenir.
 - Uygulama ekranlarına sahne eklemek: iş ekranında ödül düzeyi, birbirini açıklayan sayılar ve
   anında cevaptır, süs değil.
+
+---
+
+## Etki, Nabız, Hayır Defteri (2026-12-26)
+
+Ahmet, tasarım sistemini yaşayan bir hafıza gibi ele alan bir yazı paylaştı ve bize ne
+katabileceğini sordu. Altı fikirden üçünü onayladı; ortak yanları sistemin kendisi hakkındaki
+soruları tahminle değil dosyadan cevaplamaları.
+
+**Seçilen:**
+
+- **Etki komutu** (`npm run impact`): "bunu değiştirirsem ne olur" sorusu değişiklikten önce
+  cevaplanır. Bağlantı, kurulum betiğiyle kaydın zaten kullandığı çözücüden okunur
+  (`scripts/lib/ui-graph.mjs`), ikinci bir harita tutulmaz.
+- **Nabız komutu** (`npm run pulse`): kopya modelinde projeler kütüphaneden sessizce ayrılır.
+  Sapma önce kural ihlali değil soru sayılır: neden kütüphanedeki yetmedi? İki projede aynı
+  sapma kütüphanenin eksiğine işaret eder. Biçimleyicinin yaptığı satır kırma sapma değildir.
+- **Hayır defteri** (`knowledge/declined.md`, projede `docs/DECLINED.md`): ret nedeniyle ve
+  **yeniden bakılma koşuluyla** yazılır. Koşul ölçülebilirdir. Öneri üreten her akış önce onu
+  okur; health-check bunu denetler.
+
+**Seçilmeyen:**
+
+- Kurum çapında bağlayıcılar, yetki katmanları, ekip yayılım planı: tek kişilik çalışma.
+- Nabzı kendiliğinden koşturup sonucu depoya yazmak: depo herkese açık, proje adları sızar.
+- Ret kaydını `decisions.md`nin "Seçilmeyen" listelerinde bırakmak: üç bin satırda kimse
+  aramıyor, yeniden bakılma koşulu da yazmıyordu. Uzun gerekçe orada, tek satırı defterde.
+- Beğeni reddini de bu deftere almak: `taste.md` her oturumda yüklenir, defter istek üzerine.
+
+**Ayrı karar bekleyen:** skill'li ve skill'siz çıktının kör karşılaştırması ile birden çok
+skill'i birlikte sınayan eval. İkisi de çok sayıda model çağrısı ister.

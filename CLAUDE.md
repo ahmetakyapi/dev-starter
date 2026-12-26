@@ -24,7 +24,7 @@ gerekçe: `knowledge/decisions.md` → "Bağlam Dosyaları".
 | Paket kullanımı (`@ahmetakyapi/theme`, `/ui`) | `.claude/rules/packages.md` (`packages/`, `snippets/`, `templates/`) |
 | Subagent tablosu, wrapper sözleşmesi, context curation, komut ↔ skill | `.claude/rules/orchestration.md` (`.claude/`, `agents/`, `machine/`) |
 | Katalog ve örnek uygulamaların dili (Sakin Akış): ritim, kart, durum, hareket | `knowledge/design-directions.md` → `sakin-akis`, `guides/05` § 8, `guides/04` § 16 |
-| Kararlar ve geçmişi ("Değişti (tarih)") | `knowledge/decisions.md` |
+| Kararlar ve geçmişi ("Değişti (tarih)") · önerilip alınmayan fikirler | `knowledge/decisions.md` · `knowledge/declined.md` |
 | Ahmet'in kim olduğu, sesi, zevki, karar yetkisi (her oturumda yüklenir) | `machine/brain/` (`me`, `voice`, `taste`; `facts` istek üzerine) |
 | Bir skill'in iyileşip iyileşmediği | `evals/README.md`, `/eval` |
 
@@ -98,6 +98,7 @@ bash scripts/health-check.sh     # ekosistem bütünlüğü (15 kategori) — he
 bash scripts/test-hooks.sh       # hook davranış testleri
 bash scripts/slop-scan.sh <yol>  # AI slop taraması · npm run verify:agentic / verify:anatomy (ağ, opt-in)
 bash scripts/audit-project.sh ~/Desktop/Projects/<proje>   # canlı proje denetimi
+npm run impact -- <bileşen|--token>   # değiştirmeden önce: ne etkilenir, hangi testler · npm run pulse -- <proje...>: kopyaların durumu
 ```
 
 **Açık kararlar** (palet istisnaları, referans çelişkisi): `knowledge/decisions.md` → "Açık Kararlar".
@@ -176,7 +177,7 @@ Tüm agent'lar `rules/` altındaki kurallara uyar:
   retro ritüeli `/retro` (Knowledge Capture, `phases/release-maintenance.md § 4.5`)
 - **Yeni desen bulununca**: `knowledge/patterns.md`
 - **Bir siteden ya da depodan referans alınınca**: `knowledge/references.md` (genel tarif, tarih, ne alındı, nerede yaşıyor; site adı ve adresi yazılmaz)
-- **Karar değişince**: `knowledge/decisions.md` — eskisini silme, "Değişti (tarih)" alt başlığı
+- **Karar değişince**: `knowledge/decisions.md` — eskisini silme, "Değişti (tarih)" alt başlığı; önerilen fikir alınmazsa `knowledge/declined.md` (projede `docs/DECLINED.md`) tek satır
 - **Paket versiyonu güncellenince**: `packages/@ahmet/*/package.json` + `CHANGELOG.md`
 - **Yeni kural eklenince**: `rules/` altında dosya, `AGENT_PROTOCOL.md`'ye referans
 - **Yeni faz eklenince**: `phases/` altında dosya

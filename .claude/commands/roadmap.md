@@ -10,6 +10,8 @@ Odak: **$ARGUMENTS** (boşsa dört eksenin hepsi)
 1. `strategist` subagent'ını **Roadmap** modunda bu projenin kökünde çalıştır
    (Görev Tanımı: `to: ST`, odak, canlı adres, `cikti: docs/ROADMAP-ONERI.md`).
    Rol tanımı: `~/dev-starter/agents/strategist-agent.md` → "Roadmap Akışı".
+   `docs/DECLINED.md` varsa `oku:` satırına girer: oradaki fikir, yeniden
+   bakılma koşulu gerçekleşmedikçe önerilmez.
 2. Projenin canlı adresi CLAUDE.md, README ya da `package.json`'da varsa
    Görev Tanımı'na koy: agent siteyi gerçekten açar (WebFetch; ekran
    görüntüsü ve konsol için Playwright betiği). Açamazsa raporda söyler.
@@ -21,6 +23,8 @@ Odak: **$ARGUMENTS** (boşsa dört eksenin hepsi)
 4. Kullanıcıya ilk 5 işi kısa bir tablo olarak göster ve hangisiyle
    başlamak istediğini sor. Seçilen işi `docs/ROUTEMAP.md`ye **ana oturum**
    ekler (Story Takibi tablosuna NOT_STARTED satırı; story dosyası `/story`
-   ile açılır).
+   ile açılır). Kullanıcının **açıkça** istemediği fikir `docs/DECLINED.md`ye tek satır
+   yazılır (dosya yoksa `~/dev-starter/templates/docs/DECLINED.template.md`den, örnek satır
+   silinerek). Seçilmeyen ama reddedilmeyen iş yazılmaz: sırası gelmemiştir.
 
 Bu komut kod değiştirmez.

@@ -34,7 +34,8 @@ deploy, yayın, silme, force push, harcama) bunlardan ayrıdır ve aynen durur.
 ### 1. Araştır: Sormadan Önce
 
 Fikirden varsayımlarını çıkar ve web'de tara. `docs/research/` doluysa önce onu
-oku, aynı taramayı yineleme.
+oku, aynı taramayı yineleme. `docs/DECLINED.md` varsa o da okunur: reddedilmiş yön,
+"Yeniden Bakılır" koşulu gerçekleşmedikçe seçenek olmaz.
 
 - **Benzer ürünler:** 4-8 rakip ya da muadil (yerli + yabancı; yerine geçilen
   Excel, WhatsApp grubu ya da hiçbir şey dahil): ne yapıyor, kime, fiyat.
@@ -198,7 +199,8 @@ ve `/new-project`e o geçer; sen proje kurmazsın.
 
 ## Roadmap Akışı (var olan proje)
 
-1. **Oku:** CLAUDE.md, docs/, package.json, son 30 commit, rota listesi. Canlı
+1. **Oku:** CLAUDE.md, docs/ (`DECLINED.md` dahil: oradaki fikir, koşulu
+   gerçekleşmedikçe önerilmez; gerçekleştiyse kanıtıyla söyle), package.json, son 30 commit, rota listesi. Canlı
    adres varsa aç ve gerçekten kullan: `WebFetch` içerik ve yapı için yeter;
    ekran görüntüsü ve konsol gerekiyorsa Bash'ten kısa bir Playwright betiği
    (bulut oturumunda kurulu; çalışan örnek

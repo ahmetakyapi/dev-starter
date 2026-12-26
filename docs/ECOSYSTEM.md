@@ -55,6 +55,7 @@ dev-starter/
 ├── knowledge/
 │   ├── themes/                → projelerin görsel hafızası (DESIGN.md 9 bölüm)
 │   ├── decisions.md           → Kararlar; değişenler "Değişti (2026-10-03)" başlığıyla
+│   ├── declined.md            → Hayır defteri: önerilip alınmayan fikirler, yeniden bakılma koşuluyla
 │   ├── mistakes.md            → Yaşanan hatalar, başında makine-okunur indeks
 │   ├── patterns.md            → Test edilmiş desenler + Agentic UI
 │   ├── tech-radar.md          → İhtiyaç → varsayılan seçim (strategist okur)
@@ -98,6 +99,8 @@ dev-starter/
 │   ├── audit-project.sh       → Canlı projeyi ekosistem standartlarıyla denetler
 │   ├── slop-scan.sh           → AI slop taraması (her projede; `slop-ok` ile gerekçeli susturma)
 │   ├── scan-casing.mjs        → Title Case taraması (buton, başlık, sekme)
+│   ├── impact.mjs             → Değişiklikten önce: hangi örnek, şablon ve test etkilenir
+│   ├── system-pulse.mjs       → Bir projedeki kopyalar güncel mi, değiştirilmiş mi, elle mi yazılmış
 │   ├── scan-names.mjs         → Dosya, klasör ve rota adı İngilizce mi
 │   ├── responsive-scan.mjs    → Çalışan siteyi genişlik × tema matrisinde ölçer
 │   ├── pick-direction.mjs     → Son yönleri dışlayıp üç tasarım yönü adayı verir

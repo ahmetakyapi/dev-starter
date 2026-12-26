@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Etki, nabız ve Hayır defteri — 2026-12-26
+
+- `npm run impact -- <bileşen|dosya|--token>`: değiştirmeden önce hangi bileşen, örnek, şablon ve paketin etkilendiğini, hangi hikaye testlerinin yettiğini söyler. `--changed` çalışma ağacına, `--projects` verilen projelere bakar.
+- `npm run pulse -- <proje...>`: bir projedeki kopyaların güncel mi, eski mi, değiştirilmiş mi olduğunu ve kütüphanede karşılığı varken elle yazılanları listeler; iki projede aynı sapma varsa ayrıca gösterir. Yalnız okur.
+- Hayır defteri: `knowledge/declined.md` ve projeler için `docs/DECLINED.md` şablonu. Reddedilen fikir nedeni ve yeniden bakılma koşuluyla yazılır; `/kickoff`, `/roadmap`, `/evolve` ve `/harvest` öneriden önce okur.
+
 ### Tek fikir, tek etkileşim: örnekler baştan — 2026-12-26
 
 - 28 hero'nun her biri kendi ürününü oynatır: çalınan piyano (Sade), gece açık kalan hattı bulunan bina (Bento), sorunları giderilen sokak (Tek Cümle), kandilli sofra (Atmosfer), rölöveden onarılmış eve dönen yapı (Köşe Etiketi), para taşıyan vapur (Daralan Bant), ay boyunca boşalan kavanozlar (Bej Finans), sır rengi seçilen kupa (Boya Katmanı), rota, oda takvimi, randevu günü, kargo rafı. Beşi galeriye yeni girdi: Tarla (sulanan parseller), Günün Yükü (akşam göğünde elektrik yükü), Üç Rapor, Tek Satış, Reklam Duvarı. Hepsi fare, dokunma ve klavyeyle çalışır; hareketi azaltan okuyucu bitmiş hali görür. `scene` verilmezse düzen eskisi gibi kalır.

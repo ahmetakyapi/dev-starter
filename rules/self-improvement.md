@@ -19,6 +19,7 @@ Tek istisna haftalık turdur: önerileri onay beklemeden uygular (aşağıda "Ha
 | Ekosistem gelişimi | Periyodik / istek üzerine | `/evolve` (sağlık + tazelik + dış tarama) |
 | Araştırma | Bilinmeyen alan açılınca | `/research` → `docs/research/` |
 | Ret günlüğü | Kullanıcı bir işi geri çevirince | `machine/brain/taste.md` / `voice.md` → tek satır, aynı turda |
+| Hayır defteri | Kullanıcı önerilen bir fikri almayınca | Projede `docs/DECLINED.md`, ekosistemde `knowledge/declined.md` → tek satır, aynı turda; öneri yazan her akış önce onu okur |
 | Gelen kutusu | Gün içi not, can sıkıntısı | `knowledge/inbox.md` → `/retro inbox` dağıtır |
 | Haftalık inceleme | Oturum başı uyarısı (son turdan 7+ gün ve o günden beri iş varsa) | Kullanıcı iş verince önce `/retro hafta` → `knowledge/proposed/`, öneriler hemen uygulanır, sonra işe dönülür (aşağıda "Haftalık Tur") |
 | Eval | Skill/subagent değişince, yeni model çıkınca | `/eval <ad>`; gerçek işte yanılınca örnek `evals/<ad>/cases/`e |
@@ -28,7 +29,7 @@ Tek istisna haftalık turdur: önerileri onay beklemeden uygular (aşağıda "Ha
 - Agent `knowledge/`, `rules/`, `guides/`, `CLAUDE.md` ve `machine/CLAUDE.md`
   için **taslak önerir**; kullanıcı onaylamadan yazmaz. Tek istisna:
   kullanıcının o anda açıkça istediği güncelleme. Kullanıcının kendi sözüyle
-  verdiği ret ya da kural (`machine/brain/` ret günlüğüne tek satır) bu
+  verdiği ret ya da kural (`machine/brain/` ret günlüğüne ya da Hayır defterine tek satır) bu
   istisnaya girer: söz onun, kayıt yalnız onu yazar.
 - Her taslak kanıt taşır: hangi olay/commit/çıktı bu dersi doğurdu.
 - Koşu başına en fazla 1-2 damıtılmış ders — her pürüz ders değildir;

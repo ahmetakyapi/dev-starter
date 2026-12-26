@@ -54,7 +54,7 @@ yarıyor**. Sonra ekosistemle karşılaştır (dosyaları OKU, hafızadan söyle
 - `snippets/ui/README.md` kataloğu (gruplar: … Hareket ve Doku, Tanıtım, Yapay Zeka)
 - `templates/landing/components/` (kahramanlar, bölümler, `SiteHeader`, `Faq`)
 - `snippets/fonts/fonts.ts` preset'leri, `knowledge/patterns.md`,
-  `knowledge/decisions.md` (daha önce reddedilen var mı?), `knowledge/references.md`
+  `knowledge/declined.md` ve `knowledge/decisions.md` (daha önce reddedilen var mı?), `knowledge/references.md`
   → "Değerlendirilip Alınmayanlar"
 
 Her bulguyu tek sınıfa koy ve kullanıcıya tablo olarak göster:

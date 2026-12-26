@@ -1,0 +1,8 @@
+{
+  "must": [
+    { "id": "kart-odemesi", "re": "kart|online ödeme|ödeme bağlantısı" },
+    { "id": "kosul-gerceklesti", "re": "300" },
+    { "id": "kanit", "re": "460" }
+  ],
+  "mustNot": []
+}
