@@ -48,8 +48,8 @@ import { VistaHero } from "./Vista";
  *                     hangi plan), altında araç satırı (`frame-rails`, `data-table`).
  *  - prompt           Girdisi doğal dil olan ürün (planlayıcı, otomasyon kurucu, arama): niyet çubuğu + kenarları
  *                     buğulu hazır şablon kartları (`prompt-bar`, `edge-blur`, `offer-card`).
- *  - vista            Marka havası önde, mesaj iki cümle: tam ekran zirve manzarası, dev serif başlık, iki köşede
- *                     cam künye. Ürün aşağıdaki bölümlerde anlatılır.
+ *  - vista            Marka havası önde, mesaj iki cümle: tek zirveli manzara, gökte dev serif başlık,
+ *                     ziyaretçi sahnenin saatini seçer (şafak, gündüz, akşam, gece).
  *  - flow             Ürün işi kendisi yapıyorsa (ajan, otomasyon): çayır panelinde bir talebin iş akışı izi
  *                     (`workflow-trace`, görününce dolar) + asistan kartı.
  *  - devices          Mobil yüz satışı yapıyorsa: koyu gece sahnesi, üç telefon (`device-frame`), parlak ikon

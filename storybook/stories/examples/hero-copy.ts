@@ -442,10 +442,20 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       primary: cta("Projeni Anlat"),
     },
     scene: {
-      captions: [
-        { text: "Yüksekte çekim için izin, rehber ve hava planı tek elden yürür.", link: { label: "Nasıl Çalışıyoruz", href: "#nasil" } },
-        { text: "Kurgu, renk ve ses tasarımını sahada olan ekip tamamlar.", link: null },
-      ],
+      light: {
+        label: "Çekim Saatini Seç",
+        initial: "dusk",
+        options: [
+          { value: "dawn", label: "Şafak" },
+          { value: "day", label: "Gündüz" },
+          { value: "dusk", label: "Akşam" },
+          { value: "night", label: "Gece" },
+        ],
+      },
+      note: {
+        text: "Işık beklemez: izin, rehber ve hava planı çekim saatine göre hazır olur.",
+        link: { label: "Nasıl Çalışıyoruz", href: "#nasil" },
+      },
     },
   },
   gallery: {

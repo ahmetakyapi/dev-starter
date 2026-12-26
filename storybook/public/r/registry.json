@@ -10490,7 +10490,7 @@
       "name": "hero-vista",
       "type": "registry:block",
       "title": "Manzara",
-      "description": "Tam ekran zirve ve dev serif başlık. İki cümlelik mesaj ve güçlü hava için.",
+      "description": "Tek zirveli manzara ve gökte dev serif başlık. Saati seçince ışık değişir; iki cümlelik mesaj için.",
       "dependencies": [
         "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
@@ -10504,7 +10504,6 @@
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
-        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
         "https://dev-starter-storybook.vercel.app/r/button.json"
       ],
       "categories": [
@@ -10543,6 +10542,11 @@
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/VistaScene.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/VistaScene.tsx"
         },
         {
           "path": "templates/landing/lib/site.ts",
@@ -11349,6 +11353,11 @@
           "path": "templates/landing/components/heroes/ShowcaseViews.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/ShowcaseViews.tsx"
+        },
+        {
+          "path": "templates/landing/components/heroes/VistaScene.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/heroes/VistaScene.tsx"
         },
         {
           "path": "templates/landing/hooks/useStory.ts",
