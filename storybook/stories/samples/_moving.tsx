@@ -278,7 +278,7 @@ function Today({ done, later, last, focusCard, onComplete, onLater, onUndo }: { 
         <div className="min-w-0">
           <section aria-label="Sıradaki Adım" className="overflow-hidden rounded-2xl bg-overlay shadow-raised ring-1 ring-line-soft">
             <div className="bg-primary-wash pt-3">
-              <Route done={done.size} total={TASKS.length} />
+              <Route done={done} />
             </div>
             <AnimatePresence mode="wait" initial={false}>
               {next ? (

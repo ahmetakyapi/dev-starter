@@ -6,6 +6,7 @@ import { ComboChart } from "@/components/ui/combo-chart";
 import { Gallery } from "../_lib/Frame";
 import { Donem, GrafikHucre, OzetKarolari, Sahne } from "../charts/_stage";
 import { AYLAR, CIRO, DONUSUM, IADE, SIPARIS, sayi, toplam } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 type Args = ComponentProps<typeof ComboChart> & { noktaSayisi: number };
 
@@ -79,7 +80,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const plot = canvas.getByRole("group", { name: /ok tuşlarıyla/ });
     plot.focus();
@@ -89,7 +90,7 @@ export const Default: Story = {
     await expect(live).toHaveTextContent(`Ara: Ciro ${tl.format(1086000)}, Dönüşüm Oranı ${oran.format(0.041)}`);
     await userEvent.keyboard("{ArrowLeft}");
     await expect(live).toHaveTextContent(/^Kas:/);
-  },
+  }),
 };
 
 export const OrdersAndReturns: Story = {

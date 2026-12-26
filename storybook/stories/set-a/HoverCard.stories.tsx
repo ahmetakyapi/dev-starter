@@ -4,6 +4,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { HoverCard, ProfilePreview } from "@/components/ui/hover-card";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_settle";
+import { testOnly } from "../_lib/testOnly";
 
 const AYSE = {
   name: "Ayşe Kaya",
@@ -64,7 +65,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const link = within(canvasElement).getByRole("link", { name: "Ayşe Kaya" });
     await expect(link).toHaveAttribute("href", "/ekip/ayse-kaya");
     await expect(within(document.body).queryByText(AYSE.meta)).not.toBeInTheDocument();
@@ -72,7 +73,7 @@ export const Default: Story = {
     // onu taklit edemiyor (Playwright gerçek fareyle ayrıca denetlendi). Odak aynı yolu açar.
     link.focus();
     await waitFor(() => expect(within(document.body).getByText(AYSE.meta)).toBeInTheDocument(), { timeout: 3000 });
-  },
+  }),
 };
 
 export const Open: Story = {

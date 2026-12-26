@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { FilterSheet, type FilterGroup, type FilterValue } from "@/components/ui/filter-sheet";
+import { testOnly } from "../_lib/testOnly";
 
 /** Kurgusal ilan listesi: sayı filtrelerden gerçekten hesaplanır. */
 const ITEMS = [
@@ -79,7 +80,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "İlan Filtresi",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     const sheet = await body.findByRole("dialog", { name: "Filtre ve Sıralama" });
     await userEvent.click(within(sheet).getByRole("button", { name: /^İstanbul/ }));
@@ -88,5 +89,5 @@ export const Default: Story = {
     await expect(within(sheet).getByRole("button", { name: "Uyan İlan Yok" })).toBeInTheDocument();
     await userEvent.click(within(sheet).getByRole("button", { name: "Temizle" }));
     await expect(within(sheet).getByRole("button", { name: "8 İlanı Göster" })).toBeInTheDocument();
-  },
+  }),
 };

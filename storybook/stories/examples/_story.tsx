@@ -1,3 +1,4 @@
+import { OWN_PALETTE } from "./palettes";
 import type { ReactRenderer } from "@storybook/nextjs-vite";
 import type { ArgsStoryFn, PlayFunctionContext } from "storybook/internal/types";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -8,7 +9,7 @@ import { addressWindow, QUERY_KEYS } from "./query";
 type Args = { kind: ExampleKind; theme: string; palette: string };
 
 const render: ArgsStoryFn<ReactRenderer, Args> = (args, { globals }) => (
-  <Examples {...args} theme={globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light"} palette={String(globals.palette ?? "signature")} />
+  <Examples {...args} theme={globals.theme === "dark" || globals.theme === "Koyu" ? "dark" : "light"} palette={String(globals.palette ?? OWN_PALETTE)} />
 );
 
 /** Visitors open these pages with an address; only the test runner may walk through them. */
@@ -35,4 +36,4 @@ const play = async ({ canvasElement, args }: PlayFunctionContext<ReactRenderer, 
   await expect(QUERY_KEYS.filter((key) => new URLSearchParams(window.location.search).has(key))).toEqual([]);
 };
 
-export const exampleStory = (kind: ExampleKind) => ({ args: { kind, theme: "light", palette: "signature" }, render, play });
+export const exampleStory = (kind: ExampleKind) => ({ args: { kind, theme: "light", palette: OWN_PALETTE }, render, play });

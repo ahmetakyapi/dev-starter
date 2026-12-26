@@ -155,6 +155,9 @@ parçalarını taşır. Gerisi kopyalanarak alınır:
   öbekleriyle maskeli satır girişi; opaklık değişmez, LCP ilk karede) + altında
   CANLI ürün panosu (`HeroBoard`), ekran görüntüsü değil; pano ilk ekranda
   alta doğru solar, iki not kenarına asılı (`xl` üstü).
+  Hero'lar isteğe bağlı `scene` alır (2026-12-26): çizilmiş tek nesne ve ziyaretçinin
+  değiştirdiği tek şey (tabak seç, vapuru gönder, hattı kapat). Klavye yolu doğal
+  öğeden gelir (`button`, `input type="range"`); sahnesiz düzen aynen durur.
 - **Özelliği gösteren demo, ikon karesi değil** — landing `components/demos/`:
   her özellik kartında o özelliği oynayan küçük sahne, tek saat
   (`hooks/useStory.ts`), `tick 0` = tasarım karesi (hareket azaltmada orada

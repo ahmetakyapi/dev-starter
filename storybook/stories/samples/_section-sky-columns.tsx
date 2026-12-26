@@ -1,36 +1,33 @@
 "use client";
 
-import { ShieldCheck, CalendarClock } from "lucide-react";
-import { useState } from "react";
+import { Moon, Pause, Play, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { FeatureTile, GlassFrame } from "@/components/ui/feature-tile";
-import { Sparkline } from "@/components/ui/sparkline";
 import { ToneText } from "@/components/ui/tone-text";
-import { rows } from "./_sections-shared";
+import { DraftPreview, LEADS, LeadList, MORNING, Pipeline, Sky, clock } from "./_night-shift";
 
 const BTN =
-  "inline-flex h-10 items-center rounded-full px-4 text-small font-medium outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
+  "inline-flex h-11 items-center rounded-full px-5 transition-[scale,filter,box-shadow] duration-150 active:scale-[0.97] hover:brightness-95 text-small font-medium outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2";
 
-/* 5 — Üç sütun gökyüzü ---------------------------------------------------- */
-
-const LEADS = [
-  { name: "Poyraz Gıda", signal: "Fiyat sayfasını 3 kez açtı", tone: "success", state: "Sıcak" },
-  { name: "Çınar Yazılım", signal: "Yeni satış direktörü işe aldı", tone: "success", state: "Sıcak" },
-  { name: "Lodos Mimarlık", signal: "Demo kaydını yarıda bıraktı", tone: "warning", state: "Takip" },
-  { name: "Mavi Kıyı Lojistik", signal: "Bülteni iki kez ilettiler", tone: "neutral", state: "Yeni" },
-] as const;
-
-const SUPPORT = [
-  { icon: <CalendarClock />, title: "Sabah Her Şey Hazır", description: "Asistanın, sen uyurken yeni günü hazırlar: araştırma, takip taslakları, görüşme özetleri.", sub: "Özetler Hazır" },
-  { icon: <ShieldCheck />, title: "CRM Kendiliğinden Dolsun", description: "Her arama, e-posta ve toplantı otomatik kaydedilir; satış aşaması kendiliğinden ilerler.", sub: "CRM Güncellendi" },
-];
+/* 5 — Üç sütun gökyüzü: one slider drives the whole night. ----------------- */
 
 export function SkyColumns() {
   const [dialog, setDialog] = useState<"request" | "watch" | null>(null);
   const [sent, setSent] = useState("");
+  const [hour, setHour] = useState(MORNING);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    if (!playing) return;
+    if (hour >= MORNING) return setPlaying(false);
+    const timer = setTimeout(() => setHour(hour + 1), 450);
+    return () => clearTimeout(timer);
+  }, [playing, hour]);
+  const found = LEADS.filter((lead) => hour >= lead.at).length;
+  const drafts = LEADS.filter((lead) => hour >= lead.draft).length;
+  const summary = hour === MORNING ? "Günün hazır" : "Asistan çalışıyor";
   return (
     <section className="@container mx-auto max-w-6xl px-6 py-20">
       <div className="flex flex-wrap items-end justify-between gap-6">
@@ -46,49 +43,91 @@ export function SkyColumns() {
           </button>
         </div>
       </div>
+      <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl bg-surface px-5 py-4">
+        <button
+          type="button"
+          aria-label={playing ? "Geceyi Duraklat" : "Geceyi Oynat"}
+          onClick={() => {
+            if (!playing && hour === MORNING) setHour(0);
+            setPlaying(!playing);
+          }}
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-cta text-on-brand shadow-cta outline-none transition-[scale] active:scale-95 focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2"
+        >
+          {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
+        </button>
+        <p className="min-w-0 flex-1 @2xl:flex-none">
+          <span className="block text-title font-medium text-strong tabular-nums">{clock(hour)}</span>
+          <span className="block text-small text-muted">{summary}</span>
+        </p>
+        <label className="flex min-h-11 w-full items-center gap-3 @2xl:w-auto @2xl:flex-1">
+          <span className="sr-only">Gecenin saati. Sürükle, asistanın hazırladıklarını saat saat gör.</span>
+          <Moon aria-hidden className="size-4 shrink-0 text-muted" />
+          <input
+            type="range"
+            min={0}
+            max={MORNING}
+            value={hour}
+            aria-valuetext={clock(hour)}
+            onChange={(e) => {
+              setPlaying(false);
+              setHour(Number(e.currentTarget.value));
+            }}
+            className="h-11 w-full min-w-0 cursor-grab accent-[var(--primary)] active:cursor-grabbing"
+          />
+          <Sun aria-hidden className="size-4 shrink-0 text-muted" />
+        </label>
+        <p role="status" className="text-small text-muted tabular-nums">
+          {found} fırsat · {drafts} taslak
+        </p>
+      </div>
       {/* One wide card with the product view, two supporting ones beside it. */}
-      <div className="mt-10 grid grid-cols-1 gap-x-4 gap-y-8 @3xl:grid-cols-5 @3xl:grid-rows-2">
+      <div className="mt-6 grid grid-cols-1 gap-x-4 gap-y-8 @3xl:grid-cols-5">
         <FeatureTile
           tone="sky"
           className="@3xl:col-span-3 @3xl:row-span-2"
-          mediaHeight="min-h-120 flex-1"
+          mediaHeight="min-h-[42rem] flex-1 @3xl:min-h-[33rem]"
+          mediaHidden={false}
           title="Doğru Kişileri Bul"
-          description="Yapay zeka hesapları araştırır, satın alma sinyallerini izler ve sıcak fırsatları en üste koyar."
+          description="Yapay zeka hesapları araştırır, satın alma sinyallerini izler ve her biri için ilk mesajı yazar."
           media={
-            <GlassFrame className="h-full rounded-b-none pb-0 [&>div]:flex [&>div]:flex-col [&>div]:rounded-b-none">
+            <GlassFrame className="h-full rounded-b-none pb-0 [&>div]:rounded-b-none">
               <p className="flex items-center justify-between gap-3 text-small font-medium">
-                Öne Çıkan Fırsatlar <span className="text-muted">Örnek Veri</span>
+                Sabah Listesi <span className="text-muted">Örnek Veri</span>
               </p>
-              <ul className="mt-2">
-                {LEADS.map((lead) => (
-                  <li key={lead.name} className="flex items-center justify-between gap-3 border-b border-line-soft py-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-base font-medium">{lead.name}</p>
-                      <p className="truncate text-small text-muted">{lead.signal}</p>
-                    </div>
-                    <Badge tone={lead.tone}>{lead.state}</Badge>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-4 pb-4">
-                <p className="text-small text-muted">Haftalık güçlü fırsatlar</p>
-                <Sparkline values={[3, 5, 4, 7, 8, 11, 13]} title="Örnek Haftalık Fırsat Eğrisi" width={240} height={48} className="mt-2 w-full" />
-              </div>
+              <LeadList hour={hour} />
+              <DraftPreview hour={hour} />
             </GlassFrame>
           }
         />
-        {SUPPORT.map((item) => (
-          <FeatureTile
-            key={item.title}
-            tone="sky"
-            className="@3xl:col-span-2"
-            mediaHeight="min-h-36 flex-1"
-            mediaAlign="center"
-            title={item.title}
-            description={item.description}
-            media={<GlassFrame className="w-full">{rows([[item.icon, item.sub, "2 dakika önce"]])}</GlassFrame>}
-          />
-        ))}
+        <FeatureTile
+          tone="sky"
+          className="@3xl:col-span-2"
+          mediaHeight="min-h-44 flex-1"
+          mediaAlign="center"
+          title="Sabah Her Şey Hazır"
+          description="Asistanın, sen uyurken yeni günü hazırlar: araştırma, takip taslakları, görüşme özetleri."
+          media={
+            <>
+              <Sky hour={hour} />
+              <p className="relative mt-auto rounded-full bg-overlay px-4 py-2 text-base font-medium text-strong shadow-raised">
+                {hour === MORNING ? "Günaydın, 4 taslak seni bekliyor" : `${drafts} taslak yazıldı`}
+              </p>
+            </>
+          }
+        />
+        <FeatureTile
+          tone="sky"
+          className="@3xl:col-span-2"
+          mediaHeight="min-h-44 flex-1"
+          mediaAlign="center"
+          title="CRM Kendiliğinden Dolsun"
+          description="Her arama ve e-posta kaydedilir; satış aşaması kendiliğinden ilerler."
+          media={
+            <GlassFrame className="w-full [&>div]:p-2">
+              <Pipeline hour={hour} />
+            </GlassFrame>
+          }
+        />
       </div>
       <Dialog open={dialog === "request"} onOpenChange={(open) => !open && setDialog(null)} size="sm" title="Demo İste" description={sent ? undefined : "20 dakikalık görüşme için adresini yaz."}>
         {sent ? (

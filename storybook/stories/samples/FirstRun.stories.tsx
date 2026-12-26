@@ -53,6 +53,8 @@ export const Interaction: Story = {
     await userEvent.click(await first.findByRole("button", { name: /^9 Ocak/ }));
     await userEvent.click(first.getByRole("button", { name: "Faturayı Kes" }));
     await expect(await canvas.findByText("Tahsilat Hesabını Bağla")).toBeInTheDocument();
+    // Finishing a step is announced with what comes next.
+    await expect(canvas.getByText("İlk Faturanı Kes", { selector: "strong" })).toBeInTheDocument();
     await expect(canvas.getByRole("list", { name: "Son Faturalar" }).children).toHaveLength(1);
 
     // Sample rows come and go without touching the user's own invoice.

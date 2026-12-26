@@ -86,6 +86,9 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .ui-pc-body, .ui-pc-row { transition: none; } }`;
 
 const dayFmt = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short" });
+/* "2026-11-28" is midnight UTC: read in its own zone, or the server and a visitor west of it name different days. */
+const utcDayFmt = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", timeZone: "UTC" });
+const formatDay = (value: string | Date) => (typeof value === "string" && value.length === 10 ? utcDayFmt.format(new Date(value)) : dayFmt.format(new Date(value)));
 
 /* Sıralı açılma: Hazır iş yoksa sıradaki ilk Kilitli iş Hazır olur. */
 function advance(groups: readonly PhaseGroup[]): PhaseGroup[] {
@@ -275,7 +278,7 @@ export function PhaseChecklist({
 
 function Row({ item, onComplete, completeLabel }: { item: PhaseItem; onComplete: () => void; completeLabel: string }) {
   const kind = item.kind ? KIND[item.kind] : null;
-  const unlock = item.unlocksAt ? dayFmt.format(typeof item.unlocksAt === "string" ? new Date(item.unlocksAt) : item.unlocksAt) : null;
+  const unlock = item.unlocksAt ? formatDay(item.unlocksAt) : null;
   return (
     <li role="listitem" className={cn("ui-pc-row grid grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-x-2.5 px-3 py-2", item.state === "ready" && "bg-primary-wash")}>
       {item.state === "locked" ? (

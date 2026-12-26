@@ -104,7 +104,51 @@ function ChatLine({ show, children, className }: { show: boolean; children: Reac
   );
 }
 
+/** Free times of the sample week; picking one rewrites the confirmation in the chat. */
+const OPEN_DAYS = [
+  { short: "Pzt", long: "Pazartesi 11 Ocak", times: ["09.30", "14.00"] },
+  { short: "Sal", long: "Salı 12 Ocak", times: ["10.30", "16.00"] },
+  { short: "Çar", long: "Çarşamba 13 Ocak", times: ["11.00", "15.30"] },
+  { short: "Per", long: "Perşembe 14 Ocak", times: ["13.00"] },
+  { short: "Cum", long: "Cuma 15 Ocak", times: ["09.00", "11.30"] },
+] as const;
+
+function SlotPicker({ picked, onPick }: { picked: string; onPick: (slot: string) => void }) {
+  return (
+    <div role="group" aria-labelledby="open-times" className="rounded-2xl bg-overlay p-3 shadow-raised ring-1 ring-line-soft">
+      <p id="open-times" className="mb-2 text-small font-medium text-muted">
+        Bir Boş Saate Dokun, Sohbet Güncellensin
+      </p>
+      <div className="grid grid-cols-5 gap-1.5">
+        {OPEN_DAYS.map((day) => (
+          <div key={day.short} className="grid content-start gap-1.5">
+            <p aria-hidden className="text-center text-small text-muted">
+              {day.short}
+            </p>
+            {day.times.map((time) => {
+              const slot = `${day.long} ${time}`;
+              return (
+                <button
+                  key={time}
+                  type="button"
+                  aria-label={slot}
+                  aria-pressed={picked === slot}
+                  onClick={() => onPick(slot)}
+                  className="min-h-11 rounded-md bg-primary-wash text-small font-medium text-primary-ink tabular-nums transition-[background-color,color,transform] hover:bg-primary hover:text-on-primary active:scale-95 aria-pressed:bg-primary aria-pressed:text-on-primary"
+                >
+                  {time}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ChatPreview({ slug }: { slug: string }) {
+  const [slot, setSlot] = useState("Salı 12 Ocak 10.30");
   const reduced = useReducedMotion() ?? false;
   const [shown, setShown] = useState(0);
   const count = reduced ? CHAT_TIMES.length : shown;
@@ -117,13 +161,13 @@ export function ChatPreview({ slug }: { slug: string }) {
 
   return (
     <StepItem order={1} className="mx-auto grid w-full max-w-[27rem] gap-4">
-      <p className="sr-only">Örnek sohbet: bir müşteri görüşme ister, Ayşe bağlantısını gönderir, görüşme salıya ayarlanır.</p>
+      <p className="sr-only">Örnek sohbet: bir müşteri görüşme ister, Ayşe bağlantısını gönderir, görüşme seçilen boş saate ayarlanır.</p>
       <ChatLine show={count >= 1} className="flex items-center gap-2.5">
         <Avatar name={GUEST.name} size="sm" />
         <p className="text-base text-strong">Bu hafta yeni tasarımı konuşabilir miyiz?</p>
       </ChatLine>
       <ChatLine show={count >= 2} className="flex items-center justify-end gap-2.5">
-        <p className="rounded-2xl rounded-br-md bg-strong px-3.5 py-2 text-base text-page">Elbette, sana uyan saati seç.</p>
+        <p className="rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-base text-on-primary">Elbette, sana uyan saati seç.</p>
         <Avatar name={OWNER.name} size="sm" />
       </ChatLine>
       <ChatLine show={count >= 3} className="ml-auto flex w-[85%] items-center gap-3 rounded-xl bg-overlay p-3 shadow-raised ring-1 ring-line-soft">
@@ -140,16 +184,19 @@ export function ChatPreview({ slug }: { slug: string }) {
       </ChatLine>
       <ChatLine show={count >= 4} className="flex items-center gap-2.5">
         <Avatar name={GUEST.name} size="sm" />
-        <p className="text-base text-strong">Tamam, salı görüşürüz.</p>
+        <p className="text-base text-strong">Tamam, görüşürüz.</p>
       </ChatLine>
       <ChatLine show={count >= 5} className="flex items-center gap-3 rounded-xl bg-overlay p-3.5 shadow-raised ring-1 ring-line-soft">
-        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-strong text-page">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-success text-page">
           <Check aria-hidden className="size-4" strokeWidth={2.5} />
         </span>
-        <span className="min-w-0">
-          <span className="block text-base font-medium text-strong">Salı 12 Ocak 10.30 için ayarlandı</span>
+        <span className="min-w-0" aria-live="polite">
+          <span className="block text-base font-medium text-strong">{slot} için ayarlandı</span>
           <span className="block text-small text-muted">İki takvime de eklendi, Meet bağlantısıyla</span>
         </span>
+      </ChatLine>
+      <ChatLine show={count >= 3}>
+        <SlotPicker picked={slot} onPick={setSlot} />
       </ChatLine>
     </StepItem>
   );

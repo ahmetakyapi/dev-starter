@@ -7,6 +7,7 @@ import { Gallery } from "../_lib/Frame";
 import { hydrateReduced } from "../_lib/hydrate";
 import { Donem, GrafikHucre, Sahne } from "./_stage";
 import { gunluk, sayi, toplam } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 type Args = ComponentProps<typeof Heatmap> & { haftaSayisi: number; tepe: number };
 
@@ -56,7 +57,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const grid = canvas.getByRole("group", { name: /oklarla gün gün/ });
     grid.focus();
@@ -66,7 +67,7 @@ export const Default: Story = {
     await expect(live).toHaveTextContent("31 Ekim 2026");
     await userEvent.keyboard("{ArrowLeft}");
     await expect(live).toHaveTextContent("24 Ekim 2026");
-  },
+  }),
 };
 
 export const SupportTickets: Story = {

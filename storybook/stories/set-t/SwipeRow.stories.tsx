@@ -3,6 +3,7 @@ import { Archive, Pin, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { SwipeList, SwipeRow } from "@/components/ui/swipe-row";
+import { testOnly } from "../_lib/testOnly";
 
 const MAILS = [
   { id: "kira", from: "Emlak Ofisi", subject: "Kira Sözleşmesi", time: "09:42" },
@@ -78,7 +79,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dokunmatik liste satırı: sola ya da sağa çekince altından eylem butonları çıkar; tepsinin yarısı geçilince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler, dikey sayfa kaydırması korunur (`touch-action: pan-y`). Klavye ve fare eşdeğeri satır sonundaki `Diğer Eylemler` butonu: tepsiyi açar, odağı ilk eyleme taşır. `SwipeList` aynı anda tek satırı açık tutar. Canlı Karo turu.",
+          "Dokunmatik liste satırı: sola ya da sağa çekince altından eylem butonları çıkar; tepsinin yarısı geçilince açık kalır, `fullSwipe` ile tam kaydırma birincil eylemi tetikler, dikey sayfa kaydırması korunur (`touch-action: pan-y`). Klavye ve fare eşdeğeri satır sonundaki `Diğer Eylemler` butonu: tepsiyi açar, odağı ilk eyleme taşır. `SwipeList` aynı anda tek satırı açık tutar.",
       },
     },
   },
@@ -91,7 +92,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Varsayılan",
   render: () => <Inbox />,
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     onArchive.mockClear();
     const canvas = within(canvasElement);
     const list = canvas.getByRole("list", { name: "Gelen Kutusu" });
@@ -124,7 +125,7 @@ export const Default: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(onArchive).toHaveBeenCalledWith("fatura");
     await expect(within(list).getAllByRole("listitem")).toHaveLength(3);
-  },
+  }),
 };
 
 export const SwipeGesture: Story = {

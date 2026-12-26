@@ -1,4 +1,4 @@
-import { DUPLICATE_STORIES, EXAMPLES, exampleById, KINDS, storiesOf } from "./catalog.ts";
+import { EXAMPLES, KINDS, storiesOf } from "./catalog.ts";
 
 /**
  * Where the pages that became gallery examples live now. Used by the published
@@ -40,7 +40,6 @@ export function addressMap(): AddressMap {
       groups[group] = !groups[group] || groups[group] === own ? own : slug;
     });
   }
-  for (const [storyId, id] of Object.entries(DUPLICATE_STORIES)) stories[storyId] = [KINDS[exampleById(id)!.kind].slug, id, ""];
   Object.assign(groups, PAGES);
   return { galleries: Object.values(KINDS).map((kind) => kind.slug), groups, stories };
 }

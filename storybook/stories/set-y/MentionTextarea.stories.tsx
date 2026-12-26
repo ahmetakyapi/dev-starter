@@ -3,6 +3,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 import { MentionTextarea, type MentionPerson } from "@/components/ui/mention-textarea";
 import { useLocalArgs } from "../_lib/useLocalArgs";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const PEOPLE: readonly MentionPerson[] = [
   { id: "ayse", name: "Ayşe Yılmaz", hint: "Tasarım" },
@@ -19,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "“@” yazınca imlecin altında kişi önerir. Değer düz metin; anılan kimlikler ikinci değerde gelir ve `MentionText` aynı işareti çizer. ↑ ↓ gezer, Enter ya da Tab seçer, Escape listeyi kapatır, Backspace adı bütün siler. E-posta adresindeki @ liste açmaz. Boşluk turu, 24 Aralık 2026.",
+          "“@” yazınca imlecin altında kişi önerir. Değer düz metin; anılan kimlikler ikinci değerde gelir ve `MentionText` aynı işareti çizer. ↑ ↓ gezer, Enter ya da Tab seçer, Escape listeyi kapatır, Backspace adı bütün siler. E-posta adresindeki @ liste açmaz.",
       },
     },
   },
@@ -41,7 +42,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByLabelText<HTMLTextAreaElement>("Not");
     await userEvent.type(field, "Bak @i");
@@ -59,7 +60,7 @@ export const Default: Story = {
     await userEvent.clear(field);
     await userEvent.type(field, "bilgi@d");
     await expect(canvas.queryByRole("listbox")).toBeNull();
-  },
+  }),
 };
 
 export const Filled: Story = {

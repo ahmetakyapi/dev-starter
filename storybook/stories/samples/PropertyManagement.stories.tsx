@@ -70,6 +70,13 @@ export const Interaction: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Mülkler/ })).toBeInTheDocument();
+    // A work order lights its place in the building, and a second press clears it.
+    const pin = canvas.getByRole("button", { name: /1 numaralı iş emri/ });
+    await userEvent.click(pin);
+    await expect(pin).toHaveAttribute("aria-pressed", "true");
+    await expect(canvas.getByRole("button", { name: /^Kazan Basıncı Düşüyor/, pressed: true })).toBeInTheDocument();
+    await userEvent.click(pin);
+    await expect(pin).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
     await expect(canvas.getByRole("button", { name: /Çınarlı Sitesi/ })).toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: /Papatya Evleri/ })).toBeNull();

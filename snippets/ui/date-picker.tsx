@@ -79,7 +79,7 @@ export function DatePicker(props: SingleProps | RangeProps) {
     ? display.format(currentSingle)
     : currentRange
       ? currentRange.end
-        ? display.formatRange(currentRange.start, currentRange.end)
+        ? display.formatRange(currentRange.start, currentRange.end).replace(/\s+/g, " ")
         : `${display.format(currentRange.start)} – …`
       : null;
 

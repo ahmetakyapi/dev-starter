@@ -89,6 +89,9 @@ export const Interaction: Story = {
 
     await userEvent.type(canvas.getByRole("textbox", { name: "Son Kullanma" }), "1229");
     await userEvent.type(canvas.getByRole("textbox", { name: "CVC" }), "123");
+    // The drawn card turns over for the security code and can be turned back.
+    await userEvent.click(canvas.getByRole("button", { name: "Ön Yüzü Gör" }));
+    await expect(canvas.getByRole("button", { name: "Arka Yüzü Gör" })).toBeInTheDocument();
     await userEvent.type(canvas.getByRole("textbox", { name: "Kart Üzerindeki Ad" }), SAMPLE_FORM.cardName);
     await canvas.findByRole("radio", { name: "Standart Teslimat" }, { timeout: 3000 });
 

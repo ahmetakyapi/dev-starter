@@ -9,17 +9,34 @@
  * this file in Node. All names, numbers and records are samples.
  */
 import { BellRing, Gauge } from "lucide-react";
-import type { CornerScene, HeroCopy, HeroScene, HeroVariant, Link, LiveDataScene } from "@/lib/content";
+import type { FieldScene, FramedDemo, FramedRecord, BentoScene, ClinicScene, CornerScene, HeroCopy, HeroScene, HeroVariant, Link, LiveDataScene, MinimalScene, StatementScene, RoomsScene, RouteScene, ShelfScene, DinnerScene, IrrigationScene } from "@/lib/content";
+import type { StreetCopy } from "@/components/heroes/AddressFinder";
+import type { ClaimCopy } from "@/components/heroes/ClaimFile";
+import type { SendCopy } from "@/components/heroes/SchoolSend";
+import type { Trip } from "@/components/heroes/TripPlanner";
 
 type Scenes = {
+  statement: StatementScene;
+  bento: BentoScene;
+  minimal: MinimalScene;
   "live-data": LiveDataScene;
-  devices: HeroScene<"devices">;
+  floating: RouteScene;
+  horizon: IrrigationScene;
+  "editorial-split": ClinicScene;
+  "product-frame": RoomsScene;
+  calm: ShelfScene;
+  devices: HeroScene<"devices"> & { send?: SendCopy };
+  atmosphere: DinnerScene;
   corner: CornerScene;
-  gallery: HeroScene<"gallery">;
-  framed: HeroScene<"framed">;
-  prompt: HeroScene<"prompt">;
+  gallery: HeroScene<"gallery"> & { town?: StreetCopy };
+  framed: Omit<HeroScene<"framed">, "rows"> & {
+    rows: readonly (HeroScene<"framed">["rows"][number] & { demo?: FramedDemo })[];
+    record?: FramedRecord;
+  };
+  "scroll-stage": FieldScene;
+  prompt: HeroScene<"prompt"> & { trips?: readonly Trip[] };
   vista: HeroScene<"vista">;
-  flow: HeroScene<"flow">;
+  flow: HeroScene<"flow"> & { claim?: ClaimCopy };
 };
 
 export type HeroCatalogEntry<V extends HeroVariant = HeroVariant> = {
@@ -62,6 +79,23 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         },
       },
     },
+    scene: {
+      sample: true,
+      label: "Örnek raf: kapıcı masasında bekleyen paketler.",
+      hint: "Bir Pakete Bas",
+      initial: "d12",
+      steps: ["Girişte Teslim Alındı", "Daireye Haber Verildi", "Teslim Edildi"],
+      parcels: [
+        { id: "d3", flat: "D.3", kind: "Koli", times: ["09.40", "09.41", "12.10"], by: "Murat Bey" },
+        { id: "d12", flat: "D.12", kind: "Küçük Koli", times: ["11.20", "11.21", "18.45"], by: "Aslı Hanım" },
+        { id: "d7", flat: "D.7", kind: "Zarf", times: ["10.05", "10.06", "19.02"], by: "Elif Hanım" },
+        { id: "d15", flat: "D.15", kind: "Koli", times: ["13.15", "13.16", "17.30"], by: "Can Bey" },
+        { id: "d5", flat: "D.5", kind: "Rulo", times: ["14.02", "14.03", "20.15"], by: "Nil Hanım" },
+        { id: "d9", flat: "D.9", kind: "Koli", times: ["15.48", "15.49", "18.05"], by: "Onur Bey" },
+        { id: "d1", flat: "D.1", kind: "Küçük Koli", times: ["16.10", "16.12", "19.40"], by: "Ayşe Hanım" },
+        { id: "d20", flat: "D.20", kind: "Zarf", times: ["16.55", "16.56", "21.00"], by: "Emre Bey" },
+      ],
+    },
   },
   "editorial-split": {
     brand: "Randevka",
@@ -97,6 +131,29 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
           ],
         },
       },
+    },
+    scene: {
+      sample: true,
+      day: "Salı, 12 Mayıs",
+      doctor: "Dt. Ece Aydın · Öğleden Sonra",
+      hint: "Bir Randevuya Bas, İptal Olsun",
+      slots: [
+        { time: "13.00", name: "Ayşe Korkmaz", reason: "Kontrol" },
+        { time: "13.30", name: "Onur Tekin", reason: "Dolgu" },
+        { time: "14.00", name: "Defne Arslan", reason: "İlk Muayene" },
+        { time: "14.30", name: "Selim Bulut", reason: "Kontrol", filled: "13.19" },
+        { time: "15.00", name: "Nil Öztürk", reason: "Diş Taşı Temizliği" },
+        { time: "15.30", name: "Emre Demir", reason: "Kanal Tedavisi" },
+        { time: "16.00", name: "Lale Yıldız", reason: "Dolgu" },
+      ],
+      waitingTitle: "Bekleme Listesi",
+      waiting: [
+        { name: "Burak Kaya", note: "Bugün Müsait" },
+        { name: "Zeynep Acar", note: "Öğleden Sonra Gelir" },
+        { name: "Can Doğan", note: "Haber Verilirse Gelir" },
+      ],
+      message: "{name}, saat {time} boşaldı. Gelmek ister misin?",
+      reply: "Evet, Geliyorum",
     },
   },
   "product-frame": {
@@ -147,6 +204,39 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         },
       },
     },
+    scene: {
+      sample: true,
+      title: "Oda Takvimi",
+      hint: "Konaklamayı sürükle, dokun ya da ok tuşlarıyla taşı.",
+      days: [
+        { name: "Pzt", date: "11" }, { name: "Sal", date: "12" }, { name: "Çar", date: "13" }, { name: "Per", date: "14" },
+        { name: "Cum", date: "15" }, { name: "Cmt", date: "16" }, { name: "Paz", date: "17" },
+      ],
+      today: 2,
+      rooms: [
+        { no: "101", type: "Çift Kişilik" },
+        { no: "102", type: "Deniz Gören" },
+        { no: "203", type: "Tek Kişilik" },
+        { no: "204", type: "Aile Odası" },
+        { no: "305", type: "Teraslı" },
+      ],
+      stays: [
+        { id: "ayse", guest: "Ayşe Kurt", room: "101", from: 0, nights: 3, source: "Telefon" },
+        { id: "onur", guest: "Onur Tan", room: "101", from: 4, nights: 3, source: "Satış Sitesi" },
+        { id: "lale", guest: "Lale ve Can", room: "102", from: 1, nights: 5, source: "Satış Sitesi" },
+        { id: "selim", guest: "Selim Bor", room: "203", from: 0, nights: 2, source: "Telefon" },
+        { id: "defne", guest: "Defne Ak", room: "203", from: 2, nights: 3, source: "Satış Sitesi" },
+        { id: "emre", guest: "Emre Dal", room: "204", from: 0, nights: 2, source: "Telefon" },
+        { id: "yaman", guest: "Yaman Ailesi", room: "204", from: 2, nights: 5, source: "Telefon" },
+        { id: "nil", guest: "Nil Öz", room: "305", from: 2, nights: 2, source: "Satış Sitesi" },
+        { id: "baran", guest: "Baran Su", room: "305", from: 5, nights: 2, source: "Telefon" },
+      ],
+      requestsTitle: "Yeni Talepler",
+      requests: [
+        { id: "ece", guest: "Ece Karataş", from: 0, nights: 2, source: "Telefon" },
+        { id: "kerem", guest: "Kerem Aksoy", from: 5, nights: 2, source: "Satış Sitesi" },
+      ],
+    },
   },
   "live-data": {
     brand: "Defterli",
@@ -168,6 +258,23 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
     },
     scene: {
       closed: { title: "Bu Hafta Tahsil Edilen Fatura", value: "1.236", delta: "+%8,7", weekly: [212, 248, 231, 205, 262, 48, 30], days: DAYS },
+      due: {
+        weekTitle: "Bu Hafta Takip Bekleyenler",
+        week: [
+          { name: "Yıldız Gıda", amount: "₺18.400", status: "6 Gün Gecikti", tone: "late" },
+          { name: "Ersoy Nakliyat", amount: "₺11.050", status: "2 Gün Gecikti", tone: "late" },
+          { name: "Kaya Lojistik", amount: "₺9.200", status: "Onay Bekliyor", tone: "open" },
+        ],
+        days: [
+          { title: "Pazartesi", rows: [{ name: "Yıldız Gıda", amount: "₺18.400", status: "Gecikti, Hatırlatma Hazır", tone: "late" }, { name: "Aksoy Eczanesi", amount: "₺7.350", status: "Ödendi", tone: "paid" }, { name: "Deniz Mobilya", amount: "₺4.900", status: "Ödendi", tone: "paid" }] },
+          { title: "Salı", rows: [{ name: "Arslan İnşaat", amount: "₺12.750", status: "Ödendi", tone: "paid" }, { name: "Kurt Otomotiv", amount: "₺9.800", status: "Gecikti, Hatırlatma Gitti", tone: "late" }, { name: "Ege Tekstil", amount: "₺6.120", status: "Ödendi", tone: "paid" }] },
+          { title: "Çarşamba", rows: [{ name: "Kaya Lojistik", amount: "₺9.200", status: "Onay Bekliyor", tone: "open" }, { name: "Tan Yapı Market", amount: "₺8.450", status: "Ödendi", tone: "paid" }, { name: "Bor Kırtasiye", amount: "₺1.980", status: "Ödendi", tone: "paid" }] },
+          { title: "Perşembe", rows: [{ name: "Özkan Mimarlık", amount: "₺15.600", status: "Ödendi", tone: "paid" }, { name: "Demir Hırdavat", amount: "₺5.240", status: "Onay Bekliyor", tone: "open" }, { name: "Ak Turizm", amount: "₺3.700", status: "Ödendi", tone: "paid" }] },
+          { title: "Cuma", rows: [{ name: "Güneş Enerji", amount: "₺22.300", status: "Ödendi", tone: "paid" }, { name: "Polat Pastanesi", amount: "₺2.860", status: "Ödendi", tone: "paid" }, { name: "Ersoy Nakliyat", amount: "₺11.050", status: "Gecikti, Hatırlatma Hazır", tone: "late" }] },
+          { title: "Cumartesi", rows: [{ name: "Kara Fırını", amount: "₺1.450", status: "Ödendi", tone: "paid" }, { name: "Şen Çiçekçilik", amount: "₺980", status: "Onay Bekliyor", tone: "open" }] },
+          { title: "Pazar", rows: [{ name: "Bulut Kafe", amount: "₺2.100", status: "Ödendi", tone: "paid" }, { name: "Uçar Spor Salonu", amount: "₺3.400", status: "Ödendi", tone: "paid" }] },
+        ],
+      },
     },
   },
   devices: {
@@ -198,6 +305,22 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         { label: "Matematik Ödevi", value: "Yarın" },
         { label: "Veli Toplantısı", value: "Cuma" },
       ],
+      send: {
+        teacher: "Elif Öğretmen, 4-B Sınıfı",
+        heading: "Gönderilecek haber",
+        send: "Velilere Gönder",
+        status: "24 veliye ulaştı",
+        day: "14 Ocak Çarşamba",
+        app: "Velim",
+        hint: "Bir haber seç, gönder; üç telefonda birden gör.",
+        rowLabel: "Üç velinin kilit ekranı",
+        parents: ["Mert'in Babası", "Aslı'nın Annesi", "Zeynep'in Annesi"],
+        messages: [
+          { chip: "Servis", icon: "bus", title: "Servis 10 Dakika Gecikecek", body: "Köprü çalışması var; duraklara 07.55'te uğrayacağız.", time: "07.44" },
+          { chip: "Ödev", icon: "pen", title: "Matematik Ödevi Yarın", body: "Kitapta 42. sayfa, kesirler. Cetvel getirmeyi unutmasın.", time: "07.44" },
+          { chip: "Toplantı", icon: "calendar", title: "Veli Toplantısı Cuma", body: "Cuma 17.30'da 4-B sınıfında buluşuyoruz.", time: "07.44" },
+        ],
+      },
     },
   },
   bento: {
@@ -234,6 +357,22 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
             { label: "Bekleyen", meta: "1" },
           ],
         },
+      ],
+    },
+    scene: {
+      place: "Örnek Ofis Binası",
+      states: { empty: "Bina Boş, Hatlar Kapalı", busy: "Mesai Sürüyor", leaking: "Bina Boş, Tüketim Sürüyor" },
+      slider: "Günün Saati",
+      play: "Günü Oynat",
+      stop: "Durdur",
+      now: "Şu An Çekilen",
+      waste: "Mesai Dışı Kayıp",
+      wasteNote: "Ayda, örnek tarifeyle",
+      again: "Yeniden Aç",
+      tariff: 5,
+      leaks: [
+        { id: "roof", name: "Çatı Kliması", action: "Klimayı Kapat", kw: 11 },
+        { id: "floor", name: "2. Kat Işıkları", action: "Işıkları Kapat", kw: 4 },
       ],
     },
   },
@@ -278,6 +417,23 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         },
       },
     },
+    scene: {
+      sample: true,
+      label: "Örnek harita: depodan çıkan aracın üç durağa uğradığı rota.",
+      sliderLabel: "Günün Saati",
+      hint: "Saati Sürükle, Araç İlerlesin",
+      start: "08.10",
+      end: "12.00",
+      initial: "10.45",
+      delivered: { label: "Teslim Edilen", total: 640 },
+      onTime: { label: "Zamanında Teslim", value: "%97" },
+      stops: [
+        { name: "Depo", count: 0, arrive: "08.10", leave: "08.10", events: [{ time: "08.10", text: "640 Paket Yüklendi", tone: "done" }] },
+        { name: "Durak 6", count: 214, arrive: "09.05", leave: "09.20", events: [{ time: "09.05", text: "Araç Kapıda" }, { time: "09.20", text: "İmza Alındı", tone: "done" }] },
+        { name: "Durak 14", count: 398, arrive: "10.55", leave: "11.30", events: [{ time: "10.40", text: "Gecikme Bildirildi", tone: "late" }, { time: "11.30", text: "Teslim Alındı", tone: "done" }] },
+        { name: "Durak 21", count: 574, arrive: "11.55", leave: "12.00", events: [{ time: "11.55", text: "Araç Kapıda" }, { time: "12.00", text: "İmza Alındı", tone: "done" }] },
+      ],
+    },
   },
   statement: {
     brand: "Mahallem",
@@ -287,26 +443,36 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       primary: cta("Bildirim Aç"),
       secondary: how(),
     },
+    scene: {
+      hint: "Sokaktaki bir soruna bas, sonucunu burada izle.",
+      done: "Üç sorun da giderildi, sokak akşama hazır.",
+      again: "Baştan Başlat",
+      steps: ["Bildirildi", "Ekip Yolda", "Giderildi"],
+      issues: [
+        { id: "bin", name: "Taşan Konteyner", place: "Çınar Sokak 8", ticket: "4821" },
+        { id: "hole", name: "Yoldaki Çukur", place: "Çınar Sokak 12", ticket: "4822" },
+        { id: "lamp", name: "Yanmayan Lamba", place: "Çınar Sokak 16", ticket: "4823" },
+      ],
+    },
   },
   minimal: {
     brand: "Notalık",
     copy: {
       eyebrow: "Nota Defteri Uygulaması",
       title: [{ text: "Çaldığın Ezgi" }, { text: "Notaya Dökülsün", ink: true }],
-      description: "Mikrofona çal, notaları düzelt ve paylaş. Her sürümde neyin değiştiği burada tarih sırasıyla durur.",
+      description: "Piyanonun ya da telefonunun başında çal, Notalık yazıya döksün. Notayı düzelt, çıktısını al, grubunla paylaş.",
       primary: cta("Defterini Aç"),
       secondary: how(),
-      entries: {
-        sample: true,
-        title: "Son Değişiklikler",
-        items: [
-          { date: "2026-09-28", kind: "Yeni", title: "Mikrofonla Nota Girişi Açıldı", href: "#ozellikler" },
-          { date: "2026-09-14", kind: "İyileştirme", title: "Akor İşaretleri Satır Başında Hizalanıyor", href: "#ozellikler" },
-          { date: "2026-08-31", kind: "Belge", title: "Parçayı PDF Olarak Paylaşma Rehberi", href: "#nasil" },
-          { date: "2026-08-17", kind: "Yeni", title: "Dört Sesli Koro Şablonu Eklendi", href: "#ozellikler" },
-          { date: "2026-08-03", kind: "İyileştirme", title: "Metronom Nota Okurken de Çalışıyor", href: "#ozellikler" },
-        ],
-      },
+    },
+    scene: {
+      sheet: "Deneme Sayfası",
+      hint: "Tuşlara bas ya da klavyende A ile K arasını çal.",
+      play: "Örnek Ezgiyi Çal",
+      stop: "Durdur",
+      clear: "Sayfayı Temizle",
+      sound: "Ses",
+      notes: ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si"],
+      tune: { title: "Neşeye Övgü", steps: [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1] },
     },
   },
   corner: {
@@ -325,6 +491,14 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         { label: "Ekip", href: "#sss" },
         { label: "İletişim", href: "#fiyatlar" },
       ],
+      house: {
+        label: "Taş zemin katlı, cumbalı bir evin cephesi: bir yanı ölçülü rölöve çizimi, öbür yanı onarılmış hali",
+        slider: "Rölöve ile onarılmış hal arasındaki çizgi",
+        survey: "Rölöve",
+        restored: "Onarım Sonrası",
+        hint: "Çizgiyi sürükle ya da ok tuşlarıyla kaydır",
+        marks: ["Duvar Çatlağı", "Çatı Sızıntısı"],
+      },
     },
   },
   "scroll-stage": {
@@ -366,6 +540,36 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         },
       ],
     },
+    scene: {
+      sample: true,
+      fault: { code: "SRV-2418", title: "Kombi Ateşlemiyor", address: "Çınar Apartmanı, Daire 4", channel: "Telefonla Açıldı", alt: "Duvardaki kombi E1 hatası veriyor, altındaki bağlantıdan su damlıyor, radyatör soğuk." },
+      route: {
+        stops: [
+          { time: "09.30", label: "Çınar Apt." },
+          { time: "11.00", label: "Lale Sitesi" },
+          { time: "14.00", label: "Yeni Plaza" },
+        ],
+        driver: "Murat Çelik Yolda",
+        eta: "12 Dakika Kaldı",
+        part: "Ateşleme Elektrodu",
+        alt: "Servis aracı depodan ilk adrese gidiyor; sonraki iki durak haritada işaretli.",
+      },
+      form: {
+        title: "Servis Formu",
+        lines: [
+          { label: "Yapılan İş", value: "Elektrot değişti" },
+          { label: "Kullanılan Parça", value: "Ateşleme elektrodu" },
+          { label: "Süre", value: "35 dakika" },
+        ],
+        customer: "Ayşe Demir",
+        hint: "Buraya imzala",
+        padLabel: "İmza alanı: farenle ya da parmağınla imzala",
+        sampleLabel: "Örnek İmza At",
+        clearLabel: "Temizle",
+        signedLabel: "İmzalandı",
+        sentNote: "Form müşteriye e-postayla gitti.",
+      },
+    },
   },
   atmosphere: {
     brand: "Kandil Sofrası",
@@ -374,6 +578,22 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       description: "Ege mutfağından her gün değişen sekiz tabak ve mevsimin otları. Masan bütün akşam senin.",
       primary: cta("Masa Ayırt"),
       secondary: how("Menüyü Gör"),
+    },
+    scene: {
+      label: "Akşamın sekiz tabağı",
+      hint: "Bir tabak seç, akşam o servise gelsin",
+      courseWord: "Tabak",
+      start: 3,
+      courses: [
+        { time: "19.30", name: "Zeytinyağlı Enginar", note: "Sakız baklası ve dereotuyla, soğuk." },
+        { time: "19.50", name: "Deniz Börülcesi", note: "Sarımsak, limon ve erken hasat zeytinyağı." },
+        { time: "20.10", name: "Radika Salatası", note: "Sabah toplanan ot, nar ekşisi, lor." },
+        { time: "20.35", name: "Kabak Çiçeği Dolması", note: "Pirinçli ve nane kokulu, ılık." },
+        { time: "21.00", name: "Közde Ahtapot", note: "Patates, kapari ve isli biber." },
+        { time: "21.30", name: "Tekir Tava", note: "Günün avı, roka ve limonla." },
+        { time: "22.00", name: "Otlu Kuzu", note: "Ağır ateşte, şevketi bostanla." },
+        { time: "22.30", name: "Sakızlı Muhallebi", note: "Vişne reçeli ve antep fıstığı." },
+      ],
     },
   },
   horizon: {
@@ -384,54 +604,31 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       description: "Toprak nemi ve hava tahmini aynı ekranda. Saati onaylarsın, vana kendiliğinden açılır.",
       primary: cta("Tarlanı Ekle"),
       secondary: how(),
-      board: {
-        sample: true,
-        title: "Sulama Paneli",
-        label: "Örnek pano: parsel durumu, bu hafta verilen su ve bir parselin sulama adımları.",
-        range: "Son 7 Gün",
-        funnel: {
-          title: "Parsel Durumu",
-          rateLabel: "Sulanma Oranı",
-          stages: [
-            { label: "Parsel", value: 48 },
-            { label: "Ölçülen", value: 46 },
-            { label: "Planlanan", value: 31 },
-            { label: "Sulanan", value: 27 },
-          ],
-        },
-        closed: { title: "Bu Hafta Verilen Su (m³)", value: "1.420", delta: "−%11", weekly: [190, 205, 220, 240, 232, 178, 155], days: DAYS },
-        thread: {
-          title: "Parsel 7",
-          pending: "Bekliyor",
-          steps: [
-            { label: "Nem Sınırın Altında", time: "05.10" },
-            { label: "Vana Açıldı", time: "05.30" },
-            { label: "Sulama Bitti", time: "07.00" },
-          ],
-        },
-        lead: {
-          kind: "plots",
-          title: "Toprak Nemi",
-          value: "%46",
-          caption: "Ortalama",
-          low: 30,
-          lowLabel: "Düşük",
-          plots: [
-            { label: "Zeytin 1", level: 52 },
-            { label: "Zeytin 2", level: 48 },
-            { label: "Nar 1", level: 61 },
-            { label: "Nar 2", level: 24 },
-            { label: "Bağ 1", level: 44 },
-            { label: "Bağ 2", level: 57 },
-            { label: "Domates", level: 66 },
-            { label: "Biber", level: 27 },
-            { label: "Mısır 1", level: 49 },
-            { label: "Mısır 2", level: 38 },
-            { label: "Yonca", level: 55 },
-            { label: "Fidanlık", level: 31 },
-          ],
-        },
-      },
+    },
+    scene: {
+      sample: true,
+      label: "Sekiz parselli örnek tarla; parsel seçince toprak nemi görünür",
+      hint: "Tarladan bir parsel seç, saati onayla.",
+      forecast: "Yarın 31°, yağış beklenmiyor",
+      low: 30,
+      target: 58,
+      times: ["05.30", "07.00", "19.30"],
+      approve: "Saati Onayla",
+      timeLabel: "Sulama Saati",
+      steps: ["Saat Onaylandı", "Vana Açıldı", "Sulama Bitti"],
+      weekTitle: "Bu Hafta Verilen Su",
+      weekly: [190, 205, 220, 240, 232, 178, 155],
+      days: DAYS,
+      plots: [
+        { name: "Zeytin", moisture: 52, liters: 36, crop: "olive" },
+        { name: "Nar", moisture: 24, liters: 42, crop: "fruit" },
+        { name: "Bağ", moisture: 44, liters: 30, crop: "vine" },
+        { name: "Domates", moisture: 66, liters: 28, crop: "vegetable" },
+        { name: "Fidanlık", moisture: 41, liters: 18, crop: "fruit" },
+        { name: "Mısır", moisture: 49, liters: 40, crop: "vegetable" },
+        { name: "Biber", moisture: 27, liters: 34, crop: "vegetable" },
+        { name: "Yeni Bağ", moisture: 55, liters: 26, crop: "vine" },
+      ],
     },
   },
   vista: {
@@ -508,6 +705,29 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         ],
       },
       runLabel: "Sorguyu Çalıştır",
+      town: {
+        label: "Yarım adres",
+        placeholder: "Ör. çınarlı sok",
+        empty: "Eşleşme yok. Sokak adının bir parçasını yaz, örneğin lale ya da istasyon.",
+        match: "Eşleşme",
+        map: "Örnek mahalle haritası, eşleşen sokaklar işaretli",
+        presets: [
+          { label: "Çınar", value: "çınar" },
+          { label: "İstasyon", value: "istasyon cad" },
+          { label: "Lale", value: "lale" },
+        ],
+        streets: [
+          { name: "Çınarlı Sokak", district: "Karşıyaka", code: "35590", from: [130, 150], to: [330, 120] },
+          { name: "Çınarlı Caddesi", district: "Konak", code: "35170", from: [370, 40], to: [396, 220] },
+          { name: "Çınar Sokak", district: "Bornova", code: "35040", from: [424, 136], to: [528, 110] },
+          { name: "İstasyon Caddesi", district: "Gaziemir", code: "35410", from: [40, 310], to: [430, 302] },
+          { name: "İstasyon Sokak", district: "Çiğli", code: "35620", from: [470, 180], to: [500, 372] },
+          { name: "Lale Sokak", district: "Konak", code: "35290", from: [118, 188], to: [134, 392] },
+          { name: "Laleli Sokak", district: "Bayraklı", code: "35530", from: [180, 366], to: [388, 380] },
+          { name: "Lale Yolu", district: "Karşıyaka", code: "35630", from: [204, 180], to: [230, 270] },
+          { name: "Zeytin Sokak", district: "Bornova", code: "35050", from: [418, 250], to: [530, 244] },
+        ],
+      },
     },
   },
   framed: {
@@ -523,12 +743,70 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       caption: "Modüller ve bulundukları plan",
       columns: { name: "Modül", does: "Ne Yapar", plan: "Plan" },
       rows: [
-        { name: "İzin Takibi", does: "Talep, onay ve kalan gün tek ekranda görünür", plan: "Başlangıç" },
-        { name: "Özlük Dosyası", does: "Sözleşme ve belgeler çalışanın kaydında durur", plan: "Başlangıç" },
-        { name: "Bordro Hazırlığı", does: "İzin ve mesai aylık bordroya işlenir", plan: "Başlangıç" },
-        { name: "Vardiya Planı", does: "Haftalık vardiya çakışmadan kurulur", plan: "Ekip" },
-        { name: "Zimmet Kaydı", does: "Kimde hangi cihaz olduğu yazılı kalır", plan: "Ekip" },
+        { name: "İzin Takibi", does: "Talep, onay ve kalan gün tek ekranda görünür", plan: "Başlangıç", demo: "leave" },
+        { name: "Özlük Dosyası", does: "Sözleşme ve belgeler çalışanın kaydında durur", plan: "Başlangıç", demo: "file" },
+        { name: "Bordro Hazırlığı", does: "İzin ve mesai aylık bordroya işlenir", plan: "Başlangıç", demo: "payroll" },
+        { name: "Vardiya Planı", does: "Haftalık vardiya çakışmadan kurulur", plan: "Ekip", demo: "shift" },
+        { name: "Zimmet Kaydı", does: "Kimde hangi cihaz olduğu yazılı kalır", plan: "Ekip", demo: "asset" },
       ],
+      record: {
+        sample: true,
+        hint: "Bir modül seç, sağdaki örneği kendin dene.",
+        person: "Ece Karataş",
+        team: "Tasarım Ekibi",
+        leave: {
+          dates: "14 ile 16 Ocak Arası",
+          days: 3,
+          balance: 14,
+          from: 2,
+          approve: "İzni Onayla",
+          undo: "Onayı Geri Al",
+          pending: "Onay Bekliyor",
+          approved: "Onaylandı",
+          balanceLabel: "Kalan İzin Günü",
+          note: "Bordroda yol ve yemek günü 3 azaldı, vardiyada İzinli yazıyor.",
+        },
+        week: ["Pzt 12", "Sal 13", "Çar 14", "Per 15", "Cum 16", "Cmt 17", "Paz 18"],
+        files: {
+          alt: "Seçili belgenin önizlemesi",
+          items: [
+            { name: "İş Sözleşmesi", meta: "İmzalı · 2024", lines: ["Belirsiz süreli sözleşme", "Başlangıç: 4 Mart 2024", "Görev: Ürün Tasarımcısı"] },
+            { name: "Sağlık Raporu", meta: "Yenilenecek", lines: ["Son geçerlilik: 30 Haziran", "Hatırlatma 30 gün önce gider", "Belge çalışanın kaydında durur"] },
+            { name: "Kimlik Fotokopisi", meta: "Onaylı", lines: ["Kayıtlı: 4 Mart 2024", "Yalnız İnsan Kaynakları görür", "Her açılış kayda yazılır"] },
+          ],
+        },
+        pay: {
+          month: "Ocak Bordrosu",
+          gross: 52000,
+          overtime: 1850,
+          dayAllowance: 220,
+          workDays: 22,
+          labels: { gross: "Brüt Ücret", overtime: "Fazla Mesai", allowance: "Yol ve Yemek", leave: "Yıllık İzin", net: "Ödenecek Toplam", waiting: "Onaylanana kadar bordro değişmez.", done: "Gün İşlendi" },
+        },
+        shifts: {
+          morning: "Sabah",
+          evening: "Akşam",
+          off: "Boş",
+          leave: "İzinli",
+          covered: "Her sabah en az bir kişi var",
+          gap: "Sabah vardiyası boş",
+          people: [
+            { name: "Ece Karataş", days: ["m", "m", "m", "e", "m"] },
+            { name: "Onur Tekin", days: ["e", "e", "o", "m", "e"] },
+            { name: "Nil Aydın", days: ["o", "m", "e", "m", "o"] },
+          ],
+        },
+        assets: {
+          give: "Zimmetle",
+          take: "İade Al",
+          store: "Depoda",
+          items: [
+            { name: "Dizüstü", serial: "DZ-0418", kind: "laptop" },
+            { name: "Telefon", serial: "TL-0231", kind: "phone" },
+            { name: "Monitör", serial: "MN-0092", kind: "screen" },
+          ],
+        },
+      },
       toolsLabel: "Bağlantılar ve Dışa Aktarım",
       tools: ["Muhasebe", "Banka", "Takvim", "E-posta"],
       more: { label: "Bütün Bağlantılar", href: "#ozellikler" },
@@ -546,7 +824,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       placeholder: "Ör. üç gün Kapadokya",
       submitLabel: "Rota Çıkar",
       listLabel: "Hazır gezi rotaları",
-      emptyMessage: "Önce gitmek istediğin yeri ve kaç gün kalacağını yaz.",
+      emptyMessage: "Bu örnekte Kapadokya, Likya Yolu ve Kaçkar hazır. Birinin adını yaz.",
       scopes: [
         { value: "ulasim", label: "Ulaşım" },
         { value: "konaklama", label: "Konaklama" },
@@ -559,6 +837,35 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
         { title: "Kaz Dağları", tag: "Doğa", rating: 4.6, meta: "2 Gün", price: "₺5.100", unit: "kişi başı", scene: "valley" },
         { title: "Doğu Ekspresi", tag: "Tren", rating: 4.7, meta: "4 Gün", price: "₺9.800", unit: "kişi başı", scene: "summit" },
         { title: "Kaçkar Yaylaları", tag: "Yayla", rating: 4.5, meta: "4 Gün", price: "₺10.300", unit: "kişi başı", scene: "meadow" },
+      ],
+      trips: [
+        {
+          place: "Kapadokya",
+          land: "cones",
+          days: [
+            { title: "Göreme ve Vadiler", ride: "Havalimanından servis, 40 dk", stay: "Göreme'de taş otel", meal: "Testi kebabı, Avanos", stops: [{ time: "09.00", name: "Göreme Açık Hava Müzesi", at: [110, 190] }, { time: "14.00", name: "Güllüdere Vadisi", at: [180, 130] }] },
+            { title: "Yeraltı ve Ihlara", ride: "Kiralık araç, 1 sa 20 dk", stay: "Güzelyurt'ta konak", meal: "Irmak kenarında gözleme", stops: [{ time: "08.30", name: "Derinkuyu Yeraltı Şehri", at: [258, 246] }, { time: "13.00", name: "Ihlara Vadisi", at: [368, 236] }] },
+            { title: "Balon ve Dönüş", ride: "Havalimanına servis, 45 dk", stay: "Dönüş günü", meal: "Ürgüp'te kahvaltı", stops: [{ time: "05.40", name: "Balon Kalkışı", at: [420, 156] }, { time: "11.00", name: "Ürgüp Çarşısı", at: [496, 196] }] },
+          ],
+        },
+        {
+          place: "Likya Yolu",
+          land: "coast",
+          days: [
+            { title: "Fethiye Koyları", ride: "Dolmuşla Ovacık'a, 30 dk", stay: "Faralya'da bungalov", meal: "Köy sofrası", stops: [{ time: "08.00", name: "Ovacık Başlangıcı", at: [92, 204] }, { time: "15.00", name: "Kabak Koyu", at: [168, 236] }] },
+            { title: "Yamaç Patikası", ride: "Tamamı yürüyüş, 14 km", stay: "Alınca'da pansiyon", meal: "Keçi peynirli pide", stops: [{ time: "07.30", name: "Alınca", at: [252, 184] }, { time: "14.00", name: "Gey Köyü", at: [330, 154] }] },
+            { title: "Antik Kent ve Deniz", ride: "Dönüş teknesi, 1 sa", stay: "Patara'da pansiyon", meal: "Izgara balık", stops: [{ time: "08.00", name: "Sidyma", at: [412, 188] }, { time: "16.00", name: "Patara Kumsalı", at: [496, 214] }] },
+          ],
+        },
+        {
+          place: "Kaçkar Yaylaları",
+          land: "peaks",
+          days: [
+            { title: "Ayder", ride: "Rize'den minibüs, 2 sa", stay: "Ayder'de ahşap ev", meal: "Muhlama", stops: [{ time: "10.00", name: "Ayder Yaylası", at: [96, 248] }, { time: "15.00", name: "Gelin Tülü Şelalesi", at: [170, 206] }] },
+            { title: "Yüksek Yayla", ride: "Arazi aracı, 50 dk", stay: "Pokut'ta yayla evi", meal: "Karalahana çorbası", stops: [{ time: "09.00", name: "Pokut", at: [268, 232] }, { time: "16.00", name: "Sal Yaylası", at: [350, 196] }] },
+            { title: "Göller", ride: "Yürüyüş, 9 km", stay: "Dönüş günü", meal: "Sütlaç, Çamlıhemşin", stops: [{ time: "07.00", name: "Kavrun", at: [430, 236] }, { time: "12.00", name: "Büyük Deniz Gölü", at: [500, 178] }] },
+          ],
+        },
       ],
       cardAction: "Rotayı Aç",
     },
@@ -575,6 +882,17 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
       sample: true,
       badge: "Sigorta Acenteleri için",
       icon: "shield",
+      claim: {
+        label: "Dosya akışı",
+        roomLabel: "Lavabo altındaki boru patlamış, zemini su basmış mutfak",
+        tags: ["Poliçe Kapsamında", "Eksper İncelemede", "Yarın 10.00'da Geliyorum", "Dosya Kapandı"],
+        approve: "Ödemeyi Onayla",
+        waiting: "Asistan burada durur, karar senin.",
+        approved: "Onayladın. Ödeme sigortalıya gönderildi.",
+        replay: "Onayı Geri Al",
+        payout: "Önerilen Ödeme",
+        amount: "₺18.750",
+      },
       trace: {
         title: "Su Baskını Bildirildi",
         subtitle: "Dosya #2318 · 4 dk önce",

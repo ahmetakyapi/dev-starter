@@ -387,7 +387,7 @@ export const TEMPLATE_SAMPLE: Record<string, string> = {
   "{abone_no}": "1048 2237 90",
   "{ad}": "Ayşe Yılmaz",
   "{donem}": "Kasım 2026",
-  "{tutar}": "1.284,60 ₺",
+  "{tutar}": "₺1.284,60",
   "{son_odeme}": "5 Aralık",
   "{bolge}": "Vadi",
   "{sure}": "2 saat",

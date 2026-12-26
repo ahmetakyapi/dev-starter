@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { useLiveDraft } from "../../../snippets/live-preview/use-live-draft";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /*
  * `snippets/live-preview/use-live-draft.ts` kancasının davranış denetimi. Katalogda görünmez
@@ -54,7 +55,7 @@ type Story = StoryObj<typeof meta>;
 
 export const TypingWhileSaving: Story = {
   name: "Kayıt Sürerken Yazma",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const status = canvas.getByTestId("status");
     const save = canvas.getByRole("button", { name: "Başlığı Yayınla" });
@@ -74,5 +75,5 @@ export const TypingWhileSaving: Story = {
     await userEvent.click(save);
     finishPublish();
     await waitFor(() => expect(status).toHaveTextContent("live"));
-  },
+  }),
 };

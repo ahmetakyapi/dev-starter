@@ -38,6 +38,11 @@ export const Levers: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(await canvas.findByRole("switch", { name: "Malzeme Fiyatlarını Sabitle" }));
     await waitFor(() => expect(canvas.getByText("Hedefin 0,3 puan üstünde")).toBeInTheDocument());
+    // The bridge step is the same switch as the card.
+    const step = canvas.getByRole("button", { name: /Köprü basamağı Malzeme/ });
+    await expect(step).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(step);
+    await expect(canvas.getByRole("switch", { name: "Malzeme Fiyatlarını Sabitle" })).not.toBeChecked();
   },
 };
 

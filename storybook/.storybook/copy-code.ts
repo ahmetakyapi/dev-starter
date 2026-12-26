@@ -11,7 +11,7 @@ const WRAPPERS = ["Frame", "Screen", "Gallery", "Cell"];
 const DEFAULT_OFF = ["disabled", "loading", "invalid", "required", "readOnly", "busy", "pending"];
 
 const REACT = ["useState", "useEffect", "useRef", "useMemo", "useCallback", "useId", "useReducer", "Suspense", "Fragment"].map((name): [string, string] => [name, "react"]);
-export type CopyItem = { name: string; file: string; /** File name in the project when it is not `name`. */ installedAs?: string; storyId?: string | null; usage?: string; exports: { values: string[] } };
+export type CopyItem = { name: string; file: string; /** File name in the project when it is not `name`. */ installedAs?: string; storyId?: string | null; usage?: string; exports: { values: string[] }; registryDependencies?: string[]; templateFiles?: string[]; npm?: Record<string, string | null> };
 const HTML_SHORT = ["a", "b", "p", "i", "u", "s", "q", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "dl", "dt", "dd", "em", "br", "hr", "tr", "td", "th"];
 
 const dedent = (text: string) => {
@@ -95,13 +95,53 @@ const CUT_OFF = /[[{(,:]\s*…|…\s*[\]})]/;
 const USAGE_ONLY = ["stateful-button", "session-list", "note-card", "password-field", "feedback-widget", "type-poster", "metric-tabs"];
 
 /** The functions below, for one set of components and icon names. Kept free of the registry file so Node can load it too. */
-export function createCopyCode(items: readonly CopyItem[], iconNames: readonly string[]) {
+export function createCopyCode(items: readonly CopyItem[], iconNames: readonly string[], shadcnBase = "") {
   const EXPORTS = new Map([
     ...items.flatMap((item) => item.exports.values.map((name): [string, string] => [name, `@/components/ui/${item.installedAs ?? item.name}`])),
     ...REACT,
   ]);
   const BY_PAGE = new Map(items.map((item) => [item.storyId ?? item.name, item]));
   const ICONS = new Set(iconNames);
+  const BY_NAME = new Map(items.map((item) => [item.name, item]));
+  const BY_FILE = new Map(items.map((item) => [item.installedAs ?? item.name, item]));
+
+  /** The files (under `components/ui/`) an item's own command writes. */
+  function written(item: CopyItem, files = new Set<string>(), seen = new Set<string>()) {
+    if (seen.has(item.name)) return files;
+    seen.add(item.name);
+    files.add(item.installedAs ?? item.name);
+    // Template parts arrive as `ds-<name>.tsx`.
+    for (const path of item.templateFiles ?? []) {
+      const part = /^components\/ui\/(.+)\.tsx$/.exec(path)?.[1];
+      if (part) files.add(/^[A-Z]/.test(part) ? `ds-${part.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}` : part);
+    }
+    for (const name of item.registryDependencies ?? []) {
+      const next = BY_NAME.get(name);
+      if (next) written(next, files, seen);
+    }
+    return files;
+  }
+
+  /**
+   * An example may use more parts than its page installs (a button that opens the
+   * dialog, a badge in a row). Those are named above the code, in one command.
+   */
+  function withParts(code: string, componentId?: string): string {
+    const page = componentId ? BY_PAGE.get(componentId) : undefined;
+    const have = page ? written(page) : new Set<string>();
+    const imported = [...code.matchAll(/^(?:import\b[^;'"]*?\bfrom|\} from) "([^"]+)"/gm)].map((m) => m[1]);
+    const missing = [...new Set(imported.filter((spec) => spec.startsWith("@/components/ui/")).map((spec) => spec.slice("@/components/ui/".length)))]
+      .filter((file) => !have.has(file))
+      .flatMap((file) => BY_FILE.get(file) ?? []);
+    const lines: string[] = [];
+    if (missing.length) {
+      const urls = [...(page ? [page] : []), ...missing].map((item) => `${shadcnBase}/${item.name}.json`);
+      lines.push("// Bu örnek, sayfadaki komutun getirmediği parçalar da kullanıyor. Hepsi tek komutta:", `// npx shadcn@latest add ${urls.join(" ")}`);
+    }
+    const icons = imported.includes("lucide-react") && ![...(page ? [page] : []), ...missing].some((item) => "lucide-react" in (item.npm ?? {}));
+    if (icons) lines.push("// Örnekteki ikonlar için: npm install lucide-react");
+    return lines.length ? `${lines.join("\n")}\n${code}` : code;
+  }
 
   function cleanSource(input: string): string {
     let code = input.trim();
@@ -173,5 +213,5 @@ export function createCopyCode(items: readonly CopyItem[], iconNames: readonly s
     return note + withImports(item.usage);
   }
 
-  return { cleanSource, withImports, pageSource };
+  return { cleanSource, withImports, pageSource, withParts };
 }

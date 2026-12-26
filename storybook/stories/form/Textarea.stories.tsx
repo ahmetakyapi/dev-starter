@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { Textarea } from "@/components/ui/textarea";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
+import { testOnly } from "../_lib/testOnly";
 
 const NEAR_LIMIT =
   "Kapı kodu 4512, üçüncü kat. Zil çalışmıyor, gelince telefonla arayın; akşam altıdan sonra evdeyiz, paket kapıya bırakılabilir.";
@@ -54,12 +55,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByRole("textbox", { name: "Teslimat Notu" });
     await userEvent.type(field, "Üçüncü kat");
     await expect(canvas.getByText(/10 \/ 140/)).toBeInTheDocument();
-  },
+  }),
 };
 
 export const WithCounter: Story = {

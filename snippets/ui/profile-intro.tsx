@@ -122,6 +122,9 @@ function initials(name: string) {
     .join("");
 }
 
+/* "2026-11-22" is midnight UTC: read in its own zone, or the server and a visitor west of it name different days. */
+const dayZone = (value?: string | Date) => (typeof value === "string" && value.length === 10 ? "UTC" : undefined);
+
 function step(i: number): CSSProperties {
   return { "--i": i } as CSSProperties;
 }
@@ -146,7 +149,7 @@ export function ProfileIntro({
 
   const date = updated ? (typeof updated === "string" ? new Date(updated) : updated) : null;
   const dateText = date
-    ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric" }).format(date)
+    ? new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "short", year: "numeric", timeZone: dayZone(updated) }).format(date)
     : null;
 
   async function copy() {

@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kişisel sitenin, ekip ya da yazar sayfasının sakin girişi: dar sütunda avatar, ad, \"Güncellendi\" tazelik satırı, koyu hap eylem + anlamına göre oynayan ikon bağlantıları ve kısa biyografi. Açılış yalnız CSS (ad hiç gizlenmez); e-posta ikonu adresi kopyalar, balon \"Panoya kopyalandı\" olur (canlı bölge). Sakin Akış turu.",
+          "Kişisel sitenin, ekip ya da yazar sayfasının sakin girişi: dar sütunda avatar, ad, \"Güncellendi\" tazelik satırı, koyu hap eylem + anlamına göre oynayan ikon bağlantıları ve kısa biyografi. Açılış yalnız CSS (ad hiç gizlenmez); e-posta ikonu adresi kopyalar, balon \"Panoya kopyalandı\" olur (canlı bölge).",
       },
     },
   },

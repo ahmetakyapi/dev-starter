@@ -34,6 +34,8 @@ type CornerMascotProps = {
   label?: string;
   /** Yerleşik yüz yerine markanın maskotu (göz takibi olmaz). */
   face?: ReactNode;
+  /** İlk mesajı, dokunulmadan, göründüğünde bir kez söyler. */
+  greetOnMount?: boolean;
   className?: string;
 };
 
@@ -81,6 +83,7 @@ export function CornerMascot({
   messages = ["Merhaba!", "Bir şey sormak istersen buradayım."],
   label = "Maskota merhaba de",
   face,
+  greetOnMount,
   className,
 }: CornerMascotProps) {
   const reduce = useReducedMotion();
@@ -117,6 +120,16 @@ export function CornerMascot({
     const t = window.setTimeout(() => setSay(null), 3200);
     return () => window.clearTimeout(t);
   }, [say]);
+
+  const first = messages[0];
+  useEffect(() => {
+    if (!greetOnMount || !first) return;
+    const t = window.setTimeout(() => {
+      setSay(first);
+      turn.current = 1;
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, [greetOnMount, first]);
 
   function greet() {
     if (!messages.length) return;

@@ -15,9 +15,7 @@ import { LikeButton } from "@/components/ui/like-button";
 import { MediaLightbox, useLightbox, type LightboxItem } from "@/components/ui/media-lightbox";
 import { NoteCard, NoteList, NoteMedia } from "@/components/ui/note-card";
 import { ProfileIntro } from "@/components/ui/profile-intro";
-import { RulerToc } from "@/components/ui/ruler-toc";
 import { ScrollFocus } from "@/components/ui/scroll-focus";
-import { ScrollHideBar } from "@/components/ui/scroll-hide-bar";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ShotCard } from "@/components/ui/shot-card";
 import { ShotGrid, ShotGridToolbar, useShotGrid } from "@/components/ui/shot-grid";
@@ -34,8 +32,8 @@ import { SCENES, useNarrow } from "../_lib/scenes";
  * Açılış `profile-intro`, altında sekmeler: Akış (çalışmalar, `shot-grid` +
  * `shot-card` + `scroll-focus`, büyütme `media-lightbox`), Notlar
  * (`note-card`), Vakalar (doğrulanabilir sayı + katkı takvimi), Lab
- * (`demo-frame` içinde canlı bileşenler). Süzgeç çubuğu aşağı kaydırınca
- * saklanır (`scroll-hide-bar`); sol kenarda `ruler-toc`.
+ * (`demo-frame` içinde canlı bileşenler). Geniş ekranda kişi solda sabit
+ * kalır, iş sağda bütün genişliği alır.
  *
  * Çalışma kartlarının içinde ekran görüntüsü YOK: her sahne katalog
  * bileşenleriyle çizilmiş Pusula ekranı, palet ve temayla döner.
@@ -160,32 +158,32 @@ function Feed() {
   const box = useLightbox(items.length);
   return (
     <div className="grid gap-6">
-      <ScrollHideBar>
-        {/* Hap zemini çubuğun kendisinde; dokunmatikte her denetim 44 px. */}
-        <ShotGridToolbar grid={grid} className="pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:min-w-11 pointer-coarse:[&_label]:min-h-11" />
-      </ScrollHideBar>
+      {/* In the flow, so it never covers the work; every control is 44 px on touch. */}
+      <div className="flex justify-start">
+        <ShotGridToolbar grid={grid} className="max-w-full flex-wrap pointer-coarse:[&_button]:min-h-11 pointer-coarse:[&_button]:min-w-11 pointer-coarse:[&_label]:min-h-11" />
+      </div>
       <ShotGrid
         grid={grid}
         columns={2}
         renderItem={(w, { view, index }) => {
           // Dar kuyuda (telefon, döşeme) dar düzen: sahne okunmaz boya küçülmez.
           const width = phone || view === "masonry" ? w.narrow : w.fit;
-          return (
-            <ScrollFocus>
-              <ShotCard
-                title={w.title}
-                description={w.description}
-                meta={w.meta}
-                fit={width}
-                tone={w.tone}
-                titleAs="h3"
-                onOpen={() => box.show(index)}
-                actions={<LikeButton count={w.likes} />}
-              >
-                {w.scene(width)}
-              </ShotCard>
-            </ScrollFocus>
+          const card = (
+            <ShotCard
+              title={w.title}
+              description={w.description}
+              meta={w.meta}
+              fit={width}
+              tone={w.tone}
+              titleAs="h3"
+              onOpen={() => box.show(index)}
+              actions={<LikeButton count={w.likes} />}
+            >
+              {w.scene(width)}
+            </ShotCard>
           );
+          // The first work is the page's picture: sharp from the first frame.
+          return index === 0 ? card : <ScrollFocus>{card}</ScrollFocus>;
         }}
       />
       <MediaLightbox items={items} {...box.props} />
@@ -358,21 +356,16 @@ function Lab() {
   );
 }
 
-const SECTIONS = [
-  { id: "hos-geldin", label: "Hoş Geldin" },
-  { id: "calismalar", label: "Çalışmalar" },
-];
-
 export function PortfolyoPage() {
   const [tab, setTab] = useState("akis");
   return (
     <div className="min-h-dvh bg-page text-body">
-      <RulerToc sections={SECTIONS} label="Bu Sayfada" className="max-md:hidden" />
       <main
         onClickCapture={(event) => (event.target as Element).closest("a[href='#notlar']") && setTab("notlar")}
-        className="mx-auto grid max-w-3xl grid-cols-1 gap-16 px-5 pt-14 pb-28 sm:pt-20"
+        className="mx-auto grid max-w-3xl grid-cols-1 gap-8 px-5 pt-8 pb-20 sm:pt-16 lg:max-w-7xl lg:grid-cols-[21rem_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:pt-12"
       >
-        <section id="hos-geldin" aria-label="Hoş Geldin" className="mx-auto w-full max-w-[34rem]">
+        {/* The person stays beside the work on wide screens; the work gets the room. */}
+        <section id="hos-geldin" aria-label="Hoş Geldin" className="w-full self-start lg:sticky lg:top-12 [&_a[href^='mailto:']]:bg-primary [&_a[href^='mailto:']]:text-on-primary">
           <ProfileIntro
             name="Deniz Aydın"
             updated="2026-10-30"
@@ -397,13 +390,11 @@ export function PortfolyoPage() {
             aria-label="Bölümler"
             value={tab}
             onValueChange={setTab}
-            // Sekme listesi profil sütunuyla aynı sol kenardan başlar (34rem ölçü, 48rem akış).
-            className="sm:[&>[role=tablist]]:ml-[max(0px,calc((100%-34rem)/2))]"
             items={[
               { value: "akis", label: "Akış", panel: <Feed /> },
-              { value: "notlar", label: "Notlar", panel: <div className="mx-auto max-w-[34rem]"><Notes /></div> },
-              { value: "vakalar", label: "Vakalar", panel: <div className="mx-auto max-w-[34rem]"><Cases /></div> },
-              { value: "lab", label: "Lab", panel: <div className="mx-auto max-w-[36rem]"><Lab /></div> },
+              { value: "notlar", label: "Notlar", panel: <div className="max-w-[34rem]"><Notes /></div> },
+              { value: "vakalar", label: "Vakalar", panel: <div className="max-w-[34rem]"><Cases /></div> },
+              { value: "lab", label: "Lab", panel: <div className="max-w-[36rem]"><Lab /></div> },
             ]}
           />
         </section>

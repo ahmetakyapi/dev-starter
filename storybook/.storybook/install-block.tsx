@@ -131,12 +131,7 @@ export function InstallBlock({ item }: { item: Item }) {
           tabs={[
             { label: "shadcn", code: `npx shadcn@latest add ${registryUrl(item)}` },
             // A project started from the template already has these files: only shadcn installs them.
-            ...(item.installedAs
-              ? []
-              : [
-                  { label: "dev-starter", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name}` },
-                  { label: "Claude Code", code: `/snippet ${item.name}` },
-                ]),
+            ...(item.installedAs ? [] : [{ label: "dev-starter", code: `node ~/dev-starter/scripts/add-ui.mjs . ${item.name}` }]),
           ]}
           prompt
           className="bg-overlay shadow-raised"
@@ -338,26 +333,6 @@ function AgentPanel({ item }: { item: Item }) {
     <Timeline
       split
       steps={[
-        ...(item.installedAs ? [] : [
-          {
-            icon: <SquareTerminal />,
-            title: "dev-starter Kuruluysa: Tek Komut",
-            body: (
-              <>
-                <p>Projende Claude Code'u aç ve komutu yaz. Bileşen bağımlılıklarıyla gelir, eksik paketler söylenir, token'lara uyarlanır ve istediğin yere yerleşir.</p>
-                <p className="text-small text-muted">
-                  Komutlar bir kez <Code>bash ~/dev-starter/machine/bootstrap.sh</Code> ile açılır.
-                </p>
-              </>
-            ),
-            aside: (
-              <>
-                <CodeBlock code={`/snippet ${item.name}`} title="Claude Code" prompt />
-                <CodeBlock code={`/snippet ${item.name} ayarlar sayfasında, kartın içinde`} title="Yerini de Söyle" prompt />
-              </>
-            ),
-          },
-        ]),
         {
           icon: <WandSparkles />,
           title: "Herhangi Bir Ajanla: Hazır Görev Metni",

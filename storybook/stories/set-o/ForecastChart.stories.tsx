@@ -4,6 +4,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { ForecastChart } from "@/components/ui/forecast-chart";
 import { LeverCard } from "@/components/ui/lever-card";
 import { hydrateReduced } from "../_lib/hydrate";
+import { testOnly } from "../_lib/testOnly";
 
 const LABELS = ["Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 const ACTUAL = [32.8, 33.5, 34.4, 35.1, 34.9, 35.2, null, null, null];
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kaldıraçlı Marj",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("columnheader", { name: "Değişikliklerle" })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("switch", { name: "Emek Maliyetini Tahminde Tut" }));
@@ -68,7 +69,7 @@ export const Default: Story = {
     area.focus();
     await userEvent.keyboard("{End}");
     await expect(canvas.getByText(/Ara: Mevcut Yol %36,1/)).toBeInTheDocument();
-  },
+  }),
 };
 
 export const WithChanges: Story = {

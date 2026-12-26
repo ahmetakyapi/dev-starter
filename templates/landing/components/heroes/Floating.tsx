@@ -1,9 +1,11 @@
 import { FloatCard, FloatCards } from "@/components/ui/float-cards";
-import { hero, SAMPLE_NOTE, type HeroProps } from "@/lib/content";
-import { HeroActions, HeroEyebrow, HeroTitle } from "./shared";
+import { hero, SAMPLE_NOTE, type HeroProps, type RouteScene } from "@/lib/content";
+import { RouteHero } from "./RouteHero";
+import { HeroActions, HeroEyebrow, HeroShell, HeroTitle } from "./shared";
 
 /**
- * floating: ortada başlık, çevresinde hafif döndürülmüş, kenara taşan süzülen
+ * floating: with `scene` the picture is a drawn delivery route the visitor scrubs (`RouteHero`).
+ * Without it: ortada başlık, çevresinde hafif döndürülmüş, kenara taşan süzülen
  * ürün kartları. Süzülen kartlar süs: `aria-hidden`, `xl` altında gizli
  * (dar genişlikte başlığa ve eyleme biniyorlardı). Orada aynı veri boş bırakılmaz: başlığın altında yatay, yapışmalı bir
  * şerit (`xl:hidden`) iki kartı (huni + haftalık kapanan) gerçek içerik olarak
@@ -12,8 +14,25 @@ import { HeroActions, HeroEyebrow, HeroTitle } from "./shared";
  * Kart içerikleri `hero.board` (ÖRNEK veri) ve `hero.stats`'tan gelir; yeni
  * veri alanı yok.
  */
-export function FloatingHero({ copy }: HeroProps) {
+export function FloatingHero({ copy, scene }: HeroProps<RouteScene>) {
   const c = { ...hero, ...copy };
+  if (scene) {
+    return (
+      <HeroShell scene={false}>
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 pt-8 pb-7 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="min-w-0">
+            <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
+            <HeroTitle lines={c.title} className="section-title" />
+          </div>
+          <div className="max-w-md">
+            <p className="text-read text-soft">{c.description}</p>
+            <HeroActions primary={c.primary} secondary={c.secondary} className="mt-5" />
+          </div>
+        </div>
+        <RouteHero scene={scene} />
+      </HeroShell>
+    );
+  }
   const { funnel, closed, thread } = c.board;
   const peak = Math.max(...closed.weekly);
   const first = funnel.stages[0];

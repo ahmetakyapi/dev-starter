@@ -44,5 +44,10 @@ export const Interaction: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Görevi Böl" }));
     await waitFor(() => expect(canvas.getByText("Görev Bölündü")).toBeInTheDocument(), { timeout: 3000 });
     await expect(canvas.getByText("Cmt 12 Ara")).toBeInTheDocument();
+    // The workload and board views answer the same split.
+    await userEvent.click(canvas.getByRole("tab", { name: "İş Yükü" }));
+    await expect(canvas.getByRole("meter", { name: "Mine Tan, haftalık yük" })).toHaveAttribute("aria-valuenow", "40");
+    await userEvent.click(canvas.getByRole("tab", { name: "Pano" }));
+    await expect(canvas.getByRole("region", { name: "Bu Hafta Biten" })).toBeInTheDocument();
   },
 };

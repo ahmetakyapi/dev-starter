@@ -71,7 +71,7 @@ export const Hero: Story = {
       </div>
     </Page>
   ),
-  parameters: { docs: { description: { story: "Duyuru bandı, koyu menü, gezegen ufku kahramanı ve yayımlanan uygulamaların ikon şeridi. `EclipseHorizon`, `Marquee`." } } },
+  parameters: { docs: { description: { story: "Duyuru bandı, koyu menü, gezegen ufku üzerinde hizmet seçtikçe parça parça kurulan telefon ve yayımlanan uygulamaların ikon şeridi. `EclipseHorizon`, `Marquee`." } } },
 };
 
 export const Services: Story = {

@@ -5,6 +5,7 @@ import { ColorPicker } from "@/components/ui/color-picker";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
 import { COLORS } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 /** Kullanıcının seçtiği renk dışarıda tutulur; önizleme kartı aynı değeri okur. */
 function ControlledDemo() {
@@ -70,14 +71,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const hue = canvas.getByRole("slider", { name: "Ton" });
     hue.focus();
     await userEvent.keyboard("{Shift>}{ArrowRight}{/Shift}");
     await expect(hue).toHaveAttribute("aria-valuenow", "227");
     await expect(args.onValueChange).toHaveBeenCalled();
-  },
+  }),
 };
 
 export const Presets: Story = {

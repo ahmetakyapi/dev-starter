@@ -77,4 +77,4 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-12-22 — Panoda siyah "Talepleri Gör", satır sonunda dolu turuncu hap ve noktalı adım çubuğu — birincil buton vurgu renginde; durum sakin metin, aynı bilgi renkle üç kez söylenmez.
 - 2026-12-26 — Gün batımı sahnesinde mavi buton, zeminiyle uyuşmayan hero yazısı — eylem ve yazı zeminin renk ailesine uyar.
 - 2026-12-26 — Basınca bir şey yapmayan ekran ve bileşen örnekleri — görünen her denetim çalışır.
-- 2026-12-26 — Durağan, metin ağırlıklı karşılama sayfası — ilk ekran canlı ürünü gösterir, dokununca cevap verir.
+- 2026-12-26 — Durağan, metin ağırlıklı karşılama; aynı mavi beyaz blokla anlatılan, resmi başka markaya da uyan örnek — ilk ekran canlı ürünü gösterir; her örneğin kendi rengi, çizimi ve denenen tek bir etkileşimi olur.

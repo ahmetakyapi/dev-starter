@@ -44,13 +44,15 @@ export const Connect: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: "Entegrasyonlar" })).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Kargo Uygulamasını Bağla" }));
+    // The flow map says what an app carries, and opens the same connect dialog.
+    await userEvent.click(canvas.getByRole("button", { name: "Akışta Kargo: bağla" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog");
     await expect(within(dialog).getByText("Sipariş ve alıcıları okur")).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole("button", { name: "Kargo ile Bağlan" }));
     // Kart bağlı olur: "Kargo Uygulamasını Bağla" butonu kalkar, bildirim çıkar.
     await waitFor(() => expect(canvas.queryByRole("button", { name: "Kargo Uygulamasını Bağla" })).toBeNull());
     await expect(await within(canvasElement.ownerDocument.body).findByText("Kargo Bağlandı")).toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: "Akışta Kargo: ayrıntıları aç" })).toBeInTheDocument();
     // Badge, time line and message follow the sync switch.
     const card = within(canvas.getByRole("heading", { name: "Kargo" }).closest("article")!);
     await userEvent.click(card.getByRole("switch", { name: "Kargo: Eşitleme" }));

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { FileDiff, parsePatch, type DiffLine } from "@/components/ui/file-diff";
+import { testOnly } from "../_lib/testOnly";
 
 const ortak = (bas: number, adet: number): DiffLine[] =>
   Array.from({ length: adet }, (_, i) => ({ type: "ctx" as const, text: `  // satır ${bas + i}: değişmeyen hesap adımı` }));
@@ -42,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Dosya değişikliği kartı: başlıkta yol ve `+3 −2` sayaçları, katlanabilir; satır numaralı birleşik görünüm, eklenen ve silinen satır zemini ile birlikte `+` / `−` işareti (yalnız renk değil). Değişmeyen uzun aralıklar “… 24 satır” diye katlanır ve açılır; satırlar akarken eklenebilir. Sözdizimi renklendirme yok (kapsam dışı). Tek değerin kıyası için `value-diff`. Canlı Karo turu.",
+          "Dosya değişikliği kartı: başlıkta yol ve `+3 −2` sayaçları, katlanabilir; satır numaralı birleşik görünüm, eklenen ve silinen satır zemini ile birlikte `+` / `−` işareti (yalnız renk değil). Değişmeyen uzun aralıklar “… 24 satır” diye katlanır ve açılır; satırlar akarken eklenebilir. Sözdizimi renklendirme yok (kapsam dışı). Tek değerin kıyası için `value-diff`.",
       },
     },
   },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const header = canvas.getByRole("button", { name: /kdv\.ts.*3 satır eklendi, 2 satır silindi/ });
     await expect(header).toHaveAttribute("aria-expanded", "true");
@@ -79,7 +80,7 @@ export const Default: Story = {
     await userEvent.click(header);
     await expect(header).toHaveAttribute("aria-expanded", "false");
     await expect(canvas.queryByRole("table")).toBeNull();
-  },
+  }),
 };
 
 export const FromPatch: Story = {
@@ -151,4 +152,14 @@ export const Streaming: Story = {
     await expect(header).toHaveAttribute("aria-expanded", "false");
     await expect(canvas.queryByRole("status")).toBeNull();
   },
+};
+
+export const InUse: Story = {
+  name: "İnceleme Sırasında",
+  parameters: { layout: "centered" },
+  render: () => (
+    <div className="w-[min(100vw-2rem,30rem)]">
+      <FileDiff path="lib/kargo.ts" lines={parsePatch(YAMA)} />
+    </div>
+  ),
 };

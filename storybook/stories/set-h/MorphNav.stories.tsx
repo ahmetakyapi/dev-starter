@@ -113,3 +113,16 @@ export const MobileMenu: Story = {
     window.removeEventListener("click", stay);
   },
 };
+
+/** The menu open, as a visitor meets it: every group and its links at once. */
+export const OpenMenu: Story = {
+  name: "Açık Menü",
+  tags: ["!autodocs"],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.queryByRole("button", { name: "Menüyü Aç" }) ?? canvas.getByRole("button", { name: "Ürün" });
+    // A DOM click leaves focus where it is: the gallery picture blurs the focused element, which would close the menu.
+    trigger.click();
+    await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "true"));
+  },
+};

@@ -17,7 +17,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
-    docs: { description: { component: "Form ve yanında telefon, e-posta, adres, saatler. Konu seçimi sorulanı ve yanıt süresini değiştirir. Bilgiler örnektir.\n\nBileşenler: `segmented-control`, `input`, `textarea`, `stateful-button`, `banner-alert`, `step-rail`, `contact-list`, `key-value-list`." } },
+    docs: { description: { component: "Form ve yanında mesajı okuyacak kişi, ofisin açık olup olmadığı, çizilmiş harita, telefon, e-posta ve saatler. Konu seçimi sorulanı, kişiyi ve yanıt süresini değiştirir. Bilgiler örnektir.\n\nBileşenler: `segmented-control`, `input`, `textarea`, `stateful-button`, `banner-alert`, `step-rail`, `contact-list`, `key-value-list`." } },
   },
 } satisfies Meta<typeof ContactSection>;
 
@@ -41,7 +41,9 @@ export const TopicChange: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("textbox", { name: "Sipariş Numarası" })).toBeInTheDocument();
+    await expect(canvas.getByText("Ece Yalın")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("radio", { name: "Satış" }));
+    await expect(canvas.getByText("Baran Sezer")).toBeInTheDocument();
     await expect(canvas.queryByRole("textbox", { name: "Sipariş Numarası" })).toBeNull();
     await expect(canvas.getByRole("textbox", { name: "İşletme Adı" })).toBeInTheDocument();
     await expect(canvas.getByRole("textbox", { name: "Neye İhtiyacın Var?" })).toBeInTheDocument();

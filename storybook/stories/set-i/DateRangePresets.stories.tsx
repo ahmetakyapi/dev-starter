@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { DateRangePresets, rangeOf, type DateRangeValue, type RangePreset } from "@/components/ui/date-range-presets";
+import { testOnly } from "../_lib/testOnly";
 
 /** Sabit "bugün": hikaye her gün aynı görünsün (Pusula'nın örnek verisiyle aynı gün). */
 const TODAY = new Date(2026, 10, 2);
@@ -52,12 +53,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Sipariş Aralığı",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await expect(canvas.getByText("17 sipariş")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: /Sipariş/ }));
     await userEvent.click(await body.findByRole("radio", { name: "Son 7 Gün" }));
     await expect(canvas.getByText("9 sipariş")).toBeInTheDocument();
-  },
+  }),
 };

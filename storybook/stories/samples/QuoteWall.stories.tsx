@@ -55,5 +55,7 @@ export const Interaction: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Daha Fazla Göster" }));
     await waitFor(() => expect(canvas.getAllByRole("figure")).toHaveLength(11));
     await expect(before).toBeLessThan(11);
+    await userEvent.click(canvas.getByRole("button", { name: "Servis" }));
+    await waitFor(() => expect(canvas.getAllByRole("figure")).toHaveLength(2));
   },
 };

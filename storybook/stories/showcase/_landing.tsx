@@ -13,6 +13,7 @@ import { Dock } from "@/components/ui/dock";
 import { DockingNav } from "@/components/ui/docking-nav";
 import { DuotoneImage } from "@/components/ui/duotone-image";
 import { HandCallout } from "@/components/ui/hand-callout";
+import { RulerToc } from "@/components/ui/ruler-toc";
 import { ShotCard } from "@/components/ui/shot-card";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { StatusIcon } from "@/components/ui/status-icon";
@@ -41,6 +42,18 @@ import { GorunumSection } from "./_landing-view";
  * TEK EYLEM: "Ücretsiz Dene" (`TryButton`), baştan sona aynı ad ve aynı vurgu
  * renginde hap. "Giriş Yap" ve "Demoyu Gör" çerçeveli; bölümlerde dolgulu buton yok.
  */
+
+/** Long page: the ruler at the left edge says where the reader is. Only where the page margin leaves room for it. */
+const RULER = [
+  { id: "tanitim-giris", label: "Giriş" },
+  { id: "tanitim-demo", label: "Demo" },
+  { id: "tanitim-hikaye", label: "Müşteri Hikayesi" },
+  { id: "tanitim-ozellik", label: "Özellikler" },
+  { id: "tanitim-akis", label: "Hazır Akışlar" },
+  { id: "tanitim-gorunum", label: "Kişiselleştir" },
+  { id: "tanitim-kaynak", label: "Kaynaklar" },
+  { id: "tanitim-sss", label: "SSS" },
+] as const;
 
 type WindowId = "gelen" | "takvim" | "gorevler" | "asistan";
 
@@ -78,6 +91,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
   return (
     <div className="min-h-dvh bg-page text-body">
       <DockingNav
+        yieldTo="#tanitim-alt"
         brand={
           <span className="flex items-center gap-2 text-read font-semibold tracking-tight text-strong">
             <span aria-hidden className="grid size-7 place-items-center rounded-lg bg-strong text-page">
@@ -99,9 +113,11 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
         }
       />
 
+      <RulerToc sections={RULER} label="Bu Sayfada" className="max-xl:hidden" />
+
       <main>
         {/* Kahraman: beyaz sayfa, iki tonlu büyük başlık, vurgu renginde hap eylem; altında geniş vitrin. */}
-        <section className="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 pt-32 pb-24 sm:px-6 sm:pt-40">
+        <section id="tanitim-giris" className="mx-auto grid max-w-6xl grid-cols-1 gap-14 px-4 pt-32 pb-24 sm:px-6 sm:pt-40">
           <div className="mx-auto grid max-w-4xl justify-items-center gap-7 text-center">
             <CornerLabel>Pusula · Destek Masası</CornerLabel>
             <BlurIn as="h1" by="block" className="font-display text-[clamp(2.5rem,7vw,5.25rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance text-strong">
@@ -233,28 +249,30 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
         <ClosingSection action={<TryButton onClick={onSignIn} />} />
       </main>
 
-      <SiteFooter
-        className="pointer-coarse:[&_nav_a]:min-h-11 pointer-coarse:[&_nav_a]:min-w-11"
-        brand={
-          <span className="flex items-center gap-2 text-read font-semibold text-strong">
-            <span aria-hidden className="grid size-7 place-items-center rounded-lg bg-strong text-page">
-              <Compass className="size-4" />
+      <div id="tanitim-alt">
+        <SiteFooter
+          className="pointer-coarse:[&_nav_a]:min-h-11 pointer-coarse:[&_nav_a]:min-w-11"
+          brand={
+            <span className="flex items-center gap-2 text-read font-semibold text-strong">
+              <span aria-hidden className="grid size-7 place-items-center rounded-lg bg-strong text-page">
+                <Compass className="size-4" />
+              </span>
+              {PRODUCT.name}
             </span>
-            {PRODUCT.name}
-          </span>
-        }
-        tagline="Destek, satış, görev ve takvim tek şeritte."
-        columns={[
-          { title: "Ürün", links: [{ label: "Demo", href: "#tanitim-demo" }, { label: "Özellikler", href: "#tanitim-ozellik" }, { label: "Kısayollar", href: "#tanitim-kisayol" }] },
-          { title: "Başla", links: [{ label: "Hazır Akışlar", href: "#tanitim-akis" }, { label: "Kişiselleştir", href: "#tanitim-gorunum" }, { label: "Müşteri Hikayesi", href: "#tanitim-hikaye" }] },
-          { title: "Destek", links: [{ label: "Kaynaklar", href: "#tanitim-kaynak" }, { label: "SSS", href: "#tanitim-sss" }] },
-        ]}
-        extra={<AskAiRow subject={PRODUCT.name} url={`https://${PRODUCT.domain}`} />}
-        legal={`© 2026 ${PRODUCT.name}`}
-        credit="Denizli'de kuruldu"
-        scene={<DuotoneImage src={BRIDGE} alt="" colors={{ shadow: "var(--color-primary)", highlight: "var(--color-page)" }} engrave contrast={1.3} imgClassName="object-bottom" />}
-        sceneHeight="sm"
-      />
+          }
+          tagline="Destek, satış, görev ve takvim tek şeritte."
+          columns={[
+            { title: "Ürün", links: [{ label: "Demo", href: "#tanitim-demo" }, { label: "Özellikler", href: "#tanitim-ozellik" }, { label: "Kısayollar", href: "#tanitim-kisayol" }] },
+            { title: "Başla", links: [{ label: "Hazır Akışlar", href: "#tanitim-akis" }, { label: "Kişiselleştir", href: "#tanitim-gorunum" }, { label: "Müşteri Hikayesi", href: "#tanitim-hikaye" }] },
+            { title: "Destek", links: [{ label: "Kaynaklar", href: "#tanitim-kaynak" }, { label: "SSS", href: "#tanitim-sss" }] },
+          ]}
+          extra={<AskAiRow subject={PRODUCT.name} url={`https://${PRODUCT.domain}`} />}
+          legal={`© 2026 ${PRODUCT.name}`}
+          credit="Denizli'de kuruldu"
+          scene={<DuotoneImage src={BRIDGE} alt="" colors={{ shadow: "var(--color-primary)", highlight: "var(--color-page)" }} engrave contrast={1.3} imgClassName="object-bottom" />}
+          sceneHeight="md"
+        />
+      </div>
     </div>
   );
 }

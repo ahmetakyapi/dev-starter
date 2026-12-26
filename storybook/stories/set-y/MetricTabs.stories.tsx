@@ -3,6 +3,7 @@ import { expect, fn, userEvent, within } from "storybook/test";
 import { AreaChart } from "@/components/ui/area-chart";
 import { MetricTabs } from "@/components/ui/metric-tabs";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Grafikler/Gösterge Sekmeleri",
@@ -13,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Üstte 2-4 büyük sayı, altta basılanın grafiği. Telefonda 2 × 2 durur, kaydırma yok. Gerçek sekme düzeni: ← → ile gezilir, seçim odağı izler. `higherIsBetter: false` iade gibi göstergelerde rengi çevirir. Boşluk turu, 24 Aralık 2026.",
+          "Üstte 2-4 büyük sayı, altta basılanın grafiği. Telefonda 2 × 2 durur, kaydırma yok. Gerçek sekme düzeni: ← → ile gezilir, seçim odağı izler. `higherIsBetter: false` iade gibi göstergelerde rengi çevirir.",
       },
     },
   },
@@ -45,7 +46,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const [first] = canvas.getAllByRole("tab");
     await expect(first).toHaveAttribute("aria-selected", "true");
@@ -59,7 +60,7 @@ export const Default: Story = {
     await expect(canvas.getByRole("tab", { name: /İade.*düşüş/ })).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{Home}");
     await expect(first).toHaveFocus();
-  },
+  }),
 };
 
 export const Three: Story = {

@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanı ve bölümleri cetvel çizgileriyle çevreleyen sergi düzeni: içeriğin iki yanında tam boy kıl ray, isteğe sayfa kenarına uzanan üst/alt çizgi ve kesişimlerde artı (`marks`). `RuledRow` hücreleri `gap-px` + `bg-line` tekniğiyle böler: çizgi hücreler arasındaki boşluktur, çift çizgi olmaz; telefonda 2 sütuna döner, tek kalan hücrenin yanına zemin renginde dolgu girer. Hepsi sunucu bileşeni, süs çizgiler `aria-hidden`. Manzara turu.",
+          "Kahramanı ve bölümleri cetvel çizgileriyle çevreleyen sergi düzeni: içeriğin iki yanında tam boy kıl ray, isteğe sayfa kenarına uzanan üst/alt çizgi ve kesişimlerde artı (`marks`). `RuledRow` hücreleri `gap-px` + `bg-line` tekniğiyle böler: çizgi hücreler arasındaki boşluktur, çift çizgi olmaz; telefonda 2 sütuna döner, tek kalan hücrenin yanına zemin renginde dolgu girer. Hepsi sunucu bileşeni, süs çizgiler `aria-hidden`.",
       },
     },
   },

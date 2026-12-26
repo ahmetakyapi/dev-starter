@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { CommentThread, type ThreadComment } from "@/components/ui/comment-thread";
 import type { MentionPerson } from "@/components/ui/mention-textarea";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const PEOPLE: readonly MentionPerson[] = [
   { id: "ayse", name: "Ayşe Yılmaz", hint: "Tasarım" },
@@ -28,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir şeye bağlı tartışma: tasarım, görev, sipariş satırı. Yanıt tek kat iner; “Çözüldü” basılı durumlu bir anahtar, basılıyken yorumlar kaldırılır. Gönderim düşerse yazılan metin durur. ⌘/Ctrl + Enter gönderir, yanıtlarken Escape yanıttan çıkar. Boşluk turu, 24 Aralık 2026.",
+          "Bir şeye bağlı tartışma: tasarım, görev, sipariş satırı. Yanıt tek kat iner; “Çözüldü” basılı durumlu bir anahtar, basılıyken yorumlar kaldırılır. Gönderim düşerse yazılan metin durur. ⌘/Ctrl + Enter gönderir, yanıtlarken Escape yanıttan çıkar.",
       },
     },
   },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Deniz Kara adlı kişiyi yanıtla" }));
     const reply = canvas.getByLabelText("Deniz Kara için Yanıt");
@@ -75,7 +76,7 @@ export const Default: Story = {
     await expect(canvas.queryAllByRole("article")).toHaveLength(0);
     await userEvent.click(resolved);
     await expect(canvas.getAllByRole("article")).toHaveLength(3);
-  },
+  }),
 };
 
 export const Fails: Story = {

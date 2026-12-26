@@ -3,6 +3,7 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { InputOTP } from "@/components/ui/input-otp";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Doğrulama Kodu (OTP)",
@@ -39,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const first = canvas.getByRole("textbox", { name: "Doğrulama Kodu" });
     await userEvent.click(first);
@@ -53,7 +54,7 @@ export const Default: Story = {
       ).toBe("482913"),
     );
     await expect(args.onComplete).toHaveBeenCalledWith("482913");
-  },
+  }),
 };
 
 export const Empty: Story = {

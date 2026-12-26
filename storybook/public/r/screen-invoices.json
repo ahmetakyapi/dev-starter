@@ -19,6 +19,7 @@
   "categories": [
     "screen"
   ],
+  "docs": "Önizlemedeki renk için app/layout.tsx içinde <html data-palette=\"cobalt\"> yaz.",
   "meta": {
     "storyId": "portal--invoices",
     "example": "screen-invoices",
@@ -86,6 +87,7 @@
       "components/blocks/project-portal/data-customer2.ts",
       "components/blocks/project-portal/data-meter.ts",
       "components/blocks/project-portal/data-raw.ts",
+      "components/blocks/project-portal/invoice-ledger.tsx",
       "components/blocks/project-portal/data-invoice.ts",
       "components/blocks/project-portal/data-supply.ts",
       "components/blocks/project-portal/data-ops-page.ts",
@@ -155,8 +157,8 @@
       "components/ui/toggle-group.tsx",
       "components/ui/impact-bar.tsx",
       "components/ui/progress.tsx",
-      "components/ui/stacked-bar-chart.tsx",
       "components/ui/date-range-presets.tsx",
+      "components/ui/stacked-bar-chart.tsx",
       "components/ui/sankey-chart.tsx",
       "components/ui/category-card.tsx",
       "components/ui/channel-matrix.tsx",

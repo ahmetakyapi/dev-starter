@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { SlideConfirm } from "@/components/ui/slide-confirm";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Butonlar/Kaydırarak Onayla",
@@ -12,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tutamak izin sonuna kadar sürüklenince onaylar; erken bırakılırsa yayla başa döner, iz dolarak ilerlemeyi gösterir. Onaydan sonra kilitlenir (sıfırlamak için `key` değiştir). Klavye eşdeğeri `role=\"slider\"`: Sağ/Sol ok ilerletir, End onaylar, odak ayrılırsa başa döner. Satır içi ve tekrar kullanılabilen diyalogsuz onay için `hold-button`. Canlı Karo turu.",
+          "Tutamak izin sonuna kadar sürüklenince onaylar; erken bırakılırsa yayla başa döner, iz dolarak ilerlemeyi gösterir. Onaydan sonra kilitlenir (sıfırlamak için `key` değiştir). Klavye eşdeğeri `role=\"slider\"`: Sağ/Sol ok ilerletir, End onaylar, odak ayrılırsa başa döner. Satır içi ve tekrar kullanılabilen diyalogsuz onay için `hold-button`.",
       },
     },
   },
@@ -33,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const slider = canvas.getByRole("slider", { name: "Ödemek için Kaydır" });
     await expect(slider).toHaveAttribute("aria-valuenow", "0");
@@ -57,7 +58,7 @@ export const Default: Story = {
     await userEvent.keyboard("{Home}{End}");
     await expect(slider).toHaveAttribute("aria-valuenow", "100");
     await expect(args.onConfirm).toHaveBeenCalledTimes(1);
-  },
+  }),
 };
 
 export const Drag: Story = {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { RadioGroup, type RadioOption } from "@/components/ui/radio-group";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const SHIPPING: RadioOption[] = [
   { value: "standart", label: "Standart", hint: "2-4 iş günü, ücretsiz" },
@@ -49,12 +50,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("radio", { name: /Hızlı/ }));
     await expect(canvas.getByRole("radio", { name: /Hızlı/ })).toBeChecked();
     await expect(canvas.getByRole("radio", { name: /Standart/ })).not.toBeChecked();
-  },
+  }),
 };
 
 export const Horizontal: Story = {

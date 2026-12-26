@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { TocNav } from "@/components/ui/toc-nav";
+import { testOnly } from "../_lib/testOnly";
 
 const SECTIONS = [
   { id: "toc-kurulum", label: "Kurulum" },
@@ -54,14 +55,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const nav = canvas.getByRole("navigation", { name: "Bu Sayfada" });
     await expect(within(nav).getByRole("link", { name: /Kurulum/ })).toHaveAttribute("aria-current", "location");
     await userEvent.click(within(nav).getByRole("link", { name: /Yayın/ }));
     await waitFor(() => expect(within(nav).getByRole("link", { name: /Yayın/ })).toHaveAttribute("aria-current", "location"));
     await expect(canvasElement.ownerDocument.getElementById("toc-yayin")).toHaveFocus();
-  },
+  }),
 };
 
 export const Plain: Story = {

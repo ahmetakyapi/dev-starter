@@ -1,55 +1,45 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Maximize2 } from "lucide-react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MediaLightbox, useLightbox, type LightboxItem } from "@/components/ui/media-lightbox";
 import { Frame } from "../_lib/Frame";
+import { RoasteryArt, type RoasteryScene } from "../_lib/roastery-art";
+import { testOnly } from "../_lib/testOnly";
 
-/** Üçüncü taraf görsel yok: kareler token'la çizilmiş küçük ekran sahneleri. */
-function Scene({ bars, title }: { bars: number[]; title: string }) {
-  return (
-    <div className="grid aspect-[16/10] w-full max-w-2xl gap-3 rounded-xl bg-overlay p-5 shadow-raised">
-      <div className="flex items-center gap-1.5">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="size-2.5 rounded-full bg-line-strong" />
-        ))}
-        <span className="ml-3 text-small text-muted">{title}</span>
-      </div>
-      <div className="flex items-end gap-2 rounded-lg bg-surface p-4">
-        {bars.map((h, i) => (
-          <span key={i} className="flex-1 rounded-t-md bg-primary-soft" style={{ height: `${h}%` }} />
-        ))}
-      </div>
-    </div>
-  );
-}
+const art = (scene: RoasteryScene) => <RoasteryArt scene={scene} className="aspect-[16/10] w-full max-w-2xl rounded-xl" />;
 
 const ITEMS: LightboxItem[] = [
-  { id: "a", title: "Rezervasyon Bağlantıları", description: "15, 30 ve 60 dakikalık görüşme kartları.", node: <Scene title="Takvim" bars={[30, 55, 40, 80, 62, 45, 70]} /> },
-  { id: "b", title: "Görev Ayrıntısı", description: "Alt görevler, tarih alanları ve durum hapı.", node: <Scene title="Görevler" bars={[60, 35, 75, 50, 90, 40, 55]} /> },
-  { id: "c", title: "Duyuru Düzenleyici", description: "Kanallara giden bakım duyurusu.", node: <Scene title="Duyurular" bars={[20, 45, 65, 85, 70, 50, 30]} /> },
+  { id: "a", title: "Yamaç Hasadı", description: "Huila, 1.700 m. Yalnız kızaran taneler elle toplanır.", node: art("harvest") },
+  { id: "b", title: "Kurutma Yatakları", description: "Taneler on iki gün boyunca gölgede çevrilir.", node: art("drying") },
+  { id: "c", title: "Kavrum Günü", description: "Salı sabahı, 12 kiloluk tambur. Soğutma tablası dört dakika döner.", node: art("roaster") },
 ];
 
+/* The first frame leads the gallery; the others share the row under it. */
 function Demo() {
   const box = useLightbox(ITEMS.length);
   return (
-    <Frame width="lg">
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <div className="w-[min(100vw-2rem,30rem)]">
+      <ul className="grid grid-cols-2 gap-3">
         {ITEMS.map((item, i) => (
-          <li key={item.id} className="min-w-0">
+          <li key={item.id} className={i === 0 ? "col-span-2 min-w-0" : "min-w-0"}>
             <button
               type="button"
               onClick={() => box.show(i)}
-              className="grid w-full gap-2 rounded-xl border border-line bg-surface p-2 text-left text-small text-strong transition-colors hover:bg-surface-sunken"
+              className="group relative block w-full overflow-hidden rounded-xl bg-surface-sunken text-left outline-none focus-visible:ring-2 focus-visible:ring-line-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface active:scale-[0.99] motion-safe:transition-transform"
             >
-              <span aria-hidden className="pointer-events-none block min-w-0 overflow-hidden rounded-lg">
-                {item.node}
+              <span aria-hidden className="block motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-105 group-focus-visible:scale-105">
+                <RoasteryArt scene={(["harvest", "drying", "roaster"] as const)[i]} className={i === 0 ? "block aspect-[21/9] w-full" : "block aspect-[2/1] w-full"} />
               </span>
-              <span className="truncate px-1">{item.title}</span>
+              <span className="absolute bottom-2 left-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1.5 rounded-full bg-overlay px-3 py-1.5 text-small font-medium text-strong shadow-raised">
+                <span className="truncate">{item.title}</span>
+                <Maximize2 aria-hidden className="size-3.5 shrink-0 text-muted" />
+              </span>
             </button>
           </li>
         ))}
       </ul>
       <MediaLightbox items={ITEMS} {...box.props} />
-    </Frame>
+    </div>
   );
 }
 
@@ -63,7 +53,7 @@ const meta = {
       story: { inline: false, iframeHeight: 640 },
       description: {
         component:
-          "Galerideki kareyi sayfanın üstünde büyük gösterir: yerel `<dialog>`, zemin solar, kart 0,97 ölçek ve 8 px aşağıdan yükselir. ← / → ve Önceki/Sonraki ile gezilir, konum (\"2 / 3\") canlı bölgede, Escape kapatır ve odak açan karta döner. Görsel, sessiz video ya da canlı sahne. Sakin Akış turu.",
+          "Galerideki kareyi sayfanın üstünde büyük gösterir: yerel `<dialog>`, zemin solar, kart 0,97 ölçek ve 8 px aşağıdan yükselir. ← / → ve Önceki/Sonraki ile gezilir, konum (\"2 / 3\") canlı bölgede, Escape kapatır ve odak açan karta döner. Görsel, sessiz video ya da canlı sahne.",
       },
     },
   },
@@ -76,20 +66,20 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const opener = canvas.getByRole("button", { name: /Görev Ayrıntısı/ });
+    const opener = canvas.getByRole("button", { name: /Kurutma Yatakları/ });
     await userEvent.click(opener);
-    const dialog = await canvas.findByRole("dialog", { name: "Görev Ayrıntısı" });
+    const dialog = await canvas.findByRole("dialog", { name: "Kurutma Yatakları" });
     await expect(within(dialog).getByText("2 / 3")).toBeInTheDocument();
     await userEvent.keyboard("{ArrowRight}");
-    await waitFor(() => expect(canvas.getByRole("dialog", { name: "Duyuru Düzenleyici" })).toBeInTheDocument());
+    await waitFor(() => expect(canvas.getByRole("dialog", { name: "Kavrum Günü" })).toBeInTheDocument());
     await userEvent.click(within(dialog).getByRole("button", { name: "Sonraki" }));
-    await waitFor(() => expect(canvas.getByRole("dialog", { name: "Rezervasyon Bağlantıları" })).toBeInTheDocument());
+    await waitFor(() => expect(canvas.getByRole("dialog", { name: "Yamaç Hasadı" })).toBeInTheDocument());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(canvas.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(opener).toHaveFocus());
-  },
+  }),
 };
 
 const CLIP: LightboxItem[] = [

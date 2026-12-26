@@ -29,7 +29,7 @@ function ShipOptions() {
       value={v}
       onValueChange={setV}
       options={[
-        { value: "kargo", title: "Kargo ile Gönder", description: "Ertesi gün kapıda; 400 ₺ üzeri ücretsiz.", badge: "Önerilen" },
+        { value: "kargo", title: "Kargo ile Gönder", description: "Ertesi gün kapıda; ₺400 üzeri ücretsiz.", badge: "Önerilen" },
         { value: "kafe", title: "Kafeden Teslim Al", description: "Bornova şubesinde hazır olunca haber veririz." },
         { value: "kurye", title: "Aynı Gün Kurye", description: "Yalnız İzmir içi.", locked: { reason: "Bu adrese kurye hizmeti yok." } },
       ]}
@@ -57,7 +57,7 @@ function RoastLevers() {
   return (
     <LeverGrid label="Kavurma Kolları" className="sm:grid-cols-3 xl:grid-cols-3">
       <LeverCard title="Hafta Sonu Kavurmayı Artır" effect="+%6 Ciro" effectNote="tahmini" progress={0.7} progressLabel="Etki Güveni" checked={!!on.a} onCheckedChange={set("a")} icon={<Coffee />} description="Cumartesi ikinci parti." />
-      <LeverCard title="Kargo Eşiğini Düşür" effect="+%3 Sipariş" effectNote="tahmini" progress={0.45} progressLabel="Etki Güveni" checked={!!on.b} onCheckedChange={set("b")} icon={<Truck />} description="Eşik 400 ₺ yerine 350 ₺." />
+      <LeverCard title="Kargo Eşiğini Düşür" effect="+%3 Sipariş" effectNote="tahmini" progress={0.45} progressLabel="Etki Güveni" checked={!!on.b} onCheckedChange={set("b")} icon={<Truck />} description="Eşik ₺400 yerine ₺350." />
       <LeverCard title="Yeni Kafe Ortaklığı" effect="+%9 Ciro" effectNote="tahmini" progress={0.25} progressLabel="Etki Güveni" checked={!!on.c} onCheckedChange={set("c")} icon={<Store />} description="Karşıyaka için görüşme." />
     </LeverGrid>
   );

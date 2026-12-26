@@ -13,7 +13,7 @@ const meta = {
       story: { inline: false, height: "720px" },
       description: {
         component:
-          "Tek fiziksel ürün satan tanıtım sayfası: galeri, satın alma kutusu (telefonda alt çubuk), kutu içeriği, özellik tablosu, önceki modelle karşılaştırma, sorular. “Satın Al” ödeme örneğini açar. Kurgusal marka, örnek veriler.\n\nBileşenler: `segmented-control`, `number-field`, `money`, `trust-line`, `wallpaper`, `pattern-bg`, `art-mat`, `key-value-list`, `data-table`, `accordion`, `input`.",
+          "Tek fiziksel ürün satan tanıtım sayfası: ışığı kısılıp açılan oda görseliyle galeri, satın alma kutusu (telefonda alt çubuk), kutu içeriği, özellik tablosu, önceki modelle karşılaştırma, sorular. “Satın Al” ödeme örneğini açar. Kurgusal marka, örnek veriler.\n\nBileşenler: `segmented-control`, `number-field`, `money`, `trust-line`, `wallpaper`, `pattern-bg`, `art-mat`, `key-value-list`, `data-table`, `accordion`, `input`.",
       },
     },
   },

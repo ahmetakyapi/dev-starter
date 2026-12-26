@@ -3,6 +3,7 @@ import { Bean, Coffee, Flame, Package, Store, Truck } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { Marquee } from "@/components/ui/marquee";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const LOGOS = [
   { name: "Bornova Kitap Kafe", Glyph: Coffee },
@@ -46,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Gerçek liste bir kez okunur; kopya erişilebilirlik ağacında yok.
     await expect(canvas.getAllByRole("list", { name: "Müşterilerimiz" })).toHaveLength(1);
@@ -60,7 +61,7 @@ export const Default: Story = {
     await userEvent.click(toggle);
     await expect(toggle).toHaveAccessibleName("Şeridi Sürdür");
     await expect(canvasElement.querySelector(".ui-marquee")).toHaveAttribute("data-paused");
-  },
+  }),
 };
 
 export const Reverse: Story = {

@@ -3,6 +3,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { Rating, RatingInput } from "@/components/ui/rating";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { DISABLED_CONTRAST_EXEMPT, settle } from "./_settle";
+import { testOnly } from "../_lib/testOnly";
 
 const WORDS = ["Çok Kötü", "Kötü", "Orta", "İyi", "Mükemmel"] as const;
 
@@ -43,7 +44,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("radiogroup", { name: "Siparişi Puanla" })).toBeInTheDocument();
     const four = canvas.getByRole("radio", { name: "5 üzerinden 4 yıldız, İyi" });
@@ -54,7 +55,7 @@ export const Default: Story = {
     // Seçili yıldıza yeniden basmak seçimi kaldırır.
     await userEvent.click(canvas.getByRole("radio", { name: "5 üzerinden 5 yıldız, Mükemmel" }));
     await expect(canvas.getByRole("radio", { name: "5 üzerinden 5 yıldız, Mükemmel" })).not.toBeChecked();
-  },
+  }),
 };
 
 export const HalfStars: Story = {

@@ -821,6 +821,10 @@
   .ds-search-trigger:hover { border-color: color-mix(in oklab, var(--ds-ink) 40%, transparent); }
   .ds-search-trigger:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 1px; }
   .ds-search-trigger svg { flex: none; }
+  .ds-bar-search { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; margin-left: auto; padding: 0 12px; border: 1px solid var(--ds-line-strong); border-radius: 999px; background: var(--ds-field, transparent); color: var(--ds-ink); font: 500 13px/1 "Inter", sans-serif; cursor: pointer; }
+  .ds-bar-search::before { content: ""; position: absolute; inset: -6px -4px; }
+  .ds-bar-search:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 1px; }
+  .ds-bar-search svg { width: 15px; height: 15px; }
   .ds-search-trigger span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .ds-search-trigger kbd, .ds-search kbd { font: 500 11px/1 "Inter", sans-serif; padding: 3px 5px; border-radius: 5px; border: 1px solid var(--ds-line-strong); color: var(--ds-muted); }
 

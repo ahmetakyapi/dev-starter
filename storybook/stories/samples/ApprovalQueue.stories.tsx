@@ -61,6 +61,8 @@ export const RedDialog: Story = {
     const body = within(document.body);
     await expect(await body.findByRole("dialog", { name: "Talebi Reddet" })).toBeInTheDocument();
     await expect(body.getByText("Önerilen")).toBeInTheDocument();
+    // A request that fits the budget cannot be rejected for breaking it.
+    await expect(body.queryByText("Takım Bütçesini Aşıyor")).toBeNull();
   },
 };
 

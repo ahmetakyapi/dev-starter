@@ -3,6 +3,7 @@ import { Hash, Mail, Receipt } from "lucide-react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { RequirementList, type Requirement } from "@/components/ui/requirement-list";
+import { testOnly } from "../_lib/testOnly";
 
 const START: Requirement[] = [
   { id: "mail", name: "E-posta", icon: <Mail />, status: "connected" },
@@ -41,10 +42,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Şablon Gerekenleri",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("1 bağlantı eksik")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Ekip Sohbeti Uygulamasını Bağla" }));
     await expect(canvas.getByText("Hepsi bağlı")).toBeInTheDocument();
-  },
+  }),
 };

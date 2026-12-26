@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowUpRight, Check, CreditCard, Wifi } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { ShowcaseCard, ShowcasePanel, ShowcaseStrip } from "@/components/ui/showcase-strip";
+import { testOnly } from "../_lib/testOnly";
 
 function PaymentCard() {
   return (
@@ -66,7 +67,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanın altında 3-4 uzun panel: atmosferik zemin, ortasında havada duran küçük bir ürün parçası (`ShowcaseCard`). İnce imleçte panelin üstüne gelince parça 4 piksel yükselir; hareketi azaltanda durur. Telefonda şerit yatay kayar ve kenetlenir, sonraki panel yarım görünür; kayan şeridin kendisidir, sayfa taşmaz. Şerit klavyeyle odaklanan adlı bir bölgedir. Işıltı turu, 10 Aralık 2026.",
+          "Kahramanın altında 3-4 uzun panel: atmosferik zemin, ortasında havada duran küçük bir ürün parçası (`ShowcaseCard`). İnce imleçte panelin üstüne gelince parça 4 piksel yükselir; hareketi azaltanda durur. Telefonda şerit yatay kayar ve kenetlenir, sonraki panel yarım görünür; kayan şeridin kendisidir, sayfa taşmaz. Şerit klavyeyle odaklanan adlı bir bölgedir.",
       },
     },
   },
@@ -96,7 +97,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Dört Sahne",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const region = canvas.getByRole("region", { name: "Ürün Sahneleri" });
     await expect(region).toHaveAttribute("tabindex", "0");
@@ -107,7 +108,7 @@ export const Default: Story = {
     await expect(region).toHaveFocus();
     // Sayfa taşmıyor: kayan yalnız şeridin kendisi.
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth + 1);
-  },
+  }),
 };
 
 export const Captions: Story = {

@@ -21,6 +21,10 @@ import { cn } from "../utils";
  * çizilir, sayfa ortasında yenilenince de ilk karede doğru durumdadır
  * (efekt içinde setState yok). Hareketi azaltan kullanıcıda anında.
  *
+ * `yieldTo`: bu seçicideki öğe (genelde alt bilgi) ekranın üst şeridine
+ * girince menü yukarı çekilir; yoksa sayfa sonunda markanın üstüne biner.
+ * Klavye odağı menüdeyse ya da panel açıksa yerinde kalır.
+ *
  * TELEFON: bağlantılar menü butonunun altında açılan panelde. Esc kapatır
  * ve odağı butona döndürür; panelden Tab ile çıkınca kapanır.
  *
@@ -40,6 +44,8 @@ type DockingNavProps = {
   action?: ReactNode;
   /** Kaç piksel kaydırınca yuvaya otursun. */
   threshold?: number;
+  /** CSS selector of an element the menu must not cover, e.g. the footer. */
+  yieldTo?: string;
   label?: string;
   className?: string;
 };
@@ -49,13 +55,33 @@ const onScroll = (notify: () => void) => {
   return () => window.removeEventListener("scroll", notify);
 };
 
-export function DockingNav({ brand, links, action, threshold = 24, label = "Ana menü", className }: DockingNavProps) {
+export function DockingNav({ brand, links, action, threshold = 24, yieldTo, label = "Ana menü", className }: DockingNavProps) {
   const reduce = useReducedMotion();
   const docked = useSyncExternalStore(onScroll, () => window.scrollY > threshold, () => false);
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+
+  const [yielding, setYielding] = useState(false);
+
+  useEffect(() => {
+    const target = yieldTo ? document.querySelector(yieldTo) : null;
+    if (!target) return;
+    let observer: IntersectionObserver;
+    const watch = () => {
+      observer?.disconnect();
+      // Only the top 96px of the viewport counts: the strip the menu occupies.
+      observer = new IntersectionObserver(([entry]) => setYielding(entry.isIntersecting), { root: document, rootMargin: `0px 0px -${Math.max(window.innerHeight - 96, 0)}px 0px` });
+      observer.observe(target);
+    };
+    watch();
+    window.addEventListener("resize", watch);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", watch);
+    };
+  }, [yieldTo]);
 
   useEffect(() => {
     if (!open) return;
@@ -72,7 +98,13 @@ export function DockingNav({ brand, links, action, threshold = 24, label = "Ana 
   const attached = docked || open;
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top)] z-40 flex justify-center">
+    <header
+      data-yield={(yielding && !open) || undefined}
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top)] z-40 flex justify-center data-yield:not-focus-within:-translate-y-[calc(100%+env(safe-area-inset-top)+1rem)]",
+        !reduce && "transition-[translate] duration-300 ease-[var(--ease-brand)]",
+      )}
+    >
       <div className="pointer-events-auto relative mx-4 max-w-full sm:mx-6">
         <nav
           aria-label={label}

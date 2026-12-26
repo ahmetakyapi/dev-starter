@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useEffect, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { VoiceNote, VoiceNotePlayer } from "@/components/ui/voice-note";
+import { testOnly } from "../_lib/testOnly";
 
 /* Mikrofon yok: düzeyler tohumlu bir dalgadan gelir (hikaye gerçek ses kaydetmez). */
 const dalga = (i: number) => Math.min(1, Math.abs(Math.sin(i * 0.9) * 0.55 + Math.sin(i * 0.31) * 0.35) + 0.08);
@@ -56,7 +57,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Sesli not çubuğu: mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga formu, vazgeç, gönder). Kaydı uygulama yönetir: bileşen `recording` ve `levels` alır, mikrofona kendisi erişmez. `VoiceNotePlayer` kaydedilmiş notun dalgasını, oynat/duraklat butonunu ve süresini gösterir. Durum `aria-live` ile duyurulur, Esc iptal eder. Hikaye gerçek ses kaydetmez. Canlı Karo turu.",
+          "Sesli not çubuğu: mikrofon butonu kayıt çubuğuna açılır (süre sayacı, canlı dalga formu, vazgeç, gönder). Kaydı uygulama yönetir: bileşen `recording` ve `levels` alır, mikrofona kendisi erişmez. `VoiceNotePlayer` kaydedilmiş notun dalgasını, oynat/duraklat butonunu ve süresini gösterir. Durum `aria-live` ile duyurulur, Esc iptal eder. Hikaye gerçek ses kaydetmez.",
       },
     },
   },
@@ -73,7 +74,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("[aria-live]")!;
     await userEvent.click(canvas.getByRole("button", { name: "Sesli Not Kaydet" }));
@@ -96,7 +97,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Sesli Notu Gönder" }));
     await expect(args.onSend).toHaveBeenCalledWith(expect.any(Number));
     await expect(live).toHaveTextContent("Sesli not gönderildi");
-  },
+  }),
 };
 
 function Oynatici() {
@@ -145,3 +146,26 @@ export const Player: Story = {
     await expect(still.getByText("1:15")).toBeInTheDocument();
   },
 };
+
+function Chat() {
+  const [playing, setPlaying] = useState(false);
+  const [at, setAt] = useState(16);
+  useEffect(() => {
+    if (!playing) return;
+    const id = window.setInterval(() => setAt((s) => (s >= 42 ? 0 : s + 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [playing]);
+  return (
+    <div className="grid w-[min(100vw-2rem,25rem)] gap-3 rounded-2xl bg-surface p-4">
+      <p className="max-w-[85%] justify-self-start rounded-2xl rounded-bl-sm bg-overlay px-4 py-2.5 text-base text-strong shadow-raised">Cumartesi teslimatını kaçta alabiliriz?</p>
+      <div className="grid w-[92%] justify-self-end">
+        <VoiceNotePlayer label="Sesli Not, Elif" peaks={TEPELER} durationSec={42} playing={playing} progress={at / 42} onToggle={() => setPlaying((v) => !v)} onSeek={setAt} />
+      </div>
+      <p className="max-w-[85%] justify-self-start rounded-2xl rounded-bl-sm bg-overlay px-4 py-2.5 text-base text-strong shadow-raised">Tamam, 10.30 bizim için uygun.</p>
+      <Kayit onStart={() => undefined} onCancel={() => undefined} onSend={() => undefined} />
+    </div>
+  );
+}
+
+/** A voice note where it lives: between two messages, with the recorder underneath. */
+export const InChat: Story = { name: "Sohbette", parameters: { layout: "centered" }, render: () => <Chat /> };

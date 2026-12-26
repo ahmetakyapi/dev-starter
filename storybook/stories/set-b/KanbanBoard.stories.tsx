@@ -6,6 +6,7 @@ import { KanbanBoard, type KanbanCard, type KanbanColumn } from "@/components/ui
 import { Gallery } from "../_lib/Frame";
 import { GrafikHucre, Sahne } from "../charts/_stage";
 import { BUGUN, SPRINT } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const dueDay = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" });
 
@@ -83,7 +84,7 @@ const kolon = (root: HTMLElement, ad: string) => within(within(root).getByRole("
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("[aria-live]")!;
     const kart = canvas.getByRole("button", { name: /^Fatura E-postasına PDF Eki/ });
@@ -106,7 +107,7 @@ export const Default: Story = {
     await waitFor(() => expect(document.activeElement).toHaveAccessibleName(/^Fatura E-postasına PDF Eki/));
     // Sınırda (3 / 3): sayaç uyarı tonunda ve okunur
     await expect(suruyor.getByText(/sınır 3, sınırda/)).toBeInTheDocument();
-  },
+  }),
 };
 
 export const KeyboardCancel: Story = {

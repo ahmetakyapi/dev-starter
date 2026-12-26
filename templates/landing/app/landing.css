@@ -38,12 +38,25 @@
   .line-mask {
     display: block;
     overflow: clip;
-    padding-bottom: 0.12em;
+    /* Room above for the dot of "İ" and the cap of "Ğ", below for "g": the mask cut them. */
+    padding-block: 0.2em 0.12em;
+    /* Neighbouring margins collapse, so the whole overlap sits in the lower one. */
+    margin-bottom: -0.32em;
+  }
+
+  .line-mask:first-child {
+    margin-top: -0.2em;
+  }
+
+  .line-mask:last-child {
     margin-bottom: -0.12em;
   }
 
+  /* Gradient ink is painted inside the box only: the box takes the same room. */
   .line-rise {
     display: block;
+    padding-block: 0.2em 0.12em;
+    margin-block: -0.2em -0.12em;
   }
 
   @media (prefers-reduced-motion: no-preference) {

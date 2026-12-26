@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { QuickPoll } from "@/components/ui/quick-poll";
+import { testOnly } from "../_lib/testOnly";
 
 const OPTIONS = [
   { id: "kisa", label: "Kısa ve Net Şablon" },
@@ -40,7 +41,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Şablon Kararı",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText(/sonuçlar oy verince görünür/)).toBeInTheDocument();
     const opt = canvas.getByRole("button", { name: /^Kısa ve Net Şablon/ });
@@ -48,5 +49,5 @@ export const Default: Story = {
     await expect(opt).toHaveAccessibleName(/%60, 3 oy, senin oyun/);
     await userEvent.click(canvas.getByRole("button", { name: /^Telefonla Arayalım/ }));
     await expect(opt).toHaveAttribute("aria-pressed", "false");
-  },
+  }),
 };

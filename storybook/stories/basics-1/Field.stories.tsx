@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { Field } from "@/components/ui/Field";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Temel/Form Alanı",
@@ -35,11 +36,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const input = within(canvasElement).getByLabelText("E-posta");
     await userEvent.type(input, "ahmet@ozdemir.example");
     await expect(input).toHaveValue("ahmet@ozdemir.example");
-  },
+  }),
 };
 
 export const Hint: Story = {

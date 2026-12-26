@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Üretilen görselin yeri: üretim sürerken nokta ızgarasında ortadan dışa bir dalga geçer, “Görsel üretiliyor” parıldar ve kalan süre geri sayar (sıfırda “Az kaldı”, altına inmez). Görsel gelince ortadan dışa yumuşak kenarlı maskeyle açılır. Oran baştan verilir, sayfa zıplamaz. Hareket azaltmada dalga durur, görsel solarak gelir. Ajan Panosu turu, 15 Aralık 2026.",
+          "Üretilen görselin yeri: üretim sürerken nokta ızgarasında ortadan dışa bir dalga geçer, “Görsel üretiliyor” parıldar ve kalan süre geri sayar (sıfırda “Az kaldı”, altına inmez). Görsel gelince ortadan dışa yumuşak kenarlı maskeyle açılır. Oran baştan verilir, sayfa zıplamaz. Hareket azaltmada dalga durur, görsel solarak gelir.",
       },
     },
   },
@@ -103,3 +103,27 @@ export const Reveal: Story = {
     await expect(canvas.getByRole("img", { name: "Kıyıda gün batımı, kare kesim" })).toBeInTheDocument();
   },
 };
+
+/** The finished picture with its prompt; asking again runs the wave and reveals it anew. */
+function Regenerate() {
+  const [busy, setBusy] = useState(false);
+  return (
+    <div className="grid w-64 gap-3 rounded-xl bg-overlay p-3 shadow-raised">
+      <GenerationFrame status={busy ? "generating" : "done"} src={IMAGE} eta={3} ratio="4/3" alt="Kıyıda gün batımı, yatay kesim" />
+      <p className="text-small text-body">Kıyıda gün batımı, düz renkler</p>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => {
+          setBusy(true);
+          window.setTimeout(() => setBusy(false), 2400);
+        }}
+        className="min-h-11 cursor-pointer rounded-lg bg-cta text-small font-medium text-on-brand shadow-cta transition-[scale] active:scale-[0.97] disabled:opacity-60"
+      >
+        Yeniden Üret
+      </button>
+    </div>
+  );
+}
+
+export const InUse: Story = { name: "İstemle Birlikte", parameters: { layout: "centered" }, render: () => <Regenerate /> };

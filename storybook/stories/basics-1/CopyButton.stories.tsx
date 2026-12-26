@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { CopyButton } from "@/components/ui/copy-button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /* Pano iframe'de çoğu zaman izinsiz: hikayeler sonucu bilinen bir taklitle sınar. */
 function mockClipboard(ok: boolean) {
@@ -40,11 +41,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan (İkon)",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Davet Bağlantısını Kopyala" }));
     await expect(await canvas.findByRole("status")).toHaveTextContent("Kopyalandı");
-  },
+  }),
 };
 
 export const WithText: Story = {
@@ -97,5 +98,19 @@ export const AllVariants: Story = {
         </div>
       </Cell>
     </Gallery>
+  ),
+};
+
+export const InUse: Story = {
+  name: "Davet Kartında",
+  render: () => (
+    <div className="w-72 rounded-xl bg-overlay p-4 shadow-raised">
+      <p className="text-base font-semibold text-strong">Ekibini Panoya Davet Et</p>
+      <p className="mt-1 text-small text-muted">Bağlantıyı alan herkes katılır.</p>
+      <code className="mt-3 block truncate rounded-md bg-surface-sunken px-3 py-2.5 font-mono text-small text-body">pano.ozdemir.example/7KQ2</code>
+      <CopyButton value={LINK} tone="primary" copiedFill className="mt-3 w-full justify-center">
+        Bağlantıyı Kopyala
+      </CopyButton>
+    </div>
   ),
 };

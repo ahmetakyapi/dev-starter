@@ -3,6 +3,7 @@ import { Archive, Inbox, MailPlus, Search, Tag, Trash2, Users } from "lucide-rea
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { ToolPolicyList, defaultToolPolicies, type PolicyGroup, type ToolPolicy } from "@/components/ui/tool-policy-list";
+import { testOnly } from "../_lib/testOnly";
 
 const GROUPS: PolicyGroup[] = [
   {
@@ -46,7 +47,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ajanın her aracı için kalıcı izin düzeyi: İzin Ver, Sor (her çağrıda insan onayı), Otomatik (onaysız). Okuyan ve yazan/silen araçlar ayrı gruplarda; grup başlığı hepsini birden ayarlar. Güvenli başlangıç `defaultToolPolicies`: okuyan İzin Ver, yazan Sor. Yazan araçta Otomatik seçilince uyarı satırı çıkar. Politika sunucuda saklanır ve orada uygulanır (`rules/agentic-ui.md` § 2). Sakin Akış turu.",
+          "Ajanın her aracı için kalıcı izin düzeyi: İzin Ver, Sor (her çağrıda insan onayı), Otomatik (onaysız). Okuyan ve yazan/silen araçlar ayrı gruplarda; grup başlığı hepsini birden ayarlar. Güvenli başlangıç `defaultToolPolicies`: okuyan İzin Ver, yazan Sor. Yazan araçta Otomatik seçilince uyarı satırı çıkar. Politika sunucuda saklanır ve orada uygulanır (`rules/agentic-ui.md` § 2).",
       },
     },
   },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("combobox", { name: "Talep Ara izni" })).toHaveValue("allow");
     await expect(canvas.getByRole("combobox", { name: "Talebi Sil izni" })).toHaveValue("ask");
@@ -69,5 +70,5 @@ export const Default: Story = {
     await expect(canvas.getByRole("combobox", { name: "Yazan ve Silen Araçlar: hepsi" })).toHaveValue("mixed");
     await userEvent.selectOptions(canvas.getByRole("combobox", { name: "Yazan ve Silen Araçlar: hepsi" }), "ask");
     await expect(canvas.queryByText("Bu araç onay beklemeden çalışır.")).not.toBeInTheDocument();
-  },
+  }),
 };

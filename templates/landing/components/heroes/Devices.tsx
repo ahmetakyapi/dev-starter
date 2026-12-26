@@ -3,6 +3,7 @@ import { DeviceFrame, DeviceRow } from "@/components/ui/device-frame";
 import { GlossArc, GlossTile } from "@/components/ui/gloss-tile";
 import { Wallpaper } from "@/components/ui/wallpaper";
 import { hero, heroScenes, SAMPLE_NOTE, type HeroProps, type HeroScene } from "@/lib/content";
+import { SchoolSend, type SendCopy } from "./SchoolSend";
 import { HeroActions } from "./shared";
 
 const ARC_ICONS: Record<string, LucideIcon> = {
@@ -19,6 +20,9 @@ const ARC_ICONS: Record<string, LucideIcon> = {
 const ARC_TONES = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart-6"] as const;
 
 /**
+ * `scene.send` verilince telefonlar kilit ekranıdır: öğretmen bir kez yazar,
+ * bildirim üç veliye birden düşer (`SchoolSend`).
+ *
  * devices: koyu gece sahnesi (temayla dönmez), ortalı künye + başlık + iki
  * eylem, altında yan yana üç telefon (`DeviceRow`; telefonda yalnız
  * ortadaki): solda zamanında biten iş halkası, ortada ana ekranın sayıları, sağda
@@ -33,12 +37,35 @@ const ARC_TONES = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5", "chart
  * Sahne süs; telefon içerikleri `inert` (bağlantı yok, odak almaz), anlam
  * `DeviceRow` etiketinde. Sayılar ÖRNEK. Başlık (LCP) düz metin.
  */
-export function DevicesHero({ copy, scene }: HeroProps<HeroScene<"devices">>) {
+export function DevicesHero({ copy, scene }: HeroProps<HeroScene<"devices"> & { send?: SendCopy }>) {
   const c = { ...hero, ...copy };
   const d = scene ?? heroScenes.devices;
   const tiles = d.arc.map((name, index) => ({ icon: ARC_ICONS[name] ?? Inbox, tone: ARC_TONES[index % ARC_TONES.length] }));
   const TipIcon = tiles[0]?.icon ?? Inbox;
   const angle = Math.round((d.score.value / 100) * 360);
+  if (scene?.send) {
+    return (
+      <section id="ust" aria-label="Giriş" className="scene-hero relative isolate overflow-hidden bg-strong">
+        <div aria-hidden className="school-room absolute inset-0 -z-10" />
+        <style href="hero-school-room" precedence="default">{`.school-room { background: radial-gradient(70% 80% at 76% 70%, color-mix(in oklab, var(--primary) 46%, var(--chart-ink)), color-mix(in oklab, var(--primary) 16%, var(--chart-ink)) 70%); }`}</style>
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 content-start gap-x-10 gap-y-7 px-4 pt-10 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:pt-12">
+          <div className="order-1 min-w-0 lg:order-none">
+            <p className="inline-flex items-center gap-2 rounded-full bg-on-brand/10 py-1 pr-3 pl-1 text-small text-on-brand ring-1 ring-on-brand/20 ring-inset">
+              <span className="rounded-full bg-on-brand px-2 py-0.5 text-micro font-semibold text-chart-ink">{d.badge}</span>
+              {d.badgeText}
+            </p>
+            <h1 className="mt-5 text-display font-medium text-balance text-on-brand">
+              {c.title.map((line) => <span key={line.text} className="block">{line.text}</span>)}
+            </h1>
+            <p className="mt-4 text-read text-on-brand/80 text-pretty">{c.description}</p>
+            <HeroActions primary={c.primary} secondary={c.secondary} tone="media" className="mt-6" />
+          </div>
+          <SchoolSend copy={scene.send} />
+          <p className="absolute top-3 right-4 rounded-full bg-on-brand/15 px-2.5 py-1 text-micro font-medium text-on-brand">{SAMPLE_NOTE}</p>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="ust" aria-label="Giriş" className="scene-hero relative isolate overflow-hidden bg-strong">
       <Wallpaper scene="mesh" className="absolute inset-0 -z-10" />

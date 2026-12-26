@@ -1,29 +1,6 @@
 "use client";
 
-import {
-  ArrowRight,
-  Bell,
-  Bot,
-  FlaskConical,
-  GitBranch,
-  GitFork,
-  LayoutTemplate,
-  LayoutDashboard,
-  ListChecks,
-  Plus,
-  ScrollText,
-  Settings,
-  Sparkles,
-  Star,
-  Upload,
-  UserCheck,
-  Users,
-  Workflow,
-  Zap,
-  Clock,
-  type LucideIcon,
-  Loader2,
-} from "lucide-react";
+import { ArrowRight, Bell, Bot, Clock, FlaskConical, GitBranch, GitFork, LayoutDashboard, LayoutTemplate, ListChecks, Loader2, Plug, Plus, ScrollText, Settings, Sparkles, Star, Upload, UserCheck, Users, Workflow, Zap, type LucideIcon } from "lucide-react";
 import { useMemo, useState, type ReactNode, useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
@@ -40,6 +17,7 @@ import { Toaster, toast } from "@/components/ui/toast";
 import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId } from "./_p3-shared";
 import type { SideView } from "./_live-shell";
 import { FLOW_PLACES } from "./_p3-places";
+import { FlowDiagram, PlayFlow, useFlowRun, type FlowNode } from "./_template-flow";
 
 /**
  * Şablon galerisi (ad, metin, ikon ve
@@ -313,13 +291,17 @@ function Stat({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
-function AppPair({ apps }: { apps: readonly [AppId, AppId] }) {
-  return (
-    <span className="flex items-center gap-1.5">
-      <AppTile id={apps[0]} />
-      <AppTile id={apps[1]} />
-    </span>
-  );
+/** The flow's nodes: the two apps it connects stand at both ends, the steps in between. */
+function flowNodes(t: Template): FlowNode[] {
+  return t.steps.map((step, i) => {
+    const app = i === 0 ? t.apps[0] : i === t.steps.length - 1 ? t.apps[1] : null;
+    return {
+      icon: app ? APPS[app].icon : KIND[step.kind].icon,
+      label: app ? APPS[app].name : KIND[step.kind].label,
+      tile: KIND[step.kind].tile,
+      shape: i === 0 ? "start" : step.kind === "logic" && !app ? "branch" : step.kind === "human" ? "person" : "step",
+    };
+  });
 }
 
 function Meta({ t }: { t: Template }) {
@@ -339,17 +321,14 @@ function Meta({ t }: { t: Template }) {
   );
 }
 
-/** Öne çıkan kart: renkli bantta iki uygulama karosu ve ok. The week's pick is large (`lead`); the others are rows beside it. */
-function FeaturedCard({ t, lead, onOpen }: { t: Template; lead?: boolean; onOpen: () => void }) {
+/** Öne çıkan kart: kendi akış diyagramını oynatır. The week's pick is large (`lead`); the others are rows beside it. */
+function FeaturedCard({ t, lead, missing, onOpen }: { t: Template; lead?: boolean; missing: number; onOpen: () => void }) {
+  const { run, play, card } = useFlowRun();
+  const titleId = `featured-${t.id}`;
   return (
-    <article className={cn("relative flex min-w-0 overflow-hidden rounded-xl border border-line bg-overlay shadow-raised transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface", lead ? "flex-col @4xl:row-span-2" : "max-sm:flex-col")}>
-      <div aria-hidden className={cn("flex shrink-0 items-center justify-center gap-3 bg-primary-wash", lead ? "h-32 @4xl:h-auto @4xl:min-h-32 @4xl:flex-1" : "h-20 sm:h-auto sm:w-32 sm:gap-2")}>
-        <AppTile id={t.apps[0]} className={lead ? "size-14" : "size-9"} />
-        <ArrowRight className="size-4 text-primary-ink" />
-        <AppTile id={t.apps[1]} className={lead ? "size-14" : "size-9"} />
-      </div>
-      <div className={cn("flex min-w-0 flex-col gap-2 p-4", lead ? "@4xl:p-5" : "flex-1")}>
-        <h3 className={cn("flex items-center gap-2 font-semibold text-strong", lead ? "text-title" : "text-read")}>
+    <article {...card} className={cn("relative flex min-w-0 overflow-hidden rounded-xl border border-line bg-overlay shadow-raised transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface", lead ? "flex-col @4xl:row-span-2" : "flex-col")}>
+      <div className={cn("order-2 flex min-w-0 flex-col gap-2 p-4", lead ? "@4xl:p-5" : "flex-1")}>
+        <h3 id={titleId} className={cn("flex items-center gap-2 font-semibold text-strong", lead ? "text-title" : "text-read")}>
           <button type="button" onClick={onOpen} className="text-left outline-none after:absolute after:inset-0">
             {t.title}
           </button>
@@ -360,32 +339,47 @@ function FeaturedCard({ t, lead, onOpen }: { t: Template; lead?: boolean; onOpen
           ) : null}
         </h3>
         <p className="line-clamp-2 text-small leading-relaxed text-muted">{t.description}</p>
-        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-2">
           <Meta t={t} />
-          <span className="shrink-0 text-small font-semibold text-primary-ink">Şablonu Kullan</span>
+          {/* Says what a press on the card does; using it happens in the detail. */}
+          <span className="ml-auto flex shrink-0 items-center gap-2.5 text-small">
+            {missing > 0 ? <span className="text-muted">{missing} Bağlantı Eksik</span> : null}
+            <span className="flex items-center gap-1 font-semibold text-primary-ink">
+              İncele <ArrowRight aria-hidden className="size-3.5" />
+            </span>
+          </span>
         </div>
+      </div>
+      <div className={cn("order-1 flex items-center gap-3 bg-primary-wash", lead ? "min-h-40 px-6 pt-6 pb-10 @4xl:flex-1" : "h-20 px-4")}>
+        <FlowDiagram nodes={flowNodes(t)} run={run} size={lead ? "lg" : "sm"} className="min-w-0 flex-1" />
+        <PlayFlow onPlay={play} describedBy={titleId} className={lead ? "absolute top-3 right-3" : ""} />
       </div>
     </article>
   );
 }
 
 function GridCard({ t, onOpen }: { t: Template; onOpen: () => void }) {
+  const { run, play, card } = useFlowRun();
+  const titleId = `template-${t.id}`;
   return (
-    <article className="relative flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-overlay p-4 shadow-raised transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface">
-      <div className="flex items-center justify-between gap-2">
-        <AppPair apps={t.apps} />
-        {t.isNew ? <Badge tone="success">Yeni</Badge> : null}
-      </div>
-      <div className="min-w-0">
-        <h3 className="text-read font-semibold text-strong">
-          <button type="button" onClick={onOpen} className="text-left outline-none after:absolute after:inset-0">
+    <article {...card} className="relative flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-overlay p-4 shadow-raised transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus focus-within:outline-solid hover:bg-surface">
+      <div className="order-2 min-w-0">
+        <h3 id={titleId} className="flex items-start gap-2 text-read font-semibold text-strong">
+          <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left outline-none after:absolute after:inset-0">
             {t.title}
           </button>
         </h3>
         <p className="mt-1 line-clamp-2 text-small leading-relaxed text-muted">{t.description}</p>
       </div>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-1">
-        <Badge tone="neutral">{t.category}</Badge>
+      <div className="order-1 flex items-center gap-3 rounded-lg bg-surface p-3">
+        <FlowDiagram nodes={flowNodes(t)} run={run} size="md" className="min-w-0 flex-1" />
+        <PlayFlow onPlay={play} describedBy={titleId} />
+      </div>
+      <div className="order-3 mt-auto flex items-center justify-between gap-3 pt-1">
+        <span className="flex flex-wrap gap-1.5">
+          <Badge tone="neutral">{t.category}</Badge>
+          {t.isNew ? <Badge tone="success">Yeni</Badge> : null}
+        </span>
         <Meta t={t} />
       </div>
     </article>
@@ -442,6 +436,7 @@ function TemplateDialog({
     icon: <AppGlyph id={id} />,
     status: connected.has(id) ? "connected" : "missing",
   }));
+  const next = items.find((i) => i.status === "missing");
   const missing = items.filter((i) => i.status === "missing").length;
   return (
     <Dialog
@@ -458,10 +453,18 @@ function TemplateDialog({
           <Button variant="secondary" onClick={onClose} data-autofocus>
             Kapat
           </Button>
-          <Button variant="brand" disabled={missing > 0} aria-describedby="sablon-eksik" onClick={() => t && onUse(t)}>
-            <ArrowRight aria-hidden />
-            Şablonu Kullan
-          </Button>
+          {/* While something is missing, the main action is the way to fix it, not a dead button. */}
+          {next ? (
+            <Button variant="brand" aria-describedby="sablon-eksik" onClick={() => onConnect(next.id as AppId)}>
+              <Plug aria-hidden />
+              {next.name} Bağlantısını Kur
+            </Button>
+          ) : (
+            <Button variant="brand" aria-describedby="sablon-eksik" onClick={() => t && onUse(t)}>
+              <ArrowRight aria-hidden />
+              Şablonu Kullan
+            </Button>
+          )}
         </>
       }
     >
@@ -665,7 +668,7 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
         <div className="@container mt-3">
           <div className="grid gap-3 @4xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             {featured.map((t, i) => (
-              <FeaturedCard key={t.id} t={t} lead={i === 0} onOpen={() => setOpenId(t.id)} />
+              <FeaturedCard key={t.id} t={t} lead={i === 0} missing={t.requires.filter((id) => !connected.has(id)).length} onOpen={() => setOpenId(t.id)} />
             ))}
           </div>
         </div>

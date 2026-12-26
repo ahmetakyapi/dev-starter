@@ -14,6 +14,7 @@ import { Switch } from "@/components/ui/switch";
 import { Toaster, toast } from "@/components/ui/toast";
 import type { ShellNavGroup } from "@/components/ui/app-shell";
 import { cn } from "@/lib/utils";
+import { MarginBridge } from "./_forecast-bridge";
 import { BrandMark, MetricStrip, Page, PageHead, Panel, SampleStamp, Shell } from "./_dashboards";
 import type { SideView } from "./_live-shell";
 
@@ -81,6 +82,7 @@ export function TahminSenaryoPage() {
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string | undefined>();
   const [compare, setCompare] = useState(true);
+  const [lit, setLit] = useState<string | null>(null);
 
   const idx = period === "eki" ? 6 : 8;
   const ramp = RAMP[idx];
@@ -215,6 +217,15 @@ export function TahminSenaryoPage() {
               format={pct}
               names={{ actual: "Gerçekleşen", current: "Mevcut Yol", withChanges: "Değişikliklerle", range: "Olası Aralık" }}
             />
+            <MarginBridge
+              base={base}
+              target={TARGET}
+              levers={LEVERS.map((l) => ({ id: l.id, short: l.short, effect: round1(l.full * ramp), on: on.includes(l.id) }))}
+              lit={lit}
+              onToggle={toggle}
+              onLight={setLit}
+              format={pct}
+            />
           </Panel>
           <section aria-labelledby="kaldiraclar" className="grid gap-3">
             <div>
@@ -225,8 +236,8 @@ export function TahminSenaryoPage() {
             </div>
             <LeverGrid label="Marj Kaldıraçları">
               {LEVERS.map((l) => (
+                <div key={l.id} className="grid" onPointerEnter={() => setLit(l.id)} onPointerLeave={() => setLit(null)} onFocus={() => setLit(l.id)} onBlur={() => setLit(null)}>
                 <LeverCard
-                  key={l.id}
                   title={l.title}
                   effect={`+${pts(round1(l.full * ramp))} puan`}
                   effectNote={l.monthly}
@@ -237,6 +248,7 @@ export function TahminSenaryoPage() {
                   checked={on.includes(l.id)}
                   onCheckedChange={(next) => toggle(l.id, next)}
                 />
+                </div>
               ))}
             </LeverGrid>
           </section>

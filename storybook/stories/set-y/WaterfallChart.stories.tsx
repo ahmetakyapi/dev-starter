@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bir tutarın başından sonuna nasıl geldiği: her adım bir öncekinin bittiği yerden başlar. Geniş yerde kesikli çizgiyle bağlı sütunlar, dar yerde kartın bütün genişliğini kullanan satırlar; uzun adlar ikisinde de döndürülmez. Bitiş hesaplanır, ayrıca verilmez. Eksen sıfırdan başlar; `from` ile kırpılırsa altında yazar. Artış ve düşüş renkten başka işaret ve sözle de söylenir. Boşluk turu, 24 Aralık 2026.",
+          "Bir tutarın başından sonuna nasıl geldiği: her adım bir öncekinin bittiği yerden başlar. Geniş yerde kesikli çizgiyle bağlı sütunlar, dar yerde kartın bütün genişliğini kullanan satırlar; uzun adlar ikisinde de döndürülmez. Bitiş hesaplanır, ayrıca verilmez. Eksen sıfırdan başlar; `from` ile kırpılırsa altında yazar. Artış ve düşüş renkten başka işaret ve sözle de söylenir.",
       },
     },
   },

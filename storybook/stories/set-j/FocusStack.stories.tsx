@@ -3,6 +3,7 @@ import { Bot, Calendar, Mail, Search, Sparkles } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { FocusStack } from "@/components/ui/focus-stack";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const ITEMS = [
   { id: "satis", icon: <Sparkles />, title: "Satış Ajanı", subtitle: "Aday araştırma ve ilk mesaj" },
@@ -39,14 +40,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Ajan Yığını",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const region = within(canvasElement).getByRole("region", { name: "Ajanlar" });
     region.focus();
     await userEvent.keyboard("{ArrowDown}");
     await expect(canvasElement.querySelector("li[aria-current]")).toHaveTextContent("Destek Ajanı");
     await userEvent.keyboard("{End}");
     await expect(canvasElement.querySelector("li[aria-current]")).toHaveTextContent("Haber Ajanı");
-  },
+  }),
 };
 
 export const Auto: Story = {

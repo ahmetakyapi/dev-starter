@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { Reactions } from "@/components/ui/reactions";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Temel/Emoji Tepkileri",
@@ -32,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
     const like = canvas.getByRole("button", { name: "Beğendim: 2 kişi" });
@@ -46,7 +47,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Tepki Ekle" }));
     await userEvent.click(await page.findByRole("button", { name: "Tebrikler" }));
     await expect(await canvas.findByRole("button", { name: "Tebrikler: 1 kişi, sen dahil" })).toBeVisible();
-  },
+  }),
 };
 
 export const Empty: Story = {

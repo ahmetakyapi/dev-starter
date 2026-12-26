@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/spinner";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { Check } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const meta = {
   title: "Bileşenler/Durum ve Geri Bildirim/Yükleniyor Simgesi (Spinner)",
@@ -83,3 +85,34 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+const JOBS = ["Ödeme Alındı", "Fatura Kesiliyor", "Kargo Etiketi Basılıyor", "Müşteriye Haber Veriliyor"];
+
+function Order() {
+  const [done, setDone] = useState(1);
+  useEffect(() => {
+    if (done >= JOBS.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setTimeout(() => setDone((n) => n + 1), 1800);
+    return () => window.clearTimeout(id);
+  }, [done]);
+  return (
+    <div className="grid w-[min(100vw-2rem,22rem)] gap-1 rounded-2xl bg-overlay p-5 shadow-raised">
+      <p className="pb-2 text-read font-semibold text-strong">Sipariş #1043 Hazırlanıyor</p>
+      <ul className="grid gap-1">
+        {JOBS.map((job, i) => (
+          <li key={job} className="flex min-h-9 items-center gap-3 text-base">
+            <span className="grid size-5 place-items-center">
+              {i < done ? <Check aria-hidden className="size-4 text-success" /> : i === done ? <Spinner size="md" label={`${job}: sürüyor`} /> : <span aria-hidden className="size-1.5 rounded-full bg-line-strong" />}
+            </span>
+            <span className={i <= done ? "text-strong" : "text-muted"}>{job}</span>
+          </li>
+        ))}
+      </ul>
+      <Button variant="secondary" size="sm" className="mt-2 justify-self-start" onClick={() => setDone(1)}>
+        Baştan Oynat
+      </Button>
+    </div>
+  );
+}
+
+export const Steps: Story = { name: "Sipariş Adımları", render: () => <Order /> };

@@ -63,6 +63,14 @@ export const Interaction: Story = {
       await expect(canvas.getByRole("button", { name: "Balkon etiketini kaldır" })).toBeInTheDocument();
     });
 
+    await step("Odaya bir tercih çiplerle ekle", async () => {
+      const chip = canvas.getByRole("button", { name: "Deniz Manzarası" });
+      await userEvent.click(chip);
+      await expect(chip).toHaveAttribute("aria-pressed", "true");
+      await expect(canvas.getByRole("img", { name: /Deniz Manzarası/ })).toBeInTheDocument();
+      await expect(canvas.getByRole("button", { name: "Deniz Manzarası etiketini kaldır" })).toBeInTheDocument();
+    });
+
     await step("Doğrulama kodunu yapıştır", async () => {
       await userEvent.click(canvas.getByRole("textbox", { name: "Doğrulama Kodu" }));
       await userEvent.paste("482 913");

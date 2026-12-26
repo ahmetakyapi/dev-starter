@@ -51,6 +51,8 @@ export const Search: Story = {
     const box = await canvas.findByRole("searchbox", { name: "Yardım Ara" });
     await userEvent.type(box, "dkim");
     await waitFor(() => expect(canvas.getByRole("heading", { level: 2, name: "1 Sonuç" })).toBeInTheDocument());
+    // The answer itself appears under the search box, before any click.
+    await expect(canvas.getByRole("article", { name: "Hızlı Yanıt" })).toHaveTextContent("DNS");
     // Arama sürerken kategori kartları gizlenir.
     await expect(canvas.queryByRole("link", { name: "Başlarken" })).toBeNull();
   },

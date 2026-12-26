@@ -2933,3 +2933,33 @@ kısmını da işlevsiz buldu.
   galeri bunu tek satırla söyler, açılan örnek seçilen paletle gelir.
 - Hero'ları marka rengine çekmek için sahneleri değiştirmek: sahnenin rengi o hero'nun kimliği.
 - Çalışmayan düğmeleri silmek: örnek fakirleşirdi; çoğuna işi verildi, maket olan `inert` oldu.
+
+---
+
+## Tek Fikir, Tek Etkileşim (2026-12-26)
+
+Ahmet bütün hero, ekran ve bileşenlerin ödüllü sitelerdeki gibi görsel bütünlük, zevk ve
+etkileşim taşımasını istedi. Seksen sekiz örneğe yan yana bakınca sorun tek tek ekranlar değil
+aynılıktı: çoğu aynı mavi beyaz blok, aynı kart ızgarası, değiştirilebilir bir resim.
+
+**Seçilen:**
+
+- **Her örneğin bir fikri olur ve yalnız ona ait olur.** Sınama: resim başka bir markaya
+  taşınabiliyorsa fikir yoktur. Kargo ürünü paket, nota uygulaması piyano, enerji takibi bina gösterir.
+- **Bir imza etkileşimi.** Ürünü anlatır, görünür bir ipucu taşır, fare, dokunma ve klavyeyle
+  çalışır, dokunulmadan da bitmiş bir hali vardır. İkincisi eklenmez.
+- **Etkileşim veriyi değiştirir, süsü değil.** Binada hat kapanınca grafik ve kayıp tutarı düşer.
+- **Her örnek kendi paletinde açılır** (`examples/palettes.ts`). Palet değerleri aynı on palettir;
+  ziyaretçi seçince hepsi o renge döner.
+- **Çizimler token'dan boyanır** (`color-mix` ile `--primary`): on palet ve iki temada çalışır.
+- **Sahne isteğe bağlıdır** (`scene`): şablonu kuran proje sahnesiz sade düzeni alır.
+- **Galeride bileşen kartı canlıdır.** Tek önizleme belgesi kart kart gezer; dokunmatikte ve veri
+  tasarrufunda resim kalır.
+
+**Seçilmeyen:**
+
+- İmleç izi, kaydırmayı ele geçirme, genel WebGL zemini: ürünü anlatmıyor, kullanımı bozuyor.
+- Örnek galerisindeki sayfa kartlarını da canlı yapmak: 1200 px'lik sayfa kartta okunmaz,
+  üstelik her geçişte ağır bir belge yüklenir.
+- Uygulama ekranlarına sahne eklemek: iş ekranında ödül düzeyi, birbirini açıklayan sayılar ve
+  anında cevaptır, süs değil.

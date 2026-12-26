@@ -131,7 +131,7 @@ export function CandlestickChart({
 
   const price = new Intl.NumberFormat("tr-TR", valueFormat);
   const axis = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: valueFormat.maximumFractionDigits ?? 2 });
-  const compact = new Intl.NumberFormat("tr-TR", { notation: "compact", maximumFractionDigits: 1 });
+  const compact = new Intl.NumberFormat("tr-TR", { notation: "compact", minimumFractionDigits: 0, maximumFractionDigits: 1 });
   const whole = new Intl.NumberFormat("tr-TR");
   const percent = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const fmt = (v: number) => price.format(v) + (unit ? ` ${unit}` : "");

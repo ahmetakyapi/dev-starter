@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { Dial } from "@/components/ui/dial";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Döner Ayar (Dial)",
@@ -31,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const dial = canvas.getByRole("slider", { name: "Sıcaklık" });
     await userEvent.click(dial);
@@ -39,7 +41,7 @@ export const Default: Story = {
     await expect(dial).toHaveAttribute("aria-valuenow", "24");
     await userEvent.keyboard("{End}");
     await expect(dial).toHaveAttribute("aria-valuetext", "30 °C");
-  },
+  }),
 };
 
 export const Panel: Story = {
@@ -56,3 +58,33 @@ export const Panel: Story = {
 };
 
 export const Disabled: Story = { name: "Devre Dışı", args: { disabled: true } };
+
+const PRESETS = [
+  ["Uyku", 18],
+  ["Evde", 22],
+  ["Duş", 25],
+] as const;
+
+function Thermostat() {
+  const [degrees, setDegrees] = useState(22);
+  return (
+    <div className="grid w-64 justify-items-center gap-4 rounded-xl bg-overlay p-5 shadow-raised">
+      <Dial label="Salon Sıcaklığı" min={16} max={30} value={degrees} onValueChange={setDegrees} unit="°C" size={160} />
+      <div role="group" aria-label="Hazır ayarlar" className="grid w-full grid-cols-3 gap-2">
+        {PRESETS.map(([name, value]) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={degrees === value}
+            onClick={() => setDegrees(value)}
+            className="min-h-11 cursor-pointer rounded-lg bg-surface text-small font-medium text-strong transition-[scale] active:scale-[0.96] aria-pressed:bg-primary aria-pressed:text-on-primary"
+          >
+            {name} {value}°
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export const InUse: Story = { name: "Termostatta", render: () => <Thermostat /> };

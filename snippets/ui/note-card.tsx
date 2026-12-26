@@ -133,7 +133,7 @@ export function NoteCard({
           </p>
           <p className="truncate text-small text-muted">
             {author.handle ? <span>@{author.handle} · </span> : null}
-            <time id={timeId} dateTime={date.toISOString()} suppressHydrationWarning={!timeLabel && !now}>
+            <time id={timeId} dateTime={date.toISOString()} suppressHydrationWarning={!timeLabel}>
               {label}
             </time>
           </p>

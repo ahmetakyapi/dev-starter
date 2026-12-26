@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ProductTour, type TourStep } from "@/components/ui/product-tour";
@@ -11,22 +12,38 @@ const STEPS: TourStep[] = [
   { target: "yeni", title: "Yeni Talep", body: "Telefonla gelen talebi buradan kaydet." },
 ];
 
-function Screen({ steps = STEPS, onFinish }: { steps?: readonly TourStep[]; onFinish?: () => void }) {
-  const [open, setOpen] = useState(false);
+const TICKETS = [
+  ["Öğütücü ayarı kaydı", "Alsancak", "Bekliyor"],
+  ["Şube stok aktarımı", "Bornova", "Yanıtlandı"],
+] as const;
+
+function Screen({ steps = STEPS, onFinish, startOpen = false }: { steps?: readonly TourStep[]; onFinish?: () => void; startOpen?: boolean }) {
+  const [open, setOpen] = useState(startOpen);
   const [added, setAdded] = useState(0);
   return (
-    <div className="grid min-h-dvh content-start gap-6 p-6">
+    <div className="grid min-h-dvh content-start gap-4 p-6">
       <div className="flex items-center justify-between gap-3">
-        <div data-tour="arama" className="h-11 min-w-0 flex-1 rounded-md bg-surface-sunken shadow-well sm:max-w-72" />
+        <div data-tour="arama" className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-md bg-surface-sunken px-3 text-base text-muted shadow-well sm:max-w-72">
+          <Search aria-hidden className="size-4 shrink-0" /> Talep ya da Sipariş Ara
+        </div>
         <Button onClick={() => setOpen(true)}>Turu Başlat</Button>
       </div>
-      <div data-tour="ozet" className="grid gap-3 sm:grid-cols-3">
+      <div data-tour="ozet" className="grid grid-cols-3 gap-3">
         {[`Açık Talep ${8 + added}`, "Bugün Çözülen 5", "Ortalama Yanıt 6 dk"].map((t) => (
-          <div key={t} className="rounded-xl bg-overlay p-4 text-title font-semibold text-strong shadow-raised sm:p-5">
+          <div key={t} className="rounded-xl bg-overlay p-3 text-read font-semibold text-strong shadow-raised sm:p-5 sm:text-title">
             {t}
           </div>
         ))}
       </div>
+      <ul className="grid divide-y divide-line-soft rounded-xl bg-surface px-4">
+        {TICKETS.map(([title, shop, state]) => (
+          <li key={title} className="flex items-center gap-3 py-2.5 text-base">
+            <span className="min-w-0 flex-1 truncate text-strong">{title}</span>
+            <span className="text-small text-muted">{shop}</span>
+            <span className="text-small text-body">{state}</span>
+          </li>
+        ))}
+      </ul>
       <div className="flex items-center justify-end gap-3">
         <p role="status" className="min-w-0 text-small text-muted">
           {added ? `Talep #${1042 + added} açıldı.` : ""}
@@ -140,5 +157,16 @@ export const LongTitles: Story = {
     await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth);
     const back = within(dialog).getByRole("button", { name: "Geri" });
     await expect(back.scrollWidth).toBeLessThanOrEqual(back.clientWidth);
+  },
+};
+
+/** The tour already on its way: what a new teammate sees on the first visit. */
+export const Running: Story = {
+  name: "Açık Tur",
+  tags: ["!autodocs"],
+  render: () => <Screen startOpen />,
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await page.findByRole("dialog", { name: "Ara" })).toBeInTheDocument();
   },
 };

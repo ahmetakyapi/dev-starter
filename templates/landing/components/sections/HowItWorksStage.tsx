@@ -34,7 +34,7 @@ export function HowItWorksStage() {
 
   return (
     <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
-      <div className="how-list relative">
+      <div className="how-list relative min-w-0">
         <span aria-hidden className="how-rail absolute top-0 bottom-0 left-0 w-px bg-line-strong">
           <m.span className="absolute inset-0 origin-top bg-primary" style={{ scaleY: scrollYProgress }} />
         </span>
@@ -53,7 +53,7 @@ export function HowItWorksStage() {
         </ol>
       </div>
       <div aria-hidden className="how-sticky lg:col-span-7">
-        <div className="sticky top-[calc(50dvh-10rem)]">
+        <div className="sticky top-[max(5rem,calc(50dvh-15rem))]">
           <FlowScene title={steps.sceneTitle} scene={current.scene} step={active} total={total} animated />
         </div>
       </div>

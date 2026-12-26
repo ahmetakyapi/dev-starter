@@ -5,6 +5,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { WorkspaceSwitcher, type Workspace } from "@/components/ui/workspace-switcher";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const WORKSPACES: Workspace[] = [
   { id: "marina", name: "Marina Otelcilik", subtitle: "Cari Hesaplar" },
@@ -47,14 +48,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: /Çalışma Alanı: Marina Otelcilik/ });
     await userEvent.click(trigger);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(await body.findByRole("menuitemradio", { name: /Notisline/ }));
     await expect(canvas.getByRole("button", { name: /Çalışma Alanı: Notisline/ })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Single: Story = {

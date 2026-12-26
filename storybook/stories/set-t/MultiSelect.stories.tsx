@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { MultiSelect, type MultiSelectOption } from "@/components/ui/multi-select";
+import { testOnly } from "../_lib/testOnly";
 
 const DISTRICTS: MultiSelectOption[] = [
   { value: "kadikoy", label: "Kadıköy", group: "Anadolu Yakası" },
@@ -36,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kapalı listeden aranabilir çoklu seçim: tetikleyicide kaldırılabilir çipler (fazlası `+N`), panelde arama, gruplu ve onay işaretli satırlar, `Tümünü Temizle`. Arama `role=\"combobox\"`, liste `aria-multiselectable` listbox; ok tuşları gezer, Enter seçer ya da kaldırır, boş aramada Backspace son seçimi siler, Escape kapatır. Headless kütüphane yok. Serbest giriş için `tag-input`, tek seçim için `combobox`. Canlı Karo turu.",
+          "Kapalı listeden aranabilir çoklu seçim: tetikleyicide kaldırılabilir çipler (fazlası `+N`), panelde arama, gruplu ve onay işaretli satırlar, `Tümünü Temizle`. Arama `role=\"combobox\"`, liste `aria-multiselectable` listbox; ok tuşları gezer, Enter seçer ya da kaldırır, boş aramada Backspace son seçimi siler, Escape kapatır. Headless kütüphane yok. Serbest giriş için `tag-input`, tek seçim için `combobox`.",
       },
       story: { height: "460px" },
     },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: /Hizmet Bölgeleri/ });
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -104,7 +105,7 @@ export const Default: Story = {
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await expect(trigger).toHaveFocus();
     await expect(canvas.getByRole("button", { name: "Kadıköy seçimini kaldır" })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Overflow: Story = {
@@ -180,5 +181,22 @@ export const RemoveByKeyboard: Story = {
     const trigger = canvas.getByRole("button", { name: /Hizmet Bölgeleri/ });
     await expect(trigger).toHaveFocus();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  },
+};
+
+export const OpenList: Story = {
+  name: "Liste Açık",
+  tags: ["!autodocs"],
+  args: { defaultValue: ["kadikoy", "besiktas"], options: [0, 1, 2, 5, 6].map((i) => DISTRICTS[i]!) },
+  parameters: { layout: "centered" },
+  render: (args) => (
+    <div className="h-[23rem] w-[min(100vw-2rem,22rem)]">
+      <MultiSelect {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /Hizmet Bölgeleri/ }));
+    await expect(canvas.getByRole("listbox", { name: "Hizmet Bölgeleri" })).toBeInTheDocument();
   },
 };

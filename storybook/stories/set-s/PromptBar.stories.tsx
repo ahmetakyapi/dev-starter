@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { BedDouble, Car, Plane, Ticket } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { PromptBar } from "@/components/ui/prompt-bar";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Yapay Zeka/İstem Çubuğu (Prompt)",
@@ -13,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kahramanın ortasında yüzen hap: arama ikonu, giriş, isteğe seçim hapı, koyu gönder ve altından uzanan vurgu yayı. Altında kapsam çipleri (`aria-pressed`): açık olan dolu ve ×, kapalılar soluk ve +. Boşken gönder odağı girişe verir. Manzara turu.",
+          "Kahramanın ortasında yüzen hap: arama ikonu, giriş, isteğe seçim hapı, koyu gönder ve altından uzanan vurgu yayı. Altında kapsam çipleri (`aria-pressed`): açık olan dolu ve ×, kapalılar soluk ve +. Boşken gönder odağı girişe verir.",
       },
     },
   },
@@ -50,7 +51,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const otel = canvas.getByRole("button", { name: "Oteller" });
     const ucus = canvas.getByRole("button", { name: "Uçuşlar" });
@@ -72,7 +73,7 @@ export const Default: Story = {
       scopes: ["otel", "ucus"],
       select: "4",
     });
-  },
+  }),
 };
 
 export const Minimal: Story = {

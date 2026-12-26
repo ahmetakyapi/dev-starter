@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Avatar } from "@/components/ui/avatar";
 import { PhaseChecklist, type PhaseGroup } from "@/components/ui/phase-checklist";
+import { testOnly } from "../_lib/testOnly";
 
 const who = (name: string) => <Avatar name={name} size="sm" className="size-5 text-[0.5rem]" />;
 
@@ -42,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Bağımlılıkla açılan işler: aşamalar düğüm çizelgesiyle bağlı, sayaç \"1/3\". İş Kilitli (\"↳ Bekliyor: X\" ya da açılış tarihi), Hazır (açık birincil zemin + Tamamla) ya da Tamamlandı. Tamamlanınca sıradaki iş Hazır olur, biten aşama katlanır ve sıradaki açılır; her değişim canlı bölgede okunur. `autoplay` tanıtım için kendiliğinden ilerler, Durdur butonuyla durur; hareket azaltmada kapalı. Sakin Akış turu.",
+          "Bağımlılıkla açılan işler: aşamalar düğüm çizelgesiyle bağlı, sayaç \"1/3\". İş Kilitli (\"↳ Bekliyor: X\" ya da açılış tarihi), Hazır (açık birincil zemin + Tamamla) ya da Tamamlandı. Tamamlanınca sıradaki iş Hazır olur, biten aşama katlanır ve sıradaki açılır; her değişim canlı bölgede okunur. `autoplay` tanıtım için kendiliğinden ilerler, Durdur butonuyla durur; hareket azaltmada kapalı.",
       },
     },
   },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const first = canvas.getByRole("button", { name: "Tamamla: Dizüstü Bilgisayarı Gönder" });
     await userEvent.click(first);
@@ -69,7 +70,7 @@ export const Default: Story = {
     await waitFor(() => expect(canvas.getByRole("button", { name: /İlk Günden Önce/ })).toHaveAttribute("aria-expanded", "false"));
     await expect(canvas.getByRole("button", { name: /^İlk Gün\b/ })).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("button", { name: "Tamamla: Rehberle Tanış" })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Autoplay: Story = {

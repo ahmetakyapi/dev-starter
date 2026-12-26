@@ -35,7 +35,7 @@ export const daysBetween = (a: Date, b: Date) => Math.round((startOfDay(b).getTi
 const withMinus = (f: Intl.NumberFormat) => ({ format: (n: number) => f.format(n).replace("-", "−") });
 export const tlFmt = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 2 }));
 export const tlWhole = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 }));
-export const tlCompact = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 }));
+export const tlCompact = withMinus(new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", notation: "compact", compactDisplay: "long", minimumFractionDigits: 0, maximumFractionDigits: 1 }));
 /** Kuruştan TL metni: `tl(123456)` → "₺1.234,56". */
 export const tl = (kurus: number) => tlFmt.format(kurus / 100);
 export const tlShort = (kurus: number) => tlWhole.format(kurus / 100);

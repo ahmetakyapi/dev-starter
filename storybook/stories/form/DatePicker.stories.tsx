@@ -4,6 +4,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
 import { NOV, dayLabel, isSunday } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 
 const meta = {
@@ -56,7 +57,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     const trigger = canvas.getByRole("button", { name: /Teslim Tarihi/ });
@@ -64,7 +65,7 @@ export const Default: Story = {
     await waitFor(() => expect(body.getByRole("button", { name: dayLabel.format(NOV(21)) })).toHaveFocus());
     await userEvent.keyboard("{ArrowRight}{ArrowRight}{Enter}");
     await waitFor(() => expect(trigger).toHaveTextContent("23 Kas 2026"));
-  },
+  }),
 };
 
 export const SingleDayOpen: Story = {

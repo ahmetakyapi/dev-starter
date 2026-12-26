@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Citations, CitationList, Cite, type CitationSource } from "@/components/ui/citations";
+import { testOnly } from "../_lib/testOnly";
 
 /* Uydurma kaynaklar: adresler örnek alan adında (example.com), gerçek bir siteye işaret etmez. */
 const KAYNAKLAR: CitationSource[] = [
@@ -33,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Yanıt içi kaynak işaretleri: `Cite` üst simge butonu (fare ve odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList`. İşarete basınca liste açılır, ilgili kaynağın bağlantısı odaklanır ve satır kısa süre vurgulanır. Kaynaklar akarken sırayla eklenebilir; kaynağı gelmemiş işaret bekler. Bağlantılar `rel=\"noreferrer\"`. Örnek kaynaklar uydurmadır. Canlı Karo turu.",
+          "Yanıt içi kaynak işaretleri: `Cite` üst simge butonu (fare ve odakta başlık, alan adı, alıntı önizlemesi), altta katlanabilir `CitationList`. İşarete basınca liste açılır, ilgili kaynağın bağlantısı odaklanır ve satır kısa süre vurgulanır. Kaynaklar akarken sırayla eklenebilir; kaynağı gelmemiş işaret bekler. Bağlantılar `rel=\"noreferrer\"`. Örnek kaynaklar uydurmadır.",
       },
     },
   },
@@ -59,7 +60,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const toggle = canvas.getByRole("button", { name: "Kaynaklar (4)" });
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -85,7 +86,7 @@ export const Default: Story = {
     await expect(canvas.getByText("example.com")).toBeInTheDocument();
     // Vurgu geçicidir: axe ölçmeden önce sönsün.
     await waitFor(() => expect(link.closest("li")).not.toHaveAttribute("data-flash"), { timeout: 3000 });
-  },
+  }),
 };
 
 function Akan() {

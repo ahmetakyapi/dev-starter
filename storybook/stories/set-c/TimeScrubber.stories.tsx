@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { TimeScrubber } from "@/components/ui/time-scrubber";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 function Stateful({ initial = 570, ...rest }: { initial?: number; step?: number; min?: number; max?: number; hint?: string; label?: string }) {
   const [value, setValue] = useState(initial);
@@ -35,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const slider = canvas.getByRole("slider", { name: "Günlük Özet Saati" });
     await expect(slider).toHaveAttribute("aria-valuetext", "09.30");
@@ -46,7 +47,7 @@ export const Default: Story = {
     await expect(slider).toHaveAttribute("aria-valuetext", "09.00");
     await userEvent.keyboard("{End}");
     await expect(slider).toHaveAttribute("aria-valuetext", "22.00");
-  },
+  }),
 };
 
 export const FiveMinutes: Story = {

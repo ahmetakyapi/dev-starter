@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { gradientMoods, gradientPalettes } from "../../../packages/@ahmet/theme/tokens";
 import { IconTile } from "../_lib/install-ui";
 import { DocPage, PageHero, Section } from "./_lib/doc";
+import { testOnly } from "../_lib/testOnly";
 
 /**
  * Degrade Paletleri: yirmi beş duraklı degrade, ruh haline göre etiketli.
@@ -221,7 +222,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   name: "Degrade Paletleri",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 1 })).toHaveTextContent("Yirmi Degrade");
     await expect(canvas.getByRole("heading", { name: "Mango Tango" })).toBeInTheDocument();
@@ -232,5 +233,5 @@ export const Overview: Story = {
     const moods = within(canvas.getByRole("group", { name: "Ruh Hali" }));
     await userEvent.click(moods.getByRole("button", { name: /Tümü/ }));
     await expect(canvas.getByRole("heading", { name: "Mango Tango" })).toBeInTheDocument();
-  },
+  }),
 };

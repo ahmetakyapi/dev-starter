@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
 import { addressMap } from "../stories/examples/addresses";
-import { DUPLICATE_STORIES, EXAMPLES, KINDS, storiesOf } from "../stories/examples/catalog";
+import { EXAMPLES, KINDS, storiesOf } from "../stories/examples/catalog";
 import { QUERY_KEYS } from "../stories/examples/query";
 
 /* Runs with the root `npm test`; no built catalog needed. */
@@ -40,7 +40,7 @@ describe("example catalog", () => {
   });
 
   it("points at stories that exist", () => {
-    const missing = [...EXAMPLES.flatMap((e) => storiesOf(e).map((s) => s.storyId)), ...Object.keys(DUPLICATE_STORIES)].filter((id) => !storyIds.has(id));
+    const missing = EXAMPLES.flatMap((e) => storiesOf(e).map((s) => s.storyId)).filter((id) => !storyIds.has(id));
     expect(missing).toEqual([]);
   });
 
@@ -65,6 +65,13 @@ describe("example catalog", () => {
       return /import \{[^}]*\buse[A-Z]\w*[^}]*\} from "react"/.test(text) && !/^"use client"/.test(text);
     });
     expect([...new Set(missing)]).toEqual([]);
+  });
+
+  it("keeps our own work notes out of the texts a visitor reads", () => {
+    const notes = storyFiles(path.join(here, "../stories")).flatMap((file) =>
+      [...readFileSync(file, "utf8").matchAll(/(?:component|story):\s*"((?:[^"\\]|\\.)*)"/g)].filter((m) => /\b(?:turu|turunun)\b[.,;)]|(?:Kasım|Aralık) 2026[.;]/.test(m[1])).map(() => path.basename(file)),
+    );
+    expect(notes).toEqual([]);
   });
 
   it("covers every page under Ekranlar, so nothing disappears from the sidebar unseen", () => {
@@ -103,7 +110,7 @@ describe("addresses", () => {
     ["/landing-hero/calm", "/heroes?example=hero-calm"],
     ["/?path=/story/landing-hero--calm", "/heroes?example=hero-calm"],
     ["/?path=/docs/landing-hero--docs", "/heroes"],
-    ["/sample-heroes/horizon", "/heroes?example=hero-product-frame"],
+    ["/sample-heroes/horizon", "/heroes?example=hero-ad-wall"],
     ["/landing-sections/pricing-section", "/sections?example=section-pricing"],
     ["/inbox-page", "/screens?example=screen-inbox"],
     ["/landing-hero/calm?globals=theme:dark", "/heroes?example=hero-calm&globals=theme:dark"],

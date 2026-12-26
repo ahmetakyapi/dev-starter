@@ -4,6 +4,7 @@ import { useState, type ComponentProps } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { ChipGroup, FilterChip, RemovableChip } from "@/components/ui/chip";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Filtre Çipi (Chip)",
@@ -44,12 +45,12 @@ function Toggle(props: Omit<ComponentProps<typeof FilterChip>, "onClick">) {
 export const Default: Story = {
   name: "Varsayılan",
   render: (args) => <Toggle key={String(args.selected)} {...args} />,
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const chip = within(canvasElement).getByRole("button", { name: /Bu Hafta/ });
     await expect(chip).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(chip);
     await expect(chip).toHaveAttribute("aria-pressed", "true");
-  },
+  }),
 };
 
 export const Selected: Story = { name: "Seçili", args: { selected: true }, render: Default.render };

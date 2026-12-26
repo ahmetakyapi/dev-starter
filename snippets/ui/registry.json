@@ -4898,7 +4898,7 @@
         ],
         "types": []
       },
-      "usage": "<Suspense fallback={null}><RouteProgress /></Suspense>",
+      "usage": "<RouteProgress />",
       "registryDependencies": [
         "use-delayed-flag"
       ],

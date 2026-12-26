@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { FavoriteButton, placeOf } from "../_lib/favorite-button";
 import { KINDS, storiesOf, type Example } from "./catalog";
 import { CodePanel, InstallPanel, installCommand } from "./Install";
+import { paletteFor } from "./palettes";
 import { DEVICES, DeviceFrame, useReveal, type Device } from "./Frame";
 import { Thumb } from "./Gallery";
 import { addressWindow, type Query } from "./query";
@@ -165,7 +166,7 @@ export function Stage({ example, list, query, theme, palette, onChange, onClose 
         </div>
         {tab !== "preview" ? (
           <div className="absolute inset-0 overflow-y-auto overscroll-contain" key={`${tab}-${example.id}`}>
-            {tab === "code" ? <CodePanel example={example} /> : <InstallPanel example={example} />}
+            {tab === "code" ? <CodePanel example={example} /> : <InstallPanel example={example} palette={paletteFor(palette, storyId)} />}
           </div>
         ) : null}
       </main>

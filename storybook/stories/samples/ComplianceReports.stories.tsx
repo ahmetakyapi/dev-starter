@@ -1,3 +1,4 @@
+import { testOnly } from "../_lib/testOnly";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { UyumRaporlariPage } from "./_compliance-report";
@@ -24,12 +25,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   name: "Rapor",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { level: 1, name: /Uyum Raporları/ })).toBeInTheDocument();
     await expect(canvas.getByText("14/15")).toBeInTheDocument();
     await expect(canvas.getByRole("meter", { name: "Zamanında Bildirim Oranı" })).toBeInTheDocument();
-  },
+    // Picking a notice on the calendar opens its letter.
+    const envelope = canvas.getByRole("button", { name: /Tahliye İhtarı, Tuz Sokak/ });
+    await userEvent.click(envelope);
+    await expect(envelope).toHaveAttribute("aria-pressed", "true");
+    await expect(within(canvas.getByRole("article", { name: "Seçili Bildirim" })).getByText("Tuz Sokak 8, 2A")).toBeInTheDocument();
+    // Sending it counts everywhere: the type's rate and the sidebar.
+    await userEvent.click(canvas.getByRole("button", { name: /Kira Artış Bildirimi, Çınarlı/ }));
+    await userEvent.click(canvas.getByRole("button", { name: "Gönder" }));
+    await expect(await canvas.findByText("15/16")).toBeInTheDocument();
+    await expect(canvas.queryByRole("region", { name: "Bildirim Uyarısı" })).toBeNull();
+  }),
 };
 
 export const Period: Story = {

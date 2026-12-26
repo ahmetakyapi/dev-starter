@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Archive, Plus, Search } from "lucide-react";
+import { useState } from "react";
 import { Kbd, KbdCombo } from "@/components/ui/kbd";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 
@@ -98,3 +100,42 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+const MENU = [
+  { key: "n", icon: Plus, action: "Yeni Talep", keys: ["N"], label: "N" },
+  { key: "/", icon: Search, action: "Taleplerde Ara", keys: ["/"], label: "Eğik çizgi" },
+  { key: "e", icon: Archive, action: "Arşivle", keys: ["E"], label: "E" },
+] as const;
+
+/** Pressing the shown key, with focus in the menu, runs the row. */
+function ShortcutMenu() {
+  const [ran, setRan] = useState<string>("n");
+  return (
+    <div
+      className="w-64"
+      onKeyDown={(event) => {
+        const row = MENU.find((item) => item.key === event.key.toLowerCase());
+        if (row && !event.metaKey && !event.ctrlKey) setRan(row.key);
+      }}
+    >
+      <ul className="grid gap-0.5 rounded-xl bg-overlay p-1.5 shadow-floating">
+        {MENU.map((row) => (
+          <li key={row.key}>
+            <button
+              type="button"
+              aria-pressed={ran === row.key}
+              onClick={() => setRan(row.key)}
+              className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-left text-base text-strong hover:bg-surface aria-pressed:bg-primary-wash aria-pressed:text-primary-ink"
+            >
+              <row.icon aria-hidden className="size-4" strokeWidth={1.75} />
+              <span className="flex-1">{row.action}</span>
+              <KbdCombo keys={row.keys} label={row.label} />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export const InUse: Story = { name: "Menü Satırında", render: () => <ShortcutMenu /> };

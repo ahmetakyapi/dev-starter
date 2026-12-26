@@ -70,7 +70,7 @@ const meta = {
       story: { inline: false, height: "480px" },
       description: {
         component:
-          "Yüzen hap araç çubuğu: aşağı kaydırınca (6 px üstü, 80 px'ten sonra) kenara çekilir, yukarı kaydırınca geri gelir. İçinde odak varken ya da `open` doğruyken gizlenmez; gizliyken `inert`. Yerleşim değiştiren eylemler `useScrollHideBar().hold()` ile çubuğu 900 ms sabit tutar. Rol vermez: içerik araç çubuğuysa `role=\"toolbar\"` içeriğin işi. Hareket azaltmada kayma yerine solma. Sakin Akış turu.",
+          "Yüzen hap araç çubuğu: aşağı kaydırınca (6 px üstü, 80 px'ten sonra) kenara çekilir, yukarı kaydırınca geri gelir. İçinde odak varken ya da `open` doğruyken gizlenmez; gizliyken `inert`. Yerleşim değiştiren eylemler `useScrollHideBar().hold()` ile çubuğu 900 ms sabit tutar. Rol vermez: içerik araç çubuğuysa `role=\"toolbar\"` içeriğin işi. Hareket azaltmada kayma yerine solma.",
       },
     },
   },

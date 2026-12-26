@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import { SlotText } from "@/components/ui/slot-text";
 import { Button } from "@/components/ui/Button";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Başlık ve Metin/Dönen Kelimeler",
@@ -63,11 +64,11 @@ export const Default: Story = {
       </div>
     </Frame>
   ),
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /Kopyala/ }));
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Kopyalandı"));
-  },
+  }),
 };
 
 export const Uses: Story = {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { MoneyField } from "@/components/ui/money-field";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Tutar Alanı",
@@ -12,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Para girişi: binlik ayraç yazarken girer, dışarı sayı çıkar. Nokta tuşu da ondalık sayılır, kuruş alandan çıkınca tamamlanır. Sınır aşımı engellenmez, sözle söylenir. ↑ ↓ bir adım, Shift ile on adım; hazır tutarlar basılı durumlu buton. Adet için `number-field`, gösterim için `money`. Boşluk turu, 24 Aralık 2026.",
+          "Para girişi: binlik ayraç yazarken girer, dışarı sayı çıkar. Nokta tuşu da ondalık sayılır, kuruş alandan çıkınca tamamlanır. Sınır aşımı engellenmez, sözle söylenir. ↑ ↓ bir adım, Shift ile on adım; hazır tutarlar basılı durumlu buton. Adet için `number-field`, gösterim için `money`.",
       },
     },
   },
@@ -31,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByLabelText<HTMLInputElement>("Aylık Bütçe");
     await userEvent.type(field, "1234567");
@@ -49,7 +50,7 @@ export const Default: Story = {
     await userEvent.click(preset);
     await expect(preset).toHaveAttribute("aria-pressed", "true");
     await expect(field).toHaveValue("25.000");
-  },
+  }),
 };
 
 export const Large: Story = {

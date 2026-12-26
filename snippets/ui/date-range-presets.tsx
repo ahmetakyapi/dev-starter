@@ -105,7 +105,7 @@ export function DateRangePresets({
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const shown =
-    value.kind === "custom" ? rangeFormat.formatRange(value.start, value.end) : (presets.find((p) => p.id === value.id)?.label ?? presets[0]?.label);
+    value.kind === "custom" ? rangeFormat.formatRange(value.start, value.end).replace(/\s+/g, " ") : (presets.find((p) => p.id === value.id)?.label ?? presets[0]?.label);
   const current = value.kind === "preset" ? Math.max(0, presets.findIndex((p) => p.id === value.id)) : -1;
 
   const pick = (id: string) => {

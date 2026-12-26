@@ -6,6 +6,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Select } from "@/components/ui/select";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { CITIES } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const ITEMS = CITIES.slice(0, 9);
 
@@ -49,13 +50,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("combobox"));
     await userEvent.click(await body.findByRole("option", { name: "Bursa" }, { timeout: 5000 }));
     await expect(canvas.getByRole("combobox")).toHaveTextContent("Bursa");
-  },
+  }),
 };
 
 export const Empty: Story = { name: "Seçimsiz", args: { defaultValue: null } };

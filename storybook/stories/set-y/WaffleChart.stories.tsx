@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { shareOut, WaffleChart } from "@/components/ui/waffle-chart";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Grafikler/Yüz Kare Grafiği (Waffle)",
@@ -12,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Her kare yüzde bir: 2-6 parçalı tek bütün için, payı sayılarak görülür. Kareler en büyük kalan yöntemiyle dağıtılır, toplam hep 100. Lejant denetimdir: üzerine gelince ya da odaklanınca o parçanın kareleri öne çıkar, basınca kalır, Escape bırakır. Boşluk turu, 24 Aralık 2026.",
+          "Her kare yüzde bir: 2-6 parçalı tek bütün için, payı sayılarak görülür. Kareler en büyük kalan yöntemiyle dağıtılır, toplam hep 100. Lejant denetimdir: üzerine gelince ya da odaklanınca o parçanın kareleri öne çıkar, basınca kalır, Escape bırakır.",
       },
     },
   },
@@ -39,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("img")).toHaveAccessibleName("Sipariş Kaynağı: Site %64,1, Toptan %21,4, Pazaryeri %14,2, Telefon %1'den az");
     // Eşit üçlü ayrı ayrı yuvarlansa 99 kare çıkardı.
@@ -49,7 +50,7 @@ export const Default: Story = {
     await expect(site).toHaveAttribute("aria-pressed", "true");
     await userEvent.keyboard("{Escape}");
     await expect(site).toHaveAttribute("aria-pressed", "false");
-  },
+  }),
 };
 
 export const WithNotes: Story = {

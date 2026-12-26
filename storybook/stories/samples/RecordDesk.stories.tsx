@@ -43,6 +43,8 @@ export const RecordDetail: Story = {
     await expect(await canvas.findByRole("heading", { level: 1, name: "Yelkovan Lojistik" })).toBeInTheDocument();
     // Position and neighbours follow the list's order (by renewal date), not the data's.
     await expect(canvas.getByText("3 / 12")).toBeInTheDocument();
+    // Upcoming work is dated after the sample's today (26 December).
+    await expect(canvas.getByText("Yenileme Teklifini Gönder").closest("li")).toHaveTextContent("28 Ara");
     await userEvent.click(canvas.getByRole("button", { name: "Sonraki Kayıt" }));
     await expect(await canvas.findByRole("heading", { level: 1, name: "Akçaağaç Sağlık" })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Önceki Kayıt" }));
@@ -121,6 +123,10 @@ export const Interaction: Story = {
     // Tabs and summary cards count with one definition each.
     await expect(canvas.getByRole("radio", { name: "Yenileme 4" })).toBeInTheDocument();
     await expect(canvas.getByRole("radio", { name: "İmzada 1" })).toBeInTheDocument();
+    // The horizon follows the view and opens a record.
+    await userEvent.click(canvas.getByRole("button", { name: /^SZ-2041 kaydını aç/ }));
+    await expect(await canvas.findByRole("heading", { level: 1, name: "Yelkovan Lojistik" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Kaydı Kapat" }));
     await userEvent.click(canvas.getByRole("radio", { name: /Riskli/ }));
     // The first row of the filtered list opens as the first record.
     await userEvent.click(canvas.getByRole("button", { name: /Poyraz Enerji/ }));

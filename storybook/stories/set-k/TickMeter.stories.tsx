@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, within } from "storybook/test";
 import { TickMeter } from "@/components/ui/tick-meter";
 import { Frame } from "../_lib/Frame";
+import { useState } from "react";
 
 const meta = {
   title: "Bileşenler/Durum ve Geri Bildirim/Çentikli İlerleme",
@@ -69,3 +70,40 @@ export const Marker: Story = {
     </Frame>
   ),
 };
+
+const CLASSES = [
+  ["Demleme Atölyesi", 9, 12],
+  ["Kavrum Günü", 6, 8],
+  ["Latte Art", 3, 10],
+] as const;
+
+function Seats() {
+  const [extra, setExtra] = useState([0, 0, 0]);
+  return (
+    <div className="grid w-[min(100vw-2rem,26rem)] gap-4 rounded-2xl bg-overlay p-5 shadow-raised">
+      <p className="text-read font-semibold text-strong">Atölye Kontenjanı</p>
+      {CLASSES.map(([name, taken, max], i) => {
+        const value = taken + extra[i]!;
+        return (
+          <div key={name} className="grid gap-1.5">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-base text-body">{name}</span>
+              <button
+                type="button"
+                disabled={value >= max}
+                onClick={() => setExtra((list) => list.map((v, j) => (j === i ? v + 1 : v)))}
+                className="-my-2 min-h-11 rounded-full px-3 text-small font-medium text-primary hover:bg-surface active:scale-95 disabled:text-muted"
+              >
+                {value >= max ? "Doldu" : "Yer Ayır"}
+                <span className="sr-only">: {name}</span>
+              </button>
+            </div>
+            <TickMeter label={name} value={value} max={max} size="md" text={`${value} / ${max}`} valueText={`${value} / ${max} yer dolu`} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export const Workshop: Story = { name: "Kontenjan", render: () => <Seats /> };

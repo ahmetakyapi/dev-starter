@@ -21,6 +21,7 @@ import { TickMeter } from "@/components/ui/tick-meter";
 import { cn } from "@/lib/utils";
 import { BrandMark, CARD, Dot, Page, PageHead, Panel, SampleStamp, Shell, usePending } from "./_dashboards";
 import type { SideRow, SideView } from "./_live-shell";
+import { Board, Load, type Task } from "./_project-views";
 
 /**
  * Proje görünümü (kişi, proje ve tarih kurgusal):
@@ -57,7 +58,6 @@ const COLUMNS: readonly PathColumn[] = [
   },
 ];
 
-type Task = { id: string; key: string; area: string; name: string; owner: string; est: number; spent: number; finish: string; why: string; tone: "primary" | "warning" | "neutral" | "danger"; status: string; critical?: boolean };
 const TASKS: readonly Task[] = [
   { id: "t1", key: "PRJ-230", area: "Yayın", name: "Mağaza İncelemesi", owner: "Cem Yıldız", est: 3, spent: 0, finish: "15 Ara", why: "Çıkış tarihini belirler", tone: "primary", status: "Yolda", critical: true },
   { id: "t2", key: "PRJ-221", area: "Test", name: "Ödeme Ekranı Testi", owner: "Mine Tan", est: 4, spent: 0, finish: "8 Ara", why: "Mine iki test turuna da atanmış", tone: "primary", status: "Yolda", critical: true },
@@ -224,36 +224,6 @@ function NewTask({ open, onOpenChange, onCreate }: { open: boolean; onOpenChange
   );
 }
 
-/** Other views of the same tasks: one question each. */
-function Board({ tasks }: { tasks: readonly Task[] }) {
-  const columns = [
-    { title: "Engelli ya da Aşan", items: tasks.filter((t) => t.tone === "warning" || t.tone === "danger") },
-    { title: "Yolda", items: tasks.filter((t) => t.tone === "primary") },
-    { title: "Boşluğu Olan ve Yeni", items: tasks.filter((t) => t.tone === "neutral") },
-  ];
-  return (
-    <div className="grid gap-4 md:grid-cols-3">
-      {columns.map((c) => (
-        <section key={c.title} aria-label={c.title} className="grid content-start gap-2 rounded-xl bg-surface p-3">
-          <h2 className="text-base font-semibold text-strong">
-            {c.title} <span className="font-normal text-muted tabular-nums">{c.items.length}</span>
-          </h2>
-          {c.items.length ? null : <p className="text-small text-muted">Bu sütunda iş yok.</p>}
-          {c.items.map((t) => (
-            <article key={t.id} className={cn(CARD, "grid gap-1 p-3")}>
-              <p className="font-medium text-strong">{t.name}</p>
-              <p className="text-small text-muted">
-                {t.key} · {t.owner} · {t.finish}
-              </p>
-              <StatusText tone={t.tone}>{t.status}</StatusText>
-            </article>
-          ))}
-        </section>
-      ))}
-    </div>
-  );
-}
-
 /** Working days from 23 Kas; 17 days end at 15 Ara. */
 function workDay(finish: string) {
   const [d, month] = finish.split(" ");
@@ -285,28 +255,6 @@ function Timeline({ tasks }: { tasks: readonly Task[] }) {
           );
         })}
       </ul>
-    </section>
-  );
-}
-
-function Load({ tasks }: { tasks: readonly Task[] }) {
-  return (
-    <section aria-label="İş Yükü" className={cn(CARD, "grid gap-4 p-4 sm:grid-cols-2 sm:p-5")}>
-      {OWNERS.map((o) => {
-        const mine = tasks.filter((t) => t.owner === o);
-        const left = mine.reduce((n, t) => n + Math.max(0, t.est - t.spent), 0);
-        return (
-          <div key={o} className="grid gap-1">
-            <p className="flex justify-between gap-3 text-base">
-              <span className="font-medium text-strong">{o}</span>
-              <span className="text-small text-muted">
-                {mine.length} iş · {left} gün kaldı
-              </span>
-            </p>
-            <TickMeter label={`${o}, kalan iş günü`} value={left} max={10} ticks={10} text={`${left}/10g`} valueText={`${left} iş günü kaldı`} size="sm" />
-          </div>
-        );
-      })}
     </section>
   );
 }
@@ -463,7 +411,7 @@ export function ProjeGorunumuPage() {
           <Kpi label="Başlangıçtan Beri Kapsam" value={<>+{6 + added.length} <span className="text-base font-normal text-muted">görev</span></>} note="Cüzdan, tablet ve 4 iş daha">
             <TickMeter label="Kapsam Artışı" value={total} max={44} ticks={44} text={`44 → ${total}`} valueText={`Görev sayısı 44 iken ${total} oldu`} />
           </Kpi>
-          <Kpi label="Bu Hafta Ekip Yükü" value={<>%95 <span className="text-base font-normal text-muted">ortalama</span></>} note={<><span className="text-danger">Mine %130</span> (52 s / 40 s), Duru'nun 18 s boşu var</>}>
+          <Kpi label="Bu Hafta Ekip Yükü" value={<>%95 <span className="text-base font-normal text-muted">ortalama</span></>} note={split ? "Mine %100 (40 s), Duru %85 (34 s)" : <><span className="text-danger">Mine %130</span> (52 s / 40 s), Duru'nun 18 s boşu var</>}>
             <TickMeter label="Ekip Yükü" value={95} max={100} ticks={25} marker={0.8} text="ort. 95 / 100" valueText="Ekip ortalama yükü %95, sağlıklı sınır %80'in üstünde; Mine %130'da" />
           </Kpi>
         </section>
@@ -540,7 +488,7 @@ export function ProjeGorunumuPage() {
             { value: "pano", label: "Pano", panel: <div className="pt-5"><Board tasks={tasks} /></div> },
             { value: "zaman", label: "Zaman Çizelgesi", panel: <div className="pt-5"><Timeline tasks={tasks} /></div> },
             { value: "liste", label: "Liste", panel: <div className="pt-5">{table}</div> },
-            { value: "yuk", label: "İş Yükü", panel: <div className="pt-5"><Load tasks={tasks} /></div> },
+            { value: "yuk", label: "İş Yükü", panel: <div className="pt-5"><Load tasks={tasks} split={split} onSplit={(on) => setDone((d) => (on ? [...d, "b2"] : d.filter((x) => x !== "b2")))} /></div> },
           ]}
         />
       </Page>

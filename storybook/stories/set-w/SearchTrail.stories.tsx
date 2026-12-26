@@ -34,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Araştıran ajanın nerelere baktığının kaydı: rayda sorgular, nerede arandığı çipi, sonuç sayısı ve o aramanın açtığı kaynakların üst üste binen site işaretleri. Süren sorgu parıldar, altta süre sayar; bitince toplam süre okunur. `tool-call` tek çağrıyı, `citations` yanıttaki kaynağı gösterir; bu bileşen aramanın kendisini. Ajan Panosu turu, 15 Aralık 2026.",
+          "Araştıran ajanın nerelere baktığının kaydı: rayda sorgular, nerede arandığı çipi, sonuç sayısı ve o aramanın açtığı kaynakların üst üste binen site işaretleri. Süren sorgu parıldar, altta süre sayar; bitince toplam süre okunur. `tool-call` tek çağrıyı, `citations` yanıttaki kaynağı gösterir; bu bileşen aramanın kendisini.",
       },
     },
   },

@@ -257,6 +257,9 @@ bitiş durumları çizildi, eşleme tablosu ekranla aynı, üç genişlik ve iki
 
 Her düzeltme tarihli tek satırla girer.
 
+- 2026-12-26: resmi başka markaya da uyan tanıtım sayfası; ürünün kendi nesnesini çiz
+  (kargoda paket, otelde oda) ve ziyaretçiye ürünü anlatan TEK bir şey denet. Uygulama
+  ekranında sahne yok: orada aynı ilke, birbirini açıklayan sayılar demektir.
 - 2026-12-26: gün batımı sahnesinin üstünde mavi buton, krem zeminde mavi ışıma;
   eylem ve ışık zeminin renk ailesinden gelir.
 - 2026-12-26: basınca hiçbir şey yapmayan menü, süzgeç ve düğme; örnek de çalışır.

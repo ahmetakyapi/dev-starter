@@ -50,13 +50,15 @@ type TooltipProps = {
   side?: "top" | "bottom" | "left" | "right";
   /** Açılma gecikmesi (ms). Kısa tutmak her geçişte ekranı kırpıştırır. */
   delay?: number;
+  /** İlk çizimde açık gelsin (tanıtım anı, yeni bir butonu göstermek). */
+  defaultOpen?: boolean;
 };
 
-export function Tooltip({ label, children, side = "top", delay = 500 }: TooltipProps) {
+export function Tooltip({ label, children, side = "top", delay = 500, defaultOpen }: TooltipProps) {
   // Inside a native `<dialog>` (top layer) the bubble has to open in the dialog, else it is behind it.
   const [host, setHost] = useState<HTMLElement | null>(null);
   return (
-    <Base.Root onOpenChange={(open, { trigger }) => open && setHost(trigger?.closest("dialog") ?? null)}>
+    <Base.Root defaultOpen={defaultOpen} onOpenChange={(open, { trigger }) => open && setHost(trigger?.closest("dialog") ?? null)}>
       <Base.Trigger delay={delay} render={children} />
       <Base.Portal container={host ?? undefined}>
         <Base.Positioner side={side} sideOffset={8} collisionPadding={8} className="z-50">

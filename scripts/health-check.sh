@@ -291,7 +291,7 @@ SHARED_TEMPLATE_FILES=(
   ".claude/settings.json" ".claude/hooks/on-stop.sh" ".claude/skills/verify/SKILL.md" "scripts/check.sh" "REVIEW.md"
   ".claude/rules/tokens.md" ".claude/rules/motion.md" ".claude/rules/figures.md"
   ".nvmrc" "tsconfig.json" "postcss.config.mjs" "next.config.ts" "instrumentation.ts"
-  "app/globals.css" "app/palettes.css" "app/icon.svg" "app/error.tsx" "app/global-error.tsx" "app/not-found.tsx"
+  "app/globals.css" "app/palettes.css" "app/icon.svg" "app/error.tsx" "app/global-error.tsx" "app/not-found.tsx" "app/not-found-path.tsx"
   "app/opengraph-image.tsx" "app/manifest.ts" "app/robots.ts" "app/api/health/route.ts"
   "components/motion/MotionProvider.tsx" "components/motion/Reveal.tsx"
   "components/ui/Button.tsx" "components/ui/EmptyState.tsx" "components/ui/Field.tsx"

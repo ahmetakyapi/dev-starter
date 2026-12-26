@@ -1,5 +1,6 @@
+import { testOnly } from "../_lib/testOnly";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, within } from "storybook/test";
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test";
 
 import { AtmosphereHero } from "./_hero-atmosphere";
 import { BandHero } from "./_hero-band";
@@ -48,22 +49,22 @@ const CORNER_LABEL_COPY: SceneCopy = {
 const HORIZON_COPY: SceneCopy = {
   title: "Bir Ayda Ne Çıkar",
   items: [
-    ["Yirmi Reklam Kavramı", "Her biri üç boyutta ve iki farklı girişle gelir."],
-    ["Dört Açılış Sayfası", "Kazanan kavramın sayfası aynı hafta yayına girer."],
+    ["Reklam Kavramı", "Her biri üç boyutta ve iki farklı girişle gelir."],
+    ["Açılış Sayfası", "Kazanan kavramın sayfası aynı hafta yayına girer."],
     ["Haftalık Okuma", "Hangi kare neden tuttu, pazartesi tek sayfada anlatılır."],
   ],
-  price: "Ayda ₺85.000",
+  price: "Ayda ₺85.000'den Başlar",
   priceNote: "İstediğin ay durdurabilirsin. Fiyat örnektir.",
 };
 
 const BEIGE_FINANCE_COPY: SceneCopy = {
   title: "Ay Sonunu Beklemeden",
   items: [
-    ["Tek Ekran", "Banka, kart ve nakit hareketleri aynı listede birleşir."],
-    ["Gider Sınırı", "Bir kalem sınıra yaklaşınca haber verir."],
-    ["Muhasebeye Hazır", "Ay sonunda dosya tek dokunuşla muhasebecine gider."],
+    ["Kavanozlar", "Maaş yatınca her kalemin payı kendi kavanozuna ayrılır."],
+    ["Fişten Kayıt", "Fişin fotoğrafını çek, tutar doğru kavanozdan düşsün."],
+    ["Erken Uyarı", "Bir kavanoz ay sonuna yetmeyecekse önceden haber gelir."],
   ],
-  price: "Ayda ₺390",
+  price: "Ayda ₺90",
   priceNote: "İlk ay ücretsiz. Fiyat örnektir.",
 };
 
@@ -79,14 +80,14 @@ const EXHIBIT_COPY: SceneCopy = {
 };
 
 const STRATA_COPY: SceneCopy = {
-  title: "Ödeme Nasıl İlerler",
+  title: "Siparişten Kapına",
   items: [
-    ["Tek Bağlantı", "Kart, havale ve taksit aynı ödeme sayfasında."],
-    ["Akıllı Yönlendirme", "Ödeme, onay oranı yüksek bankaya gider."],
-    ["Günlük Aktarım", "Tahsilat ertesi iş günü hesabına geçer."],
+    ["Sipariş Üzerine", "Parça, sen rengini seçtikten sonra sırlanır."],
+    ["Tek Fırın", "Haftada iki fırın yakılır; sıra numaran sipariş sayfasında durur."],
+    ["Kırılmaya Karşı", "Kargoda kırılan parça yeniden yapılır."],
   ],
-  price: "İşlem Başına %1,9",
-  priceNote: "Aylık ücret yok. Oran örnektir.",
+  price: "Parçalar ₺360'tan Başlar",
+  priceNote: "Sarma ve kargo ₺60. Fiyatlar örnektir.",
 };
 
 const BAND_COPY: SceneCopy = {
@@ -145,8 +146,14 @@ export const Atmosphere: Story = {
       <AtmosphereHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Manzara zemini üstünde soldan sağa solan başlık, serif vurgu, dolu birincil ve cam ikincil eylem, altta kayan logo şeridi. `ToneText fade`, `LiquidGlassLink`, `Marquee`, `Wallpaper`." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Akşam göğünde üç tesisin bir günlük yükü ufukta yükselir: fırın vardiyasını sürükle (ya da ok tuşlarıyla kaydır), sözleşme gücünü aşan saatler değişsin. Solan başlık, serif vurgu, dolu birincil ve cam ikincil eylem, altta kayan logo şeridi. `ToneText fade`, `LiquidGlassLink`, `Marquee`." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const shift = within(ctx.canvasElement).getByRole("slider", { name: "Fırın Vardiyasının Saati" });
+    await expect(shift).toHaveAttribute("aria-valuetext", expect.stringContaining("aşılıyor"));
+    await fireEvent.change(shift, { target: { value: "20" } });
+    await expect(shift).toHaveAttribute("aria-valuetext", "Fırın 20.00 ile 00.00 arası. Gün boyu sınırın altında, en yüksek 360 kW.");
+  }),
 };
 
 export const FloatingCards: Story = {
@@ -156,8 +163,15 @@ export const FloatingCards: Story = {
       <FloatCardsHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Başlığın çevresinde dönmüş, kenara taşan ürün parçaları. Kartlar gerçek bileşenlerle çizildi: `Stat`, `Sparkline`, `Badge`. `FloatCards`, `Announcement`; telefonda kartlar gizlenir." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Tek bir satışın dört görünümü başlığın çevresinde süzülür: aday, teklif, ay hedefi ve fatura. Aşama seçilince dördü birlikte güncellenir, o aşamanın kartı doğrulur. Aşamalar radyo grubudur, ok tuşlarıyla gezilir. `FloatCards`, `Announcement`, `PatternBackground`." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const canvas = within(ctx.canvasElement);
+    canvas.getByRole("radio", { name: "Teklif" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(canvas.getByRole("radio", { name: "Onay" })).toBeChecked();
+    await expect(canvas.getByRole("status")).toHaveTextContent("Ay sonu tahmini ₺1.340.000");
+  }),
 };
 
 export const FocusStackScene: Story = {
@@ -167,7 +181,7 @@ export const FocusStackScene: Story = {
       <FocusStackHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Solda başlık ve eylemler, sağda ortadaki öğenin öne çıktığı dikey yığın. `FocusStack` ok tuşlarıyla gezilir, hover ve odak döngüyü durdurur; zemin sayfa rengi ve tek yumuşak ışık." } } },
+  parameters: { docs: { description: { story: "Solda başlık ve eylemler, sağda ajanların klasör yığını: öndeki ajan işini küçük bir resimle gösterir. Sürükleme, ok butonları ve ok tuşlarıyla gezilir; kendiliğinden dönmez." } } },
   play: async (ctx) => {
     await h1Once(ctx);
     await expect(within(ctx.canvasElement).getByRole("region", { name: "Hazır Ajanlar" })).toBeInTheDocument();
@@ -181,8 +195,15 @@ export const CornerLabelScene: Story = {
       <CornerLabelHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Tam ekran koyu sahne, altta solda köşe ayraçlı mono etiket ve dev başlık. `CornerLabel`, `ToneText`, `DockingNav`, `Wallpaper`." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Tam ekran koyu sahne, altta solda köşe ayraçlı mono etiket ve dev başlık; yanında aynı ayın satışını üç ekibin üç ayrı saydığı üç yığın. Tek tanım seçilince yığınlar aynı hizaya iner. Seçim ok tuşlarıyla da gezilir. `CornerLabel`, `ToneText`, `DockingNav`, SVG." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const canvas = within(ctx.canvasElement);
+    await userEvent.click(canvas.getByRole("radio", { name: "Tahsilat" }));
+    await expect(canvas.getByText("Üç ekip de Tahsilat tanımında: Ekim satışı ₺3.200.000.")).toBeInTheDocument();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(canvas.getByRole("radio", { name: "Teslimat" })).toBeChecked();
+  }),
 };
 
 export const Horizon: Story = {
@@ -192,8 +213,16 @@ export const Horizon: Story = {
       <HorizonHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Ortada logolu menü, ürün penceresi arkada kısmen görünür, önüne manzara biner ve sayfa zeminine solar. `HorizonScene`, `AppWindow`, `Wallpaper`." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Reklam stüdyosu: aylık harcama kaydırıldıkça aynı ürünün reklamları ufuktan yükselip çoğalır. Kaydırıcı ok tuşlarıyla da gezilir; sayılar yazıyla söylenir. Reklamlar SVG ile çizildi." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const canvas = within(ctx.canvasElement);
+    const spend = canvas.getByRole("slider", { name: "Aylık Reklam Harcaması" });
+    // user-event has no arrow keys for a native range; the browser handles them.
+    fireEvent.change(spend, { target: { value: "4" } });
+    await expect(canvas.getByRole("status")).toHaveTextContent("20 kavram");
+    await expect(within(canvas.getByRole("list", { name: /20 Reklam Kavramı/ })).getAllByRole("listitem")).toHaveLength(20);
+  }),
 };
 
 export const BeigeFinance: Story = {
@@ -203,8 +232,13 @@ export const BeigeFinance: Story = {
       <BeigeFinanceHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Köşelerde renk lekeleri, hap menü, iki tonlu başlık, pano penceresi, logo şeridi ve sayı şeridi. `MeshGradient`, `ToneText.Soft`, `AppWindow`, `StatStrip`; sayılar \"ÖRNEK\" künyeli." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Sıcak kâğıt zeminde bir aylık bütçe: gün şeridi sürüklendikçe fişler basılır, dört kavanoz boşalır, elde kalan yazılır. Fare, dokunma ve ok tuşlarıyla." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const canvas = within(ctx.canvasElement);
+    await fireEvent.change(canvas.getByRole("slider", { name: "Ayın Günü" }), { target: { value: "30" } });
+    await expect(canvas.getByRole("slider", { name: "Ayın Günü" })).toHaveAttribute("aria-valuetext", "Ayın 30. günü, kavanozlarda 6.260 lira");
+  }),
 };
 
 export const Exhibit: Story = {
@@ -214,7 +248,7 @@ export const Exhibit: Story = {
       <ExhibitHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Sola yaslı dev başlık, ilk kelimede kalem şeridi ve ikon, soluk devam; solda tanım ve iki eylem, sağda mono sayılar; altta kareli kağıt paspartusunda alttan kırpılan plan penceresi, iki yanda kesik kılavuzlar. `HeadMark`, `ArtMat grid`, `AppWindow`." } } },
+  parameters: { docs: { description: { story: "Başlığın yanında tek çizim: kaydırıcı, butonlar ya da sürükleme ile aynı evin planı kesite, kesit üç boyutlu modele döner. Geometri kodda izdüşürülür. `HeadMark`, SVG." } } },
   play: h1Once,
 };
 
@@ -225,8 +259,16 @@ export const Strata: Story = {
       <StrataHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Ortalı serif başlık, içinde ikon karesi ve italik vurgu; boya katmanlı, yırtık kenarlı zeminde grafik penceresi; altında ödeme yöntemi satırı. `HeadMark tile`, `ArtMat strata earth`, `StackedBarChart`, `BarList`." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Seramik atölyesinin vitrini: sır rengi seçilince parça, elle boyanmış yırtık kâğıt çerçeve ve yanındaki ödeme fişi birlikte değişir. Radyo grupları ok tuşlarıyla gezilir." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const canvas = within(ctx.canvasElement);
+    await userEvent.click(canvas.getByRole("radio", { name: "Bal" }));
+    await userEvent.click(canvas.getByRole("radio", { name: "Vazo" }));
+    await expect(canvas.getByRole("heading", { name: "Bal Vazo" })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "₺740 Öde" }));
+    await expect(canvas.getByRole("button", { name: "Siparişin Alındı" })).toBeInTheDocument();
+  }),
 };
 
 export const Band: Story = {
@@ -236,6 +278,12 @@ export const Band: Story = {
       <BandHero />
     </Scene>
   ),
-  parameters: { docs: { description: { story: "Solda iki satırlı sakin başlık, sağda e-posta + buton tek satırda; altında boya katmanlı bant, kaydırınca kenarlara taşan halinden karta daralır, üstünde üç ürün kartı (ortadaki öne çıkar). `ArtMat scrollInset`, `Stat`, `Badge`, `Eyebrow`." } } },
-  play: h1Once,
+  parameters: { docs: { description: { story: "Boğazı geçen para: tutarı seç, vapuru gönder, iki kıyının bakiyesi güncellensin. Bant kenardan kenara başlar, kaydırınca karta daralır; hareketi azaltınca kart ve varış anında görünür." } } },
+  play: testOnly(async (ctx) => {
+    await h1Once(ctx);
+    const canvas = within(ctx.canvasElement);
+    await userEvent.click(canvas.getByRole("radio", { name: "₺50.000" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Karşıya Gönder" }));
+    await waitFor(() => expect(canvas.getByText("2.240 €")).toBeInTheDocument(), { timeout: 8000 });
+  }),
 };

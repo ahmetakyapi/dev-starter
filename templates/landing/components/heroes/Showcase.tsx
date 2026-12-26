@@ -1,12 +1,14 @@
 import type { CSSProperties } from "react";
 import { ToneText } from "@/components/ui/tone-text";
-import { hero, type HeroLine } from "@/lib/content";
+import { hero, SAMPLE_NOTE, type HeroLine } from "@/lib/content";
 import { units } from "@/lib/text";
 import { HeroActions } from "./shared";
+import { ShowcaseDesk } from "./ShowcaseDesk";
 import { ShowcaseViews } from "./ShowcaseViews";
 
 /**
- * showcase (VARSAYILAN): "tezgâh". Başlık sakin ve iki tonlu, altında ürünün
+ * showcase (VARSAYILAN): "tezgâh". Başlık sakin ve iki tonlu; çevresindeki dağınık
+ * talepler tek listede toplanır (`ShowcaseDesk`), altında ürünün
  * ÜÇ görünümü arasında geçen sekmeler (`ShowcaseViews`); tezgâh yerinde
  * değişir.
  *
@@ -66,19 +68,21 @@ export function ShowcaseHero() {
   return (
     <section id="ust" aria-label="Giriş" className="relative isolate overflow-clip">
       <div aria-hidden className="showcase-backdrop" />
-      <div className="mx-auto max-w-6xl px-4 pt-10 text-center sm:px-6 sm:pt-14">
-        {/* Künye: hap, solda canlı nokta. Mono künye geliştirici aracı hissi
-            verir; burada sakin sans. */}
-        {hero.eyebrow ? (
-          <p className="hero-fade mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-overlay px-3.5 py-1.5 text-small font-medium text-body shadow-raised">
-            <span aria-hidden className="step-pulse size-1.5 rounded-full bg-primary" />
-            {hero.eyebrow}
-          </p>
-        ) : null}
-        <ShowcaseTitle lines={hero.title} />
-        <p className="hero-fade mx-auto mt-6 max-w-xl text-lead text-soft">{hero.description}</p>
-        <HeroActions primary={hero.primary} secondary={hero.secondary} className="hero-fade mt-8 justify-center" />
-        {hero.meta ? <p className="hero-fade mt-5 text-small text-muted">{hero.meta}</p> : null}
+      <div className="pt-8 sm:pt-10">
+        <ShowcaseDesk intake={hero.intake} sample={SAMPLE_NOTE}>
+          {/* Künye: hap, solda canlı nokta. Mono künye geliştirici aracı hissi
+              verir; burada sakin sans. */}
+          {hero.eyebrow ? (
+            <p className="hero-fade mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-overlay px-3.5 py-1.5 text-small font-medium text-body shadow-raised">
+              <span aria-hidden className="step-pulse size-1.5 rounded-full bg-primary" />
+              {hero.eyebrow}
+            </p>
+          ) : null}
+          <ShowcaseTitle lines={hero.title} />
+          <p className="hero-fade mx-auto mt-4 max-w-2xl text-lead text-pretty text-soft">{hero.description}</p>
+          <HeroActions primary={hero.primary} secondary={hero.secondary} className="hero-fade mt-6 justify-center" />
+          {hero.meta ? <p className="hero-fade mt-3 text-small text-muted">{hero.meta}</p> : null}
+        </ShowcaseDesk>
       </div>
       <div className="hero-board mx-auto mt-10 max-w-3xl px-4 pb-12 sm:px-6">
         <ShowcaseViews />

@@ -6,6 +6,7 @@ import { TaskList, type Task } from "@/components/ui/task-list";
 import { Gallery } from "../_lib/Frame";
 import { GrafikHucre, Sahne } from "../charts/_stage";
 import { BUGUN, GOREVLER } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Veri ve Listeler/Görev Listesi",
@@ -43,7 +44,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const live = canvasElement.querySelector("[aria-live]")!;
     // Satır içi ekleme
@@ -64,7 +65,7 @@ export const Default: Story = {
     // Son alt görev bitince üst görev de tamamlanır
     await expect(canvas.getByRole("checkbox", { name: "Kuzey Lojistik Teklifini Gönder" })).toBeChecked();
     await expect(args.onChange).toHaveBeenCalled();
-  },
+  }),
 };
 
 export const HideCompleted: Story = {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CalendarCheck, CreditCard, Mail, MessageSquare, Package, Send, ShoppingBag, Store, Truck, Warehouse } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { IsoGrid } from "@/components/ui/iso-grid";
+import { testOnly } from "../_lib/testOnly";
 
 const TILES = [
   { id: "posta", icon: <Mail />, x: 0, y: 1, label: "E-posta" },
@@ -22,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "CSS 3B ile yatırılmış ızgara düzlemi: kalın alt kenarlı karolar kesik çizgilerle tek bir merkez karoya bağlanır, düzlemin dışında yatırılmamış onay hapları süzülür. \"Seni birçok yere bağlıyoruz\" diyen kahramanın süs sahnesi; sahne `aria-hidden`, yerine tek görünmez cümle okunur. Hücre boyu kabın genişliğinden hesaplanır, telefonda küçülür ve taşmaz. `flow` kesikleri merkeze akıtır; hareketi azaltanda durur. Işıltı turu, 10 Aralık 2026.",
+          "CSS 3B ile yatırılmış ızgara düzlemi: kalın alt kenarlı karolar kesik çizgilerle tek bir merkez karoya bağlanır, düzlemin dışında yatırılmamış onay hapları süzülür. \"Seni birçok yere bağlıyoruz\" diyen kahramanın süs sahnesi; sahne `aria-hidden`, yerine tek görünmez cümle okunur. Hücre boyu kabın genişliğinden hesaplanır, telefonda küçülür ve taşmaz. `flow` kesikleri merkeze akıtır; hareketi azaltanda durur.",
       },
     },
   },
@@ -47,7 +48,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Gönderim Ağı",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     // Sahne süs; ekran okuyucuya tek cümle kalır.
     await expect(canvas.getByText("Gönderim Merkezi şunlara bağlı: E-posta, SMS, Mağaza, Ödeme, Takvim, Sepet.")).toBeInTheDocument();
@@ -58,7 +59,7 @@ export const Default: Story = {
     // Yatay taşma yok: sahne kabından geniş değil.
     const root = canvasElement.querySelector<HTMLElement>(".ui-iso");
     await expect(root!.scrollWidth).toBeLessThanOrEqual(root!.clientWidth + 1);
-  },
+  }),
 };
 
 export const Logistics: Story = {

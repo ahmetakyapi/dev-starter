@@ -82,3 +82,33 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+const EDITORS = [
+  ["Zeynep Öztürk", "Kapağı düzenliyor"],
+  ["Mert Aydın", "Fiyatları kontrol ediyor"],
+  ["Ayşe Demir", "2 dk önce baktı"],
+] as const;
+
+export const InUse: Story = {
+  name: "Dosyada Kimler Var",
+  parameters: { bare: true },
+  render: () => (
+    <div className="w-72 rounded-xl bg-overlay p-4 shadow-raised">
+      <div className="flex items-center justify-between gap-3 border-b border-line-soft pb-3">
+        <p className="text-base font-semibold text-strong">Kış Kataloğu</p>
+        <AvatarGroup people={TEAM} max={4} label="Ekip" />
+      </div>
+      <ul className="grid gap-3 pt-3">
+        {EDITORS.map(([name, doing]) => (
+          <li key={name} className="flex items-center gap-3">
+            <Avatar name={name} />
+            <span className="min-w-0">
+              <span className="block text-base font-medium text-strong">{name}</span>
+              <span className="block text-small text-muted">{doing}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ),
+};

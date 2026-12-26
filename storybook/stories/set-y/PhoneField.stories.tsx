@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { PhoneField } from "@/components/ui/phone-field";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Telefon Alanı",
@@ -12,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Ülke kodu + numara; yazdıkça gruplar, dışarı E.164 verir. Baştaki 0, yapıştırılan +90 ve ayraçlar kendiliğinden ayıklanır; ortadan düzeltirken imleç yerinde kalır. Eksik hane yazarken değil, alandan çıkınca söylenir. Ülke seçici gerçek `select`: telefonda sistem seçicisi açılır. Boşluk turu, 24 Aralık 2026.",
+          "Ülke kodu + numara; yazdıkça gruplar, dışarı E.164 verir. Baştaki 0, yapıştırılan +90 ve ayraçlar kendiliğinden ayıklanır; ortadan düzeltirken imleç yerinde kalır. Eksik hane yazarken değil, alandan çıkınca söylenir. Ülke seçici gerçek `select`: telefonda sistem seçicisi açılır.",
       },
     },
   },
@@ -31,7 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const field = canvas.getByLabelText<HTMLInputElement>("Cep Telefonu");
     await userEvent.type(field, "05321234567");
@@ -50,7 +51,7 @@ export const Default: Story = {
     await userEvent.paste("+49 (151) 2345-6789");
     await expect(field).toHaveValue("151 2345 6789");
     await expect(canvas.getByRole("combobox", { name: "Ülke Kodu" })).toHaveValue("DE");
-  },
+  }),
 };
 
 export const SingleCountry: Story = {

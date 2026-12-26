@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const FAQ = [
   { q: "Kargo Ne Kadar Sürer?", a: "Standart gönderim 2-4 iş günü sürer; hızlı kargo ertesi gün kapında." },
@@ -49,7 +50,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const summary = canvas.getByText("İade Nasıl Yapılır?");
     const details = summary.closest("details")!;
@@ -58,7 +59,7 @@ export const Default: Story = {
     await expect(details).toHaveAttribute("open");
     // `exclusive`: ilk soru kendiliğinden kapanır.
     await expect(canvas.getByText("Kargo Ne Kadar Sürer?").closest("details")).not.toHaveAttribute("open");
-  },
+  }),
 };
 
 export const Well: Story = { name: "Kuyu", args: { variant: "well" } };

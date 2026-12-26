@@ -22,7 +22,7 @@ const meta = {
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
-    docs: { description: { component: "Ürün değişiklikleri en yeniden eskiye: geniş ekranda yapışkan tarih sütunu, türe göre süzgeç, her sürüme derin bağlantı ve e-posta aboneliği.\n\nBileşenler: `segmented-control`, `input`, `stateful-button`, `copy-button`, `empty-state`, `Button`." } },
+    docs: { description: { component: "Ürün değişiklikleri en yeniden eskiye: zaman çizgisi ve her sürümde sürüklenen önce ve sonra çizimi, türe göre süzgeç, her sürüme derin bağlantı ve e-posta aboneliği.\n\nBileşenler: `segmented-control`, `compare-slider`, `input`, `stateful-button`, `copy-button`, `empty-state`, `Button`." } },
   },
 } satisfies Meta<typeof ReleaseNotes>;
 

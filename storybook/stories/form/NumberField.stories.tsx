@@ -4,6 +4,7 @@ import { NumberField } from "@/components/ui/number-field";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_a11y";
 import { TRY } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 
 const meta = {
@@ -43,14 +44,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("textbox", { name: "Misafir Sayısı" });
     await userEvent.click(canvas.getByRole("button", { name: "Artır" }));
     await userEvent.click(canvas.getByRole("button", { name: "Artır" }));
     await expect(input).toHaveValue("4");
     await expect(args.onValueChange).toHaveBeenLastCalledWith(4);
-  },
+  }),
 };
 
 export const Currency: Story = {

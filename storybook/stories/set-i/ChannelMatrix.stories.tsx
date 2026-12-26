@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { ChannelMatrix, type MatrixValue } from "@/components/ui/channel-matrix";
+import { testOnly } from "../_lib/testOnly";
 
 const CHANNELS = [
   { id: "app", label: "Uygulama İçi" },
@@ -49,11 +50,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Mağaza Bildirimleri",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("checkbox", { name: "SMS: bütün olaylar" }));
     await expect(canvas.getByRole("checkbox", { name: "Stok Azaldı, SMS" })).toBeChecked();
     // Kilitli satır sütun kutusundan etkilenmez.
     await expect(canvas.getByRole("checkbox", { name: "Güvenlik, SMS" })).not.toBeChecked();
-  },
+  }),
 };

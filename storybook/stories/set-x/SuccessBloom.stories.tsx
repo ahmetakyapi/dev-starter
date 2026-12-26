@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { CopyButton } from "@/components/ui/copy-button";
 import { bloom, useSuccessBloom } from "@/components/ui/success-bloom";
+import { testOnly } from "../_lib/testOnly";
 
 function mockClipboard() {
   const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
@@ -54,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Gerçek başarı anında (bağlantı ilk kez kopyalandı, rezervasyon geldi) butonun ortasından yumuşak yeşil halka ekranı aşar (650 ms), verilen kap kısa süre sıvı gibi bükülür (SVG `feTurbulence` + `feDisplacementMap`, ölçek 0 → 22 → 0, 380 ms), küçük yeşil noktalar dağılır, kenarda yeşil ton 1,2 sn'de söner. `bloom({ origin, ripple })` ya da `useSuccessBloom(ref)`. Renk `--success`. Hareket azaltmada hiçbir şey çizilmez; zayıf cihazda bükülme atlanır; aynı kaynaktan 0,9 sn içinde ikinci dalga yok. Kopyala butonu `tone=\"primary\" copiedFill` ile yeşile döner, 2 sn sonra eski haline. Randevu Akışı turu, 19 Aralık 2026.",
+          "Gerçek başarı anında (bağlantı ilk kez kopyalandı, rezervasyon geldi) butonun ortasından yumuşak yeşil halka ekranı aşar (650 ms), verilen kap kısa süre sıvı gibi bükülür (SVG `feTurbulence` + `feDisplacementMap`, ölçek 0 → 22 → 0, 380 ms), küçük yeşil noktalar dağılır, kenarda yeşil ton 1,2 sn'de söner. `bloom({ origin, ripple })` ya da `useSuccessBloom(ref)`. Renk `--success`. Hareket azaltmada hiçbir şey çizilmez; zayıf cihazda bükülme atlanır; aynı kaynaktan 0,9 sn içinde ikinci dalga yok. Kopyala butonu `tone=\"primary\" copiedFill` ile yeşile döner, 2 sn sonra eski haline.",
       },
     },
   },
@@ -66,7 +67,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kopyala ve Dalga",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: /Bağlantıyı Kopyala/ });
     await userEvent.click(button);
@@ -74,7 +75,7 @@ export const Default: Story = {
     await expect(button.className).toContain("bg-success");
     // Hareket azaltma açık: dalga hiç çizilmez.
     await expect(document.querySelector("[data-bloom]")).toBeNull();
-  },
+  }),
 };
 
 export const Motion: Story = {

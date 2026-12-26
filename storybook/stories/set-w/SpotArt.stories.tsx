@@ -39,7 +39,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Boş durum ve adım kartı için tek kalemden çıkmış küçük izometrik çizimler. Çizimler elle değil, `pen-illustration` skill'inin üreticisiyle bir plan JSON'undan (nesne, ayıran özellik, parçalar + kalınlık) üretilir; arkada kalan kenar maskeyle gizlenir. Tek renk `currentColor`, üç ton opaklık, iki temada aynı. `draw` görünüme girince kendini çizer (1,5 sn, yol uzunluğuna göre pay); hareketi azaltanda bitmiş çizim. Varsayılan süs, `title` ile adlı görüntü. Zanaat turu, 19 Aralık 2026.",
+          "Boş durum ve adım kartı için tek kalemden çıkmış küçük izometrik çizimler. Çizimler elle değil, `pen-illustration` skill'inin üreticisiyle bir plan JSON'undan (nesne, ayıran özellik, parçalar + kalınlık) üretilir; arkada kalan kenar maskeyle gizlenir. Tek renk `currentColor`, üç ton opaklık, iki temada aynı. `draw` görünüme girince kendini çizer (1,5 sn, yol uzunluğuna göre pay); hareketi azaltanda bitmiş çizim. Varsayılan süs, `title` ile adlı görüntü.",
       },
     },
   },

@@ -160,7 +160,8 @@ export function UsageLimits({
                     </span>
                   ) : null}
                   <span className="ml-auto flex items-baseline gap-3">
-                    {reset ? <span className="text-micro text-muted">{reset}</span> : null}
+                    {/* A clock time is written in the server's zone first: not an error. */}
+                    {reset ? <span suppressHydrationWarning className="text-micro text-muted">{reset}</span> : null}
                     <span className={cn("min-w-[3ch] text-right text-small font-medium tabular-nums", INK[level])}>%{percent}</span>
                   </span>
                 </div>

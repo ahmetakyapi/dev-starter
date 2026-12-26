@@ -3,16 +3,19 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { CompareSlider } from "@/components/ui/compare-slider";
 import { CopyButton } from "@/components/ui/copy-button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { StatefulButton } from "@/components/ui/stateful-button";
 import { cn } from "@/lib/utils";
+import { SHOTS, type ShotName } from "./_release-shots";
 import { formatDate, replaceAddress, useAddressHash, useAddressParam } from "./_product-team-shared";
 
 /**
- * Release notes, newest first. On wide containers the date column stays in view
+ * Release notes on a timeline, newest first, each with a before and after picture
+ * the reader can drag. On wide containers the date column stays in view
  * while its entry scrolls; on phones it folds above the entry. Kinds are quiet
  * text, the kind filter is kept in the address (`?tur=`) and every entry has a
  * deep link that marks its target. Product and changes are made up.
@@ -21,13 +24,14 @@ import { formatDate, replaceAddress, useAddressHash, useAddressParam } from "./_
 export const KINDS = { new: "Yeni", improved: "İyileştirme", fixed: "Düzeltme" } as const;
 export type Kind = keyof typeof KINDS;
 
-export type Release = { version: string; date: string; title: string; changes: readonly { kind: Kind; text: string }[] };
+export type Release = { version: string; date: string; title: string; /** Before and after picture of the headline change. */ shot?: ShotName; changes: readonly { kind: Kind; text: string }[] };
 
 export const RELEASES: readonly Release[] = [
   {
     version: "2.14",
     date: "2026-12-18",
     title: "Tekrarlayan İşler",
+    shot: "repeat",
     changes: [
       { kind: "new", text: "Bir işi her hafta ya da her ay yinelenecek biçimde kurabilirsin. Sıradaki kopya, öncekini kapattığında açılır." },
       { kind: "new", text: "Haftalık plan artık takvim uygulamana abonelik bağlantısıyla eklenebiliyor." },
@@ -39,6 +43,7 @@ export const RELEASES: readonly Release[] = [
     version: "2.13",
     date: "2026-11-27",
     title: "Daha Hızlı Açılış",
+    shot: "loading",
     changes: [
       { kind: "improved", text: "Uzun listeler ekrana parça parça geliyor, ilk satırlar beklemeden kullanılabiliyor." },
       { kind: "improved", text: "Telefonda iş ayrıntısı alttan açılıyor ve tek elle kapanıyor." },
@@ -49,6 +54,7 @@ export const RELEASES: readonly Release[] = [
     version: "2.12",
     date: "2026-11-06",
     title: "Misafir Erişimi",
+    shot: "guest",
     changes: [
       { kind: "new", text: "Ekip dışından birini tek bir projeye yalnız okuma yetkisiyle davet edebilirsin." },
       { kind: "fixed", text: "Silinen etiketler süzgeç listesinde kalmıyor." },
@@ -125,6 +131,7 @@ function Subscribe({ onSubscribe }: { onSubscribe: (email: string) => Promise<un
 
 function Entry({ release, choice, targeted }: { release: Release; choice: Choice; targeted: boolean }) {
   const id = idOf(release);
+  const shot = release.shot ? SHOTS[release.shot] : undefined;
   const kinds = (Object.keys(KINDS) as Kind[])
     .filter((kind) => choice === "all" || kind === choice)
     .map((kind) => ({ kind, items: release.changes.filter((change) => change.kind === kind) }))
@@ -135,7 +142,12 @@ function Entry({ release, choice, targeted }: { release: Release; choice: Choice
       id={id}
       aria-labelledby={`${id}-baslik`}
       aria-current={targeted ? "true" : undefined}
-      className={cn("-mx-3 grid scroll-mt-4 gap-x-8 gap-y-2 px-3 py-8 @3xl:-mx-4 @3xl:grid-cols-[11rem_minmax(0,1fr)] @3xl:px-4", targeted && "rounded-xl bg-primary-wash")}
+      className={cn(
+        "relative -mx-3 grid scroll-mt-4 gap-x-12 gap-y-2 px-3 py-8 @3xl:-mx-4 @3xl:grid-cols-[10rem_minmax(0,1fr)] @3xl:px-4",
+        // The timeline: one line between the date and the change, a dot per release.
+        "@3xl:before:absolute @3xl:before:inset-y-0 @3xl:before:left-[12.5rem] @3xl:before:w-px @3xl:before:bg-line-strong @3xl:after:absolute @3xl:after:top-11 @3xl:after:left-[12.5rem] @3xl:after:size-3 @3xl:after:-translate-x-[5.5px] @3xl:after:rounded-full @3xl:after:bg-primary @3xl:after:ring-4 @3xl:after:ring-page",
+        targeted && "rounded-xl bg-primary-wash",
+      )}
     >
       <div data-date className="flex items-center justify-between gap-3 self-start @3xl:sticky @3xl:top-6 @3xl:block @3xl:pt-1">
         <p className="text-small text-muted">
@@ -168,6 +180,12 @@ function Entry({ release, choice, targeted }: { release: Release; choice: Choice
             {release.title}
           </a>
         </h2>
+        {shot ? (
+          <figure className="mt-3 mb-5">
+            <CompareSlider before={shot.before} after={shot.after} defaultValue={23} label={`${release.title}: Önce ve Sonra`} className="rounded-xl" />
+            <figcaption className="mt-2 text-small text-muted">{shot.caption}. Çizgiyi sürükle ya da ok tuşlarıyla kaydır.</figcaption>
+          </figure>
+        ) : null}
         {kinds.map(({ kind, items }) => (
           <div key={kind} className="mt-4 grid gap-x-4 gap-y-1 @xl:grid-cols-[7rem_minmax(0,1fr)]">
             <h3 className="text-base text-muted">{KINDS[kind]}</h3>
@@ -238,7 +256,7 @@ export function ReleaseNotes({ releases = RELEASES, onSubscribe = fakeRequest }:
               {shown.length} sürüm listeleniyor
             </p>
             {shown.length ? (
-              <div className="mt-4 divide-y divide-line-soft">
+              <div className="mt-4 divide-y divide-line-soft @3xl:divide-y-0">
                 {shown.map((release) => (
                   <Entry key={release.version} release={release} choice={choice} targeted={release === target} />
                 ))}

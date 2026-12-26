@@ -14,6 +14,7 @@ import { expect, userEvent, within } from "storybook/test";
 import { ToggleGroup, type ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { settle } from "./_settle";
+import { testOnly } from "../_lib/testOnly";
 
 type Format = "bold" | "italic" | "underline" | "strike";
 const FORMAT: ToggleGroupItem<Format>[] = [
@@ -84,7 +85,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const bold = canvas.getByRole("button", { name: "Kalın" });
     const italic = canvas.getByRole("button", { name: "İtalik" });
@@ -95,7 +96,7 @@ export const Default: Story = {
     // Oklar butonlar arasında dolaşır.
     await userEvent.keyboard("{ArrowRight}");
     await expect(canvas.getByRole("button", { name: "Altı Çizili" })).toHaveFocus();
-  },
+  }),
 };
 
 export const Single: Story = {

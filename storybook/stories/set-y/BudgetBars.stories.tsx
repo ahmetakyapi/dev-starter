@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Harcanan ile ayrılan, ekip ekip. Bütün bütçeler tek dikey çizgide buluşur, çizgiyi geçen aşmıştır. Tutar yazıyla söylenir, aşan bölüm kırmızı ve çizgili. En çok aşan üstte; toplam kalemlerden hesaplanır. Boşluk turu, 24 Aralık 2026.",
+          "Harcanan ile ayrılan, ekip ekip. Bütün bütçeler tek dikey çizgide buluşur, çizgiyi geçen aşmıştır. Tutar yazıyla söylenir, aşan bölüm kırmızı ve çizgili. En çok aşan üstte; toplam kalemlerden hesaplanır.",
       },
     },
   },

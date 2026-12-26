@@ -12,9 +12,9 @@ import { OptionCards } from "@/components/ui/option-cards";
 import { Sheet } from "@/components/ui/sheet";
 import { Stamp } from "@/components/ui/stamp";
 import { Toaster, toast } from "@/components/ui/toast";
-import { ValueDiff } from "@/components/ui/value-diff";
 import { cn } from "@/lib/utils";
 import { BrandMark, Shell } from "./_dashboards";
+import { EvidenceLens, InvoiceDocument, type Zone } from "./_exception-invoice";
 import type { SideRow, SideView } from "./_live-shell";
 
 /**
@@ -22,7 +22,7 @@ import type { SideRow, SideView } from "./_live-shell";
  * fatura işleme hattında otomatik kontrolden geçemeyen bir kaydı insan çözer.
  *
  * - Üst bant: durum, sorumlu, sonraki eylem, risk (tek satır, dört alan).
- * - Kanıt: fatura kesiti (token'la çizilmiş) + `ValueDiff` (farklı grup vurgulu).
+ * - Evidence: the invoice drawn with tokens plus a lens; picking a reason marks the paper and compares the values.
  * - "Neden Başarısız Oldu" `InsightCallout`; "Nasıl Çözmek İstiyorsun?"
  *   `OptionCards` (biri kilitli ve nedeni yazılı), gönder butonu.
  * - Sağda `FactorList` ("Neden Önce") ve tedarikçi kartı.
@@ -82,40 +82,11 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** Fatura kesiti: gerçek görsel yok, token'la çizilmiş satırlar; vergi numarası alanı vurgulu. */
-function InvoiceCrop() {
-  return (
-    <figure
-      role="img"
-      aria-label="Fatura kesiti: Mavi Liman Ticaret, fatura numarası F-2026-0481, vergi numarası 1003847256000 3 olarak yazılmış."
-      className="m-0 rounded-lg bg-surface p-4 ring-1 ring-line"
-    >
-      <div aria-hidden className="grid gap-2.5">
-        <div className="flex items-center justify-between gap-4">
-          <span className="h-3 w-28 rounded-sm bg-line-strong" />
-          <span className="font-mono text-micro text-muted">F-2026-0481</span>
-        </div>
-        <span className="h-2 w-48 rounded-sm bg-line" />
-        <span className="h-2 w-40 rounded-sm bg-line" />
-        <div className="mt-1 flex flex-wrap items-center gap-2 rounded-md bg-danger-wash px-2.5 py-2 ring-1 ring-danger/30">
-          <span className="text-micro font-medium text-body">VKN</span>
-          <span className="font-mono text-small font-semibold text-danger">100 3847 2560 0003</span>
-        </div>
-        <div className="mt-1 grid grid-cols-[1fr_auto] gap-x-6 gap-y-2">
-          <span className="h-2 w-36 rounded-sm bg-line" />
-          <span className="h-2 w-14 rounded-sm bg-line" />
-          <span className="h-2 w-28 rounded-sm bg-line" />
-          <span className="h-2 w-16 rounded-sm bg-line" />
-        </div>
-      </div>
-    </figure>
-  );
-}
-
 export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase } = {}) {
   const [phase, setPhase] = useState<Phase>(initialPhase);
   const [choice, setChoice] = useState("iste");
   const p = PHASE[phase];
+  const [zone, setZone] = useState<Zone>("vkn");
   const [listOpen, setListOpen] = useState(false);
 
   function submit() {
@@ -177,13 +148,8 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
               <h2 id="kanit" className="text-read font-semibold text-strong">
                 Kanıt
               </h2>
-              <InvoiceCrop />
-              <ValueDiff
-                rows={[
-                  { label: "Faturada Yazan", groups: ["100", "3847", "2560", "0003"], tone: "bad", note: "Tedarikçi faturaya elle yazmış" },
-                  { label: "Doğrulanmış Kayıt", groups: ["100", "3847", "2650", "0003"], tone: "good", note: "Vergi sicilinden 3 Mart'ta doğrulandı" },
-                ]}
-              />
+              <EvidenceLens zone={zone} onPick={setZone} fixed={phase === "kabul"} />
+              <InvoiceDocument zone={zone} onPick={setZone} fixed={phase === "kabul"} />
             </section>
 
             <InsightCallout title="Neden Başarısız Oldu" kind="warning" label="Dikkat">

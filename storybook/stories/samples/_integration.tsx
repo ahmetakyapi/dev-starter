@@ -50,6 +50,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { APPS, AppGlyph, AppTile, PageHead, SampleNote, SampleShell, type AppId } from "./_p3-shared";
 import { NEWSLETTER_PLACES } from "./_p3-places";
+import { FlowMap } from "./_integration-map";
 
 /**
  * Entegrasyonlar sayfası (ürün, uygulama
@@ -312,6 +313,8 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
   const [detail, setDetail] = useState<AppId | null>(initialDetail ?? null);
   const [currency, setCurrency] = useState("try");
   const [importAll, setImportAll] = useState(true);
+  /** The connection made last: its wire and card are lit until the next one. */
+  const [fresh, setFresh] = useState<AppId | null>(null);
 
   const patch = (id: string, next: Partial<State>) => setState((prev) => ({ ...prev, [id]: { ...stateOf(prev, id), ...next } }));
 
@@ -347,6 +350,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
             syncing={s.syncing}
             lastSync={s.syncing ? s.lastSync : "Eşitleme kapalı"}
             setup={i.setup}
+            className={fresh === i.id ? "ring-2 ring-primary" : undefined}
             onConnect={() => setConnecting(i)}
             onToggle={(next) => {
               patch(i.id, next ? { syncing: true, lastSync: "Az önce eşitlendi" } : { syncing: false });
@@ -439,6 +443,10 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
         }
       />
 
+      <div className="mt-6">
+        <FlowMap states={state} fresh={fresh} onPick={(id, connected) => (connected ? setDetail(id) : setConnecting(INTEGRATIONS.find((i) => i.id === id) ?? null))} />
+      </div>
+
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <div className="min-w-0 max-w-full">
           <Tabs
@@ -490,6 +498,7 @@ export function EntegrasyonlarPage({ initialDetail }: { initialDetail?: AppId })
               onClick={() => {
                 if (!connecting) return;
                 patch(connecting.id, { connected: true, syncing: true, lastSync: "Az önce eşitlendi" });
+                setFresh(connecting.id);
                 toast.success(`${connecting.name} Bağlandı`, { description: importAll ? (isPayment(connecting) ? "Mevcut müşteriler e-postayla eşleniyor." : "Son 30 günün kayıtları eşitleniyor.") : undefined });
                 setConnecting(null);
               }}

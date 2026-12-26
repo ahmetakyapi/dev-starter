@@ -1,3 +1,4 @@
+import { testOnly } from "../_lib/testOnly";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CircleCheck, SearchX } from "lucide-react";
 import { useState, type ComponentProps } from "react";
@@ -69,7 +70,8 @@ function Recovering({ retry, ...args }: ComponentProps<typeof ErrorBoundary>) {
         {...args}
         retry={() => {
           retry();
-          setFine(true);
+          // A real retry takes a moment; the page shows what it is doing meanwhile.
+          setTimeout(() => setFine(true), 600);
         }}
       />
     );
@@ -93,14 +95,14 @@ function Recovering({ retry, ...args }: ComponentProps<typeof ErrorBoundary>) {
 export const ErrorPage: Story = {
   name: "Hata",
   render: (args) => <Recovering {...args} />,
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Hata Kimliği 3170429855")).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Tekrar Dene" }));
     await expect(args.retry).toHaveBeenCalledOnce();
     await userEvent.click(await canvas.findByRole("button", { name: "Hatayı Geri Getir" }));
     await expect(canvas.getByText("Hata Kimliği 3170429855")).toBeInTheDocument();
-  },
+  }),
 };
 
 export const ErrorPageWithoutDigest: Story = {

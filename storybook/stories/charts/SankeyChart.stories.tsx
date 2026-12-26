@@ -6,6 +6,7 @@ import { SankeyChart } from "@/components/ui/sankey-chart";
 import { Gallery } from "../_lib/Frame";
 import { Donem, GrafikHucre, Sahne } from "./_stage";
 import { SANKEY_AKIS, SANKEY_HEDEF, SANKEY_KAYNAK, sayi, toplam } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 type Args = ComponentProps<typeof SankeyChart> & { kaynakSayisi: number; hedefSayisi: number };
 
@@ -62,7 +63,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const arama = canvas.getByRole("button", { name: /Arama/ });
     await expect(arama).toHaveAttribute("aria-pressed", "false");
@@ -73,7 +74,7 @@ export const Default: Story = {
     await expect(arama).toHaveAttribute("aria-pressed", "false");
     // Odak butonda kalırsa yalıtım sürer; çizim tam haliyle kalsın
     arama.blur();
-  },
+  }),
 };
 
 export const FiveSources: Story = {

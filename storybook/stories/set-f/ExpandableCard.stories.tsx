@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ExpandableCard } from "@/components/ui/expandable-card";
 import { PatternBackground } from "@/components/ui/pattern-bg";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 /* Görsel yerine token'lı desen: hikaye ağ isteği yapmaz, palet değişince kart da döner. */
 function Art({ glow, pattern }: { glow: "horizon-top" | "corner" | "bloom"; pattern: "dots" | "rings" | "diagonal" }) {
@@ -51,7 +52,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
     const card = canvas.getByRole("button", { name: /Yirgacheffe/ });
@@ -62,5 +63,5 @@ export const Default: Story = {
     // Kabuk yumuşak yayla karta döner (~1,2 sn); pencere çıkış bitince kalkar.
     await waitFor(() => expect(page.queryByRole("dialog")).toBeNull(), { timeout: 3000 });
     await expect(card).toHaveFocus();
-  },
+  }),
 };

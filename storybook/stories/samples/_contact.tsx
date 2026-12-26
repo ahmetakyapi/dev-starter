@@ -13,13 +13,15 @@ import { StatefulButton } from "@/components/ui/stateful-button";
 import { StepRail } from "@/components/ui/step-rail";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { Answerer, OfficeMap } from "./_contact-aside";
 
 /**
  * Contact section: the form beside the other ways to reach the team. The topic
  * decides what is asked (order number only for support, business name only for
  * sales) and which reply time is promised. Errors are announced and focus moves
- * to the first one; a failed send keeps every typed value. Company, phone,
- * address and hours are made up.
+ * to the first one; a failed send keeps every typed value. The aside shows who
+ * will read it and whether the office is open. Company, people, phone, address
+ * and hours are made up.
  */
 
 export type Topic = "support" | "sales" | "other";
@@ -146,7 +148,8 @@ export function ContactSection({
       <p className="mt-2 max-w-xl text-read text-body text-pretty">Formu doldur ya da sana uyan yoldan ulaş. Destek mesajlarına 4 çalışma saati içinde dönüyoruz.</p>
 
       <div className={cn("mt-8 grid gap-8 @3xl:gap-10", aside ? "@3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "max-w-2xl")}>
-        <div className="@container min-w-0 rounded-2xl bg-surface p-5 md:p-8">
+        {/* Fields sit on the white surface itself: the usual well tone reads as disabled at this size. */}
+        <div className="@container flex min-w-0 flex-col rounded-2xl bg-overlay p-5 shadow-raised ring-1 ring-inset ring-line-soft md:p-8 [&_.shadow-well]:bg-overlay">
           {status === "sent" ? (
             <div className="grid content-start gap-6">
               <div>
@@ -174,7 +177,7 @@ export function ContactSection({
               </Button>
             </div>
           ) : (
-            <form noValidate onSubmit={submit} aria-label="İletişim Formu" className="grid gap-5">
+            <form noValidate onSubmit={submit} aria-label="İletişim Formu" className="mb-6 grid gap-5">
               <div className="grid gap-1.5">
                 <p aria-hidden className="text-small font-semibold text-strong">
                   Konu
@@ -195,7 +198,7 @@ export function ContactSection({
               </div>
               {topic === "support" ? <Input label="Sipariş Numarası" hint="Onay e-postasının konusunda yazar, örneğin SP-4821." error={errors.orderNo} {...bind("orderNo")} /> : null}
               {topic === "sales" ? <Input label="İşletme Adı" hint="İsteğe bağlı." autoComplete="organization" {...bind("company")} /> : null}
-              <Textarea label={COPY[topic].message} minRows={4} error={errors.message} {...bind("message")} />
+              <Textarea label={COPY[topic].message} minRows={8} error={errors.message} {...bind("message")} />
 
               {status === "failed" ? (
                 <BannerAlert
@@ -216,17 +219,37 @@ export function ContactSection({
               </div>
             </form>
           )}
+          {status === "sent" ? null : (
+            <dl className="mt-auto grid gap-4 border-t border-line pt-5 @md:grid-cols-3">
+              {[
+                ["Hemen", "Kopyası e-postana gelir."],
+                [COPY[topic].reply.replace(" içinde", ""), "İçinde bir kişi yanıtlar."],
+                ["Sonrası", "Aynı e-posta zincirinde sürer."],
+              ].map(([when, what]) => (
+                <div key={what}>
+                  <dt className="text-base font-medium text-strong">{when}</dt>
+                  <dd className="text-small text-muted">{what}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
 
         {aside ? (
-          <div className="flex min-w-0 flex-col divide-y divide-line border-y border-line *:flex-auto *:py-5">
+          <div className="grid min-w-0 content-start gap-6">
+            <Answerer topic={topic} />
             {channels.length > 0 ? <ContactList title="Telefon ve E-posta" items={channels} /> : null}
-            {address ? <ContactList title="Ofis" items={[{ kind: "address", value: address }]} /> : null}
+            {address ? (
+              <div className="grid gap-2">
+                <OfficeMap />
+                <ContactList title="Ofis" items={[{ kind: "address", value: address }]} />
+              </div>
+            ) : null}
             {hours.length > 0 ? <KeyValueList title="Çalışma Saatleri" items={hours} /> : null}
           </div>
         ) : null}
       </div>
-      <p className="mt-6 text-small text-muted">Örnek içerik: telefon, adres ve saatler kurgusaldır.</p>
+      <p className="mt-6 text-small text-muted">Örnek içerik: kişiler, telefon, adres ve saatler kurgusaldır.</p>
     </section>
   );
 }

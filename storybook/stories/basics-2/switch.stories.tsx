@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { Switch } from "@/components/ui/switch";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
+import { useState } from "react";
+import { testOnly } from "../_lib/testOnly";
 
 const meta = {
   title: "Bileşenler/Form/Aç-Kapa Anahtarı (Switch)",
@@ -35,7 +37,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const control = canvas.getByRole("switch", { name: /Bildirimler/ });
     await expect(control).not.toBeChecked();
@@ -43,7 +45,7 @@ export const Default: Story = {
     await expect(control).toBeChecked();
     await userEvent.click(canvas.getByText("Bildirimler"));
     await expect(control).not.toBeChecked();
-  },
+  }),
 };
 
 export const Open: Story = { name: "Açık", args: { defaultChecked: true } };
@@ -82,3 +84,30 @@ export const AllVariants: Story = {
     </Gallery>
   ),
 };
+
+const PREFS = [
+  ["Yeni Sipariş", "Anında telefona gelir", true],
+  ["Stok Uyarısı", "Çekirdek 20 kilonun altına inince", true],
+  ["Haftalık Özet", "Pazartesi 09.00", false],
+  ["Sessiz Saatler", "22.00 ile 08.00 arası", true],
+] as const;
+
+function Preferences() {
+  const [on, setOn] = useState<boolean[]>(PREFS.map((p) => p[2]));
+  const count = on.filter(Boolean).length;
+  return (
+    <div className="w-[min(100vw-2rem,24rem)] rounded-2xl bg-overlay p-5 shadow-raised">
+      <div className="flex items-baseline justify-between pb-1">
+        <p className="text-read font-semibold text-strong">Bildirimler</p>
+        <p role="status" className="text-small text-muted tabular-nums">{count} / {PREFS.length} Açık</p>
+      </div>
+      <div className="grid divide-y divide-line-soft">
+        {PREFS.map(([label, hint], i) => (
+          <Switch key={label} label={label} hint={hint} checked={on[i]} onChange={() => setOn((list) => list.map((v, j) => (j === i ? !v : v)))} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export const PreferenceList: Story = { name: "Bildirim Tercihleri", parameters: { bare: true }, render: () => <Preferences /> };

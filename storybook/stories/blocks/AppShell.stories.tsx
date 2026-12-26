@@ -199,7 +199,7 @@ export const Compact: Story = {
     groups: NAV.map((group, index) => (index > 0 && group.label ? { ...group, collapsible: true } : group)),
   },
   parameters: {
-    docs: { description: { story: "`density=\"compact\"` (Nötr Masa turu): 13 rem kenar çubuğu, ince işaretçide 28 piksel satır, içerik 8 piksel köşeli kıl çizgili kağıt. Başlıklı gruplar `collapsible`: başlığa basınca kapanır, etkin sayfanın satırı görünür kalır." } },
+    docs: { description: { story: "`density=\"compact\"`: 13 rem kenar çubuğu, ince işaretçide 28 piksel satır, içerik 8 piksel köşeli kıl çizgili kağıt. Başlıklı gruplar `collapsible`: başlığa basınca kapanır, etkin sayfanın satırı görünür kalır." } },
   },
   play: async ({ canvasElement }) => {
     const fold = canvasElement.querySelector("aside nav button[aria-expanded]");

@@ -5,6 +5,7 @@ import { AtSign } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { NoteCard, NoteList, NoteMedia } from "@/components/ui/note-card";
 import { Frame } from "../_lib/Frame";
+import { testOnly } from "../_lib/testOnly";
 
 const NOW = new Date("2026-11-27T10:00:00");
 const AUTHOR = { name: "Derin Aksoy", handle: "derinaksoy" };
@@ -104,7 +105,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Kısa not ya da gönderi: avatar, ad, @kullanıcı · göreli zaman, sağ üstte kaynak ikonu; boş satırlarda paragraflanan metin, isteğe oynat butonlu poster, altta yanıt / yeniden paylaş / beğeni. Her kart `<article>`, adı yazar + zaman. `NoteList` 8 px aralıkla dizer. Sakin Akış turu.",
+          "Kısa not ya da gönderi: avatar, ad, @kullanıcı · göreli zaman, sağ üstte kaynak ikonu; boş satırlarda paragraflanan metin, isteğe oynat butonlu poster, altta yanıt / yeniden paylaş / beğeni. Her kart `<article>`, adı yazar + zaman. `NoteList` 8 px aralıkla dizer.",
       },
     },
   },
@@ -128,13 +129,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("article", { name: "Derin Aksoy 12 sa" })).toBeInTheDocument();
     await expect(canvas.getAllByRole("paragraph").length).toBeGreaterThan(0);
     await userEvent.click(canvas.getByRole("button", { name: "Beğen, 14 beğeni" }));
     await expect(canvas.getByRole("button", { name: "Beğen, 15 beğeni" })).toHaveAttribute("aria-pressed", "true");
-  },
+  }),
 };
 
 export const Feed: Story = {

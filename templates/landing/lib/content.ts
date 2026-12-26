@@ -1,4 +1,5 @@
 import { CalendarCheck, Inbox, type LucideIcon } from "lucide-react";
+import type { Look } from "@/components/demos/Portrait";
 import { SITE_DESCRIPTION, SITE_NAME } from "./site";
 
 /**
@@ -109,6 +110,54 @@ export type HeroBoard = {
   lead?: HeroBoardLead;
 };
 
+export type IntakeItem = { source: "mail" | "form" | "chat"; from: string; subject: string; owner: string; when: string };
+
+export type Intake = {
+  sample: true;
+  title: string;
+  gather: string;
+  scatter: string;
+  hint: string;
+  items: readonly IntakeItem[];
+};
+
+/**
+ * framed, optional `record`: one employee's sample record shared by the module pictures, so approving
+ * the leave also changes the payslip and the shift week. A row opens a picture through its `demo`.
+ */
+export type FramedDemo = "leave" | "file" | "payroll" | "shift" | "asset";
+
+export type FramedRecord = {
+  sample: true;
+  hint: string;
+  person: string;
+  team: string;
+  leave: { dates: string; days: number; balance: number; from: number; approve: string; undo: string; pending: string; approved: string; balanceLabel: string; note: string };
+  week: readonly string[];
+  files: { alt: string; items: readonly { name: string; meta: string; lines: readonly string[] }[] };
+  pay: { month: string; gross: number; overtime: number; dayAllowance: number; workDays: number; labels: { gross: string; overtime: string; allowance: string; leave: string; net: string; waiting: string; done: string } };
+  shifts: { morning: string; evening: string; off: string; leave: string; covered: string; gap: string; people: readonly { name: string; days: readonly ("m" | "e" | "o")[] }[] };
+  assets: { give: string; take: string; store: string; items: readonly { name: string; serial: string; kind: "laptop" | "phone" | "screen" }[] };
+};
+
+/** scroll-stage, optional `scene`: the three steps drawn (fault, route, signed form) instead of row lists. */
+export type FieldScene = {
+  sample: true;
+  fault: { code: string; title: string; address: string; channel: string; alt: string };
+  route: { stops: readonly { time: string; label: string }[]; driver: string; eta: string; part: string; alt: string };
+  form: {
+    title: string;
+    lines: readonly { label: string; value: string }[];
+    customer: string;
+    hint: string;
+    padLabel: string;
+    sampleLabel: string;
+    clearLabel: string;
+    signedLabel: string;
+    sentNote: string;
+  };
+};
+
 export type StageScene = { title: string; rows: readonly { label: string; detail: string }[] };
 
 export const hero = {
@@ -170,6 +219,22 @@ export const hero = {
       ],
     },
   ],
+  /** showcase: requests that lie loose around the headline and gather into one ordered list (samples). */
+  intake: {
+    sample: true,
+    title: "Tek Liste",
+    gather: "Topla",
+    scatter: "Dağıt",
+    hint: "Dağınık talepler bir sıraya girer",
+    items: [
+      { source: "mail", from: "E-posta", subject: "Ekim Faturasının Kopyası", owner: "Nil Aydın", when: "Bugün" },
+      { source: "chat", from: "Sohbet", subject: "Teslim Adresi Değişikliği", owner: "Onur Tekin", when: "Bugün" },
+      { source: "form", from: "Web Formu", subject: "Yeni Kullanıcı Daveti", owner: "Ece Karataş", when: "Yarın" },
+      { source: "mail", from: "E-posta", subject: "Sipariş #8812 İptali", owner: "Kerem Şahin", when: "Yarın" },
+      { source: "form", from: "Web Formu", subject: "Toplu Lisans Teklifi", owner: "Nil Aydın", when: "Cuma" },
+      { source: "chat", from: "Sohbet", subject: "Fatura Adresi Yanlış", owner: "Onur Tekin", when: "Cuma" },
+    ],
+  },
   /** showcase: başlığın altındaki sekmeler; her biri panonun bir görünümü. */
   views: { label: "Ürün Görünümü", funnel: "Huni", thread: "Akış", week: "Hafta" },
   /** live-data: büyük rakamın künyesi (rakam ve haftalık seyir `board.closed`ten). */
@@ -267,6 +332,7 @@ export const hero = {
   bento: readonly HeroCell[];
   stage: readonly [string, string, string];
   stageScenes: readonly [StageScene, StageScene, StageScene];
+  intake: Intake;
   views: { label: string; funnel: string; thread: string; week: string };
   trend: { title: string; note: string };
   entries: { sample: true; title: string; items: readonly { date: string; kind: string; title: string; href: string }[] };
@@ -478,8 +544,167 @@ type Widen<T, K = ""> = K extends "tone" | "scene" | "from"
             : T;
 
 export type HeroScene<Name extends keyof typeof heroScenes> = Widen<(typeof heroScenes)[Name]>;
-export type CornerScene = { contents: readonly Link[] };
-export type LiveDataScene = { closed: HeroBoard["closed"] };
+export type DinnerScene = {
+  label: string;
+  hint: string;
+  courseWord: string;
+  /** Course on the table when the page opens. */
+  start: number;
+  courses: readonly { time: string; name: string; note: string }[];
+};
+export type CornerScene = {
+  contents: readonly Link[];
+  /** The survey-to-repair drawing above the title. */
+  house?: { label: string; slider: string; survey: string; restored: string; hint: string; marks: readonly string[] };
+};
+/** statement: a drawn street; pressing a problem reports it and the crew fixes it (SAMPLE). */
+export type StatementScene = {
+  hint: string;
+  done: string;
+  again: string;
+  /** Said for every problem, in this order. */
+  steps: readonly [string, string, string];
+  issues: readonly { id: "lamp" | "hole" | "bin"; name: string; place: string; ticket: string }[];
+};
+/** minimal: a sheet of music the visitor writes by playing. `tune` is a sample phrase, as steps from middle C. */
+export type MinimalScene = {
+  sheet: string;
+  hint: string;
+  play: string;
+  stop: string;
+  clear: string;
+  sound: string;
+  notes: readonly [string, string, string, string, string, string, string];
+  tune: { title: string; steps: readonly number[] };
+};
+/** bento: an office building metered hour by hour; two lines stay on after everybody left (SAMPLE). */
+export type BentoScene = {
+  place: string;
+  /** Said for the hour on the slider: nobody in, people in, nobody in but something still runs. */
+  states: { empty: string; busy: string; leaking: string };
+  slider: string;
+  play: string;
+  stop: string;
+  now: string;
+  /** Monthly cost of what runs outside working hours, from `tariff` (₺ per kWh). */
+  waste: string;
+  wasteNote: string;
+  again: string;
+  tariff: number;
+  leaks: readonly { id: "roof" | "floor"; name: string; action: string; kw: number }[];
+};
+export type LiveDataScene = {
+  closed: HeroBoard["closed"];
+  /** One entry per day of `closed.days`: what falls due that day. Without it the hero keeps its bar chart. */
+  due?: {
+    /** Shown while no day is chosen. */
+    weekTitle: string;
+    week: readonly DueRow[];
+    days: readonly { title: string; rows: readonly DueRow[] }[];
+  };
+};
+export type DueRow = { name: string; amount: string; status: string; tone: "paid" | "late" | "open" };
+
+/*
+ * Scenes of the interactive heroes. All optional: without `scene` each one renders its plain layout
+ * from `hero`. Plain data, samples only.
+ */
+
+/** floating: a delivery route on a drawn map. Times are "HH.MM"; `stops` run depot to last stop. */
+export type RouteScene = {
+  sample: true;
+  /** Screen reader summary of the map. */
+  label: string;
+  sliderLabel: string;
+  hint: string;
+  start: string;
+  end: string;
+  /** Time the slider rests on. */
+  initial: string;
+  delivered: { label: string; total: number };
+  onTime: { label: string; value: string };
+  stops: readonly [RouteStop, RouteStop, RouteStop, RouteStop];
+};
+export type RouteStop = {
+  name: string;
+  /** Deliveries completed once the van leaves this stop. */
+  count: number;
+  /** Arrival and departure; the van waits in between. */
+  arrive: string;
+  leave: string;
+  /** Lines that appear on the stop's card, in time order. */
+  events: readonly { time: string; text: string; tone?: "late" | "done" }[];
+};
+
+/** editorial-split: one clinic day and the people waiting for a gap. */
+export type ClinicScene = {
+  sample: true;
+  day: string;
+  doctor: string;
+  hint: string;
+  /** `filled`: the slot was already taken over from the waiting list. */
+  slots: readonly { time: string; name: string; reason: string; filled?: string }[];
+  waitingTitle: string;
+  waiting: readonly { name: string; note: string }[];
+  /** `{name}` and `{time}` are replaced. */
+  message: string;
+  reply: string;
+};
+
+/** product-frame: a week of rooms. Days are the columns, `from` is 0-based. */
+export type RoomsScene = {
+  sample: true;
+  title: string;
+  hint: string;
+  days: readonly { name: string; date: string }[];
+  /** Column of "tonight". */
+  today: number;
+  rooms: readonly { no: string; type: string }[];
+  stays: readonly Stay[];
+  requestsTitle: string;
+  /** Bookings that have no room yet. */
+  requests: readonly Omit<Stay, "room">[];
+};
+export type Stay = { id: string; guest: string; room: string; from: number; nights: number; source: string };
+
+/** calm: parcels on the shelf at the desk; the first eight fill it, row by row. */
+export type ShelfScene = {
+  sample: true;
+  label: string;
+  hint: string;
+  /** Parcel chosen at rest (its three stops are shown finished). */
+  initial: string;
+  steps: readonly [string, string, string];
+  parcels: readonly {
+    id: string;
+    flat: string;
+    kind: "Koli" | "Küçük Koli" | "Zarf" | "Rulo";
+    times: readonly [string, string, string];
+    by: string;
+  }[];
+};
+
+/** horizon: a farm seen to the horizon; approving a time waters a dry plot and the numbers follow. */
+export type IrrigationScene = {
+  sample: true;
+  /** Screen reader summary of the drawing. */
+  label: string;
+  hint: string;
+  forecast: string;
+  /** Moisture below `low` needs water; watering brings a plot to `target`. */
+  low: number;
+  target: number;
+  /** Hours to choose from, "HH.MM"; the first is the suggested one. */
+  times: readonly string[];
+  approve: string;
+  timeLabel: string;
+  steps: readonly [string, string, string];
+  weekTitle: string;
+  weekly: readonly number[];
+  days: readonly string[];
+  /** Drawn near row first, left to right. `liters` is what one watering adds, in m³. */
+  plots: readonly { name: string; moisture: number; liters: number; crop: "olive" | "fruit" | "vine" | "vegetable" }[];
+};
 
 /* ── Logo şeridi ───────────────────────────────────────────────────────── */
 
@@ -623,6 +848,13 @@ export const steps = {
   description: "Kurulum beş dakika sürer; ilk talep hemen ardından listene düşer.",
   /** Sahnenin üst satırı: ürün parçasının adı. */
   sceneTitle: "Destek Akışı",
+  /** Üç sahnede de aynı kalan talep: hikaye onun üstünden ilerler. */
+  request: {
+    from: "Derya Aksoy",
+    subject: "Ekim Faturasının Kopyası",
+    message: "Merhaba, ekim faturamın bir kopyasını gönderebilir misiniz?",
+    look: { hair: "long", tone: 3, skin: 0 },
+  },
   // Adımın adı fiilin kendisi: "Adım 1" gibi bir etiket bilgi taşımaz.
   items: [
     {
@@ -630,9 +862,10 @@ export const steps = {
       body: "E-posta adresini ve formlarını iki tıklamayla bağla; geçmiş talepler de içeri aktarılır.",
       scene: {
         kind: "connect",
+        status: { label: "Yeni", tone: "warning" },
         badge: "Bağlı",
         rows: [
-          { label: "E-posta", detail: "destek@example.com" },
+          { label: "E-posta", detail: "Derya buradan yazdı", match: true },
           { label: "Web Formu", detail: "İletişim Sayfası" },
           { label: "Sohbet", detail: "Site Sohbeti" },
         ],
@@ -644,12 +877,13 @@ export const steps = {
       body: "Hangi talebin kime gideceğini ve ne kadar sürede yanıtlanacağını bir kez belirle.",
       scene: {
         kind: "rules",
+        status: { label: "Selin'de", tone: "warning" },
         rows: [
-          { label: "Konu Fatura İçeriyorsa", detail: "Muhasebe · 4 Saat" },
+          { label: "Konu Fatura İçeriyorsa", detail: "Muhasebe · 4 Saat", match: true },
           { label: "Kaynak Sohbetse", detail: "Destek · 30 Dakika" },
           { label: "Etiket Hata İse", detail: "Ürün · 1 Gün" },
         ],
-        note: "Kurallar Yeni Gelen Her Talebe Uygulanır",
+        note: "Kural Tuttu: Selin Ekinci'ye Atandı",
       },
     },
     {
@@ -657,12 +891,13 @@ export const steps = {
       body: "Takılan işler kendiliğinden öne çıkar; haftalık özet ekibin gelen kutusuna düşer.",
       scene: {
         kind: "track",
+        status: { label: "Kapandı", tone: "success" },
         rows: [
-          { label: "İade Onayı", detail: "Takıldı · 2 Gün", tone: "danger" },
-          { label: "Sözleşme Yenileme", detail: "Yanıt Bekliyor · 5 Saat", tone: "warning" },
-          { label: "Ekim Faturası", detail: "Kapandı · Bugün", tone: "success" },
+          { label: "Talep Geldi", detail: "09.12" },
+          { label: "Selin Faturayı Gönderdi", detail: "10.40" },
+          { label: "Derya Teşekkür Etti", detail: "10.52", match: true },
         ],
-        note: "Haftalık Özet Pazartesi 09.00'da Gönderilir",
+        note: "4 Saatlik Sürenin 1 Saat 28 Dakikasında Kapandı",
       },
     },
   ],
@@ -670,14 +905,17 @@ export const steps = {
   title: string;
   description: string;
   sceneTitle: string;
+  request: { from: string; subject: string; message: string; look: Look };
   items: readonly {
     title: string;
     body: string;
     scene: {
       kind: "connect" | "rules" | "track";
+      status: { label: string; tone: "warning" | "success" };
       /** connect: her bağlı kaynağın yanındaki durum. */
       badge?: string;
-      rows: readonly { label: string; detail: string; tone?: "danger" | "warning" | "success" }[];
+      /** `match`: bu talebin geçtiği satır. */
+      rows: readonly { label: string; detail: string; match?: boolean }[];
       note: string;
     };
   }[];
@@ -687,7 +925,14 @@ export type StepScene = (typeof steps.items)[number]["scene"];
 
 /* ── Görüşler ──────────────────────────────────────────────────────────── */
 
-export type Testimonial = { quote: string; name: string; role: string };
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  look: Look;
+  /** What changed for this person: the loose pieces before, the one thing after. */
+  change: { label: string; before: readonly string[]; after: { title: string; detail: string } };
+};
 
 export const testimonials = {
   title: "Kullananlar Ne Diyor",
@@ -699,16 +944,22 @@ export const testimonials = {
       quote: "Üç ayrı araçtan bire indik. Pazartesi toplantısı artık kimin neyle uğraştığını sormakla geçmiyor.",
       name: "Derya Aksoy",
       role: "Operasyon Müdürü, Kuzey Lojistik",
+      look: { hair: "long", tone: 3, skin: 0, hairTone: 1, collar: "shirt", tilt: -3 },
+      change: { label: "İşlerin Durduğu Yer", before: ["E-posta Kutusu", "Ortak Tablo", "Sohbet Grubu"], after: { title: "Tek Liste", detail: "Her işin sahibi ve tarihi belli" } },
     },
     {
       quote: "Kurallar bir kez yazıldı, talepler kendiliğinden dağılıyor.",
       name: "Kaan Yıldırım",
       role: "Destek Lideri, Mavera",
+      look: { hair: "crop", tone: 4, skin: 1, beard: true, tilt: 2 },
+      change: { label: "Talebin Dağıtımı", before: ["Elle Atama", "Grupta Sorma", "Hatırlatma"], after: { title: "Kural İşliyor", detail: "Fatura talebi Muhasebeye düşüyor" } },
     },
     {
       quote: "Bir kararın neden alındığını aramak zorunda kalmıyoruz, işin yanında duruyor.",
       name: "Selin Ekinci",
       role: "Ürün Yöneticisi, Pervane",
+      look: { hair: "bob", tone: 5, skin: 2, glasses: true, tilt: 3 },
+      change: { label: "Kararın Gerekçesi", before: ["Eski Yazışma", "Toplantı Notu", "Akılda Kalan"], after: { title: "Karar Notu", detail: "İşin yanında, yazan ve tarihiyle" } },
     },
   ],
 } satisfies { title: string; pick: string; note: string; items: readonly Testimonial[] };
@@ -781,6 +1032,12 @@ export const faq = {
   title: "Sık Sorulanlar",
   description: "Yanıtını bulamadığın soru için doğrudan yaz; bir iş günü içinde dönüyoruz.",
   contact: { label: "Soru Sor", href: "mailto:merhaba@example.com" },
+  /** Who answers the question form (sample person). */
+  answerer: {
+    name: "Onur Tekin",
+    role: "Destek, bir iş günü içinde yanıtlar",
+    look: { hair: "crop", tone: 2, skin: 1, beard: true, tilt: 2 },
+  },
   items: [
     {
       question: "Ücretsiz Plan Ne Kadar Süre Geçerli?",
@@ -808,10 +1065,28 @@ export const finalCta = {
   description: "Ücretsiz planla başla, ekibini hazır olunca davet et.",
   primary: nav.cta,
   secondary: { label: "Satışla Görüş", href: "mailto:satis@example.com" },
+  /* The closing picture: the same five jobs, loose and then in one queue (sample). */
+  flow: {
+    label: "İşlerin Görünümü",
+    loose: "Dağınık",
+    gathered: "Tek Akışta",
+    looseNote: "5 iş, 4 ayrı yerde. Sahibi belli değil.",
+    gatheredNote: "5 iş, tek sırada. Her birinin sahibi ve tarihi belli.",
+    items: [
+      { source: "mail", title: "Ekim Faturasının Kopyası", due: "Bugün", owner: "Nil", look: { hair: "bun", tone: 4, skin: 0 } },
+      { source: "chat", title: "Teslim Adresi Değişikliği", due: "Bugün", owner: "Onur", look: { hair: "crop", tone: 2, skin: 1, beard: true } },
+      { source: "form", title: "Yeni Kullanıcı Daveti", due: "Yarın", owner: "Ece", look: { hair: "long", tone: 3, skin: 0, hairTone: 1 } },
+      { source: "api", title: "İptal Edilen Sipariş", due: "Cuma", owner: "Cem", look: { hair: "curls", tone: 6, skin: 2 } },
+      { source: "mail", title: "Sözleşme Yenileme Sorusu", due: "Pazartesi", owner: "Selin", look: { hair: "bob", tone: 5, skin: 2, glasses: true } },
+    ],
+  },
 } as const;
 
 export const footer = {
   tagline: SITE_DESCRIPTION,
+  /* The closing line: every source ends in one flow, and the flow ends at the way back up. */
+  sources: ["E-posta", "Web Formu", "Sohbet", "API"],
+  top: "Başa Dön",
   /** Düzenli sütunlar: başlık + bağlantılar. Sayfa içi çapalar ve gerçek adresler. */
   columns: [
     { title: "Ürün", links: nav.links },
@@ -832,6 +1107,8 @@ export const footer = {
   ],
 } as const satisfies {
   tagline: string;
+  sources: readonly string[];
+  top: string;
   columns: readonly { title: string; links: readonly Link[] }[];
   legalTitle: string;
   links: readonly Link[];

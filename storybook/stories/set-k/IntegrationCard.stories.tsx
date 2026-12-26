@@ -3,6 +3,7 @@ import { CalendarDays, Mail, MessageSquare, Truck, Wallet } from "lucide-react";
 import { useState, type ComponentProps } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { IntegrationCard, IntegrationGrid } from "@/components/ui/integration-card";
+import { testOnly } from "../_lib/testOnly";
 
 const APPS = [
   { id: "kargo", name: "Kargo", category: "Lojistik", description: "Siparişi kargo firmasına iletir, takip numarasını talebe yazar.", icon: <Truck />, connected: true, lastSync: "4 dk önce eşitlendi" },
@@ -81,7 +82,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Entegrasyon Izgarası",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const toggle = canvas.getByRole("switch", { name: "Kargo: Eşitleme" });
     await expect(toggle).toBeChecked();
@@ -89,7 +90,7 @@ export const Default: Story = {
     await expect(toggle).not.toBeChecked();
     await userEvent.click(canvas.getByRole("button", { name: "Takvim Uygulamasını Bağla" }));
     await expect(canvas.getByRole("switch", { name: "Takvim: Eşitleme" })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const WithAction: Story = {

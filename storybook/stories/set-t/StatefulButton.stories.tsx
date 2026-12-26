@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { StatefulButton } from "@/components/ui/stateful-button";
+import { testOnly } from "../_lib/testOnly";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -13,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Etiket değişir ama genişlik değişmez: dört yüz aynı ızgara hücresinde üst üste durur, en genişi boyu belirler. Canlı Karo turu.",
+          "Tek buton bir isteğin ömrünü kendi yüzünde gösterir: bekliyor, yükleniyor (spinner), başarı (onay işareti çizilir) ya da hata (bir kez sallanır, \"Yeniden Dene\"), sonra başa döner. `onAction` Promise döndürünce durumu kendisi yürütür; `status` ile dışarıdan da sürülür. Yüklenirken ikinci tıklama yutulur, sonuç `aria-live` bölgesinde okunur. Etiket değişir ama genişlik değişmez: dört yüz aynı ızgara hücresinde üst üste durur, en genişi boyu belirler.",
       },
     },
   },
@@ -29,7 +30,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   name: "Varsayılan",
   args: { onAction: fn(() => wait(350)) },
-  play: async ({ args, canvasElement }) => {
+  play: testOnly(async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Kaydet" });
     const status = canvas.getByRole("status");
@@ -61,7 +62,7 @@ export const Default: Story = {
     await waitFor(() => expect(button).toHaveAccessibleName("Kaydet"), { timeout: 3000 });
     await waitFor(() => expect(button).toHaveAttribute("data-status", "idle"), { timeout: 3000 });
     await expect(status).toBeEmptyDOMElement();
-  },
+  }),
 };
 
 let attempts = 0;

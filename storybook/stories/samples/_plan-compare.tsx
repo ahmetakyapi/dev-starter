@@ -128,14 +128,21 @@ export function PlanComparison({
         {chosenPlan ? (chosenPlan.price === null ? `. ${chosenPlan.name} için teklif talebi alındı` : `. ${chosenPlan.name} planı seçildi`) : ""}
       </p>
 
-      <div role="table" aria-labelledby="compare-title" className="mt-8">
+      <div role="table" aria-labelledby="compare-title" className="relative isolate mt-8">
+        {/* One continuous tone behind the recommended column, through every group. */}
+        <div aria-hidden className={cn(row, "pointer-events-none absolute inset-0 -z-10")}>
+          {plans.map((plan, index) =>
+            plan.recommended ? <div key={plan.id} style={{ "--col": index + 1 } as React.CSSProperties} className="col-start-[var(--col)] row-start-1 rounded-2xl bg-primary-wash md:col-start-[calc(var(--col)+1)]" /> : null,
+          )}
+        </div>
         <div role="rowgroup" className="sticky top-0 z-10 border-b border-line-strong bg-page">
           <div role="row" className={row}>
             <div role="columnheader" className="hidden md:block">
               <span className="sr-only">Özellik</span>
             </div>
             {plans.map((plan) => (
-              <div role="columnheader" key={plan.id} className="flex min-w-0 flex-col items-start gap-2 px-1.5 py-3 md:px-4 md:py-4">
+              <div role="columnheader" key={plan.id} className={cn("flex min-w-0 flex-col items-start gap-2 px-1.5 py-3 md:px-4 md:py-4", plan.recommended && "rounded-t-2xl bg-primary-wash")}>
+                <span className="min-h-5 text-small font-medium text-primary-ink">{plan.recommended ? "Önerilen" : null}</span>
                 <span className="text-base font-medium break-words hyphens-auto text-strong md:text-lead">{plan.name}</span>
                 <span className="flex flex-wrap items-baseline gap-x-1.5">
                   {plan.price === null ? (

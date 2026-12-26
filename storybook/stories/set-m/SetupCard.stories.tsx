@@ -3,6 +3,7 @@ import { Home } from "lucide-react";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { SetupCard } from "@/components/ui/setup-card";
+import { testOnly } from "../_lib/testOnly";
 
 function Demo() {
   const [step, setStep] = useState(3);
@@ -49,10 +50,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Kenar Çubuğu Kartı",
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("progressbar", { name: "Kurulum ilerlemesi" })).toHaveAttribute("aria-valuetext", "Adım 3, toplam 4");
     await userEvent.click(canvas.getByRole("button", { name: "Sensörleri Bağla" }));
     await expect(canvas.getByText("Kurulum tamamlandı")).toBeInTheDocument();
-  },
+  }),
 };

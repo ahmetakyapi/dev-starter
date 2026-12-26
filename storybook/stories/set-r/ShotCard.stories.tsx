@@ -6,7 +6,10 @@ import { fn } from "storybook/test";
 import { expect, userEvent, within } from "storybook/test";
 import { ShotCard } from "@/components/ui/shot-card";
 import { Frame } from "../_lib/Frame";
+import { LikeButton } from "@/components/ui/like-button";
+import { RoasteryArt } from "../_lib/roastery-art";
 import { WORKS } from "./_flow";
+import { testOnly } from "../_lib/testOnly";
 
 const Booking = WORKS[0].scene;
 const Tickets = WORKS[1].scene;
@@ -20,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Portfolyo akışının kartı: büyük gri kuyunun ortasında sahne (görsel, sessiz döngü video ya da gerçek bileşenlerle çizilmiş ekran), altında başlık, tek cümle ve künye. Video yalnız görünümdeyken oynar, dışına çıkınca durur; hareket azaltmada posterde kalır ve Oynat butonu çıkar. Yüklenene kadar iskelet ışıltısı. `onOpen` ile sahne “Aç: …” adlı buton olur; eylemler (beğen) künyenin sağındaki yuvada. Sakin Akış turu.",
+          "Portfolyo akışının kartı: büyük gri kuyunun ortasında sahne (görsel, sessiz döngü video ya da gerçek bileşenlerle çizilmiş ekran), altında başlık, tek cümle ve künye. Video yalnız görünümdeyken oynar, dışına çıkınca durur; hareket azaltmada posterde kalır ve Oynat butonu çıkar. Yüklenene kadar iskelet ışıltısı. `onOpen` ile sahne “Aç: …” adlı buton olur; eylemler (beğen) künyenin sağındaki yuvada.",
       },
     },
   },
@@ -59,13 +62,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   name: "Varsayılan",
-  play: async ({ canvasElement, args }) => {
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("heading", { level: 2, name: "Rezervasyon Bağlantıları" })).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Aç: Rezervasyon Bağlantıları" }));
     await expect(args.onOpen).toHaveBeenCalledTimes(1);
     await userEvent.click(await canvas.findByRole("button", { name: "Kapat" }));
-  },
+  }),
 };
 
 export const WithActions: Story = {
@@ -102,4 +105,23 @@ export const Loading: Story = {
       <ShotCard {...args} media={{ type: "video", src: "", label: "Rezervasyon akışının ekran kaydı" }} />
     </Frame>
   ),
+};
+
+/** One work with a picture: the scene opens large, the action sits beside the caption. */
+export const Portrait: Story = {
+  name: "Görselli Kart",
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    const art = <RoasteryArt scene="roaster" className="absolute inset-0 size-full" />;
+    return (
+      <div className="w-[min(100vw-2rem,25rem)]">
+        <ShotCard title="Kavrum Günü" description="Salı sabahı, 12 kiloluk tambur." meta={["2026", "Fotoğraf"]} inset={0} onOpen={() => setOpen(true)} actions={<LikeButton count={24} label="Beğen" />}>
+          {art}
+        </ShotCard>
+        <Dialog open={open} onOpenChange={setOpen} title="Kavrum Günü" description="Salı sabahı, 12 kiloluk tambur.">
+          <RoasteryArt scene="roaster" className="aspect-[16/10] w-full rounded-xl" />
+        </Dialog>
+      </div>
+    );
+  },
 };

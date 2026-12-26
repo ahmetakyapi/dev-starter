@@ -3,6 +3,7 @@ import { Bookmark, CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ClickBurst, burst } from "@/components/ui/burst";
+import { testOnly } from "../_lib/testOnly";
 
 const BUTTON =
   "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md bg-cta px-4 text-small font-semibold text-on-brand shadow-cta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus";
@@ -67,7 +68,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "İki kullanım: `burst(options?)` herhangi bir işleyiciden çağrılır ve bir noktadan ya da öğeden konfeti atar; `<ClickBurst>` sarmaladığı öğeye tıklanan noktadan küçük yıldız ve nokta serper. Tek `canvas` yalnız parçalar düşerken DOM'da durur. Renkler token'lardan okunur (`--color-chart-*`, `--color-primary`). Hareket azaltmada hiç çizmez; tuval `aria-hidden` ve işaretçi olaylarını yutmaz. Yalnız gerçek başarı anında ve sayfa başına tek yerde. Canlı Karo turu.",
+          "İki kullanım: `burst(options?)` herhangi bir işleyiciden çağrılır ve bir noktadan ya da öğeden konfeti atar; `<ClickBurst>` sarmaladığı öğeye tıklanan noktadan küçük yıldız ve nokta serper. Tek `canvas` yalnız parçalar düşerken DOM'da durur. Renkler token'lardan okunur (`--color-chart-*`, `--color-primary`). Hareket azaltmada hiç çizmez; tuval `aria-hidden` ve işaretçi olaylarını yutmaz. Yalnız gerçek başarı anında ve sayfa başına tek yerde.",
       },
     },
   },
@@ -80,7 +81,7 @@ type Story = StoryObj<typeof meta>;
 export const Confetti: Story = {
   name: "Konfeti",
   render: () => <Checkout />,
-  play: async ({ canvasElement }) => {
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const doc = canvasElement.ownerDocument;
     const restore = allowMotion();
@@ -116,7 +117,7 @@ export const Confetti: Story = {
     } finally {
       restore();
     }
-  },
+  }),
 };
 
 export const Click: Story = {

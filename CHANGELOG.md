@@ -7,6 +7,25 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Tek fikir, tek etkileşim: örnekler baştan — 2026-12-26
+
+- 28 hero'nun her biri kendi ürününü oynatır: çalınan piyano (Sade), gece açık kalan hattı bulunan bina (Bento), sorunları giderilen sokak (Tek Cümle), kandilli sofra (Atmosfer), rölöveden onarılmış eve dönen yapı (Köşe Etiketi), para taşıyan vapur (Daralan Bant), ay boyunca boşalan kavanozlar (Bej Finans), sır rengi seçilen kupa (Boya Katmanı), rota, oda takvimi, randevu günü, kargo rafı. Beşi galeriye yeni girdi: Tarla (sulanan parseller), Günün Yükü (akşam göğünde elektrik yükü), Üç Rapor, Tek Satış, Reklam Duvarı. Hepsi fare, dokunma ve klavyeyle çalışır; hareketi azaltan okuyucu bitmiş hali görür. `scene` verilmezse düzen eskisi gibi kalır.
+- Bölümler: dağınık işleri tek listeye toplayan kapanış, çizilmiş portreler (`Portrait`), "Önce / Sonra" görüşleri, tek günü izleyen özellik panosu, konusuna göre yanıtlayanı değişen iletişim.
+- Sayfalar: saati sürüklenen etkinlik afişi, ışığı kısılan lamba, hizmet seçtikçe kurulan telefon, yazı başına çizim, 404'te eve götürülen nokta.
+- Uygulama ekranları: üstünde uyuşmazlık işaretlenen fatura, iş emrini yerinde gösteren bina kesiti, yasal süre takvimi, hedefe köprü, yenileme ufku, yazdıkça dolan ödeme kartı, tercihe göre değişen oda, oynayan akış şablonları, veri haritası, taşınma yolu.
+- 45 kadar bileşen kartında gerçek bir kullanım anı. `corner-mascot` `greetOnMount` alır.
+- Her örnek kendi renginde açılır ("Örneğin Kendi Rengi"); araç çubuğundan seçilen palet hepsini boyar.
+- "Bütün Bileşenler"de kart, üzerine gelince canlıya döner ve orada denenir. Resimler bileşenin en anlatan halini gösterir (`poses.ts`).
+- Klavyeyle gelinen kart da canlanır: Boşluk içine girer, Escape karta döner. Bileşen örnekleri dinlenik halde açılır; eskiden bazıları kendi denemesinin ortasında duruyordu.
+- Örnek sahnesi bir örneği giriş hareketinin sonunu beklemeden gösterir: 5,6 ile 8,6 saniyeden 1,3 ile 2,5 saniyeye.
+- Telefonda alt çubukta "Ara" butonu. Galeride "Restoran, Otel ve Gezi" sektörü; hero özetleri ekranda görünen ürünü anlatır, "restoran", "sigorta", "otel" aramaları onları bulur.
+- Kopyalanan kodun başında eksik parçaları tek seferde kuran komut yazar; 892 örneğin içe aktarmalarının tamamı karşılanır (eskiden 515'i eksikti) ve `check:copies` bunu denetler. "Projeye Ekle" örneğin paletini de verir, örnek adreslerin örnek olduğunu söyler.
+- `route-progress` `<Suspense>`i kendi içinde taşır, sayfa derlemesini düşürmez. Sayı ve tarih yazan bileşenler sunucuda ve tarayıcıda aynı metni basar; `profile-intro` ve `phase-checklist` başka saat diliminde yanlış gün göstermez.
+- `docking-nav` `yieldTo` alır: sayfanın altındaki alana gelince çekilir. `funnel-chart` dar kartta etiketini kesmez.
+- `stat-strip` pencereye değil kendi genişliğine göre dizilir; dar kutuda sayı bölünmez. Başlıklarda "İ" harfinin noktası kesilmez.
+- `session-list`: "Bu Cihaz" ve "Yeni Konum" etiketleri satırdan satıra aynı sütunda başlar.
+- Örnek uygulama: uzun tanıtım sayfasında sol kenar cetveli; telefonda Raporlar'ın dönemi ve dışa aktarması başparmağın altında, aşağı okurken gizlenir.
+
 ### Yeni README ve Manzara hero'su — 2026-12-26
 
 - README baştan: kapakta katalogdaki gerçek ekranlardan bir duvar, altında hareketli bir tur, "60 Saniyede Başla" ve tıklanınca canlı açılan dokuz örnek. Uzun tablolar açılır bölümlerde.
