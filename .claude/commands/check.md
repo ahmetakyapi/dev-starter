@@ -43,7 +43,7 @@ bulgu sayılır; eski projede bilgi olarak raporlanır.
 - **cn():** özel punto adları (`text-small`, `text-read`...) kullanılıyorsa
   `extendTailwindMerge` kaydı var mı (`mistakes.md` #75)?
 
-## 3. Token taraması
+## 3. Token Taraması
 
 ```bash
 grep -rn --include='*.tsx' --include='*.ts' -E '#[0-9a-fA-F]{3,8}\b|bg-white|bg-black|text-(gray|slate)-[0-9]|dark:' app components lib

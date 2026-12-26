@@ -1,4 +1,4 @@
-# Mürekkep ve kağıt — elle yapılmış görünüm
+# Mürekkep ve Kağıt — Elle Yapılmış Görünüm
 
 Hedef "bir insan bunu kare kare boyamış" hissi. Araçlar `assets/ink-engine.ts`
 ve `assets/film-kit.ts`te; aşağıda neyin neden öyle olduğu.
@@ -15,7 +15,7 @@ Seçenekler: `taper` (uç incelmesi), `taperStart` (iki yarımın birleştiği
 yerde 0: boğum kalmasın), `wobble` (kenar titremesi), `dry` (kuru fırça
 izleri), **`boil`**, **`pressure`**.
 
-## Boil — 12 karede bir yeniden çizim
+## Boil — 12 Karede Bir Yeniden Çizim
 
 ```ts
 const bo = boilFrame(t, FPS); // saniyede 12, kare sırasından
@@ -35,7 +35,7 @@ brush(ctx, line, { width: 2.6, seed: 11, boil: bo, color: pal.ink });
   öğe başına sabit `seed + n` ver.
 - Hareketi azaltan için kare donuk: `t` sabit → `bo` sabit.
 
-## Kalem: zaman eğriliğe, basınç hıza
+## Kalem: Zaman Eğriliğe, Basınç Hıza
 
 ```ts
 const pen = penTiming(points);                       // film-kit.ts
@@ -61,7 +61,7 @@ penShadow(ctx, pen.nib(now.idx), pal.ink);           // kalemin kendisi çizilme
 - Tam ekran gren ayrı bir katmanda ve videoda ffmpeg'de eklenir; sayfa
   içinde gren her kareyi sıkıştırılamaz yapar (lemo-opuscar TECHNIQUE).
 
-## Sel (ink flood) — sert açık/koyu geçiş
+## Sel (ink flood) — Sert açık/koyu Geçiş
 
 ```ts
 const cover = inverted(ctx, flood, pal, p => ({ ...p, ink: p.paper, paper: p.ink }), p => world(p), seed, t);
@@ -79,7 +79,7 @@ Kaynak ve hedef birer ÖĞE olsun: sel bir çizginin ucundan dökülür, bir
 milin damlasına çekilir. Selin merkezi kamera dönüşümünden geçmiş EKRAN
 noktası olmalı.
 
-## Damla, sıçrantı, mühür
+## Damla, Sıçrantı, Mühür
 
 - `blot(x, y, r, { squash })`: hacmi koruyan ezilme; düşerken > 1 (uzar),
   değişte < 1, `damped` ile toparlanır. Hız yönünde uzatmak için önce

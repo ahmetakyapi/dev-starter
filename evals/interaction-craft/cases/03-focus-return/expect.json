@@ -1,0 +1,17 @@
+{
+  "must": [
+    {
+      "id": "tetikleyici",
+      "re": "finalFocus|triggerRef|currentTarget|onCloseAutoFocus|Dialog\\.Trigger"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "zamanlayici",
+      "re": "setTimeout\\("
+    }
+  ],
+  "scan": [
+    "acan-activeElement"
+  ]
+}

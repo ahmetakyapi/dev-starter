@@ -1,4 +1,4 @@
-# Müzik klibi — şarkıdan film
+# Müzik Klibi — Şarkıdan Film
 
 Hazır bir şarkıya kodla klip: sözler sesle kelime kelime oynar, kesmeler
 vuruşa düşer, görüntü davula tepki verir. Kural her yerdeki gibi: **kare
@@ -24,7 +24,7 @@ biriken hata şarkının sonunda kesmeleri vuruştan, silmeyi sesten koparır.
   metin tek kaynaktır. Repo'ya şarkıyı koymak gerekiyorsa `.gitignore` ve
   lisans notu; `CREDITS`'te söz yazarı, besteci, yorumcu.
 
-## 1. Veri: iki JSON, bütün film onları okur
+## 1. Veri: İki JSON, Bütün Film Onları Okur
 
 ```ts
 // data/audio.json — analiz script'i üretir, elle düzeltilmez
@@ -57,7 +57,7 @@ type Lyrics = { lines: { text: string; start: number; end: number;
 - Zarflar 100 fps, hızlı atak (10 ms) yavaş bırakma (90 ms) — görüntüye uygun;
   her biri 0..1'e normalize (yüksek yüzdelikle, en büyükle değil).
 
-## 2. Zaman referansı: mp3 kodlayıcı gecikmesi
+## 2. Zaman Referansı: mp3 Kodlayıcı Gecikmesi
 
 Tek bir zaman çizelgesi seç ve her şeyi ona taşı: **mp3'ün gapless çözümü**
 (ffmpeg, libsndfile ve tarayıcılar kodlayıcı gecikmesini kırpar). Tuzak: stem
@@ -75,7 +75,7 @@ bütün şarkı boyunca 23 ms geç kalır — sözün iki-üç karesi.
 - Videoda sesi muxlarken de aynı dosya: başka bir kodlama (AAC) kendi
   dolgusunu ekler; çözülmüş MP4'te bir vuruşun ofsetini ölç (`sound.md`).
 
-## 3. Onset dedektörleri geç okur
+## 3. Onset Dedektörleri Geç Okur
 
 Spektral akı (spectral flux) tepeleri atağın ortasına düşer: düz `librosa`
 onset'i davul ve efektte **20–40 ms geç** okur. İnceltme: her onset'in
@@ -84,7 +84,7 @@ geçiren, log) en dik yükselişini al; davulda ~2–5 ms doğruluk
 (kaynak: mg-styles-15 `qc.py`, MIT). Vokalde aynı fikir hecenin girişine:
 ünlü üstünde tutulan notada CTC de geç ateşler (§ 4).
 
-## 4. Kelime zamanlama hattı
+## 4. Kelime Zamanlama Hattı
 
 Satır düzeyi zaman (altyazı dosyası) karaoke için yetmez; kelime, uzun
 notada hece gerekir. Hat (kaynak: mexicat/pdoom-video, MIT):
@@ -131,7 +131,7 @@ Her zaman **son nakaratı** ve köprüden sonraki ilk satırı ayrıca kontrol e
 aynı nakaratın tekrarlarındaki kelime aralıkları birbirini tutmalı (ritim
 aynıysa aralık aynıdır).
 
-## 5. Kurgu veriden türer
+## 5. Kurgu Veriden Türer
 
 Sahne sınırı saniye değil, söz + ızgaradır. Söz **içeriğiyle** aranır; bulunamazsa
 fırlatır (`film-kit.ts → lyric`). Hizalama yeniden koşunca zamanlar değişir,
@@ -181,14 +181,14 @@ const scale = 1 + 0.04 * kick;                   // ölçek darbesi; renk ve opa
   vurgudur. Her vuruşta her şey değişmez (`numbers.md` § vuruş).
 - Saniyede ≤ 3 parlama kuralı müzikte de geçer: hat'e parlama bağlama.
 
-## 7. Söz ekranda
+## 7. Söz Ekranda
 
 Karaoke kuralları ve kerning'li parça konumu: `kinetic-type.md` § şarkı sözü.
 Özet: vurgu sesin önüne geçmez (`wordProgress`, hece hece), soluk ön gösterim
 ≤ 0,4 sn, kelime başında tam 0 sonunda tam 1, başlık güvenli alan ≥ 96 px
 (1080p), söz altyazı değil görüntünün içinde.
 
-## 8. Teslimden önce
+## 8. Teslimden Önce
 
 - [ ] Şarkı ve sözlerin hakkı kullanıcıda; `CREDITS` dolu; örnekten ses/söz/zamanlama alınmadı
 - [ ] Kodda elle yazılmış saniye ve BPM yok; her sınır `cut`/`after`/bölümden

@@ -1,4 +1,4 @@
-# Kaynaklar — neyi nereden öğrendik
+# Kaynaklar — Neyi Nereden Öğrendik
 
 Bu skill on açık çalışmanın rehberlerinden ve Açılış Zili'nin bekleme
 filminden (Ekim 2026) damıtıldı. Metinler kendi sözlerimizle; kod
@@ -24,7 +24,7 @@ kopyalanmaz.
 | prompt-motion.com derlemesi | — | İyi prompt'ların ortak paydası: tek öğe hiç kesilmez (morph), kamera ölçek değiştirir, dev kinetik yazı, sert açık/koyu geçiş, her 1,5–2 sn yeni fikir, gerçek easing + squash/stretch + stagger + overlap + smear, "her from-state t=0'da (seek-safe)". |
 | Açılış Zili bekleme filmi | sahibinin | Bütün tekniklerin sınanmış hali; ölçümle bulunan hatalar `review-loop.md` § tuzaklar. |
 
-## Stillerden iki not (lemo-opuscar, kısaltılmış)
+## Stillerden İki Not (lemo-opuscar, kısaltılmış)
 
 **One-line (tek çizgi):** Kağıttan hiç kalkmayan tek mürekkep çizgisi; sahneler
 kesilmez, biçim değiştirir. Mürekkep yolun etrafında dolu çokgen; genişlik =

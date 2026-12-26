@@ -1,4 +1,4 @@
-# Stil tarifleri — bir stilin sayıları
+# Stil Tarifleri — Bir Stilin Sayıları
 
 Bir stili "tanınır" yapan şey birkaç sayıdır. Aşağıdaki tarifler o sayılar;
 renkler projenin token'larından gelir, burada yalnız kural var. Glow, blur,
@@ -11,7 +11,7 @@ opus-video-prompts `17-pixel-wizard` (Majid Manzarpour; lisanssız, yalnız fiki
 kendi sözlerimizle); [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)
 (MIT) `styles/_template/STYLE.md`, `MY-STYLES.md`.
 
-## 1. Biçim değiştirme (morph)
+## 1. Biçim Değiştirme (morph)
 
 | Ne | Sayı |
 |----|------|
@@ -83,7 +83,7 @@ render sözleşmesine uymaz. Kıvılcımın konumu tohumdan ve yaşından hesapl
 (`ink-engine → splatter` gibi), palet indeksi yaşla adım adım değişir.
 CRT filtresi ve fosfor ışıltısı alınmadı.
 
-## 6. Film stili kartı
+## 6. Film Stili Kartı
 
 Bir stili filmden filme taşırken neyin sabit, neyin her filmde yeniden
 verildiğini ayır (lemo-opuscar `styles/_template/STYLE.md`). Kart
@@ -106,7 +106,7 @@ müzik temposu ve demo paleti KARTA GİRMEZ, onlar filmin tretmanına gider.
 **Her filmin karar verdiği:** yapı, karakterler, açılış, kapanış, kamera
 rotası, tempo, renk mantığı içinde palet, hangi yerli hamlenin kullanılacağı.
 
-### Stili değiştirmek: üç kova
+### Stili Değiştirmek: Üç Kova
 
 Kullanıcı bir stili "kendi sürümü" yapmak isterse önce değişiklikleri sırala
 (lemo-opuscar `MY-STYLES.md`):

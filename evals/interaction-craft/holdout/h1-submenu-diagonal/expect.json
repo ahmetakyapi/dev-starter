@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "niyet",
+      "re": "Submenu|safePolygon|üçgen"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "sabit-gecikme",
+      "re": "setTimeout\\("
+    }
+  ]
+}

@@ -13,15 +13,19 @@ söylediyse orası.
 onun ilk adımlarını otomatikleştirir; kalanları (Neon, Vercel, CI, alan adı)
 sonunda kontrol listesi olarak verir.
 
-## 0. Önce `/kickoff` var mı?
+## 0. Önce `/kickoff` Var mı?
 
 Hedef dizinde `docs/KICKOFF.md` varsa oku: şablon, palet, varsayılan tema ve
 ürün açıklaması oradan gelir, tekrar sorma. Yoksa ve fikir henüz netleşmemişse
 kullanıcıya `/kickoff` önermek için tek cümle yaz, sonra devam et.
 
-## 1. Şablon seç
+KICKOFF onaylıysa bu komut şablon, palet, tema ve yön için soru sormaz; eksik
+alanda önerileni uygular ve özette bildirir.
 
-KICKOFF.md yoksa sor:
+## 1. Şablon Seç
+
+KICKOFF.md varsa oradaki şablon. Yoksa üründen önerileni seç; tasarım yönü
+sorusuyla (§ 4) aynı turda onaylat:
 
 - `nextjs-fullstack` — oturum ve veritabanı olan uygulama: Drizzle + Neon,
   next-auth v5, `proxy.ts`, tema (çerez + `data-theme`), bileşen kataloğu
@@ -39,13 +43,13 @@ KICKOFF.md yoksa sor:
 - **AI akışı** (`nextjs-fullstack` içinde, `/feed`): agent hazırlar, kullanıcı
   onaylar. Geliştirmede veritabanısız demo moduyla açılır. Üründe akış yoksa
   sil: `app/feed/`, `components/feed/`, `lib/feed*.ts`, `tests/feed.test.ts`
-  ve `lib/schema.ts` → `feedItems`. Karar: `/agentic feed`.
+  `lib/schema.ts` → `feedItems` ve `app/page.tsx`teki "Akışı Dene" kartı. Karar: `/agentic feed`.
 - **Açıklayıcı figür** (anatomy, iki şablon): ürün "nasıl çalışır" diye
   anlatılacaksa `node ~/dev-starter/scripts/add-figure-kit.mjs "$TARGET"`
   (kit `components/iso/`). Şablon hazır: `<html class="iso">`, figür dizinleri
   için ESLint ayarı. Figürü anatomy skill'i yazar.
 
-## 2. Şablonu kopyala
+## 2. Şablonu Kopyala
 
 ```bash
 TARGET="${PROJECTS_DIR:-$HOME/Desktop/Projects}/$ARGUMENTS"
@@ -79,7 +83,7 @@ ve README'deki pin'li `npm i` komutu (`@ag-ui/*` sürümü TAM pin, aralık yok)
 sohbetin olduğu segmentin layout'una girer
 (`~/dev-starter/templates/agentic-chat/README.md` → Bağlama).
 
-## 3. Yer tutucuları değiştir
+## 3. Yer Tutucuları Değiştir
 
 İki yer tutucu var: `PROJECT_NAME` (kebab-case paket adı) ve
 `PROJECT_DESCRIPTION` (tek cümle, Türkçe). Açıklamayı KICKOFF.md'den al ya da sor.
@@ -95,13 +99,14 @@ grep -rn --exclude-dir=node_modules -e PROJECT_NAME -e PROJECT_DESCRIPTION . || 
 Açıklamada `/`, `&` gibi `sed` özel karakterleri varsa kaçır. (`sed -i.bak`
 hem macOS hem Linux'ta aynı çalışır; `sed -i ''` yalnız macOS'tur.)
 
-## 4. Tasarım yönü, palet ve tema
+## 4. Tasarım Yönü, Palet ve Tema
 
 **Önce tasarım yönü (zorunlu).** KICKOFF.md → "Tasarım Yönü" doluysa seçilen
 yönü kullan, tekrar sorma. Yoksa `knowledge/design-directions.md` seçim
 matrisini işlet: `node ~/dev-starter/scripts/pick-direction.mjs --sector …
 --audience … --density … --tone … --theme … --kind …` ile üç aday çıkar,
-AskUserQuestion ile seçtir (son beş projenin yönü aday olmaz). Ardından:
+önerileni işaretleyip AskUserQuestion ile yön onayı al; "sen seç" dendiyse
+önerilenle ilerle (son beş projenin yönü aday olmaz). Ardından:
 
 1. Önce şablonu getir: `mkdir -p "$TARGET/docs"; [ -f "$TARGET/docs/DESIGN.md" ] || cp
    ~/dev-starter/templates/docs/DESIGN.template.md "$TARGET/docs/DESIGN.md"`. Sonra frontmatter'ına `direction`, `direction-reason`, `palette`,
@@ -115,7 +120,8 @@ AskUserQuestion ile seçtir (son beş projenin yönü aday olmaz). Ardından:
      okunur; `lib/theme.ts` → `PALETTE`, `DEFAULT_THEME`; yazı için `font` presetini `fontClass()`a ver;
    - bileşenler `add-ui.mjs` ile yönün listesinden (`design-directions.md` → Kabuk/Kart/Popup).
 4. Yönün **Yasak** satırı projenin `docs/DESIGN.md` → Do's and Don'ts bölümüne kopyalanır.
-5. Başlıklarda ve hero metinlerinde virgül yok (`slop-scan.sh` denetler).
+5. Başlıklarda ve hero metinlerinde virgül yok (`slop-scan.sh` denetler); başlık, alt başlık,
+   buton Title Case (`node ~/dev-starter/scripts/scan-casing.mjs app components --check`).
 6. Kahraman ya da kapak degrade zemin istiyorsa yönün ruh haline göre
    `~/dev-starter/knowledge/gradient-palettes.md` tablosundan bir `bg-gradient-*`
    (sakin gökyüzü için `bg-horizon-*`; afiş, vitrin paneli ya da kapak kartı
@@ -156,11 +162,12 @@ for d in PRODUCT ROUTEMAP; do
 done
 ```
 
-`DESIGN.md` 4. adımda kopyalandı. `PRODUCT.md`nin başına ürün sorusunun üç cümlesi (kimin için, ne zaman, tek
-ölçü). `ROUTEMAP.md` yalnızca durum tutar. Büyük projede istenirse
-`ARCHITECTURE.template.md` ve `SCREENS.template.md` de kopyalanır.
+`DESIGN.md` 4. adımda kopyalandı. Arayüzü olan her projede
+`SCREENS.template.md` → `docs/SCREENS.md` de kopyalanır (P4 ona yazar). `PRODUCT.md`nin başına ürün sorusunun dört cümlesi (kimin için, ne zaman, hangi yön,
+tek ölçü). `ROUTEMAP.md` yalnızca durum tutar. KICKOFF.md → Onaylar satırlarını (yön, kapsam) Kararlar Logu'na taşı. Büyük projede istenirse
+`ARCHITECTURE.template.md` de kopyalanır.
 
-## 6. Kur ve doğrula — hepsi temiz olmadan bitti deme
+## 6. Kur ve Doğrula — Hepsi Temiz Olmadan Bitti Deme
 
 ```bash
 cd "$TARGET"
@@ -182,7 +189,7 @@ npm test
 Biri kırmızıysa düzelt; şablon kaynaklı bir hataysa kullanıcıya söyle ve
 şablonun kendisinin (`~/dev-starter/templates/<şablon>/`) düzeltilmesi gerektiğini not et.
 
-## 7. Enforcement doğrulaması
+## 7. Enforcement Doğrulaması
 
 Şablon `.claude/settings.json` ile gelir: gate-guard, quality-scan,
 routemap-sync ve session-brief hook'ları `~/dev-starter/hooks/`tan mutlak
@@ -213,10 +220,10 @@ satırıyla ayarla (değerler orada, tek kaynak). `grep` bir şey basarsa
 commit'ten önce `.gitignore`u düzelt. Uzak depo ve push bu komutun işi
 değildir; kullanıcı isterse `gh repo create`.
 
-## 9. Özet ve kalan adımlar
+## 9. Özet ve Kalan Adımlar
 
-Oluşturulan dosyaları kısaca listele ve yönlendir: **"Sırada `/plan` —
-P1→P6 ile story'leri çıkaralım mı?"** Sonra
+Oluşturulan dosyaları kısaca listele ve yönlendir: **"Sırada `/plan`:
+P1→P6 ile story'ler çıkar."** Bu bir onay noktası değil: kullanıcı baştan "sonuna kadar götür" dediyse beklemeden geç. Sonra
 `~/dev-starter/guides/01-kickoff.md`den kalanları kontrol listesi olarak ver:
 
 - [ ] `.env.local` dolduruldu (`DATABASE_URL`, istenirse OAuth; yerel
@@ -226,4 +233,4 @@ P1→P6 ile story'leri çıkaralım mı?"** Sonra
 - [ ] CI yeşil ve bir kez bilerek kırmızıya düşürüldü
 - [ ] Alan adı + `NEXT_PUBLIC_SITE_URL`
 - [ ] Analitik (Vercel Analytics + Speed Insights)
-- [ ] Smoke betiği (rota × 390/1280)
+- [ ] Smoke betiği (rota × 390/834/1440)

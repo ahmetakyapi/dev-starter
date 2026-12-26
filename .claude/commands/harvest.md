@@ -46,7 +46,7 @@ Playwright MCP ya da `puppeteer-core` + sistem Chrome):
   (`tokens.ts` + `theme.css` + iki şablon `globals.css` + `contract.test.ts` +
   `knowledge/gradient-palettes.md` + Storybook Tema hikayesi), tek bileşene gömülmez.
 
-## 2. Envanter ve fark
+## 2. Envanter ve Fark
 
 Her bölüm için bir satır: **ne**, **nasıl** (ölçülen değerler), **neden işe
 yarıyor**. Sonra ekosistemle karşılaştır (dosyaları OKU, hafızadan söyleme):
@@ -79,9 +79,9 @@ başındaki sözleşmeye uyar:
 - Yalnız token (`bg-overlay`, `text-strong`, `ring-line`…); hex, ham palet,
   `dark:` yok. Durum renkleri (`danger/warning/success`) sabit renk yerine.
 - Dosya başında Türkçe belge yorumu: ne zaman, ne zaman DEĞİL, nasıl çalışır,
-  erişilebilirlik, kısa örnek. Kaynağı adıyla an (kod alınmadı); sahibi kaynağın
-  gizli kalmasını isterse site adı HİÇBİR dosyaya, commit ya da PR metnine yazılmaz, yerine tur adı
-  ("Sakin Akış turu") kullanılır ve kaynak yalnız hafızada tutulur.
+  erişilebilirlik, kısa örnek. Sitenin adı ve adresi HİÇBİR dosyaya, commit ya da
+  PR metnine yazılmaz; yerine tur adı ("Sakin Akış turu") kullanılır, ad teslim mesajında söylenir.
+  Açık lisansla uyarlanan kodun atfı istisnadır ve dosya başında durur.
 - Sunucu bileşeni mümkünse (CSS ile hareket, `useId`); istemci gerekiyorsa
   `"use client"` ve hareket azaltma, `pointer: fine`, dokunmatik ayrımı.
 - Bileşene özgü CSS: `<style href="ui-<ad>" precedence="default">`.
@@ -102,7 +102,7 @@ Bir şablon kopyasında (scratchpad'e `templates/nextjs-fullstack` kopyala,
   görüntüsünü `deviceScaleFactor: 3` ile al.
 - Sunucuyu kapat (`pkill -f next-server`).
 
-## 5. Ekosisteme bağla
+## 5. Ekosisteme Bağla
 
 - `snippets/ui/README.md` → ilgili gruba satır (yoksa yeni `###` grup ve tur notu)
 - `npm run registry:ui` ve `npm run kit:ui`; kit sayısı değiştiyse

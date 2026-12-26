@@ -2,9 +2,9 @@
 
 **Kural**: Her agent sadece ihtiyacı olan bilgiyi alır. Full context vermek token israfıdır ve kaliteyi düşürür.
 
-> İki katman: token bütçesi **kayıtlı subagent'larda** fizikseldir (ayrı
-> context penceresi); ana oturum rollerinde (BA/UI/AG) okuma-sırası
-> disiplinidir. Ekip listesi: `agents/AGENT_PROTOCOL.md → Agent Ekibi`.
+> Bağlam sınırını zorlayan bir sayaç yok: kayıtlı subagent ayrı pencerede,
+> ana oturum rolleri (BA/UI/AG) aynı pencerede çalışır; ikisinde de bu bir
+> okuma disiplinidir. Ekip listesi: `agents/AGENT_PROTOCOL.md → Agent Ekibi`.
 
 ---
 
@@ -53,7 +53,7 @@ Görev tanımının `oku:` alanı da aynı ilkeyle doldurulur: belge değil, bel
 | ARCHITECTURE.md | ❌ | DB/API bilmesine gerek yok |
 | Story dosyası | ✅ (sadece aktif) | Görev tanımı |
 | rules/design-tokens.md | ✅ | Token kuralları |
-| Mevcut bileşenler | ✅ | Tutarlılık için |
+| Mevcut bileşenler + katalog (`registry.json`, örnek ekranlar; `grep` ile) | ✅ | Eşleme: var olan yeniden yazılmaz |
 
 ### Frontend Agent
 **Context seviyesi**: TASK-SPECIFIC — Görev bazlı filtrelenmiş
@@ -64,8 +64,9 @@ Görev tanımının `oku:` alanı da aynı ilkeyle doldurulur: belge değil, bel
 | Story dosyası | ✅ (sadece aktif) | Görev tanımı |
 | ARCHITECTURE.md | ✅ (ilgili bölüm) | API contract, route yapısı |
 | İlgili mevcut dosyalar | ✅ | Pattern takibi |
+| Künye + eşleme tablosu (UI işinde) | ✅ | Hangi bileşen, hangi durumlar |
 | patterns.md | ✅ (ilgili kayıt) | Onaylı desenler |
-| mistakes.md | ✅ (ilgili bölüm) | Bilinen hatalar |
+| mistakes.md | ✅ (ilgili kayıt, `grep`) | Bilinen hatalar |
 | PRODUCT.md | ❌ | İş mantığı story'de zaten var |
 | Diğer story'ler | ❌ | Odak dağıtır |
 
@@ -192,8 +193,10 @@ adresi verilir:
 GOREV_TANIMI
   to:    FE
   task:  Dashboard chart bileşeni implementasyonu
+  dokun: components/dashboard/*
   oku:
     - docs/stories/STORY-005-dashboard-charts.md
+    - docs/SCREENS.md#panel (künye + eşleme tablosu)
     - docs/ARCHITECTURE.md#api-endpoints (sadece chart API)
     - knowledge/patterns.md#recharts
     - components/ui/Panel.tsx (pattern referansı)
@@ -201,13 +204,12 @@ GOREV_TANIMI
   kacin: grafik rengi sabit değil token (rules/design-tokens.md); geçen tur reddedilen pasta grafik yok
   cikti: değişen dosya listesi + üç satır özet
   kabul: [story'nin kriterleri]
-  sina:  npm run typecheck && npm test; grafik 390 px'te taşmıyor, koyu temada okunuyor
+  sina:  npm run typecheck && npm test; grafik 390/834/1440'ta taşmıyor, iki temada okunuyor
 ```
 
 ---
 
-## Token Bütçesi Rehberi
+## Token Bütçesi
 
-Bütçelerin tek kaynağı `agents/AGENT_PROTOCOL.md → Context Curation`
-tablosudur (12 agent'ın tamamı, seviye + max token). Burada kopyası tutulmaz —
-iki tablo ayrışınca biri sessizce bayatlıyordu.
+Seviyelerin tek kaynağı `agents/AGENT_PROTOCOL.md → Context Curation`
+tablosudur. Token tavanı yazılmaz: ölçülmeyen ve uygulanmayan sayı yanıltır.

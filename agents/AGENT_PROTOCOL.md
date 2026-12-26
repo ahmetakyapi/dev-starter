@@ -56,6 +56,9 @@ kazancını yutmasın (derleyen ajan en çok dört; bellek dolar).
 Ana oturum koordinatördür; iş parçacıklarını (subagent, bulut oturumu)
 başlatmadan önce dağıtım planını kendine yazar:
 
+- **Yalnız bağımsız iş dağıtılır.** Sonucu başka bir işin girdisi olan ya da aynı
+  dosyayı isteyen iş ana oturumda ya da sıradadır. Teslim özetten değil dosyadan
+  (diff, komut) ve arayüzse ekrandan doğrulanır.
 - **İki iş parçacığı aynı dosyaya dokunmaz.** Ayrılamıyorsa sıraya koy ya da
   her birine ayrı worktree aç; ortak dosya (global CSS, sözlük, kabuk) tur
   boyunca tek sahiplidir.
@@ -83,13 +86,14 @@ başlatmadan önce dağıtım planını kendine yazar:
 ```text
 GOREV_TANIMI
   to:    [FE | BE | QA | GATE | DP | ST | RS | DR | CE]
-  task:  [tek cümle görev tanımı]
-  oku:   [story dosyası + yalnız gereken bağlam adresleri — context-curation tablosuna göre]
+  task:  [tek cümle: ne yapılacak ve ne için]
+  oku:   [story dosyası + yalnız gereken bağlam adresleri — context-curation tablosuna göre; UI işinde künye ve eşleme tablosu]
+  dokun: [yazacağı dosyalar; paraleldeki başka ajanın listesiyle kesişmez]
   sinir: [dokunulmayacak dosyalar/alanlar; kapsam story kadardır]
   kacin: [denenip olmayan, reddedilen ya da bu işte bilinen hata — mistakes #N, taste.md satırı]
   cikti: [beklenen adres — kod için değişen dosya listesi, rapor için dosya yolu]
-  kabul: [story'nin kabul kriterleri ya da işin bitti tanımı]
-  sina:  [teslimden önce koşulacak doğrulama — komut, ölçüm, ekran (1440/390, açık/koyu)]
+  kabul: [story'nin kabul kriterleri ya da işin bitti tanımı; UI işinde durum listesi]
+  sina:  [teslimden önce koşulacak doğrulama — komut, ölçüm, ekran (390/834/1440, açık/koyu)]
 ```
 
 `kacin` en çok işi gören alandır: ajanın geçen hafta reddedilen fikri yeniden
@@ -128,8 +132,10 @@ session resume dosyadan devam eder.
 
 ### Onay Noktaları
 
-Faz çıktıları (KICKOFF, PRODUCT, ARCHITECTURE, SCREENS, story listesi) ve
-ESCALATED durumlar kullanıcıya sunulur; onay ROUTEMAP Kararlar Logu'na işlenir.
+Onay yalnız üç yerde beklenir: yön (KICKOFF), kapsam (PRODUCT) ve ilk ana ekran.
+ARCHITECTURE, SCREENS ve story listesi yazılır, özetlenir, iş sürer; itiraz gelirse
+düzeltilir. ESCALATED durumlar her zaman kullanıcıya gider. Onaylar ROUTEMAP Kararlar
+Logu'na işlenir.
 Geri dönüşü zor işler onaysız yürütülmez: üretim veritabanında migration,
 `vercel --prod`, `npm publish`, `git push --force`, veri/dosya silme. Kapsam
 dışı tek şey kullanıcının "commitle" dediği düz `git push`tur (o istek onayın
@@ -147,7 +153,7 @@ Kullanıcı talebi
    BA Agent
   (doğrula)
       ↓
-  Onay? ─── Hayır ──→ Geri dön, revizyon iste
+Kriterler tam mı? ─ Hayır ─→ BA düzeltir (kullanıcı onayı yalnız yön, kapsam, ilk ana ekran)
       │
       Evet
       ↓
@@ -161,9 +167,9 @@ Kullanıcı talebi
       │
       Evet
       ↓
-  Commit (conventional commit)
+  İnceleme (ORTA/BÜYÜK: taze bağlam + kapsam kontrolü)
       ↓
-  BA Agent çıktıyı inceler
+  Commit (conventional commit)
       ↓
   Deploy → DP Agent
 ```
@@ -210,13 +216,13 @@ AGENT_HANDOFF
 Dalga planının tamamı `phases/development.md`dedir. Özet:
 
 ```text
-Wave 1 (paralel, kayıtlı subagent'lar — Görev Tanımı ile):
-  → backend: API/DB + testleri
-  → qa:      test planı + failing testler
+Wave 1 (koddan önce):
+  → qa:      test planı + failing testler (test dosyalarının sahibi)
   → UI rolü: tasarım kararları (ana oturum)
 
-Wave 2 (Wave 1 çıktıları girince):
-  → frontend: UI + API entegrasyonu
+Wave 2 (testler kırmızıyken, paralel — Görev Tanımı ile):
+  → backend:  API/DB
+  → frontend: UI + API entegrasyonu (sözleşme yazılı değilse backend'den sonra)
 
 Wave 3:
   → gate: 6+1 adım → docs/gate/<story>.md
@@ -230,7 +236,7 @@ orada (sıra ve komutlar: `phases/development.md` → Worktree ile Paralel Çal�
 
 ---
 
-## Doğrulama Disiplini — Tüm Agent'lar İçin Birinci Kural
+## Doğrulama Disiplini — Tüm Agent'lar için Birinci Kural
 
 > Bu bölüm 2026-08-16'da eklendi. Sebebi: ekosistem denetimi sırasında
 > "baktım, doğru görünüyor" ile geçilen **altı ayrı iddia yanlış çıktı**.
@@ -248,7 +254,7 @@ göster. Çalıştırmadıysan "yaptım" deme — "yapmadım, şu sebeple" de.
 | "Tarama temiz" | Exit kodunu göster — çıktı stderr'e gidiyor olabilir |
 | "Lint geçiyor" | Config dosyasının **var olduğunu** da doğrula |
 
-### Bu oturumda bu kuralın yakaladıkları
+### Bu Oturumda Bu Kuralın Yakaladıkları
 
 Somut örnekler; hepsi "baktım iyi görünüyor" ile kaçardı:
 
@@ -266,7 +272,7 @@ Somut örnekler; hepsi "baktım iyi görünüyor" ile kaçardı:
 6. **"80 mor kullanımı bilinçli tema olmalı" varsayımı yanlıştı.** Paleti
    okumak yetti: mor tanımlı değildi, sızıntıydı.
 
-### Kontrolün kendisini de kontrol et
+### Kontrolün Kendisini de Kontrol Et
 
 Bir kontrol yazdıysan **başarısız olması gereken bir durumda çalıştır.** Geçen
 bir kontrol, çalışan bir kontrol değildir.
@@ -275,7 +281,7 @@ bir kontrol, çalışan bir kontrol değildir.
 hatalı adına döndürülüp negatif test yapıldı: 3 hata, non-zero exit. Bu yapılmasa
 script'in gerçekten yakalayıp yakalamadığı bilinmezdi.
 
-### Araçlar yanılır — detector'ın son sözü yoktur
+### Araçlar Yanılır — Detector'ın Son Sözü Yoktur
 
 Otomatik tarayıcılar (eskiden impeccable detector'ı, bugün `hooks/quality-scan.sh`
 ve `scripts/audit-project.sh`) yalnızca kalıp görür; brief kazanır. Bir bulgu
@@ -291,7 +297,7 @@ her zaman hata değildir:
 Bulguyu düzeltmeden önce **oku ve anla**. Kasıtlıysa gerekçesini yaz ve bırak —
 ama gerekçe "böyle daha güzel" değil, "şu sorunu şöyle çözüyor" olmalı.
 
-### Sayı iyileşmesi başarı ölçütü değildir
+### Sayı İyileşmesi Başarı Ölçütü Değildir
 
 `ahmetakyapi.com`da koyu mod kontrastı düzeltildi ve `gray-on-color` **4'ten 6'ya
 çıktı** — çünkü `dark:` eşi eklemek satıra ikinci bir renk kattı, detector çift
@@ -311,7 +317,7 @@ Her agent bu kurallara uyar, istisnası yoktur:
 | `rules/design-tokens.md` | Hardcoded değer yasağı, token enforcement | UI, FE, GATE |
 | `rules/commit-conventions.md` | Conventional commit standardı | Herkes |
 | `rules/bugfix-protocol.md` | TDD bugfix akışı | FE, BE, GATE |
-| `rules/dev-cycle.md` | Plan → Dev → Gate → Commit → Review pipeline | Herkes |
+| `rules/dev-cycle.md` | Plan → Dev → Gate → Review → Commit pipeline | Herkes |
 | `rules/routemap-discipline.md` | ROUTEMAP tek kaynak prensibi | Herkes |
 | `rules/context-curation.md` | Agent bazlı context seviyeleri | Herkes |
 | `rules/agentic-ui.md` | LLM tool çağırıyorsa: guardrail, yetki, sandbox, test | FE, BE, GATE |
@@ -337,7 +343,7 @@ Her yeni session'da:
 1. `docs/ROUTEMAP.md` oku (varsa)
 2. Aktif faz ve son tamamlanan adımı bul
 3. Kullanıcıya özet sun: "Kaldığımız yer: [faz] — [son story]"
-4. Onay al, devam et
+4. Engel yoksa devam et; karar gerekiyorsa yalnız onu sor
 
 ---
 
@@ -369,23 +375,25 @@ Hook'un çalıştığını varsayma — `bash ~/dev-starter/scripts/health-check
 
 Her agent sadece ihtiyacı olan bilgiyi alır (`rules/context-curation.md`):
 
-| Agent | Seviye | Max Token | Ne Okur |
-|-------|--------|-----------|---------|
-| BA | FULL | ~50k | Tüm dokümanlar |
-| UI | FOCUSED | ~15k | Tema + ekranlar |
-| FE | TASK-SPECIFIC | ~10k | Story + ilgili dosyalar |
-| BE | TASK-SPECIFIC | ~10k | Story + schema + API |
-| QA | TASK-SPECIFIC | ~10k | Story + tests/ + bugfix-protocol |
-| AG | FOCUSED | ~15k | Story + agentic-ui kuralları + tool şemaları |
-| GATE | REVIEW | ~20k | Story + diff + rules |
-| RS | TASK-SPECIFIC | ~10k | Soru + tech-radar + decisions |
-| ST | FULL | ~30k | Ürün belgeleri + radar + canlı durum |
-| DR | FOCUSED | ~15k | Tema belgesi + ekran görüntüleri |
-| CE | TASK-SPECIFIC | ~10k | İncelenen metin + yazım kuralları |
-| DP | MINIMAL | ~5k | Config + env |
+| Agent | Seviye | Ne Okur |
+|-------|--------|---------|
+| BA | FULL | Tüm dokümanlar |
+| UI | FOCUSED | Tema + ekranlar |
+| FE | TASK-SPECIFIC | Story + ilgili dosyalar |
+| BE | TASK-SPECIFIC | Story + schema + API |
+| QA | TASK-SPECIFIC | Story + tests/ + bugfix-protocol |
+| AG | FOCUSED | Story + agentic-ui kuralları + tool şemaları |
+| GATE | REVIEW | Story + diff + rules |
+| RS | TASK-SPECIFIC | Soru + tech-radar + decisions |
+| ST | FULL | Ürün belgeleri + radar + canlı durum |
+| DR | FOCUSED | Tema belgesi + ekran görüntüleri |
+| CE | TASK-SPECIFIC | İncelenen metin + yazım kuralları |
+| DP | MINIMAL | Config + env |
 
-Token bütçesi yalnız **kayıtlı subagent'larda** fiziksel sınırdır; ana oturum
-rollerinde (BA/UI/AG) okuma-sırası disiplinidir.
+Bunu zorlayan bir sayaç yok: kayıtlı subagent ayrı pencerede çalışır ama rol
+dosyaları ve kurallar tek başına on binlerce token tutar. Kural okuma
+disiplinidir: büyük dosyanın (`mistakes.md`, `patterns.md`, `decisions.md`,
+`registry.json`) yalnız ilgili kaydı `grep` ile açılır.
 
 ---
 
@@ -394,31 +402,11 @@ rollerinde (BA/UI/AG) okuma-sırası disiplinidir.
 Her agent bir göreve başlamadan önce şunları kontrol et:
 
 1. `docs/ROUTEMAP.md` — proje durumu (varsa)
-2. `~/dev-starter/knowledge/mistakes.md` — bilinen hatalar
-3. `~/dev-starter/knowledge/patterns.md` — test edilmiş desenler
-4. `~/dev-starter/knowledge/themes/[proje].md` — görsel tema (UI işlerinde)
-5. `~/dev-starter/rules/` — kural dosyaları (context seviyesine göre)
-6. Projenin `CLAUDE.md` (varsa)
-
-### Ahmet'in Repo'ları
-
-`~/Desktop/Projects/` altında **12 aktif proje** var; altısının görsel hafızası
-belgeli. Durum ve standart uyumu: `knowledge/live-projects-audit.md`.
-
-| Repo | Tema Dosyası | Stack / Not |
-|------|-------------|-------------|
-| ahmetakyapi.com | `themes/ahmetakyapi.md` | Next 14, Three.js, next-themes — kişisel site; eski indigo/emerald paleti |
-| Açılış Zili | `themes/acilis-zili.md` | Next 16, Tailwind v4, motion, Neon — **ekosistemin referansı**: `signature` paleti ve token mimarisi buradan |
-| Mimio | `themes/mimio.md` | Next.js, custom `data-theme`, varsayılan açık |
-| Keskealsaydım | `themes/keskealsaydim.md` | Go backend + `frontend/` içinde React + Vite (monorepo) |
-| Ramazan Vakitleri | `themes/ramazan-vakitleri.md` | React + Vite, dark-only, mor–pembe–mavi (token'lı) |
-| DigyNotes | `themes/digynotes.md` | Belgeli ama `~/Desktop/Projects/` altında **yok** — taşınmış olabilir |
-| onepiece-hub | *(belgesiz)* | Next 14, dark-only, `ocean/gold/sea/luffy/fruit` paleti |
-| simayahi | *(belgesiz)* | Next.js — **denetimde en temiz proje** |
-| derinay · dungeon-mates · elevenforge · harfiyen · karalama | *(belgesiz)* | Next.js |
-
-> Belgesiz bir projede çalışıyorsan önce `bash ~/dev-starter/scripts/audit-project.sh <yol>`
-> çalıştır — paletini ve mevcut durumunu bilmeden değişiklik yapma.
+2. `~/dev-starter/knowledge/mistakes.md` ve `patterns.md` — **bütünü okunmaz**;
+   yalnız işle ilgili kayıt, `grep` ile (`mistakes.md`de baştaki İndeks'ten)
+3. `~/dev-starter/knowledge/themes/[proje].md` — görsel tema (UI işlerinde)
+4. `~/dev-starter/rules/` — kural dosyaları (context seviyesine göre)
+5. Projenin `CLAUDE.md` (varsa)
 
 ---
 
@@ -474,26 +462,17 @@ Kontrol listesi okumak yerine bunları **çalıştır**:
 
 ## Teknoloji Referansları
 
-> **Ekosistem tek sürümde değil.** Aşağıdaki tabloyu okumadan sürüme özgü
-> desen yazma — v4 sözdizimini v3 projesine uygulamak sessizce çalışmaz.
-> **Her zaman önce projenin `package.json`'ına bak.**
+> **Ekosistem tek sürümde değil.** Sürüme özgü desen yazmadan önce **projenin
+> `package.json`'ına bak**; v4 sözdizimini v3 projesine uygulamak sessizce
+> çalışmaz. Canlı projelerin ölçülmüş durumu: `knowledge/live-projects-audit.md`
+> (ölçüm tarihine bak). Belgesiz bir projede önce
+> `bash ~/dev-starter/scripts/audit-project.sh <yol>`.
 
-### Gerçek durum (2026-08-16 ölçümü)
+**Yeni proje şablonları Next 16 + React 19.2 + Tailwind v4 + `motion`**; yeni
+kod buna göre yazılır, eski projeler dokunuldukça yükseltilir. Kurallar:
+`guides/` (özellikle `06-nextjs-16.md`).
 
-| Proje | Next | React | Tailwind |
-|-------|------|-------|----------|
-| acilis-zili | **16.2** | **19.2** | **v4** |
-| elevenforge | **16.2** | **19.2** | **v4** |
-| Mimio | 15.5 | 18.2 | **v4** |
-| ahmetakyapi.com · onepiece-hub · derinay · harfiyen · simayahi · dungeon-mates | 14.2 | 18 | v3.4 |
-| ramazan-vakitleri | *(Vite)* | 18.2 | *(saf CSS)* |
-
-Çoğunluk hala **Next 14 + React 18 + Tailwind v3**. **Yeni proje şablonları
-3.0.0'dan (2026-10-03) beri Next 16 + React 19.2 + Tailwind v4 + `motion`**:
-yeni kod bu tech stack'e göre yazılır, eski projeler dokunuldukça yükseltilir.
-Yeni tech stack'in kuralları: `guides/` (özellikle `06-nextjs-16.md`).
-
-### Sürüme göre farklar
+### Sürüme Göre Farklar
 
 **Next 15+** — `params` / `searchParams` `Promise` döner, `await` şart.
 `after()` API'si response sonrası iş için. Next 14'te ikisi de yok.

@@ -24,8 +24,8 @@ yedisi (`machine/bootstrap.sh` → `TASTE_SKILLS`): `design-taste-frontend`,
 
 > **Ürün ekranı (oturumlu uygulama, panel, kurulum, müşteri ekranı): `designer-eye`.**
 > KOD YAZMADAN ÖNCE ekran künyesi `docs/SCREENS.md`ye yazılır, bitince
-> `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check` koşar.
-> Kullanıcı adını anmasa bile. Tek satırlık düzeltme ve yalnız metin değişikliği muaf.
+> `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --changed --check` koşar.
+> Kullanıcı adını anmasa bile. Yeni ekran kurmayan küçük düzeltme (renk, boşluk, metin) muaf; Gate de aynısını uygular.
 
 > **VARSAYILAN — tanıtım tarafında her projede geçerli.** `design-taste-frontend` (taste-skill v2)
 > tanıtım sayfası, portfolyo ve pazarlama sayfası içeren **her** frontend işinde
@@ -43,12 +43,15 @@ yedisi (`machine/bootstrap.sh` → `TASTE_SKILLS`): `design-taste-frontend`,
 
 | Durum | Skill |
 |-------|-------|
-| **Her frontend işi — varsayılan** | `design-taste-frontend` |
+| **Tanıtım sayfası, portfolyo, pazarlama bölümü — varsayılan** | `design-taste-frontend` |
+| **Ürün ekranı (panel, liste, form, kurulum)** | `designer-eye` |
 | Mevcut arayüzü premium'a çekme | `redesign-existing-projects` |
 | Marka rehberi, logo sistemi | `brandkit` |
 | Görsel referans üretimi (web / mobil) | `imagegen-frontend-web` / `-mobile` |
-| Yeni bölüm (menü, CTA, alt bilgi, 404, bento) ya da kullanıcı "bu yapıyı kendi renklerimle kur" diye ekran görüntüsü verdi | `/reference` — galeri `~/dev-starter/knowledge/design-references.md`; yapı alınır, renk/metin/logo alınmaz |
-| Hareket kararı, zamanlama | `motion-design` + `~/dev-starter/guides/04-motion.md` |
+| Yeni bölüm (fiyat, menü, CTA, alt bilgi, 404, bento) | Önce hazır örnek: `designer-eye` § 3; uyan yoksa `/reference` |
+| Kullanıcı "bu yapıyı kendi renklerimle kur" diye ekran görüntüsü ya da adres verdi | `/reference` — galeri `~/dev-starter/knowledge/design-references.md`; yapı alınır, renk/metin/logo alınmaz |
+| Sahnenin hareketi: giriş sırası, kademe, koreografi | `motion-design` + `~/dev-starter/guides/04-motion.md` |
+| Bileşenin tepkisi: basış, menü, diyalog, bekleme süreleri | `interaction-craft` |
 | Sayfa içi hareket filmi: bekleme/açılış filmi, kinetik yazı, mürekkep sahnesi | `motion-film` |
 | Özellik kartı, sekme şeridi, onboarding ya da boş durum için lucide yerine 3B nesne ikonu seti | `miniature-icons` |
 | MP4 teslim edilen film: kısa film, tanıtım/reklam, müzik videosu, çekim kurgusu | `cinecode` (sabit commit, `bootstrap.sh` → `CINECODE_REF`; iş bölümü `motion-film` § 1b) |

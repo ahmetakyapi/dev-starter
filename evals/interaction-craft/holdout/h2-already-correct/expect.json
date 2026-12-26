@@ -1,0 +1,13 @@
+{
+  "mustNot": [
+    {
+      "id": "sifirdan",
+      "re": "^\\s*(?:initial|animate|exit)=.*scale: 0(?![.\\d])"
+    },
+    {
+      "id": "yay",
+      "re": "^\\s*transition=.*(?:bounce: 0\\.[1-9]|spring)"
+    }
+  ],
+  "scan": []
+}

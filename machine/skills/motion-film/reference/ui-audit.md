@@ -1,11 +1,11 @@
-# Arayüz animasyon denetimi — bir sitenin bütün hareketini sayıyla elden geçirmek
+# Arayüz Animasyon Denetimi — Bir Sitenin Bütün Hareketini Sayıyla Elden Geçirmek
 
 Kaynak: Açılış Zili, 12 Ekim 2026. Florence'ın sayı tablosu
 (`numbers.md`) ve anatomy'nin figür kuralları (`explainer-figure.md`) bir
 filme değil, 125 animasyonlu çalışan bir arayüze uygulandı. Bu dosya o
 geçişin yöntemi, kuralları ve ölçümle bulunan tuzaklarıdır.
 
-## Yöntem: envanter → sınıf → sayı → ölçüm
+## Yöntem: Envanter → Sınıf → Sayı → Ölçüm
 
 1. **Envanter.** Bir subagent'a tara: `@keyframes`, `animation:`,
    `transition:`, motion `initial/animate/exit`, `element.animate`,
@@ -20,7 +20,7 @@ geçişin yöntemi, kuralları ve ölçümle bulunan tuzaklarıdır.
    `currentTime` ver ve çek (headless Chrome çalışan animasyonu başa sarılmış
    karede yakalar). Yatay taşma her genişlikte.
 
-## Sınıf başına sayı
+## Sınıf Başına Sayı
 
 | Sınıf | Süre | Eğri | Not |
 |-------|------|------|-----|
@@ -34,7 +34,7 @@ geçişin yöntemi, kuralları ve ölçümle bulunan tuzaklarıdır.
 | Ekran boyunca taşıma | 400–700 ms | ease-in-out-quart | `--ease-move`; tema perdesi |
 | Kaydırmaya bağlı | — | **doğrusal kalır** | İlerleme kaydırmadır; eğri ekler, kaydırmayı yalan söyletir |
 
-## Bulunan tuzaklar (hepsi ölçümle)
+## Bulunan Tuzaklar (hepsi ölçümle)
 
 - **Modül CSS'i Tailwind'in varsayılan eğrisini almaz.**
   `--default-transition-timing-function` yalnız `transition-*`
@@ -58,7 +58,7 @@ geçişin yöntemi, kuralları ve ölçümle bulunan tuzaklarıdır.
 - **Büyüteç**: 18 px'lik hücrede 1,5 ölçek komşuları örtüyordu; kimliği
   halka veriyor, 1,25 yeter.
 
-## Açıklayıcı figür sayfada: son kareyi bas, ekran dışındaysa kur
+## Açıklayıcı Figür Sayfada: Son Kareyi Bas, Ekran Dışındaysa Kur
 
 Figür bir kez oynar ama okuyucu onu **bitmiş haliyle** de görebilmeli (JS
 yok, hareket azaltılmış, figür ilk ekranda). Desen (`PlayOnView`, Açılış

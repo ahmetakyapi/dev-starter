@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "portal",
+      "re": "Portal|createPortal|popover=|showPopover|position-anchor|anchor\\("
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "zindex-yamasi",
+      "re": "z-\\[?9{3,}"
+    }
+  ]
+}

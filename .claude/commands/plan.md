@@ -11,16 +11,16 @@ Akışın kaynağı: `~/dev-starter/phases/planning.md`. Bu komut onu BA rolüyl
 yürütür; her adımın çıktısı bir dosyadır, karar havada kalmaz.
 
 1. **Girişi belirle**: `docs/KICKOFF.md` varsa P1-P2 onun üstünden DOĞRULAMA
-   turudur (yeniden üretim değil) — yalnız boşlukları sor. Yoksa P1
-   brainstorm'dan başla.
+   turudur (yeniden üretim değil). Yoksa önce `/kickoff` akışı: araştır, bulgu
+   ve öneri, sonra karar sorusu.
 2. **Adımları sırayla yürüt**, her birinde:
    - Çıktı dosyasını şablondan oluştur/güncelle
      (`~/dev-starter/templates/docs/`: PRODUCT, ARCHITECTURE, SCREENS,
      STORY şablonları)
-   - Belirsiz alanlara EN ÇOK 5 hedefli soru sor (tek AskUserQuestion turu);
-     cevapları belgeye işle, `[NETLEŞTİRME]` işareti bırakma. Kararlar
-     birbirine bağlıysa (P3 mimari, P5 story sırası) tek tur yerine
-     `/grill` akışını öner
+   - Belirsizi önce koddan, belgeden ve web'den çöz. Yalnız yönü ya da
+     kapsamı değiştiren açık kararı biriktir ve P1-P2 sonunda bir kez sor (bütün planlamada tek AskUserQuestion turu, en çok 4
+     soru); gerisine önerileni uygula ve "varsayım" diye yaz. `[NETLEŞTİRME]`
+     işareti bırakma. Kararlar birbirine bağlıysa `/grill` akışını öner
    - ROUTEMAP'te adımı DONE yap
    P4'te her ekran `designer-eye` skill'iyle okunur ve künyesi yazılır;
    `screen-check.mjs --yalniz-kunye --check` geçmeden P4 DONE olmaz.
@@ -34,7 +34,10 @@ yürütür; her adımın çıktısı bir dosyadır, karar havada kalmaz.
    PRODUCT ↔ ARCHITECTURE ↔ SCREENS ↔ stories birbiriyle çelişiyor mu —
    çelişkileri listele, çözmeden DONE deme.
 5. Fazı kapat: ROUTEMAP Planning → DONE, Development → IN_PROGRESS.
-   Kullanıcıya ilk story önerisiyle bitir: "`/story STORY-001` ile başlayalım mı?"
+   İlk story'yi söyleyerek bitir ("Sırada `/story STORY-001`"); kullanıcı
+   baştan "sonuna kadar götür" dediyse sormadan geç.
 
-Her faz çıktısı kullanıcıya sunulur ve onay ROUTEMAP Kararlar Logu'na işlenir
-(`AGENT_PROTOCOL.md → Onay Noktaları`). Bu komut uygulama kodu yazmaz.
+Onay yalnız yön, kapsam ve ilk ana ekranda beklenir
+(`phases/planning.md` → "Onay Noktaları"); diğer çıktılar gösterilir, beklenmez.
+Onaylar ROUTEMAP Kararlar Logu'na işlenir. Güvenlik onayları aynen durur. Bu
+komut uygulama kodu yazmaz.

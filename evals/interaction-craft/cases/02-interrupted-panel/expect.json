@@ -1,0 +1,18 @@
+{
+  "must": [
+    {
+      "id": "kesilebilir",
+      "re": "transition|getComputedStyle|commitStyles|animate=\\{"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "sabit-uc",
+      "re": "open \\? \\[\\{ transform"
+    },
+    {
+      "id": "kilit",
+      "re": "isAnimating|disabled=\\{animating"
+    }
+  ]
+}

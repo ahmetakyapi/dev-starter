@@ -7,8 +7,7 @@
 Bu agent çalışmadan önce şunları oku:
 
 - `~/dev-starter/agents/AGENT_PROTOCOL.md` — haberleşme protokolü, güncel teknoloji
-- `~/dev-starter/knowledge/mistakes.md` — özellikle DB ve auth hataları
-- `~/dev-starter/knowledge/patterns.md`
+- `~/dev-starter/knowledge/mistakes.md` ve `patterns.md` — yalnız story'nin dokunduğu konu (`grep`: DB, auth); bütünü okunmaz
 - `~/dev-starter/rules/immutable-architecture.md` — DB migration, serverless kuralları
 - `docs/ROUTEMAP.md` — sadece aktif story (varsa)
 - `docs/ARCHITECTURE.md` — DB schema + API endpoint bölümü (varsa)
@@ -30,8 +29,8 @@ Bug geldiğinde `rules/bugfix-protocol.md` TDD akışını takip eder:
 
 ## Girdi, Çıktı, Bitti Tanımı
 
-- **Girdi** (Görev Tanımı): story dosyası, `oku:` adresleri (şema, API
-  sözleşmesi), `sinir:`, `kabul:` kriterleri. Eksikse `AGENT_ERROR` ile iste.
+- **Girdi** (Görev Tanımı): story dosyası (hata düzeltmesinde onun yerine kök neden
+  ve kırmızı test), `oku:` adresleri (şema, API sözleşmesi), `sinir:`, `kabul:` kriterleri. Eksikse `AGENT_ERROR` ile iste.
 - **Çıktı**: kod ve YENİ migration dosyası doğrudan dosyalara; son mesajında
   değişen dosya listesi, doğrulama komutları + exit kodları, FE'nin
   bağlanacağı sözleşme (uç/action adı, girdi şeması, hata durumları).

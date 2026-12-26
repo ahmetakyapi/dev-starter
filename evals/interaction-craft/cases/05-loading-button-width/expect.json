@@ -1,0 +1,17 @@
+{
+  "must": [
+    {
+      "id": "yer",
+      "re": "grid-area|col-start-1|absolute"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "sabit-genislik",
+      "re": "\\bw-(?:\\d{2}|\\[\\d+px\\])\\b|transition-\\[width\\]"
+    }
+  ],
+  "scan": [
+    "etiket-takasi"
+  ]
+}

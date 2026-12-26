@@ -85,6 +85,14 @@ const RULES = [
     bad: `<button className="outline-none px-3">Kaydet</button>`, good: `<button className="outline-none focus-visible:ring-2">Kaydet</button>`,
   },
   {
+    id: "odak-cizgisi-yutuldu", aile: "durum", sev: "✗",
+    // Tailwind v4: outline-none sets --tw-outline-style: none, and outline-2 reads that same variable.
+    re: /\boutline-none\b(?=[^"`]*focus-visible:outline-[\d[])|focus-visible:outline-[\d[][^"`]*\boutline-none\b/,
+    unless: /outline-solid/,
+    fix: "outline-none yanındaki focus-visible:outline-2 çizilmez (Tailwind v4): outline-none'ı sil ya da focus-visible:outline-solid ekle.",
+    bad: `<button className="outline-none focus-visible:outline-2">Kaydet</button>`, good: `<button className="focus-visible:outline-2 focus-visible:outline-line-focus">Kaydet</button>`,
+  },
+  {
     id: "title-tooltip", aile: "durum", sev: "✗",
     // Yalnız yerli öğe: bileşenin `title` prop'u başlık metnidir, iframe'de title erişilebilirlik gereğidir.
     // Etiket önceki satırda açılmış olabilir: öğe adı `yerli` ile metinde geriye aranır.

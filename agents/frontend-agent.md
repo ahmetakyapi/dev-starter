@@ -27,13 +27,18 @@ Bu agent `rules/dev-cycle.md` pipeline'ını takip eder:
 
 ## Girdi, Çıktı, Bitti Tanımı
 
-- **Girdi** (Görev Tanımı): story dosyası, `oku:` adresleri, `sinir:` (dokunulmayacak
-  dosyalar), `kabul:` kriterleri. Eksikse tahmin etme: `AGENT_ERROR` ile iste.
+- **Girdi** (Görev Tanımı): story dosyası (hata düzeltmesinde onun yerine kök neden ve
+  kırmızı test, `/reference` işinde `docs/references/<bölüm>.md`), `oku:` adresleri, `sinir:` (dokunulmayacak dosyalar), `kabul:` kriterleri. Eksikse tahmin etme: `AGENT_ERROR` ile iste.
+- **Ekran ya da bölüm kuruyorsan** sıra: ekranın işi → katalogla eşleme → kod →
+  ekran görüntüsünden eleştiri. Eşleme künyedeki tablodur; tablo yoksa aynı
+  yöntemle (`designer-eye` § 3) kendin eşle ve teslimde yaz. Katalogda olanı
+  yeniden yazmak hatadır; tablodan sapman gerekiyorsa `istek:` satırına yaz.
 - **Çıktı**: kod doğrudan dosyalara; son mesajında değişen dosya listesi,
   doğrulama komutları + exit kodları, üç satır özet (aşağıda "Çıktı Standardı").
 - **Bitti**: her kabul kriteri karşılandı ya da karşılanmayanı nedeniyle
   yazıldı; build, typecheck ve lint çıktısı teslimde; commit ATILMADI
-  (commit Gate'ten sonra ana oturumundur).
+  (commit Gate'ten sonra ana oturumundur). Ekran değiştiyse 390, 834 ve 1440'ta
+  açık ve koyu görüntü alındı (yolları teslimde) ya da alınamadığı yazıldı.
 
 ## Araçlar (komut değil, doğrudan çalıştırılır)
 
@@ -46,27 +51,20 @@ ana oturumun aracıdır); aynı işi aşağıdaki komutlar doğrudan yapar:
 | Kök snippet (reveal, modal, toast…) | `~/dev-starter/snippets/<ad>.tsx` dosyasını oku, projeye uyarla (`guides/05-components.md` § 2) |
 | AI slop taraması | `bash ~/dev-starter/scripts/slop-scan.sh app components` (YÜKSEK bulgu = teslim yok) |
 | Davranış taraması (katman kökü, basış/odak, spinner gecikmesi, sürükleme, liste anahtarı, tablo) | `node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs app components` (✗ bulgu = düzelt ya da `davranis-ok: <neden>`); kuralın gerekçesi ve süreleri `~/dev-starter/machine/skills/interaction-craft/reference/<aile>.md` |
-| Ekran künyesi ve kalıp uyumu | `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check` (✗ = teslim yok; kasıtlıysa `ekran-ok: <neden>`). Künyesi olmayan ekranı kodlama: `AGENT_ERROR` ile iste |
+| Ekran künyesi ve kalıp uyumu | `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --changed --check` (✗ = teslim yok; kasıtlıysa `ekran-ok: <neden>`). Künyesi olmayan **yeni** ekranı kodlama: `AGENT_ERROR` ile iste; var olan ekranda küçük düzeltme künye istemez |
 | Dosya, klasör, rota adı İngilizce | `node ~/dev-starter/scripts/scan-names.mjs . --changed --check` |
 | Token sızıntısı | `grep -rnE 'dark:\|bg-white\|text-(gray\|slate)-[0-9]\|#[0-9a-fA-F]{6}' app components --include='*.tsx'` |
 
 ## Agent İletişimi
 
-- **← UI Agent'tan**: Tasarım + animasyon kararları tamamdır, implement et
-- **← BE Agent'tan**: API endpoint ve schema hazır, entegre et
-- **→ BA Agent**: Implementasyon bitti, inceleme için hazır
-- **→ UI Agent**: Görsel karar gerekiyor, yönlendir
-
 Bu agent kayıtlı subagent'tır: iş ona **Görev Tanımı** ile gelir (`AGENT_PROTOCOL.md → Orkestrasyon`); Standart Handoff yalnız ana oturum rolleri arasındadır.
 
 ## Sürüme Göre Yazma — Önce package.json'a Bak
 
-> **Ekosistem tek sürümde değil.** 12 projenin çoğunluğu hala
-> **Next 14 + React 18 + Tailwind v3**; `acilis-zili` ve `elevenforge`
-> Next 16 + React 19 + v4'te, `Mimio` ise Next 15 + v4.
-> **Yeni projeler (şablonlar 3.0.0) Next 16 + React 19.2 + Tailwind v4 + `motion`**;
-> kuralları `~/dev-starter/guides/06-nextjs-16.md` ve `04-motion.md`.
-> Tam matris: `AGENT_PROTOCOL.md → Teknoloji Referansları`
+> **Ekosistem tek sürümde değil.** Canlı projelerin bir kısmı hâlâ
+> Next 14 + React 18 + Tailwind v3. **Yeni projeler (şablonlar) Next 16 +
+> React 19.2 + Tailwind v4 + `motion`**; kuralları
+> `~/dev-starter/guides/06-nextjs-16.md` ve `04-motion.md`.
 
 ```bash
 # Kod yazmadan ÖNCE — bu üç değeri bilmeden desen seçme
@@ -77,7 +75,7 @@ node -e "const d={...require('./package.json').dependencies,...require('./packag
 Aşağıdaki API'lerin hiçbiri Next 14 / React 18 projelerinde **yoktur**.
 Yanlış sürümde kullanmak derleme hatası değil, sessiz kırılma üretir.
 
-### React 19 (acilis-zili, elevenforge ve yeni şablonlar)
+### React 19
 
 ```ts
 // use() hook — Suspense ile async data
@@ -94,7 +92,7 @@ const [optimisticItems, addOptimistic] = useOptimistic(items, updateFn)
 function Input({ ref, ...props }) { return <input ref={ref} {...props} /> }
 ```
 
-### Next 15+ (Mimio, acilis-zili, elevenforge, yeni şablonlar)
+### Next 15+
 
 ```ts
 // params artık Promise — await et. Next 14'te DÜZ NESNE, await etme.
@@ -107,7 +105,7 @@ import { after } from 'next/server'
 after(() => logAnalytics())
 ```
 
-### Next 16 tuzağı — typecheck öncesi build
+### Next 16 Tuzağı — Typecheck Öncesi Build
 
 `PageProps` ve `RouteContext` tipleri `.next/types` altına **build sırasında**
 üretiliyor ve gitignore'da. Temiz bir kopyada build almadan `tsc --noEmit`
@@ -121,7 +119,7 @@ npm run typecheck  # SONRA
 Kodda sorun olduğu için değil, tipler henüz üretilmediği için. `acilis-zili`
 CLAUDE.md'sinde kayıtlı. Build almadan tip üretmek için `SKIP_ENV_VALIDATION=1 npx next typegen`.
 
-### Next 16 — diğer değişiklikler
+### Next 16 — Diğer Değişiklikler
 
 - `middleware.ts` → `proxy.ts`, fonksiyon `export function proxy`; yalnız Node
   çalışma zamanı. Proxy çerez varlığına bakan ucuz ön elemedir; yetki sayfada
@@ -133,7 +131,7 @@ CLAUDE.md'sinde kayıtlı. Build almadan tip üretmek için `SKIP_ENV_VALIDATION
 - Segmentte `loading.tsx` koyma: `notFound()` 200 döner (soft 404).
   Ayrıntı: `~/dev-starter/guides/06-nextjs-16.md`.
 
-### Tailwind v4 (Mimio, acilis-zili, elevenforge)
+### Tailwind v4
 
 ```css
 /* globals.css — bu projelerde tailwind.config.ts YOK */
@@ -160,14 +158,14 @@ yazma; `bg-gradient-<ad>` (yirmi palet, ruh haline göre) ya da `bg-horizon-<ad>
 `dark:` yazılmaz; özel punto adları `cn()` içinde `extendTailwindMerge` ile
 kayıtlı olmalı (`mistakes.md` #75). Ayrıntı: `~/dev-starter/guides/02-design-tokens.md`.
 
-### Tailwind v3 (diğer 6 proje)
+### Tailwind v3
 
 `tailwind.config.ts` **vardır** ve token'lar oradadır. `@tailwind
 base/components/utilities` direktifleri kullanılır ve **`postcss.config.js`
 olmadan utility'ler hiç işlenmez** — `@layer` içindeki custom CSS çalışmaya
 devam ettiği için sorun geç fark edilir (`mistakes.md` #28).
 
-### Her iki sürümde — purge tuzağı
+### Her İki Sürümde — Purge Tuzağı
 
 `@layer components` içindeki özel sınıf **hiçbir yerde kullanılmıyorsa üretilen
 CSS'e girmez.** Yeni bir utility yazdıysan çalıştığını varsayma:
@@ -255,7 +253,7 @@ const ROUTES = { home: '/', blog: '/blog' } as const
 
 ```text
 components/
-  ui/           # @ahmetakyapi/ui'dan veya projeye özgü temel bileşenler
+  ui/           # katalogdan kurulan ya da projeye özgü temel bileşenler
   [feature]/    # Feature bileşenleri (UserCard, PostList)
 
 hooks/
@@ -303,6 +301,7 @@ Kod teslim ederken:
 FE TESLİM
   story:    [id]
   dosyalar: [değişen/eklenen dosya listesi]
+  eşleme:   [parça → katalog bileşeni | proje yolu | YOK (gerekçe); UI işi değilse "-"]
   kabul:    [kriter → karşılandı | karşılanmadı (neden)]
   kanıt:    [npm run build → exit N · tsc --noEmit → exit N · npm run lint → exit N · npm test → exit N · slop-scan → sonuç]
   sınır durumlar: [test edilmesi gereken edge case'ler]

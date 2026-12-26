@@ -1,11 +1,12 @@
 ---
 name: motion-design
 description: >
-  Applies motion design principles to create emotionally-driven, technically sound animations and transitions.
-  Provides timing, easing, choreography, and Disney animation principles adapted for UI.
-  Use when creating animations, transitions, micro-interactions, loading states, page transitions,
-  scroll-triggered effects, or any motion work. Works with CSS, Framer Motion, GSAP, Lottie, Spring,
-  or any animation system.
+  Sahne ve anlatı hareketi: çok öğeli koreografi, hareketin duygusu ve kişiliği, marka hareket kimliği,
+  illüstrasyon ve kahraman sahnesi canlandırma, sürekli (ambient) hareket, kaydırmaya bağlı anlatı.
+  "Sahneyi canlandır", "koreografi", "hareket kimliği", "illüstrasyon hareket etsin", "daha canlı hissetsin",
+  "choreograph", "motion personality" dendiğinde kullan. Sınır: buton, form, menü, diyalog, liste, tablo,
+  yükleniyor durumu, bildirim ve sayfa geçişi gibi bileşen etkileşimi interaction-craft'ın işi; sayfa içi
+  film motion-film'in, MP4 film, reklam ve müzik videosu cinecode'un.
 license: MIT
 metadata:
   author: LottieFiles
@@ -16,14 +17,23 @@ metadata:
 
 ## When to Apply
 
-Use this skill when:
-- Creating UI animations (buttons, cards, modals, page transitions)
-- Designing micro-interactions and feedback animations
-- Building loading, success, or error states
-- Animating illustrations or decorative elements
-- Planning scroll-triggered or progress-based animations
-- Establishing brand motion identity
-- Choreographing multi-element sequences
+Bu skill izlenen bir sahne içindir: birkaç öğe birlikte bir şey anlatıyor ya da
+hareketin kendisi bir duygu taşıyor.
+
+| İstek | Skill |
+|---|---|
+| Sahne, illüstrasyon, koreografi, marka hareket dili | bu skill |
+| Buton, menü, diyalog, liste, bekleme, bildirim, sayfa geçişi | `interaction-craft` |
+| Sayfa içinde oynayan film (bekleme filmi, açılış perdesi) | `motion-film` |
+| MP4 kısa film, reklam, müzik videosu | `cinecode` |
+
+**İyi örnek:** açılış sahnesinde pano önce yerine oturur (600 ms, ease-out), üç
+kart 80 ms arayla ardından gelir (toplam kademe 240 ms), arka plan yerinde kalır:
+gözün sırası belli, tek kahraman var, hareket azaltmada son kare durur.
+
+**Kötü örnek:** "Kaydet" butonuna hazırlık, ezilme, taşma ve parçacık patlaması
+(550 ms); sık yapılan iş her seferinde bekletir. Bu bir bileşen etkileşimi:
+`interaction-craft`ın basış ve durum tablosu uygulanır.
 
 **Decision tree:**
 1. Does it serve a functional purpose (feedback, guidance)? → Timing rules for responsiveness
@@ -114,28 +124,17 @@ Select ONE archetype per project. Apply consistently.
 > "Sakin Akış Hareket Tablosu"ndan alınır (içerik girişi 480 ms + 80, y 6, blur 2; kayan gösterge 560 ms;
 > kaydırmaya bağlı netleşme; sahne döngüsü yalnız görünümdeyken). Aşağıdaki tablo genel kural.
 >
-> **Arayüz bileşeninde (buton, katman, liste, sayfa geçişi) sayı `interaction-craft`tan gelir.** Bu
-> skill'in süreleri, ezilme/taşma tarifi ve "üç hareket katmanı" kuralı sahne ve anlatı hareketi içindir.
+> Bileşen süreleri (basış, menü, diyalog, kart, tooltip) burada yazılmaz; `interaction-craft`tan gelir.
 
-| Element Type | Duration | Rationale |
+| Scene Element | Duration | Rationale |
 |-------------|----------|-----------|
-| Tooltip / micro-feedback | 80-120ms | Must feel instant |
-| Button press / toggle | 120-180ms | Responsive feedback |
-| Icon transition | 150-250ms | Clear state change |
-| Card enter / exit | 200-350ms | Spatial awareness |
-| Modal / dialog | 300-400ms | Focus shift |
-| Page transition | 400-600ms | Context switch |
+| Supporting element in a scene | 200-350ms | Spatial awareness |
+| Hero element entrance | 400-600ms | Context setting |
 | Dramatic reveal | 600-1200ms | Theatrical build |
 
 **Distance scales duration**: 100px = base. 200px = 1.3x. 400px = 1.6x.
 
 **Enter > Exit**: Entrances 30-50% longer than exits. Users care about what appears.
-
-**Interactive feedback**:
-- Hover: <100ms
-- Press: <150ms
-- Release/settle: 200-300ms
-- Error shake: 300-400ms (2-3 oscillations)
 
 > Deep dive: [reference/timing-easing-tables.md](reference/timing-easing-tables.md)
 
@@ -176,41 +175,6 @@ Select ONE archetype per project. Apply consistently.
 
 ---
 
-## Common Patterns
-
-### Button Press (Playful)
-1. **Anticipation**: Scale to 0.97 (50ms, ease-out)
-2. **Squash**: Scale to [1.04, 0.96] (100ms, ease-in)
-3. **Follow through**: Overshoots to 1.02, settles to 1.0 (spring, 200ms)
-4. **Secondary**: Shadow shrinks during press, icon shifts down 2px
-5. **Total**: ~150ms press + 200ms settle
-
-### Card Entrance (Premium)
-1. **Start**: 20px below target, opacity 0
-2. **Path**: Slight curve (10px X offset at midpoint)
-3. **Easing**: ease-out-cubic deceleration
-4. **Follow through**: Shadow arrives 50ms after card
-5. **Secondary**: Content fades in 100ms after card lands
-6. **Staging**: Other cards dim to 80%
-
-### Success State (Playful)
-1. **Primary**: Scale pop with ease-out-back
-2. **Secondary**: Checkmark draws in
-3. **Ambient**: Subtle particle burst
-4. **Color**: Green fill
-5. **Total**: 300-400ms
-
-### Error Shake (Corporate)
-1. **Primary**: Position oscillates 2-3 times, ±10-15px horizontal
-2. **Easing**: ease-in-out for sharp stops
-3. **Color**: Red tint
-4. **Total**: 300-400ms
-5. **No overshoot**: Errors feel firm
-
-> More patterns: [patterns/entrance-exit.md](patterns/entrance-exit.md) | [patterns/state-feedback.md](patterns/state-feedback.md)
-
----
-
 ## Choreography Essentials
 
 **Coordinated entry**:
@@ -228,10 +192,10 @@ Select ONE archetype per project. Apply consistently.
 |---------|-------|-------------|----------|
 | Micro cascade | 20-40ms | <200ms | List items, grid cells |
 | Standard | 50-100ms | <400ms | Cards, panels, nav |
-| Dramatic | 100-200ms | <600ms | Hero sections |
+| Dramatic | 100-150ms | <500ms | Hero sections |
 | Wave | 30-60ms | <500ms | Data visualizations |
 
-**Critical**: Total stagger must stay under 500ms.
+**Critical**: Total stagger never exceeds 500ms; fewer items or a shorter delay, not a longer total.
 
 > Deep dive: [director/choreography.md](director/choreography.md)
 
@@ -252,16 +216,6 @@ Select ONE archetype per project. Apply consistently.
 **Path as language**: Angular = tense. Curved = friendly. Spiral = whimsical. Diagonal = purposeful. Vertical = growth/weight. Horizontal = progress.
 
 > Deep dive: [director/emotion-mapping.md](director/emotion-mapping.md)
-
----
-
-## Weight Classification
-
-| Weight | Examples | Duration | Overshoot | Easing |
-|--------|----------|----------|-----------|--------|
-| Heavy | Modals, overlays | 300-500ms | 0% | Gentle, high damping |
-| Medium | Cards, panels | 200-350ms | 3-5% | Moderate |
-| Light | Tooltips, badges, icons | 80-200ms | 5-15% | Responsive |
 
 ---
 

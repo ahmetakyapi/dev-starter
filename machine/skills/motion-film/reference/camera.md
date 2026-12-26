@@ -1,11 +1,11 @@
-# Kamera — 2D sahnede de bir karakter
+# Kamera — 2D Sahnede de Bir Karakter
 
 Dünya bir koordinat düzlemi; kamera `{ x, y, z }`: dünya noktası (x, y)
 ekranın ortasına, ölçek z. Tek dönüşüm fonksiyonu (`withCamera`, `toScreen`);
 iris, sel, nişan gibi ekran efektleri hep ondan geçer, ekran koordinatı elle
 yazılmaz.
 
-## Hareket sözlüğü
+## Hareket Sözlüğü
 
 | Hareket | Anlatır | Uygulama |
 |---------|---------|----------|
@@ -16,7 +16,7 @@ yazılmaz.
 | Nefes | dönen/bekleyen sahne ölü durmasın | `z *= 1 + 0.025 * sin(2πt / 7)` |
 | Durgunluk itişi | doruktan önce | 0,35 sn, merkez doruk öğesine %50 |
 
-## Her planın bir nedeni var
+## Her Planın Bir Nedeni Var
 
 (kaynak: lemo-opuscar `DIRECTOR.md` § 8, MIT)
 
@@ -34,7 +34,7 @@ yazılmaz.
 Tretmanın plan listesinde her planın yanına hareketini yaz; aynı hareket
 art arda iki planda tekrar ediyorsa birini değiştir.
 
-## Takip formülü
+## Takip Formülü
 
 ```ts
 // −lag … +lead aralığında sekiz örneğin ortalaması: geride kalma + önden sezme.
@@ -54,13 +54,13 @@ x = clamp(x, w / 2 / z, w - w / 2 / z);
 - Nesnenin yolunu kamerada da AYNI formülle hesapla (kavis dahil);
   kamera yaklaşık bir yolu izlerse nesne kayar.
 
-## Ölçek ve çizgi
+## Ölçek ve Çizgi
 
 - Fırça genişliği dünya biriminde: yaklaşınca kalınlaşır (makro mercek gibi
   doğru). Kağıt lifleri gibi doku çizgileri ise `lineWidth / z` — yoksa çizik gibi okunur.
 - Yakında çok ince ayrıntı (≥ 2 kat) çizilecekse genişliği ayrı kıs.
 
-## Kamera ile künyeler
+## Kamera ile Künyeler
 
 Künyeler dünyada (kamerayla büyür). Kamera itişi künyeleri kenara iterse
 yerleşimi tam zoom'da da ölç. Ekrana sabit kalması gereken öğe (ses butonu,

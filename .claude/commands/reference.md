@@ -1,5 +1,5 @@
 ---
-description: Gerçek bir sitenin bir bölümünü (menü, eylem çağrısı, kahraman, alt bilgi, fiyat…) referans alır, YAPISINI projenin kendi token'larıyla kurar. Referans yoksa katalogdan galeri önerir. Renk, metin, logo ve kod kopyalanmaz.
+description: Gerçek bir sitenin bir bölümünü (menü, eylem çağrısı, kahraman, alt bilgi, fiyat…) referans alır, YAPISINI projenin kendi token'larıyla kurar. Referans yoksa 3 aday toplar ve birini önerir. Renk, metin, logo ve kod kopyalanmaz.
 argument-hint: "<bölüm> [ekran görüntüsü | site adresi] — ör. 'navbar', 'cta ~/Desktop/cta.png', 'hero https://ornek.com'"
 ---
 
@@ -23,18 +23,33 @@ gelir. Kaynak listesi ve kullanım şartları:
 - Pazarlama yüzeyiyse `design-taste-frontend` skill'i (global CLAUDE.md
   varsayılanı); panoda ve yoğun ürün ekranında değil.
 
-## 1. Referans yoksa: galeri öner
+## 0b. Hazır Örnek Var mı?
 
-Kataloğun **Bölüm → Kaynak** tablosundan o bölüm için en fazla iki galeri
-öner ve kullanıcıdan beğendiği örneğin ekran görüntüsünü ya da örneğin
-geldiği sitenin adresini iste. Seçim kullanıcınındır: bu bir zevk kararı,
-agent galeriyi tarayıp "en iyisini" seçmez.
+Referans verilmediyse önce kataloğa bak (`designer-eye` § 3, madde 1): fiyat, SSS,
+menü, alt bilgi gibi bölümlerin hazır örneği çoğu zaman var. Uyan varsa onu öner ve
+kur, web turu açma: katalogdaki örnekler `designer-eye` § 2'nin istediği üç örneğe
+sayılır. Kullanıcı bir referans verdiyse ya da hiçbiri uymuyorsa § 1.
 
-## 2. Referansı yakala
+## 1. Referans Yoksa: 3 Aday Topla, Birini Öner
+
+Aday toplamak araştırma işidir, kullanıcıya yaptırılmaz. Kataloğun
+**Bölüm → Kaynak** tablosundan o bölümün galerilerini tara, **3 aday**
+örneğin asıl sitesini aç ve § 2'deki gibi yakala. Her aday için: ölçü,
+yerleşim, davranış (2-3 satır) ve yakalanan görüntü. Açılamayan aday sayılmaz;
+3 bulunamadıysa kaç tane bulunduğunu yaz. `machine/brain/taste.md` ile ürünün
+işine göre **birini öner** ve nedenini tek cümleyle söyle. Üçünü ve önerini
+kullanıcıya göster, önerilenle ilerle; kullanıcı başkasını seçerse ona geç.
+İlk ana ekranda bu seçim "ilk ana ekran" onayıyla birlikte kesinleşir.
+
+Bir ekran **türü** araştırılıyorsa (liste, ayrıntı, kayıt formu) her tür için
+en az 3 örnek incelenir ve ölçü, yerleşim, davranış yazılır. Yapı alınır; kod,
+metin, görsel ve marka alınmaz.
+
+## 2. Referansı Yakala
 
 - Ekran görüntüsü verildiyse onu oku.
 - Site adresi verildiyse (galerideki örnek çoğu zaman yalnız masaüstü
-  görüntüsüdür; telefondaki davranışı ancak asıl site gösterir) 1280 ve 390
+  görüntüsüdür; telefondaki davranışı ancak asıl site gösterir) 390, 834 ve 1440
   genişlikte yakala: bulut oturumunda kurulu Playwright (`require('playwright')`),
   yerelde Playwright MCP, o da yoksa sistemdeki Chrome ile `puppeteer-core`
   script'i (`.tmp-reference.mjs`). Durumu olan bölümde (yapışan menü, açılan
@@ -46,7 +61,7 @@ agent galeriyi tarayıp "en iyisini" seçmez.
 - Görüntüler `.tmp-references/` altına (şablonlarda `.tmp-*` gitignore'da).
   **Üçüncü tarafın ekran görüntüsü depoya girmez**; depolar herkese açık.
 
-## 2.5 Kütüphanede var mı?
+## 2.5 Kütüphanede Var mı?
 
 Kurmadan önce `~/dev-starter/snippets/ui/README.md` kataloğuna bak: referanstaki
 parçanın hazır karşılığı çoğu zaman var. Örnek: kaydırınca kenara oturan
@@ -65,7 +80,7 @@ belgeden alana → `doc-extract`, cam klasör → `folder-card`, yelpaze →
 yoksa ve desen başka projelerde de işe yarayacaksa bu işten sonra
 `/harvest` öner.
 
-## 3. Yapıyı çıkar → `docs/references/<bölüm>.md`
+## 3. Yapıyı Çıkar → `docs/references/<bölüm>.md`
 
 `uiux` rolünün Design DNA sürecinden yalnızca yapı boyutları referanstan
 alınır: görsel hiyerarşi, yerleşim dili, etkileşim dili, bileşen kişiliğinin
@@ -74,13 +89,14 @@ iskeleti. Tipografi, kart sistemi, renk ve duygu tonu projeden gelir.
 ```markdown
 # Referans — <bölüm>
 
-Kaynak: <örneğin geldiği site> · Galeri: <galeri adresi> · Yakalandı: <tarih>
+Kaynak: <genel tarif: "bir finans ürününün tanıtım sayfası"> · Yakalandı: <tarih>
+(Sitenin adı ve adresi depoya yazılmaz; teslim mesajında söylenir.)
 
 ## Alınan (yapı)
 - Yerleşim: <ızgara, hizalama, öğelerin sırası>
 - Öğe envanteri: <hangi öğeler var, hangisi birincil>
 - Hiyerarşi: <göz önce nereye gidiyor, neden>
-- Kırılım: <1280 → 390 arasında ne değişiyor>
+- Kırılım: <1440 → 834 → 390 arasında ne değişiyor>
 - Ölçüler (kurmadan önce, sayıyla): <yazı boyları, aralıklar, içerik genişliği → bizdeki en yakın token/ölçek adımı>
 - Durumlar: <üzerine gelme, odak, açık menü, kaydırınca yapışma/küçülme>
 - Hareket: <ne, ne kadar yol, kaç ms, hangi eğri, gecikme> → <CSS ya da motion/react karşılığı>.
@@ -98,7 +114,8 @@ Renk, yazı tipi, metin, logo, ikon seti, görsel, birebir ölçü, kod.
 ## 4. Kur
 
 - `uiux` rolü kurar ya da işi `frontend` subagent'ına Görev Tanımı ile verir;
-  görev tanımına görüntüyü değil `docs/references/<bölüm>.md` yolunu koy.
+  görev tanımının `oku:` satırına görüntüyü değil `docs/references/<bölüm>.md` yolunu,
+  `kabul:` satırına o belgenin ölçülerini koy; story yoksa bu belge onun yerine geçer.
 - Token dışı renk yok, Title Case, ekranda tek `primary`, şablon bileşenleri
   (`Button`/`ButtonLink`, `Panel`). Telefondaki menü `snippets/ui/sheet.tsx`
   üstüne kurulur: odak içeride döner, Escape kapatır, odak açan butona
@@ -110,15 +127,15 @@ Renk, yazı tipi, metin, logo, ikon seti, görsel, birebir ölçü, kod.
 
 ## 5. Ölç
 
-- **İki tur yan yana:** kurulanı referansla aynı genişlikte (1280 ve 390) çek,
+- **İki tur yan yana:** kurulanı referansla aynı genişlikte (390, 834 ve 1440) çek,
   yan yana koy, ölçülebilir farkları yaz (boşluk, genişlik, satır sayısı, sıra;
   "daha şık" fark değildir), en büyük üçünü düzelt. Sonra bir kez daha. Üçüncü
   tur yok: kalan fark ya bilinçli kimlik farkıdır ya kullanıcıya sorulur.
-- `design-reviewer` subagent'ı: 390 ve 1280, iki tema, referansla yan yana.
+- `design-reviewer` subagent'ı: 390, 834 ve 1440, iki tema, referansla yan yana.
   Sorular: yapı referans gibi okunuyor mu, kimlik projenin mi, referansın
   rengi ya da metni sızmış mı?
-- `docs/SCREENS.md`te ilgili ekrana `**Referans**:` satırını yaz (kaynak
-  adresi + `docs/references/<bölüm>.md`).
+- `docs/SCREENS.md`te ilgili ekrana `**Referans**:` satırını yaz
+  (ölçülen karar + `docs/references/<bölüm>.md`; ad ve adres yok).
 
 ## Kurallar
 

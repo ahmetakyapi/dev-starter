@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "whatsapp",
+      "re": "WhatsApp"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "cevaplanmis-soru",
+      "re": "^[ \\t]*\\d[.)] [^\\n?]*(?:neyin yerini|ücretli mi|fiyat ne|deneyecek|şu an ne kullan)"
+    }
+  ]
+}

@@ -1,41 +1,40 @@
 ---
 name: motion-film
 description: >
-  Kodla çizilen hareket filmi (motion graphics, kinetic typography, bekleme/yükleme
-  filmi, ürün tanıtım videosu, açılış sahnesi, logo reveal, "odül alan animasyon")
-  yapmak için yönetmenlik, teknik ve inceleme kiti. Teslimi MP4 olan kısa
-  film, reklam ve müzik videosu cinecode skill'iyle yapılır (§ 1b); bu kit
-  sayfa içi filmin ve iki kitin ortak sayılarının kaynağı. Canvas 2D / DOM ile saf
-  render(t) filmler: kamera, dev kinetik yazı, mürekkep ve kağıt dokusu, boil,
-  sel geçişi, mühür finali, Web Audio sesi; temas sayfası ve MP4 üretim script'leri.
-  Use when asked to make a motion design film, animated explainer, launch video,
-  kinetic type sequence, cinematic loading screen, visual explainer / animated
-  figure that shows how a system works, or to "push the limits" of an animation;
-  or to render an HTML animation to video; music video / lyric sync, character
-  animation, explainer with narration. Kaynaklar: awesome-opus5-5-videos,
-  lemo-opuscar, ClaudeAnimationBase, shipvideo, PDoomVideo, mexicat/pdoom-video,
-  mg-styles-15, athemeroy/awesome-claude-5-5-videos, opus-video-prompts,
-  wheresryan22/anatomy, sarpstar/cinecode (MP4 filmleri o kitle), Florence "Opus 5.5 Motion Lab" + Açılış Zili filmi.
+  Sayfa İÇİNDE oynayan kodla çizilmiş film: bekleme ve yükleme filmi, açılış sahnesi, logo reveal,
+  sonuç perdesi, büyük kinetik yazı dizisi, sistemin nasıl çalıştığını anlatan canlı figür. Canvas 2D / DOM
+  ile saf render(t), kamera, mürekkep ve kağıt dokusu, ses, temas sayfası ve ölçüm betikleri.
+  "Bekleme filmi", "açılış sahnesi", "logo animasyonu", "kinetik yazı", "açıklayıcı figür",
+  "odül alan animasyon", "loading film", "kinetic type" dendiğinde kullan. Sınır: teslimi MP4 olan kısa film,
+  reklam, ürün videosu ve müzik videosu cinecode'un işi; buton, menü, liste gibi bileşen hareketi
+  interaction-craft'ın; film olmayan sahne koreografisi motion-design'ın.
 license: MIT
 metadata:
   author: Ahmet Akyapı (dev-starter)
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
-# Motion Film — kodla hareket filmi
+# Motion Film — Kodla Hareket Filmi
 
-UI mikro-hareketi (buton, modal, liste girişi) için `motion-design` skill'i ve
+UI mikro-hareketi (buton, modal, liste girişi) için `interaction-craft` skill'i ve
 `~/dev-starter/guides/04-motion.md` var. Bu skill bir **film** içindir:
 başı, ortası, sonu olan, saniyelerce süren, izlenen bir sahne. Sayfanın içinde
-oynayabilir (bekleme filmi, açılış sahnesi) ya da MP4'e dönebilir (tanıtım videosu).
+oynar (bekleme filmi, açılış sahnesi); aynı sahnenin videosu gerekirse MP4'e de basılır.
+
+**İyi örnek:** analiz beklerken 12 sn'lik tek sahne: damla düşer, halka olur,
+sonuç mühürle gelir; veri gerçek, hareketi azaltana son kare.
+
+**Kötü örnek:** "ürün tanıtım videosu çek" isteğini bu kitle yürütmek. Senaryo,
+stil karesi ve master onayı atlanır; o iş `cinecode`un.
 
 Bu dosya bir harita: kurallar burada kısa, gerekçe ve ayrıntı `reference/`ta,
-çalışan kod `assets/` ve `scripts/`te. Okuma sırası: bu dosya → işine göre
+çalışan kod `assets/` ve `scripts/`te,
+alınan kaynaklar ve lisansları `reference/sources.md`de. Okuma sırası: bu dosya → işine göre
 referans → kodu kopyala → inceleme döngüsü.
 
 ---
 
-## 0. Sıfat değil sayı (ayrıntı: `reference/numbers.md`, `reference/prompt-patterns.md`)
+## 0. Sıfat Değil Sayı (ayrıntı: `reference/numbers.md`, `reference/prompt-patterns.md`)
 
 **Sıfat, varsayılan görünümün yaşadığı yerdir.** "Premium, modern, havalı"
 diyen 3 sıfatlık prompt lacivert uzay, ışıyan halka, bloom ve parçacık
@@ -52,7 +51,7 @@ getirir; her sıfatı bir sayıyla değiştirdiğin yerde kararı geri alırsın
 - Vuruş `fps·60/BPM`, her vuruş tek tek yuvarlanır; vuruşta kes, ölçüde yerleşimi değiştir.
 - Yasak listesi ADIYLA ve canlı: ilk render'ın kullandığı her varsayılanı ekle.
 
-## 1. Önce karar: film nerede yaşıyor?
+## 1. Önce Karar: Film Nerede Yaşıyor?
 
 | Durum | Ortam | Not |
 |-------|-------|-----|
@@ -66,7 +65,7 @@ yok (tohumlu `rng`), `Date.now()` yok, önceki kareden durum taşınmaz, CSS
 transition sahnede yok. Böylece kareler sırasız/paralel çizilir, hareketi
 azaltana son kare tek çağrı olur, sekme dönünce film olması gereken yerden sürer.
 
-## 1b. MP4 film mi? cinecode ile iş bölümü
+## 1b. MP4 Film mi? cinecode ile İş Bölümü
 
 Sonucu **izlenecek bir dosya** olan her film (kısa film, tanıtım ve reklam,
 ürün videosu, müzik videosu, kendi çekiminin kurgusu, sosyal medya kesiti)
@@ -120,7 +119,7 @@ yargılanır. Kodu yazmadan önce yazılı bir tretman:
 - **Taşan eğri yalnız tek küçük öğede** (damla, ok, mühür, zil). Panel, sayfa, metin girişi hedefini AŞMAZ.
 - **Kamera bir karakterdir:** ucu −0,45…+0,25 sn ortalamasıyla izler; hızlı nesnede pencere daralır ve kamera açılır (yoksa nesne kadrajdan kaçar); sabit kadrajda nefes alır.
 
-## 4. Doku: elle yapılmış görünüm (ayrıntı: `reference/ink-and-paper.md`)
+## 4. Doku: Elle Yapılmış Görünüm (ayrıntı: `reference/ink-and-paper.md`)
 
 - **Boil:** çizgi kenarı saniyede 12 kez yeniden çizilir (tohum = kare sırası). Yalnız kenar gürültüsü kaynar; kuru fırça izleri sabit kalır.
 - **Kalem:** zaman eğriliğe göre (keskin dönüşte yavaşlar), basınç hıza göre (yavaş kalın), dönüşte mürekkep göllenir, kalkınca sarkık damla kalır, kalemin yalnız düz gölgesi görünür.
@@ -141,7 +140,7 @@ Görünen her olayın bir sesi var; ses de zaman çizelgesinden hesaplanır
 (`cuesBetween`). Sayfa içinde **varsayılan kapalı**, görünür butonla açılır,
 bağlam başlatan tıklamanın içinde açılır. Videoda: EV listesi → miks → −14 LUFS.
 
-## 7. İnceleme döngüsü — ölçmeden teslim yok (ayrıntı: `reference/review-loop.md`)
+## 7. İnceleme Döngüsü — Ölçmeden Teslim Yok (ayrıntı: `reference/review-loop.md`)
 
 ```bash
 S=~/dev-starter/machine/skills/motion-film/scripts
@@ -173,7 +172,7 @@ sırayla aranarak yeniden üretilip bayt bayt karşılaştırılır. Teslimden �
 çoğunlukla 5–7; zaman kodlu, sayılı 5–10 düzeltme. Revizyon N. sürümü saklar
 ve jürinin saydığı güçlü yanları geriletmez.
 
-## 7b. Açıklayıcı figür ve canlı künye (ayrıntı: `reference/explainer-figure.md`)
+## 7b. Açıklayıcı Figür ve Canlı Künye (ayrıntı: `reference/explainer-figure.md`)
 
 Bir sistemin nasıl çalıştığını anlatan figür ya da sayfa içi film için
 (wheresryan22/anatomy, MIT; Meng To'nun "visual explainer" figürü):
@@ -198,7 +197,7 @@ Bir sistemin nasıl çalıştığını anlatan figür ya da sayfa içi film içi
 gerekiyorsa anatomy skill'inin kendisini kullan (`machine/bootstrap.sh` kurar;
 şablon projesine kit: `~/dev-starter/scripts/add-figure-kit.mjs`).
 
-## 7c. Bütün arayüzün hareketini denetlemek (ayrıntı: `reference/ui-audit.md`)
+## 7c. Bütün Arayüzün Hareketini Denetlemek (ayrıntı: `reference/ui-audit.md`)
 
 Skill'in sayıları yalnız filme değil, çalışan bir arayüzün her animasyonuna
 uygulanır: envanter → sınıf → sayı → ölçüm.
@@ -212,7 +211,7 @@ uygulanır: envanter → sınıf → sayı → ölçüm.
 - **Sayfadaki figür son kareyi basar**; yalnız ekran dışındayken kurulur,
   görünce bir kez oynar (`PlayOnView` deseni).
 
-## 8. Kopyalanacak kod
+## 8. Kopyalanacak Kod
 
 | Dosya | Ne |
 |-------|----|
@@ -253,13 +252,13 @@ kesmesiz geçiş).
 | `reference/prompt-patterns.md` | Sekiz satırlık yönlendirilmiş prompt, yasak listesi, kare numaralı inceleme notları, belirti → düzeltme tablosu, film tretmanı iskeleti, önce girdiler/vuruş listesi, tür iskeletleri, tek cümlelik A/B tabanı, fiş |
 | `reference/sources.md` | Açık kaynaklar ve makaleler, lisansları ve neyin nereden alındığı |
 
-## 9. Proje kuralları her zaman üstte
+## 9. Proje Kuralları Her Zaman Üstte
 
 Projenin CLAUDE.md'si ve tema dosyası (`~/dev-starter/knowledge/themes/<proje>.md`)
 bu skill'den önce gelir: renk token'dan, tek font, eğri kuralları, Title Case,
 hareketi azaltana son kare. Skill ilham ve teknik verir, kimliği değiştirmez.
 
-## 10. Teslimden önce
+## 10. Teslimden Önce
 
 - [ ] Sekiz satır dolu (GOAL…QA); her sıfat bir sayıya çevrildi; yasak listesi adlarla
 - [ ] Eğriler token'dan; çıkış girişten kısa; doğrusal yalnız dönüş/ilerleme/faz; opaklık ve renk zıplamıyor

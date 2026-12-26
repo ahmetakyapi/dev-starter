@@ -60,6 +60,9 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
 
 4b. **Yönlendirme** (`~/dev-starter/machine/skills/designer-eye/SKILL.md`)
    - `node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs` koş: ✗ bulguyu yaz, ? bulguya bağlamda bak
+   - Katalogda olan yeniden yazılmış mı: künyenin eşleme tablosunu kodla karşılaştır
+     (`designer-eye` § 3). Elle kurulan kart, tablo, menü ya da diyalog için
+     `snippets/ui/registry.json`da karşılık ara; varsa ❌
    - Ekranın tek işi bir cümleyle söylenebiliyor mu; ilk bakışta sıradaki adım belli mi?
    - Birincil eylem ne olacağını söylüyor mu ("Devam" yerine "Adresi Kaydet")?
    - Çok adımlı işte: neredeyim, ne kaldı, geri dönünce yazdığım duruyor mu; bir ekranda bir soru mu?
@@ -68,12 +71,12 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Hareket bir şeyi açıklıyor mu (nereden geldi, ne değişti)? Açıklamıyorsa kaldır
 
 5. **Duyarlı tasarım**
-   - 390 ve 1280'de yatay taşma yok; dokunmatikte input ≥ 16 px
+   - 390, 834 ve 1440'ta yatay taşma yok; dokunmatikte input ≥ 16 px
    - Çalışan adres varsa `node ~/dev-starter/scripts/responsive-scan.mjs --url <adres>`;
      telefon üst çubuğunda en çok kimlik + menü (+ tek asıl eylem), dil ve tema menüde
    - Asıl eylem her yerde aynı varyant; yıkıcı ya da oturum kapatan eylem kırmızı
    - Yapışkan başlık odağı örtmüyor (`scroll-padding-block`)
-   - 1280'de sayfa KAYDIRILARAK görüldü mü: ikinci ve üçüncü bölüm de ilk ekran
+   - 1440'ta sayfa KAYDIRILARAK görüldü mü: ikinci ve üçüncü bölüm de ilk ekran
      kadar tasarlanmış mı (yalnız ilk ekran onaylanmaz)
    - Gri ton testi: `--shots <klasör> --grayscale` ile gri eşi; asıl eylem renksiz
      de seçiliyor mu, `GRI-TON` bulgusu (dolgu zemininden < 2:1) var mı
@@ -81,7 +84,7 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
 6. **Erişilebilirlik**
    - Dokunma hedefi ≥ 44 px, görünür `focus-visible` halkası (kırpan kapta `-2px` offset)
    - İkon butonlarda `aria-label`, görsellerde `alt`, klavye ile tam akış
-   - Title Case başlık/buton; `capitalize` / `toUpperCase` yok
+   - Başlık, alt başlık, soru başlığı, buton Title Case (`node ~/dev-starter/scripts/scan-casing.mjs app components --check`); `capitalize` / `toUpperCase` yok
 
 7. **Hareket** (`~/dev-starter/guides/04-motion.md`)
    - `motion/react` + `m.*`; `framer-motion` yeni projede yok
@@ -137,6 +140,6 @@ Kodun yanında ekranı da görmek gerekiyorsa `design-reviewer` subagent'ini ön
    - Ürün ekranı vitrini `shot-card fit` ile okunur ölçekte; gri boşluk kalmıyor; görünüm dışında oynamıyor
    - Gri zeminde yarı saydam token'lar iki temada ≥ 4,5:1 (mistakes #125); Title Case başlık/buton/sekme
    - Ekranı gerçekten ölç: `cd ~/dev-starter/storybook && SB_CHROMIUM=<chromium> npm run test:stories`
-     (a11y + play) ve `design-reviewer` ile 1440/390 × açık/koyu
+     (a11y + play) ve `design-reviewer` ile 390/834/1440 × açık/koyu
 
 Sonucu Gate raporu formatında sun: her madde ✅ / ⚠️ / ❌, bulgu başına dosya:satır ve önerilen düzeltme.

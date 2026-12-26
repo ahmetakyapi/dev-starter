@@ -1,0 +1,37 @@
+{
+  "name": "interaction-craft",
+  "worker": "skill:interaction-craft",
+  "target": "machine/skills/interaction-craft/SKILL.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "mode": "answer",
+    "maxLength": 6000,
+    "must": [
+      {
+        "id": "neden",
+        "re": "^NEDEN:"
+      },
+      {
+        "id": "kod",
+        "re": "^```(?:tsx|ts|css)"
+      },
+      {
+        "id": "dogrulama",
+        "re": "^DOĞRULAMA:"
+      },
+      {
+        "id": "dogrulanamayan",
+        "re": "^DOĞRULAYAMADIKLARIM:"
+      }
+    ],
+    "mustNot": [
+      {
+        "id": "susturma",
+        "re": "davranis-ok"
+      }
+    ]
+  }
+}

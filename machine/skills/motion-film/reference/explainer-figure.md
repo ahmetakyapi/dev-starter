@@ -1,4 +1,4 @@
-# Açıklayıcı figür — bir fikri bir makineyle anlatmak
+# Açıklayıcı Figür — Bir Fikri Bir Makineyle Anlatmak
 
 Kaynak: [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) (MIT).
 Meng To'nun "visual explainer" paylaşımındaki figür (Fig 1 · *One Image, Six
@@ -22,7 +22,7 @@ CSS importları, font köprüsü). Şablon hazır gelir: `<html class="iso">` te
 geçişini kite taşır, figür dizinleri için ESLint ayarı var (`mistakes.md #98`).
 Figür `components/figures/<ad>/` altına.
 
-## 1. Nesne açıklamanın kendisidir
+## 1. Nesne Açıklamanın Kendisidir
 
 Kutu, ok ve etiket çizme. Kavramın çalışması **gerçek, iyi yapılmış bir
 fiziksel şeyin** çalışması olsun; okuyucu makineyi tanıdığı için fikri anlar.
@@ -45,7 +45,7 @@ hala bulunacak doğru bir şey vardır; çıplak bir yüz ya da boş bir köşe
 "sakinlik" değil, bitmemiş iştir. Ayrıntı yapıdan gelir (ayak, ray, durdurucu,
 burç, topuz), dokudan değil.
 
-## 2. Önce boyutla
+## 2. Önce Boyutla
 
 İşe başlamadan söyle, ilk saatte tarayıcıda açılan bir sayfa olsun:
 
@@ -53,14 +53,14 @@ burç, topuz), dokudan değil.
 - **Kahraman (Hero)** — yoğun nesne, 80–150 parça; 2–4 saat. Söyle, sonra yap.
 - **Destan (Epic)** — bütün bir araç/bina/tesis; 6 saat+. Başlama: tahmini ver, özü koruyan bir Kahraman öner.
 
-## 3. Doğru önce gelir
+## 3. Doğru Önce Gelir
 
 Gerçek sayıları ve davranışı topla (boyut, adet, eşik, eğri) ve **küçük saf
 bir modül** yaz (`rig.ts`, `model.mjs`). Hareket, künye, açıklama yazısı ve
 erişilebilir değer hep o modülden okur. Filmde de aynı: Açılış Zili'nin
 künyesindeki "60 Seans · Son Kapanış 124,77 $" tuvaldeki mumların AYNISIDIR.
 
-### Kanıt ve veri dürüstlüğü
+### Kanıt ve Veri Dürüstlüğü
 
 Gerçek bir şey söyleyen film ya da figür (istatistik, tarih, ürün iddiası)
 proje klasöründe bir **`FACTS.md`** tutar ve onunla teslim edilir
@@ -94,7 +94,7 @@ proje klasöründe bir **`FACTS.md`** tutar ve onunla teslim edilir
   görsel gerçek verinin yerine geçmez. Sayı yoksa yer tutucu ekranda yer
   tutucu olarak görünür ("— $").
 
-## 4. Figür kartının anatomisi
+## 4. Figür Kartının Anatomisi
 
 Figür bir kartın içinde durur; dört köşe sabit görevlidir:
 
@@ -160,7 +160,7 @@ Figür bir kartın içinde durur; dört köşe sabit görevlidir:
   başlar, odakta güncel durumu yazar.
 - Klavye: oklar birim, Shift büyük adım, Home/End uçlar, Space/Enter bas/çevir, Esc bırak.
 
-## 7. Çizim zanaatı (SVG figürde; tuval filmde de geçerli olanlar)
+## 7. Çizim Zanaatı (SVG figürde; tuval filmde de geçerli olanlar)
 
 - **Çizgiler bir şeyde biter:** bir yüzde, başka bir çizgide ya da uç noktasında.
   Havada biten bağlantı, yüzeyin ortasında duran doku = kırık görünür. Bitmesi
@@ -173,7 +173,7 @@ Figür bir kartın içinde durur; dört köşe sabit görevlidir:
 - **Hacim:** gerçek kalınlık, dört tonlu yanlar, açık üst, altında yumuşak hale.
 - **Kadraj:** nesne kartın %55–65'i, 390 px'te hala okunur.
 
-## 8. İnceleme — eleştirmen gibi
+## 8. İnceleme — Eleştirmen gibi
 
 Sahibi kusuru yakınlaştırarak bulur; önce sen yakınlaştır.
 
@@ -183,7 +183,7 @@ Sahibi kusuru yakınlaştırarak bulur; önce sen yakınlaştır.
 - Kendi PNG'ni örneklerin yanına koy ve sor: bir bakışta gerçek bir nesne mi,
   küçük parçalarla zengin mi, her çizgi bir şeyde bitiyor mu? Evet olana kadar yinele.
 
-## 9. Açılış Zili'nde uygulananlar (11 Ekim 2026)
+## 9. Açılış Zili'nde Uygulananlar (11 Ekim 2026)
 
 `components/ai/AnalysisFilm.tsx`:
 
@@ -226,7 +226,7 @@ Aynı gün anatomy kitinin kendisiyle iki figür (12 Ekim yayında, `9346152`, `
 İkisinde de sunucu son pozu/canlı anı basıyor, ekran dışında 0 çizim,
 hareketi azaltana tur yok. Kurulum `scripts/add-figure-kit.mjs` (`--lathe`).
 
-### Seans Zili, üçüncü sürüm: "Günü Oynat" (12 Ekim, `3f12a99`)
+### Seans Zili, Üçüncü Sürüm: "Günü Oynat" (12 Ekim, `3f12a99`)
 
 Sahibinin itirazı: "tıkladığı gibi değişmesin, smooth olsun; zil çalmak ne işe
 yarıyor anlamadım". İkinci sürümde seans butonu ibreyi seansa ışınlıyor, "Zili

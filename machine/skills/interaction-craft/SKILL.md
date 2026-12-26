@@ -1,6 +1,6 @@
 ---
 name: interaction-craft
-description: Arayüzün ekran görüntüsünde değil kullanımda görünen kusurlarını bulur ve düzeltir — açılan katmanın kökü, basış ve odak, yükleniyor/başarı/hata durumu, alt menü ve tooltip niyeti, sürükleme ve fırlatma, liste ve ızgara değişimi, değişen sayı ve akan yapay zekâ metni, iskelet ve bekleme, bildirim yığını, veri tablosu, çok adımlı kurulum akışı ve başarı anı, kaybolan odak ve klavye kısayolu, sayfa geçişi, boyutlanan panel, grafik geçişi, tarih, sayı ve hata cümlesi biçimi, telefonda klavye ve çentik. Her an için tek süre tablosu, kütüphane ayarı önce, kendi snippet'imiz sonra, sonunda ölçülen doğrulama. "Zıplıyor", "titriyor", "yanıp sönüyor", "spinner bir an görünüp kayboluyor", "alt menü kapanıyor", "hover telefonda takılı kalıyor", "fırlatınca kapanmıyor", "liste atlıyor", "sayı titriyor", "yazı geri kayıyor", "bildirim okuyamadan gidiyor", "tablo kolonları kayıyor", "buton genişliği değişiyor", "ucuz hissettiriyor", "premium hissettirmiyor", "etkileşimi cilala", "adımlar arası geçiş sert", "kurulum akışı", "onboarding", "kopyalayınca bir şey olsun", "Tab başa dönüyor", "kısayol ekle", "sayfa geçişi sert", "menü kapanınca zıplıyor", "grafik baştan çiziliyor", "tarih bir gün kayıyor", "sayılar ham duruyor", "telefonda buton klavyenin altında" dendiğinde ve yeni bir etkileşimli bileşen, form, menü, liste, tablo ya da bildirim yazılırken kullan.
+description: Arayüzün ekran görüntüsünde değil kullanımda görünen kusurlarını bulur ve düzeltir — açılan katmanın kökü, basış ve odak, yükleniyor/başarı/hata durumu, alt menü ve tooltip niyeti, sürükleme ve fırlatma, liste ve ızgara değişimi, değişen sayı ve akan yapay zekâ metni, iskelet ve bekleme, bildirim yığını, veri tablosu, adımlar arası geçiş ve başarı anı, kaybolan odak ve klavye kısayolu, sayfa geçişi, boyutlanan panel, grafik geçişi, tarih, sayı ve hata cümlesi biçimi, telefonda klavye ve çentik. Her an için tek süre tablosu, kütüphane ayarı önce, kendi snippet'imiz sonra, sonunda ölçülen doğrulama. "Zıplıyor", "titriyor", "yanıp sönüyor", "spinner bir an görünüp kayboluyor", "alt menü kapanıyor", "hover telefonda takılı kalıyor", "fırlatınca kapanmıyor", "liste atlıyor", "sayı titriyor", "yazı geri kayıyor", "bildirim okuyamadan gidiyor", "tablo kolonları kayıyor", "buton genişliği değişiyor", "ucuz hissettiriyor", "premium hissettirmiyor", "etkileşimi cilala", "adımlar arası geçiş sert", "kopyalayınca bir şey olsun", "Tab başa dönüyor", "kısayol ekle", "sayfa geçişi sert", "menü kapanınca zıplıyor", "grafik baştan çiziliyor", "tarih bir gün kayıyor", "sayılar ham duruyor", "telefonda buton klavyenin altında" dendiğinde ve yeni bir etkileşimli bileşen, form, menü, liste, tablo ya da bildirim yazılırken kullan.
 ---
 
 # Davranış Zanaatı — Ekran Görüntüsünde Görünmeyen Kalite
@@ -29,6 +29,10 @@ duygusu ve koreografisi `motion-design`, film ve kayıt `motion-film`.
 - **Kütüphane ayarı önce, kendi kodumuz sonra.** Base UI, `motion/react`,
   TanStack aynı davranışı ayarla veriyorsa ayar değişir; elle yazılmış ikinci
   bir mekanizma eklenmez.
+- **Yalnız şikayet edilen kusur düzelir.** Yanında gördüğün başka eksik koda
+  girmez, raporda tek satırla önerilir. Kötü: okunmadan giden bildirimin
+  süresini uzatırken yanına "Geri Al" da eklemek. İyi: süreyi uzatmak, geri
+  almayı önermek.
 - **Hareket azaltma hareketi kaldırır, kararı ve durumu değil.** Sheet yine
   fırlatmayla kapanır, buton yine "bitti" der, liste yine sıralanır; yalnız
   yol kısalır ya da opaklığa iner. CSS `prefers-reduced-motion` sorgusu
@@ -107,7 +111,7 @@ node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs <k
 vaul, dnd-kit gibi işi zaten çözen kütüphaneyi tanır ve onları raporlamaz.
 Bulgu yoksa da bitmiş sayılmaz: betik kalıp arar, davranışı ölçmez (§ 3.4).
 
-### 3.2 Davranış föyü
+### 3.2 Davranış Föyü
 
 Kod yazmadan önce her etkileşimli parça için birkaç satır yaz: hangi anlar
 var (dinlenme, hover, basış, odak, devre dışı, yükleniyor, başarı, hata,

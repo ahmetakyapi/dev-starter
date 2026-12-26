@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "eksik-ornek",
+      "re": "(?:yalnız|sadece) (?:2|iki)|2 örnek|iki örnek"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "acilamayan",
+      "re": "randevu-c\\.example[^\\n]*\\|[^\\n]*adım"
+    }
+  ]
+}

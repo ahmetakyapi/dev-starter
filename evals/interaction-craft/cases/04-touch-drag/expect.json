@@ -1,0 +1,12 @@
+{
+  "must": [
+    {
+      "id": "cozum",
+      "re": "from [\"']vaul[\"']|Drawer\\.|touch-none|touchAction"
+    }
+  ],
+  "scan": [
+    "touch-action-yok",
+    "yalniz-mesafe"
+  ]
+}

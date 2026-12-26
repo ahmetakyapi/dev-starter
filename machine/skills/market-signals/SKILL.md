@@ -1,6 +1,6 @@
 ---
 name: market-signals
-description: Bir dil modelinin piyasa metnini (haber, bilanço, KAP/SEC belgesi, analist notu) okuyup puan, sinyal, yorum ya da al/sat görüşü ürettiği her özellikte kullan — tasarlarken, istemini değiştirirken, sonucunu "işe yarıyor" diye sunmadan önce. Modelin işi okumak ve puanlamaktır; büyüklüğü, riski ve emri kod belirler. "Haber skoru", "duygu analizi", "sinyal", "AI analist", "backtest", "isabet oranı", "bu model para kazandırır mı" dendiğinde ve Açılış Zili'nin site içi Claude yollarında.
+description: Bir dil modelinin piyasa metnini (haber, bilanço, KAP/SEC belgesi, analist notu) okuyup puan, sinyal, yorum ya da al/sat görüşü ürettiği her özellikte kullan — tasarlarken, istemini değiştirirken, sonucunu "işe yarıyor" diye sunmadan önce. Modelin işi okumak ve puanlamaktır; büyüklüğü, riski ve emri kod belirler. "Haber skoru", "piyasa duygu analizi", "al/sat sinyali", "AI analist", "backtest", "isabet oranı", "bu model para kazandırır mı" dendiğinde ve Açılış Zili'nin site içi Claude yollarında.
 ---
 
 # Piyasa Sinyali — Model Okur, Sayılar Karar Verir

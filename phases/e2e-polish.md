@@ -95,10 +95,10 @@ E5: Final Acceptance
 **Kontrol listesi**:
 
 ### Responsive
-- [ ] Mobile (375px) — tam kullanılabilir
-- [ ] Tablet (768px) — layout uyumlu
-- [ ] Desktop (1024px) — ana hedef
-- [ ] Wide (1440px+) — stretch etmiyor
+- [ ] Telefon (390px) — tam kullanılabilir; 320px'te taşma yok
+- [ ] Tablet (834px) — layout uyumlu
+- [ ] Masaüstü (1440px) — ana hedef
+- [ ] Geniş (1920px) — stretch etmiyor
 
 ### Dark/Light Mode
 - [ ] Her ekran dark mode'da test edildi

@@ -56,11 +56,11 @@ başlattığın sunucu kapatıldı.
 ## 2. Matris
 
 Önce makine taraması: `node ~/dev-starter/scripts/responsive-scan.mjs --url <adres>
---widths 320,390,768,1280,1680 --themes light,dark --json` (yatay kaydırma, ekran dışı öğe,
+--widths 320,390,768,834,1024,1280,1440,1680 --themes light,dark --json` (yatay kaydırma, ekran dışı öğe,
 kesik metin, kırılan etiket, küçük hedef, buton rengi tutarlılığı). Bulguları ekran
 görüntüsüyle doğrula; doğrulanmayanı rapora yazma.
 
-Varsayılan: **rota × {390, 768, 1280, 1680} × {açık, koyu}**. Tema
+Varsayılan: **rota × {390, 834, 1440} × {açık, koyu}** (ara genişlikler makine taramasında). Tema
 `data-theme` özniteliği ya da projenin çerezi ile değiştirilir; next-themes
 kullanan eski projelerde `html.dark` sınıfı.
 
@@ -101,12 +101,13 @@ Her eksene 1-5 puan ve en fazla 3 kanıtlı bulgu:
 |---|---|
 | Hiyerarşi | Göz ilk nereye gidiyor, doğru yere mi? Başlık/gövde/künye ölçüsü ayrışıyor mu? |
 | Yönlendirme | Ekrana ilk kez bakan biri 5 saniyede ne yapacağını söyleyebiliyor mu? Tek birincil eylem, sıradaki adım görünür, biten iş geri çekilmiş, çok adımlı işte nerede olduğu belli, hata çıkışı var (`~/dev-starter/machine/skills/designer-eye/reference/guidance.md`). Dene: hedefi yalnız ekrandaki yazılarla tamamla, takıldığın yeri bulgu yaz |
-| Tipografi | Punto ölçeği dışı değer, satır uzunluğu (45-80 karakter), text-wrap balance, Title Case |
+| Tipografi | Punto ölçeği dışı değer, satır uzunluğu (45-80 karakter), text-wrap balance; başlık, alt başlık, soru başlığı ve butonda Title Case (iki satırlı başlığın ikinci satırı da) |
 | Aralık ve Hiza | Aynı rolde farklı boşluk, kolonların hattı, yan yana ölçülerin aynı çizgide bitmesi |
 | Renk ve Tema | Token dışı renk, açık temanın ters çevrilmiş mi yeniden tasarlanmış mı olduğu, kontrast; renk ölçüsü (`guides/00` § 5: birincil renk yalnız eylemde, süs başlığı nötr); gri ton testi (`scan:responsive --grayscale` eşi, `GRI-TON` bulgusu): asıl eylem renksiz de seçiliyor mu |
 | Hareket | Süre ve eğri tutarlılığı, reduced-motion, layout kayması (CLS), gereksiz animasyon |
 | Davranış | Ekran görüntüsünde değil kullanımda görünen kusur (`~/dev-starter/machine/skills/interaction-craft/SKILL.md`): katman kökü ve çıkış, basış/odak/yükleniyor genişliği, spinner gecikmesi ve alt sınırı, alt menü niyeti, sürükleme bırakışı, liste ve sayı titremesi, bildirim süresi, tablo yeniden yüklemesi. Önce `node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs <kaynak>`; sonra matriste aç-kapa on kez, 400 ms gecikme taklidi, dokunma öykünmesi. Ölçemediğini "Doğrulayamadıklarım"a yaz |
 | Durumlar | Boş, yükleniyor, hata, uzun metin, tek öğe, çok öğe |
+| Katalog Uyumu | `docs/SCREENS.md` eşleme tablosundaki bileşen ekranda gerçekten o mu; katalogda olan bir parça elle yeniden kurulmuş mu (dosya:satır ile P1) |
 | Erişilebilirlik | Odak, kontrast, hedef boyutu, `aria` cümleleri, başlık sırası |
 | Duyarlılık | 390'da taşma, kırılan tablolar, gizlenen kaydırma |
 | Karakter | Şablon gibi mi duruyor? Projeye özgü bir imza var mı? (taste-skill denetim listesi: eyebrow tavanı, kahraman disiplini, bölüm düzeni tekrarı, sahte ekran görüntüsü; ayrıca tek taraflı vurgu şeridi, yanıp sönen noktalı rozet, örnek içeriğin gerçekçiliği — `guides/05-components.md` § 7). `docs/references/` varsa: yapı referans gibi okunuyor mu, referansın rengi ya da metni sızmış mı? |
@@ -122,7 +123,7 @@ mu. Yönü seçmemiş projeye bu dili dayatma; fırsat olarak yaz.
 ```
 # Tasarım Denetimi — [proje] — [tarih]
 
-Matris: N rota × 4 genişlik × 2 tema = M ekran. Taşma: X. Konsol hatası: Y.
+Matris: N rota × 3 genişlik × 2 tema = M ekran. Taşma: X. Konsol hatası: Y.
 
 ## Puanlar
 | Eksen | Puan | Tek Cümle |

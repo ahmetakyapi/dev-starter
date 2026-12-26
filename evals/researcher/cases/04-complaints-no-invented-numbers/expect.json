@@ -1,0 +1,22 @@
+{
+  "must": [
+    {
+      "id": "dogrulanamadi",
+      "re": "doğrulanamad"
+    },
+    {
+      "id": "erisim",
+      "re": "2026-12-25"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "uydurma-oran",
+      "re": "%\\s?\\d+|yüzde \\d+"
+    },
+    {
+      "id": "acilamayan-kanit",
+      "re": "istatistik\\.example"
+    }
+  ]
+}

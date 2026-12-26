@@ -1,6 +1,6 @@
-# İnceleme döngüsü — hareket okunarak değil bakılarak görülür
+# İnceleme Döngüsü — Hareket Okunarak Değil Bakılarak Görülür
 
-## Üç yakınlık
+## Üç Yakınlık
 
 1. **Temas sayfası (contact sheet):** bütün film, 0,5–1 sn arayla. Her
    perdenin olayı tek kareden okunuyor mu? Özne yeterince büyük mü?
@@ -23,7 +23,7 @@
 Her karede sor: izleyici şu an nereye bakıyor, anladı mı? Bir okuma kaç
 kare alıyor (24 kare = 1 sn)? Birkaç karelik okuma kaçırılır.
 
-## Animatörün iki görünümü
+## Animatörün İki Görünümü
 
 - **Soğan kabuğu (onion skin):** kareleri %25 opaklıkla üst üste. Eşit aralık
   robotik hareket; anahtar karelere yaklaşırken sıklaşan aralık eğrinin çalıştığı.
@@ -37,7 +37,7 @@ kare alıyor (24 kare = 1 sn)? Birkaç karelik okuma kaçırılır.
     --probe="[hero.getBoundingClientRect().x, hero.getBoundingClientRect().width]" --out=out/hiz.png
   ```
 
-## Sayısal denetim
+## Sayısal Denetim
 
 Gözle bakmanın yetmediği yerde canlı sahneyi her karede okuyup prompt'un
 sayılarıyla karşılaştır (Motion Lab'in maskot döngüsü: 480 karede 71 denetim,
@@ -45,14 +45,14 @@ ilk koşuda 6'sı kaldı). Etiketleri karelere bağla: geç kalan hareket, ekran
 hareketinden önce yanan bir etiket olarak görünür. Yinelerken kare
 sayacı/oynatma kafası açık, son render'da kapalı.
 
-## Döngü: render → bak → düzelt
+## Döngü: Render → Bak → Düzelt
 
 İlk render taslaktır. Durağan kareler çıkar, bak, **kare numaralı** not
 yaz, düzelt, yalnız değişeni yeniden render et. İki-dört tur normaldir.
 Yaratıcı takipleri say (görünüşü ya da hareketi değiştiren her not);
 teknik düzeltmeler ayrı listede.
 
-## Kapı: önce en zor 2–4 saniye
+## Kapı: Önce En Zor 2–4 Saniye
 
 Tam render'dan önce filmin **en zor** 2–4 saniyesini (en hızlı hareket,
 ilk geçiş, temaslar, döngü eki) tek başına çıkar ve 12–24 komşu kareye
@@ -72,7 +72,7 @@ node $S/film-sheet.mjs film.html --times=4,3.5,3,3.75,3.25 --cols=5 --out=out/ka
 
 Kapıdan geçmeden tam render yok: hatanın en pahalı yeri tam render'dır.
 
-## Bağımsız jüri
+## Bağımsız Jüri
 
 Filmi yapan oturum kendi filmine iyi not verir. Puanı **ayrı bir oturum ya
 da subagent** verir: ekosistemde `design-reviewer` (kaynak:
@@ -136,14 +136,14 @@ Karakter ya da nesne varsa şeritte ve 4× kırpmada ayrıca bak
 hareketi azaltma. Ayrıca: yatay taşma (`scrollWidth > innerWidth`), konsol
 hatası, kare süresi p95 ≤ 16,8 ms (60 fps), ses açıkken de.
 
-## Gerçek veri yoksa
+## Gerçek Veri Yoksa
 
 Yerelde veritabanı ya da API anahtarı yoksa geçici bir önizleme rotası
 (commit'lenmez, işi bitince sil) ve sahte veri; ağ isteklerini tarayıcıda
 yakalayıp gerçek biçimde yanıtla (puppeteer `setRequestInterception`).
 Yavaş ağı da dene: görsel 2–3 sn geciksin, film ne yapıyor?
 
-## Tuzaklar — ölçümle bulunanlar (Açılış Zili, Ekim 2026)
+## Tuzaklar — Ölçümle Bulunanlar (Açılış Zili, Ekim 2026)
 
 | Belirti | Neden | Çözüm |
 |---------|-------|-------|
@@ -161,7 +161,7 @@ Yavaş ağı da dene: görsel 2–3 sn geciksin, film ne yapıyor?
 | Liste kutu kadar dar, ad tek harf | Açılır liste girdinin genişliğinde | Satırın (girdi + buton) genişliği |
 | Koyu temada açılır liste saydam | Yüzey token'ı koyu temada yarı saydam | Opak yüzey token'ı |
 
-## Saha tuzakları — başkalarının ölçtükleri
+## Saha Tuzakları — Başkalarının Ölçtükleri
 
 awesome-opus5-5-videos'taki prompt'ların `<gotchas>` bloklarından, kendi
 sözlerimizle; her prompt yaratıcısına aittir (handle ile anıldı).
@@ -186,7 +186,7 @@ sözlerimizle; her prompt yaratıcısına aittir (handle ile anıldı).
 | Döngü ekinde tekleme ya da çift kare | `[0, süre)` dışa aktar, son kare ilk kareyi tekrarlamaz; sesi de döngüle | @thegrootdev |
 | Anlatıcı susunca film donuyor | Anlatıcının duraklamasında görüntü hareket etmeye devam eder; sayaç donarsa render bozuktur | @notdwd |
 
-## Headless tarayıcı notları
+## Headless Tarayıcı Notları
 
 - `el.screenshot()` çalışan CSS animasyonunu başa sarılmış karede çekebilir;
   yerleşimi hareketi azaltma taklidiyle çek, animasyonu sayıyla doğrula

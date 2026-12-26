@@ -128,7 +128,8 @@ Bir sahne "bitti" sayılmadan önce:
 - Bölümler birbirine benzemez: her bölüm yeni bir fikir ya da birleşim
   getirir (Ret Günlüğü 2026-12-04).
 - Karakter ve yer adları modern ve akıcı (Selvira, Karanmir çizgisi).
-- Türkçe metin önce: dize anahtarı Türkçe cümle, İngilizce çeviri sonra.
+- Türkçe metin önce: dize anahtarı Türkçe cümle, İngilizce çeviri sonra. Menü, ekran
+  başlığı, alt başlık ve buton Title Case.
 
 ## 6. Oyun Projesinin CLAUDE.md'si ve Görev Skill'leri
 

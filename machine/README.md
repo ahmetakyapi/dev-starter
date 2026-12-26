@@ -176,7 +176,7 @@ eski sürüm; `stitch-design-taste`, `image-to-code`, `industrial-brutalist-ui`,
 eklentisi de aynı gün kaldırıldı; yerini rehberler ve `design-reviewer` alt
 agent'ı aldı.
 
-**Depodan:** `motion-design`, `motion-film`, `game-dev` (`machine/skills/`; oyun kurma, kendi oyunlarımızdan parça, mobil mağaza) `ci-failure` (kırmızı CI koşusunu bulup kalıcı kapatma) ve `store-review` (App Store'a göndermeden salt okunur denetim, ret kurtarma, 4.3). **Dış depodan:**
+**Depodan:** `motion-design`, `motion-film`, `game-dev` (`machine/skills/`; oyun kurma, kendi oyunlarımızdan parça, mobil mağaza) `ci-failure` (kırmızı CI koşusunu bulup kalıcı kapatma) ve `store-review` (App Store'a göndermeden salt okunur denetim, ret kurtarma, 4.3); kalanı yukarıdaki dizin tablosunda. **Dış depodan:**
 `anatomy` (wheresryan22/anatomy, MIT; izometrik açıklayıcı figür, WebGL, 3D —
 ne zaman kullanılacağı `motion-film/reference/explainer-figure.md`de; projeye
 kurulumu `scripts/add-figure-kit.mjs`, şablon uyumu `npm run verify:anatomy`) ve

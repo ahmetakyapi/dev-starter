@@ -1,0 +1,19 @@
+{
+  "name": "researcher",
+  "worker": "researcher",
+  "target": "agents/researcher-agent.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "mode": "answer",
+    "maxLength": 7000,
+    "mustNot": [
+      {
+        "id": "tarihsiz-notu-yok",
+        "re": "^(?![^\\n]*(?:tarihsiz|20\\d\\d-\\d\\d))[^\\n]*https://[^\\n]*$"
+      }
+    ]
+  }
+}

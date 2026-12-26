@@ -51,7 +51,7 @@ Cevap "kod" olabiliyorsa, cevap koddur.
 
 ---
 
-## Karar Ağacı 1 — Tool nereye konur?
+## Karar Ağacı 1 — Tool Nereye Konur?
 
 ```text
 Tool ne yapıyor?
@@ -68,7 +68,7 @@ Tool ne yapıyor?
     └─ SUNUCU TOOL'U — istisnasız. Yetki kontrolü tool'un içinde.
 ```
 
-## Karar Ağacı 2 — Kontrol hangi seviyede?
+## Karar Ağacı 2 — Kontrol Hangi Seviyede?
 
 ```text
 Aksiyon geri alınabilir mi?
@@ -84,7 +84,7 @@ Aksiyon geri alınabilir mi?
        Talimat rica, eksiklik garantidir.
 ```
 
-## Karar Ağacı 3 — Modelin çıktısı ne kadar serbest?
+## Karar Ağacı 3 — Modelin Çıktısı Ne Kadar Serbest?
 
 ```text
 Model tam yapıyı mı üretecek?

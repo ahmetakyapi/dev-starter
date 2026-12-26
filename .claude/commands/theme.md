@@ -10,7 +10,7 @@ her projeden çağrılabilir; kaynaklar `~/dev-starter/` altında.
 `~/dev-starter/guides/02-design-tokens.md` (token mimarisi),
 `~/dev-starter/guides/03-theming.md` (tema sistemi).
 
-## 0. Tasarım yönü paletin önündedir
+## 0. Tasarım Yönü Paletin Önündedir
 
 Proje `docs/DESIGN.md` frontmatter'ında `direction:` taşıyorsa paleti o yönün
 palet ailesinden seç (`~/dev-starter/knowledge/design-directions.md`); marka
@@ -19,7 +19,7 @@ yön seçilir (`/kickoff` ya da `node ~/dev-starter/scripts/pick-direction.mjs`)
 Son beş projeyle aynı palet + aynı hero birleşimi gerekçesiz uygulanmaz
 (`~/dev-starter/knowledge/direction-log.md`).
 
-## 1. Projenin sürümünü tespit et
+## 1. Projenin Sürümünü Tespit Et
 
 ```bash
 ls tailwind.config.* 2>/dev/null && echo "v3 — config dosyası var" || echo "v4 — token'lar globals.css @theme'de"
@@ -33,7 +33,7 @@ grep -E '"(tailwindcss|next-themes|motion|framer-motion)"' package.json
   için önce kullanıcıya v4'e yükseltmeyi sor; yükseltme istemiyorsa yalnızca
   `~/dev-starter/knowledge/themes/<proje>.md`deki değerleri mevcut yapıya uygula, mimariyi değiştirme.
 
-## 2a. Palet adı verildiyse (`signature | verdant | ember | iris`)
+## 2a. Palet Adı Verildiyse (`signature | verdant | ember | iris`)
 
 - `@ahmetakyapi/theme` kuruluysa: `globals.css`te `@import "@ahmetakyapi/theme/theme.css";`
   ve `<html data-palette="$ARGUMENTS">` (şablonda `lib/theme.ts` → `PALETTE`).
@@ -44,7 +44,7 @@ grep -E '"(tailwindcss|next-themes|motion|framer-motion)"' package.json
   `--cta-gradient` yazılmazsa birincil eylem (`bg-cta`) signature mavisinde kalır;
   `--on-brand` her durağı üstünde ≥ 4,5:1 olmalı (guides/00).
 
-## 2b. Proje teması verildiyse (`acilis-zili`, `mimio` ...)
+## 2b. Proje Teması Verildiyse (`acilis-zili`, `mimio` ...)
 
 `~/dev-starter/knowledge/themes/$ARGUMENTS.md` dosyasını oku (DESIGN.md 9 bölüm):
 Bölüm 2 renk, 3 tipografi, 4 bileşen, 5 yerleşim, 6 derinlik, 7 yapılacak/yapılmayacak.
@@ -94,7 +94,7 @@ npm run build && npm run typecheck && npm run lint
 grep -rn --include='*.tsx' -E 'dark:|bg-white|text-(gray|slate)-[0-9]' app components
 ```
 
-Ardından iki temada ana ekranları aç (390 ve 1280).
+Ardından iki temada ana ekranları aç (390, 834 ve 1440).
 
 Çıktı: uygulanan palet/tema, değişen dosyalar (`globals.css`, `lib/theme.ts`,
 `docs/DESIGN.md`), doğrulama komutlarının exit kodları, ölçülen kontrast
