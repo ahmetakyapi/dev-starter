@@ -62,7 +62,7 @@ Görünen adlar gündelik renk adı (2026-12-17; kod adı İngilizce kalır, adr
 |-------|-----------|------------------|------------------|------|
 | `signature` | Mavi | `#0d74c4` | `#35b8ff` | Lacivert → mavi (varsayılan) |
 | `verdant` | Çam Yeşili | ~`#2f6b45` | ~`#8ccf9f` ailesi | Koyu yeşil |
-| `ember` | Bakır | ~`#b45309` | ~`#fbbf24` ailesi | Bakır → turuncu |
+| `ember` | Bakır | ~`#b45309` | ~`#d98a5f` ailesi | Bakır → turuncu |
 | `iris` | İndigo | ~`#5b4bd6` | ~`#a5b4fc` ailesi | Mor → indigo |
 | `cobalt` | Saks Mavisi | `#2563eb` | `#60a5fa` | Parlak mavi; SaaS, pano |
 | `violet` | Mor | `#7c3aed` | `#a78bfa` | Yaratıcı araç, yapay zeka |

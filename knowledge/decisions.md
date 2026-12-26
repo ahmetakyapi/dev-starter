@@ -283,7 +283,7 @@ tamamı `guides/02-design-tokens.md` § 1.
   göre değişir.
 - `.app-bg` isteğe bağlı: köşelerde `--primary`nin çok düşük opaklıklı radial'ı.
 - Alternatif paletler aynı kurallarla: `verdant` (çam yeşili; sağlık/terapi),
-  `ember` (kehribar; oyun/topluluk), `iris` (mor-indigo; yaratıcı/yapay zeka).
+  `ember` (bakır; oyun/topluluk), `iris` (mor-indigo; yaratıcı/yapay zeka).
   Değerler kontrast ölçülerek üretilir, uydurulmaz.
 
 **Neden değişti:** kullanıcı kararı. Açılış Zili'nin tek aileden kurulan
@@ -2674,6 +2674,12 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   Menekşe → Mor, Gül → Pembe, Yakut → Kırmızı, Mandalina → Turuncu, Yeşim → Yeşil,
   Zümrüt → Çam Yeşili, Kehribar → Bakır, İris → İndigo. Kod adı (`signature`…)
   değişmez; adres, çerez ve `data-palette` aynı. Liste `guides/00` § 2'de tek tablo.
+
+### Değişti (2026-12-27) — Bakır Koyuda da Bakır
+
+- `ember` ("Bakır") açıkta bakır, koyuda sarıydı (`#fbbf24`). Ahmet: "evet" (değiştirelim). Koyuda artık
+  `#d98a5f`; açık tema ve marka karosunun degradesi aynı. Eski sarı ton için hazır palet yok.
+- `tests/contract.test.ts` bir paletin iki temada aynı renk ailesinde kaldığını denetler (OKLab ton farkı 20 derecenin altında).
 
 ### Değişti (2026-12-26) — Çam Yeşili Gerçekten Çam
 
