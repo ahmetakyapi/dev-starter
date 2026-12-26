@@ -224,31 +224,31 @@
 
 /* verdant — zümrüt; sağlık, terapi, doğa */
 :root[data-palette="verdant"] {
-  --palette-primary: #0f7a5a;
-  --palette-primary-hover: #0b5f46;
-  --palette-primary-soft: #3a9b7c;
-  --palette-primary-wash: rgb(15 122 90 / 0.1);
-  --palette-primary-ink: #0d6e51;
+  --palette-primary: #2f6b45;
+  --palette-primary-hover: #245537;
+  --palette-primary-soft: #5a9470;
+  --palette-primary-wash: rgb(47 107 69 / 0.1);
+  --palette-primary-ink: #2a623e;
   --palette-on-primary: #ffffff;
-  --palette-app-glow: rgb(15 122 90 / 0.06);
-  --palette-display-gradient: linear-gradient(112deg, #062a1f 0%, #0b5a42 44%, #0f7a5a 76%, #1f9a74 100%);
-  --palette-display-gradient-tight: linear-gradient(100deg, #06301f 0%, #137a5c 100%);
-  --palette-brand-gradient: linear-gradient(150deg, #6ee7b7 0%, #14a37a 48%, #08523c 100%);
-  --palette-cta-gradient: linear-gradient(180deg, #0f7a5a 0%, #0c6a4e 100%);
+  --palette-app-glow: rgb(47 107 69 / 0.06);
+  --palette-display-gradient: linear-gradient(112deg, #0f2417 0%, #225234 44%, #2f6b45 76%, #4c8a62 100%);
+  --palette-display-gradient-tight: linear-gradient(100deg, #10281a 0%, #34714b 100%);
+  --palette-brand-gradient: linear-gradient(150deg, #aee0bb 0%, #4d9366 48%, #1d4a2e 100%);
+  --palette-cta-gradient: linear-gradient(180deg, #2f6b45 0%, #275c3a 100%);
 }
 
 :root[data-theme="dark"][data-palette="verdant"] {
-  --palette-primary: #34d399;
-  --palette-primary-hover: #6ee7b7;
-  --palette-primary-soft: #4fdcaa;
-  --palette-primary-wash: rgb(52 211 153 / 0.14);
-  --palette-primary-ink: #34d399;
-  --palette-on-primary: #04140e;
-  --palette-app-glow: rgb(52 211 153 / 0.12);
-  --palette-display-gradient: linear-gradient(112deg, #f0faf6 0%, #b4f0d8 44%, #6ee0b4 76%, #34d399 100%);
-  --palette-display-gradient-tight: linear-gradient(100deg, #eefaf5 0%, #4fdcaa 100%);
-  --palette-brand-gradient: linear-gradient(150deg, #6ee7b7 0%, #14a37a 48%, #08523c 100%);
-  --palette-cta-gradient: linear-gradient(180deg, #0f7a5a 0%, #0c6a4e 100%);
+  --palette-primary: #8ccf9f;
+  --palette-primary-hover: #aee0bb;
+  --palette-primary-soft: #9cd8ac;
+  --palette-primary-wash: rgb(140 207 159 / 0.14);
+  --palette-primary-ink: #8ccf9f;
+  --palette-on-primary: #08150c;
+  --palette-app-glow: rgb(140 207 159 / 0.12);
+  --palette-display-gradient: linear-gradient(112deg, #f2faf4 0%, #cdebd5 44%, #abdcb8 76%, #8ccf9f 100%);
+  --palette-display-gradient-tight: linear-gradient(100deg, #f1faf3 0%, #9cd8ac 100%);
+  --palette-brand-gradient: linear-gradient(150deg, #aee0bb 0%, #4d9366 48%, #1d4a2e 100%);
+  --palette-cta-gradient: linear-gradient(180deg, #2f6b45 0%, #275c3a 100%);
 }
 
 /* ember — kehribar; oyun, eğlence, topluluk */

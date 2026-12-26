@@ -282,7 +282,7 @@ tamamı `guides/02-design-tokens.md` § 1.
 - Şablon varsayılanı açık tema (`DEFAULT_THEME = "light"`); ürün sorusuna
   göre değişir.
 - `.app-bg` isteğe bağlı: köşelerde `--primary`nin çok düşük opaklıklı radial'ı.
-- Alternatif paletler aynı kurallarla: `verdant` (zümrüt; sağlık/terapi),
+- Alternatif paletler aynı kurallarla: `verdant` (çam yeşili; sağlık/terapi),
   `ember` (kehribar; oyun/topluluk), `iris` (mor-indigo; yaratıcı/yapay zeka).
   Değerler kontrast ölçülerek üretilir, uydurulmaz.
 
@@ -2674,6 +2674,13 @@ dışarı açık değil, reddedildi); hikayeleri silip tek hikayeye indirmek
   Menekşe → Mor, Gül → Pembe, Yakut → Kırmızı, Mandalina → Turuncu, Yeşim → Yeşil,
   Zümrüt → Çam Yeşili, Kehribar → Bakır, İris → İndigo. Kod adı (`signature`…)
   değişmez; adres, çerez ve `data-palette` aynı. Liste `guides/00` § 2'de tek tablo.
+
+### Değişti (2026-12-26) — Çam Yeşili Gerçekten Çam
+
+- `verdant` ("Çam Yeşili") ile `jade` ("Yeşil") açıkta ayırt edilmiyordu, koyuda aynı
+  renkti (`#34d399`). Ahmet: "birini değiştir". `verdant` değişti: açıkta `#2f6b45`,
+  koyuda `#8ccf9f`. Adı zaten çamdı, `jade` ise tablodaki "Yeşil" adına uyuyor.
+- `tests/contract.test.ts` iki paletin OKLab uzaklığını denetler (0,04 üstü, iki temada).
 
 ### Değişti (2026-12-18) — Telefon Görünümü Tek Sütun, Ölçen Künye, Yükleyiciler
 

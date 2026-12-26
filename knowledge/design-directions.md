@@ -168,7 +168,7 @@ Biçim, Hero, Kabuk, Kart, Popup, Grafik, Boş Durum, Hareket, Yasak) eksiksiz y
 
 - **Etiket:** sektor=saglik,wellness,gida,surdurulebilirlik,egitim,tarim · kitle=tuketici,genel · yogunluk=dusuk · ton=sakin,sicak · tema=acik · tur=landing,uygulama
 - **Ne zaman:** Sakinlik ve güven satıyorsan: sağlık, terapi, gıda, eğitim, sürdürülebilirlik. Kullanıcı gergin gelir, rahat çıkmalı.
-- **Palet:** `verdant` açık (zümrüt); toprak ve krem yüzeyler.
+- **Palet:** `verdant` açık (çam yeşili); toprak ve krem yüzeyler.
 - **Yazı:** `calm` (Jakarta + Schibsted display).
 - **Biçim:** yarıçap 1-1.5rem, çok yumuşak gölge; yoğunluk düşük; organik şekil (`pattern-bg`, `halftone-image`).
 - **Hero:** `atmosphere` ya da `horizon`; doğal ışık hissi; metin kısa.
