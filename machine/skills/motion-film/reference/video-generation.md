@@ -1,4 +1,4 @@
-# Video üretimi — HTML'den MP4'e
+# Video Üretimi — HTML'den MP4'e
 
 Video modeli yok: film bir HTML sayfası, her kare tarayıcıda `render(t)` ile
 çizilir ve ffmpeg'e akar (shipvideo ve lemo-opuscar aynı yolu kullanıyor).
@@ -35,7 +35,7 @@ ok tuşları 1/24 sn; `?audio=mix.wav` saati sesten alır; script'ler `?capture`
 ile önizleme döngüsünü kapatır).
 TS kitini bundle et: `npx esbuild film.ts --bundle --format=iife --global-name=Film --outfile=film.js`.
 
-## Render sözleşmesi — her hareket prompt'unun altına yapıştır
+## Render Sözleşmesi — Her Hareket Prompt'unun Altına Yapıştır
 
 ```
 Tek, kendi içinde HTML. Yalnız prompt'un adını verdiği kütüphaneler, sürümü sabit.
@@ -58,7 +58,7 @@ yapılmış bir film de kare kare yakalanır. Script'ler önce `renderAt`'i arar
 kare her koşuda farklı), tohumsuz rastgelelik (şekiller kareden kareye
 titrer), N. kareyi çizmek (ilk kare iki kez görünür: ekteki tekleme).
 
-## Belirlilik kuralları
+## Belirlilik Kuralları
 
 - `Math.random()` yok (`rng(seed)`), `Date.now()` yok, önceki kareden durum yok.
 - Sahnede CSS transition/animation, `<video>`, `<iframe>`, dış görsel yok
@@ -67,7 +67,7 @@ titrer), N. kareyi çizmek (ilk kare iki kez görünür: ekteki tekleme).
 - Boyut sabit (1920×1080 ya da dikey 1080×1920); yerleşim `innerWidth`/`innerHeight`'tan.
 - "On twos" (12 fps adım) yalnız stilin istediği öğelerde; kamera ve ışık her karede pürüzsüz — adımlı kamera takılma gibi okunur.
 
-### Durumlu sahne: ön sarım (preroll)
+### Durumlu Sahne: Ön Sarım (preroll)
 
 Parçacık birikimi ya da geri besleme gibi saf yazılamayan bir sahne, her
 atlamada (seek) sıfırlanır ve `t − prerollMax`tan `t`ye **sabit 1/60 sn
@@ -111,7 +111,7 @@ node $S/film-read.mjs film.html                                                 
   açılır (üç script'te aynı): temas sayfasındaki kare videodaki kareyle aynı renkte
   ve aynı yazı genişliğinde. WebGL yazılımla çiziliyorsa (SwiftShader) bir kez uyarır.
 
-### Hareket bulanıklığı: merkezli obtüratör
+### Hareket Bulanıklığı: Merkezli Obtüratör
 
 `--subframes=N --shutter=0.5`: her çıktı karesi kendi N alt karesinin
 ortalamasıdır. `f`. karenin `s`. alt karesi
@@ -159,7 +159,7 @@ bir sürümde bayrakların akışa ulaşmadığını bildiriyor. Denetim:
 `ffprobe -show_entries stream=color_space,color_primaries,color_transfer out/film.mp4`
 → üçü de `bt709` (pdoom-video `app/scripts/render.ts`).
 
-## Mantıksal düzen, fiziksel piksel
+## Mantıksal Düzen, Fiziksel Piksel
 
 `--scale=2` 1920×1080'lik filmi 3840×2160 çizer; sayfa değişmez
 (pdoom-video ENGINE.md § Output scale):
@@ -182,7 +182,7 @@ bir sürümde bayrakların akışa ulaşmadığını bildiriyor. Denetim:
   node $S/film-sheet.mjs film.html --size=1920x1080 --scale=2 --crop=820,420,280,160 --times=3.2 --out=out/kil.png
   ```
 
-## Hangi araç: Canvas sözleşmesi ne zaman değil
+## Hangi Araç: Canvas Sözleşmesi Ne Zaman Değil
 
 Varsayılan yol bu belgedeki: tek HTML, saf `render(t)`, tarayıcı + ffmpeg.
 Şu durumlarda başka araç daha az iş çıkarır:
@@ -206,7 +206,7 @@ Varsayılan yol bu belgedeki: tek HTML, saf `render(t)`, tarayıcı + ffmpeg.
 - Biten hareket (yalpalama) 0. kareden geçerek sürsün: ek görünmez.
 - **0. kare bitmiş bir kompozisyon olsun**: GIF yüklenirken ekranda o durur.
 
-## Çıktı biçimleri
+## Çıktı Biçimleri
 
 - MP4 paylaşım için, GIF makale ve satır içi döngü için (`--gif`). GIF
   gecikmeleri 1/100 sn: 24 fps (41,7 ms) yazılamaz, 40'a yuvarlanınca döngü %4
@@ -217,7 +217,7 @@ Varsayılan yol bu belgedeki: tek HTML, saf `render(t)`, tarayıcı + ffmpeg.
   yönetmek demek): 1920×1080 (16:9), 1080×1080, 1080×1350 (4:5), 1080×1920 (9:16).
 - X: GIF ≤ 15 MB ve ≤ 350 kare (24 fps'te ~14,5 sn), video 1:3 ile 3:1 arası.
 
-## Ses ve son kontrol
+## Ses ve Son Kontrol
 
 - `film.events.json` + çevrimdışı miks (Python/sox ya da Web Audio
   `OfflineAudioContext`), sonra `--audio=mix.wav` ile tek geçişte bindir. Hazır

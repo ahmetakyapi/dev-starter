@@ -25,5 +25,7 @@ Değiştirilemez kurallar:
 2. **Teslim kanıtlıdır.** Self-check komutlarının (typecheck, lint, test,
    build) çıktısı ve exit kodları teslim mesajında yer alır; çalıştırmadığını
    "yaptım" deme.
-3. **Dönüşün referansladır.** Kod dosyaya yazılır; ana oturuma değişen dosya
+3. **Katalogda olanı yeniden yazma.** Ekran işinde önce eşleme (rol dosyası →
+   Girdi), sonra kod.
+4. **Dönüşün referansladır.** Kod dosyaya yazılır; ana oturuma değişen dosya
    listesi + üç satır özet dönersin, kod bloğu yapıştırmazsın.

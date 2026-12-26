@@ -1,10 +1,10 @@
-# Prompt kalıpları — bir agent'a film yaptırırken
+# Prompt Kalıpları — Bir Agent'a Film Yaptırırken
 
 prompt-motion.com ve awesome-opus5-5-videos'taki yüzlerce prompt'un iyi
 çalışanlarının ortak yapısı. Kısa "showreel yap, sınırlarını zorla" prompt'u
 da iş görür ama sonuç birbirine benzer; yapı vermek onu farklılaştırır.
 
-## Yönlendirilmiş prompt — sekiz satır (önce bunu doldur)
+## Yönlendirilmiş Prompt — Sekiz Satır (önce bunu doldur)
 
 Florence'ın "Opus 5.5 Motion Lab" deneyi: aynı model, aynı konu, aynı teknik
 satır; yalnız yön değişince 3 sıfatlık prompt lacivert uzay, ışıyan halka,
@@ -29,7 +29,7 @@ eğri kurtarmaz. Sonra TIME — her sayı kare sayısına asılır. 3D'de MODEL
 **Değişmeyecek olanı da yaz:** karakterin oranı, logonun ölçüsü — tanınırlığı
 koruyan korkuluk o satırdır.
 
-### Yasak listesi (başlangıç)
+### Yasak Listesi (başlangıç)
 
 - mor ya da mavi degrade, glow, lens parlaması
 - süs olarak yüzen parçacıklar
@@ -43,7 +43,7 @@ koruyan korkuluk o satırdır.
 adıyla ekle. "Jenerik yapay zeka görünümünden kaçın" demek bir varsayılanı
 başkasıyla değiştirir; adı konmuş desen yasaklanır.
 
-### Hiyerarşi satırı (SHOTS'un içine)
+### Hiyerarşi Satırı (SHOTS'un içine)
 
 Planda tek kahraman. İkinciller yolunun %50–70'i, 100–200 ms sonra. Ortam %5
 altında, yavaş sinüs, hiç durmaz. Gerisi bekler ya da %40'a kısılır.
@@ -82,7 +82,7 @@ altında, yavaş sinüs, hiç durmaz. Gerisi bekler ya da %40'a kısılır.
 </başlangıç>
 ```
 
-## Açılış: önce girdileri sor, sonra vuruş listesi
+## Açılış: Önce Girdileri Sor, Sonra Vuruş Listesi
 
 İyi çalışan prompt'ların çoğu kodla başlamaz (@twoclipping, @raphaelaubryy,
 @thegrootdev, @flxrnc'nin prompt'larında ortak):
@@ -94,7 +94,7 @@ altında, yavaş sinüs, hiç durmaz. Gerisi bekler ya da %40'a kısılır.
    4–8 adlı durağan kareyle (açılış, doruk, kapanış…). Onay gelmeden render yok.
 3. İlk render'dan sonra her vuruşun çevresinde 5 kareye bak, düzelt, SONRA tam render.
 
-## Tür iskeletleri
+## Tür İskeletleri
 
 Her biri bir başlangıç; sekiz satırı (GOAL…QA) yine doldur. Prompt'lar
 yaratıcılarına aittir; burada yapıları kendi sözlerimizle.
@@ -137,7 +137,7 @@ gibi değil"). Fiziksel kısıtları OLUMSUZ yaz (@vib3coded'in 3D adası):
 "ayaklar yerde, kaymaz, yere ya da birbirine girmez; deniz hayvanı gittiği
 yöne bakar" — model olumsuz kısıtı kontrol listesi gibi okur.
 
-## Tek cümlelik A/B tabanı
+## Tek Cümlelik A/B Tabanı
 
 Yapılı prompt'un ne kazandırdığını görmek için aynı konuyu bir de tek
 cümleyle dene. İşe yarayan tek cümle beş şey taşır (@akokoi1'in tek cümlelik
@@ -150,7 +150,7 @@ tarih özeti): **konu + ton + ortam + müzik + izleyiciyi tutma talebi.**
 
 İki sonucu aynı temas sayfasıyla yan yana koy; farkı sıfat değil sayı olarak yaz.
 
-## Kısa sürüm (hızlı deneme)
+## Kısa Sürüm (hızlı deneme)
 
 ```
 <Konu> için <süre> sn'lik bir hareket filmi yap. Önce ~/dev-starter/machine/skills/motion-film/SKILL.md'yi oku.
@@ -158,7 +158,7 @@ Stil: <stil>. Marka token'ları: <...>. Önce tretmanı ve okumaları göster,
 onaydan sonra render(t) sözleşmesiyle kur, temas sayfası ve şeritleri bana göster.
 ```
 
-## İnceleme notları — his değil kare (kopyala-yapıştır)
+## İnceleme Notları — His Değil Kare (kopyala-yapıştır)
 
 Bir turda bir-iki tane; yedisini birden yapıştırmak düzeltmeyi yeniden yazıma çevirir.
 
@@ -180,7 +180,7 @@ arasındaki farkı görmek modelin en güçlü olduğu iş.
 **Notu yazarken kare iste:** yineleme sırasında köşede kare sayacı ve boşlukla
 duraklatma (`film-page.html?counter`); son kayıttan önce kaldır.
 
-## Belirti → yapıştırılacak düzeltme
+## Belirti → Yapıştırılacak Düzeltme
 
 | Belirti | Düzeltme |
 |---------|----------|
@@ -197,7 +197,7 @@ duraklatma (`film-page.html?counter`); son kayıttan önce kaldır.
 **Düzeltme tutunca render sözleşmesine ekle.** Sözleşme laboratuvarın
 belleğidir: her satırı bir daha görmeyeceğin bir hatadır.
 
-## Fiş tut (receipts)
+## Fiş Tut (receipts)
 
 Takip prompt'larını say ve işle birlikte paylaş. Gerçekçi sayılar: kısa bir
 döngü 4–15 yaratıcı takip, ses ayrıca 0–12. "Tek prompt" iddiası şüphe
@@ -221,7 +221,7 @@ Maliyet ve render süresi örnekleri **yaratıcının beyanıdır, doğrulanmam�
 kabul ölçütü farklı. Kendi fişinde nakit (model, servis, varlık) ile
 insan/makine zamanını ayrı yaz.
 
-## Prompt seçerken
+## Prompt Seçerken
 
 - awesome-opus5-5-videos `prompts/` ve `data/videos.json`: konu ve kategoriye
   göre ara (motion graphics, explainer, 3D, oyun); prompt'u kopyalayıp kendi

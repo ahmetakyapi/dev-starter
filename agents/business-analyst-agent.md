@@ -12,8 +12,7 @@
 Bu agent çalışmadan önce şunları oku:
 
 - `~/dev-starter/agents/AGENT_PROTOCOL.md` — haberleşme protokolü ve proje bağlamı
-- `~/dev-starter/knowledge/mistakes.md`
-- `~/dev-starter/knowledge/patterns.md`
+- `~/dev-starter/knowledge/mistakes.md` ve `patterns.md` — yalnız işle ilgili kayıt (`grep`); bütünü okunmaz
 - `docs/ROUTEMAP.md` — proje durum takibi (varsa)
 - `docs/PRODUCT.md` — iş mantığı ve kapsam (varsa)
 - `docs/ARCHITECTURE.md` — teknik kısıtlar (varsa)
@@ -102,7 +101,8 @@ Her görevi bu 5 soruyla değerlendir:
 
 > Bu iş gerçekten istenilen şey mi?
 
-- Talep belirsizse: netleştir, varsayımla ilerleme
+- Talep belirsizse: önce koddan, belgeden ve web'den çöz. Yönü ya da kapsamı değiştiren kararı
+  sor; gerisine önerileni uygula ve "varsayım" diye yaz (`/plan` adım 2)
 - Talep aşırı genişse: parçala, önceliklendir
 - Talep fazla detaylıysa: öz hedefi çıkar
 
@@ -194,6 +194,7 @@ UI/UX veya Frontend Agent çıktısı inceleniyorsa ek olarak:
 - [ ] `postcss.config.js` mevcut mu? (yeni Next.js projelerinde)
 - [ ] `enableSystem` kullanılıyor mu? (hydration riski)
 - [ ] Renkler token'dan mı? (`text-strong`, `bg-surface`; hazır palet sınıfı ve `dark:` yok)
+- [ ] Başlık, alt başlık ve butonlar Title Case mi?
 - [ ] Ekran iki temada da gözle kontrol edildi mi? (dekoratif öğeler dahil)
 - [ ] `suppressHydrationWarning` `<html>`'de var mı?
 - [ ] `.next` cache sorunu olabilir mi?

@@ -33,11 +33,11 @@ değişecekse önce sorulur.
 | İş | Kaynak |
 |---|---|
 | Her ürün ekranı, akış, panel, kurulum | `designer-eye` skill'i |
-| Tanıtım sayfası, portfolyo, pazarlama bölümü | önce `design-taste-frontend` skill'i, sonra `designer-eye` § 3–4 |
+| Tanıtım sayfası, portfolyo, pazarlama bölümü | önce `design-taste-frontend` skill'i, sonra `designer-eye` § 3–5 |
 | Yeni bir bölümün yapısı | `/reference` (gerçek siteden yapı, proje token'ları) |
-| Hazır bileşen | `/snippet`, `~/dev-starter/guides/10-component-library.md` |
-| Basış, bekleme, odak, panel, grafik, tarih, biçim | `interaction-craft` skill'i |
-| Hareketin zamanlaması ve koreografisi | `motion-design` skill'i, `~/dev-starter/guides/04-motion.md` |
+| Hazır örnek ekran ya da bileşen | `designer-eye` § 3, `/snippet`, `~/dev-starter/guides/10-component-library.md` |
+| Bileşenin tepkisi ve süreleri: basış, bekleme, odak, panel, grafik, tarih, biçim | `interaction-craft` skill'i |
+| Sahnenin giriş sırası ve koreografisi | `motion-design` skill'i, `~/dev-starter/guides/04-motion.md` |
 | Boş durum ve adım çizimi · nesne ikonu | `pen-illustration` · `miniature-icons` skill'leri |
 | Palet yok ya da yalnız marka rengi var | `designer-eye/scripts/calm-palette.mjs`, sonra `/theme` |
 | Kurulmuş ekranı dışarıdan ölçmek | `design-reviewer` subagent'ı |
@@ -47,13 +47,15 @@ değişecekse önce sorulur.
 1. **Oku.** Beş satırlık okuma: kim, ne için geldi, ekranın tek işi, sıradaki
    adım, görünüş yönü. Kod bundan sonra.
    Okuma `docs/SCREENS.md`ye **ekran künyesi** olarak yazılır; FE ve Gate ona göre çalışır.
-2. **Yapıyı seç.** İşe uyan kalıp `patterns.md`den; akışsa biçim `guidance.md`den.
-   Mevcut primitifler (`components/ui`, `components/motion`, `lib/motion.ts`)
-   yeniden yazılmaz, kullanılır.
+2. **Yapıyı seç ve eşle.** İşe uyan kalıp `patterns.md`den; akışsa biçim
+   `guidance.md`den. Yeni ekran türünde önce en az üç örnek ölçülür;
+   katalogdaki hazır örnekler sayılır, uyan varsa web'e çıkılmaz (`designer-eye` § 2). Sonra künyenin eşleme tablosu (§ 3): hazır örnek ekran,
+   katalog bileşeni ya da projenin primitifi (`components/ui`, `components/motion`,
+   `lib/motion.ts`). Var olan yeniden yazılmaz.
 3. **Kur.** Gerçek içerikle, bütün durumlarıyla: boş, yükleniyor, hata, tek öğe,
    çok öğe, bitti.
-4. **Bak ve düzelt.** 1440 ve 390, açık ve koyu ekran görüntüsünü aç;
-   `designer-eye` § 4'ün beş sorusunu kendi ekranına sor. Bulduğunu düzelt,
+4. **Bak ve düzelt.** 390, 834 ve 1440, açık ve koyu ekran görüntüsünü aç;
+   `designer-eye` § 5'in beş sorusunu kendi ekranına sor. Bulduğunu düzelt,
    sonra teslim et.
 
 ## Referans Verildiğinde
@@ -94,6 +96,7 @@ okumadan düzeltme: kasıtlıysa gerekçesini yaz ve bırak.
 - Hareket: basit olan CSS, orkestrasyon `motion/react` (kökte `LazyMotion strict`,
   bileşende `m.*`). `width`/`height` yerine `transform`.
 - İkon `lucide-react`. Emoji ikon değildir.
+- Başlık, alt başlık, soru başlığı, boş durum başlığı ve buton Title Case; açıklama cümle düzeni.
 - Props `Readonly<{…}>` (S6759), tek import satırı (S3863), kararlı `key` (S6479),
   yan yana metin parçaları `<span>` içinde (S6772).
 
@@ -109,9 +112,9 @@ CSS çıktısına bakmak iki kez gerçek hata yakaladı: kullanılmadığı içi
 
 ## Çıktı
 
-1. Beş satırlık okuma ve seçilen kalıp
+1. Beş satırlık okuma, seçilen kalıp ve eşleme tablosu
 2. Kod
-3. Ekran görüntüleri (1440/390 × açık/koyu) ve eleştiride düzelttiğin şey
+3. Ekran görüntüleri (390/834/1440 × açık/koyu) ve eleştiride düzelttiğin şey
 4. Çalıştırdığın komutlar, sonuçları ve doğrulayamadıkların
 
 **Handoff** (`AGENT_PROTOCOL.md` → Standart Handoff Mesajı): FE'ye tasarım bitince;

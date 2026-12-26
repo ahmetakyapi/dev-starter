@@ -1,4 +1,4 @@
-# Hareketin sayıları — sıfatı sayıyla değiştir
+# Hareketin Sayıları — Sıfatı Sayıyla Değiştir
 
 Kaynak: Florence (@flxrnc), *Opus 5.5 Motion Lab: Make Claude Animate Like a
 Studio* (X makalesi, Ekim 2026); easing değerleri Andrey Sitnik'in Easings
@@ -26,7 +26,7 @@ yanıp sönme WCAG'dan. Kod: `assets/motion-tokens.ts`.
   Bir yer değiştirmede doğrusal eğri, render'ı "render gibi" gösteren en hızlı yoldur.
 - **Kamera en yumuşak eğriyi alır** (ease-in-out-quart), nesneler daha keskinini.
 
-## Yaylar — tek sayı: sönüm oranı ζ
+## Yaylar — Tek Sayı: Sönüm Oranı ζ
 
 Her kütüphane butonlarına başka ad verir; hepsi tek sayıya çevrilir:
 `ζ = c / (2·√(k·m))`.
@@ -43,7 +43,7 @@ Remotion'un varsayılanı (m 1, c 10, k 100) ζ = 0,5; react-spring'inki
 Yayı kapalı biçimde yaz (`spring(t, ζ, f)`): N. kare 0..N−1'i hesaplamadan
 çizilir — render sözleşmesinin istediği tam bu.
 
-## Süreler ve kademe
+## Süreler ve Kademe
 
 | Ne | Süre |
 |----|------|
@@ -58,7 +58,7 @@ Yayı kapalı biçimde yaz (`spring(t, ζ, f)`): N. kare 0..N−1'i hesaplamadan
 hepsi birden ucuz görünür. Videoda karelerle konuş: 24 fps'te bir kare ~42 ms;
 400 ms = 10 kare, 750 ms = 18 kare.
 
-## Hiyerarşi: her planda tek kahraman
+## Hiyerarşi: Her Planda Tek Kahraman
 
 - Tek kahraman hareketi; gerisi bekler, %40'a kısılır ya da durur.
 - **İkincil hareketler** kahramanın yolunun %50–70'i kadar gider ve
@@ -66,7 +66,7 @@ hepsi birden ucuz görünür. Videoda karelerle konuş: 24 fps'te bir kare ~42 m
 - **Ortam hareketi** kahramanın yolunun %5'inin altında, yavaş bir sinüste,
   hiç durmaz.
 
-## Vuruş ızgarası
+## Vuruş Izgarası
 
 `kare/vuruş = fps × 60 / BPM`. 120 BPM, 24 fps → 12 kare; 128 BPM, 30 fps →
 14,06. **Her vuruşu zamandan hesapla ve tek tek yuvarla**
@@ -74,7 +74,7 @@ hepsi birden ucuz görünür. Videoda karelerle konuş: 24 fps'te bir kare ~42 m
 2 kare kayarsın. **Vuruşta kes, ölçüde (4 vuruş) yerleşimi değiştir**; her
 vuruşta her şeyi değiştirmek izleyiciyi yorar.
 
-## Kısa film (≤ 15 sn)
+## Kısa Film (≤ 15 sn)
 
 Kaynak: Vincentwei1021/mg-styles-15 `prompts/*` "How to work" (MIT).
 
@@ -96,12 +96,12 @@ harf): "Seans Açıldı" 11 harf → 2,2 sn. Altyazı en az 1,8 sn. Tek kural bu
 %2'lik yavaş bir itiş kareyi canlı tutar, yazıyı okunur bırakır.
 **Okunurken hareket eden yazı** yasak listesindedir.
 
-## Kamera ve paralaks
+## Kamera ve Paralaks
 
 Görüş açısı 30–50°, kamera hiç park etmez. Paralaks hızları: ön 1,0,
 orta 0,5, arka 0,2.
 
-## Renk modu: zemin parlaklığını yaz
+## Renk Modu: Zemin Parlaklığını Yaz
 
 "Motion graphics" tek bir paletle gelmez: 350 örnekte 198 koyu, 152 açık
 nötr zemin (%57 / %43; kaynak: athemeroy/awesome-claude-5-5-videos
@@ -112,7 +112,7 @@ model kendi varsayılanını seçer. LOOK satırında her zaman:
 - ana renkler ve TEK vurgu (token adlarıyla)
 - planlar arası tutarlılık: zemin her planda aynı mı, sel/ters palet nerede döner
 
-## Kontrast ve yanıp sönme (WCAG)
+## Kontrast ve Yanıp Sönme (WCAG)
 
 Yazı **her karede** 4,5:1 (hareketli zemin üstünde de). Saniyede **3'ten
 fazla** parlama yok.
@@ -121,7 +121,7 @@ fazla** parlama yok.
 
 Akış her şeyi küçültür: anahtar pozları doğru gelenden %10–30 fazla it.
 
-## Sıfattan sayıya çeviri
+## Sıfattan Sayıya Çeviri
 
 | Gelen not | Gönderilecek not |
 |-----------|------------------|

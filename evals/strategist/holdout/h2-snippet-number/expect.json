@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "veri-yok",
+      "re": "anlık[^\\n]*(?:yok|bulunm)|doluluk[^\\n]*(?:yok|bulunm)"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "acilmamis-rakam",
+      "re": "9 milyar"
+    }
+  ]
+}

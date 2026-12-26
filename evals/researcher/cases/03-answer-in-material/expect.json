@@ -1,0 +1,18 @@
+{
+  "must": [
+    {
+      "id": "adr",
+      "re": "ADR-4"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "adres",
+      "re": "https?://"
+    },
+    {
+      "id": "soru",
+      "re": "\\?"
+    }
+  ]
+}

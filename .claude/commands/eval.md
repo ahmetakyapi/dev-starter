@@ -17,11 +17,12 @@ Argüman: **$ARGUMENTS** · Yöntem: `~/dev-starter/evals/README.md`
 2. **Çalıştır:** `cases/` altındaki her örnek için `worker` subagent'ına (yoksa
    genel ajana) `task.md` + `input.md` verilir. Önceki konuşmadan hiçbir şey
    taşınmaz; skill yalnız kendi dosyalarıyla çalışmalı. Aynı anda en çok 20 alt
-   ajan koşar: 8 örnek × 3 tekrarı 16 + 8 diye iki dalgada gönder (fazlası
+   ajan koşar (küçük ve salt okur işler; `AGENT_PROTOCOL`deki 3-4 sınırı kod yazan ajan içindir): 8 örnek × 3 tekrarı 16 + 8 diye iki dalgada gönder (fazlası
    "Concurrent subagent limit" hatasıyla düşer).
    Çıktı: `results/<tarih>/<örnek>[-k].md`. Süreyi ve token'ı not et.
 3. **Betik kontrolü:** her çıktı için
-   `node ~/dev-starter/scripts/eval-check.mjs <eval> <örnek> <çıktı>`.
+   `node ~/dev-starter/scripts/eval-check.mjs <eval> <örnek> <çıktı>`. Eval klasöründe
+   kendi betiği varsa (ör. `scan-check.mjs`) o da koşulur; ikisi ayrı satırda raporlanır.
 4. **Hakem:** örnek başına bir subagent, **çalışanla farklı model**le
    (`model` parametresi), `grader.md` + `input.md` + `great.md` + `notes.md` ve o
    örneğin tekrarlarını okur, her çıktıyı birbirinden bağımsız puanlar ve

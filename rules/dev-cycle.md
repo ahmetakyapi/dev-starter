@@ -11,7 +11,7 @@
 
 Pipeline işe göre ölçeklenir (`phases/development.md → İşin Boyu`):
 
-- **KÜÇÜK** (tek dosya/kozmetik): story yok; Develop → Self-Check → Gate (hafif) → Commit
+- **KÜÇÜK** (tek dosya/kozmetik): story yok; Develop → Self-Check → hafif Gate → Commit
 - **ORTA** (tek story): bu pipeline'ın tamamı
 - **BÜYÜK** (çok alan): dalga planı; adım 3 kayıtlı subagent'lara dağıtılır
 
@@ -32,9 +32,9 @@ Pipeline işe göre ölçeklenir (`phases/development.md → İşin Boyu`):
     ↓
 5. GATE — Gate Agent 6+1 adımlı kalite kontrolü (/gate)
     ↓
-6. COMMIT — Conventional commit ile kaydet
+6. REVIEW — Taze bağlamlı inceleme (ORTA/BÜYÜK) + BA kapsam kontrolü
     ↓
-7. REVIEW — BA Agent çıktıyı inceler
+7. COMMIT — Conventional commit ile kaydet
     ↓
 8. COMPOUND — Ders var mı? (mistakes / patterns / decisions taslağı)
     ↓
@@ -86,10 +86,10 @@ Plan şunları içermeli:
 
 Eksik varsa → planı düzelt, devam etme.
 
-ORTA/BÜYÜK işte, ya da plan mevcut bir akışa (çağrı sırası, middleware,
-webhook, entegrasyon) dokunuyorsa önce `/grill`: karar ağacı çıkarılır,
-bilgi koddan bulunur, kararlar önerili sorularla kullanıcıya sorulur ve
-story'ye işlenir. Bu liste ondan sonra işaretlenir.
+BÜYÜK işte, ya da plan mevcut bir akışa (çağrı sırası, middleware, webhook,
+entegrasyon) dokunuyorsa gizli bağımlılığı, sırayı ve yan etkiyi önce kendin
+koddan tara. Sonucu değiştiren açık bir karar kalırsa `/grill` ile önerili
+soru sor ve cevabı story'ye işle; kalmazsa beklemeden devam et.
 
 ### 3. Develop
 
@@ -107,6 +107,10 @@ göre: kullanıcı akışı → E2E, kural/hesap → özellik testi (rastgele gi
 değişmez kural), yeniden yazım → farklılık testi (eski ve yeni aynı girdiye
 aynı çıktıyı verir). Gerekçe: testi sonradan yazan ajan, yazdığı kodu
 doğrulayan testi yazar.
+
+**Ekran işinde sıra:** ekranın işi → katalogla eşleme → kod → 390/834/1440'ta,
+iki temada görüntüden eleştiri (`designer-eye`). Katalogda olanı yeniden yazmak
+hatadır.
 
 **Geliştirme Sırası:**
 1. Backend/API (varsa) — schema, endpoint, validation
@@ -145,6 +149,7 @@ GOREV_TANIMI
   to:    GATE
   task:  [görev adı] kalite kontrolü
   oku:   [story dosyası + değişen dosya listesi]
+  dokun: -
   sinir: [kod değiştirme — bulgu + düzeltme talimatı üret]
   kacin: [bu story'de önceki Gate turunda bulunan ve düzeltilen bulgular]
   cikti: [rapor gövdesi; ana oturum docs/gate/<story>.md'ye yazar]
@@ -153,11 +158,28 @@ GOREV_TANIMI
 ```
 
 Gate sonuçları:
-- **PASSED** → commit aşamasına geç
-- **PASSED_WITH_WARNINGS** → uyarıları değerlendir, commit'e geç
+- **PASSED** → inceleme aşamasına geç
+- **PASSED_WITH_WARNINGS** → uyarıları değerlendir, incelemeye geç
 - **FAILED** → Gate raporundaki sorunları düzelt, tekrar Gate'e gönder (max 2 döngü)
 
-### 6. Commit
+### 6. Review
+
+Gate'ten sonra, **commit'ten önce**. Kodu yazan ajan kendi işini onaylamaz: ORTA
+ve BÜYÜK işte inceleme taze bağlamlı bir oturuma (`/code-review medium` ya da yeni
+subagent) yalnız diff ve `REVIEW.md` verilerek yaptırılır; yazarın gerekçesi
+verilmez, yoksa aynı körlüğü devralır. `REVIEW.md` en çok beş kalem tutar.
+Bulgu dosyadan doğrulanır, geçerlisi düzeltilir; koda dokunulduysa `/gate`
+yeniden koşar. Tek tur. KÜÇÜK işte bu adım atlanır.
+
+Aynı adımda BA Agent kapsamı kontrol eder; sonucu tek satırla ROUTEMAP Kararlar
+Logu'na düşer:
+
+- Görev kapsamla örtüşüyor mu? → **APPROVED** | **REWORK** (gerekçeyle ilgili agent'a)
+- Over-engineering var mı?
+- Kullanıcı değeri sağlanmış mı?
+- Bir sonraki adım ne?
+
+### 7. Commit
 
 `rules/commit-conventions.md` kurallarını takip et:
 
@@ -168,20 +190,6 @@ git add [dosyalar]
 # Conventional commit
 git commit -m "feat(scope): description"
 ```
-
-### 7. Review
-
-Kodu yazan ajan kendi işini onaylamaz: ORTA ve BÜYÜK işte inceleme taze
-bağlamlı bir oturuma (main'den önce bir kez `/code-review medium` ya da yeni subagent) yalnız diff ve
-`REVIEW.md` verilerek yaptırılır; yazarın gerekçesi verilmez, yoksa aynı
-körlüğü devralır. `REVIEW.md` en çok beş kalem tutar.
-
-BA Agent final inceleme yapar; sonucu tek satırla ROUTEMAP Kararlar Logu'na düşer:
-
-- Görev kapsamla örtüşüyor mu? → **APPROVED** | **REWORK** (gerekçeyle ilgili agent'a)
-- Over-engineering var mı?
-- Kullanıcı değeri sağlanmış mı?
-- Bir sonraki adım ne?
 
 ### 8. Compound
 
@@ -198,7 +206,7 @@ Evet'ler için taslak öner — **onaysız yazma**. Koşu başına en fazla 1-2 
 ## Paralel Geliştirme (Büyük Özellikler)
 
 Dalga planının tek kaynağı `phases/development.md` → Dalga (Wave) Yürütme
-(Wave 1: `backend` + `qa` + UI kararları · Wave 2: `frontend` · Wave 3:
+(Wave 1: `qa` + UI kararları · Wave 2: `backend` + `frontend` · Wave 3:
 `gate` + ana oturum). Burada kopyası tutulmaz; iki plan ayrışınca biri
 bayatlıyordu (bu bölümde QA dalgası yoktu). Değişmeyen üç kural:
 

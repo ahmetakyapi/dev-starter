@@ -13,6 +13,7 @@ Her satır bir ölçüm. Koşu çıktıları `results/<tarih>/`.
 | 2026-12-22 | 7/8 | 39/40 (üç okumada da aynı) | `d7`: "Devam" izni kalktı; `04` üç koşu |
 | 2026-12-22 | 7/8 | 25/25 + saklı 5/5; bütün koşular 40/40 (üç okumada da aynı) | `d8`: buton ancak ürünün yapabildiğini söyler; yayımlanan sürüm |
 | 2026-12-25 | 6/6 (saklı dahil) | 24/25 + saklı 5/5 (tek koşu, tek okuma) | "Çıkarma" adımı `guides/05` § 9'a bakıyor |
+| 2026-12-25 | eski 12/12, yeni 12/12 | eski 58/60, yeni 58/60 | `d2`: 6 örnek × 2 koşu, kör eski/yeni; fark yok, düşüş yok |
 
 1 işçi koşusu, 1 hakem okuması (farklı model); `runsPerCase: 3` tam koşu değil, taban ölçümü. Saklı örnek koşulmadı.
 
@@ -73,3 +74,9 @@ Yeni cevap üretilmedi; kayıtlı yedi turun `03` cevabı yeniden denetlendi, he
 § 4 "Çıkarma" maddesine tek cümle: önce tekrar eden bilgi, olağan durumun rozeti, etiketi tekrarlayan açıklama.
 Üç örnek bir işçide, altı cevap tek hakemde (farklı model) koştu; gerileme taramasıdır, kıyas ölçümü değil.
 Tek düşüş `05` 5. soru: "beş kişi de aramadan buldu" girdide yok. Eklenen cümleyle ilgisi görünmüyor; tekrar ederse ele alınır.
+
+## Son sürüm, katalog eşlemesi ve palet notu (26 Aralık 2026)
+
+Beş örnek × 1 koşu, hakem farklı model: betik 5/5, hakem 24/25 (%96). Önceki ölçüm 58/60 (%97): düşüş yok.
+Tek KALDI `05` 4. soru, sınırda: görülmeyen durum için yalnız "görmedim" yazıldı, hatada çıkış yolu şart koşulmadı.
+Tek koşudur, gerileme taramasıdır. Eklenen palet notunu bu örnekler ölçmüyor; örneklerde kurulum yok.

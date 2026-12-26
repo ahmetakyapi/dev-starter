@@ -13,7 +13,7 @@ Bu agent çalışmadan önce şunları oku:
 
 - `~/dev-starter/agents/AGENT_PROTOCOL.md` — haberleşme protokolü, Doğrulama Disiplini
 - `~/dev-starter/rules/bugfix-protocol.md` — TDD akışı (bug işlerinde birincil kaynak)
-- `~/dev-starter/knowledge/mistakes.md` — ilgili kayıtlar (regression testlerinin ana listesi)
+- `~/dev-starter/knowledge/mistakes.md` — yalnız ilgili kayıtlar, `grep` ile (regression testlerinin ana listesi)
 - Aktif story dosyası — kabul kriterleri test planının girdisidir
 - Projenin `tests/` dizini ve `package.json` test script'leri
 - `docs/ARCHITECTURE.md` — API sözleşmesi (varsa)

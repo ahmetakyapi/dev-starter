@@ -1,4 +1,4 @@
-# Karakter — oynayan bir figür kodla
+# Karakter — Oynayan Bir Figür Kodla
 
 Kod: `assets/character-kit.ts` (tipli Canvas 2D kukla, `ink-engine.ts` fırçasıyla).
 Mimari: [JohnHeibel/ClaudeAnimationBase](https://github.com/JohnHeibel/ClaudeAnimationBase)
@@ -7,7 +7,7 @@ Oradaki maskotun görünüşü, paleti, adı ve çizimleri alınmadı; kitteki k
 bizim: **Mürekkep**, yere oturmuş, tepesi arkaya yatan bir mürekkep damlası.
 Kendi karakterini kuracaksan tabloları değiştir, mimariyi tut.
 
-## 1. Mimari: dört tablo, bir çizim fonksiyonu
+## 1. Mimari: Dört Tablo, Bir Çizim Fonksiyonu
 
 | Parça | Ne | Neden |
 |-------|----|-------|
@@ -31,7 +31,7 @@ duyguların tonlarını (`--color-danger`, `--color-warning`,
 `--color-primary-soft`, `--color-muted`) okur. Ton gövdenin üstüne %55'e kadar
 boyanır; geçişte eskisi söner, yenisi gelir (hex karıştırma yok, her CSS rengi çalışır).
 
-## 2. Sahneleme kuralları
+## 2. Sahneleme Kuralları
 
 - **Boy plana göre** (u = boy birimi; Mürekkep ~8,4u × 11u):
 
@@ -63,7 +63,7 @@ boyanır; geçişte eskisi söner, yenisi gelir (hex karıştırma yok, her CSS 
   `partSeed(id, parça)`. Sahneye girip çıkan karakter varsa `id`'yi mutlaka ver,
   yoksa kıpırdayan kol duran gövdeyi yeniden kaynatır.
 
-## 3. Yüz oynar, sıçramaz
+## 3. Yüz Oynar, Sıçramaz
 
 `emotions(t, [[0, "sleepy"], [1.9, "surprised", { lookX: 0.8 }], [2.5, "happy"]])`
 her değişimde şu sırayı oynar (sayılar kitte):
@@ -85,7 +85,7 @@ tek karelik komik patlama. Her ifadeyi son boyunda kontrol et: **kaş yönü**
 nokta, bulut, uyku kavisleri fırçayla çizilmiş işaretlerdir. Ekranda "!",
 "Zzz", konuşma balonu ya da hikayeyi tekrar eden levha harfle yazılmaz.
 
-## 4. Görünüş ve dönüş
+## 4. Görünüş ve Dönüş
 
 - Sağa dönüş: `turn(t, 2, 2.2, 0, 0.25)`; sola: `a1 = −0.25`; arkaya: `0.5`.
 - Ekran boyunca yürüyüş `side` görünüşte, `walk` fazıyla (ayaklar sırayla kalkar).

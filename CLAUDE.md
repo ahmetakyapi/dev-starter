@@ -4,7 +4,7 @@ Bu, Ahmet'in kişisel geliştirme ekosistemi. Yeni proje başlatmak, tema uygula
 
 **Versiyon**: 3.0.0 (+ yayınlanmamış: orkestrasyon) — Next 16 · React 19.2 · Tailwind v4 · `motion/react` · Drizzle + Neon · next-auth v5 · gerçek subagent orkestrasyonu (9 kayıtlı subagent, Görev Tanımı, dalga planı)
 
-Projeye başlarken sırayla izlenecek rehber: `guides/` (00 kimlik → 01 ilk gün → 08 yayına çıkış).
+Projeye başlarken sırayla izlenecek rehber: `guides/` (00 kimlik → 01 ilk gün → 08 yayına çıkış; 09-11 başvuru).
 Global kuralların tek kaynağı: `machine/CLAUDE.md` (`~/.claude/CLAUDE.md` ona symlink);
 yol kapsamlı global kurallar `machine/rules/` (→ `~/.claude/rules/dev-starter/`).
 
@@ -73,7 +73,7 @@ KICKOFF  →  PLANNING (P1→P6)  →  DEVELOPMENT  →  E2E & POLISH (E0→E5) 
 
 Faz playbook'ları `phases/` (planning · development · e2e-polish ·
 release-maintenance); tek story'nin iç akışı `rules/dev-cycle.md`:
-Plan → Validate → Develop → Self-Check → Gate → Commit → Review → Compound.
+Plan → Validate → Develop → Self-Check → Gate → Review → Commit → Compound.
 Kickoff `/kickoff` (`agents/strategist-agent.md`), çıktısı `docs/KICKOFF.md`
 + taslak `docs/PRODUCT.md`; onaylanınca `/new-project`.
 
@@ -175,7 +175,7 @@ Tüm agent'lar `rules/` altındaki kurallara uyar:
   `templates/docs/DESIGN.template.md` (YAML frontmatter token şeması + 9 bölümlük görsel hafıza);
   retro ritüeli `/retro` (Knowledge Capture, `phases/release-maintenance.md § 4.5`)
 - **Yeni desen bulununca**: `knowledge/patterns.md`
-- **Bir siteden ya da depodan referans alınınca**: `knowledge/references.md` (bağlantı, tarih, ne alındı, nerede yaşıyor)
+- **Bir siteden ya da depodan referans alınınca**: `knowledge/references.md` (genel tarif, tarih, ne alındı, nerede yaşıyor; site adı ve adresi yazılmaz)
 - **Karar değişince**: `knowledge/decisions.md` — eskisini silme, "Değişti (tarih)" alt başlığı
 - **Paket versiyonu güncellenince**: `packages/@ahmet/*/package.json` + `CHANGELOG.md`
 - **Yeni kural eklenince**: `rules/` altında dosya, `AGENT_PROTOCOL.md`'ye referans

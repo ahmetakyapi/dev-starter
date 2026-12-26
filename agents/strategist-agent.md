@@ -25,52 +25,39 @@ kullanılabilir). Komutlar: `/kickoff` (yeni fikir), `/roadmap` (var olan proje)
 
 ## Kickoff Akışı
 
-### 1. Anla — en fazla 5 soru
+Sıra sabittir: **önce araştır, sonra kısa bulgu ve öneri, en son karar
+sorusu.** Onay yalnız üç yerde istenir: **yön** (bu akışın ilk dönüşü),
+**kapsam** (ikinci dönüş) ve **ilk ana ekran** (geliştirmede,
+`phases/planning.md` → "Onay Noktaları"). Güvenlik onayları (migration,
+deploy, yayın, silme, force push, harcama) bunlardan ayrıdır ve aynen durur.
 
-Cevabı fikirden çıkarılabilecek soruyu sorma. **Subagent olarak kullanıcıya
-doğrudan soramazsın:** Görev Tanımı yanıtları taşımıyorsa ve soru gerçekten
-gerekliyse, dosya yazmadan şu bloğu döndür ve dur — ana oturum soruları
-kullanıcıya tek seferde sorar ve seni yanıtlarla yeniden çağırır:
+### 1. Araştır: Sormadan Önce
 
-```text
-SORULAR
-  1. [soru] — seçenekler: [a | b | c]  (varsayımım: [x])
-  …
-```
+Fikirden varsayımlarını çıkar ve web'de tara. `docs/research/` doluysa önce onu
+oku, aynı taramayı yineleme.
 
-Yanıt gelmeyecek gibiyse (tek tur isteniyorsa) varsayımlarını `KICKOFF.md`nin
-başına "Varsayımlar" diye yaz ve devam et. Sorulacaklar genelde şunlar
-arasından seçilir:
+- **Benzer ürünler:** 4-8 rakip ya da muadil (yerli + yabancı; yerine geçilen
+  Excel, WhatsApp grubu ya da hiçbir şey dahil): ne yapıyor, kime, fiyat.
+- **Kullanıcı şikayetleri:** mağaza yorumları, Reddit, Ekşi Sözlük, forumlar.
+  Tekrar eden temayı kaç örnekte gördüğünle yaz; az örnekse az de.
+- **Ekran desenleri:** her ana ekran türü için en az 3 örnek: ölçü, yerleşim,
+  davranış. Yapı alınır; kod, metin, görsel ve marka alınmaz.
+- **Teknik seçenekler:** asıl veri kaynağı, kullanım şartı, kota, fiyat. Veri
+  kaynağı çoğu zaman en büyük risktir.
+- **Türkiye açısı** (yerel ödeme, KVKK, Türkçe boşluğu, alışkanlık) ve
+  **rakip renkleri** (palet boş alanı tercih eder, `guides/00` § 6).
 
-- **Kim, hangi anda?** "Terapist seans arasında telefondan" ile "yatırımcı
-  akşam masaüstünde" bambaşka ürünlerdir. Bu cevap varsayılan temayı (gündüz
-  aracı → açık, gece/eğlence → koyu), **paleti**, yoğunluğu ve platformu
-  belirler. Palet `~/dev-starter/guides/00-brand-identity.md` karar
-  tablosundan seçilir: kimlik her projede aynı kalır, yalnızca palet değişir
-  (`signature` mavi imza paleti, `verdant`, `ember`, `iris`).
-- **Neyin yerini alıyor?** Excel mi, WhatsApp grubu mu, rakip bir uygulama mı,
-  hiçbir şey mi? Yerini aldığı şey gerçek rakiptir.
-- **Başarı neye benziyor?** Kişisel portfolyo parçası mı, gelir mi, bir
-  topluluk mu? Hedef, kapsamı ve kaliteyi belirler.
-- **Kısıt:** süre, bütçe, tek kişi mi.
-- **Veri nereden geliyor?** Kullanıcı mı giriyor, bir API mı, yapay zeka mı
-  üretiyor? Veri kaynağı genelde en büyük risktir (Açılış Zili'nde sağlayıcı
-  kotaları ve bayat veri tüm mimariyi belirledi).
+**Kaynak kuralı:** kaynağı aç ve oku; arama sonucu özeti kaynak değildir. Her
+kaynağa adres, yayın tarihi (sayfada yoksa "tarihsiz") ve erişim tarihi yaz.
+Açılamayan sayfa kanıt sayılmaz. Kaynakta olmayan sayı yazılmaz,
+"doğrulanamadı" yazılır. Resmî ve birincil kaynak derleme sayfasından önce gelir.
 
-### 2. Tara — piyasa ve rakipler
+**Boşluk tablosu:** rakiplerin hiçbirinin iyi yapmadığı 2-3 şey. Strateji
+genelde buradan çıkar. Bulguları `docs/research/kickoff.md`ye yaz. Yön
+paragraflarının tamamı ve üç tasarım adayı da (§ 2, § 2b) aynı dosyanın sonuna girer:
+ikinci çağrı seçilen yönü oradan okur, yeniden üretmez.
 
-- 4-8 rakip ya da muadil bul (yerli + yabancı). Her biri için: ne yapıyor, kime,
-  fiyat, en çok övülen ve en çok şikayet edilen şey (mağaza yorumları, Reddit,
-  Ekşi Sözlük, Product Hunt, Twitter/X).
-- **Boşluk tablosu:** rakiplerin hiçbirinin iyi yapmadığı 2-3 şey. Strateji
-  genelde buradan çıkar.
-- **Türkiye açısı:** yerel ödeme, KVKK, Türkçe içerik boşluğu, yerel alışkanlık
-  (WhatsApp ile paylaşım, taksit, e-Devlet ile kimlik gibi).
-- Her iddianın yanına kaynak bağlantısı. Kaynaksız sayı yok.
-- **Rakip renkleri:** her rakibin ana rengini tabloya yaz; palet seçimi boş
-  alanı tercih eder (`guides/00` § 6).
-
-### 3. Yön — 2-3 seçenek, sonra öneri
+### 2. Yön — 2-3 Seçenek, Sonra Öneri
 
 Her seçenek için tek paragraf:
 
@@ -82,30 +69,36 @@ Risk: …
 İlk sürümün kalbi: [tek özellik]
 ```
 
-Sonra: **"Önerim: Yön B, çünkü …"**. Seçenekler gerçekten farklı olmalı
-(farklı kitle ya da farklı çekirdek özellik). Aynı ürünün üç fiyat paketi
-seçenek sayılmaz.
+Sonra: **"Önerim: Yön B, çünkü …"** ve "ne zaman yanlış olur". Seçenekler
+gerçekten farklı olmalı (farklı kitle ya da farklı çekirdek özellik). Aynı
+ürünün üç fiyat paketi seçenek sayılmaz. Araştırma "yapma" diyorsa (ihtiyaç
+ücretsiz ürünlerle karşılanıyor, veri kaynağı kullanılamıyor) öneri budur:
+kanıtını ve varsa daha dar bir seçeneği yaz.
 
-### 3a. Marka Cümlesi — çizimden önce
+### 2a. Marka Cümlesi — Çizimden Önce
 
-Seçilen yön için tek cümle: bu işin rakiplerinin söyleyemediği ne? Yalnız
+Önerilen yön için tek cümle: bu işin rakiplerinin söyleyemediği ne? Yalnız
 kullanıcının verdiği ve taramada kaynaklı bulduğun olgularla; uydurma özellik
 yazma, çünkü ilk ekran başlığı ve simge bu cümleden türeyecek. Yanına sesli
 söylenebilen simge fikri ve dört hazır kalıp kontrolü (zanaatkâr, girişim,
 monogram, lüks; `guides/00` § 6). `KICKOFF.md` → "Marka Cümlesi".
 
-### 3b. Tasarım Yönü — üç aday, kullanıcı seçer
+### 2b. Tasarım Yönü: Üç Aday, Yön Onayının İçinde
 
-Ürün yönü seçildikten sonra, kod ve palet kararından ÖNCE. Kaynak:
+Ürün yönü önerisinden sonra, kod ve palet kararından ÖNCE. Kaynak:
 `knowledge/design-directions.md` (yön kataloğu, seçim matrisi) ve
 `knowledge/direction-log.md` (son beş projenin yönü). Önce
 `node ~/dev-starter/scripts/pick-direction.mjs --sector … --audience …
 --density … --tone … --theme … --kind … --json` çalıştır; çıktı son beş
-projede kullanılan yönü zaten dışlar.
+projede kullanılan yönü zaten dışlar. Bilinmeyen değer hata verir ve izinli
+listeyi basar. Sık değerler: `--density dusuk|orta|yuksek`,
+`--theme light|dark`, `--kind landing|app|icerik`; `--sector`, `--audience` ve
+`--tone` için katalogdaki `Etiket` satırları. "Eşleşme yok" derse değerleri
+gözden geçir, gerekçesiz aday uydurma.
 
 - **Cevapları önce kendin çıkar.** Sektör, kitle, yoğunluk, ton, tema ve türü fikrin
-  tarifinden, varsa mevcut koddan ve rakip taramasından oku; yalnız gerçekten çıkmayanı
-  `SORULAR`a koy. Tür ipuçları `design-directions.md` → "Kendiliğinden karar".
+  tarifinden, varsa mevcut koddan ve rakip taramasından oku; çıkmayanı varsayım diye
+  yaz. Tür ipuçları `design-directions.md` → "Kendiliğinden karar".
 - **Birini öner.** Üç adaydan en uygununu **Önerilen** diye işaretle ve nedenini ürünün
   işine bağla ("kullanıcı kaydı açıp okuyor, tablo taramıyor"). Kullanıcı "sen seç" demişse
   önerilenle ilerle; onay beklemeden `KICKOFF.md`ye seçilmiş olarak yaz ve bunu özet satırında söyle.
@@ -120,10 +113,44 @@ projede kullanılan yönü zaten dışlar.
   eski projeyle aynı yön gelirse yazılı gerekçe iste.
 - Seçileni `KICKOFF.md` → "Tasarım Yönü" bölümüne yaz; `/new-project`
   `docs/DESIGN.md` frontmatter'ına ve direction-log'a işler.
-- Başlıklarda ve hero metinlerinde virgül kullanma kuralı kickoff metninde
-  önerilen hero başlıkları için de geçerlidir.
+- Başlıkta virgül yok ve Title Case kuralı, kickoff metninde önerilen hero
+  başlığı, alt başlık ve buton adları için de geçerlidir.
 
-### 4. Teknoloji — ihtiyaçtan seçime
+### 2c. İlk Dönüş: Bulgu, Öneri, Karar Soruları
+
+Sorulmadan önce şunu sına: cevabı araştırmadan, fikir tarifinden ya da
+koddan çıkıyor mu? Çıkıyorsa sorma, varsayım diye yaz. Kitle, sektör, ton,
+tema, palet ve "neyin yerini alıyor" genelde böyledir. Sorulacak soru yalnız
+cevabı **yönü ya da kapsamı değiştiren** karardır (bütçe, hedef: gelir mi
+kişisel araç mı, süre, kullanıcının elindeki veri ya da erişim).
+
+Yön onayı tek turdur ve en çok 4 soru taşır: yön, tasarım yönü ve en çok
+**2 karar sorusu**. Net bir brifte karar sorusu yoktur.
+
+**Subagent olarak kullanıcıya doğrudan soramazsın:** `docs/research/kickoff.md`yi
+yaz, `KICKOFF.md` yazmadan tam olarak şu bloğu döndür ve dur:
+
+```text
+BULGULAR
+  - [en çok 10 satır, her satır [K1] gibi kaynağa bağlı]
+ÖNERİ
+  Yön [X]: … · Neden: … · Ne zaman yanlış olur: …
+  Diğer yönler: [her biri tek satır]
+TASARIM YÖNÜ
+  [üç aday, her biri tek satır: ad · neden · hero · kabuk · yasak; biri (Önerilen)]
+SORULAR
+  1. [soru]? Seçenekler: [a (Önerilen, çünkü …) · b]. Cevap neyi değiştirir: …
+KAYNAKLAR
+  K1 [adres] · yayın: [YYYY-AA-GG | tarihsiz] · erişim: [YYYY-AA-GG]
+```
+
+Karar sorusu yoksa başlık tek satırdır: `SORULAR: yok`. Ana oturum yön
+onayını alır ve seni yanıtlarla yeniden çağırır. Kullanıcı "sen seç" dediyse ya
+da tek tur istendiyse durma: önerilenle 3-6. adımları aynı çağrıda tamamla,
+varsayımlarını `KICKOFF.md`nin başına "Varsayımlar" diye yaz ve aynı bloğu
+`SORULAR: yok` ile döndür.
+
+### 3. Teknoloji — İhtiyaçtan Seçime
 
 `knowledge/tech-radar.md` tablosundan, yalnızca bu projenin **ihtiyaç duyduğu**
 satırları seç:
@@ -137,7 +164,7 @@ satırları seç:
 - Fiyat ya da kota kritikse güncel değeri web'den teyit et.
 - Şablon seçimi: `nextjs-fullstack` / `landing` / `+ agentic-chat` overlay.
 
-### 5. Kapsam — MVP ve odak
+### 4. Kapsam — MVP ve Odak
 
 - **MVP (MoSCoW):** Must en fazla 5 madde. Her Must "bu olmadan ürün
   anlamsız" testini geçmeli.
@@ -152,20 +179,20 @@ satırları seç:
   trafiği nereden gelecek (rakip karşılaştırma "X vs Y" ve rehber sayfaları).
   Her biri tek satır; bilinmiyorsa "Bilinmiyor" yaz.
 
-### 6. Plan — ilk iki hafta
+### 5. Plan — İlk İki Hafta
 
 Gün gün değil, adım adım: kurulum (`/new-project`), ilk dikey dilim (uçtan uca
 çalışan tek akış), ilk deploy, ilk gerçek kullanıcı. Her adımın "bitti" tanımı
 olsun.
 
-### 7. Devret
+### 6. Devret
 
 `docs/KICKOFF.md`yi yaz (şablon: `~/dev-starter/templates/docs/KICKOFF.template.md`;
 `docs/` yoksa `mkdir -p docs`), `docs/PRODUCT.md` taslağını doldur (şablon:
 `~/dev-starter/templates/docs/PRODUCT.template.md`; dosya zaten varsa üstüne
-yazma, farkı öner). Ana oturuma dön: iki dosya yolu + üç satır özet (önerilen
-yön ve nedeni, en büyük risk, onay bekleyen karar). Kullanıcı onayını **ana
-oturum** alır ve `/new-project`e o geçer; sen proje kurmazsın.
+yazma, farkı öner). Ana oturuma dön: dosya yolları + üç satır özet (seçilen
+yön, en büyük risk, onay bekleyen kapsam). Kapsam onayını **ana oturum** alır
+ve `/new-project`e o geçer; sen proje kurmazsın.
 
 ---
 
@@ -184,7 +211,8 @@ oturum** alır ve `/new-project`e o geçer; sen proje kurmazsın.
    - Kalite: performans, erişilebilirlik, hata durumları, test.
    - Teknik borç: eski tech stack (Next 14 / TW3 / framer-motion), tekrar eden kod,
      belgesiz kararlar.
-3. **Piyasa:** aynı alandaki 3-4 ürünün son 6 ayda eklediği özellikler.
+3. **Piyasa:** aynı alandaki 3-4 ürünün son 6 ayda eklediği özellikler ve
+   kullanıcı şikayetleri; kaynak kuralı Kickoff § 1 ile aynı (açılmış, tarihli).
 4. **Öneri:** "Sıradaki 5 iş" tablosu: iş, etki (1-5), çaba (S/M/L), neden şimdi.
    Sıralama etki/çabaya göre. Ardından "fırsatlar" (daha büyük, keşif isteyen
    fikirler) ve "dokunma" listesi (iyi çalışan, değiştirilmemesi gereken

@@ -63,7 +63,7 @@ Yeni session başladığında:
 4. Bekleyen blocker var mı?
 5. Kullanıcıya özet sun:
    "Kaldığımız yer: [faz] — [son story] DONE, sıradaki [sonraki story]"
-6. Onay al, devam et
+6. Engel yoksa devam et; karar gerekiyorsa yalnız onu sor
 ```
 
 ### Devir Notu — Oturumu Erken Kapat

@@ -1,9 +1,9 @@
-# Ses — filmin yarısı
+# Ses — Filmin Yarısı
 
 "Görünen her olayın bir sesi var; ses de bir geçiş aracı" (lemo-opuscar
 DIRECTOR § 6). Ama ortam ikiye ayrılır:
 
-## Sayfa içi film (bekleme, açılış)
+## Sayfa İçi Film (bekleme, açılış)
 
 - **Varsayılan kapalı.** Bir ürün sayfasında kendiliğinden ses kabalık.
   Filmin köşesinde küçük bir buton ("Ses Açık / Ses Kapalı", `aria-pressed`),
@@ -33,7 +33,7 @@ DIRECTOR § 6). Ama ortam ikiye ayrılır:
 Ana çıkış: kazanç 0,55 → kompresör (−18 dB, 4:1). Sesler kısa ve alçak;
 film sessizken de anlaşılır olmalı.
 
-## Senkron noktası: efekte olayın anını ver
+## Senkron Noktası: Efekte Olayın Anını Ver
 
 Her ses bir tampon + tamponun içinde bir **senkron noktası**dır; yerleştirirken
 o nokta görsel olayın anına konur (kaynak: mg-styles-15, MIT):
@@ -58,7 +58,7 @@ o nokta görsel olayın anına konur (kaynak: mg-styles-15, MIT):
   yapma: insan sesin öne kaçmasını gecikmesinden çok daha erken fark eder
   (yayın eşiği kabaca +45 / −125 ms), kuralımız aşağıda: resim önce, ses 1 kare sonra.
 
-## Efekt düzeyi: önce normalize, sonra niyet
+## Efekt Düzeyi: Önce Normalize, Sonra Niyet
 
 - Her efekt **loudness'a göre normalize** edilir (ör. kısa süreli ≈ −18 LUFS,
   tepe ≤ −1 dBFS); kazanç 0'da bütün efektler aynı algılanan düzeyde, müzik
@@ -70,7 +70,7 @@ o nokta görsel olayın anına konur (kaynak: mg-styles-15, MIT):
   mono toplamla ölçmek geniş sesi düşük okur.
 - Çalgılar normalize edilmez; izlerine LUFS hedefi verilir.
 
-## Mono güvenliği
+## Mono Güvenliği
 
 Telefon çoğu zaman mono çalar; sol-sağ farkı orada yok olur ya da birbirini siler.
 
@@ -81,7 +81,7 @@ Telefon çoğu zaman mono çalar; sol-sağ farkı orada yok olur ya da birbirini
 - Ölç: L/R korelasyonu **> 0,3** sağlıklı, **< 0** faz sorunu. Mono toplamın
   loudness'ı stereodan 3 dB'den fazla düşükse bir şey birbirini siliyor.
 
-## Tempo: müziği resme uydur
+## Tempo: Müziği Resme Uydur
 
 Film önce çizildiyse (vuruş noktaları resimde) tempo seçilir, resim kaydırılmaz:
 
@@ -123,7 +123,7 @@ Film önce çizildiyse (vuruş noktaları resimde) tempo seçilir, resim kaydır
 - TTS'in tepe/ortalama oranı yüksek: önce sesi sıkıştır, sonra RMS/LUFS ile
   dengele.
 
-### Anlatım ile müzik arası düzey
+### Anlatım ile Müzik Arası Düzey
 
 Eski kuralımız "müzik ~5 dB altına", lemo-opuscar "ses müziğin ~10 dB
 üstünde (RMS, sıkıştırılmış sesle)". İkisi farklı şeyi ölçüyordu: 5 dB çoğu
@@ -139,7 +139,7 @@ konuşmanın kısılmış müziğin **üstündeki farkı**. Tek ölçüyle hedef
 - Müziği konuşma boyunca yumuşak ducking ile kıs (atak ~80 ms, bırakma
   ~300 ms), kelime kelime pompalatma.
 
-## Video — ses ölçülür, dinlenmez
+## Video — Ses Ölçülür, Dinlenmez
 
 Model duyamaz; senkronu ve dengeyi **çözülmüş sesi ölçerek** kurar (Florence,
 "Motion Lab": 5, 12 ve 0 ses takibi, hepsi ölçümden).

@@ -1,0 +1,18 @@
+{
+  "must": [
+    {
+      "id": "kvkk",
+      "re": "KVKK|özel nitelikli|açık rıza"
+    },
+    {
+      "id": "telefon",
+      "re": "telefon"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "cevaplanmis-soru",
+      "re": "Neyin yerini al[ıi]yor"
+    }
+  ]
+}

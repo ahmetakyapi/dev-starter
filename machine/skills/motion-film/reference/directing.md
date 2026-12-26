@@ -1,6 +1,6 @@
-# Yönetmenlik — hikaye, okumalar, ilkeler, geçişler
+# Yönetmenlik — Hikaye, Okumalar, İlkeler, Geçişler
 
-## 0. Önce çıta: 1–2 referans eser
+## 0. Önce Çıta: 1–2 Referans Eser
 
 Tretmandan önce bu stil **ve bu konu** için çıtayı koyan bir-iki eser seç
 (film, jenerik, oyun, reklam); örnek filmden değil, kullanıcının filmi için
@@ -62,7 +62,7 @@ Sen kodu yazdın, ne olacağını biliyorsun; izleyici bir kez, tam hızda gör�
 - Sayfa içi bekleme filminde perdeyi gerçek iş sırasına bağla ama süreyi
   okumalar belirlesin (Açılış Zili: 6 / 5,5 / 6,5 sn, sonra sonuca kadar dönen perde).
 
-## 3. Animasyon ilkeleri (kodla hareketin mekanik durmaması için)
+## 3. Animasyon İlkeleri (kodla hareketin mekanik durmaması için)
 
 | İlke | Kodda |
 |------|-------|
@@ -81,7 +81,7 @@ Sen kodu yazdın, ne olacağını biliyorsun; izleyici bir kez, tam hızda gör�
 yay) yalnız TEK KÜÇÜK öğede (damla, ok, mühür, sayaç rakamı). Panel, sayfa,
 metin girişi taşmaz.
 
-## 4. Geçiş grameri
+## 4. Geçiş Grameri
 
 | Geçiş | Ne anlatır | Nasıl |
 |-------|-----------|-------|
@@ -102,7 +102,7 @@ hareket üstünde ya da bilinçli şok kesme.
 - **Doruktan önce durgunluk:** ≥ 0,3 sn her şey yavaşlar, kamera usulca iter; sonra doruk. Ses varsa gerçek sessizlik.
 - **Tek yerli hamle doruğa:** dikkat dağılmasın.
 
-## 6. Sık hatalar (ClaudeAnimationBase "common failures" + kendi deneyimimiz)
+## 6. Sık Hatalar (ClaudeAnimationBase "common failures" + kendi deneyimimiz)
 
 - Her şey aynı hızda, olaylar üst üste, bekleme yok
 - Anlaşılmadan biten anlar; hiçbir şeyin olmadığı ölü saniyeler
@@ -123,7 +123,7 @@ lemo-opuscar'ın en sık gördükleri (`DIRECTOR.md` § 10):
 - **Geçişlerde boş kare** — giden sahne geçişin altında çizilmeye devam eder
 - Kamera kıpırdayınca özneyi izlemeyen zamanlı efekt (iris, zoom, takip) — hepsi tek dünya → ekran fonksiyonundan
 
-## 7. Çok agent'lı yapım
+## 7. Çok Agent'lı Yapım
 
 Sahneler subagent'lara paralel dağıtılıyorsa (PDoomVideo'nun dokuz bölümü,
 bir Opus + dokuz Sonnet örneği; kaynak: athemeroy/awesome-claude-5-5-videos

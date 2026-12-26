@@ -1,6 +1,6 @@
 ---
 name: reference-to-game
-description: Build or refine a playable game from images, videos, sheets, sketches, models, audio, links or a written brief while preserving its visual identity. Use for reference-guided game implementation and style matching, not standalone image generation or a prerecorded mock gameplay video.
+description: Build or refine a playable game from images, videos, sheets, sketches, models, audio, links or a written brief while preserving its visual identity. Use for reference-guided game implementation and style matching, not standalone image generation or a prerecorded mock gameplay video. Türkçe tetikler: "bu görselden oyun yap", "şu videodaki gibi bir oyun", "bu eskizi oynanır hale getir".
 ---
 
 # Reference to Game

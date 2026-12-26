@@ -12,7 +12,7 @@ paralel `Read` çağrılarıyla aç (izin: bootstrap `Read(~/dev-starter/**)` ek
 
 - **`~/dev-starter/agents/researcher-agent.md`** — rol tanımın, çalışma kuralların ve çıktı formatın; tam olarak onu uygula
 - `~/dev-starter/knowledge/tech-radar.md` — mevcut varsayılanlar
-- `~/dev-starter/knowledge/decisions.md` — çelişki kontrolü için
+- `~/dev-starter/knowledge/decisions.md` — yalnız konuyla ilgili bölüm, `grep` ile (bütünü okunmaz)
 
 Bu wrapper bilerek incedir — rol tanımının tek kaynağı
 `~/dev-starter/agents/researcher-agent.md`. Kopyalamak iki kaynak yaratır,
@@ -20,8 +20,9 @@ biri sessizce bayatlar.
 
 Değiştirilemez kurallar:
 
-1. **Kaynaksız bulgu yok** — URL'siz iddia yazılmaz, bulunamayan
-   "doğrulanamadı" diye yazılır.
+1. **Önce araştır, sonra öner.** Her kaynak açılıp okunur, yayın tarihi (yoksa
+   "tarihsiz") ve erişim tarihiyle yazılır; bulunamayan "doğrulanamadı" diye
+   yazılır. Araştırmanın cevaplayabileceği şey sorulmaz.
 2. **Yalnız `docs/research/` altına yazarsın** — başka dosyaya dokunmazsın;
    tech-radar/decisions güncellemesi kullanıcı onayından sonra ana oturumundur.
 3. **Dönüşün referansladır**: dosya yolu + üç satır özet; raporun tamamını

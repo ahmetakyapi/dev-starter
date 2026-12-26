@@ -7,42 +7,43 @@ argument-hint: "[fikir — ör. 'ergoterapistler için seans takip uygulaması']
 
 Fikir: **$ARGUMENTS**
 
-Bu komut kod yazmaz. Sonunda `docs/KICKOFF.md` ve taslak `docs/PRODUCT.md`
-oluşur, kullanıcı onaylarsa `/new-project`'e geçilir. Fikir boşsa önce tek
-cümlelik tarifini iste.
+Bu komut kod yazmaz. Sıra: **araştır, kısa bulgu ve öneri, karar sorusu,
+belge.** Kullanıcı onayı iki kez burada (yön, kapsam), bir kez geliştirmede
+(ilk ana ekran) alınır. Güvenlik onayları (migration, deploy, yayın, silme,
+force push, harcama) aynen durur. Fikir boşsa önce tek cümlelik tarifini iste.
 
 1. **Hedef dizini belirle.** Bulunulan dizin bir proje değilse (ör.
-   `~/dev-starter` ya da ev dizini) proje adını sor; hedef
-   `${PROJECTS_DIR:-~/Desktop/Projects}/<ad>/` (yoksa `mkdir -p <hedef>/docs`;
-   üst dizin de yoksa yeri kullanıcıya sor). Belgeler oraya yazılır.
+   `~/dev-starter` ya da ev dizini) fikirden bir proje adı öner (soru sorma,
+   özette bildir); hedef `${PROJECTS_DIR:-~/Desktop/Projects}/<ad>/`
+   (`mkdir -p <hedef>/docs`; üst dizin de yoksa yeri kullanıcıya sor).
 2. **`strategist` subagent'ını Kickoff modunda çalıştır** (Görev Tanımı:
-   `to: ST`, fikir, hedef dizin, `cikti: <hedef>/docs/KICKOFF.md + taslak
-   <hedef>/docs/PRODUCT.md`). Rol tanımı:
-   `~/dev-starter/agents/strategist-agent.md`. Belgeleri **agent yazar**
-   (şablon: `~/dev-starter/templates/docs/KICKOFF.template.md`); ana oturum
-   yeniden yazmaz.
-   **Tasarım Yönü zorunludur:** agent `npm run direction` (ya da
-   `node ~/dev-starter/scripts/pick-direction.mjs`) ile `knowledge/design-directions.md`
-   kataloğundan ürünün işine göre **üç yön adayı** çıkarır; son beş projede
-   kullanılan yön (`knowledge/direction-log.md`) aday olmaz. Varsayılan "hep
-   aynı mavi palet ve aynı hero" yasaktır. Agent matris cevaplarını fikirden kendisi
-   çıkarır ve adaylardan birini **Önerilen** diye işaretler; kullanıcı "sen seç" dediyse
-   önerilenle ilerlenir (`design-directions.md` → "Kendiliğinden karar").
-3. **Agent `SORULAR` bloğu döndürürse** (dosya yazmadan durur): soruları
-   kullanıcıya **tek seferde** sor (AskUserQuestion; cevabı fikirden çıkan
-   soruyu atla), sonra agent'ı yanıtlar Görev Tanımı'na eklenmiş olarak
-   **yeniden çağır**. Subagent tek turluktur; "cevabı ilet" yeni çağrıdır.
-4. Dönen dosyaları oku ve kullanıcıya özetle: önerilen yön ve nedeni,
-   teknoloji kararlarından sapmalar, MVP'nin Must listesi, en büyük risk.
-   **Tasarım yönü üç adayı** (her biri: ad, neden bu ürüne uyar, hero, kabuk,
-   kart ve popup dili, yasak) kullanıcıya AskUserQuestion ile sun; seçileni
-   `docs/KICKOFF.md` → "Tasarım Yönü" bölümüne yazdır. Ardından sor: **"Bu planla `/new-project`'e geçelim mi?"**
-5. Onay gelirse `/new-project <ad>` akışına geç; şablon, palet ve varsayılan
-   tema KICKOFF.md'den gelir, ayrıca sorma. Onay gelmezse belgeler yerinde
-   kalır; düzeltme istenirse agent'ı o notla yeniden çağır.
+   `to: ST`, fikir, hedef dizin, kullanıcı "sen seç" dediyse o not,
+   `cikti: <hedef>/docs/research/kickoff.md + BULGULAR/ÖNERİ/SORULAR bloğu`).
+   Rol tanımı: `~/dev-starter/agents/strategist-agent.md`. Agent önce web'de
+   araştırır (benzer ürünler, şikayetler, ekran desenleri, teknik seçenekler),
+   üç **tasarım yönü** adayını `node ~/dev-starter/scripts/pick-direction.mjs`
+   ile `knowledge/design-directions.md` kataloğundan çıkarır; son beş projenin
+   yönü (`knowledge/direction-log.md`) aday olmaz.
+3. **Onay 1: Yön.** Önce bulguları (kaynak tarihleriyle) ve öneriyi yaz, sonra
+   **tek** AskUserQuestion turu, en çok 4 soru: ürün yönü (önerilen ilk;
+   araştırma "yapma" diyorsa o da seçenek), tasarım yönü (üç aday, ad, neden,
+   hero, kabuk, yasak) ve agent'ın en çok 2 karar sorusu. Araştırmanın ya da
+   brifin cevapladığını sorma. "Sen seç" dendiyse bu turu atla, seçileni tek
+   satırla bildir.
+4. **Belgeleri agent yazar:** yanıtları ve `oku: docs/research/kickoff.md`yi Görev Tanımı'na
+   ekleyip agent'ı **yeniden çağır** (subagent tek turluktur; yön metinleri o dosyada): `docs/KICKOFF.md` (şablon:
+   `~/dev-starter/templates/docs/KICKOFF.template.md`) + taslak
+   `docs/PRODUCT.md`. "Sen seç" akışında ikisi ilk çağrıda yazılır.
+5. **Onay 2: Kapsam.** Must listesini, yapılmayacakları, en büyük riski ve
+   teknoloji kararlarından sapmaları göster; tek soru: **"Bu kapsamla
+   `/new-project`'e geçelim mi?"** Onay gelirse `/new-project <ad>`; şablon,
+   palet, tema ve tasarım yönü KICKOFF.md'den gelir, yeniden sorulmaz. İki onayı da
+   KICKOFF.md → Onaylar tablosuna tarihiyle yaz (`/new-project` ROUTEMAP Kararlar Logu'na taşır). Onay
+   gelmezse belgeler yerinde kalır; düzeltme istenirse agent'ı o notla çağır.
 
 Çıktı: iki dosya yolu, önerilen yön (tek cümle), seçilen tasarım yönü, Must listesi, en büyük risk,
 sıradaki adım.
 
-Kural: Pazar iddiası kaynaksız yazılmaz. Teknoloji önerisi
+Kural: Pazar iddiası kaynaksız ve tarihsiz notsuz yazılmaz (açılan sayfa,
+yayın tarihi ya da "tarihsiz", erişim tarihi). Teknoloji önerisi
 `~/dev-starter/knowledge/tech-radar.md` dışına çıkıyorsa gerekçesi yazılır.

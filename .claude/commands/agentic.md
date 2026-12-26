@@ -16,7 +16,7 @@ Karar ağacı: `~/dev-starter/agents/agentic-ui-agent.md → Karar Ağacı 1`.
 (`followUp: false` + açıklamaya da yaz). Yetki/para/kalıcı etki → sunucu tool'u,
 istisnasız. Paylaşılan veri → tool DEĞİL, protokolün state kanalı.
 
-### `kontrol` — Onay mı, Action Card mı, hiç mi?
+### `kontrol` — Onay mı, Action Card mı, Hiç mi?
 Geri alınabilir → Action Card + Undo (sorma, yap, geri almayı sun).
 Geri alınamaz → önden onay (`useHumanInTheLoop`). Butonlar ve id → anlam KODDA
 sabit; model yalnız hedefi ve açıklamayı yazar, argüman `safeParse` edilir.
@@ -27,12 +27,12 @@ Tool'u veri taşımak için kullanmak her erişimi bir ağ turuna çevirir. Payl
 state protokolün kendi kanalından gider. Belirti: `getX`/`setX` tool'ları
 sohbet geçmişini kart çöpüne çeviriyorsa yanlış kanaldasın.
 
-### `dsl` — Model tam yapıyı mı üretecek?
+### `dsl` — Model Tam Yapıyı mı Üretecek?
 Çıktı büyük/tekrar eden/şablonlaşabilir ise DSL sınırı koy: model kompakt
 tarifi üretir, kod yapıyı deterministik derler. Kazanç iki katlı — performans
 ve kontrol. Bedel: DSL'in öngörmediği istek imkansız.
 
-### `feed` — Sohbet mi, akış mı?
+### `feed` — Sohbet mi, Akış mı?
 Kullanıcı ne isteyeceğini biliyorsa sohbet. Sistem kullanıcıyı tanıyor ve
 sıradaki işi kendisi bulabiliyorsa akış: agent hazırlar (taslak, özet, çözüm
 önerisi), kullanıcı onaylar / düzenler / geçer / sohbete atlar. Üç kulvar:
@@ -50,7 +50,7 @@ Hiçbiri sunucu/model/API anahtarı gerektirmez.
 Her tool testi ÇİFT iddia kurar: dönüş değeri (modelin gördüğü) + yan etki
 (kullanıcının gördüğü).
 
-### `kurulum` — Yeni projede başlat
+### `kurulum` — Yeni Projede Başlat
 ```bash
 npm view @copilotkit/react-core@<sürüm> dependencies.@ag-ui/client   # TAM sürümü al
 npm i @copilotkit/react-core@<sürüm> @ag-ui/client@<pin> @ag-ui/core@<pin> zod

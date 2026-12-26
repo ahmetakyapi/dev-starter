@@ -13,6 +13,9 @@ karardır.
 **İlke: her ekran "şimdi ne yapayım?" sorusuna tek ve görünür bir cevap verir;
 geri kalan her şey o cevaba yer açmak için sakinleşir.**
 
+Sıra hep aynıdır: **ekranın işi → katalogla eşleme → kod → ekran görüntüsünden
+eleştiri**. Katalogda olanı yeniden yazmak hatadır.
+
 Bu skill ne kurulacağına karar verir. Nasıl davranacağı `interaction-craft`,
 hareketin duygusu `motion-design`, tanıtım sayfası `design-taste-frontend`,
 yön ve palet seçimi `~/dev-starter/knowledge/design-directions.md`.
@@ -63,6 +66,12 @@ sonraki oturum, `frontend` ve Gate ekranı ona göre kurar ve denetler:
 **Birincil Eylem**: "Siparişi Onayla"
 **Sıradaki Adım**: onaylanan satır söner, sıradaki kendiliğinden açılır
 **Durumlar**: boş: "Bugünlük bu kadar" · yükleniyor: üç satır iskelet · hata: satırda neden + yeniden dene · bitti: günün özeti
+**Bileşenler**:
+
+| İş / Parça | Katalog Bileşeni | Neden (ve neden komşusu değil) | Durumlar |
+|---|---|---|---|
+| Onay | `approval-card` | ne ve sonucu yan yana; `confirm` diyaloğu bağlamı örter | dolu, yükleniyor, hata |
+| Gecikme özeti | YOK → yeni, katalogda bekleme süresine göre gruplayan parça yok | | boş, dolu |
 ```
 
 `## Ekran Detayları` başlığı şarttır, denetim yalnız onun altını okur. "Sıradaki
@@ -71,7 +80,7 @@ Adım" birincil eylemden SONRA ne olacağını söyler.
 Beşini ürün belgelerinden ve koddan doldur. Yalnız oradan çıkmayanı sor. "Ne
 için geldi" satırında iki fiil varsa ekran ikidir ya da biri ikincildir.
 
-Var olan ekranda önce gerçekten aç ve bak (1440 ve 390). Sonra şunu yaz: göz
+Var olan ekranda önce gerçekten aç ve bak (390, 834 ve 1440). Sonra şunu yaz: göz
 ilk nereye gidiyor, oraya mı gitmeliydi?
 
 Var olan durum "var" diye geçilmez. Boş, yükleniyor, hata ve bitti için ekranda ne
@@ -102,7 +111,42 @@ Listesi, Adım Akışı, Durum Çizgisi, Form, Tanıtım Sayfası olur; hiçbiri
 
 Kalıbın yönlendirme tarafı (adım, durum, hata, bitiş) `reference/guidance.md`.
 
-## 3. Kur — Dikkat Bütçesi
+### Referans Araştır
+
+Yeni bir ekran türü kurulurken o türden en az üç örneğe bak. Önce katalog (§ 3,
+madde 1): uyan hazır örnekler bu üçe sayılır. Biri işe tam uyuyorsa onu kur, web'e
+çıkma. Uymuyorsa ya da üçten azsa kalanını ürünün kendi alanından ve komşu alandan
+tamamla. Her birinden yalnız **ölçü, yerleşim ve davranış**
+alınır: sütun sayısı, yoğunluk, birincil eylemin yeri, genişlik küçülünce ne
+olduğu, boş ve hata durumu. Kod, metin, görsel ve marka alınmaz. Referansın adı
+ve adresi depoya yazılmaz; yalnız ölçülen karar yazılır. Erişemediysen bunu söyle.
+
+## 3. Katalogla Eşle
+
+Künyedeki her iş ve parça, koddan önce tabloda bir satır olur.
+
+1. **Bütün ekran ya da bölüm:** önce hazır örnekler:
+   `grep -i "<iş sözcüğü>" ~/dev-starter/storybook/stories/examples/catalog.ts`
+   (`llms.txt`nin örnek bölümü aynı ekranları listeler). Uyan varsa projeye göre iki yol:
+   - Projede `components.json` varsa: `npx shadcn@latest add https://dev-starter-storybook.vercel.app/r/<id>.json`.
+     Var olan dosyanın üstüne yazmayı sorarsa hayır de, `--overwrite` verme; farkı oku ve elle birleştir.
+     Komut `app/dev-starter.css`i de getirir ve oradaki palet projeninkinin önüne geçer: projenin
+     kendi rengi varsa o dosyanın en altına `:root:root` içinde `--primary` ailesini yaz (koyu tema ayrı).
+   - Yoksa (şablondan açılan proje): `shadcn init` çalıştırma, token dosyanı değiştirir. Aynı satırdaki
+     `source.file`ı (yol `~/dev-starter/` köküne göre) oku, göreli ve `@/` import'larıyla birlikte `components/` altına al; eksik kütüphane
+     bileşenlerini `add-ui.mjs` ile kur, örnek metni `lib/content.ts`ine kendi metninle yaz. Landing
+     şablonunda bölüm çoğu zaman zaten vardır (`components/sections/`): önce oraya bak.
+2. **Parça:** `grep -i -B3 "<iş sözcüğü>" ~/dev-starter/snippets/ui/registry.json`
+   (ya da `llms.txt`de aynı arama; iki dosya da bütünüyle okunmaz). İki aday
+   varsa `~/dev-starter/guides/10-component-library.md` → "Ne Zaman, Ne Zaman Değil".
+3. Projenin kendi primitifi varsa hücreye dosya yolu yazılır
+   (`components/ui/panel.tsx`).
+4. Hiçbiri uymuyorsa `YOK → yeni, <gerekçe>`. "Biraz farklı görünsün" gerekçe
+   değildir; token ve prop ile uyarlanır.
+
+`screen-check` tablodaki her adı katalogda arar; uydurulan ad ✗ olur.
+
+## 4. Kur — Dikkat Bütçesi
 
 Bir ekranda dikkat sınırlıdır; nereye harcandığını sen seçersin.
 
@@ -122,14 +166,18 @@ Bir ekranda dikkat sınırlıdır; nereye harcandığını sen seçersin.
    tonda, metni aynı ailenin koyusunda. Ekranı griye çevir: hâlâ okunuyorsa doğru.
 5. **Hizalama tek çizgi.** Etiketler bir sütunda, değerler bir sütunda; ikonlu
    ve ikonsuz değer aynı yerden başlar.
-6. **Hiyerarşi tonla.** Uygulama içinde başlık gövdeden az büyüktür; güçlü,
+6. **Yazım tek düzen.** Başlık, alt başlık, soru başlığı, boş durum başlığı ve buton Title
+   Case ("Kayıtlı Adres Yok"); altındaki açıklama cümledir. İki satırlı başlıkta ikinci satır
+   da öyle: "Uygulamana Gereken Her Şey / Fikirden Yayına Kadar".
+7. **Hiyerarşi tonla.** Uygulama içinde başlık gövdeden az büyüktür; güçlü,
    gövde ve soluk üç ton yeter. Büyük punto sayı ve tarihe kalır.
-7. **Hareket bir soruya cevap verir.** "Nereden geldi, nereye gitti, ne
+8. **Hareket bir soruya cevap verir.** "Nereden geldi, nereye gitti, ne
    değişti?" Cevap vermiyorsa yok. Sık yapılan işlerde (menü, arama, klavye)
    animasyon beklemedir.
 
 Renk için: marka rengi varsa palet göz kararıyla türetilmez. Yoksa projenin var olan
-token'ları kalır; yeni projede `signature` paletiyle başla ve bunu teslimde söyle.
+token'ları kalır; yeni projede palet ürün türüne göre seçilir (`~/dev-starter/guides/00-brand-identity.md` § 2);
+seçilmemişse öner, nedenini teslimde söyle.
 Hata ve uyarı rengi betikten değil, şablonun `--danger` / `--warning` token'larından gelir.
 
 ```bash
@@ -155,10 +203,12 @@ gerekçesi varsa kalır; gerekçeyi yazamıyorsan çıkar:
 - dört sayılık istatistik şeridi, sayılar doğrulanamıyorken
 - her bölümün kaydırınca aynı biçimde aşağıdan gelmesi
 
-## 4. Eleştir — Kendi Ekran Görüntüne
+## 5. Eleştir — Kendi Ekran Görüntüne
 
-Kod bitince ekranı aç, 1440 ve 390'da, iki temada görüntüsünü al ve başka
-birinin işi gibi bak. Sırayla sor:
+Kod bitince ekranı aç, 390, 834 ve 1440'ta, iki temada görüntüsünü al (altı
+görüntü) ve başka birinin işi gibi bak. Kenar çubuğu olan ekrana bir de 1024'te
+bak: içeriğe 768 px kalır, `lg:` ızgarası orada sıkışır (`@container` kullan). Önce ekranın işi yapılıyor mu, sonra
+işçilik. Sırayla sor:
 
 1. **Üç saniye.** Görüntüye kısa bak: ne ekranı, ne yapmam isteniyor? İkisini
    söyleyemiyorsan hiyerarşi kurulmamış.
@@ -175,27 +225,28 @@ birinin işi gibi bak. Sırayla sor:
 Sonra makineye sor; gözün alıştığını o yakalar:
 
 ```bash
-node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check          # künye + kod
+node ~/dev-starter/machine/skills/designer-eye/scripts/screen-check.mjs --check          # künye + kod (küçük düzeltmede --changed ekle)
 node ~/dev-starter/machine/skills/interaction-craft/scripts/behavior-scan.mjs app components
 ```
 
 `screen-check` künyenin eksiğini, genel etiketi ("Tamam", "Gönder"), çıkışsız hatayı,
 "Emin misiniz?"i, ikinci birincil butonu ve künyede olup kodda olmayan eylemi bulur.
+Eşleme tablosunda katalogda olmayan bileşen adını da bulur.
 Yerleşimi ve zevki ölçmez; onlar yukarıdaki beş sorudur. Kasıtlı satır: `ekran-ok: <neden>`.
 
 Bulduğunu düzelt, yeniden çek. Düzeltecek bir şey kalmayınca dur; ikinci
 turda yalnız zevk değiştiriyorsan zaten bitmiştir.
 
-## 5. Teslim
+## 6. Teslim
 
 Dört şey, kısa: **karar** (hangi kalıp, neden, neyden vazgeçildi), **ekran**
 (görüntü ya da adres), **sıradaki öneri** (varsa tek), **Doğrulayamadıklarım**
 (gerçek cihaz, gerçek veri, ekran okuyucu). Kod dökümü ve seçenek listesi yok.
 
 Bitti: künye yazıldı ve ekranla aynı şeyi söylüyor, `screen-check --check` 0 döndü, ekranda tek birincil eylem var, boş/yükleniyor/hata/
-bitiş durumları çizildi, iki genişlik ve iki temada gerçekten bakıldı.
+bitiş durumları çizildi, eşleme tablosu ekranla aynı, üç genişlik ve iki temada gerçekten bakıldı.
 
-## 6. Kaçınılacak Hatalar
+## 7. Kaçınılacak Hatalar
 
 Her düzeltme tarihli tek satırla girer.
 

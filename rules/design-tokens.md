@@ -334,7 +334,7 @@ Yeni tema olusturmak icin: `templates/docs/DESIGN.template.md`
 # 1. Token ihlali — hardcoded renk / raw Tailwind scale
 grep -rn --include="*.tsx" --include="*.ts" --include="*.css" \
   -E '#[0-9a-fA-F]{3,8}|bg-white|bg-black|text-white|text-black|text-gray-|bg-gray-|border-gray-' \
-  src/ --exclude-dir=node_modules
+  app components   # `src/` kullanan projede: src/app src/components
 
 # 2. dark: varyantı ve framer-motion (yeni tech stack'te olmamalı)
 grep -rn --include="*.tsx" -E 'dark:|from .framer-motion' app components

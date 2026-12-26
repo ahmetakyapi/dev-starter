@@ -1,4 +1,4 @@
-# Kinetik yazı — dev kelime
+# Kinetik Yazı — Dev Kelime
 
 Bir perdenin tek kelimesi çerçeveyi doldurur ("Manşetler", "Rapor Hazır",
 sembol). Küçük açıklama altyazıda ya da künyede kalır; ikisi aynı şeyi
@@ -23,7 +23,7 @@ kinetic(ctx, word, { x: cx, y: cy + size * 0.36, size, family, color: pal.ink, t
 - Dönen kelimeler (bekleyen perde): her 1,9 sn'de bir, `slot = floor(since / 1.9)`;
   düşen öğelerin yoluyla kesişmeyen bir bantta.
 
-## Kelimeyi parça parça çizmek: kerning tuzağı
+## Kelimeyi Parça Parça Çizmek: Kerning Tuzağı
 
 Harf harf giriş, söylenen/söylenmemiş iki renk, kırpılmış silme — hepsinde
 koşu parçalara bölünür ve her parçanın x'i gerekir.
@@ -55,7 +55,7 @@ koşu parçalara bölünür ve her parçanın x'i gerekir.
   puntoda ölç, dönüşümle büyüt — ilerlemeler puntoyla tam orantılı değil
   (ipuçlama, alt piksel konumlama), her karede başka puntoda ölçülen x'ler titreyebilir.
 
-## Şarkı sözü (karaoke)
+## Şarkı Sözü (karaoke)
 
 Sözcük düzeyinde zamanlanmış söz (`music-video.md`) kinetik yazıyla
 oynanırken. Kurallar (kaynak: mexicat/pdoom-video, MIT):

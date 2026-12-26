@@ -1,5 +1,8 @@
 # Entrance & Exit Patterns
 
+> Sahne içi tarifler. Arayüz bileşeninde (buton, katman, liste, bekleme) sayı ve
+> davranış `interaction-craft` skill'inden gelir; çelişirse o geçerlidir.
+
 ## Entrance Strategies
 
 ### 1. Direct Entrance (Slide In)

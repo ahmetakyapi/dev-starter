@@ -33,7 +33,7 @@ Ders kitabı gibi değil, basın bülteni gibi hiç değil.
   Çıkardığın ifadeleri sayma ve alıntılama, çünkü not metnin içinde durur ve
   silinen övgüyü geri taşır.
 
-## Tatsızlık Da Hatadır
+## Tatsızlık da Hatadır
 
 Hatası ayıklanmış ama kimsenin hatırlamayacağı metin teslim edilmez. 13 Aralık
 2026'da ahmetakyapi.com yazıları tam böyle oldu: temizlik, yaşanan olayları ve
@@ -220,11 +220,11 @@ bir şey kanıtlamaz; işaret olan kalıpların birlikte gelmesi.
 
 ## Akış
 
-### Denetim modu (değiştirmeden)
+### Denetim Modu (değiştirmeden)
 Her yazı için: ses puanı (1-5), en kötü 5 cümle ve önerilen hali, kalıp
 sayımı (yukarıdaki tablolardan), dayanaksız iddialar listesi, başlık önerisi.
 
-### Düzenleme modu
+### Düzenleme Modu
 1. Yazıyı ve ilgili kaynağı (projenin kodu, commit geçmişi, README) oku.
    Yazıdaki her sayıyı ve iddiayı kaynağa karşılaştır; tutmayanı işaretle.
 2. Önce **yapı**: yazının tek bir sorusu var mı? Bölümler o soruya hizmet
@@ -235,7 +235,7 @@ sayımı (yukarıdaki tablolardan), dayanaksız iddialar listesi, başlık öner
    karakter, tek cümle, tıklatan ama abartısız), okuma süresi.
 6. Değişiklik özeti: her yazı için 3-5 madde, "ne değişti, neden".
 
-### Arayüz metni modu
+### Arayüz Metni Modu
 Sözlük dosyalarını (`lib/i18n/dictionaries/*`) ya da bileşenlerdeki metni
 tara (`node ~/dev-starter/scripts/scan-casing.mjs <yol> --fix-suggest`
 rol rol Title Case'i bulur; komşu metinler çelişiyorsa "karar yok" der, sen

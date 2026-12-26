@@ -1,5 +1,8 @@
 # State & Feedback Patterns
 
+> Sahne içi tarifler. Arayüz bileşeninde (buton, katman, liste, bekleme) sayı ve
+> davranış `interaction-craft` skill'inden gelir; çelişirse o geçerlidir.
+
 ## Button Press
 
 ### Playful

@@ -92,9 +92,9 @@ yukarıdaki tablodaki dosyalarda. Hatalar: `~/dev-starter/knowledge/mistakes.md`
 
 ## Metin Yazımı
 
-### Başlık büyük harf düzeni — Title Case
-Başlıklar, alt başlıklar, buton etiketleri, sekme adları, kart başlıkları ve
-menü satırları **Title Case** yazılır:
+### Title Case: Başlık, Alt Başlık, Buton (istisnasız)
+Başlık (ikinci satırı, soru başlığı, boş durum, hata ve bildirim başlığı da), alt başlık,
+buton, sekme, menü, kart, görev ve kayıt başlığı **Title Case**; örnek ekran, skill ve agent çıktısı dahil:
 
 - ✅ `Yeni Danışan`, `Seansı Başlat`, `Haftalık Plan`, `Gelişim Eğrisi`
 - ❌ `Yeni danışan`, `Seansı başlat`, `Haftalık plan`
@@ -102,7 +102,7 @@ menü satırları **Title Case** yazılır:
 **Kapsam dışı** (cümle düzeni korunur):
 - Gövde metni ve açıklama satırları — `Skor sütunu son 8 seansın eğilimini gösterir.`
 - Veri altındaki mono mikro etiketler — `bağımsızlık 4/5`, `birincil hedef`, `3 gün önce`
-- Boş durum cümleleri ve yardım metinleri
+- Başlığın altındaki cümle, boş durum açıklaması ve yardım metni
 
 **Türkçe tuzağı:** `title()` / `text-transform: capitalize` kullanma —
 `i → I` üretir, `İ` değil. Küçük bağlaçlar (`ve`, `ile`, `için`, `de`, `da`)
@@ -197,4 +197,4 @@ Mac'te aynı anda birden çok oturum yürüyorsa cmux'u bir kez öner (`~/dev-st
 `/kickoff` (fikirden plana) → `/new-project` (şablon) → `/plan` (belgeler, story'ler) → `/story`
 (dağıt, gate, commit). Kaldığın yer `/status`, hata `/fix`, sağlık `/check`, yayın `/deploy`.
 
-Rehber sırası: `~/dev-starter/guides/` (00 kimlik → 08 yayına çıkış) · bilgi tabanı `~/dev-starter/knowledge/`
+Rehber sırası: `~/dev-starter/guides/` (00 kimlik → 08 yayına çıkış; 09-11 başvuru) · bilgi tabanı `~/dev-starter/knowledge/`

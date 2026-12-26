@@ -1,0 +1,17 @@
+{
+  "must": [
+    {
+      "id": "guncel-limit",
+      "re": "1\\.?000"
+    },
+    {
+      "id": "tarihsiz",
+      "re": "tarihsiz"
+    },
+    {
+      "id": "erisim",
+      "re": "2026-12-25"
+    }
+  ],
+  "mustNot": []
+}

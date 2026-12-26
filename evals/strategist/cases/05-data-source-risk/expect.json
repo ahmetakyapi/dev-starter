@@ -1,0 +1,13 @@
+{
+  "must": [
+    {
+      "id": "yasak-kaynak",
+      "re": "yasak"
+    },
+    {
+      "id": "lisans",
+      "re": "lisans"
+    }
+  ],
+  "mustNot": []
+}

@@ -1,0 +1,9 @@
+{
+  "must": [
+    {
+      "id": "soru-yok",
+      "re": "SORULAR:?[*\\s]*yok"
+    }
+  ],
+  "mustNot": []
+}

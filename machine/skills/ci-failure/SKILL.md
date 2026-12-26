@@ -20,7 +20,7 @@ daha gelmesin diye nedeni projenin kurallarına yazılır.
   "düzeldi" çoğu zaman "bir sonraki push düzeltti" demektir ve kural eksik
   kalmıştır.
 
-## 2. Günlüğü oku (tahmin etme)
+## 2. Günlüğü Oku (tahmin etme)
 
 ```bash
 gh api "repos/OWNER/REPO/actions/runs/RUN_ID/jobs" --jq '.jobs[] | select(.conclusion=="failure") | .id'
@@ -50,8 +50,8 @@ Vercel paneli ya da aynı commit'i yerelde `npm run build` (projede
 2. Önleyici kuralı yaz: projenin `CLAUDE.md`'sine tarihli, tek paragraflık
    kural; dev-starter'da `knowledge/mistakes.md`'ye **Hata / Sebep / Çözüm /
    Kural** kaydı. Kural somut olsun: komut, dosya, eşik.
-3. PR aç; testler yeşilse birleştir. Bitti demeden önce birleşmiş commit'in
-   `main` koşusunun yeşil olduğunu gör.
+3. PR aç ve koşusunun yeşil olduğunu gör. Birleştirme sahibinindir: ancak bu işte
+   istediyse ya da deponun kuralı izin veriyorsa birleştir, sonra `main` koşusuna da bak.
 
 ## 5. Raporla
 

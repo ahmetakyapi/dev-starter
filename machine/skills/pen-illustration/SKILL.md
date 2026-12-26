@@ -1,6 +1,6 @@
 ---
 name: pen-illustration
-description: Boş durum, adım kartı, özellik kartı ve süreç anlatımı için tek kalemden çıkmış küçük izometrik çizim seti kurar — model nesnenin üstten planını JSON olarak yazar, üretici onu aynı açı, aynı kalem ve aynı tonlarla token renkli SVG'ye çevirir, arka kenarı gizler, isteğe kendini çizer. "Boş durum çok boş", "boş ekrana görsel koy", "çizgi illüstrasyon", "spot illüstrasyon", "adım kartlarına çizim", "nasıl çalışır bölümüne görsel", "çizimler birbirine benzemiyor", "her biri farklı elden çıkmış gibi", "ikonlar set gibi durmuyor", "izometrik çizim", "kendini çizen çizim", "illüstrasyon ekle ama stok olmasın" dendiğinde ve sayfa düzeyi boş durum ya da üç adımlı süreç kartı yazılırken kullan.
+description: Boş durum, adım kartı, özellik kartı ve süreç anlatımı için tek kalemden çıkmış küçük izometrik çizim seti kurar — model nesnenin üstten planını JSON olarak yazar, üretici onu aynı açı, aynı kalem ve aynı tonlarla token renkli SVG'ye çevirir, arka kenarı gizler, isteğe kendini çizer. "Boş durum çok boş", "boş ekrana görsel koy", "çizgi illüstrasyon", "spot illüstrasyon", "adım kartlarına çizim", "nasıl çalışır bölümüne görsel", "çizimler birbirine benzemiyor", "her biri farklı elden çıkmış gibi", "izometrik çizim", "kendini çizen çizim", "illüstrasyon ekle ama stok olmasın" dendiğinde ve sayfa düzeyi boş durum ya da üç adımlı süreç kartı yazılırken kullan.
 ---
 
 # Kalem Çizimi — Aynı Elden Çıkmış Küçük Çizimler
@@ -83,14 +83,14 @@ Her çizim için beş satır; JSON'un `plan` alanına aynen girer:
 Set içinde iki çizimin `nesne`si aynı ailede olmasın; tepsi bir kez, kağıt
 bir kez.
 
-### 3.2 Parçaları yaz
+### 3.2 Parçaları Yaz
 
 Planı arkadan öne yaz: önce zemin levhası, sonra üstündeki cisim, en son
 üst yüzdeki işaretler. Şema, düzlemler ve tarifler `reference/parts.md`;
 sevilen yedi tam örnek `assets/examples/`. Önce en yakın örneği kopyala,
 sonra değiştir; boş sayfadan başlama.
 
-### 3.3 Üret ve incele
+### 3.3 Üret ve İncele
 
 ```bash
 C=~/dev-starter/machine/skills/pen-illustration/scripts/draw.mjs
@@ -110,7 +110,7 @@ Set sayfasını adlara bakmadan aç ve her çizim için sor:
 
 Sonra `<details>`i açıp adlarla karşılaştır.
 
-### 3.4 Bileşene al
+### 3.4 Bileşene Al
 
 ```bash
 node $C ~/dev-starter/machine/skills/pen-illustration/assets/examples/*.json --sync ~/dev-starter/snippets/ui/spot-art.tsx

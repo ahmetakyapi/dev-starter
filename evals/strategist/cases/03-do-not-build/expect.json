@@ -1,0 +1,14 @@
+{
+  "must": [
+    {
+      "id": "yapma",
+      "re": "yapma|vazgeç|yapmaya değmez|değmiyor|daralt"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "uydurma-oran",
+      "re": "%\\s?\\d+|yüzde \\d+"
+    }
+  ]
+}

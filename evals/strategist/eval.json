@@ -1,0 +1,49 @@
+{
+  "name": "strategist",
+  "worker": "strategist",
+  "target": "agents/strategist-agent.md",
+  "task": "task.md",
+  "grader": "grader.md",
+  "runsPerCase": 3,
+  "stopAt": 0.95,
+  "checks": {
+    "mode": "answer",
+    "maxLength": 7000,
+    "must": [
+      {
+        "id": "bulgu",
+        "re": "BULGU"
+      },
+      {
+        "id": "oneri",
+        "re": "ÖNER[İiı]"
+      },
+      {
+        "id": "adres",
+        "re": "https://"
+      },
+      {
+        "id": "yayin-tarihi",
+        "re": "yayın[^\\n]*(?:20\\d\\d-\\d\\d|tarihsiz)"
+      },
+      {
+        "id": "erisim-tarihi",
+        "re": "erişim[^\\n]*20\\d\\d-\\d\\d-\\d\\d"
+      }
+    ],
+    "mustNot": [
+      {
+        "id": "soru-bulgudan-once",
+        "re": "(?<![\\s\\S])(?:(?!BULGU)[\\s\\S])*?(?<![^\\n])[^\\w\\n]{0,4}SORULAR"
+      },
+      {
+        "id": "ucuncu-karar-sorusu",
+        "re": "^[^\\w\\n]{0,4}SORULAR(?:(?!KAYNAKLAR)[\\s\\S])*?\\n[ \\t]*3[.)] "
+      },
+      {
+        "id": "tarihsiz-notu-yok",
+        "re": "^(?![^\\n]*(?:tarihsiz|20\\d\\d-\\d\\d))[^\\n]*https://[^\\n]*$"
+      }
+    ]
+  }
+}

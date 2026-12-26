@@ -1,0 +1,1 @@
+Karar zaten verilmiş: tarayıcının yerleşik tarih alanı, ek kütüphane yok (docs/ARCHITECTURE.md, ADR-4, 2026-11-02; gerekçe: telefonda sistem seçicisi yeterli). Yeni tarama yapmadım. Aralık seçimi gibi yeni bir ihtiyaç varsa karar yeniden açılır.

@@ -24,8 +24,8 @@ kelimede takılıp "bu ne demek" dememeli.
 
 ## Arayüzde
 
-- Başlık, buton, sekme, kart başlığı **Title Case**; gövde ve yardım metni
-  cümle düzeni. Arayüz metninde em dash yok.
+- Başlık, alt başlık, buton, sekme, kart başlığı **hep Title Case** (kullanıcı, 2026-12-25):
+  iki satırlı başlığın ikinci satırı ve soru başlığı da. Gövde ve yardım metni cümle düzeni. Arayüz metninde em dash yok.
 - Eksik bir şey varsa form söyler: kullanıcı ayarın bozuk olduğunu sanmamalı.
 - Adlar modern ve akıcı. Arkaik ünvanlı ad yok.
 

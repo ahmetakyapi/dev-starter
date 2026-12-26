@@ -1,19 +1,28 @@
 #!/usr/bin/env node
 /**
  * Ekran denetimi: künye (koddan önce verilen karar) ile kodun kalıplara uyumu.
- * Skill: machine/skills/designer-eye/SKILL.md § 1 ve § 4.
+ * Skill: machine/skills/designer-eye/SKILL.md § 1, § 3 ve § 5.
  *
  * Kullanım:
  *   node screen-check.mjs [yol...]          varsayılan: app components (yoksa .)
  *   --kunye <dosya>                          varsayılan: docs/SCREENS.md (varsa)
  *   --ekran <ad ya da /adres>                yalnız bu ekranın künyesi
+ *   --changed                                yalnız HEAD'e göre değişen dosyalar. Künye yalnız yeni bir
+ *                                            sayfa (page.tsx) eklendiyse ya da SCREENS.md değiştiyse aranır:
+ *                                            küçük düzeltme, eski ekranların borcunu ödemez. Bakılan
+ *                                            künyeler: satırı değişenler ve yeni sayfanın adresini taşıyan.
  *   --yalniz-kunye | --json | --check | --self-test
+ *
+ * Künyedeki eşleme tablosunun "Katalog Bileşeni" adları registry.json ve llms.txt
+ * ve örnek ekran kataloğunda ya da projede dosya yolu olarak aranır.
  *
  * ✗ kesin (--check düşürür), ? bağlama bak. Kasıtlı satır: `ekran-ok: <neden>`.
  * Bağımlılık yok, ağ yok, dosya yazmaz.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 /** reference/patterns.md başlıkları; health-check ikisinin aynı olduğunu sınar. */
 export const KALIPLAR = ["İki Tonlu Kabuk", "Sade Liste Satırı", "İçerik + Özellik Paneli", "Tek Soruluk Başlangıç", "Soru Solda, Sonuç Sağda", "Onay Kartı", "Üç Sayı ve İstisna", "Künyeli Vitrin", "Yenilik Kartı"];
@@ -29,6 +38,15 @@ const SIRA_ETIKET = new Set(["devam", "devam et", "ileri", "sonraki"].map(low));
 /** Köşeli ayraçta kalan şablon metni; bağlantı ve `/orders/[id]` rotası değildir. */
 const YER_TUTUCU = /(?<!\/)\[[^\]]+\](?!\()/;
 
+/** Catalog names: component registry, example catalog ids and every /r/<name>.json listed in llms.txt. */
+export function katalogAdlari(kok = fileURLToPath(new URL("../../../../", import.meta.url))) {
+  const registry = JSON.parse(readFileSync(path.join(kok, "snippets/ui/registry.json"), "utf8"));
+  const read = (file, re) => (existsSync(path.join(kok, file)) ? [...readFileSync(path.join(kok, file), "utf8").matchAll(re)].map((m) => m[1]) : []);
+  const listed = read("storybook/public/llms.txt", /\/r\/([\w-]+)\.json/g).filter((x) => x !== "registry");
+  const examples = read("storybook/stories/examples/catalog.ts", /^\s*\{\s*id:\s*"([\w-]+)"/gm);
+  return new Set([...[...registry.items, ...(registry.templateItems ?? [])].map((x) => x.name), ...listed, ...examples]);
+}
+
 export function kunyeOku(md) {
   const out = [];
   let cur = null;
@@ -38,10 +56,11 @@ export function kunyeOku(md) {
     if (/^\s*```/.test(line)) fence = !fence;
     if (fence) return;
     const h2 = line.match(/^##\s+(.+)/);
-    if (h2) { icinde = /ekran detay/i.test(h2[1].toLocaleLowerCase("tr")); cur = null; return; }
+    if (h2) { if (cur) cur.bitis = i + 1; icinde = /ekran detay/i.test(h2[1].toLocaleLowerCase("tr")); cur = null; return; }
     if (!icinde) return;
     const h3 = line.match(/^###\s+(.+)/);
-    if (h3) { cur = { ad: h3[1].trim(), satir: i + 1, alan: {} }; out.push(cur); return; }
+    if (h3) { if (cur) cur.bitis = i + 1; cur = { ad: h3[1].trim(), satir: i + 1, alan: {}, tablo: [] }; out.push(cur); return; }
+    if (cur && /^\s*\|/.test(line)) { cur.tablo.push({ satir: i + 1, huc: line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((x) => x.trim()) }); return; }
     const f = cur && line.match(/^\s*(?:-\s+)?\*\*([^*:]+):?\*\*:?\s*(.*)$/);
     if (f) cur.son = f[1].trim(), cur.alan[cur.son] = f[2].trim();
     else if (cur?.son && /^\s*-\s+/.test(line)) cur.alan[cur.son] = `${cur.alan[cur.son]} ${line.trim()}`.trim();
@@ -49,10 +68,38 @@ export function kunyeOku(md) {
   return out;
 }
 
-export function kunyeDenetle(ekranlar, dosya = "docs/SCREENS.md") {
+/** Mapping table check: every component name must exist; "YOK" needs a reason. */
+function eslemeDenetle(e, katalog, ekle) {
+  const bas = e.tablo.findIndex((r) => r.huc.some((h) => low(h) === low("Katalog Bileşeni")));
+  if (bas < 0) return ekle("?", "kunye-esleme-yok", "Eşleme tablosu yok; her parçayı katalogla eşle (designer-eye § 3).", e.satir);
+  const sutun = (ad) => e.tablo[bas].huc.findIndex((h) => low(h).startsWith(low(ad)));
+  const [ad, neden, durum] = ["Katalog Bileşeni", "Neden", "Durumlar"].map(sutun);
+  const satirlar = e.tablo.slice(bas + 1).filter((r) => !r.huc.every((h) => /^:?-*:?$/.test(h)));
+  if (!satirlar.length) ekle("✗", "kunye-bilesen-ad", "Eşleme tablosu boş.", e.tablo[bas].satir);
+  for (const r of satirlar) {
+    const hucre = r.huc[ad] ?? "";
+    if (!hucre) { ekle("✗", "kunye-bilesen-ad", '"Katalog Bileşeni" boş; adı ya da "YOK → yeni, gerekçe" yaz.', r.satir); continue; }
+    if (YER_TUTUCU.test(hucre)) { ekle("✗", "kunye-yer-tutucu", "Eşleme satırı hâlâ şablon metni.", r.satir); continue; }
+    if (/^`?yok\b/i.test(hucre)) {
+      const gerekce = hucre.replace(/^`?yok`?\s*(→|->)?\s*(yeni)?[\s,:;()-]*/i, "") || r.huc[neden];
+      if (!gerekce) ekle("✗", "kunye-bilesen-yok", '"YOK" gerekçesiz; neden hiçbir katalog bileşeni uymuyor?', r.satir);
+      continue;
+    }
+    const tirnakli = [...hucre.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+    for (const x of tirnakli.length ? tirnakli : hucre.split(/\s*[+,]\s*/)) {
+      // A path points at the project's own primitive; it has to exist on disk.
+      if (x.includes("/") ? !existsSync(x) : !katalog.has(x))
+        ekle("✗", "kunye-bilesen-ad", `"${x}" katalogda ya da projede yok; registry.json'daki adı yaz ya da "YOK → yeni, gerekçe".`, r.satir);
+    }
+    if (!r.huc[neden] || !r.huc[durum]) ekle("?", "kunye-bilesen-bos", '"Neden" ya da "Durumlar" boş.', r.satir);
+  }
+}
+
+export function kunyeDenetle(ekranlar, dosya = "docs/SCREENS.md", katalog = katalogAdlari()) {
   const b = [];
   for (const e of ekranlar) {
-    const ekle = (sev, id, msg) => b.push({ sev, id, dosya, satir: e.satir, ekran: e.ad, msg });
+    const ekle = (sev, id, msg, satir = e.satir) => b.push({ sev, id, dosya, satir, ekran: e.ad, msg });
+    eslemeDenetle(e, katalog, ekle);
     for (const a of ALANLAR) {
       const v = e.alan[a];
       if (!v) ekle("✗", "kunye-eksik", `"${a}" yazılmamış; karar koddan önce verilir.`);
@@ -137,7 +184,35 @@ const IYI = `## Ekran Detayları
 **Birincil Eylem**: "Nakli Başlat"
 **Sıradaki Adım**: bitince yerine yeni kart gelir
 **Durumlar**: boş: tarih sorulur · yükleniyor: iskelet · hata: yeniden dene · bitti: özet
+**Bileşenler**:
+
+| İş / Parça | Katalog Bileşeni | Neden (ve neden komşusu değil) | Durumlar |
+|---|---|---|---|
+| Sıradaki iş | \`approval-card\` | tek karar; liste değil | boş, yükleniyor, hata, dolu |
+| Yol | YOK → yeni, evden eve yol katalogda yok | özel | dolu |
 `;
+
+/** Uncommitted work: `files` changed or new, `added` new only (paths relative to the current folder). */
+function changedFiles() {
+  const git = (...a) => execFileSync("git", ["-c", "core.quotePath=false", ...a], { encoding: "utf8", maxBuffer: 64e6 }).split("\0").filter(Boolean);
+  const diff = (filter) => git("diff", "HEAD", "--name-only", "--relative", "-z", `--diff-filter=${filter}`);
+  const added = [...diff("A"), ...git("ls-files", "-z", "--others", "--exclude-standard")];
+  return { files: [...new Set([...diff("CMR"), ...added])], added };
+}
+/** Address of a page file: "app/(app)/reports/page.tsx" → "/reports". */
+const routeOf = (file) => `/${file.replace(/^(.*\/)?app\//, "").split("/").slice(0, -1).filter((part) => !/^[(@]/.test(part)).join("/")}`;
+const newPages = (added) => added.filter((f) => /(^|\/)app\/(.+\/)?page\.(tsx|jsx)$/.test(f));
+/** Line numbers a change touched in the new file, from `git diff -U0`. */
+export const touchedLines = (diff) => [...diff.matchAll(/^@@ -\S+ \+(\d+)(?:,(\d+))? @@/gm)].flatMap(([, at, n]) => Array.from({ length: Number(n ?? 1) }, (_, i) => Number(at) + i));
+/** Briefs this change answers for: the ones it edited and the ones of the pages it adds. `missing`: new pages without a brief. */
+export function briefsOfChange(all, lines, added) {
+  const hasRoute = (e, route) => (e.ad.match(/\(([^)]*)\)\s*$/)?.[1] ?? "").split(/[\s,]+/).includes(route);
+  const routes = newPages(added).map(routeOf);
+  const picked = all.filter((e) => lines.some((n) => n >= e.satir && n < (e.bitis ?? Infinity)) || routes.some((route) => hasRoute(e, route)));
+  return { picked, missing: routes.filter((route) => !all.some((e) => hasRoute(e, route))) };
+}
+/** Does this change need a screen brief? A new page does, a colour fix on an old one does not. */
+export const needsBrief = ({ files, added }, brief) => files.includes(brief) || newPages(added).length > 0;
 
 function selfTest() {
   let ok = 0;
@@ -177,6 +252,24 @@ function selfTest() {
   t("bilinmeyen kalıp", boz("Sıradaki Adım + Görev Listesi", "Bento").includes("kunye-kalip"));
   t("eksik durum", boz(/ · bitti.*/, "").includes("kunye-durum"));
   t("iki iş", boz("sıradaki işi bitirmek", "işi bitirmek ve rapor almak").includes("kunye-iki-is"));
+  t("uydurma bileşen adı", boz("approval-card", "approval-kart").includes("kunye-bilesen-ad"));
+  t("iki addan biri yanlış", boz("`approval-card`", "`approval-card` + `yok-boyle-bir-sey`").includes("kunye-bilesen-ad"));
+  t("olmayan proje yolu", boz("`approval-card`", "`components/ui/none.tsx`").includes("kunye-bilesen-ad"));
+  t("YOK gerekçesiz", boz(/YOK → yeni.*\| dolu \|/, "YOK → yeni |  | dolu |").includes("kunye-bilesen-yok"));
+  t("tablo yok", boz(/\*\*Bileşenler\*\*[\s\S]*/, "").join() === "kunye-esleme-yok");
+  t("tabloda yer tutucu", boz("`approval-card`", "[katalog adı]").includes("kunye-yer-tutucu"));
+  t("bileşen ve örnek ekran adları okunur", ["approval-card", "hero-calm"].every((x) => katalogAdlari().has(x)) && !katalogAdlari().has("registry"));
+  const S = "docs/SCREENS.md";
+  t("küçük düzeltme künye istemez", !needsBrief({ files: ["components/ui/Button.tsx", "app/page.tsx"], added: [] }, S));
+  t("yeni sayfa künye ister", needsBrief({ files: ["app/(app)/reports/page.tsx"], added: ["app/(app)/reports/page.tsx"] }, S));
+  t("değişen künye denetlenir", needsBrief({ files: [S], added: [] }, S));
+  const two = `${IYI}\n### Eski (/old)\n**Kim**: [..]\n`;
+  const names = (lines, added) => briefsOfChange(kunyeOku(two), lines, added).picked.map((e) => e.ad);
+  const first = kunyeOku(two)[0];
+  t("yalnız satırı değişen künye", names([first.satir + 1], []).join() === first.ad);
+  t("yeni sayfanın künyesi adresinden bulunur", names([], ["app/(app)/old/page.tsx"]).join() === "Eski (/old)");
+  t("künyesiz yeni sayfa", briefsOfChange(kunyeOku(two), [], ["src/app/reports/page.tsx"]).missing.join() === "/reports");
+  t("diff satırları", touchedLines("@@ -3,0 +4,2 @@ x\n+a\n+b\n@@ -9 +11 @@\n@@ -20,2 +21,0 @@").join() === "4,5,11");
   const ref = new URL("../reference/patterns.md", import.meta.url);
   const adlar = [...readFileSync(ref, "utf8").matchAll(/^## \d+\. (.+)$/gm)].map((m) => m[1].trim());
   t("patterns.md ile aynı", JSON.stringify(adlar) === JSON.stringify(KALIPLAR));
@@ -194,29 +287,42 @@ function main() {
   for (let i = 0; i < a.length; i++) {
     if (a[i] === "--kunye") kunye = a[++i];
     else if (a[i] === "--ekran") ekran = a[++i];
-    else if (["--yalniz-kunye", "--json", "--check"].includes(a[i])) bayrak.add(a[i]);
+    else if (["--yalniz-kunye", "--json", "--check", "--changed"].includes(a[i])) bayrak.add(a[i]);
     else if (a[i].startsWith("--")) { console.error(`Bilinmeyen bayrak: ${a[i]}`); process.exit(2); }
     else yollar.push(a[i]);
   }
   const eksikYol = [...yollar, ...(kunye ? [kunye] : [])].filter((p) => !existsSync(p));
   if (eksikYol.length) { console.error(`Yol yok: ${eksikYol.join(", ")}`); process.exit(2); }
   const kdosya = kunye ?? "docs/SCREENS.md";
-  // Kendi projesinin kökünde koşuyorsa künye şarttır; tek dosya ya da snippet taramasında değil.
-  const kunyeSart = !yollar.length && ["app", "src/app"].some((p) => existsSync(p));
+  // Kendi projesinin kökünde koşuyorsa ya da ekran adıyla sorulduysa künye şarttır; tek dosya ya da snippet taramasında değil.
+  const degisen = bayrak.has("--changed") ? changedFiles() : null;
+  const kunyeBak = !degisen || needsBrief(degisen, kdosya);
+  const kunyeSart = Boolean(ekran) || !yollar.length && ["app", "src/app"].some((p) => existsSync(p));
   const b = [];
   let ekranlar = [];
-  if (existsSync(kdosya)) {
-    ekranlar = kunyeOku(readFileSync(kdosya, "utf8")).filter((e) => !ekran || low(e.ad).includes(low(ekran)));
+  if (!kunyeBak) {
+    // An old screen without a brief is not this change's debt.
+  } else if (existsSync(kdosya)) {
+    const all = kunyeOku(readFileSync(kdosya, "utf8"));
+    ekranlar = all.filter((e) => !ekran || low(e.ad).includes(low(ekran)));
+    // A brief file that is itself new is checked whole; in an old one only this change's screens are.
+    if (degisen && !ekran && !degisen.added.includes(kdosya)) {
+      const diff = execFileSync("git", ["diff", "-U0", "HEAD", "--", kdosya], { encoding: "utf8", maxBuffer: 64e6 });
+      const { picked, missing } = briefsOfChange(all, touchedLines(diff), degisen.added);
+      ekranlar = picked;
+      for (const route of missing) b.push({ sev: "✗", id: "kunye-yok", dosya: kdosya, satir: 0, msg: `Yeni sayfanın künyesi yok: ${route}. Başlığı "### Ad (${route})" olan künyeyi "## Ekran Detayları" altına yaz (designer-eye § 1).` });
+    }
     if (ekran && !ekranlar.length) { console.error(`Künye bulunamadı: "${ekran}" (${kdosya})`); process.exit(bayrak.has("--check") ? 1 : 2); }
     b.push(...kunyeDenetle(ekranlar, kdosya));
-    if (!ekranlar.length) b.push({ sev: "✗", id: "kunye-okunmadi", dosya: kdosya, satir: 1, msg: 'Dosya var ama künye okunamadı; ekranlar "## Ekran Detayları" altında "### Ad (/adres)" başlığıyla durur.' });
+    if (!all.length) b.push({ sev: "✗", id: "kunye-okunmadi", dosya: kdosya, satir: 1, msg: 'Dosya var ama künye okunamadı; ekranlar "## Ekran Detayları" altında "### Ad (/adres)" başlığıyla durur.' });
   } else b.push({ sev: kunyeSart ? "✗" : "?", id: "kunye-yok", dosya: kdosya, satir: 0, msg: "Ekran künyesi yok; ekranı kurmadan önce yaz (designer-eye § 1)." });
   let n = 0;
   if (!bayrak.has("--yalniz-kunye")) {
     const kok = yollar.length ? yollar : ["app", "components", "src"].filter(existsSync);
     let hepsi = "";
-    for (const r of kok.length ? kok : ["."]) for (const f of dosyalar(r)) { const s = readFileSync(f, "utf8"); n++; hepsi += s; b.push(...kodDenetle(s, f)); }
-    for (const e of ekranlar) if (n && e.etiket && !hepsi.includes(e.etiket)) b.push({ sev: "?", id: "kunye-kod", dosya: kdosya, satir: e.satir, ekran: e.ad, msg: `"${e.etiket}" kodda yok; ekran kurulmadı mı, yoksa karar değişti mi? Değiştiyse künyeyi güncelle.` });
+    const secilen = degisen && new Set(degisen.files.map((f) => path.normalize(f)));
+    for (const r of kok.length ? kok : ["."]) for (const f of dosyalar(r)) if (!secilen || secilen.has(path.normalize(f))) { const s = readFileSync(f, "utf8"); n++; hepsi += s; b.push(...kodDenetle(s, f)); }
+    for (const e of degisen ? [] : ekranlar) if (n && e.etiket && !hepsi.includes(e.etiket)) b.push({ sev: "?", id: "kunye-kod", dosya: kdosya, satir: e.satir, ekran: e.ad, msg: `"${e.etiket}" kodda yok; ekran kurulmadı mı, yoksa karar değişti mi? Değiştiyse künyeyi güncelle.` });
   }
   const kesin = b.filter((x) => x.sev === "✗").length;
   if (bayrak.has("--json")) console.log(JSON.stringify({ ekran: ekranlar.length, dosya: n, kesin, bulgular: b }, null, 2));
@@ -226,4 +332,5 @@ function main() {
   }
   process.exit(bayrak.has("--check") && kesin ? 1 : 0);
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();
+// Compare real paths: the URL form escapes spaces and ~/dev-starter is a symlink; either one silently skipped main().
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) main();

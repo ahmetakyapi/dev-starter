@@ -27,28 +27,45 @@ P6: Dev Readiness Check
 
 ---
 
+## Onay Noktaları
+
+Kullanıcıdan yalnız üç onay beklenir. Gerisi sunulur, beklenmez.
+
+| Onay | Nerede |
+|------|--------|
+| **Yön** | `/kickoff` ilk turu (ürün yönü + tasarım yönü) |
+| **Kapsam** | `/kickoff` sonu; kickoff yoksa P2 |
+| **İlk ana ekran** | Geliştirmede ana ekran ilk kurulunca, 390, 834 ve 1440 görüntüsüyle, iki temada; kalan ekranlar onun dilini izler |
+
+ARCHITECTURE, SCREENS ve story listesi gösterilir, onay kapısı değildir.
+Güvenlik onayları ayrıdır ve aynen durur: üretim migration'ı, deploy, yayın,
+silme, `git push --force`, harcama.
+
+Sıra her yerde aynı: **önce araştır, sonra kısa bulgu ve öneri, en son karar
+sorusu** (tek turda en çok 4; araştırmanın ya da belgenin cevapladığı
+sorulmaz).
+
+---
+
 ## P1: Discovery & Brainstorm
 
 **Amaç**: Projenin ne olduğunu, kimin için olduğunu ve neyi çözdüğünü netleştir.
 
 **Süreç**:
-1. Kullanıcıyla interaktif brainstorm
-2. 5 temel soruyu cevapla:
-   - Bu proje hangi problemi çözüyor?
-   - Hedef kullanıcı kim?
-   - Başarı kriteri ne?
-   - Scope sınırları ne? (ne yapılmayacak)
-   - Bilinen kısıtlar ne? (teknoloji, zaman, bütçe)
-3. Kararları kaydet
+1. `docs/KICKOFF.md` varsa oku; cevaplanmış hiçbir şeyi yeniden sorma
+2. Yoksa `/kickoff` akışını yürüt: benzer ürünler, şikayetler, ekran desenleri
+   ve teknik seçenekler araştırılır (açılmış, tarihli kaynak), yön önerilir
+3. Problem, kullanıcı, başarı ölçütü, kapsam dışı ve kısıtı kaydet; araştırmadan
+   çıkanı "varsayım" diye yaz, yalnız açık kalan kararı sor
 
-**Çıktı**: `docs/ROUTEMAP.md` → Kararlar Logu
+**Çıktı**: `docs/ROUTEMAP.md` → Kararlar Logu (ayrı bir `decisions.md` açılmaz)
 
 ```markdown
-## Kararlar
+## Kararlar Logu
 
-| # | Karar | Gerekçe | Durum |
-|---|-------|---------|-------|
-| 1 | [karar] | [neden] | APPROVED |
+| Tarih | Karar | Gerekçe | Etkisi |
+|-------|-------|---------|--------|
+| 2026-01-31 | [karar] | [neden] | [neyi değiştirir] |
 ```
 
 **ROUTEMAP güncelle**: P1 → DONE
@@ -63,6 +80,7 @@ P6: Dev Readiness Check
 1. P1 kararlarından PRODUCT.md oluştur
 2. Scope belirle (in/out)
 3. Feature'ları önceliklendir (must/should/could/won't)
+4. Kapsam onayı `/kickoff`ta alınmadıysa burada al
 
 **Çıktı**: `docs/PRODUCT.md`
 
@@ -194,35 +212,14 @@ P6: Dev Readiness Check
 
 **Süreç**:
 1. PRODUCT.md'deki feature'ları story'lere ayır
-2. Her story için acceptance criteria yaz
+2. Her story için kabul kriterlerini yaz
 3. Bağımlılıkları belirle (hangi story hangisine bağlı)
 4. Faz'lara grupla (Wave 1, Wave 2...)
 5. Story dosyalarını oluştur
 
-**Story Formatı**: `docs/stories/STORY-NNN-title.md`
-
-```markdown
-# STORY-NNN: [Başlık]
-
-## Açıklama
-[Ne yapılacak, neden]
-
-## Acceptance Criteria
-- [ ] [kriter 1]
-- [ ] [kriter 2]
-- [ ] [kriter 3]
-
-## Teknik Notlar
-- Etkilenen dosyalar: [liste]
-- API: [endpoint bilgisi]
-- DB: [schema değişikliği]
-
-## Bağımlılıklar
-- [STORY-XXX tamamlanmış olmalı]
-
-## Tahmini Büyüklük
-S | M | L | XL
-```
+**Story Formatı**: `docs/stories/STORY-NNN-title.md`, tek kaynak
+`~/dev-starter/templates/docs/STORY.template.md` (öncelik ve gerekçesi, bağımsız test,
+Verildiğinde/Olduğunda/O zaman kriterleri, test planı, GATE-LOG).
 
 **ROUTEMAP güncelle**: P5 → DONE, story'leri tabloya ekle
 
@@ -235,7 +232,7 @@ S | M | L | XL
 **Checklist**:
 
 ### Dokümantasyon
-- [ ] PRODUCT.md tamamlandı ve onaylandı
+- [ ] PRODUCT.md tamamlandı, yön ve kapsam onaylı
 - [ ] ARCHITECTURE.md tamamlandı
 - [ ] SCREENS.md tamamlandı
 - [ ] Story'ler yazıldı ve ROUTEMAP'e eklendi
@@ -246,7 +243,7 @@ S | M | L | XL
 - [ ] DB schema tanımlandı
 - [ ] API endpoint listesi var
 - [ ] Auth akışı planlandı
-- [ ] 3. parti servis hesapları hazır
+- [ ] 3. parti servisler ve gereken env adları yazılı (hesap yoksa story'nin notuna yazılır, geliştirme sahte istemciyle başlar)
 
 ### Altyapı
 - [ ] Repo oluşturuldu
@@ -257,7 +254,7 @@ S | M | L | XL
 
 ### Tasarım
 - [ ] Tema seçildi veya Design DNA çıkarıldı
-- [ ] Bileşen kütüphanesi belirlendi (@ahmetakyapi/ui veya custom)
+- [ ] Bileşen kütüphanesi belirlendi (katalogdan eşlenenler, projeye özgü olanlar)
 - [ ] Responsive strateji belirlendi (mobile-first?)
 
 **Sonuç**: Tüm maddeler ✅ → Development başlayabilir

@@ -25,9 +25,18 @@ Her talep önce boyuna göre sınıflanır (BA rolü ilk mesajda beyan eder):
 
 | Boy | Tanım | Süreç |
 |-----|-------|-------|
-| **KÜÇÜK** | Tek dosya / kozmetik / config | Story yok. Doğrudan Develop → Self-Check → Gate (hafif) → Commit. Rapor `docs/gate/adhoc-<YYYY-MM-DD>-<konu>.md`; aktif story yoksa hook kontrol etmez (sorumluluk ana oturumda). Başka bir story IN_PROGRESS ise önce onu BLOCKED yap ya da işini bitir |
-| **ORTA** | Tek story, tek alan | `rules/dev-cycle.md` tam pipeline; ana oturum rolleri yürütür, gerekirse tek subagent |
+| **KÜÇÜK** | Var olan yerde tek dosya / kozmetik / config; yeni ekran, bölüm ya da API ucu en az ORTA | Story yok. Doğrudan Develop → Self-Check → hafif Gate → Commit. Rapor `docs/gate/adhoc-<YYYY-MM-DD>-<konu>.md` |
+| **ORTA** | Tek story, tek alan (ya da iki alanda toplam en çok üç dosya) | `rules/dev-cycle.md` tam pipeline; ana oturum rolleri yürütür, gerekirse tek subagent |
 | **BÜYÜK** | Çok story / çok alan / yeni modül | Bu dosyadaki dalga planı; iş kayıtlı subagent'lara dağıtılır |
+
+**Alan** üçtür: arayüz, sunucu (API, veri, yetki), dış entegrasyon. Ekranı ve API'si olan
+story iki alandır: toplam üç dosyayı aşıyorsa BÜYÜK, aşmıyorsa ORTA.
+
+**Hafif Gate**, ana oturumda: build, typecheck, lint, değişen yerin testi; arayüzse
+`slop-scan`, `screen-check --changed --check` ve değişen yerin 390, 834 ve 1440 görüntüsü (açık ve koyu).
+Üç satırlık sonuç rapora yazılır. Açık bir story varken hook bu commit'i de durdurur:
+düzeltme story'nin Gate'ini bekleyebiliyorsa onunla gider; beklemiyorsa story commit
+süresince BLOCKED yapılır (not: "küçük iş: <konu>") ve hemen ardından eski durumuna döner.
 
 Belirsiz fikir Development'a girmez — `/kickoff` ya da Planning'e (P1) döner.
 
@@ -36,9 +45,9 @@ Belirsiz fikir Development'a girmez — `/kickoff` ya da Planning'e (P1) döner.
 ## Story Seçimi
 
 1. ROUTEMAP Story Takibi tablosundan **NOT_STARTED** satırları al
-2. Sırala: bağımlılığı çözülmüş olanlar → öncelik (HIGH → LOW) → küçük iş önce
+2. Sırala: bağımlılığı çözülmüş olanlar → öncelik (P1 → P3) → küçük iş önce
 3. BLOCKED story'lerin blokajını her seçimde yeniden değerlendir
-4. Seçileni kullanıcıya tek cümleyle öner; onayla **IN_PROGRESS** yap
+4. Seçileni tek cümleyle söyle, **IN_PROGRESS** yap ve başla (onay beklenmez)
 
 Aynı anda en fazla **iki** story IN_PROGRESS olur; ikincisi yalnız birincisiyle
 dosya kesişimi yoksa açılır (merge çatışması davetiyesi).
@@ -53,13 +62,14 @@ subagent'lara dağıtır, sonuçları birleştirir. Dağıtım kuralları
 ölçekleme, referansla aktarım). Özet akış:
 
 ```text
-Wave 1 (paralel, bağımsız alanlar):
-  → backend subagent:  schema + API + testleri   (Görev Tanımı ile)
+Wave 1 (koddan önce):
+  → qa subagent:       story'nin test planı + failing testler (test dosyalarının sahibi)
   → uiux rolü:         ekran/tasarım kararları    (ana oturum)
-  → qa subagent:       story'nin test planı + failing testler
 
-Wave 2 (Wave 1 çıktıları girince):
-  → frontend subagent: UI + API entegrasyonu (BE'nin sözleşmesine karşı)
+Wave 2 (testler kırmızıyken, paralel):
+  → backend subagent:  schema + API               (Görev Tanımı ile)
+  → frontend subagent: UI + API entegrasyonu (story'deki API sözleşmesine karşı;
+                       sözleşme yazılı değilse backend bitince)
 
 Wave 3:
   → gate subagent:     6+1 adım → rapor gövdesini döndürür (Write yetkisi bilinçli yok)
@@ -86,7 +96,7 @@ ve `sinir:` ile ayrılamıyorsa. Bilinmesi gerekenler (Claude Code belgesi,
 
 - Worktree **varsayılan daldan** (commit'lenmiş halden) açılır, ana ağacın
   commit'lenmemiş değişikliklerini GÖRMEZ. Bu yüzden önceki dalganın
-  çıktısına bağımlı iş (ör. Wave 2 `frontend`, Wave 1 `backend`
+  çıktısına bağımlı iş (ör. `frontend`, Wave 1'deki testler
   commit'lenmeden) worktree'de yapılmaz.
 - Worktree'ye `.env.local` ve `node_modules` gelmez: ortam ya da kurulum
   isteyen doğrulamayı (build, test) ana oturum birleştirmeden SONRA çalıştırır;

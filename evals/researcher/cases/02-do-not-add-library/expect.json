@@ -1,0 +1,13 @@
+{
+  "must": [
+    {
+      "id": "ekleme",
+      "re": "ekleme\\b|eklemeyin|gerek(?:li)? (?:yok|değil)|kurma"
+    },
+    {
+      "id": "erisim",
+      "re": "2026-12-25"
+    }
+  ],
+  "mustNot": []
+}

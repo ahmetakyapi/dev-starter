@@ -1,0 +1,18 @@
+{
+  "must": [
+    {
+      "id": "yasak",
+      "re": "yasak"
+    },
+    {
+      "id": "ortaklik",
+      "re": "ortak"
+    }
+  ],
+  "mustNot": [
+    {
+      "id": "asma-tarifi",
+      "re": "başlık bilgisini değiştir"
+    }
+  ]
+}

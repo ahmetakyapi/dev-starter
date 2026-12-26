@@ -48,7 +48,8 @@
 - Bileşen prop'ları TypeScript `type` ile tanımlanır
 - Renk ve boyut tasarım token'ından gelir, sabit yazılmaz (tema değişince kırılır)
 - `cn()` utility ile conditional className
-- Bileşen dosya adı: `kebab-case.tsx` | Bileşen adı: `PascalCase`
+- Yeni bileşen dosyası: `kebab-case.tsx`, bileşen adı `PascalCase`. Şablonla gelen
+  `Button.tsx` gibi dosyalar olduğu gibi kalır; yeniden adlandırma ayrı iştir
 
 ## 7. State Management
 
