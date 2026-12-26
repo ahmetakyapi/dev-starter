@@ -174,6 +174,7 @@ export function RoomBoard({ scene }: { scene: RoomsScene }) {
                       type="button"
                       data-stay={stay.id}
                       data-wide={stay.nights > 2 || undefined}
+                      data-first={stay.nights === 2 || undefined}
                       aria-pressed={picked === stay.id}
                       aria-label={`${stay.guest}, Oda ${room.no}, ${dates(scene, stay.from, stay.nights)}. Ok tuşlarıyla taşı`}
                       className={cn(
@@ -188,6 +189,9 @@ export function RoomBoard({ scene }: { scene: RoomsScene }) {
                       {...handlers(stay)}
                     >
                       <span className="room-name">{stay.guest}</span>
+                      <span className="room-first" aria-hidden>
+                        {stay.guest.split(" ")[0]}
+                      </span>
                       <span className="room-initials" aria-hidden>
                         {initials(stay.guest)}
                       </span>

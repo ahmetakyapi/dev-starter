@@ -140,6 +140,8 @@ export function createCopyCode(items: readonly CopyItem[], iconNames: readonly s
     }
     const icons = imported.includes("lucide-react") && ![...(page ? [page] : []), ...missing].some((item) => "lucide-react" in (item.npm ?? {}));
     if (icons) lines.push("// Örnekteki ikonlar için: npm install lucide-react");
+    const moves = [...(page ? [page] : []), ...missing].some((item) => "motion" in (item.npm ?? {}));
+    if (moves) lines.push("// Hareketli: kök layout'ta {children} bir kez <BlockRoot contents> ile sarılır, yoksa içerik görünmez kalır (bkz. Projeye Ekle).");
     return lines.length ? `${lines.join("\n")}\n${code}` : code;
   }
 

@@ -221,7 +221,8 @@ export function Dialog({
       }}
       onClick={(event) => {
         // Diyaloğun kendisine (iç kabın dışına, yani arka plana) basılıp bırakıldı.
-        const backdrop = pressedBackdrop.current && event.target === event.currentTarget;
+        // The second press of a double click that opened this lands here too: it does not close it.
+        const backdrop = pressedBackdrop.current && event.target === event.currentTarget && event.detail < 2;
         pressedBackdrop.current = false;
         if (dismissible && backdrop) onOpenChange(false);
       }}

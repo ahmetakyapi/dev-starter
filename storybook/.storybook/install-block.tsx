@@ -196,13 +196,14 @@ function agentPrompt(item: Item) {
     "2. Tasarım token'ları: bileşen dev-starter sınıflarını kullanır (bg-page, bg-surface, text-strong, text-muted, shadow-raised…).",
     "   Projede bu token'lar yoksa bir kez:",
     `   npx shadcn@latest add ${TOKENS_URL}`,
-    "   Bu komut app/dev-starter.css dosyasını, yazı tiplerini ve components/motion/MotionProvider.tsx dosyasını getirir, globals.css'e @import satırını ekler.",
+    "   Bu komut app/dev-starter.css dosyasını, yazı tiplerini (components/blocks/block-root.tsx) ve hareket sağlayıcısını getirir, globals.css'e @import satırını ekler.",
     "   Hex renk ya da Tailwind'in hazır paletini yazma; token sınıfı kullan.",
   ];
   let n = 3;
-  if (usesMotion(item)) {
-    lines.push("", `${n++}. Hareket: bileşen motion'ın m.* öğelerini kullanır. Sağlayıcı yoksa içerik görünmez kalır: app/layout.tsx'te {children}'ı <MotionProvider> ile sar (dosya 2. adımla gelir).`);
-  }
+  lines.push(
+    "",
+    `${n++}. Yazı tipleri${usesMotion(item) ? " ve hareket" : ""}: app/layout.tsx'te {children}'ı bir kez <BlockRoot contents> ile sar (components/blocks/block-root.tsx, 2. adımla gelir).${usesMotion(item) ? " Sarılmazsa m.* öğeleri görünmez kalır." : ""} dev-starter şablonuyla açılan projede bu hazır, atla.`,
+  );
   if (item.palettes) {
     lines.push("", `${n++}. Paletler: app/palettes.css gelir; globals.css'te @import "./palettes.css"; satırını ekle.`);
   }
@@ -300,10 +301,10 @@ const THEME_CSS = `/* app/globals.css */
 @import "@ahmetakyapi/theme/theme.css";   /* token'lar: bg-surface, text-strong, shadow-raised… */
 @import "@ahmetakyapi/theme/css";         /* isteğe bağlı: .surface, .glass, .display-ink */`;
 
-const MOTION_LAYOUT = `import { MotionProvider } from "@/components/motion/MotionProvider";
+const ROOT_LAYOUT = `import { BlockRoot } from "@/components/blocks/block-root";
 
 // <body> içinde:
-<MotionProvider>{children}</MotionProvider>`;
+<BlockRoot contents>{children}</BlockRoot>`;
 
 const MOTION_PROVIDER = `// components/motion/MotionProvider.tsx
 "use client";
@@ -416,24 +417,23 @@ function CommandPanel({ item }: { item: Item }) {
       title: "Token'ları Bağla (Bir Kez)",
       body: (
         <>
-          <p>dev-starter şablonuyla açılan projede hazır. Başka projede tek komut: renkler, yazı tipleri ve hareket sağlayıcısı gelir, globals.css'e satırı kendisi ekler.</p>
+          <p>dev-starter şablonuyla açılan projede bu adım ve sonraki hazır. Başka projede tek komut: renkler, yazı tipleri ve hareket sağlayıcısı gelir, globals.css'e satırı kendisi ekler.</p>
           <p className="text-small text-muted">Kendi rengin için <Code>app/dev-starter.css</Code> sonuna <Code>{":root:root { --primary: … }"}</Code> yaz.</p>
         </>
       ),
       aside: <CodeBlock code={`npx shadcn@latest add ${TOKENS_URL}`} title="Terminal" prompt />,
     },
   ];
-  if (usesMotion(item))
-    steps.push({
-      icon: <Zap />,
-      title: "Hareket Sağlayıcısı (Bir Kez)",
-      body: (
-        <p>
-          Bileşen motion'ın hafif <Code>m.*</Code> öğelerini kullanır; sağlayıcı yoksa içerik görünmez kalır. Dosya token komutuyla geldi, kökte sarman yeter.
-        </p>
-      ),
-      aside: <CodeBlock code={MOTION_LAYOUT} title="app/layout.tsx" />,
-    });
+  steps.push({
+    icon: <Zap />,
+    title: usesMotion(item) ? "Yazı Tipleri ve Hareket (Bir Kez)" : "Yazı Tipleri (Bir Kez)",
+    body: (
+      <p>
+        Dosya token komutuyla geldi, kökte sarman yeter. {usesMotion(item) ? <>Bileşen motion'ın hafif <Code>m.*</Code> öğelerini kullanır; sarılmazsa içerik görünmez kalır.</> : "Sarılmazsa metin sistem yazı tipinde kalır."}
+      </p>
+    ),
+    aside: <CodeBlock code={ROOT_LAYOUT} title="app/layout.tsx" />,
+  });
   return <Timeline split steps={steps} />;
 }
 

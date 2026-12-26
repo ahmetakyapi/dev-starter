@@ -37,6 +37,13 @@ export const Filtering: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Ertele" }));
     await expect(await canvas.findByText(/yarın 09:00'a ertelendi/)).toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Geri Al" }));
+    // A double press closes one ticket, not the one that takes its place too.
+    await new Promise((done) => setTimeout(done, 600));
+    await userEvent.click(canvas.getByRole("radio", { name: "Tümü" }));
+    const total = Number.parseInt(within(list).getByText(/^\d+ talep$/).textContent ?? "", 10);
+    // Two presses, each on the button that is there then: a dblClick would send both to the first one.
+    for (let press = 0; press < 2; press++) await userEvent.click(canvas.getByRole("button", { name: "Arşivle" }));
+    await waitFor(() => expect(within(list).getByText(`${total - 1} talep`)).toBeVisible());
   },
 };
 

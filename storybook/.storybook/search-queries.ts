@@ -64,6 +64,7 @@ export const EXPECTED: readonly Expected[] = [
   { q: "sohbet", any: ["example:screen-ai-chat", "example:screen-multi-agent"] },
   { q: "onboarding", any: ["example:screen-booking-setup", "example:screen-moving-guide"] },
   { q: "cta", all: ["example:section-cta"] },
+  { q: "indirim", any: ["code:offer-card", "example:section-pricing"] },
   { q: "features", all: ["example:section-features"] },
   { q: "özellikler", all: ["example:section-features"] },
   { q: "checkout", first: "example:screen-checkout" },

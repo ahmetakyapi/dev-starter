@@ -81,7 +81,7 @@ function TryButton({ onClick }: { onClick: () => void }) {
   );
 }
 
-export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
+export function TanitimPage({ onSignIn, onTry = onSignIn }: { onSignIn: () => void; /** "Ücretsiz Dene": a newcomer has no account to pick. */ onTry?: () => void }) {
   const [focus, setFocus] = useState<WindowId>("gelen");
   const tickets = OPEN_TICKETS.slice(0, 3);
   const events = EVENTS.slice(0, 5);
@@ -129,7 +129,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
               Destek, satış, görev ve takvim tek şeritte. Yeni talep açık işin yanına gelir; asistan taslağı yazar, gönderme kararı sende kalır.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <TryButton onClick={onSignIn} />
+              <TryButton onClick={onTry} />
               <a href="#tanitim-demo" className={`${PILL} bg-surface text-strong ring-1 ring-inset ring-line hover:bg-surface-raised`}>
                 Demoyu Gör
               </a>
@@ -246,7 +246,7 @@ export function TanitimPage({ onSignIn }: { onSignIn: () => void }) {
         <GorunumSection />
         <ResourcesSection />
         <FaqSection />
-        <ClosingSection action={<TryButton onClick={onSignIn} />} />
+        <ClosingSection action={<TryButton onClick={onTry} />} />
       </main>
 
       <div id="tanitim-alt">

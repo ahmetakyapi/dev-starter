@@ -45,8 +45,8 @@ const OWN_NOTES: Record<string, string> = { "pattern-library": "Arkaya konacak z
 
 /** The first clause of the note, without the names of props: the card says what the part is for. */
 const plain = (note: string) =>
-  note
-    .split(/; | · /)[0]
+  // "; " and " · " end the clause, but not inside quotes or brackets.
+  (note.match(/^(?:"[^"]*"|“[^”]*”|\([^)]*\)|(?!; | · ).)*/)?.[0] ?? note)
     .replace(/ \(`[^)]*\)/g, "")
     .replace(/[`*]/g, "");
 

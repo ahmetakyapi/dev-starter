@@ -8787,15 +8787,10 @@
       "title": "Vitrin",
       "description": "Ortalı başlığın altında çalışan bir masa. Sekme değişince fişler toplanır ve yeni panoya dizilir.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -8813,12 +8808,10 @@
         "example": "hero-showcase",
         "usage": "import { ShowcaseHero } from \"@/components/blocks/hero-showcase\";\n\n<ShowcaseHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -8878,11 +8871,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -8896,11 +8884,6 @@
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         }
       ]
     },
@@ -9051,6 +9034,11 @@
           "target": "components/blocks/landing/heroes/HeroBoard.tsx"
         },
         {
+          "path": "templates/landing/components/scene/SceneLayer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
@@ -9101,24 +9089,19 @@
           "target": "components/blocks/landing/heroes/HeroBoardLead.tsx"
         },
         {
+          "path": "templates/landing/components/scene/ParticleField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/ParticleField.tsx"
+        },
+        {
           "path": "templates/landing/components/motion/Magnetic.tsx",
           "type": "registry:component",
           "target": "components/motion/Magnetic.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-editorial-split/copy.ts",
@@ -9133,15 +9116,10 @@
       "title": "Ürün Çerçevesi",
       "description": "Altında sürüklenen oda takvimi. Çakışan taşıma reddedilir, doluluk anında değişir.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -9156,12 +9134,10 @@
         "example": "hero-product-frame",
         "usage": "import { ProductFrameHero } from \"@/components/blocks/hero-product-frame\";\n\n<ProductFrameHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -9261,19 +9237,9 @@
           "target": "components/motion/Magnetic.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-product-frame/copy.ts",
@@ -9288,15 +9254,10 @@
       "title": "Canlı Veri",
       "description": "Tek dev rakam ve haftanın fiş yığınları. Güne dokununca rakam ve vadesi gelenler değişir.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -9312,12 +9273,10 @@
         "example": "hero-live-data",
         "usage": "import { LiveDataHero } from \"@/components/blocks/hero-live-data\";\n\n<LiveDataHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -9382,11 +9341,6 @@
           "target": "components/motion/Magnetic.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -9395,11 +9349,6 @@
           "path": "templates/landing/hooks/useMotionPreference.ts",
           "type": "registry:component",
           "target": "hooks/useMotionPreference.ts"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-live-data/copy.ts",
@@ -9414,15 +9363,10 @@
       "title": "Üç Telefon",
       "description": "Öğretmen bir haber gönderir, üç velinin kilit ekranına aynı anda düşer. Mobil uygulama tanıtımı için.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -9440,12 +9384,10 @@
         "example": "hero-devices",
         "usage": "import { DevicesHero } from \"@/components/blocks/hero-devices\";\n\n<DevicesHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -9495,11 +9437,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -9513,11 +9450,6 @@
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-devices/copy.ts",
@@ -9653,15 +9585,10 @@
       "title": "Bento Düzeni",
       "description": "Büyük hücrede saat saat ölçülen bir bina: ziyaretçi saati sürükler, gece açık kalan hattı kapatır, kayıp sıfırlanır.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -9677,12 +9604,10 @@
         "example": "hero-bento",
         "usage": "import { BentoHero } from \"@/components/blocks/hero-bento\";\n\n<BentoHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -9747,11 +9672,6 @@
           "target": "components/motion/Magnetic.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -9760,11 +9680,6 @@
           "path": "templates/landing/hooks/useMotionPreference.ts",
           "type": "registry:component",
           "target": "hooks/useMotionPreference.ts"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-bento/copy.ts",
@@ -9779,15 +9694,10 @@
       "title": "Süzülen Kartlar",
       "description": "Çizilmiş şehir haritasında tek rota. Saati sürükledikçe araç ve durak kartları ilerler.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -9803,12 +9713,10 @@
         "example": "hero-floating",
         "usage": "import { FloatingHero } from \"@/components/blocks/hero-floating\";\n\n<FloatingHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -9868,11 +9776,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -9886,11 +9789,6 @@
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-floating/copy.ts",
@@ -9963,6 +9861,11 @@
           "target": "components/blocks/landing/heroes/StreetScene.tsx"
         },
         {
+          "path": "templates/landing/components/scene/SceneLayer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/shared.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/shared.tsx"
@@ -9983,6 +9886,16 @@
           "target": "components/blocks/landing/heroes/StreetProblems.tsx"
         },
         {
+          "path": "templates/landing/hooks/useMotionPreference.ts",
+          "type": "registry:component",
+          "target": "hooks/useMotionPreference.ts"
+        },
+        {
+          "path": "templates/landing/components/scene/ParticleField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/ParticleField.tsx"
+        },
+        {
           "path": "templates/landing/components/motion/Magnetic.tsx",
           "type": "registry:component",
           "target": "components/motion/Magnetic.tsx"
@@ -9991,11 +9904,6 @@
           "path": "templates/landing/components/motion/RollingNumber.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
-        },
-        {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
         },
         {
           "path": "templates/landing/lib/motion.ts",
@@ -10008,19 +9916,9 @@
           "target": "hooks/useFinePointer.ts"
         },
         {
-          "path": "templates/landing/hooks/useMotionPreference.ts",
-          "type": "registry:component",
-          "target": "hooks/useMotionPreference.ts"
-        },
-        {
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-statement/copy.ts",
@@ -10035,15 +9933,10 @@
       "title": "Sade",
       "description": "Solda kısa giriş, sağda nota sayfası, altta çalınan piyano: basılan her tuş sayfaya yazılır.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10059,12 +9952,10 @@
         "example": "hero-minimal",
         "usage": "import { MinimalHero } from \"@/components/blocks/hero-minimal\";\n\n<MinimalHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -10129,11 +10020,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/lib/motion.ts",
           "type": "registry:lib",
           "target": "lib/motion.ts"
@@ -10154,11 +10040,6 @@
           "target": "components/blocks/landing/motion/rolling-number.module.css"
         },
         {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
-        },
-        {
           "path": "components/blocks/hero-minimal/copy.ts",
           "type": "registry:component",
           "target": "components/blocks/hero-minimal/copy.ts"
@@ -10171,15 +10052,10 @@
       "title": "Köşe Etiketi",
       "description": "Çizgi sürüklenince rölöve, onarılmış taş eve döner. Altta başlık ve sayfanın içindekiler.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10196,12 +10072,10 @@
         "example": "hero-corner",
         "usage": "import { CornerHero } from \"@/components/blocks/hero-corner\";\n\n<CornerHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -10256,11 +10130,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -10274,11 +10143,6 @@
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-corner/copy.ts",
@@ -10585,15 +10449,10 @@
       "title": "Kaydırmalı Sahne",
       "description": "Bir kombi arızasının üç adımı: kaydırdıkça sahne değişir, sonunda servis formu imzalanır.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10608,12 +10467,10 @@
         "example": "hero-scroll-stage",
         "usage": "import { ScrollStageHero } from \"@/components/blocks/hero-scroll-stage\";\n\n<ScrollStageHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -10673,11 +10530,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -10693,11 +10545,6 @@
           "target": "components/blocks/landing/motion/rolling-number.module.css"
         },
         {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
-        },
-        {
           "path": "components/blocks/hero-scroll-stage/copy.ts",
           "type": "registry:component",
           "target": "components/blocks/hero-scroll-stage/copy.ts"
@@ -10710,15 +10557,10 @@
       "title": "Atmosfer",
       "description": "Mum ışığında bir sofra. Tabak seçince akşam o servise gelir. Restoran ve mekan siteleri için.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10735,12 +10577,10 @@
         "example": "hero-atmosphere",
         "usage": "import { AtmosphereHero } from \"@/components/blocks/hero-atmosphere\";\n\n<AtmosphereHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -10795,11 +10635,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -10815,11 +10650,6 @@
           "target": "components/blocks/landing/motion/rolling-number.module.css"
         },
         {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
-        },
-        {
           "path": "components/blocks/hero-atmosphere/copy.ts",
           "type": "registry:component",
           "target": "components/blocks/hero-atmosphere/copy.ts"
@@ -10832,15 +10662,10 @@
       "title": "Manzara",
       "description": "Tek zirveli manzara ve gökte dev serif başlık. Saati seçince ışık değişir; iki cümlelik mesaj için.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -10855,12 +10680,10 @@
         "example": "hero-vista",
         "usage": "import { VistaHero } from \"@/components/blocks/hero-vista\";\n\n<VistaHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -10910,11 +10733,6 @@
           "target": "components/blocks/landing/motion/RollingNumber.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/hooks/useFinePointer.ts",
           "type": "registry:component",
           "target": "hooks/useFinePointer.ts"
@@ -10928,11 +10746,6 @@
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-vista/copy.ts",
@@ -11154,15 +10967,10 @@
       "title": "Tarla",
       "description": "Ufka uzanan sekiz parsel. Kuru olanı seç, saati onayla; su karıklara yürür, nem yükselir.",
       "dependencies": [
-        "@react-three/fiber@^9.8.1",
         "clsx@^2.1.1",
         "lucide-react@^1.51.0",
         "motion@^13.5.1",
-        "tailwind-merge@^3.7.0",
-        "three@~0.182.0"
-      ],
-      "devDependencies": [
-        "@types/three@~0.182.0"
+        "tailwind-merge@^3.7.0"
       ],
       "registryDependencies": [
         "https://dev-starter-storybook.vercel.app/r/tokens.json",
@@ -11178,12 +10986,10 @@
         "example": "hero-field",
         "usage": "import { HorizonHero } from \"@/components/blocks/hero-field\";\n\n<HorizonHero />",
         "npm": [
-          "@react-three/fiber",
           "clsx",
           "lucide-react",
           "motion",
-          "tailwind-merge",
-          "three"
+          "tailwind-merge"
         ]
       },
       "files": [
@@ -11273,19 +11079,9 @@
           "target": "components/motion/Magnetic.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "components/blocks/hero-field/copy.ts",
@@ -12133,6 +11929,11 @@
           "target": "components/blocks/landing/heroes/HeroBoard.tsx"
         },
         {
+          "path": "templates/landing/components/scene/SceneLayer.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/SceneLayer.tsx"
+        },
+        {
           "path": "templates/landing/components/heroes/RouteHero.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/RouteHero.tsx"
@@ -12258,11 +12059,6 @@
           "target": "components/blocks/landing/heroes/DishArt.tsx"
         },
         {
-          "path": "templates/landing/components/scene/SceneLayer.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/SceneLayer.tsx"
-        },
-        {
           "path": "templates/landing/components/motion/rolling-number.module.css",
           "type": "registry:file",
           "target": "components/blocks/landing/motion/rolling-number.module.css"
@@ -12291,6 +12087,11 @@
           "path": "templates/landing/components/heroes/HeroBoardLead.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/HeroBoardLead.tsx"
+        },
+        {
+          "path": "templates/landing/components/scene/ParticleField.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/landing/scene/ParticleField.tsx"
         },
         {
           "path": "templates/landing/components/heroes/RouteHero.styles.ts",
@@ -12371,11 +12172,6 @@
           "path": "templates/landing/components/heroes/StreetProblems.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing/heroes/StreetProblems.tsx"
-        },
-        {
-          "path": "templates/landing/components/scene/ParticleField.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing/scene/ParticleField.tsx"
         }
       ]
     },

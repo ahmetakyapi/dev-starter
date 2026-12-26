@@ -83,6 +83,9 @@ Akşam başlatılır, sabah log okunur.
 | `interaction-craft` | Tarama bulgusunu doğru okuma, gerçek kusuru ayıklama, davranışı ölçüyle düzeltme, uydurmama | `machine/skills/interaction-craft/SKILL.md` |
 | `researcher` | Tarihli açılmış kaynak, ekran deseni, verilenden cevaplama, uydurmama, "kurma" diyebilme | `agents/researcher-agent.md` |
 
+Skill'li ve skill'siz ekranın kör karşılaştırması (26 Aralık 2026): üç işte fark çıkmadı, oylar 3'e 3;
+ayrıntı ve alınan dersler `interaction-craft/results/2026-12-26-skilli-skillsiz.md`.
+
 `gate` ve `frontend` örnekleri masa başıdır: gerçek komut koşturmaz, komut disiplinini ölçmez.
 
 Sıradaki adaylar: `design-reviewer` (ekran görüntüsü + bilinen bulgu listesi),

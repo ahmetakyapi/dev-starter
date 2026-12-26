@@ -88,7 +88,8 @@ export function Drawer({
           onClick={(e) => {
             // React olayı portaldan çekmeceyi içeren bileşene kabarmasın
             e.stopPropagation()
-            if (pressedOnScrim.current && e.target === e.currentTarget) onClose()
+            // The second press of a double click that opened this lands here too: it does not close it.
+            if (pressedOnScrim.current && e.target === e.currentTarget && e.detail < 2) onClose()
             pressedOnScrim.current = false
           }}
         >

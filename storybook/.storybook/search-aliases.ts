@@ -267,7 +267,7 @@ export const SEARCH_ALIASES: Record<string, string> = Object.fromEntries(
  * Multi-word entries match as a phrase.
  */
 export const SYNONYMS: readonly (readonly string[])[] = [
-  ["pricing", "price", "fiyat", "fiyatlandirma", "ucret", "tarife"],
+  ["pricing", "price", "fiyat", "fiyatlandirma", "ucret", "tarife", "indirim", "kupon", "discount", "coupon"],
   ["login", "signin", "sign in", "log in", "giris", "giris yap", "oturum ac", "oturum acma", "giris formu", "login form"],
   ["signup", "sign up", "register", "uye ol", "kayit ol"],
   ["navbar", "header", "topbar", "ust menu", "ust bilgi"],

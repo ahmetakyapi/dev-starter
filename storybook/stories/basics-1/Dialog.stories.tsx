@@ -134,6 +134,10 @@ export const FocusReturns: Story = {
     const trigger = within(canvasElement).getByRole("button", { name: "Projeyi Sil" });
     await userEvent.click(trigger);
     const dialog = await screen.findByRole("dialog", { name: "Projeyi Sil" });
+    // A double click on the button opens the dialog once: its second press lands on the backdrop.
+    dialog.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    dialog.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 2 }));
+    await expect(args.onOpenChange).toHaveBeenLastCalledWith(true);
     await userEvent.click(within(dialog).getByRole("button", { name: "Kapat" }));
     await expect(args.onOpenChange).toHaveBeenLastCalledWith(false);
     await waitFor(() => expect(trigger).toHaveFocus());

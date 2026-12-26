@@ -73,6 +73,24 @@ export function usePreview({ storyId, theme, palette, onShown }: { storyId: stri
       if (newPhase === "completing") rendered(drawn);
     });
     for (const event of ["storyErrored", "storyThrewException", "storyMissing"]) channel.on(event, () => setFailed(true));
+    // ⌘K typed inside the example opens the catalog search, unless the example answers it itself:
+    // added on the way down, this listener is the last one on the way up.
+    win.addEventListener(
+      "keydown",
+      ({ key, metaKey, ctrlKey }) => {
+        if (key.toLowerCase() !== "k" || !(metaKey || ctrlKey)) return;
+        win.addEventListener(
+          "keydown",
+          (event) => {
+            if (event.defaultPrevented) return;
+            event.preventDefault();
+            document.dispatchEvent(new KeyboardEvent("keydown", { key, metaKey, ctrlKey, bubbles: true, cancelable: true }));
+          },
+          { once: true },
+        );
+      },
+      true,
+    );
     const root = win.document.getElementById("storybook-root");
     if (root?.childElementCount) rendered(new URLSearchParams(win.location.search).get("id"));
   }

@@ -91,7 +91,8 @@ export function Modal({
             // Portal DOM'da body'de ama React olayı ağaçta yukarı kabarır:
             // durmazsa modalı içeren satırın / kartın onClick'i de çalışır
             e.stopPropagation()
-            if (pressedOnScrim.current && e.target === e.currentTarget) onClose()
+            // The second press of a double click that opened this lands here too: it does not close it.
+            if (pressedOnScrim.current && e.target === e.currentTarget && e.detail < 2) onClose()
             pressedOnScrim.current = false
           }}
         >

@@ -180,6 +180,7 @@ const CSS = `
 .office-heat path { fill: none; stroke: var(--lamp); stroke-width: 3; stroke-linecap: round; opacity: .7; }
 .office-stars { position: absolute; inset: 0; opacity: 1; transition: opacity 700ms;
   background-image: ${STARS}; background-repeat: no-repeat; mask-image: linear-gradient(var(--chart-ink), transparent 60%); -webkit-mask-image: linear-gradient(var(--chart-ink), transparent 60%); }
+@media (max-width: 40rem) { .office-stars { top: 7.5rem; } } /* The text fills the top of a narrow card: a star on it reads as an accent. */
 .office[data-day] .office-stars { opacity: 0; }
 .office-orb { --moon: color-mix(in oklab, var(--lamp) 14%, var(--on-brand)); --crater: color-mix(in oklab, var(--moon) 86%, var(--night)); position: absolute; top: 1.5rem; right: 1.5rem; width: clamp(2.5rem, 6vw, 3.75rem); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 34% 36%, var(--crater) 15%, transparent 16%), radial-gradient(circle at 64% 60%, var(--crater) 20%, transparent 21%), radial-gradient(circle at 62% 24%, var(--crater) 8%, transparent 9%), var(--moon); box-shadow: 0 0 0 .75rem color-mix(in oklab, var(--on-brand) 7%, transparent); transition: background-color 700ms, scale 700ms var(--ease-brand); }

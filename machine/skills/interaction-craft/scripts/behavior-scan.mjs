@@ -76,6 +76,14 @@ const RULES = [
     fix: "Safari tıklanan butona odak vermez: açanı ref ya da onPointerDown'daki currentTarget ile sakla.",
     bad: `const Dialog = () => { prev.current = document.activeElement; }`, good: `const Dialog = () => { prev.current = triggerRef.current; }`,
   },
+  {
+    id: "cift-tik-kapatir", aile: "yuzey", sev: "?",
+    // One handler that closes on its own backdrop; the double click that opened the layer ends there.
+    re: /\btarget === \w+\.currentTarget\)?\s*(&&\s*)?[^;]*\b(close|onClose|onCancel|onOpenChange|setOpen)\(/,
+    unless: /\.detail\b/,
+    fix: "Açan butona çift tıklayınca ikinci basış arka plana düşer ve pencereyi kapatır: koşula event.detail < 2 ekle.",
+    bad: `<dialog onClick={(e) => { if (e.target === e.currentTarget) onClose() }} />`, good: `<dialog onClick={(e) => { if (e.target === e.currentTarget && e.detail < 2) onClose() }} />`,
+  },
   // ── durum ──────────────────────────────────────────────────────────────
   {
     id: "odak-silindi", aile: "durum", sev: "?",

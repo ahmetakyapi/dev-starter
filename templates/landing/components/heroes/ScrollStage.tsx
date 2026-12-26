@@ -18,7 +18,7 @@ export function ScrollStageHero({ copy, scene }: HeroProps<FieldScene>) {
     ? [<FaultScene key="fault" data={scene.fault} />, <RouteScene key="route" data={scene.route} />, <SignScene key="sign" data={scene.form} code={scene.fault.code} />]
     : c.stageScenes.map((item) => <RowsScene key={item.title} scene={item} />);
   return (
-    <HeroShell scene={false}>
+    <HeroShell>
       <StageFrame
         lines={c.stage}
         scenes={scenes}

@@ -18,7 +18,7 @@ export const ROOMS_CSS = `
 .room-picked { outline: 2px solid var(--primary); outline-offset: 1px; }
 .room-blocker { animation: room-blocker 1.4s var(--ease-brand); }
 .room-shake { animation: room-shake .42s ease-in-out; }
-.room-initials { display: none; }
+.room-initials, .room-first { display: none; }
 .room-ghost { grid-row: 1; margin: 2px; border-radius: .75rem; border: 2px dashed var(--primary); background: var(--primary-wash); pointer-events: none; }
 .room-ghost-refused { border-color: var(--danger); background: var(--danger-wash); }
 .room-target { grid-row: 1; z-index: 0; cursor: pointer; }
@@ -39,7 +39,8 @@ export const ROOMS_CSS = `
   .room-name { display: none; }
   .room-initials { display: inline; }
   .room-stay[data-wide] .room-name { display: inline; }
-  .room-stay[data-wide] .room-initials { display: none; }
+  .room-stay[data-first] .room-first { display: inline; }
+  .room-stay:is([data-wide], [data-first]) .room-initials { display: none; }
 }
 @keyframes room-shake { 0%, 100% { translate: 0; } 20%, 60% { translate: -6px; } 40%, 80% { translate: 6px; } }
 @keyframes room-blocker { 0%, 60% { background: var(--danger-wash); outline: 2px solid var(--danger); } }

@@ -810,6 +810,8 @@ export type Outage = {
   transformerIds?: readonly string[];
   cause: string;
   crew: string;
+  /** Opened in this session: the timeline shows only the steps really taken. */
+  logged?: boolean;
 };
 const CAUSES_U = ["Kablo Arızası", "Trafo Aşırı Yüklenme", "Fırtına, Hat Kopması", "Kuş Teması", "Ağaç Dalı Teması", "Hatalı Üçüncü Kişi Müdahalesi", "Izgara Parçası Arızası"];
 const CAUSES_P = ["Hat Bakımı", "Trafo Değişimi", "Yeni Şebeke Bağlantısı", "Direk Değişimi"];

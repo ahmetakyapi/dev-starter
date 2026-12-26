@@ -466,7 +466,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
     },
     scene: {
       sheet: "Deneme Sayfası",
-      hint: "Tuşlara bas ya da klavyende A ile K arasını çal.",
+      hint: "Bir tuşa bas, sonra klavyende A ile K arasını çal.",
       play: "Örnek Ezgiyi Çal",
       stop: "Durdur",
       clear: "Sayfayı Temizle",

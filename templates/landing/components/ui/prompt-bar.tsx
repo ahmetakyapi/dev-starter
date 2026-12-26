@@ -35,18 +35,18 @@ import { cn } from "@/lib/utils";
  * Manzara turu.
  *
  *   <PromptBar
+ *     action="/planla"
  *     placeholder="Nereye gitmek istersin?"
  *     select={{ label: "Misafir", options: [{ value: "1", label: "1 Misafir" }, { value: "2", label: "2 Misafir" }], defaultValue: "2" }}
- *     scopes={[{ value: "otel", label: "Oteller", icon: <BedDouble /> }, { value: "ucus", label: "Uçuşlar" }]}
+ *     scopes={[{ value: "otel", label: "Oteller", icon: <BedDouble /> }, { value: "ucus", label: "Uçuşlar", icon: <Plane /> }]}
  *     defaultScopes={["otel"]}
- *     onSubmit={({ text, scopes, select }) => plan(text, scopes, select)}
  *   />
  */
 
 const CSS = `
-.ui-prompt-arc path { stroke-dasharray: 1; stroke-dashoffset: 0.55; transition: stroke-dashoffset 0.6s var(--ease-brand); }
-.ui-prompt:focus-within .ui-prompt-arc path, .ui-prompt-send:hover .ui-prompt-arc path { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) { .ui-prompt-arc path { transition: none; stroke-dashoffset: 0; } }`;
+.ui-prompt-arc path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.6s var(--ease-brand), opacity 0.2s; }
+.ui-prompt:focus-within .ui-prompt-arc path, .ui-prompt-send:hover .ui-prompt-arc path { stroke-dashoffset: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ui-prompt-arc path { transition: none; } }`;
 
 export type PromptScope = { value: string; label: string; icon?: ReactNode };
 
@@ -133,8 +133,8 @@ export function PromptBar({
         {CSS}
       </style>
 
-      <div className="flex w-full items-center gap-1 rounded-full bg-overlay p-1.5 pl-4 shadow-floating ring-1 ring-line-soft transition-shadow focus-within:ring-2 focus-within:ring-line-focus">
-        <Search aria-hidden className="size-5 shrink-0 text-muted" strokeWidth={1.75} />
+      <div className="flex w-full items-center gap-1 rounded-full bg-overlay p-1.5 pl-4 max-sm:pl-3 shadow-floating ring-1 ring-line-soft transition-shadow focus-within:ring-2 focus-within:ring-line-focus">
+        <Search aria-hidden className="size-5 shrink-0 text-muted max-sm:hidden" strokeWidth={1.75} />
         <label htmlFor={`${id}-input`} className="sr-only">
           {label}
         </label>
@@ -180,12 +180,12 @@ export function PromptBar({
             {submitIcon ?? <ArrowRight aria-hidden strokeWidth={2} />}
             <span className="sr-only sm:not-sr-only">{submitLabel}</span>
           </button>
-          {/* Vurgu yayı: butonun altından sola ve aşağı kıvrılan kısa çizgi. */}
+          {/* Vurgu yayı: yalnız odakta ya da butonun üstündeyken çizilir; durağan halde yarım çizgi gibi duruyordu. Telefonda çipleri keseceği için yok. */}
           <svg
             aria-hidden
             viewBox="0 0 120 40"
             fill="none"
-            className="ui-prompt-arc pointer-events-none absolute top-full right-3 mt-1 h-8 w-24 text-primary"
+            className="ui-prompt-arc pointer-events-none absolute top-full right-3 mt-1 h-8 w-24 text-primary max-sm:hidden"
           >
             <path d="M112 2 C 100 26, 60 36, 6 30" pathLength={1} stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
           </svg>

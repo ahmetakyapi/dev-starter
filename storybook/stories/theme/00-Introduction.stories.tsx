@@ -68,16 +68,24 @@ function SessionCard() {
   );
 }
 
+/** Visit, sign-up, active, paid. The rates on the card are worked out from these. */
+const FUNNELS = {
+  gun: { stages: [394, 251, 134, 37], change: -0.6, since: "düne göre" },
+  hafta: { stages: [2760, 1820, 980, 281], change: 1.1, since: "geçen haftaya göre" },
+  ay: { stages: [11800, 7900, 4310, 1240], change: 2.4, since: "geçen aya göre" },
+} as const;
+
 function Composition() {
-  const [range, setRange] = useState<"gun" | "hafta" | "ay">("hafta");
+  const [range, setRange] = useState<keyof typeof FUNNELS>("ay");
+  const { stages, change, since } = FUNNELS[range];
   return (
     <div className="grid gap-3 lg:grid-cols-[1.25fr_1fr]">
       <ChartCard
         id="giris-huni"
         label="Kayıt Hunisi"
-        value="%10,5"
-        change={2.4}
-        changeLabel="geçen aya göre"
+        value={`%${((100 * stages[3]) / stages[0]).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}`}
+        change={change}
+        changeLabel={since}
         action={
           <SegmentedControl
             aria-label="Zaman Aralığı"
@@ -95,13 +103,13 @@ function Composition() {
           // Aşamalar tek renk (aynı ölçünün adımları); altta renk lejantı yerine adım dönüşümleri.
           <dl className="grid grid-cols-3 gap-2 px-1 pb-1">
             {[
-              ["Ziyaret → Kayıt", "%67"],
-              ["Kayıt → Aktif", "%55"],
-              ["Aktif → Ücretli", "%29"],
-            ].map(([step, rate]) => (
-              <div key={step} className="rounded-lg bg-overlay px-3 py-2.5 shadow-raised">
-                <dt className="truncate text-small text-muted">{step}</dt>
-                <dd className="mt-0.5 text-base font-semibold text-strong tabular-nums">{rate}</dd>
+              "Ziyaret → Kayıt",
+              "Kayıt → Aktif",
+              "Aktif → Ücretli",
+            ].map((step, i) => (
+              <div key={step} className="grid content-between rounded-lg bg-overlay px-3 py-2.5 shadow-raised">
+                <dt className="text-small text-pretty text-muted">{step}</dt>
+                <dd className="mt-0.5 text-base font-semibold text-strong tabular-nums">%{Math.round((100 * stages[i + 1]) / stages[i])}</dd>
               </div>
             ))}
           </dl>
@@ -110,10 +118,10 @@ function Composition() {
         <StageBars
           title="Kayıt Hunisi"
           stages={[
-            { label: "Ziyaret", value: 11800, icon: <MousePointerClick /> },
-            { label: "Kayıt", value: 7900, icon: <UserPlus /> },
-            { label: "Aktif", value: 4310 },
-            { label: "Ücretli", value: 1240, icon: <CreditCard /> },
+            { label: "Ziyaret", value: stages[0], icon: <MousePointerClick /> },
+            { label: "Kayıt", value: stages[1], icon: <UserPlus /> },
+            { label: "Aktif", value: stages[2] },
+            { label: "Ücretli", value: stages[3], icon: <CreditCard /> },
           ]}
         />
       </ChartCard>

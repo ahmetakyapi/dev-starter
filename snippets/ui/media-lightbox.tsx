@@ -280,7 +280,8 @@ export function MediaLightbox({
           pressedBackdrop.current = e.target === e.currentTarget;
         }}
         onClick={(e) => {
-          const backdrop = pressedBackdrop.current && e.target === e.currentTarget;
+          // The second press of a double click that opened this lands here too: it does not close it.
+          const backdrop = pressedBackdrop.current && e.target === e.currentTarget && e.detail < 2;
           pressedBackdrop.current = false;
           if (backdrop) onOpenChange(false);
         }}

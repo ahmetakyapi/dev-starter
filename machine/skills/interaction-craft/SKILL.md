@@ -140,6 +140,10 @@ Her dosyanın "Doğrula" bölümü ölçülen adımlar verir. Hepsinde ortak ola
   kalan durum yok.
 - **Gecikme taklidi:** 50 ms, 400 ms, 3 sn ağ gecikmesiyle akışı tekrarla;
   50'de gösterge yok, 400'de yer tutucu sakin, 3 sn'de ne olduğu yazıyor.
+- **Çift bas:** her birincil butona fareyle ve dokunarak iki kez hızlı bas; tek iş
+  olur, sıradaki kayda ya da "Geri Al"a düşmez (`reference/states.md`).
+- **Odağı izle:** işi yalnız klavyeyle bitir; beklerken, kayıttan ve Esc'ten sonra
+  `document.activeElement` hiç `<body>` değildir (`reference/focus.md`).
 - **Genişlik:** durumlar arasında `getBoundingClientRect().width` aynı.
 - **Dokunmatik:** 390 px ve dokunma öykünmesinde hover takılmıyor, tooltip
   açılmıyor ya da bilinçli dokun-aç yolu çalışıyor.
@@ -152,6 +156,8 @@ Her dosyanın "Doğrula" bölümü ölçülen adımlar verir. Hepsinde ortak ola
 
 Her düzeltme tarihli tek satırla girer.
 
+- 2026-12-26: kör karşılaştırmada bu skill'le yapılan iki ekran çift tıklamada yanlış iş
+  yaptı, biri beklerken odağı kaybetti; ikisi § 3.4'te artık ayrı ölçülür.
 - 2026-12-19: kod ile rehber çelişiyordu (rehber çıkışı %55 ease-in diyor,
   snippet'ler %75 ease-out kullanıyordu); önce projenin kayıtlı kuralına bak,
   sonra snippet'i ona çek, rehberi snippet'e göre yeniden yazma.
