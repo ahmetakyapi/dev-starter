@@ -124,6 +124,16 @@ export const Invoices: Story = {
     await userEvent.click(await canvas.findByRole("button", { name: /^Temmuz 2026: tahakkuk/ }));
     await userEvent.click(await canvas.findByRole("button", { name: /Temmuz 2026 Seçili/ }));
     await expect(canvas.getByRole("button", { name: /^Temmuz 2026: tahakkuk/ })).toHaveAttribute("aria-pressed", "false");
+    // An invoice opened from far down the list starts at its own top; back returns to the row.
+    const place = () => Math.max(window.scrollY, document.getElementById("icerik")?.scrollTop ?? 0);
+    const row = (await canvas.findAllByRole("link", { name: /^F-/ })).at(-1)!;
+    row.scrollIntoView({ block: "center" });
+    const before = place();
+    await expect(before).toBeGreaterThan(200);
+    await userEvent.click(row);
+    await waitFor(() => expect(place()).toBe(0));
+    window.history.back();
+    await waitFor(() => expect(Math.abs(place() - before)).toBeLessThan(4));
   }),
 };
 export const Payments: Story = { name: "Ödemeler", args: { initialPage: "payments" }, play: async ({ globals }) => settle(globals) };

@@ -207,8 +207,10 @@ type TicketAction = { kind: "assign"; to: string } | { kind: "defer" } | { kind:
 
 const TEAM = ["Deniz Akın", "Mert Aksoy", "Zeynep Kaya"] as const;
 
-function TicketDetail({ ticket, inSheet, onBack, onArchive, onAction }: { ticket: Ticket; inSheet?: boolean; onBack?: () => void; onArchive: () => void; onAction: (action: TicketAction) => void }) {
-  const [reply, setReply] = useState("");
+function TicketDetail({ ticket, draft, onDraft, inSheet, onBack, onArchive, onAction }: { ticket: Ticket; draft: string; onDraft: (text: string) => void; inSheet?: boolean; onBack?: () => void; onArchive: () => void; onAction: (action: TicketAction) => void }) {
+  // The draft lives with the list: looking at another ticket must not throw away what was written.
+  const reply = draft;
+  const setReply = onDraft;
   const [short, setShort] = useState(false);
   const [assignee, setAssignee] = useState("");
   const [delegating, setDelegating] = useState<"idle" | "busy" | "done">("idle");
@@ -353,6 +355,7 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
   const [notifications, setNotifications] = useState(NOTIFICATIONS);
   const [selectedId, setSelectedId] = useState<string | null>(initialSelected ?? TICKETS[0].id);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [drafts, setDrafts] = useState<Readonly<Record<string, string>>>({});
 
   const visible = tickets.filter((t) => (filter === "okunmamis" ? t.unread : filter === "bana" ? t.mine : true));
   const selected = tickets.find((t) => t.id === selectedId) ?? null;
@@ -432,7 +435,7 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
             {wide ? (
               <div className="hidden min-w-0 flex-1 overflow-y-auto lg:block">
                 {selected ? (
-                  <TicketDetail key={selected.id} ticket={selected} onAction={(action) => act(selected.id, action)} onArchive={() => archive(selected.id)} />
+                  <TicketDetail key={selected.id} ticket={selected} draft={drafts[selected.id] ?? ""} onDraft={(text) => setDrafts((all) => ({ ...all, [selected.id]: text }))} onAction={(action) => act(selected.id, action)} onArchive={() => archive(selected.id)} />
                 ) : (
                   <p className="grid h-full place-items-center text-base text-muted">Bir talep seç.</p>
                 )}
@@ -460,7 +463,7 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
 
       {!wide && selected ? (
         <Sheet open={sheetOpen} onOpenChange={setSheetOpen} title={selected.id} className="max-h-[92dvh]">
-          <TicketDetail key={selected.id} ticket={selected} inSheet onAction={(action) => act(selected.id, action)} onArchive={() => archive(selected.id)} />
+          <TicketDetail key={selected.id} ticket={selected} draft={drafts[selected.id] ?? ""} onDraft={(text) => setDrafts((all) => ({ ...all, [selected.id]: text }))} inSheet onAction={(action) => act(selected.id, action)} onArchive={() => archive(selected.id)} />
         </Sheet>
       ) : null}
     </Screen>

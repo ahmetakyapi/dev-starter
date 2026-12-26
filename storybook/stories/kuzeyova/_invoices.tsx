@@ -1105,7 +1105,7 @@ function InvoiceDetail({ id, go }: { id: string; go: PageProps["go"] }) {
                   <p className="text-small font-semibold text-strong">{issuer.name}</p>
                   <p className="text-micro text-muted">{issuer.role} · {inv.corrects ? "Düzeltme faturası" : "e-Arşiv fatura"}</p>
                 </div>
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-small">
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-small max-sm:w-full">
                   <dt className="text-muted">Fatura No</dt>
                   <dd className="kz-mono text-right font-medium text-strong">{inv.id}</dd>
                   <dt className="text-muted">Düzenleme</dt>

@@ -256,7 +256,7 @@ export function IsEmirleriPage({ params, go }: PageProps) {
         actions={
           <div className="flex items-center gap-2">
             <Button size="sm" variant="ghost" onClick={() => setWeekShift((s) => s - 1)}>Önceki Hafta</Button>
-            <Button size="sm" variant="ghost" onClick={() => setWeekShift(THIS_WEEK)} disabled={weekShift === THIS_WEEK}>{THIS_WEEK ? "Gelecek Hafta" : "Bu Hafta"}</Button>
+            <Button size="sm" variant="ghost" onClick={() => setWeekShift(THIS_WEEK)} aria-pressed={weekShift === THIS_WEEK} className="aria-pressed:bg-surface aria-pressed:text-strong">{THIS_WEEK ? "Gelecek Hafta" : "Bu Hafta"}</Button>
             <Button size="sm" variant="ghost" onClick={() => setWeekShift((s) => s + 1)}>Sonraki Hafta</Button>
           </div>
         }

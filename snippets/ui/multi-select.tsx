@@ -268,7 +268,7 @@ export function MultiSelect({
             else openPanel();
           }}
           className={cn(
-            "flex min-h-11 w-full flex-wrap items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken px-1.5 py-1.5 shadow-well transition-[border-color,box-shadow]",
+            "flex min-h-11 w-full items-center gap-1.5 rounded-md border border-line-strong bg-surface-sunken px-1.5 py-1.5 shadow-well transition-[border-color,box-shadow]",
             "has-[button[aria-haspopup]:focus-visible]:border-line-focus has-[button[aria-haspopup]:focus-visible]:shadow-focus has-[button[aria-haspopup]:focus-visible]:outline-2 has-[button[aria-haspopup]:focus-visible]:outline-line-focus",
             open && "border-line-focus shadow-focus",
             error && "border-danger",
@@ -276,8 +276,8 @@ export function MultiSelect({
           )}
         >
           {chosen.length ? (
-            // `contents` Safari'de liste rolünü siler; `role` geri verir.
-            <ul role="list" aria-label="Seçilenler" className="contents">
+            // Chips wrap in their own column, so the arrow never drops to a row by itself. Gaps let the click through to the box.
+            <ul role="list" aria-label="Seçilenler" className="pointer-events-none flex min-w-0 flex-1 flex-wrap items-center gap-1.5 *:pointer-events-auto">
               {shown.map((option, index) => (
                 <li
                   key={option.value}
@@ -325,7 +325,7 @@ export function MultiSelect({
                 openPanel();
               }
             }}
-            className="flex h-8 min-w-20 flex-1 cursor-pointer items-center justify-between gap-2 rounded-sm pr-1 pl-1.5 text-left text-base outline-none" /* davranis-ok: halka kutuda (has-[button[aria-haspopup]:focus-visible]) */
+            className={cn("flex h-8 cursor-pointer items-center justify-between gap-2 rounded-sm pr-1 pl-1.5 text-left text-base outline-none", chosen.length ? "w-8 shrink-0" : "min-w-20 flex-1")} /* davranis-ok: halka kutuda (has-[button[aria-haspopup]:focus-visible]) */
           >
             <span id={summaryId} className={chosen.length ? "sr-only" : "truncate text-muted"}>
               {chosen.length ? `${chosen.length} seçili` : placeholder}

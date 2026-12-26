@@ -115,6 +115,9 @@ const FLAG_HINT: Record<ReadingFlag, string> = {
 const FLAG_TONE: Record<ReadingFlag, "danger" | "warning"> = { "geri-sayim": "danger", "ani-sicrama": "warning", "dusuk-tuketim": "warning", "kapak-acma": "danger", manyetik: "danger", "faz-kaybi": "warning" };
 
 /** Aynı sayacın o dönemden önceki üç doğrulanmış okumasının ortalaması (kWh). */
+/** What the index says: a reading that ran backwards has a negative difference, `usage` keeps its size. */
+const indexDiff = (r: Reading) => (r.flags.includes("geri-sayim") ? -r.usage.total : r.usage.total);
+
 function expectedUsage(meterId: string, before?: string) {
   const prior = effectiveReadings().filter((r) => r.meterId === meterId && r.status !== "bekliyor" && !r.flags.length && (!before || r.period < before)).slice(-3);
   return prior.length ? Math.round(prior.reduce((s, r) => s + r.usage.total, 0) / prior.length) : 0;
@@ -650,7 +653,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
       numeric: true,
       render: (r) => {
         const exp = expectedUsage(r.meterId, r.period);
-        return <Mono>{kwh(r.usage.total)}{exp ? ` / ${kwh(exp)}` : ""}</Mono>;
+        return <Mono>{kwh(indexDiff(r))}{exp ? ` / ${kwh(exp)}` : ""}</Mono>;
       },
     },
     { key: "s", header: "Durum", render: (r) => (resolved[r.id] ? <Badge tone="success" dot>{RESOLUTION_LABEL[resolved[r.id]]}</Badge> : <ReadingBadge status={r.status} />) },
@@ -660,7 +663,7 @@ function SuspectTab({ period, go, tab }: { period: string; go: PageProps["go"]; 
     id: r.id,
     title: <Mono>{meterById(r.meterId)?.serial}</Mono>,
     subtitle: `${customer(r.customerId).name} · ${periodLabel(r.period)}`,
-    value: kwh(r.usage.total),
+    value: kwh(indexDiff(r)),
     meta: r.flags.length ? FLAG_LABEL[r.flags[0]] : "Tahmini Okuma",
     status: resolved[r.id] ? <Badge tone="success" dot>{RESOLUTION_LABEL[resolved[r.id]]}</Badge> : <ReadingBadge status={r.status} />,
     href: href("readings", { tab, id: r.id }),
@@ -728,6 +731,7 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
   const c = reading ? customer(reading.customerId) : undefined;
   const history = reading ? readingsOf(reading.meterId).filter((r) => r.status !== "bekliyor" && r.period <= reading.period).slice(-7) : [];
   const exp = reading ? expectedUsage(reading.meterId, reading.period) : 0;
+  const diff = reading ? indexDiff(reading) : 0;
   const baseReading = reading ? READINGS.find((r) => r.id === reading.id) : undefined;
   const resolved = reading ? resolutionOf(reading, baseReading) : undefined;
   const isSuspect = !!reading && reading.status === "supheli";
@@ -799,9 +803,9 @@ function ReadingSheet({ reading, onResolve, onClose, go }: { reading: Reading | 
               headingLevel={3}
               severity={reading.flags.some((f) => f === "manyetik" || f === "kapak-acma") ? "critical" : reading.flags.length > 1 ? "high" : "medium"}
               factors={[
-                { label: "Bu Dönem Tüketim", value: kwh(reading.usage.total), tone: "danger" },
+                { label: diff < 0 ? "Endeks Farkı" : "Bu Dönem Tüketim", value: kwh(diff), tone: "danger", hint: diff < 0 ? "Son endeks, önceki dönemin endeksinden küçük" : undefined },
                 { label: "Beklenen (Son 3 Doğrulanmış Dönem)", value: exp ? kwh(exp) : "—" },
-                { label: "Sapma", value: exp ? `${reading.usage.total < exp ? "−" : "+"}%${Math.abs(Math.round((reading.usage.total / exp) * 100) - 100)}` : "—", tone: "warning", hint: "Önceki üç doğrulanmış okumanın ortalamasına göre" },
+                { label: "Sapma", value: exp ? `${diff < exp ? "−" : "+"}%${Math.abs(Math.round((diff / exp) * 100) - 100)}` : "—", tone: "warning", hint: "Önceki üç doğrulanmış okumanın ortalamasına göre" },
                 ...reading.flags.map((f) => ({ label: FLAG_LABEL[f], value: "Var", tone: "warning" as const })),
               ]}
             />

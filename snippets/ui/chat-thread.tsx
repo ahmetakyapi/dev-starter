@@ -118,7 +118,7 @@ export function ChatThread({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: DUR.base, ease: EASE }}
-            className={cn("min-w-0", message.role === "user" && "flex justify-end")}
+            className={cn("relative min-w-0", message.role === "user" && "flex justify-end")}
           >
             {message.role === "user" ? (
               <div className="max-w-[85%] rounded-xl rounded-br-sm bg-overlay px-4 py-2.5 text-read text-strong shadow-raised ring-1 ring-line sm:max-w-[75%]">

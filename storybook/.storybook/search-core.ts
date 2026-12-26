@@ -359,6 +359,8 @@ export function search(docs: Doc[], query: string, limit = 60): Result[] {
     if (synonymInName) total += 8;
     // Eş anlam listesinde aynen geçen sorgu bilinçli bir eşleme: "tablo" → Veri Tablosu, "combo" → Aramalı Liste.
     if ((" " + doc.aliases.join(" ") + " ").includes(" " + q + " ")) total += 15;
+    // "kurulum", "install": the question is how to set the kit up, not which part looks like a setup.
+    if (doc.path === "/story/start--overview" && doc.aliases.includes(q)) total += 40;
     if (doc.code && (doc.code === q.replace(/ /g, "-") || doc.code.replace(/-/g, "") === q.replace(/ /g, ""))) total += 40;
     else if (doc.code?.startsWith(q.replace(/ /g, "-") + "-") && q.length >= 4) total += 10; // "dashboard" → dashboard-analytics
     else if (doc.code && q.length >= 4) {

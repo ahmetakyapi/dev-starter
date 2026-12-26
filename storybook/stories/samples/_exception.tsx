@@ -92,7 +92,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
   function submit() {
     if (choice === "reddet") {
       setPhase("reddedildi");
-      toast.success("Fatura Reddedildi", { description: "Mavi Liman Ticaret'e iade bildirimi gönderildi." });
+      toast.success("Fatura Reddedildi", { description: "Mavi Liman Ticaret'e iade bildirimi gönderildi.", action: { label: "Geri Al", onClick: () => setPhase(phase) } });
       return;
     }
     setPhase("bekliyor");
@@ -115,14 +115,14 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
           </button>
           <span aria-hidden>/</span>
           <span aria-current="page" className="font-medium text-strong">
-            KDV Numarası Uyuşmuyor
+            Vergi Numarası Uyuşmuyor
           </span>
         </nav>
 
         <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
           <div className="min-w-[min(100%,18rem)] flex-1">
             <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-heading font-semibold tracking-tight text-strong">
-              KDV Numarası Uyuşmuyor
+              Vergi Numarası Uyuşmuyor
               <Badge tone={p.tone} dot>
                 {p.badge}
               </Badge>
@@ -233,7 +233,7 @@ export function IstisnaCozumu({ initialPhase = "acik" }: { initialPhase?: Phase 
     </Shell>
     <Sheet open={listOpen} onOpenChange={setListOpen} side="right" title="Açık İstisnalar" description="Sıradaki kayıtlar">
       <ul className="divide-y divide-line-soft">
-        {[{ id: "x1", title: "KDV Numarası Uyuşmuyor", detail: "Mavi Liman Ticaret · F-2026-0481", value: "Şu An Açık" }, ...QUEUE].map((x) => (
+        {[{ id: "x1", title: "Vergi Numarası Uyuşmuyor", detail: "Mavi Liman Ticaret · F-2026-0481", value: "Şu An Açık" }, ...QUEUE].map((x) => (
           <li key={x.id} className="flex items-center justify-between gap-3 py-3">
             <span className="min-w-0">
               <span className="block text-base font-medium text-strong">{x.title}</span>

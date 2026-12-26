@@ -389,6 +389,7 @@ function CommandPanel({ item }: { item: Item }) {
         <CodeBlock
           persist="install-tool-cli"
           prompt
+          wrap
           tabs={[
             { label: "shadcn", code: `npx shadcn@latest add ${registryUrl(item)}` },
             ...(item.installedAs
@@ -425,7 +426,7 @@ function CommandPanel({ item }: { item: Item }) {
           <p className="text-small text-muted">Kendi rengin için <Code>app/dev-starter.css</Code> sonuna <Code>{":root:root { --primary: … }"}</Code> yaz.</p>
         </>
       ),
-      aside: <CodeBlock code={`npx shadcn@latest add ${TOKENS_URL}`} title="Terminal" prompt />,
+      aside: <CodeBlock code={`npx shadcn@latest add ${TOKENS_URL}`} title="Terminal" prompt wrap />,
     },
   ];
   steps.push({
@@ -448,7 +449,7 @@ function ManualPanel({ item }: { item: Item }) {
       icon: <Download />,
       title: "Paketleri Kur",
       body: <p>{npm.length ? "Paket yöneticini seç; tercih bütün sayfalarda hatırlanır." : "Ek paket gerekmez: yalnız React ve Next."}</p>,
-      aside: npm.length ? <CodeBlock tabs={installTabs(npm.join(" "))} persist="pm" prompt /> : undefined,
+      aside: npm.length ? <CodeBlock tabs={installTabs(npm.join(" "))} persist="pm" prompt wrap /> : undefined,
     },
     {
       icon: <FolderTree />,
@@ -473,7 +474,7 @@ function ManualPanel({ item }: { item: Item }) {
       ),
       aside: (
         <>
-          <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" prompt />
+          <CodeBlock code="npm install @ahmetakyapi/theme" title="Terminal" prompt wrap />
           <CodeBlock code={THEME_CSS} title="app/globals.css" />
         </>
       ),
@@ -567,7 +568,7 @@ function GuideSection({ item }: { item: Item }) {
             </div>
             <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3">
               <CodeBlock code={importLine(item)} title="İçe Aktar" />
-              {exampleParts(item).length ? <CodeBlock code={examplePartsCommand(exampleParts(item))} title={`Örnekteki Öbür Parçalar: ${exampleParts(item).map((i) => i.title).join(", ")}`} prompt /> : null}
+              {exampleParts(item).length ? <CodeBlock code={examplePartsCommand(exampleParts(item))} title={`Örnekteki Öbür Parçalar: ${exampleParts(item).map((i) => i.title).join(", ")}`} prompt wrap /> : null}
               {item.usage ? <CodeBlock code={withImports(item.usage)} title="Örnek Kullanım" /> : null}
             </div>
           </div>

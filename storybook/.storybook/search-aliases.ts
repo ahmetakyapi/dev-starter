@@ -127,6 +127,12 @@ const MANUAL_ALIASES: Record<string, string> = {
   "device-frame": "phone mockup telefon",
   "app-window": "window mockup pencere",
   "mesh-gradient": "gradient degrade",
+
+  // Pages (by story id)
+  "start--overview": "install installation kurulum kur setup getting started npm npx shadcn registry nasil kullanilir",
+  "typography--overview": "typography font fonts yazi tipi yazi tipleri punto",
+  "colors--overview": "colors colours token tokens renk",
+  "motion--overview": "motion animation animasyon easing",
 };
 
 /**
@@ -278,7 +284,7 @@ export const SYNONYMS: readonly (readonly string[])[] = [
   ["faq", "sss", "sik sorulan", "sik sorulanlar"],
   ["dashboard", "pano", "gosterge paneli"],
   ["chat", "sohbet", "mesajlasma"],
-  ["onboarding", "karsilama", "kurulum", "ilk adim"],
+  ["onboarding", "karsilama", "ilk adim"],
   ["cta", "call to action", "eylem cagrisi", "kapanis cagrisi"],
   ["features", "feature", "ozellik"],
   ["checkout", "payment", "odeme", "sepet", "satin alma"],

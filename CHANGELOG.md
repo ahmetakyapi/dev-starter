@@ -7,6 +7,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### 14. kör tur: ayrıntıdan dönüş, durum örnekleri, sekme tuşu — 2026-12-27
+
+- Portal: listeden açılan kayıt sayfanın başından başlar, geri dönünce liste bırakıldığı yerde durur. Okuma ayrıntısında "Endeks Farkı" geri sayan sayaçta eksi yazılır.
+- Hata, boş ve bitti durumunu gösteren dokuz örnek artık o durumda kalır; açılınca kendiliğinden "Tekrar Dene"ye ya da "Filtreleri Temizle"ye basmıyorlar.
+- `multi-select`: çok seçim yapılınca açılır ok tek başına alt satıra düşmez. `metric-tabs`: sıfıra yuvarlanan değişim artı ya da eksi işareti taşımaz. `chat-thread`: konuşmanın altında boş kaydırma alanı kalmaz.
+- Gelen Kutusu: yanıt taslağı talep başına saklanır, başka talebe geçince silinmez.
+- Tablette açık menüde sekme tuşu menünün içinde kalır, Escape kapatır. "Menüyü Gizle"den sonra odak geri açan butona gider. Kenar çubuğunun üzerine gelme rengi seçili paleti izler.
+- Arama sayfaları da adıyla bulur: "kurulum", "yazı tipi", "renkler". Kurulum komutu telefonda satır sonunda kesilmez.
+- Çizgili Özellikler: iş bitince fiyat o müşteride kalır, sıradaki kendi teklifini açar. Odak Yığını'nın takvimi gerçekten ilk boş saati gösterir. Gece Stüdyosu'nun teklifi geçmişte kalacak bir tarih yazmaz.
+- Mülk Yönetimi telefonda seçilen kaydı görünür yere getirir; Tahmin aynı adla ikinci senaryo kabul etmez; Takvim'de bütün türler kapanınca "Hepsini Göster" çıkar.
+
 ### 13. kör tur: yatay telefon, sayfa içi bağlantı, takvim — 2026-12-26
 
 - Telefon yatay tutulunca örnek sahnesi kullanılabilir boyda kalır ve kayar; eskiden önizleme 14 piksele iniyordu.

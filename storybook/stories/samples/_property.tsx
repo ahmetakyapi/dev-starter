@@ -457,13 +457,16 @@ function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: (
   const [sort, setSort] = useState("health");
   const all = useMemo(() => [...added, ...BASE], [added]);
   const [selected, setSelected] = useState<string>(BASE[0].id);
+  const pick = usePick(setSelected);
   const [planned, setPlanned] = useState<ReadonlySet<string>>(new Set());
 
   const counts = useMemo(() => {
     const c = { tumu: all.length, risk: 0, izleme: 0, saglikli: 0, yeni: 0 };
-    for (const p of all) c[healthOf(p)]++;
+    const inDistrict = all.filter((p) => district === "hepsi" || p.district === district);
+    c.tumu = inDistrict.length;
+    for (const p of inDistrict) c[healthOf(p)]++;
     return c;
-  }, [all]);
+  }, [all, district]);
 
   const rows = useMemo(() => {
     const filtered = all.filter((p) => (tab === "tumu" || healthOf(p) === tab) && (district === "hepsi" || p.district === district));
@@ -553,7 +556,7 @@ function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: (
                         <button
                           type="button"
                           aria-pressed={on}
-                          onClick={() => setSelected(p.id)}
+                          onClick={() => pick(p.id)}
                           className="flex min-h-11 w-full items-center gap-3 rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-line-focus pointer-fine:min-h-10"
                         >
                           <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-md border border-line bg-overlay text-body shadow-raised [&_svg]:size-4">
@@ -565,7 +568,10 @@ function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: (
                               {p.address}, {p.district}
                             </span>
                             <span className="block text-small text-muted md:hidden">
-                              {p.units} birim · {p.orders} iş emri · {p.cost ? tl(p.cost) : "maliyet yok"} · {st.label}
+                              {p.units} birim · {p.orders} iş emri
+                            </span>
+                            <span className="block text-small text-muted md:hidden">
+                              {p.cost ? tl(p.cost) : "maliyet yok"} · {st.label}
                             </span>
                           </span>
                         </button>
@@ -592,7 +598,7 @@ function Properties({ added, openAdd }: { added: readonly Property[]; openAdd: (
               </tbody>
             </table>
           </div>
-          <Skyline items={rows} selected={detail?.id} onSelect={setSelected} />
+          <Skyline items={rows} selected={detail?.id} onSelect={pick} />
           <p className="border-t border-line-soft px-4 py-3 text-small text-muted">
             {rows.length} / {all.length} mülk gösteriliyor
           </p>
@@ -760,10 +766,20 @@ function NewVendor({ open, onOpenChange, onAdd }: { open: boolean; onOpenChange:
   );
 }
 
+/** Below xl the details sit under the list: picking a row brings them into view. */
+function usePick(select: (id: string) => void) {
+  return (id: string) => {
+    select(id);
+    if (window.matchMedia("(min-width: 80rem)").matches) return;
+    requestAnimationFrame(() => document.querySelector("#mulk-ayrinti, #satici-ayrinti")?.closest("section")?.scrollIntoView({ block: "start" }));
+  };
+}
+
 function Vendors() {
   const [tab, setTab] = useState<"tumu" | "tercihli" | "inceleme">("tumu");
   const [sort, setSort] = useState("spend");
   const [selected, setSelected] = useState(VENDORS[0].id);
+  const pick = usePick(setSelected);
   const [vendors, setVendors] = useState(VENDORS);
   const [adding, setAdding] = useState(false);
   const review = (v: Vendor) => v.insurance.tone !== "success";
@@ -847,7 +863,7 @@ function Vendors() {
                         <button
                           type="button"
                           aria-pressed={on}
-                          onClick={() => setSelected(v.id)}
+                          onClick={() => pick(v.id)}
                           className="flex min-h-11 w-full items-center gap-3 rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-line-focus pointer-fine:min-h-10"
                         >
                           <Avatar name={v.name} size="sm" />

@@ -80,13 +80,14 @@ export const Done: Story = {
     elapsed: 9.2,
     steps: [...STEPS.slice(0, 2), { ...STEPS[2], status: "done", count: 4, unit: "sayfa" }],
   },
-  play: async ({ canvasElement }) => {
+  // Test only: a visitor sees the state the story is named after.
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("status")).toHaveTextContent("Tamamlandı, 9,2 saniye");
     const head = canvas.getByRole("button", { name: "3 arama yapıldı" });
     await userEvent.click(head);
     await expect(head).toHaveAttribute("aria-expanded", "false");
-  },
+  }),
 };
 
 export const WithError: Story = {

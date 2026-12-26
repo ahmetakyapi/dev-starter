@@ -44,6 +44,15 @@ export const Filtering: Story = {
     // Two presses, each on the button that is there then: a dblClick would send both to the first one.
     for (let press = 0; press < 2; press++) await userEvent.click(canvas.getByRole("button", { name: "Arşivle" }));
     await waitFor(() => expect(within(list).getByText(`${total - 1} talep`)).toBeVisible());
+    // A half-written reply is still there after a look at another ticket.
+    if (!window.matchMedia(WIDE).matches) return;
+    const rows = within(list).getAllByRole("button", { name: /Öztürk|Arslan/ });
+    await userEvent.click(rows[0]);
+    await userEvent.type(canvas.getByRole("textbox", { name: /için Yanıt$/ }), "Yarım kalan yanıt");
+    await userEvent.click(rows[1]);
+    await expect(canvas.getByRole("textbox", { name: /için Yanıt$/ })).toHaveValue("");
+    await userEvent.click(rows[0]);
+    await expect(canvas.getByRole("textbox", { name: /için Yanıt$/ })).toHaveValue("Yarım kalan yanıt");
   },
 };
 

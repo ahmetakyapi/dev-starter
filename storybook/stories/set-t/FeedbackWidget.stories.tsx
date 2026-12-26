@@ -83,7 +83,8 @@ export const ErrorAndRetry: Story = {
       if (attempts % 2 === 1) throw new Error("ağ");
     }),
   },
-  play: async ({ args, canvasElement }) => {
+  // Test only: a visitor sees the state the story is named after.
+  play: testOnly(async ({ args, canvasElement }) => {
     attempts = 0;
     const canvas = within(canvasElement);
     const dialog = canvas.getByRole("dialog", { name: "Görüşünü Paylaş" });
@@ -99,7 +100,7 @@ export const ErrorAndRetry: Story = {
     await waitFor(() => expect(within(dialog).getByRole("status")).toHaveTextContent("Teşekkürler"));
     await expect(args.onSubmit).toHaveBeenCalledTimes(2);
     await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument(), { timeout: 3000 });
-  },
+  }),
 };
 
 export const FixedCorner: Story = {

@@ -416,7 +416,8 @@ function ListScreen({
       <PaperHead
         crumb={
           <>
-            <Breadcrumb items={[{ label: workspaceName }, { label: "Kayıtlar" }, { label: "Sözleşmeler" }]} className="min-w-0 flex-1" />
+            <Breadcrumb items={[{ label: workspaceName }, { label: "Kayıtlar" }, { label: "Sözleşmeler" }]} className="min-w-0 flex-1 max-sm:hidden" />
+            <h1 className="min-w-0 flex-1 truncate text-read font-semibold text-strong sm:sr-only">Sözleşmeler</h1>
             <SampleStamp />
           </>
         }
@@ -447,7 +448,6 @@ function ListScreen({
         }
       />
       <div className="grid min-w-0 gap-4 p-3 sm:p-4">
-        <h1 className="sr-only">Sözleşmeler</h1>
         {settings.strip ? (
           <dl className="grid grid-cols-2 overflow-hidden rounded-lg border border-line lg:grid-cols-4">
             <Stat className={CELL} label="Kayıtlı Sözleşme" value={contracts.length} note="Taslak ve imzadaki kayıtlar dahil." />

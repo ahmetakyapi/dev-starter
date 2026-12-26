@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { LoginScreen } from "./_login-page";
+import { IN_TEST_RUNNER } from "../../_lib/testOnly";
 
 const meta = {
   title: "Ekranlar/Giriş Sayfası",
@@ -36,6 +37,7 @@ export const FailedSignIn: Story = {
     await userEvent.type(canvas.getByLabelText("Şifre"), "kisa");
     await userEvent.click(canvas.getByRole("button", { name: "Giriş Yap" }));
     await expect(await canvas.findByRole("alert")).toHaveTextContent("E-posta ya da şifre hatalı.");
+    if (!IN_TEST_RUNNER) return; // A visitor stops at the state the story is named after.
     await userEvent.click(canvas.getByRole("button", { name: /GitHub/ }));
     await expect(await canvas.findByText(/GitHub hesabınla/, {}, { timeout: 3000 })).toBeInTheDocument();
   },

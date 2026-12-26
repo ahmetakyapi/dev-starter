@@ -5,6 +5,7 @@ import { ChatThread } from "@/components/ui/chat-thread";
 import { Cell, Gallery } from "../_lib/Frame";
 import { SUGGESTIONS } from "./_shared";
 import { CONVERSATION, FIRST_QUESTION, LongAnswer } from "./thread-data";
+import { testOnly } from "../_lib/testOnly";
 
 const onSuggestion = fn();
 
@@ -105,12 +106,13 @@ export const Conversation: Story = { name: "Konuşma" };
 export const EmptyState: Story = {
   name: "Boş Durum",
   args: { messages: [], empty: EMPTY },
-  play: async ({ canvasElement }) => {
+  // Test only: a visitor sees the state the story is named after.
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: SUGGESTIONS[1] }));
     await expect(onSuggestion).toHaveBeenCalledWith(SUGGESTIONS[1]);
     await expect(await canvas.findByText(/İlk taslak hazır/, undefined, { timeout: 3000 })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Thinking: Story = {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MovingGuide } from "./_moving";
 import { TASKS } from "./_moving-data";
+import { IN_TEST_RUNNER } from "../_lib/testOnly";
 
 /** Hareket azaltmada giriş 150 ms: a11y ölçümü yarı saydam anda yapılmasın. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
@@ -90,6 +91,7 @@ export const Finished: Story = {
     const heading = await c.findByRole("heading", { level: 2, name: "Yeni Evine Hoş Geldin" }, SLOW);
     await waitFor(() => expect(heading).toHaveFocus());
     await expect(c.getByText("7 iş tamam, 0 iş kaldı")).toBeInTheDocument();
+    if (!IN_TEST_RUNNER) return; // A visitor stops at the state the story is named after.
     await settle();
     const [takvim] = within(canvasElement).getAllByRole("button", { name: "Takvim" });
     await userEvent.click(takvim);

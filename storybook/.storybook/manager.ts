@@ -245,7 +245,11 @@ addons.register("dev-starter/nav-tools", (api: API) => {
     const mobile = document.getElementById("storybook-mobile-menu");
     const closeBtn = mobile?.querySelector<HTMLButtonElement>(DRAWER_CLOSE);
     if (closeBtn) closeBtn.click();
-    else api.toggleNav(false);
+    else {
+      api.toggleNav(false);
+      // The button that was pressed is gone with the menu: the way back takes the focus.
+      setTimeout(() => document.querySelector<HTMLElement>(".ds-layout-reset")?.focus(), 800);
+    }
   };
   // `collapseAll` seçili hikayenin grubunu açık bırakıyor; "Tümünü Daralt" onu da kapatsın.
   const collapse = () => {

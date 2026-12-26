@@ -96,7 +96,7 @@ function TopBar() {
 
 function Numbers() {
   const items = [
-    { value: TOTAL, label: "Bileşen", note: "snippets/ui, kopyala-yapıştır kaynak" },
+    { value: TOTAL, label: "Bileşen Dosyası", note: "snippets/ui; şablonla gelen buton, alan ve panel ayrıca" },
     { value: count("grafik"), label: "Grafik", note: "kart kabıyla, bağımlılıksız SVG" },
     { value: count("blok"), label: "Blok", note: "kabuk, sohbet, giriş, ayarlar" },
     { value: PALETTE_COUNT, label: "Palet", note: "tek öznitelikle değişir" },
@@ -387,7 +387,7 @@ function AllInOnePage() {
                   Kaynaktan <span className="text-muted">Sayıldı</span>
                 </>
               }
-              lead={`Liste snippets/ui klasöründen (${SNIPPETS.length} dosya) ve bu sayfanın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkar. Bir ada dokun, kuyusuna gidersin.`}
+              lead={`Liste snippets/ui klasöründen (${SNIPPETS.length} dosya) ve bu sayfanın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkar. Buton, alan ve panel gibi şablonla gelen parçalar bu sayıda yok; Bütün Bileşenler sayfası onları da sayar. Bir ada dokun, kuyusuna gidersin.`}
             />
             <div className="mt-10">
               <Coverage />

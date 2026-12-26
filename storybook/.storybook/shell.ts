@@ -98,6 +98,11 @@ export function mountRail(api: API) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Menüyü Daralt" : "Menüyü Aç");
     toggle.title = open ? "Menüyü Daralt" : "Menüyü Aç";
+    // The page under the dimmed layer is out of reach for the keyboard too: Tab stays in the menu and Escape is heard.
+    const sidebar = document.getElementById("storybook-sidebar-region");
+    for (const part of sidebar?.closest("#root > div")?.children ?? []) {
+      if (part !== scrim && !part.contains(sidebar)) part.toggleAttribute("inert", open && RAIL.matches);
+    }
   };
 
   const place = () => {
@@ -169,6 +174,8 @@ export function mountDrawerTop() {
   let shown: Element | null = null;
   onRedraw(() => {
     const menu = document.getElementById("storybook-mobile-menu");
+    // Storybook's own version page, in English and hidden under the close button: not a stop for the keyboard.
+    menu?.querySelector('a[href*="/settings/about"]')?.setAttribute("tabindex", "-1");
     if (menu === shown) return;
     shown = menu;
     if (!menu) return overlays().closed(closeDrawer);
