@@ -81,14 +81,14 @@
 }
 
 :root[data-theme="dark"][data-palette="ember"] {
-  --primary: #fbbf24;
-  --primary-hover: #fcd34d;
-  --primary-soft: #fcd062;
-  --primary-wash: rgb(251 191 36 / 0.14);
-  --primary-ink: #fbbf24;
-  --on-primary: #1a1002;
-  --display-gradient: linear-gradient(112deg, #fdf8ee 0%, #fde3a7 44%, #fcd062 76%, #fbbf24 100%);
-  --display-gradient-tight: linear-gradient(100deg, #fdf6e8 0%, #fbbf24 100%);
+  --primary: #d98a5f;
+  --primary-hover: #e6ab88;
+  --primary-soft: #e6ab88;
+  --primary-wash: rgb(217 138 95 / 0.14);
+  --primary-ink: #d98a5f;
+  --on-primary: #1f0e05;
+  --display-gradient: linear-gradient(112deg, #fbf4ef 0%, #f3d2be 44%, #e6ab88 76%, #d98a5f 100%);
+  --display-gradient-tight: linear-gradient(100deg, #fbf3ee 0%, #d98a5f 100%);
   --brand-gradient: linear-gradient(150deg, #fcd34d 0%, #e07a0c 48%, #7a3306 100%);
   --cta-gradient: linear-gradient(180deg, #b45309 0%, #9e4908 100%);
 }

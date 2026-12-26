@@ -120,7 +120,7 @@ yap: tek satır örnek metin, açık ve koyu temada ekran görüntüsü, ₺ dah
 Palet [00-brand-identity.md](00-brand-identity.md)'den gelir; font onunla
 birlikte seçilir. Hücredeki ilk öneri varsayılan, ikincisi alternatif.
 
-| Ürün Türü | signature (mavi) | verdant (zümrüt) | ember (kehribar) | iris (mor) |
+| Ürün Türü | signature (mavi) | verdant (çam yeşili) | ember (bakır) | iris (mor) |
 |-----------|------------------|------------------|------------------|------------|
 | Finans, veri, pano | `signature` · `dense` | `dense` | `dense` | `product` |
 | Geliştirici aracı, SaaS | `product` · `signature` | `product` | `technical` | `technical` · `product` |

@@ -13,7 +13,7 @@
  *      aynı mantık; yalnızca `data-theme` (light | dark) ile döner.
  *   2. PALET — vurgu ailesi, display ve marka degradesi. `<html
  *      data-palette="...">` ile seçilir: `signature` (varsayılan, Açılış
- *      Zili mavi ailesi), `verdant` (zümrüt), `ember` (kehribar), `iris`
+ *      Zili mavi ailesi), `verdant` (çam yeşili), `ember` (bakır), `iris`
  *      (mor-indigo); parlak aile `cobalt`, `violet`, `rose`, `ruby`,
  *      `tangerine`, `jade` (bölüm 2b). Sistem rolleri (`--primary` vb.) `--palette-*`
  *      değişkenlerinden okur; palet değiştirmek sistem katmanına dokunmaz.
@@ -251,7 +251,7 @@
   --palette-cta-gradient: linear-gradient(180deg, #2f6b45 0%, #275c3a 100%);
 }
 
-/* ember — kehribar; oyun, eğlence, topluluk */
+/* ember — bakır; oyun, eğlence, topluluk */
 :root[data-palette="ember"] {
   --palette-primary: #b45309;
   --palette-primary-hover: #8f4207;
@@ -267,15 +267,15 @@
 }
 
 :root[data-theme="dark"][data-palette="ember"] {
-  --palette-primary: #fbbf24;
-  --palette-primary-hover: #fcd34d;
-  --palette-primary-soft: #fcd062;
-  --palette-primary-wash: rgb(251 191 36 / 0.14);
-  --palette-primary-ink: #fbbf24;
-  --palette-on-primary: #1a1002;
-  --palette-app-glow: rgb(251 191 36 / 0.12);
-  --palette-display-gradient: linear-gradient(112deg, #fdf8ee 0%, #fde3a7 44%, #fcd062 76%, #fbbf24 100%);
-  --palette-display-gradient-tight: linear-gradient(100deg, #fdf6e8 0%, #fbbf24 100%);
+  --palette-primary: #d98a5f;
+  --palette-primary-hover: #e6ab88;
+  --palette-primary-soft: #e6ab88;
+  --palette-primary-wash: rgb(217 138 95 / 0.14);
+  --palette-primary-ink: #d98a5f;
+  --palette-on-primary: #1f0e05;
+  --palette-app-glow: rgb(217 138 95 / 0.12);
+  --palette-display-gradient: linear-gradient(112deg, #fbf4ef 0%, #f3d2be 44%, #e6ab88 76%, #d98a5f 100%);
+  --palette-display-gradient-tight: linear-gradient(100deg, #fbf3ee 0%, #d98a5f 100%);
   --palette-brand-gradient: linear-gradient(150deg, #fcd34d 0%, #e07a0c 48%, #7a3306 100%);
   --palette-cta-gradient: linear-gradient(180deg, #b45309 0%, #9e4908 100%);
 }
