@@ -123,4 +123,11 @@ export const EXPECTED: readonly Expected[] = [
   { q: "drag and drop", any: ["code:sortable-list", "code:file-dropzone"] },
   { q: "kayan yazı", any: ["code:marquee"] },
   { q: "kırıntı", first: "code:breadcrumb" },
+  { q: "install", any: ["story:start--overview"] },
+  { q: "kurulum", any: ["story:start--overview"] },
+  { q: "shadcn", any: ["story:start--overview"] },
+  { q: "npm", any: ["story:start--overview"] },
+  { q: "typography", any: ["story:typography--overview"] },
+  { q: "yazı tipi", any: ["story:typography--overview"] },
+  { q: "font", any: ["story:typography--overview"] },
 ];

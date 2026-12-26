@@ -116,6 +116,10 @@ export function TahminSenaryoPage() {
       setNameError("Senaryoya bir ad ver.");
       return;
     }
+    if (saved.some((s) => s.name.toLocaleLowerCase("tr-TR") === name.trim().toLocaleLowerCase("tr-TR"))) {
+      setNameError("Bu adla kayıtlı bir senaryo var. Başka bir ad ver.");
+      return;
+    }
     setSaved((s) => [{ id: `s${Date.now()}`, name: name.trim(), levers: [...on], margin: projected, period: periodLabel, compare, date: "Bugün" }, ...s]);
     setOpen(false);
     toast.success("Senaryo Kaydedildi", { description: compare ? "Her Pazartesi gerçekleşenle karşılaştırılacak." : name.trim() });

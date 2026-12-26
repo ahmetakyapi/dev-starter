@@ -6,6 +6,7 @@ import { DataTable, sortRows, type SortDir, type SortState } from "@/components/
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { useTask } from "../_lib/useTask";
 import { BAR_COLUMNS, ORDERS, ORDER_COLUMNS, type Order } from "./_data";
+import { testOnly } from "../_lib/testOnly";
 
 const OrderTable = DataTable<Order>;
 const sortHref = (key: string, dir: SortDir) => `?sort=${key}&dir=${dir}`;
@@ -17,6 +18,7 @@ function Retry(args: ComponentProps<typeof OrderTable>) {
   return (
     <OrderTable
       {...args}
+      rows={loaded ? args.rows : []}
       state={loaded ? "ready" : busy ? "loading" : "error"}
       errorAction={
         <Button variant="secondary" size="sm" onClick={() => run("load", () => setLoaded(true))}>
@@ -168,11 +170,12 @@ export const Error: Story = {
   name: "Hata",
   args: { error: "Siparişler alınamadı. Bağlantını kontrol edip tekrar dene." },
   render: (args) => <Retry {...args} />,
-  play: async ({ canvasElement }) => {
+  // Test only: a visitor sees the state the story is named after.
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Tekrar Dene" }));
     await expect(await canvas.findByText(ORDERS[0].customer, undefined, { timeout: 3000 })).toBeInTheDocument();
-  },
+  }),
 };
 
 export const Dense: Story = { name: "Sık Yerleşim", args: { density: "compact" } };

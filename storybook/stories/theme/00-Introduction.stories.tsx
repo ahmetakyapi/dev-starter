@@ -260,12 +260,12 @@ const STEPS = [
   },
   {
     t: "Paleti Seç",
-    d: "Şablonda signature hazır. Diğerleri palettes.css'te; html'e bir öznitelik yeter.",
+    d: "Şablonda signature hazır, diğerleri palettes.css'te; html'e bir öznitelik yeter. Kendi projende renkler için bir kez tokens.json eklenir.",
     code: '/* app/globals.css */\n@import "tailwindcss";\n@import "./palettes.css";\n\n<html data-palette="cobalt" data-theme="light">',
   },
   {
     t: "Yazı Tipini Bağla",
-    d: "Board dilinin preseti Inter + JetBrains Mono; latin-ext ile Türkçe harfler tam.",
+    d: "Şablondaki fonts.ts'ten bir preset seç: board, Inter ve JetBrains Mono'dur, Türkçe harfleri tamdır. Kendi projende bu adımı atla.",
     code: '// app/layout.tsx\nimport { fontClass } from "./fonts";\n<html className={fontClass("board")}>',
   },
 ];
@@ -482,8 +482,9 @@ function GirisSayfasi() {
         title="Kurulum"
         description={
           <>
-            Next 16 + Tailwind v4 şablonunda üç adım. Bağımlılıklar yalnızca <Token>@/lib/utils</Token>, <Token>@/lib/motion</Token>, token
-            sınıfları ve <Token>lucide-react</Token>.
+            Next 16 ve Tailwind v4 projesinde üç adım. Bileşenin kullandığı yardımcı dosyalar (<Token>@/lib/utils</Token>,{" "}
+            <Token>@/lib/ds-utils</Token>, kiminde <Token>@/lib/motion</Token>) ve ikonlar aynı komutla gelir. Paletin ve yazı tipinin
+            dosyaları şablonda hazır durur.
           </>
         }
       >

@@ -213,6 +213,14 @@ export function TakvimPage() {
                 </ButtonGroup>
               </div>
             </div>
+            {shown.length ? null : (
+              <p role="status" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2 text-base text-body">
+                Bütün türler kapalı; takvimde yalnız son tarihler görünüyor.
+                <Button variant="secondary" size="sm" onClick={() => setShown([...KINDS])}>
+                  Hepsini Göster
+                </Button>
+              </p>
+            )}
             <WeekCalendar
               label="Haftalık Takvim"
               variant="card"

@@ -716,6 +716,9 @@
 
   /* Satır: 8 px köşe, marka eğrisiyle hover. */
   #storybook-explorer-menu .sidebar-item { border-radius: 8px; transition: background-color 160ms var(--ds-ease); }
+  /* Storybook tints hover and focus with its own blue; the palette can be orange or pink. */
+  #storybook-explorer-menu .sidebar-item:not([data-selected="true"]):is(:hover, :focus) {
+    --tree-node-background-hover: color-mix(in oklab, currentColor 4%, var(--ds-shell, transparent)); background: var(--tree-node-background-hover); }
 
   /* Seçili satır: dolu mavi blok yerine yıkama + mürekkep + 2 px sol çizgi
      (ton farkı ilkesi; Canvas Kit ve Atlassian deseni). Paletle döner. */
@@ -954,6 +957,11 @@
     [data-ds-rail="open"] .ds-rail-arrow { transform: rotate(180deg); transform-origin: 15.5px 12px; }
     #sidebar-bottom-wrapper .ds-navtools { padding-left: 88px; grid-template-columns: 1fr; }
     #sidebar-bottom-wrapper .ds-navtool:last-child { display: none; }
+    /* A phone on its side: the list needs the height more than the button does. */
+    @media (max-height: 500px) {
+      #sidebar-bottom-wrapper .ds-navtools { padding-block: 6px; background: var(--ds-shell); }
+      #sidebar-bottom-wrapper .ds-navtool { display: flex; align-items: center; justify-content: center; height: 44px; }
+    }
     [data-ds-rail="closed"] :is(.ds-places, .ds-navtools, .ds-search-trigger > kbd, .ds-count, .ds-new) { display: none !important; }
     /* Clipped, not removed: the text is still the name of the link and the button. */
     [data-ds-rail="closed"] :is(.ds-mark > :not(.ds-mark__tile), .ds-search-trigger > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

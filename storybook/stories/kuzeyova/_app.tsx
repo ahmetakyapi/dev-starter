@@ -1,7 +1,7 @@
 "use client";
 
 import "./kuzeyova.css";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   BarChart3,
   BookOpenCheck,
@@ -312,6 +312,15 @@ function writeRoute(page: Page, params: Record<string, string>, replace: boolean
   }
 }
 
+/** Pages whose `id` opens a page of its own; elsewhere it opens a panel over the list, and the list stays where it is. */
+const RECORD_PAGES: readonly Page[] = ["customers", "invoices", "meters", "outages", "suppliers", "producers", "leaks"];
+/** The page scrolls in the window or in `#icerik`, depending on the width. */
+const readScroll = () => Math.max(window.scrollY, document.getElementById("icerik")?.scrollTop ?? 0);
+const setScroll = (top: number) => {
+  window.scrollTo({ top, behavior: "instant" });
+  document.getElementById("icerik")?.scrollTo({ top, behavior: "instant" });
+};
+
 export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, initialPeriod = "3" }: KuzeyovaAppProps) {
   const [route, setRoute] = useState<{ page: Page; params: Params }>(() => readRoute() ?? { page: initialPage, params: initialParams });
   const [pending, setPending] = useState<Page | null>(null);
@@ -326,6 +335,13 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
   const timer = useRef<number | null>(null);
   const [help, setHelp] = useState(false);
   const armedAt = useRef(0);
+  /** Where the next drawn page starts: the top for a new one, the old place after back. */
+  const landing = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (landing.current === null) return;
+    setScroll(landing.current);
+    landing.current = null;
+  }, [route]);
 
   const navigate = useCallback((page: Page, params: Record<string, string | undefined> = {}) => {
     const clean: Record<string, string> = {};
@@ -335,20 +351,24 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
     if (page === routeRef.current.page) {
       setPending(null);
       // Ayrıntı açılıp kapanırsa yeni geçmiş girdisi, süzgeç yazımı yalnız adresi günceller.
-      writeRoute(page, clean, (routeRef.current.params.id ?? "") === (clean.id ?? ""));
+      const sameRecord = (routeRef.current.params.id ?? "") === (clean.id ?? "");
+      if (!sameRecord) window.history.replaceState({ ...window.history.state, top: readScroll() }, "");
+      writeRoute(page, clean, sameRecord);
+      if (!sameRecord && RECORD_PAGES.includes(page)) landing.current = 0;
       setRoute({ page, params: clean });
       stopRouteProgress();
       return;
     }
     startRouteProgress();
     setPending(page);
+    const top = readScroll();
     timer.current = window.setTimeout(() => {
+      window.history.replaceState({ ...window.history.state, top }, "");
       writeRoute(page, clean, false);
       setRoute({ page, params: clean });
       setPending(null);
       stopRouteProgress();
-      window.scrollTo({ top: 0 });
-      document.getElementById("icerik")?.scrollTo({ top: 0 });
+      landing.current = 0;
     }, LOAD_MS);
   }, []);
 
@@ -362,7 +382,9 @@ export function KuzeyovaApp({ initialPage = "dashboard", initialParams = {}, ini
 
   // Tarayıcı geri/ileri: adresten yeniden oku.
   useEffect(() => {
-    const onPop = () => {
+    const onPop = (event: PopStateEvent) => {
+      const top = (event.state as { top?: number } | null)?.top;
+      if (typeof top === "number") landing.current = top;
       if (timer.current) window.clearTimeout(timer.current);
       setPending(null);
       stopRouteProgress();

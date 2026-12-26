@@ -45,6 +45,8 @@ const PARTS = [
   { id: "labor", label: "Bir Saat İşçilik", price: 750 },
   { id: "flush", label: "Tesisat Yıkama", price: 1400 },
 ];
+/* Every job starts with its own quote, so moving on never carries one customer's price to the next. */
+const FIRST_QUOTE: Record<JobId, readonly string[]> = { a: ["visit", "labor"], b: ["visit", "valve"], c: ["visit", "flush"], d: ["visit", "labor"] };
 const lira = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY", maximumFractionDigits: 0 });
 
 export function RuledFeatures() {
@@ -57,14 +59,16 @@ export function RuledFeatures() {
 
   const current = order.find((id) => status[id] === "progress") ?? order.find((id) => status[id] === "todo") ?? order[order.length - 1]!;
   const slot = (id: JobId) => SLOTS[order.indexOf(id)]!;
-  const picked = quotes[current] ?? ["visit", "valve"];
-  const total = PARTS.filter((p) => picked.includes(p.id)).reduce((sum, p) => sum + p.price, 0);
+  const quoteOf = (id: JobId) => quotes[id] ?? FIRST_QUOTE[id];
+  const totalOf = (id: JobId) => PARTS.filter((p) => quoteOf(id).includes(p.id)).reduce((sum, p) => sum + p.price, 0);
+  const picked = quoteOf(current);
+  const total = totalOf(current);
   const done = order.filter((id) => status[id] === "done");
   const rated = done[done.length - 1];
 
   const messages = [
     ...(survey && rated ? [{ id: "survey", time: slot(rated), text: `${JOBS[rated].customer}, işimiz bitti. Bizi puanlar mısın?` }] : []),
-    ...(onWay && status[current] !== "done" ? [{ id: "way", time: slot(current), text: "Ustamız yola çıktı, birazdan kapında." }] : []),
+    ...(onWay && status[current] !== "done" ? [{ id: "way", time: slot(current), text: status[current] === "progress" ? "Ustamız yola çıktı, birazdan kapında." : "Sıradaki durak sensin. Yola çıkınca haber vereceğiz." }] : []),
     ...(onWay && total > 0 && status[current] !== "done" ? [{ id: "quote", time: slot(current), text: `Teklifin hazır: ${lira.format(total)}` }] : []),
   ];
 
@@ -95,7 +99,7 @@ export function RuledFeatures() {
                     <span className="block truncate text-base font-medium text-strong">{JOBS[id].customer}</span>
                     <span className="block truncate text-small text-muted">{JOBS[id].job}</span>
                   </span>
-                  <span className="hidden text-small font-medium text-body tabular-nums sm:block">{id === current || quotes[id] ? lira.format((quotes[id] ?? picked).reduce((s, key) => s + (PARTS.find((p) => p.id === key)?.price ?? 0), 0)) : ""}</span>
+                  <span className="hidden text-small font-medium text-body tabular-nums sm:block">{id === current || quotes[id] || status[id] === "done" ? lira.format(totalOf(id)) : ""}</span>
                   <span className="col-start-2 justify-self-start sm:col-start-auto sm:w-36 sm:justify-self-end [&>*]:max-w-full">
                     <StatusPicker label={`Durum, ${JOBS[id].customer}`} value={status[id]} onValueChange={(next) => setStatus((s) => ({ ...s, [id]: next }))} />
                   </span>

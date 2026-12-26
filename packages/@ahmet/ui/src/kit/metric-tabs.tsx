@@ -88,8 +88,9 @@ export function MetricTabs({ label, items, value, defaultValue, onValueChange, c
       >
         {items.map((item, i) => {
           const selected = item.id === current.id;
-          const up = (item.change ?? 0) > 0;
-          const flat = !item.change;
+          // What rounds to zero is no change: no sign, no colour.
+          const flat = percent.format(Math.abs(item.change ?? 0)) === "0";
+          const up = !flat && (item.change ?? 0) > 0;
           const good = up === (item.higherIsBetter ?? true);
           return (
             <button

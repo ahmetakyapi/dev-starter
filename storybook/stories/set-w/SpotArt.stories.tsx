@@ -4,6 +4,7 @@ import { expect, within, userEvent } from "storybook/test";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SPOT_ART_NAMES, SpotArt } from "@/components/ui/spot-art";
+import { testOnly } from "../_lib/testOnly";
 
 const SET_LABELS: Record<(typeof SPOT_ART_NAMES)[number], string> = {
   inbox: "Gelen Kutusu",
@@ -100,13 +101,14 @@ export const InEmptyState: Story = {
       />
     );
   },
-  play: async ({ canvasElement }) => {
+  // Test only: a visitor sees the state the story is named after.
+  play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Sonuç Bulunamadı")).toBeVisible();
     await expect(canvas.queryByRole("img")).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Filtreleri Temizle" }));
     await expect(canvas.getByRole("list", { name: "Kayıtlar" })).toBeVisible();
-  },
+  }),
 };
 
 export const Set: Story = {

@@ -20,6 +20,7 @@ import {
   Sparkles,
   TriangleAlert,
 } from "lucide-react";
+import { toast } from "@/components/ui/toast";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/Button";
@@ -269,12 +270,8 @@ export function BildirimPage() {
   const readAll = () => {
     const ids = new Set(items.filter((i) => !i.read).map((i) => i.id));
     setItems((list) => list.map((i) => ({ ...i, read: true })));
-    notify({
-      tone: "info",
-      title: "Bildirimler Okundu Sayıldı",
-      body: `${num.format(ids.size)} bildirim okundu.`,
-      undo: () => setItems((list) => list.map((i) => (ids.has(i.id) ? { ...i, read: false } : i))),
-    });
+    // A toast, not a record: marking the list as read must not add to the list.
+    toast.undo("Bildirimler Okundu Sayıldı", () => setItems((list) => list.map((i) => (ids.has(i.id) ? { ...i, read: false } : i))), { description: `${num.format(ids.size)} bildirim okundu.` });
   };
   const patch = (id: string, change: Partial<Item>) => setItems((list) => list.map((i) => (i.id === id ? { ...i, ...change } : i)));
   const quote = OPEN_TICKETS.find((t) => t.customerId === "atlas" && t.tags.includes("Teklif")) ?? OPEN_TICKETS[0];

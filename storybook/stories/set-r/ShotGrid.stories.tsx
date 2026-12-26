@@ -4,7 +4,7 @@ import { ShotCard } from "@/components/ui/shot-card";
 import { ShotGrid, ShotGridToolbar, useShotGrid } from "@/components/ui/shot-grid";
 import { FILTERS, WORKS, type Work } from "./_flow";
 import { RoasteryArt, type RoasteryScene } from "../_lib/roastery-art";
-import { testOnly } from "../_lib/testOnly";
+import { IN_TEST_RUNNER, testOnly } from "../_lib/testOnly";
 
 function Demo() {
   const grid = useShotGrid({ items: WORKS, filters: FILTERS, storageKey: null });
@@ -74,6 +74,7 @@ export const Empty: Story = {
     await userEvent.selectOptions(project, "liman");
     await userEvent.selectOptions(kind, "marka");
     await expect(await canvas.findByText("Bu filtrelerle eşleşen iş yok.")).toBeInTheDocument();
+    if (!IN_TEST_RUNNER) return; // A visitor stops at the state the story is named after.
     await userEvent.click(canvas.getByRole("button", { name: "Filtreleri Temizle" }));
     await waitFor(() => expect(canvas.getAllByRole("article")).toHaveLength(6));
   },

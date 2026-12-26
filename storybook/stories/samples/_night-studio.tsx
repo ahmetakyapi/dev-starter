@@ -92,7 +92,7 @@ export function StudioHeader() {
   return (
     <>
       <a href="#teklif" className="block bg-cta px-4 py-2.5 text-center text-base font-medium text-on-brand">
-        Lansman Desteği: 31 Aralık'a kadar imzalanan projelerde ₺100.000'ye kadar reklam bütçesi&nbsp;bizden <ArrowRight aria-hidden className="inline size-4" />
+        Lansman Desteği: ay sonuna kadar imzalanan projelerde ₺100.000'ye kadar reklam bütçesi&nbsp;bizden <ArrowRight aria-hidden className="inline size-4" />
       </a>
       <header className="border-b border-line-soft">
         <nav aria-label="Ana Menü" className={cn(WRAP, "flex min-h-18 items-center justify-between gap-6 py-3")}>
@@ -184,16 +184,16 @@ export function StudioOffer() {
     <section id="teklif" aria-labelledby="gs-teklif" className={SECTION}>
       <TwoLine
         id="gs-teklif"
-        eyebrow="Sınırlı Teklif · 31 Aralık 2026'ya Kadar"
+        eyebrow="Sınırlı Teklif · Ay Sonuna Kadar"
         first="İlk Ayın Reklamı"
         second="Bizden Olsun"
-        lead="31 Aralık 2026'ya kadar imzalanan projelerde geliştirme bedelinin %10'u kadar lansman bütçesini biz karşılıyoruz."
+        lead="Ay sonuna kadar imzalanan projelerde geliştirme bedelinin %10'u kadar lansman bütçesini biz karşılıyoruz."
       />
       <dl className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
         {[
           { value: "%10", label: "geliştirme bedeline göre reklam desteği" },
           { value: "₺100.000", label: "en yüksek destek" },
-          { value: "31 Aralık 2026", label: "son imza günü" },
+          { value: "Ay Sonu", label: "son imza günü" },
         ].map((item) => (
           <div key={item.label} className={cn(CARD, "flex flex-col-reverse items-center gap-2 px-6 py-8 text-center shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_28%,transparent),0_0_48px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]")}>
             <dt className="text-base text-body">{item.label}</dt>
@@ -589,7 +589,7 @@ export function StudioInside() {
 /* ── SSS, kapanış, alt bilgi ───────────────────────────────────────────── */
 
 const FAQ = [
-  ["Lansman Desteği Nedir?", "31 Aralık'a kadar imzalanan projelerde geliştirme bedelinin %10'u kadar ilk ay reklam bütçesini biz karşılarız; üst sınır ₺100.000."],
+  ["Lansman Desteği Nedir?", "Ay sonuna kadar imzalanan projelerde geliştirme bedelinin %10'u kadar ilk ay reklam bütçesini biz karşılarız; üst sınır ₺100.000."],
   ["Küçük Bir İlk Sürüm de Yapıyor musunuz?", "Evet. Çoğu proje tek bir ana akışı olan, iki-üç haftada yayımlanan bir sürümle başlar."],
   ["Var Olan Uygulamayı İyileştirebilir misiniz?", "Tasarım denetimi, ödeme duvarı ve karşılama akışı gibi tek bir alandan başlayabiliriz."],
   ["Yayından Sonra Ne Oluyor?", "Ürün iyileştirmesi, yeni özellik, büyüme deneyleri ve mağaza dönüşümü için birlikte çalışmaya devam ederiz."],

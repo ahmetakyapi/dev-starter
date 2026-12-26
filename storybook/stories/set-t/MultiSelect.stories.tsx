@@ -49,7 +49,7 @@ const meta = {
     onValueChange: fn(),
   },
   render: (args) => (
-    <div className="h-[26rem] w-[min(100vw-2rem,24rem)]">
+    <div className="mx-auto h-[26rem] w-[min(100vw-2rem,24rem)]">
       <MultiSelect {...args} />
     </div>
   ),

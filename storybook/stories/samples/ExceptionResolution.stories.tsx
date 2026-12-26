@@ -27,7 +27,7 @@ export const Default: Story = {
   name: "Varsayılan",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("heading", { level: 1, name: /KDV Numarası Uyuşmuyor/ })).toBeInTheDocument();
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Vergi Numarası Uyuşmuyor/ })).toBeInTheDocument();
     await expect(canvas.getByRole("radio", { name: /Burada Düzelt/ })).toBeDisabled();
   },
 };
@@ -45,7 +45,7 @@ export const Interaction: Story = {
   name: "Etkileşim",
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("heading", { level: 1, name: /KDV Numarası Uyuşmuyor/ })).toBeInTheDocument();
+    await expect(await canvas.findByRole("heading", { level: 1, name: /Vergi Numarası Uyuşmuyor/ })).toBeInTheDocument();
     await expect(canvas.getByRole("radio", { name: /Burada Düzelt/ })).toBeDisabled();
     await userEvent.click(canvas.getByRole("button", { name: /^Banka Hesabı/ }));
     await waitFor(() => expect(canvas.getByText("Son 14 Faturada")).toBeInTheDocument());

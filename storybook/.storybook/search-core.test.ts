@@ -88,8 +88,9 @@ describe("katalog araması", () => {
   });
 
   it("eş anlam listesindeki her kod bir belge sayfasına karşılık gelir", () => {
-    const codes = new Set(docs.map((d) => d.code).filter(Boolean));
-    expect(Object.keys(SEARCH_ALIASES).filter((k) => !codes.has(k))).toEqual([]);
+    // Pages have no code; they are named by their story id.
+    const known = new Set(docs.flatMap((d) => [d.code, d.path.replace("/story/", "")]));
+    expect(Object.keys(SEARCH_ALIASES).filter((k) => !known.has(k))).toEqual([]);
   });
 });
 

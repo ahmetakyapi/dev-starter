@@ -115,7 +115,9 @@ function Invoice() {
 function Calendar() {
   const days = ["Pzt", "Sal", "Çar", "Per", "Cum"];
   const hours = ["10.00", "11.00", "14.00", "15.00"];
-  const busy = ["0-0", "0-1", "1-0", "1-2", "2-0", "2-3", "3-1", "4-0", "4-2", "4-3", "0-3", "2-1"];
+  /* The result names the FIRST shared free slot, so every slot before it (day by day) is taken. */
+  const [firstDay, firstHour] = [3, 2];
+  const isBusy = (d: number, h: number) => d < firstDay || (d === firstDay && h < firstHour) || (d === 4 && h !== 1);
   return (
     <>
       <div className="grid grid-cols-[3rem_repeat(5,minmax(0,1fr))] gap-1 text-small">
@@ -127,12 +129,12 @@ function Calendar() {
           <div key={hour} className="contents">
             <span className="self-center text-muted tabular-nums">{hour}</span>
             {days.map((day, d) => {
-              const found = d === 3 && h === 2;
+              const found = d === firstDay && h === firstHour;
               return (
                 <span
                   key={day}
                   style={at(found ? 4 : (d + h) % 3)}
-                  className={cn("job-in grid h-12 place-items-center rounded-md", found ? "bg-primary text-on-primary" : busy.includes(`${d}-${h}`) ? "job-hatch bg-surface" : "bg-surface")}
+                  className={cn("job-in grid h-12 place-items-center rounded-md", found ? "bg-primary text-on-primary" : isBusy(d, h) ? "job-hatch bg-surface" : "bg-surface")}
                 >
                   {found ? <Check aria-hidden className="size-4" /> : null}
                 </span>

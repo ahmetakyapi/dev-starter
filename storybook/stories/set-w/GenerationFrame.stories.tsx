@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { GenerationFrame } from "@/components/ui/generation-frame";
+import { testOnly } from "../_lib/testOnly";
 
 // token-ok: örnek görselin illüstrasyon renkleri (veri)
 const IMAGE =
@@ -26,7 +27,7 @@ const meta = {
   },
   args: { status: "generating", alt: "Kıyıda gün batımı, düz renkli çizim", eta: 8, ratio: "4/5", src: IMAGE },
   render: (args) => (
-    <div className="max-w-xs">
+    <div className="mx-auto max-w-xs">
       <GenerationFrame {...args} />
     </div>
   ),
@@ -60,7 +61,7 @@ export const Failed: Story = {
   render: function Render(args) {
     const [status, setStatus] = useState(args.status);
     return (
-      <div className="max-w-xs">
+      <div className="mx-auto max-w-xs">
         <GenerationFrame
           {...args}
           status={status}
@@ -73,13 +74,14 @@ export const Failed: Story = {
       </div>
     );
   },
-  play: async ({ canvasElement, args }) => {
+  // Test only: a visitor sees the state the story is named after.
+  play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("status")).toHaveTextContent("Görsel üretilemedi.");
     await userEvent.click(canvas.getByRole("button", { name: "Yeniden Dene" }));
     await expect(args.onRetry).toHaveBeenCalled();
     await expect(await canvas.findByRole("img", undefined, { timeout: 3000 })).toBeInTheDocument();
-  },
+  }),
 };
 
 function Toggle() {
