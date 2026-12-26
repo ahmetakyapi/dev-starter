@@ -70,10 +70,12 @@ export function MusicBench({ scene, children }: { scene: MinimalScene; children:
                 type="button"
                 aria-label={scene.clear}
                 aria-disabled={notes.length === 0}
-                onClick={() => {
+                onClick={(event) => {
                   setBeat(null);
                   setNotes([]);
                   setOwn(true);
+                  // An empty page waits for the visitor's own tune: the letter keys play from here on.
+                  event.currentTarget.closest("section")?.querySelector<HTMLElement>('.piano button[tabindex="0"]')?.focus({ preventScroll: true });
                 }}
                 className={`${ROUND} aria-disabled:opacity-40`}
               >

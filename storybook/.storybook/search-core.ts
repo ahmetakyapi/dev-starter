@@ -454,16 +454,19 @@ export function closest(docs: Doc[], query: string, limit = 4): Doc[] {
   for (const doc of docs) {
     if (doc.variantOf) continue;
     const near = [...words(doc.name), ...words(doc.code ?? ""), ...doc.aliases];
-    let rate = 1;
+    // Every word has to be near something: in "uzaylı gemisi" only "gemisi" is near "Geçmişi".
+    let rate = 0;
     for (const t of wanted) {
-      const max = Math.floor(t.length * 0.4);
+      const max = Math.floor(t.length * 0.34);
+      let nearest = 1;
       for (const word of near) {
         if (word.length < 3) continue;
         const d = distance(t, word.slice(0, t.length + 1), max);
-        if (d <= max) rate = Math.min(rate, d / t.length + Math.abs(word.length - t.length) / 100);
+        if (d <= max) nearest = Math.min(nearest, d / t.length + Math.abs(word.length - t.length) / 100);
       }
+      rate = Math.max(rate, nearest);
     }
-    if (rate < 1) scored.push({ doc, rate });
+    if (wanted.length && rate < 1) scored.push({ doc, rate });
   }
   scored.sort((a, b) => a.rate - b.rate || a.doc.name.localeCompare(b.doc.name, "tr"));
   return scored.slice(0, limit).map((s) => s.doc);

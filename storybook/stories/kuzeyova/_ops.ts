@@ -121,23 +121,23 @@ function addOutageEvent(id: string, title: string, tone: OutageEventTone, detail
 
 export function assignOutageCrew(id: string, crew: string) {
   const o = outageById(id);
-  addOutageEvent(id, "Ekip atandı", "primary", crew, { crew });
+  addOutageEvent(id, "Ekip Atandı", "primary", crew, { crew });
   audit("Arızaya ekip atadı", id, o?.crew, crew);
 }
 export function setOutageEta(id: string, etaMin: number) {
-  addOutageEvent(id, "Tahmini süre güncellendi", "neutral", `${etaMin} dk`, { etaMin });
+  addOutageEvent(id, "Tahmini Süre Güncellendi", "neutral", `${etaMin} dk`, { etaMin });
   audit("Arıza süresini güncelledi", id, undefined, `${etaMin} dk`);
 }
 export function sendOutageSms(id: string, count: number) {
-  addOutageEvent(id, "Abonelere SMS gönderildi", "neutral", `${count} abone`, { smsSent: (outageState.get().patches[id]?.smsSent ?? 0) + count });
+  addOutageEvent(id, "Abonelere SMS Gönderildi", "neutral", `${count} abone`, { smsSent: (outageState.get().patches[id]?.smsSent ?? 0) + count });
   audit("Arıza SMS'i gönderdi", id, undefined, `${count} abone`);
 }
 export function closeOutage(id: string) {
-  addOutageEvent(id, "Enerji verildi, kayıt kapatıldı", "success", undefined, { closedAt: stamp() });
+  addOutageEvent(id, "Enerji Verildi, Kayıt Kapatıldı", "success", undefined, { closedAt: stamp() });
   audit("Arızayı kapattı", id, "Açık", "Giderildi");
 }
 export function cancelOutage(id: string) {
-  addOutageEvent(id, "Kayıt iptal edildi", "danger", undefined, { cancelled: true, closedAt: stamp() });
+  addOutageEvent(id, "Kayıt İptal Edildi", "danger", undefined, { cancelled: true, closedAt: stamp() });
   audit("Planlı çalışmayı iptal etti", id, "Planlandı", "İptal");
 }
 
@@ -159,6 +159,7 @@ export function createOutage(input: NewOutage): Outage {
     transformerIds: trs,
     cause: input.cause,
     crew: input.crew,
+    logged: true,
   };
   outageState.set((s) => ({ ...s, extra: [o, ...s.extra] }));
   audit(input.kind === "planli" ? "Planlı çalışma planladı" : "Arıza kaydı açtı", o.id, undefined, `${o.cause} · ${o.affected} abone`);

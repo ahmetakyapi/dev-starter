@@ -17,7 +17,7 @@ export function LiveDataHero({ copy, scene }: HeroProps<LiveDataScene>) {
   const { closed } = scene ?? c.board;
   const due = scene?.due;
   return (
-    <HeroShell scene={false}>
+    <HeroShell>
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">

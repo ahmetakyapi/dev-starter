@@ -23,7 +23,7 @@ const nameOf = (key: FacetKey, value: string) => (FACETS.find((f) => f.key === k
 
 const matches = (example: Example, query: Query, skip?: string) =>
   (["type", "sector", "tone", "motion"] as const).every((key) => key === skip || !query[key] || example[key] === query[key]) &&
-  (!query.starred || skip === "starred" || isFavorite(placeOf(example)));
+  (!query.starred || isFavorite(placeOf(example)));
 
 /** Examples of a kind after the filters in the address. The stage steps through the same list. */
 export const filterExamples = (kind: ExampleKind, query: Query) => EXAMPLES.filter((e) => e.kind === kind && matches(e, query));
@@ -74,6 +74,8 @@ export function Gallery({ kind, query, theme, palette, onOpen, onFilter }: { kin
   const types = [...new Set(all.map((e) => e.type))];
   const filterable = all.length > 6;
   const starred = all.filter((e) => isFavorite(placeOf(e), favorites));
+  // "Favoriler" and the types are one row of alternatives: picking one lets go of the other, and each count is what it will show.
+  const row = { ...query, type: undefined, starred: undefined };
   const clear = () => onFilter({ starred: undefined, type: undefined, sector: undefined, tone: undefined, motion: undefined });
 
   const options = (key: FacetKey) =>
@@ -116,16 +118,16 @@ export function Gallery({ kind, query, theme, palette, onOpen, onFilter }: { kin
         <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
           <div className="flex items-center gap-2 sm:items-start">
             <div role="group" aria-label="Tür" className="-ml-4 flex min-w-0 flex-1 gap-1.5 overflow-x-auto py-1 pr-6 pl-4 [mask-image:linear-gradient(to_left,transparent,black_1.5rem)] [scrollbar-width:none] sm:ml-0 sm:flex-wrap sm:px-0 sm:[mask-image:none]">
-              <FilterChip selected={!query.type && !query.starred} onClick={() => onFilter({ type: undefined, starred: undefined })} count={all.filter((e) => matches(e, query, "type")).length}>
+              <FilterChip selected={!query.type && !query.starred} onClick={() => onFilter({ type: undefined, starred: undefined })} count={all.filter((e) => matches(e, row)).length}>
                 Tümü
               </FilterChip>
               {starred.length ? (
-                <FilterChip selected={Boolean(query.starred)} onClick={() => onFilter({ starred: query.starred ? undefined : "1" })} count={starred.filter((e) => matches(e, query, "starred")).length}>
+                <FilterChip selected={Boolean(query.starred)} onClick={() => onFilter({ starred: query.starred ? undefined : "1", type: undefined })} count={starred.filter((e) => matches(e, row)).length}>
                   Favoriler
                 </FilterChip>
               ) : null}
               {types.map((type) => (
-                <FilterChip key={type} selected={query.type === type} onClick={() => onFilter({ type: query.type === type ? undefined : type })} count={all.filter((e) => e.type === type && matches(e, query, "type")).length}>
+                <FilterChip key={type} selected={query.type === type} onClick={() => onFilter({ type: query.type === type ? undefined : type, starred: undefined })} count={all.filter((e) => e.type === type && matches(e, row)).length}>
                   {type}
                 </FilterChip>
               ))}

@@ -12,7 +12,7 @@ import { HeroActions, HeroEyebrow, HeroMedia, HeroShell, HeroTitle } from "./sha
 export function ProductFrameHero({ copy, scene }: HeroProps<RoomsScene>) {
   const c = { ...hero, ...copy };
   return (
-    <HeroShell scene={false}>
+    <HeroShell>
       <div className={cn("mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6", scene ? "sm:pt-10" : "sm:pt-16 lg:pb-24")}>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 max-w-2xl">

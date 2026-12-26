@@ -69,8 +69,10 @@ async function press() {
     const label = name(next);
     if (next.matches("a[href]")) {
       const href = next.getAttribute("href");
-      // An existing target may already be in view; a missing one is fine when the app answers (a sidebar page).
-      if (href && (!href.startsWith("#") || document.getElementById(decodeURIComponent(href.slice(1))))) continue;
+      // A target already in view has nowhere to go; a missing one is fine when the app answers (a sidebar page).
+      if (href && !href.startsWith("#")) continue;
+      const place = document.getElementById(decodeURIComponent(href?.slice(1) ?? ""));
+      if (place && place.getBoundingClientRect().top < innerHeight && place.getBoundingClientRect().bottom > 0) continue;
     }
     // Already chosen: pressing the current tab or radio again is meant to do nothing.
     if (next.matches('[aria-selected="true"], [aria-checked="true"][role="radio"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])')) continue;

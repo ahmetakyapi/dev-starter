@@ -296,7 +296,8 @@ export function Sheet({
         pressedBackdrop.current = event.target === event.currentTarget;
       }}
       onClick={(event) => {
-        const backdrop = pressedBackdrop.current && event.target === event.currentTarget;
+        // The second press of a double click that opened this lands here too: it does not close it.
+        const backdrop = pressedBackdrop.current && event.target === event.currentTarget && event.detail < 2;
         pressedBackdrop.current = false;
         if (backdrop) onOpenChange(false);
       }}

@@ -18,7 +18,7 @@ export function FloatingHero({ copy, scene }: HeroProps<RouteScene>) {
   const c = { ...hero, ...copy };
   if (scene) {
     return (
-      <HeroShell scene={false}>
+      <HeroShell>
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 pt-8 pb-7 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div className="min-w-0">
             <HeroEyebrow>{c.eyebrow}</HeroEyebrow>

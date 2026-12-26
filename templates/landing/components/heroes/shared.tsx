@@ -5,7 +5,6 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { RollingNumber } from "@/components/motion/RollingNumber";
-import { SceneLayer } from "@/components/scene/SceneLayer";
 import { buttonClass } from "@/components/ui/Button";
 import type { HeroImage, HeroLine, HeroStat, Link } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -108,7 +107,8 @@ export function HeroShell({
   className,
 }: {
   children: ReactNode;
-  scene: boolean;
+  /** The variant passes `<SceneLayer />` itself: the others then install without three. */
+  scene?: ReactNode;
   className?: string;
 }) {
   return (
@@ -117,7 +117,7 @@ export function HeroShell({
           ışıma onun sınırında kesik bir çizgi bırakmasın. */}
       <div aria-hidden className="hero-backdrop pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[calc(100dvh+4rem)] overflow-clip">
         <div className="hero-glow" />
-        {scene ? <SceneLayer /> : null}
+        {scene}
       </div>
       {children}
     </section>

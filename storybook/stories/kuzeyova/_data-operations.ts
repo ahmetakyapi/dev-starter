@@ -244,7 +244,8 @@ export const OUTAGE_STEPS: readonly { id: OutageEventKind; label: string }[] = [
 export function outageTimeline(o: Outage) {
   const base = o.start.getTime();
   const offsets = [0, 7, 24, Math.max(40, minutesOf(o) - 6), minutesOf(o)];
-  const total = o.end ? 5 : Math.min(3, offsets.filter((m) => base + m * 60_000 <= TODAY.getTime()).length);
+  // A record opened here has only the steps somebody really took; those are its events.
+  const total = o.logged ? 1 : o.end ? 5 : Math.min(3, offsets.filter((m) => base + m * 60_000 <= TODAY.getTime()).length);
   return OUTAGE_STEPS.slice(0, total).map((step, i) => ({ ...step, at: new Date(base + offsets[i] * 60_000) }));
 }
 

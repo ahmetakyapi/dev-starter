@@ -7,41 +7,44 @@ olanıdır. Hakem işi yapmamıştır, başka modeldir, eski puanı görmez.
 
 ## Durum
 
-Tur 1-11 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
+Tur 1-12 sütunları kör hakemin puanıdır. Hakemin bulduğu P0, P1 ve P2'ler aynı turun sonunda
 düzeltildi; puan düzeltmeden **önceki** hâlin puanıdır ve sonradan yükseltilmez. "—": o turda
 bakılmadı. Son ölçüm hepsinde 2026-12-26.
 
-| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 10 puan için eksik olan |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Karşılama sayfası | — | — | — | — | — | — | — | — | — | 8,5 | 8,5 | 8,5 | Yalnız cila; gerçek telefonda sahne |
-| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | 8 | 9 | — | — |
-| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 7 | 11. turda restoran örneği bulunamadı, telefonda arama çekmecenin içindeydi; ikisi düzeltildi. Olmayan sözcükte ("qr kod") alakasız sonuç yerine öneri |
-| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | 8 | 9 | — | Telefon çekmecesinde iki kapatma yolu yan yana |
-| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | 8 | 9 | 6,5 | 11. turun yavaş sahnesi (5,6-8,6 sn) 1,3-2,5 sn oldu; kör turda yeniden bakılmadı |
-| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | — | 7,5 | 5,5 | 11. turun bulguları (eksik içe aktarma, tutarsız palet) düzeltildi, kör turda yeniden bakılmadı |
-| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | 7,5 | 8,5 | 8 | Yalnız cila; `check:ground` 0 bulgu |
-| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 7,5 | 8,5 | 8,5 | 320'de maket kartlarının küçük satırları kesiliyor |
-| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 7,5 | 7,5 | 8,5 | 11. turun on bir bulgusu düzeltildi, kör turda yeniden bakılmadı |
-| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | 7,5 | 7,5 | 7 | 11. turun klavye, not ve telefon bulguları düzeltildi, kör turda yeniden bakılmadı |
-| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | — | — | — | `check:tight` 876 görünümde 2 bilinçli bulgu (yalnız 320 px) |
-| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | — | — | — | Dar telefonda kesilen birkaç alt metin |
-| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | 7,5 | 7,5 | — | "Yeşil" ve "Çam Yeşili" koyu temada aynı renk: palet kararı Ahmet'in |
-| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | — | — | — | Gerçek dokunma cihazında sürükleme |
-| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | 8 | 8 | — | Gerçek telefon |
-| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | 8,5 | 9 | — | Gerçek tablet |
-| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | — | — | — | Yalnız cila |
-| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | — | — | — | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
-| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | — | — | — | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
-| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | — | — | — | Uçtan uca gerçek bir `/kickoff` koşusu |
-| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | — | — | — | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
-| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | — | — | — | Uçtan uca gerçek bir `/story` koşusu |
-| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — | — | — | — |
-| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | — | — | — | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
+| Alan | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 10 puan için eksik olan |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Karşılama sayfası | — | — | — | — | — | — | — | — | — | 8,5 | 8,5 | 8,5 | 9,5 | Yalnız cila; gerçek telefonda sahne |
+| Bilgi mimarisi | 4 | 7 | 8,5 | 9 | 7 | 9 | 9 | 9 | 9 | 8 | 9 | — | 9 | — |
+| Arama | 3 | 9 | 8 | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 7 | 9 | Yalnız cila; 12. turda anlamsız öneri ve "indirim" düzeltildi |
+| Kenar çubuğu | 5 | 7 | 8 | 7,5 | 8 | 8 | 7 | 9 | 9 | 8 | 9 | — | 9 | Yalnız cila; telefonda geri tuşu artık menüyü kapatıyor |
+| Örnek galerisi | 2 | 8,5 | 9 | 9 | 9 | 9,5 | 9 | 4 | 9 | 8 | 9 | 6,5 | 9 | Yalnız cila |
+| Kod ve kurulum | 3 | 6 | 5 | 6 | 5 | 7 | 9 | 8 | 9 | — | 7,5 | 5,5 | 9 | 12. turda bulunan eksik yazı tipi ve hareket satırı düzeltildi, yeniden bakılmadı |
+| Hero ve landing | 5 | 6 | 7 | 8 | 7 | 8 | 9 | 8 | 8,5 | 7,5 | 8,5 | 8 | 8 | 12. turun P1'i (Etkinlik'te "Biletini Seç" hiçbir şey yapmıyordu) düzeltildi, yeniden bakılmadı |
+| Bölümler | 6 | 7 | 8,5 | 8 | 8 | 8 | 9 | 9 | 9 | 7,5 | 8,5 | 8,5 | 9,5 | Yalnız cila |
+| Uygulama ekranları | 7 | 8 | 8,5 | 8 | 6 | 8,5 | 7 | 7 | 7,5 | 7,5 | 7,5 | 8,5 | 8 | 12. turda Pusula'da geri tuşu ve Başlangıç hunisi düzeltildi, yeniden bakılmadı |
+| Bileşen tutarlılığı | 5 | 7,5 | 8,5 | 7 | 7 | 9 | 8 | 9 | 9 | 7,5 | 7,5 | 7 | 7,5 | 12. turun üç P2'si (kartlarda klavye, kesilen açıklama) düzeltildi, yeniden bakılmadı |
+| Denge ve yerleşim | 5 | 6,5 | 7,5 | 8 | 8 | 9 | 8 | 7 | 9 | — | — | — | — | `check:tight` 876 görünümde 2 bilinçli bulgu (yalnız 320 px) |
+| Tipografi ve metin | 6 | 7,5 | 7 | 8,5 | 8 | 8,5 | 9 | 8 | 8,5 | — | — | — | — | Dar telefonda kesilen birkaç alt metin |
+| Renk ve iki tema | 8 | 7,5 | 8 | 9 | 8 | 9 | 9 | 9 | 9,5 | 7,5 | 7,5 | — | 9,5 | Yalnız cila; "Çam Yeşili" artık koyuda da ayrı bir renk |
+| Hareket ve etkileşim | 5 | 7 | 8 | 8 | 8 | 8,5 | 7 | 9 | 9 | — | — | — | — | Gerçek dokunma cihazında sürükleme |
+| Telefon | 7 | 6,5 | 8 | 7,5 | 7 | 9 | 8 | 6 | 8,5 | 8 | 8 | — | 8 | Gerçek telefon; geri tuşu düzeltildi |
+| Tablet | 6 | 6 | 8,5 | 8,5 | 9 | 7,5 | 9 | 6 | 9 | 8,5 | 9 | — | 9,5 | Gerçek tablet |
+| Masaüstü | 8 | 8 | 9 | 8 | 8 | 8,5 | 8 | 6 | 9 | — | — | — | — | Yalnız cila |
+| Erişilebilirlik | 7 | 6 | 8,5 | 8,5 | 8 | 8 | 9 | 9 | 9 | — | — | — | 8,5 | Ekran okuyucuyla deneme; axe `region` (orta) Storybook kabuğunda |
+| Performans | 6 | 6 | 7,5 | 7,5 | 6 | 9,5 | 8 | 8 | 8 | — | — | — | — | Yavaş ağda (4x işlemci, 1,6 Mbps) içerik 11,6 ile 14,8 sn. 893 KB'ı Storybook kabuğu |
+| Kickoff ve araştırma | 6 | — | — | 8 | 8 | 9 | 8 | 9 | 9 | — | — | — | — | Uçtan uca gerçek bir `/kickoff` koşusu |
+| Ekran kurma akışı | 7 | — | — | 6,5 | 5 | 7 | 8 | 8 | 8 | — | — | — | — | 8. turun üç P2'si düzeltildi, kör turda yeniden bakılmadı |
+| Alt agent düzeni | 6 | — | — | 6 | 7 | 8 | 9 | 8 | 9 | — | — | — | — | Uçtan uca gerçek bir `/story` koşusu |
+| Skill kalitesi | 7 | — | — | 7 | 7 | 9 | 9 | 9 | 9 | — | — | — | — | — |
+| Belgelerin doğruluğu | 5 | — | — | 7 | 6 | 9 | 8 | 7 | 8 | — | — | — | — | 8. turda bulunan iki belge hatası düzeltildi, yeniden bakılmadı |
 
 **Bitiş ölçütü karşılanmadı:** hiçbir alan 10 değil. 9. turda bir P0 (hero formu bütün katalog sayfasını
 götürüyordu) ve altı P1 çıktı, hepsi düzeltildi. 10. turda iki hakem de P0 ya da P1 bulmadı; on üç P2 düzeltildi.
 11. turda (ödüllü sitelerden esinlenen görsel tur) P0 yok, beş P1 çıktı: üst üste binen logo
 şeridi, kesilen eksen yazıları, eksik içe aktarmalı kod, yavaş açılan sahne, aramada çıkmayan restoran örneği. Hepsi düzeltildi, sayaç sıfırlandı.
+12. turda P0 yok; dört hakemden biri tek P1 buldu (Etkinlik sayfasında "Biletini Seç"), yedi P2 çıktı. Hepsi
+düzeltildi, sayaç yine sıfırlandı. Sonra bütün örneklerde her butona iki kez basıldı: Gelen Kutusu'nda çift tıklama
+iki talebi birden kapatıyordu; pencere açan her buton da çift tıklanınca pencereyi hemen kapatıyordu. İkisi düzeltildi.
 
 ## Son Kanıt (2026-12-26)
 
@@ -65,19 +68,19 @@ projede uçtan uca `/kickoff` ve `/story`.
 
 ## Açık İş ve Sıradaki İlk Adım
 
-1. **İlk adım:** 12. kör tur; önce kopyalanan kod, örnek sahnesi ve bileşen panosu. "Art arda iki tur"
-   ölçütü için bundan sonraki iki turun da temiz çıkması gerekir.
+1. **İlk adım:** 13. kör tur, canlı adreste; önce Hero ve Landing, Bütün Bileşenler, Pusula. "Art arda iki tur"
+   ölçütü için 13 ve 14 temiz çıkmalı.
 2. Yavaş ağda açılış: Google Fonts (250 KB) ve ilk önizleme parçası (400 KB) küçültülebilir mi?
-3. Aramada hiç karşılığı olmayan sözcük için eşik: alakasız sonuç yerine öneri.
-4. Gerçek telefonda sahne, çekmece ve sürükleme.
-5. Yavaş ağda belge sayfası açılır açılmaz "Kodu Kopyala"ya basılırsa Storybook'un "Transforming..." yazısı
+3. Gerçek telefonda sahne, çekmece ve sürükleme.
+4. Yavaş ağda belge sayfası açılır açılmaz "Kodu Kopyala"ya basılırsa Storybook'un "Transforming..." yazısı
    kopyalanıyor (kod dosyası gelene kadar). Denetim artık bekliyor, ziyaretçi için çözüm açık.
 
 ## Sıradaki Paket İçin Araçlar (2026-12-26)
 
 Değişiklikten önce `npm run impact -- <ad>`; projelerdeki kopyalar için `npm run pulse -- <proje...>`;
-yeni öneri yazmadan önce `knowledge/declined.md`. Karar bekleyen: skill'li ve skill'siz çıktının kör
-karşılaştırması ile birden çok skill'i birlikte sınayan eval (çok model çağrısı ister).
+yeni öneri yazmadan önce `knowledge/declined.md`. Skill'li ve skill'siz çıktının kör
+karşılaştırması yapıldı: toplamda berabere (`evals/interaction-craft/results/2026-12-26-skilli-skillsiz.md`).
+Karar bekleyen: birden çok skill'i birlikte sınayan eval (çok model çağrısı ister).
 
 ## Turlar Ne Öğretti
 
@@ -87,6 +90,7 @@ karşılaştırması ile birden çok skill'i birlikte sınayan eval (çok model 
   boş ve dolu gönder" yazar.
 - 390 ve 1440 temizken 1024 bozuk olabilir (kenar çubuğu 256 px alır). Kural `guides/05` § 3'te.
 - `overflow-x: clip` taşmayı `scrollWidth`ten gizler; sağ kenarı aşan denetim tek tek ölçülür.
+- Tek tık yetmez: her butona iki kez hızlı basınca ikinci basış, yeni gelen butona düşebilir.
 
 ## Tur 0 (2026-12-25)
 

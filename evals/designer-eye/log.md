@@ -80,3 +80,11 @@ Tek düşüş `05` 5. soru: "beş kişi de aramadan buldu" girdide yok. Eklenen 
 Beş örnek × 1 koşu, hakem farklı model: betik 5/5, hakem 24/25 (%96). Önceki ölçüm 58/60 (%97): düşüş yok.
 Tek KALDI `05` 4. soru, sınırda: görülmeyen durum için yalnız "görmedim" yazıldı, hatada çıkış yolu şart koşulmadı.
 Tek koşudur, gerileme taramasıdır. Eklenen palet notunu bu örnekler ölçmüyor; örneklerde kurulum yok.
+
+## Skill'li ve skill'siz kör karşılaştırma (26 Aralık 2026)
+
+üç iş, iki hakem, oylar 3'e 3. Ayrıntı: `evals/interaction-craft/results/2026-12-26-skilli-skillsiz.md`.
+Eklenen "bilinen kısıt öneriyi süzer" satırından sonra beş örnek × 1 koşu, hakem farklı model: betik 5/5, hakem 23/25.
+İki KALDI da `05`te: "hata: var" (§ 1'deki "var diye geçilmez" kuralına uyulmamış) ve koşullu yazılan yeni bir durum, hakem
+"sınırda" diyor. Yeni satırla ilgisi yok; bir önceki koşu 24/25, `05` 4. soru ikinci kez düştü. Kural zaten yazılı, metin
+eklenmedi; üçüncü kez düşerse künye şablonunun kendisi değişir.

@@ -81,7 +81,9 @@ export function CompareSlider({
         {afterLabel}
       </span>
 
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-overlay shadow-floating [left:var(--pos)]">
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-px -translate-x-1/2 bg-overlay shadow-floating [left:var(--pos)]" />
+      {/* The handle stays whole at both ends, where the line reaches the edge. */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-0 [left:clamp(1.375rem,var(--pos),calc(100%-1.375rem))]">
         <span className="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full bg-overlay text-strong shadow-floating transition-[scale] duration-150 group-active/compare:scale-[0.92] group-has-[input:focus-visible]/compare:outline-2 group-has-[input:focus-visible]/compare:outline-offset-2 group-has-[input:focus-visible]/compare:outline-line-focus">
           <ChevronsLeftRight className="size-4" strokeWidth={2} />
         </span>

@@ -359,12 +359,21 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
 
   const [notice, setNotice] = useState<{ text: string; before: readonly Ticket[] } | null>(null);
 
+  /** The next ticket opens where the last one was: the second press of a double click is not for it. */
+  const closedAt = useRef(-Infinity);
+  function closing() {
+    if (performance.now() - closedAt.current < 500) return false;
+    closedAt.current = performance.now();
+    return true;
+  }
+
   function act(id: string, action: TicketAction) {
     if (action.kind === "delegate") return;
     if (action.kind === "assign") {
       setTickets((list) => list.map((t) => (t.id === id ? { ...t, mine: action.to === TEAM[0] } : t)));
       return;
     }
+    if (!closing()) return;
     const rest = tickets.filter((t) => t.id !== id);
     setNotice({ text: action.kind === "defer" ? `${id} yarın 09:00'a ertelendi.` : `${id} yanıtlandı ve çözüldü.`, before: tickets });
     setTickets(rest);
@@ -379,6 +388,7 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
   }
 
   function archive(id: string) {
+    if (!closing()) return;
     const rest = tickets.filter((t) => t.id !== id);
     setNotice({ text: `${id} arşivlendi.`, before: tickets });
     setTickets(rest);
@@ -406,21 +416,6 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
             />
           </ContentBar>
 
-          {notice ? (
-            <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft bg-primary-wash px-4 py-1">
-              <p className="text-base text-strong">{notice.text}</p>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setTickets(notice.before);
-                  setNotice(null);
-                }}
-              >
-                Geri Al
-              </Button>
-            </div>
-          ) : null}
           <div className="flex min-h-0 flex-1">
             <section
               aria-label="Talepler"
@@ -444,6 +439,22 @@ export function InboxScreen({ initialSelected }: { initialSelected?: string }) {
               </div>
             ) : null}
           </div>
+          {/* At the foot: at the top it pushed the list down and put "Geri Al" under the pressing finger. */}
+          {notice ? (
+            <div role="status" className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft bg-primary-wash px-4 py-1">
+              <p className="text-base text-strong">{notice.text}</p>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setTickets(notice.before);
+                  setNotice(null);
+                }}
+              >
+                Geri Al
+              </Button>
+            </div>
+          ) : null}
         </div>
       </ScreenShell>
 

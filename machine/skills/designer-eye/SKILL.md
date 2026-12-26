@@ -262,6 +262,8 @@ Her düzeltme tarihli tek satırla girer.
   ekranında sahne yok: orada aynı ilke, birbirini açıklayan sayılar demektir.
 - 2026-12-26: gün batımı sahnesinin üstünde mavi buton, krem zeminde mavi ışıma;
   eylem ve ışık zeminin renk ailesinden gelir.
+- 2026-12-26: kayıttaki notta "15.00 sonrası" yazarken 11.00 önerildi; ekranın bildiği
+  kısıt öneriyi süzer ya da uymayan seçeneğin yanında yazar.
 - 2026-12-26: basınca hiçbir şey yapmayan menü, süzgeç ve düğme; örnek de çalışır.
 - 2026-12-21: panel boyunca uzayan, geçişli ve parlak "₺8.900 Onayla" butonu;
   öne çıkarmak için büyütme ve parlatma, çevresini sadeleştir.

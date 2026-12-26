@@ -85,6 +85,9 @@ export const Overview: Story = {
     // 2. ⌘K → Takvim
     await command(canvasElement, "Takvim");
     await canvas.findByRole("heading", { level: 1, name: "Takvim" }, { timeout: 3000 });
+    // The browser's back button goes one screen back, not out of the app.
+    window.history.back();
+    await canvas.findByRole("heading", { level: 1, name: "Gelen Kutusu" }, { timeout: 3000 });
     // 3. ⌘K → açık bir talep, gelen kutusunda ayrıntısıyla açılır
     await command(canvasElement, OPEN_TICKETS[0].id);
     const sheet = await canvas.findByRole("dialog", { name: OPEN_TICKETS[0].subject }, { timeout: 3000 });
@@ -451,9 +454,23 @@ export const MagicLink: Story = {
   }),
 };
 
+export const SignUp: Story = {
+  name: "Kayıt",
+  args: { signedOut: "new" },
+  parameters: { docs: { description: { story: "Tanıtımdaki “Ücretsiz Dene” buraya gelir: kayıtlı hesap gösterilmez, iş e-postası yeter. Hesabı olan “Giriş Yap” ile giriş ekranına geçer." } } },
+  play: testOnly(async ({ canvasElement, globals }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByRole("heading", { level: 1, name: "Çalışma Alanını Aç" });
+    await expect(canvas.queryByText("Bu Cihazda Kayıtlı")).toBeNull();
+    await userEvent.click(canvas.getByRole("button", { name: "Giriş Yap" }));
+    await canvas.findByRole("heading", { level: 1, name: "Tekrar Hoş Geldin" });
+    await settle(globals);
+  }),
+};
+
 export const Landing: Story = {
   name: "Tanıtım Sayfası",
-  render: () => <TanitimPage onSignIn={() => window.open("?id=demo-app--signed-out&viewMode=story", "_self")} />,
+  render: () => <TanitimPage onSignIn={() => window.open("?id=demo-app--signed-out&viewMode=story", "_self")} onTry={() => window.open("?id=demo-app--sign-up&viewMode=story", "_self")} />,
   parameters: {
     // Sabit menü belge sayfasının üstüne binmesin: kendi çerçevesinde.
     docs: {

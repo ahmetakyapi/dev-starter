@@ -36,6 +36,9 @@ kaydığı mesafe + boyut farkının yarısı.
 - **Diyalog üstüne diyalog açılmaz.** İkinci soru gerekiyorsa aynı pencerede
   adım olur, ayrıntı sayfaya ya da panele taşınır, silme yerinde sorulur
   (`inline-confirm`). Menü, takvim ve seçim listesi diyalog sayılmaz.
+- **Açan çift tık kapatmaz.** Butona iki kez basılınca ikinci basış yeni gelen arka plana
+  düşer; arka plan işleyicisi `event.detail < 2` ister. Kendi diyaloglarımızın hepsinde
+  vardı (2026-12-26).
 - **Katmanda yay aşımı yok.** Zıplayan menü oyuncak gibi durur.
 
 ## Odak ve Ekran Okuyucu

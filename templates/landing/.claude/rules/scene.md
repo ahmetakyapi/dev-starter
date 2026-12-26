@@ -17,4 +17,5 @@ WebGL açılamazsa ya da parça inmezse `SceneBoundary` yalnızca sahneyi
 düşürür; sayfa hata ekranına gitmez, ışıma kalır.
 Renk `--primary`den okunur, tema değişince yenilenir. Hero ekrandan çıkınca
 ya da sekme arka plandayken çizim durur. İstemiyorsan `hero.scene: false`;
-tamamen çıkarmak için klasörü, iki paketi ve `HeroShell`deki satırı sil.
+tamamen çıkarmak için klasörü, iki paketi ve `Statement` ile `EditorialSplit`teki
+`<SceneLayer />`i sil.

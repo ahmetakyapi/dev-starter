@@ -17,7 +17,7 @@ export function MinimalHero({ copy, scene }: HeroProps<MinimalScene>) {
   const { entries } = c;
   if (scene)
     return (
-      <HeroShell scene={false} className="flex min-h-[calc(100svh-4rem)] flex-col [&>.hero-backdrop]:h-[calc(100%+4rem)]">
+      <HeroShell className="flex min-h-[calc(100svh-4rem)] flex-col [&>.hero-backdrop]:h-[calc(100%+4rem)]">
         <MusicBench scene={scene}>
           <div className="min-w-0">
             <div className="max-sm:hidden">
@@ -31,7 +31,7 @@ export function MinimalHero({ copy, scene }: HeroProps<MinimalScene>) {
       </HeroShell>
     );
   return (
-    <HeroShell scene={false}>
+    <HeroShell>
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-16 sm:pb-20 lg:pt-28 lg:pb-32">
         <div className="grid gap-10 md:grid-cols-2 md:gap-0">
           <div className="min-w-0 md:pr-10">

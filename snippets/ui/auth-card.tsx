@@ -168,6 +168,14 @@ export function AuthCard({
     if (sent) sentHeading.current?.focus();
   }, [sent]);
   const id = useId();
+  // The button was disabled while waiting, so the focus is gone: back to what needs an answer.
+  const answered = useRef(initialState);
+  useEffect(() => {
+    if (answered.current === state) return;
+    answered.current = state;
+    const field = state.fieldErrors?.email ? "email" : state.fieldErrors?.password ? "password" : state.error ? "submit" : null;
+    if (field && (!document.activeElement || document.activeElement === document.body)) document.getElementById(`${id}-${field}`)?.focus();
+  }, [state, id]);
   const emailError = pending ? undefined : state.fieldErrors?.email;
   const passwordError = pending ? undefined : state.fieldErrors?.password;
 
@@ -304,6 +312,7 @@ export function AuthCard({
           ) : null}
 
           <button
+            id={`${id}-submit`}
             type="submit"
             disabled={pending}
             className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-md bg-cta px-4 text-base font-semibold text-on-brand shadow-cta transition-[opacity,scale] duration-150 hover:opacity-95 active:scale-[0.98] disabled:cursor-progress disabled:hover:opacity-100 disabled:active:scale-100"

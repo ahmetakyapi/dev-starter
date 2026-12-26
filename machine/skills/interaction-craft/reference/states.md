@@ -37,6 +37,11 @@ beklemesi `loading.md`.
   Tek etiketi `visibility: hidden` ya da `display: none` ile gizleme, ad kaybolur.
 - **Gönderim korunur.** Async `onSubmit` iki kez çalışmaz: `useFormStatus`,
   `aria-busy`, ya da meşgulken erken dönüş.
+- **İkinci basış yeni butona düşmez.** Eylemden sonra aynı yere başka bir buton geliyorsa
+  (sıradaki kayıt, "Geri Al", "Beklemeden Gönder") çift tıklama onu da çalıştırır: ikinci
+  randevu iptal olur, gönderim geri alınır. Yeni buton başka yerde durur ya da ikinci
+  basışı yok sayar: `onClick={(e) => e.detail < 2 && onayla()}` (Chromium'da fare ve dokunuşta
+  ölçüldü, Safari'de denenmedi).
 - **Odaklı buton `disabled` olursa odak `<body>`ye düşer.** Nedeni olan devre
   dışında `aria-disabled` + `aria-describedby`, tıklamayı işleyicide yut;
   `pointer-events: none` verme, yoksa nedeni anlatan tooltip hiç açılmaz.

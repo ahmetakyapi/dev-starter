@@ -10,6 +10,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 ### 12. kör tur: palet, telefon, arama — 2026-12-26
 
 - `verdant` ("Çam Yeşili") artık gerçekten çam yeşili: açıkta `#2f6b45`, koyuda `#8ccf9f`. Eskiden koyu temada "Yeşil" (`jade`) ile aynı renkti. Bu paleti kullanan projede ana renk değişir; eski ton istenirse `jade`.
+- Telefonda geri tuşu açık aramayı ya da menüyü kapatır; eskiden siteden çıkarıyordu.
+- Örnek sahnesinde odak önizlemenin içindeyken de ⌘K aramayı açar. "Favoriler" ile tür süzgeçleri birbirini kapatır, yanlarındaki sayı basınca görülecek sayıdır.
+- Bilinmeyen `?example=` adresi haber verir. Aramada yalnız birkaç harfi benzeyen öneri çıkmaz; "indirim" ve "kupon" fiyat örneklerini bulur.
+- Örneklerdeki sayfa içi bağlantılı butonlar hedefe iner; Etkinlik sayfasında "Biletini Seç" hiçbir şey yapmıyordu. `check:dead` artık bunu da yakalar.
+- "Bütün Bileşenler"de klavye: canlı karttan Tab ile çıkınca sıradaki öğeye geçilir, odak kaybolmaz; Komut Paleti kartına da girilir. "/" o sayfanın kendi arama alanına gider. Kart açıklaması tırnağın ortasında kesilmez.
+- Kurulum metni yazı tiplerini ve hareketi tek satırla açtırır (`<BlockRoot contents>`); hareketli örneğin kopyalanan kodu bunu en üstte söyler. Parçacık sahnesi kullanmayan 12 hero artık `three` kurdurmaz.
+- `auth-card` hatalı gönderimden sonra odağı ilk hatalı alana verir. `compare-slider` tutamağı iki uçta kesilmez. `prompt-bar` telefonda ipucunu tam gösterir. Oda tablosu telefonda baş harf yerine ilk adı yazar. "Ücretsiz Dene" giriş yerine kayıt ekranını açar.
+- Örnek uygulamada tarayıcının geri tuşu bir önceki ekrana döner. Başlangıç sayfasındaki huninin Gün, Hafta ve Ay seçimi sayıları gerçekten değiştirir. Portalda yeni açılan arıza yalnız gerçekten atılmış adımları gösterir. Boş bırakılan şifre "hatalı" değil "Şifreni yaz." der.
+- Skill'li ve skill'siz ekranın ilk kör karşılaştırması: görsel ve telefonda skill'li, hatadan dönüş ve klavyede skill'siz önde, toplamda berabere (`evals/interaction-craft/results/2026-12-26-skilli-skillsiz.md`). Ders skill'e girdi: `interaction-craft` artık çift basışı ve odağın kaybolmasını ayrı ölçtürür.
+- Gelen Kutusu örneğinde "Ertele" ya da "Arşivle"ye çift tıklamak sıradaki talebi de kapatmaz; bildirim listeyi aşağı itmez, altta durur.
+- `dialog`, `sheet`, `command-palette`, `media-lightbox`, `modal`, `drawer`, `confirm` ve katalog araması: açan butona çift tıklanınca pencere açık kalır; eskiden ikinci basış arka plana düşüp hemen kapatıyordu.
+- `@ahmetakyapi/ui` 3.7.0: 3.6.0'dan sonra eklenen 11 bileşen (`api-key-list`, `budget-bars`, `delivery-log`, `inline-confirm`, `mention-textarea`, `metric-tabs`, `money-field`, `phone-field`, `session-list`, `waffle-chart`, `waterfall-chart`) ve o günden beri yapılan düzeltmeler. Kaldırılan dışa aktarım ya da prop yok.
 
 ### Bileşen kartlarının resimleri — 2026-12-26
 

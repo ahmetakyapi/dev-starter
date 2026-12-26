@@ -14,6 +14,10 @@ const REST = 180;
 /** Reads for a screen reader on each card link; the page renders the element once. */
 export const KEYS_HINT = "peek-keys";
 const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex='-1'])";
+/** Open layers keep the focus in themselves. */
+const LAYERS = "[role=dialog], [role=menu], [role=listbox]";
+/** What Tab reaches in the example, in order. An open dialog makes the rest inert; a native one does so without a mark. */
+const stops = (doc: Document) => [...(doc.querySelector("dialog:modal") ?? doc).querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.tabIndex >= 0 && el.checkVisibility() && !el.closest("[inert], [aria-hidden=true]"));
 const CONTROLS = "a, button, input, select, textarea, label, summary, [role], [tabindex], [draggable=true], [contenteditable]";
 
 /** The cuts of all pictures; `null` where a live card makes no sense (touch, data saver). */
@@ -77,16 +81,28 @@ export function useLivePeek(root: RefObject<HTMLElement | null>) {
       if (event.key !== " " || !(event.target instanceof HTMLAnchorElement) || place?.id !== id) return;
       event.preventDefault();
       const doc = (document.getElementById(PEEK_FRAME) as HTMLIFrameElement | null)?.contentDocument;
-      const first = [...(doc?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].find((el) => el.checkVisibility());
+      if (!doc) return;
+      const [first] = stops(doc);
       if (!first) return;
       first.focus({ preventScroll: true });
+      const card = document.getElementById(`card-${id}`);
       const back = (key: globalThis.KeyboardEvent) => {
-        // A menu or dialog of the example takes the first Escape for itself.
-        if (key.key !== "Escape" || key.defaultPrevented) return;
-        doc!.removeEventListener("keydown", back);
-        document.getElementById(`card-${id}`)?.focus({ preventScroll: true });
+        // A menu or dialog of the example takes Escape and Tab for itself.
+        if (key.defaultPrevented || (key.key !== "Escape" && key.key !== "Tab")) return;
+        let next = card;
+        if (key.key === "Tab") {
+          if (!doc.querySelector("dialog:modal") && doc.activeElement?.closest(LAYERS)) return;
+          // Past either end the card goes on as if it had no example in it: its star, or the card itself.
+          const order = stops(doc);
+          const at = order.indexOf(doc.activeElement as HTMLElement);
+          if (at >= 0 && at !== (key.shiftKey ? 0 : order.length - 1)) return;
+          if (!key.shiftKey) next = card?.closest("li")?.querySelector("button") ?? card;
+        }
+        key.preventDefault();
+        doc.removeEventListener("keydown", back);
+        next?.focus({ preventScroll: true });
       };
-      doc!.addEventListener("keydown", back);
+      doc.addEventListener("keydown", back);
     },
   });
 

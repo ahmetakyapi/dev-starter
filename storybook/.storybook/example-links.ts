@@ -80,6 +80,17 @@ export function watchExampleLinks() {
     // The page already open has nowhere to go.
     if (!link || link.matches('[aria-current]:not([aria-current="false"])')) return;
     const address = ownSection(link) ?? missingPlace(link.getAttribute("href"), (id) => !!document.getElementById(id)) ?? appAddress({ href: link.getAttribute("href"), target: link.getAttribute("target"), download: link.hasAttribute("download") });
+    // The router stand-in prevents the jump inside the page too: do what the real link does.
+    const id = decodeURIComponent(/^#(.+)/.exec(link.getAttribute("href") ?? "")?.[1] ?? "");
+    const place = address || !event.defaultPrevented ? null : id === "top" ? document.documentElement : document.getElementById(id);
+    if (place) {
+      const from = window.scrollY;
+      const was = before;
+      window.setTimeout(() => {
+        if (window.scrollY !== from || look(link) !== was) return; // The example went there itself.
+        place.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }, 60);
+    }
     if (!address) return;
     if (!event.defaultPrevented) {
       event.preventDefault();

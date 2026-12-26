@@ -137,11 +137,22 @@ export type PusulaAppProps = {
   initialParams?: Params;
   initialPeriod?: Period;
   /** Oturum kapalı başlar: giriş kartı. `"link-sent"`: bağlantı gönderilmiş hali. */
-  signedOut?: boolean | "link-sent";
+  signedOut?: boolean | "link-sent" | "new";
 };
 
+type Route = { page: Page; params: Params };
+/** The story in the frame: a step of another story is not ours. */
+const storyId = () => new URLSearchParams(window.location.search).get("id");
+/** The browser's back button walks the screens; the address stays, so each step carries its screen itself. */
+const storedRoute = (): Route | null => {
+  const step = (window.history.state as { pusula?: Route & { story: string | null } } | null)?.pusula;
+  return step && step.story === storyId() ? { page: step.page, params: step.params } : null;
+};
+const storeRoute = (page: Page, params: Params, how: "pushState" | "replaceState") => window.history[how]({ ...window.history.state, pusula: { page, params, story: storyId() } }, "");
+
 export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initialPeriod = "ay", signedOut = false }: PusulaAppProps) {
-  const [route, setRoute] = useState<{ page: Page; params: Params }>({ page: initialPage, params: initialParams });
+  const [route, setRoute] = useState<Route>({ page: initialPage, params: initialParams });
+  const start = useRef<Route>({ page: initialPage, params: initialParams });
   const [pending, setPending] = useState<Page | null>(null);
   // Aynı sayfaya hazır bir filtreyle gelince sayfa o filtreyle yeniden kurulur.
   const [revision, setRevision] = useState(0);
@@ -173,6 +184,8 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
         document.getElementById("icerik")?.scrollTo({ top: 0 });
       }
       setPending(null);
+      // Opening a record is a step back can undo; a filter only changes the current one.
+      storeRoute(page, clean, (clean.ticket ?? "") === (routeRef.current.params.ticket ?? "") ? "replaceState" : "pushState");
       setRoute({ page, params: clean });
       if (INBOX_FILTERS.some((key) => key in clean)) setRevision((r) => r + 1);
       // Gezinme göstergesi bağlantı tıklamasında kendiliğinden başlar; aynı sayfada iş anında bitti.
@@ -182,6 +195,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
     startRouteProgress();
     setPending(page);
     timer.current = window.setTimeout(() => {
+      storeRoute(page, clean, "pushState");
       setRoute({ page, params: clean });
       setPending(null);
       stopRouteProgress();
@@ -194,6 +208,20 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
   useEffect(() => () => {
     if (timer.current) window.clearTimeout(timer.current);
     stopRouteProgress();
+  }, []);
+
+  useEffect(() => {
+    storeRoute(routeRef.current.page, routeRef.current.params, "replaceState");
+    const onPop = () => {
+      if (timer.current) window.clearTimeout(timer.current);
+      setPending(null);
+      stopRouteProgress();
+      const next = storedRoute() ?? start.current;
+      if (INBOX_FILTERS.some((key) => next.params[key] !== routeRef.current.params[key])) setRevision((r) => r + 1);
+      setRoute(next);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   // Uygulamanın bağlantıları `?view=…`: tıklama yakalanır, sayfa iç durumla değişir.
@@ -304,6 +332,7 @@ export function PusulaApp({ initialPage = "dashboard", initialParams = {}, initi
       <div data-product="pusula" className="contents">
       <GirisPage
         linkSent={signedOut === "link-sent"}
+        newcomer={signedOut === "new"}
         onSignedIn={() => {
           setSignedIn(true);
           setRoute({ page: "dashboard", params: {} });

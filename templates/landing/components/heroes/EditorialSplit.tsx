@@ -2,6 +2,7 @@ import { hero, type ClinicScene, type HeroProps } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { ClinicDay } from "./ClinicDay";
 import { HeroBoard } from "./HeroBoard";
+import { SceneLayer } from "@/components/scene/SceneLayer";
 import { HeroActions, HeroEyebrow, HeroMedia, HeroShell, HeroTitle } from "./shared";
 
 /**
@@ -11,7 +12,7 @@ import { HeroActions, HeroEyebrow, HeroMedia, HeroShell, HeroTitle } from "./sha
 export function EditorialSplitHero({ copy, scene }: HeroProps<ClinicScene>) {
   const c = { ...hero, ...copy };
   return (
-    <HeroShell scene={!scene && hero.scene}>
+    <HeroShell scene={!scene && hero.scene ? <SceneLayer /> : null}>
       <div className={cn("mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 sm:pt-16 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-12 lg:py-16", scene ? "lg:gap-8" : "lg:gap-12")}>
         <div className={cn("min-w-0", scene ? "lg:col-span-5" : "lg:col-span-6")}>
           <HeroEyebrow>{c.eyebrow}</HeroEyebrow>

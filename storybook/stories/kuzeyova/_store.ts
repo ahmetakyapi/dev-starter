@@ -607,7 +607,7 @@ export function createOutageFromCalls(transformerId: string) {
   const open = calls.get().filter((c) => c.transformerId === transformerId && c.kind === "ariza" && c.status === "acik" && !c.outageId);
   if (!tr || !open.length) return null;
   const crew = ["Ekip A (Merkez)", "Ekip B (Kıyı)", "Ekip C (Vadi)", "Ekip D (Ova)", "Ekip E (Yayla)", "Ekip F (Sanayi)"][["merkez", "kiyi", "vadi", "ova", "yayla", "sanayi"].indexOf(tr.regionId)] ?? "Ekip A (Merkez)";
-  const o = createOutage({ kind: "plansiz", substationId: tr.substationId, regionId: tr.regionId, feederId: tr.feederId, transformerIds: [tr.id], start: new Date(2026, 10, 21, 9, 0), end: null, cause: "Çağrı kümesinden olası arıza", crew });
+  const o = createOutage({ kind: "plansiz", substationId: tr.substationId, regionId: tr.regionId, feederId: tr.feederId, transformerIds: [tr.id], start: new Date(Math.min(...open.map((c) => c.at.getTime()))), end: null, cause: "Çağrı kümesinden olası arıza", crew });
   open.forEach((c) => linkCallToOutage(c.id, o.id));
   assignOutageCrew(o.id, crew);
   createWorkOrder({ type: "ariza", regionId: tr.regionId, reason: `${o.id} onarımı`, linkedId: o.id, assignee: crew, slaHours: 4 });

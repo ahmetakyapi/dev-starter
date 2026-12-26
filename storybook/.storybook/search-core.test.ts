@@ -164,6 +164,10 @@ describe("catalogue search", () => {
     expect(search([page], "rengarenk")).toHaveLength(0);
   });
 
+  it("does not offer pages that only share a few letters", () => {
+    expect(closest(catalog, "uzaylı gemisi").map((d) => d.name)).toEqual([]);
+  });
+
   it("offers up to four close pages when nothing matches", () => {
     expect(search(catalog, "takvimmzz")).toHaveLength(0);
     const near = closest(catalog, "takvimmzz");

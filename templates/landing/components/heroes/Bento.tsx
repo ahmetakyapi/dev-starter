@@ -65,7 +65,7 @@ export function BentoHero({ copy, scene }: HeroProps<BentoScene>) {
   const c = { ...hero, ...copy };
   if (scene)
     return (
-      <HeroShell scene={false} className="flex min-h-[calc(100svh-5rem)] flex-col [&>.hero-backdrop]:h-[calc(100%+4rem)]">
+      <HeroShell className="flex min-h-[calc(100svh-5rem)] flex-col [&>.hero-backdrop]:h-[calc(100%+4rem)]">
         <OfficeNight scene={scene}>
           <div className="max-sm:hidden">
             <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
@@ -79,7 +79,7 @@ export function BentoHero({ copy, scene }: HeroProps<BentoScene>) {
   const cells = c.bento.slice(0, 5);
   const layout = LAYOUTS[cells.length] ?? LAYOUTS[5];
   return (
-    <HeroShell scene={false}>
+    <HeroShell>
       <div className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-16">
         <div className="max-w-3xl">
           <HeroEyebrow>{c.eyebrow}</HeroEyebrow>

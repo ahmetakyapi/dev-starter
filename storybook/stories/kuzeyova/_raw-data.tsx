@@ -475,7 +475,7 @@ export function HamVeriPage({ params, go }: PageProps) {
                             İstek Gönderildi
                           </Badge>
                         ) : (
-                          <Button variant="secondary" size="sm" onClick={() => request([g.id])} aria-label={`Yeniden İste: ${dayLabel(g.day)} ${g.from}–${g.to} aralığı`}>
+                          <Button variant="secondary" size="sm" onClick={(e) => e.detail < 2 && request([g.id])} aria-label={`Yeniden İste: ${dayLabel(g.day)} ${g.from}–${g.to} aralığı`}>
                             Yeniden İste
                           </Button>
                         )}

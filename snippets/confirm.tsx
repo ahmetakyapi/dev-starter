@@ -105,7 +105,8 @@ export function Confirm({
           onClick={(e) => {
             // React olayı portaldan onayı içeren satıra / modala kabarmasın
             e.stopPropagation()
-            if (pressedOnScrim.current && e.target === e.currentTarget) onCancel()
+            // The second press of a double click that opened this lands here too: it does not close it.
+            if (pressedOnScrim.current && e.target === e.currentTarget && e.detail < 2) onCancel()
             pressedOnScrim.current = false
           }}
         >

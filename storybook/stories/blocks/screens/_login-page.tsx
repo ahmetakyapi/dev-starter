@@ -14,6 +14,7 @@ async function demoSignIn(_: AuthState, data: FormData): Promise<AuthState> {
   const email = String(data.get("email") ?? "").trim();
   const password = String(data.get("password") ?? "");
   if (!email.includes("@")) return { email, fieldErrors: { email: "Geçerli bir e-posta adresi yaz." } };
+  if (!password) return { email, fieldErrors: { password: "Şifreni yaz." } };
   if (password.length < 8) return { email, error: "E-posta ya da şifre hatalı." };
   return { email };
 }

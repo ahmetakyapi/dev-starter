@@ -23,7 +23,7 @@ export function HorizonHero({ copy, scene }: HeroProps<IrrigationScene>) {
   const c = { ...hero, ...copy };
   if (scene) {
     return (
-      <HeroShell scene={false}>
+      <HeroShell>
         <div className="mx-auto max-w-5xl px-4 pt-8 text-center sm:px-6">
           <HeroEyebrow>{c.eyebrow}</HeroEyebrow>
           <HeroTitle lines={c.title} className="text-display lg:[&>span]:mr-[0.28em] lg:[&>span]:inline-block lg:[&>span:last-child]:mr-0" />

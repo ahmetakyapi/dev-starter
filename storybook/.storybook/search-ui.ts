@@ -17,6 +17,7 @@ import {
   type RegistryItem,
   type SectionKey,
 } from "./search-core";
+import { overlays } from "./overlay-history";
 import { DRAWER_CLOSE, DRAWER_OPEN } from "./shell";
 
 /**
@@ -277,7 +278,7 @@ export function mountSearch(api: API) {
     }
     const { doc } = row;
     pushRecent(doc);
-    close();
+    close(true);
     if (doc.example || doc.kind === "gallery") openGallery(api, doc.path.replace("/story/", ""), { example: doc.example });
     else {
       api.setQueryParams(viewParams());
@@ -318,6 +319,7 @@ export function mountSearch(api: API) {
     if (lastFocus instanceof HTMLIFrameElement) lastFocus = (lastFocus.contentDocument?.activeElement as HTMLElement | null) ?? lastFocus;
     leaveDrawer();
     root.hidden = false;
+    overlays().opened(close);
     document.documentElement.classList.add("ds-search-open");
     input.value = "";
     reset();
@@ -325,9 +327,11 @@ export function mountSearch(api: API) {
     // At once: whatever is typed right after ⌘K belongs to the field.
     input.focus();
   }
-  function close() {
+  /** `leads`: a page was picked and opens next. */
+  function close(leads?: boolean) {
     if (root.hidden) return;
     root.hidden = true;
+    overlays().closed(close, leads);
     document.documentElement.classList.remove("ds-search-open");
     lastFocus?.focus?.();
   }
@@ -391,7 +395,8 @@ export function mountSearch(api: API) {
     if (el) choose(rows[Number(el.dataset.i)]);
   });
   root.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).closest("[data-close]")) close();
+    // The second press of the double click that opened the search does not close it.
+    if (e.detail < 2 && (e.target as HTMLElement).closest("[data-close]")) close();
   });
 
   // Kısayollar: ⌘K / Ctrl+K her yerde, "/" yazı alanı dışında.
@@ -406,6 +411,14 @@ export function mountSearch(api: API) {
       if (root.hidden) open();
       else close();
     } else if (e.key === "/" && !typing && root.hidden) {
+      // A page with a search field in its header that says "/": that field is meant.
+      const doc = document.querySelector<HTMLIFrameElement>("#storybook-preview-iframe")?.contentDocument;
+      const own = doc?.querySelector<HTMLElement>('main header [aria-keyshortcuts="/"]');
+      if (own && t?.ownerDocument === doc) return;
+      if (own && t === document.body) {
+        e.preventDefault();
+        return own.focus();
+      }
       e.preventDefault();
       open();
     }

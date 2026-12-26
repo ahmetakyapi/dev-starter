@@ -1,8 +1,9 @@
 import type { API } from "storybook/manager-api";
 import { DOCS_PREPARED, STORY_MISSING, STORY_PREPARED } from "storybook/internal/core-events";
-import { exampleById, KINDS } from "../stories/examples/catalog";
+import { exampleById, exampleByStory, KINDS } from "../stories/examples/catalog";
 import { isFavorite, onFavorites, placeKey, readFavorites, toggleFavorite, type Place } from "./favorites";
 import { openExample } from "./open-example";
+import { overlays } from "./overlay-history";
 import { pushRecent, readRecents, RECENTS_EVENT } from "./recents";
 
 /**
@@ -41,6 +42,11 @@ const NAMES: Record<string, string> = {
   "Change addon panel position to right": "Paneli Sağa Al",
   "Open navigation menu": "Kataloğu Aç",
   "Close menu": "Kataloğu Kapat",
+  "Show sidebar": "Menüyü Göster",
+  "Hide sidebar": "Menüyü Gizle",
+  "Show toolbar": "Araç Çubuğunu Göster",
+  "Exit full screen": "Tam Ekrandan Çık",
+  "Enter full screen": "Tam Ekran",
   "Dismiss notification": "Bildirimi Kapat",
   Stories: "Katalog",
   "Skip to content": "İçeriğe Geç",
@@ -56,6 +62,8 @@ export function mountNames() {
   document.documentElement.lang = "tr";
   onRedraw(
     () => {
+      const frame = document.getElementById("storybook-preview-iframe");
+      if (frame && frame.title !== "Önizleme") frame.title = "Önizleme";
       document.querySelectorAll<HTMLElement>("[aria-label], a[href^='#'], #storybook-explorer-tree-heading, [role='tooltip'] > div").forEach((el) => {
         const label = el.getAttribute("aria-label");
         if (label && NAMES[label]) el.setAttribute("aria-label", NAMES[label]);
@@ -155,13 +163,16 @@ export function mountSkipLink() {
 /* ---- Phone drawer ----------------------------------------------------------- */
 
 /** Storybook centres the current row when the drawer opens. For a row that is in the first screen anyway, that only cuts the logo. */
+const closeDrawer = () => document.querySelector<HTMLElement>(DRAWER_CLOSE)?.click();
+
 export function mountDrawerTop() {
   let shown: Element | null = null;
   onRedraw(() => {
     const menu = document.getElementById("storybook-mobile-menu");
     if (menu === shown) return;
     shown = menu;
-    if (!menu) return;
+    if (!menu) return overlays().closed(closeDrawer);
+    overlays().opened(closeDrawer);
     const until = performance.now() + 500;
     const settle = () => {
       const row = menu.querySelector<HTMLElement>(".sidebar-item[data-selected='true']");
@@ -389,6 +400,9 @@ export function mountLost(api: API) {
     });
   const shell = window as Window & { __DS_LOST__?: string; __SB_LANDING__?: Record<string, string> };
   if (shell.__DS_LOST__ && shell.__DS_LOST__ !== "/") tell(shell.__DS_LOST__);
+  // `/heroes?example=…` with a name no example has: the gallery opens, but not without a word.
+  const example = new URLSearchParams(location.search).get("example");
+  if (example && !exampleById(example) && !exampleByStory(example)) tell(`${location.pathname}?example=${example}`);
   api.on(STORY_MISSING, (id?: string) => {
     if (!id) return;
     const group = id.split("--")[0];

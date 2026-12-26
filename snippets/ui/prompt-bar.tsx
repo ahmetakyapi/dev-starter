@@ -133,8 +133,8 @@ export function PromptBar({
         {CSS}
       </style>
 
-      <div className="flex w-full items-center gap-1 rounded-full bg-overlay p-1.5 pl-4 shadow-floating ring-1 ring-line-soft transition-shadow focus-within:ring-2 focus-within:ring-line-focus">
-        <Search aria-hidden className="size-5 shrink-0 text-muted" strokeWidth={1.75} />
+      <div className="flex w-full items-center gap-1 rounded-full bg-overlay p-1.5 pl-4 max-sm:pl-3 shadow-floating ring-1 ring-line-soft transition-shadow focus-within:ring-2 focus-within:ring-line-focus">
+        <Search aria-hidden className="size-5 shrink-0 text-muted max-sm:hidden" strokeWidth={1.75} />
         <label htmlFor={`${id}-input`} className="sr-only">
           {label}
         </label>

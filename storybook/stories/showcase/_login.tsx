@@ -2,6 +2,7 @@
 
 import "./pusula.css";
 import { ArrowRight, BookOpen, CalendarDays, ChevronRight, Compass, ImageIcon, Inbox, Keyboard, ListChecks, Mail, MessageSquare, NotebookPen, Phone, ReceiptText, Truck } from "lucide-react";
+import { useState } from "react";
 import { AuthCard, type AuthState } from "@/components/ui/auth-card";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/Button";
@@ -46,12 +47,13 @@ const CHANNELS = [
  * Düzen: solda giriş, sağda (geniş ekranda) ürünün ne yaptığı:
  * kimliksiz üç örnek satır, üç adım ve kanal şeridi. Telefonda yalnız giriş sütunu.
  */
-export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => void; linkSent?: boolean }) {
+export function GirisPage({ onSignedIn, linkSent = false, newcomer = false }: { onSignedIn: () => void; linkSent?: boolean; /** Opens as sign-up. */ newcomer?: boolean }) {
+  const [joining, setJoining] = useState(newcomer);
   async function sendLink(_: AuthState, data: FormData): Promise<AuthState> {
     await new Promise((resolve) => setTimeout(resolve, 600));
     const email = String(data.get("email") ?? "").trim();
     if (!email.includes("@")) return { email, fieldErrors: { email: "Geçerli bir e-posta adresi yaz." } };
-    if (!email.endsWith(`@${WORKSPACE.domain}`)) return { email, fieldErrors: { email: `${WORKSPACE.name} hesabıyla gir: ad@${WORKSPACE.domain}` } };
+    if (!joining && !email.endsWith(`@${WORKSPACE.domain}`)) return { email, fieldErrors: { email: `${WORKSPACE.name} hesabıyla gir: ad@${WORKSPACE.domain}` } };
     return { email, sentTo: email };
   }
 
@@ -101,10 +103,11 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
         <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start justify-items-center py-8 sm:py-10 sm:pt-[max(2.5rem,calc((100dvh-46rem)/2))]">
           <div className="grid w-full max-w-sm grid-cols-[minmax(0,1fr)] gap-6">
             <header className="grid gap-1.5">
-              <h1 className="font-display text-heading font-bold tracking-tight text-strong">Tekrar Hoş Geldin</h1>
-              <p className="text-base text-body">{WORKSPACE.name} çalışma alanına gir, kaldığın yerden sür.</p>
+              <h1 className="font-display text-heading font-bold tracking-tight text-strong">{joining ? "Çalışma Alanını Aç" : "Tekrar Hoş Geldin"}</h1>
+              <p className="text-base text-body">{joining ? "İş e-postanı yaz; ekibini ve kanallarını içeride eklersin." : `${WORKSPACE.name} çalışma alanına gir, kaldığın yerden sür.`}</p>
             </header>
 
+            {joining ? null : <>
             {/* Hesap seçici: bu cihazda daha önce girmiş hesap. Örnek uygulamanın tek tık girişi. */}
             <section aria-labelledby="giris-kayitli" className="rounded-2xl bg-surface p-2">
               <h2 id="giris-kayitli" className="px-3 pt-1 pb-2 text-small font-medium text-muted">
@@ -132,14 +135,16 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
               <span aria-hidden>ya da</span>
               <span aria-hidden className="h-px flex-1 bg-line" />
             </div>
+            </>}
 
             <AuthCard
+              key={joining ? "join" : "sign-in"}
               method="link"
               action={sendLink}
               initialState={linkSent ? { sentTo: ME.email, email: ME.email } : undefined}
-              title="E-postayla Gir"
-              description="Şifre yok: adresine tek kullanımlık giriş bağlantısı gelir."
-              submitLabel="Giriş Bağlantısı Gönder"
+              title={joining ? "E-postayla Başla" : "E-postayla Gir"}
+              description={joining ? "Şifre yok: adresine çalışma alanını açan bağlantı gelir." : "Şifre yok: adresine tek kullanımlık giriş bağlantısı gelir."}
+              submitLabel={joining ? "Kayıt Bağlantısı Gönder" : "Giriş Bağlantısı Gönder"}
               pendingLabel="Gönderiliyor"
               className="max-w-none"
               sentAction={
@@ -151,7 +156,14 @@ export function GirisPage({ onSignedIn, linkSent = false }: { onSignedIn: () => 
                   <span className="text-small text-muted">Örnek uygulamada e-posta gitmez; bağlantı buradan açılır.</span>
                 </>
               }
-              footer={<span className="text-small text-muted">Hesabın yok mu? Aynı bağlantı sana yeni bir çalışma alanı açar.</span>}
+              footer={
+                <span className="text-small text-muted">
+                  {joining ? "Hesabın var mı?" : "Hesabın yok mu?"}{" "}
+                  <button type="button" onClick={() => setJoining(!joining)} className="relative rounded-sm font-medium text-primary-ink underline-offset-4 before:absolute before:-inset-x-2 before:-inset-y-3.5 hover:underline">
+                    {joining ? "Giriş Yap" : "Çalışma Alanı Aç"}
+                  </button>
+                </span>
+              }
             />
           </div>
         </div>

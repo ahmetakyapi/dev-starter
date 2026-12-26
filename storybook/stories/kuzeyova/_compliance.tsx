@@ -104,7 +104,7 @@ export function UyumPage({ params }: PageProps) {
         <MetricStrip>
           <Metric label="Bekleyen Onay" value={fmtNum(pending)} foot={pending ? "İkinci göz karar bekliyor" : "Bekleyen yok"} to={{ page: "compliance", params: { tab: "onaylar" } }} icon={<Check />} />
           <Metric label="Reddedilen Deneme" value={fmtNum(denied)} foot="Yetkisiz işlem girişimi" to={{ page: "compliance", params: { tab: "denetim", sonuc: "red" } }} icon={<X />} />
-          <Metric label="KVKK Talebi" value={fmtNum(openRequests)} foot={late ? `${late} talebin süresi geçti` : due ? `${due} talebin süresi yaklaşıyor` : "Süresi yaklaşan yok"} to={{ page: "compliance", params: { tab: "kvkk" } }} icon={<FileLock2 />} />
+          <Metric label="KVKK Talebi" value={fmtNum(openRequests)} foot={late && due > late ? `${late} gecikti, ${due - late} yaklaşıyor` : late ? `${late} talebin süresi geçti` : due ? `${due} talebin süresi yaklaşıyor` : "Süresi yaklaşan yok"} to={{ page: "compliance", params: { tab: "kvkk" } }} icon={<FileLock2 />} />
           <Metric label="İkinci Doğrulaması Kapalı" value={fmtNum(noTwoFactor)} foot="Etkin hesaplar" to={{ page: "compliance", params: { tab: "oturum" } }} icon={<ShieldCheck />} />
         </MetricStrip>
 
