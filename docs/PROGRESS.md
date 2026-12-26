@@ -70,6 +70,8 @@ projede uçtan uca `/kickoff` ve `/story`.
 2. Yavaş ağda açılış: Google Fonts (250 KB) ve ilk önizleme parçası (400 KB) küçültülebilir mi?
 3. Aramada hiç karşılığı olmayan sözcük için eşik: alakasız sonuç yerine öneri.
 4. Gerçek telefonda sahne, çekmece ve sürükleme.
+5. Yavaş ağda belge sayfası açılır açılmaz "Kodu Kopyala"ya basılırsa Storybook'un "Transforming..." yazısı
+   kopyalanıyor (kod dosyası gelene kadar). Denetim artık bekliyor, ziyaretçi için çözüm açık.
 
 ## Sıradaki Paket İçin Araçlar (2026-12-26)
 

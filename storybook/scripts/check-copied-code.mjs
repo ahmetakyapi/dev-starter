@@ -50,6 +50,14 @@ await Promise.all(
         for (const button of buttons().slice(0, limit)) {
           button.click();
           await wait(60);
+          // Storybook hands out this word until the page's code file has arrived; on a slow
+          // machine the press came first. Asks again for five seconds, then lets it fail.
+          for (let t = 0; t < 25 && window.__copied.at(-1) === "Transforming..."; t++) {
+            window.__copied.pop();
+            await wait(200);
+            button.click();
+            await wait(60);
+          }
         }
         await wait(100);
         const code = window.__copied;
