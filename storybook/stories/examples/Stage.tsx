@@ -174,7 +174,7 @@ export function Stage({ example, list, query, theme, palette, onTheme, onChange,
           </button>
         ) : null}
         <div className={cn("absolute inset-0 sm:p-4", tab !== "preview" && "invisible")}>
-          <DeviceFrame storyId={storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => several && step(by)} onTheme={onTheme} />
+          <DeviceFrame storyId={storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => several && step(by)} onTheme={onTheme} address={example.name} />
         </div>
         {tab !== "preview" ? (
           <div className="absolute inset-0 overflow-y-auto overscroll-contain" key={`${tab}-${example.id}`}>

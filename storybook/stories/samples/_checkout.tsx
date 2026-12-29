@@ -15,9 +15,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StatefulButton } from "@/components/ui/stateful-button";
 import { TrustLine } from "@/components/ui/trust-line";
 import { cn } from "@/lib/utils";
-import { DELIVERY, DeliveryWeek, LampRoom, PaidScene } from "./_checkout-art";
+import { DELIVERY, DeliveryWeek, PaidScene } from "./_checkout-art";
 import { PayCard, type CardSpot } from "./_checkout-card";
-import { BrandMark, COLORS, FREE_SHIPPING_FROM, LampArt, cartLine, lira, type CartLine } from "./_shop";
+import { BrandMark, COLORS, FREE_SHIPPING_FROM, LampArt, LampRoom, PRODUCT, cartLine, lira, type CartLine } from "./_shop";
 
 /**
  * Single page checkout: form on the left, sticky order summary on the right.
@@ -262,10 +262,10 @@ export function CheckoutPage({
         {header}
         <main className="mx-auto grid max-w-3xl items-center gap-6 px-4 py-10 sm:grid-cols-2">
           <div className="rounded-xl bg-surface p-4">
-            <LampArt color="kehribar" light={false} />
+            <LampArt color="kehribar" className="h-64" />
           </div>
           <div>
-            <h1 className="text-heading font-semibold text-strong">Kavis Masa Lambası</h1>
+            <h1 className="text-heading font-semibold text-strong">{PRODUCT}</h1>
             <p className="mt-2 text-read">Kehribar gövde, kısılabilir sıcak ışık. 2 yıl garanti.</p>
             <p className="mt-4 text-title font-semibold text-strong">{lira(cartLine("kehribar", 1).price)}</p>
             <Button
@@ -297,7 +297,7 @@ export function CheckoutPage({
           <EmptyState
             variant="scene"
             titleAs="h1"
-            scene={<LampArt color="kehribar" light={false} />}
+            scene={<LampArt color="kehribar" className="h-44" />}
             title="Sepetin Boş"
             hint="Ödeme adımına geçmek için sepete bir ürün ekle."
             action={
@@ -379,7 +379,7 @@ export function CheckoutPage({
           <div id="order-summary" className={cn("lg:block lg:rounded-xl lg:bg-surface lg:p-5 max-lg:pb-4", !summaryOpen && "max-lg:hidden")}>
             <h2 className="text-read font-semibold text-strong max-lg:sr-only">Sipariş Özeti</h2>
             <div className="mt-3 max-lg:hidden">
-              <LampRoom color={lampColor} level={level} className="h-44 w-full" />
+              <LampRoom color={lampColor} level={level * 100} className="h-44 rounded-lg" />
               <ol aria-label="Sipariş Adımları" className="mt-2 flex justify-between gap-1">
                 {parts.map((part) => (
                   <li key={part.label} className={cn("flex items-center gap-1 text-small transition-colors duration-300", part.done ? "font-semibold text-strong" : "text-muted")}>
@@ -548,7 +548,7 @@ function LineList({ lines }: { lines: CartLine[] }) {
       {lines.map((line) => (
         <li key={line.id} className="flex items-center gap-3">
           <span className="size-14 shrink-0 rounded-md bg-overlay p-1 ring-1 ring-line-soft">
-            <LampArt color={line.color} light={false} viewBox="70 60 260 300" />
+            <LampArt color={line.color} />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-base font-medium break-words text-strong">{line.name}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Sun, Truck } from "lucide-react";
+import { BatteryFull, Droplets, RotateCcw, ShieldCheck, Sun, SunDim, Truck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
@@ -12,13 +12,10 @@ import { Money } from "@/components/ui/money";
 import { NumberField } from "@/components/ui/number-field";
 import { PatternBackground } from "@/components/ui/pattern-bg";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { TrustLine } from "@/components/ui/trust-line";
-import { Wallpaper } from "@/components/ui/wallpaper";
 import { cn } from "@/lib/utils";
 import { CheckoutPage } from "./_checkout";
-import { LampRoom } from "./_lamp-room";
 import { PhoneMenu } from "./_phone-menu";
-import { BrandMark, COLORS, LampArt, PRODUCT, cartLine, type ColorId } from "./_shop";
+import { BRAND, BrandMark, COLORS, LampArt, LampRoom, PRODUCT, cartLine, lampPhoto, type ColorId, type LampShot } from "./_shop";
 
 /**
  * Landing page that sells one physical product. The buy box holds the single
@@ -29,7 +26,7 @@ import { BrandMark, COLORS, LampArt, PRODUCT, cartLine, type ColorId } from "./_
 const VIEWS = [
   { id: "front", name: "Önden" },
   { id: "head", name: "Başlık Yakın Plan" },
-  { id: "desk", name: "Akşam Masada" },
+  { id: "desk", name: "Gündüz Masada" },
   { id: "size", name: "Ölçüler" },
 ] as const;
 
@@ -37,40 +34,32 @@ type ViewId = (typeof VIEWS)[number]["id"];
 
 function Picture({ view, color, level = 65, thumb = false }: { view: ViewId; color: ColorId; level?: number; thumb?: boolean }) {
   if (view === "front") return <LampRoom color={color} level={level} />;
-  /* `Wallpaper` wraps its children in an auto height box, so the lamp is layered next to it instead. */
-  if (view !== "size")
-    return (
-      <div className="relative size-full">
-        <Wallpaper scene={view === "head" ? "clouds" : "summit"} className="absolute inset-0" />
-        {view === "desk" ? <div className="absolute inset-x-0 bottom-0 h-[24%] bg-on-brand/55" /> : null}
-        <div className={cn("absolute", view === "head" ? "inset-0" : "inset-x-[14%] top-[14%] bottom-[9%]")}>
-          <LampArt color={color} viewBox={view === "head" ? "96 66 208 150" : view === "desk" ? "40 60 320 300" : undefined} />
-        </div>
-      </div>
-    );
+  if (view !== "size") return <Photo color={color} shot={view === "head" ? "head" : "day"} />;
   return (
     <div className="relative size-full bg-surface">
       <PatternBackground pattern="grid" size={thumb ? 8 : 32} />
-      <svg aria-hidden viewBox="0 0 400 400" className="absolute inset-0 size-full">
-        <svg x="0" y="0" width="400" height="400" viewBox="0 0 400 400">
-          <g transform="translate(20 0) scale(0.9) translate(0 20)">
-            <LampArt color={color} light={false} />
-          </g>
-        </svg>
-        {thumb ? null : (
-          <g className="stroke-line-strong text-lead" fill="none" strokeWidth="1.5">
-            <path d="M346 88 V328 M338 88 H354 M338 328 H354" />
-            <path d="M114 362 H286 M114 354 V370 M286 354 V370" />
-            <text x="338" y="208" textAnchor="end" stroke="none" className="fill-strong font-semibold">
-              32 cm
-            </text>
-            <text x="200" y="388" textAnchor="middle" stroke="none" className="fill-strong font-semibold">
-              18 cm
-            </text>
-          </g>
-        )}
-      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="relative h-[72%]">
+          <LampArt color={color} />
+          {thumb ? null : (
+            <div aria-hidden className="text-lead font-semibold text-strong">
+              <span className="absolute inset-y-0 left-full ml-5 flex items-center border-y border-line-strong pl-3 before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-line-strong">
+                <span className="whitespace-nowrap">32 cm</span>
+              </span>
+              <span className="absolute inset-x-0 top-full mt-3 flex justify-center border-x border-line-strong pt-2 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-line-strong">18 cm</span>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
+  );
+}
+
+function Photo({ color, shot, alt = "", className }: { color: ColorId; shot: LampShot; alt?: string; className?: string }) {
+  return (
+    <picture>
+      <img src={lampPhoto(color, shot)} alt={alt} width={1280} height={960} loading="lazy" decoding="async" className={cn("block size-full object-cover", className)} />
+    </picture>
   );
 }
 
@@ -86,7 +75,7 @@ function Gallery({ color }: { color: ColorId }) {
           <Picture view={view} color={color} level={level} />
         </div>
         {view === "front" ? (
-          <label className="absolute inset-x-3 bottom-3 flex min-h-12 items-center gap-3 rounded-2xl bg-horizon-dark/75 px-4 text-small text-horizon-light sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-80">
+          <label className="absolute inset-x-3 bottom-3 flex min-h-12 items-center gap-3 rounded-2xl bg-horizon-dark/75 px-4 text-small text-horizon-light sm:inset-x-auto sm:bottom-4 sm:left-4 sm:w-80">
             <Sun aria-hidden className="size-4 shrink-0" />
             <span className="sr-only">Işık Şiddeti</span>
             <input
@@ -105,7 +94,7 @@ function Gallery({ color }: { color: ColorId }) {
           </label>
         ) : null}
       </div>
-      {view === "front" ? <p className="mt-2 text-small text-muted">Işığı sürükleyip kıs. Renk değiştikçe duvardaki yansıma da döner.</p> : null}
+      {view === "front" ? <p className="mt-2 text-small text-muted">Işığı sürükleyip kıs; oda da onunla kararır.</p> : null}
       <div role="group" aria-label="Ürün Görselleri" className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
         {VIEWS.map((item) => (
           <button
@@ -129,6 +118,18 @@ const SECTIONS = [
   ["ozellikler", "Özellikler"],
   ["sorular", "Sorular"],
 ] as const;
+
+const PERKS = [
+  { icon: BatteryFull, value: "40 Saat", label: "Kısık ışıkta pil" },
+  { icon: SunDim, value: "3 Ton", label: "Sıcaktan güne" },
+  { icon: Droplets, value: "IP44", label: "Balkona uygun" },
+];
+
+const PROMISES = [
+  { icon: Truck, title: "Ücretsiz Kargo", note: "₺2.000 üzeri siparişte" },
+  { icon: RotateCcw, title: "30 Gün İade", note: "Kutusuyla geri gönder, ücretin aynı karta döner" },
+  { icon: ShieldCheck, title: "2 Yıl Garanti", note: "Arızada onarım ya da değişim" },
+];
 
 const SPECS = [
   { label: "Işık Rengi", value: "2700 K, 3500 K, 4500 K" },
@@ -156,16 +157,6 @@ const QUESTIONS = [
   { q: "Pil Değiştirilebiliyor mu?", a: "Evet. Tabandaki iki vidayı sökünce çıkar; yedek pil ayrı satılır." },
   { q: "Kurumsal Fatura Kesiyor musunuz?", a: "Evet. Sipariş onayı e-postasını vergi bilgilerinle yanıtlaman yeterli." },
 ];
-
-function BoxDrawing() {
-  return (
-    <svg aria-hidden viewBox="0 0 360 220" className="block w-full text-strong" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M38 92 C38 58 58 42 82 42 C106 42 126 58 126 92 Z M82 92 V170 M52 170 H112 A8 8 0 0 1 112 186 H52 A8 8 0 0 1 52 170 Z" />
-      <path d="M190 100 a34 34 0 1 0 0.1 0 M190 112 a22 22 0 1 0 0.1 0 M224 134 C224 168 206 182 178 182 M178 182 h-16 v-8 h-12 v16 h12 v-8" />
-      <path d="M262 112 L322 100 L338 166 L278 178 Z M270 122 L318 112" />
-    </svg>
-  );
-}
 
 function Band({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -244,6 +235,15 @@ export function ProductPage({ initialColor = "kehribar", soldOut = [] }: { initi
               <Money value={item.price} />
             </p>
             <p className="text-small text-muted">KDV dahil</p>
+            <ul className="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-line-soft ring-1 ring-line-soft">
+              {PERKS.map(({ icon: Icon, value, label }) => (
+                <li key={value} className="bg-page px-3 py-3">
+                  <Icon aria-hidden className="size-4 text-muted" />
+                  <span className="mt-2 block text-base font-semibold text-strong">{value}</span>
+                  <span className="block text-small text-muted">{label}</span>
+                </li>
+              ))}
+            </ul>
             </div>
 
             <div className="min-w-0">
@@ -295,27 +295,55 @@ export function ProductPage({ initialColor = "kehribar", soldOut = [] }: { initi
                 </>
               ) : (
                 <>
-                  <NumberField label="Adet" value={quantity} onValueChange={(value) => setQuantity(value ?? 1)} min={1} max={5} className="max-w-40" />
-                  <p role="status" className="mt-5 flex items-start gap-2.5 text-base text-strong">
-                    <Truck aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
-                    <span className="min-h-11 sm:min-h-0">{item.dispatch}. ₺2.000 üzeri kargo ücretsiz.</span>
+                  <div className="flex items-end gap-3">
+                    <NumberField label="Adet" value={quantity} onValueChange={(value) => setQuantity(value ?? 1)} min={1} max={5} className="w-36 shrink-0" />
+                    <Button size="lg" className="min-w-0 flex-1" onClick={() => setCheckout(true)}>
+                      Satın Al
+                    </Button>
+                  </div>
+                  <p role="status" className="mt-3 min-h-11 text-base text-body sm:min-h-0">
+                    {item.dispatch}.
                   </p>
-                  <Button size="lg" className="mt-4 max-sm:w-full sm:min-w-48" onClick={() => setCheckout(true)}>
-                    Satın Al
-                  </Button>
                 </>
               )}
             </div>
-            <TrustLine align="start" className="mt-5" items={["30 gün içinde iade", "2 yıl garanti"]} />
+            <ul className="mt-5 divide-y divide-line-soft border-t border-line-soft">
+              {PROMISES.map(({ icon: Icon, title, note }) => (
+                <li key={title} className="flex items-start gap-3 py-3">
+                  <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
+                  <span>
+                    <span className="block text-base font-medium text-strong">{title}</span>
+                    <span className="block text-small text-muted">{note}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
             </div>
           </div>
         </div>
+
+        <section aria-label="Kullanımda" className="grid gap-4 pb-12 sm:pb-16 md:grid-cols-2 md:gap-6">
+          {(
+            [
+              { shot: "head", title: "Işık Gözüne Değil Masaya", text: "Kubbe ışığı aşağı toplar. Karşında oturan kamaşmaz, kitabın sayfası aydınlık kalır." },
+              { shot: "day", title: "Priz Aramadan", text: "740 gram, tek elle taşınır. Mutfaktan balkona geçerken ışığı kapatman gerekmez." },
+            ] as const
+          ).map((story) => (
+            <figure key={story.shot} className="overflow-hidden rounded-2xl bg-surface">
+              <Photo color={color} shot={story.shot} className="aspect-[3/2] h-auto" />
+              <figcaption className="p-5 sm:p-6">
+                <h2 className="text-title font-semibold text-strong">{story.title}</h2>
+                <p className="mt-1.5 max-w-[46ch] text-read">{story.text}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </section>
 
         <Band id="kutu" title="Kutuda Ne Var">
           <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
             <ArtMat variant="grid" pad="md">
               <div className="rounded-xl bg-overlay p-4 sm:p-6">
-                <BoxDrawing />
+                <LampArt color={color} className="h-56 sm:h-64" />
               </div>
             </ArtMat>
             <ul className="divide-y divide-line-soft text-read">
@@ -379,7 +407,7 @@ export function ProductPage({ initialColor = "kehribar", soldOut = [] }: { initi
           </Accordion>
         </Band>
 
-        <footer className="border-t border-line-soft py-8 text-small text-muted">Kandil Atölye kurgusal bir markadır; ürün bilgileri örnek veridir.</footer>
+        <footer className="border-t border-line-soft py-8 text-small text-muted">{BRAND} kurgusal bir markadır; ürün bilgileri örnek veridir.</footer>
       </main>
 
       <div

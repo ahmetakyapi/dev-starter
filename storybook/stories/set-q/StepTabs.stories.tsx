@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Building2, Frame as FrameIcon, PenLine, Sparkles } from "lucide-react";
+import { Building2, Frame as FrameIcon, PenLine, SlidersHorizontal } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { StepTabs, type StepTab } from "@/components/ui/step-tabs";
 import { FloorPlan } from "./_floor-plan";
@@ -9,7 +9,7 @@ const STEPS: StepTab[] = [
   { id: "ciz", title: "Çiz ya da Anlat", description: "Bir taslak yükle ya da ne istediğini tek cümleyle yaz.", icon: <PenLine />, panel: <FloorPlan stage="sketch" /> },
   { id: "sec", title: "Alanı Seç", description: "Haritada yerini işaretle, sınırları belirle.", icon: <FrameIcon />, panel: <FloorPlan stage="plot" /> },
   { id: "uret", title: "Yapıyı Üret", description: "İlk sürüm saniyeler içinde hazır, her parçası düzenlenebilir.", icon: <Building2 />, panel: <FloorPlan stage="build" /> },
-  { id: "duzenle", title: "İnce Ayar Yap", description: "Duvarı taşı, ölçüyü değiştir; bütün görünümler izler.", icon: <Sparkles />, panel: <FloorPlan stage="tune" /> },
+  { id: "duzenle", title: "İnce Ayar Yap", description: "Duvarı taşı, ölçüyü değiştir; bütün görünümler izler.", icon: <SlidersHorizontal />, panel: <FloorPlan stage="tune" /> },
 ];
 
 const meta = {

@@ -230,30 +230,72 @@ export function AgingBars({ buckets, format, className }: { buckets: readonly Ag
   );
 }
 
+/** Destek satırındaki ölçü: ad ve bağlam solda, değer sağda. */
+function SideMetric({ label, value, unit, foot, icon, to }: MetricProps) {
+  return (
+    <div className={cn("relative flex min-w-0 items-center justify-between gap-4 bg-overlay px-4 py-2.5 lg:px-5", to && "transition-colors hover:bg-surface-raised focus-within:bg-surface-raised")}>
+      <div className="min-w-0">
+        <p className="flex min-w-0 items-center gap-1.5 text-small font-medium text-body">
+          {icon ? <span aria-hidden className="shrink-0 text-muted [&_svg]:size-3.5">{icon}</span> : null}
+          {to ? (
+            <NavLink to={to} className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-line-focus focus-visible:after:ring-inset">
+              {label}
+            </NavLink>
+          ) : (
+            <span>{label}</span>
+          )}
+        </p>
+        {foot ? <p className="text-small text-muted sm:line-clamp-1" title={foot}>{foot}</p> : null}
+      </div>
+      <p className="shrink-0 text-read font-semibold text-strong tabular-nums">
+        {value}
+        {unit ? <span className="ml-1 text-small font-medium text-muted">{unit}</span> : null}
+      </p>
+    </div>
+  );
+}
+
 /**
- * Sayfa ölçü şeridi: ilk hücre (`primary`) sayfanın sorusu, biraz büyük değer (isteğe bağlı dağılım
- * çubuğu); yanında ikincil ölçüler kıl çizgiyle bölünmüş tek bir yüzeyde. Ayrı dev kart, gri kuyu,
- * ikon karosu ve pastel hap yok. Izgara hücre sayısına uyar: BOŞ HÜCRE KALMAZ, son satır eksikse
- * son ölçü kalan sütunlara yayılır (5 ölçü → 3 + 1 + geniş 1). Dar ekranda 2 sütun; tek kalan son
- * ölçü tam genişlik. Etiketler Title Case.
+ * Sayfa ölçü şeridi: üstte sayfanın sorusu ve onu açıklayan ölçüler eşit sütunlarda, altta destek
+ * ölçüleri kısa satırlar halinde. BOŞ HÜCRE KALMAZ (29 Aralık 2026: ilk ölçü iki satır boyunca
+ * uzayıp altı boş kalıyordu): beş ölçüye kadar tek satır, altı 3 + 3, yedi 4 + 3. İlk ölçünün
+ * dağılımı (`visual`) varsa sol sütunu o doldurur. Dar ekranda 2 sütun, tek kalan tam genişlik.
+ * Etiketler Title Case; aynı sayı iki hücrede yazmaz.
  */
 export function PageHero({ primary, secondary, className }: { primary: MetricProps; secondary: readonly MetricProps[]; className?: string }) {
   const items = secondary.slice(0, 6);
-  const n = items.length;
-  const cols = n <= 4 ? Math.max(n, 1) : 3;
-  const rest = n % cols;
-  const lastSpan = rest === 0 ? 1 : cols - rest + 1;
+  if (primary.visual) {
+    const cols = items.length <= 4 ? Math.max(items.length, 1) : 3;
+    const lastSpan = items.length % cols ? cols - (items.length % cols) + 1 : 1;
+    return (
+      <section aria-label="Öne Çıkan Ölçüler" className={cn("grid overflow-hidden rounded-2xl bg-overlay ring-1 ring-line-soft lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]", className)}>
+        <Metric {...primary} size="lg" className="border-b border-line-soft lg:border-r lg:border-b-0" />
+        <div className="grid grid-cols-2 gap-px bg-line-soft lg:grid-cols-(--hero-cols)" style={{ "--hero-cols": `repeat(${cols}, minmax(0, 1fr))`, "--hero-last": lastSpan } as CSSProperties}>
+          {items.map((m, i) => (
+            <Metric key={m.label} {...m} className={cn("bg-overlay", i === items.length - 1 && lastSpan > 1 && "lg:col-span-(--hero-last)", i === items.length - 1 && items.length % 2 === 1 && "max-lg:col-span-2")} />
+          ))}
+        </div>
+      </section>
+    );
+  }
+  const total = items.length + 1;
+  const lead = total <= 5 ? total : total === 6 ? 3 : 4;
+  const top = [primary, ...items.slice(0, lead - 1)];
+  const side = items.slice(lead - 1);
   return (
-    <section aria-label="Öne Çıkan Ölçüler" className={cn("grid overflow-hidden rounded-2xl bg-overlay ring-1 ring-line-soft lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]", className)}>
-      <Metric {...primary} size="lg" className="border-b border-line-soft lg:border-r lg:border-b-0" />
-      <div
-        className="grid grid-cols-2 gap-px bg-line-soft lg:grid-cols-(--hero-cols)"
-        style={{ "--hero-cols": `repeat(${cols}, minmax(0, 1fr))`, "--hero-last": lastSpan } as CSSProperties}
-      >
-        {items.map((m, i) => (
-          <Metric key={m.label} {...m} className={cn("bg-overlay", i === n - 1 && lastSpan > 1 && "lg:col-span-(--hero-last)", i === n - 1 && n % 2 === 1 && "max-lg:col-span-2")} />
+    <section aria-label="Öne Çıkan Ölçüler" className={cn("grid gap-px overflow-hidden rounded-2xl bg-line-soft ring-1 ring-line-soft", className)}>
+      <div className="grid grid-cols-2 gap-px lg:grid-cols-(--hero-cols)" style={{ "--hero-cols": `repeat(${lead}, minmax(0, 1fr))` } as CSSProperties}>
+        {top.map((m, i) => (
+          <Metric key={m.label} {...m} size="lg" className={cn(i === 0 && lead % 2 === 1 && "max-lg:col-span-2")} />
         ))}
       </div>
+      {side.length ? (
+        <div className="grid gap-px lg:grid-cols-3">
+          {side.map((m) => (
+            <SideMetric key={m.label} {...m} />
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

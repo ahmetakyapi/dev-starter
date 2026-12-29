@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Check, Contact, Gem, ScanLine, Sparkles } from "lucide-react";
+import { Check, Contact, Droplet, Gem, ScanLine } from "lucide-react";
 
 /**
  * Yeni-v hikayelerinin token'la çizilmiş uygulama ekranları ve simgeleri.
@@ -14,7 +14,7 @@ export function AppIcon({ children }: { children: ReactNode }) {
 export const ICONS = {
   kartlik: <Contact strokeWidth={1.75} />,
   antika: <Gem strokeWidth={1.75} />,
-  cilt: <Sparkles strokeWidth={1.75} />,
+  cilt: <Droplet strokeWidth={1.75} />,
 };
 
 export function CardListScreen() {

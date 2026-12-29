@@ -40,6 +40,8 @@ denetimi gerçek Chromium'da (`@storybook/addon-vitest`). CI'da **Storybook Test
 Bileşen durumunu hem görünür yazıda hem `sr-only` `role="status"` bölgesinde taşıyorsa
 `play` `getByText` değil `getByRole("status")` ile sorar: `getByText` iki eşleşme bulup
 kırılır (2026-12-15, `generation-frame` "Hata" hikayesi).
+Ölçü tam eşitlikle sınanmaz (`toBeCloseTo`; tarayıcı 1/64 px yuvarlar), sonradan gelen içerik
+`waitFor` ile beklenir (2026-12-29, bir haftada üç rastgele kırık).
 
 `ci:local` önce `node_modules` ve `storybook/node_modules`u arar; yoksa `npm ci` ipucuyla
 tek satırda durur (bulut kabında on adımın ayrı ayrı "kırık" görünmesi yerine).

@@ -138,7 +138,7 @@ export function StrataHero() {
   return (
     <section className="relative isolate overflow-x-clip pb-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <BrandNav brand="Tortu Atölye" mark={<path d="M6 8h12l-1 9q-1 3-5 3t-5-3zM5 8h14M9 5q1-2 3 0t3 0" />} links={["Koleksiyon", "Atölye", "Kargo"]} cta="Sepetim" />
+        <BrandNav brand="Sırça Stüdyo" mark={<path d="M6 8h12l-1 9q-1 3-5 3t-5-3zM5 8h14M9 5q1-2 3 0t3 0" />} links={["Koleksiyon", "Atölye", "Kargo"]} cta="Sepetim" />
         <div className="grid justify-items-center gap-3 pt-2 pb-6 text-center">
           <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.04em] text-balance text-strong">
             Rengini Sen Seç <em className="block font-normal text-primary-ink italic">Biz Fırınlayalım</em>

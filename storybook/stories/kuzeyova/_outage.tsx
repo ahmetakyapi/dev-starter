@@ -345,11 +345,10 @@ export function ArizaPage({ params, go }: PageProps) {
         <PageHero
           primary={{ label: "Açık Arıza", value: fmtNum(open.length), foot: open.length ? `${fmtNum(openAffected)} abone şu an enerjisiz` : "Şebekede açık arıza yok", icon: <Zap />, to: { page: "outages", params: { tab: "acik" } } }}
           secondary={[
-            { label: "Etkilenen Abone", value: fmtNum(openAffected), foot: open.length ? "Şu an enerjisiz" : "Enerjisiz abone yok", icon: <Users /> },
             { label: "Hassas Abone", value: fmtNum(openSensitive), foot: "Tıbbi cihaz vb. öncelikli", icon: <ShieldAlert /> },
+            { label: "Ortalama Onarım", value: fmtDur(reliab.mttr), foot: "Giderilen plansız kayıtlar", icon: <Clock /> },
             { label: "SAIDI · 30 Gün", value: fmtDec(reliab.saidi), unit: "dk", foot: "Abone başına süre", icon: <Timer />, to: { page: "outages", params: { tab: "guvenilirlik" } } },
             { label: "SAIFI · 30 Gün", value: fmtDec(reliab.saifi, 2), foot: "Abone başına kesinti", icon: <AlertTriangle />, to: { page: "outages", params: { tab: "guvenilirlik" } } },
-            { label: "Ortalama Onarım", value: fmtDur(reliab.mttr), foot: "Giderilen plansız kayıtlar", icon: <Clock /> },
             { label: "Planlı Çalışma", value: fmtNum(planned.length), foot: planned.length ? "Önümüzdeki bakım işleri" : "Planlı bakım yok", icon: <CalendarClock />, to: { page: "outages", params: { tab: "planli" } } },
           ]}
         />

@@ -379,6 +379,8 @@ Ekran çalışınca bir tur da silmek için bakılır. Her satır bir soru; ceva
 - **Kelime müşterinin mi, kodun mu?** "Sync job", "payload", tablo ve durum kodu adı arayüze sızmaz.
 - **İkon anlamı taşıyor mu?** Parıltı (`Sparkles`) yalnız yapay zekanın ürettiği şeyde; "yeni", "öneri",
   "başla" için o işin ikonu. Eş aralıklı yazı yalnız kod, komut ve kimlikte; menü ve sayı gövde yazısıyla.
+- **Sayı şeridinde boş hücre ya da tekrar var mı?** Beşe kadar ölçü tek satır, fazlası altta kısa
+  satırlar; ilk ölçü iki satır boyunca uzamaz (altını dolduran dağılımı yoksa).
 - **İlk ekranda asıl iş var mı?** 14 inç dizüstünde tarayıcı içi kabaca 1440 × 780: başlık, süzgeç ve sayı
   şeridi bunu doldurup listeyi aşağı itiyorsa üst kısım kısalır.
 

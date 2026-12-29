@@ -755,6 +755,34 @@ function StatusBar() {
    (sahibi: "çok büyük telefon gibi hissettirmiyor, standart olsun"). */
 const SCREEN_H = 844 - 50; // durum çubuğunun altı
 
+/* İçeriği ekranın üçte ikisini doldurmayan örnek boş bir telefonda durmaz (29 Aralık 2026,
+   sahibinin geri bildirimi: "içerik yarısına kadar dolu olunca çok kötü ve tuhaf duruyor"):
+   aynı 390 px genişlikte, içeriği kadar yüksek bir parça olarak çizilir. Menü ya da pencere
+   açılınca parça büyür; pencere (dialog) bütün telefonu geri getirir. */
+const FIT_BELOW = Math.round(SCREEN_H * 0.68);
+const OVERLAY = '[role="dialog"], [role="alertdialog"], dialog[open]';
+
+/** Görünen içeriğin üstü ve altı (tam ekran sarmalayıcılar sayılmaz). */
+function contentBox(doc: Document) {
+  const win = doc.defaultView!;
+  let top = Infinity;
+  let bottom = 0;
+  for (const el of doc.body.querySelectorAll("*")) {
+    if (el.closest(".sr-only, .sb-wrapper, script, style, template")) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    const cs = win.getComputedStyle(el);
+    if (cs.visibility === "hidden" || cs.opacity === "0") continue;
+    const media = /^(img|svg|canvas|video|input|textarea|select|button)$/i.test(el.tagName);
+    const text = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
+    const painted = cs.backgroundColor !== "rgba(0, 0, 0, 0)" || cs.backgroundImage !== "none" || cs.boxShadow !== "none";
+    if (!media && !text && !(painted && r.height < win.innerHeight - 8)) continue;
+    top = Math.min(top, r.top);
+    bottom = Math.max(bottom, r.bottom);
+  }
+  return bottom > 0 ? { top: top + win.scrollY, bottom: bottom + win.scrollY } : null;
+}
+
 /** Telefondaki örneğin ölçümü: yatay taşma, en küçük dokunma alanı, en küçük yazı. */
 type Audit = { overflow: number; minTarget: number | null; smallTargets: number; spaced: number; smallNames: string[]; minFont: number | null };
 
@@ -848,8 +876,8 @@ function audit(doc: Document): Audit {
   return { overflow, minTarget, smallTargets, spaced, smallNames, minFont };
 }
 
-/** Tek örnek, telefon gövdesinde. Bileşen örneği içeriğine göre uzar (aynı kökenli iframe ölçülür),
- *  ekran örneği tam telefon boyunda ve içinde kayar. Yüklenene dek telefon biçimli iskelet görünür
+/** Tek örnek, telefon gövdesinde. Ekranı dolduran örnek tam telefon boyunda ve içinde kayar;
+ *  kısa örnek telefon genişliğinde, içeriği kadar yüksek bir parçadır (FIT_BELOW). Yüklenene dek telefon biçimli iskelet görünür
  *  (Storybook'un kendi yükleyicisi masaüstü oranlı; telefonda o görünmesin). */
 function Phone({
   id,
@@ -866,6 +894,8 @@ function Phone({
   const [ready, setReady] = useState(false);
   // İçerik telefonun içinde kayıyorsa altta "Kaydır" ipucu; ilk kaydırmada çekilir.
   const [more, setMore] = useState(false);
+  // Kısa örneğin yüksekliği; null: tam telefon.
+  const [fit, setFit] = useState<number | null>(null);
   const [theme, palette] = look.split("|");
   const report = useRef(onAudit);
   report.current = onAudit;
@@ -875,6 +905,8 @@ function Phone({
     let ro: ResizeObserver | undefined;
     let timer: number | undefined;
     let settle: number | undefined;
+    let mo: MutationObserver | undefined;
+    let grow: number | undefined;
     const measure = () => {
       const doc = frame.contentDocument;
       if (doc) report.current(audit(doc));
@@ -899,6 +931,26 @@ function Phone({
         };
         win?.addEventListener("scroll", checkMore, { passive: true });
         window.setTimeout(checkMore, 900);
+        // Tek ölçü, giriş hareketi oturunca; sonra yalnız büyür (açılan menü kesilmesin).
+        const fitOnce = () => {
+          const root = doc.scrollingElement ?? doc.documentElement;
+          const box = contentBox(doc);
+          if (!box || root.scrollHeight > root.clientHeight + 8 || doc.querySelector(OVERLAY)) return;
+          const pad = Math.min(32, Math.max(16, box.top));
+          const height = Math.ceil(box.bottom - box.top + pad * 2);
+          if (height > FIT_BELOW) return;
+          setFit(Math.max(88, height));
+          mo = new MutationObserver(() => {
+            window.clearTimeout(grow);
+            grow = window.setTimeout(() => {
+              if (doc.querySelector(OVERLAY)) return setFit(null);
+              const now = contentBox(doc);
+              if (now) setFit((h) => (h === null ? h : now.bottom + 16 > FIT_BELOW ? null : Math.max(h, Math.ceil(now.bottom + 16))));
+            }, 260);
+          });
+          mo.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-expanded", "open", "data-open"] });
+        };
+        window.setTimeout(fitOnce, 650);
         // Telefonda kalıcı kaydırma çubuğu olmaz: iç belgede gizle (kaydırma çalışır).
         const style = doc.createElement("style");
         style.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}";
@@ -919,12 +971,14 @@ function Phone({
     return () => {
       frame.removeEventListener("load", hook);
       ro?.disconnect();
+      mo?.disconnect();
+      window.clearTimeout(grow);
       window.clearTimeout(timer);
       window.clearTimeout(settle);
     };
   }, []);
   return (
-    <div className="ds-phone" data-ready={ready || undefined}>
+    <div className="ds-phone" data-ready={ready || undefined} data-fit={fit !== null || undefined}>
       <div className="ds-phone-screen">
         <StatusBar />
         <iframe
@@ -933,7 +987,7 @@ function Phone({
           title={`${name}, telefonda`}
           src={`iframe.html?id=${id}&viewMode=story&globals=theme:${theme};palette:${palette}`}
           loading="lazy"
-          style={{ height: SCREEN_H }}
+          style={{ height: fit ?? SCREEN_H }}
         />
         <div aria-hidden className="ds-phone-skel">
           <span className="ds-skel-bar" />

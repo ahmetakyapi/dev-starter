@@ -69,9 +69,9 @@ Biçim: `tarih — reddedilen — neden` (tek satır, en yenisi altta).
 - 2026-11-28 — Açılış Zili'ne degradesiz, gri ürün dili — marka kimliğini sildi.
 - 2026-12-05 — Örnek sayfada "Taybot" adı — örnek yalnız öneri olarak durur.
 - 2026-12-05 — Siyah ve mavi iki ayrı "Teklif Alın" butonu — tutarsız rol.
-- 2026-12-06 — Kor Tegin, Kara Ebe gibi arkaik ünvanlı karakter adları — modern ve akıcı ad (Selvira, Karanmir çizgisi).
+- 2026-12-06 — Kor Tegin, Kara Ebe gibi arkaik ünvanlı karakter adları — modern ve akıcı ad (Selvira, Karanmir çizgisi). Örnek markada da: "Kandil Atölye" gibi eski zaman adı yok (2026-12-29).
 - 2026-12-07 — Her gece çalışan öneri turu — fazla iddialı; haftalık ve son turdan bu yana.
-- 2026-12-15 — Boş kalan alan: boyuna uzayan gri kuyu, tek hapı taşıyan koca kart, ızgarada tek kalan kart, dar bırakılıp ortada asılı kalan içerik — ekran dolu ve dengeli; yan yana iki kart aynı boyda.
+- 2026-12-15 — Boş kalan alan: boyuna uzayan gri kuyu, tek hapı taşıyan koca kart, ızgarada tek kalan kart, dar bırakılıp ortada asılı kalan içerik — ekran dolu ve dengeli; yan yana iki kart aynı boyda. Yine 2026-12-29: sayı şeridinde iki satır boyunca uzayıp altı boş kalan ilk kart, ekranı yarısına kadar dolu telefon maketi.
 - 2026-12-15 — Haftalık turda onay beklemek — iş verilince tur kendiliğinden koşsun, öneriler uygulansın, sonra işe dönülsün.
 - 2026-12-21 — Panel boyunca uzayan, açık maviden laciverte inen parlak "₺8.900 Onayla" butonu — buton düz ve sakin, doğal genişliğinde; tutar yanındaki metinde; karar butonlarında ikon olur, ikonsuz hali sığ durur.
 - 2026-12-22 — Panoda siyah "Talepleri Gör", satır sonunda dolu turuncu hap ve noktalı adım çubuğu — birincil buton vurgu renginde; durum sakin metin, aynı bilgi renkle üç kez söylenmez.

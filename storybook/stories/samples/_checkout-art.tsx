@@ -4,34 +4,7 @@ import { Check, Package } from "lucide-react";
 import { m, useReducedMotion } from "motion/react";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import { LampArt, type ColorId } from "./_shop";
-
-/** The room the lamp will stand in: it gets brighter as the order is filled in. */
-export function LampRoom({ color, level, className }: { color: ColorId; level: number; className?: string }) {
-  const glow = "transition-opacity duration-700 motion-reduce:transition-none";
-  return (
-    <div className={cn("relative overflow-hidden rounded-lg", className)} style={{ background: "color-mix(in oklab, var(--text-strong) 12%, var(--page-bg))" }}>
-      <svg aria-hidden viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
-        <g className={glow} style={{ opacity: level }}>
-          <rect width="400" height="220" style={{ fill: "color-mix(in oklab, var(--warning-fill) 24%, transparent)" }} />
-          <path d="M170 82 L80 190 H320 L230 82 Z" className="fill-warning-fill" opacity="0.32" />
-          <path d="M184 82 L130 190 H270 L216 82 Z" className="fill-warning-fill" opacity="0.3" />
-        </g>
-        {/* Frame on the wall and a small plant: they make it a room, not a product shot. */}
-        <rect x="68" y="42" width="62" height="78" rx="4" className="fill-overlay stroke-line-strong" strokeWidth="1.5" />
-        <path d="M76 108 L94 82 L106 98 L114 90 L122 108 Z" className="fill-primary/55" />
-        <circle cx="110" cy="62" r="7" className="fill-warning-fill" />
-        <g transform="translate(-24 0)">
-  <path d="M322 190 V150 M322 162 q-22 -4 -26 -24 q22 2 26 24 M322 154 q20 -4 24 -22 q-22 0 -24 22 M322 172 q18 0 26 -16" className="fill-success stroke-success" strokeWidth="2" strokeLinecap="round" />
-          <path d="M307 172 h30 l-4 18 h-22 z" className="fill-chart-5" />
-        </g>
-        <rect x="0" y="190" width="400" height="30" style={{ fill: "color-mix(in oklab, var(--text-strong) 24%, var(--page-bg))" }} />
-        <rect x="0" y="190" width="400" height="4" className="fill-line-strong" />
-      </svg>
-      <LampArt color={color} light={false} viewBox="90 60 220 296" className="absolute inset-x-0 bottom-[11%] mx-auto !h-[78%] !w-auto" />
-    </div>
-  );
-}
+import { LampRoom, type ColorId } from "./_shop";
 
 /** The sample's "today": Saturday 26 December 2026. */
 export const DELIVERY = {
@@ -87,7 +60,7 @@ export function PaidScene({ color }: { color: ColorId }) {
   const reduced = useReducedMotion() ?? false;
   return (
     <div className="relative">
-      <LampRoom color={color} level={1} className="aspect-[4/3] w-full" />
+      <LampRoom color={color} level={100} className="aspect-[4/3] rounded-lg" />
       <m.div
         aria-hidden
         className="absolute bottom-[9%] left-[10%] w-1/4"

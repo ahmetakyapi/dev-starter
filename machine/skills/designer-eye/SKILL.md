@@ -257,6 +257,15 @@ bitiş durumları çizildi, eşleme tablosu ekranla aynı, üç genişlik ve iki
 
 Her düzeltme tarihli tek satırla girer.
 
+- 2026-12-29: vitrindeki ürün ekranı çerçevesiz bir resim gibi duruyordu; pencere ya da
+  cihaz çerçevesi ver, geçiş çubuğunda yalnız ad değil küçük resim göster.
+- 2026-12-29: sayı şeridinin ilk ölçüsü iki satır boyunca uzayıp altı boş kaldı, yanındaki
+  hücre de aynı sayıyı tekrar etti; ilk ölçü ötekilerle eş hücrede durur, yalnız altını
+  dolduran bir dağılımı varsa uzar, bir sayı şeritte bir kez yazar.
+- 2026-12-29: küçük parça koca telefon maketinde yarım ekran duruyordu; içeriği ekranı
+  doldurmayan örnek telefonsuz, kendi boyunda gösterilir.
+- 2026-12-29: gerçek bir nesneyi satan sayfada düz vektör çizim zayıf kaldı; ürün ve manzara
+  gerçekçi görsel ister, yanına satın alma kararını veren bilgi (süre, iade, garanti) konur.
 - 2026-12-26: resmi başka markaya da uyan tanıtım sayfası; ürünün kendi nesnesini çiz
   (kargoda paket, otelde oda) ve ziyaretçiye ürünü anlatan TEK bir şey denet. Uygulama
   ekranında sahne yok: orada aynı ilke, birbirini açıklayan sayılar demektir.

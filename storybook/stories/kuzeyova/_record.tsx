@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, CircleCheck, FileText, Gauge, MessageSquare, Printer, Save, Sparkles, TriangleAlert, UserPlus } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CircleCheck, ClipboardPen, FileText, Gauge, MessageSquare, Printer, Save, TriangleAlert, UserPlus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -428,7 +428,7 @@ export function KayitPage({ params, go }: PageProps) {
         actions={
           <>
             <Button variant="ghost" onClick={fillSample}>
-              <Sparkles /> Örnek Doldur
+              <ClipboardPen /> Örnek Doldur
             </Button>
             <Button
               variant="secondary"

@@ -53,7 +53,7 @@ const DAYS = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
 
 export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
   calm: {
-    brand: "Emanetçi",
+    brand: "Paketim",
     copy: {
       eyebrow: "Apartman Kargoları için Teslim Defteri",
       title: [{ text: "Kargon Geldi" }, { text: "Kapıcıda Bekliyor" }],
@@ -572,7 +572,7 @@ export const HERO_CATALOG: { [V in HeroVariant]?: HeroCatalogEntry<V> } = {
     },
   },
   atmosphere: {
-    brand: "Kandil Sofrası",
+    brand: "Masa Otuz Dört",
     copy: {
       title: [{ text: "Akşam Yemeği" }, { text: "Acele Etmeden", ink: true }],
       description: "Ege mutfağından her gün değişen sekiz tabak ve mevsimin otları. Masan bütün akşam senin.",

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { ArrowUpRight, ChevronLeft, ChevronRight, CircleSlash, FileText, FolderGit2, GalleryHorizontalEnd, Globe, LayoutGrid, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BookMarked, ChevronLeft, ChevronRight, CircleSlash, FileText, FolderGit2, GalleryHorizontalEnd, Globe, LayoutGrid, type LucideIcon } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -112,7 +112,7 @@ const SECTION_LOOK: Record<string, { icon: LucideIcon; tag: string }> = {
   Siteler: { icon: Globe, tag: "Site" },
   Galeriler: { icon: GalleryHorizontalEnd, tag: "Galeri" },
   Elenenler: { icon: CircleSlash, tag: "Alınmadı" },
-  Kaynaklar: { icon: Sparkles, tag: "Kaynak" },
+  Kaynaklar: { icon: BookMarked, tag: "Kaynak" },
   Belgeler: { icon: FileText, tag: "Belge" },
   Projelerimiz: { icon: FolderGit2, tag: "Projemiz" },
 };

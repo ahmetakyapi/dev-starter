@@ -11,7 +11,7 @@ const LIGHT_ICONS = { dawn: Sunrise, day: Sun, dusk: Sunset, night: Moon };
  * behind the peak. For a brand whose mood matters more than a product screen and whose message
  * fits in two sentences.
  *
- * WHY THIS WAY (redrawn 2026-12-26): the old scene was a row of equal triangles, the text ran over
+ * WHY THIS WAY (2026-12-26, land rendered 2026-12-29): the old scene was a row of equal triangles, the text ran over
  * the ridges and two glass boxes floated on top. Now there is one subject (the peak), the text has
  * the sky to itself, and the rest stands on the dark ground, without a box.
  *
@@ -42,7 +42,7 @@ export function VistaHero({ copy, scene }: HeroProps<HeroScene<"vista">>) {
         </h1>
       </div>
 
-      <div className="pointer-events-none relative min-h-[max(16rem,27vw)] flex-1">
+      <div className="pointer-events-none relative min-h-[max(17rem,28vw)] flex-1">
         <VistaSun />
         <VistaLand />
       </div>

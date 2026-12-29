@@ -143,7 +143,8 @@ const config: StorybookConfig = {
       : ["../stories/**/*.mdx", "../stories/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-docs", ...(PUBLISHED ? [] : ["@storybook/addon-a11y", "@storybook/addon-vitest"])],
   // public/r: shadcn kaydı (scripts/build-ui-registry.mjs üretir) → /r/<ad>.json
-  staticDirs: ["../public"],
+  // The landing template's own images (/vista) are served from their one place.
+  staticDirs: ["../public", "../../templates/landing/public"],
   // Katalog kendi kapağıyla açılır: Storybook'un tanıtım kartları ve
   // güncelleme bildirimi bu yüzü örtmesin.
   core: { disableTelemetry: true, disableWhatsNewNotifications: true },

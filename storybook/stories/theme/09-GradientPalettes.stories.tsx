@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { BookOpen, Bot, Braces, Paintbrush, Sparkles } from "lucide-react";
+import { BookOpen, Bot, Braces, Paintbrush, Rocket, Type } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { CodeBlock } from "@/components/ui/code-block";
@@ -138,7 +138,7 @@ function DegradeSayfasi() {
             <div>
               <p className={cn("text-display font-medium tracking-[-0.03em] sm:text-[3rem] sm:leading-[1.04]", INK[first.inkBottom])}>Bir Kapak, Bir Ruh Hali</p>
               <span className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-horizon-light px-5 text-base font-medium text-horizon-dark shadow-raised">
-                <Sparkles aria-hidden className="size-4" /> Hemen Başla
+                <Rocket aria-hidden className="size-4" /> Hemen Başla
               </span>
             </div>
           </div>
@@ -182,7 +182,7 @@ function DegradeSayfasi() {
         <ul className="grid gap-3 sm:grid-cols-3">
           {[
             { icon: <Paintbrush />, h: "mango-tango", t: "Ekranda Bir Palet", d: "Aynı görünümde ikinci degrade paleti açma; birincil eylem bg-cta kalır." },
-            { icon: <Sparkles />, h: "electric-dream", t: "Metin Paletten", d: "Başlık ink (orta durakta ≥ 3:1), künye inkTop / inkBottom (≥ 4.5:1)." },
+            { icon: <Type />, h: "electric-dream", t: "Metin Paletten", d: "Başlık ink (orta durakta ≥ 3:1), künye inkTop / inkBottom (≥ 4.5:1)." },
             { icon: <Braces />, h: "steel-sky", t: "Veri Değil Zemin", d: "Grafik serisi chart-* token'ından; degrade kapak ve süs yüzeyinde." },
           ].map((r) => (
             <li key={r.t} className="overflow-hidden rounded-2xl bg-surface">

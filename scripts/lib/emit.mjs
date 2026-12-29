@@ -7,10 +7,11 @@
  * template items and example blocks agree with each other.
  */
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { REPO, TEMPLATE, parseImports, resolveSpecifier, toPosix } from './ui-graph.mjs'
 
+const SITE = (process.env.UI_REGISTRY_URL ?? 'https://dev-starter-storybook.vercel.app/r').replace(/\/r\/?$/, '')
 const SITE_STUB = join(REPO, 'storybook', '.storybook', 'stubs', 'landing-site.ts')
 
 export const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
@@ -75,6 +76,11 @@ export function emitContent(file, targetOf) {
     return `/** Site constants. Replace the sample name and description with your own. */\n${body}`
   }
   let src = readFileSync(file, 'utf8')
+  // The registry carries text only: images kept in a `public` folder are read from the catalog.
+  src = src.replace(/const IMAGES = "(\/[\w-]+)"/, (_, path) => {
+    if (![join(TEMPLATE, 'public'), join(REPO, 'storybook/public')].some((dir) => existsSync(join(dir, path)))) throw new Error(`${file}: public${path} yok`)
+    return `const IMAGES = "${SITE}${path}"`
+  }).replace("the project's `public` folder.", "the catalog. For your own copy, download them into `public` and shorten this path.")
   if (/\.(tsx?|mts)$/.test(file)) {
     for (const { spec } of parseImports(src)) {
       const r = resolveSpecifier(spec, file)

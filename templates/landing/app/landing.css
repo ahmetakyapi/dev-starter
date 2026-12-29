@@ -449,18 +449,10 @@
     --v-sky-2: #47306f;
     --v-sky-3: #c25a7c;
     --v-sky-4: #ffb27a;
-    --v-far: #c06a8c;
-    --v-haze: #f39a7c;
-    --v-haze-deep: #8a4a78;
-    --v-lit: #f0a088;
-    --v-shade: #5b3a74;
-    --v-snow: #ffe3cf;
-    --v-mid: #4a2f66;
-    --v-forest: #2a1d48;
     --v-front: #130d28;
     --v-sun: #fff0cf;
     --v-glow: #ffbe78;
-    --v-sun-at: 1130px, 214px;
+    --v-sun-at: 205px, 356px;
     --v-stars: 0.25;
     --v-glow-strength: 0.9;
     background: var(--v-front);
@@ -471,18 +463,10 @@
     --v-sky-2: #3f5b93;
     --v-sky-3: #b592b4;
     --v-sky-4: #ffd2ba;
-    --v-far: #a7a6cb;
-    --v-haze: #f0c3bd;
-    --v-haze-deep: #7f88b5;
-    --v-lit: #f7cfc4;
-    --v-shade: #5f6fa3;
-    --v-snow: #fff4ec;
-    --v-mid: #435587;
-    --v-forest: #22345c;
     --v-front: #0e1a33;
     --v-sun: #fff6e6;
     --v-glow: #ffd9c2;
-    --v-sun-at: 505px, 262px;
+    --v-sun-at: 1322px, 372px;
     --v-stars: 0.12;
   }
 
@@ -491,18 +475,10 @@
     --v-sky-2: #1f6bae;
     --v-sky-3: #6fb0db;
     --v-sky-4: #d8eef8;
-    --v-far: #8fb9d8;
-    --v-haze: #cfe5f0;
-    --v-haze-deep: #6f9db4;
-    --v-lit: #dfe9f0;
-    --v-shade: #56799c;
-    --v-snow: #ffffff;
-    --v-mid: #3c7383;
-    --v-forest: #1d5450;
     --v-front: #0b2f2c;
     --v-sun: #fffdf2;
     --v-glow: #fff6d8;
-    --v-sun-at: 1350px, 150px;
+    --v-sun-at: 262px, 168px;
     --v-stars: 0;
     --v-glow-strength: 0.42;
   }
@@ -512,14 +488,6 @@
     --v-sky-2: #0c1a3a;
     --v-sky-3: #1f3b69;
     --v-sky-4: #44689a;
-    --v-far: #2c4670;
-    --v-haze: #3d5f8e;
-    --v-haze-deep: #1b3157;
-    --v-lit: #6f8dbb;
-    --v-shade: #1d3157;
-    --v-snow: #d3e0f3;
-    --v-mid: #14264a;
-    --v-forest: #0b1731;
     --v-front: #030814;
     --v-sun: #f2f6ff;
     --v-glow: #5f83bd;
@@ -544,12 +512,20 @@
     transform: translate(var(--v-sun-at));
   }
 
-  .vista-rec {
-    fill: #ff4d4d;
+  /* One image per hour, lit for that hour; only the chosen one is opaque. */
+  .vista-land {
+    opacity: 0;
+  }
+
+  .vista:not(:has(input[name="vista-light"]:checked:not([value="dusk"]))) .vista-land[data-hour="dusk"],
+  .vista:has(input[value="dawn"]:checked) .vista-land[data-hour="dawn"],
+  .vista:has(input[value="day"]:checked) .vista-land[data-hour="day"],
+  .vista:has(input[value="night"]:checked) .vista-land[data-hour="night"] {
+    opacity: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .vista :is(path, circle, g, stop, .vista-stars),
+    .vista :is(circle, g, stop, .vista-stars, .vista-land),
     .vista-ground {
       transition: fill 900ms var(--ease-brand), stop-color 900ms var(--ease-brand), opacity 900ms var(--ease-brand), background-color 900ms var(--ease-brand), transform 900ms var(--ease-brand);
     }

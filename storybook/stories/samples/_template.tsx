@@ -626,7 +626,7 @@ export function SablonGalerisiPage({ initialOpen }: { initialOpen?: string }) {
 
   return (
     <SampleShell
-      brand="Akışhane"
+      brand="Akışta"
       logo={<Workflow />}
       nav={NAV}
       current="/sablonlar"

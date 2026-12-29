@@ -11,7 +11,8 @@
  * The cut goes to public/thumbs/c/cuts.json, so the live preview of a card lies exactly on its picture.
  *
  * The picks of the welcome page (catalog.ts → COVER_PICKS), 1440 × 900 →
- * public/thumbs/l/<id>-<theme>.webp, so the picture lines up with the live desktop preview.
+ * public/thumbs/l/<id>-<theme>.webp, so the picture lines up with the live desktop preview;
+ * and on a phone, 390 × 828 → public/thumbs/p/<id>-<theme>.webp (the screen of `ui/device-frame`).
  *
  * Run it after adding an example or changing how one looks. A running Storybook
  * (dev or a served build) is required:
@@ -30,7 +31,7 @@ import { posed, spreadWell } from "../stories/examples/poses.ts";
 const base = (process.argv[2] ?? "http://localhost:6006").replace(/\/$/, "");
 const prefix = process.argv[3] ?? "";
 const out = new URL("../public/thumbs/", import.meta.url).pathname.replaceAll("%20", " ");
-for (const dir of ["c", "l"]) mkdirSync(`${out}${dir}`, { recursive: true });
+for (const dir of ["c", "l", "p"]) mkdirSync(`${out}${dir}`, { recursive: true });
 
 const { entries } = await (await fetch(`${base}/index.json`)).json();
 const first = new Map();
@@ -38,7 +39,8 @@ for (const e of Object.values(entries))
   if (e.type === "story" && /^(Bileşenler|Grafikler|Bloklar)\//.test(e.title) && !first.has(e.title)) first.set(e.title, { id: `c/${e.id.replace(/--.*$/, "")}`, storyId: posed(e.id, (id) => id in entries), kind: "component" });
 // The welcome page shows its picks at desktop size (`l/hero` etc. redraws only those).
 const large = COVER_PICKS.map((id) => ({ ...EXAMPLES.find((e) => e.id === id), id: `l/${id}`, kind: "cover" }));
-const all = [...EXAMPLES, ...large, ...first.values()];
+const phones = COVER_PICKS.map((id) => ({ ...EXAMPLES.find((e) => e.id === id), id: `p/${id}`, kind: "phone" }));
+const all = [...EXAMPLES, ...large, ...phones, ...first.values()];
 
 /** The 8:5 cut around what is drawn, never narrower than 240 px, inside the 640 × 400 window. */
 function cut([left, top, right, bottom]) {
@@ -52,15 +54,16 @@ const jobs = all.filter((e) => e.id.startsWith(prefix)).flatMap((e) => ["light",
 const failed = [];
 const cutsFile = `${out}c/cuts.json`;
 const cuts = existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, "utf8")) : {};
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.SB_CHROMIUM ? { executablePath: process.env.SB_CHROMIUM } : {});
 
 async function worker() {
   const context = await browser.newContext({ viewport: { width: 1200, height: 750 }, reducedMotion: "reduce" });
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const phone = await browser.newContext({ viewport: { width: 390, height: 828 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
   const zoomed = await browser.newContext({ viewport: { width: 640, height: 400 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
   for (let job = jobs.shift(); job; job = jobs.shift()) {
     const component = job.kind === "component";
-    const page = await (component ? zoomed : job.kind === "cover" ? desktop : context).newPage();
+    const page = await (component ? zoomed : job.kind === "cover" ? desktop : job.kind === "phone" ? phone : context).newPage();
     try {
       await page.goto(`${base}/iframe.html?id=${job.storyId}&viewMode=story&globals=theme:${job.theme}`, { timeout: 45_000 });
       await page.waitForFunction(
@@ -103,7 +106,7 @@ async function worker() {
         const top = Math.floor(space / 2);
         shot = await sharp(await sharp(shot).extract({ left: 0, top: 0, width: 1200, height }).toBuffer()).extend({ top, bottom: space - top, background }).toBuffer();
       }
-      await sharp(shot).resize(component ? 480 : job.kind === "cover" ? 1440 : 640).webp({ quality: component ? 70 : job.kind === "cover" ? 72 : 78, effort: 5 }).toFile(`${out}${job.id}-${job.theme}.webp`);
+      await sharp(shot).resize(component ? 480 : { cover: 1440, phone: 600 }[job.kind] ?? 640).webp({ quality: component ? 70 : job.kind === "cover" || job.kind === "phone" ? 72 : 78, effort: 5 }).toFile(`${out}${job.id}-${job.theme}.webp`);
     } catch (error) {
       failed.push(`${job.id} (${job.theme}): ${String(error).split("\n")[0]}`);
     }
@@ -112,6 +115,7 @@ async function worker() {
   await context.close();
   await zoomed.close();
   await desktop.close();
+  await phone.close();
 }
 await Promise.all(Array.from({ length: 4 }, worker));
 await browser.close();

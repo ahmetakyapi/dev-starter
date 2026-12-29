@@ -74,8 +74,8 @@ projede uçtan uca `/kickoff` ve `/story`.
 
 ## Açık İş ve Sıradaki İlk Adım
 
-Buradan devam edilir. 13. ve 14. turun düzeltmeleri, `@ahmetakyapi/ui` 3.7.1 ve koyu temadaki yeni bakır rengi tek pakette
-`main`e gider (dal `claude/round-13-fixes`). 15. tur için `main`den yeni dal açılır.
+Buradan devam edilir. 13. ve 14. turun düzeltmeleri, `@ahmetakyapi/ui` 3.7.1 ve koyu temadaki yeni bakır rengi
+`main`de (`250892e`, 27 Aralık). 15. tur için `main`den yeni dal açılır.
 
 1. **İlk adım: 15. kör tur, yerel derlemede.** `cd storybook && npm run build`, sonra `storybook-static` klasörü
    `cleanUrls` ve `vercel.json` yönlendirmeleriyle bir yerel porttan sunulur. Dört taze hakem (eski puanı ve bu dosyayı görmez),

@@ -1,22 +1,35 @@
-import { ArrowUpRight, Monitor, MousePointerClick, Pause, Play, Smartphone, Tablet } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Monitor, MousePointerClick, Pause, Play, Smartphone, Tablet } from "lucide-react";
 import { AnimatePresence, m, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { DeviceFrame as Phone } from "@/components/ui/device-frame";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { href } from "../_lib/href";
 import { COVER_PICKS, EXAMPLES, KINDS, type Example } from "../examples/catalog";
 import { OWN_PALETTE } from "../examples/palettes";
+import { WindowBar } from "../examples/Chrome";
 import { DEVICES, DeviceFrame, type Device } from "../examples/Frame";
+import { Thumb } from "../examples/Gallery";
 
 /**
  * The live stage: real examples of the catalog, one after another, at device size.
  * What the visitor does here (example, device, theme, palette) happens in the example
  * itself, not in a picture of it. A large picture stands in while the live document
- * loads and during a step; on a phone the picture stays and opens the example.
+ * loads and during a step. A phone gets phones: the same examples at phone width, swiped
+ * from one to the next; pressing one opens it. The strip below shows where each step leads.
  */
 const PICKS = COVER_PICKS.map((id) => EXAMPLES.find((e) => e.id === id)!);
 const DEVICE_ICONS = { phone: Smartphone, tablet: Tablet, desktop: Monitor };
+/** The address each product would live at, for the browser bar. */
+const SITES: Record<string, string> = {
+  "hero-vista": "yamacfilm.example",
+  "screen-traffic": "olcek.example/trafik",
+  "landing-product": "lumenev.example/ada-2",
+  "hero-devices": "velim.example",
+  "screen-ai-chat": "yorunge.example/sohbet",
+  "project-portal": "kuzeyova.example/ariza",
+};
 const STEP_MS = 7000;
 /** Screenshots and tests need a page that holds still. */
 const AUTOMATED = typeof navigator !== "undefined" && navigator.webdriver === true;
@@ -27,8 +40,72 @@ export const STAGE_CSS = `
 @keyframes cv-bar { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .cv-bar { animation: none; } }`;
 
+const ICON_BUTTON = "grid size-11 shrink-0 place-items-center rounded-full text-muted transition-[background-color,color,scale] hover:bg-overlay hover:text-strong active:scale-[0.95] [&_svg]:size-4.5";
+
 export const exampleHref = (example: Example) => href(`${KINDS[example.kind].slug}--overview`, `example=${example.id}`);
 const picture = (example: Example, theme: string) => `/thumbs/l/${example.id}-${theme}.webp`;
+
+const NARROW = "(max-width: 767px)";
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
+  useEffect(() => {
+    const query = window.matchMedia(NARROW);
+    const update = () => setNarrow(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return narrow;
+}
+
+/** The phones, side by side. A finger scrolls them natively; the step the visitor lands on is reported. */
+function PhoneReel({ index, theme, onSwipe }: { index: number; theme: string; onSwipe: (to: number) => void }) {
+  const reduce = useReducedMotion();
+  const row = useRef<HTMLDivElement>(null);
+  const byHand = useRef(false);
+  const first = useRef(true);
+  const centre = (node: HTMLElement) => node.offsetLeft + node.offsetWidth / 2;
+
+  useEffect(() => {
+    const list = row.current;
+    const item = list?.children[index] as HTMLElement | undefined;
+    if (!list || !item || byHand.current) return;
+    list.scrollTo({ left: centre(item) - list.clientWidth / 2, behavior: reduce || first.current ? "auto" : "smooth" });
+    first.current = false;
+  }, [index, reduce]);
+
+  return (
+    <div
+      ref={row}
+      onTouchStart={() => (byHand.current = true)}
+      onScroll={(e) => {
+        if (!byHand.current) return;
+        const list = e.currentTarget;
+        const middle = list.scrollLeft + list.clientWidth / 2;
+        const distance = [...list.children].map((node) => Math.abs(centre(node as HTMLElement) - middle));
+        const nearest = distance.indexOf(Math.min(...distance));
+        if (nearest !== index) onSwipe(nearest);
+      }}
+      // The strip and the timer move the row again once the finger's own scroll has settled.
+      onScrollEnd={() => (byHand.current = false)}
+      className="relative -mx-2.5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[calc(50%-7.5rem)] pt-1 pb-6 [scrollbar-width:none]"
+    >
+      {PICKS.map((pick, i) => (
+        <a
+          key={pick.id}
+          href={exampleHref(pick)}
+          target="_top"
+          tabIndex={-1}
+          aria-hidden
+          className={cn("shrink-0 snap-center transition-[scale,opacity] duration-300 ease-brand motion-reduce:transition-none", i === index ? "" : "scale-[0.93] opacity-60")}
+        >
+          <Phone size={240}>
+            <img src={`/thumbs/p/${pick.id}-${theme}.webp`} alt="" width={600} height={1274} loading={i < 2 ? "eager" : "lazy"} decoding="async" className="block size-full object-cover object-top" />
+          </Phone>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 /** A live document on this page costs about what the page costs: only where it can be used. */
 function useLive(near: boolean) {
@@ -56,6 +133,8 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
   const [held, setHeld] = useState(false);
   const [stopped, setStopped] = useState(false);
   const [live, setLive] = useLive(near);
+  const narrow = useNarrow();
+  const framed = device === "desktop";
 
   const example = PICKS[index];
   const canPlay = !reduce && !AUTOMATED;
@@ -93,7 +172,8 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
   return (
     <div
       ref={root}
-      className="cv-stage grid grid-cols-[minmax(0,1fr)] gap-3 rounded-xl bg-surface p-2.5 sm:gap-4 sm:rounded-2xl sm:p-4"
+      // Never taller than the window: the screen and the strip that changes it are seen together.
+      className="cv-stage mx-auto grid w-full grid-cols-[minmax(0,1fr)] gap-3 rounded-xl bg-surface p-2.5 sm:gap-4 sm:rounded-2xl sm:p-4 md:max-w-[max(44rem,calc((100svh-17.5rem)*1.6))]"
       data-paused={held || trying || !visible || undefined}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => {
@@ -145,6 +225,19 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
             };
           })}
         />
+        <div className="flex shrink-0 items-center">
+          <button type="button" onClick={() => go(index - 1)} aria-label="Önceki Örnek" className={cn(ICON_BUTTON, "max-md:hidden")}>
+            <ChevronLeft aria-hidden />
+          </button>
+          {canPlay ? (
+            <button type="button" onClick={() => setStopped((now) => !now)} aria-label={stopped ? "Sahneyi Oynat" : "Sahneyi Durdur"} className={ICON_BUTTON}>
+              {stopped ? <Play aria-hidden /> : <Pause aria-hidden />}
+            </button>
+          ) : null}
+          <button type="button" onClick={() => go(index + 1)} aria-label="Sonraki Örnek" className={cn(ICON_BUTTON, "max-md:hidden")}>
+            <ChevronRight aria-hidden />
+          </button>
+        </div>
         <a
           href={exampleHref(example)}
           target="_top"
@@ -155,7 +248,17 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
         </a>
       </div>
 
-      <div className="group/view relative isolate aspect-[16/10] overflow-hidden rounded-md sm:rounded-lg">
+      {narrow ? (
+        <PhoneReel
+          index={index}
+          theme={theme}
+          onSwipe={(to) => go(to)}
+        />
+      ) : (
+      <div className={cn("relative rounded-lg transition-shadow duration-300", framed && "overflow-hidden shadow-floating ring-1 ring-line")}>
+        {/* The bar gives its place to the taller devices, so the stage keeps its height. */}
+        <WindowBar address={SITES[example.id]} className={cn("transition-opacity duration-300", !framed && "opacity-0")} />
+        <div className={cn("group/view isolate overflow-hidden", framed ? "relative aspect-[16/10]" : "absolute inset-0")}>
         {live ? (
           <div className="absolute inset-0" inert={!trying}>
             <DeviceFrame storyId={behind.storyId} title={example.name} device={device} theme={theme} palette={palette} onSwipe={(by) => go(index + by)} onShown={setShown} />
@@ -199,38 +302,37 @@ export function CoverStage({ theme, palette }: { theme: string; palette: string 
         ) : (
           <a href={exampleHref(example)} target="_top" tabIndex={-1} aria-hidden className="absolute inset-0 z-10" />
         )}
-      </div>
-
-      <div className="flex min-w-0 items-center gap-2">
-        <div ref={tabs} role="group" aria-label="Sahnedeki Örnek" className="relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto [scrollbar-width:none]">
-          {PICKS.map((pick, i) => {
-            const on = i === index;
-            return (
-              <button
-                key={pick.id}
-                type="button"
-                aria-pressed={on}
-                onClick={() => go(i)}
-                className={cn("relative min-h-11 shrink-0 grow overflow-hidden rounded-lg px-3.5 text-start text-base whitespace-nowrap transition-colors", on ? "bg-overlay font-medium text-strong shadow-raised" : "text-muted hover:text-strong")}
-              >
-                {pick.name}
-                {on && playing ? <span key={index} aria-hidden onAnimationEnd={() => go(index + 1, false)} className="cv-bar absolute inset-x-0 bottom-0 h-0.5 bg-primary" /> : null}
-              </button>
-            );
-          })}
         </div>
-        {canPlay ? (
-          <button
-            type="button"
-            onClick={() => setStopped((now) => !now)}
-            aria-label={stopped ? "Sahneyi Oynat" : "Sahneyi Durdur"}
-            className="grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-overlay hover:text-strong [&_svg]:size-4"
-          >
-            {stopped ? <Play aria-hidden /> : <Pause aria-hidden />}
-          </button>
-        ) : null}
+        {/* Out of the picture while a phone or tablet stands here: keeps the height of the window. */}
+        {framed ? null : <div aria-hidden className="aspect-[16/10]" />}
+      </div>
+      )}
+
+      <div ref={tabs} role="group" aria-label="Sahnedeki Örnek" className="relative -mx-2.5 flex min-w-0 snap-x scroll-px-2.5 gap-1 overflow-x-auto px-2.5 [scrollbar-width:none] sm:mx-0 sm:px-0 md:grid md:grid-cols-6 md:gap-2">
+        {PICKS.map((pick, i) => {
+          const on = i === index;
+          return (
+            <button
+              key={pick.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => go(i)}
+              className={cn(
+                "group/step grid w-32 shrink-0 content-start gap-1.5 rounded-xl p-1.5 text-start transition-[background-color,box-shadow,scale] active:scale-[0.98] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus md:w-auto",
+                on ? "bg-overlay shadow-raised" : "hover:bg-surface-raised",
+              )}
+            >
+              <span className={cn("relative block overflow-hidden rounded-lg ring-1 ring-line transition-opacity", on ? "" : "opacity-75 group-hover/step:opacity-100")}>
+                <Thumb example={pick} theme={theme} eager className="aspect-[2/1]" />
+              </span>
+              <span className={cn("truncate px-1 text-small", on ? "font-semibold text-strong" : "text-muted group-hover/step:text-strong")}>{pick.name}</span>
+              <span aria-hidden className={cn("mx-1 mb-0.5 block h-0.5 overflow-hidden rounded-full", on && "bg-line")}>
+                {on ? <span key={index} onAnimationEnd={playing ? () => go(index + 1, false) : undefined} className={cn("block h-full bg-primary", playing && "cv-bar")} /> : null}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 }
-

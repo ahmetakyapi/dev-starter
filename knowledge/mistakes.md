@@ -2187,10 +2187,6 @@ görüntüsüyle öncekine karşılaştırılır.
 
 ---
 
-*Son güncelleme: 2026-12-26*
-*Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*
-
----
 ### 145. `block` Verilen Hücrede İçerik 0 Piksele İndi
 
 **Hata**: Galeri hücresi `place-items-center`, hikaye `block` ekliyordu; güncel Chromium
@@ -2205,3 +2201,8 @@ altından kayan yazı üstüne bindi; cam butonun kenarı da aynı nedenle hiç 
 **Sebep**: Tanımsız değişken o satırı geçersiz sayar; hata, uyarı ya da tip denetimi yok.
 **Kural**: `tests/css-variables.test.ts` kullanılan her değişkenin tanımını arar. Kaydırınca
 beliren stil, kaydırılmış hâlde ekran görüntüsüyle bakılır.
+
+---
+
+*Son güncelleme: 2026-12-29*
+*Yeni hata eklemek için bu dosyayı düzenle (önce indeks satırını güncelle).*

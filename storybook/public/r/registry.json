@@ -11333,8 +11333,6 @@
         "https://dev-starter-storybook.vercel.app/r/number-field.json",
         "https://dev-starter-storybook.vercel.app/r/pattern-bg.json",
         "https://dev-starter-storybook.vercel.app/r/segmented-control.json",
-        "https://dev-starter-storybook.vercel.app/r/trust-line.json",
-        "https://dev-starter-storybook.vercel.app/r/wallpaper.json",
         "https://dev-starter-storybook.vercel.app/r/banner-alert.json",
         "https://dev-starter-storybook.vercel.app/r/empty-state.json",
         "https://dev-starter-storybook.vercel.app/r/option-cards.json",
@@ -11342,6 +11340,7 @@
         "https://dev-starter-storybook.vercel.app/r/search-field.json",
         "https://dev-starter-storybook.vercel.app/r/skeleton.json",
         "https://dev-starter-storybook.vercel.app/r/stateful-button.json",
+        "https://dev-starter-storybook.vercel.app/r/trust-line.json",
         "https://dev-starter-storybook.vercel.app/r/dropdown-menu.json"
       ],
       "categories": [
@@ -11375,11 +11374,6 @@
           "path": "storybook/stories/samples/_checkout.tsx",
           "type": "registry:component",
           "target": "components/blocks/landing-product/checkout.tsx"
-        },
-        {
-          "path": "storybook/stories/samples/_lamp-room.tsx",
-          "type": "registry:component",
-          "target": "components/blocks/landing-product/lamp-room.tsx"
         },
         {
           "path": "storybook/stories/samples/_phone-menu.tsx",

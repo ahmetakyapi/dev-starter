@@ -234,6 +234,12 @@ html[data-ds-device="mobile"] .sbdocs-toc--custom { display: none; }
   background: color-mix(in oklab, var(--color-strong) 80%, transparent); pointer-events: none;
 }
 
+/* Kısa örnek: telefon genişliğinde parça. Durum çubuğu, ada ve alt çizgi yok; biraz daha büyük çizilir. */
+.ds-phone-row > .ds-phone[data-fit] { width: 390px; zoom: 0.8; }
+.ds-phone[data-fit] { padding: 0; border-radius: 28px; background: var(--color-page); box-shadow: 0 0 0 1px var(--color-line), 0 24px 48px -28px rgb(0 0 0 / 0.35); }
+.ds-phone[data-fit] .ds-phone-screen { border-radius: 28px; }
+.ds-phone[data-fit] :is(.ds-phone-status, .ds-phone-home, .ds-phone-more) { display: none; }
+
 /* İçerik telefonun içinde kayıyorsa altta küçük ipucu; ilk kaydırmada söner. */
 .ds-phone-more {
   position: absolute; left: 50%; bottom: 26px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px;

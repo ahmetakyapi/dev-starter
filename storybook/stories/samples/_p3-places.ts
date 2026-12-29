@@ -103,7 +103,7 @@ export const NEWSLETTER_PLACES: Readonly<Record<string, SideView>> = {
   },
 };
 
-/** "Akışhane": the template gallery. */
+/** "Akışta": the template gallery. */
 export const FLOW_PLACES: Readonly<Record<string, SideView>> = {
   "/genel": list("Genel Bakış", "Akışların son yedi günü.", [
     row("o1", "Çalıştırma", "Son 7 gün", "1.842", "Sağlıklı", "success", [["Başarı", "%98"]]),

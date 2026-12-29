@@ -7,6 +7,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 
 ## [Yayınlanmamış] — orkestrasyon: uçtan uca otonom geliştirme
 
+### Vitrin turu: gerçek dağ, gerçek lamba, cihaz çerçeveleri — 2026-12-29
+
+- `hero-vista`: dağ artık çizim değil, gerçek arazi verisinden üretilmiş ve dört saatin ışığıyla ayrı ayrı aydınlatılmış bir görsel. Görseller `templates/landing/public/vista` altında (saat başına en çok 104 KB, telefonda 51 KB); shadcn ile kuran projede katalogdan okunur, kendi kopyan için dosyanın başındaki not yeter.
+- Tanıtım sayfası: örnekler tarayıcı penceresi ve telefon gövdesi içinde durur. Geçiş çubuğunda her örneğin küçük resmi var; alttaki örnek duvarı elle kaydırılan iki sıralı bir şerit. Telefonda sahne yerine kaydırılan telefon maketleri gelir.
+- Bileşenlerin Mobil görünümü: ekranın üçte ikisini doldurmayan örnek boş telefonda durmaz, içeriği kadar yüksek bir parça olarak çizilir. Pencere açılınca telefon geri gelir.
+- Portal: sayı şeridi yeniden kuruldu. İlk ölçü iki satır boyunca uzayıp altını boş bırakmaz; bütün hücreler eşit, destek ölçüleri altta kısa satırlar. Arıza sayfasında abone sayısı iki kez yazmaz.
+- Tek Ürün Satış Sayfası ve Ödeme: lamba üç renkte gerçekçi görsellerle; kısma sürgüsü odanın gerçek ışığını açıp kapatır. Satın alma sütununda pil, ışık ve dayanım bilgisi, kargo, iade ve garanti var.
+- Örnek markalar yenilendi: Lumen Ev, Masa Otuz Dört, Paketim, Akışta, Sırça Stüdyo.
+- Parıltı ikonu yalnız yapay zeka işlerinde kaldı; "Hemen Başla", "Dene" ve benzerleri kendi ikonunu taşır.
+
 ### 14. kör tur: ayrıntıdan dönüş, durum örnekleri, sekme tuşu — 2026-12-27
 
 - Portal: listeden açılan kayıt sayfanın başından başlar, geri dönünce liste bırakıldığı yerde durur. Okuma ayrıntısında "Endeks Farkı" geri sayan sayaçta eksi yazılır.

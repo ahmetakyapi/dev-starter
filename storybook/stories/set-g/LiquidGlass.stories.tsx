@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, within } from "storybook/test";
 import { useState } from "react";
-import { Download, Sparkles } from "lucide-react";
+import { Download, Play } from "lucide-react";
 import { LiquidGlass, LiquidGlassButton, LiquidGlassLink } from "@/components/ui/liquid-glass";
 import { Cell, Frame, Gallery } from "../_lib/Frame";
 import { Media } from "./_media";
@@ -48,7 +48,7 @@ export const Strength: Story = {
         <Cell key={s} label={`strength={${s}}`}>
           <Media className="min-h-48 w-full p-6">
             <LiquidGlassButton tone="media" strength={s}>
-              <Sparkles aria-hidden className="size-4" /> Dene
+              <Play aria-hidden className="size-4" /> Dene
             </LiquidGlassButton>
           </Media>
         </Cell>
