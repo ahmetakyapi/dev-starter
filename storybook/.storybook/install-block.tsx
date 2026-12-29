@@ -37,6 +37,7 @@ import registry from "../../snippets/ui/registry.json";
 import { SectionBand, IconTile, PathPicker, Timeline } from "../stories/_lib/install-ui";
 import { FavoriteButton } from "../stories/_lib/favorite-button";
 import { href as pageHref } from "../stories/_lib/href";
+import { HoldLoader } from "../stories/_lib/near";
 import { withImports } from "./docs-source";
 import { PALETTES } from "./palettes";
 
@@ -1284,6 +1285,7 @@ function DocsTabs() {
   };
   return (
     <>
+      {settled ? null : <HoldLoader />}
       {/* Yapışık şerit: kaydırırken sekmeler ve Web | Mobil hep elde (2026-12-17). Doğrudan
           belge içeriğinin çocuğu olmalı; sarmalayıcı kısa olursa sticky tutmaz. */}
       <div className="sb-unstyled ds-docs-bar" hidden={!item && narrow}>

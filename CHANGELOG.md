@@ -17,6 +17,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) + [Semantic Versioning](
 - Örnek markalar yenilendi: Lumen Ev, Masa Otuz Dört, Paketim, Akışta, Sırça Stüdyo.
 - Parıltı ikonu yalnız yapay zeka işlerinde kaldı; "Hemen Başla", "Dene" ve benzerleri kendi ikonunu taşır.
 
+### Akıcılık turu: tek yükleme ekranı, dinlenen sayfalar — 2026-12-29
+
+- Yükleme ekranı baştan yazıldı: açılacak sayfanın biçiminde bir taslak (belge, galeri, kapak, uygulama), üstünden geçen ışık ve ilerleyen çizgi. Yalnız `transform` ve `opacity` oynar, işlemci doluyken de akar. Kabuk, çerçeve ve belge aynı ekranı paylaşır; arada boş sayfa ya da dönen çember görünmez.
+- Taslak artık stil dosyası ve yazı tipi inmeden çizilir.
+- "Her Şey Bir Arada": bölümler yaklaşınca bağlanır, uzaklaşınca dinlenir. Kimse dokunmazken saniyede 1018 ms olan ana iş parçacığı yükü 4 ms; kaydırırken görülen en uzun donma 5,8 saniyeden 0,7 saniyenin altına indi (4 kat yavaşlatılmış işlemcide).
+- Belge sayfaları: örnekler teker teker bağlanır, ekrandan uzaktakiler çizilmez ve animasyonu durur. Hero belgesi aynı koşulda 16 yerine 61 kare.
+
 ### 14. kör tur: ayrıntıdan dönüş, durum örnekleri, sekme tuşu — 2026-12-27
 
 - Portal: listeden açılan kayıt sayfanın başından başlar, geri dönünce liste bırakıldığı yerde durur. Okuma ayrıntısında "Endeks Farkı" geri sayan sayaçta eksi yazılır.

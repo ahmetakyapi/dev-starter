@@ -1,8 +1,8 @@
 import { Canvas, DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { MDXProvider } from "@mdx-js/react";
 import { useEffect, useRef, useState, type ComponentProps, type PropsWithChildren } from "react";
-import { flushSync } from "react-dom";
 import { GLOBALS_UPDATED } from "storybook/internal/core-events";
+import { useNear, useRest, useStableJumps } from "../stories/_lib/near";
 import { THEMES } from "./manager-theme";
 
 /* Belge sayfası da araç çubuğundaki temayı izler. Storybook'un varsayılanı
@@ -58,117 +58,43 @@ function useDocsDomFixes() {
     translateButtons(document);
     markMain();
     let queued = false;
+    let timer: number | undefined;
     const mo = new MutationObserver(() => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => {
+      // An example with a running counter changes the page on every frame; this work need not.
+      timer = window.setTimeout(() => {
         queued = false;
         translateButtons(document);
         markMain();
-      });
+      }, 200);
     });
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    return () => mo.disconnect();
+    return () => {
+      window.clearTimeout(timer);
+      mo.disconnect();
+    };
   }, []);
 }
 
 /* A docs page used to mount every example at once (landing-hero: seconds of blocking on a
-   slow phone). Examples now mount when they come within a screen of the viewport. Headings
-   and anchors stay outside this wrapper, so "Bu Sayfada" and deep links keep working.
-   Printing mounts everything (scripts/check-docs-previews.mjs relies on the same event). */
-let mountEverything = false;
-/* Nothing mounts while the page is moving: an example growing above an anchor target during
-   a smooth scroll ("Bu Sayfada") would leave the reader thousands of pixels short of it. */
-const QUIET_MS = 150;
-let lastScroll = 0;
-if (typeof window !== "undefined") addEventListener("scroll", () => (lastScroll = performance.now()), { capture: true, passive: true });
-
+   slow phone). Examples now mount when they come within a screen of the viewport, one at a
+   time, and rest again when they are far away. Headings and anchors stay outside this
+   wrapper, so "Bu Sayfada" and deep links keep working. Printing mounts everything
+   (scripts/check-docs-previews.mjs relies on the same event). */
 function LazyCanvas(props: ComponentProps<typeof Canvas>) {
-  const [mounted, setMounted] = useState(() => mountEverything);
-  const placeholder = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const element = placeholder.current;
-    if (mounted || !element) return;
-    let timer: number | undefined;
-    const mountWhenStill = () => {
-      const wait = lastScroll + QUIET_MS - performance.now();
-      if (wait > 0) timer = window.setTimeout(mountWhenStill, wait);
-      else setMounted(true);
-    };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        window.clearTimeout(timer);
-        if (entries.at(-1)?.isIntersecting) mountWhenStill();
-      },
-      { rootMargin: "100% 0px" },
-    );
-    const onPrint = () => {
-      mountEverything = true;
-      flushSync(() => setMounted(true));
-    };
-    observer.observe(element);
-    addEventListener("beforeprint", onPrint);
-    return () => {
-      window.clearTimeout(timer);
-      observer.disconnect();
-      removeEventListener("beforeprint", onPrint);
-    };
-  }, [mounted]);
+  const place = useRef<HTMLDivElement>(null);
+  const near = useNear(place);
+  const [early] = useState(near);
+  useRest(() => place.current?.querySelector<HTMLElement>(".sbdocs-preview") ?? null, near);
   // Inside the override `Canvas` renders the original block, not this wrapper again.
-  return mounted ? <Canvas {...props} /> : <div ref={placeholder} className="ds-lazy-canvas sb-unstyled" />;
+  return (
+    <div ref={place} className={near ? (early ? "ds-live" : "ds-live ds-arrive") : "ds-lazy-canvas sb-unstyled"}>
+      {near ? <Canvas {...props} /> : null}
+    </div>
+  );
 }
 const BLOCKS = { Canvas: LazyCanvas };
-
-/* Examples that mount around a jump target grow the page and push the target away, so a
-   jump is re-applied while the page settles, until the reader takes over. */
-const HOLD_MS = 4000;
-function holdOn(target: Element) {
-  let timer: number | undefined;
-  const observer = new ResizeObserver(() => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => target.scrollIntoView({ block: "start" }), QUIET_MS * 2);
-  });
-  const takeover = ["wheel", "touchstart", "keydown", "mousedown"];
-  const release = () => {
-    window.clearTimeout(timer);
-    window.clearTimeout(limit);
-    observer.disconnect();
-    takeover.forEach((type) => removeEventListener(type, release, true));
-  };
-  const limit = window.setTimeout(release, HOLD_MS);
-  // Added after the current event, or the click that asked for the jump would release it.
-  window.setTimeout(() => takeover.forEach((type) => addEventListener(type, release, true)));
-  observer.observe(document.body);
-}
-
-function useStableJumps() {
-  useEffect(() => {
-    const hold = (hash: string) => {
-      const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
-      if (target) holdOn(target);
-    };
-    const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element).closest?.('a[href^="#"]');
-      if (link) hold(link.getAttribute("href") ?? "");
-    };
-    const onJump = (event: Event) => hold(`#${(event as CustomEvent<string>).detail}`);
-    // A shared link: the hash lives on the manager page, Storybook scrolls after a moment.
-    const initial = window.setTimeout(() => {
-      try {
-        hold(window.parent.location.hash);
-      } catch {
-        /* embedded on a foreign page */
-      }
-    }, 300);
-    addEventListener("click", onClick, true);
-    addEventListener("ds-jump", onJump);
-    return () => {
-      window.clearTimeout(initial);
-      removeEventListener("click", onClick, true);
-      removeEventListener("ds-jump", onJump);
-    };
-  }, []);
-}
 
 export function ThemedDocsContainer(props: PropsWithChildren<DocsContainerProps>) {
   const { context } = props;

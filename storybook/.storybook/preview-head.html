@@ -1,68 +1,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500..800&family=Caveat:wght@500..700&family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400..700&display=swap&subset=latin-ext" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-<!--
-  Yükleme ekranı (26 Kasım 2026): Storybook'un varsayılan küçük döner çemberi yerine, açılacak
-  ekranın İSKELETİ (kenar çubuğu, üst bar, kartlar) + üstünden geçen ışık + dolan ince çizgi.
-  Yavaş bağlantıda (ölçüm: 4× CPU, ~1,5 Mbps) 14 saniyeden uzun boş tuval ve tek nokta "bozuk" gibi okunuyordu; sahibinin geri
-  bildirimi: "ilk yüklenirken değişik şeyler çıkıyor, güzel bir loading koyalım". JavaScript
-  inmeden çizilsin diye saf CSS; renkler sistem renklerinden (Canvas/CanvasText) karıştırılır,
-  hex yok, iki temada da çalışır. Hareket azaltılmışsa ışık ve çizgi durur.
--->
-<style>
-  .sb-preparing-story { --ld-ink: color-mix(in oklab, CanvasText 7%, Canvas); --ld-ink-2: color-mix(in oklab, CanvasText 11%, Canvas); --ld-line: color-mix(in oklab, CanvasText 10%, transparent); --ld-accent: color-mix(in oklab, LinkText 70%, Canvas); color-scheme: light dark; }
-  [data-theme="dark"] .sb-preparing-story, .dark .sb-preparing-story { color-scheme: dark; }
-  .sb-preparing-story .sb-loader { display: none !important; }
-  /* Yalnız yükleme sırasında görünür (Storybook body sınıfı); aksi halde kendi display:none kuralı geçerli. */
-  .sb-show-preparing-story .sb-preparing-story { display: grid !important; grid-template-columns: minmax(0, 1fr); place-items: center; padding: min(2rem, 4vw); background: Canvas; position: fixed; inset: 0; }
-  .sb-preparing-story::before {
-    content: ""; width: min(64rem, 100%); aspect-ratio: 16 / 9; max-height: 78vh; border-radius: 1rem;
-    border: 1px solid var(--ld-line); box-shadow: 0 24px 60px -30px color-mix(in oklab, CanvasText 30%, transparent);
-    background:
-      /* ışık süpürmesi */
-      linear-gradient(100deg, transparent 30%, color-mix(in oklab, Canvas 70%, transparent) 50%, transparent 70%) -150% 0 / 60% 100% no-repeat,
-      /* kenar çubuğu satırları, başlık, kartlar: konumlar L / (100 − W) ile (yüzde konumun anlamı) */
-      linear-gradient(var(--ld-ink-2) 0 0) 3.37% 6.2% / 11% 3.2% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 3.3% 16.36% / 9% 2.2% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 3.41% 23.52% / 12% 2.2% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 3.26% 30.67% / 8% 2.2% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 3.37% 37.83% / 11% 2.2% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 3.33% 44.99% / 10% 2.2% no-repeat,
-      linear-gradient(var(--ld-ink-2) 0 0) 26.83% 7.33% / 18% 4.5% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 31.43% 14.34% / 30% 2.4% no-repeat,
-      linear-gradient(var(--ld-accent) 0 0) 96.67% 7.37% / 10% 5% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 40.0% 35.29% / 45% 32% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 95.83% 35.29% / 28% 32% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 88.0% 66.67% / 75% 10% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 34.65% 92.5% / 36.5% 20% no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 95.28% 92.5% / 36.5% 20% no-repeat,
-      /* kenar çubuğu zemini */
-      linear-gradient(color-mix(in oklab, CanvasText 3.5%, Canvas) 0 0) 0 0 / 18% 100% no-repeat,
-      Canvas;
-    animation: ld-sweep 1.6s cubic-bezier(.4, 0, .2, 1) infinite;
-  }
-  .sb-preparing-story::after {
-    content: "Ekran Hazırlanıyor"; position: absolute; left: 50%; bottom: max(6vh, 1.5rem); transform: translateX(-50%);
-    font: 500 0.8125rem/1 Inter, system-ui, sans-serif; letter-spacing: 0.01em; color: color-mix(in oklab, CanvasText 55%, Canvas);
-    padding-top: 0.875rem;
-    background: linear-gradient(var(--ld-accent) 0 0) 0 0 / 0% 2px no-repeat, linear-gradient(var(--ld-line) 0 0) 0 0 / 100% 2px no-repeat;
-    min-width: 9rem; text-align: center; animation: ld-bar 2.4s cubic-bezier(.2, .7, .2, 1) infinite;
-  }
-  @keyframes ld-sweep { to { background-position: 250% 0, 3.37% 6.2%, 3.3% 16.36%, 3.41% 23.52%, 3.26% 30.67%, 3.37% 37.83%, 3.33% 44.99%, 26.83% 7.33%, 31.43% 14.34%, 96.67% 7.37%, 40.0% 35.29%, 95.83% 35.29%, 88.0% 66.67%, 34.65% 92.5%, 95.28% 92.5%, 0 0, 0 0; } }
-  @keyframes ld-bar { 0% { background-size: 0% 2px, 100% 2px; } 70% { background-size: 92% 2px, 100% 2px; } 100% { background-size: 100% 2px, 100% 2px; opacity: .6; } }
-  @media (prefers-reduced-motion: reduce) {
-    .sb-preparing-story::before { animation: none; }
-    .sb-preparing-story::after { animation: none; background-size: 60% 2px, 100% 2px; }
-  }
-</style>
-
-<!--
-  Belge sayfası yükleyicisi (17 Aralık 2026, sahibinin isteği: "yükleme animasyonlarını da
-  iyileştirelim, kusursuz bir deneyim"). Sayfaların çoğu belge; Storybook'un gri tablo
-  iskeleti yerine açılacak belgenin şekli: başlık, iki satır açıklama, sekme şeridi, büyük
-  örnek kartı. Aynı ışık süpürmesi ve dolan çizgi; saf CSS, sistem renkleri.
--->
 <script>
   /* Tema yükleyiciden ÖNCE: adres "globals=theme:dark" taşıyorsa koyu yükleyici çizilsin
      (yoksa sayfa betiği inene dek açık iskelet yanıp sonra koyuya geçiyordu). */
@@ -72,45 +10,64 @@
     if (/(^|;)theme:/i.test(g) ? /(^|;)theme:(dark|koyu)/i.test(g) : own === "dark") document.documentElement.dataset.theme = "dark";
   } catch (e) {}
 </script>
+<!--
+  Yükleme ekranı (yeniden yazıldı 29 Aralık 2026; önceki sürüm 26 Kasım). Sahibinin isteği: "kasıyor gibi
+  hissettirmek yerine başta güzel bir loading çıksın, animasyonlu olabilir". İşaretlemesi preview-body.html.
+  - Açılacak sayfanın biçimi: belge, örnek galerisi, kapak ya da uygulama ekranı (`data-kind`).
+  - Yalnız `transform` ve `opacity` oynar: tarayıcı bunları ayrı iş parçacığında çizer, sayfa
+    betikleri işlemciyi doldururken de akar. Eski sürüm `background-position` oynatıyordu ve
+    kendisi takılıyordu.
+  - İçerik gerçekten çizilene dek durur (`data-ds-hold`, stories/_lib/near.tsx → HoldLoader), sonra solar.
+  Renkler sistem renklerinden karışır: token dosyası inmeden de iki temada doğru.
+-->
 <style>
-  .sb-preparing-docs { --ld-ink: color-mix(in oklab, CanvasText 7%, Canvas); --ld-ink-2: color-mix(in oklab, CanvasText 11%, Canvas); --ld-line: color-mix(in oklab, CanvasText 10%, transparent); --ld-accent: color-mix(in oklab, LinkText 70%, Canvas); color-scheme: light dark; }
-  [data-theme="dark"] .sb-preparing-docs { color-scheme: dark; }
+  html { color-scheme: light; }
   /* No white flash before the script arrives. Once the tokens are in, the page's own ground takes over:
      Canvas is a lighter grey and stayed as a band under every short example. */
   html[data-theme="dark"] { color-scheme: dark; background: var(--page-bg, Canvas); }
-  .sb-preparing-docs > * { display: none !important; }
-  .sb-show-preparing-docs .sb-preparing-docs { display: block !important; position: fixed; inset: 0; background: Canvas; }
-  .sb-preparing-docs::before {
-    content: ""; position: absolute; left: 50%; top: 4rem; transform: translateX(-50%);
-    width: min(1000px, calc(100vw - 32px)); height: min(640px, calc(100vh - 8rem));
-    background:
-      linear-gradient(100deg, transparent 30%, color-mix(in oklab, Canvas 70%, transparent) 50%, transparent 70%) -150% 0 / 60% 100% no-repeat,
-      /* başlık, açıklama */
-      linear-gradient(var(--ld-ink-2) 0 0) 0 0 / 44% 40px no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 0 64px / 92% 14px no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 0 88px / 64% 14px no-repeat,
-      /* sekmeler + Web | Mobil */
-      linear-gradient(var(--ld-ink) 0 0) 0 140px / 96px 18px no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 120px 140px / 96px 18px no-repeat,
-      linear-gradient(var(--ld-ink) 0 0) 240px 140px / 112px 18px no-repeat,
-      linear-gradient(var(--ld-ink-2) 0 0) 100% 132px / 150px 34px no-repeat,
-      linear-gradient(var(--ld-line) 0 0) 0 180px / 100% 1px no-repeat,
-      /* örnek kartı */
-      linear-gradient(var(--ld-ink) 0 0) 0 212px / 100% calc(100% - 212px) no-repeat;
-    border-radius: 0 0 24px 24px;
-    animation: ld-docs 1.6s cubic-bezier(.4, 0, .2, 1) infinite;
-  }
-  .sb-preparing-docs::after {
-    content: "Sayfa Hazırlanıyor"; position: absolute; left: 50%; bottom: max(4vh, 1.25rem); transform: translateX(-50%);
-    font: 500 0.8125rem/1 Inter, system-ui, sans-serif; letter-spacing: 0.01em; color: color-mix(in oklab, CanvasText 55%, Canvas);
-    padding-top: 0.875rem; min-width: 9rem; text-align: center;
-    background: linear-gradient(var(--ld-accent) 0 0) 0 0 / 0% 2px no-repeat, linear-gradient(var(--ld-line) 0 0) 0 0 / 100% 2px no-repeat;
-    animation: ld-bar 2.4s cubic-bezier(.2, .7, .2, 1) infinite;
-  }
-  @keyframes ld-docs { to { background-position: 250% 0, 0 0, 0 64px, 0 88px, 0 140px, 120px 140px, 240px 140px, 100% 132px, 0 180px, 0 212px; } }
-  @media (max-width: 600px) { .sb-preparing-docs::before { top: 2.25rem; } }
-  @media (prefers-reduced-motion: reduce) {
-    .sb-preparing-docs::before { animation: none; }
-    .sb-preparing-docs::after { animation: none; background-size: 60% 2px, 100% 2px; }
-  }
+  .sb-preparing-story, .sb-preparing-docs { display: none !important; }
 </style>
+<!-- Shared with the shell: scripts/seo-head.mjs copies this block into index.html. -->
+<style data-ds-loader>
+  #ds-loader { color-scheme: light; }
+  [data-theme="dark"] #ds-loader { color-scheme: dark; }
+  #ds-loader {
+    --ld-1: color-mix(in oklab, CanvasText 5%, Canvas); --ld-2: color-mix(in oklab, CanvasText 10%, Canvas);
+    position: fixed; inset: 0; z-index: 2147483000; display: block !important; overflow: hidden; background: var(--page-bg, Canvas);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 320ms ease-out, visibility 0s 320ms;
+  }
+  body:not(.sb-show-main, .sb-show-errordisplay, .sb-show-nopreview) > #ds-loader, html[data-ds-hold] #ds-loader,
+  /* A docs page counts as shown while its renderer is still on the way. */
+  body:not(.sb-show-errordisplay, .sb-show-nopreview):has(> #storybook-docs:empty) > #ds-loader[data-kind="docs"] { opacity: 1; visibility: visible; transition: none; }
+  #ds-loader i { display: block; border-radius: 10px; background: var(--ld-1); }
+  #ds-loader i.b { background: var(--ld-2); }
+  .ds-ld { display: none; position: absolute; inset: 0; margin-inline: auto; width: min(90rem, 100%); padding: 2.5rem 2rem; gap: 1.25rem; align-content: start; box-sizing: border-box; }
+  #ds-loader[data-kind="docs"] .ds-ld-docs, #ds-loader[data-kind="grid"] .ds-ld-grid, #ds-loader[data-kind="cover"] .ds-ld-cover, #ds-loader[data-kind="app"] .ds-ld-app { display: grid; }
+  .ds-ld-docs { width: min(1000px, calc(100% - 32px)); padding: 4rem 0 0; }
+  .ds-ld-row { display: flex; gap: .75rem; }
+  .ds-ld-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+  .ds-ld-cards i, .ds-ld-strip i { aspect-ratio: 16 / 10; border-radius: 14px; }
+  .ds-ld-cover { justify-items: center; padding-top: 4rem; }
+  .ds-ld-stage { width: min(68rem, 100%); aspect-ratio: 16 / 9; }
+  #ds-loader .ds-ld-stage { border-radius: 22px; }
+  .ds-ld-app { grid-template-columns: 14rem minmax(0, 1fr); gap: 0 2rem; width: 100%; padding: 1.5rem; }
+  .ds-ld-app > div { display: grid; align-content: start; gap: 1rem; }
+  .ds-ld-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  /* Pieces come in reading order, once; then one band of light crosses the whole outline. */
+  #ds-loader :is(.ds-ld i) { animation: ds-ld-in 420ms cubic-bezier(.2, .7, .2, 1) calc(var(--n, 0) * 45ms) both; }
+  .ds-ld-light { position: absolute; inset: 0 auto 0 0; width: 55%; background: linear-gradient(100deg, transparent 20%, color-mix(in oklab, Canvas 65%, transparent) 50%, transparent 80%); transform: translateX(-110%); animation: ds-ld-light 1.7s cubic-bezier(.4, 0, .2, 1) .35s infinite; }
+  .ds-ld-foot { position: absolute; left: 50%; bottom: max(5vh, 1.5rem); translate: -50% 0; display: grid; gap: .75rem; justify-items: center; padding: .875rem 1.25rem; border-radius: 999px; background: var(--page-bg, Canvas); font: 500 .875rem/1 Inter, system-ui, sans-serif; color: color-mix(in oklab, CanvasText 68%, Canvas); }
+  .ds-ld-bar { position: relative; width: 9rem; height: 3px; border-radius: 99px; overflow: hidden; background: var(--ld-2); }
+  .ds-ld-bar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: color-mix(in oklab, CanvasText 60%, Canvas); transform-origin: 0 50%; animation: ds-ld-bar 1.5s cubic-bezier(.5, 0, .2, 1) infinite; }
+  @keyframes ds-ld-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+  @keyframes ds-ld-light { to { transform: translateX(290%); } }
+  @keyframes ds-ld-bar { 0% { transform: translateX(-100%) scaleX(.5); } 100% { transform: translateX(100%) scaleX(.9); } }
+  /* A finished loader costs nothing: its light stops with it. */
+  html:not([data-ds-hold]) > body.sb-show-main > #ds-loader .ds-ld-light, html:not([data-ds-hold]) > body.sb-show-main > #ds-loader .ds-ld-bar::before { animation: none; }
+  /* The shell already drew this outline: carry on from it instead of drawing it in again. */
+  #ds-loader[data-calm] .ds-ld i { animation: none; }
+  @media (max-width: 900px) { .ds-ld-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ds-ld-app { grid-template-columns: minmax(0, 1fr); } .ds-ld-app > div:first-child { display: none; } }
+  @media (max-width: 600px) { .ds-ld { padding: 1.5rem 1rem; gap: 1rem; } .ds-ld-docs { padding: 2.25rem 0 0; } .ds-ld-stage { aspect-ratio: 4 / 5; } .ds-ld-strip { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #ds-loader, #ds-loader *, #ds-loader *::before { animation: none !important; transition: none !important; } .ds-ld-light { display: none; } .ds-ld-bar::before { transform: scaleX(.6); } }
+</style>
+

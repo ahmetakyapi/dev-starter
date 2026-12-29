@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { ArrowUpRight, Blocks as BlocksIcon, ChartArea, Compass, LayoutGrid, Palette, Rocket, SwatchBook } from "lucide-react";
-import { startTransition, Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { buttonClass } from "@/components/ui/Button";
 import { CommandPalette, type Command } from "@/components/ui/command-palette";
@@ -17,6 +17,7 @@ import { COVERED, STORY_COUNT, SNIPPETS, TOTAL, UNGROUPED, USED, anchorOf, inGro
 import { PALETTE_COUNT, PALETTE_LABELS, PaletteCards, ThemeCompare } from "./_theme";
 import { GroupHead, Reveal, SectionHead } from "./_ui";
 import { href as pageHref } from "../_lib/href";
+import { useNear, useRest, useStableJumps } from "../_lib/near";
 import { testOnly } from "../_lib/testOnly";
 
 /* Storybook içi bağlantılar: İngilizce kimlikler (ana oturumun adlandırması). */
@@ -240,29 +241,40 @@ function Install() {
 
 /* --- Sayfa --------------------------------------------------------------- */
 
-/** Galeri grupları + grafikler, bloklar, tema, kapsam, kurulum ve alt satır. */
-const STAGE_COUNT = GALLERY_GROUPS.length + 5;
-/** Kahramanın giriş hareketi (0,8 sn) bitmeden ağır bölümler başlamaz; yoksa hareket takılır. */
-const ENTRANCE_MS = 900;
-
 /**
- * 250 canlı bileşen tek seferde bağlanınca ilk ekran saniyelerce boş kalıyordu.
- * Kahraman hemen çizilir; bölümler sırayla, her biri ayrı geçişte altına eklenir.
- * Yalnız sona eklendiği için görünen yer kıpırdamaz.
+ * 250 canlı bileşen birlikte bağlanınca sayfa yavaş makinede saniyelerce donuyor, sonra da boştayken
+ * bir çekirdeği dolduruyordu (ölçüldü, 29 Aralık 2026). Bölüm yaklaşınca bağlanır, uzaklaşınca dinlenir;
+ * o ana kadar yerini aynı ızgarada kuyular tutar. Testte hepsi sırayla bağlanır.
  */
-function useStages(total: number) {
-  const [stage, setStage] = useState(0);
-  useEffect(() => {
-    if (stage >= total) return;
-    const id = window.setTimeout(() => startTransition(() => setStage((s) => s + 1)), stage === 0 ? ENTRANCE_MS : 0);
-    return () => window.clearTimeout(id);
-  }, [stage, total]);
-  return stage;
+function LazyPart({ id, cells, children }: { id: string; cells: number; children: ReactNode }) {
+  const place = useRef<HTMLDivElement>(null);
+  const near = useNear(place, id);
+  useRest(() => place.current, near);
+  return (
+    <div ref={place}>
+      {near ? (
+        children
+      ) : (
+        <div aria-hidden className="grid grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: cells }, (_, i) => (
+            <div key={i} className="ds-lazy-cell h-80 rounded-2xl bg-surface" />
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
+/** Kapsam dizinindeki `#b-<dosya>` hangi bölümde: bölüm bağlanmadan bağlantının hedefi yoktur. */
+const partOf = (anchor: string) => {
+  const group = GROUP_OF[anchor.replace(/^b-/, "")];
+  if (group === "grafik") return "grafikler";
+  if (group === "blok") return "bloklar";
+  return GALLERY_GROUPS.find((g) => (g.ids as readonly string[]).includes(group))?.id;
+};
+
 function AllInOnePage() {
-  const stage = useStages(STAGE_COUNT);
-  const after = (n: number) => stage >= GALLERY_GROUPS.length + n;
+  useStableJumps(partOf);
   return (
     <div id="ust" className="min-h-dvh w-full bg-page text-body">
       {/* Tek sayfada iki yüz elli bileşen yan yana: birincil buton hepsinde aynı vurgu renginde. Degrade ve koyu hap
@@ -294,134 +306,136 @@ function AllInOnePage() {
           />
           <GroupJump />
           <div className="mt-14 grid gap-20">
-            {GALLERY_GROUPS.slice(0, stage).map(({ id, ids, title, note: noteOf, Group }) => {
+            {GALLERY_GROUPS.map(({ id, ids, title, note: noteOf, Group }) => {
               const parts = ids.map((x) => GROUPS.find((g) => g.id === x)!);
               const note = noteOf ?? parts[0].note;
               return (
                 <section key={id} id={`grup-${id}`} aria-labelledby={`grup-${id}-baslik`} className="grid scroll-mt-20 gap-8">
                   <GroupHead id={`grup-${id}-baslik`} title={title || parts[0].title} count={ids.reduce((n, x) => n + count(x), 0)} note={note} />
-                  <Reveal>
-                    <div className="grid gap-10">
-                      <Group />
-                    </div>
-                  </Reveal>
+                  <LazyPart id={id} cells={ids.reduce((n, x) => n + count(x), 0)}>
+                    <Reveal>
+                      <div className="grid gap-10">
+                        <Group />
+                      </div>
+                    </Reveal>
+                  </LazyPart>
                 </section>
               );
             })}
           </div>
         </Section>
 
-        {after(1) ? (
-          <Section id="grafikler">
-            <SectionHead
-              id="grafikler-baslik"
-              index="02"
-              eyebrow="Grafikler"
-              title={
-                <>
-                  {count("grafik")} Grafik <span className="text-muted">Tek Bir Pano</span>
-                </>
-              }
-              lead="Kanal payı akışın kaynaklarıyla, huninin son aşaması ısı haritasının Ekim toplamıyla, abonelik halkası abone sayısıyla aynı. Hiçbir toplam elle yazılmadı."
-            />
-            <Reveal className="mt-10">
-              <div id="b-chart-card" className="scroll-mt-20">
-                <Dashboard />
-              </div>
-            </Reveal>
-          </Section>
-        ) : null}
+                <Section id="grafikler">
+          <SectionHead
+            id="grafikler-baslik"
+            index="02"
+            eyebrow="Grafikler"
+            title={
+              <>
+                {count("grafik")} Grafik <span className="text-muted">Tek Bir Pano</span>
+              </>
+            }
+            lead="Kanal payı akışın kaynaklarıyla, huninin son aşaması ısı haritasının Ekim toplamıyla, abonelik halkası abone sayısıyla aynı. Hiçbir toplam elle yazılmadı."
+          />
+          <div className="mt-10">
+            <LazyPart id="grafikler" cells={count("grafik")}>
+              <Reveal>
+                <div id="b-chart-card" className="scroll-mt-20">
+                  <Dashboard />
+                </div>
+              </Reveal>
+            </LazyPart>
+          </div>
+        </Section>
 
-        {after(2) ? (
-          <Section id="bloklar">
-            <SectionHead
-              id="bloklar-baslik"
-              index="03"
-              eyebrow="Bloklar"
-              title={
-                <>
-                  Parçalar Birleşince <span className="text-muted">Ürün Olur</span>
-                </>
-              }
-              lead="Uygulama kabuğunun içinde yapay zeka asistanı planını adım adım yürütür; yaz ve gönder, cevap gelir. Giriş kartı ile ayarlar penceresi aynı dilde."
-            />
-            <Reveal className="mt-10">
-              <Blocks />
-            </Reveal>
-          </Section>
-        ) : null}
+                <Section id="bloklar">
+          <SectionHead
+            id="bloklar-baslik"
+            index="03"
+            eyebrow="Bloklar"
+            title={
+              <>
+                Parçalar Birleşince <span className="text-muted">Ürün Olur</span>
+              </>
+            }
+            lead="Uygulama kabuğunun içinde yapay zeka asistanı planını adım adım yürütür; yaz ve gönder, cevap gelir. Giriş kartı ile ayarlar penceresi aynı dilde."
+          />
+          <div className="mt-10">
+            <LazyPart id="bloklar" cells={count("blok")}>
+              <Reveal>
+                <Blocks />
+              </Reveal>
+            </LazyPart>
+          </div>
+        </Section>
 
-        {after(3) ? (
-          <Section id="tema">
-            <SectionHead
-              id="tema-baslik"
-              index="04"
-              eyebrow="Tema"
-              title={
-                <>
-                  On Palet <span className="text-muted">İki Tema</span>
-                </>
-              }
-              lead="Sistem renkleri nötr kalır; palet yalnızca birincil eylemi, marka karosunu ve kısa başlığı boyar. Bir karta dokun: bütün sayfa o paletle döner."
-            />
-            <div className="mt-10">
+                <Section id="tema">
+          <SectionHead
+            id="tema-baslik"
+            index="04"
+            eyebrow="Tema"
+            title={
+              <>
+                On Palet <span className="text-muted">İki Tema</span>
+              </>
+            }
+            lead="Sistem renkleri nötr kalır; palet yalnızca birincil eylemi, marka karosunu ve kısa başlığı boyar. Bir karta dokun: bütün sayfa o paletle döner."
+          />
+          <div className="mt-10">
+            <LazyPart id="tema" cells={3}>
               <PaletteCards />
-            </div>
-            <p id="b-palette-switcher" className="mt-4 scroll-mt-20 text-small text-muted">
-              Aynı seçim ekranın altında yüzen palet hapında da (<code className="font-mono">palette-switcher</code>); yanındaki anahtar açık ve koyu temayı değiştirir.
-            </p>
-            <div className="mt-14">
-              <ThemeCompare />
-            </div>
-          </Section>
-        ) : null}
+            </LazyPart>
+          </div>
+          <p id="b-palette-switcher" className="mt-4 scroll-mt-20 text-small text-muted">
+            Aynı seçim ekranın altında yüzen palet hapında da (<code className="font-mono">palette-switcher</code>); yanındaki anahtar açık ve koyu temayı değiştirir.
+          </p>
+          <div className="mt-14">
+            <ThemeCompare />
+          </div>
+        </Section>
 
-        {after(4) ? (
-          <Section id="kapsam">
+                <Section id="kapsam">
+          <SectionHead
+            id="kapsam-baslik"
+            index="05"
+            eyebrow="Kapsam"
+            title={
+              <>
+                Kaynaktan <span className="text-muted">Sayıldı</span>
+              </>
+            }
+            lead={`Liste snippets/ui klasöründen (${SNIPPETS.length} dosya) ve bu sayfanın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkar. Buton, alan ve panel gibi şablonla gelen parçalar bu sayıda yok; Bütün Bileşenler sayfası onları da sayar. Bir ada dokun, kuyusuna gidersin.`}
+          />
+          <div className="mt-10">
+            <Coverage />
+          </div>
+        </Section>
+
+                <>
+          <Section id="kurulum">
             <SectionHead
-              id="kapsam-baslik"
-              index="05"
-              eyebrow="Kapsam"
+              id="kurulum-baslik"
+              index="06"
+              eyebrow="Kurulum"
               title={
                 <>
-                  Kaynaktan <span className="text-muted">Sayıldı</span>
+                  Üç Adımda <span className="text-muted">Senin Projende</span>
                 </>
               }
-              lead={`Liste snippets/ui klasöründen (${SNIPPETS.length} dosya) ve bu sayfanın kaynak dosyalarındaki içe aktarımlardan derleme anında çıkar. Buton, alan ve panel gibi şablonla gelen parçalar bu sayıda yok; Bütün Bileşenler sayfası onları da sayar. Bir ada dokun, kuyusuna gidersin.`}
             />
             <div className="mt-10">
-              <Coverage />
+              <Install />
             </div>
           </Section>
-        ) : null}
 
-        {after(5) ? (
-          <>
-            <Section id="kurulum">
-              <SectionHead
-                id="kurulum-baslik"
-                index="06"
-                eyebrow="Kurulum"
-                title={
-                  <>
-                    Üç Adımda <span className="text-muted">Senin Projende</span>
-                  </>
-                }
-              />
-              <div className="mt-10">
-                <Install />
-              </div>
-            </Section>
-
-            <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-small text-muted">
-              <span>dev-starter · 2 Kasım 2026</span>
-              <span>Örnek Veri: {BRAND.name}, {BRAND.city}</span>
-              <a href="#ust" className={buttonClass({ variant: "ghost", size: "sm" })}>
-                Başa Dön
-              </a>
-            </footer>
-          </>
-        ) : null}
+          <footer className="mt-28 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-small text-muted">
+            <span>dev-starter · 2 Kasım 2026</span>
+            <span>Örnek Veri: {BRAND.name}, {BRAND.city}</span>
+            <a href="#ust" className={buttonClass({ variant: "ghost", size: "sm" })}>
+              Başa Dön
+            </a>
+          </footer>
+        </>
       </main>
       <CommandPalette commands={COMMANDS} placeholder="Bölüm ya da palet ara" />
       {/* Palet çubuğu kahramanın grafiğine binmesin: ilk ekran geçilince belirir (Sakin Akış: yüzen çubuk içerikten sonra). */}

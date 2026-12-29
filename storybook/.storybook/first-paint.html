@@ -10,17 +10,17 @@
   .ds-fp__side i:nth-child(2) { height: 34px; margin-bottom: 12px; }
   .ds-fp__side i:nth-child(3n) { width: 62%; }
   .ds-fp__bar { background: var(--ds-fp-page); border-bottom: 1px solid var(--ds-line); }
-  .ds-fp__page { display: grid; align-content: start; gap: 24px; padding: 40px 32px; background: var(--ds-fp-page); overflow: hidden; }
-  .ds-fp__page > i { width: min(280px, 60%); height: 30px; }
-  .ds-fp__page > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .ds-fp__page > div i { aspect-ratio: 16 / 10; border-radius: 12px; }
+  .ds-fp__page { background: var(--ds-fp-page); }
+  .ds-fp__side i { animation: ds-fp-in .42s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes ds-fp-in { from { opacity: 0; transform: translateX(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .ds-fp__side i { animation: none; } }
   :root { --ds-fp-page: #fff; }
   :root[data-theme="dark"] { --ds-fp-page: #0c0c0d; }
-  @media (max-width: 1023px) { .ds-fp { grid-template-columns: 84px 1fr; } .ds-fp__side i { width: 44px !important; } .ds-fp__page > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 599px) { .ds-fp { grid-template-columns: minmax(0, 1fr); } .ds-fp__side { display: none; } .ds-fp__page { padding: 24px 16px; } .ds-fp__page > div { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1023px) { .ds-fp { grid-template-columns: 84px 1fr; } .ds-fp__side i { width: 44px !important; } }
+  @media (max-width: 599px) { .ds-fp { grid-template-columns: minmax(0, 1fr); } .ds-fp__side { display: none; } }
 </style>
-<div class="ds-fp" role="status">
+<div class="ds-fp" aria-hidden="true">
   <div class="ds-fp__side" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ds-fp__bar"></div>
-  <div class="ds-fp__page"><span>Katalog Açılıyor…</span><i aria-hidden="true"></i><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="ds-fp__page"></div>
 </div>

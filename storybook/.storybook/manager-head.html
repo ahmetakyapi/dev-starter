@@ -1000,3 +1000,14 @@
   #storybook-explorer-menu #storybook-explorer-tree .sidebar-item > :is(a, button):focus-visible { outline: 2px solid var(--ds-ink); outline-offset: -2px; }
   @media (prefers-reduced-motion: reduce) { #storybook-sidebar-region { transition: none; } [data-ds-rail="open"] .ds-rail-scrim { animation: none; } }
 </style>
+
+<style>
+  /* The page's own outline (preview-body.html, put here by scripts/seo-head.mjs) lies over the frame's
+     place until the frame has drawn the same one. Storybook's spinner covered the frame's outline. */
+  :root { --ds-ld-page: #fff; }
+  :root[data-theme="dark"] { --ds-ld-page: #0c0c0d; }
+  html > body > #ds-loader { --page-bg: var(--ds-ld-page); inset: 40px 0 0 300px; }
+  div:has(> #preview-loader) { display: none !important; }
+  @media (max-width: 1023px) { html > body > #ds-loader { left: 84px; } }
+  @media (max-width: 599px) { html > body > #ds-loader { left: 0; } }
+</style>

@@ -111,6 +111,8 @@ await Promise.all(
       try {
         await page.goto(`${base}/iframe.html?id=${id}&viewMode=story`);
         await page.waitForSelector("body.sb-show-main", { timeout: 30_000 });
+        // Long pages mount their parts near the viewport; this event mounts them all (stories/_lib/near.tsx).
+        await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
         await page.waitForTimeout(1200);
         const lines = await page.evaluate(scan);
         if (lines.length) report.push(`${id} @${width}\n   ${lines.join("\n   ")}`);

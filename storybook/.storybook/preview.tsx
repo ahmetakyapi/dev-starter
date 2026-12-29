@@ -5,6 +5,7 @@ import { firstLook } from "./look";
 import { OWN_PALETTE, paletteFor } from "../stories/examples/palettes";
 import { PALETTES } from "./palettes";
 import { lazy, Suspense, type ComponentProps } from "react";
+import { HoldLoader } from "../stories/_lib/near";
 import { IN_TEST_RUNNER } from "../stories/_lib/testOnly";
 import "./preview.css";
 
@@ -81,12 +82,12 @@ const withMotion: Decorator = (Story) => (
 const DocsContainer = lazy(() => import("./docs-container").then((m) => ({ default: m.ThemedDocsContainer })));
 const DocsPage = lazy(() => import("./install-block").then((m) => ({ default: m.DocsPageWithInstall })));
 const LazyContainer = (props: ComponentProps<typeof DocsContainer>) => (
-  <Suspense fallback={null}>
+  <Suspense fallback={<HoldLoader />}>
     <DocsContainer {...props} />
   </Suspense>
 );
 const LazyPage = () => (
-  <Suspense fallback={null}>
+  <Suspense fallback={<HoldLoader />}>
     <DocsPage />
   </Suspense>
 );

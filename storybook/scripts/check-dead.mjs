@@ -102,7 +102,7 @@ async function press() {
   return { dead, pressed };
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.SB_CHROMIUM ? { executablePath: process.env.SB_CHROMIUM } : {});
 const found = [];
 let at = 0;
 let total = 0;

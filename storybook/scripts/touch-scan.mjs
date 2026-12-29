@@ -32,6 +32,8 @@ await (async () => {
       try {
         await p.goto(`${base}/iframe.html?id=${id}&viewMode=story`, { timeout: 30000 });
         await p.waitForFunction(() => document.body.classList.contains('sb-show-main') || document.body.classList.contains('sb-show-errordisplay'), null, { timeout: 15000 }).catch(() => {});
+        // Long pages mount their parts near the viewport; this event mounts them all (stories/_lib/near.tsx).
+        await p.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
         await p.waitForTimeout(900);
         const r = await p.evaluate(() => {
           const doc = document, win = window;

@@ -392,6 +392,14 @@ li[data-state="wait"] .ds-check-dot {
    its length and the scrollbar does not leap while examples arrive below the fold. */
 .ds-settling { visibility: hidden; }
 .ds-lazy-canvas { min-height: 320px; margin: 25px 0 40px; border-radius: 20px; background: var(--color-surface); }
+/* A part that waits breathes softly; once live it fades in. Opacity only: a transform on an
+   example's ancestor would move its fixed and sticky pieces. Only the first rows of a long grid move. */
+.ds-lazy-canvas, .ds-lazy-cell:nth-child(-n + 9) { animation: ds-wait 1.5s ease-in-out infinite alternate; }
+@keyframes ds-wait { to { opacity: .55; } }
+.ds-live { display: contents; }
+.ds-arrive > .sbdocs-preview { animation: ds-arrive .35s ease-out; }
+@keyframes ds-arrive { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ds-lazy-canvas, .ds-lazy-cell:nth-child(-n + 9), .ds-arrive > .sbdocs-preview { animation: none; } }
 
 /* The note under an example link that leads to a page of the imagined app. */
 .ds-link-note {

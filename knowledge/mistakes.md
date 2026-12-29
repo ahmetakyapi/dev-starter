@@ -38,7 +38,7 @@ kayıt silinmez, başına `> **Durum**: bayat (yerine: #N / guides/X)` notu alı
 | Katalog Telefon Taraması (2026-12-17) | 138 | storybook, taşma, grid, mobil, imleç-katmanı |
 | Zanaat Turu Kararları (2026-12-19) | 139 | server-component, onClick, şablon, ci-local, verify-anatomy |
 | Kapsamlı Denetim (2026-12-22) | 140 | eval, eval-check, sessiz geçiş, yol |
-| Katalog Turu (2026-12-25) | 141–146 | storybook, adres, eval, sızıntı, kopyalama, yayın derlemesi, blok hizası, tanımsız token |
+| Katalog Turu (2026-12-25) | 141–147 | storybook, adres, eval, sızıntı, kopyalama, yayın derlemesi, blok hizası, tanımsız token, yükleme ekranı, boştaki yük |
 
 ---
 
@@ -2201,6 +2201,17 @@ altından kayan yazı üstüne bindi; cam butonun kenarı da aynı nedenle hiç 
 **Sebep**: Tanımsız değişken o satırı geçersiz sayar; hata, uyarı ya da tip denetimi yok.
 **Kural**: `tests/css-variables.test.ts` kullanılan her değişkenin tanımını arar. Kaydırınca
 beliren stil, kaydırılmış hâlde ekran görüntüsüyle bakılır.
+
+### 147. Yükleme Ekranı Takıldı, Ekran Dışındaki Animasyonlar Çalıştı
+
+**Hata**: Yükleme taslağının ışığı `background-position` ile oynuyordu; sayfa betikleri işlemciyi
+doldurunca kendisi de donuyordu. 440 KB stil dosyası ve yazı tipi bağlantısı `<head>`de olduğu
+için taslak zaten geç çiziliyordu. Uzun sayfa boştayken bir çekirdeği dolduruyordu.
+**Sebep**: Arka plan konumu ana iş parçacığında çizilir. `<head>`deki stil bağlantısı ilk çizimi
+bekletir. Ekran dışındaki sonsuz animasyon da her karede stil ve yerleşim hesaplatır.
+**Kural**: Yükleme hareketi yalnız `transform` ve `opacity`. Taslak, ağır stil bağlantısından önce
+gövdede durur. Canlı parçaları çok olan uzun sayfa `stories/_lib/near.tsx` kullanır (`useNear`,
+`useRest`). Boştaki yük ölçülür: 3 saniyede `TaskDuration` sıfıra yakın olmalı.
 
 ---
 

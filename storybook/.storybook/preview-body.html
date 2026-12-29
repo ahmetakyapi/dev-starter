@@ -1,0 +1,33 @@
+<!-- Yükleme ekranı: biçimi ve hareketi preview-head.html. Dört taslaktan biri görünür (`data-kind`). -->
+<div id="ds-loader" data-kind="docs" role="status">
+  <div class="ds-ld ds-ld-docs" aria-hidden="true"><i class="b" style="--n:0;width:44%;height:40px"></i><i style="--n:1;width:92%;height:14px"></i><i style="--n:2;width:64%;height:14px"></i><div class="ds-ld-row"><i style="--n:3;width:104px;height:30px"></i><i style="--n:4;width:104px;height:30px"></i><i style="--n:5;width:104px;height:30px"></i></div><i style="--n:6;height:min(420px,46vh);border-radius:22px"></i><i class="b" style="--n:8;width:32%;height:24px"></i><i style="--n:9;height:220px;border-radius:22px"></i></div>
+  <div class="ds-ld ds-ld-grid" aria-hidden="true"><i class="b" style="--n:0;width:min(22rem,60%);height:40px"></i><i style="--n:1;width:min(34rem,90%);height:14px"></i><div class="ds-ld-row"><i style="--n:2;width:84px;height:36px;border-radius:99px"></i><i style="--n:3;width:104px;height:36px;border-radius:99px"></i><i style="--n:4;width:92px;height:36px;border-radius:99px"></i><i style="--n:5;width:120px;height:36px;border-radius:99px"></i></div><div class="ds-ld-cards"><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i><i style="--n:14"></i><i style="--n:15"></i><i style="--n:16"></i></div></div>
+  <div class="ds-ld ds-ld-cover" aria-hidden="true"><i class="b" style="--n:0;width:min(26rem,70%);height:56px"></i><i class="b" style="--n:1;width:min(36rem,86%);height:56px"></i><i style="--n:2;width:min(28rem,76%);height:14px"></i><div class="ds-ld-row"><i class="b" style="--n:3;width:150px;height:44px;border-radius:99px"></i><i style="--n:4;width:150px;height:44px;border-radius:99px"></i></div><i class="ds-ld-stage" style="--n:5"></i></div>
+  <div class="ds-ld ds-ld-app" aria-hidden="true"><div><i class="b" style="--n:0;width:60%;height:26px"></i><i style="--n:1;width:80%;height:18px"></i><i style="--n:2;width:64%;height:18px"></i><i style="--n:3;width:88%;height:18px"></i><i style="--n:4;width:72%;height:18px"></i><i style="--n:5;width:56%;height:18px"></i><i style="--n:6;width:78%;height:18px"></i><i style="--n:7;width:66%;height:18px"></i></div><div><div class="ds-ld-row"><i class="b" style="--n:2;width:34%;height:34px"></i><i style="--n:3;width:110px;height:34px;margin-left:auto"></i></div><div class="ds-ld-stats"><i style="--n:4;height:96px;border-radius:14px"></i><i style="--n:5;height:96px;border-radius:14px"></i><i style="--n:6;height:96px;border-radius:14px"></i></div><i style="--n:7;height:44vh;border-radius:18px"></i><i style="--n:8;height:22vh;border-radius:18px"></i></div></div>
+  <div class="ds-ld-light" aria-hidden="true"></div>
+  <div class="ds-ld-foot"><span>Sayfa Hazırlanıyor</span><span class="ds-ld-bar" aria-hidden="true"></span></div>
+</div>
+<script>
+  /* Which outline: read from the address, again for every page the reader moves to. */
+  (function () {
+    var loader = document.getElementById("ds-loader");
+    var GRID = /^(heroes|landings|landing-pages|sections|screens|projects|components|gallery)--overview$|^(showcase|coverage|references)--/;
+    function pick() {
+      var search = new URLSearchParams(location.search);
+      // The shell says `path=/docs/button--docs`, an example frame `id=button--docs`.
+      var id = search.get("id") || (search.get("path") || "cover--overview").split("/").pop();
+      var kind = /--docs$/.test(id) ? "docs" : /^cover--/.test(id) ? "cover" : GRID.test(id) ? "grid" : "app";
+      if (loader.dataset.kind !== kind) loader.dataset.kind = kind;
+    }
+    pick();
+    try {
+      if (parent !== window && parent.document.getElementById("ds-loader")) loader.dataset.calm = "";
+    } catch (e) {}
+    new MutationObserver(pick).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  })();
+</script>
+<!--ds-loader-end-->
+<!-- Stylesheets come after the loader: one in the head keeps the browser from painting anything
+     until it has arrived (on a slow line that was seconds of blank page). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500..800&family=Caveat:wght@500..700&family=Instrument+Serif:ital@0;1&family=Archivo:wdth,wght@62..125,400..800&family=Hanken+Grotesk:wght@400..700&display=swap&subset=latin-ext" rel="stylesheet" />
+<!--ds-css-->
