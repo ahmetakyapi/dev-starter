@@ -153,14 +153,16 @@ export function useStableJumps(partOf?: (id: string) => string | undefined) {
       if (target) return holdOn(target);
       if (!lookup.current) return;
       need(lookup.current(id) ?? "*");
-      // Two frames: the part is on the page, then it has its size.
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          const late = document.getElementById(id);
-          late?.scrollIntoView({ block: "start" });
-          if (late) holdOn(late);
-        }),
-      );
+      // The part needs a moment to be drawn, longer on a slow machine.
+      const until = performance.now() + HOLD_MS;
+      const seek = () => {
+        const late = document.getElementById(id);
+        if (late) {
+          late.scrollIntoView({ block: "start" });
+          holdOn(late);
+        } else if (performance.now() < until) requestAnimationFrame(seek);
+      };
+      requestAnimationFrame(seek);
     };
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element).closest?.('a[href^="#"]');
