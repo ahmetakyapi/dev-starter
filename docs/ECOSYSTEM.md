@@ -59,9 +59,12 @@ dev-starter/
 │   ├── mistakes.md            → Yaşanan hatalar, başında makine-okunur indeks
 │   ├── patterns.md            → Test edilmiş desenler + Agentic UI
 │   ├── tech-radar.md          → İhtiyaç → varsayılan seçim (strategist okur)
+│   ├── design-directions.md   → Tasarım yönleri kataloğu; `direction-log.md` seçilenleri tutar
+│   ├── gradient-palettes.md   → Degrade aileleri ve üstüne gelen metin renkleri
 │   ├── design-references.md   → Bölüm → ücretsiz referans galerisi (navbar, CTA, footer, 404, bento) — /reference okur
 │   ├── references.md          → Referans arşivi: incelenen siteler, skill/kod kaynakları, elenenler (bağlantı + ne alındı)
 │   ├── live-projects-audit.md → Canlı projelerin standart uyum denetimi
+│   ├── archive/               → Eski stack kayıtları (mistakes, patterns)
 │   ├── inbox.md               → Gün içi notlar + can sıkıntısı listesi (/retro inbox dağıtır)
 │   └── proposed/              → Haftalık turun önerileri (/retro hafta yazar ve hemen uygular; oturum başı uyarısı tetikler)
 │
@@ -96,6 +99,9 @@ dev-starter/
 │
 ├── scripts/
 │   ├── health-check.sh        → Ekosistem bütünlüğü
+│   ├── check.sh               → "Bitti"nin tek komutu: health-check + test-hooks + test
+│   ├── ci-local.sh            → CI adımlarını yerelde koşar (npm run ci:local)
+│   ├── ci-changes.sh          → CI'da değişen dosyaya göre koşacak işleri seçer
 │   ├── audit-project.sh       → Canlı projeyi ekosistem standartlarıyla denetler
 │   ├── slop-scan.sh           → AI slop taraması (her projede; `slop-ok` ile gerekçeli susturma)
 │   ├── scan-casing.mjs        → Title Case taraması (buton, başlık, sekme)
@@ -108,6 +114,9 @@ dev-starter/
 │   ├── test-hooks.sh          → Hook davranış testleri (fixture'lar resmi şablon düzeninde)
 │   ├── verify-lockfile.mjs    → Kilit npm ci ile senkron mu (çevrimdışı)
 │   ├── verify-package-exports.mjs → Manifestin vaat ettiği giriş noktaları
+│   ├── verify-usages.mjs      → Baş yorumdaki kullanım örnekleri derleniyor mu
+│   ├── verify-install.mjs     → Örneği gerçek projeye kurup derler (opt-in)
+│   ├── verify-story-coverage.mjs → Hikaye kapsamı (verify:coverage)
 │   ├── verify-agentic.mjs     → Agentic snippet/şablon derleniyor mu (opt-in)
 │   ├── add-ui.mjs             → snippets/ui bileşenini bağımlılıklarıyla projeye kurar (--list, --dry-run, --install)
 │   ├── build-readme-assets.mjs → README görselleri, belgelerdeki işaretli sayılar, bağlantı denetimi (--check: verify:readme)
@@ -131,9 +140,9 @@ dev-starter/
 │   ├── nextjs-fullstack/      → Next 16 + Drizzle/Neon + next-auth v5 + proxy.ts + tema + bileşenler + /feed (AI akışı)
 │   ├── landing/               → Board dili: showcase hero (canlı pano) + diğer hero düzenleri, demolu özellikler, kaydırma sahnesi, SEO
 │   ├── agentic-chat/          → AG-UI overlay, senaryolar, anahtarsız, testli
-│   └── docs/                  → KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS, STORY
+│   └── docs/                  → KICKOFF, PRODUCT, ROUTEMAP, DESIGN, ARCHITECTURE, SCREENS, STORY, DECLINED
 │
-├── storybook/                 → Görsel katalog (Storybook 10, kendi kilidi): Başla, Örnekler, Kütüphane, Arşiv;
+├── storybook/                 → Görsel katalog (Storybook 10, kendi kilidi): Başla, Örnekler, Kütüphane;
 │                                kabuk tema ve paleti izler (storybook/README.md)
 ├── snippets/                  → Hazır parçalar + ui/ kütüphanesi (+ vitrin/) + fonts/ + live-preview/ + game/
 │   ├── reveal · theme-toggle · rolling-number · animated-number · scroll-progress
@@ -144,7 +153,8 @@ dev-starter/
 │   └── live-preview/ → Panelde yazdıkça güncellenen canlı önizleme (masaüstü + telefon, açık/koyu, font anında)
 │
 ├── eslint.config.js · .prettierrc · .editorconfig · .nvmrc (24)
-├── CHANGELOG.md · CONTRIBUTING.md
+├── .github/workflows/         → ci.yml · release.yml (npm yayını)
+├── CHANGELOG.md · CONTRIBUTING.md · REVIEW.md
 ```
 
 ---

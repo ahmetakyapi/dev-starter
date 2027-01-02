@@ -101,7 +101,7 @@ ile yönün listesinden ekle. Başlıkta ve hero metninde virgül yok.
 
 ## Bileşenler (`components/ui`)
 
-`Button` (brand · primary · secondary · ghost · danger; sm · md · lg · icon),
+`Button` (brand · primary · secondary · soft · ghost · danger · calm; sm · md · lg · icon),
 `ButtonLink`, `buttonClass()`, `Panel` + `PanelHeader`, `PageHeader`,
 `EmptyState`, `Skeleton` + `SkeletonLines`, `Field`, `ThemeToggle`.
 Odak halkası `--line-focus`, dokunma hedefi en az 44 piksel. Her panelin bir

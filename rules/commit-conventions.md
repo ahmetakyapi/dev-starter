@@ -43,7 +43,7 @@ Kırıcı değişiklik tipten sonra `!` ile işaretlenir: `feat(api)!: …`.
 Değişikliğin etkilediği alan:
 
 - `auth`, `api`, `db`, `ui`, `landing`, `dashboard`
-- Paket adı: `theme`, `ui-kit`
+- Paket adı: `theme`, `ui`
 - Genel: scope yazma
 
 ### Description Kuralları

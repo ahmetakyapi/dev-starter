@@ -161,7 +161,7 @@ Production bug
 3. Minimum fix uygula
 4. Gate Agent (kapsam yalnız fix'in diff'i; pass'ler aynı)
 5. Commit: fix(scope): description
-6. Deploy: kullanıcı onayıyla — `vercel --prod` ya da commit + push (main push'u deploy tetikliyorsa)
+6. Deploy: Ahmet'in kendi deposunda derleme ve testler temizse PR beklemeden main'e birleşir; şirket deposunda ve `vercel --prod`da kullanıcı onayıyla
 7. Post-deploy verify
 8. ROUTEMAP: maintenance log güncelle
 9. Hata sınıfı yeniyse mistakes.md taslağı öner

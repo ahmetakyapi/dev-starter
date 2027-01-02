@@ -9,14 +9,13 @@ Paylaşım görseli ve kök README'nin görselleri çalışan katalogdan çekili
 (kapak, bileşen panosu, `social.png`, `og.png`) ve `npm run tour` (hareketli tur). İkisi de
 adres alır: `npm run og -- http://localhost:6008`.
 
-Kenar çubuğu dört bölüm:
+Kenar çubuğu üç bölüm:
 
 | Bölüm | Öğeler |
 |-------|--------|
 | Başla | Tanıtım · Başlangıç (manifesto, kurallar) |
-| Örnekler | Hero (`/heroes`) · Landing (`/landings`) · Bölümler (`/sections`) · Uygulama Ekranları (`/screens`) · Örnek Projeler (`/projects`) |
-| Kütüphane | Tema (renkler, paletler, tipografi, yüzeyler, grafik renkleri, hareket) · Bileşenler (raf raf; varsayılan, durumlar, varyantlar, `play`) · Grafikler · Bloklar (token'lı zemin desenleri dahil: Önizle ve Kopyala) · Her Şey Bir Arada (bütün kütüphane tek sayfada ve grup vitrinleri, `snippets/ui/demos/`) |
-| Arşiv | Bileşen Kapsamı · Referanslar |
+| Örnekler | Hero (`/heroes`) · Landing (`/landings`) · Bölümler (`/sections`) · Uygulama Ekranları (`/screens`) · Örnek Projeler (`/projects`) · Pusula · Portal |
+| Kütüphane | Bütün Bileşenler · Bileşenler (raf raf; varsayılan, durumlar, varyantlar, `play`) · Grafikler · Bloklar (token'lı zemin desenleri dahil: Önizle ve Kopyala) · Tema (renkler, paletler, tipografi, yüzeyler, grafik renkleri, hareket) · Her Şey Bir Arada (bütün kütüphane tek sayfada ve grup vitrinleri, `snippets/ui/demos/`) · Arşiv (Bileşen Kapsamı, Referanslar) |
 
 Eski sayfa adresleri çalışmaya devam eder. Ekosistemin bileşenleri, ekranları ve
 temaları tek yerde, canlı: `snippets/ui` kütüphanesinin her bileşeni bütün durumlarıyla,

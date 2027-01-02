@@ -155,8 +155,8 @@ Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` (yalnız am
 
 **CI: kırmızı yok, dakika boşa gitmez (11–12 Aralık 2026).** Push'tan önce
 CI'ın yerelde koşabilen bütün adımları çalışır (projede `ci:local` varsa o);
-test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dalı
-önizleme olarak derler, yarım commit "Preview deployment failed" e-postası olur.
+test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: ayarsız projede
+Vercel her dalı derler, yarım commit "Preview deployment failed" e-postası olur.
 Vercel'de yalnız `main` yayınlanır: `vercel.json` → `"git": { "deploymentEnabled":
 { "**": false, "main": true } }`; canlı `*.vercel.app`'te toplu tarama/yük testi yok
 (istek kotası), yerel derlemede koşulur. GitHub Actions dakikası sınırlı: iş bitince tek push,
