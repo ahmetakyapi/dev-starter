@@ -1,5 +1,4 @@
-import { test } from 'node:test'
-import assert from 'node:assert/strict'
+import { describe, expect, it } from 'vitest'
 import { isAdditive } from '../scripts/migrate-guard'
 
 const yes = [
@@ -28,5 +27,7 @@ const no = [
   "INSERT INTO scores (name) VALUES ('x')",
   '/* yorum */ drop index "i"',
 ]
-test('ekleyenler geçer', () => { for (const s of yes) assert.equal(isAdditive(s), true, s) })
-test('silen ve değiştiren durur', () => { for (const s of no) assert.equal(isAdditive(s), false, s) })
+describe('migrate-guard', () => {
+  it('ekleyenler geçer', () => { for (const s of yes) expect(isAdditive(s), s).toBe(true) })
+  it('silen ve değiştiren durur', () => { for (const s of no) expect(isAdditive(s), s).toBe(false) })
+})
