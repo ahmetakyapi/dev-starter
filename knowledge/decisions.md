@@ -3007,3 +3007,16 @@ soruları tahminle değil dosyadan cevaplamaları.
 
 **Ayrı karar bekleyen:** skill'li ve skill'siz çıktının kör karşılaştırması ile birden çok
 skill'i birlikte sınayan eval. İkisi de çok sayıda model çağrısı ister.
+
+
+## Üç Çelişen Kural (2027-01-02)
+
+Ahmet üçünde de A dedi.
+
+- **main'e alma**: kendi depolarında derleme ve testler temizse PR bekletilmeden
+  birleştirilir. Şirket depolarında sorulur. Yeni proje şablonlarındaki
+  `gh pr merge` yasağı aynen durur (izin ayarı, ayrıca istenmedi).
+- **İşe başlama**: engel yoksa başlanır; yön ya da kapsam değişiyorsa sorulur.
+- **Oyunda göç**: derlemede yalnız tablo/sütun ekleyen göç koşar
+  (`scripts/migrate-guard.ts`); silen ya da değiştiren elle ve onayla.
+  **Seçilmeyen**: oyunlarda otomatik göçü tamamen kapatmak.

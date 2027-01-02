@@ -72,6 +72,9 @@ Açılış Zili'nde (26 Eylül) profil ikonları "kaydedilemiyor" diye bildirild
 sebep uygulanmamış bir migration'dı. Migration'ı uygulamak deploy
 kontrol listesinin bir maddesidir (08).
 
+**Tek istisna oyun şablonu** (`game-dev`): derlemede yalnız tablo ya da sütun
+ekleyen göç koşar; silen ya da değiştiren elle ve onayla.
+
 - Eski migration dosyası **asla düzenlenmez**; her değişiklik yeni dosya
   (`mistakes.md` #25).
 - Drizzle'da geri alma yok; tehlikeli migration'ın ters SQL'ini önceden

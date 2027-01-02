@@ -100,6 +100,7 @@ Migration deploy'un parçası DEĞİLDİR: `vercel-build` içine `drizzle-kit mi
 koyma. Canlıdaki kod migration'dan önce yayına girerse yeni kolonu olmayan
 tabloya yazar; her önizleme derlemesi de üretim şemasına dokunur
 (`~/.claude/rules/dev-starter/data-env.md`, `guides/07` § migration).
+Tek istisna `game-dev` oyun şablonu: derlemede yalnız tablo/sütun ekleyen göç koşar.
 
 ### 5. Post-Deploy Kontroller
 

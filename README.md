@@ -218,7 +218,9 @@ flowchart LR
 ```
 
 Kurulumdan sonra <!-- fact:agents -->9<!-- /fact --> agent (`strategist`, `researcher`, `frontend`, `backend`, `qa`, `design-reviewer`,
-`content-editor`, `gate`, `deploy`) ve <!-- fact:commands -->23<!-- /fact --> komut her projede çalışır.
+`content-editor`, `gate`, `deploy`) ve <!-- fact:commands -->23<!-- /fact --> komut gelir; `/harvest` ve `/evolve`
+dışındakiler her projede çalışır. Yanlarında oyun, hareket, arayüz davranışı, mağaza kontrolü gibi
+işler için hazır skill'ler var: [`machine/skills/`](machine/skills).
 Nasıl iş bölüştükleri: [`agents/AGENT_PROTOCOL.md`](agents/AGENT_PROTOCOL.md).
 
 <details>
@@ -304,7 +306,7 @@ kayıtlıdır: belirtisi, sebebi, çözümü. Kataloğun görsel dili [Sakin Ak�
 
 ## Kalite
 
-Her push'ta bütün bileşen örnekleri gerçek tarayıcıda denenir: etkileşim,
+Bileşene dokunan her PR'da bütün örnekler gerçek tarayıcıda denenir: etkileşim,
 erişilebilirlik, kontrast ve kopyalanan kodun derlenmesi.
 
 <details>
@@ -316,6 +318,8 @@ erişilebilirlik, kontrast ve kopyalanan kodun derlenmesi.
 | `npm test` | Token sözleşmesi, palet × tema kontrastı (WCAG AA), `theme.css` ↔ `tokens.ts` eşitliği |
 | `lint` · `typecheck` · `build` | Paketler sıfır uyarıyla |
 | `verify:exports` · `verify:lock` | Paket giriş noktaları, kilit dosyası tutarlılığı |
+| `verify:registry` · `verify:kit` | shadcn kaydı ve npm kiti `snippets/ui` kaynağıyla aynı mı |
+| `verify:usages` | Bileşenlerin baş yorumundaki kullanım örnekleri derleniyor mu |
 | `verify:readme` | Görseller token'larla, belgelerdeki sayılar kaynakla güncel mi; göreli ve katalog bağlantıları açılıyor mu |
 | `verify:agentic` | Agentic snippet'ler sabitlenmiş sürümlerle derleniyor mu |
 | `verify:anatomy` | anatomy figür kiti iki şablonda build, tip, lint ve testten geçiyor mu |
@@ -347,7 +351,7 @@ dev-starter/
 │   ├── nextjs-fullstack/   Next 16 · Auth.js · Neon/Drizzle · CI
 │   ├── landing/            hero düzenleri · içerik tek dosyada
 │   ├── agentic-chat/       AG-UI overlay
-│   └── docs/               KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN · STORY
+│   └── docs/               KICKOFF · PRODUCT · ROUTEMAP · ARCHITECTURE · SCREENS · DESIGN · STORY · DECLINED
 ├── snippets/
 │   ├── ui/            kopyala-yapıştır bileşen kütüphanesi
 │   ├── fonts/         Türkçe glif kontrolünden geçmiş font eşleşmeleri
@@ -358,11 +362,17 @@ dev-starter/
 ├── agents/            agent rol tanımları + AGENT_PROTOCOL
 ├── .claude/
 │   ├── agents/        strategist · design-reviewer · content-editor · gate · deploy · frontend · backend · qa · researcher
-│   └── commands/      slash komutları
+│   ├── commands/      slash komutları
+│   ├── rules/         bu deponun yol kapsamlı kuralları
+│   └── skills/        clone-website
+├── storybook/         canlı katalog (kendi kilidiyle)
+├── evals/             agent ve skill sınavları (`/eval`)
+├── tests/             paket sözleşmesi, kayıt ve README testleri
+├── docs/              ekosistem haritası, puan kartı, denetimler
 ├── knowledge/         mistakes · patterns · decisions · tech-radar · design-references · themes
 ├── rules/             geliştirme kuralları
 ├── phases/            planlama · geliştirme · uçtan uca test ve son düzeltmeler · yayın ve bakım
-├── hooks/             gate-guard · quality-scan · routemap-sync · session-brief
+├── hooks/             gate-guard · quality-scan · routemap-sync · session-brief · git-pre-commit
 ├── scripts/           health-check · audit-project · slop-scan · verify-* · build-readme-assets
 └── machine/           bootstrap.sh · global CLAUDE.md + rules/ · taşınan skill'ler
 ```

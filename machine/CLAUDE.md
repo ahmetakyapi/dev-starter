@@ -82,7 +82,7 @@ Canlı bir adres değişecekse eskisinden 308 yönlendirme. Denetim: `node ~/dev
 
 ### Her Projede Akılda Tutulacak Üç Kural
 - **Server Action herkese açık POST ucudur**: her birinde `auth()` + zod + sahiplik (ayrıntı `nextjs-react.md`)
-- **Migration her zaman yeni dosya**, deploy'da uygulanmaz; env ve migration deploy'dan ÖNCE (ayrıntı `data-env.md`)
+- **Migration her zaman yeni dosya**, deploy'da uygulanmaz (istisna: oyunda yalnız ekleyen, `game-dev`); env ve migration ÖNCE (`data-env.md`)
 - **Yönetim paneli canlı önizlemesiz olmaz**: sitede görünen bir şeyi düzenleyen her ekranın yanında
   sitenin kendisi (masaüstü + telefon, açık/koyu, yazdıkça) — `~/dev-starter/rules/live-preview.md` (ayrıntı `admin-live-preview.md`)
 
@@ -155,8 +155,8 @@ Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` (yalnız am
 
 **CI: kırmızı yok, dakika boşa gitmez (11–12 Aralık 2026).** Push'tan önce
 CI'ın yerelde koşabilen bütün adımları çalışır (projede `ci:local` varsa o);
-test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dalı
-önizleme olarak derler, yarım commit "Preview deployment failed" e-postası olur.
+test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: ayarsız projede
+Vercel her dalı derler, yarım commit "Preview deployment failed" e-postası olur.
 Vercel'de yalnız `main` yayınlanır: `vercel.json` → `"git": { "deploymentEnabled":
 { "**": false, "main": true } }`; canlı `*.vercel.app`'te toplu tarama/yük testi yok
 (istek kotası), yerel derlemede koşulur. GitHub Actions dakikası sınırlı: iş bitince tek push,

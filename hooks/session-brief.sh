@@ -113,5 +113,5 @@ else
   echo "   Aktif iş yok. Sıradaki story'yi öncelik sırasına göre öner (NOT_STARTED satırları)."
 fi
 
-echo "   Kaldığın yeri ve sıradaki en değerli işi kullanıcıya TEK cümleyle öner; onay almadan büyük işe başlama."
+echo "   Kaldığın yeri ve sıradaki en değerli işi TEK cümleyle söyle. İş istendiyse engel yoksa başla; yön ya da kapsam değişiyorsa önce sor."
 exit 0

@@ -130,6 +130,7 @@ npx drizzle-kit migrate   # üretimde yalnız kullanıcı onayıyla
 inebilir. Yeni özellik var olan tabloya sütun eklemez, kendi tablosunu alır ve
 onu okuyan kod tablo yokken sessizce düşer. `db.ts` tembel (ilk sorguda
 bağlanır). Ayrıntı: `~/dev-starter/guides/07-data-auth-security.md`.
+Tek istisna `game-dev` oyun şablonu: derlemede yalnız tablo/sütun ekleyen göç koşar.
 
 ## API Route Standartları
 

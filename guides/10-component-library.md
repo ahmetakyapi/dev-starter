@@ -10,7 +10,8 @@ taşır. Geri kalan her şey `snippets/ui/` altında: <!-- fact:components -->26
 ## 1. Mantık: Kaynak, Paket Değil
 
 Kütüphane shadcn gibi çalışır: bileşen projeye **kopyalanır**, sonra projenin
-malıdır. Paket olarak yayımlanmaz, çünkü:
+malıdır. Next ve Base UI istemeyenler `@ahmetakyapi/ui` paketinde de yayında (§ 4,
+"Paket mi kopya mı"), ama varsayılan kopyadır, çünkü:
 
 - Her proje bileşeni değiştirir (bir varyant, bir metin, bir ölçü). Paketten
   gelen bileşende bu, ya prop patlaması ya da çatallanma demek.
@@ -31,7 +32,8 @@ varsayılan metin prop ile değişir, `"use client"` yalnızca gerekene.
 ## 2. Headless Kütüphane Kararı
 
 **Seçim: Base UI (`@base-ui/react`, 1.8.0).** Kullanıldığı yerler: Popover,
-Tooltip, DropdownMenu, Select, Combobox, Avatar. Diyalog, çekmece ve komut
+Tooltip, DropdownMenu, Select, Combobox, Avatar ve benzerleri (on altı dosya;
+`grep -l @base-ui/react snippets/ui/*.tsx`). Diyalog, çekmece ve komut
 paleti yerel `<dialog>` ile (§ 3).
 
 Ekim 2026 itibarıyla doğrulananlar (npm kayıtları ve paket belgeleri):

@@ -60,7 +60,8 @@ için yürütür.
 7. **Commit**: Gate PASSED ve inceleme sonrası `git status`la yalnız amaçlanan dosyaları
    stage'le; ROUTEMAP'te durum → DONE (aynı commit'e girer); conventional
    commit (`~/dev-starter/rules/commit-conventions.md`). Push: çalışma dalındaysan ya da
-   kullanıcı "commitle" dediyse düz `git push`. `main`desin ve o söz yoksa commit'te dur,
+   kullanıcı "commitle" dediyse düz `git push`. `main`desin, o söz yoksa ve depo
+   `machine/brain/facts.md` → Kalıcı İzinler kapsamında değilse commit'te dur,
    push komutunu raporda ver: `main` push'u üretim deploy'u olabilir, `/story` o onay değildir.
    Story migration taşıyorsa üretime uygulandığı görülmeden `main`e push edilmez.
    Gate'ten sonra koda dokunduysan hook commit'i bloklar: `/gate`i yeniden çalıştır.

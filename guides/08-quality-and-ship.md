@@ -210,9 +210,9 @@ eşitlenmeyen bir klasörde tut.
 Ücretsiz planda dağıtım deposu 10 GB; her dal gönderimi ayrı dağıtım olduğu için hızlı dolar
 (5 Aralık 2026'da doldu, 379 dağıtım birikmişti). Yeni projede iki ayar:
 
-- **Yalnız canlı gönderim derlensin.** Project Settings → Git → Ignored Build Step:
-  `if [ "$VERCEL_ENV" = "production" ]; then exit 1; else exit 0; fi` (çıkış 1 = derle, 0 = atla).
-  Canlı dal `main` olmasa da çalışır. Önizleme dağıtımı gerekiyorsa bu satır geçici kaldırılır.
+- **Yalnız `main` yayınlansın.** `vercel.json` →
+  `"git": { "deploymentEnabled": { "**": false, "main": true } }`. Canlı dal başkaysa `main` yerine
+  onun adı yazılır. Önizleme dağıtımı gerekiyorsa o dala `true` eklenir.
 - **Saklama süresi.** Settings → Security → Deployment Retention: önizleme 7 gün, iptal ve
   hatalı 1 gün. Bu ayar API'den değiştirilemiyor, panelden yapılır.
 
@@ -224,7 +224,7 @@ eşitlenmeyen bir klasörde tut.
 
 - [ ] Dört komut temiz (§ 1)
 - [ ] Smoke script'i yerelde temiz
-- [ ] Yeni migration varsa **üretime uygulandı** (`npm run db:migrate`, üretim `DATABASE_URL`)
+- [ ] Yeni migration varsa **üretime uygulandı** (`npm run db:migrate`, üretim `DATABASE_URL`; oyun şablonunda ekleyen göç derlemede koşar, 07)
 - [ ] Yeni env Vercel'de, doğru ortamlarda
 - [ ] `git status` yalnızca amaçlanan dosyaları gösteriyor
 - [ ] Staged fark sır, `console.log`, geçici işaret (TODO/TMP/.tmp-) içermiyor

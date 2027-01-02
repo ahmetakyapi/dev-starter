@@ -78,8 +78,9 @@ export async function POST(req: NextRequest) {
   (ElevenForge `scripts/guard-remote-db.ts`).
 - Göç: `drizzle/NNNN_ad.sql`, idempotent (`IF NOT EXISTS`), sırayla uygulanır,
   uygulananlar `_migrations` tablosunda. Vercel'de `vercel-build` adımında
-  koşar; derlemede hata dağıtımı durdurmaz, uyarır (kod tablo yokken yerel
-  kayda düşer). İskelet: `assets/scaffold/scripts/migrate.ts`.
+  yalnız ekleyen göçler koşar (silen ya da değiştiren elle ve onayla); derlemede
+  hata dağıtımı durdurmaz, uyarır (kod tablo yokken yerel kayda düşer).
+  İskelet: `assets/scaffold/scripts/migrate.ts` + `migrate-guard.ts`.
 - Para/ekonomi: bakiye değişimi tek atomik `UPDATE … WHERE balance >= $x
   RETURNING`, yarış koşulu yok (ElevenForge `lib/money.ts`). İş kuyruğu
   `FOR UPDATE SKIP LOCKED` ile tam bir kez (`lib/jobs/claim.ts`).

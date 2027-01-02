@@ -93,7 +93,9 @@ yapılınca skill'e çevrilir.
 ## Veri
 
 - Veritabanı: {{Neon Postgres}}, Drizzle. Bağlantı `DATABASE_URL`.
-- Göç `vercel-build` adımında `scripts/migrate.ts --derleme` ile koşar.
+- Göç `vercel-build` adımında `scripts/migrate.ts --derleme` ile koşar; yalnız
+  tablo ya da sütun ekleyenler. Silen ya da değiştiren göç elle ve onayla:
+  `npm run db:migrate`.
 - Kayıt önce yerelde (`lib/platform.ts` → `storage`), sonra bulut.
 
 ## Mobil

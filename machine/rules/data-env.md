@@ -27,6 +27,7 @@ paths:
 - Her foreign key'de `ON DELETE` davranışını belirt
 - Her migration sonrası Drizzle tipleri yeniden üret
 - Migration deploy'da uygulanmaz → yeni özellik kendi tablosunu alır, tablo yokken sessizce düşer
+- Tek istisna oyun şablonu (`game-dev`): yalnız tablo/sütun ekleyen göç derlemede koşar; silen ya da değiştiren elle ve onayla
 
 ## Environment Variables
 

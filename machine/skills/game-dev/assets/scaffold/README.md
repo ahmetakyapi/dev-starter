@@ -17,6 +17,8 @@ web oyunu ve Capacitor ile iOS/Android paketi.
 | `capacitor.config.ts` | `capacitor.config.ts` | `appId`, `appName` doldur |
 | `vercel.json` | `vercel.json` | Cron yoksa `crons` satırını sil |
 | `scripts/migrate.ts` | `scripts/migrate.ts` | |
+| `scripts/migrate-guard.ts` | `scripts/migrate-guard.ts` | `migrate.ts` bunu içe aktarır; derlemede yalnız ekleyen göçe izin verir |
+| `tests/migrate-guard.test.ts` | `tests/migrate-guard.test.ts` | |
 | `lib/platform.ts` | `lib/platform.ts` | Titreşim, kayıt, geri tuşu, duraklatma |
 
 Saf çekirdek parçalar (testleriyle): `~/dev-starter/snippets/game/` →

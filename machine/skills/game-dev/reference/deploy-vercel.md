@@ -15,7 +15,9 @@ Harfiyen (`.github/workflows/ci.yml`, cron), ElevenForge (`lib/push.ts`,
   "build:mobile": "CAPACITOR_BUILD=1 next build && cap sync"
   ```
   Vercel `vercel-build` varsa onu koşar: göç her dağıtımdan önce, derleme
-  ortamında (Sensitive `DATABASE_URL` yalnız orada okunur).
+  ortamında (Sensitive `DATABASE_URL` yalnız orada okunur). Derlemede yalnız
+  tablo ya da sütun ekleyen göçler koşar (yanındaki dizin, tip, kısıt dahil);
+  silen ya da değiştiren dosyada durur, o dosya onaydan sonra elle koşar.
 - Yalnız `main` yayınlanır (30 Aralık 2026): `vercel.json` →
   `"git": { "deploymentEnabled": { "**": false, "main": true } }` (dal iki
   kurala uyarsa `true` olan kazanır). Önizleme gerekiyorsa o dala `true` ekle.
