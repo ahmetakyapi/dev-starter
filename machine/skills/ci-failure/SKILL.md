@@ -35,7 +35,7 @@ Vercel paneli ya da aynı commit'i yerelde `npm run build` (projede
 
 | Sınıf | İşaret | Kalıcı çözüm |
 |---|---|---|
-| Yarım iş push'u | `wip`, "ara kayıt" commit'i; önizleme derlemesi düşüyor | Ajan dallarının önizlemesini kapat (`vercel.json` → `"git": { "deploymentEnabled": { "claude/**": false } }`); projenin CLAUDE.md'sine "iş bitmeden push yok" |
+| Yarım iş push'u | `wip`, "ara kayıt" commit'i; önizleme derlemesi düşüyor | Yalnız `main` yayınlansın (`vercel.json` → `"git": { "deploymentEnabled": { "**": false, "main": true } }`); projenin CLAUDE.md'sine "iş bitmeden push yok" |
 | Yerelde koşmayan kontrol | CI'da kırılan adım yerelde hiç çalıştırılmamış (tarayıcı testi, kapsam, bayat üretilmiş dosya) | Projeye CI'ın yerel aynası (`ci:local`) ya da eksik adımı ekle; tarayıcı gerektiren hatayı tarayıcısız yakalayan küçük bir test yaz |
 | Zamanlama / yavaş makine | `Test timed out in 5000ms`, Playwright `TimeoutError` yalnız CI'da | Testin gerçek süresini ölç; zaman aşımını o teste ya da yapılandırmaya gerekçeli yaz; bekleme koşulunu sabit süre yerine duruma bağla |
 | Gerçek hata | Aynı adım yerelde de kırılıyor | Düzelt ve hatayı yakalayan testi ekle |

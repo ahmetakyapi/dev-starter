@@ -54,7 +54,7 @@ types/              # global TypeScript tipleri
 
 Ayrıntı: `~/dev-starter/knowledge/mistakes.md`.
 
-1. Tema çerezden sunucuda → script yok, `mounted` guard yok (next-themes yalnız eski projelerde)
+1. Tema çerezden: dinamik üründe sunucuda, statik vitrinde `<head>`'de `THEME_SCRIPT` (`guides/03` § 2b); `mounted` guard yok (next-themes yalnız eski projelerde)
 2. Three.js / React Quill → `dynamic(..., { ssr: false })`
 4. motion → `motion/react` + `m.*`, `layoutId` unique, `'use client'` şart; reduced-motion'da `initial={false}` yok
 6. Tailwind v4 → `@theme inline`; katmansız CSS utility'yi ezer; özel punto adları `extendTailwindMerge`e kayıtlı

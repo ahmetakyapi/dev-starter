@@ -31,7 +31,7 @@ Deploy öncesi kontrol listesini çalıştır. Rol tanımı:
 
 4. **Vercel Ayarları**
    - Framework: Next.js · Build: `npm run build`
-   - Node.js: `.nvmrc` ile aynı (24.x; Next 16 en az 20.9)
+   - Node.js: `.nvmrc` ile aynı (24.x; Vercel Node 20'yi 1 Ekim 2026'da kapattı)
    - Fonksiyon bölgesi veritabanıyla aynı (Neon eu-central-1 → `fra1`)
 
 5. **Commit öncesi**
@@ -57,7 +57,7 @@ Deploy Ready: YES | NO
 
 **Onay sınırı.** Bu komut hazırlığı denetler; `vercel --prod`, üretim
 veritabanında `npm run db:migrate`, `npm publish` ve zorla push kullanıcının
-AÇIK onayı olmadan çalıştırılmaz (ilk ve son ikisini ayarlar ayrıca sorar:
+AÇIK onayı olmadan çalıştırılmaz (dördünü de ayarlar ayrıca sorar:
 `permissions.ask`). Kullanıcının "commitle" dediği düz `git push` bu kuralın
 dışındadır; `main`e push'un Vercel'de üretim deploy'u tetiklediği projede
 bu, bilerek verilmiş onaydır (`~/.claude/CLAUDE.md` → Commit ve Push). O

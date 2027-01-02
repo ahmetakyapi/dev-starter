@@ -43,7 +43,7 @@ Phaser / R3F), fizik, ağ, veri, mobil. Her birini gerekçe ve kaynakla
    (web/mobil `next.config.ts`, Capacitor, `lib/platform.ts`, göç betiği,
    `vercel.json`, sunucu dosyalarını `.web.ts` yapma).
 3. Çekirdek parçaları kopyala: `~/dev-starter/snippets/game/` →
-   `game/core/` (testleriyle `tests/`e).
+   `game/core/` (testlerini `node:test`e çevirip import yolunu düzelterek `tests/`e).
 4. `CLAUDE.md`yi şablondan yaz:
    `~/dev-starter/machine/skills/game-dev/assets/CLAUDE.game.md`
    (yer tutucuları doldur, uymayan satırı sil).

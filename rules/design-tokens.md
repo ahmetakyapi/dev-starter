@@ -123,7 +123,7 @@ hatadır. Üç projede birden bulundu (`ahmetakyapi.com`, `onepiece-hub`, ve
 ```
 
 Uzun cümleyi degrade span'e koyma — satır kırılması öngörülemez olur
-(`mistakes.md` #23). Kısa vurgu kelimesi ve display metni sorunsuz.
+(`mistakes.md` #38). Kısa vurgu kelimesi ve display metni sorunsuz.
 
 ### Kapsam dışı
 

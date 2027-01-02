@@ -16,9 +16,9 @@ Harfiyen (`.github/workflows/ci.yml`, cron), ElevenForge (`lib/push.ts`,
   ```
   Vercel `vercel-build` varsa onu koşar: göç her dağıtımdan önce, derleme
   ortamında (Sensitive `DATABASE_URL` yalnız orada okunur).
-- `vercel.json` → `git.deploymentEnabled["claude/**"] = false`: ajan
-  dallarının her push'u önizleme derlemesi yakmasın (sek-sek). Önizleme
-  gerekiyorsa dalı elle aç ya da kuralı o dal için kaldır.
+- Yalnız `main` yayınlanır (30 Aralık 2026): `vercel.json` →
+  `"git": { "deploymentEnabled": { "**": false, "main": true } }` (dal iki
+  kurala uyarsa `true` olan kazanır). Önizleme gerekiyorsa o dala `true` ekle.
 - Fluid compute açık (2025-04-23 sonrası projelerde varsayılan); WebSocket
   ve uzun istek için şart.
 - Büyük varlıklar (`.glb`, ses, atlas) `public/` altında, uzun önbellek

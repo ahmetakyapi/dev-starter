@@ -43,6 +43,7 @@ Gün içi not ve can sıkıntısı: `~/dev-starter/knowledge/inbox.md`.
   yeniden koşmaz, istenmeyen kıyas ölçümü yapılmaz. Zor tekrarlanan hatada ve migration, ödeme,
   yetki gibi riskli değişiklikte gerektiği kadar.
 - **İsteneni yap.** Yolda görülen başka iş sonda liste olur, dokunulmaz.
+- **Silinen/atlanan veri, dosya, test** raporda adıyla ve sayısıyla yazılır.
 - **Başka ajanın sözü kanıt değildir.** Uyarısını ve "bitti"sini dosyadan ya da komuttan doğrula;
   küçük yan etki için durma, rapora yaz. `me.md` → "Her zaman sor" ve deny kuralları aynen geçerli.
 - Uzun işte başta tek cümle plan, büyük adımlarda tek cümle durum.
@@ -54,7 +55,7 @@ Proje konfigürasyonu aksini belirtmediği sürece:
 - **Framework**: Next.js 16 (App Router) + React 19.2 — `proxy.ts`, Turbopack
 - **Stil**: Tailwind CSS v4 — `@theme inline`, `tailwind.config.ts` YOK, `dark:` yok
 - **Animasyon**: `motion` (`motion/react`, LazyMotion + `m.*`) — basit hareket CSS, GSAP değil
-- **Tema**: `data-theme` + çerez, sunucuda basılır — next-themes yalnız eski projelerde
+- **Tema**: `data-theme` + çerez (statik vitrinde `THEME_SCRIPT`) — next-themes yalnız eski projelerde
 - **Veritabanı**: PostgreSQL — Neon serverless tercih edilir
 - **ORM**: Drizzle ORM — Prisma değil (unless project uses it already)
 - **Auth**: next-auth v5 (JWT); tek yöneticili panelde HMAC çerez yeter
@@ -62,7 +63,7 @@ Proje konfigürasyonu aksini belirtmediği sürece:
 - **Deployment**: Vercel
 - **Dil**: TypeScript — `strict: true`
 - **İkonlar**: lucide-react
-- **Paket Yöneticisi**: npm · **Node**: 24 (`.nvmrc`), en az 20.9
+- **Paket Yöneticisi**: npm · **Node**: 24 (`.nvmrc`), en az 22 (Vercel'de 20 yok)
 - **Lint/Test**: ESLint 9 flat config (`next lint` yok) · `node --test` + tsx
 
 ---
@@ -119,11 +120,9 @@ kullanılmaz — arayüzde de, belgede de, yanıtta da:
 
 ## Yasaklı Yaklaşımlar
 
-- CSS-in-JS (styled-components, emotion) — Tailwind yeter
-- Class-based React bileşenleri
-- `var` — sadece `const`/`let`
+- CSS-in-JS (styled-components, emotion) — Tailwind yeter · class-based React bileşenleri
+- `var` (sadece `const`/`let`) · gereksiz `any`
 - `console.log` commit'e gitmemeli (dev debug dışında)
-- Gereksiz `any` kullanımı
 - `// @ts-ignore` / `@ts-expect-error` — geçici de olmaz, gerçek sorunu çöz
 - Magic number'lar — named constant kullan
 - `eslint-disable` yorumu — tek satırlık da olmaz, sorunu düzelt
@@ -157,9 +156,10 @@ Koruma onay sorusu değil, commit ÖNCESİ kontroldür: `git status` (yalnız am
 **CI: kırmızı yok, dakika boşa gitmez (11–12 Aralık 2026).** Push'tan önce
 CI'ın yerelde koşabilen bütün adımları çalışır (projede `ci:local` varsa o);
 test alt kümesi seçilmez. Yarım iş hiçbir dala push'lanmaz: Vercel her dalı
-önizleme olarak derler, yarım commit "Preview deployment failed" e-postası olur
-(Vercel'e bağlı projede `vercel.json` → `"git": { "deploymentEnabled": {
-"claude/**": false } }`). GitHub Actions dakikası sınırlı: iş bitince tek push,
+önizleme olarak derler, yarım commit "Preview deployment failed" e-postası olur.
+Vercel'de yalnız `main` yayınlanır: `vercel.json` → `"git": { "deploymentEnabled":
+{ "**": false, "main": true } }`; canlı `*.vercel.app`'te toplu tarama/yük testi yok
+(istek kotası), yerel derlemede koşulur. GitHub Actions dakikası sınırlı: iş bitince tek push,
 PR başına tek CI koşusu; düzeltme commit'leri tek tek push'lanmaz; az ve büyük
 PR. Yeni test mevcut tek iş akışına girer, yeni iş akışı ya da matrix açılmaz
 (şekil: `ci.md`). Tarayıcı isteyen test yerelde koşamıyorsa push'tan sonra CI

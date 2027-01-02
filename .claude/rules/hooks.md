@@ -47,7 +47,7 @@ atlar (disiplin aracı, güvenlik sınırı değil). Var olan yabancı
 `pre-commit` ezilmez.
 
 **İzinler (`permissions`).** `deny`: sır dosyalarının Read'i ve geri alınmayan komutlar (`git reset --hard`, `git clean`, `git restore`, `drizzle-kit push`; 19 Aralık 2026; şablonlarda ayrıca `gh pr merge`). Şablonlarda ayrıca `ask`: hook'lar, ayarlar, `scripts/check.sh`, `tests/acceptance/**` düzenlemesi. Her yerde `ask`: zorla
-push, `vercel --prod`, `npm publish` — her modda (auto dahil) onay ister ve
+push, `vercel --prod`, `npm publish`, `db:migrate` / `drizzle-kit migrate` — her modda (auto dahil) onay ister ve
 allow kuralından önce gelir. Düz `git push` listede YOK ("commitle = push").
 Yeni `allow` kuralı paylaşılan ayara eklenmez; makineye özgü izin
 `settings.local.json`a.

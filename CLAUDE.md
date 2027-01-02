@@ -156,7 +156,7 @@ Tüm agent'lar `rules/` altındaki kurallara uyar:
 | `design-tokens.md` | Hardcoded renk/boyut YASAK, semantic token zorunlu, degrade kuralları (token + fallback), AI-slop yasakları |
 | `commit-conventions.md` | `feat/fix/refactor(scope): description` formatı |
 | `bugfix-protocol.md` | TDD: failing test → fix → green → regression → document |
-| `dev-cycle.md` | Plan → Dev → Gate → Commit → Review pipeline |
+| `dev-cycle.md` | Plan → Dev → Gate → Review → Commit pipeline |
 | `routemap-discipline.md` | ROUTEMAP tek kaynak, session resume, durum geçişleri |
 | `context-curation.md` | Agent bazlı filtered context, token bütçesi, referansla aktarım |
 | `agentic-ui.md` | LLM tool çağırıyorsa: guardrail sunucuda, model yetkilendirmez, sandbox, token bütçesi, tool testi |

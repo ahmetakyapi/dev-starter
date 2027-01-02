@@ -64,7 +64,7 @@
 - Session kontrolü: `auth()` server-side helper
 - Next 16: `proxy.ts` yalnızca çerez varlığına bakan ön eleme (Next ≤15: `middleware.ts` + `auth` wrapper)
 - Gerçek yetki her sayfada ve her Server Action'da `auth()` ile yeniden kontrol edilir — Server Action herkese açık bir POST ucudur
-- Protected route: layout seviyesinde redirect
+- Protected route: redirect her sayfada `auth()` sonrası; layout tek başına kapı değildir
 - Token'lar cookie-based (JWT), localStorage'da auth bilgisi durmaz (XSS okuyabilir)
 
 ## 9. Error Handling
