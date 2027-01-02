@@ -141,7 +141,9 @@ kalıp ve örnek `reference/project-claude-md.md`de (Dungeon Mates ve sek-sek'in
 
 ## 7. Yayın ve Mağaza
 
-- Web: Vercel. Göç `vercel-build` adımında (`assets/scaffold/scripts/migrate.ts`),
+- Web: Vercel. Göç `vercel-build` adımında (`assets/scaffold/scripts/migrate.ts`):
+  yalnız tablo ya da sütun ekleyenler kendiliğinden koşar, silen ya da
+  değiştiren elle ve onayla (`npm run db:migrate`),
   `claude/**` dalları önizleme derlemesinden çıkarılır
   (`assets/scaffold/vercel.json`).
 - Mobil: Capacitor 8, Next statik dışa aktarımı (`CAPACITOR_BUILD=1`), oyun

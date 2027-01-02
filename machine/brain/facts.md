@@ -35,13 +35,11 @@ Tema ve tasarım ayrıntısı: `knowledge/themes/<proje>.md`.
 
 ## Kalıcı İzinler
 
-Denetimler (tsc, test, build, tarayıcı) temizse main'e alma ve canlı yayın için
-ayrıca onay beklenmez; sonra canlıda doğrulanır ve raporlanır. Force-push yok.
+Ahmet'in kendi depolarında (GitHub `ahmetakyapi/*`, dev-starter dahil) derleme ve
+testler temizse main'e alma ve canlı yayın için onay beklenmez: PR açılır,
+bekletilmeden birleştirilir, sonra canlıda doğrulanır ve raporlanır. Force-push
+yok. (2 Ocak 2027: "Boyle pr actiktan sonra merge icin beklemeyelim merge
+yapabiliriz build basariliysa".)
 
-| Proje | Tarih | Kullanıcının sözü |
-|---|---|---|
-| Kombininyo | 2026-12-04 | "Canlıya al izin veriyorum her zaman alabilirsin." |
-| Dungeon Mates | 2026-12-06 | "Onay veriyorum maine almak için beni bekleme." |
-
-Listede olmayan projede main'e alma ve production yayını için sorulur
-(dev-starter dahil: burada çalışma dalına push edilir).
+Şirket ve başkasına ait depolarda (ör. Nar Sistem) main'e alma ve production
+yayını için sorulur.

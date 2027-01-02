@@ -82,7 +82,7 @@ Canlı bir adres değişecekse eskisinden 308 yönlendirme. Denetim: `node ~/dev
 
 ### Her Projede Akılda Tutulacak Üç Kural
 - **Server Action herkese açık POST ucudur**: her birinde `auth()` + zod + sahiplik (ayrıntı `nextjs-react.md`)
-- **Migration her zaman yeni dosya**, deploy'da uygulanmaz; env ve migration deploy'dan ÖNCE (ayrıntı `data-env.md`)
+- **Migration her zaman yeni dosya**, deploy'da uygulanmaz (istisna: oyunda yalnız ekleyen, `game-dev`); env ve migration ÖNCE (`data-env.md`)
 - **Yönetim paneli canlı önizlemesiz olmaz**: sitede görünen bir şeyi düzenleyen her ekranın yanında
   sitenin kendisi (masaüstü + telefon, açık/koyu, yazdıkça) — `~/dev-starter/rules/live-preview.md` (ayrıntı `admin-live-preview.md`)
 

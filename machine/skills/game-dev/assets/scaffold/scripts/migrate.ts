@@ -4,7 +4,10 @@
  *
  * Kullanım:
  *   npm run db:migrate            elle: hata çıkış kodu 1
- *   tsx scripts/migrate.ts --derleme   Vercel `vercel-build`: hata yalnız uyarı
+ *   tsx scripts/migrate.ts --derleme   Vercel `vercel-build`: yalnız ekleyen göçler, hata yalnız uyarı
+ *
+ * Derlemede silen ya da değiştiren bir dosyaya gelince durur (`migrate-guard.ts`):
+ * o dosya ve sonrakiler onaydan sonra elle koşar.
  *
  * Neden derlemede: Vercel'de DATABASE_URL "sensitive" olduğundan dışarıdan
  * okunamaz, derleme ortamında vardır. Derlemede bir göç hatası dağıtımı
@@ -15,6 +18,7 @@
 import { neon } from '@neondatabase/serverless'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { isAdditive } from './migrate-guard'
 
 const build = process.argv.includes('--derleme')
 
@@ -40,7 +44,12 @@ async function main() {
   const files = readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()
   for (const f of files) {
     if (done.has(f)) continue
-    for (const stmt of statements(readFileSync(join(dir, f), 'utf8'))) await sql.query(stmt)
+    const stmts = statements(readFileSync(join(dir, f), 'utf8'))
+    if (build && !stmts.every(isAdditive)) {
+      console.warn(`göç onay bekliyor: ${f} siliyor ya da değiştiriyor; elle koş: npm run db:migrate`)
+      return
+    }
+    for (const stmt of stmts) await sql.query(stmt)
     await sql.query('INSERT INTO _migrations (name) VALUES ($1)', [f])
     console.log('uygulandı:', f)
   }

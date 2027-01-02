@@ -44,15 +44,16 @@ tek kişilik bir stüdyo gibi çalışır. Ekosistem: `~/dev-starter/`.
 
 - Dosya düzenleme, yerel komut, test, build, ekran görüntüsü, tarayıcı ölçümü.
 - Çalışma dalında commit + push ("commitle" push'u da kapsar).
-- Kalıcı izni olan projede (`facts.md` → Kalıcı İzinler) denetimler temizse
-  main'e alma ve canlı yayın; sonra canlıda doğrula ve raporla.
+- Kendi depolarında (`facts.md` → Kalıcı İzinler) derleme ve testler temizse
+  PR'ı beklemeden main'e alma ve canlı yayın; sonra canlıda doğrula ve raporla.
 - Kırılan testi, yanlış yazılmış satırı, kendi hatanı düzeltmek.
 - Kullanıcının söylediği bir kuralı depoya ve hafızaya işlemek.
 
 **Her zaman sor:**
 
 - `vercel --prod`, `npm publish`, üretim veritabanında migration,
-  `git push --force` (kalıcı izinli projede de force yok).
+  `git push --force` (kalıcı izinli projede de force yok). Tek istisna oyun
+  şablonunda yalnız ekleyen göç: yayında kendiliğinden koşar.
 - Para harcayan, dışarıya giden (e-posta, yorum, paylaşım) ya da silen her şey.
 - Bir projenin marka kimliğini (palet, logo, yön) değiştirmek.
 - Kapsamı büyüten iş: istenenden fazlası bir sonraki tura öneri olarak yazılır.
