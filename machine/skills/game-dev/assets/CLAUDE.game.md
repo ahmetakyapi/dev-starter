@@ -16,7 +16,7 @@ Tasarım kararları ve gerekçeleri: `docs/GAME.md`. Araştırma notları:
 3. **Sim olay üretir, sunum tüketir.** Ses, parçacık, titreşim, sarsıntı sim
    olaylarından (`events`) beslenir; sim kimseyi çağırmaz.
 4. **Tek anlamlı commit.** Bir iş = bir commit, `<tip>(<kapsam>): <açıklama>`.
-5. **Push'tan önce doğrula:** `typecheck → test → {{verify:levels}} → build`.
+5. **Push'tan önce doğrula:** `build → typecheck → test → {{verify:levels}}`.
    Biri kırmızıysa push yok. İş bitince tek push, PR başına tek CI koşusu;
    düzeltme commit'leri tek tek push'lanmaz, az ve büyük PR (Actions dakikası
    sınırlı). Yeni test mevcut tek `ci.yml` işine girer, yeni iş akışı açılmaz.
@@ -38,7 +38,7 @@ game/render/        Çizim (Canvas 2D / Pixi / R3F)
 lib/                platform, depolama, ses, i18n, veritabanı
 drizzle/            SQL göçleri (sıralı, geri alınmaz)
 scripts/            migrate, doğrulayıcılar, önizleme
-tests/              Vitest (sim, skor, depolama)
+tests/              node --test + tsx (sim, skor, depolama)
 ios/ android/       Capacitor yerel projeleri (`npx cap sync` üretir)
 docs/               GAME.md, research/, karar notları
 ```
@@ -63,8 +63,8 @@ docs/               GAME.md, research/, karar notları
 | Ses ekle | `/ses-ekle` skill'i |
 | Denge değişikliği | `/denge` skill'i |
 | Yayın (web + mağaza) | `/yayinla` skill'i |
-| Hareket hissi, kamera | `~/.claude/skills/game-dev/reference/his-ve-cila.md` |
-| Kendi oyunlarımızdan parça | `~/.claude/skills/game-dev/reference/calma-haritasi.md` |
+| Hareket hissi, kamera | `~/.claude/skills/game-dev/reference/feel-and-polish.md` |
+| Kendi oyunlarımızdan parça | `~/.claude/skills/game-dev/reference/reuse-map.md` |
 
 Görev skill'leri `.claude/skills/<ad>/SKILL.md`'de. Aynı iş ikinci kez
 yapılınca skill'e çevrilir.

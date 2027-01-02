@@ -226,7 +226,7 @@ Wave 2 (testler kırmızıyken, paralel — Görev Tanımı ile):
 
 Wave 3:
   → gate: 6+1 adım → docs/gate/<story>.md
-  → ana oturum: sonucu ROUTEMAP'e işler, commit, review
+  → ana oturum: sonucu ROUTEMAP'e işler, review, commit
 ```
 
 Wave arası: build + typecheck. Dosya çakışması riski varsa önce `sinir:` ile

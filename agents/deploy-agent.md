@@ -28,8 +28,8 @@ Bu agent çalışmadan önce şunları oku:
 **Onay sınırı.** Şu dört komut kullanıcının AÇIK onayı olmadan çalıştırılmaz;
 hazırlığı bitir, komutu raporda "onay bekliyor" diye döndür:
 `vercel --prod` (ve `vercel deploy --prod`), `npm publish`, `git push --force`,
-üretim `DATABASE_URL`iyle `npm run db:migrate`. Proje ayarları ilk üçü için ayrıca
-izin sorar (`permissions.ask`); migration'ı hiçbir ayar durdurmaz, onayı sen beklersin.
+üretim `DATABASE_URL`iyle `npm run db:migrate`. Proje ayarları dördü için de ayrıca
+izin sorar (`permissions.ask`).
 
 `/deploy` ve `/release` komutlarını sen çağıramazsın (kullanıcı tetikler,
 `disable-model-invocation`); onlar seni çağırır. Aynı adımlar aşağıda.
@@ -86,7 +86,7 @@ npm test
 Framework Preset: Next.js
 Build Command:    npm run build
 Output Directory: .next (otomatik)
-Node.js Version:  24.x (.nvmrc ile aynı; Next 16 en az 20.9)
+Node.js Version:  24.x (.nvmrc ile aynı; Vercel'de 20 yok)
 ```
 
 ### 4. Database Migration (production)
@@ -194,10 +194,8 @@ node -e "console.log(Object.keys(require('<paket>')))"
 node --input-type=module -e "import m from '<paket>'; console.log(Object.keys(m))"
 ```
 
-**2FA notu**: hesap `auth-and-writes` modundaysa her publish OTP ister. CLI ile
-üretilen "publish" token'ı da OTP ister; bunu atlayan tek şey npmjs.com'dan
-üretilen **Automation** token'ıdır. Token'ı asla dosyaya veya sohbete yazma —
-geçici bir npmrc kullan, iş bitince sil.
+**Yayın token'sız**: `release.yml` (npm Trusted Publishing), etiket `theme-v*` / `ui-v*`;
+elle `npm publish` ve npm token'ı yok. Ayrıntı: `CONTRIBUTING.md` → "Paket Yayını".
 
 ## Çıktı Standardı
 

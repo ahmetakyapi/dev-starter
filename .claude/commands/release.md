@@ -21,7 +21,8 @@ Adımlar:
    - `patch`: Bug fix (1.0.0 → 1.0.1)
    - `minor`: Yeni özellik (1.0.0 → 1.1.0)
    - `major`: Breaking change (1.0.0 → 2.0.0)
-   - Root `package.json` ve tüm workspace paketlerini güncelle
+   - Paket deposunda yalnız yayınlanan paketin `package.json`'ını artır (sürümler bağımsız);
+     uygulamada kök `package.json`
 
 3. **CHANGELOG.md güncelle**:
    - Son tag'den bu yana commit'leri oku: `git log --oneline [last-tag]..HEAD`
@@ -34,18 +35,18 @@ Adımlar:
    git add package.json package-lock.json CHANGELOG.md packages/*/*/package.json 2>/dev/null
    git status --short                      # yalnız amaçlanan dosyalar mı?
    git commit -m "chore(release): v[yeni-versiyon]"
-   git tag v[yeni-versiyon]
+   git tag v[yeni-versiyon]          # paket deposunda: theme-vX.Y.Z ya da ui-vX.Y.Z
    ```
    dev-starter'da sayılar değiştiyse önce `npm run readme:assets`
    (`verify:readme` CI'da kırılır) ve üretilen dosyaları da ekle.
 
 5. **Push ve yayın**:
-   - `git push && git push --tags` (commit istendiyse push da aynı turda;
-     `~/.claude/CLAUDE.md` → Commit ve Push)
-   - npm'e yayın (`npm publish -w <paket>`) yalnızca kullanıcı açıkça isterse
-     ve ayrıca onay ister (`permissions.ask`); 2FA etkinse OTP gerekir. Yayından
-     sonra temiz dizinde kur ve içe aktar
-     (`~/dev-starter/agents/deploy-agent.md` → npm Paketi Yayınlarken)
+   - `git push` (commit istendiyse push da aynı turda;
+     `~/.claude/CLAUDE.md` → Commit ve Push). Uygulamada etiketi de gönder.
+   - Paket deposunda etiketi push'lamak npm'e YAYINLAR (`release.yml`, token'sız
+     Trusted Publishing): yalnız kullanıcı yayını açıkça isterse `git push origin <etiket>`,
+     o da ayrıca onay ister. Elle `npm publish` yok. Yayından sonra temiz dizinde
+     kur ve içe aktar (`~/dev-starter/agents/deploy-agent.md` → npm Paketi Yayınlarken)
 
 Sonucu şu formatta raporla:
 
